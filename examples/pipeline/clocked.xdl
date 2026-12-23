@@ -1,0 +1,20 @@
+module Pipeline[W: pos = 8](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W],
+    out valid_out: bit, out data_out: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg v1: bit = 0
+        reg v2: bit = 0
+        reg d1: uint[W] = 0
+        reg d2: uint[W] = 0
+
+        v1 <- valid_in
+        v2 <- v1
+        d1 <- data_in
+        d2 <- d1
+        comb {
+            valid_out = v2
+            data_out = v2 ? d2 : 0
+        }
+    }
+}

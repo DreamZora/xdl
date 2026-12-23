@@ -1,0 +1,12 @@
+module ShiftIn[W: pos = 8](
+    in clk: clock, in rst: bit, in enable: bit, in serial_in: bit, out data_out: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg history: uint[W] = 0
+
+        if enable {
+            history <- slice(cat(history, serial_in), W - 1, 0)
+        }
+        comb { data_out = history }
+    }
+}

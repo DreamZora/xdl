@@ -1,0 +1,12 @@
+module Adder[W: pos = 8](
+    in a: uint[W], in b: uint[W], in cin: bit,
+    out sum_out: uint[W], out carry: bit
+) {
+    let wide = a +& b
+    let total = cin ? wide +% 1 : wide
+
+    comb {
+        sum_out = slice(total, W - 1, 0)
+        carry = bit_at(total, W)
+    }
+}

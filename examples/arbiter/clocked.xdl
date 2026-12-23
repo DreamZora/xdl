@@ -1,0 +1,22 @@
+module Arbiter(
+    in clk: clock, in rst: bit, in req_a: bit, in req_b: bit,
+    out grant_a: bit, out grant_b: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg prefer_b: bit = 0
+        reg won_a: bit = 0
+        reg won_b: bit = 0
+        let take_a = req_a & (!req_b | !prefer_b)
+        let take_b = req_b & !take_a
+
+        if req_a | req_b {
+            prefer_b <- take_a
+        }
+        won_a <- take_a
+        won_b <- take_b
+        comb {
+            grant_a = won_a
+            grant_b = won_b
+        }
+    }
+}

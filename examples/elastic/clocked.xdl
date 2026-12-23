@@ -1,0 +1,22 @@
+module Elastic[W: pos = 8](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg payload: uint[W] = 0
+        let ready = !full | ready_out
+
+        if ready {
+            full <- valid_in
+            if valid_in {
+                payload <- data_in
+            }
+        }
+        comb {
+            ready_in = ready
+            valid_out = full
+            data_out = full ? payload : 0
+        }
+    }
+}

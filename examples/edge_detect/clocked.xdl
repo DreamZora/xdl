@@ -1,0 +1,12 @@
+module EdgeDetect(
+    in clk: clock, in rst: bit, in sample_in: bit, out pulse: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg previous: bit = 0
+        reg rise: bit = 0
+
+        previous <- sample_in
+        rise <- sample_in & !previous
+        comb { pulse = rise }
+    }
+}

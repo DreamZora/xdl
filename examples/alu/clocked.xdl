@@ -1,0 +1,15 @@
+module Alu[W: pos = 8](
+    in a: uint[W], in b: uint[W], in op: uint[2], out y: uint[W]
+) {
+    comb {
+        if op == 0 {
+            y = a +% b
+        } else {
+            if op == 1 {
+                y = a -% b
+            } else {
+                y = op == 2 ? a ^ b : a & b
+            }
+        }
+    }
+}

@@ -1,5 +1,6 @@
 """Identify the syntax from tokens, independent of the source file name."""
 
+from .clocked import clocked
 from .parser import Parser, tokenize
 
 
@@ -18,7 +19,10 @@ def compile_source(text, params=None):
         p.header(params or {})
         p.registers()
         p.bindings()
-        equations(p)
+        if p.here.text in ("next", "drive"):
+            equations(p)
+        else:
+            clocked(p)
         return p.finish()
     except ValueError as exc:
         if not hasattr(p, "design"):
