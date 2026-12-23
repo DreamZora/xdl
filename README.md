@@ -34,6 +34,19 @@ python3 -m experiments.syntax examples/adder/next.xdl -P W=65 --emit ir
 python3 -m experiments.syntax examples/clocks/level.xdl --emit ir
 ```
 
+## 组合多个模块
+
+[第二阶段的三层计数器](docs/modules.md)把同一份计数器定义特化为两个位宽。输入和参数按名字绑定。下面的命令输出完整层次 RTL，追加 `--emit signature` 可查看特化接口，追加 `--emit ir` 可查看实例连接。
+
+```sh
+python3 -m experiments.syntax examples/hierarchy/Pair.xdl \
+  --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl
+python3 -m experiments.syntax.check_instances
+python3 -m experiments.syntax.measure_project
+```
+
+第二条命令使用 Icarus 和 Yosys 验证 64 个计数器的状态隔离。第三条对照冷暖构建。连续编辑可以用[增量会话或 Python 接口](docs/modules.md#连续编辑时怎么使用)。
+
 ## 时钟与复位
 
 `next` 只定义状态如何变化。触发条件写在 `sync rising(clk)`、`sync falling(clk)` 或[具名域](examples/clocks/level.xdl)上。高低电平透明锁存用 `latch high(gate)` 或 `latch low(gate)` 配合 `follow`。同一状态在双沿更新的 `both` 目前仅供行为仿真，默认生成 RTL 会报 `E_TARGET`。
@@ -65,4 +78,4 @@ python3 -m experiments.syntax.measure
 | 类似语言、已有工具和踩坑记录 | [相近项目](docs/related-projects.md) · [Chisel 与 SpinalHDL 的教训](docs/hdl-lessons.md) |
 | 代理协作与编译器路线 | [工程方法](docs/ai-engineering.md) · [后端评估](docs/compiler-evaluation.md) · [协作指引](AGENTS.md) |
 
-当前工具处理单模块电路，输出特化的 SystemVerilog。具名域之间只提供独立单比特电平同步。可靠事件通道、异步 FIFO、直接生成门级网表、原生高速仿真和跨模块增量编译仍是研究目标。
+当前原型支持多文件模块、参数特化和进程内增量编译。具名域之间只提供独立单比特电平同步。可靠事件通道、异步 FIFO、直接生成门级网表、原生高速仿真和跨进程缓存仍是研究目标。
