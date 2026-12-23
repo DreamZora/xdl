@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .dump_ir import dump
 from .frontend import compile_source
+from .suite import VARIANTS, cases
 from .verify_rtl import ROOT
 
 
@@ -16,6 +17,29 @@ def cli(*args):
 
 
 class DumpTests(unittest.TestCase):
+    def test_corpus_links_and_repeatability(self):
+        examples = ROOT / "examples"
+        tasks = [(examples / name / f"{variant}.xdl", params)
+                 for name, params, _ in cases() for variant in VARIANTS]
+        tasks.extend((p, {}) for p in (examples / "clocks").glob("*.xdl"))
+        for path, params in tasks:
+            with self.subTest(file=path.name, circuit=path.parent.name, params=params):
+                text = path.read_text()
+                graph = dump(compile_source(text, params), path)
+                self.assertEqual(graph, dump(compile_source(text, params), path))
+                data = json.loads(graph)
+                for i, node in enumerate(data["nodes"]):
+                    self.assertEqual(node["id"], i)
+                    self.assertTrue(all(0 <= j < i for j in node["args"]))
+                    if node["op"] == "ref":
+                        signal = data["signals"][node["signal"]]
+                        self.assertEqual(signal["type"], node["type"])
+                for signal in data["signals"].values():
+                    for field in ("drive", "follow", "bind", "reset_value", "next"):
+                        if field in signal:
+                            root = data["nodes"][signal[field]]
+                            self.assertEqual(root["type"], signal["type"])
+
     def test_cli(self):
         src = "examples/adder/next.xdl"
         result = cli(src, "--emit", "ir", "-P", "W=65")
