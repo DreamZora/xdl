@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .cases_blink import parameters, trace
-from .cases_flow import buffer
+from .cases_flow import buffer, pipeline
 from .cases_fsm import arbiter
 from .check import simulate
 from .frontend import compile_source, tokenize
@@ -14,6 +14,12 @@ from .verify_rtl import ROOT, ToolFailure, run
 
 def source(circuit, variant):
     return (ROOT / "examples" / circuit / f"{variant}.xdl").read_text()
+
+
+def mutate(text, before, after):
+    if text.count(before) != 1:
+        raise AssertionError(f"expected one mutation site for {before!r}")
+    return text.replace(before, after)
 
 
 def exercise(work, design, vectors, mismatch=None):
@@ -39,6 +45,10 @@ def boundaries(work, variant):
         for a in values for b in values for c in (0, 1)
     ]
     exercise(work, compile_source(adder, {"W": 65}), vectors)
+    # Widen only after wrapping. Sample 15 adds 1 to the largest 65-bit input.
+    lost = mutate(adder, "a +& b", "(a +% b) +& 0")
+    exercise(work, compile_source(lost, {"W": 65}), vectors,
+             "sample 15: carry=0 expected_carry=1")
 
     # Known mismatching bits can decide != even when other bits are unknown.
     encoder = compile_source(source("encoder", variant))
@@ -89,6 +99,24 @@ def edits(work, variant):
     exercise(work, compile_source(updated), list(arbiter()),
              "sample 2: grant_b=" if variant == "step" else None)
 
+    # Swap actual drivers while preserving port names and declaration order.
+    if variant == "step":
+        swapped = mutate(original, "emit (won_a, won_b)", "emit (won_b, won_a)")
+    else:
+        swapped = mutate(original, "grant_a = won_a", "grant_a = won_b")
+        swapped = mutate(swapped, "grant_b = won_b", "grant_b = won_a")
+    exercise(work, compile_source(swapped), list(arbiter()),
+             "sample 2: grant_a=0 expected_grant_a=1")
+
+    # Advance only the valid bit by one cycle. Keep both payload stages.
+    original = source("pipeline", variant)
+    if variant == "step":
+        early = mutate(original, "emit (v2,", "emit (v1,")
+    else:
+        early = mutate(original, "valid_out = v2", "valid_out = v1")
+    exercise(work, compile_source(early), list(pipeline(8)),
+             "sample 3: valid_out=1 expected_valid_out=0")
+
 
 def enable_pipeline(work, variant):
     original = source("pipeline", variant)
@@ -127,6 +155,7 @@ def main():
             edits(work, variant)
             extra = enable_pipeline(work, variant)
             print(f"{variant}: boundaries, mutation controls and pipeline enable passed (+{extra} tokens)")
+        print("All variants detected swapped grants at sample 2, early valid at 3, lost carry at 15")
         bad = source("elastic", "next").replace(
             "full ? payload : 0", "(full & (valid_in | !ready_out)) ? payload : 0"
         )
