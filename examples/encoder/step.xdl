@@ -1,0 +1,10 @@
+module Encoder(
+    in req: uint[4], out valid: bit, out index_out: uint[2]
+) {
+    emit (
+        req != 0,
+        bit_at(req, 3) ? 3 :
+        bit_at(req, 2) ? 2 :
+        bit_at(req, 1) ? 1 : 0
+    )
+}

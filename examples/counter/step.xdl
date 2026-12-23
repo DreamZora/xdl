@@ -1,0 +1,10 @@
+module Counter[W: pos = 4](
+    in clk: clock, in rst: bit, in clear: bit, in enable: bit, out value: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        state (count: uint[W]) = (0)
+
+        step = (clear ? 0 : (enable ? count +% 1 : count))
+        emit (count)
+    }
+}

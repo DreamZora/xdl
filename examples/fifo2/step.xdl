@@ -1,0 +1,22 @@
+module Fifo2[W: pos = 8](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        state (occupied: bit, full: bit, front: uint[W], rear: uint[W]) = (0, 0, 0, 0)
+        let ready = !full | ready_out
+        let push = valid_in & ready
+        let pop = occupied & ready_out
+        let keep_front = occupied & !pop
+        let append = push & (full | keep_front)
+        let shift = full & pop
+
+        step = (
+            push | full | keep_front,
+            append | (full & !pop),
+            shift ? rear : ((push & !append) ? data_in : front),
+            append ? data_in : rear
+        )
+        emit (ready, occupied, occupied ? front : 0)
+    }
+}

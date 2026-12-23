@@ -1,0 +1,13 @@
+module Arbiter(
+    in clk: clock, in rst: bit, in req_a: bit, in req_b: bit,
+    out grant_a: bit, out grant_b: bit
+) {
+    sync rising(clk) reset high(rst) {
+        state (prefer_b: bit, won_a: bit, won_b: bit) = (0, 0, 0)
+        let take_a = req_a & (!req_b | !prefer_b)
+        let take_b = req_b & !take_a
+
+        step = (req_a | req_b) ? (take_a, take_a, take_b) : (prefer_b, 0, 0)
+        emit (won_a, won_b)
+    }
+}

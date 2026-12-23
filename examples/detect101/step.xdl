@@ -1,0 +1,15 @@
+module Detect101(
+    in clk: clock, in rst: bit, in serial_in: bit, out hit: bit
+) {
+    const IDLE = 0
+    const SEEN_1 = 1
+    const SEEN_10 = 2
+
+    sync rising(clk) reset high(rst) {
+        state (prefix: uint[2], matched: bit) = (IDLE, 0)
+
+        step = serial_in ? (SEEN_1, prefix == SEEN_10)
+                         : ((prefix == SEEN_1) ? SEEN_10 : IDLE, 0)
+        emit (matched)
+    }
+}

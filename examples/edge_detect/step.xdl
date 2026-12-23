@@ -1,0 +1,10 @@
+module EdgeDetect(
+    in clk: clock, in rst: bit, in sample_in: bit, out pulse: bit
+) {
+    sync rising(clk) reset high(rst) {
+        state (previous: bit, rise: bit) = (0, 0)
+
+        step = (sample_in, sample_in & !previous)
+        emit (rise)
+    }
+}

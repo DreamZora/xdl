@@ -2,6 +2,7 @@
 
 from .clocked import clocked
 from .parser import Parser, tokenize
+from .step import state, step
 
 
 def equations(p):
@@ -17,9 +18,15 @@ def compile_source(text, params=None):
     p = Parser(text)
     try:
         p.header(params or {})
-        p.registers()
+        positional = p.here.text == "state"
+        if positional:
+            state(p)
+        else:
+            p.registers()
         p.bindings()
-        if p.here.text in ("next", "drive"):
+        if positional or (not p.design.clock and p.here.text == "emit"):
+            step(p)
+        elif p.here.text in ("next", "drive"):
             equations(p)
         else:
             clocked(p)
