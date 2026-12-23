@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, NamedTuple
 
 # A positive integer denotes uint[W]. bit is distinct even when W == 1.
 Kind = int | Literal["bit", "clock", "reset"]
@@ -17,8 +17,7 @@ def label(kind: Kind) -> str:
     return f"uint[{kind}]" if isinstance(kind, int) else kind
 
 
-@dataclass(frozen=True, slots=True)
-class Token:
+class Token(NamedTuple):
     text: str
     line: int
     column: int

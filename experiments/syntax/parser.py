@@ -26,9 +26,10 @@ def tokenize(text):
     tokens = []
     for line_no, line in enumerate(text.split("\n"), 1):
         for match in LEX.finditer(line):
-            if match[0].startswith("//"):
+            lexeme = match[0]
+            if lexeme.startswith("//"):
                 break
-            tokens.append(Token(match[0], line_no, match.start() + 1))
+            tokens.append(Token(lexeme, line_no, match.start() + 1))
     tokens.append(Token("<end>", line_no, len(line) + 1))
     return tokens
 

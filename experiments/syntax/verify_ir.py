@@ -79,7 +79,7 @@ def verify(d: Design):
         owner = d.owners.get(name)
         if d.domains and owner not in d.domains:
             expr.at.error("E_IR", f"missing domain for {name}")
-        for node in nodes((expr,)):
+        for node in (nodes((expr,)) if expr.args else (expr,)):
             if not well_typed(node):
                 node.at.error("E_IR", f"invalid {node.op} node in {name}")
             if node.op != "ref":

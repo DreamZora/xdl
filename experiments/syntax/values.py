@@ -1,12 +1,11 @@
 """Elaborate natural numbers and build typed hardware expressions."""
 
-from dataclasses import dataclass
+from typing import NamedTuple
 
 from .ir import Expr, Token, label, width
 
 
-@dataclass(frozen=True, slots=True)
-class Integer:
+class Integer(NamedTuple):
     """An unsized elaboration value retains its use site until contextual sizing."""
 
     value: int

@@ -29,6 +29,8 @@ def fragments(node: Expr):
 
 def expression(root: Expr) -> str:
     # Left-associative chains can be deeper than Python's call stack.
+    if not root.args:
+        return fragments(root)[0]
     pending, parts = [root], []
     while pending:
         item = pending.pop()
