@@ -10,15 +10,22 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-仓库处于调研与原型阶段，尚无 XDL 编译器、标准构建命令或完整测试套件。按任务选读相关文档。
+仓库处于原型阶段。已有能生成 SystemVerilog 的单模块语法实验，完整语言和生产编译器仍未定型。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
+| 对照三种初始语法、复查示例 | [实验范围和验收标准](docs/syntax-plan.md) |
 | 设计参数、类型、接口、时序或诊断 | [HDL 特性、历史问题与反例](docs/hdl-lessons.md) |
 | 选择 IR、实现后端、设计性能实验 | [无 Scala 的编译与仿真方案](docs/compiler-evaluation.md) |
 | 改进代理协作、测试分层或评估 AI 修复效率 | [五个项目的工程实践](docs/ai-engineering.md) |
 
-从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。当前可运行的独立实验是 `python3 experiments/llvm_bits.py`，需要 Linux、Python 3 和可链接共享库的 Clang。它只检查扩位加法和逻辑右移。新增实际构建或测试入口时，在这里补上最小可用命令和所需依赖。
+从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
+
+- 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。
+- 单元测试用 `python3 -m unittest discover -s experiments/syntax -t .`。测量规模与编译时间用 `python3 -m experiments.syntax.measure`。
+- 外部回归用 `python3 -m experiments.syntax.check next clocked step`，分频边界专项用 `python3 -m experiments.syntax.verify_rtl next clocked step`。这两项需要 PATH 中有 `iverilog`、`vvp`、`yosys`。
+
+独立 LLVM 实验是 `python3 experiments/llvm_bits.py`，需要 Linux、Python 3 和可链接共享库的 Clang。它只检查扩位加法和逻辑右移。新增实际构建或测试入口时，在这里补上最小可用命令和所需依赖。
 
 ## 如何推进一次修改
 
