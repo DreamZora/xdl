@@ -4,27 +4,39 @@ from .ir import Expr, width
 from .names import sv_id
 
 
-def expression(node: Expr) -> str:
-    op = node.op
+def fragments(node: Expr):
+    """Alternate text and child nodes without assembling intermediate strings."""
+    op, args = node.op, node.args
     if op == "ref":
-        return sv_id(node.value)
+        return (sv_id(node.value),)
     if op == "const":
-        return f"{node.width}'d{node.value}"
-    args = tuple(expression(child) for child in node.args)
+        return (f"{node.width}'d{node.value}",)
     if op == "!":
-        return f"(!{args[0]})"
+        return "(!", args[0], ")"
     if op == "mux":
-        return f"({args[0]} ? {args[1]} : {args[2]})"
+        return "(", args[0], " ? ", args[1], " : ", args[2], ")"
     if op == "cat":
-        return f"{{{args[0]}, {args[1]}}}"
+        return "{", args[0], ", ", args[1], "}"
     if op in ("slice", "bit_at"):
-        return f"{node.width}'({args[0]} >> {node.value})"
+        return f"{node.width}'(", args[0], f" >> {node.value})"
     if op in ("+%", "-%", "+&"):
         # A size cast isolates the operation from its surrounding context.
-        return f"{node.width}'({args[0]} {op[0]} {args[1]})"
+        return f"{node.width}'(", args[0], f" {op[0]} ", args[1], ")"
     if op in ("&", "|", "^", "==", "!=", "<", "<=", ">", ">="):
-        return f"({args[0]} {op} {args[1]})"
+        return "(", args[0], f" {op} ", args[1], ")"
     node.at.error("E_TARGET", f"unsupported operation {op}")
+
+
+def expression(root: Expr) -> str:
+    # Left-associative chains can be deeper than Python's call stack.
+    pending, parts = [root], []
+    while pending:
+        item = pending.pop()
+        if isinstance(item, Expr):
+            pending.extend(reversed(fragments(item)))
+        else:
+            parts.append(item)
+    return "".join(parts)
 
 
 def decl(name, bits):
