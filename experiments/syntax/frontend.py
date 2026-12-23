@@ -14,10 +14,34 @@ def equations(p):
         p.assign(d.drives, p.out_types, "=")
 
 
+def domains(p):
+    d = p.design
+    seen = set()
+    while p.eat("sync"):
+        at = p.here
+        name = p.name()
+        if name not in d.domains or name in seen:
+            at.error("E_DOMAIN", "expected one block per declared domain")
+        seen.add(name)
+        p.domain = name
+        p.need("{")
+        p.registers()
+        p.bindings()
+        equations(p)
+        p.need("}")
+    missing = d.domains.keys() - seen
+    if missing:
+        p.here.error("E_DOMAIN", f"missing sync blocks for {sorted(missing)}")
+    p.domain = None
+
+
 def compile_source(text, params=None):
     p = Parser(text)
     try:
         p.header(params or {})
+        if p.named:
+            domains(p)
+            return p.finish()
         if p.design.latch:
             p.design.variant = "next"
             p.bindings()

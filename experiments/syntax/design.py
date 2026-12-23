@@ -15,7 +15,7 @@ def decl(name, bits):
 class Domain:
     clock: str
     edge: str
-    reset: str
+    reset: str | None
     active_high: bool
     at: Token = field(compare=False)
 
@@ -38,6 +38,7 @@ class Design:
     domains: dict[str, Domain] = field(default_factory=dict)
     owners: dict[str, str] = field(default_factory=dict)
     latch: tuple[str, bool] | None = None
+    registers: dict[str, str | int] = field(default_factory=dict)
     initial: dict[str, Wire] = field(default_factory=dict)
     wires: dict[str, Wire] = field(default_factory=dict)
     updates: dict[str, Wire] = field(default_factory=dict)
@@ -48,8 +49,8 @@ class Design:
         storage = "reg" if self.latch else "wire"
         ports += [f"output {storage} {decl(n, w)}" for n, w in self.outputs.items()]
         lines = [f"module {sv_id(self.name)}(", "    " + ",\n    ".join(ports), ");"]
-        for n, init in self.initial.items():
-            lines.append(f"    reg {decl(n, width(init.kind))};")
+        for n, kind in self.registers.items():
+            lines.append(f"    reg {decl(n, width(kind))};")
         for n, wire in self.wires.items():
             lines.append(f"    wire {decl(n, width(wire.kind))} = {wire.sv};")
         if self.latch:
@@ -64,15 +65,20 @@ class Design:
                 lines.append(f"    assign {sv_id(n)} = {value.sv};")
         for key, domain in self.domains.items():
             trigger = domain.trigger(simulation)
-            names = [n for n in self.initial if self.owners[n] == key]
+            names = [n for n in self.registers if self.owners[n] == key]
             if not names:
                 continue
-            cond = ("" if domain.active_high else "!") + sv_id(domain.reset)
-            lines += [f"    always @({trigger}) begin", f"        if ({cond}) begin"]
+            lines.append(f"    always @({trigger}) begin")
+            if domain.reset:
+                cond = ("" if domain.active_high else "!") + sv_id(domain.reset)
+                lines.append(f"        if ({cond}) begin")
+                for n in names:
+                    lines.append(f"            {sv_id(n)} <= {self.initial[n].sv};")
+                lines.append("        end else begin")
+            indent = "            " if domain.reset else "        "
             for n in names:
-                lines.append(f"            {sv_id(n)} <= {self.initial[n].sv};")
-            lines.append("        end else begin")
-            for n in names:
-                lines.append(f"            {sv_id(n)} <= {self.updates[n].sv};")
-            lines += ["        end", "    end"]
+                lines.append(f"{indent}{sv_id(n)} <= {self.updates[n].sv};")
+            if domain.reset:
+                lines.append("        end")
+            lines.append("    end")
         return "\n".join([*lines, "endmodule", ""])

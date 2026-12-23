@@ -111,8 +111,35 @@ def verify(work, mode, design):
             f"check -assert; select -assert-count 1 t:{cell}")
 
 
+def phases(work):
+    design = compile_source((ROOT / "examples/clocks/phases.xdl").read_text())
+    (work / "dut.sv").write_text(design.rtl())
+    (work / "tb.sv").write_text("""
+module tb;
+    logic clk = 0, a = 1, b = 1;
+    wire a_q, b_q;
+    TwoPhases dut(.*);
+    initial begin
+        #1; clk = 1; #1; if ({a_q,b_q} !== 2'b1x) $fatal(1, "premature capture");
+        a = 0; #1; clk = 0; #1; if ({a_q,b_q} !== 2'b11) $fatal(1, "fall");
+        b = 0; #1; clk = 1; #1; if ({a_q,b_q} !== 2'b01) $fatal(1, "rise");
+        clk = 0; #1; if ({a_q,b_q} !== 2'b00) $fatal(1, "hold");
+        $display("PASS");
+    end
+endmodule
+""")
+    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
+    if "PASS" not in run(work, "vvp", "sim").splitlines():
+        raise RuntimeError("incomplete phase test")
+    run(work, "yosys", "-q", "-p",
+        "read_verilog -sv dut.sv; synth -top TwoPhases -noabc; check -assert; "
+        "select -assert-count 1 t:$_DFF_N_; select -assert-count 1 t:$_DFF_P_")
+    print("phases: two independent registers with opposite active edges passed")
+
+
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
+        phases(Path(tmp))
         for mode in ("rising", "falling", "both", "high", "low"):
             source = ROOT / "examples/clocks" / f"{mode}.xdl"
             verify(Path(tmp), mode, compile_source(source.read_text()))

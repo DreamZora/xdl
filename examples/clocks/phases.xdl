@@ -1,0 +1,19 @@
+module TwoPhases(
+    in clk: clock,
+    in a: bit @up, in b: bit @down,
+    out a_q: bit @up, out b_q: bit @down
+) {
+    domain up = rising(clk) reset none
+    domain down = falling(clk) reset none
+
+    sync up {
+        reg first: bit
+        next first = a
+        drive a_q = first
+    }
+    sync down {
+        reg second: bit
+        next second = b
+        drive b_q = second
+    }
+}

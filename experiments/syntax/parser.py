@@ -11,7 +11,7 @@ LEX = re.compile(
     rf"//[^\n]*|{IDENT.pattern}|[0-9]+(?:_[0-9]+)*|[+-]%|\+&|<-|[=!<>]=|\S"
 )
 KEYWORDS = set("""
-module in out pos const sync rising falling both reset high low latch follow reg let state step if else
+module in out pos const domain none async sync rising falling both reset high low latch follow reg let state step if else
 comb emit next drive clock bit uint bits exact_div bit_at slice cat
 """.split())
 PRECEDENCE = {
@@ -42,6 +42,8 @@ class Parser:
         self.reg_types = {}
         self.params = {}
         self.domain = None
+        self.named = False
+        self.port_tokens = {}
 
     @property
     def here(self):
@@ -97,7 +99,15 @@ class Parser:
         value = self.env[at.text]
         if isinstance(value, Wire) and value.kind == "clock":
             at.error("E_CLOCK", "clock used as data")
+        if isinstance(value, Wire) and value.kind == "reset":
+            at.error("E_RESET", "reset used as data")
+        self.check_owner(at)
         return value
+
+    def check_owner(self, at):
+        owner = self.design.owners.get(at.text)
+        if owner is not None and owner != self.domain:
+            at.error("E_CDC", f"{at.text} belongs to {owner}, accessed from {self.domain}")
 
     def expr(self, hint=None, minimum=1):
         lhs = self.atom(hint)
@@ -133,7 +143,7 @@ class Parser:
 
     def header(self, overrides):
         self.need("module")
-        self.design = d = Design(self.name())
+        self.design = d = Design(self.name(), registers=self.reg_types)
         if self.eat("["):
             while True:
                 at = self.here
@@ -158,9 +168,17 @@ class Parser:
             is_input = self.eat("in")
             if not is_input:
                 self.need("out")
+            at = self.here
             name = self.name(declare=True)
+            self.port_tokens[name] = at
             self.need(":")
-            kind = "clock" if is_input and self.eat("clock") else self.kind()
+            if is_input and self.here.text in ("clock", "reset"):
+                kind = self.here.text
+                self.index += 1
+            else:
+                kind = self.kind()
+                if self.eat("@"):
+                    d.owners[name] = "async" if self.eat("async") else self.name()
             if is_input:
                 d.inputs[name] = width(kind)
                 self.env[name] = Wire(kind, sv_id(name))
@@ -175,6 +193,14 @@ class Parser:
             name = self.name(declare=True)
             self.need("=")
             self.env[name] = self.constant()
+        if self.here.text == "domain":
+            self.named = True
+            self.domain_declarations()
+            return
+        if d.owners:
+            self.here.error("E_DOMAIN", "port annotations require named domains")
+        if sum(self.env[n].kind == "clock" for n in d.inputs) > 1:
+            self.here.error("E_DOMAIN", "multiple clock inputs require named domains")
         if self.eat("sync"):
             self.domain = "default"
             d.domains[self.domain] = self.domain_spec()
@@ -184,6 +210,27 @@ class Parser:
             gate = self.control(("bit", "clock"))
             d.latch = (gate, high)
             self.need("{")
+
+    def domain_declarations(self):
+        d = self.design
+        used_resets = set()
+        while self.eat("domain"):
+            name = self.name(declare=True)
+            self.need("=")
+            spec = self.domain_spec()
+            if spec.reset:
+                if spec.reset in used_resets:
+                    spec.at.error("E_RESET", "a synchronous reset belongs to one domain")
+                used_resets.add(spec.reset)
+            d.domains[name] = spec
+        for name, at in self.port_tokens.items():
+            if name in d.inputs and self.env[name].kind in ("clock", "reset"):
+                continue
+            owner = d.owners.get(name)
+            if owner == "async" and name in d.inputs and self.env[name].kind == "bit":
+                continue
+            if owner not in d.domains:
+                at.error("E_DOMAIN", f"expected @{list(d.domains)}, got {owner}")
 
     def polarity(self):
         high = self.eat("high")
@@ -198,8 +245,12 @@ class Parser:
         self.index += 1
         clock = self.control(("clock",))
         self.need("reset")
+        if self.named and self.eat("none"):
+            return Domain(clock, at.text, None, True, at)
+        if self.named:
+            self.need("sync")
         high = self.polarity()
-        reset = self.control(("bit",))
+        reset = self.control(("reset",) if self.named else ("bit", "reset"))
         return Domain(clock, at.text, reset, high, at)
 
     def control(self, kinds):
@@ -229,8 +280,13 @@ class Parser:
     def registers(self):
         while self.eat("reg"):
             name = self.declare_reg()
-            self.need("=")
-            self.init_reg(name)
+            if self.design.domains[self.domain].reset is None:
+                if self.here.text == "=":
+                    self.here.error("E_RESET", "reset none forbids a reset value")
+                self.env[name] = Wire(self.reg_types[name], sv_id(name))
+            else:
+                self.need("=")
+                self.init_reg(name)
 
     def bindings(self):
         while self.eat("let"):
@@ -240,6 +296,8 @@ class Parser:
             value = self.expr()
             if not isinstance(value, Wire):
                 at.error("E_TYPE", "use const for an elaboration integer")
+            if self.domain is not None:
+                self.design.owners[name] = self.domain
             self.design.wires[name] = value
             self.env[name] = Wire(value.kind, sv_id(name))
 
@@ -248,6 +306,7 @@ class Parser:
         name = self.name()
         if name not in types:
             at.error("E_TARGET", f"expected one of {list(types)}")
+        self.check_owner(at)
         if name in dest:
             at.error("E_DUP", f"duplicate assignment to {name}")
         self.need(operator)
