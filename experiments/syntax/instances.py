@@ -48,6 +48,13 @@ def parse_instance(p):
     if p.resolve is None:
         at.error("E_MODULE", f"provide {child} as a project source with --lib")
     sig = p.resolve(name, child, args, at)
+    try:
+        bind(p, name, at, sig)
+    except ValueError as exc:
+        raise ValueError(f"{exc} at {p.path}.{name} -> {sig.symbol}") from None
+
+
+def bind(p, name, at, sig):
     d = p.design
     pins = controls(sig, d.domains.get(p.domain), at)
     ports = {port.name: port for port in sig.inputs}
@@ -57,7 +64,7 @@ def parse_instance(p):
         site = p.here
         formal = p.name()
         if formal not in ports:
-            site.error("E_PORT", f"{child} has no input {formal}")
+            site.error("E_PORT", f"{sig.name} has no input {formal}")
         if formal in bound:
             site.error("E_DUP", f"duplicate binding of {name}.{formal}")
         bound.add(formal)

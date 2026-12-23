@@ -37,9 +37,10 @@ def tokenize(text):
 
 
 class Parser:
-    def __init__(self, text, *, tokens=None, resolve=None):
+    def __init__(self, text, *, tokens=None, resolve=None, path=None):
         self.tokens = tokenize(text) if tokens is None else tokens
         self.resolve = resolve
+        self.path = path
         self.index = 0
         self.locations = {}
         self.constants = {}
@@ -100,27 +101,28 @@ class Parser:
                 args.append(self.expr())
             self.need(")")
             return builtin(at, args)
+        name = at.text
         if self.eat("."):
-            port = self.name()
-            at = Token(f"{at.text}.{port}", at.line, at.column)
-        if at.text in self.constants:
-            return Integer(self.constants[at.text], at)
-        kind = self.readable.get(at.text)
+            at = self.here
+            name = f"{name}.{self.name()}"
+        if name in self.constants:
+            return Integer(self.constants[name], at)
+        kind = self.readable.get(name)
         if kind is None:
-            at.error("E_NAME", f"unknown or unreadable value {at.text}")
+            at.error("E_NAME", f"unknown or unreadable value {name}")
         if kind == "clock":
             at.error("E_CLOCK", "clock used as data")
         if kind == "reset" or (
-            self.domain is not None and at.text == self.design.domains[self.domain].reset
+            self.domain is not None and name == self.design.domains[self.domain].reset
         ):
             at.error("E_RESET", "reset used as data")
-        self.check_owner(at)
-        return Expr("ref", kind, at, value=at.text)
+        self.check_owner(at, name)
+        return Expr("ref", kind, at, value=name)
 
-    def check_owner(self, at):
-        owner = self.design.owners.get(at.text)
+    def check_owner(self, at, name):
+        owner = self.design.owners.get(name)
         if owner is not None and owner != self.domain:
-            at.error("E_CDC", f"{at.text} belongs to {owner}, accessed from {self.domain}")
+            at.error("E_CDC", f"{name} belongs to {owner}, accessed from {self.domain}")
 
     def expr(self, hint=None, minimum=1):
         lhs = self.atom(hint)
@@ -367,7 +369,7 @@ class Parser:
         name = self.name()
         if name not in types:
             at.error("E_TARGET", f"expected one of {list(types)}")
-        self.check_owner(at)
+        self.check_owner(at, name)
         if name in dest:
             at.error("E_DUP", f"duplicate assignment to {name}")
         self.need(operator)

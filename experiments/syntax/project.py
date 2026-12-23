@@ -12,6 +12,10 @@ from .parser import Parser
 from .systemverilog import emit
 
 
+class InstanceError(ValueError):
+    """Already includes the failure site and one or more call sites."""
+
+
 @dataclass(frozen=True, eq=False)
 class Source:
     file: str
@@ -129,10 +133,11 @@ class Project:
                 try:
                     return visit(child, args, f"{path}.{alias}").signature
                 except ValueError as exc:
-                    raise ValueError(f"{at.line}:{at.column}: {path}.{alias} -> {child} {args}\n{exc}") from None
+                    site = f"{unit.file}:{at.line}:{at.column}"
+                    raise InstanceError(f"{exc}\n  {site}: {path}.{alias} -> {child} {args}") from None
 
             active.add(name)
-            p = Parser(None, tokens=unit.tokens, resolve=resolve)
+            p = Parser(None, tokens=unit.tokens, resolve=resolve, path=path)
             try:
                 p.parameters(overrides)
                 symbol = p.design.signature().symbol
@@ -144,6 +149,8 @@ class Project:
                     rebuilt.add(entry)
                 requests[request] = symbol
                 return available[symbol]
+            except InstanceError:
+                raise
             except ValueError as exc:
                 raise ValueError(f"{unit.file}:{exc} in {path} {p.params}") from None
             finally:

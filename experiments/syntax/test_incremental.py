@@ -98,3 +98,13 @@ class IncrementalTests(unittest.TestCase):
         self.diagnostic()
         self.sources["moved.xdl"] = leaf
         self.assertEqual(self.compare().rtl(), expected)
+
+    def test_binding_error_points_to_nested_instance(self):
+        self.compare()
+        for binding in ("wrong = local_a", "a = bit_at(local_a, 0)"):
+            with self.subTest(binding=binding):
+                self.sources["middle.xdl"] = SOURCES["middle.xdl"].replace("a = local_a", binding)
+                message = self.diagnostic()
+                self.assertIn("Top.u.v", message)
+                self.assertIn("Leaf$W$8", message)
+                self.assertIn("middle.xdl:", message)

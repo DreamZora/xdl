@@ -96,3 +96,13 @@ class InstanceTests(unittest.TestCase):
         self.assertNotEqual(saved, second.rtl())
         with self.assertRaisesRegex(ValueError, "E_MODULE"):
             project.build({"a": top, "b": leaf, "c": leaf}, "T")
+
+    def test_output_reference_with_comment(self):
+        files = pair_sources()
+        files[PAIR] = files[PAIR].replace("wide.data", "wide // comment\n . data")
+        graph = json.loads(Project().build(files, "Pair").ir())["definitions"]["Pair"]
+        ref = graph["nodes"][graph["signals"]["b"]["drive"]]
+        self.assertEqual(ref["signal"], "wide.data")
+        at = ref["at"]
+        line = files[PAIR].splitlines()[at["line"] - 1]
+        self.assertEqual(line[at["column"] - 1:at["end_column"] - 1], "data")
