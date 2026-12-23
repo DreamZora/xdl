@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from itertools import chain
 
+from .constraints import Constraint
 from .ir import Expr, Kind, Token, nodes
 
 
@@ -36,6 +37,7 @@ class Design:
     at: Token
     variant: str = ""
     params: dict[str, int] = field(default_factory=dict)
+    constraints: tuple[Constraint, ...] = ()
     locations: dict[str, Token] = field(default_factory=dict)
     inputs: dict[str, Kind] = field(default_factory=dict)
     outputs: dict[str, Kind] = field(default_factory=dict)

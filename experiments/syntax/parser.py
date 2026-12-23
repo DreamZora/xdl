@@ -2,6 +2,7 @@
 
 import re
 
+from .constraints import parse_constraints
 from .design import Design, Domain, Latch
 from .ir import Expr, Token
 from .values import Integer, binary, builtin, fit, mux, natural
@@ -12,7 +13,7 @@ LEX = re.compile(
     rf"//[^\n]*|{IDENT.pattern}|[0-9]+(?:_[0-9]+)*|[+-]%|\+&|<-|[=!<>]=|\S"
 )
 KEYWORDS = set("""
-module in out pos const domain none async sync rising falling both reset high low latch follow reg let state step if else
+module in out pos where const domain none async sync rising falling both reset high low latch follow reg let state step if else
 comb emit next drive clock bit uint bits exact_div bit_at slice cat async_sync sync_level
 """.split())
 PRECEDENCE = {
@@ -195,6 +196,7 @@ class Parser:
             if not self.eat(","):
                 break
         self.need(")")
+        d.constraints = parse_constraints(self)
         self.need("{")
         while self.eat("const"):
             name = self.name(declare=True)
