@@ -24,6 +24,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 - 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。
 - 单元测试用 `python3 -m unittest discover -s experiments/syntax -t .`。测量规模与编译时间用 `python3 -m experiments.syntax.measure`。
 - 外部回归用 `python3 -m experiments.syntax.check next clocked step`，分频边界专项用 `python3 -m experiments.syntax.verify_rtl next clocked step`。这两项需要 PATH 中有 `iverilog`、`vvp`、`yosys`。
+- 对照三种写法的同拍行为用 `python3 -m experiments.syntax.equivalence`，需要 Yosys。独立参考向量仍需保留。
 
 独立 LLVM 实验是 `python3 experiments/llvm_bits.py`，需要 Linux、Python 3 和可链接共享库的 Clang。它只检查扩位加法和逻辑右移。新增实际构建或测试入口时，在这里补上最小可用命令和所需依赖。
 
