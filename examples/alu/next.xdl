@@ -1,0 +1,7 @@
+module Alu[W: pos = 8](
+    in a: uint[W], in b: uint[W], in op: uint[2], out y: uint[W]
+) {
+    drive y = op == 0 ? a +% b :
+              op == 1 ? a -% b :
+              op == 2 ? a ^ b : a & b
+}
