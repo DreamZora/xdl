@@ -121,3 +121,22 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(len(warm.reused), 128)
         self.assertEqual(warm.rtl(), cold.rtl())
         self.assertEqual(warm.ir(), cold.ir())
+
+    def test_changed_signature_rechecks_parents(self):
+        initial = self.compare()
+        self.sources["leaf.xdl"] = SOURCES["leaf.xdl"].replace("out y:", "out z:").replace(
+            "drive y =", "drive z =")
+        self.assertIn("E_NAME", self.diagnostic())
+        self.sources["middle.xdl"] = SOURCES["middle.xdl"].replace("v.y", "v.z")
+        fixed = self.compare()
+        self.assertEqual(fixed.reused, ("Sibling",))
+        self.assertNotEqual(initial.ir(), fixed.ir())
+
+    def test_root_switch_and_unreachable_edits(self):
+        self.compare()
+        self.sources["unused.xdl"] = "module U(in x: bit, out q: bit) { drive q = x }"
+        self.assertEqual(self.compare().rebuilt, ())
+        middle = self.project.build(self.sources, "Middle", {"W": 9})
+        self.assertCountEqual(middle.reused, ("Middle", "Leaf$W$8"))
+        self.assertEqual(middle.rtl(), Project().build(self.sources, "Middle", {"W": 9}).rtl())
+        self.assertCountEqual(self.compare().reused, ("Middle$W$9", "Leaf$W$8"))
