@@ -1,4 +1,4 @@
-"""Elaborate one XDL experiment module to SystemVerilog."""
+"""Elaborate one XDL experiment module to SystemVerilog or typed JSON IR."""
 
 import argparse
 from pathlib import Path
@@ -10,10 +10,14 @@ from .frontend import compile_source
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source", type=Path)
+    cli.add_argument("--emit", choices=("rtl", "ir"), default="rtl",
+                     help="SystemVerilog (default) or checked JSON IR")
     cli.add_argument("--sim-rtl", action="store_true", help="allow simulation-only dual-edge RTL")
     cli.add_argument("-P", dest="params", metavar="NAME=VALUE", action="append", default=[])
     cli.add_argument("-o", "--output", type=Path)
     args = cli.parse_args()
+    if args.emit == "ir" and args.sim_rtl:
+        cli.error("--sim-rtl only applies to RTL output")
     params = {}
     for item in args.params:
         name, _, raw = item.partition("=")
@@ -24,7 +28,12 @@ def main():
         except ValueError:
             cli.error(f"expected NAME=INTEGER, got {item!r}")
     try:
-        code = compile_source(args.source.read_text(), params).rtl(simulation=args.sim_rtl)
+        design = compile_source(args.source.read_text(), params)
+        if args.emit == "ir":
+            from .dump_ir import dump
+            code = dump(design, args.source)
+        else:
+            code = design.rtl(simulation=args.sim_rtl)
         if args.output:
             args.output.write_text(code)
         else:
