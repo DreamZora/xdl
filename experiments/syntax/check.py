@@ -26,38 +26,60 @@ def packed(ports, values):
 
 def simulate(work, design, vectors):
     inputs = design.inputs.copy()
-    clocked = inputs.pop("clk", None) is not None
+    clock = design.clock
+    if clock:
+        inputs.pop(clock)
     outputs = design.outputs
-    if not vectors or (clocked and vectors[0][0].get("rst") != 1):
+    if not vectors or (clock and vectors[0][0].get(design.reset) != 1):
         raise ValueError("expected nonempty vectors starting with reset for clocked designs")
 
     # Keep the testbench small for exhaustive truth tables.
-    rows = [packed(inputs, ins) + packed(outputs, outs) for ins, outs in vectors]
+    # (stimulus, post-edge outputs[, pre-edge outputs]). Pre-edge data is the
+    # actual payload transferred on a handshake, not the following queue head.
+    before = len(vectors[0]) == 3
+    rows = []
+    for sample in vectors:
+        if len(sample) != 2 + before:
+            raise ValueError("inconsistent sample format")
+        rows.append(packed(inputs, sample[0]) + "".join(packed(outputs, v) for v in sample[1:]))
     (work / "vectors.bin").write_text("\n".join(rows) + "\n")
     lines = ["module tb;", "integer i;"]
-    for kind, ports, prefix in (("logic", design.inputs, ""), ("wire", outputs, ""),
-                                ("logic", outputs, "expected_")):
+    groups = [("logic", design.inputs, ""), ("wire", outputs, ""), ("logic", outputs, "expected_")]
+    if before:
+        groups.append(("logic", outputs, "before_"))
+    for kind, ports, prefix in groups:
         for name, width in ports.items():
             lines.append(f"{kind} [{width-1}:0] {prefix}{name};")
     bindings = ", ".join(f".{name}({name})" for name in design.inputs | outputs)
-    signals = ", ".join([*inputs, *(f"expected_{name}" for name in outputs)])
+    signals = ", ".join(prefix + name for _, ports, prefix in groups
+                        if prefix for name in ports)
+    stimulus = ", ".join(inputs)
     lines.extend([
         f"{design.name} dut({bindings});",
         f"logic [{len(rows[0])-1}:0] samples [0:{len(rows)-1}];",
         "initial begin",
         '$readmemb("vectors.bin", samples);',
-        "clk = 0;" if clocked else "",
+        f"{clock} = 0;" if clock else "",
         f"for (i = 0; i < {len(rows)}; i = i + 1) begin",
-        f"{{{signals}}} = samples[i]; #1;",
-        "clk = 1; #1;" if clocked else "",
+        f"{{{stimulus}, {signals}}} = samples[i]; #1;",
     ])
-    for name in outputs:
-        lines.append(
-            f'if ({name} !== expected_{name}) $fatal(1, '
-            f'"sample %0d: {name}=%b expected=%b inputs=%b", '
-            f'i+1, {name}, expected_{name}, {{{", ".join(inputs)}}});'
-        )
-    lines.extend(["clk = 0; #1;" if clocked else "", "end", '$display("PASS");',
+
+    def compare(prefix):
+        for name in outputs:
+            lines.append(
+                f'if ({name} !== {prefix}{name}) $fatal(1, '
+                f'"sample %0d: {name}=%b {prefix}{name}=%b inputs=%b", '
+                f'i+1, {name}, {prefix}{name}, {{{stimulus}}});'
+            )
+
+    if before:
+        lines.append("if (i > 0) begin")  # No defined state until the first reset.
+        compare("before_")
+        lines.append("end")
+    if clock:
+        lines.append(f"{clock} = 1; #1;")
+    compare("expected_")
+    lines.extend([f"{clock} = 0; #1;" if clock else "", "end", '$display("PASS");',
                   "$finish;", "end", "endmodule"])
     (work / "tb.sv").write_text("\n".join(lines) + "\n")
     run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")

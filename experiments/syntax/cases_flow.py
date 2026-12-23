@@ -1,4 +1,4 @@
-"""Protocol reference vectors. Sample after each rising edge with inputs held.
+"""Protocol reference vectors. Buffers also supply pre-edge handshake expectations.
 Invalid outputs carry zero, including during bubbles and after a flush.
 """
 
@@ -26,6 +26,11 @@ def buffer(width, depth):
     rng = Random(102)
     queue = deque()
     pending = None
+
+    def outputs(ready):
+        return dict(ready_in=int(len(queue) < depth or ready),
+                    valid_out=int(bool(queue)), data_out=queue[0] if queue else 0)
+
     # Fill, stall, replace at capacity, drain, refill and reset while full.
     controls = [(1, 0)] * 6 + [(1, 1)] * 4 + [(0, 1)] * 3 + [(1, 0)] * 4
     controls += [(rng.randrange(2), rng.randrange(2)) for _ in range(175)]
@@ -34,6 +39,7 @@ def buffer(width, depth):
         # A producer holds valid and data during backpressure.
         data = pending if pending is not None else rng.getrandbits(width)
         valid = int(pending is not None or offer)
+        before = outputs(ready)
         if rst:
             queue.clear()
             pending = None
@@ -48,8 +54,8 @@ def buffer(width, depth):
         # ready_in is the combinational result for the new occupancy.
         yield (
             dict(rst=rst, valid_in=valid, data_in=data, ready_out=ready),
-            dict(ready_in=int(len(queue) < depth or ready),
-                 valid_out=int(bool(queue)), data_out=queue[0] if queue else 0),
+            outputs(ready),
+            before,
         )
 
 
