@@ -11,6 +11,10 @@ def location(at):
 
 
 def dump(design: Design, source) -> str:
+    return json.dumps(module_ir(design, source), indent=2, ensure_ascii=False) + "\n"
+
+
+def module_ir(design: Design, source):
     ids = {node: i for i, node in enumerate(design.nodes())}
     nodes = []
     for node, index in ids.items():
@@ -50,9 +54,26 @@ def dump(design: Design, source) -> str:
         },
         "signals": signals, "nodes": nodes,
     }
+    if design.instances:
+        data["instances"] = {}
+        for name, inst in design.instances.items():
+            outputs = {}
+            for port in inst.signature.outputs:
+                key = f"{name}.{port.name}"
+                outputs[port.name] = key
+                signals[key] = {
+                    "role": "instance_output", "type": label(port.kind), "width": width(port.kind),
+                    "domain": design.owners.get(key), "at": location(inst.at),
+                }
+            data["instances"][name] = {
+                "definition": inst.signature.symbol, "at": location(inst.at),
+                "domain": design.owners.get(name), "controls": inst.controls,
+                "inputs": {pin: ids[expr] for pin, expr in inst.inputs.items()},
+                "outputs": outputs,
+            }
     if design.constraints:
         data["constraints"] = predicates(design.constraints)
-    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    return data
 
 
 def predicates(constraints):

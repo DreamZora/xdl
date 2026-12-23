@@ -1,6 +1,7 @@
 """Check the elaborated graph independently of source syntax and output format."""
 
 from .design import Design
+from .instances import controls as instance_controls
 from .ir import Expr, nodes
 
 
@@ -94,9 +95,26 @@ def verify(d: Design):
 
     # Only earlier lets are visible. Registers are cuts, so feedback through
     # old state is legal while a self-referential combinational wire is not.
-    for name, expr in d.wires.items():
-        check(name, expr, expr.kind)
-        readable[name] = expr.kind
+    for name in d.locations:
+        if name in d.wires:
+            expr = d.wires[name]
+            check(name, expr, expr.kind)
+            readable[name] = expr.kind
+        elif name in d.instances:
+            inst = d.instances[name]
+            owner = d.owners.get(name)
+            sig = inst.signature
+            pins = instance_controls(sig, d.domains.get(owner), inst.at)
+            data = {p.name: p.kind for p in sig.inputs if p.name not in pins}
+            if pins != inst.controls or data.keys() != inst.inputs.keys():
+                inst.at.error("E_IR", f"invalid bindings for {name}")
+            for port, arg in inst.inputs.items():
+                check(name, arg, data[port])
+            for port in sig.outputs:
+                full = f"{name}.{port.name}"
+                if d.owners.get(full) != owner:
+                    inst.at.error("E_IR", f"invalid domain for {full}")
+                readable[full] = port.kind
     for name, expr in d.updates.items():
         check(name, expr, d.registers[name])
         domain = d.domains[d.owners[name]]

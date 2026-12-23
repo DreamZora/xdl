@@ -57,6 +57,14 @@ class Signature:
         return self.name + "".join(f"${key}${value}" for key, value in self.params)
 
 
+@dataclass(frozen=True)
+class Instance:
+    signature: Signature
+    at: Token
+    controls: dict[str, str]
+    inputs: dict[str, Expr]
+
+
 @dataclass
 class Design:
     name: str
@@ -71,6 +79,7 @@ class Design:
     owners: dict[str, str] = field(default_factory=dict)
     latch: Latch | None = None
     registers: dict[str, Kind] = field(default_factory=dict)
+    instances: dict[str, Instance] = field(default_factory=dict)
     synchronizers: dict[str, LevelSync] = field(default_factory=dict)
     initial: dict[str, Expr] = field(default_factory=dict)
     wires: dict[str, Expr] = field(default_factory=dict)
@@ -85,7 +94,8 @@ class Design:
                          ports(self.inputs), ports(self.outputs), tuple(self.domains.items()), self.latch)
 
     def nodes(self):
-        return nodes(chain(self.wires.values(), self.initial.values(),
+        arguments = (arg for inst in self.instances.values() for arg in inst.inputs.values())
+        return nodes(chain(arguments, self.wires.values(), self.initial.values(),
                            self.updates.values(), self.drives.values()))
 
     @property

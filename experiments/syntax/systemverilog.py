@@ -8,7 +8,7 @@ def fragments(node: Expr):
     """Alternate text and child nodes without assembling intermediate strings."""
     op, args = node.op, node.args
     if op == "ref":
-        return (sv_id(node.value),)
+        return (sv_id(node.value.replace(".", "$")),)
     if op == "const":
         return (f"{node.width}'d{node.value}",)
     if op == "!":
@@ -73,17 +73,26 @@ def release_chain(domain, key, trigger):
     ]
 
 
-def emit(design, *, simulation=False):
+def emit(design, *, simulation=False, symbol=None):
     ports = [f"input wire {decl(n, width(w))}" for n, w in design.inputs.items()]
     storage = "reg" if design.latch else "wire"
     ports += [f"output {storage} {decl(n, width(w))}" for n, w in design.outputs.items()]
-    lines = [f"module {sv_id(design.name)}(", "    " + ",\n    ".join(ports), ");"]
+    lines = [f"module {sv_id(symbol or design.name)}(", "    " + ",\n    ".join(ports), ");"]
     async_regs = design.async_regs
     for n, kind in design.registers.items():
         attr = '(* ASYNC_REG = "TRUE" *) ' if n in async_regs else ""
         lines.append(f"    {attr}reg {decl(n, width(kind))};")
+    for name, inst in design.instances.items():
+        for port in inst.signature.outputs:
+            lines.append(f"    wire {decl(name + '$' + port.name, width(port.kind))};")
     for n, wire in design.wires.items():
         lines.append(f"    wire {decl(n, width(wire.kind))} = {expression(wire)};")
+    for name, inst in design.instances.items():
+        pins = {pin: sv_id(actual) for pin, actual in inst.controls.items()}
+        pins.update((pin, expression(arg)) for pin, arg in inst.inputs.items())
+        pins.update((port.name, f"{name}${port.name}") for port in inst.signature.outputs)
+        bindings = ", ".join(f".{sv_id(n)}({value})" for n, value in pins.items())
+        lines.append(f"    {sv_id(inst.signature.symbol)} {sv_id(name)}({bindings});")
     if design.latch:
         cond = ("" if design.latch.high else "!") + sv_id(design.latch.gate)
         lines += ["    always_latch begin", f"        if ({cond}) begin"]

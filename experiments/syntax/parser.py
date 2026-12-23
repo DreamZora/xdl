@@ -4,6 +4,7 @@ import re
 
 from .constraints import parse_constraints
 from .design import Design, Domain, Latch
+from .instances import parse_instance
 from .ir import Expr, Token
 from .values import Integer, binary, builtin, fit, mux, natural
 from .verify_ir import verify
@@ -13,7 +14,7 @@ LEX = re.compile(
     rf"//[^\n]*|{IDENT.pattern}|[0-9]+(?:_[0-9]+)*|[+-]%|\+&|<-|[=!<>]=|\S"
 )
 KEYWORDS = set("""
-module in out pos where const domain none async sync rising falling both reset high low latch follow reg let state step if else
+module inst in out pos where const domain none async sync rising falling both reset high low latch follow reg let state step if else
 comb emit next drive clock bit uint bits exact_div bit_at slice cat async_sync sync_level
 """.split())
 PRECEDENCE = {
@@ -36,8 +37,9 @@ def tokenize(text):
 
 
 class Parser:
-    def __init__(self, text):
-        self.tokens = tokenize(text)
+    def __init__(self, text, *, tokens=None, resolve=None):
+        self.tokens = tokenize(text) if tokens is None else tokens
+        self.resolve = resolve
         self.index = 0
         self.locations = {}
         self.constants = {}
@@ -98,6 +100,9 @@ class Parser:
                 args.append(self.expr())
             self.need(")")
             return builtin(at, args)
+        if self.eat("."):
+            port = self.name()
+            at = Token(f"{at.text}.{port}", at.line, at.column)
         if at.text in self.constants:
             return Integer(self.constants[at.text], at)
         kind = self.readable.get(at.text)
@@ -150,9 +155,13 @@ class Parser:
         return n
 
     def header(self, overrides):
+        self.parameters(overrides)
+        self.interface()
+
+    def parameters(self, overrides):
         self.need("module")
         module_at = self.here
-        self.design = d = Design(
+        self.design = Design(
             self.name(), module_at, params=self.params, locations=self.locations,
             registers=self.reg_types, outputs=self.out_types,
         )
@@ -175,6 +184,8 @@ class Parser:
         if extra:
             self.here.error("E_PARAM", f"unknown parameters {sorted(extra)}")
 
+    def interface(self):
+        d = self.design
         self.need("(")
         while True:
             is_input = self.eat("in")
@@ -335,7 +346,11 @@ class Parser:
             d.sync_level(name, at)
 
     def bindings(self):
-        while self.eat("let"):
+        while self.here.text in ("let", "inst"):
+            if self.eat("inst"):
+                parse_instance(self)
+                continue
+            self.need("let")
             at = self.here
             name = self.name(declare=True)
             self.need("=")
