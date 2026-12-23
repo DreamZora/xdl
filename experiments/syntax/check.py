@@ -30,7 +30,7 @@ def simulate(work, design, vectors):
     if design.latch or len(design.domains) > 1:
         raise ValueError("use an event-level testbench for latches or multiple domains")
     domain = next(iter(design.domains.values()), None)
-    if domain and (domain.edge == "both" or not domain.reset):
+    if domain and (domain.edge == "both" or domain.async_sync or not domain.reset):
         raise ValueError("use an event-level testbench for this domain")
     clock = domain.clock if domain else None
     if domain:

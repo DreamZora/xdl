@@ -26,12 +26,14 @@ def domains(p):
         p.domain = name
         p.need("{")
         p.registers()
+        p.synchronizers()
         p.bindings()
         equations(p)
         p.need("}")
     missing = d.domains.keys() - seen
     if missing:
         p.here.error("E_DOMAIN", f"missing sync blocks for {sorted(missing)}")
+    p.resolve_levels()
     p.domain = None
 
 

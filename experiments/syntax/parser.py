@@ -12,7 +12,7 @@ LEX = re.compile(
 )
 KEYWORDS = set("""
 module in out pos const domain none async sync rising falling both reset high low latch follow reg let state step if else
-comb emit next drive clock bit uint bits exact_div bit_at slice cat
+comb emit next drive clock bit uint bits exact_div bit_at slice cat async_sync sync_level
 """.split())
 PRECEDENCE = {
     "|": 2, "^": 3, "&": 4,
@@ -44,6 +44,7 @@ class Parser:
         self.domain = None
         self.named = False
         self.port_tokens = {}
+        self.levels = {}
 
     @property
     def here(self):
@@ -99,7 +100,9 @@ class Parser:
         value = self.env[at.text]
         if isinstance(value, Wire) and value.kind == "clock":
             at.error("E_CLOCK", "clock used as data")
-        if isinstance(value, Wire) and value.kind == "reset":
+        if isinstance(value, Wire) and (value.kind == "reset" or (
+            self.domain is not None and at.text == self.design.domains[self.domain].reset
+        )):
             at.error("E_RESET", "reset used as data")
         self.check_owner(at)
         return value
@@ -213,15 +216,17 @@ class Parser:
 
     def domain_declarations(self):
         d = self.design
-        used_resets = set()
         while self.eat("domain"):
             name = self.name(declare=True)
             self.need("=")
             spec = self.domain_spec()
-            if spec.reset:
-                if spec.reset in used_resets:
+            for old in d.domains.values():
+                if not spec.reset or spec.reset != old.reset:
+                    continue
+                if not (spec.async_sync and old.async_sync):
                     spec.at.error("E_RESET", "a synchronous reset belongs to one domain")
-                used_resets.add(spec.reset)
+                if spec.active_high != old.active_high or spec == old:
+                    spec.at.error("E_RESET", "inconsistent polarity or duplicate release chain")
             d.domains[name] = spec
         for name, at in self.port_tokens.items():
             if name in d.inputs and self.env[name].kind in ("clock", "reset"):
@@ -247,11 +252,14 @@ class Parser:
         self.need("reset")
         if self.named and self.eat("none"):
             return Domain(clock, at.text, None, True, at)
-        if self.named:
+        async_sync = self.named and self.eat("async_sync")
+        if async_sync and at.text == "both":
+            at.error("E_RESET", "synchronized release requires one active edge")
+        if self.named and not async_sync:
             self.need("sync")
         high = self.polarity()
         reset = self.control(("reset",) if self.named else ("bit", "reset"))
-        return Domain(clock, at.text, reset, high, at)
+        return Domain(clock, at.text, reset, high, at, async_sync)
 
     def control(self, kinds):
         self.need("(")
@@ -287,6 +295,31 @@ class Parser:
             else:
                 self.need("=")
                 self.init_reg(name)
+
+    def synchronizers(self):
+        while self.eat("sync_level"):
+            if self.design.domains[self.domain].edge == "both":
+                self.here.error("E_CDC", "sync_level requires one destination edge")
+            name = self.name(declare=True)
+            self.need("=")
+            self.levels[name] = self.here
+            self.name()
+            self.design.owners[name] = self.domain
+            self.env[name] = Wire("bit", sv_id(name))
+
+    def resolve_levels(self):
+        # Resolve after all blocks so crossing legality is independent of block order.
+        d = self.design
+        seen = set()
+        for name, at in self.levels.items():
+            src, dst = d.owners.get(at.text), d.owners[name]
+            if src == dst or (src != "async" and d.registers.get(at.text) != "bit"):
+                at.error("E_CDC", "sync_level requires a foreign bit register or @async bit input")
+            if (at.text, dst) in seen:
+                at.error("E_CDC", "reuse the synchronized value in this destination")
+            seen.add((at.text, dst))
+        for name, at in self.levels.items():
+            d.sync_level(name, at.text)
 
     def bindings(self):
         while self.eat("let"):

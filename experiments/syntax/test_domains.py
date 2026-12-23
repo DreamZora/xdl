@@ -47,3 +47,47 @@ class DomainTests(unittest.TestCase):
         self.assertFalse(compile_source(source).domains["up"].active_high)
         self.reject(source.replace("first = a", "first = rst"), "E_RESET")
         self.reject(source.replace("reset none", "reset sync low(rst)"), "E_RESET")
+
+    bridge = (ROOT / "examples/clocks/level.xdl").read_text()
+
+    def test_deferred_level_source(self):
+        header, body = self.bridge.split("    sync src")
+        src, dst = body.split("    sync dst")
+        reverse = header + "    sync dst" + dst.rstrip()[:-1] + "    sync src" + src + "}"
+        for text in (self.bridge, reverse):
+            d = compile_source(text)
+            self.assertEqual(d.async_regs, {"sampled", "xdl$sampled$meta"})
+            self.assertEqual(d.updates["sampled"].sv, "xdl$sampled$meta")
+            self.assertEqual(d.updates["xdl$sampled$meta"].sv, "held")
+            self.assertTrue(d.domains["dst"].async_sync)
+
+    def test_async_input(self):
+        text = self.source.replace("a: bit @up", "a: bit @async")
+        self.reject(text, "E_CDC")
+        text = text.replace("next first = a", "sync_level clean = a next first = clean")
+        d = compile_source(text)
+        self.assertEqual(d.initial, {})
+        self.assertIn("clean", d.async_regs)
+        self.reject(text.replace("a: bit", "a: uint[1]"), "E_DOMAIN")
+        self.reject(text.replace("rising(clk)", "both(clk)"), "E_CDC")
+        self.reject(text.replace("clean = a", "clean = first"), "E_CDC")
+        self.reject(text.replace("clean = a", "clean = a sync_level other = a"), "E_CDC")
+
+    def test_illegal_sources(self):
+        original = self.bridge.replace("next held", "let alias = !held next held")
+        for src in ("data_in", "alias", "sampled", "rst_src", "clk_dst", "missing"):
+            with self.subTest(src=src):
+                self.reject(original.replace("sampled = held", "sampled = " + src), "E_CDC")
+        for width in (1, 8):
+            text = self.bridge.replace("bit @src", f"uint[{width}] @src")
+            self.reject(text.replace("held: bit", f"held: uint[{width}]"), "E_CDC")
+
+    def test_reset_release_independent_of_data_crossing(self):
+        same = self.bridge.replace("sync high(rst_src)", "async_sync low(rst_dst_n)")
+        self.assertEqual(compile_source(same).rtl().count("reg [1:0]"), 2)
+        self.reject(same.replace("seen_out = sampled", "seen_out = held"), "E_CDC")
+        self.reject(same.replace("low(rst_dst_n)", "high(rst_dst_n)", 1), "E_RESET")
+        self.reject(same.replace("falling(clk_dst)", "rising(clk_src)"), "E_RESET")
+        self.reject(same.replace("falling(clk_dst)", "both(clk_dst)"), "E_RESET")
+        high = same.replace("low(rst_dst_n)", "high(rst_dst_n)")
+        self.assertIn("posedge clk_src or posedge rst_dst_n", compile_source(high).rtl())
