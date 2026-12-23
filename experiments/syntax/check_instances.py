@@ -116,6 +116,55 @@ def verify(work, rtl):
         raise AssertionError(f"expected {EXPECTED}, got {counts}")
 
 
+def check_pair(work):
+    """Replay the same stimuli after edits without reusing simulator state."""
+    files = {name: (ROOT / "examples" / name).read_text() for name in (
+        "hierarchy/Pair.xdl", "hierarchy/Lane.xdl", "counter/next.xdl"
+    )}
+    project = Project()
+    for width, stride in ((4, 1), (8, 1), (8, 2), (4, 1)):
+        snapshot = files.copy()
+        snapshot["counter/next.xdl"] = files["counter/next.xdl"].replace(
+            "count +% 1", f"count +% {stride}")
+        build = project.build(snapshot, "Pair", {"W": width})
+        rtl = build.rtl()
+        if rtl != Project().build(snapshot, "Pair", {"W": width}).rtl():
+            raise AssertionError("incremental RTL differs from clean build")
+        (work / "dut.sv").write_text(rtl)
+        (work / "tb.sv").write_text(f"""
+module tb;
+    logic clk = 0, rst, en_a, en_b;
+    wire [{width-1}:0] a;
+    wire [{2*width-1}:0] b;
+    integer x = 0, y = 0, i;
+    Pair dut(.*);
+    initial begin
+        for (i = 0; i < 530; i = i + 1) begin
+            rst = (i == 0 || i == 526);
+            en_a = i % 3 != 0;
+            en_b = i % 2 == 0;
+            #1; clk = 1; #1;
+            if (rst) begin x = 0; y = 0; end
+            else begin
+                if (en_a) x = (x + {stride}) % {1 << width};
+                if (en_b) y = (y + {stride}) % {1 << (width * 2)};
+            end
+            if (a !== x || b !== y)
+                $fatal(1, "sample %d: got %d/%d expected %d/%d", i, a, b, x, y);
+            clk = 0;
+        end
+        $display("PASS");
+        $finish;
+    end
+endmodule
+""")
+        run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
+        if "PASS" not in run(work, "vvp", "sim").splitlines():
+            raise RuntimeError(f"incomplete Pair simulation W={width} stride={stride}")
+        run(work, "yosys", "-q", "-p",
+            "read_verilog -sv dut.sv; hierarchy -check -top Pair; synth -top Pair -noabc; check -assert")
+
+
 if __name__ == "__main__":
     counter = (ROOT / "examples/counter/next.xdl").read_text()
     build = Project().build({"bank.xdl": bank(), "counter.xdl": counter}, "Bank")
@@ -123,4 +172,6 @@ if __name__ == "__main__":
         raise AssertionError(f"unexpected specializations: {sorted(build.definitions)}")
     with TemporaryDirectory() as tmp:
         verify(Path(tmp), build.rtl())
+        check_pair(Path(tmp))
+    print("Pair: 4 snapshots, 2120 samples and synthesis passed")
     print("Bank: 2 counter definitions, 64 independent instances, both wraps and synthesis passed")
