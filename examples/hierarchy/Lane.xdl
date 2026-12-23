@@ -1,0 +1,8 @@
+module Lane[W: pos = 4](
+    in clk: clock, in rst: reset, in run: bit, out data: uint[W]
+) where W <= 64 {
+    sync rising(clk) reset high(rst) {
+        inst counter = Counter[W = W](clk = clk, rst = rst, enable = run, clear = 0)
+        drive data = counter.value
+    }
+}

@@ -80,7 +80,16 @@ class Project:
         self._entries = {}
         self._requests = {}
 
-    def build(self, sources, top, params=None):
+    def build_files(self, source, libraries, params=None):
+        """Resolve the root by the declaration in its file, never by filename."""
+        sources = {}
+        for path in (source, *libraries):
+            if str(path) in sources:
+                raise ValueError(f"{path}: E_MODULE: duplicate source")
+            sources[str(path)] = path.read_text(encoding="utf-8")
+        return self.build(sources, None, params, top_file=str(source))
+
+    def build(self, sources, top, params=None, *, top_file=None):
         files, index = {}, {}
         for path, text in sources.items():
             file = str(path)
@@ -91,6 +100,9 @@ class Project:
                 raise ValueError(f"{file}: E_MODULE: duplicate {unit.name}, "
                                  f"already defined in {index[unit.name].file}")
             files[file] = index[unit.name] = unit
+
+        if top_file is not None:
+            top = files[top_file].name
 
         # _entries is in dependency order. A new source object invalidates all
         # its specializations, then each of their callers, even for body edits.

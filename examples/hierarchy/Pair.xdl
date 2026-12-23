@@ -1,0 +1,12 @@
+module Pair[W: pos = 8](
+    in clk: clock, in rst: reset,
+    in en_a: bit, in en_b: bit,
+    out a: uint[W], out b: uint[2 * W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst narrow = Lane[W = W](clk = clk, rst = rst, run = en_a)
+        inst wide = Lane[W = 2 * W](run = en_b, rst = rst, clk = clk)
+        drive a = narrow.data
+        drive b = wide.data
+    }
+}

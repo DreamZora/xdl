@@ -1,4 +1,4 @@
-"""Elaborate one XDL experiment module to SystemVerilog or typed JSON IR."""
+"""Elaborate an XDL top and its explicit module libraries."""
 
 import argparse
 from pathlib import Path
@@ -10,6 +10,8 @@ from .frontend import compile_source
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source", type=Path)
+    cli.add_argument("--lib", type=Path, action="append", default=[], metavar="FILE",
+                     help="additional XDL module (repeat for each source)")
     cli.add_argument("--emit", choices=("rtl", "ir", "signature"), default="rtl",
                      help="SystemVerilog (default) or JSON IR / signature")
     cli.add_argument("--sim-rtl", action="store_true", help="allow simulation-only dual-edge RTL")
@@ -28,21 +30,35 @@ def main():
         except ValueError:
             cli.error(f"expected NAME=INTEGER, got {item!r}")
     try:
-        design = compile_source(args.source.read_text(), params)
-        if args.emit == "ir":
-            from .dump_ir import dump
-            code = dump(design, args.source)
-        elif args.emit == "signature":
-            from .dump_ir import dump_signature
-            code = dump_signature(design.signature(), args.source)
+        if args.lib:
+            from .project import Project
+            build = Project().build_files(args.source, args.lib, params)
+            if args.emit == "ir":
+                code = build.ir()
+            elif args.emit == "signature":
+                code = build.signature()
+            else:
+                code = build.rtl(simulation=args.sim_rtl)
         else:
-            code = design.rtl(simulation=args.sim_rtl)
+            code = single(args, params)
         if args.output:
             args.output.write_text(code)
         else:
             sys.stdout.write(code)
     except (OSError, ValueError) as exc:
-        cli.exit(1, f"{args.source}:{exc}\n")
+        prefix = "" if args.lib else f"{args.source}:"
+        cli.exit(1, f"{prefix}{exc}\n")
+
+
+def single(args, params):
+    design = compile_source(args.source.read_text(), params)
+    if args.emit == "ir":
+        from .dump_ir import dump
+        return dump(design, args.source)
+    if args.emit == "signature":
+        from .dump_ir import dump_signature
+        return dump_signature(design.signature(), args.source)
+    return design.rtl(simulation=args.sim_rtl)
 
 
 if __name__ == "__main__":
