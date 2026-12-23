@@ -14,7 +14,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
-| 对照三种初始语法、复查示例 | [实验范围和验收标准](docs/syntax-plan.md) |
+| 编写新例或复查三种语法 | 默认使用 [next 草案](docs/syntax.md)，参考[逐电路结果](docs/syntax-results.md)和[验收标准](docs/syntax-plan.md) |
 | 设计参数、类型、接口、时序或诊断 | [HDL 特性、历史问题与反例](docs/hdl-lessons.md)、[相近项目与已知风险](docs/related-projects.md) |
 | 选择 IR、实现后端、设计性能实验 | [无 Scala 的编译与仿真方案](docs/compiler-evaluation.md) |
 | 改进代理协作、测试分层或评估 AI 修复效率 | [五个项目的工程实践](docs/ai-engineering.md) |
