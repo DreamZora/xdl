@@ -14,8 +14,8 @@ from .verify_rtl import ROOT, run
 
 
 def compare(work, gold, gate):
-    if (gold.inputs, gold.outputs, gold.clock, gold.reset) != (
-        gate.inputs, gate.outputs, gate.clock, gate.reset
+    if (gold.inputs, gold.outputs, gold.domains, gold.latch, gold.owners) != (
+        gate.inputs, gate.outputs, gate.domains, gate.latch, gate.owners
     ):
         raise ValueError("different interface, clock or reset")
     (work / "a.sv").write_text(gold.rtl())

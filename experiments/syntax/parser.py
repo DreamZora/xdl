@@ -2,7 +2,7 @@
 
 import re
 
-from .design import Design
+from .design import Design, Domain
 from .names import sv_id
 from .values import Token, Wire, binary, builtin, fit, mux, natural, width
 
@@ -11,7 +11,7 @@ LEX = re.compile(
     rf"//[^\n]*|{IDENT.pattern}|[0-9]+(?:_[0-9]+)*|[+-]%|\+&|<-|[=!<>]=|\S"
 )
 KEYWORDS = set("""
-module in out pos const sync rising reset high reg let state step if else
+module in out pos const sync rising falling both reset high low latch follow reg let state step if else
 comb emit next drive clock bit uint bits exact_div bit_at slice cat
 """.split())
 PRECEDENCE = {
@@ -41,6 +41,7 @@ class Parser:
         self.out_types = {}
         self.reg_types = {}
         self.params = {}
+        self.domain = None
 
     @property
     def here(self):
@@ -175,27 +176,48 @@ class Parser:
             self.need("=")
             self.env[name] = self.constant()
         if self.eat("sync"):
-            d.clock = self.control("rising", "clock")
-            self.need("reset")
-            d.reset = self.control("high", "bit")
+            self.domain = "default"
+            d.domains[self.domain] = self.domain_spec()
+            self.need("{")
+        elif self.eat("latch"):
+            high = self.polarity()
+            gate = self.control(("bit", "clock"))
+            d.latch = (gate, high)
             self.need("{")
 
-    def control(self, keyword, kind):
-        self.need(keyword)
+    def polarity(self):
+        high = self.eat("high")
+        if not high:
+            self.need("low")
+        return high
+
+    def domain_spec(self):
+        at = self.here
+        if at.text not in ("rising", "falling", "both"):
+            at.error("E_CLOCK", "expected rising, falling or both")
+        self.index += 1
+        clock = self.control(("clock",))
+        self.need("reset")
+        high = self.polarity()
+        reset = self.control(("bit",))
+        return Domain(clock, at.text, reset, high, at)
+
+    def control(self, kinds):
         self.need("(")
         at = self.here
         name = self.name()
-        if name not in self.design.inputs or self.env[name].kind != kind:
-            at.error("E_CLOCK", f"expected {kind} input")
+        if name not in self.design.inputs or self.env[name].kind not in kinds:
+            at.error("E_CLOCK", f"expected {' or '.join(kinds)} input")
         self.need(")")
         return name
 
     def declare_reg(self):
-        if not self.design.clock:
+        if self.domain is None:
             self.here.error("E_CLOCK", "register requires a sync block")
         name = self.name(declare=True)
         self.need(":")
         self.reg_types[name] = self.kind()
+        self.design.owners[name] = self.domain
         return name
 
     def init_reg(self, name):
@@ -237,7 +259,7 @@ class Parser:
             missing = targets.keys() - driven.keys()
             if missing:
                 self.here.error("E_MISSING", f"missing definition for {sorted(missing)}")
-        if d.clock:
+        if self.domain is not None or d.latch:
             self.need("}")
         self.need("}")
         self.need("<end>")

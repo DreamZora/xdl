@@ -1,0 +1,5 @@
+module Transparent(in gate: bit, in d: bit, out q: bit) {
+    latch high(gate) {
+        follow q = d
+    }
+}

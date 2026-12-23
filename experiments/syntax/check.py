@@ -26,11 +26,17 @@ def packed(ports, values):
 
 def simulate(work, design, vectors):
     inputs = design.inputs.copy()
-    clock = design.clock
-    if clock:
-        inputs.pop(clock)
     outputs = design.outputs
-    if not vectors or (clock and vectors[0][0].get(design.reset) != 1):
+    if design.latch or len(design.domains) > 1:
+        raise ValueError("use an event-level testbench for latches or multiple domains")
+    domain = next(iter(design.domains.values()), None)
+    if domain and domain.edge == "both":
+        raise ValueError("both edges require an event-level testbench")
+    clock = domain.clock if domain else None
+    if domain:
+        inputs.pop(clock)
+        idle = int(domain.edge == "falling")
+    if not vectors or (domain and vectors[0][0].get(domain.reset) != int(domain.active_high)):
         raise ValueError("expected nonempty vectors starting with reset for clocked designs")
 
     # Keep the testbench small for exhaustive truth tables.
@@ -59,7 +65,7 @@ def simulate(work, design, vectors):
         f"logic [{len(rows[0])-1}:0] samples [0:{len(rows)-1}];",
         "initial begin",
         '$readmemb("vectors.bin", samples);',
-        f"{clock} = 0;" if clock else "",
+        f"{clock} = {idle};" if clock else "",
         f"for (i = 0; i < {len(rows)}; i = i + 1) begin",
         f"{{{stimulus}, {signals}}} = samples[i]; #1;",
     ])
@@ -77,9 +83,9 @@ def simulate(work, design, vectors):
         compare("before_")
         lines.append("end")
     if clock:
-        lines.append(f"{clock} = 1; #1;")
+        lines.append(f"{clock} = {1 - idle}; #1;")
     compare("expected_")
-    lines.extend([f"{clock} = 0; #1;" if clock else "", "end", '$display("PASS");',
+    lines.extend([f"{clock} = {idle}; #1;" if clock else "", "end", '$display("PASS");',
                   "$finish;", "end", "endmodule"])
     (work / "tb.sv").write_text("\n".join(lines) + "\n")
     run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")

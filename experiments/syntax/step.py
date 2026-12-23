@@ -46,7 +46,7 @@ def starts_tuple(p):
 def step(p):
     d = p.design
     d.variant = "step"
-    if d.clock:
+    if p.domain is not None:
         p.need("step")
         p.need("=")
         def updates():

@@ -18,13 +18,19 @@ def compile_source(text, params=None):
     p = Parser(text)
     try:
         p.header(params or {})
+        if p.design.latch:
+            p.design.variant = "next"
+            p.bindings()
+            while p.eat("follow"):
+                p.assign(p.design.drives, p.out_types, "=")
+            return p.finish()
         positional = p.here.text == "state"
         if positional:
             state(p)
         else:
             p.registers()
         p.bindings()
-        if positional or (not p.design.clock and p.here.text == "emit"):
+        if positional or (p.domain is None and p.here.text == "emit"):
             step(p)
         elif p.here.text in ("next", "drive"):
             equations(p)

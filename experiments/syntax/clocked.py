@@ -38,7 +38,7 @@ def block(p, sequential):
 def clocked(p):
     d = p.design
     d.variant = "clocked"
-    if d.clock:
+    if p.domain is not None:
         d.updates = statements(p, True, "comb")
     p.need("comb")
     d.drives = block(p, False)

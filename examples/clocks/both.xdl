@@ -1,0 +1,9 @@
+module EdgeSample(
+    in clk: clock, in rst_n: bit, in enable: bit, in d: bit, out q: bit
+) {
+    sync both(clk) reset low(rst_n) {
+        reg sample: bit = 0
+        next sample = enable ? d : sample
+        drive q = sample
+    }
+}
