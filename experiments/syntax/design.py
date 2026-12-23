@@ -31,6 +31,32 @@ class LevelSync:
     at: Token
 
 
+@dataclass(frozen=True)
+class Port:
+    name: str
+    kind: Kind
+    domain: str | None
+    at: Token
+
+
+@dataclass(frozen=True)
+class Signature:
+    """The checked interface of one specialization, independent of its users."""
+
+    name: str
+    params: tuple[tuple[str, int], ...]
+    constraints: tuple[Constraint, ...]
+    inputs: tuple[Port, ...]
+    outputs: tuple[Port, ...]
+    domains: tuple[tuple[str, Domain], ...]
+    latch: Latch | None
+
+    @property
+    def symbol(self):
+        # '$' separates fields and cannot appear in an XDL identifier.
+        return self.name + "".join(f"${key}${value}" for key, value in self.params)
+
+
 @dataclass
 class Design:
     name: str
@@ -50,6 +76,13 @@ class Design:
     wires: dict[str, Expr] = field(default_factory=dict)
     updates: dict[str, Expr] = field(default_factory=dict)
     drives: dict[str, Expr] = field(default_factory=dict)
+
+    def signature(self):
+        def ports(kinds):
+            return tuple(Port(n, k, self.owners.get(n), self.locations[n]) for n, k in kinds.items())
+
+        return Signature(self.name, tuple(self.params.items()), self.constraints,
+                         ports(self.inputs), ports(self.outputs), tuple(self.domains.items()), self.latch)
 
     def nodes(self):
         return nodes(chain(self.wires.values(), self.initial.values(),

@@ -2,7 +2,7 @@
 
 import json
 
-from .design import Design
+from .design import Design, Signature
 from .ir import label, width
 
 
@@ -40,8 +40,28 @@ def dump(design: Design, source) -> str:
         for name, expr in roots.items():
             signals[name][field] = ids[expr]
 
+    data = {
+        "format": "xdl-ir-v1", "source": str(source), "module": design.name,
+        "at": location(design.at), "variant": design.variant, "parameters": design.params,
+        **timing(design.signature()),
+        "sync_level": {
+            name: {"source": sync.source, "stages": [sync.meta, name], "at": location(sync.at)}
+            for name, sync in design.synchronizers.items()
+        },
+        "signals": signals, "nodes": nodes,
+    }
+    if design.constraints:
+        data["constraints"] = predicates(design.constraints)
+    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+
+
+def predicates(constraints):
+    return [{"text": c.text, "at": location(c.at)} for c in constraints]
+
+
+def timing(signature: Signature):
     domains = {}
-    for name, domain in design.domains.items():
+    for name, domain in signature.domains:
         reset = None
         if domain.reset:
             reset = {
@@ -52,16 +72,22 @@ def dump(design: Design, source) -> str:
         domains[name] = {
             "clock": domain.clock, "edge": domain.edge, "reset": reset, "at": location(domain.at),
         }
-    latch = design.latch
-    data = {
-        "format": "xdl-ir-v1", "source": str(source), "module": design.name,
-        "at": location(design.at), "variant": design.variant, "parameters": design.params,
+    latch = signature.latch
+    return {
         "domains": domains,
         "latch": {"gate": latch.gate, "high": latch.high, "at": location(latch.at)} if latch else None,
-        "sync_level": {
-            name: {"source": sync.source, "stages": [sync.meta, name], "at": location(sync.at)}
-            for name, sync in design.synchronizers.items()
-        },
-        "signals": signals, "nodes": nodes,
+    }
+
+
+def dump_signature(signature: Signature, source):
+    def ports(items):
+        return {p.name: {"type": label(p.kind), "width": width(p.kind),
+                        "domain": p.domain, "at": location(p.at)} for p in items}
+
+    data = {
+        "format": "xdl-signature-v1", "source": str(source), "module": signature.name,
+        "parameters": dict(signature.params), "constraints": predicates(signature.constraints),
+        "inputs": ports(signature.inputs), "outputs": ports(signature.outputs),
+        **timing(signature),
     }
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"

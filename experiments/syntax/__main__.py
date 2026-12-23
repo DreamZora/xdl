@@ -10,13 +10,13 @@ from .frontend import compile_source
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source", type=Path)
-    cli.add_argument("--emit", choices=("rtl", "ir"), default="rtl",
-                     help="SystemVerilog (default) or checked JSON IR")
+    cli.add_argument("--emit", choices=("rtl", "ir", "signature"), default="rtl",
+                     help="SystemVerilog (default) or JSON IR / signature")
     cli.add_argument("--sim-rtl", action="store_true", help="allow simulation-only dual-edge RTL")
     cli.add_argument("-P", dest="params", metavar="NAME=VALUE", action="append", default=[])
     cli.add_argument("-o", "--output", type=Path)
     args = cli.parse_args()
-    if args.emit == "ir" and args.sim_rtl:
+    if args.emit != "rtl" and args.sim_rtl:
         cli.error("--sim-rtl only applies to RTL output")
     params = {}
     for item in args.params:
@@ -32,6 +32,9 @@ def main():
         if args.emit == "ir":
             from .dump_ir import dump
             code = dump(design, args.source)
+        elif args.emit == "signature":
+            from .dump_ir import dump_signature
+            code = dump_signature(design.signature(), args.source)
         else:
             code = design.rtl(simulation=args.sim_rtl)
         if args.output:
