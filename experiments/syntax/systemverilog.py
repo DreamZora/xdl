@@ -83,8 +83,7 @@ def emit(design, *, simulation=False):
     for n, wire in design.wires.items():
         lines.append(f"    wire {decl(n, width(wire.kind))} = {expression(wire)};")
     if design.latch:
-        gate, high = design.latch
-        cond = ("" if high else "!") + sv_id(gate)
+        cond = ("" if design.latch.high else "!") + sv_id(design.latch.gate)
         lines += ["    always_latch begin", f"        if ({cond}) begin"]
         for n, value in design.drives.items():
             lines.append(f"            {sv_id(n)} <= {expression(value)};")

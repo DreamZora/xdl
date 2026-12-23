@@ -44,3 +44,20 @@ class Expr:
     @property
     def width(self) -> int:
         return width(self.kind)
+
+
+def nodes(roots):
+    """Visit operands before users, once per distinct node across all roots."""
+    seen = set()
+    for root in roots:
+        pending = [(root, False)]
+        while pending:
+            node, ready = pending.pop()
+            if node in seen:
+                continue
+            if node.args and not ready:
+                pending.append((node, True))
+                pending.extend((arg, False) for arg in reversed(node.args))
+            else:
+                seen.add(node)
+                yield node

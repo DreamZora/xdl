@@ -1,8 +1,9 @@
 """Elaborated module, storage and trigger information for every XDL frontend."""
 
 from dataclasses import dataclass, field
+from itertools import chain
 
-from .ir import Expr, Kind, Token
+from .ir import Expr, Kind, Token, nodes
 
 
 @dataclass(frozen=True)
@@ -16,6 +17,13 @@ class Domain:
 
 
 @dataclass(frozen=True)
+class Latch:
+    gate: str
+    high: bool
+    at: Token = field(compare=False)
+
+
+@dataclass(frozen=True)
 class LevelSync:
     source: str
     meta: str
@@ -25,6 +33,7 @@ class LevelSync:
 @dataclass
 class Design:
     name: str
+    at: Token
     variant: str = ""
     params: dict[str, int] = field(default_factory=dict)
     locations: dict[str, Token] = field(default_factory=dict)
@@ -32,13 +41,17 @@ class Design:
     outputs: dict[str, Kind] = field(default_factory=dict)
     domains: dict[str, Domain] = field(default_factory=dict)
     owners: dict[str, str] = field(default_factory=dict)
-    latch: tuple[str, bool] | None = None
+    latch: Latch | None = None
     registers: dict[str, Kind] = field(default_factory=dict)
     synchronizers: dict[str, LevelSync] = field(default_factory=dict)
     initial: dict[str, Expr] = field(default_factory=dict)
     wires: dict[str, Expr] = field(default_factory=dict)
     updates: dict[str, Expr] = field(default_factory=dict)
     drives: dict[str, Expr] = field(default_factory=dict)
+
+    def nodes(self):
+        return nodes(chain(self.wires.values(), self.initial.values(),
+                           self.updates.values(), self.drives.values()))
 
     @property
     def async_regs(self):

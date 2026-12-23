@@ -1,0 +1,110 @@
+"""Check the elaborated graph independently of source syntax and output format."""
+
+from .design import Design
+from .ir import Expr, nodes
+
+
+def well_typed(node: Expr) -> bool:
+    op, kind, value = node.op, node.kind, node.value
+    if kind != "bit" and (type(kind) is not int or kind < 1):
+        return False
+    if op == "ref":
+        return not node.args and isinstance(value, str)
+    if op == "const":
+        return not node.args and type(value) is int and value >= 0 and value.bit_length() <= node.width
+    if op in ("slice", "bit_at"):
+        return (len(node.args) == 1 and (kind == "bit") == (op == "bit_at")
+                and type(value) is int and 0 <= value <= node.args[0].width - node.width)
+    if value is not None:
+        return False
+    if op == "!":
+        return kind == "bit" and len(node.args) == 1 and node.args[0].kind == "bit"
+    if op == "mux":
+        return tuple(a.kind for a in node.args) == ("bit", kind, kind)
+    if len(node.args) != 2:
+        return False
+    a, b = node.args
+    if op == "cat":
+        return kind == a.width + b.width
+    if a.kind != b.kind:
+        return False
+    if op in ("+%", "-%", "+&"):
+        return a.kind != "bit" and kind == a.width + int(op == "+&")
+    if op in ("&", "|", "^"):
+        return kind == a.kind
+    return op in ("==", "!=", "<", "<=", ">", ">=") and kind == "bit"
+
+
+def verify(d: Design):
+    """Recheck root types, reference bindings, state and legal domain crossings."""
+    if d.updates.keys() != d.registers.keys() or d.drives.keys() != d.outputs.keys():
+        d.at.error("E_IR", "incomplete or unexpected register/output definitions")
+    if d.latch and (d.domains or d.inputs.get(d.latch.gate) not in ("bit", "clock")):
+        d.latch.at.error("E_IR", "invalid latch control")
+    if d.registers and not d.domains:
+        d.at.error("E_IR", "registers without a domain")
+    for domain in d.domains.values():
+        if domain.edge not in ("rising", "falling", "both") or d.inputs.get(domain.clock) != "clock":
+            domain.at.error("E_IR", "invalid clock or trigger")
+        if domain.reset and d.inputs.get(domain.reset) not in ("bit", "reset"):
+            domain.at.error("E_IR", "invalid reset")
+        if domain.async_sync and (not domain.reset or domain.edge == "both"):
+            domain.at.error("E_IR", "invalid reset release")
+    controls = {domain.reset for domain in d.domains.values()}
+    readable = {n: kind for n, kind in d.inputs.items()
+                if kind not in ("clock", "reset") and n not in controls}
+    readable.update(d.registers)
+    crossings = {}
+    async_regs = d.async_regs
+    for dest, sync in d.synchronizers.items():
+        # No other path may observe the first stage or read a foreign value.
+        domain = d.domains.get(d.owners.get(dest))
+        if not domain or domain.edge == "both":
+            sync.at.error("E_IR", f"invalid sync_level destination for {dest}")
+        for name, source in ((dest, sync.meta), (sync.meta, sync.source)):
+            update = d.updates.get(name)
+            if (not update or update.op != "ref" or update.value != source or
+                    d.registers[name] != "bit" or d.owners.get(name) != d.owners.get(dest)):
+                sync.at.error("E_IR", f"broken sync_level chain for {dest}")
+        if d.owners.get(sync.source) == d.owners.get(dest) or not (
+            d.owners.get(sync.source) == "async" or
+            (sync.source in d.registers and sync.source not in async_regs)
+        ):
+            sync.at.error("E_IR", f"invalid sync_level source for {dest}")
+        crossings[sync.meta] = sync.source
+
+    def check(name, expr, kind):
+        if expr.kind != kind:
+            expr.at.error("E_IR", f"incorrect type for {name}")
+        owner = d.owners.get(name)
+        if d.domains and owner not in d.domains:
+            expr.at.error("E_IR", f"missing domain for {name}")
+        for node in nodes((expr,)):
+            if not well_typed(node):
+                node.at.error("E_IR", f"invalid {node.op} node in {name}")
+            if node.op != "ref":
+                continue
+            source = node.value
+            if readable.get(source) != node.kind:
+                node.at.error("E_IR", f"unbound or mistyped reference {source} in {name}")
+            if source in crossings and name not in d.synchronizers:
+                node.at.error("E_IR", f"internal stage {source} escapes its synchronizer")
+            if d.owners.get(source) != owner and crossings.get(name) != source:
+                node.at.error("E_IR", f"unchecked crossing from {source} to {name}")
+
+    # Only earlier lets are visible. Registers are cuts, so feedback through
+    # old state is legal while a self-referential combinational wire is not.
+    for name, expr in d.wires.items():
+        check(name, expr, expr.kind)
+        readable[name] = expr.kind
+    for name, expr in d.updates.items():
+        check(name, expr, d.registers[name])
+        domain = d.domains[d.owners[name]]
+        if bool(domain.reset) != (name in d.initial):
+            expr.at.error("E_IR", f"reset coverage differs from domain for {name}")
+    for name, expr in d.initial.items():
+        if name not in d.registers or expr.op != "const":
+            expr.at.error("E_IR", f"invalid reset for {name}")
+        check(name, expr, d.registers[name])
+    for name, expr in d.drives.items():
+        check(name, expr, d.outputs[name])

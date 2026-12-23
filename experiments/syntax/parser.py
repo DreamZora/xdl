@@ -2,9 +2,10 @@
 
 import re
 
-from .design import Design, Domain
+from .design import Design, Domain, Latch
 from .ir import Expr, Token
 from .values import Integer, binary, builtin, fit, mux, natural
+from .verify_ir import verify
 
 IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 LEX = re.compile(
@@ -148,8 +149,9 @@ class Parser:
 
     def header(self, overrides):
         self.need("module")
+        module_at = self.here
         self.design = d = Design(
-            self.name(), params=self.params, locations=self.locations,
+            self.name(), module_at, params=self.params, locations=self.locations,
             registers=self.reg_types, outputs=self.out_types,
         )
         if self.eat("["):
@@ -207,12 +209,17 @@ class Parser:
             self.here.error("E_DOMAIN", "multiple clock inputs require named domains")
         if self.eat("sync"):
             self.domain = "default"
-            d.domains[self.domain] = self.domain_spec()
+            domain = self.domain_spec()
+            d.domains[self.domain] = domain
+            for name, kind in (d.inputs | d.outputs).items():
+                if kind not in ("clock", "reset") and name != domain.reset:
+                    d.owners[name] = self.domain
             self.need("{")
         elif self.eat("latch"):
+            at = self.here
             high = self.polarity()
             gate = self.control(("bit", "clock"))
-            d.latch = (gate, high)
+            d.latch = Latch(gate, high, at)
             self.need("{")
 
     def domain_declarations(self):
@@ -229,14 +236,16 @@ class Parser:
                 if spec.active_high != old.active_high or spec == old:
                     spec.at.error("E_RESET", "inconsistent polarity or duplicate release chain")
             d.domains[name] = spec
-        for name in d.inputs | d.outputs:
+        for name, at in self.locations.items():
+            if name not in d.inputs and name not in d.outputs:
+                continue
             if name in d.inputs and self.readable[name] in ("clock", "reset"):
                 continue
             owner = d.owners.get(name)
             if owner == "async" and name in d.inputs and self.readable[name] == "bit":
                 continue
             if owner not in d.domains:
-                self.locations[name].error("E_DOMAIN", f"expected @{list(d.domains)}, got {owner}")
+                at.error("E_DOMAIN", f"expected @{list(d.domains)}, got {owner}")
 
     def polarity(self):
         high = self.eat("high")
@@ -356,4 +365,5 @@ class Parser:
             self.need("}")
         self.need("}")
         self.need("<end>")
+        verify(d)
         return d
