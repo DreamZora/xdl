@@ -26,3 +26,42 @@
 [HDLAgent](https://github.com/masc-ucsc/hdlagent)让模型借助 EDA 工具反馈迭代 Verilog、Chisel、PyRTL 和 DSLX。它提供了评估新语言的方法。将“从自然语言写计数器”“根据错误修复非法窄化”“修复 FIFO 丢数”分成三类任务，分别统计首次通过、一次修复后累计通过和失败耗时。不要把静态检查通过算成功能通过。
 
 [LiveHD / Pyrope](https://github.com/masc-ucsc/livehd)采用语言无关的语法表示与硬件图，语言服务器面向编辑器和代理报告语法、名称、类型与位宽问题。它把交互时延当作独立目标。XDL 可以先测改一处端口和改一处内部表达式的失效范围。在简单的模块级复用足够快时，暂缓更细粒度的缓存。项目列出的延迟目标不等于本仓库已达到的性能。
+
+## 独立语言与高速后端
+
+### Veryl
+
+[语言特性](https://doc.veryl-lang.org/book/02_features.html)和[泛型规则](https://doc.veryl-lang.org/book/05_language_reference/14_generics.html)提供独立语法、类型与模块参数、派生常量及可读的 SystemVerilog 输出。[原生仿真](https://doc.veryl-lang.org/book/06_development_environment/07_simulator.html)提供解释、Cranelift JIT 和外部 C 编译，可发生后端回退。[轻量综合](https://doc.veryl-lang.org/book/06_development_environment/17_synthesizer.html)能导出门与触发器 IR，可用于早期估算。它与指定工艺库下完成映射和时序收敛是不同的验收阶段。
+
+- **两个已记录的缺陷**　[四态比较问题](https://github.com/veryl-lang/veryl/issues/3697)中，两种编译执行路径一同丢失了 X 传播，解释路径保留了它。[参数展开问题](https://github.com/veryl-lang/veryl/pull/3664)中，父级未完全求值的表达式可能在子级作用域错误重算。两项可追溯到 [v0.23.0 修复记录](https://github.com/veryl-lang/veryl/releases/tag/v0.23.0)。
+- **XDL 验收**　把未知值送入相等比较，独立核对四态结果。把同名不同值参数跨三层转发，比较默认与显式实参、增量与干净构建。增加深 FIFO 时分别综合“清空全数组”和“只复位控制状态”，检查 RAM 推断和复位后无效数据屏蔽。Veryl 的综合器明确记录了数组复位导致 RAM 推断失败的条件。
+
+### Spade
+
+[Spade](https://spade-lang.org/)用表达式描述硬件，支持[类型级整数](https://docs.spade-lang.org/typelevelmath.html)、显式寄存器和带延迟分析的流水线。[官方 Blinky](https://docs.spade-lang.org/blinky_hw.html)展示了保留进位后需要处理截断。[测试流程](https://docs.spade-lang.org/simulation.html)连接外部仿真器并支持波形类型还原。
+
+- **借鉴**　保持 `+&` 和 `+%` 可区分，波形中能由信号找回原始类型、源位置与实例。把两级流水线首尾的有效位与数据延迟作为同一个接口契约。
+- **避坑**　[动态流水线文档](https://docs.spade-lang.org/reference/dynamic_pipelines.html)提示条件级与嵌套流水线组合的正确性风险。[0.21.0 的存储器设计说明](https://blog.spade-lang.org/v0-21-0/)解释了全状态更新模型在局部写存储器上的代价。XDL 的 `next` 先限于寄存器。RAM 需要独立的读写端口、延迟与读写冲突规则。
+
+### Google XLS / DSLX
+
+[参数化类型系统](https://google.github.io/xls/dslx_type_system/)区分显式、推断和默认参数。具体实例通过检查，不能推出任意宽度都成立。[IR 执行](https://google.github.io/xls/ir_jit/)可走 LLVM JIT 或预编译。[差分模糊测试](https://google.github.io/xls/fuzzer/)对照 DSLX、优化前后 IR 和可选 RTL，保存可重放的失败样例并尝试缩减。[网表等价验证](https://google.github.io/xls/solvers/)还涉及外部综合与单元库。
+
+- **借鉴**　让工具在失败时保留精确源码、实参、种子、选项与预期。用 1 位、非二次幂、超过 64 位三类实参核对位宽。对参数化顶层直接比较“使用默认值”和“显式传入同值”，参考[真实的顶层参数需求](https://github.com/google/xls/issues/2527)。
+- **避坑**　[Proc 教程](https://google.github.io/xls/tutorials/what_is_a_proc/)指出高层通道可按无限深队列建模，而有限 RTL 可能因反压发生阻塞甚至死锁。XDL 的逐拍接口先保持延迟可见。若将来提供自动调度，除数据值外还要验证在有限缓冲和下游恢复就绪后能持续推进。
+
+### pyCircuit
+
+[主分支](https://github.com/PTO-ISA/pyCircuit)借用 Python 语法，[MLIR 编译流程](https://github.com/PTO-ISA/pyCircuit/blob/main/docs/architecture/compiler-pipeline.md)按阶段检查状态和端口，常规 C++ 模型与 Verilog 输出消费同一份通过验证的硬件表示。[分层测试说明](https://github.com/PTO-ISA/pyCircuit/blob/main/docs/development/testing-and-gates.md)保留外部参考。此处描述主分支，避免与不同版本的发布包混用。
+
+- **借鉴**　按源单元发布接口与依赖，分开计量语义检查、模型构建和模型执行。把“生成的 RTL 是什么”和“仿真器实际执行了什么”追踪到同一份已检查硬件。
+- **避坑**　[时钟模型示例](https://github.com/PTO-ISA/pyCircuit/blob/main/docs/development/clocked-model-execution.md)对折叠空闲周期设置了严格条件，新增可观测计时器后可能无法跳过任何周期。[已知限制](https://github.com/PTO-ISA/pyCircuit/blob/main/docs/development/known-limitations.md)还列出部分观测接口的位宽和四态问题。Blink 即使输出暂时不变，内部相位也在推进。验证跳拍时应在下一次翻转前插入一次复位，核对新相位和后续全部翻转点。
+
+## 本轮如何应用
+
+| 外部经验 | 本轮可检查的证据 | 仍待后续验证 |
+| --- | --- | --- |
+| 编译器和多个后端可能一起出错 | [独立输入与参考输出](../experiments/syntax/check.py)和[跨方案等价检查](../experiments/syntax/equivalence.py)分开运行 | 原生仿真、随机差分、反例自动缩减 |
+| 握手需要在交易发生时核对 | [缓冲参考模型](../experiments/syntax/cases_flow.py)在边沿前后都核对载荷，覆盖阻塞与满时替换 | 多级串联及循环反压下的有界进展 |
+| 简短描述可能生成更多硬件 | 用同一 Yosys 流程对照每个样例的通用单元和触发器数量 | 在同一库和时钟约束下做技术映射、时序与功耗对照 |
+| 快速纠错的证据需要固定任务 | [语法实验计划](syntax-plan.md)先固定样例和负例，检查退出状态、错误位置与检测阶段 | 盲测不同模型、任务首轮通过率和一次修复后的累计通过率 |
