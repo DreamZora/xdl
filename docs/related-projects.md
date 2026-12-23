@@ -38,7 +38,7 @@
 
 ### Spade
 
-[Spade](https://spade-lang.org/)用表达式描述硬件，支持[类型级整数](https://docs.spade-lang.org/typelevelmath.html)、显式寄存器和带延迟分析的流水线。[官方 Blinky](https://docs.spade-lang.org/blinky_hw.html)展示了保留进位后需要处理截断。[测试流程](https://docs.spade-lang.org/simulation.html)连接外部仿真器并支持波形类型还原。
+[Spade](https://spade-lang.org/)用表达式描述硬件，支持[类型级整数](https://docs.spade-lang.org/type_level_ops.html)、显式寄存器和带延迟分析的流水线。[官方 Blinky](https://docs.spade-lang.org/blinky_hw.html)展示了保留进位后需要处理截断。[测试流程](https://docs.spade-lang.org/simulation.html)连接外部仿真器并支持波形类型还原。
 
 - **借鉴**　保持 `+&` 和 `+%` 可区分，波形中能由信号找回原始类型、源位置与实例。把两级流水线首尾的有效位与数据延迟作为同一个接口契约。
 - **避坑**　[动态流水线文档](https://docs.spade-lang.org/reference/dynamic_pipelines.html)提示条件级与嵌套流水线组合的正确性风险。[0.21.0 的存储器设计说明](https://blog.spade-lang.org/v0-21-0/)解释了全状态更新模型在局部写存储器上的代价。XDL 的 `next` 先限于寄存器。RAM 需要独立的读写端口、延迟与读写冲突规则。
