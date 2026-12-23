@@ -1,7 +1,7 @@
 """Guarded register writes and total combinational assignments."""
 
-from .names import sv_id
-from .values import Wire, mux
+from .ir import Expr
+from .values import mux
 
 
 def statements(p, sequential, stop):
@@ -23,7 +23,7 @@ def statements(p, sequential, stop):
             if not sequential and (name not in yes or name not in no):
                 at.error("E_LATCH", f"missing assignment to {name} on one branch")
             # A register missing on one branch retains the pre-edge value.
-            old = Wire(types[name], sv_id(name))
+            old = Expr("ref", types[name], at, value=name)
             result[name] = mux(cond, yes.get(name, old), no.get(name, old), at)
     return result
 

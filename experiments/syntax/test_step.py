@@ -11,7 +11,13 @@ class StepTests(unittest.TestCase):
         design = compile_source(self.source)
         self.assertEqual(design.variant, "step")
         self.assertEqual(list(design.updates), ["count", "lit"])
-        self.assertEqual(design.updates["lit"].sv, "(tick ? (!lit) : lit)")
+        update = design.updates["lit"]
+        self.assertEqual(update.op, "mux")
+        cond, changed, held = update.args
+        self.assertEqual((cond.op, cond.value), ("ref", "tick"))
+        self.assertEqual((changed.op, changed.args[0].value), ("!", "lit"))
+        self.assertEqual((held.op, held.value), ("ref", "lit"))
+        self.assertIn("lit <= (tick ? (!lit) : lit);", design.rtl())
 
     def test_invalid_tuples(self):
         for before, after, code in (

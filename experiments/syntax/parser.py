@@ -3,8 +3,8 @@
 import re
 
 from .design import Design, Domain
-from .names import sv_id
-from .values import Token, Wire, binary, builtin, fit, mux, natural, width
+from .ir import Expr, Token
+from .values import Integer, binary, builtin, fit, mux, natural
 
 IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 LEX = re.compile(
@@ -36,14 +36,14 @@ class Parser:
     def __init__(self, text):
         self.tokens = tokenize(text)
         self.index = 0
-        self.names = set()
-        self.env = {}  # Only parameters, constants, inputs, registers and earlier lets are readable.
+        self.locations = {}
+        self.constants = {}
+        self.readable = {}  # Types of inputs, registers and earlier lets.
         self.out_types = {}
         self.reg_types = {}
         self.params = {}
         self.domain = None
         self.named = False
-        self.port_tokens = {}
         self.levels = {}
 
     @property
@@ -68,9 +68,9 @@ class Parser:
         if not IDENT.fullmatch(name) or name in KEYWORDS:
             at.error("E_NAME", "expected an identifier")
         if declare:
-            if name in self.names:
+            if name in self.locations:
                 at.error("E_DUP", f"duplicate declaration of {name}")
-            self.names.add(name)
+            self.locations[name] = at
         self.index += 1
         return name
 
@@ -82,10 +82,10 @@ class Parser:
             return result
         if self.eat("!"):
             arg = fit(self.atom("bit"), "bit", at)
-            return Wire("bit", f"(!{arg.sv})")
+            return Expr("!", "bit", at, (arg,))
         if at.text[0].isdigit():
             self.index += 1
-            return int(at.text)
+            return Integer(int(at.text), at)
         if not IDENT.fullmatch(at.text):
             at.error("E_SYNTAX", "expected an expression")
         self.index += 1
@@ -95,17 +95,19 @@ class Parser:
                 args.append(self.expr())
             self.need(")")
             return builtin(at, args)
-        if at.text not in self.env:
+        if at.text in self.constants:
+            return Integer(self.constants[at.text], at)
+        kind = self.readable.get(at.text)
+        if kind is None:
             at.error("E_NAME", f"unknown or unreadable value {at.text}")
-        value = self.env[at.text]
-        if isinstance(value, Wire) and value.kind == "clock":
+        if kind == "clock":
             at.error("E_CLOCK", "clock used as data")
-        if isinstance(value, Wire) and (value.kind == "reset" or (
+        if kind == "reset" or (
             self.domain is not None and at.text == self.design.domains[self.domain].reset
-        )):
+        ):
             at.error("E_RESET", "reset used as data")
         self.check_owner(at)
-        return value
+        return Expr("ref", kind, at, value=at.text)
 
     def check_owner(self, at):
         owner = self.design.owners.get(at.text)
@@ -146,7 +148,10 @@ class Parser:
 
     def header(self, overrides):
         self.need("module")
-        self.design = d = Design(self.name(), registers=self.reg_types)
+        self.design = d = Design(
+            self.name(), params=self.params, locations=self.locations,
+            registers=self.reg_types, outputs=self.out_types,
+        )
         if self.eat("["):
             while True:
                 at = self.here
@@ -158,7 +163,7 @@ class Parser:
                 value = overrides.get(name, default)
                 if default < 1 or type(value) is not int or value < 1:
                     at.error("E_PARAM", f"expected positive {name}, got {value} (default {default})")
-                self.params[name] = self.env[name] = value
+                self.params[name] = self.constants[name] = value
                 if not self.eat(","):
                     break
             self.need("]")
@@ -171,9 +176,7 @@ class Parser:
             is_input = self.eat("in")
             if not is_input:
                 self.need("out")
-            at = self.here
             name = self.name(declare=True)
-            self.port_tokens[name] = at
             self.need(":")
             if is_input and self.here.text in ("clock", "reset"):
                 kind = self.here.text
@@ -183,10 +186,8 @@ class Parser:
                 if self.eat("@"):
                     d.owners[name] = "async" if self.eat("async") else self.name()
             if is_input:
-                d.inputs[name] = width(kind)
-                self.env[name] = Wire(kind, sv_id(name))
+                d.inputs[name] = self.readable[name] = kind
             else:
-                d.outputs[name] = width(kind)
                 self.out_types[name] = kind
             if not self.eat(","):
                 break
@@ -195,14 +196,14 @@ class Parser:
         while self.eat("const"):
             name = self.name(declare=True)
             self.need("=")
-            self.env[name] = self.constant()
+            self.constants[name] = self.constant()
         if self.here.text == "domain":
             self.named = True
             self.domain_declarations()
             return
         if d.owners:
             self.here.error("E_DOMAIN", "port annotations require named domains")
-        if sum(self.env[n].kind == "clock" for n in d.inputs) > 1:
+        if sum(self.readable[n] == "clock" for n in d.inputs) > 1:
             self.here.error("E_DOMAIN", "multiple clock inputs require named domains")
         if self.eat("sync"):
             self.domain = "default"
@@ -228,14 +229,14 @@ class Parser:
                 if spec.active_high != old.active_high or spec == old:
                     spec.at.error("E_RESET", "inconsistent polarity or duplicate release chain")
             d.domains[name] = spec
-        for name, at in self.port_tokens.items():
-            if name in d.inputs and self.env[name].kind in ("clock", "reset"):
+        for name in d.inputs | d.outputs:
+            if name in d.inputs and self.readable[name] in ("clock", "reset"):
                 continue
             owner = d.owners.get(name)
-            if owner == "async" and name in d.inputs and self.env[name].kind == "bit":
+            if owner == "async" and name in d.inputs and self.readable[name] == "bit":
                 continue
             if owner not in d.domains:
-                at.error("E_DOMAIN", f"expected @{list(d.domains)}, got {owner}")
+                self.locations[name].error("E_DOMAIN", f"expected @{list(d.domains)}, got {owner}")
 
     def polarity(self):
         high = self.eat("high")
@@ -265,7 +266,7 @@ class Parser:
         self.need("(")
         at = self.here
         name = self.name()
-        if name not in self.design.inputs or self.env[name].kind not in kinds:
+        if name not in self.design.inputs or self.readable[name] not in kinds:
             at.error("E_CLOCK", f"expected {' or '.join(kinds)} input")
         self.need(")")
         return name
@@ -282,8 +283,8 @@ class Parser:
     def init_reg(self, name):
         at = self.here
         kind = self.reg_types[name]
-        self.design.initial[name] = fit(self.constant(), kind, at)
-        self.env[name] = Wire(kind, sv_id(name))
+        self.design.initial[name] = fit(Integer(self.constant(), at), kind, at)
+        self.readable[name] = kind
 
     def registers(self):
         while self.eat("reg"):
@@ -291,7 +292,7 @@ class Parser:
             if self.design.domains[self.domain].reset is None:
                 if self.here.text == "=":
                     self.here.error("E_RESET", "reset none forbids a reset value")
-                self.env[name] = Wire(self.reg_types[name], sv_id(name))
+                self.readable[name] = self.reg_types[name]
             else:
                 self.need("=")
                 self.init_reg(name)
@@ -305,7 +306,7 @@ class Parser:
             self.levels[name] = self.here
             self.name()
             self.design.owners[name] = self.domain
-            self.env[name] = Wire("bit", sv_id(name))
+            self.readable[name] = "bit"
 
     def resolve_levels(self):
         # Resolve after all blocks so crossing legality is independent of block order.
@@ -319,7 +320,7 @@ class Parser:
                 at.error("E_CDC", "reuse the synchronized value in this destination")
             seen.add((at.text, dst))
         for name, at in self.levels.items():
-            d.sync_level(name, at.text)
+            d.sync_level(name, at)
 
     def bindings(self):
         while self.eat("let"):
@@ -327,12 +328,12 @@ class Parser:
             name = self.name(declare=True)
             self.need("=")
             value = self.expr()
-            if not isinstance(value, Wire):
+            if not isinstance(value, Expr):
                 at.error("E_TYPE", "use const for an elaboration integer")
             if self.domain is not None:
                 self.design.owners[name] = self.domain
             self.design.wires[name] = value
-            self.env[name] = Wire(value.kind, sv_id(name))
+            self.readable[name] = value.kind
 
     def assign(self, dest, types, operator):
         at = self.here

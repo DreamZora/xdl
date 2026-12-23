@@ -10,7 +10,13 @@ class ClockedTests(unittest.TestCase):
     def test_implicit_hold_reads_old_value(self):
         d = compile_source(self.source)
         self.assertEqual(d.variant, "clocked")
-        self.assertEqual(d.updates["lit"].sv, "(tick ? (!lit) : lit)")
+        update = d.updates["lit"]
+        self.assertEqual(update.op, "mux")
+        cond, changed, held = update.args
+        self.assertEqual((cond.op, cond.value), ("ref", "tick"))
+        self.assertEqual((changed.op, changed.args[0].value), ("!", "lit"))
+        self.assertEqual((held.op, held.value), ("ref", "lit"))
+        self.assertIn("lit <= (tick ? (!lit) : lit);", d.rtl())
 
     def test_invalid_paths(self):
         for before, after, code in (

@@ -57,8 +57,10 @@ class DomainTests(unittest.TestCase):
         for text in (self.bridge, reverse):
             d = compile_source(text)
             self.assertEqual(d.async_regs, {"sampled", "xdl$sampled$meta"})
-            self.assertEqual(d.updates["sampled"].sv, "xdl$sampled$meta")
-            self.assertEqual(d.updates["xdl$sampled$meta"].sv, "held")
+            bridge = d.synchronizers["sampled"]
+            self.assertEqual((bridge.source, bridge.meta), ("held", "xdl$sampled$meta"))
+            self.assertEqual(d.updates["sampled"].value, bridge.meta)
+            self.assertEqual(d.updates[bridge.meta].value, "held")
             self.assertTrue(d.domains["dst"].async_sync)
 
     def test_async_input(self):

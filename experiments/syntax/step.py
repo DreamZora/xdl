@@ -57,7 +57,7 @@ def step(p):
         else:
             at = p.here
             cond = fit(p.expr(minimum=2), "bit", at)
-            p.need("?")
+            at = p.need("?")
             yes = updates()
             p.need(":")
             no = updates()

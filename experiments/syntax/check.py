@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 
 from .frontend import compile_source
+from .ir import width as bit_width
 from .suite import VARIANTS, cases
 from .verify_rtl import ROOT, run
 
@@ -25,8 +26,9 @@ def packed(ports, values):
 
 
 def simulate(work, design, vectors):
-    inputs = design.inputs.copy()
-    outputs = design.outputs
+    inputs = {n: bit_width(kind) for n, kind in design.inputs.items()}
+    outputs = {n: bit_width(kind) for n, kind in design.outputs.items()}
+    ports = inputs.copy()
     if design.latch or len(design.domains) > 1:
         raise ValueError("use an event-level testbench for latches or multiple domains")
     domain = next(iter(design.domains.values()), None)
@@ -50,7 +52,7 @@ def simulate(work, design, vectors):
         rows.append(packed(inputs, sample[0]) + "".join(packed(outputs, v) for v in sample[1:]))
     (work / "vectors.bin").write_text("\n".join(rows) + "\n")
     lines = ["module tb;", "integer i;"]
-    groups = [("logic", design.inputs, ""), ("wire", outputs, ""), ("logic", outputs, "expected_")]
+    groups = [("logic", ports, ""), ("wire", outputs, ""), ("logic", outputs, "expected_")]
     if before:
         groups.append(("logic", outputs, "before_"))
     for kind, ports, prefix in groups:
