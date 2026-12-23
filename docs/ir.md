@@ -1,0 +1,86 @@
+# 第一阶段验收记录 · 带类型的硬件 IR
+
+**已完成。** 以 `4dfae1b` 为迁移前基线，三种语法共用同一份单模块硬件中间表示。原有编译命令继续生成 SystemVerilog。新增的 JSON 输出和二态测试求值器都能直接读取已检查的节点。阶段目标见[实施次序](studies/README.md#推荐实施次序和验收)。
+
+## 从输出追到源码
+
+在仓库根运行。第一条显示 65 位加法的 IR，第二条把双钟电路的 IR 保存到文件。第三条仍输出 RTL。
+
+```sh
+python3 -m experiments.syntax examples/adder/next.xdl -P W=65 --emit ir
+python3 -m experiments.syntax examples/clocks/level.xdl --emit ir -o level.json
+python3 -m experiments.syntax examples/adder/next.xdl -P W=65
+```
+
+查看[加法器](../examples/adder/next.xdl)的 `signals.wide.bind`，用它的值索引 `nodes`。能看到 `+&` 节点、结果 `uint[66]` 和两个 `uint[65]` 操作数。沿 `args` 找到 `a`、`b` 的引用。运算符位于第 5 行，输入声明位于第 2 行。输出 `carry` 通过 `bit_at` 取 `total` 的第 65 位。把参数改为 1，`sum_out` 的类型仍是 `uint[1]`，`carry` 仍是 `bit`。
+
+## 硬件表示
+
+[编译入口](../experiments/syntax/frontend.py)先处理参数与常量。[类型规则](../experiments/syntax/values.py)在展开期保留自然数，进入硬件运算时按上下文确定字面量的类型，运算结果和连接宽度分开检查。[表达式节点](../experiments/syntax/ir.py)不可变，原始名称到 [SystemVerilog 输出器](../experiments/syntax/systemverilog.py)才做关键字转义。
+
+| 一份 `xdl-ir-v1` 文件 | 如何读取 |
+| --- | --- |
+| `source`、`module`、`variant`、`parameters` | 源文件、顶层模块、语法方案、展开后实际参数。当前没有子实例层次 |
+| `at` | 关键词、标识符或运算符的源区间。行列从 1 开始，`end_column` 不含末端。按字符计列。隐式保持、同步级等生成节点指向触发生成的源标记 |
+| `nodes` | `id` 等于数组下标，`args` 按操作数顺序指向较小的编号。同一对象共享一次。编号只在本次导出内有效 |
+| `signals` | 名称映射到角色、类型、位宽、声明位置、所属域和表达式根。组合绑定用 `bind`，寄存器用 `next` 与可选 `reset_value`，输出用 `drive` 或锁存的 `follow` |
+| `domains`、`latch`、`sync_level` | 记录触发源、有效沿、复位方式和极性、释放级数、透明电平及同步链。单域简写使用 `default`。无时钟归属的组合端口和控制端口的 `domain` 为 null |
+
+`ref` 的 `signal` 指向输入、较早声明的组合绑定或寄存器旧值。寄存器反馈经信号表跨过状态边界。不要沿下一状态把旧值递归展开。常量节点的 `value` 为精确无符号整数，读取大数时需要支持任意精度的 JSON 工具。切片的 `low` 与结果位宽共同决定下标。选择器 `mux` 的参数顺序是条件、真值、假值。
+
+[电路表示](../experiments/syntax/design.py)保留复位和两级电平同步器。异步断言、同步释放的两级延迟属于域契约，具体释放电路由 RTL 输出器生成。[IR 校验](../experiments/syntax/verify_ir.py)在前端完成后核对操作类型、位宽、可读引用、根定义、复位覆盖、采样域和同步级连接。内部不一致报 `E_IR`。源语言本身的错误仍优先使用 `E_TYPE`、`E_CDC` 等诊断。后续若添加修改图的变换，应在变换后重新校验。
+
+`--emit ir` 可以查看 `both`，目标选择留在硬件图之后。生成同一状态双沿更新的 RTL 仍需 `--sim-rtl`。两种选项互斥。JSON 只提供检查和追踪，目前不提供反向导入、缓存兼容或稳定的跨版本编号。
+
+## 验收结果
+
+| 证据 | 本轮结果 |
+| --- | --- |
+| [独立二态求值](../experiments/syntax/test_ir_vectors.py) | 直接读取硬件节点。三种语法各 14 种电路、36 组配置，共 11,238 组参考向量通过，包括沿前交付和沿后状态 |
+| [外部 RTL 回归](../experiments/syntax/check.py) | Icarus 12.0 对同一批向量全部通过。Yosys 0.52 默认参数综合，按 `next`、`clocked`、`step` 汇总为 512、511、513 个通用单元，均含 95 个触发器，与[首轮结果](syntax-results.md)一致 |
+| [等价检查](../experiments/syntax/equivalence.py) | 72 项同拍、相同状态编码的特化对照通过。交换授权输出的负例被拒绝 |
+| [时钟专项](clocking.md) | 7 份样例覆盖上升沿、下降沿、同状态双沿、两种透明电平、同钟双状态、双钟复位与漏脉冲。双沿默认报 `E_TARGET` |
+| [迁移对比](../experiments/syntax/compare_ir.py) | 108 份特化和 7 个时钟样例共 115 份 RTL 与旧版逐字节一致。另查默认双沿拒绝 |
+| [图与导出](../experiments/syntax/test_ir.py) | 1,200 项异或链可迭代输出。破坏宽度、引用、跨域或复位信息会触发校验。[重复导出](../experiments/syntax/test_dump_ir.py)核对依赖顺序和引用类型 |
+
+[故障注入](../experiments/syntax/probes.py)先在旧版锁定预期，再在迁移后重放。以下三个错误在每种语法上都能编译，三个方案各自的首个行为差异一致。样本从 1 开始计数。
+
+| 故意修改 | 首个错误样本 | 信号 | 期望 | 实际 |
+| --- | ---: | --- | ---: | ---: |
+| 交换仲裁器实际输出驱动 | 2 | `grant_a` | 1 | 0 |
+| 保持载荷延迟，提前一拍输出有效位 | 3 | `valid_out` | 0 | 1 |
+| 65 位加法先回绕再扩位 | 15 | `carry` | 1 | 0 |
+
+二态求值器仅验证组合电路和从已知同步复位开始的单沿电路。未知值、异步复位、锁存及多个时钟的数字行为另由外部测试台检查。超长分频周期使用启动与边界预置测试。上述结果未覆盖任意参数证明、物理时序、原生仿真吞吐和工艺库映射。
+
+## 复现与开销
+
+从根目录运行，Python 3.10+。第一条只依赖标准库，后续外部回归需要 `iverilog`、`vvp` 和 `yosys`。
+
+```sh
+python3 -m unittest discover -s experiments/syntax -t .
+python3 -m experiments.syntax.check next clocked step
+python3 -m experiments.syntax.verify_rtl next clocked step
+python3 -m experiments.syntax.equivalence
+python3 -m experiments.syntax.probes
+python3 -m experiments.syntax.check_edges
+python3 -m experiments.syntax.check_clocks
+```
+
+旧版比较会加载并运行指定目录中的 Python 代码。以下命令从本仓库已知的旧提交解出临时副本。只核对输出时加 `--rounds 0`。
+
+```sh
+baseline=$(mktemp -d)
+git archive 4dfae1b examples experiments | tar -x -C "$baseline"
+python3 -m experiments.syntax.compare_ir "$baseline"
+```
+
+在 Linux x86-64、Ryzen 9 7945HX、Python 3.14.4 上用 `taskset -c 2` 固定到一个逻辑 CPU。对比 `4dfae1b` 和 `067f624` 的编译代码，使用同一进程、相同旧版源文件、种子 42。先核对所有输出并预热，再交错执行 201 轮。每个样例随机选择哪一版先运行。表中为每轮 14 个默认电路从解析到 RTL 输出的总时间中位数，包含新版 IR 校验，排除进程启动、文件读写、JSON 导出和外部工具。
+
+| 方案 | 迁移前 | 当前 | 增幅 |
+| --- | ---: | ---: | ---: |
+| next | 2.298 ms | 2.803 ms | 22.0% |
+| clocked | 2.457 ms | 2.948 ms | 20.0% |
+| step | 2.337 ms | 2.834 ms | 21.3% |
+
+新增图构建与复核带来可测的编译开销。后续优化应保留同等检查强度，分别衡量图构建、校验、输出和增量失效范围。小电路的单进程测量无法预测大型项目的编辑时延。

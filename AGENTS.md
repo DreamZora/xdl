@@ -16,6 +16,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 | --- | --- |
 | 编写新例或复查三种语法 | 默认使用 [next 草案](docs/syntax.md)，参考[逐电路结果](docs/syntax-results.md)和[验收标准](docs/syntax-plan.md) |
 | 涉及边沿、锁存、使能、复位或跨域 | 按[时钟设计](docs/clocking.md)核对触发事件，使用[时钟样例](examples/clocks/level.xdl) |
+| 修改硬件节点、图校验、RTL 或 JSON 输出 | 查[硬件 IR 与阶段验收](docs/ir.md)。前端保留类型、原始名称和源位置，SystemVerilog 转义放在输出器中 |
 | 从外部项目引入特性 | 先查[十二篇调研和设计取舍](docs/studies/README.md)里的来源、已知失效条件和验收用例 |
 | 设计参数、类型、接口、时序或诊断 | [HDL 特性、历史问题与反例](docs/hdl-lessons.md)、[相近项目与已知风险](docs/related-projects.md) |
 | 选择 IR、实现后端、设计性能实验 | [无 Scala 的编译与仿真方案](docs/compiler-evaluation.md) |
@@ -24,6 +25,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
 
 - 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。
+- 查看图用 `python3 -m experiments.syntax examples/adder/next.xdl -P W=65 --emit ir`。对照迁移前的 RTL 和耗时用 `python3 -m experiments.syntax.compare_ir "$baseline"`，该命令会运行[从 4dfae1b 导出的基线代码](docs/ir.md#复现与开销)。
 - 单元测试用 `python3 -m unittest discover -s experiments/syntax -t .`。扩充三种语法的共同电路时，同时核对[向量清单](experiments/syntax/suite.py)和[独立参数清单](experiments/syntax/test_evidence.py)。测量规模与编译时间用 `python3 -m experiments.syntax.measure`。
 - 外部回归用 `python3 -m experiments.syntax.check next clocked step`，分频边界专项用 `python3 -m experiments.syntax.verify_rtl next clocked step`。这两项需要 PATH 中有 `iverilog`、`vvp`、`yosys`。
 - 时钟专项用 `python3 -m experiments.syntax.check_edges` 和 `python3 -m experiments.syntax.check_clocks`，依赖同上。保留同一状态双沿更新时默认拒绝综合的负例，行为仿真输出需显式传 `--sim-rtl`。

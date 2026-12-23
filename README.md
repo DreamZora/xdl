@@ -25,6 +25,15 @@ python3 -m unittest discover -s experiments/syntax -t .
 
 第一条命令输出默认 50 MHz 时钟、1 Hz 亮灭周期的 SystemVerilog。第二条把半周期缩短为 3 拍。可加 `-o blink.sv` 保存输出。频率必须是正整数且可精确分频。
 
+## 查看硬件 IR
+
+三种语法共用[带类型的硬件 IR](docs/ir.md)。可用下面的命令检查参数展开后的位宽、操作数、时钟域和源码位置。默认仍输出 RTL。
+
+```sh
+python3 -m experiments.syntax examples/adder/next.xdl -P W=65 --emit ir
+python3 -m experiments.syntax examples/clocks/level.xdl --emit ir
+```
+
 ## 时钟与复位
 
 `next` 只定义状态如何变化。触发条件写在 `sync rising(clk)`、`sync falling(clk)` 或[具名域](examples/clocks/level.xdl)上。高低电平透明锁存用 `latch high(gate)` 或 `latch low(gate)` 配合 `follow`。同一状态在双沿更新的 `both` 目前仅供行为仿真，默认生成 RTL 会报 `E_TARGET`。
