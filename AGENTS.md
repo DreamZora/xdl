@@ -15,6 +15,8 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 | 要做的事 | 从这里开始 |
 | --- | --- |
 | 编写新例或复查三种语法 | 默认使用 [next 草案](docs/syntax.md)，参考[逐电路结果](docs/syntax-results.md)和[验收标准](docs/syntax-plan.md) |
+| 涉及边沿、锁存、使能、复位或跨域 | 按[时钟设计](docs/clocking.md)核对触发事件，使用[时钟样例](examples/clocks/level.xdl) |
+| 从外部项目引入特性 | 先查[十二篇调研和设计取舍](docs/studies/README.md)里的来源、已知失效条件和验收用例 |
 | 设计参数、类型、接口、时序或诊断 | [HDL 特性、历史问题与反例](docs/hdl-lessons.md)、[相近项目与已知风险](docs/related-projects.md) |
 | 选择 IR、实现后端、设计性能实验 | [无 Scala 的编译与仿真方案](docs/compiler-evaluation.md) |
 | 改进代理协作、测试分层或评估 AI 修复效率 | [五个项目的工程实践](docs/ai-engineering.md) |
@@ -24,6 +26,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 - 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。
 - 单元测试用 `python3 -m unittest discover -s experiments/syntax -t .`。测量规模与编译时间用 `python3 -m experiments.syntax.measure`。
 - 外部回归用 `python3 -m experiments.syntax.check next clocked step`，分频边界专项用 `python3 -m experiments.syntax.verify_rtl next clocked step`。这两项需要 PATH 中有 `iverilog`、`vvp`、`yosys`。
+- 时钟专项用 `python3 -m experiments.syntax.check_edges` 和 `python3 -m experiments.syntax.check_clocks`，依赖同上。保留同一状态双沿更新时默认拒绝综合的负例，行为仿真输出需显式传 `--sim-rtl`。
 - 对照三种写法的同拍行为用 `python3 -m experiments.syntax.equivalence`，需要 Yosys。独立参考向量仍需保留。边界值、故意注入的错误和共享使能实验用 `python3 -m experiments.syntax.probes`，需要 Icarus。
 
 独立 LLVM 实验是 `python3 experiments/llvm_bits.py`，需要 Linux、Python 3 和可链接共享库的 Clang。它只检查扩位加法和逻辑右移。新增实际构建或测试入口时，在这里补上最小可用命令和所需依赖。
@@ -46,7 +49,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 ## 按影响范围验证
 
 - **文档**　核对原始链接、版本、相对路径和示例。运行 `git diff --check` 与 `git diff --cached --check`，另查 `git status --short -uall` 中的新文件，这两条差异检查不覆盖未跟踪文件。
-- **实现**　用本次构建先跑最小相关测试，再覆盖受影响的调用方。共享语义或 IR 改动要扩展到所有相关后端。区分通过、失败、跳过和未实现。
+- **实现**　用本次构建先跑最小相关测试，再覆盖受影响的调用方。共享语义或 IR 改动要扩展到所有相关后端。核对实际执行的用例，分开报告通过、失败、超时、未证明、工具故障和未执行。
 - **优化**　用相同负载对照改动前后，记录工具版本、环境和重复样本。分测冷构建、增量编辑、首条诊断、首个正确输出、长跑吞吐与峰值内存。增量结果和干净构建应一致。没有可比基线时只报告测量结果。
 
 根指引只保留会改变日常操作的规则。深入调研和设计论证放入 `docs/`，反复出现且可自动判断的问题优先写成测试。

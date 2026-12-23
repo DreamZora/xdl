@@ -2,6 +2,8 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
+从[十二篇项目调研与设计取舍](docs/studies/README.md)了解 XDL 准备借鉴哪些做法、哪些缺陷能写成测试，以及编译和仿真后端的评估次序。
+
 [分频 Blink](examples/blink/next.xdl) 的核心如下。每拍所有寄存器都读取同一份旧状态，`tick` 是使能条件。
 
 ```text
@@ -23,6 +25,19 @@ python3 -m unittest discover -s experiments/syntax -t .
 
 第一条命令输出默认 50 MHz 时钟、1 Hz 亮灭周期的 SystemVerilog。第二条把半周期缩短为 3 拍。可加 `-o blink.sv` 保存输出。频率必须是正整数且可精确分频。
 
+## 时钟与复位
+
+`next` 只定义状态如何变化。触发条件写在 `sync rising(clk)`、`sync falling(clk)` 或[具名域](examples/clocks/level.xdl)上。高低电平透明锁存用 `latch high(gate)` 或 `latch low(gate)` 配合 `follow`。同一状态在双沿更新的 `both` 目前仅供行为仿真，默认生成 RTL 会报 `E_TARGET`。
+
+详见[时钟、复位和跨域的七个例子](docs/clocking.md)。最后两个命令需要 Icarus Verilog 和 Yosys。
+
+```sh
+python3 -m experiments.syntax examples/clocks/level.xdl
+python3 -m experiments.syntax examples/clocks/both.xdl --sim-rtl
+python3 -m experiments.syntax.check_edges
+python3 -m experiments.syntax.check_clocks
+```
+
 ## 复查选择
 
 [十四种电路的逐项结果](docs/syntax-results.md)链接全部 42 份源文件，给出参数、改动成本、综合单元数和测量范围。外部回归需要 Icarus Verilog 和 Yosys，当前验证版本为 12.0 与 0.52。
@@ -41,4 +56,4 @@ python3 -m experiments.syntax.measure
 | 类似语言、已有工具和踩坑记录 | [相近项目](docs/related-projects.md) · [Chisel 与 SpinalHDL 的教训](docs/hdl-lessons.md) |
 | 代理协作与编译器路线 | [工程方法](docs/ai-engineering.md) · [后端评估](docs/compiler-evaluation.md) · [协作指引](AGENTS.md) |
 
-当前工具只处理单模块组合电路和单时钟寄存器，输出特化的 SystemVerilog。直接生成门级网表、原生高速仿真、跨模块增量编译仍是研究目标。
+当前工具处理单模块电路，输出特化的 SystemVerilog。具名域之间只提供独立单比特电平同步。可靠事件通道、异步 FIFO、直接生成门级网表、原生高速仿真和跨模块增量编译仍是研究目标。
