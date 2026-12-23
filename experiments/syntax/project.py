@@ -12,10 +12,6 @@ from .parser import Parser
 from .systemverilog import emit
 
 
-class InstanceError(ValueError):
-    """Already includes the failure site and one or more call sites."""
-
-
 @dataclass(frozen=True, eq=False)
 class Source:
     file: str
@@ -129,28 +125,19 @@ class Project:
             if request in requests:
                 return available[requests[request]]
 
-            def resolve(alias, child, args, at):
-                try:
-                    return visit(child, args, f"{path}.{alias}").signature
-                except ValueError as exc:
-                    site = f"{unit.file}:{at.line}:{at.column}"
-                    raise InstanceError(f"{exc}\n  {site}: {path}.{alias} -> {child} {args}") from None
-
             active.add(name)
-            p = Parser(None, tokens=unit.tokens, resolve=resolve, path=path)
+            p = Parser(None, tokens=unit.tokens, path=path)
             try:
                 p.parameters(overrides)
                 symbol = p.design.signature().symbol
                 if symbol not in available:
                     p.interface()
-                    design = body(p)
+                    design = yield from body(p)
                     entry = Definition(unit, design, design.signature())
                     available[symbol] = entry
                     rebuilt.add(entry)
                 requests[request] = symbol
                 return available[symbol]
-            except InstanceError:
-                raise
             except ValueError as exc:
                 raise ValueError(f"{unit.file}:{exc} in {path} {p.params}") from None
             finally:
@@ -159,18 +146,47 @@ class Project:
         params = {} if params is None else params
         if any(type(v) is not int for v in params.values()):
             raise ValueError(f"E_PARAM: expected integer parameters for {top}")
-        root = visit(top, params, top)
-        entries = {}
+        # One suspended parser per active instance. Never recurse through
+        # Python frames, including when a cached subtree is first reached.
+        stack = [(top, top, visit(top, params, top))]
+        sites = []
+        answer = None
+        while stack:
+            name, path, frame = stack[-1]
+            try:
+                alias, child, args, at = frame.send(answer)
+            except StopIteration as done:
+                stack.pop()
+                if not stack:
+                    root = done.value
+                    break
+                sites.pop()
+                answer = done.value.signature
+            except ValueError as exc:
+                raise ValueError("\n  ".join([str(exc), *reversed(sites)])) from None
+            else:
+                child_path = f"{path}.{alias}"
+                site = f"{index[name].file}:{at.line}:{at.column}"
+                sites.append(f"{site}: {child_path} -> {child} {args}")
+                stack.append((child, child_path, visit(child, args, child_path)))
+                answer = None
 
-        def collect(entry):
+        # Reconstruct the same postorder after an edit, even when a caller
+        # is reused wholesale. Omit specializations no longer reachable.
+        entries = {}
+        pending = [(root, False)]
+        while pending:
+            entry, ready = pending.pop()
             key = entry.signature.symbol
             if key in entries:
-                return
-            for inst in entry.design.instances.values():
-                collect(available[inst.signature.symbol])
-            entries[key] = entry
+                continue
+            if ready:
+                entries[key] = entry
+            else:
+                pending.append((entry, True))
+                pending.extend((available[inst.signature.symbol], False)
+                               for inst in reversed(entry.design.instances.values()))
 
-        collect(root)
         # Publish atomically. A failed edit leaves the previous dependency graph intact.
         self._files, self._entries = files, entries
         self._requests = {key: sym for key, sym in requests.items() if sym in entries}

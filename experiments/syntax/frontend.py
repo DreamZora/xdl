@@ -1,6 +1,7 @@
 """Identify the syntax from tokens, independent of the source file name."""
 
 from .clocked import clocked
+from .instances import parse_instance
 from .parser import Parser, tokenize
 from .step import state, step
 
@@ -27,7 +28,7 @@ def domains(p):
         p.need("{")
         p.registers()
         p.synchronizers()
-        p.bindings()
+        yield from bindings(p)
         equations(p)
         p.need("}")
     missing = d.domains.keys() - seen
@@ -41,20 +42,31 @@ def compile_source(text, params=None):
     p = Parser(text)
     try:
         p.header(params or {})
-        return body(p)
+        # Standalone compilation rejects instances before requesting a signature.
+        for _ in body(p):
+            raise AssertionError("unexpected instance request")
+        return p.design
     except ValueError as exc:
         if not hasattr(p, "design"):
             raise
         raise ValueError(f"{exc} in {p.design.name} {p.params}") from None
 
 
+def bindings(p):
+    p.bindings()
+    while p.eat("inst"):
+        yield from parse_instance(p)
+        p.bindings()
+
+
 def body(p):
+    """Suspend at each instance until the project supplies its checked signature."""
     if p.named:
-        domains(p)
+        yield from domains(p)
         return p.finish()
     if p.design.latch:
         p.design.variant = "next"
-        p.bindings()
+        yield from bindings(p)
         while p.eat("follow"):
             p.assign(p.design.drives, p.out_types, "=")
         return p.finish()
@@ -63,7 +75,7 @@ def body(p):
         state(p)
     else:
         p.registers()
-    p.bindings()
+    yield from bindings(p)
     if positional or (p.domain is None and p.here.text == "emit"):
         step(p)
     elif p.here.text in ("next", "drive"):

@@ -4,7 +4,6 @@ import re
 
 from .constraints import parse_constraints
 from .design import Design, Domain, Latch
-from .instances import parse_instance
 from .ir import Expr, Token
 from .values import Integer, binary, builtin, fit, mux, natural
 from .verify_ir import verify
@@ -37,9 +36,8 @@ def tokenize(text):
 
 
 class Parser:
-    def __init__(self, text, *, tokens=None, resolve=None, path=None):
+    def __init__(self, text, *, tokens=None, path=None):
         self.tokens = tokenize(text) if tokens is None else tokens
-        self.resolve = resolve
         self.path = path
         self.index = 0
         self.locations = {}
@@ -348,11 +346,7 @@ class Parser:
             d.sync_level(name, at)
 
     def bindings(self):
-        while self.here.text in ("let", "inst"):
-            if self.eat("inst"):
-                parse_instance(self)
-                continue
-            self.need("let")
+        while self.eat("let"):
             at = self.here
             name = self.name(declare=True)
             self.need("=")

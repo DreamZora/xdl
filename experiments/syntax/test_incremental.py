@@ -108,3 +108,16 @@ class IncrementalTests(unittest.TestCase):
                 self.assertIn("Top.u.v", message)
                 self.assertIn("Leaf$W$8", message)
                 self.assertIn("middle.xdl:", message)
+
+    def test_deep_hierarchy_independent_of_warmup(self):
+        # A cold compiler used to exhaust the Python call stack here.
+        files = {str(i): f"module M{i}(in a: bit, out y: bit) {{ "
+                         f"inst u = M{i+1}(a = a) drive y = u.y }}"
+                 for i in range(255)}
+        files["255"] = "module M255(in a: bit, out y: bit) { drive y = a }"
+        self.project.build(files, "M128")
+        warm = self.project.build(files, "M0")
+        cold = Project().build(files, "M0")
+        self.assertEqual(len(warm.reused), 128)
+        self.assertEqual(warm.rtl(), cold.rtl())
+        self.assertEqual(warm.ir(), cold.ir())

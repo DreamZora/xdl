@@ -45,9 +45,9 @@ def parse_instance(p):
     p.need("=")
     child = p.name()
     args = arguments(p)
-    if p.resolve is None:
+    if p.path is None:
         at.error("E_MODULE", f"provide {child} as a project source with --lib")
-    sig = p.resolve(name, child, args, at)
+    sig = yield name, child, args, at
     try:
         bind(p, name, at, sig)
     except ValueError as exc:
