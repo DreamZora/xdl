@@ -3,6 +3,7 @@
 import re
 
 from .design import Design
+from .names import sv_id
 from .values import Token, Wire, binary, builtin, fit, mux, natural, width
 
 IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
@@ -161,7 +162,7 @@ class Parser:
             kind = "clock" if is_input and self.eat("clock") else self.kind()
             if is_input:
                 d.inputs[name] = width(kind)
-                self.env[name] = Wire(kind, name)
+                self.env[name] = Wire(kind, sv_id(name))
             else:
                 d.outputs[name] = width(kind)
                 self.out_types[name] = kind
@@ -201,7 +202,7 @@ class Parser:
         at = self.here
         kind = self.reg_types[name]
         self.design.initial[name] = fit(self.constant(), kind, at)
-        self.env[name] = Wire(kind, name)
+        self.env[name] = Wire(kind, sv_id(name))
 
     def registers(self):
         while self.eat("reg"):
@@ -218,7 +219,7 @@ class Parser:
             if not isinstance(value, Wire):
                 at.error("E_TYPE", "use const for an elaboration integer")
             self.design.wires[name] = value
-            self.env[name] = Wire(value.kind, name)
+            self.env[name] = Wire(value.kind, sv_id(name))
 
     def assign(self, dest, types, operator):
         at = self.here

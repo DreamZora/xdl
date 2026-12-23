@@ -13,6 +13,10 @@ class NextTests(unittest.TestCase):
             self.assertEqual(d.variant, "next")
             self.assertEqual(d.initial["count"].kind, max(1, (n - 1).bit_length()))
 
+    def test_backend_keywords(self):
+        rtl = compile_source("module Test(in input: bit, out output: bit) { drive output = input }").rtl()
+        self.assertIn(r"assign \output  = \input ;", rtl)
+
     def test_illegal_rates(self):
         for hz, rate in ((0, 1), (-1, 1), (3, 2), (4, 0), (10, 3)):
             with self.assertRaisesRegex(ValueError, "E_PARAM|E_DIV"):
