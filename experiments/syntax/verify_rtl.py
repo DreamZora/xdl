@@ -61,11 +61,18 @@ endmodule
 """
 
 
+class ToolFailure(RuntimeError):
+    def __init__(self, result):
+        self.tool = result.args[0]
+        self.code = result.returncode
+        super().__init__(f"{self.tool} exited with {self.code}\n{result.stdout}")
+
+
 def run(directory, *args):
     result = subprocess.run(args, cwd=directory, text=True, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, timeout=30)
     if result.returncode:
-        raise RuntimeError(f"{args[0]} exited with {result.returncode}\n{result.stdout}")
+        raise ToolFailure(result)
     return result.stdout
 
 

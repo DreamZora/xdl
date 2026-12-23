@@ -7,8 +7,8 @@ import shutil
 import subprocess
 import tempfile
 
-from . import cases_blink, cases_comb, cases_flow, cases_fsm, cases_seq
 from .frontend import compile_source
+from .suite import VARIANTS, cases
 from .verify_rtl import ROOT, run
 
 
@@ -105,33 +105,29 @@ def verify(variant):
     results = {}
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        for group in (cases_comb, cases_blink, cases_seq, cases_fsm, cases_flow):
-            for circuit, params, vectors in group.cases():
-                source = ROOT / "examples" / circuit / f"{variant}.xdl"
-                row = results.setdefault(
-                    circuit, dict(variant=variant, circuit=circuit, configs=0, vectors=0)
-                )
-                try:
-                    design = compile_source(source.read_text(), params)
-                    if design.variant != variant:
-                        raise ValueError(f"expected {variant}, got {design.variant}")
-                    (work / "dut.sv").write_text(design.rtl())
-                    simulate(work, design, vectors)
-                    if not params:
-                        row["cells"], row["dffs"] = synthesize(work, design.name)
-                except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
-                    raise SystemExit(f"{source.relative_to(ROOT)} {params}: {exc}") from exc
-                row["configs"] += 1
-                row["vectors"] += len(vectors)
-    for circuit, row in results.items():
-        if "cells" not in row:
-            raise SystemExit(f"{circuit} lacks a default configuration")
+        for circuit, params, vectors in cases((variant,)):
+            source = ROOT / "examples" / circuit / f"{variant}.xdl"
+            row = results.setdefault(
+                circuit, dict(variant=variant, circuit=circuit, configs=0, vectors=0)
+            )
+            try:
+                design = compile_source(source.read_text(), params)
+                if design.variant != variant:
+                    raise ValueError(f"expected {variant}, got {design.variant}")
+                (work / "dut.sv").write_text(design.rtl())
+                simulate(work, design, vectors)
+                if not params:
+                    row["cells"], row["dffs"] = synthesize(work, design.name)
+            except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
+                raise SystemExit(f"{source.relative_to(ROOT)} {params}: {exc}") from exc
+            row["configs"] += 1
+            row["vectors"] += len(vectors)
     return list(results.values())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("variants", nargs="+", choices=["next", "clocked", "step"])
+    parser.add_argument("variants", nargs="+", choices=VARIANTS)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     missing = [tool for tool in ("iverilog", "vvp", "yosys") if not shutil.which(tool)]

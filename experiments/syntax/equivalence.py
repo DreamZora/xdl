@@ -8,9 +8,9 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from . import cases_blink, cases_comb, cases_flow, cases_fsm, cases_seq
 from .frontend import compile_source
-from .verify_rtl import ROOT, run
+from .suite import VARIANTS, cases
+from .verify_rtl import ROOT, ToolFailure, run
 
 
 def compare(work, gold, gate):
@@ -36,8 +36,8 @@ def negative_control(work):
         raise ValueError("arbiter mutation no longer matches the source")
     try:
         compare(work, gold, compile_source(swapped))
-    except RuntimeError as exc:
-        if "unproven $equiv" not in str(exc):
+    except ToolFailure as exc:
+        if exc.tool != "yosys" or exc.code != 1 or "unproven $equiv" not in str(exc):
             raise
         return
     raise ValueError("swapped arbiter grants passed equivalence")
@@ -45,21 +45,20 @@ def negative_control(work):
 
 def verify(work):
     counts = {}
-    for group in (cases_comb, cases_blink, cases_seq, cases_fsm, cases_flow):
-        for circuit, params, _ in group.cases():
-            path = ROOT / "examples" / circuit
-            for variant in ("next", "clocked", "step"):
-                try:
-                    design = compile_source((path / f"{variant}.xdl").read_text(), params)
-                    if design.variant != variant:
-                        raise ValueError(f"parsed as {design.variant}")
-                    if variant == "next":
-                        gold = design
-                    else:
-                        compare(work, gold, design)
-                except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
-                    raise SystemExit(f"{circuit}/{variant} {params}: {exc}") from exc
-            counts[circuit] = counts.get(circuit, 0) + 1
+    for circuit, params, _ in cases():
+        path = ROOT / "examples" / circuit
+        for variant in VARIANTS:
+            try:
+                design = compile_source((path / f"{variant}.xdl").read_text(), params)
+                if design.variant != variant:
+                    raise ValueError(f"parsed as {design.variant}")
+                if variant == "next":
+                    gold = design
+                else:
+                    compare(work, gold, design)
+            except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
+                raise SystemExit(f"{circuit}/{variant} {params}: {exc}") from exc
+        counts[circuit] = counts.get(circuit, 0) + 1
     print(f"{len(counts)} circuits, {sum(counts.values())} configurations, "
           f"{2 * sum(counts.values())} equivalence checks passed")
     negative_control(work)

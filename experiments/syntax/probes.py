@@ -8,9 +8,8 @@ from .cases_flow import buffer
 from .cases_fsm import arbiter
 from .check import simulate
 from .frontend import compile_source, tokenize
-from .verify_rtl import ROOT, run
-
-VARIANTS = ("next", "clocked", "step")
+from .suite import VARIANTS
+from .verify_rtl import ROOT, ToolFailure, run
 
 
 def source(circuit, variant):
@@ -21,8 +20,8 @@ def exercise(work, design, vectors, mismatch=None):
     (work / "dut.sv").write_text(design.rtl())
     try:
         simulate(work, design, vectors)
-    except RuntimeError as exc:
-        if mismatch and mismatch in str(exc):
+    except ToolFailure as exc:
+        if exc.tool == "vvp" and exc.code == 1 and mismatch and mismatch in str(exc):
             return
         raise
     if mismatch:

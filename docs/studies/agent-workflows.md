@@ -12,7 +12,7 @@
 
 Bun 的[测试编写指引](https://github.com/oven-sh/bun/blob/bun-v1.5.0/CLAUDE.md#L35-L50)要求把回归放进对应功能已有的测试文件。OpenClaw 还在[本地运行规则](https://github.com/openclaw/openclaw/blob/df4f8015c540df53afb1c38ce16e0127fba1ec83/contributing/reference/test/local.md#L39-L46)里区分了按文件选测和宽泛过滤。单次运行只选具体测试文件时，默认每次调用至少发现一个文件，全部被排除会失败。其[工作进程管理代码](https://github.com/openclaw/openclaw/blob/df4f8015c540df53afb1c38ce16e0127fba1ec83/scripts/lib/vitest-worker-run.mts#L180-L215)还按清单验证构建产物。
 
-XDL 的[回归入口](../../experiments/syntax/check.py)显式列出向量模块。新建一份用例文件却忘记登记时，老用例仍能全绿。建议把期望执行的电路、方案、参数组合与实际报告逐项求差。并发测量应分开输出目录，关联源码和参数摘要，防止将另一路的同名 RTL 当成本轮输出。
+XDL 原先由两个回归入口分别列出向量模块。漏登记一个新电路时，老用例仍能全绿。现在[共用清单](../../experiments/syntax/suite.py)按方案核对样例文件和默认用例，拒绝空清单、重复参数和空向量。[独立测试](../../experiments/syntax/test_evidence.py)另查约定的 36 组参数，并故意漏掉一组电路验证检查会失败。并发测量应分开输出目录，关联源码和参数摘要，防止将另一路的同名 RTL 当成本轮输出。
 
 ## Claude’s C Compiler 如何交接失败
 

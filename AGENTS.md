@@ -24,7 +24,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
 
 - 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。
-- 单元测试用 `python3 -m unittest discover -s experiments/syntax -t .`。测量规模与编译时间用 `python3 -m experiments.syntax.measure`。
+- 单元测试用 `python3 -m unittest discover -s experiments/syntax -t .`。扩充三种语法的共同电路时，同时核对[向量清单](experiments/syntax/suite.py)和[独立参数清单](experiments/syntax/test_evidence.py)。测量规模与编译时间用 `python3 -m experiments.syntax.measure`。
 - 外部回归用 `python3 -m experiments.syntax.check next clocked step`，分频边界专项用 `python3 -m experiments.syntax.verify_rtl next clocked step`。这两项需要 PATH 中有 `iverilog`、`vvp`、`yosys`。
 - 时钟专项用 `python3 -m experiments.syntax.check_edges` 和 `python3 -m experiments.syntax.check_clocks`，依赖同上。保留同一状态双沿更新时默认拒绝综合的负例，行为仿真输出需显式传 `--sim-rtl`。
 - 对照三种写法的同拍行为用 `python3 -m experiments.syntax.equivalence`，需要 Yosys。独立参考向量仍需保留。边界值、故意注入的错误和共享使能实验用 `python3 -m experiments.syntax.probes`，需要 Icarus。
