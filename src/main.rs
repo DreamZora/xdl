@@ -1,3 +1,4 @@
+mod vectors;
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
 use std::env;
@@ -6,13 +7,16 @@ use std::io::{self, Write};
 use std::process::ExitCode;
 
 const USAGE: &str =
-    "Usage: xdl FILE [-P NAME=VALUE]... [--emit sv|v|ir] [--no-source-comments] [-o FILE]";
+    "Usage: xdl FILE [-P NAME=VALUE]... [--emit sv|v|ir] [--no-source-comments] [-o FILE]
+       xdl FILE [-P NAME=VALUE]... --sim VECTORS.jsonl
+One JSON object per sample with inputs, optional before and expect. Use --sim - for stdin.";
 
 fn run() -> Result<(), String> {
     let mut args = env::args().skip(1);
     let mut source = None;
     let mut out = None;
-    let mut target = String::from("sv");
+    let mut target = None;
+    let mut vectors = None;
     let mut comments = true;
     let mut params = BTreeMap::new();
     while let Some(arg) = args.next() {
@@ -30,7 +34,8 @@ fn run() -> Result<(), String> {
                 return Ok(());
             }
             "-o" | "--output" => out = Some(take()?),
-            "--emit" => target = take()?,
+            "--emit" => target = Some(take()?),
+            "--sim" if vectors.is_none() => vectors = Some(take()?),
             "--no-source-comments" => comments = false,
             "-P" => {
                 let item = take()?;
@@ -59,6 +64,10 @@ fn run() -> Result<(), String> {
         }
     }
     let path = source.ok_or(USAGE)?;
+    if vectors.is_some() && (target.is_some() || !comments || out.is_some()) {
+        return Err("--sim cannot be combined with --emit, --no-source-comments or -o".into());
+    }
+    let target = target.as_deref().unwrap_or("sv");
     if target == "ir" && !comments {
         return Err("--no-source-comments requires an RTL target".into());
     }
@@ -70,6 +79,17 @@ fn run() -> Result<(), String> {
         )
     };
     let graph = xdl::compile(&path, &text, &params).map_err(diagnostic)?;
+    if let Some(file) = vectors {
+        let reader: Box<dyn io::BufRead> = if file == "-" {
+            Box::new(io::stdin().lock())
+        } else {
+            Box::new(io::BufReader::new(
+                fs::File::open(&file).map_err(|e| format!("{file}: {e}"))?,
+            ))
+        };
+        let mut stdout = io::stdout().lock();
+        return vectors::run(&graph, reader, &mut stdout).map_err(diagnostic);
+    }
     let code = if target == "ir" {
         format!(
             "{}\n",
@@ -78,7 +98,7 @@ fn run() -> Result<(), String> {
     } else {
         xdl::rtl::emit(
             &graph,
-            if target == "rtl" { "sv" } else { &target },
+            if target == "rtl" { "sv" } else { target },
             comments,
         )
         .map_err(diagnostic)?

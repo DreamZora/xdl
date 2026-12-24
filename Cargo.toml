@@ -1,6 +1,6 @@
 [package]
 name = "xdl"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 publish = false
 
@@ -8,4 +8,5 @@ publish = false
 num-bigint = "0.4"
 num-traits = "0.2"
 num-rational = "0.4"
-serde_json = {version = "1", features = ["arbitrary_precision"]}
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "raw_value"] }

@@ -10,7 +10,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-Rust 首版支持单模块检查和双格式 RTL。Python 对照原型另有模块实例化、进程内增量构建、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
+Rust 支持单模块检查、双格式 RTL 和单域二态短测。Python 对照原型另有模块实例化、进程内增量构建、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -29,6 +29,7 @@ Rust 首版支持单模块检查和双格式 RTL。Python 对照原型另有模�
 
 从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
 
+- [6a 单模块短测](docs/stage-6a.md)用 `target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl`。外部核对用 `python3 -m experiments.stage6a --compiler target/release/xdl`，验收单测用 `python3 -m unittest discover -s experiments/stage6a -t .`。
 - 第五阶段验收用 `python3 -m experiments.stage5 --compiler 路径 --json 结果.json`，显式 Python 对照用 `--reference` 替代 `--compiler 路径`。需 Icarus、Yosys 和 Git。验收程序单测用 `python3 -m unittest discover -s experiments/stage5 -t .`。
 - 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。
 - `--emit sv` 和旧选项 `--emit rtl` 都生成 SystemVerilog。`--emit v` 生成 Verilog-2001。`--emit rtlil` 保留字级单元，`--emit gates` 直接生成单比特通用门网表，二者都用 `.il` 保存。扩展名不决定目标。
