@@ -39,7 +39,7 @@
 | 入口 | 查到的行为 | XDL 应如何处理 |
 | --- | --- | --- |
 | [VPR 的 SDC 手册，v9.0.0 路径](https://docs.verilogtorouting.org/en/v9.0.0/vpr/sdc_commands/) | 文档说明波形可写下降沿，但分析不使用下降沿。假路径只支持整对时钟域，能指定方向 | 对[双相样例](../../examples/clocks/phases.xdl)要求目标证明能分析下降沿。禁止将单个同步器首级的例外扩大到整域 |
-| [nextpnr 的 SDC 解析入口](https://github.com/YosysHQ/nextpnr/blob/08f929de7e5d41a6cf15a51280152d2934596e64/common/kernel/sdc.cc#L216-L236) | [创建时钟](https://github.com/YosysHQ/nextpnr/blob/08f929de7e5d41a6cf15a51280152d2934596e64/common/kernel/sdc.cc#L332-L370)跳过 `-name` 参数，按网络名应用频率。[假路径处理](https://github.com/YosysHQ/nextpnr/blob/08f929de7e5d41a6cf15a51280152d2934596e64/common/kernel/sdc.cc#L420-L429)接受两个端点后仅告警，未应用例外 | 保留目标版本和选项级能力表。请求此例外时指出无法落实的源、目的和范围，阻止该目标给出完整通过结论 |
+| [nextpnr 的 SDC 解析入口](https://github.com/YosysHQ/nextpnr/blob/08f929de7e5d41a6cf15a51280152d2934596e64/common/kernel/sdc.cc#L216-L236) | [创建时钟](https://github.com/YosysHQ/nextpnr/blob/08f929de7e5d41a6cf15a51280152d2934596e64/common/kernel/sdc.cc#L332-L370)跳过 `-name` 参数，按网络名应用频率。由参数循环可推得，遇到对象就按当时的周期建钟，若对象在 `-period 20` 前出现会用初值 10 ns。应先生成周期，再给对象并回查实际频率。[假路径处理](https://github.com/YosysHQ/nextpnr/blob/08f929de7e5d41a6cf15a51280152d2934596e64/common/kernel/sdc.cc#L420-L429)接受两个端点后仅告警，未应用例外 | 保留目标版本和选项级能力表。请求此例外时指出无法落实的源、目的和范围，阻止该目标给出完整通过结论 |
 
 [同一 PLL 的 50/100 MHz 设计](https://github.com/YosysHQ/nextpnr/issues/390)关心跨频路径是否经过检查，[异步 FIFO 设计者](https://github.com/YosysHQ/nextpnr/issues/967)希望排除特定同步路径。建议对每个有向时钟对列出关系来源、实际分析路径和例外覆盖，不凭时钟名称或频率比判定异步。即使排除常规建立与保持检查，跨域协议、同步链后级和适用的物理延时限制仍需分别验收。
 
