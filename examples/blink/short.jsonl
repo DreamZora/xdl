@@ -1,0 +1,5 @@
+{"inputs":{"rst":1},"expect":{"led":0}}
+{"inputs":{"rst":0},"before":{"led":0},"expect":{"led":0}}
+{"inputs":{"rst":0},"before":{"led":0},"expect":{"led":0}}
+{"inputs":{"rst":0},"before":{"led":0},"expect":{"led":1}}
+{"inputs":{"rst":1},"before":{"led":1},"expect":{"led":0}}
