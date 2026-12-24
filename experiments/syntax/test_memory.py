@@ -3,6 +3,7 @@ import unittest
 
 from .dump_ir import module_ir
 from .frontend import compile_source
+from .project import Project
 from .verify_ir import verify
 from .verify_rtl import ROOT
 
@@ -82,3 +83,41 @@ class MemoryTests(unittest.TestCase):
         }""")
         self.assertEqual(d.rtl().count("always @(negedge clk)"), 2)
         self.assertNotIn("else", d.rtl())
+
+    def test_named_domain_cannot_borrow_a_port(self):
+        text = """module Crossing(in a: clock, in b: clock, out q: uint[1] @reader) {
+            domain writer = rising(a) reset none
+            domain reader = falling(b) reset none
+            sync writer {
+                ram cells: uint[1] depth 2
+                port word = read_now(cells, 0)
+                write cells(1, 0, 1)
+            }
+            sync reader { drive q = word }
+        }"""
+        with self.assertRaisesRegex(ValueError, "E_CDC.*word"):
+            compile_source(text)
+        with self.assertRaisesRegex(ValueError, "E_CDC.*cells"):
+            compile_source(text.replace("drive q = word", "port x = read_now(cells, 1) drive q = x"))
+
+    def test_collision_edit_invalidates_caller_even_with_same_signature(self):
+        wrapper = """module Top(in clk: clock, in rst: bit, out q: uint[8]) {
+            sync rising(clk) reset high(rst) {
+                inst u = Ram(clk = clk, rst = rst, re = 1, raddr = 0,
+                             we = 1, waddr = 0, wdata = 15, mask = 255)
+                drive q = u.q
+            }
+        }"""
+        project = Project()
+        first = None
+        for mode in ("read_old", "read_new", "read_old"):
+            sources = {"top": wrapper, "ram": SOURCE.replace("read_old", mode)}
+            hot = project.build(sources, "Top")
+            cold = Project().build(sources, "Top")
+            self.assertEqual((hot.rtl(), hot.ir()), (cold.rtl(), cold.ir()))
+            self.assertEqual(len(hot.rebuilt), 2)
+            if first is None:
+                first = hot
+            self.assertEqual(hot.signature(), first.signature())
+            self.assertEqual(hot.rtl() == first.rtl(), mode == "read_old")
+            self.assertEqual(len(project.build(sources, "Top").reused), 2)

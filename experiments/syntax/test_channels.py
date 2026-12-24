@@ -3,6 +3,7 @@ import unittest
 
 from .dump_ir import module_ir
 from .frontend import compile_source
+from .project import Project
 from .verify_ir import verify
 from .verify_rtl import ROOT
 
@@ -100,3 +101,23 @@ class ChannelTests(unittest.TestCase):
             d.channels["link"] = bad
             with self.assertRaisesRegex(ValueError, "E_IR"):
                 verify(d)
+
+    def test_queue_resize_recovery_with_destination_declared_first(self):
+        header, blocks = FIFO.split("    sync src {")
+        sender, receiver = blocks.split("    sync dst {")
+        source = header + "    sync dst {" + receiver.rstrip()[:-1] + "    sync src {" + sender + "}"
+        files = {"queue": source}
+        project = Project()
+        for depth in (4, 3, 8, 4):
+            if depth == 3:
+                errors = []
+                for compiler in (project, Project()):
+                    with self.assertRaisesRegex(ValueError, "E_CHANNEL") as error:
+                        compiler.build(files, "AsyncFifo", {"D": depth})
+                    errors.append(str(error.exception))
+                self.assertEqual(*errors)
+                continue
+            hot = project.build(files, "AsyncFifo", {"D": depth})
+            cold = Project().build(files, "AsyncFifo", {"D": depth})
+            self.assertEqual((hot.rtl(), hot.ir()), (cold.rtl(), cold.ir()))
+            self.assertEqual(hot.rtl(), compile_source(source, {"D": depth}).rtl())
