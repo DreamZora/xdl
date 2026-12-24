@@ -55,26 +55,6 @@ impl Files {
         )
     }
 
-    fn with_timing<T>(
-        &self,
-        compile: impl FnOnce(&[(&str, &str)]) -> xdl::Result<T>,
-    ) -> Result<T, String> {
-        let mut selected = BTreeMap::new();
-        for file in &self.timing {
-            let invalid = |e| format!("{file}: E_TIMING_FILE: {e}");
-            let key = fs::canonicalize(file).map_err(invalid)?;
-            if let std::collections::btree_map::Entry::Vacant(entry) = selected.entry(key) {
-                let contents = fs::read_to_string(file).map_err(invalid)?;
-                entry.insert((file.as_str(), contents));
-            }
-        }
-        let files: Vec<_> = selected
-            .values()
-            .map(|(file, text)| (*file, text.as_str()))
-            .collect();
-        compile(&files).map_err(|e| self.diagnostic(e))
-    }
-
     fn sources(&self) -> impl Iterator<Item = &String> {
         std::iter::once(&self.top).chain(&self.libraries)
     }
@@ -90,7 +70,22 @@ impl Files {
                 return Err(format!("{path}: E_MODULE: duplicate source"));
             }
         }
-        self.with_timing(|files| project.build_with_timing(&sources, &self.top, params, files))
+        let mut selected = BTreeMap::new();
+        for file in &self.timing {
+            let invalid = |e| format!("{file}: E_TIMING_FILE: {e}");
+            let key = fs::canonicalize(file).map_err(invalid)?;
+            if let std::collections::btree_map::Entry::Vacant(entry) = selected.entry(key) {
+                let contents = fs::read_to_string(file).map_err(invalid)?;
+                entry.insert((file.as_str(), contents));
+            }
+        }
+        let files: Vec<_> = selected
+            .values()
+            .map(|(file, text)| (*file, text.as_str()))
+            .collect();
+        project
+            .build_with_timing(&sources, &self.top, params, &files)
+            .map_err(|e| self.diagnostic(e))
     }
 
     fn artifact(
@@ -115,7 +110,7 @@ impl Files {
             "timing" => root.timing_json(),
             _ => Value::String(
                 build
-                    .rtl(rtl_target(target), comments, simulation)
+                    .rtl(target, comments, simulation)
                     .map_err(|e| self.diagnostic(e))?,
             ),
         })
@@ -141,14 +136,6 @@ impl Files {
         }
         .map_err(|e| self.diagnostic(e))?;
         Ok(ExitCode::SUCCESS)
-    }
-}
-
-fn rtl_target(target: &str) -> &str {
-    if target == "rtl" {
-        "sv"
-    } else {
-        target
     }
 }
 
@@ -252,37 +239,16 @@ fn run() -> Result<ExitCode, String> {
     if matches!(target, "ir" | "signature" | "timing") && !comments {
         return Err("--no-source-comments requires an RTL target".into());
     }
-    let artifact = if !files.libraries.is_empty() || target == "signature" {
-        let build = files.build(&mut Project::default(), &params)?;
-        if let Some(mode) = vectors {
-            let graph = build.simulation_design().map_err(|e| files.diagnostic(e))?;
-            return files.replay(&graph, mode);
+    let build = files.build(&mut Project::default(), &params)?;
+    if let Some(mode) = vectors {
+        let root = &build.root().design;
+        if root.instances.is_empty() {
+            return files.replay(root, mode);
         }
-        files.artifact(&build, target, comments, sim_rtl)?
-    } else {
-        // Preserve the direct single-module path for latency-sensitive short tests.
-        let text = read_source(&files.top)?;
-        let compiled = files
-            .with_timing(|timing| xdl::compile_with_timing(&files.top, &text, &params, timing))?;
-        let graph = &compiled.design;
-        if let Some(mode) = vectors {
-            return files.replay(graph, mode);
-        }
-        match target {
-            "ir" => xdl::dump(graph),
-            "timing" => compiled.timing_json(),
-            _ => {
-                let emit = if sim_rtl {
-                    xdl::rtl::emit_sim
-                } else {
-                    xdl::rtl::emit
-                };
-                Value::String(
-                    emit(graph, rtl_target(target), comments).map_err(|e| files.diagnostic(e))?,
-                )
-            }
-        }
-    };
+        let graph = build.simulation_design().map_err(|e| files.diagnostic(e))?;
+        return files.replay(&graph, mode);
+    }
+    let artifact = files.artifact(&build, target, comments, sim_rtl)?;
     let code = match artifact {
         Value::String(rtl) => rtl,
         json => format!(

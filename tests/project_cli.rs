@@ -60,7 +60,9 @@ fn project_binding_is_independent_of_library_order() {
             .unwrap(),
         "E_MODULE",
     );
-    failure(command(&[TOP]).output().unwrap(), "E_MODULE");
+    let missing = failure(command(&[TOP]).output().unwrap(), "E_MODULE");
+    let rows = exchange(&[TOP], &["--session"], "{}", 1);
+    assert_eq!(rows[0]["error"], missing);
     failure(
         command(PAIR).args(["--emit", "timing"]).output().unwrap(),
         "E_TIMING_UNSUPPORTED",
