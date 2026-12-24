@@ -29,6 +29,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
 
+- 第五阶段验收用 `python3 -m experiments.stage5 --compiler 路径 --json 结果.json`，显式 Python 对照用 `--reference` 替代 `--compiler 路径`。需 Icarus、Yosys 和 Git。验收程序单测用 `python3 -m unittest discover -s experiments/stage5 -t .`。
 - 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。
 - `--emit sv` 和旧选项 `--emit rtl` 都生成 SystemVerilog。`--emit v` 生成 Verilog-2001。`--emit rtlil` 保留字级单元，`--emit gates` 直接生成单比特通用门网表，二者都用 `.il` 保存。扩展名不决定目标。
 - 查看图用 `python3 -m experiments.syntax examples/adder/next.xdl -P W=65 --emit ir`。对照迁移前的 RTL 和耗时用 `python3 -m experiments.syntax.compare_ir "$baseline"`，该命令会运行[从 4dfae1b 导出的基线代码](docs/ir.md#复现与开销)。

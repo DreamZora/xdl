@@ -1,6 +1,6 @@
 # 第五阶段验收单 · 从 XDL 源文件到 Rust 生成的双格式 RTL
 
-**计划，待实现。** 目标是让用户拿到一个独立可执行文件，改参数、查错误、导出两种可读 RTL，能用现有电路和独立工具验证结果。以 `c3c8662` 的源码和参考向量为起点。以下数字是 Python 对照结果和 Rust 需要达到的条件。
+**5.1 独立验收已完成。** 目标是让用户拿到一个独立可执行文件，改参数、查错误、导出两种可读 RTL，能用现有电路和独立工具验证结果。以 `c3c8662` 的源码和参考向量为起点。以下数字是 Python 对照结果和 Rust 需要达到的条件。
 
 ## 先限定要支持的输入
 
@@ -49,7 +49,7 @@ Blink 前六组跑完整短轨迹，两个长周期配置各只有 34 个启动�
 
 ## 现在可以复查清单
 
-从仓库根目录运行。此段仅核对清单和向量来源。完整外部验收程序是 5.1 的交付物。
+从仓库根目录运行。此段仅核对清单和向量来源。外部验收另见下方命令。
 
 ```sh
 python3 - <<'PY'
@@ -73,3 +73,15 @@ assert sum(actual.values()) == 1116
 print("15 configurations, 1116 vectors per format")
 PY
 ```
+
+## 5.1 外部验收
+
+在根目录执行，需要 Python 3.10+、Git、Icarus 和 Yosys。完整运行包括 30 次清单验证、每种格式各三个额外编辑、三次源码追踪对照、三次故障注入，加上四项前端诊断与域检查，共 52 项。启动向量和计数器预置的结果分别记录在每个长周期配置中。
+
+```sh
+python3 -m unittest discover -s experiments/stage5 -t .
+python3 -m experiments.stage5 --reference --json /tmp/xdl-python.json
+python3 -m experiments.stage5 --compiler ./target/release/xdl --json /tmp/xdl-rust.json
+```
+
+可用 `--only Adder --target sv` 等选项检查单个交付点，报告标为部分验收。外部程序只负责生成待测产物。[执行器](../experiments/stage5/runner.py)在空目录里传入独立源码副本，候选模式用空 PATH 运行。[参考端](../experiments/stage5/oracle.py)锁定向量内容和顺序，独立定义接口并核对综合后端口。若要有意更新预期，先审查向量差异再更新摘要。首轮 Python 参考运行 52 项均符合预期。
