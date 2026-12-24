@@ -1,0 +1,361 @@
+use super::lexer::{lex, Token};
+use super::{Block, Domain, Expr, ExprKind, Module, Name, Port, Reg, Reset, Type};
+use crate::{Error, Result, Span};
+
+pub fn parse(source: &str) -> Result<Module> {
+    let tokens = lex(source)?;
+    Parser { tokens: &tokens }.module()
+}
+
+struct Parser<'a> {
+    // The last token is an end marker and is never consumed.
+    tokens: &'a [Token<'a>],
+}
+
+impl<'a> Parser<'a> {
+    fn here(&self) -> Token<'a> {
+        self.tokens[0]
+    }
+
+    fn take(&mut self) -> Token<'a> {
+        let token = self.here();
+        self.tokens = &self.tokens[1..];
+        token
+    }
+
+    fn eat(&mut self, text: &str) -> bool {
+        if self.here().text == text {
+            self.take();
+            true
+        } else {
+            false
+        }
+    }
+
+    fn expected(&self, code: &'static str, expected: &str) -> Error {
+        let token = self.here();
+        let actual = if token.text.is_empty() {
+            "end of file"
+        } else {
+            token.text
+        };
+        Error::new(token.at, code, format!("expected {expected}, got {actual}"))
+    }
+
+    fn need(&mut self, text: &str) -> Result<()> {
+        if self.eat(text) {
+            Ok(())
+        } else {
+            Err(self.expected("E_SYNTAX", text))
+        }
+    }
+
+    fn name(&mut self) -> Result<Name> {
+        if !self.here().identifier() || self.here().reserved() {
+            return Err(self.expected("E_NAME", "an identifier"));
+        }
+        Ok(self.take().name())
+    }
+
+    fn module(&mut self) -> Result<Module> {
+        self.need("module")?;
+        let name = self.name()?;
+        let mut params = vec![];
+        if self.eat("[") {
+            loop {
+                let param = self.name()?;
+                self.need(":")?;
+                self.need("pos")?;
+                self.need("=")?;
+                params.push((param, self.expr()?));
+                if !self.eat(",") {
+                    break;
+                }
+            }
+            self.need("]")?;
+        }
+        self.need("(")?;
+        let mut ports = vec![self.port()?];
+        while self.eat(",") {
+            ports.push(self.port()?);
+        }
+        self.need(")")?;
+        self.need("{")?;
+        let constants = self.equations("const")?;
+
+        let named = self.here().text == "domain";
+        let mut domains = vec![];
+        let mut blocks = vec![];
+        if named {
+            while self.eat("domain") {
+                let id = self.name()?;
+                self.need("=")?;
+                domains.push(self.domain(id, true)?);
+            }
+            while self.eat("sync") {
+                let id = self.name()?;
+                blocks.push(self.block(Some(id), true)?);
+            }
+        } else if self.eat("sync") {
+            let id = Name {
+                text: "default".into(),
+                at: self.here().at,
+            };
+            domains.push(self.domain(id.clone(), false)?);
+            blocks.push(self.block(Some(id), false)?);
+        } else {
+            blocks.push(self.block(None, false)?);
+        }
+        let end = self.here().at;
+        self.need("}")?;
+        if !self.here().text.is_empty() {
+            return Err(self.expected("E_SYNTAX", "end of file"));
+        }
+        Ok(Module {
+            name,
+            params,
+            ports,
+            constants,
+            named,
+            domains,
+            blocks,
+            end,
+        })
+    }
+
+    fn port(&mut self) -> Result<Port> {
+        let input = self.eat("in");
+        if !input {
+            self.need("out")?;
+        }
+        let name = self.name()?;
+        self.need(":")?;
+        let ty = if input && self.eat("clock") {
+            Type::Clock
+        } else if input && self.eat("reset") {
+            Type::Reset
+        } else {
+            self.data_type()?
+        };
+        let domain = if matches!(ty, Type::Bit | Type::Uint(_)) && self.eat("@") {
+            Some(if self.here().text == "async" {
+                self.take().name()
+            } else {
+                self.name()?
+            })
+        } else {
+            None
+        };
+        Ok(Port {
+            name,
+            input,
+            ty,
+            domain,
+        })
+    }
+
+    fn data_type(&mut self) -> Result<Type> {
+        if self.eat("bit") {
+            return Ok(Type::Bit);
+        }
+        self.need("uint")?;
+        self.need("[")?;
+        let width = self.expr()?;
+        self.need("]")?;
+        Ok(Type::Uint(width))
+    }
+
+    fn domain(&mut self, name: Name, named: bool) -> Result<Domain> {
+        if !matches!(self.here().text, "rising" | "falling" | "both") {
+            return Err(self.expected("E_CLOCK", "rising, falling or both"));
+        }
+        let edge = self.take().name();
+        let clock = self.control()?;
+        self.need("reset")?;
+        let reset = if named && self.eat("none") {
+            None
+        } else {
+            let async_sync = named && self.eat("async_sync");
+            if named && !async_sync {
+                self.need("sync")?;
+            }
+            let active_high = self.eat("high");
+            if !active_high {
+                self.need("low")?;
+            }
+            Some(Reset {
+                signal: self.control()?,
+                active_high,
+                async_sync,
+            })
+        };
+        Ok(Domain {
+            name,
+            edge,
+            clock,
+            reset,
+        })
+    }
+
+    fn control(&mut self) -> Result<Name> {
+        self.need("(")?;
+        let name = self.name()?;
+        self.need(")")?;
+        Ok(name)
+    }
+
+    fn block(&mut self, domain: Option<Name>, named: bool) -> Result<Block> {
+        if domain.is_some() {
+            self.need("{")?;
+        }
+        let mut regs = vec![];
+        while self.eat("reg") {
+            if domain.is_none() {
+                return Err(self.expected("E_CLOCK", "a sync block around a register"));
+            }
+            let name = self.name()?;
+            self.need(":")?;
+            let ty = self.data_type()?;
+            let init = if self.eat("=") {
+                Some(self.expr()?)
+            } else {
+                None
+            };
+            regs.push(Reg { name, ty, init });
+        }
+        let mut levels = vec![];
+        while named && self.eat("sync_level") {
+            let name = self.name()?;
+            self.need("=")?;
+            levels.push((name, self.name()?));
+        }
+        let lets = self.equations("let")?;
+        let next = self.equations("next")?;
+        let drives = self.equations("drive")?;
+        let end = self.here().at;
+        if domain.is_some() {
+            self.need("}")?;
+        }
+        Ok(Block {
+            domain,
+            regs,
+            levels,
+            lets,
+            next,
+            drives,
+            end,
+        })
+    }
+
+    fn equations(&mut self, keyword: &str) -> Result<Vec<(Name, Expr)>> {
+        let mut assignments = vec![];
+        while self.eat(keyword) {
+            let name = self.name()?;
+            self.need("=")?;
+            assignments.push((name, self.expr()?));
+        }
+        Ok(assignments)
+    }
+
+    fn expr(&mut self) -> Result<Expr> {
+        Ok(self.expression(1, 0)?.0)
+    }
+
+    // Bound parser recursion (including redundant parentheses) and tree height
+    // separately. A long left-associative chain uses little parser stack but
+    // subsequent AST visitors and Drop traverse every link in the tree.
+    fn expression(&mut self, minimum: u8, depth: usize) -> Result<(Expr, usize)> {
+        check_depth(self.here().at, depth)?;
+        let (mut lhs, mut height) = self.atom(depth + 1)?;
+        loop {
+            let precedence = match self.here().text {
+                "|" => 2,
+                "^" => 3,
+                "&" => 4,
+                "==" | "!=" | "<" | "<=" | ">" | ">=" => 5,
+                "+" | "-" | "+&" | "+%" | "-%" => 6,
+                "*" => 7,
+                _ => break,
+            };
+            if precedence < minimum {
+                break;
+            }
+            let op = self.take();
+            let (rhs, right_height) = self.expression(precedence + 1, depth + 1)?;
+            height = height.max(right_height) + 1;
+            check_depth(op.at, height)?;
+            lhs = Expr {
+                at: op.at,
+                kind: ExprKind::Binary(op.text.into(), Box::new(lhs), Box::new(rhs)),
+            };
+        }
+        let at = self.here().at;
+        if minimum == 1 && self.eat("?") {
+            let (yes, yh) = self.expression(1, depth + 1)?;
+            self.need(":")?;
+            let (no, nh) = self.expression(1, depth + 1)?;
+            height = height.max(yh).max(nh) + 1;
+            check_depth(at, height)?;
+            lhs = Expr {
+                at,
+                kind: ExprKind::Mux(Box::new(lhs), Box::new(yes), Box::new(no)),
+            };
+        }
+        Ok((lhs, height))
+    }
+
+    fn atom(&mut self, depth: usize) -> Result<(Expr, usize)> {
+        let token = self.here();
+        let at = token.at;
+        let mut height = 0;
+        let kind = if self.eat("(") {
+            let inner = self.expression(1, depth)?;
+            self.need(")")?;
+            return Ok(inner);
+        } else if self.eat("!") {
+            let (arg, h) = self.expression(8, depth)?;
+            height = h + 1;
+            ExprKind::Not(Box::new(arg))
+        } else if token.text.starts_with(|c: char| c.is_ascii_digit()) {
+            self.take();
+            ExprKind::Number(token.text.replace('_', ""))
+        } else if token.identifier() {
+            self.take();
+            if self.eat("(") {
+                let mut args = vec![];
+                loop {
+                    let (arg, h) = self.expression(1, depth)?;
+                    height = height.max(h + 1);
+                    args.push(arg);
+                    if !self.eat(",") {
+                        break;
+                    }
+                }
+                self.need(")")?;
+                ExprKind::Call(token.text.into(), args)
+            } else {
+                ExprKind::Ref(token.text.into())
+            }
+        } else {
+            return Err(self.expected("E_SYNTAX", "an expression"));
+        };
+        check_depth(at, height)?;
+        Ok((Expr { at, kind }, height))
+    }
+}
+
+impl Token<'_> {
+    fn name(self) -> Name {
+        Name {
+            text: self.text.to_owned(),
+            at: self.at,
+        }
+    }
+}
+
+fn check_depth(at: Span, depth: usize) -> Result<()> {
+    if depth > 96 {
+        return Err(Error::new(at, "E_LIMIT", "expression exceeds 96 levels"));
+    }
+    Ok(())
+}

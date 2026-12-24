@@ -1,0 +1,210 @@
+//! Naturals stay unsized until connected to hardware of a known type.
+use super::*;
+use crate::ir::{Bin, Node};
+use crate::syntax::ExprKind;
+
+pub(super) enum Value {
+    Natural(BigUint, Span),
+    Hardware(Id),
+}
+
+impl Value {
+    pub(super) fn node(self, at: Span) -> Result<Id> {
+        match self {
+            Value::Hardware(id) => Ok(id),
+            _ => Err(Error::new(
+                at,
+                "E_TYPE",
+                "expected hardware data, got a constant",
+            )),
+        }
+    }
+
+    fn natural(self, at: Span) -> Result<BigUint> {
+        match self {
+            Value::Natural(n, _) => Ok(n),
+            _ => Err(Error::new(
+                at,
+                "E_CONST",
+                "expected a compile-time natural number",
+            )),
+        }
+    }
+}
+
+impl Builder {
+    pub(super) fn node(&mut self, at: Span, ty: Type, op: Op) -> Id {
+        let id = self.design.nodes.len();
+        self.design.nodes.push(Node { at, ty, op });
+        id
+    }
+
+    pub(super) fn natural(&mut self, e: &Expr) -> Result<BigUint> {
+        self.expr(e, None)?.natural(e.at)
+    }
+
+    pub(super) fn fit(&mut self, v: Value, ty: Type, at: Span) -> Result<Id> {
+        match v {
+            Value::Natural(n, loc) if n.bits() > ty.width() as u64 => Err(Error::new(
+                loc,
+                "E_RANGE",
+                format!("{n} does not fit {ty:?}"),
+            )),
+            Value::Natural(n, loc) => Ok(self.node(loc, ty, Op::Const(n))),
+            Value::Hardware(i) if self.design.nodes[i].ty == ty => Ok(i),
+            Value::Hardware(i) => Err(Error::new(
+                at,
+                "E_TYPE",
+                format!("expected {ty:?}, got {:?}", self.design.nodes[i].ty),
+            )),
+        }
+    }
+
+    fn pair(&mut self, a: Value, b: Value, hint: Option<Type>, at: Span) -> Result<(Id, Id, Type)> {
+        let ty = match (&a, &b) {
+            (Value::Hardware(id), _) | (_, Value::Hardware(id)) => self.design.nodes[*id].ty,
+            _ => hint.ok_or_else(|| {
+                Error::new(at, "E_TYPE", "cannot infer width of two untyped operands")
+            })?,
+        };
+        Ok((self.fit(a, ty, at)?, self.fit(b, ty, at)?, ty))
+    }
+
+    pub(super) fn expr(&mut self, e: &Expr, hint: Option<Type>) -> Result<Value> {
+        let at = e.at;
+        let id = match &e.kind {
+            ExprKind::Number(raw) => {
+                return Ok(Value::Natural(
+                    raw.parse()
+                        .map_err(|_| Error::new(at, "E_CONST", "invalid number"))?,
+                    at,
+                ))
+            }
+            ExprKind::Ref(name) => {
+                if let Some(n) = self.constants.get(name) {
+                    return Ok(Value::Natural(n.clone(), at));
+                }
+                self.reference(name, at)?
+            }
+            ExprKind::Not(arg) => {
+                let a = self.expr(arg, Some(Type::Bit))?;
+                let id = self.fit(a, Type::Bit, at)?;
+                self.node(at, Type::Bit, Op::Not(id))
+            }
+            ExprKind::Mux(c, a, b) => {
+                let cond = self.expr(c, None)?;
+                let cond = self.fit(cond, Type::Bit, at)?;
+                let yes = self.expr(a, hint)?;
+                let no = self.expr(b, hint)?;
+                let (yes, no, ty) = self.pair(yes, no, hint, at)?;
+                self.node(at, ty, Op::Mux(cond, yes, no))
+            }
+            ExprKind::Call(f, args) => return self.call(f, args, at),
+            ExprKind::Binary(op, a, b) => {
+                let lhs = self.expr(a, None)?;
+                let rhs = self.expr(b, None)?;
+                if matches!(op.as_str(), "+" | "-" | "*") {
+                    let (x, y) = (lhs.natural(at)?, rhs.natural(at)?);
+                    let n = match op.as_str() {
+                        "+" => x + y,
+                        "*" => x * y,
+                        _ if x >= y => x - y,
+                        _ => return Err(Error::new(at, "E_CONST", "negative elaboration value")),
+                    };
+                    return Ok(Value::Natural(n, at));
+                }
+                let (a, b, ty) = self.pair(lhs, rhs, None, at)?;
+                let (kind, result) = match op.as_str() {
+                    "+%" | "+&" | "-%" if ty == Type::Bit => {
+                        return Err(Error::new(
+                            at,
+                            "E_TYPE",
+                            "arithmetic requires uint operands",
+                        ))
+                    }
+                    "+%" => (Bin::AddWrap, ty),
+                    "-%" => (Bin::SubWrap, ty),
+                    "+&" => (Bin::AddWide, widen(ty.width(), 1, at)?),
+                    "&" => (Bin::And, ty),
+                    "|" => (Bin::Or, ty),
+                    "^" => (Bin::Xor, ty),
+                    "==" => (Bin::Eq, Type::Bit),
+                    "!=" => (Bin::Ne, Type::Bit),
+                    "<" => (Bin::Lt, Type::Bit),
+                    "<=" => (Bin::Le, Type::Bit),
+                    ">" => (Bin::Gt, Type::Bit),
+                    ">=" => (Bin::Ge, Type::Bit),
+                    _ => return Err(Error::new(at, "E_TYPE", format!("invalid operator {op}"))),
+                };
+                self.node(at, result, Op::Binary(kind, a, b))
+            }
+        };
+        Ok(Value::Hardware(id))
+    }
+
+    fn call(&mut self, name: &str, args: &[Expr], at: Span) -> Result<Value> {
+        let id = match (name, args) {
+            ("bits", [n]) => return Ok(Value::Natural(self.natural(n)?.bits().max(1).into(), at)),
+            ("exact_div", [x, y]) => {
+                let a = self.natural(x)?;
+                let b = self.natural(y)?;
+                if b.is_zero() || !(&a % &b).is_zero() {
+                    return Err(Error::new(
+                        at,
+                        "E_DIV",
+                        format!("expected exact division, got {a} / {b}"),
+                    ));
+                }
+                return Ok(Value::Natural(a / b, at));
+            }
+            ("slice", [v, hi, _]) | ("bit_at", [v, hi]) => {
+                let id = self.expr(v, None)?.node(at)?;
+                let width = self.design.nodes[id].ty.width();
+                let hi = self.natural(hi)?;
+                let lo = if name == "slice" {
+                    self.natural(&args[2])?
+                } else {
+                    hi.clone()
+                };
+                if hi >= width.into() || lo > hi {
+                    return Err(Error::new(
+                        at,
+                        "E_RANGE",
+                        format!("invalid slice [{hi}:{lo}] of {width} bits"),
+                    ));
+                }
+                let low = lo.to_usize().unwrap();
+                let ty = if name == "slice" {
+                    Type::Uint(hi.to_usize().unwrap() - low + 1)
+                } else {
+                    Type::Bit
+                };
+                self.node(at, ty, Op::Slice { value: id, low })
+            }
+            ("cat", [x, y]) => {
+                let a = self.expr(x, None)?.node(at)?;
+                let b = self.expr(y, None)?.node(at)?;
+                let out = widen(
+                    self.design.nodes[a].ty.width(),
+                    self.design.nodes[b].ty.width(),
+                    at,
+                )?;
+                self.node(at, out, Op::Binary(Bin::Cat, a, b))
+            }
+            _ => {
+                return Err(Error::new(
+                    at,
+                    "E_CALL",
+                    format!("unknown function or wrong arity: {name}/{}", args.len()),
+                ))
+            }
+        };
+        Ok(Value::Hardware(id))
+    }
+}
+
+fn widen(a: usize, b: usize, at: Span) -> Result<Type> {
+    a.checked_add(b)
+        .map(Type::Uint)
+        .ok_or_else(|| Error::new(at, "E_RANGE", "width overflow"))
+}

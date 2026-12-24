@@ -72,3 +72,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 - **优化**　用相同负载对照改动前后，记录工具版本、环境和重复样本。分测冷构建、增量编辑、首条诊断、首个正确输出、长跑吞吐与峰值内存。增量结果和干净构建应一致。没有可比基线时只报告测量结果。
 
 根指引只保留会改变日常操作的规则。深入调研和设计论证放入 `docs/`，反复出现且可自动判断的问题优先写成测试。
+
+## Rust 首版
+
+在仓库根运行 `cargo build --release --locked`，用 `target/release/xdl examples/adder/next.xdl -P W=65 --emit sv` 试编译。改 Rust 后先跑 `cargo fmt --check`、`cargo test --locked`、`cargo clippy --locked --all-targets -- -D warnings`。按上方第五阶段入口验证本次 release 文件，带 `--only` 或 `--target` 的运行属于部分检查。
