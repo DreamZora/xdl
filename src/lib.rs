@@ -10,6 +10,8 @@ pub struct Span {
 }
 #[derive(Debug)]
 pub struct Error {
+    /// A separate constraint file can be the primary diagnostic location.
+    pub source: Option<String>,
     pub at: Span,
     pub code: &'static str,
     pub message: String,
@@ -17,6 +19,7 @@ pub struct Error {
 impl Error {
     pub fn new(at: Span, code: &'static str, message: impl Into<String>) -> Self {
         Self {
+            source: None,
             at,
             code,
             message: message.into(),
@@ -34,17 +37,25 @@ use std::collections::BTreeMap;
 
 /// Parse and type-check one XDL module. The path is used only for source mapping.
 pub fn compile(source: &str, text: &str, params: &BTreeMap<String, BigUint>) -> Result<ir::Design> {
+    Ok(compile_with_timing(source, text, params, &[])?.design)
+}
+
+/// Constraints are checked separately and never modify the hardware graph.
+#[derive(Debug)]
+pub struct Compilation {
+    pub design: ir::Design,
+    pub timing: timing::TimingIr,
+}
+
+/// Files are explicitly selected (path, contents) pairs. No directory scan or I/O.
+pub fn compile_with_timing(
+    source: &str,
+    text: &str,
+    params: &BTreeMap<String, BigUint>,
+    files: &[(&str, &str)],
+) -> Result<Compilation> {
     let module = syntax::parse(text)?;
-    // Never allow a parsed clock requirement to disappear during lowering.
-    if let Some(first) = module.timing.first() {
-        let at = match first {
-            syntax::Timing::Clock { at, .. } | syntax::Timing::Require { at, .. } => *at,
-        };
-        return Err(Error::new(
-            at,
-            "E_TIMING_UNSUPPORTED",
-            "timing binding required",
-        ));
-    }
-    elab::build(source, &module, params)
+    let (design, constants) = elab::build(source, &module, params)?;
+    let timing = timing::check(&design, &module, &constants, files)?;
+    Ok(Compilation { design, timing })
 }

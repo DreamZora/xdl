@@ -13,7 +13,7 @@ pub fn build(
     source: &str,
     module: &Module,
     overrides: &BTreeMap<String, BigUint>,
-) -> Result<Design> {
+) -> Result<(Design, BTreeMap<String, BigUint>)> {
     let mut b = Builder {
         design: Design {
             source: source.to_owned(),
@@ -39,7 +39,7 @@ pub fn build(
         ));
         return Err(err);
     }
-    Ok(b.design)
+    Ok((b.design, b.constants))
 }
 
 struct Builder {

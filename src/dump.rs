@@ -5,11 +5,11 @@ use crate::Span;
 use num_bigint::BigUint;
 use serde_json::{json, Map, Number, Value};
 
-fn location(at: Span) -> Value {
+pub(crate) fn location(at: Span) -> Value {
     json!({"line": at.line, "column": at.column, "end_column": at.end_column})
 }
 
-fn integer(value: &BigUint) -> Value {
+pub(crate) fn integer(value: &BigUint) -> Value {
     // serde_json's arbitrary_precision keeps this numeric even beyond u128.
     Value::Number(
         value

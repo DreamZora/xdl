@@ -1,6 +1,11 @@
 //! Exact primary-clock requirements. A constraint never changes the circuit's
 //! trigger edge or supplies a simulation stimulus.
 
+mod bind;
+mod report;
+pub(crate) use bind::check;
+pub use bind::{ClockConstraint, Origin, Requirement, TimingIr, Waveform};
+
 use crate::ir::{Design, Role, Type};
 use crate::{Error, Result, Span};
 use num_bigint::{BigInt, BigUint};
@@ -27,24 +32,29 @@ fn positive(value: &BigRational, unit: &str, at: Span) -> Result<()> {
     Ok(())
 }
 
+fn seconds(value: BigRational, unit: &str, at: Span) -> Result<BigRational> {
+    let per_second: u64 = match unit {
+        "fs" => 1_000_000_000_000_000,
+        "ps" => 1_000_000_000_000,
+        "ns" => 1_000_000_000,
+        "us" => 1_000_000,
+        "ms" => 1_000,
+        _ => {
+            return Err(Error::new(
+                at,
+                "E_TIMING_UNIT",
+                format!("expected time unit, got {unit}"),
+            ))
+        }
+    };
+    Ok(value / BigInt::from(per_second))
+}
+
 impl Period {
     pub fn new(value: BigRational, unit: &str, at: Span) -> Result<Self> {
-        let per_second: u64 = match unit {
-            "fs" => 1_000_000_000_000_000,
-            "ps" => 1_000_000_000_000,
-            "ns" => 1_000_000_000,
-            "us" => 1_000_000,
-            "ms" => 1_000,
-            _ => {
-                return Err(Error::new(
-                    at,
-                    "E_TIMING_UNIT",
-                    format!("expected time unit, got {unit}"),
-                ))
-            }
-        };
+        let duration = seconds(value.clone(), unit, at)?;
         positive(&value, unit, at)?;
-        Ok(Self(value / BigInt::from(per_second)))
+        Ok(Self(duration))
     }
 
     pub fn seconds(&self) -> &BigRational {
@@ -121,12 +131,19 @@ impl<'a> PrimaryClock<'a> {
                 )
             })?;
         if !matches!(signal.role, Role::Input) || signal.ty != Type::Clock {
+            let role = match signal.role {
+                Role::Input => "input",
+                Role::Output { .. } => "output",
+                Role::Let { .. } => "combinational binding",
+                Role::Reg { .. } => "register",
+                Role::SyncLevel { .. } => "synchronizer",
+            };
             return Err(Error::new(
                 at,
                 "E_TIMING_TARGET",
                 format!(
-                    "expected clock input {}.{port}, got {:?} {:?}",
-                    design.module, signal.role, signal.ty
+                    "expected clock input {}.{port}, got {role} of type {:?} at {}:{}:{}",
+                    design.module, signal.ty, design.source, signal.at.line, signal.at.column
                 ),
             ));
         }

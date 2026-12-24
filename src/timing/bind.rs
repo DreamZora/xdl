@@ -1,0 +1,323 @@
+//! Single-module L0. Resolve constants after elaboration. Bind declarations
+//! before testing requirements so file order never grants precedence.
+use super::{seconds, Frequency, Period, PrimaryClock};
+use crate::ir::Design;
+use crate::syntax::{parse_timing, ClockSpec, Module, Name, Quantity, Timing};
+use crate::{Error, Result, Span};
+use num_bigint::{BigInt, BigUint};
+use num_rational::BigRational;
+use num_traits::Zero;
+use std::collections::BTreeMap;
+use std::fmt;
+
+#[derive(Debug)]
+pub struct Origin {
+    pub file: String,
+    pub at: Span,
+    pub kind: &'static str,
+}
+
+impl fmt::Display for Origin {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}:{}:{}", self.file, self.at.line, self.at.column)
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct Waveform {
+    pub period: Period,
+    /// Offsets from the start of the cycle in seconds. Zero is a valid rise.
+    pub rise: BigRational,
+    pub fall: BigRational,
+}
+
+pub(super) fn ns(value: &BigRational) -> BigRational {
+    value * BigInt::from(1_000_000_000)
+}
+
+impl fmt::Display for Waveform {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "{}ns ({}Hz, rise {}ns, fall {}ns)",
+            ns(self.period.seconds()),
+            self.period.frequency().hertz(),
+            ns(&self.rise),
+            ns(&self.fall)
+        )
+    }
+}
+
+#[derive(Debug)]
+pub struct ClockConstraint {
+    pub declared_at: Span,
+    pub waveform: Waveform,
+    pub default_waveform: bool,
+    pub sources: Vec<Origin>,
+}
+
+#[derive(Debug)]
+pub struct Requirement {
+    pub origin: Origin,
+    pub port: String,
+    pub operand: String,
+    pub expected: Frequency,
+    pub defined_at: Option<Span>,
+}
+
+/// Scoped to one specialization in the default scenario. Key by input port,
+/// never by frequency, declaration position, edge or consuming domain.
+#[derive(Default, Debug)]
+pub struct TimingIr {
+    pub clocks: BTreeMap<String, ClockConstraint>,
+    pub requirements: Vec<Requirement>,
+}
+
+fn decimal(q: &Quantity) -> Result<BigRational> {
+    let (whole, frac) = q.value.split_once('.').unwrap_or((&q.value, ""));
+    let invalid = || Error::new(q.at, "E_TIMING_VALUE", "invalid decimal quantity");
+    let scale = u32::try_from(frac.len()).map_err(|_| invalid())?;
+    let numerator = format!("{whole}{frac}")
+        .parse::<BigInt>()
+        .map_err(|_| invalid())?;
+    Ok(BigRational::new(numerator, BigInt::from(10).pow(scale)))
+}
+
+fn hertz(arg: &Name, constants: &BTreeMap<String, BigUint>) -> Result<Frequency> {
+    let value: BigInt = if let Some(n) = constants.get(&arg.text) {
+        n.clone().into()
+    } else {
+        arg.text.parse().map_err(|_| {
+            Error::new(
+                arg.at,
+                "E_TIMING_VALUE",
+                format!(
+                    "expected elaboration constant or natural number in hz(), got {}",
+                    arg.text
+                ),
+            )
+        })?
+    };
+    Frequency::new(BigRational::from_integer(value), "Hz", arg.at)
+}
+
+fn waveform(spec: &ClockSpec, constants: &BTreeMap<String, BigUint>) -> Result<Waveform> {
+    let period = match spec {
+        ClockSpec::Period { value, .. } => Period::new(decimal(value)?, &value.unit, value.at)?,
+        ClockSpec::Frequency(q) => Frequency::new(decimal(q)?, &q.unit, q.at)?.period(),
+        ClockSpec::Hertz(arg) => hertz(arg, constants)?.period(),
+    };
+    let (rise, fall) = if let ClockSpec::Period {
+        waveform: Some((r, f)),
+        ..
+    } = spec
+    {
+        let rise = seconds(decimal(r)?, &r.unit, r.at)?;
+        let fall = seconds(decimal(f)?, &f.unit, f.at)?;
+        if rise >= fall || &fall >= period.seconds() {
+            return Err(Error::new(
+                f.at,
+                "E_TIMING_VALUE",
+                format!(
+                    "expected 0 <= rise < fall < period, got {}ns, {}ns, {}ns",
+                    ns(&rise),
+                    ns(&fall),
+                    ns(period.seconds())
+                ),
+            ));
+        }
+        (rise, fall)
+    } else {
+        (BigRational::zero(), period.seconds() / BigInt::from(2))
+    };
+    Ok(Waveform { period, rise, fall })
+}
+
+fn in_file(mut e: Error, file: &str) -> Error {
+    e.source = Some(file.to_owned());
+    e
+}
+
+struct Scope<'a> {
+    design: &'a Design,
+    module: &'a Module,
+    constants: &'a BTreeMap<String, BigUint>,
+}
+
+impl Scope<'_> {
+    fn bind(
+        &self,
+        ir: &mut TimingIr,
+        entries: &[Timing],
+        file: &str,
+        external: bool,
+    ) -> Result<()> {
+        let d = self.design;
+        let origin = |at, attribute| Origin {
+            file: file.to_owned(),
+            at,
+            kind: if attribute {
+                "attribute"
+            } else if external {
+                "file"
+            } else {
+                "module"
+            },
+        };
+        for entry in entries {
+            match entry {
+                Timing::Clock {
+                    at,
+                    port,
+                    spec,
+                    attribute,
+                } => {
+                    let wave = waveform(spec, self.constants)?;
+                    let target = PrimaryClock::bind(
+                        d,
+                        &port.text,
+                        wave.period.clone(),
+                        if *attribute { *at } else { port.at },
+                    )?;
+                    let default_waveform = !matches!(
+                        spec,
+                        ClockSpec::Period {
+                            waveform: Some(_),
+                            ..
+                        }
+                    );
+                    let new = origin(*at, *attribute);
+                    if let Some(old) = ir.clocks.get_mut(&port.text) {
+                        if old.waveform != wave {
+                            return Err(Error::new(
+                                *at,
+                                "E_TIMING_CONFLICT",
+                                format!(
+                                    "{}.{}: {} at {} conflicts with {} at {} (parameters {:?})",
+                                    d.module,
+                                    port.text,
+                                    old.waveform,
+                                    old.sources[0],
+                                    wave,
+                                    new,
+                                    d.parameters
+                                ),
+                            ));
+                        }
+                        old.default_waveform &= default_waveform;
+                        old.sources.push(new);
+                    } else {
+                        ir.clocks.insert(
+                            target.target.port.to_owned(),
+                            ClockConstraint {
+                                declared_at: target.declared_at,
+                                waveform: wave,
+                                default_waveform,
+                                sources: vec![new],
+                            },
+                        );
+                    }
+                }
+                Timing::Require { at, hz, port } => {
+                    let expected = hertz(hz, self.constants)?;
+                    PrimaryClock::bind(d, &port.text, expected.period(), port.at)?;
+                    let defined_at = self
+                        .module
+                        .params
+                        .iter()
+                        .chain(&self.module.constants)
+                        .find(|(name, _)| name.text == hz.text)
+                        .map(|(name, _)| name.at);
+                    ir.requirements.push(Requirement {
+                        origin: origin(*at, false),
+                        port: port.text.clone(),
+                        operand: hz.text.clone(),
+                        expected,
+                        defined_at,
+                    });
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
+pub(crate) fn check(
+    design: &Design,
+    module: &Module,
+    constants: &BTreeMap<String, BigUint>,
+    files: &[(&str, &str)],
+) -> Result<TimingIr> {
+    let scope = Scope {
+        design,
+        module,
+        constants,
+    };
+    let mut ir = TimingIr::default();
+    scope.bind(&mut ir, &module.timing, &design.source, false)?;
+    let mut files = files.to_vec();
+    files.sort_unstable();
+    files.dedup();
+    for pair in files.windows(2) {
+        if pair[0].0 == pair[1].0 {
+            return Err(Error::new(
+                design.at,
+                "E_TIMING_FILE",
+                format!("different contents supplied for {}", pair[0].0),
+            ));
+        }
+    }
+    for (file, text) in files {
+        let (target, entries) = parse_timing(text).map_err(|e| in_file(e, file))?;
+        if target.text != design.module {
+            return Err(in_file(
+                Error::new(
+                    target.at,
+                    "E_TIMING_TARGET",
+                    format!("expected timing for {}, got {}", design.module, target.text),
+                ),
+                file,
+            ));
+        }
+        scope
+            .bind(&mut ir, &entries, file, true)
+            .map_err(|e| in_file(e, file))?;
+    }
+    for req in &ir.requirements {
+        let fail =
+            |code, message| in_file(Error::new(req.origin.at, code, message), &req.origin.file);
+        let clock = ir.clocks.get(&req.port).ok_or_else(|| {
+            fail(
+                "E_TIMING_TARGET",
+                format!(
+                    "no primary clock declared for {}.{}",
+                    design.module, req.port
+                ),
+            )
+        })?;
+        let actual = &clock.waveform.period;
+        if req.expected != actual.frequency() {
+            let defined = req
+                .defined_at
+                .map(|at| format!(" at {}:{}:{}", design.source, at.line, at.column))
+                .unwrap_or_default();
+            return Err(fail(
+                "E_TIMING_CONFLICT",
+                format!(
+                    "{}.{}: hz({}) = {}Hz ({}ns){} conflicts with {} at {} (clock/required = {}, parameters {:?})",
+                    design.module,
+                    req.port,
+                    req.operand,
+                    req.expected.hertz(),
+                    ns(req.expected.period().seconds()),
+                    defined,
+                    clock.waveform,
+                    clock.sources[0],
+                    actual.frequency().hertz() / req.expected.hertz(),
+                    design.parameters
+                ),
+            ));
+        }
+    }
+    Ok(ir)
+}
