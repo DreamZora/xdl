@@ -11,7 +11,7 @@ def declare(name, ram):
     ]
 
 
-def emit(name, ram, edge, trigger, reset, expression):
+def emit(name, ram, edge, trigger, reset, expression, *, target="sv"):
     # No reset loop over the array. Inhibit writes during reset and reset
     # only a registered read result. A single-bit word is still a vector.
     r, w = ram.read, ram.write
@@ -32,11 +32,14 @@ def emit(name, ram, edge, trigger, reset, expression):
     ]
     if w.mask:
         lines.append(f"    wire [{width-1}:0] {mask} = {expression(w.mask)};")
+        i = prefix + "i"
+        if target == "v":
+            lines.append(f"    integer {i};")
     lines.append(f"    always @({edge}) begin")
     if w.mask:
-        i = prefix + "i"
+        declaration = "" if target == "v" else "integer "
         lines += [
-            f"        for (integer {i} = 0; {i} < {width}; {i} = {i} + 1)",
+            f"        for ({declaration}{i} = 0; {i} < {width}; {i} = {i} + 1)",
             f"            if ({we} && {mask}[{i}]) {array}[{wa}][{i}] <= {data}[{i}];",
         ]
     else:

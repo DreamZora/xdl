@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 
+from .outputs import TARGETS
 from .project import Project
 
 
@@ -14,12 +15,13 @@ def request(project, source, libraries, line):
         raise ValueError("E_REQUEST: expected an object with optional params and emit")
     params = options.get("params", {})
     mode = options.get("emit", "check")
-    if not isinstance(params, dict) or mode not in ("check", "rtl", "ir", "signature"):
-        raise ValueError("E_REQUEST: expected parameter object and check, rtl, ir or signature")
+    modes = ("check", *TARGETS, "ir", "signature")
+    if not isinstance(params, dict) or mode not in modes:
+        raise ValueError(f"E_REQUEST: expected parameter object and one of {modes}")
     build = project.build_files(source, libraries, params)
     result = {"ok": True, "top": build.top, "rebuilt": build.rebuilt, "reused": build.reused}
-    if mode == "rtl":
-        result["rtl"] = build.rtl()
+    if mode in TARGETS:
+        result[mode] = build.rtl(target=mode)
     elif mode in ("ir", "signature"):
         result[mode] = json.loads(build.ir() if mode == "ir" else build.signature())
     return result

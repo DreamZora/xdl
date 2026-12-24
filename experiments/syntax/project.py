@@ -9,7 +9,7 @@ from .dump_ir import dump_signature, module_ir
 from .frontend import body
 from .ir import Token
 from .parser import Parser
-from .systemverilog import emit
+from .outputs import emit
 
 
 @dataclass(frozen=True, eq=False)
@@ -35,13 +35,13 @@ class Definition:
     source: Source
     design: Design
     signature: Signature
-    outputs: dict[tuple[str, bool], str] = field(default_factory=dict)
+    outputs: dict[tuple[str, bool, str], str] = field(default_factory=dict)
 
-    def rtl(self, symbol, simulation):
-        key = symbol, simulation
+    def rtl(self, symbol, simulation, target):
+        key = symbol, simulation, target
         if key not in self.outputs:
             try:
-                self.outputs[key] = emit(self.design, symbol=symbol, simulation=simulation)
+                self.outputs[key] = emit(self.design, symbol=symbol, simulation=simulation, target=target)
             except ValueError as exc:
                 raise ValueError(f"{self.source.file}:{exc} in {symbol}") from None
         return self.outputs[key]
@@ -57,8 +57,9 @@ class Build:
         self.rebuilt = tuple(n for n, entry in order.items() if entry in rebuilt)
         self.reused = tuple(n for n, entry in order.items() if entry not in rebuilt)
 
-    def rtl(self, *, simulation=False):
-        return "".join(entry.rtl(n, simulation) for n, entry in self._order.items())
+    def rtl(self, *, simulation=False, target="sv"):
+        target = "sv" if target == "rtl" else target
+        return "".join(entry.rtl(n, simulation, target) for n, entry in self._order.items())
 
     def ir(self):
         data = {

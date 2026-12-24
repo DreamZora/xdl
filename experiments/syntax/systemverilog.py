@@ -5,8 +5,13 @@ from .ir import Expr, width
 from .names import sv_id
 
 
-def fragments(node: Expr):
+SIZED = frozenset(("slice", "bit_at", "+%", "-%", "+&"))
+
+
+def fragments(node: Expr, aliases=None):
     """Alternate text and child nodes without assembling intermediate strings."""
+    if aliases is not None and node in aliases:
+        return (aliases[node],)
     op, args = node.op, node.args
     if op == "ref":
         return (sv_id(node.value.replace(".", "$")),)
@@ -18,25 +23,27 @@ def fragments(node: Expr):
         return "(", args[0], " ? ", args[1], " : ", args[2], ")"
     if op == "cat":
         return "{", args[0], ", ", args[1], "}"
-    if op in ("slice", "bit_at"):
-        return f"{node.width}'(", args[0], f" >> {node.value})"
-    if op in ("+%", "-%", "+&"):
-        # A size cast isolates the operation from its surrounding context.
-        return f"{node.width}'(", args[0], f" {op[0]} ", args[1], ")"
+    if op in SIZED:
+        # SystemVerilog uses a size cast. Verilog-2001 assigns this expression
+        # to a wire with the exact result width before another node uses it.
+        start = f"{node.width}'(" if aliases is None else "("
+        if op in ("slice", "bit_at"):
+            return start, args[0], f" >> {node.value})"
+        return start, args[0], f" {op[0]} ", args[1], ")"
     if op in ("&", "|", "^", "==", "!=", "<", "<=", ">", ">="):
         return "(", args[0], f" {op} ", args[1], ")"
     node.at.error("E_TARGET", f"unsupported operation {op}")
 
 
-def expression(root: Expr) -> str:
+def expression(root: Expr, aliases=None) -> str:
     # Left-associative chains can be deeper than Python's call stack.
     if not root.args:
-        return fragments(root)[0]
+        return fragments(root, aliases)[0]
     pending, parts = [root], []
     while pending:
         item = pending.pop()
         if isinstance(item, Expr):
-            pending.extend(reversed(fragments(item)))
+            pending.extend(reversed(fragments(item, aliases)))
         else:
             parts.append(item)
     return "".join(parts)
@@ -45,6 +52,26 @@ def expression(root: Expr) -> str:
 def decl(name, bits):
     name = sv_id(name)
     return name if bits == 1 else f"[{bits-1}:0] {name}"
+
+
+def verilog_wires(design, lines):
+    # Declare user wires before referring to them from a temporary. Each
+    # temporary can depend only on earlier temporaries in this traversal.
+    for name, wire in design.wires.items():
+        lines.append(f"    wire {decl(name, wire.width)};")
+    aliases = {}
+
+    def render(node):
+        return expression(node, aliases)
+
+    for node in design.nodes():
+        if node.op in SIZED:
+            name = f"xdl$width${len(aliases)}"
+            lines.append(f"    wire {decl(name, node.width)} = {render(node)};")
+            aliases[node] = name
+    for name, wire in design.wires.items():
+        lines.append(f"    assign {sv_id(name)} = {render(wire)};")
+    return render
 
 
 def clock_trigger(domain, simulation):
@@ -74,7 +101,9 @@ def release_chain(domain, key, trigger):
     ]
 
 
-def emit(design, *, simulation=False, symbol=None):
+def emit(design, *, simulation=False, symbol=None, target="sv"):
+    if target not in ("sv", "v"):
+        design.at.error("E_TARGET", f"unknown RTL target {target}")
     ports = [f"input wire {decl(n, width(w))}" for n, w in design.inputs.items()]
     storage = "reg" if design.latch else "wire"
     ports += [f"output {storage} {decl(n, width(w))}" for n, w in design.outputs.items()]
@@ -91,23 +120,28 @@ def emit(design, *, simulation=False, symbol=None):
     for name, inst in design.instances.items():
         for port in inst.signature.outputs:
             lines.append(f"    wire {decl(name + '$' + port.name, width(port.kind))};")
-    for n, wire in design.wires.items():
-        lines.append(f"    wire {decl(n, width(wire.kind))} = {expression(wire)};")
+    if target == "v":
+        render = verilog_wires(design, lines)
+    else:
+        render = expression
+        for n, wire in design.wires.items():
+            lines.append(f"    wire {decl(n, width(wire.kind))} = {render(wire)};")
     for name, inst in design.instances.items():
         pins = {pin: sv_id(actual) for pin, actual in inst.controls.items()}
-        pins.update((pin, expression(arg)) for pin, arg in inst.inputs.items())
+        pins.update((pin, render(arg)) for pin, arg in inst.inputs.items())
         pins.update((port.name, f"{name}${port.name}") for port in inst.signature.outputs)
         bindings = ", ".join(f".{sv_id(n)}({value})" for n, value in pins.items())
         lines.append(f"    {sv_id(inst.signature.symbol)} {sv_id(name)}({bindings});")
     if design.latch:
         cond = ("" if design.latch.high else "!") + sv_id(design.latch.gate)
-        lines += ["    always_latch begin", f"        if ({cond}) begin"]
+        process = "always @*" if target == "v" else "always_latch"
+        lines += [f"    {process} begin", f"        if ({cond}) begin"]
         for n, value in design.drives.items():
-            lines.append(f"            {sv_id(n)} <= {expression(value)};")
+            lines.append(f"            {sv_id(n)} <= {render(value)};")
         lines += ["        end", "    end"]
     else:
         for n, value in design.drives.items():
-            lines.append(f"    assign {sv_id(n)} = {expression(value)};")
+            lines.append(f"    assign {sv_id(n)} = {render(value)};")
     timing = {}
     endpoints = {key for ch in design.channels.values() for key in (ch.source, ch.destination)}
     for key, domain in design.domains.items():
@@ -126,21 +160,21 @@ def emit(design, *, simulation=False, symbol=None):
         if key in endpoints:
             timing[key] = sv_channels.Timing(edge, trigger, cond)
         for name, ram in memories:
-            lines.extend(sv_memory.emit(name, ram, edge, trigger, cond, expression))
+            lines.extend(sv_memory.emit(name, ram, edge, trigger, cond, render, target=target))
         if not names:
             continue
         lines.append(f"    always @({trigger}) begin")
         if domain.reset:
             lines.append(f"        if ({cond}) begin")
             for n in names:
-                lines.append(f"            {sv_id(n)} <= {expression(design.initial[n])};")
+                lines.append(f"            {sv_id(n)} <= {render(design.initial[n])};")
             lines.append("        end else begin")
         indent = "            " if domain.reset else "        "
         for n in names:
-            lines.append(f"{indent}{sv_id(n)} <= {expression(design.updates[n])};")
+            lines.append(f"{indent}{sv_id(n)} <= {render(design.updates[n])};")
         if domain.reset:
             lines.append("        end")
         lines.append("    end")
     for name, ch in design.channels.items():
-        lines.extend(sv_channels.emit(name, ch, timing, expression))
+        lines.extend(sv_channels.emit(name, ch, timing, render))
     return "\n".join([*lines, "endmodule", ""])

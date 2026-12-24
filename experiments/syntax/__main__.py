@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from .frontend import compile_source
+from .outputs import DIALECTS, TARGETS
 
 
 def main():
@@ -12,13 +13,13 @@ def main():
     cli.add_argument("source", type=Path)
     cli.add_argument("--lib", type=Path, action="append", default=[], metavar="FILE",
                      help="additional XDL module (repeat for each source)")
-    cli.add_argument("--emit", choices=("rtl", "ir", "signature"), default="rtl",
-                     help="SystemVerilog (default) or JSON IR / signature")
+    cli.add_argument("--emit", choices=(*TARGETS, "ir", "signature"), default="rtl",
+                     help="SystemVerilog (rtl or sv, default), Verilog-2001 (v), or JSON IR / signature")
     cli.add_argument("--sim-rtl", action="store_true", help="allow simulation-only dual-edge RTL")
     cli.add_argument("-P", dest="params", metavar="NAME=VALUE", action="append", default=[])
     cli.add_argument("-o", "--output", type=Path)
     args = cli.parse_args()
-    if args.emit != "rtl" and args.sim_rtl:
+    if args.emit not in DIALECTS and args.sim_rtl:
         cli.error("--sim-rtl only applies to RTL output")
     params = {}
     for item in args.params:
@@ -38,7 +39,7 @@ def main():
             elif args.emit == "signature":
                 code = build.signature()
             else:
-                code = build.rtl(simulation=args.sim_rtl)
+                code = build.rtl(simulation=args.sim_rtl, target=args.emit)
         else:
             code = single(args, params)
         if args.output:
@@ -58,7 +59,7 @@ def single(args, params):
     if args.emit == "signature":
         from .dump_ir import dump_signature
         return dump_signature(design.signature(), args.source)
-    return design.rtl(simulation=args.sim_rtl)
+    return design.rtl(simulation=args.sim_rtl, target=args.emit)
 
 
 if __name__ == "__main__":
