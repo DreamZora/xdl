@@ -144,3 +144,55 @@ fn exponential_fanout_fails_before_materializing_the_model() {
     assert_eq!(build.definitions.len(), 41);
     assert_eq!(build.simulation_design().unwrap_err().code, "E_TARGET");
 }
+
+#[test]
+fn oversized_child_value_points_to_the_child_definition() {
+    let build = project(
+        "module Top(in x:bit,out y:bit) {
+            inst u=Wide(x=x)
+            drive y=u.y
+        }",
+        "module Wide(in x:bit,out y:bit,out ignored:uint[1048577]) {
+            drive y=x
+            drive ignored=0
+        }",
+    );
+    let error = build.simulation_design().unwrap_err();
+    assert_eq!(error.code, "E_TARGET");
+    assert_eq!(error.source.as_deref(), Some("leaf.xdl"));
+    assert_eq!(error.at.line, 3);
+    assert!(error.message.contains("Wide"));
+}
+
+#[test]
+fn long_chain_replays_after_a_cache_hit() {
+    let mut sources = BTreeMap::from([(
+        "leaf".into(),
+        "module M0(in x:bit,out y:bit){drive y=!x}".into(),
+    )]);
+    for i in 1..=255 {
+        let prev = i - 1;
+        sources.insert(
+            i.to_string(),
+            format!(
+                "module M{i}(in x:bit,out y:bit){{
+                inst u=M{prev}(x=x)
+                drive y=u.y
+            }}"
+            ),
+        );
+    }
+    let mut project = Project::default();
+    for rebuilt in [256, 0] {
+        let build = project.build(&sources, "255", &Default::default()).unwrap();
+        assert_eq!(build.rebuilt.len(), rebuilt);
+        let design = build.simulation_design().unwrap();
+        let mut sim = Interpreter::new(&design).unwrap();
+        for v in 0..=1 {
+            assert_eq!(
+                sim.step(&pins(&[("x", v)])).unwrap().after,
+                pins(&[("y", 1 - v)])
+            );
+        }
+    }
+}

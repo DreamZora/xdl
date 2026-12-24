@@ -65,6 +65,13 @@ impl Build {
             let mut records = 1usize + d.nodes.len() + d.signals.len();
             let mut names = d.signals.iter().map(|s| s.name.len()).sum::<usize>();
             for node in &d.nodes {
+                // After inlining the top source path would mask the actual
+                // definition of any out-of-range child operation.
+                super::check_width(node).map_err(|mut e| {
+                    e.source = Some(d.source.clone());
+                    e.message.push_str(&format!(" in {key}"));
+                    e
+                })?;
                 if let Op::Ref(name) = &node.op {
                     names = names.saturating_add(name.len());
                 }

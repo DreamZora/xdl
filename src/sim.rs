@@ -123,6 +123,19 @@ impl<'a> Interpreter<'a> {
     }
 }
 
+// A syntactically tiny subtraction (0 -% 1) can materialize a value
+// as wide as its elaborated type. Bound per-value allocation here.
+fn check_width(node: &crate::ir::Node) -> Result<()> {
+    if node.ty.width() > 1 << 20 {
+        return Err(Error::new(
+            node.at,
+            "E_TARGET",
+            "interpreter values are limited to 1048576 bits",
+        ));
+    }
+    Ok(())
+}
+
 impl<'a> Circuit<'a> {
     fn new(design: &'a Design, explicit_clocks: bool) -> Result<Self> {
         if let Some(instance) = design.instances.first() {
@@ -162,15 +175,7 @@ impl<'a> Circuit<'a> {
             locations.insert(s.name.as_str(), location);
         }
         for (id, node) in design.nodes.iter().enumerate() {
-            // A syntactically tiny subtraction (0 -% 1) can materialize a value
-            // as wide as its elaborated type. Bound per-value allocation here.
-            if node.ty.width() > 1 << 20 {
-                return Err(Error::new(
-                    node.at,
-                    "E_TARGET",
-                    "interpreter values are limited to 1048576 bits",
-                ));
-            }
+            check_width(node)?;
             match &node.op {
                 Op::Ref(name) => {
                     let &slot = locations.get(name.as_str()).ok_or_else(|| {
