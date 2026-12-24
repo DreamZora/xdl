@@ -68,3 +68,78 @@ python3 -m experiments.stage6c --compiler target/release/xdl --json target/6c.js
 编译器修订 `d00e029`，Rust 1.93.1，Linux x86-64，Python 3.14.4。普通 release 与静态候选的 [22 项结果](measurements/stage-6c-acceptance.csv)一致，10 个正例和 12 个负例均满足预期。三入口合并后，忽略硬件源位置的 IR 相同，关闭来源注释的 SV、Verilog-2001 逐字节一致，4 拍短测与独立预期一致。保留板卡频率，改 `BLINK_HZ=12500000` 可在两个非复位沿后观察第一次翻转。改名并加约束后的 LevelBridge 通过 [59 个独立事件](../examples/clocks/level.jsonl)，非法跨域直连仍被拒绝。
 
 静态 PIE 为 2,709,688 字节，`readelf -l -d` 未见 `INTERP` 或 `NEEDED`。清空环境后可读取三种声明并生成报告。静态版 SHA-256 为 `1d4577d01ad7ce3ee89659bf584e2ed9502103789a3a9c607fe82c4b2bd774e4`，普通版为 `689644b7e8bd12b86795961a03573d2a95e36429735471b6212fa4558e3d1cfe`。
+
+### 跨阶段回归
+
+使用同一静态候选，Icarus 12.0、Yosys 0.52、LLVM 21.1.8。Rust 格式检查、Clippy 和 73 项测试通过。Python 语法、第五阶段、6a、6b、6c、ORC、代理重放单测分别通过 113、15、18、7、10、8、5 项。旧版时钟与触发沿专项通过。
+
+- [第五阶段](stage-5.md)通过 52 项。两种 RTL 和 [6a 解释器](stage-6a.md)各通过 36 组、3,746 个共同样本及 190 个嵌套位宽样本。解释器另通过 65 位加法器 50 个样本、3 个故障与 1,188 个旧首稿样本。
+- [6b 事件回归](stage-6b.md)通过 38 项，三条路径各核对 210 个事件。解释器扩充集 89 组、26,718 个事件，其中 26,640 个有独立数值预期，另 78 个复位前准备事件仅查结构。
+- [外置 ORC](../experiments/orc/README.md)通过 9 个配置、930 个二态样本和 3 个故障。单文件版仍默认使用解释器。
+
+## 性能基线
+
+2026-12-24，Ryzen 9 7945HX，Linux x86-64，固定逻辑 CPU 13。跨版本测量将 [6b 静态版](stage-6b.md#实测结果)和本次静态版交错运行，分别标作 baseline 和 candidate。全部时间单位为 ms。P95 取 101 次中的第 96 项。配对差先逐轮相减再取中位数，波动取同轮两次基线之差的绝对值中位数。
+
+**Blink 加载约束。** [101 轮](measurements/stage-6c-blink.csv)均使用 0.4.0，随机排列四次启动。先核对有无板文件的硬件图、SV 和仿真结果，再测从启动到收完 SV 并退出的耗时。加载板文件的配对差为 +0.015，低于重复基线波动 0.068。这个负载无法分辨稳定的额外开销。
+
+| 方式 | P50 | P95 |
+| --- | ---: | ---: |
+| 默认 Blink | 1.818 | 2.157 |
+| 默认 Blink 重复 | 1.818 | 2.159 |
+| 50 MHz 板文件 | 1.860 | 2.161 |
+| 100 MHz 冲突，计至首条完整诊断 | 0.642 | 0.911 |
+
+冲突另查报错位置、两处频率、退出码和空标准输出。该行计时结束得更早，不能直接与生成完整 SV 的耗时相比。
+
+**短测与首错。** [Fifo2 逐轮数据](measurements/stage-6c-short.csv)沿用 [6a 的检查强度](stage-6a.md#从编辑到短测结果)。每格为 P50 / P95。首错列入原始 192 拍激励，在第 7 拍沿前发现错误。
+
+| 任务 | 解释器 0.3.0 | 解释器 0.4.0 | SV + Icarus 0.3.0 | SV + Icarus 0.4.0 |
+| --- | ---: | ---: | ---: | ---: |
+| 首次入队 | 2.385 / 3.019 | 2.392 / 3.055 | 17.944 / 25.262 | 17.177 / 25.521 |
+| 填满两槽 | 2.416 / 3.136 | 2.434 / 3.112 | 18.085 / 23.956 | 17.747 / 24.050 |
+| 完整 192 拍 | 7.924 / 11.894 | 7.762 / 11.750 | 18.334 / 26.384 | 18.419 / 26.049 |
+| 首错 | 2.603 / 3.467 | 2.564 / 3.225 | 17.876 / 24.364 | 18.356 / 24.112 |
+
+**长重放。** [378 条记录](measurements/stage-6c-long.csv)覆盖三种电路、解释器、外置 ORC、SV + Icarus 各 1、16、256 遍，每档 7 对。沿用 [6b 的分段计时和逐条核对](../experiments/orc/MEASURE.md)，记录启动到前两条结果、同模型复用、改源码重编和峰值内存。下表列出最长档的端到端中位数，包含工具启动和输入输出。每格为 0.3.0 → 0.4.0。
+
+| 电路及复用样本数 | 解释器 | 外置 ORC | SV + Icarus |
+| --- | ---: | ---: | ---: |
+| Counter，24,576 | 188.818 → 206.679 | 230.625 → 239.904 | 102.056 → 100.014 |
+| Adder，12,800 | 108.613 → 105.772 | 161.250 → 168.398 | 88.622 → 99.526 |
+| Fifo2，49,152 | 579.899 → 557.500 | 479.338 → 457.089 | 302.376 → 287.112 |
+
+**复查退化。** 对首轮中位数相对增幅最大的四组再做 [21 轮三次交错测量](measurements/stage-6c-recheck.csv)。每轮包含两次旧版和一次新版。两版在三个电路上生成的 SV 逐字节相同。
+
+| 电路、路径和复用样本数 | 初测增幅 | 复测配对差 | 重复基线波动 | 新版较慢轮数 |
+| --- | ---: | ---: | ---: | ---: |
+| Fifo2，SV，3,072 | 44.0% | +0.063 | 1.283 | 12/21 |
+| Adder，解释器，800 | 13.0% | +0.008 | 0.231 | 11/21 |
+| Adder，SV，12,800 | 12.3% | +0.651 | 2.811 | 14/21 |
+| Counter，解释器，24,576 | 9.5% | +5.100 | 4.293 | 18/21 |
+
+Counter 的差异集中在管道重放段。冷启动配对差为 −0.154，同模型复用为 +5.053，此时主钟检查已经结束。追加 [21 轮普通文件对照](measurements/stage-6c-counter.csv)，输入及完整输出与管道版相同，改成整文件读写，进程退出后再逐字节核对。进程墙钟配对差为 +0.003，重复基线波动 0.063。更换传输和核对时机后未复现相同幅度的差异。保留管道退化记录，暂无法区分进程调度、序列化与求值的贡献。[7d.1](roadmap.md#7d-第一轮系统性性能优化)分测内核和传输时保留这个用例。
+
+**体积和内存。** 静态版增加 176,696 字节（6.98%），其中 GNU `size` 的 text 增加 153,680 字节。最长档解释器峰值 RSS 中位数从 Counter、Fifo2 的 1,612 KiB 和 Adder 的 1,668 KiB 增至 1,860 KiB。三个电路都没加载板文件，不能按约束条数解释这部分增长。以上为功能迭代基线，不据此切换引擎。
+
+### 复现测量
+
+从仓库根目录运行，使用上文版本的工具、可用的逻辑核、GNU time 及[外置 ORC 依赖](../experiments/orc/README.md)。留存的旧二进制摘要与 6b 记录相符。以下演示重新构建两个固定修订，构建路径和工具链可能影响摘要。
+
+```sh
+set -e
+mkdir -p target/stage6c
+out=target/stage6c
+for rev in 8a49f4e d00e029; do
+    dir=$(mktemp -d)
+    git archive "$rev" | tar -x -C "$dir"
+    (cd "$dir" && RUSTFLAGS="-C target-feature=+crt-static" cargo build --locked --release --target x86_64-unknown-linux-gnu)
+    cp "$dir/target/x86_64-unknown-linux-gnu/release/xdl" "$out/$rev"
+done
+old="$out/8a49f4e"
+bin="$out/d00e029"
+taskset -c 13 python3 -m experiments.stage6c.measure --compiler "$bin" --rounds 101 --csv "$out/blink.csv"
+taskset -c 13 python3 -m experiments.stage6c.compare --baseline "$old" --compiler "$bin" --out "$out/pairs"
+taskset -c 13 python3 -m experiments.stage6c.recheck --baseline "$old" --compiler "$bin" --csv "$out/recheck.csv"
+taskset -c 13 python3 -m experiments.stage6c.counter --baseline "$old" --compiler "$bin" --csv "$out/counter.csv"
+```
