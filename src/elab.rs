@@ -1,4 +1,5 @@
 //! Resolve constants and checked hardware expressions before exporting any RTL.
+mod clocks;
 mod expr;
 
 use crate::ir::{Design, Id, Op, Role, Signal, Type};
@@ -27,6 +28,7 @@ pub fn build(
         constants: BTreeMap::new(),
         index: BTreeMap::new(),
         pending: BTreeSet::new(),
+        owner: None,
     };
     if let Err(mut err) = b.module(module, overrides) {
         err.message.push_str(&format!(
@@ -43,7 +45,8 @@ struct Builder {
     names: BTreeSet<String>,
     constants: BTreeMap<String, BigUint>,
     index: BTreeMap<String, usize>,
-    // Only during elaboration. Every output must receive exactly one definition.
+    owner: Option<String>,
+    // No unassigned output or register may leave elaboration.
     pending: BTreeSet<String>,
 }
 
@@ -67,7 +70,7 @@ impl Builder {
             name: name.text.clone(),
             at: name.at,
             ty,
-            domain: None,
+            domain: self.owner.clone(),
             role,
         });
         Ok(())
@@ -137,28 +140,44 @@ impl Builder {
             let value = self.natural(expr)?;
             self.constants.insert(name.text.clone(), value);
         }
-        if !m.domains.is_empty() {
-            return Err(Error::new(
-                m.domains[0].edge.at,
-                "E_TARGET",
-                "expected combinational module",
-            ));
+        self.clocks(m)?;
+        // All old register values exist before checking any update equation.
+        for block in &m.blocks {
+            self.owner = block.domain.as_ref().map(|d| d.text.clone());
+            for reg in &block.regs {
+                let ty = self.ty(&reg.ty)?;
+                let init = reg.init.as_ref().ok_or_else(|| {
+                    Error::new(reg.name.at, "E_RESET", "expected register reset value")
+                })?;
+                let value = self.natural(init)?;
+                let reset = self.fit(expr::Value::Natural(value, init.at), ty, init.at)?;
+                self.signal(
+                    &reg.name,
+                    ty,
+                    Role::Reg {
+                        reset,
+                        next: Id::MAX,
+                    },
+                )?;
+                self.pending.insert(reg.name.text.clone());
+            }
         }
         for block in &m.blocks {
+            self.owner = block.domain.as_ref().map(|d| d.text.clone());
             for (name, expr) in &block.lets {
                 let bind = self.expr(expr, None)?.node(expr.at)?;
                 self.signal(name, self.design.nodes[bind].ty, Role::Let { bind })?;
             }
-            if let Some((name, _)) = block.next.first() {
-                return Err(Error::new(name.at, "E_CLOCK", "next requires a register"));
+            for (name, expr) in &block.next {
+                self.assign(name, expr, true)?;
             }
             for (name, expr) in &block.drives {
-                self.assign(name, expr)?;
+                self.assign(name, expr, false)?;
             }
         }
         if !self.pending.is_empty() {
             return Err(Error::new(
-                m.end,
+                m.blocks.last().map_or(m.end, |b| b.end),
                 "E_MISSING",
                 format!("missing definition for {:?}", self.pending),
             ));
@@ -166,17 +185,22 @@ impl Builder {
         Ok(())
     }
 
-    fn assign(&mut self, name: &Name, expr: &Expr) -> Result<()> {
-        let &i = self.index.get(&name.text).ok_or_else(|| {
-            Error::new(name.at, "E_NAME", format!("unknown output {}", name.text))
-        })?;
-        let s = &self.design.signals[i];
-        if !matches!(s.role, Role::Output { .. }) {
-            return Err(Error::new(
+    fn assign(&mut self, name: &Name, expr: &Expr, register: bool) -> Result<()> {
+        let expected = if register { "register" } else { "output" };
+        let wrong = || {
+            Error::new(
                 name.at,
                 "E_NAME",
-                format!("{} is not an output", name.text),
-            ));
+                format!("expected {expected}, got {}", name.text),
+            )
+        };
+        let &i = self.index.get(&name.text).ok_or_else(wrong)?;
+        let s = &self.design.signals[i];
+        if !matches!(
+            (&s.role, register),
+            (Role::Output { .. }, false) | (Role::Reg { .. }, true)
+        ) {
+            return Err(wrong());
         }
         if !self.pending.remove(&name.text) {
             return Err(Error::new(
@@ -187,8 +211,12 @@ impl Builder {
         }
         let ty = s.ty;
         let value = self.expr(expr, Some(ty))?;
-        let drive = self.fit(value, ty, expr.at)?;
-        self.design.signals[i].role = Role::Output { drive };
+        let id = self.fit(value, ty, expr.at)?;
+        match &mut self.design.signals[i].role {
+            Role::Reg { next, .. } => *next = id,
+            Role::Output { drive } => *drive = id,
+            _ => unreachable!("checked assignment target"),
+        }
         Ok(())
     }
 
@@ -203,6 +231,9 @@ impl Builder {
             Type::Clock => return Err(Error::new(at, "E_CLOCK", "clock used as data")),
             Type::Reset => return Err(Error::new(at, "E_RESET", "reset used as data")),
             _ => (),
+        }
+        if self.design.domains.values().any(|d| d.reset == name) {
+            return Err(Error::new(at, "E_RESET", "reset used as data"));
         }
         Ok(self.node(at, s.ty, Op::Ref(name.to_owned())))
     }
