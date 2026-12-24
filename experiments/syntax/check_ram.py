@@ -5,9 +5,9 @@ from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
 
-from .check import synthesize
+from .check import run_tb, synthesize
 from .frontend import compile_source
-from .verify_rtl import ROOT, run
+from .verify_rtl import ROOT, run, target_arg, write_dut, yosys_read
 
 
 POLICIES = ("read_old", "read_new", "read_now")
@@ -131,21 +131,21 @@ endmodule
 """
 
 
-def structure(work, width, depth, policy):
+def structure(work, width, depth, policy, target="sv"):
     run(work, "yosys", "-q", "-p",
-        "read_verilog -sv dut.sv; hierarchy -check -top Ram; proc; opt; memory_dff; "
+        f"{yosys_read(target)}; hierarchy -check -top Ram; proc; opt; memory_dff; "
         "memory_share; memory_collect; opt_clean; check -assert; write_json ram.json")
     cells = json.loads((work / "ram.json").read_text())["modules"]["Ram"]["cells"].values()
     memories = [c["parameters"] for c in cells if c["type"] == "$mem_v2"]
     shapes = [tuple(int(p[k], 2) for k in ("SIZE", "WIDTH", "RD_PORTS", "WR_PORTS")) for p in memories]
     if policy != "clear_array" and shapes != [(depth, width, 1, 1)]:
         raise AssertionError(f"{policy} expected one {depth}x{width} 1R1W memory, got {shapes}")
-    total, dffs = synthesize(work, "Ram")
+    total, dffs = synthesize(work, "Ram", target)
     print(f"Ram {policy} W={width} D={depth}: (depth,width,reads,writes)={shapes}, "
           f"{total} generic cells, {dffs} DFFs")
 
 
-def verify(work, source):
+def verify(work, source, target="sv"):
     configs = samples = 0
     for depth in (1, 3, 5, 8, 9):
         for width in (1, 8, 17):
@@ -153,24 +153,26 @@ def verify(work, source):
                 variant = select_mode(source, policy)
                 design = compile_source(variant, {"D": depth, "W": width})
                 bench, count = testbench(width, depth, policy)
-                (work / "dut.sv").write_text(design.rtl())
+                write_dut(work, design.rtl(target=target), target)
                 (work / "tb.sv").write_text(bench)
                 try:
-                    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
-                    if "PASS" not in run(work, "vvp", "sim").splitlines():
-                        raise RuntimeError("incomplete simulation")
+                    run_tb(work, target)
                 except RuntimeError as exc:
                     raise RuntimeError(f"Ram {policy} W={width} D={depth}: {exc}") from exc
                 configs += 1
                 samples += count
                 if width == 8 and depth in (5, 8):
-                    structure(work, width, depth, policy)
+                    structure(work, width, depth, policy, target)
         if depth in (5, 8):
-            (work / "dut.sv").write_text(clear_array(8, depth))
-            structure(work, 8, depth, "clear_array")
+            write_dut(work, clear_array(8, depth), target)
+            structure(work, 8, depth, "clear_array", target)
     print(f"Ram: {configs} configurations, {samples} samples and synthesis checks passed")
 
 
-if __name__ == "__main__":
+def main(target="sv"):
     with TemporaryDirectory() as tmp:
-        verify(Path(tmp), (ROOT / "examples/storage/ram.xdl").read_text())
+        verify(Path(tmp), (ROOT / "examples/storage/ram.xdl").read_text(), target)
+
+
+if __name__ == "__main__":
+    main(target_arg(__doc__))

@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from .check import simulate, synthesize
 from .frontend import compile_source
-from .verify_rtl import ROOT, run
+from .verify_rtl import ROOT, run, target_arg, write_dut, yosys_read
 
 
 DEPTHS = (1, 2, 3, 5, 8, 9)
@@ -69,10 +69,10 @@ def vectors(width, depth):
         yield tick(0, 1)  # Drain even if the producer had a pending word.
 
 
-def structure(work, name):
+def structure(work, name, target="sv"):
     # Inspect memory ports before synthesis maps storage into generic cells.
     run(work, "yosys", "-q", "-p",
-        f"read_verilog -sv dut.sv; hierarchy -check -top {name}; proc; opt; "
+        f"{yosys_read(target)}; hierarchy -check -top {name}; proc; opt; "
         "memory_collect; check -assert; write_json memory.json")
     module = json.loads((work / "memory.json").read_text())["modules"][name]
     shapes = []
@@ -82,11 +82,11 @@ def structure(work, name):
                 int(cell["parameters"][key], 2) for key in ("SIZE", "WIDTH", "RD_PORTS", "WR_PORTS")
             )
             shapes.append(f"{size}x{width}:{reads}R{writes}W")
-    cells, dffs = synthesize(work, name)
+    cells, dffs = synthesize(work, name, target)
     return ",".join(shapes) or "none", cells, dffs
 
 
-def main():
+def main(target="sv"):
     source = (ROOT / "examples/storage/fifo.xdl").read_text()
     total = 0
     with TemporaryDirectory() as tmp:
@@ -96,12 +96,12 @@ def main():
             for width in WIDTHS:
                 try:
                     design = compile_source(source, {"W": width, "D": depth})
-                    (work / "dut.sv").write_text(design.rtl())
+                    write_dut(work, design.rtl(target=target), target)
                     samples = list(vectors(width, depth))
-                    simulate(work, design, samples)
+                    simulate(work, design, samples, target)
                     total += len(samples)
                     if width == 8:
-                        shape, cells, dffs = structure(work, design.name)
+                        shape, cells, dffs = structure(work, design.name, target)
                         if shape != f"{depth}x{width}:1R1W":
                             raise RuntimeError(f"unexpected storage {shape}")
                         print(f"{depth:9}", shape, cells, dffs)
@@ -111,4 +111,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(target_arg(__doc__))

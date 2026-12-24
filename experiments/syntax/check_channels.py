@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .check import run_tb
 from .frontend import compile_source
-from .verify_rtl import ROOT, run
+from .verify_rtl import ROOT, run, target_arg, write_dut, yosys_read
 
 
 def testbench(module, width, depth):
@@ -155,14 +156,12 @@ endmodule
 """
 
 
-def verify(work, module, width, depth, rtl):
-    (work / "dut.sv").write_text(rtl)
+def verify(work, module, width, depth, rtl, target="sv"):
+    write_dut(work, rtl, target)
     (work / "tb.sv").write_text(testbench(module, width, depth))
-    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
-    if "PASS" not in run(work, "vvp", "sim").splitlines():
-        raise RuntimeError("channel testbench did not finish")
+    run_tb(work, target)
     run(work, "yosys", "-q", "-p",
-        f"read_verilog -sv dut.sv; hierarchy -check -top {module}; flatten; proc; opt; "
+        f"{yosys_read(target)}; hierarchy -check -top {module}; flatten; proc; opt; "
         "memory_collect; check -assert; write_json before.json; "
         f"synth -top {module} -noabc; check -assert; write_json after.json")
 
@@ -181,7 +180,7 @@ def verify(work, module, width, depth, rtl):
     return f"memories={memories}, cells={sum(cells.values())}, DFFs={flops}"
 
 
-def main():
+def main(target="sv"):
     examples = ROOT / "examples/storage"
     jobs = [("event", "EventBridge", 1, 1)]
     jobs.extend(("async_fifo", "AsyncFifo", w, d) for d in (2, 4, 8) for w in (1, 8, 17))
@@ -191,12 +190,12 @@ def main():
             params = {"W": width, "D": depth} if name != "event" else {}
             source = (examples / f"{name}.xdl").read_text()
             try:
-                rtl = compile_source(source, params).rtl()
-                result = verify(Path(tmp), module, width, depth, rtl)
+                rtl = compile_source(source, params).rtl(target=target)
+                result = verify(Path(tmp), module, width, depth, rtl, target)
             except (RuntimeError, ValueError) as exc:
                 raise SystemExit(f"{label}: {exc}") from exc
             print(f"{label}: simulation and synthesis passed, {result}")
 
 
 if __name__ == "__main__":
-    main()
+    main(target_arg(__doc__))

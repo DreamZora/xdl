@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .check import run_tb
 from .project import Project
-from .verify_rtl import ROOT, run
+from .verify_rtl import ROOT, run, target_arg, write_dut, yosys_read
 
 
 WIDTHS = (8, 16) * 32
@@ -98,14 +99,12 @@ endmodule
 """
 
 
-def verify(work, rtl):
-    (work / "dut.sv").write_text(rtl)
+def verify(work, rtl, target="sv"):
+    write_dut(work, rtl, target)
     (work / "tb.sv").write_text(testbench())
-    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
-    if "PASS" not in run(work, "vvp", "sim").splitlines():
-        raise RuntimeError("incomplete counter bank simulation")
+    run_tb(work, target)
     run(work, "yosys", "-q", "-p",
-        "read_verilog -sv dut.sv; hierarchy -check -top Bank; proc; check -assert; "
+        f"{yosys_read(target)}; hierarchy -check -top Bank; proc; check -assert; "
         "write_json bank.json; synth -top Bank -noabc; check -assert")
     modules = json.loads((work / "bank.json").read_text())["modules"]
     if set(modules) != {"Bank", *EXPECTED}:
@@ -116,7 +115,7 @@ def verify(work, rtl):
         raise AssertionError(f"expected {EXPECTED}, got {counts}")
 
 
-def check_pair(work):
+def check_pair(work, target="sv"):
     """Replay the same stimuli after edits without reusing simulator state."""
     files = {name: (ROOT / "examples" / name).read_text() for name in (
         "hierarchy/Pair.xdl", "hierarchy/Lane.xdl", "counter/next.xdl"
@@ -127,10 +126,10 @@ def check_pair(work):
         snapshot["counter/next.xdl"] = files["counter/next.xdl"].replace(
             "count +% 1", f"count +% {stride}")
         build = project.build(snapshot, "Pair", {"W": width})
-        rtl = build.rtl()
-        if rtl != Project().build(snapshot, "Pair", {"W": width}).rtl():
+        rtl = build.rtl(target=target)
+        if rtl != Project().build(snapshot, "Pair", {"W": width}).rtl(target=target):
             raise AssertionError("incremental RTL differs from clean build")
-        (work / "dut.sv").write_text(rtl)
+        write_dut(work, rtl, target)
         (work / "tb.sv").write_text(f"""
 module tb;
     logic clk = 0, rst, en_a, en_b;
@@ -158,20 +157,22 @@ module tb;
     end
 endmodule
 """)
-        run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
-        if "PASS" not in run(work, "vvp", "sim").splitlines():
-            raise RuntimeError(f"incomplete Pair simulation W={width} stride={stride}")
+        run_tb(work, target)
         run(work, "yosys", "-q", "-p",
-            "read_verilog -sv dut.sv; hierarchy -check -top Pair; synth -top Pair -noabc; check -assert")
+            f"{yosys_read(target)}; hierarchy -check -top Pair; synth -top Pair -noabc; check -assert")
 
 
-if __name__ == "__main__":
+def main(target="sv"):
     counter = (ROOT / "examples/counter/next.xdl").read_text()
     build = Project().build({"bank.xdl": bank(), "counter.xdl": counter}, "Bank")
     if set(build.definitions) != {"Bank", *EXPECTED}:
         raise AssertionError(f"unexpected specializations: {sorted(build.definitions)}")
     with TemporaryDirectory() as tmp:
-        verify(Path(tmp), build.rtl())
-        check_pair(Path(tmp))
+        verify(Path(tmp), build.rtl(target=target), target)
+        check_pair(Path(tmp), target)
     print("Pair: 4 snapshots, 2120 samples and synthesis passed")
     print("Bank: 2 counter definitions, 64 independent instances, both wraps and synthesis passed")
+
+
+if __name__ == "__main__":
+    main(target_arg(__doc__))

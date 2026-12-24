@@ -76,17 +76,46 @@ def run(directory, *args):
     return result.stdout
 
 
-def verify():
+def target_option(parser):
+    parser.add_argument("--target", choices=("sv", "v"), default="sv",
+                        help="DUT dialect, SystemVerilog (sv, default) or Verilog-2001 (v)")
+
+
+def target_arg(description):
+    parser = argparse.ArgumentParser(description=description)
+    target_option(parser)
+    return parser.parse_args().target
+
+
+def check_language(work, target, stem="dut"):
+    # Parse the DUT alone: the SystemVerilog testbench must not relax its dialect.
+    language = {"sv": "-g2012", "v": "-g2001"}[target]
+    run(work, "iverilog", language, "-tnull", f"{stem}.{target}")
+
+
+def write_dut(work, rtl, target, stem="dut"):
+    (work / f"{stem}.{target}").write_text(rtl)
+    check_language(work, target, stem)
+
+
+def yosys_read(target, stem="dut"):
+    mode = {"sv": " -sv", "v": ""}[target]
+    return f"read_verilog{mode} {stem}.{target}"
+
+
+def verify(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("variants", nargs="+", choices=["next", "clocked", "step"])
-    variants = cli.parse_args().variants
+    target_option(cli)
+    args = cli.parse_args(argv)
+    variants, target = args.variants, args.target
     missing = [name for name in ("iverilog", "vvp", "yosys") if not shutil.which(name)]
     if missing:
         raise SystemExit("Missing executable(s) on PATH: " + ", ".join(missing))
 
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        rtl = work / "blink.sv"
+        rtl = work / f"blink.{target}"
         for n in HALF_PERIODS:
             params = [arg for k, v in parameters(n).items() for arg in ("-P", f"{k}={v}")]
             (work / "tb.sv").write_text(testbench(n))
@@ -94,13 +123,15 @@ def verify():
                 source = f"examples/blink/{variant}.xdl"
                 try:
                     rtl.unlink(missing_ok=True)
-                    run(ROOT, sys.executable, "-m", "experiments.syntax", source, *params, "-o", rtl)
-                    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "blink.sv", "tb.sv")
+                    run(ROOT, sys.executable, "-m", "experiments.syntax", source, *params,
+                        "--emit", target, "-o", rtl)
+                    check_language(work, target, "blink")
+                    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", rtl.name, "tb.sv")
                     trace = run(work, "vvp", "sim")
                     if "PASS" not in trace.splitlines():
                         raise RuntimeError(f"testbench did not finish\n{trace}")
                     if n > 9:
-                        run(work, "yosys", "-q", "-p", "read_verilog -sv blink.sv; "
+                        run(work, "yosys", "-q", "-p", f"{yosys_read(target, 'blink')}; "
                             "synth -top Blink -noabc; check -assert; stat")
                 except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
                     raise SystemExit(f"{source} N={n} {' '.join(params)}\n{exc}") from exc

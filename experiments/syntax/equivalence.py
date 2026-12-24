@@ -10,24 +10,25 @@ import tempfile
 
 from .frontend import compile_source
 from .suite import VARIANTS, cases
-from .verify_rtl import ROOT, ToolFailure, run
+from .verify_rtl import ROOT, ToolFailure, run, target_arg, yosys_read
 
 
-def compare(work, gold, gate):
+def compare(work, gold, gate, target="sv", other=None):
     if (gold.inputs, gold.outputs, gold.domains, gold.latch, gold.owners) != (
         gate.inputs, gate.outputs, gate.domains, gate.latch, gate.owners
     ):
         raise ValueError("different interface, clock or reset")
-    (work / "a.sv").write_text(gold.rtl())
-    (work / "b.sv").write_text(gate.rtl())
+    other = target if other is None else other
+    (work / f"a.{target}").write_text(gold.rtl(target=target))
+    (work / f"b.{other}").write_text(gate.rtl(target=other))
     run(work, "yosys", "-q", "-p",
-        f"read_verilog -sv a.sv; rename {gold.name} gold; "
-        f"read_verilog -sv b.sv; rename {gate.name} gate; "
+        f"{yosys_read(target, 'a')}; rename {gold.name} gold; "
+        f"{yosys_read(other, 'b')}; rename {gate.name} gate; "
         "proc; opt_clean; equiv_make gold gate equiv; hierarchy -top equiv; "
         "equiv_simple; equiv_status -assert")
 
 
-def negative_control(work):
+def negative_control(work, target="sv"):
     path = ROOT / "examples" / "arbiter"
     gold = compile_source((path / "next.xdl").read_text())
     source = (path / "step.xdl").read_text()
@@ -35,7 +36,7 @@ def negative_control(work):
     if swapped == source:
         raise ValueError("arbiter mutation no longer matches the source")
     try:
-        compare(work, gold, compile_source(swapped))
+        compare(work, gold, compile_source(swapped), target)
     except ToolFailure as exc:
         if exc.tool != "yosys" or exc.code != 1 or "unproven $equiv" not in str(exc):
             raise
@@ -43,7 +44,7 @@ def negative_control(work):
     raise ValueError("swapped arbiter grants passed equivalence")
 
 
-def verify(work):
+def verify(work, target="sv"):
     counts = {}
     for circuit, params, _ in cases():
         path = ROOT / "examples" / circuit
@@ -55,16 +56,16 @@ def verify(work):
                 if variant == "next":
                     gold = design
                 else:
-                    compare(work, gold, design)
+                    compare(work, gold, design, target)
             except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
                 raise SystemExit(f"{circuit}/{variant} {params}: {exc}") from exc
         counts[circuit] = counts.get(circuit, 0) + 1
     print(f"{len(counts)} circuits, {sum(counts.values())} configurations, "
           f"{2 * sum(counts.values())} equivalence checks passed")
-    negative_control(work)
+    negative_control(work, target)
     print("Negative control: swapped arbiter grants rejected")
 
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
-        verify(Path(tmp))
+        verify(Path(tmp), target_arg(__doc__))

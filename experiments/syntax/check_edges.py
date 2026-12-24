@@ -4,8 +4,9 @@ from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .check import run_tb
 from .frontend import compile_source
-from .verify_rtl import ROOT, run
+from .verify_rtl import ROOT, run, target_arg, write_dut, yosys_read
 
 
 def edge_bench(mode):
@@ -86,35 +87,30 @@ endmodule
 """
 
 
-def verify(work, mode, design):
+def verify(work, mode, design, target="sv"):
     latch = mode in ("high", "low")
     if mode == "both":
         try:
-            design.rtl()
+            design.rtl(target=target)
         except ValueError as exc:
             if "E_TARGET" not in str(exc):
                 raise
         else:
             raise AssertionError("both-edge synthesis should fail with E_TARGET")
-        rtl = design.rtl(simulation=True)
+        rtl = design.rtl(simulation=True, target=target)
     else:
-        rtl = design.rtl()
-    (work / "dut.sv").write_text(rtl)
+        rtl = design.rtl(target=target)
+    write_dut(work, rtl, target)
     (work / "tb.sv").write_text(latch_bench(mode) if latch else edge_bench(mode))
-    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
-    if "PASS" not in run(work, "vvp", "sim").splitlines():
-        raise RuntimeError("simulation stopped before the last sample")
+    run_tb(work, target)
     if mode != "both":
         cell = {"high": "$_DLATCH_P_", "low": "$_DLATCH_N_"}.get(mode, "*DFF*")
         run(work, "yosys", "-q", "-p",
-            f"read_verilog -sv dut.sv; synth -top {design.name} -noabc; "
+            f"{yosys_read(target)}; synth -top {design.name} -noabc; "
             f"check -assert; select -assert-count 1 t:{cell}")
 
 
-def phases(work):
-    design = compile_source((ROOT / "examples/clocks/phases.xdl").read_text())
-    (work / "dut.sv").write_text(design.rtl())
-    (work / "tb.sv").write_text("""
+PHASES_TB = """
 module tb;
     logic clk = 0, a = 1, b = 1;
     wire a_q, b_q;
@@ -127,21 +123,29 @@ module tb;
         $display("PASS");
     end
 endmodule
-""")
-    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
-    if "PASS" not in run(work, "vvp", "sim").splitlines():
-        raise RuntimeError("incomplete phase test")
+"""
+
+
+def phases(work, target="sv"):
+    design = compile_source((ROOT / "examples/clocks/phases.xdl").read_text())
+    write_dut(work, design.rtl(target=target), target)
+    (work / "tb.sv").write_text(PHASES_TB)
+    run_tb(work, target)
     run(work, "yosys", "-q", "-p",
-        "read_verilog -sv dut.sv; synth -top TwoPhases -noabc; check -assert; "
+        f"{yosys_read(target)}; synth -top TwoPhases -noabc; check -assert; "
         "select -assert-count 1 t:$_DFF_N_; select -assert-count 1 t:$_DFF_P_")
     print("phases: two independent registers with opposite active edges passed")
 
 
-if __name__ == "__main__":
+def main(target="sv"):
     with TemporaryDirectory() as tmp:
-        phases(Path(tmp))
+        phases(Path(tmp), target)
         for mode in ("rising", "falling", "both", "high", "low"):
             source = ROOT / "examples/clocks" / f"{mode}.xdl"
-            verify(Path(tmp), mode, compile_source(source.read_text()))
+            verify(Path(tmp), mode, compile_source(source.read_text()), target)
             result = "synthesis rejected as expected" if mode == "both" else "synthesis passed"
             print(f"{mode}: simulation passed, {result}")
+
+
+if __name__ == "__main__":
+    main(target_arg(__doc__))

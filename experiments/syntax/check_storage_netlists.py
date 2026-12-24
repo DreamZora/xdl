@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from . import check, check_channels, check_fifo, check_ram
 from .frontend import compile_source
-from .verify_rtl import ROOT, run
+from .verify_rtl import ROOT, run, target_arg, write_dut, yosys_read
 
 
 def cases():
@@ -20,16 +20,16 @@ def cases():
         yield "async_fifo", 8, depth, ""
 
 
-def replay(work, name, width, depth, mode):
+def replay(work, name, width, depth, mode, target="sv"):
     text = (ROOT / "examples/storage" / f"{name}.xdl").read_text()
     if name == "ram":
         text = check_ram.select_mode(text, mode)
     params = {} if name == "event" else {"W": width, "D": depth}
     design = compile_source(text, params)
-    # The original RTL is never passed to Icarus. Require mapped storage.
-    (work / "source.sv").write_text(design.rtl())
+    # Parse the original RTL alone. Simulate only the mapped netlist below.
+    write_dut(work, design.rtl(target=target), target, "source")
     run(work, "yosys", "-q", "-p",
-        f"read_verilog -sv source.sv; synth -top {design.name} -noabc; check -assert; "
+        f"{yosys_read(target, 'source')}; synth -top {design.name} -noabc; check -assert; "
         "select -assert-none t:$mem*; select -assert-any t:$_DFF*; write_verilog -noattr dut.sv")
 
     if name == "fifo":
@@ -40,18 +40,16 @@ def replay(work, name, width, depth, mode):
     else:
         bench = check_channels.testbench(design.name, width, depth)
     (work / "tb.sv").write_text(bench)
-    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
-    if "PASS" not in run(work, "vvp", "sim").splitlines():
-        raise RuntimeError("netlist replay did not finish")
+    check.run_tb(work)
 
 
-def main():
+def main(target="sv"):
     count = 0
     for name, width, depth, mode in cases():
         label = "event" if name == "event" else f"{name} W={width} D={depth} {mode}".strip()
         with TemporaryDirectory() as tmp:
             try:
-                replay(Path(tmp), name, width, depth, mode)
+                replay(Path(tmp), name, width, depth, mode, target)
             except (OSError, ValueError, RuntimeError, TimeoutExpired) as exc:
                 raise SystemExit(f"{label}: {exc}") from exc
         print(f"{label}: netlist replay passed")
@@ -60,4 +58,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(target_arg(__doc__))

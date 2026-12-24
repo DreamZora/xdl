@@ -3,8 +3,9 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .check import run_tb
 from .frontend import compile_source
-from .verify_rtl import ROOT, run
+from .verify_rtl import ROOT, run, target_arg, write_dut, yosys_read
 
 
 TB = """
@@ -87,18 +88,20 @@ endmodule
 """
 
 
-def verify(work, rtl):
-    (work / "dut.sv").write_text(rtl)
+def verify(work, rtl, target="sv"):
+    write_dut(work, rtl, target)
     (work / "tb.sv").write_text(TB)
-    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
-    if "PASS" not in run(work, "vvp", "sim").splitlines():
-        raise RuntimeError("LevelBridge simulation stopped before the last check")
+    run_tb(work, target)
     run(work, "yosys", "-q", "-p",
-        "read_verilog -sv dut.sv; synth -top LevelBridge -noabc; check -assert")
+        f"{yosys_read(target)}; synth -top LevelBridge -noabc; check -assert")
+
+
+def main(target="sv"):
+    source = ROOT / "examples/clocks/level.xdl"
+    with TemporaryDirectory() as tmp:
+        verify(Path(tmp), compile_source(source.read_text()).rtl(target=target), target)
+    print("LevelBridge: independent and simultaneous edges, missed pulse, reset and synthesis passed")
 
 
 if __name__ == "__main__":
-    source = ROOT / "examples/clocks/level.xdl"
-    with TemporaryDirectory() as tmp:
-        verify(Path(tmp), compile_source(source.read_text()).rtl())
-    print("LevelBridge: independent and simultaneous edges, missed pulse, reset and synthesis passed")
+    main(target_arg(__doc__))

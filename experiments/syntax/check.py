@@ -10,7 +10,7 @@ import tempfile
 from .frontend import compile_source
 from .ir import width as bit_width
 from .suite import VARIANTS, cases
-from .verify_rtl import ROOT, run
+from .verify_rtl import ROOT, run, target_option, write_dut, yosys_read
 
 
 def packed(ports, values):
@@ -25,7 +25,15 @@ def packed(ports, values):
     return "".join(bits)
 
 
-def simulate(work, design, vectors):
+def run_tb(work, target="sv"):
+    # The independent testbench may use SystemVerilog with either DUT language.
+    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", f"dut.{target}", "tb.sv")
+    trace = run(work, "vvp", "sim")
+    if "PASS" not in trace.splitlines():
+        raise RuntimeError(f"testbench stopped before checking all vectors\n{trace}")
+
+
+def simulate(work, design, vectors, target="sv"):
     inputs = {n: bit_width(kind) for n, kind in design.inputs.items()}
     outputs = {n: bit_width(kind) for n, kind in design.outputs.items()}
     ports = inputs.copy()
@@ -90,20 +98,18 @@ def simulate(work, design, vectors):
     lines.extend([f"{clock} = {idle}; #1;" if clock else "", "end", '$display("PASS");',
                   "$finish;", "end", "endmodule"])
     (work / "tb.sv").write_text("\n".join(lines) + "\n")
-    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
-    if "PASS" not in run(work, "vvp", "sim").splitlines():
-        raise RuntimeError("testbench stopped before checking all vectors")
+    run_tb(work, target)
 
 
-def synthesize(work, name):
-    run(work, "yosys", "-q", "-p", f"read_verilog -sv dut.sv; synth -top {name} "
+def synthesize(work, name, target="sv"):
+    run(work, "yosys", "-q", "-p", f"{yosys_read(target)}; synth -top {name} "
         "-noabc; check -assert; write_json netlist.json")
     netlist = json.loads((work / "netlist.json").read_text())
     cells = netlist["modules"][name]["cells"].values()
     return len(cells), sum("DFF" in cell["type"] for cell in cells)
 
 
-def verify(variant):
+def verify(variant, target="sv"):
     results = {}
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -116,10 +122,10 @@ def verify(variant):
                 design = compile_source(source.read_text(), params)
                 if design.variant != variant:
                     raise ValueError(f"expected {variant}, got {design.variant}")
-                (work / "dut.sv").write_text(design.rtl())
-                simulate(work, design, vectors)
+                write_dut(work, design.rtl(target=target), target)
+                simulate(work, design, vectors, target)
                 if not params:
-                    row["cells"], row["dffs"] = synthesize(work, design.name)
+                    row["cells"], row["dffs"] = synthesize(work, design.name, target)
             except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
                 raise SystemExit(f"{source.relative_to(ROOT)} {params}: {exc}") from exc
             row["configs"] += 1
@@ -131,11 +137,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("variants", nargs="+", choices=VARIANTS)
     parser.add_argument("--json", action="store_true")
+    target_option(parser)
     args = parser.parse_args()
     missing = [tool for tool in ("iverilog", "vvp", "yosys") if not shutil.which(tool)]
     if missing:
         parser.error("missing from PATH: " + ", ".join(missing))
-    rows = [row for variant in args.variants for row in verify(variant)]
+    rows = [row for variant in args.variants for row in verify(variant, args.target)]
     if args.json:
         print(json.dumps(rows, indent=2))
     else:
