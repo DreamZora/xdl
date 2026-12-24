@@ -131,3 +131,135 @@ fn bounded_recursion_and_ast_drop() {
         assert_eq!(parse(&input).unwrap_err().code, "E_LIMIT");
     }
 }
+
+#[test]
+fn timing_words_are_contextual_and_annotations_are_distinct() {
+    let source = "module timing(in clk:clock @period(2_000.0_5ps), in data:bit @period,
+        in pin:bit @async, out q:bit @timing) {
+        const hz = 1
+        timing clock clk = hz(hz)
+        // timing clock clk = 100MHz
+        domain period = rising(clk) reset none
+        domain timing = falling(clk) reset none
+        sync period { reg sample:bit next sample=data }
+        sync timing { sync_level shared=sample drive q=shared }
+    }";
+    let m = parse(source).unwrap();
+    let names: Vec<_> = m
+        .ports
+        .iter()
+        .map(|p| p.domain.as_ref().map(|n| n.text.as_str()))
+        .collect();
+    assert_eq!(names, [None, Some("period"), Some("async"), Some("timing")]);
+    let [Timing::Clock {
+        at,
+        spec: ClockSpec::Period {
+            value,
+            waveform: None,
+        },
+        attribute: true,
+        ..
+    }, Timing::Clock {
+        at: decl,
+        spec: ClockSpec::Hertz(arg),
+        attribute: false,
+        ..
+    }] = &m.timing[..]
+    else {
+        panic!("unexpected timing syntax: {:?}", m.timing);
+    };
+    assert_eq!((at.line, at.column), (1, 28));
+    assert_eq!((decl.line, decl.column), (4, 16));
+    assert_eq!((&*value.value, &*value.unit), ("2000.05", "ps"));
+    assert_eq!(arg.text, "hz");
+    let plain = parse("module M(in timing:bit, out period:bit){ drive period=timing }").unwrap();
+    assert!(plain.timing.is_empty());
+}
+
+#[test]
+fn timing_blocks_and_files_share_entries() {
+    let body = "{
+        clock c = 0.125GHz
+        clock c = hz(125_000_000)
+        clock c = period(8ns, rise=0ps, fall=4000ps)
+        require hz(CLK_HZ) == frequency(c)
+    }";
+    let (name, file) = parse_timing(&format!("timing for Blink {body} // @period(10ns)")).unwrap();
+    assert_eq!(name.text, "Blink");
+    let m = parse(&format!("module Blink(in c:clock){{ timing {body} }}")).unwrap();
+    for entries in [m.timing, file] {
+        let [Timing::Clock {
+            spec: ClockSpec::Frequency(freq),
+            ..
+        }, Timing::Clock {
+            spec: ClockSpec::Hertz(hz),
+            ..
+        }, Timing::Clock {
+            spec:
+                ClockSpec::Period {
+                    value,
+                    waveform: Some((rise, fall)),
+                },
+            ..
+        }, Timing::Require {
+            at,
+            hz: expected,
+            port,
+        }] = &entries[..]
+        else {
+            panic!("unexpected timing syntax: {entries:?}");
+        };
+        assert_eq!((&*freq.value, &*freq.unit), ("0.125", "GHz"));
+        assert_eq!(hz.text, "125000000");
+        assert_eq!(
+            (&*value.value, &*rise.value, &*fall.value),
+            ("8", "0", "4000")
+        );
+        assert_eq!((&*expected.text, &*port.text, at.line), ("CLK_HZ", "c", 5));
+    }
+}
+
+#[test]
+fn units_and_decimal_points_never_enter_hardware_expressions() {
+    for literal in ["1.1", "3MHz", "1_2ps", "0.01ns"] {
+        let error = parse(&format!("module M(out q:bit){{drive q={literal}}}")).unwrap_err();
+        assert_eq!(error.code, "E_SYNTAX");
+        assert!(error.message.contains(literal));
+    }
+    for (mark, code) in [
+        ("@period", "E_TIMING_ATTRIBUTE"),
+        ("@period()", "E_TIMING_ATTRIBUTE"),
+        ("@peroid(20ns)", "E_TIMING_ATTRIBUTE"),
+        ("@period(-1ps)", "E_TIMING_VALUE"),
+        ("@period(20)", "E_TIMING_UNIT"),
+        ("@period(1_.0ps)", "E_TIMING_VALUE"),
+        ("@period(1._0ps)", "E_TIMING_VALUE"),
+        ("@period(0.1.0ns)", "E_TIMING_VALUE"),
+        ("@period(1e3ns)", "E_TIMING_UNIT"),
+    ] {
+        let error = parse(&format!("module M(in c:clock {mark}){{}}")).unwrap_err();
+        assert_eq!(error.code, code, "{mark}");
+    }
+}
+
+#[test]
+fn invalid_or_unsupported_timing_is_not_skipped() {
+    for (body, code) in [
+        ("{}", "E_TIMING_SYNTAX"),
+        ("{ clock c = hz(1.5) }", "E_TIMING_VALUE"),
+        ("{ clock c = hz(12MHz) }", "E_TIMING_VALUE"),
+        ("{ clock c = period(10ns,rise=2ns) }", "E_TIMING_SYNTAX"),
+        ("{ clock c = 1MHz input d }", "E_TIMING_UNSUPPORTED"),
+        ("{ require hz(F) = frequency(c) }", "E_TIMING_SYNTAX"),
+        ("{ clock c = 1ns", "E_TIMING_SYNTAX"),
+        ("{ clock c = 1ns } trailing", "E_TIMING_SYNTAX"),
+    ] {
+        assert_eq!(
+            parse_timing(&format!("timing for M {body}"))
+                .unwrap_err()
+                .code,
+            code,
+            "{body}"
+        );
+    }
+}

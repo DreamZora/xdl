@@ -35,5 +35,16 @@ use std::collections::BTreeMap;
 /// Parse and type-check one XDL module. The path is used only for source mapping.
 pub fn compile(source: &str, text: &str, params: &BTreeMap<String, BigUint>) -> Result<ir::Design> {
     let module = syntax::parse(text)?;
+    // Never allow a parsed clock requirement to disappear during lowering.
+    if let Some(first) = module.timing.first() {
+        let at = match first {
+            syntax::Timing::Clock { at, .. } | syntax::Timing::Require { at, .. } => *at,
+        };
+        return Err(Error::new(
+            at,
+            "E_TIMING_UNSUPPORTED",
+            "timing binding required",
+        ));
+    }
     elab::build(source, &module, params)
 }

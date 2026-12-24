@@ -4,7 +4,7 @@ use crate::{ir::ResetMode, Span};
 
 mod lexer;
 mod parser;
-pub use parser::parse;
+pub use parser::{parse, parse_timing};
 
 #[derive(Debug, Clone)]
 pub struct Name {
@@ -85,12 +85,46 @@ pub struct Block {
     pub end: Span,
 }
 
+/// A decimal literal with an explicit unit. Exact conversion happens at binding.
+#[derive(Debug)]
+pub struct Quantity {
+    pub at: Span,
+    pub value: String,
+    pub unit: String,
+}
+
+#[derive(Debug)]
+pub enum ClockSpec {
+    Period {
+        value: Quantity,
+        waveform: Option<(Quantity, Quantity)>,
+    },
+    Frequency(Quantity),
+    Hertz(Name),
+}
+
+#[derive(Debug)]
+pub enum Timing {
+    Clock {
+        at: Span,
+        port: Name,
+        spec: ClockSpec,
+        attribute: bool,
+    },
+    Require {
+        at: Span,
+        hz: Name,
+        port: Name,
+    },
+}
+
 #[derive(Debug)]
 pub struct Module {
     pub name: Name,
     pub params: Vec<(Name, Expr)>,
     pub ports: Vec<Port>,
     pub constants: Vec<(Name, Expr)>,
+    pub timing: Vec<Timing>,
     /// In the shorthand form, a single domain named "default" is synthesized.
     pub named: bool,
     pub domains: Vec<Domain>,

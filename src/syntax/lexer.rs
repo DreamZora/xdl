@@ -1,4 +1,4 @@
-use crate::{Error, Result, Span};
+use crate::Span;
 
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Token<'s> {
@@ -74,7 +74,7 @@ impl Token<'_> {
     }
 }
 
-pub(super) fn lex(source: &str) -> Result<Vec<Token<'_>>> {
+pub(super) fn lex(source: &str) -> Vec<Token<'_>> {
     let mut tokens = vec![];
     let mut end = Span {
         line: 1,
@@ -94,10 +94,14 @@ pub(super) fn lex(source: &str) -> Result<Vec<Token<'_>>> {
                 column += 1;
                 continue;
             }
+            // Keep adjacent digits, decimal points and units together. The
+            // parser decides whether this position requires a bare integer.
             let number = ch.is_ascii_digit();
             if number || ch.is_ascii_alphabetic() || ch == '_' {
                 while chars
-                    .next_if(|(_, c)| c.is_ascii_alphanumeric() || *c == '_')
+                    .next_if(|(_, c)| {
+                        c.is_ascii_alphanumeric() || *c == '_' || (number && *c == '.')
+                    })
                     .is_some()
                 {}
             } else if matches!(
@@ -114,17 +118,6 @@ pub(super) fn lex(source: &str) -> Result<Vec<Token<'_>>> {
                 column,
                 end_column,
             };
-            if number
-                && !text
-                    .split('_')
-                    .all(|s| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit()))
-            {
-                return Err(Error::new(
-                    at,
-                    "E_SYNTAX",
-                    format!("invalid decimal integer '{text}'"),
-                ));
-            }
             tokens.push(Token { text, at });
             column = end_column;
         }
@@ -135,5 +128,5 @@ pub(super) fn lex(source: &str) -> Result<Vec<Token<'_>>> {
         };
     }
     tokens.push(Token { text: "", at: end });
-    Ok(tokens)
+    tokens
 }

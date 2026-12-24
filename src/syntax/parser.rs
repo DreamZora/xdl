@@ -1,11 +1,14 @@
+mod timing;
+pub use timing::parse_timing;
+
 use super::lexer::{lex, Token};
 use super::{
-    Block, Domain, Expr, ExprKind, Latch, Module, Name, Port, Reg, Reset, ResetMode, Type,
+    Block, Domain, Expr, ExprKind, Latch, Module, Name, Port, Reg, Reset, ResetMode, Timing, Type,
 };
 use crate::{Error, Result, Span};
 
 pub fn parse(source: &str) -> Result<Module> {
-    let tokens = lex(source)?;
+    let tokens = lex(source);
     Parser { tokens: &tokens }.module()
 }
 
@@ -77,13 +80,15 @@ impl<'a> Parser<'a> {
             self.need("]")?;
         }
         self.need("(")?;
-        let mut ports = vec![self.port()?];
+        let mut timing = vec![];
+        let mut ports = vec![self.port(&mut timing)?];
         while self.eat(",") {
-            ports.push(self.port()?);
+            ports.push(self.port(&mut timing)?);
         }
         self.need(")")?;
         self.need("{")?;
         let constants = self.equations("const")?;
+        self.timing_declarations(&mut timing)?;
 
         let named = self.here().text == "domain";
         let mut domains = vec![];
@@ -136,6 +141,7 @@ impl<'a> Parser<'a> {
             params,
             ports,
             constants,
+            timing,
             named,
             domains,
             latch,
@@ -144,7 +150,7 @@ impl<'a> Parser<'a> {
         })
     }
 
-    fn port(&mut self) -> Result<Port> {
+    fn port(&mut self, timing: &mut Vec<Timing>) -> Result<Port> {
         let input = self.eat("in");
         if !input {
             self.need("out")?;
@@ -158,15 +164,7 @@ impl<'a> Parser<'a> {
         } else {
             self.data_type()?
         };
-        let domain = if matches!(ty, Type::Bit | Type::Uint(_)) && self.eat("@") {
-            Some(if self.here().text == "async" {
-                self.take().name()
-            } else {
-                self.name()?
-            })
-        } else {
-            None
-        };
+        let domain = self.annotations(&name, &ty, timing)?;
         Ok(Port {
             name,
             input,
@@ -350,6 +348,13 @@ impl<'a> Parser<'a> {
             height = h + 1;
             ExprKind::Not(Box::new(arg))
         } else if token.text.starts_with(|c: char| c.is_ascii_digit()) {
+            if !decimal(token.text) {
+                return Err(Error::new(
+                    at,
+                    "E_SYNTAX",
+                    format!("invalid decimal integer '{}'", token.text),
+                ));
+            }
             self.take();
             ExprKind::Number(token.text.replace('_', ""))
         } else if token.identifier() {
@@ -384,6 +389,12 @@ impl Token<'_> {
             at: self.at,
         }
     }
+}
+
+/// Decimal separators are only allowed between digits.
+fn decimal(text: &str) -> bool {
+    text.split('_')
+        .all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit()))
 }
 
 fn check_depth(at: Span, depth: usize) -> Result<()> {
