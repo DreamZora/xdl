@@ -16,7 +16,7 @@ target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim exam
 - `--sim 路径` 读取 JSON Lines，`--sim -` 从标准输入读取。与 `--emit`、`--no-source-comments`、`-o` 互斥。每行必须有 `inputs`。可加 `expect` 比较组合或沿后输出，可加 `before` 比较沿前输出。每个对象都按名字提供该方向的全部端口。数值为非负十进制 JSON 整数，必须适合相应位宽。组合电路和首次复位不接受 `before`。
 - 每个成功样本在标准输出产生一行 `{"sample":1,"before":null,"after":{"led":0}}` 这样的记录。首次复位前和组合电路的 `before` 为 `null`。结束行形如 `{"engine":"interpreter","status":"ok","samples":5,"checked":5}`，`checked` 只统计带 `expect` 的行数。自动验收还需检查退出码、清单和实际每一项输出。
 - 将上面命令中的 CLK_HZ 改成 12，预期第 3 项的 `led` 沿后实际为 1，向量要求 0。首次差异须报告 `E_MISMATCH`、从 1 开始计数的样本号、采样时刻、信号、期望与实值、本次输入以及输出驱动表达式的 XDL 源位置。先比较沿前，再比较沿后。出错立即停止，退出非零，无成功汇总。
-- 空文件、重复键、缺项、未知端口、越界、X 或 Z 报 `E_VECTOR`。未复位就要求状态报 `E_UNINITIALIZED`。超出能力的硬件必须拒绝。多域、任意时刻驱动时钟、锁存与异步事件留给 6b。
+- 空文件、重复键、缺项、未知端口、越界、X 或 Z 报 `E_VECTOR`。未复位就要求状态报 `E_UNINITIALIZED`。超出能力的硬件必须拒绝。多域、显式时钟、锁存与异步事件使用 [6b 的 `--events`](stage-6b.md)。
 
 ## 验收依据
 

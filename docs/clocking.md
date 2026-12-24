@@ -2,13 +2,13 @@
 
 触发行为见下文。周期、派生关系、板级 I/O 和实际受检路径见[时序约束与分析设计](timing.md)。已采纳的 `@period(20ns)` 和 `timing` 只约束时序，不决定触发沿或生成仿真激励，尚未接入原型。
 
-`next` 只写下一状态。触发事件放在外层，寄存器在同一个有效沿读取旧值，再一起提交。把一个写入点的触发条件写在一个地方，避免每条方程各自选时钟。以下写法已经接入单模块原型。单域示例在触发条件后显式写出同步复位，例如 `sync falling(clk) reset low(rst_n)`。
+`next` 只写下一状态。触发事件放在外层，寄存器在同一个有效沿读取旧值，再一起提交。把一个写入点的触发条件写在一个地方，避免每条方程各自选时钟。下表中的触发方式在 Rust 与 Python 单模块实现中均可用。单域示例在触发条件后显式写出同步复位，例如 `sync falling(clk) reset low(rst_n)`。
 
 | 要描述的硬件 | 写法 | 观察时刻 |
 | --- | --- | --- |
 | [上升沿触发](../examples/clocks/rising.xdl) | `sync rising(clk)` | 0 → 1 |
 | [下降沿触发](../examples/clocks/falling.xdl) | `sync falling(clk)` | 1 → 0 |
-| [单个状态双沿更新](../examples/clocks/both.xdl) | `sync both(clk)` | 两种边沿都更新同一个状态。仅允许 `--sim-rtl`，默认报 `E_TARGET` |
+| [单个状态双沿更新](../examples/clocks/both.xdl) | `sync both(clk)` | 两种边沿都更新同一个状态。可用 Rust `--events` 或加 `--sim-rtl` 导出行为 RTL，默认导出报 `E_TARGET` |
 | [高电平](../examples/clocks/high.xdl)或[低电平](../examples/clocks/low.xdl)透明 | `latch high(gate)` 或 `latch low(gate)` | 打开期间输入变化就传到输出，关闭后保持 |
 | 带使能的触发器 | `next q = enable ? d : q` | 仅在所属域的有效沿采样，复位优先 |
 
@@ -49,7 +49,8 @@ module LevelBridge(
 - 控制端口用 `clock` 和 `reset`，数据端口用 `@域名`。域内 `drive` 仍是组合连接。将上例改成 `drive seen_out = held` 会得到 `E_CDC`，即使把读操作藏进条件或取反也一样。
 - `sync_level` 只能读取另一域的普通 `bit` 寄存器名，或一个外部 `in pin: bit @async`。源寄存器可在后面的块声明。目的端只能看到第二级。同一来源在同一目的域内应复用一次同步结果。工具不接受整条总线、同域信号、组合别名或普通数据端口。不检查源电平是否维持足够久。
 - `reset none` 禁止写寄存器复位值，首次有效写入前值无保证。`reset sync high(rst)` 在指定有效沿同步复位。单域简写 `reset high(rst)` 含义相同，兼容首轮的 `bit` 复位输入。复位值不等于上电初值。
-- `reset async_sync low(rst_n)` 异步断言、两级同步释放。同步与异步两种写法均可选 `high` 或 `low`。同步复位输入专属于一个域。同一外部异步复位可按相同极性送到不同域，释放链按域独立。释放链和 `sync_level` 均要求目的域只有一个有效沿。
+- Rust 还支持[直接异步复位](../experiments/stage6b/fixtures/async_high.xdl)，例如 `reset async high(rst)`。断言立即生效，撤销后第一个有效沿恢复采样。没有内置释放同步器。使用时须另外检查恢复与移除时间。同步复位和直接异步复位各自的输入专属于一个域。
+- `reset async_sync low(rst_n)` 异步断言、两级同步释放。同一外部复位可以相同极性送到不同域，释放链按域独立。所有复位方式均可选 `high` 或 `low`。两种异步方式和 `sync_level` 均要求目的域只有一个有效沿。`--events` 要求有状态域在首个有效沿之前或当沿已断言过 `async_sync`。
 
 上例假设目的端已复位，源端稳定为 1，外部复位在两沿之间撤销。下表在各次有效沿处理完毕后观察。停钟不会增加有效沿计数。
 
@@ -64,14 +65,23 @@ module LevelBridge(
 ## 时钟域的边界
 
 - 单时钟简写保留。具名域绑定时钟输入、采样边沿、复位来源、极性和释放方式。参数与常量不属于任何时钟域。普通信号不能作时钟，时钟不能当数据使用。多域数据端口必须标明所属域，不能按首次使用猜测。参考 [Veryl 域标注](https://doc.veryl-lang.org/book/05_language_reference/15_clock_domain_annotation.html)。
-- 频率相同、名称相近、共用复位信号均不能证明两个域同步。多个边沿在相同仿真时刻触发时，先取样所有旧值，再同时提交。这是数字调度规则，同刻的物理跨域采样不保证取得旧值。将来引入原生仿真时应以事件时间和有效沿调度，不能按源码顺序逐块更新。
+- 频率相同、名称相近、共用复位信号均不能证明两个域同步。多个边沿在相同仿真时刻触发时，先取样所有旧值，再同时提交。这是数字调度规则，同刻的物理跨域采样不保证取得旧值。Rust 事件仿真按输入行确定同一时刻，独立采样各域，再一起提交。
 - Blink 的分频脉冲用作使能，`CLK_HZ` 仅参与计算分频数。[SpinalHDL 的父级使能可能屏蔽同步复位](studies/spinalhdl.md)。XDL 在有效沿上让复位优先于业务使能，释放链直接使用目的时钟。真正停钟时没有有效沿。真实的派生时钟、门控、时钟切换需另行定义来源、相位、周期、占空比、目标原语及约束。普通布尔逻辑没有这些信息。
 - 同步复位在有效沿采样。外部异步复位需要按目的域分别处理释放，停钟仍可断言，停钟时不应提前释放。参考 [AMD 复位同步器](https://docs.amd.com/r/en-US/pg382-xpm-cdc-generator/XPM_CDC_ASYNC_RST)。
 - 两级同步器只用于能保持足够久的独立单位电平。短脉冲需要事件协议，相关多位数据需要握手或异步 FIFO。参考 [AMD 单位同步器](https://docs.amd.com/r/en-US/pg382-xpm-cdc-generator/XPM_CDC_SINGLE)及[独立位数组的限制](https://docs.amd.com/r/en-US/pg382-xpm-cdc-generator/XPM_CDC_ARRAY_SINGLE)。
 
 ## 如何复查
 
-从仓库根运行。前两项只需 Python，后两项使用 Icarus Verilog 与 Yosys。
+从仓库根运行 [6b 逐事件重放](stage-6b.md)。第一条 `xdl` 命令检查 59 个事件，包括未知输出和停钟断言。完整交叉验收需要 Icarus 与 Yosys。
+
+```sh
+cargo build --release --locked
+target/release/xdl examples/clocks/level.xdl --events examples/clocks/level.jsonl
+target/release/xdl examples/clocks/level.xdl --emit sv
+python3 -m experiments.stage6b --compiler target/release/xdl
+```
+
+保留 Python 对照原型的检查。前两项只需 Python，后两项使用 Icarus Verilog 与 Yosys。
 
 ```sh
 python3 -m experiments.syntax examples/clocks/level.xdl
