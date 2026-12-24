@@ -4,7 +4,7 @@ use crate::{ir::ResetMode, Span};
 
 mod lexer;
 mod parser;
-pub use parser::{parse, parse_timing};
+pub use parser::{module_name, parse, parse_timing};
 
 #[derive(Debug, Clone)]
 pub struct Name {
@@ -75,11 +75,26 @@ pub struct Domain {
 }
 
 #[derive(Debug)]
+pub struct Instance {
+    pub name: Name,
+    pub module: Name,
+    pub params: Vec<(Name, Expr)>,
+    pub inputs: Vec<(Name, Expr)>,
+}
+
+/// Preserve source order so a later binding can read an earlier instance output.
+#[derive(Debug)]
+pub enum Binding {
+    Let(Name, Expr),
+    Instance(Instance),
+}
+
+#[derive(Debug)]
 pub struct Block {
     pub domain: Option<Name>,
     pub regs: Vec<Reg>,
     pub levels: Vec<(Name, Name)>,
-    pub lets: Vec<(Name, Expr)>,
+    pub bindings: Vec<Binding>,
     pub next: Vec<(Name, Expr)>,
     pub drives: Vec<(Name, Expr)>,
     pub end: Span,
@@ -123,6 +138,8 @@ pub struct Module {
     pub name: Name,
     pub params: Vec<(Name, Expr)>,
     pub ports: Vec<Port>,
+    /// One comparison per clause. The outer expression points to `where`.
+    pub constraints: Vec<Expr>,
     pub constants: Vec<(Name, Expr)>,
     pub timing: Vec<Timing>,
     /// In the shorthand form, a single domain named "default" is synthesized.

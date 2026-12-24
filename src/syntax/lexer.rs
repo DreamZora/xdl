@@ -75,6 +75,11 @@ impl Token<'_> {
 }
 
 pub(super) fn lex(source: &str) -> Vec<Token<'_>> {
+    lex_prefix::<{ usize::MAX }>(source)
+}
+
+// The project index only needs the first two tokens of each source.
+pub(super) fn lex_prefix<const LIMIT: usize>(source: &str) -> Vec<Token<'_>> {
     let mut tokens = vec![];
     let mut end = Span {
         line: 1,
@@ -120,12 +125,18 @@ pub(super) fn lex(source: &str) -> Vec<Token<'_>> {
             };
             tokens.push(Token { text, at });
             column = end_column;
+            if tokens.len() == LIMIT {
+                break;
+            }
         }
         end = Span {
             line: row + 1,
             column,
             end_column: column,
         };
+        if tokens.len() == LIMIT {
+            break;
+        }
     }
     tokens.push(Token { text: "", at: end });
     tokens

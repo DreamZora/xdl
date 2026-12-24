@@ -1,11 +1,20 @@
 mod timing;
 pub use timing::parse_timing;
 
-use super::lexer::{lex, Token};
+use super::lexer::{lex, lex_prefix, Token};
 use super::{
-    Block, Domain, Expr, ExprKind, Latch, Module, Name, Port, Reg, Reset, ResetMode, Timing, Type,
+    Binding, Block, Domain, Expr, ExprKind, Instance, Latch, Module, Name, Port, Reg, Reset,
+    ResetMode, Timing, Type,
 };
 use crate::{Error, Result, Span};
+
+/// Only index the declaration name. Unreachable library bodies may be incomplete.
+pub fn module_name(source: &str) -> Result<Name> {
+    let tokens = lex_prefix::<2>(source);
+    let mut p = Parser { tokens: &tokens };
+    p.need("module")?;
+    p.name()
+}
 
 pub fn parse(source: &str) -> Result<Module> {
     let tokens = lex(source);
@@ -86,6 +95,10 @@ impl<'a> Parser<'a> {
             ports.push(self.port(&mut timing)?);
         }
         self.need(")")?;
+        let mut constraints = vec![];
+        while self.here().text == "where" {
+            constraints.push(self.constraint()?);
+        }
         self.need("{")?;
         let constants = self.equations("const")?;
         self.timing_declarations(&mut timing)?;
@@ -122,7 +135,7 @@ impl<'a> Parser<'a> {
                 domain: None,
                 regs: vec![],
                 levels: vec![],
-                lets: self.equations("let")?,
+                bindings: self.bindings()?,
                 next: vec![],
                 drives: self.equations("follow")?,
                 end: self.here().at,
@@ -140,6 +153,7 @@ impl<'a> Parser<'a> {
             name,
             params,
             ports,
+            constraints,
             constants,
             timing,
             named,
@@ -147,6 +161,37 @@ impl<'a> Parser<'a> {
             latch,
             blocks,
             end,
+        })
+    }
+
+    fn constraint(&mut self) -> Result<Expr> {
+        let at = self.take().at;
+        // Parse each side above comparison precedence. The elaborator
+        // checks that both operands evaluate to natural numbers.
+        let invalid = || {
+            Error::new(
+                at,
+                "E_CONSTRAINT",
+                "expected one comparison per where clause",
+            )
+        };
+        let operand = |p: &mut Self| {
+            p.expression(6, 1)
+                .map_err(|e| if e.code == "E_LIMIT" { e } else { invalid() })
+        };
+        let (left, lh) = operand(self)?;
+        if !matches!(self.here().text, "==" | "!=" | "<" | "<=" | ">" | ">=") {
+            return Err(invalid());
+        }
+        let op = self.take();
+        let (right, rh) = operand(self)?;
+        if !matches!(self.here().text, "where" | "{") {
+            return Err(invalid());
+        }
+        check_depth(at, 1 + lh.max(rh))?;
+        Ok(Expr {
+            at,
+            kind: ExprKind::Binary(op.text.into(), Box::new(left), Box::new(right)),
         })
     }
 
@@ -260,7 +305,7 @@ impl<'a> Parser<'a> {
             self.need("=")?;
             levels.push((name, self.name()?));
         }
-        let lets = self.equations("let")?;
+        let bindings = self.bindings()?;
         let next = self.equations("next")?;
         let drives = self.equations("drive")?;
         let end = self.here().at;
@@ -271,11 +316,54 @@ impl<'a> Parser<'a> {
             domain,
             regs,
             levels,
-            lets,
+            bindings,
             next,
             drives,
             end,
         })
+    }
+
+    fn bindings(&mut self) -> Result<Vec<Binding>> {
+        let mut bindings = vec![];
+        while matches!(self.here().text, "let" | "inst") {
+            let keyword = self.take();
+            let name = self.name()?;
+            self.need("=")?;
+            if keyword.text == "let" {
+                bindings.push(Binding::Let(name, self.expr()?));
+            } else {
+                let module = self.name()?;
+                let params = if self.eat("[") {
+                    self.arguments("]")?
+                } else {
+                    vec![]
+                };
+                self.need("(")?;
+                let inputs = self.arguments(")")?;
+                bindings.push(Binding::Instance(Instance {
+                    name,
+                    module,
+                    params,
+                    inputs,
+                }));
+            }
+        }
+        Ok(bindings)
+    }
+
+    fn arguments(&mut self, close: &str) -> Result<Vec<(Name, Expr)>> {
+        let mut args = vec![];
+        // Only port lists may be empty or have a trailing comma.
+        while close != ")" || self.here().text != ")" {
+            let name = self.name()?;
+            self.need("=")?;
+            args.push((name, self.expr()?));
+            if !self.eat(",") {
+                break;
+            }
+        }
+        self.need(close)?;
+        Ok(args)
     }
 
     fn equations(&mut self, keyword: &str) -> Result<Vec<(Name, Expr)>> {
@@ -337,7 +425,7 @@ impl<'a> Parser<'a> {
 
     fn atom(&mut self, depth: usize) -> Result<(Expr, usize)> {
         let token = self.here();
-        let at = token.at;
+        let mut at = token.at;
         let mut height = 0;
         let kind = if self.eat("(") {
             let inner = self.expression(1, depth)?;
@@ -371,6 +459,10 @@ impl<'a> Parser<'a> {
                 }
                 self.need(")")?;
                 ExprKind::Call(token.text.into(), args)
+            } else if self.eat(".") {
+                let port = self.name()?;
+                at = port.at;
+                ExprKind::Ref(format!("{}.{}", token.text, port.text))
             } else {
                 ExprKind::Ref(token.text.into())
             }

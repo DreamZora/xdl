@@ -12,7 +12,9 @@ fn stage5_examples_keep_locations_and_domains() {
             end_column: 15
         }
     );
-    let wide = &adder.blocks[0].lets[0].1;
+    let Binding::Let(_, wide) = &adder.blocks[0].bindings[0] else {
+        panic!("expected the wide sum");
+    };
     assert!(matches!(&wide.kind, ExprKind::Binary(op, ..) if op == "+&"));
     assert_eq!(
         wide.at,
@@ -260,6 +262,104 @@ fn invalid_or_unsupported_timing_is_not_skipped() {
                 .code,
             code,
             "{body}"
+        );
+    }
+}
+
+#[test]
+fn project_index_reads_only_the_declaration_name() {
+    let source = "// module Wrong\nmodule // a library\n  Real(in x:bit){???";
+    let name = module_name(source).unwrap();
+    assert_eq!(name.text, "Real");
+    assert_eq!((name.at.line, name.at.column), (3, 3));
+    assert!(parse(source).is_err());
+    for bad in ["", "// missing", "let x = y", "module", "module inst()"] {
+        let header = module_name(bad).unwrap_err();
+        let full = parse(bad).unwrap_err();
+        assert_eq!((header.code, header.at), (full.code, full.at));
+    }
+}
+
+#[test]
+fn pair_and_lane_keep_calls_and_constraints() {
+    let pair = parse(include_str!("../../examples/hierarchy/Pair.xdl")).unwrap();
+    let [Binding::Instance(narrow), Binding::Instance(wide)] = &pair.blocks[0].bindings[..] else {
+        panic!("missing Pair instances");
+    };
+    assert_eq!((&*narrow.name.text, &*wide.name.text), ("narrow", "wide"));
+    assert_eq!(wide.module.text, "Lane");
+    assert_eq!(wide.name.at.line, 8);
+    assert!(matches!(&wide.params[0].1.kind, ExprKind::Binary(op, ..) if op == "*"));
+    let pins: Vec<_> = wide.inputs.iter().map(|(n, _)| n.text.as_str()).collect();
+    assert_eq!(pins, ["run", "rst", "clk"]);
+    let lane = parse(include_str!("../../examples/hierarchy/Lane.xdl")).unwrap();
+    assert_eq!(lane.constraints.len(), 1);
+    assert_eq!(
+        (lane.constraints[0].at.line, lane.constraints[0].at.column),
+        (3, 3)
+    );
+    assert!(matches!(&lane.constraints[0].kind, ExprKind::Binary(op, ..) if op == "<="));
+}
+
+#[test]
+fn interleaved_bindings_and_multiline_output_references() {
+    let m = parse(
+        "module Top(out q:bit){
+        inst a = Source()
+        let z = a // select its output
+          . pin
+        inst b = Gate(x=z, y=!a.pin,)
+        drive q = b.pin
+    }",
+    )
+    .unwrap();
+    let [Binding::Instance(a), Binding::Let(_, z), Binding::Instance(b)] =
+        &m.blocks[0].bindings[..]
+    else {
+        panic!("expected inst, let, inst");
+    };
+    assert!(a.params.is_empty() && a.inputs.is_empty());
+    assert!(matches!(&z.kind, ExprKind::Ref(name) if name == "a.pin"));
+    assert_eq!((z.at.line, z.at.column, z.at.end_column), (4, 13, 16));
+    assert_eq!(b.inputs.len(), 2);
+    for bad in [
+        "inst a = M[]()",
+        "inst a = M(a)",
+        "inst a = M[W=1,]()",
+        "let z=a.",
+        "let z=a.b.c",
+        "drive q=0 inst a=M()",
+    ] {
+        assert!(
+            parse(&format!("module T(out q:bit){{ {bad} }}")).is_err(),
+            "{bad}"
+        );
+    }
+}
+
+#[test]
+fn where_requires_one_comparison_per_clause() {
+    for op in ["==", "!=", "<", "<=", ">", ">="] {
+        let m = parse(&format!(
+            "module M(out q:bit) where X {op} W*2 + 1 where exact_div(X,2)>=(W-1) {{ drive q=0 }}"
+        ))
+        .unwrap();
+        assert_eq!(m.constraints.len(), 2);
+        let ExprKind::Binary(name, _, rhs) = &m.constraints[0].kind else {
+            panic!("expected comparison");
+        };
+        assert_eq!(name, op);
+        assert!(matches!(&rhs.kind, ExprKind::Binary(name, ..) if name == "+"));
+    }
+    for clause in ["", "W", "W = 1", "1 <= W <= 16", "W == X ? W : X", "W >"] {
+        let e = parse(&format!(
+            "module M(out q:bit)\n where {clause} {{ drive q=0 }}"
+        ))
+        .unwrap_err();
+        assert_eq!(
+            (e.code, e.at.line, e.at.column),
+            ("E_CONSTRAINT", 2, 2),
+            "{clause}"
         );
     }
 }
