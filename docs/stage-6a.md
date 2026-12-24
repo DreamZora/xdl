@@ -40,6 +40,8 @@ target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim exam
 
 [命令行](../src/vectors.rs)按输出声明顺序报告同一相位的首个差异。验证器检查失败前的所有记录、退出码 1、错误位置、采样点、信号、期望、实值和输入。故障输出缺一拍、只打印成功、进程异常退出或超时都不能通过。遇到两态无法表达的值不会静默补零。
 
+另见[六题 AI 生成与修复实验](agent-trials.md#6a-新增六题与两组反馈)。两组共 12 份首稿和一次反馈修复，使用两条验收路径交叉重放。
+
 ### 如何重放
 
 Rust 和 Cargo 1.93.1，Python 3.14.4，Icarus 和 vvp 12.0，Yosys 0.52。外部工具用于独立验收。普通 release 的 SHA-256 为 `c47f813877919e97858896fa9fcaba92ade3c1aaecc0a482d877410ba090b100`，下方实测的静态版为 `8239abdd6f57d053829cfd3cffa25996acf2ad0ee6a8ced8c42dfdf9b51af863`。

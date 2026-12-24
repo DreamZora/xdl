@@ -58,3 +58,34 @@ python3 -m experiments.agent_trials --target native
 | 行为 | V | 129.748、122.922、114.118、127.912、140.550、136.635 | 128.830 |
 
 重放前先核对反例。移除累加器溢出标志的保持逻辑，两种格式都在 1 位样本 5 报错。原平均值模块在 1 位第 3 行第 15 列报 `E_RANGE`。原队列在 1 位样本 3 同时出入时错误拉低 `valid_out`。反例和重复计时没有计入模型作答次数。
+
+## 6a 新增六题与两组反馈
+
+在 `09e4c45` 固定[题面、独立预期](../experiments/stage6a/trials/cases.py)与已有的[作答预算](../experiments/agent_trials/briefing.txt)。每组按生成、编译诊断修复和行为修复各出两题。每题独立启动一个无历史的默认模型代理，保留原始回答。限 32 行，不用工具，不提供隐藏向量。修复题附带对应流程在 W=1 的原始故障。首次作答失败时，才将首个故障交回同一代理再答一次。未更换模型配置。精确服务修订与 token 用量不可见。
+
+[评分器](../experiments/stage6a/trials/__main__.py)先查模块名、接口、时钟、复位和 1、4、默认 8、65 四个位宽。原流程使用 Python 前端及 SV + Icarus。候选流程使用 Rust CLI 的 IR 和解释器。两条路径都对照独立期望，状态电路从复位开始，握手题分别检查沿前和沿后。下表列出首稿通过情况。工具毫秒数来自首次评分，包含四种配置的接口校验、激励准备、编译与重放，遇到错误提前停止。
+
+| 题目 | 每组样本 | 原流程首稿 / ms | 解释器首稿 / ms |
+| --- | ---: | --- | --- |
+| 加权平均，半数向偶数舍入 | 5,562 | 通过 / 82.006 | 通过 / 91.263 |
+| 相邻项配对求和，允许背压 | 568 | 通过 / 62.191 | 编译失败 / 1.670 |
+| 修复带借位减法 | 844 | 通过 / 54.040 | 通过 / 18.683 |
+| 修复双向移位的最小位宽 | 568 | 通过 / 52.231 | 通过 / 20.679 |
+| 比较补码大小与绝对差 | 422 | 通过 / 45.804 | 通过 / 14.982 |
+| 修复双出口独立消费 | 568 | 通过 / 57.950 | 通过 / 22.249 |
+
+- [原流程记录](../experiments/stage6a/trials/answers/rtl/timings.json)中 6/6 首次编译和行为均通过。[解释器记录](../experiments/stage6a/trials/answers/sim/timings.json)中首次编译及行为均通过 5/6，一次反馈后累计通过 6/6。每组最终覆盖 24 组配置、8,532 个样本。另用对方流程重放同一批答稿，首稿与修复稿的判断完全一致。
+- 解释器组的 [PairSum 首稿](../experiments/stage6a/trials/answers/sim/generate_pairs.1.xdl)使用了保留字 `accept`。第 8 行第 9 列报 `E_NAME`。原代理收到诊断后将局部名改为 `take_data`，[第二稿](../experiments/stage6a/trials/answers/sim/generate_pairs.2.xdl)通过，工具用时 19.867 ms。原始首稿有意保留错误。以后可在编辑器和代理速查中提示保留字，尤其是容易用作握手信号的名字。
+- 共 12 份独立首稿、1 份修复稿。两种计时记录分别以毫秒和整秒记录调度至观察到回复的间隔，包含调度延迟。两组各题均只采样一次，且唯一一次反馈用于修复命名问题。目前无法据此估计模型正确率差异、修复行为错误的收益或纯推理速度。交叉重放不增加作答次数。工具等待时间的配对比较见 [Fifo2 短测](stage-6a.md#从编辑到短测结果)。
+
+从根目录执行下列命令即可复查，不调用模型。第二个循环对调审核流程。
+
+```sh
+for flow in rtl sim; do
+    python3 -m experiments.stage6a.trials --flow "$flow"
+done
+for flow in rtl sim; do
+    if [ "$flow" = rtl ]; then other=sim; else other=rtl; fi
+    python3 -m experiments.stage6a.trials --flow "$flow" --answers "experiments/stage6a/trials/answers/$other"
+done
+```
