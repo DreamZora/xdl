@@ -1,0 +1,14 @@
+module Acc[W: pos = 8](in clk: clock, in rst: bit, in enable: bit, in x: uint[W], out value: uint[W], out overflow: bit) {
+  sync rising(clk) reset high(rst) {
+    reg acc: uint[W] = 0
+    reg sticky: bit = 0
+    let sum = acc +& x
+    let carry = bit_at(sum, W)
+    let maxval = (acc -% acc) -% 1
+    let saturated = carry ? maxval : slice(sum, W - 1, 0)
+    next acc = enable ? saturated : acc
+    next sticky = sticky | (enable & carry)
+    drive value = acc
+    drive overflow = sticky
+  }
+}

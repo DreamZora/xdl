@@ -1,0 +1,4 @@
+module Mean[W: pos = 8](in a: uint[W], in b: uint[W], out y: uint[W]) {
+    let total = a +& b
+    drive y = slice(total +% 1, W, 1)
+}
