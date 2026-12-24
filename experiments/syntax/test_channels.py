@@ -1,0 +1,65 @@
+from dataclasses import replace
+import unittest
+
+from .dump_ir import module_ir
+from .frontend import compile_source
+from .verify_ir import verify
+from .verify_rtl import ROOT
+
+
+EVENT = (ROOT / "examples/storage/event.xdl").read_text()
+
+
+class ChannelTests(unittest.TestCase):
+    def test_event_ir(self):
+        d = compile_source(EVENT)
+        ir = module_ir(d, "event.xdl")
+        ch = ir["channels"]["link"]
+        self.assertEqual((ch["source"], ch["destination"]), ("src", "dst"))
+        self.assertEqual((ch["stages"], ch["reset"], ch["depth"]), (2, "flush_both", 1))
+        self.assertEqual(ir["nodes"][ch["offer"]]["signal"], "valid_in")
+        self.assertEqual(ir["nodes"][ch["accept"]]["signal"], "ready_out")
+        self.assertEqual(ir["signals"]["link.ready"]["domain"], "src")
+        self.assertEqual(ir["signals"]["link.valid"]["domain"], "dst")
+
+    def test_endpoint_errors(self):
+        send = "send link(valid_in)"
+        accept = "accept link(ready_out)"
+        for before, after, code in (
+            ("to dst", "to src", "E_CHANNEL"),
+            ("to dst", "to missing", "E_CHANNEL"),
+            ("falling(clk_dst)", "falling(clk_src)", "E_CHANNEL"),
+            ("falling(clk_dst) reset async_sync low(rst_n)", "falling(clk_dst) reset none", "E_CHANNEL"),
+            (send, "", "E_CHANNEL"), (accept, "", "E_CHANNEL"),
+            (send, send + " " + send, "E_DUP"),
+            (accept, accept + " " + accept, "E_DUP"),
+            (send, "send missing(valid_in)", "E_CHANNEL"),
+            (send, accept, "E_CDC"),
+            (accept, "accept link(valid_in)", "E_CDC"),
+            ("link.ready", "link.valid", "E_CDC"),
+            ("link.valid", "link.data", "E_NAME"),
+        ):
+            with self.subTest(before=before, after=after), self.assertRaisesRegex(ValueError, code):
+                compile_source(EVENT.replace(before, after))
+        partial = EVENT.replace("in rst_n: reset", "in rst_n: reset, in other: reset")
+        with self.assertRaisesRegex(ValueError, "E_CHANNEL"):
+            compile_source(partial.replace("low(rst_n)", "low(other)", 1))
+
+    def test_ir_rechecks_direction_and_endpoint_presence(self):
+        d = compile_source(EVENT)
+        link = d.channels["link"]
+        for ch in (replace(link, offer=link.accept), replace(link, accept=None),
+                   replace(link, mode="unknown"), replace(link, destination=link.source)):
+            d.channels["link"] = ch
+            with self.assertRaisesRegex(ValueError, "E_IR"):
+                verify(d)
+
+    def test_two_bridges_share_one_release_per_domain(self):
+        text = EVENT.replace("sync src {", """channel echo: event_bridge from dst to src
+            sync src {
+                accept echo(link.ready)""").replace("sync dst {", """sync dst {
+                send echo(link.valid)""")
+        rtl = compile_source(text.replace("low(rst_n)", "high(rst_n)")).rtl()
+        self.assertEqual(rtl.count("or posedge rst_n)"), 2)
+        self.assertIn("posedge clk_src or posedge xdl$src$reset", rtl)
+        self.assertIn("negedge clk_dst or posedge xdl$dst$reset", rtl)

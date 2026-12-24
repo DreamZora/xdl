@@ -1,5 +1,6 @@
 """Identify the syntax from tokens, independent of the source file name."""
 
+from . import channels
 from .clocked import clocked
 from .instances import parse_instance
 from .memory import declarations, read_port, writes
@@ -18,6 +19,7 @@ def equations(p):
 
 def domains(p):
     d = p.design
+    channels.declarations(p)
     seen = set()
     while p.eat("sync"):
         at = p.here
@@ -30,11 +32,15 @@ def domains(p):
         p.registers()
         p.synchronizers()
         yield from bindings(p)
+        channels.endpoints(p)
         equations(p)
         p.need("}")
     missing = d.domains.keys() - seen
     if missing:
         p.here.error("E_DOMAIN", f"missing sync blocks for {sorted(missing)}")
+    for ch in d.channels.values():
+        if ch.offer is None or ch.accept is None:
+            ch.at.error("E_CHANNEL", "expected one send and one accept per channel")
     p.resolve_levels()
     p.domain = None
 

@@ -71,6 +71,19 @@ def module_ir(design: Design, source):
                 "write": {"address": ids[w.address], "data": ids[w.data],
                           "enable": ids[w.enable], "mask": ids.get(w.mask), "at": location(w.at)},
             }
+    if design.channels:
+        data["channels"] = {}
+        for name, ch in design.channels.items():
+            for field, kind, domain in ch.outputs():
+                signals[f"{name}.{field}"] = {
+                    "role": "channel_output", "type": label(kind), "width": width(kind),
+                    "domain": domain, "at": location(ch.at),
+                }
+            data["channels"][name] = {
+                "mode": ch.mode, "at": location(ch.at), "source": ch.source,
+                "destination": ch.destination, "offer": ids[ch.offer], "accept": ids[ch.accept],
+                "stages": 2, "reset": "flush_both", "depth": 1,
+            }
     if design.instances:
         data["instances"] = {}
         for name, inst in design.instances.items():

@@ -1,6 +1,6 @@
 """Render a checked XDL design without changing its timing or expression types."""
 
-from . import sv_memory
+from . import sv_channels, sv_memory
 from .ir import Expr, width
 from .names import sv_id
 
@@ -83,6 +83,9 @@ def emit(design, *, simulation=False, symbol=None):
     for n, kind in design.registers.items():
         attr = '(* ASYNC_REG = "TRUE" *) ' if n in async_regs else ""
         lines.append(f"    {attr}reg {decl(n, width(kind))};")
+    for name, ch in design.channels.items():
+        for field, kind, _ in ch.outputs():
+            lines.append(f"    wire {decl(name + '$' + field, width(kind))};")
     for name, ram in design.memories.items():
         lines.extend(sv_memory.declare(name, ram))
     for name, inst in design.instances.items():
@@ -105,12 +108,14 @@ def emit(design, *, simulation=False, symbol=None):
     else:
         for n, value in design.drives.items():
             lines.append(f"    assign {sv_id(n)} = {expression(value)};")
+    timing = {}
+    endpoints = {key for ch in design.channels.values() for key in (ch.source, ch.destination)}
     for key, domain in design.domains.items():
         trigger = edge = clock_trigger(domain, simulation)
         cond = None
         names = [n for n in design.registers if design.owners[n] == key]
         memories = [(n, r) for n, r in design.memories.items() if r.domain == key]
-        if not names and not memories:
+        if not names and not memories and key not in endpoints:
             continue
         if domain.async_sync:
             cond, release = release_chain(domain, key, trigger)
@@ -118,6 +123,8 @@ def emit(design, *, simulation=False, symbol=None):
             trigger += f" or posedge {cond}"
         elif domain.reset:
             cond = ("" if domain.active_high else "!") + sv_id(domain.reset)
+        if key in endpoints:
+            timing[key] = sv_channels.Timing(edge, trigger, cond)
         for name, ram in memories:
             lines.extend(sv_memory.emit(name, ram, edge, trigger, cond, expression))
         if not names:
@@ -134,4 +141,6 @@ def emit(design, *, simulation=False, symbol=None):
         if domain.reset:
             lines.append("        end")
         lines.append("    end")
+    for name, ch in design.channels.items():
+        lines.extend(sv_channels.emit(name, ch, timing, expression))
     return "\n".join([*lines, "endmodule", ""])

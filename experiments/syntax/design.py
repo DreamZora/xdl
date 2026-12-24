@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from itertools import chain
 
+from .channels import Channel
 from .constraints import Constraint
 from .ir import Expr, Kind, Token, nodes
 from .memory import Ram
@@ -80,6 +81,7 @@ class Design:
     owners: dict[str, str] = field(default_factory=dict)
     latch: Latch | None = None
     registers: dict[str, Kind] = field(default_factory=dict)
+    channels: dict[str, Channel] = field(default_factory=dict)
     memories: dict[str, Ram] = field(default_factory=dict)
     instances: dict[str, Instance] = field(default_factory=dict)
     synchronizers: dict[str, LevelSync] = field(default_factory=dict)
@@ -98,7 +100,8 @@ class Design:
     def nodes(self):
         arguments = (arg for inst in self.instances.values() for arg in inst.inputs.values())
         ports = (arg for ram in self.memories.values() for arg in ram.operands())
-        return nodes(chain(arguments, ports, self.wires.values(), self.initial.values(),
+        endpoints = (arg for ch in self.channels.values() for arg in ch.operands())
+        return nodes(chain(arguments, ports, endpoints, self.wires.values(), self.initial.values(),
                            self.updates.values(), self.drives.values()))
 
     @property

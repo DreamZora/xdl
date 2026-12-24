@@ -94,6 +94,17 @@ def verify(d: Design):
                 node.at.error("E_IR", f"unchecked crossing from {source} to {name}")
 
     taken = set(d.inputs) | set(d.outputs) | set(d.wires) | set(d.registers) | set(d.instances)
+    for name, ch in d.channels.items():
+        ch.check(d.domains, "E_IR")
+        if (name not in d.locations or name in taken or
+                ch.offer is None or ch.accept is None):
+            ch.at.error("E_IR", f"invalid endpoints for {name}")
+        taken.add(name)
+        for field, kind, domain in ch.outputs():
+            key = f"{name}.{field}"
+            if d.owners.get(key) != domain or key in taken:
+                ch.at.error("E_IR", f"invalid channel output {key}")
+            readable[key] = kind
     ports = {}
     for name, ram in d.memories.items():
         domain = d.domains.get(ram.domain)
@@ -146,6 +157,9 @@ def verify(d: Design):
         if w.mask:
             check(name, w.mask, ram.width)
 
+    for name, ch in d.channels.items():
+        check(f"{name}.ready", ch.offer, "bit")
+        check(f"{name}.valid", ch.accept, "bit")
     for name, expr in d.updates.items():
         check(name, expr, d.registers[name])
         domain = d.domains[d.owners[name]]
