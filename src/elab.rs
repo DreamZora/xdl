@@ -17,7 +17,7 @@ pub fn build(
 ) -> Result<(Design, BTreeMap<String, BigUint>)> {
     let mut b = Builder::start(source, module, overrides)?;
     b.prepare(module)?;
-    b.finish(module, &BTreeMap::new())
+    b.finish(module, &module.name.text, &BTreeMap::new())
 }
 
 pub(crate) struct Builder {
@@ -175,13 +175,19 @@ impl Builder {
     pub(crate) fn finish(
         mut self,
         m: &Module,
+        path: &str,
         children: &BTreeMap<String, (&str, &Design)>,
     ) -> Result<(Design, BTreeMap<String, BigUint>)> {
-        self.body(m, children).map_err(|e| self.context(e))?;
+        self.body(m, path, children).map_err(|e| self.context(e))?;
         Ok((self.design, self.constants))
     }
 
-    fn body(&mut self, m: &Module, children: &BTreeMap<String, (&str, &Design)>) -> Result<()> {
+    fn body(
+        &mut self,
+        m: &Module,
+        path: &str,
+        children: &BTreeMap<String, (&str, &Design)>,
+    ) -> Result<()> {
         // All old register values exist before checking any update equation.
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
@@ -257,12 +263,8 @@ impl Builder {
                         })?;
                         self.bind_instance(call, symbol, child).map_err(|mut e| {
                             e.message.push_str(&format!(
-                                " binding {}.{} to {symbol} ({}:{}:{})",
-                                m.name.text,
-                                call.name.text,
-                                child.source,
-                                child.at.line,
-                                child.at.column
+                                " binding {path}.{} to {symbol} ({}:{}:{})",
+                                call.name.text, child.source, child.at.line, child.at.column
                             ));
                             e
                         })?;

@@ -1,4 +1,5 @@
 pub mod ir;
+pub mod project;
 pub mod sim;
 pub mod syntax;
 pub mod timing;
@@ -8,7 +9,7 @@ pub struct Span {
     pub column: usize,
     pub end_column: usize,
 }
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Error {
     /// A separate constraint file can be the primary diagnostic location.
     pub source: Option<String>,
