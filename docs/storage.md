@@ -1,0 +1,135 @@
+# 第三阶段验收记录 · RAM、有限队列与跨时钟交付
+
+**已完成。** [实施计划](studies/README.md#推荐实施次序和验收)要求按真实握手验收，并检查综合后的存储结构。本轮在 `next` 上增加存储端口与两种跨域协议。[同步 FIFO](../examples/storage/fifo.xdl)直接用普通寄存器方程和 RAM 写成，深度取实际容量。跨域原语把时钟、复位和握手两端保留在硬件 IR 中。
+
+| 需求 | 可运行示例 | 接口保证 |
+| --- | --- | --- |
+| 同域随机访问 | [Ram](../examples/storage/ram.xdl) | 一读一写，读延迟与同址冲突显式选择，可按位写入 |
+| 同域顺序传输 | [Fifo](../examples/storage/fifo.xdl) | 任意正深度，满时可同时出入，空时无旁路 |
+| 跨域观察稳定电平 | [LevelBridge](../examples/clocks/level.xdl) | 两级同步，允许漏掉短脉冲 |
+| 跨域交付事件 | [EventBridge](../examples/storage/event.xdl) | 无载荷，一次最多一件在途，消费后返回确认 |
+| 跨域按序交付数据 | [AsyncFifo](../examples/storage/async_fifo.xdl) | 带载荷，深度为至少 2 的二次幂，两端允许停顿 |
+
+## 复现
+
+在仓库根运行。前两条只需 Python 3.10+。外部验收使用 Python 3.14.4、Icarus Verilog 12.0 和 Yosys 0.52，`iverilog`、`vvp`、`yosys` 需在 PATH 中。
+
+```sh
+python3 -m experiments.syntax examples/storage/fifo.xdl -P D=5 -P W=17
+python3 -m experiments.syntax examples/storage/async_fifo.xdl -P D=8 --emit ir
+python3 -m unittest discover -s experiments/syntax -t .
+python3 -m experiments.syntax.check_ram
+python3 -m experiments.syntax.check_fifo
+python3 -m experiments.syntax.check_channels
+python3 -m experiments.syntax.check_storage_netlists
+python3 -m experiments.syntax.probes
+```
+
+把第二条改为 `-P D=3` 会在通道声明处收到 `E_CHANNEL`。同深度的同步 FIFO 可以使用。`W` 是字宽，`D` 是字数。具名域、复位与沿的含义见[时钟规则](clocking.md)。
+
+## RAM 端口与冲突
+
+在单一上升沿或下降沿的 `sync` 块内，寄存器与电平同步器之后声明 RAM。`port` 可和 `let`、`inst` 交错，引用须先定义。`write` 位于这些绑定之后、状态方程之前。每块 RAM 恰好一个读端口和一个写端口，两端同域。缺失或重复端口、双沿存储和零深度报 `E_RAM`。
+
+```text
+ram cells: uint[W] depth D
+port result = read_old(cells, raddr, re)
+write cells(waddr, wdata, we, mask)
+drive q = result
+```
+
+地址类型为 `uint[bits(D - 1)]`，深度 1 仍有一位地址。读写使能为 `bit`，写数据和可省略的掩码为 `uint[W]`。写使能为 1 时在有效沿提交，掩码中的 1 覆盖相应位，其余位保留。省略掩码即整字写。已知地址越界时忽略写入，实际发起的读返回零。
+
+| 读表达式 | 延迟 | 同址且读写均有效时 |
+| --- | ---: | --- |
+| `read_old(cells, raddr, re)` | 1 拍 | 在有效沿采样写入前的字 |
+| `read_new(cells, raddr, re)` | 1 拍 | 在有效沿采样掩码合并后的字，未写位沿用旧值 |
+| `read_now(cells, raddr)` | 0 拍 | 组合读，沿前可见旧值，沿后可见更新值 |
+
+前两种读在 `re=0` 时保持输出。有复位时，复位优先，清零读寄存器并禁止写入。`read_now` 没有使能和输出寄存器，复位期间仍能读数组。**复位保留数组内容。** 未写过的位在四态 RTL 仿真里保持未知，软件不能假设它们为零。当前验收的地址、掩码与控制输入取确定值，未定义完整的 X/Z 传播规则。
+
+例如旧字为 `0xA5`，写入 `0x3C`，掩码为 `0x0F`。同址读取时 `read_old` 给出 `0xA5`，`read_new` 给出 `0xAC`。直接转发写数据会错误地把高四位改成 3。
+
+## 同步 FIFO
+
+非复位有效沿前，`valid_in & ready_in` 接收一项，`valid_out & ready_out` 交付旧队首。发送者在阻塞期间保持有效位和载荷。沿后核对新队首与 `used`。空时 `valid_out=0` 且数据为零，首次写入要到下一有效沿才能交付。同步复位沿不计交易，沿后占用数和指针清零，旧数据由有效位隔离。
+
+`used` 的位宽为 `bits(D)`，地址宽度为 `bits(D - 1)`。头尾到 `D - 1` 后显式回到 0。例如深度 3 的地址有两位，地址 3 永不使用。满时 `ready_in` 取决于 `ready_out`，由此引入一条反向组合路径。下表假设深度 1，队首原为 A。
+
+| 沿前输入 | 当沿交付 | 沿后队首 | 沿后占用 |
+| --- | --- | --- | ---: |
+| 提供 B，接收端阻塞 | 无 | A | 1 |
+| 继续提供 B，接收端就绪 | A | B | 1 |
+| 无输入，接收端就绪 | B | 无 | 0 |
+
+这个例子中读写地址始终相同。只检查沿后队首会漏掉实际交付错误。[独立队列模型](../experiments/syntax/check_fifo.py)用 Python `deque` 按容量接收和交付，不复用 RTL 指针算法。测试包括空读、满后阻塞 16 拍、持续尝试溢出、连续同时出入超过四倍深度、随机反压、中途复位及排空。
+
+## 两个时钟如何交付
+
+通道写在具名域声明之后、各 `sync` 块之前。下例摘自[异步 FIFO](../examples/storage/async_fifo.xdl)。两个端点各写一次，`send` 与 `accept` 放在本域局部绑定和存储写端口之后、`next` 和 `drive` 之前。
+
+```text
+domain src = rising(clk_src) reset async_sync low(rst_n)
+domain dst = falling(clk_dst) reset async_sync low(rst_n)
+channel link: async_fifo[W, D] from src to dst
+
+sync src {
+    send link(valid_in, data_in)
+    drive ready_in = link.ready
+}
+sync dst {
+    accept link(ready_out)
+    drive valid_out = link.valid
+    drive data_out = link.data
+}
+```
+
+源端只读 `link.ready`，目的端读 `link.valid` 和 `link.data`。跨域直接读数据、把外域信号用于接收使能、在错误域绑定端点均报 `E_CDC`。两个端点需要不同的时钟输入、同一外部异步复位和相同极性。独立复位、同一时钟的两个相位以及单侧复位后的重放不在本轮协议内。
+
+- **启动与中断**　共同复位异步断言，立即关闭两端并丢弃全部在途项。每域用两个本地有效沿释放，再用两级同步观察对端已释放。未启动的对端不能被当作就绪。每个域共享一条本地释放链。启动后某一端停钟，另一端仍可在已知的空位或有效数据范围内前进。
+- **事件桥**　写成 `channel link: event_bridge from src to dst`，源端用 `send link(valid_in)`，目的端去掉数据输出。源端握手翻转请求位，目的端两级同步后在请求与确认不同期间保持有效。只有目的端握手才更新确认。源端再过两级看到确认才可接收下一件。忙时发出且不保持到握手的短脉冲没有交付保证。
+- **异步 FIFO**　写端在源沿写数组，目的端组合读队首，无效时数据为零。两侧各保存本地二进制指针和同拍寄存的格雷码。地址外多一位表示回绕。跨域只同步对端寄存的格雷指针和启动状态，数据在队列槽位中保存。读指针等于同步后的写指针时判空。写指针等于同步后读指针翻转最高两位的值时判满。因为二进制相差一圈只翻转最高位，`g = b ^ (b >> 1)` 的最高两位同时翻转。深度 2 也适用。
+- **验收条件**　在两次复位之间，若时钟持续推进并且接收端最终消费，所有已接受项应按顺序恰好交付一次。两侧观察对端进度有滞后，满后腾出槽位需要等待同步，不能假定两侧瞬时占用数相等。
+
+[双钟测试台](../experiments/syntax/check_channels.py)先在两个有效沿之前采样握手，再一起推进同时触发的时钟。每次重新启动清空参考队列。检查停钟时复位、打断释放、对端未启动、两级往返、恰好填满、阻塞 32 次、停写排空和错误边沿。连续流的源周期、目的周期、目的相位依次取 `(2,5,0)`、`(5,2,1)`、`(5,7,0)`、`(4,6,1)`。每组交付 `64 × D` 项，以 50,000 个调度步为限，之后继续检查空队列。事件桥按单槽计。
+
+## 硬件图与实测
+
+[存储节点](../experiments/syntax/memory.py)和[通道节点](../experiments/syntax/channels.py)都经[图校验](../experiments/syntax/verify_ir.py)。`--emit ir` 的 `memories` 记录域、字宽、深度、地址宽度、读模式与延迟、使能、写数据和掩码。`channels` 记录两域、协议、端点输入、深度、同步级数、复位策略以及适用时的载荷和指针宽度。表达式编号索引 `nodes`，读口和通道输出出现在 `signals`。两个 RTL 输出器分别负责[存储](../experiments/syntax/sv_memory.py)与[通道](../experiments/syntax/sv_channels.py)。第一阶段二态测试求值器没有这些存储和事件语义。
+
+| 独立检查 | 本次通过 |
+| --- | --- |
+| [RAM](../experiments/syntax/check_ram.py) | 3 种读模式 × 深度 1、3、5、8、9 × 字宽 1、8、17，共 45 组、5,391 个激励样本 |
+| [同步 FIFO](../experiments/syntax/check_fifo.py) | 6 种深度 × 字宽 1、8、17，共 18 组、5,964 个激励样本 |
+| [跨域通道](../experiments/syntax/check_channels.py) | 1 个事件桥，加上深度 2、4、8 × 字宽 1、8、17 的 9 个异步 FIFO |
+| [综合网表重放](../experiments/syntax/check_storage_netlists.py) | 8 位 RAM 三种读模式各测深度 5、8，8 位同步 FIFO 六种深度，事件桥和 8 位异步 FIFO 三种深度，共 16 份 |
+| [故障注入](../experiments/syntax/probes.py) | 满时仍就绪、错误回绕、错误同址转发分别在样本 4、25、3 检出。阻塞时擅自确认和翻转载荷位均在第 0 项检出 |
+
+[存储单元测试](../experiments/syntax/test_memory.py)覆盖端口、宽度、同域检查和 IR 损坏。保持接口不变，把 `read_old` 改到 `read_new` 再改回，子模块及其调用者均重建。[通道单元测试](../experiments/syntax/test_channels.py)检查目的块在前、两个通道共用释放链、非法深度与修复。增量和干净构建的 RTL、IR 与错误信息一致。
+
+### 综合结构
+
+以下均为 8 位数据，事件桥无载荷。先检查 `memory_collect` 后的 `$mem_v2`。RAM 额外经过 `memory_dff` 和 `memory_share`。再记录 `synth -noabc` 后通用单元总数与其中的 DFF 数。网表重放要求通用映射后不再含 `$mem*`，有 DFF，并且只给 Icarus 传入网表和原测试台。
+
+| RAM 读模式或对照 | D=5 存储形状 | 单元 / DFF | D=8 存储形状 | 单元 / DFF |
+| --- | --- | ---: | --- | ---: |
+| `read_old` | 5×8，1 读 1 写 | 158 / 48 | 8×8，1 读 1 写 | 217 / 72 |
+| `read_new` | 5×8，1 读 1 写 | 205 / 48 | 8×8，1 读 1 写 | 264 / 72 |
+| `read_now` | 5×8，1 读 1 写 | 150 / 40 | 8×8，1 读 1 写 | 209 / 64 |
+| 手写全数组复位对照 | 8×8，1 读 9 写 | 280 / 72 | 8×8，1 读 9 写 | 287 / 72 |
+
+这两组配置中，同址新值转发比读旧值各多 47 个通用单元，DFF 数不变。全数组复位对照改变了未写位置和复位后的读值，仅用于观察结构代价。深度 5 的对照已扩到 8 行。
+
+| 深度 | 同步 FIFO 单元 / DFF | 异步 FIFO 单元 / DFF |
+| ---: | ---: | ---: |
+| 1 | 28 / 9 | 不支持 |
+| 2 | 61 / 21 | 78 / 38 |
+| 3 | 105 / 32 | 不支持 |
+| 4 | 未测 | 134 / 62 |
+| 5 | 170 / 52 | 不支持 |
+| 8 | 216 / 77 | 230 / 102 |
+| 9 | 271 / 88 | 不支持 |
+
+两种 FIFO 均保留与参数相符的单读单写存储，异步 FIFO 另查组合读和时钟写。事件桥无数组，共 26 个单元，其中 14 个 DFF。
+
+**验证边界。** 有限轨迹和零延时网表重放覆盖数字行为。尚未做全状态形式证明、工艺库映射、目标 RAM 推断、布局布线、格雷总线偏斜约束、恢复与移除时间或亚稳态验证。`ASYNC_REG` 属性和功能仿真无法替代目标 CDC 检查。实际网表经 SystemVerilog 和 Yosys 生成，直接门级输出及原生高速仿真留给下一阶段评估。

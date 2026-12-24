@@ -16,6 +16,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 | --- | --- |
 | 编写新例或复查三种语法 | 默认使用 [next 草案](docs/syntax.md)，参考[逐电路结果](docs/syntax-results.md)和[验收标准](docs/syntax-plan.md) |
 | 涉及边沿、锁存、使能、复位或跨域 | 按[时钟设计](docs/clocking.md)核对触发事件，使用[时钟样例](examples/clocks/level.xdl) |
+| 修改存储器、队列或跨域协议 | 查[存储与跨域验收](docs/storage.md)。核对沿前交付、沿后状态、复位期间的在途项和实际综合端口 |
 | 修改硬件节点、图校验、RTL 或 JSON 输出 | 查[硬件 IR 与阶段验收](docs/ir.md)。前端保留类型、原始名称和源位置，SystemVerilog 转义放在输出器中 |
 | 修改签名、约束、实例化或增量编译 | 查[模块规则和验收](docs/modules.md)。对照同一输入下的热构建与干净构建，核对 RTL、IR、诊断和失效范围 |
 | 从外部项目引入特性 | 先查[十二篇调研和设计取舍](docs/studies/README.md)里的来源、已知失效条件和验收用例 |
@@ -31,6 +32,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 - 实例隔离用 `python3 -m experiments.syntax.check_instances`，需要 Icarus 和 Yosys。测冷暖构建用 `python3 -m experiments.syntax.measure_project`，只需 Python。
 - 单元测试用 `python3 -m unittest discover -s experiments/syntax -t .`。扩充三种语法的共同电路时，同时核对[向量清单](experiments/syntax/suite.py)和[独立参数清单](experiments/syntax/test_evidence.py)。测量规模与编译时间用 `python3 -m experiments.syntax.measure`。
 - 外部回归用 `python3 -m experiments.syntax.check next clocked step`，分频边界专项用 `python3 -m experiments.syntax.verify_rtl next clocked step`。这两项需要 PATH 中有 `iverilog`、`vvp`、`yosys`。
+- RAM、同步队列与跨域通道分别用 `python3 -m experiments.syntax.check_ram`、`python3 -m experiments.syntax.check_fifo`、`python3 -m experiments.syntax.check_channels`。映射后重放同组激励用 `python3 -m experiments.syntax.check_storage_netlists`。均需 Icarus 和 Yosys。
 - 时钟专项用 `python3 -m experiments.syntax.check_edges` 和 `python3 -m experiments.syntax.check_clocks`，依赖同上。保留同一状态双沿更新时默认拒绝综合的负例，行为仿真输出需显式传 `--sim-rtl`。
 - 对照三种写法的同拍行为用 `python3 -m experiments.syntax.equivalence`，需要 Yosys。独立参考向量仍需保留。边界值、故意注入的错误和共享使能实验用 `python3 -m experiments.syntax.probes`，需要 Icarus。
 

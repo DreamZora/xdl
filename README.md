@@ -60,6 +60,21 @@ python3 -m experiments.syntax.check_edges
 python3 -m experiments.syntax.check_clocks
 ```
 
+## 存储与跨时钟传输
+
+[第三阶段](docs/storage.md)提供[掩码 RAM](examples/storage/ram.xdl)、[同步 FIFO](examples/storage/fifo.xdl)、[事件确认桥](examples/storage/event.xdl)和[异步 FIFO](examples/storage/async_fifo.xdl)。同步队列支持深度 1 和非二次幂。跨域队列采用格雷指针，要求深度是至少 2 的二次幂。跨域通道共用外部复位，各域独立同步释放，复位丢弃在途项。
+
+```sh
+python3 -m experiments.syntax examples/storage/fifo.xdl -P W=17 -P D=3
+python3 -m experiments.syntax examples/storage/async_fifo.xdl -P D=8 --emit ir
+python3 -m experiments.syntax.check_ram
+python3 -m experiments.syntax.check_fifo
+python3 -m experiments.syntax.check_channels
+python3 -m experiments.syntax.check_storage_netlists
+```
+
+后四条命令需要 Icarus Verilog 与 Yosys。最后一条把同一批独立激励送入综合后的通用网表。
+
 ## 复查选择
 
 [十四种电路的逐项结果](docs/syntax-results.md)链接全部 42 份源文件，给出参数、改动成本、综合单元数和测量范围。外部回归需要 Icarus Verilog 和 Yosys，当前验证版本为 12.0 与 0.52。
@@ -78,4 +93,4 @@ python3 -m experiments.syntax.measure
 | 类似语言、已有工具和踩坑记录 | [相近项目](docs/related-projects.md) · [Chisel 与 SpinalHDL 的教训](docs/hdl-lessons.md) |
 | 代理协作与编译器路线 | [工程方法](docs/ai-engineering.md) · [后端评估](docs/compiler-evaluation.md) · [协作指引](AGENTS.md) |
 
-当前原型支持多文件模块、参数特化和进程内增量编译。具名域之间只提供独立单比特电平同步。可靠事件通道、异步 FIFO、直接生成门级网表、原生高速仿真和跨进程缓存仍是研究目标。
+当前原型支持多文件模块、参数特化、进程内增量编译和 SystemVerilog 输出。直接生成门级网表、原生高速仿真和跨进程缓存仍是研究目标。
