@@ -93,14 +93,18 @@ def verify(d: Design):
             if d.owners.get(source) != owner and crossings.get(name) != source:
                 node.at.error("E_IR", f"unchecked crossing from {source} to {name}")
 
+    taken = set(d.inputs) | set(d.outputs) | set(d.wires) | set(d.registers) | set(d.instances)
     ports = {}
     for name, ram in d.memories.items():
         domain = d.domains.get(ram.domain)
         if (not domain or domain.edge == "both" or d.owners.get(name) != ram.domain or
+                name not in d.locations or name in taken or
+                type(ram.depth) is not int or type(ram.width) is not int or
                 not ram.read or not ram.write or ram.depth < 1 or ram.width < 1):
             ram.at.error("E_IR", f"invalid RAM {name}")
         r = ram.read
-        if (r.mode not in ("read_now", "read_old", "read_new") or
+        if (r.name in taken or r.name in d.memories or
+                r.mode not in ("read_now", "read_old", "read_new") or
                 (r.enable is None) != (r.mode == "read_now") or
                 d.owners.get(r.name) != ram.domain or r.name not in d.locations or r.name in ports):
             r.at.error("E_IR", f"invalid read port for {name}")

@@ -48,6 +48,8 @@ def read_all(expressions, env):
 
 class IRVectorTests(unittest.TestCase):
     def check_vectors(self, design, vectors):
+        if design.memories or design.instances:
+            raise ValueError("use an RTL testbench for memories or instances")
         domain = next(iter(design.domains.values()), None)
         if design.latch or len(design.domains) > 1:
             raise ValueError("requires an event-level testbench")

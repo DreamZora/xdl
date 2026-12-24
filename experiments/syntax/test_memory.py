@@ -55,10 +55,18 @@ class MemoryTests(unittest.TestCase):
         ram = d.memories["cells"]
         r, w = ram.read, ram.write
         for broken in (replace(ram, domain="missing"), replace(ram, write=None),
+                       replace(ram, width=True), replace(ram, depth=1.0),
                        replace(ram, read=replace(r, mode="read_now")),
                        replace(ram, write=replace(w, mask=w.enable)),
                        replace(ram, read=replace(r, address=w.data))):
             d.memories["cells"] = broken
+            with self.assertRaisesRegex(ValueError, "E_IR"):
+                verify(d)
+
+    def test_ir_rejects_a_wire_shadowing_a_storage_declaration(self):
+        for name in ("result", "cells"):
+            d = compile_source(SOURCE)
+            d.wires[name] = d.memories["cells"].write.data
             with self.assertRaisesRegex(ValueError, "E_IR"):
                 verify(d)
 
