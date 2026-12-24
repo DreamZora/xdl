@@ -7,6 +7,10 @@ use num_bigint::BigUint;
 use num_traits::{One, Zero};
 use std::collections::BTreeMap;
 
+mod events;
+mod unknown;
+pub use events::{EventInterpreter, Observed};
+
 pub type Values = BTreeMap<String, BigUint>;
 
 #[derive(Debug, PartialEq, Eq)]
