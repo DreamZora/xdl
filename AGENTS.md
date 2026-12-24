@@ -10,7 +10,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-仓库处于原型阶段。已有模块实例化、进程内增量构建、双格式 RTL、两种 RTLIL 层级和二态本机仿真实验，完整语言和生产编译器仍未定型。按任务选读相关文档。
+Rust 首版支持单模块检查和双格式 RTL。Python 对照原型另有模块实例化、进程内增量构建、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -75,4 +75,4 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## Rust 首版
 
-在仓库根运行 `cargo build --release --locked`，用 `target/release/xdl examples/adder/next.xdl -P W=65 --emit sv` 试编译。改 Rust 后先跑 `cargo fmt --check`、`cargo test --locked`、`cargo clippy --locked --all-targets -- -D warnings`。按上方第五阶段入口验证本次 release 文件，带 `--only` 或 `--target` 的运行属于部分检查。
+在仓库根运行 `cargo build --release --locked`，用 `target/release/xdl examples/adder/next.xdl -P W=65 --emit sv` 试编译。改 Rust 后先跑 `cargo fmt --check`、`cargo test --locked`、`cargo clippy --locked --all-targets -- -D warnings`。按上方第五阶段入口验证本次 release 文件。再用 `python3 -m experiments.stage5.check_extra --compiler target/release/xdl` 核对全部共同电路和嵌套位宽。带 `--only` 或 `--target` 的运行属于部分检查。

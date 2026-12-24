@@ -2,9 +2,24 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。当前可运行的是 Python 原型。
+[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 首版已支持单模块检查、IR 查看和双格式 RTL。层次、存储、网表和仿真实验仍用 Python 原型。
 
-[后续工作计划](docs/roadmap.md)从第五阶段开始。建议先按[首版验收单](docs/stage-5.md)让 Rust 从三个源例生成两种 RTL，再交付本机短测、时序约束检查和多文件增量编译。
+## Rust 快速开始
+
+用 Rust 和 Cargo 在仓库根目录构建，实测工具链为 1.93.1。编译完成后可单独运行 `xdl`。
+
+```sh
+cargo build --release --locked
+target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3
+target/release/xdl examples/adder/next.xdl -P W=65 --emit v -o target/adder.v
+target/release/xdl examples/clocks/level.xdl --emit ir
+```
+
+默认生成带源码位置的 SystemVerilog。可选 `--emit v` 生成 Verilog-2001，或用 `--no-source-comments` 关闭 RTL 注释。LevelBridge 支持跨域检查和 IR 查看，暂不生成多域 RTL。
+
+[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[下一阶段](docs/roadmap.md#第六阶段验收)将实现 Rust 解释器、多时钟事件仿真与主钟声明。
+
+## 设计和原型
 
 [调研索引](docs/studies/README.md)汇总语言、厂商示例、EDA 源码与工程师反馈。
 
@@ -28,7 +43,7 @@ drive led = lit
 
 ## 生成 RTL 与网表
 
-在仓库根目录用 Python 3.10 或更高版本运行。原型仅依赖标准库，无需 Scala。
+本节使用 Python 对照原型。在仓库根目录用 Python 3.10 或更高版本运行。原型仅依赖标准库，无需 Scala。
 
 ```sh
 python3 -m experiments.syntax examples/blink/next.xdl
