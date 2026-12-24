@@ -1,6 +1,6 @@
 # 无 Scala 的编译与仿真方案评估
 
-**状态**　XDL 独立定义语法、参数展开和硬件语义。编译、生成和仿真路径脱离 Scala。[第一阶段原型](ir.md)已有带类型的单模块硬件 IR、SystemVerilog 输出和二态测试求值器。[第二阶段](modules.md)增加了多文件层次 IR、按实参特化和进程内增量复用。[第三阶段](storage.md)加入 RAM、队列与跨域通道，并在 Yosys 综合后的通用网表上重放测试。[第四阶段](#第四阶段输出规划)完成两种 RTL、字级 RTLIL 和直接门级输出，并实现 Clang 二态本机仿真原型。正式工具链的实现语言及 LLVM、MLIR、CIRCT 接入方式仍待评估。独立的 LLVM 实验只覆盖两条整数运算。
+**状态**　XDL 独立定义语法、参数展开和硬件语义。编译、生成和仿真路径脱离 Scala。[第一阶段原型](ir.md)已有带类型的单模块硬件 IR、SystemVerilog 输出和二态测试求值器。[第二阶段](modules.md)增加了多文件层次 IR、按实参特化和进程内增量复用。[第三阶段](storage.md)加入 RAM、队列与跨域通道，并在 Yosys 综合后的通用网表上重放测试。[第四阶段](#第四阶段输出规划)完成两种 RTL、字级 RTLIL 和直接门级输出，并实现 Clang 二态本机仿真原型。[正式架构](architecture.md)已选 Rust、自有硬件 IR、解释与 ORC 仿真、直接输出和可选 CIRCT。以下是原型证据与后续验证计划。仓库中的独立 LLVM 实验只覆盖两条整数运算。
 
 ## 第四阶段输出规划
 
@@ -61,7 +61,7 @@ python3 -m experiments.syntax.check_native
 | 展开与检查 | XDL 自己解析和求值。[MLIR 方言](https://mlir.llvm.org/docs/Tutorials/Toy/Ch-2/)允许自定义类型与操作。CIRCT 有 [HW](https://circt.llvm.org/docs/Dialects/HW/)、[Comb](https://circt.llvm.org/docs/Dialects/Comb/) 和 [Seq](https://circt.llvm.org/docs/Dialects/Seq/) 等硬件表示。 | 对照直接构造硬件方言与轻量自有表示。比较错误定位、启动、构建 IR、验证、序列化、内存和单模块修改的失效范围。 |
 | 可综合 RTL | 按[双格式规划](#第四阶段输出规划)生成 Verilog-2001 和 SystemVerilog，对照直接输出器与 [CIRCT Verilog 导出](https://circt.llvm.org/docs/VerilogGeneration/)的适用范围。 | 生成物经独立工具解析、综合和行为检查。追踪输出位置回到源例。记录导出时间、输出体积和下游读取时间。 |
 | 直接门级输出 | 从硬件表示直接构造门和状态单元，无需生成再解析 RTL。[circt-synth 文档](https://circt.llvm.org/docs/Tools/circt-synth/)目前只承诺组合逻辑，可生成以与门和可反相的边表示逻辑的图（AIG）。 | 分别验证组合图、含寄存器的通用网表、面向指定库的映射网表。覆盖复位、使能、存储器处理和不支持项。用 [Yosys 工艺映射流程](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/synthesis/techmap_synth.html)作外部对照，记录库版本、未映射单元和面积、时序约束。 |
-| 快速仿真 | 小用例比较解释执行与缓存复用。长用例评估 [CIRCT Arc 与 Arcilator](https://circt.llvm.org/docs/Dialects/Arc/) 将电路状态转移编译为本机代码的路径。自建即时编译器时可评估 [LLVM ORC](https://llvm.org/docs/ORCv2.html)。 | 分开测模型构建、启动、首个断言和稳态吞吐。对照相同激励下的外部 RTL 仿真，检查优化、追踪开关和重复运行是否改变行为。 |
+| 快速仿真 | 小用例比较解释执行与缓存复用。长用例评估 [CIRCT Arc 与 Arcilator](https://circt.llvm.org/docs/Dialects/Arc/) 将电路状态转移编译为本机代码的路径。自建即时编译器采用 [LLVM ORC](https://llvm.org/docs/ORCv2.html)。 | 分开测模型构建、启动、首个断言和稳态吞吐。对照相同激励下的外部 RTL 仿真，检查优化、追踪开关和重复运行是否改变行为。 |
 
 LLVM IR 适合表达已经确定调度与状态更新方式的仿真计算。过早把电路转成顺序程序，会让并行连线、时钟和寄存器边界难以找回。用 LLVM 做仿真代码生成，也无需让 RTL 和门级输出绕经本机指令。[CIRCT 构建说明](https://circt.llvm.org/docs/GettingStarted/)指出其 LLVM 子模块记录了测试过的版本。试验时一起记录 CIRCT、LLVM 和 MLIR 的修订号，另计工具链构建成本。
 
