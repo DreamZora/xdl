@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 from random import Random
 from resource import getrusage, RUSAGE_CHILDREN
+import signal
 import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
@@ -21,6 +22,10 @@ def main():
     case, = (c for c in cases() if c.top == "Counter")
     inputs, expected = stream(case, 256)
     lines = expected + [completion("interpreter", len(expected))]
+
+    def expired(*_):
+        raise TimeoutError("Counter replay stalled")
+
     rng = Random(17)
     rows = []
     with TemporaryDirectory() as tmp:
@@ -29,12 +34,20 @@ def main():
         for r in range(1, 22):
             for pos, version in enumerate(rng.sample(list(compilers), 3), 1):
                 with result.open("wb") as output:
-                    before = getrusage(RUSAGE_CHILDREN)
-                    start = perf_counter_ns()
-                    subprocess.run([compilers[version], case.source, "--sim", source],
-                                   stdout=output, check=True, timeout=30)
-                    elapsed = perf_counter_ns() - start
-                    after = getrusage(RUSAGE_CHILDREN)
+                    # A timeout on Popen.wait() polls with exponential backoff
+                    # and can round a 60 ms run up to the next polling interval.
+                    previous = signal.signal(signal.SIGALRM, expired)
+                    signal.alarm(30)
+                    try:
+                        before = getrusage(RUSAGE_CHILDREN)
+                        start = perf_counter_ns()
+                        subprocess.run([compilers[version], case.source, "--sim", source],
+                                       stdout=output, check=True)
+                        elapsed = perf_counter_ns() - start
+                        after = getrusage(RUSAGE_CHILDREN)
+                    finally:
+                        signal.alarm(0)
+                        signal.signal(signal.SIGALRM, previous)
                 compare(result.read_bytes(), lines, 1)
                 rows.append(dict(round=r, position=pos, revision=version,
                                  wall_ms=elapsed / 1e6,
