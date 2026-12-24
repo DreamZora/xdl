@@ -37,6 +37,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 - [第四阶段](docs/compiler-evaluation.md#第四阶段输出规划)的双 RTL 回归用 `python3 -m experiments.syntax.check_formats`，字级和门级回归用 `python3 -m experiments.syntax.check_lowering`，均需 Icarus 和 Yosys。Linux 下用 `python3 -m experiments.syntax.measure_backends --rounds 1 --tops Blink` 冒烟，正式测量保留多轮原始样本。
 - [本机事件仿真](docs/native.md)用 `python3 -m experiments.syntax.check_native`，对照性能用 `python3 -m experiments.syntax.measure_native`。需要 Linux、支持 C23 `_BitInt` 的 Clang 和 Icarus。
 - [代理首稿重放](docs/agent-trials.md)用 `python3 -m experiments.agent_trials --target sv`，需要 Icarus。评分器单测用 `python3 -m unittest experiments.agent_trials.test_trials`。保留首稿与反馈后的答案，模型作答次数和工具重放次数分开统计。
+- [STA 覆盖反例](experiments/sta_probe/README.md)用 `python3 experiments/sta_probe/check.py`，需 PATH 中的 OpenSTA 2.0.17。夹具使用虚构延迟，只验证漏检机制。
 - 时钟专项用 `python3 -m experiments.syntax.check_edges` 和 `python3 -m experiments.syntax.check_clocks`，依赖同上。保留同一状态双沿更新时默认拒绝综合的负例，行为仿真输出需显式传 `--sim-rtl`。
 - 对照三种写法的同拍行为用 `python3 -m experiments.syntax.equivalence`，需要 Yosys。独立参考向量仍需保留。边界值、故意注入的错误和共享使能实验用 `python3 -m experiments.syntax.probes`，需要 Icarus。
 
