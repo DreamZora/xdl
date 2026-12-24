@@ -1,4 +1,4 @@
-//! Direct RTL output from a checked, single-module hardware graph.
+//! Direct RTL output for one checked hardware definition, including its child instances.
 mod clocks;
 mod names;
 mod verilog;
@@ -9,15 +9,22 @@ use names::{ident, source_path};
 use std::fmt::Write;
 
 pub fn emit(d: &Design, target: &str, comments: bool) -> Result<String> {
-    render(d, target, comments, false)
+    emit_definition(d, &d.module, target, comments, false)
 }
 
 /// Permit behavioral RTL for dual-edge updates. Never use this path for synthesis.
 pub fn emit_sim(d: &Design, target: &str, comments: bool) -> Result<String> {
-    render(d, target, comments, true)
+    emit_definition(d, &d.module, target, comments, true)
 }
 
-fn render(d: &Design, target: &str, comments: bool, simulation: bool) -> Result<String> {
+/// The top retains its XDL name. Each child is emitted once per specialization.
+pub(crate) fn emit_definition(
+    d: &Design,
+    symbol: &str,
+    target: &str,
+    comments: bool,
+    simulation: bool,
+) -> Result<String> {
     if !matches!(target, "sv" | "v") {
         return Err(Error::new(
             d.at,
@@ -39,7 +46,7 @@ fn render(d: &Design, target: &str, comments: bool, simulation: bool) -> Result<
         comments,
         aliases: (target == "v").then(|| vec![None; d.nodes.len()]),
     };
-    rtl.header(d);
+    rtl.header(d, symbol);
     if target == "v" {
         rtl.verilog_wires(d);
     } else {
@@ -52,6 +59,7 @@ fn render(d: &Design, target: &str, comments: bool, simulation: bool) -> Result<
             }
         }
     }
+    rtl.instances(d);
     if let Some(latch) = &d.latch {
         rtl.latches(d, latch);
     } else {
@@ -87,8 +95,8 @@ impl Rtl {
         self.text.push('\n');
     }
 
-    fn header(&mut self, d: &Design) {
-        write!(self.text, "module {}(", ident(&d.module)).unwrap();
+    fn header(&mut self, d: &Design, symbol: &str) {
+        write!(self.text, "module {}(", ident(symbol)).unwrap();
         if self.comments && !d.source.is_empty() {
             writeln!(
                 self.text,
@@ -126,8 +134,42 @@ impl Rtl {
                     self.end_line(s.at);
                 }
                 Role::SyncLevel { .. } => self.declare_level(s),
+                // Even a let or a width-fixing wire can read an instance output.
+                Role::InstanceOutput => {
+                    write!(self.text, "    wire {};", decl(&s.name, s.ty.width())).unwrap();
+                    self.end_line(s.at);
+                }
                 _ => {}
             }
+        }
+    }
+
+    fn instances(&mut self, d: &Design) {
+        for instance in &d.instances {
+            write!(
+                self.text,
+                "    {} {}(",
+                ident(&instance.definition),
+                ident(&instance.name)
+            )
+            .unwrap();
+            let mut sep = "";
+            for (port, control) in &instance.controls {
+                write!(self.text, "{sep}.{}({})", ident(port), ident(control)).unwrap();
+                sep = ", ";
+            }
+            for (port, &id) in &instance.inputs {
+                write!(self.text, "{sep}.{}(", ident(port)).unwrap();
+                self.expression(d, id);
+                self.text.push(')');
+                sep = ", ";
+            }
+            for (port, wire) in &instance.outputs {
+                write!(self.text, "{sep}.{}({})", ident(port), ident(wire)).unwrap();
+                sep = ", ";
+            }
+            self.text.push_str(");");
+            self.end_line(instance.at);
         }
     }
 

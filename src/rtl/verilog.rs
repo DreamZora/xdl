@@ -1,7 +1,7 @@
 //! Verilog-2001 has no size casts. A temporary wire fixes the width of
 //! every arithmetic result and slice before its parent can consume it.
 use super::{decl, Rtl};
-use crate::ir::{Bin, Design, Node, Op, Role, Type};
+use crate::ir::{Bin, Design, Id, Node, Op, Role, Type};
 use std::collections::HashMap;
 
 pub(super) fn sized_op(node: &Node) -> Option<&'static str> {
@@ -17,7 +17,7 @@ pub(super) fn sized_op(node: &Node) -> Option<&'static str> {
 
 // Walk the graph once in reverse topological order. Shared subexpressions
 // inherit one consumer's name; assignment roots keep their original name.
-fn destinations(d: &Design) -> Vec<Option<&str>> {
+fn destinations<'a>(d: &'a Design, pins: &'a [(Id, String)]) -> Vec<Option<&'a str>> {
     let mut owners = vec![None; d.nodes.len()];
     for s in &d.signals {
         let owner = Some(s.name.as_str());
@@ -32,6 +32,9 @@ fn destinations(d: &Design) -> Vec<Option<&str>> {
             }
             _ => {}
         }
+    }
+    for (id, pin) in pins {
+        owners[*id].get_or_insert(pin);
     }
     for (id, node) in d.nodes.iter().enumerate().rev() {
         let Some(name) = owners[id] else { continue };
@@ -66,8 +69,16 @@ impl Rtl {
                 self.end_line(s.at);
             }
         }
+        // Port expressions are consumers too. A nested wrap must truncate
+        // before widening, even when there is no XDL let between the two.
+        let mut pins = Vec::new();
+        for instance in &d.instances {
+            for (port, &id) in &instance.inputs {
+                pins.push((id, format!("{}${port}", instance.name)));
+            }
+        }
         let mut counts = HashMap::new();
-        for (id, owner) in destinations(d).into_iter().enumerate() {
+        for (id, owner) in destinations(d, &pins).into_iter().enumerate() {
             let node = &d.nodes[id];
             let (Some(owner), Some(op)) = (owner, sized_op(node)) else {
                 continue;

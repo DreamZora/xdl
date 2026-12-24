@@ -4,7 +4,11 @@ use std::path::Path;
 // Escape the union of Verilog and SystemVerilog keywords in both dialects.
 // The trailing space ends an escaped identifier even before punctuation.
 pub(super) fn ident(name: &str) -> Cow<'_, str> {
-    if KEYWORDS.binary_search(&name).is_ok() {
+    // XDL does not allow '$' in source identifiers. Instance outputs therefore
+    // get a distinct local net without emitting a hierarchical reference.
+    if let Some((instance, port)) = name.split_once('.') {
+        Cow::Owned(format!("{instance}${port}"))
+    } else if KEYWORDS.binary_search(&name).is_ok() {
         Cow::Owned(format!("\\{name} "))
     } else {
         Cow::Borrowed(name)
@@ -80,6 +84,7 @@ mod tests {
         assert_eq!(ident("soft"), "\\soft ");
         assert_eq!(ident("Always"), "Always");
         assert_eq!(ident("wire$add"), "wire$add");
+        assert_eq!(ident("wire.output"), "wire$output");
     }
 
     #[test]
