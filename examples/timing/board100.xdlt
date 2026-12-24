@@ -1,0 +1,4 @@
+timing for Blink {
+    clock clk = 100MHz
+    require hz(CLK_HZ) == frequency(clk)
+}
