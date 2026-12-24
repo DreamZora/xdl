@@ -1,0 +1,16 @@
+source,top,CLK_HZ,BLINK_HZ,W,vectors
+examples/adder/next.xdl,Adder,,,,72
+examples/adder/next.xdl,Adder,,,1,8
+examples/adder/next.xdl,Adder,,,2,32
+examples/adder/next.xdl,Adder,,,65,50
+examples/blink/next.xdl,Blink,6,3,,15
+examples/blink/next.xdl,Blink,12,3,,25
+examples/blink/next.xdl,Blink,18,3,,35
+examples/blink/next.xdl,Blink,30,3,,55
+examples/blink/next.xdl,Blink,48,3,,85
+examples/blink/next.xdl,Blink,54,3,,95
+examples/blink/next.xdl,Blink,,,,34
+examples/blink/next.xdl,Blink,25769803794,3,,34
+examples/fifo2/next.xdl,Fifo2,,,,192
+examples/fifo2/next.xdl,Fifo2,,,1,192
+examples/fifo2/next.xdl,Fifo2,,,17,192
