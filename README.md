@@ -4,6 +4,8 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。当前可运行的是 Python 原型。
 
+[后续工作计划](docs/roadmap.md)从第五阶段开始。建议先按[首版验收单](docs/stage-5.md)让 Rust 从三个源例生成两种 RTL，再交付本机短测、时序约束检查和多文件增量编译。
+
 [调研索引](docs/studies/README.md)汇总语言、厂商示例、EDA 源码与工程师反馈。
 
 | 设计问题 | 进展 |

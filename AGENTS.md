@@ -14,6 +14,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
+| 推进 Rust 工具链或验收迁移 | 查[分阶段计划](docs/roadmap.md)和[首版验收单](docs/stage-5.md)。直接验证本次候选二进制的产物，Python 参考结果单列 |
 | 编写新例或复查三种语法 | 默认使用 [next 草案](docs/syntax.md)，参考[逐电路结果](docs/syntax-results.md)和[验收标准](docs/syntax-plan.md) |
 | 涉及边沿、锁存、使能、复位或跨域 | 按[时钟设计](docs/clocking.md)核对触发事件，使用[时钟样例](examples/clocks/level.xdl) |
 | 修改存储器、队列或跨域协议 | 查[存储与跨域验收](docs/storage.md)。核对沿前交付、沿后状态、复位期间的在途项和实际综合端口 |
