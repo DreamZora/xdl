@@ -159,3 +159,20 @@ fn implicit_steps_keep_the_synchronous_reset_contract() {
         EventInterpreter::new(&d).unwrap();
     }
 }
+
+#[test]
+fn purely_combinational_domain_does_not_create_a_release_chain() {
+    let d = design(
+        "module Wire(in clk:clock,in rst:reset,in d:bit @core,out q:bit @core){
+        domain core = rising(clk) reset async_sync high(rst)
+        sync core { drive q = d }
+    }",
+    );
+    let mut sim = EventInterpreter::new(&d).unwrap();
+    for (input, expected) in [("001", "1"), ("101", "1"), ("100", "0")] {
+        assert_eq!(
+            sim.event(&pins("clk rst d", input)).unwrap(),
+            outputs("q", expected)
+        );
+    }
+}

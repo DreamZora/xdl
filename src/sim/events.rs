@@ -77,6 +77,7 @@ struct Register {
 
 pub struct EventInterpreter<'a> {
     circuit: Circuit<'a>,
+    domains: Vec<&'a Domain>,
     clocks: Vec<Clock>,
     regs: Vec<Register>,
     unknown: Vec<BigUint>,
@@ -88,7 +89,10 @@ impl<'a> EventInterpreter<'a> {
     pub fn new(design: &'a Design) -> Result<Self> {
         let mut circuit = Circuit::new(design, true)?;
         let mut unknown = vec![BigUint::ZERO; circuit.values.len()];
-        let domains: BTreeMap<_, _> = design.domains.keys().zip(0..).collect();
+        // A domain may contain only combinational drives. Like the RTL
+        // backend, instantiate a reset chain only if there is state to reset.
+        let mut domains = Vec::new();
+        let mut indices = BTreeMap::new();
         let slots: BTreeMap<_, _> = design
             .signals
             .iter()
@@ -97,11 +101,18 @@ impl<'a> EventInterpreter<'a> {
             .collect();
         let mut regs = Vec::new();
         for signal in &design.signals {
+            if !matches!(signal.role, Role::Reg { .. } | Role::SyncLevel { .. }) {
+                continue;
+            }
+            let name = signal.domain.as_ref().expect("checked domain");
+            let domain = *indices.entry(name).or_insert_with(|| {
+                domains.push(&design.domains[name]);
+                domains.len() - 1
+            });
             let slot = slots[&signal.name];
-            let owner = || domains[signal.domain.as_ref().expect("checked domain")];
             match &signal.role {
                 Role::Reg { reset, next } => regs.push(Register {
-                    domain: owner(),
+                    domain,
                     slot,
                     reset: *reset,
                     next: *next,
@@ -114,14 +125,14 @@ impl<'a> EventInterpreter<'a> {
                     unknown.push(BigUint::one());
                     for (slot, next) in [(meta, slots[source]), (slot, meta)] {
                         regs.push(Register {
-                            domain: owner(),
+                            domain,
                             slot,
                             reset: None,
                             next,
                         });
                     }
                 }
-                _ => continue,
+                _ => unreachable!(),
             }
             unknown[slot] = super::unknown::mask(signal.ty.width());
         }
@@ -136,6 +147,7 @@ impl<'a> EventInterpreter<'a> {
             unknown,
             held,
             clocks: vec![Clock::default(); domains.len()],
+            domains,
         })
     }
 
@@ -156,7 +168,7 @@ impl<'a> EventInterpreter<'a> {
         let mut clocks = self.clocks.clone();
         let actions = clocks
             .iter_mut()
-            .zip(circuit.design.domains.values())
+            .zip(&self.domains)
             .map(|(clock, domain)| clock.advance(domain, inputs))
             .collect::<Result<Vec<_>>>()?;
         self.clocks = clocks;
