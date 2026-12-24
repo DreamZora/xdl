@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单模块检查、逐拍和多时钟事件仿真、IR 查看和双格式 RTL。层次、存储和网表仍用 Python 原型。[LLVM ORC 实验](experiments/orc/README.md)单独读取 Rust 导出的硬件图。
+[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单模块检查、主钟约束、逐拍和多时钟事件仿真、IR 查看和双格式 RTL。层次、存储和网表仍用 Python 原型。[LLVM ORC 实验](experiments/orc/README.md)单独读取 Rust 导出的硬件图。
 
 ## Rust 快速开始
 
@@ -15,13 +15,16 @@ target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3
 target/release/xdl examples/adder/next.xdl -P W=65 --emit v -o target/adder.v
 target/release/xdl examples/clocks/level.xdl --events examples/clocks/level.jsonl
 target/release/xdl examples/clocks/level.xdl --emit ir
+target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xdlt --emit timing
 ```
 
 第一条 `xdl` 命令直接执行[五拍 Blink 短测](docs/stage-6a.md)，第 4 拍 LED 亮，第 5 拍复位熄灭。用 `--sim -` 可从标准输入逐行传入 JSON，无需外部仿真工具。
 
 省略仿真选项时默认生成带源码位置的 SystemVerilog。可选 `--emit v` 生成 Verilog-2001，或用 `--no-source-comments` 关闭 RTL 注释。LevelBridge 支持跨域检查、IR 查看和双格式 RTL。`--events` 会按[事件文件](examples/clocks/level.jsonl)给出的时钟电平重放，59 个观察点逐项检查。
 
-[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)和 [6b 事件与复位](docs/stage-6b.md#实测结果)已验收。[下一项是 6c 主钟声明](docs/roadmap.md#第六阶段验收)。
+最后一条命令把端口属性、模块声明和板文件的三处约束合并成一个 20 ns 主钟。`--emit timing` 输出[主钟报告](docs/stage-6c.md#如何阅读报告)，列出所有来源及未约束的端口。报告仅核对源码约束，不执行静态时序分析。
+
+[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[下一项是 7a 层次与增量编译](docs/roadmap.md#第七阶段验收)。
 
 ## 设计和原型
 
@@ -30,11 +33,11 @@ target/release/xdl examples/clocks/level.xdl --emit ir
 | 设计问题 | 进展 |
 | --- | --- |
 | 生成的 RTL 怎样对应源码 | [双格式源码注释与命名](docs/rtl-readability.md)已接入，默认开启 |
-| 怎样写约束、避免漏查路径 | [时序设计](docs/timing.md)已采纳 `@period(…)`、`timing` 和 `.xdlt`，待实现，附 [OpenSTA 反例](experiments/sta_probe/README.md) |
+| 怎样写约束、避免漏查路径 | [单模块主钟](docs/stage-6c.md)支持 `@period(…)`、`timing` 和 `.xdlt`。参见[时序设计](docs/timing.md)与 [OpenSTA 反例](experiments/sta_probe/README.md) |
 | 换器件和工艺如何分析 | 已采纳[器件与工具扩展、四级时序分析](docs/target-extensions.md)，附 [SG13G2 三个工艺角实测](experiments/sta_probe/ihp/README.md) |
 | 怎样接入厂商原语与自研 IP | 已采纳[自动推断、抽象原语与厂商直连](docs/primitives.md)，附 [iCE40 复位优先级实验](experiments/primitive_probe/README.md) |
 
-[时序与器件扩展路线](docs/architecture.md#时序与器件扩展路线)列出了各步验收条件。上述扩展及约束语法尚未接入编译器。
+[时序与器件扩展路线](docs/architecture.md#时序与器件扩展路线)列出了各步验收条件。接口预算、器件分析和原语包仍待接入。
 
 [分频 Blink](examples/blink/next.xdl) 的核心如下。每拍所有寄存器都读取同一份旧状态，`tick` 是使能条件。
 

@@ -20,7 +20,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-Rust 支持单模块检查、双格式 RTL、单域二态短测和多时钟事件重放。Python 对照原型另有模块实例化、进程内增量构建、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
+Rust 支持单模块检查、双格式 RTL、单域二态短测、多时钟事件重放和 L0 主钟检查。Python 对照原型另有模块实例化、进程内增量构建、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -39,6 +39,8 @@ Rust 支持单模块检查、双格式 RTL、单域二态短测和多时钟事�
 
 从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
 
+- [6c 主钟](docs/stage-6c.md)用 `target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xdlt --emit timing`。用 `python3 -m experiments.stage6c --compiler target/release/xdl` 验收，单测用 `python3 -m unittest discover -s experiments/stage6c -t .`。检查未约束端口和 `sta: not_run`，L0 通过不能说明时序收敛。
+- 复测约束代价用 `python3 -m experiments.stage6c.measure --compiler target/release/xdl --rounds 1 --csv target/blink.csv` 冒烟。跨版本的 `compare`、`recheck`、`counter` 命令及两份静态版的构建见[复现测量](docs/stage-6c.md#复现测量)，完整对照需 Linux x86-64、GNU time、Icarus 和 LLVM。
 - [6b 事件与复位](docs/stage-6b.md)用 `target/release/xdl examples/clocks/level.xdl --events examples/clocks/level.jsonl`。双 RTL 和解释器交叉验收用 `python3 -m experiments.stage6b --compiler target/release/xdl`，需 Icarus、Yosys。显式时钟扩充集用 `python3 -m experiments.stage6b.check_extra --compiler target/release/xdl`，单测用 `python3 -m unittest discover -s experiments/stage6b -t .`。未知输出要核对 `null`，双沿同写默认拒绝导出。
 - [可选 ORC 实验](experiments/orc/README.md)用 `python3 -m experiments.orc --compiler target/release/xdl`，需 Linux x86-64、带共享库的 LLVM 和 `llvm-config`，实测 21.1.8。单测用 `python3 -m unittest discover -s experiments/orc -t .`。[三路径计时](experiments/orc/MEASURE.md)用 `python3 -m experiments.orc.measure --compiler target/release/xdl --csv target/replay.csv`，另需 Icarus 和 GNU time。
 - [6a 单模块短测](docs/stage-6a.md)用 `target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl`。外部核对用 `python3 -m experiments.stage6a --compiler target/release/xdl`，验收单测用 `python3 -m unittest discover -s experiments/stage6a -t .`。

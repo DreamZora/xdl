@@ -77,4 +77,4 @@ python3 -m experiments.stage6b.check_extra --compiler "$bin"
 - [第五阶段](stage-5.md)的 52 项检查通过。双格式各 36 组、3,746 个共同样本和 190 个嵌套位宽样本通过。[6a](stage-6a.md)解释器通过相同的 3,746 个样本、65 位加法器的 50 个样本、3 个故障、190 个嵌套位宽样本与 1,188 个旧首稿样本。
 - 独立 [LLVM ORC 实验](../experiments/orc/README.md)通过 9 个配置、930 个二态样本和 3 个故障。[七轮三档实测](../experiments/orc/MEASURE.md#6b-首轮结果)未达到自动切换条件。Rust 单文件工具不依赖 LLVM，ORC 尚未接入多域事件仿真。
 
-下一项为 [6c 主钟声明](roadmap.md#第六阶段验收)。本阶段的仿真输入不生成时序约束。
+[6c 主钟声明](stage-6c.md)已单独验收。仿真输入不生成时序约束。
