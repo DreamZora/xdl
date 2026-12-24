@@ -41,6 +41,13 @@ impl Parser<'_> {
                 if !self.eat("period") {
                     return Err(self.expected("E_TIMING_ATTRIBUTE", "period"));
                 }
+                if !matches!(ty, Type::Clock) {
+                    return Err(Error::new(
+                        at,
+                        "E_TIMING_TARGET",
+                        format!("@period requires a clock input, got {}", port.text),
+                    ));
+                }
                 self.take(); // '('
                 if self.here().text == ")" {
                     return Err(Error::new(

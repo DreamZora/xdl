@@ -184,3 +184,13 @@ fn two_revisions_of_the_same_file_cannot_share_a_location() {
     let err = check(BLINK, &[("board.xdlt", BOARD), ("board.xdlt", FAST)]).unwrap_err();
     assert_eq!(err.code, "E_TIMING_FILE");
 }
+
+#[test]
+fn invalid_period_on_multi_domain_data_is_not_a_missing_domain() {
+    let src = include_str!("../examples/clocks/level.xdl")
+        .replace("data_in: bit @src", "data_in: bit @period(20ns)");
+    let err = check(&src, &[]).unwrap_err();
+    assert_eq!(err.code, "E_TIMING_TARGET");
+    assert_eq!((err.at.line, err.at.column), (4, 21));
+    assert!(err.message.contains("data_in"));
+}
