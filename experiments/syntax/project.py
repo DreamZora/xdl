@@ -35,13 +35,14 @@ class Definition:
     source: Source
     design: Design
     signature: Signature
-    outputs: dict[tuple[str, bool, str], str] = field(default_factory=dict)
+    outputs: dict[tuple[str, bool, str, bool], str] = field(default_factory=dict)
 
-    def rtl(self, symbol, simulation, target):
-        key = symbol, simulation, target
+    def rtl(self, symbol, simulation, target, comments):
+        key = symbol, simulation, target, comments
         if key not in self.outputs:
             try:
-                self.outputs[key] = emit(self.design, symbol=symbol, simulation=simulation, target=target)
+                self.outputs[key] = emit(self.design, symbol=symbol, simulation=simulation,
+                                         target=target, source=self.source.file, comments=comments)
             except ValueError as exc:
                 raise ValueError(f"{self.source.file}:{exc} in {symbol}") from None
         return self.outputs[key]
@@ -57,9 +58,10 @@ class Build:
         self.rebuilt = tuple(n for n, entry in order.items() if entry in rebuilt)
         self.reused = tuple(n for n, entry in order.items() if entry not in rebuilt)
 
-    def rtl(self, *, simulation=False, target="sv"):
+    def rtl(self, *, simulation=False, target="sv", comments=True):
         target = "sv" if target == "rtl" else target
-        return "".join(entry.rtl(n, simulation, target) for n, entry in self._order.items())
+        return "".join(entry.rtl(n, simulation, target, comments)
+                       for n, entry in self._order.items())
 
     def ir(self):
         data = {

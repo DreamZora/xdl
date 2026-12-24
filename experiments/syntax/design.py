@@ -122,7 +122,7 @@ class Design:
             if self.domains[key].reset:
                 self.initial[stage] = Expr("const", "bit", at, value=0)
 
-    def rtl(self, *, simulation=False, target="sv"):
+    def rtl(self, *, simulation=False, target="sv", source=None, comments=True):
         from .outputs import emit
 
-        return emit(self, simulation=simulation, target=target)
+        return emit(self, simulation=simulation, target=target, source=source, comments=comments)

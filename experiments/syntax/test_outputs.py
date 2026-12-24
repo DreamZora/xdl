@@ -24,9 +24,21 @@ class OutputTests(unittest.TestCase):
         for target in ("rtl", "sv", "v"):
             result = self.cli(path, "--emit", target)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(result.stdout, d.rtl(target=target))
+            self.assertEqual(result.stdout, d.rtl(target=target, source=path))
             if target != "v":
-                self.assertEqual(result.stdout, d.rtl())
+                self.assertEqual(result.stdout, d.rtl(source=path))
+
+    def test_plain_rtl_is_explicit_and_only_available_for_rtl(self):
+        path = ROOT / "examples/blink/next.xdl"
+        design = compile_source(path.read_text())
+        for target in ("v", "sv"):
+            run = self.cli(path, "--emit", target, "--no-source-comments")
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(run.stdout, design.rtl(target=target, comments=False))
+            self.assertNotIn("// xdl:", run.stdout)
+        result = self.cli(path, "--emit", "ir", "--no-source-comments")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--no-source-comments only applies to RTL", result.stderr)
 
     def test_session_caches_by_format(self):
         top, *libs = [ROOT / src for src in (PAIR, LANE, COUNTER)]

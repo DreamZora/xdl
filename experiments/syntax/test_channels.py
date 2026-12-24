@@ -120,4 +120,4 @@ class ChannelTests(unittest.TestCase):
             hot = project.build(files, "AsyncFifo", {"D": depth})
             cold = Project().build(files, "AsyncFifo", {"D": depth})
             self.assertEqual((hot.rtl(), hot.ir()), (cold.rtl(), cold.ir()))
-            self.assertEqual(hot.rtl(), compile_source(source, {"D": depth}).rtl())
+            self.assertEqual(hot.rtl(), compile_source(source, {"D": depth}).rtl(source="queue"))

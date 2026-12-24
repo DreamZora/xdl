@@ -30,7 +30,7 @@ def check(root, baseline, suite):
         for variant in suite.VARIANTS:
             path = root / "examples" / circuit / f"{variant}.xdl"
             text = path.read_text()
-            if baseline(text, params).rtl() != compile_source(text, params).rtl():
+            if baseline(text, params).rtl() != compile_source(text, params).rtl(comments=False):
                 raise SystemExit(f"RTL mismatch: {path} {params}")
             if not params:
                 defaults.append((variant, text))
@@ -42,7 +42,7 @@ def check(root, baseline, suite):
         text = path.read_text()
         old, new = baseline(text), compile_source(text)
         dual = path.stem == "both"
-        if old.rtl(simulation=dual) != new.rtl(simulation=dual):
+        if old.rtl(simulation=dual) != new.rtl(simulation=dual, comments=False):
             raise SystemExit(f"RTL mismatch: {path}")
         if dual:
             for design in (old, new):
@@ -70,7 +70,10 @@ def measure(tasks, compilers, variants, rounds):
             for i in (first, 1 - first):
                 compile_one = compilers[i]
                 start = perf_counter_ns()
-                compile_one(text).rtl()
+                if i == 0:
+                    compile_one(text).rtl()
+                else:
+                    compile_one(text).rtl(comments=False)
                 totals[variant, i] += perf_counter_ns() - start
         for key, elapsed in totals.items():
             samples[key].append(elapsed)

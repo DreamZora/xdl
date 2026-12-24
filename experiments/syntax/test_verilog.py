@@ -18,9 +18,43 @@ class VerilogTests(unittest.TestCase):
         v = emit(d, target="v")
         self.assertIn("9'(8'(a + b) + a)", sv)
         self.assertNotIn("'(", v)
-        self.assertIn("wire [7:0] xdl$width$0 = (a + b);", v)
-        self.assertIn("wire [8:0] xdl$width$1 = (xdl$width$0 + a);", v)
+        self.assertIn("wire [7:0] y$add = (a + b);", v)
+        self.assertIn("wire [8:0] y$add_wide = (y$add + a);", v)
         self.assertEqual(emit(d, target="sv"), sv)
+
+    def test_temporary_names_are_local_to_the_destination(self):
+        source = """module Sum(in a: uint[8], out y: uint[8]) {
+            drive y = a +% a +% a
+        }"""
+        edited = source.replace("drive y", "let unused = a +% 1\n    drive y")
+        for text in (source, edited):
+            v = emit(compile_source(text), target="v")
+            self.assertIn("wire [7:0] y$add = (a + a);", v)
+            self.assertIn("wire [7:0] y$add$2 = (y$add + a);", v)
+            self.assertIn("assign y = y$add$2;", v)
+
+    def test_instance_argument_and_output_names_do_not_collide(self):
+        sources = {
+            "leaf": "module Leaf(in arg: uint[8], out add: uint[8]) { drive add = arg }",
+            "top": """module Top(in a: uint[8], out y: uint[8]) {
+                inst xdl = Leaf(arg = a +% 1)
+                drive y = xdl.add
+            }""",
+        }
+        rtl = Project().build(sources, "Top").rtl(target="v")
+        self.assertIn("wire [7:0] xdl$add;", rtl)
+        self.assertIn("wire [7:0] xdl$arg$add = ", rtl)
+        self.assertIn(".arg(xdl$arg$add), .add(xdl$add)", rtl)
+
+    def test_memory_and_channel_operands_have_roles(self):
+        ram = (ROOT / "examples/storage/ram.xdl").read_text()
+        ram = ram.replace("write cells(waddr, wdata", "write cells(waddr +% 1, wdata -% 1")
+        v = emit(compile_source(ram), target="v")
+        self.assertIn("cells$waddr$add =", v)
+        self.assertIn("cells$wdata$sub =", v)
+        fifo = (ROOT / "examples/storage/async_fifo.xdl").read_text()
+        fifo = fifo.replace("send link(valid_in, data_in)", "send link(valid_in, data_in +% 1)")
+        self.assertIn("link$payload$add =", emit(compile_source(fifo), target="v"))
 
     def test_clocked_constructs(self):
         def example(path):

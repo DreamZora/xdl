@@ -85,11 +85,15 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(self.compare(W=17).rtl(), expected)
 
     def test_delete_move_rename_and_cycle(self):
-        expected = self.compare().rtl()
+        before = self.compare()
+        self.assertIn("xdl:leaf.xdl:1:8", before.rtl())
+        expected = before.rtl().replace("xdl:leaf.xdl:", "xdl:moved.xdl:")
         leaf = self.sources.pop("leaf.xdl")
         self.diagnostic()
         self.sources["moved.xdl"] = leaf
-        self.assertEqual(self.compare().rtl(), expected)
+        moved = self.compare()
+        self.assertEqual(moved.rtl(), expected)
+        self.assertEqual(moved.rtl(comments=False), before.rtl(comments=False))
         self.sources["moved.xdl"] = leaf.replace("module Leaf", "module Other")
         self.diagnostic()
         self.sources["moved.xdl"] = leaf.replace(

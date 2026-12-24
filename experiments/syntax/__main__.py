@@ -16,12 +16,16 @@ def main():
     cli.add_argument("--emit", choices=(*TARGETS, "ir", "signature"), default="rtl",
                      help="SystemVerilog (rtl or sv, default), Verilog-2001 (v), "
                           "Yosys RTLIL (rtlil), structural cells (gates), or JSON IR / signature")
+    cli.add_argument("--no-source-comments", dest="comments", action="store_false",
+                     help="omit XDL source locations from Verilog and SystemVerilog")
     cli.add_argument("--sim-rtl", action="store_true", help="allow simulation-only dual-edge RTL")
     cli.add_argument("-P", dest="params", metavar="NAME=VALUE", action="append", default=[])
     cli.add_argument("-o", "--output", type=Path)
     args = cli.parse_args()
     if args.emit not in DIALECTS and args.sim_rtl:
         cli.error("--sim-rtl only applies to RTL output")
+    if args.emit not in DIALECTS and not args.comments:
+        cli.error("--no-source-comments only applies to RTL output")
     params = {}
     for item in args.params:
         name, _, raw = item.partition("=")
@@ -40,7 +44,7 @@ def main():
             elif args.emit == "signature":
                 code = build.signature()
             else:
-                code = build.rtl(simulation=args.sim_rtl, target=args.emit)
+                code = build.rtl(simulation=args.sim_rtl, target=args.emit, comments=args.comments)
         else:
             code = single(args, params)
         if args.output:
@@ -60,7 +64,8 @@ def single(args, params):
     if args.emit == "signature":
         from .dump_ir import dump_signature
         return dump_signature(design.signature(), args.source)
-    return design.rtl(simulation=args.sim_rtl, target=args.emit)
+    return design.rtl(simulation=args.sim_rtl, target=args.emit,
+                      source=args.source, comments=args.comments)
 
 
 if __name__ == "__main__":

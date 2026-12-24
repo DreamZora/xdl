@@ -3,15 +3,15 @@
 from .names import sv_id
 
 
-def declare(name, ram):
+def declare(name, ram, *, mark):
     storage = "wire" if ram.read.mode == "read_now" else "reg"
     return [
-        f"    reg [{ram.width-1}:0] {sv_id(name)} [0:{ram.depth-1}];",
-        f"    {storage} [{ram.width-1}:0] {sv_id(ram.read.name)};",
+        f"    reg [{ram.width-1}:0] {sv_id(name)} [0:{ram.depth-1}];" + mark(ram.at),
+        f"    {storage} [{ram.width-1}:0] {sv_id(ram.read.name)};" + mark(ram.read.at),
     ]
 
 
-def emit(name, ram, edge, trigger, reset, expression, *, target="sv"):
+def emit(name, ram, edge, trigger, reset, expression, *, mark, target="sv"):
     # No reset loop over the array. Inhibit writes during reset and reset
     # only a registered read result. A single-bit word is still a vector.
     r, w = ram.read, ram.write
@@ -24,8 +24,8 @@ def emit(name, ram, edge, trigger, reset, expression, *, target="sv"):
     if reset:
         enable = f"!({reset}) && {enable}"
     lines = [
-        f"    wire [{ram.address_width-1}:0] {ra} = {expression(r.address)};",
-        f"    wire [{ram.address_width-1}:0] {wa} = {expression(w.address)};",
+        f"    wire [{ram.address_width-1}:0] {ra} = {expression(r.address)};" + mark(r.address.at),
+        f"    wire [{ram.address_width-1}:0] {wa} = {expression(w.address)};" + mark(w.address.at),
         f"    wire [{width-1}:0] {data} = {expression(w.data)};",
         f"    wire {we} = {enable};",
         f"    wire [{width-1}:0] {word} = {ra} < {depth} ? {array}[{ra}] : {width}'d0;",
@@ -35,7 +35,7 @@ def emit(name, ram, edge, trigger, reset, expression, *, target="sv"):
         i = prefix + "i"
         if target == "v":
             lines.append(f"    integer {i};")
-    lines.append(f"    always @({edge}) begin")
+    lines.append(f"    always @({edge}) begin" + mark(w.at))
     if w.mask:
         declaration = "" if target == "v" else "integer "
         lines += [
@@ -46,13 +46,13 @@ def emit(name, ram, edge, trigger, reset, expression, *, target="sv"):
         lines.append(f"        if ({we}) {array}[{wa}] <= {data};")
     lines.append("    end")
     if r.mode == "read_now":
-        lines.append(f"    assign {result} = {word};")
+        lines.append(f"    assign {result} = {word};" + mark(r.at))
         return lines
     value = word
     if r.mode == "read_new":
         merged = f"(({data} & {mask}) | ({word} & ~{mask}))" if w.mask else data
         value = f"({we} && {ra} == {wa}) ? {merged} : {word}"
-    lines.append(f"    always @({trigger}) begin")
+    lines.append(f"    always @({trigger}) begin" + mark(r.at))
     if reset:
         lines.append(f"        if ({reset}) {result} <= {width}'d0;")
     branch = "else " if reset else ""

@@ -5,11 +5,12 @@ INTERMEDIATE = ("rtlil", "gates")
 TARGETS = DIALECTS + INTERMEDIATE
 
 
-def emit(design, *, target, symbol=None, simulation=False):
+def emit(design, *, target, symbol=None, simulation=False, source=None, comments=True):
     if target in DIALECTS:
         from .systemverilog import emit as render
         dialect = "sv" if target == "rtl" else target
-        return render(design, target=dialect, simulation=simulation, symbol=symbol)
+        return render(design, target=dialect, simulation=simulation, symbol=symbol,
+                      source=source, comments=comments)
     if target not in INTERMEDIATE:
         design.at.error("E_TARGET", f"unknown output target {target!r}")
     if simulation:
