@@ -1,4 +1,4 @@
-//! Checked, single-module hardware graph. IDs are local to this graph.
+//! One checked hardware definition within a project. IDs are local to this graph.
 //! Register references denote old values, never their next-state expressions.
 use crate::Span;
 use num_bigint::BigUint;
@@ -21,7 +21,7 @@ impl Type {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Design {
     pub source: String,
     pub module: String,
@@ -31,9 +31,25 @@ pub struct Design {
     pub domains: BTreeMap<String, Domain>,
     pub signals: Vec<Signal>,
     pub nodes: Vec<Node>,
+    pub instances: Vec<Instance>,
 }
 
-#[derive(Debug)]
+/// A call site belongs to its caller. Node IDs refer to the caller's graph.
+/// Multiple sites can point to one definition, never to the same state bank.
+#[derive(Debug, Clone)]
+pub struct Instance {
+    pub name: String,
+    pub at: Span,
+    pub definition: String,
+    pub domain: Option<String>,
+    pub controls: BTreeMap<String, String>,
+    pub inputs: BTreeMap<String, Id>,
+    pub outputs: BTreeMap<String, String>,
+    /// Insert the child after its inputs and before any consumer in execution order.
+    pub node_start: usize,
+}
+
+#[derive(Debug, Clone)]
 pub struct Domain {
     pub at: Span,
     pub clock: String,
@@ -49,7 +65,7 @@ pub enum Edge {
     Both,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Latch {
     pub gate: String,
     pub high: bool,
@@ -64,7 +80,7 @@ pub enum ResetMode {
 }
 
 pub type Id = usize;
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Signal {
     pub name: String,
     pub at: Span,
@@ -72,8 +88,9 @@ pub struct Signal {
     pub domain: Option<String>,
     pub role: Role,
 }
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Role {
+    InstanceOutput,
     Input,
     Output { drive: Id },
     Let { bind: Id },
@@ -81,14 +98,14 @@ pub enum Role {
     SyncLevel { source: String, source_at: Span },
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Node {
     pub at: Span,
     pub ty: Type,
     pub op: Op,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Op {
     Ref(String),
     Const(BigUint),

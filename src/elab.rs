@@ -1,9 +1,10 @@
 //! Resolve constants and checked hardware expressions before exporting any RTL.
 mod clocks;
 mod expr;
+mod instances;
 
 use crate::ir::{Design, Id, Op, Role, Signal, Type};
-use crate::syntax::{self, Expr, Module, Name};
+use crate::syntax::{self, Binding, Expr, Module, Name};
 use crate::{Error, Result, Span};
 use num_bigint::BigUint;
 use num_traits::{ToPrimitive, Zero};
@@ -14,36 +15,13 @@ pub fn build(
     module: &Module,
     overrides: &BTreeMap<String, BigUint>,
 ) -> Result<(Design, BTreeMap<String, BigUint>)> {
-    let mut b = Builder {
-        design: Design {
-            source: source.to_owned(),
-            module: module.name.text.clone(),
-            at: module.name.at,
-            parameters: BTreeMap::new(),
-            latch: None,
-            domains: BTreeMap::new(),
-            signals: vec![],
-            nodes: vec![],
-        },
-        names: BTreeSet::new(),
-        constants: BTreeMap::new(),
-        index: BTreeMap::new(),
-        let_domains: BTreeMap::new(),
-        pending: BTreeSet::new(),
-        owner: None,
-    };
-    if let Err(mut err) = b.module(module, overrides) {
-        err.message.push_str(&format!(
-            " in {} {:?}",
-            module.name.text, b.design.parameters
-        ));
-        return Err(err);
-    }
-    Ok((b.design, b.constants))
+    let mut b = Builder::start(source, module, overrides)?;
+    b.prepare(module)?;
+    b.finish(module, &BTreeMap::new())
 }
 
-struct Builder {
-    design: Design,
+pub(crate) struct Builder {
+    pub(crate) design: Design,
     names: BTreeSet<String>,
     constants: BTreeMap<String, BigUint>,
     index: BTreeMap<String, usize>,
@@ -94,7 +72,44 @@ impl Builder {
         })
     }
 
-    fn module(&mut self, m: &Module, overrides: &BTreeMap<String, BigUint>) -> Result<()> {
+    pub(crate) fn start(
+        source: &str,
+        module: &Module,
+        overrides: &BTreeMap<String, BigUint>,
+    ) -> Result<Self> {
+        let mut b = Self {
+            design: Design {
+                source: source.to_owned(),
+                module: module.name.text.clone(),
+                at: module.name.at,
+                parameters: BTreeMap::new(),
+                latch: None,
+                domains: BTreeMap::new(),
+                signals: vec![],
+                nodes: vec![],
+                instances: vec![],
+            },
+            names: BTreeSet::new(),
+            constants: BTreeMap::new(),
+            index: BTreeMap::new(),
+            let_domains: BTreeMap::new(),
+            pending: BTreeSet::new(),
+            owner: None,
+        };
+
+        b.parameters(module, overrides).map_err(|e| b.context(e))?;
+        Ok(b)
+    }
+
+    fn context(&self, mut err: Error) -> Error {
+        err.message.push_str(&format!(
+            " in {} {:?}",
+            self.design.module, self.design.parameters
+        ));
+        err
+    }
+
+    fn parameters(&mut self, m: &Module, overrides: &BTreeMap<String, BigUint>) -> Result<()> {
         for (name, expr) in &m.params {
             self.declare(name)?;
             let default = self.natural(expr)?;
@@ -121,6 +136,17 @@ impl Builder {
                 format!("unknown parameter {extra}"),
             ));
         }
+        Ok(())
+    }
+
+    pub(crate) fn prepare(&mut self, m: &Module) -> Result<()> {
+        self.interface(m).map_err(|e| self.context(e))
+    }
+
+    fn interface(&mut self, m: &Module) -> Result<()> {
+        for constraint in &m.constraints {
+            self.constraint(constraint)?;
+        }
         for port in &m.ports {
             let ty = self.ty(&port.ty)?;
             if let Some(owner) = port.domain.as_ref().filter(|_| !m.named) {
@@ -143,7 +169,19 @@ impl Builder {
             let value = self.natural(expr)?;
             self.constants.insert(name.text.clone(), value);
         }
-        self.clocks(m)?;
+        self.clocks(m)
+    }
+
+    pub(crate) fn finish(
+        mut self,
+        m: &Module,
+        children: &BTreeMap<String, (&str, &Design)>,
+    ) -> Result<(Design, BTreeMap<String, BigUint>)> {
+        self.body(m, children).map_err(|e| self.context(e))?;
+        Ok((self.design, self.constants))
+    }
+
+    fn body(&mut self, m: &Module, children: &BTreeMap<String, (&str, &Design)>) -> Result<()> {
         // All old register values exist before checking any update equation.
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
@@ -188,7 +226,10 @@ impl Builder {
         if self.design.domains.len() > 1 {
             for block in &m.blocks {
                 if let Some(domain) = &block.domain {
-                    for (name, _) in &block.lets {
+                    for binding in &block.bindings {
+                        let Binding::Let(name, _) = binding else {
+                            continue;
+                        };
                         self.let_domains
                             .insert(name.text.clone(), domain.text.clone());
                     }
@@ -197,9 +238,36 @@ impl Builder {
         }
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
-            for (name, expr) in &block.lets {
-                let bind = self.expr(expr, None)?.node(expr.at)?;
-                self.signal(name, self.design.nodes[bind].ty, Role::Let { bind })?;
+            for binding in &block.bindings {
+                match binding {
+                    Binding::Let(name, expr) => {
+                        let bind = self.expr(expr, None)?.node(expr.at)?;
+                        self.signal(name, self.design.nodes[bind].ty, Role::Let { bind })?;
+                    }
+                    Binding::Instance(call) => {
+                        let &(symbol, child) = children.get(&call.name.text).ok_or_else(|| {
+                            Error::new(
+                                call.name.at,
+                                "E_MODULE",
+                                format!(
+                                    "provide {} as a project source with --lib",
+                                    call.module.text
+                                ),
+                            )
+                        })?;
+                        self.bind_instance(call, symbol, child).map_err(|mut e| {
+                            e.message.push_str(&format!(
+                                " binding {}.{} to {symbol} ({}:{}:{})",
+                                m.name.text,
+                                call.name.text,
+                                child.source,
+                                child.at.line,
+                                child.at.column
+                            ));
+                            e
+                        })?;
+                    }
+                }
             }
             for (name, expr) in &block.next {
                 self.assign(name, expr, true)?;
