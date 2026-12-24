@@ -20,7 +20,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-Rust 支持单模块检查、双格式 RTL、单域二态短测、多时钟事件重放和 L0 主钟检查。Python 对照原型另有模块实例化、进程内增量构建、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
+Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL 和解释执行。单模块另支持多时钟事件重放和 L0 主钟检查。Python 原型保留独立对照、存储、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -31,7 +31,7 @@ Rust 支持单模块检查、双格式 RTL、单域二态短测、多时钟事�
 | 编写时序约束、对接 STA | 按[时序设计](docs/timing.md)将 `@period(…)`、`timing` 和 `.xdlt` 归入同一 Timing IR。保留裸 `@域名`，不从注释读取约束。按[目标能力](docs/target-extensions.md)核对覆盖，缺少检查不能判定通过 |
 | 添加厂商原语或项目 IP | 查[原语包与模型边界](docs/primitives.md)。新增器件不能在核心分支硬编码，核对控制优先级、模拟视图和实际引脚 |
 | 修改硬件节点、图校验、RTL 或 JSON 输出 | 查[硬件 IR 与阶段验收](docs/ir.md)。前端保留类型、原始名称和源位置，各目标的名称转义放在输出器中 |
-| 修改签名、约束、实例化或增量编译 | 查[模块规则和验收](docs/modules.md)。对照同一输入下的热构建与干净构建，核对 RTL、IR、诊断和失效范围 |
+| 修改签名、约束、实例化或增量编译 | 查 [7a 实现与边界](docs/stage-7a.md)和[模块规则](docs/modules.md)。对照同一输入下的热构建与干净构建，核对 RTL、IR、诊断和失效范围 |
 | 从外部项目引入特性 | 先查[调研和设计取舍](docs/studies/README.md)里的来源、已知失效条件和验收用例 |
 | 设计参数、类型、接口、时序或诊断 | [HDL 特性、历史问题与反例](docs/hdl-lessons.md)、[相近项目与已知风险](docs/related-projects.md) |
 | 选择 IR、实现后端、设计性能实验 | [无 Scala 的编译与仿真方案](docs/compiler-evaluation.md) |
@@ -39,6 +39,8 @@ Rust 支持单模块检查、双格式 RTL、单域二态短测、多时钟事�
 
 从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
 
+- [7a 层次编译](docs/stage-7a.md)用 `target/release/xdl examples/hierarchy/Pair.xdl --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl`，加 `--session` 启动逐行 JSON 会话。加 `--emit signature` 看顶层接口，或 `--emit ir` 查项目图。无 `--lib` 的单模块 IR 保持原格式。
+- 层次验收用 `python3 -m experiments.stage7a --compiler target/release/xdl`，需 Icarus 和 Yosys。验收单测用 `python3 -m unittest discover -s experiments/stage7a -t .`。构建计时用 `cargo run --locked --release --example measure_project`，Linux 下加 `-- --peaks` 记录峰值。跨版本 Fifo2 复测用 [stage7a.recheck](docs/stage-7a.md#复现命令)，另需 GNU time。
 - [6c 主钟](docs/stage-6c.md)用 `target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xdlt --emit timing`。用 `python3 -m experiments.stage6c --compiler target/release/xdl` 验收，单测用 `python3 -m unittest discover -s experiments/stage6c -t .`。检查未约束端口和 `sta: not_run`，L0 通过不能说明时序收敛。
 - 复测约束代价用 `python3 -m experiments.stage6c.measure --compiler target/release/xdl --rounds 1 --csv target/blink.csv` 冒烟。跨版本的 `compare`、`recheck`、`counter` 命令及两份静态版的构建见[复现测量](docs/stage-6c.md#复现测量)，完整对照需 Linux x86-64、GNU time、Icarus 和 LLVM。
 - [6b 事件与复位](docs/stage-6b.md)用 `target/release/xdl examples/clocks/level.xdl --events examples/clocks/level.jsonl`。双 RTL 和解释器交叉验收用 `python3 -m experiments.stage6b --compiler target/release/xdl`，需 Icarus、Yosys。显式时钟扩充集用 `python3 -m experiments.stage6b.check_extra --compiler target/release/xdl`，单测用 `python3 -m unittest discover -s experiments/stage6b -t .`。未知输出要核对 `null`，双沿同写默认拒绝导出。
@@ -48,8 +50,8 @@ Rust 支持单模块检查、双格式 RTL、单域二态短测、多时钟事�
 - 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。
 - `--emit sv` 和旧选项 `--emit rtl` 都生成 SystemVerilog。`--emit v` 生成 Verilog-2001。`--emit rtlil` 保留字级单元，`--emit gates` 直接生成单比特通用门网表，二者都用 `.il` 保存。扩展名不决定目标。
 - 查看图用 `python3 -m experiments.syntax examples/adder/next.xdl -P W=65 --emit ir`。对照迁移前的 RTL 和耗时用 `python3 -m experiments.syntax.compare_ir "$baseline"`，该命令会运行[从 4dfae1b 导出的基线代码](docs/ir.md#复现与开销)。
-- 三层工程用 `python3 -m experiments.syntax examples/hierarchy/Pair.xdl --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl`。加 `--emit signature` 查接口。多次编辑用[增量会话](docs/modules.md#连续编辑时怎么使用)。
-- 实例隔离用 `python3 -m experiments.syntax.check_instances`，需要 Icarus 和 Yosys。测冷暖构建用 `python3 -m experiments.syntax.measure_project`，只需 Python。
+- Python 三层对照用 `python3 -m experiments.syntax examples/hierarchy/Pair.xdl --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl`。加 `--emit signature` 查接口。多次编辑用[增量会话](docs/modules.md#连续编辑时怎么使用)。
+- Python 实例隔离用 `python3 -m experiments.syntax.check_instances`，需要 Icarus 和 Yosys。测冷暖构建用 `python3 -m experiments.syntax.measure_project`，只需 Python。
 - 单元测试用 `python3 -m unittest discover -s experiments/syntax -t .`。扩充三种语法的共同电路时，同时核对[向量清单](experiments/syntax/suite.py)和[独立参数清单](experiments/syntax/test_evidence.py)。测量规模与编译时间用 `python3 -m experiments.syntax.measure`。
 - 外部回归用 `python3 -m experiments.syntax.check next clocked step`，分频边界专项用 `python3 -m experiments.syntax.verify_rtl next clocked step`。这两项需要 PATH 中有 `iverilog`、`vvp`、`yosys`。
 - RAM、同步队列与跨域通道分别用 `python3 -m experiments.syntax.check_ram`、`python3 -m experiments.syntax.check_fifo`、`python3 -m experiments.syntax.check_channels`。映射后重放同组激励用 `python3 -m experiments.syntax.check_storage_netlists`。均需 Icarus 和 Yosys。
@@ -90,4 +92,4 @@ Rust 支持单模块检查、双格式 RTL、单域二态短测、多时钟事�
 
 ## Rust 首版
 
-在仓库根运行 `cargo build --release --locked`，用 `target/release/xdl examples/adder/next.xdl -P W=65 --emit sv` 试编译。改 Rust 后先跑 `cargo fmt --check`、`cargo test --locked`、`cargo clippy --locked --all-targets -- -D warnings`。按上方第五阶段入口验证本次 release 文件。再用 `python3 -m experiments.stage5.check_extra --compiler target/release/xdl` 核对全部共同电路和嵌套位宽。带 `--only` 或 `--target` 的运行属于部分检查。
+在仓库根运行 `cargo build --release --locked`，用 `target/release/xdl examples/adder/next.xdl -P W=65 --emit sv` 试编译。改 Rust 后先跑 `cargo fmt --check`、`cargo test --locked --all-targets`、`cargo clippy --locked --all-targets -- -D warnings`。按上方第五阶段入口验证本次 release 文件。再用 `python3 -m experiments.stage5.check_extra --compiler target/release/xdl` 核对全部共同电路和嵌套位宽。带 `--only` 或 `--target` 的运行属于部分检查。

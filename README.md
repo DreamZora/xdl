@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单模块检查、主钟约束、逐拍和多时钟事件仿真、IR 查看和双格式 RTL。层次、存储和网表仍用 Python 原型。[LLVM ORC 实验](experiments/orc/README.md)单独读取 Rust 导出的硬件图。
+[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、解释仿真、IR 查看和双格式 RTL。单模块另支持多时钟事件重放与主钟约束。存储和网表仍用 Python 原型。[LLVM ORC 实验](experiments/orc/README.md)单独读取 Rust 导出的硬件图。
 
 ## Rust 快速开始
 
@@ -24,7 +24,7 @@ target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xd
 
 最后一条命令把端口属性、模块声明和板文件的三处约束合并成一个 20 ns 主钟。`--emit timing` 输出[主钟报告](docs/stage-6c.md#如何阅读报告)，列出所有来源及未约束的端口。报告仅核对源码约束，不执行静态时序分析。
 
-[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[下一项是 7a 层次与增量编译](docs/roadmap.md#第七阶段验收)。
+[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[7a 层次与增量编译](docs/stage-7a.md#验收结果)已通过，下一项是 [7b 约束随实例绑定](docs/roadmap.md#第七阶段验收)。
 
 ## 设计和原型
 
@@ -90,16 +90,17 @@ python3 -m experiments.syntax examples/clocks/level.xdl --emit ir
 
 ## 组合多个模块
 
-[第二阶段的三层计数器](docs/modules.md)把同一份计数器定义特化为两个位宽。输入和参数按名字绑定。下面的命令输出完整层次 RTL，追加 `--emit signature` 可查看特化接口，追加 `--emit ir` 可查看实例连接。
+[三层 Pair 工程](docs/stage-7a.md)把同一个计数器特化为两种位宽。输入和参数按名字绑定。第一条命令输出完整的层次 RTL，追加 `--emit signature` 查看顶层接口，追加 `--emit ir` 查看实例连接。
 
 ```sh
-python3 -m experiments.syntax examples/hierarchy/Pair.xdl \
+target/release/xdl examples/hierarchy/Pair.xdl \
   --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl
-python3 -m experiments.syntax.check_instances
-python3 -m experiments.syntax.measure_project
+printf '%s\n' '{}' '{}' '{"params":{"W":16}}' | \
+  target/release/xdl examples/hierarchy/Pair.xdl \
+  --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl --session
 ```
 
-第二条命令使用 Icarus 和 Yosys 验证 64 个计数器的状态隔离。第三条对照冷暖构建。连续编辑可以用[增量会话或 Python 接口](docs/modules.md#连续编辑时怎么使用)。
+第二条命令在[同一个进程](docs/stage-7a.md#连续编辑)中连续编译三次。先构建全部 5 份定义，再全部复用，最后改宽度只重建 3 份。用 `python3 -m experiments.stage7a --compiler target/release/xdl` 核对双格式 RTL、解释器、64 路状态隔离和编辑恢复，需 Icarus 和 Yosys。[Python 原型](docs/modules.md)保留原始对照。
 
 ## 时钟与复位
 
@@ -132,7 +133,7 @@ python3 -m experiments.syntax.check_storage_netlists
 
 ## 仿真与跨后端验收
 
-[本机仿真](docs/native.md)用 Clang 编译可重复调用的二态模型，适合有确定初态的单模块批量仿真。四态读值、存储器、层次实例和跨域队列仍使用 RTL 测试台。[代理修复实验](docs/agent-trials.md)保留了题目、首稿和独立激励。
+[本机仿真](docs/native.md)用 Clang 编译可重复调用的二态模型，适合有确定初态的单模块批量仿真。该本机后端未覆盖四态读值、存储器、层次实例和跨域队列。单时钟层次实例另可用 Rust 解释器重放。[代理修复实验](docs/agent-trials.md)保留了题目、首稿和独立激励。
 
 ```sh
 python3 -m experiments.syntax.check_formats
