@@ -48,3 +48,14 @@ class TrialTests(TestCase):
             self.assertEqual((report["total"], report["compiled"], report["first_pass"],
                               report["final_pass"]), (3, 2, 1, 2))
             self.assertEqual([len(a) for a in report["tasks"].values()], [1, 2, 2])
+
+    def test_model_errors_never_count_as_wrong_answers(self):
+        source = (HERE / "answers/behavior.1.xdl").read_text()
+        for error, outcome in (
+            (ValueError("E_TARGET: unsupported RAM"), "unsupported"),
+            (AssertionError("unexpected structure"), "tool_error"),
+            (AssertionError("event 5: valid_out=0 expected=1"), "behavior"),
+        ):
+            with patch(f"{grade.__module__}.execute", side_effect=error):
+                row = grade("behavior", source, "native")
+                self.assertEqual((row["status"], row["compiled"]), (outcome, True))

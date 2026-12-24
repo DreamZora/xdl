@@ -1,4 +1,4 @@
-"""Replay the three fixed model tasks against independent Icarus test vectors."""
+"""Replay the three fixed model tasks on the selected backend with independent vectors."""
 
 import argparse
 import json
@@ -10,8 +10,25 @@ from time import perf_counter_ns
 
 from experiments.syntax.check import simulate
 from experiments.syntax.frontend import compile_source
-from experiments.syntax.verify_rtl import ToolFailure, target_option, write_dut
+from experiments.syntax.outputs import INTERMEDIATE
+from experiments.syntax.verify_rtl import ToolFailure, write_dut
 from .cases import HERE, TASKS, WIDTHS, contract, vectors
+
+
+def execute(work, design, inputs, target):
+    if target == "native":
+        from experiments.syntax.native import Native, cycle_events
+
+        model = Native(design)
+        model.check(model.prepare(cycle_events(design, inputs)))
+    elif target in INTERMEDIATE:
+        from experiments.syntax.check_lowering import netlist
+
+        netlist(work, design.name, design.rtl(target=target), target)
+        simulate(work, design, inputs)
+    else:
+        write_dut(work, design.rtl(target=target), target)
+        simulate(work, design, inputs, target=target)
 
 
 def grade(task, source, target):
@@ -50,8 +67,7 @@ def grade(task, source, target):
             compiled = True
             for w, design in designs.items():
                 inputs = list(vectors(task, w))
-                write_dut(work, design.rtl(target=target), target)
-                simulate(work, design, inputs, target=target)
+                execute(work, design, inputs, target)
                 samples += len(inputs)
     except TimeoutExpired as err:
         return result("timeout", str(err))
@@ -60,7 +76,13 @@ def grade(task, source, target):
         if err.tool == "vvp" and err.code == 1 and mismatch:
             return result("behavior", mismatch[1])
         return result("tool_error", str(err))
-    except (OSError, ValueError, RuntimeError) as err:
+    except AssertionError as err:
+        if target == "native" and re.match(r"event [0-9]+: .* expected=", str(err)):
+            return result("behavior", str(err))
+        return result("tool_error", str(err))
+    except ValueError as err:
+        return result("unsupported" if "E_TARGET" in str(err) else "tool_error", str(err))
+    except (OSError, RuntimeError) as err:
         return result("tool_error", str(err))
     return result("passed")
 
@@ -87,7 +109,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--answers", type=Path, default=HERE / "answers")
     parser.add_argument("--prompt", choices=TASKS, help="print the exact task instead of grading")
-    target_option(parser)
+    parser.add_argument("--target", choices=("sv", "v", *INTERMEDIATE, "native"), default="sv")
     options = parser.parse_args()
     if options.prompt:
         print((HERE / "briefing.txt").read_text() + (HERE / f"{options.prompt}.txt").read_text(), end="")
