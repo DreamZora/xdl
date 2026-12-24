@@ -29,6 +29,25 @@ def equivalent(work, name):
         "equiv_simple; equiv_status -assert")
 
 
+def mapped_equivalent(work, design):
+    # Restrict the SAT step to the common suite's single synchronous edge.
+    # Start from arbitrary state, sample reset in step 1 and prove equality
+    # from step 2 on. No equal-initial-state assumption in the base case.
+    options = ""
+    if design.domains:
+        domain, = design.domains.values()
+        if (domain.edge, domain.clock, domain.reset, domain.active_high, domain.async_sync) != (
+                "rising", "clk", "rst", True, False):
+            raise ValueError("mapped proof requires clk with synchronous active-high rst")
+        options = "-set-at 1 rst 1 -seq 1 -tempinduct -maxsteps 4"
+    run(work, "yosys", "-q", "-p",
+        f"read_verilog -sv reference.sv; rename {design.name} gold; "
+        f"read_rtlil candidate.il; rename {design.name} gate; "
+        "proc; opt; techmap; opt_clean; equiv_make -make_assert gold gate equiv; "
+        "hierarchy -top equiv; select -assert-any t:$assert; "
+        f"sat -verify -prove-asserts {options}")
+
+
 def netlist(work, name, code, target, *, shape=None):
     # Never load the reference RTL into the synthesis or replay processes.
     (work / "candidate.il").write_text(code)
@@ -67,6 +86,23 @@ def negative_control(work, target):
             return
         raise
     raise AssertionError("duplicate grant was not rejected")
+
+
+def reject_bad_state(work, target):
+    text = source("counter/next")
+    (work / "reference.sv").write_text(compile_source(text).rtl())
+    for original, wrong in (("uint[W] = 0", "uint[W] = 1"), ("count +% 1", "count +% 2")):
+        if text.count(original) != 1:
+            raise AssertionError(f"missing mutation site {original}")
+        d = compile_source(text.replace(original, wrong))
+        (work / "candidate.il").write_text(d.rtl(target=target))
+        try:
+            mapped_equivalent(work, d)
+        except ToolFailure as exc:
+            if exc.tool != "yosys" or exc.code != 1 or "proof did fail" not in str(exc):
+                raise
+        else:
+            raise AssertionError(f"mapped proof missed {wrong}")
 
 
 def storage():
@@ -115,10 +151,15 @@ def verify(work, target):
                 (work / "reference.sv").write_text(d.rtl())
                 equivalent(work, d.name)
                 counts["equiv"] += 1
+                mapped_equivalent(work, d)
+                counts["mapped"] += 1
                 counts["vectors"] += len(vectors)
         job = "bad grant"
         negative_control(work, target)
-        print(f"{target}: {counts['equiv']} equivalent; {counts['vectors']} samples; bad grant rejected",
+        job = "bad reset and increment"
+        reject_bad_state(work, target)
+        print(f"{target}: {counts['equiv']} equivalent; {counts['mapped']} mapped proofs; "
+              f"{counts['vectors']} samples; bad grant, reset and increment rejected",
               flush=True)
 
         for w in (1, 2, 8, 33, 65):
@@ -166,7 +207,7 @@ def verify(work, target):
             counts[case] += 1
     except (OSError, ValueError, RuntimeError, TimeoutExpired, AssertionError) as exc:
         raise SystemExit(f"{target} {job}: {exc}") from exc
-    expected = dict(equiv=108, vectors=11238, sizing=190, clocks=6, instances=64,
+    expected = dict(equiv=108, mapped=108, vectors=11238, sizing=190, clocks=6, instances=64,
                     ram=45, fifo=21, async_fifo=9, event=1)
     if counts != expected:
         raise SystemExit(f"{target} incomplete: {counts} expected {expected}")
