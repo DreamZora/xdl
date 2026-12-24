@@ -1,0 +1,53 @@
+test,top,params,target,vectors,cells,dffs,seeded,locations,first_difference,diagnostic,static,release,reference
+vectors,Adder,default,sv,72,78,0,False,,,,ok,ok,ok
+vectors,Adder,W=1,sv,8,6,0,False,,,,ok,ok,ok
+vectors,Adder,W=2,sv,32,14,0,False,,,,ok,ok,ok
+vectors,Adder,W=65,sv,50,746,0,False,,,,ok,ok,ok
+edit,Adder,,sv,,22,0,False,,,,ok,ok,ok
+trace,Adder,,sv,,,,,10,,,ok,ok,ok
+fault,Adder,W=65,sv,,,,,,19: carry=0 expected_carry=1,,ok,ok,ok
+vectors,Blink,CLK_HZ=6 BLINK_HZ=3,sv,15,5,2,False,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=12 BLINK_HZ=3,sv,25,5,2,False,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=18 BLINK_HZ=3,sv,35,10,3,False,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=30 BLINK_HZ=3,sv,55,14,4,False,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=48 BLINK_HZ=3,sv,85,15,4,False,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=54 BLINK_HZ=3,sv,95,18,5,False,,,,ok,ok,ok
+vectors,Blink,default,sv,34,135,26,True,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=25769803794 BLINK_HZ=3,sv,34,161,34,True,,,,ok,ok,ok
+edit,Blink,,sv,,135,26,True,,,,ok,ok,ok
+trace,Blink,,sv,,,,,13,,,ok,ok,ok
+fault,Blink,CLK_HZ=18 BLINK_HZ=3,sv,,,,,,5: led=1 expected_led=0,,ok,ok,ok
+vectors,Fifo2,default,sv,192,50,18,False,,,,ok,ok,ok
+vectors,Fifo2,W=1,sv,192,22,4,False,,,,ok,ok,ok
+vectors,Fifo2,W=17,sv,192,86,36,False,,,,ok,ok,ok
+edit,Fifo2,,sv,,50,18,False,,,,ok,ok,ok
+trace,Fifo2,,sv,,,,,31,,,ok,ok,ok
+fault,Fifo2,default,sv,,,,,,7: ready_in=0 before_ready_in=1,,ok,ok,ok
+vectors,Adder,default,v,72,78,0,False,,,,ok,ok,ok
+vectors,Adder,W=1,v,8,6,0,False,,,,ok,ok,ok
+vectors,Adder,W=2,v,32,14,0,False,,,,ok,ok,ok
+vectors,Adder,W=65,v,50,746,0,False,,,,ok,ok,ok
+edit,Adder,,v,,22,0,False,,,,ok,ok,ok
+trace,Adder,,v,,,,,16,,,ok,ok,ok
+fault,Adder,W=65,v,,,,,,19: carry=0 expected_carry=1,,ok,ok,ok
+vectors,Blink,CLK_HZ=6 BLINK_HZ=3,v,15,5,2,False,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=12 BLINK_HZ=3,v,25,5,2,False,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=18 BLINK_HZ=3,v,35,10,3,False,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=30 BLINK_HZ=3,v,55,14,4,False,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=48 BLINK_HZ=3,v,85,15,4,False,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=54 BLINK_HZ=3,v,95,18,5,False,,,,ok,ok,ok
+vectors,Blink,default,v,34,135,26,True,,,,ok,ok,ok
+vectors,Blink,CLK_HZ=25769803794 BLINK_HZ=3,v,34,161,34,True,,,,ok,ok,ok
+edit,Blink,,v,,135,26,True,,,,ok,ok,ok
+trace,Blink,,v,,,,,15,,,ok,ok,ok
+fault,Blink,CLK_HZ=18 BLINK_HZ=3,v,,,,,,5: led=1 expected_led=0,,ok,ok,ok
+vectors,Fifo2,default,v,192,50,18,False,,,,ok,ok,ok
+vectors,Fifo2,W=1,v,192,22,4,False,,,,ok,ok,ok
+vectors,Fifo2,W=17,v,192,86,36,False,,,,ok,ok,ok
+edit,Fifo2,,v,,50,18,False,,,,ok,ok,ok
+trace,Fifo2,,v,,,,,37,,,ok,ok,ok
+fault,Fifo2,default,v,,,,,,7: ready_in=0 before_ready_in=1,,ok,ok,ok
+E_PARAM,,,,,,,,,,E_PARAM,ok,ok,ok
+E_DIV,,,,,,,,,,E_DIV,ok,ok,ok
+E_MISSING,,,,,,,,,,E_MISSING,ok,ok,ok
+domains,,,,,,,,,,E_CDC,ok,ok,ok
