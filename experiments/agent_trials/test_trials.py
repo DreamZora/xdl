@@ -34,3 +34,17 @@ class TrialTests(TestCase):
                               (OSError("missing simulator"), "tool_error")):
             with patch(f"{grade.__module__}.write_dut", side_effect=error):
                 self.assertEqual(grade("behavior", source, "sv")["status"], status)
+
+    def test_one_feedback_uses_original_denominator(self):
+        with TemporaryDirectory() as tmp, patch(f"{grade.__module__}.grade") as attempt:
+            attempt.side_effect = [
+                dict(status="passed", compiled=True),
+                dict(status="compile", compiled=False),
+                dict(status="passed", compiled=True),
+                dict(status="behavior", compiled=True),
+                dict(status="behavior", compiled=True),
+            ]
+            report = replay(Path(tmp), "sv")
+            self.assertEqual((report["total"], report["compiled"], report["first_pass"],
+                              report["final_pass"]), (3, 2, 1, 2))
+            self.assertEqual([len(a) for a in report["tasks"].values()], [1, 2, 2])
