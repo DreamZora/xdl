@@ -1,0 +1,6 @@
+修复下面纯组合模块。把 a、b 和借入位 bin 当作无符号整数，数学差值为 a-b-bin。diff 是差值模 2 的 W 次方，borrow 在且仅在差值为负时置 1。包括 a=b 和 W=1。
+module SubBorrow[W: pos = 8](in a: uint[W], in b: uint[W], in bin: bit, out diff: uint[W], out borrow: bit) {
+    let delta = a -% b
+    drive diff = delta -% bin
+    drive borrow = a < b
+}

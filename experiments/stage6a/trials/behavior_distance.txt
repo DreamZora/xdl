@@ -1,0 +1,6 @@
+修复下面可编译的纯组合模块。输入端口仍是 uint，但 a、b 的位串分别解释为 W 位二进制补码有符号整数 A、B。输出 less 表示 A 严格小于 B，distance 是无符号的精确绝对差 |A-B|。包括 W=1。
+module Distance[W: pos = 8](in a: uint[W], in b: uint[W], out less: bit, out distance: uint[W]) {
+    let lower = a < b
+    drive less = lower
+    drive distance = lower ? b -% a : a -% b
+}

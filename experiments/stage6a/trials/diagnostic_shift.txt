@@ -1,0 +1,13 @@
+修复下面的双向串行移位寄存器，包括 W=1。复位时清零两个寄存器。未使能时两者保持。使能时 right=1 表示右移，否则左移。空出的位填 serial_in，移出的旧位寄存在 lost 中。输出当前寄存值。
+module Serial[W: pos = 8](in clk: clock, in rst: bit, in enable: bit, in right: bit, in serial_in: bit, out value: uint[W], out lost: bit) {
+    sync rising(clk) reset high(rst) {
+        reg q: uint[W] = 0
+        reg last: bit = 0
+        let leftward = cat(slice(q, W-2, 0), serial_in)
+        let rightward = cat(serial_in, slice(q, W-1, 1))
+        next q = enable ? (right ? rightward : leftward) : q
+        next last = enable ? (right ? bit_at(q, 0) : bit_at(q, W-1)) : last
+        drive value = q
+        drive lost = last
+    }
+}

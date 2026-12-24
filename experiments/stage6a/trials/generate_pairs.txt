@@ -1,0 +1,3 @@
+从零实现把输入流中相邻的两项按到达顺序配成一对、输出其精确无符号和的模块。
+module PairSum[W: pos = 8](in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit, out ready_in: bit, out valid_out: bit, out sum_out: uint[W+1])
+每侧沿前 valid 和 ready 均为 1 时传输。最多缓存三项输入。至少有两项时 valid_out=1，sum_out 为最早两项之和，交付后移除两项。否则 valid_out 与 sum_out 均为 0。缓存未满时 ready_in=1，满时仅在同拍交付时才为 1。允许同时交付旧对并接收一项。输出受阻时仍可接收第三项。新输入只在沿后可见。复位沿忽略交易并清空，复位信号不改变沿前输出。

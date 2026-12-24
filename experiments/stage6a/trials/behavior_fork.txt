@@ -1,0 +1,18 @@
+修复下面可编译的一进二出广播模块。每侧沿前 valid 和 ready 均为 1 时传输。每次接收须分别向两个出口各交付一份，各自仅一次，允许不同拍消费。每个出口各缓存一项，空时 valid 和数据均为 0，无旁路。ready_in 在且仅在两个出口各自为空或本拍将交付时为 1，允许同时交付旧项与接收新项。复位沿忽略交易并清空，复位信号不改变沿前输出。
+module Fork[W: pos = 8](in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_a: bit, in ready_b: bit, out ready_in: bit, out valid_a: bit, out data_a: uint[W], out valid_b: bit, out data_b: uint[W]) {
+    sync rising(clk) reset high(rst) {
+        reg va: bit = 0
+        reg vb: bit = 0
+        reg word: uint[W] = 0
+        let free = (!va & !vb) | (ready_a & ready_b)
+        let push = valid_in & free
+        next va = push | (va & !ready_a)
+        next vb = push | (vb & !ready_b)
+        next word = push ? data_in : word
+        drive ready_in = free
+        drive valid_a = va
+        drive data_a = va ? word : 0
+        drive valid_b = vb
+        drive data_b = vb ? word : 0
+    }
+}
