@@ -17,7 +17,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 | 编写新例或复查三种语法 | 默认使用 [next 草案](docs/syntax.md)，参考[逐电路结果](docs/syntax-results.md)和[验收标准](docs/syntax-plan.md) |
 | 涉及边沿、锁存、使能、复位或跨域 | 按[时钟设计](docs/clocking.md)核对触发事件，使用[时钟样例](examples/clocks/level.xdl) |
 | 修改存储器、队列或跨域协议 | 查[存储与跨域验收](docs/storage.md)。核对沿前交付、沿后状态、复位期间的在途项和实际综合端口 |
-| 编写时序约束、对接 STA | 查[时序绑定和覆盖](docs/timing.md)、[器件和分析扩展](docs/target-extensions.md)。缺少检查不能判定通过 |
+| 编写时序约束、对接 STA | 按[时序设计](docs/timing.md)将 `@period(…)`、`timing` 和 `.xdlt` 归入同一 Timing IR。保留裸 `@域名`，不从注释读取约束。按[目标能力](docs/target-extensions.md)核对覆盖，缺少检查不能判定通过 |
 | 添加厂商原语或项目 IP | 查[原语包与模型边界](docs/primitives.md)。新增器件不能在核心分支硬编码，核对控制优先级、模拟视图和实际引脚 |
 | 修改硬件节点、图校验、RTL 或 JSON 输出 | 查[硬件 IR 与阶段验收](docs/ir.md)。前端保留类型、原始名称和源位置，各目标的名称转义放在输出器中 |
 | 修改签名、约束、实例化或增量编译 | 查[模块规则和验收](docs/modules.md)。对照同一输入下的热构建与干净构建，核对 RTL、IR、诊断和失效范围 |

@@ -9,7 +9,7 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 | 设计问题 | 进展 |
 | --- | --- |
 | 生成的 RTL 怎样对应源码 | [双格式源码注释与命名](docs/rtl-readability.md)已接入，默认开启 |
-| 怎样写约束、避免漏查路径 | [时序约束草案](docs/timing.md)比较局部声明与独立文件，附 [OpenSTA 反例](experiments/sta_probe/README.md) |
+| 怎样写约束、避免漏查路径 | [时序设计](docs/timing.md)已采纳 `@period(…)`、`timing` 和 `.xdlt`，待实现，附 [OpenSTA 反例](experiments/sta_probe/README.md) |
 | 换器件和工艺如何分析 | [目标包与分析适配器](docs/target-extensions.md)处于设计阶段，附 [SG13G2 三个工艺角实测](experiments/sta_probe/ihp/README.md) |
 | 怎样接入厂商原语与自研 IP | [自定义原语包草案](docs/primitives.md)和 [iCE40 复位优先级实验](experiments/primitive_probe/README.md) |
 

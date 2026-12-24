@@ -8,12 +8,12 @@
 
 | 需要决定的事 | 对照材料 | XDL 的处理 |
 | --- | --- | --- |
-| 约束能否和 HDL 一起维护 | [工程师原帖、内联注释实验、自动收集与实例作用域](constraint-workflows.md) | [局部声明和独立文件](../timing.md)共享一套绑定，普通注释只作解释 |
+| 约束能否和 HDL 一起维护 | [工程师原帖、内联注释实验、自动收集与实例作用域](constraint-workflows.md) | [正式属性、局部声明和独立文件](../timing.md)共享一套绑定，普通注释只作解释 |
 | 如何判断时序是否真的通过 | [Vivado 与 Quartus](timing-fpga.md) · [OpenSTA、OpenROAD、VPR 与 nextpnr](timing-tools.md) | [按器件和工具扩展](../target-extensions.md)，独立检查场景、路径覆盖、例外和裕量 |
 | 如何接入原语而不改核心 | [AMD、Altera、Lattice 样例](primitives-vendors.md) · [OpenTitan、FuseSoC、Amaranth 与 Yosys 实现](primitives-tools.md) | [自定义原语包](../primitives.md)区分接口、实现、任务视图、引脚和证据 |
 | 怎样从波形或 RTL 找回代码 | [Chisel 与 CIRCT](chisel-rtl.md) · [SpinalHDL](spinal-rtl.md) | [源码位置注释和局部命名已接入](../rtl-readability.md)，物理引脚映射待实现 |
 
-本地独立复现了[假路径掩盖违例](../../experiments/sta_probe/README.md)、[同一网表更换三套 Liberty](../../experiments/sta_probe/ihp/README.md)和[直接绑定使能导致复位失效](../../experiments/primitive_probe/README.md)。约束语法、目标包和原语包仍是设计提案。
+本地独立复现了[假路径掩盖违例](../../experiments/sta_probe/README.md)、[同一网表更换三套 Liberty](../../experiments/sta_probe/ihp/README.md)和[直接绑定使能导致复位失效](../../experiments/primitive_probe/README.md)。时序约束、目标扩展和原语包的设计已采纳，尚未集成到原型。
 
 ## 哪些项目回答了哪些问题
 
