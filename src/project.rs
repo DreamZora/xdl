@@ -145,14 +145,11 @@ impl Build {
     }
 
     // Propagate source changes towards callers even if the port list stayed the same.
-    fn unchanged(&self, old: &Build, same_files: bool) -> BTreeSet<String> {
+    fn unchanged(&self, old: &Build, reuse_top_timing: bool) -> BTreeSet<String> {
         let mut clean = BTreeSet::new();
-        if self.top != old.top {
-            return clean;
-        }
         for key in &old.order {
             let d = &old.definitions[key].design;
-            if (same_files || key != &old.top)
+            if (reuse_top_timing || key != &old.top)
                 && self
                     .sources
                     .get(&d.module)
@@ -165,7 +162,7 @@ impl Build {
         clean
     }
 
-    fn import(&mut self, old: &Build, key: &str) {
+    fn import(&mut self, old: &Build, key: &str, exported: &str) {
         let mut stack = vec![(key, false)];
         while let Some((symbol, done)) = stack.pop() {
             if self.definitions.contains_key(symbol) {
@@ -183,11 +180,18 @@ impl Build {
                 );
                 continue;
             }
-            self.order.push(symbol.into());
-            self.reused.push(symbol.into());
-            self.definitions.insert(symbol.into(), unit.clone());
-            self.rendered
-                .insert(symbol.into(), old.rendered[symbol].clone());
+            // Moving between a top and an instance changes only the module
+            // header, not the checked graph or the symbols of its children.
+            let name = if symbol == key { exported } else { symbol };
+            let rtl = if name == symbol {
+                old.rendered[symbol].clone()
+            } else {
+                Renders::default()
+            };
+            self.order.push(name.into());
+            self.reused.push(name.into());
+            self.definitions.insert(name.into(), unit.clone());
+            self.rendered.insert(name.into(), rtl);
         }
     }
 }
@@ -218,7 +222,16 @@ impl Project {
             .map(|&(p, t)| (p.to_owned(), t.to_owned()))
             .collect();
         let clean = old
-            .map(|b| next.unchanged(b, self.external == external))
+            .map(|b| {
+                let same_top = b.top == next.top;
+                // Outside constraints belong exclusively to the selected root.
+                let same_timing = if same_top {
+                    self.external == external
+                } else {
+                    self.external.is_empty()
+                };
+                next.unchanged(b, same_timing)
+            })
             .unwrap_or_default();
         let mut walk = Walk {
             next,
@@ -263,7 +276,7 @@ impl Walk<'_> {
     fn run(&mut self, params: &Params, files: &[(&str, &str)]) -> Result<()> {
         let top = self.next.top.clone();
         let source = self.next.sources[&top].clone();
-        self.enter(source.clone(), top, params)
+        self.enter(source.clone(), top, params, !files.is_empty())
             .map_err(|e| locate(e, &source.path))?;
         while let Some(parent) = self.stack.last_mut() {
             if let Some(call) = parent.requests.next() {
@@ -293,7 +306,7 @@ impl Walk<'_> {
                 }
                 let parent_index = self.stack.len() - 1;
                 let symbol = self
-                    .enter(child.clone(), path.clone(), &call.params)
+                    .enter(child.clone(), path.clone(), &call.params, false)
                     .map_err(|e| {
                         let mut e = locate(e, &child.path);
                         e.message
@@ -321,38 +334,61 @@ impl Walk<'_> {
         Ok(())
     }
 
-    fn enter(&mut self, source: Arc<Source>, path: String, params: &Params) -> Result<String> {
+    fn enter(
+        &mut self,
+        source: Arc<Source>,
+        path: String,
+        params: &Params,
+        external: bool,
+    ) -> Result<String> {
         let m = source.parse()?;
         let mut builder = Builder::start(&source.path, m, params)?;
-        let mut symbol = m.name.text.clone();
-        if !self.stack.is_empty() {
-            for (name, _) in &m.params {
-                write!(
-                    symbol,
-                    "${}${}",
-                    name.text, builder.design.parameters[&name.text]
-                )
-                .unwrap();
-            }
-        }
-        if self.next.definitions.contains_key(&symbol) {
-            return Ok(symbol);
-        }
-        if let Some(old) = self.old.filter(|b| {
-            self.clean.contains(&symbol)
-                && b.definitions[&symbol].design.parameters == builder.design.parameters
-        }) {
-            self.next.import(old, &symbol);
-            return Ok(symbol);
-        }
-        builder.prepare(m)?;
-        if !self.stack.is_empty() && !m.timing.is_empty() {
+        let top = self.stack.is_empty();
+        if !top && !m.timing.is_empty() {
             return Err(Error::new(
                 m.name.at,
                 "E_TIMING_UNSUPPORTED",
                 "timing in a child requires hierarchical clock binding",
             ));
         }
+        let specialized = || {
+            let mut key = m.name.text.clone();
+            for (name, _) in &m.params {
+                write!(
+                    key,
+                    "${}${}",
+                    name.text, builder.design.parameters[&name.text]
+                )
+                .unwrap();
+            }
+            key
+        };
+        let symbol = if top {
+            m.name.text.clone()
+        } else {
+            specialized()
+        };
+        if self.next.definitions.contains_key(&symbol) {
+            return Ok(symbol);
+        }
+        if let Some(old) = self.old {
+            let was_top = old.top == m.name.text;
+            let previous = if was_top {
+                &old.top
+            } else if top {
+                &specialized()
+            } else {
+                &symbol
+            };
+            if (was_top || !external)
+                && self.clean.contains(previous)
+                && old.definitions[previous].design.parameters == builder.design.parameters
+            {
+                self.next.import(old, previous, &symbol);
+                return Ok(symbol);
+            }
+        }
+        builder.prepare(m)?;
         let mut requests = Vec::new();
         let mut names = BTreeSet::new();
         for binding in m.blocks.iter().flat_map(|b| &b.bindings) {
