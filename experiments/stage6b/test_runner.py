@@ -1,5 +1,6 @@
 """Negative controls for the event harness, independent of Rust and EDA tools."""
 
+from dataclasses import replace
 import json
 from pathlib import Path
 from subprocess import CompletedProcess
@@ -23,7 +24,10 @@ class RunnerTests(TestCase):
         self.assertEqual(report["status"], "tool_error")
         self.assertEqual(len(report["results"]), 38)
         self.assertEqual({row["status"] for row in report["results"]}, {"not_run"})
-        for cases in (CASES[1:], CASES + CASES[:1]):
+        first = CASES[0]
+        short = replace(first, events=first.events[:6])
+        swapped = replace(first, events=first.events[::-1])
+        for cases in (CASES[1:], CASES + CASES[:1], (short, *CASES[1:]), (swapped, *CASES[1:])):
             with patch.object(runner, "CASES", cases), self.assertRaises(ValueError):
                 list(runner.jobs())
 

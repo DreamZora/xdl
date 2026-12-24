@@ -16,15 +16,17 @@ TARGETS = ("interpreter", "sv", "v")
 FAULT_EVENT = 5
 FAULT_DETAIL = f"event {FAULT_EVENT} signal=q expected=1 actual=0"
 
-# Distinct jobs keep successful behavioural simulation separate from synthesis refusal.
-NAMES = {"rising", "falling", "both", "high", "low", "phases", "level",
-         "level_reversed", "async_high", "async_low"}
+# Inventory, port order, stimuli and observations in 86d005c.
+DIGEST = "dacf86ba9b00bc6b2297edda2850cf4ecdc5d86ca383ce807eea139d7f362b16"
 
 
 def jobs():
+    data = [(c.name, str(c.source.relative_to(ROOT)), c.top, c.inputs, c.outputs, c.events)
+            for c in CASES]
+    payload = json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
+    if sha256(payload).hexdigest() != DIGEST:
+        raise ValueError("configuration or event drift in 6b reference")
     cases = {case.name: case for case in CASES}
-    if set(cases) != NAMES or len(cases) != len(CASES) or any(not c.events for c in CASES):
-        raise ValueError("incomplete, duplicate or empty clock trajectories")
     for target in TARGETS:
         for case in CASES:
             yield target, "trace", case
