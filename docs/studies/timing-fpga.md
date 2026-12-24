@@ -24,7 +24,7 @@
 
 **输出保持时间符号写反。** [工程师的推导](https://blog.abbey1.org.uk/index.php/technology/explaining-minimum-output-delays)记录了为何照着模板仍容易困惑。[UG949 公式](https://docs.amd.com/r/2024.1-English/ug949-vivado-design-methodology/Defining-Output-Delays)中，若共用系统时钟且两条时钟板延迟相等、固定，数据走线 0.2 至 0.6 ns，外部接收器建立 1.0 ns、保持 0.5 ns，则输出最大值为 1.6 ns，最小值为 **−0.3 ns**。把最小值截为零会放松保持要求。建议 XDL 展示参考边沿、板延迟、接收器规格和换算结果，接受有符号的时间量。对 DDR，逐项核对每个参考沿的最小及最大值。Vivado 的[输入例五](https://docs.amd.com/r/2026.1-English/ug903-vivado-using-constraints/Use-of-set_input_delay-Command-Options)和[输出例三](https://docs.amd.com/r/2026.1-English/ug903-vivado-using-constraints/Use-of-set_output_delay-Command-Options)用 `-clock_fall -add_delay` 追加下降沿。
 
-**多周期只看建立时间。** 改 setup 会联动 hold。Vivado [UG903](https://docs.amd.com/r/2026.1-English/ug903-vivado-using-constraints/set_multicycle_path-Syntax) 的 setup 默认相对目的钟，hold 默认相对源钟。Quartus Pro [26.1 命令参考](https://docs.altera.com/r/docs/683432/26.1/quartus-prime-pro-edition-user-guide/set_multicycle_path-quartus-sdc)的默认值为 `-end`。若源、目的周期分别为 10、5 ns，默认 hold 移一拍所用的周期就已不同。后端应显式选择参考端，展示调整前后实际发射和采样沿。要求设计者说明数据稳定和使能条件，避免见到计数使能就放宽整组路径。
+**多周期只看建立时间。** 改 setup 会联动 hold。Vivado [UG903](https://docs.amd.com/r/2026.1-English/ug903-vivado-using-constraints/set_multicycle_path-Syntax) 的 setup 默认相对目的钟，hold 默认相对源钟。Quartus Pro [26.1 命令参考](https://docs.altera.com/r/docs/683432/26.1/quartus-prime-pro-edition-user-guide/set_multicycle_path-quartus-sdc)的默认值为 `-end`。两边默认 hold 乘数均为 0。若明确指定 hold 乘数为 1 却省略 `-start` 和 `-end`，源、目的周期分别为 10、5 ns 时，Vivado 按源钟移动 10 ns，Quartus 按目的钟移动 5 ns。后端应显式选择参考端，展示调整前后实际发射和采样沿。要求设计者说明数据稳定和使能条件，避免见到计数使能就放宽整组路径。
 
 ## 从现有样例检查到布局布线
 
