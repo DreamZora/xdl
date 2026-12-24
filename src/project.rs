@@ -258,6 +258,7 @@ struct Frame {
     builder: Builder,
     symbol: String,
     path: String,
+    call_at: Option<Span>,
     source: Arc<Source>,
     requests: std::vec::IntoIter<Request>,
     children: BTreeMap<String, String>,
@@ -276,7 +277,7 @@ impl Walk<'_> {
     fn run(&mut self, params: &Params, files: &[(&str, &str)]) -> Result<()> {
         let top = self.next.top.clone();
         let source = self.next.sources[&top].clone();
-        self.enter(source.clone(), top, params, !files.is_empty())
+        self.enter(source.clone(), top, params, None, !files.is_empty())
             .map_err(|e| locate(e, &source.path))?;
         while let Some(parent) = self.stack.last_mut() {
             if let Some(call) = parent.requests.next() {
@@ -306,7 +307,7 @@ impl Walk<'_> {
                 }
                 let parent_index = self.stack.len() - 1;
                 let symbol = self
-                    .enter(child.clone(), path.clone(), &call.params, false)
+                    .enter(child.clone(), path.clone(), &call.params, Some(at), false)
                     .map_err(|e| {
                         let mut e = locate(e, &child.path);
                         e.message
@@ -320,11 +321,12 @@ impl Walk<'_> {
                 let frame = self.stack.pop().expect("unfinished definition");
                 let source = frame.source.clone();
                 let path = frame.path.clone();
+                let call_at = frame.call_at;
                 self.finish(frame, files).map_err(|mut e| {
-                    if let Some(parent) = self.stack.last() {
+                    if let Some((parent, at)) = self.stack.last().zip(call_at) {
                         e.message.push_str(&format!(
-                            " in instance {path} called from {}",
-                            parent.source.path
+                            " in instance {path} called from {}:{}:{}",
+                            parent.source.path, at.line, at.column
                         ));
                     }
                     locate(e, &source.path)
@@ -339,6 +341,7 @@ impl Walk<'_> {
         source: Arc<Source>,
         path: String,
         params: &Params,
+        call_at: Option<Span>,
         external: bool,
     ) -> Result<String> {
         let m = source.parse()?;
@@ -416,6 +419,7 @@ impl Walk<'_> {
             builder,
             symbol: symbol.clone(),
             path,
+            call_at,
             source,
             requests: requests.into_iter(),
             children: BTreeMap::new(),

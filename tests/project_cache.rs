@@ -161,3 +161,32 @@ fn top_constraints_do_not_follow_a_design_into_its_parent() {
     check(&mut p, &src, LANE, 8);
     failure(&mut p, &src, "E_TIMING_UNSUPPORTED");
 }
+
+#[test]
+fn child_body_error_preserves_leaf_and_direct_call_coordinates() {
+    let mut src = sources();
+    src.insert(
+        LEAF.into(),
+        src[LEAF].replace("drive value = count", "drive value = wrong"),
+    );
+    let e = Project::default()
+        .build(&src, TOP, &Default::default())
+        .unwrap_err();
+    assert_eq!(e.source.as_deref(), Some(LEAF));
+    assert_eq!(e.at.line, 8);
+    assert_eq!(e.code, "E_NAME");
+    assert!(e.message.contains("Pair.narrow.counter"));
+    assert!(e.message.contains("lane.xdl:5:14"), "{e:?}");
+}
+
+#[test]
+fn single_source_api_and_project_reject_recursion_at_the_same_site() {
+    let text = "module A(in x:bit,out y:bit) { inst u=A(x=x) drive y=u.y }";
+    let params = Default::default();
+    let a = xdl::compile(TOP, text, &params).unwrap_err();
+    let b = Project::default()
+        .build(&BTreeMap::from([(TOP.into(), text.into())]), TOP, &params)
+        .unwrap_err();
+    assert_eq!((a.code, a.at), ("E_CYCLE", b.at));
+    assert_eq!(b.code, "E_CYCLE");
+}

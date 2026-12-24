@@ -252,14 +252,23 @@ impl Builder {
                     }
                     Binding::Instance(call) => {
                         let &(symbol, child) = children.get(&call.name.text).ok_or_else(|| {
-                            Error::new(
-                                call.name.at,
-                                "E_MODULE",
-                                format!(
-                                    "provide {} as a project source with --lib",
-                                    call.module.text
-                                ),
-                            )
+                            let name = &call.module.text;
+                            let instance = format!("{path}.{}", call.name.text);
+                            if name == &m.name.text {
+                                Error::new(
+                                    call.name.at,
+                                    "E_CYCLE",
+                                    format!("recursive instance {instance} -> {name}"),
+                                )
+                            } else {
+                                Error::new(
+                                    call.module.at,
+                                    "E_MODULE",
+                                    format!(
+                                        "unknown module {name} at {instance}, supply it with --lib"
+                                    ),
+                                )
+                            }
                         })?;
                         self.bind_instance(call, symbol, child).map_err(|mut e| {
                             e.message.push_str(&format!(
