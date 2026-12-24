@@ -1,0 +1,39 @@
+target,test,case,source,events,inputs_only,with_checks,state_bits,first_difference,diagnostic,status
+interpreter,trace,rising,examples/clocks/rising.xdl,16,ok,ok,,,,ok
+interpreter,trace,falling,examples/clocks/falling.xdl,16,ok,ok,,,,ok
+interpreter,trace,both,examples/clocks/both.xdl,16,ok,ok,,,,ok
+interpreter,trace,high,examples/clocks/high.xdl,8,ok,ok,,,,ok
+interpreter,trace,low,examples/clocks/low.xdl,8,ok,ok,,,,ok
+interpreter,trace,phases,examples/clocks/phases.xdl,9,ok,ok,,,,ok
+interpreter,trace,level,examples/clocks/level.xdl,59,ok,ok,,,,ok
+interpreter,trace,async_high,experiments/stage6b/fixtures/async_high.xdl,9,ok,ok,,,,ok
+interpreter,trace,async_low,experiments/stage6b/fixtures/async_low.xdl,10,ok,ok,,,,ok
+interpreter,trace,level_reversed,experiments/stage6b/fixtures/level_reversed.xdl,59,ok,ok,,,,ok
+interpreter,fault,rising,examples/clocks/rising.xdl,,,ok,,event 5 signal=q expected=1 actual=0,,ok
+interpreter,cdc,level,examples/clocks/level.xdl,,,,,,E_CDC,ok
+sv,trace,rising,examples/clocks/rising.xdl,16,,,1,,,ok
+sv,trace,falling,examples/clocks/falling.xdl,16,,,1,,,ok
+sv,trace,both,examples/clocks/both.xdl,16,,,,,,ok
+sv,trace,high,examples/clocks/high.xdl,8,,,1,,,ok
+sv,trace,low,examples/clocks/low.xdl,8,,,1,,,ok
+sv,trace,phases,examples/clocks/phases.xdl,9,,,2,,,ok
+sv,trace,level,examples/clocks/level.xdl,59,,,5,,,ok
+sv,trace,async_high,experiments/stage6b/fixtures/async_high.xdl,9,,,1,,,ok
+sv,trace,async_low,experiments/stage6b/fixtures/async_low.xdl,10,,,1,,,ok
+sv,trace,level_reversed,experiments/stage6b/fixtures/level_reversed.xdl,59,,,5,,,ok
+sv,fault,rising,examples/clocks/rising.xdl,,,,,event 5 signal=q expected=1 actual=0,,ok
+sv,cdc,level,examples/clocks/level.xdl,,,,,,E_CDC,ok
+sv,synthesis_refusal,both,examples/clocks/both.xdl,,,,,,E_TARGET,ok
+v,trace,rising,examples/clocks/rising.xdl,16,,,1,,,ok
+v,trace,falling,examples/clocks/falling.xdl,16,,,1,,,ok
+v,trace,both,examples/clocks/both.xdl,16,,,,,,ok
+v,trace,high,examples/clocks/high.xdl,8,,,1,,,ok
+v,trace,low,examples/clocks/low.xdl,8,,,1,,,ok
+v,trace,phases,examples/clocks/phases.xdl,9,,,2,,,ok
+v,trace,level,examples/clocks/level.xdl,59,,,5,,,ok
+v,trace,async_high,experiments/stage6b/fixtures/async_high.xdl,9,,,1,,,ok
+v,trace,async_low,experiments/stage6b/fixtures/async_low.xdl,10,,,1,,,ok
+v,trace,level_reversed,experiments/stage6b/fixtures/level_reversed.xdl,59,,,5,,,ok
+v,fault,rising,examples/clocks/rising.xdl,,,,,event 5 signal=q expected=1 actual=0,,ok
+v,cdc,level,examples/clocks/level.xdl,,,,,,E_CDC,ok
+v,synthesis_refusal,both,examples/clocks/both.xdl,,,,,,E_TARGET,ok
