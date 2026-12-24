@@ -14,7 +14,8 @@ def main():
     cli.add_argument("--lib", type=Path, action="append", default=[], metavar="FILE",
                      help="additional XDL module (repeat for each source)")
     cli.add_argument("--emit", choices=(*TARGETS, "ir", "signature"), default="rtl",
-                     help="SystemVerilog (rtl or sv, default), Verilog-2001 (v), or JSON IR / signature")
+                     help="SystemVerilog (rtl or sv, default), Verilog-2001 (v), "
+                          "Yosys RTLIL (rtlil), or JSON IR / signature")
     cli.add_argument("--sim-rtl", action="store_true", help="allow simulation-only dual-edge RTL")
     cli.add_argument("-P", dest="params", metavar="NAME=VALUE", action="append", default=[])
     cli.add_argument("-o", "--output", type=Path)
