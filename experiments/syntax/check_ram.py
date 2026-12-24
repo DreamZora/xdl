@@ -124,8 +124,8 @@ def structure(work, width, depth, policy):
     cells = json.loads((work / "ram.json").read_text())["modules"]["Ram"]["cells"].values()
     memories = [c["parameters"] for c in cells if c["type"] == "$mem_v2"]
     shapes = [tuple(int(p[k], 2) for k in ("SIZE", "WIDTH", "RD_PORTS", "WR_PORTS")) for p in memories]
-    if policy != "clear_array" and [s[:2] for s in shapes] != [(depth, width)]:
-        raise AssertionError(f"{policy} expected one {depth}x{width} memory, got {shapes}")
+    if policy != "clear_array" and shapes != [(depth, width, 1, 1)]:
+        raise AssertionError(f"{policy} expected one {depth}x{width} 1R1W memory, got {shapes}")
     total, dffs = synthesize(work, "Ram")
     print(f"Ram {policy} W={width} D={depth}: (depth,width,reads,writes)={shapes}, "
           f"{total} generic cells, {dffs} DFFs")
