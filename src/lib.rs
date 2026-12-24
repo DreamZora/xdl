@@ -1,4 +1,5 @@
 pub mod ir;
+pub mod sim;
 pub mod syntax;
 pub mod timing;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
