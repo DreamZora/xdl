@@ -1,0 +1,16 @@
+修复下面可编译单槽队列的行为。有效沿前 valid 和 ready 同时为 1 才传输，满时允许同拍交付旧项并接收新项。空时无旁路，data_out 为零。阻塞期间保持队首。复位最高优先，复位沿不计交易并清空队列。
+原始故障 W=1，sample 3: valid_out=0 expected_valid_out=1 inputs=0101
+module Slot[W: pos = 8](in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit, out ready_in: bit, out valid_out: bit, out data_out: uint[W]) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg data: uint[W] = 0
+        let free = !full | ready_out
+        let push = free & valid_in
+        let pop = full & ready_out
+        next full = pop ? 0 : (push ? 1 : full)
+        next data = push ? data_in : data
+        drive ready_in = free
+        drive valid_out = full
+        drive data_out = full ? data : 0
+    }
+}

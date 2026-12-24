@@ -1,0 +1,3 @@
+从零实现带饱和与粘滞溢出标志的无符号累加器。
+module Acc[W: pos = 8](in clk: clock, in rst: bit, in enable: bit, in x: uint[W], out value: uint[W], out overflow: bit)
+复位优先，值与标志均清零。禁用保持。使能时把 x 加到累加值，超过 W 位可表示范围就钳到 W 位全 1 并置标志。恰好达到最大值不算溢出。标志一旦置位只能通过复位清除。输出当前寄存的值与标志。
