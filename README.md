@@ -13,7 +13,7 @@ next lit = tick ? !lit : lit
 drive led = lit
 ```
 
-## 生成 RTL
+## 生成 RTL 与网表
 
 在仓库根目录用 Python 3.10 或更高版本运行。原型仅依赖标准库，无需 Scala。
 
@@ -25,7 +25,22 @@ python3 -m unittest discover -s experiments/syntax -t .
 
 第一条命令输出默认 50 MHz 时钟、1 Hz 亮灭周期的 SystemVerilog。第二条把半周期缩短为 3 拍。可加 `-o blink.sv` 保存输出。频率必须是正整数且可精确分频。
 
-[第四阶段输出规划](docs/compiler-evaluation.md#第四阶段输出规划)将同时支持 Verilog-2001（`.v`）和 SystemVerilog（`.sv`），另行评估直接导出 Yosys RTLIL（`.il`）。当前 RTL 仅生成 SystemVerilog，`-o` 指定的扩展名不会切换格式。
+[第四阶段验收](docs/compiler-evaluation.md#第四阶段输出规划)覆盖下列四种输出。用 `--emit` 选目标，`-o` 只指定文件名。
+
+| 选项 | 产物 | 适用场景 |
+| --- | --- | --- |
+| `--emit sv` 或 `--emit rtl` | SystemVerilog `.sv` | 默认输出，RTL 仿真、综合与审阅 |
+| `--emit v` | Verilog-2001 `.v` | 使用 Verilog-2001 的下游工具 |
+| `--emit rtlil` | 字级 Yosys RTLIL `.il` | 保留宽位运算与 RAM 端口，交给 Yosys 继续综合 |
+| `--emit gates` | [通用门网表](docs/gates.md) `.gates.il` | 直接检查单比特门、触发器和锁存器，存储器按位展开 |
+
+```sh
+python3 -m experiments.syntax examples/blink/next.xdl --emit v -o blink.v
+python3 -m experiments.syntax examples/storage/fifo.xdl -P D=3 --emit rtlil -o fifo.il
+python3 -m experiments.syntax examples/storage/fifo.xdl -P D=3 --emit gates -o fifo.gates.il
+```
+
+两种 `.il` 都直接从 XDL 硬件图生成，均可由 Yosys 的 `read_rtlil` 读回。详见[冷启动、单次编辑与硬件成本实测](docs/backend-measurements.md)。
 
 ## 查看硬件 IR
 
@@ -77,6 +92,19 @@ python3 -m experiments.syntax.check_storage_netlists
 
 后四条命令需要 Icarus Verilog 与 Yosys。最后一条把同一批独立激励送入综合后的通用网表。
 
+## 仿真与跨后端验收
+
+[本机仿真](docs/native.md)用 Clang 编译可重复调用的二态模型，适合有确定初态的单模块批量仿真。四态读值、存储器、层次实例和跨域队列仍使用 RTL 测试台。[代理修复实验](docs/agent-trials.md)保留了题目、首稿和独立激励。
+
+```sh
+python3 -m experiments.syntax.check_formats
+python3 -m experiments.syntax.check_lowering
+python3 -m experiments.syntax.check_native
+python3 -m experiments.agent_trials --target v
+```
+
+前两条用 Icarus 和 Yosys 分别检查两种 RTL 和两种 `.il`。第三条需要 Linux、支持 C23 `_BitInt` 的 Clang 和 Icarus。最后一条用 Icarus 重放三份代理首稿。
+
 ## 复查选择
 
 [十四种电路的逐项结果](docs/syntax-results.md)链接全部 42 份源文件，给出参数、改动成本、综合单元数和测量范围。外部回归需要 Icarus Verilog 和 Yosys，当前验证版本为 12.0 与 0.52。
@@ -95,4 +123,4 @@ python3 -m experiments.syntax.measure
 | 类似语言、已有工具和踩坑记录 | [相近项目](docs/related-projects.md) · [Chisel 与 SpinalHDL 的教训](docs/hdl-lessons.md) |
 | 代理协作与编译器路线 | [工程方法](docs/ai-engineering.md) · [后端评估](docs/compiler-evaluation.md) · [协作指引](AGENTS.md) |
 
-当前原型支持多文件模块、参数特化、进程内增量编译和 SystemVerilog 输出。直接生成门级网表、原生高速仿真和跨进程缓存仍是研究目标。
+当前结果覆盖原型与通用单元。指定工艺库映射、物理时序、四态本机仿真和跨进程缓存仍待验证或实现。

@@ -16,7 +16,7 @@ python3 -m experiments.syntax examples/adder/next.xdl -P W=65
 
 ## 硬件表示
 
-[编译入口](../experiments/syntax/frontend.py)先处理参数与常量。[类型规则](../experiments/syntax/values.py)在展开期保留自然数，进入硬件运算时按上下文确定字面量的类型，运算结果和连接宽度分开检查。[表达式节点](../experiments/syntax/ir.py)不可变，原始名称到 [SystemVerilog 输出器](../experiments/syntax/systemverilog.py)才做关键字转义。
+[编译入口](../experiments/syntax/frontend.py)先处理参数与常量。[类型规则](../experiments/syntax/values.py)在展开期保留自然数，进入硬件运算时按上下文确定字面量的类型，运算结果和连接宽度分开检查。[表达式节点](../experiments/syntax/ir.py)不可变，原始名称到[各目标输出器](../experiments/syntax/outputs.py)才做关键字转义。
 
 | 一份 `xdl-ir-v1` 文件 | 如何读取 |
 | --- | --- |
@@ -26,7 +26,7 @@ python3 -m experiments.syntax examples/adder/next.xdl -P W=65
 | `signals` | 名称映射到角色、类型、位宽、声明位置、所属域和表达式根。组合绑定用 `bind`，寄存器用 `next` 与可选 `reset_value`，输出用 `drive` 或锁存的 `follow` |
 | `domains`、`latch`、`sync_level` | 记录触发源、有效沿、复位方式和极性、释放级数、透明电平及同步链。单域简写使用 `default`。无时钟归属的组合端口和控制端口的 `domain` 为 null |
 
-[第三阶段](storage.md#硬件图与实测)新增可选的 `memories` 和 `channels`。读端口、通道输出和实例输出都可作为信号引用。它们参与硬件图与 RTL 输出，当前二态测试求值器只覆盖首轮电路。
+[第三阶段](storage.md#硬件图与实测)新增可选的 `memories` 和 `channels`。读端口、通道输出和实例输出都可作为信号引用。它们参与硬件图与 RTL 输出，第一阶段二态测试求值器只覆盖首轮电路。其他后端的范围见[第四阶段验收](compiler-evaluation.md#第四阶段输出规划)。
 
 `ref` 的 `signal` 也可指向输入、较早声明的组合绑定或寄存器旧值。寄存器反馈经信号表跨过状态边界。不要沿下一状态把旧值递归展开。常量节点的 `value` 为精确无符号整数，读取大数时需要支持任意精度的 JSON 工具。切片的 `low` 与结果位宽共同决定下标。选择器 `mux` 的参数顺序是条件、真值、假值。
 

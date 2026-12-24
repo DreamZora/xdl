@@ -1,6 +1,6 @@
 # 从 XDL 时序语义到 RTL、门级与仿真
 
-**建议先把时钟事件和状态边界留在电路中间表示（IR）里。** RTL、网表和仿真可以从同一份已检查的电路分支生成。仓库已有 SystemVerilog 输出和外部工具回归。[第四阶段规划](../compiler-evaluation.md#第四阶段输出规划)将 Verilog-2001 `.v` 和 SystemVerilog `.sv` 并列为支持目标。[现有 LLVM 实验](../compiler-evaluation.md)只验证位运算，下面的 CIRCT 接入、直接门级和原生仿真均为方案，未在本仓库实测。
+**建议先把时钟事件和状态边界留在电路中间表示（IR）里。** RTL、网表和仿真可以从同一份已检查的电路分支生成。[第四阶段验收](../compiler-evaluation.md#第四阶段输出规划)覆盖 Verilog-2001 `.v`、SystemVerilog `.sv`、字级 RTLIL、[通用门网表](../gates.md)与[二态本机仿真](../native.md)。现有本机模型由 Clang 编译，下面的 CIRCT 与 LLVM ORC 接入方案尚未实测。
 
 ## 哪些语义必须由 XDL 保留
 
@@ -16,7 +16,7 @@
 
 **门级。** [circt-synth 手册](https://circt.llvm.org/docs/Tools/circt-synth/)目前只承诺组合逻辑综合，默认产生与门和反相边组成的图。若选这条路，需要在寄存器和锁存器处切分组合逻辑，保存状态单元、使能及复位，再重连网表。
 
-**综合接口评估。** 计划从 XDL 硬件 IR 直接生成 [Yosys RTLIL](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/more_scripting/load_design.html) 文件 `.il`，用 `read_rtlil` 读回，和两种 RTL 入口走相同的综合流程。按[评估条件](../compiler-evaluation.md#rtlil-评估)记录结果，再决定是否正式支持。RTLIL 仍是中间表示。
+**综合接口评估。** 现可从 XDL 硬件 IR 直接生成 [Yosys RTLIL](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/more_scripting/load_design.html) 文件 `.il`，用 `read_rtlil` 读回，和两种 RTL 入口走相同的综合流程。[配对测量](../backend-measurements.md)显示字级 RTLIL 读回更快，端到端收益因电路而异。保留为可选接口。字级表示和单比特门网表可使用相同文本格式。
 
 [Yosys 单元手册](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cell/word_reg.html)区分 `$adff`、`$dlatch`，还区分复位优先的 `$sdffe` 和使能优先的 `$sdffce`。映射错误可能只在禁能与复位重叠时暴露。交付工艺网表还应固定目标库，按[映射流程](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/synthesis/techmap_synth.html)检查触发器和组合门覆盖，列出残留的未映射单元。
 

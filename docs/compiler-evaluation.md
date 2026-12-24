@@ -1,20 +1,36 @@
 # 无 Scala 的编译与仿真方案评估
 
-**状态**　XDL 独立定义语法、参数展开和硬件语义。编译、生成和仿真路径脱离 Scala。[第一阶段原型](ir.md)已有带类型的单模块硬件 IR、SystemVerilog 输出和二态测试求值器。[第二阶段](modules.md)增加了多文件层次 IR、按实参特化和进程内增量复用。[第三阶段](storage.md)加入 RAM、队列与跨域通道，并在 Yosys 综合后的通用网表上重放测试。正式工具链的实现语言、IR 与后端仍待评估。独立的 LLVM 实验只覆盖两条整数运算。
+**状态**　XDL 独立定义语法、参数展开和硬件语义。编译、生成和仿真路径脱离 Scala。[第一阶段原型](ir.md)已有带类型的单模块硬件 IR、SystemVerilog 输出和二态测试求值器。[第二阶段](modules.md)增加了多文件层次 IR、按实参特化和进程内增量复用。[第三阶段](storage.md)加入 RAM、队列与跨域通道，并在 Yosys 综合后的通用网表上重放测试。[第四阶段](#第四阶段输出规划)完成两种 RTL、字级 RTLIL 和直接门级输出，并实现 Clang 二态本机仿真原型。正式工具链的实现语言及 LLVM、MLIR、CIRCT 接入方式仍待评估。独立的 LLVM 实验只覆盖两条整数运算。
 
 ## 第四阶段输出规划
 
-**确定同时支持 Verilog-2001 和 SystemVerilog。** 两种 RTL 格式均从同一份已检查的 XDL 硬件 IR 生成，用户可显式选择。RTLIL `.il` 单独评估，依据实测决定是否纳入正式输出。
+**第四阶段原型已验收。** 保留 SystemVerilog 作为默认输出，需要 Verilog-2001 时用 `--emit v`。两种 RTL 和两种 `.il` 共用[已检查的硬件图](ir.md)，在[导出时](../experiments/syntax/outputs.py)选择目标。字级 RTLIL 读回更快，总等待时间随电路变化，保留为可选的 Yosys 接口。
 
-| 目标 | 当前状态 | 第四阶段验收 |
+| 目标 | 命令行选项 | 实现和适用范围 |
 | --- | --- | --- |
-| Verilog-2001 `.v` | 计划新增 | 生成可综合的 Verilog-2001，以独立语言模式检查语法，覆盖与 `.sv` 相同的可综合电路 |
-| SystemVerilog `.sv` | 已实现，现有默认输出 | 保留 `--emit rtl` 兼容性，作为双格式行为和综合对照基线 |
-| Yosys RTLIL `.il` | 列入评估 | 从 XDL 硬件 IR 直接导出，验证 Yosys 读回、综合质量和端到端耗时，记录采用或暂缓的依据 |
+| Verilog-2001 `.v` | `--emit v` | 用定宽中间连线保留截断与扩位边界，锁存和循环使用 Verilog-2001 语法 |
+| SystemVerilog `.sv` | 省略选项、`--emit rtl` 或 `--emit sv` | 默认行为兼容，115 份早期 RTL 基线逐字节一致 |
+| 字级 RTLIL `.il` | `--emit rtlil` | [直接导出](../experiments/syntax/rtlil.py)宽位运算、层次连接、触发器、锁存和 `$mem_v2` |
+| [通用门网表](gates.md) `.gates.il` | `--emit gates` | 直接构造单比特门和状态单元，以 RTLIL 文本保存，存储器也按位展开 |
 
-当前 `-o` 只指定文件名，`--emit ir` 导出 XDL 的 JSON 硬件图。将现有 [Blink](../examples/blink/next.xdl) 输出保存为 `.v`，Icarus 12.0 在 `-g2001` 下会拒绝 `25'(count + 25'd1)` 这样的 SystemVerilog 位宽转换。可把这个例子保留为兼容性回归。
+`-o` 只指定文件名。`--emit ir` 仍导出 XDL 的 JSON 硬件图。`--sim-rtl` 仅用于 RTL 仿真，允许同一状态由双沿触发。未加此选项的双沿设计以及两条 `.il` 路径上的双沿设计均报 `E_TARGET`。
+
+从仓库根运行。生成文件只需 Python 3.10+，前两项专项回归需要 Icarus 12.0 和 Yosys 0.52 或兼容版本。本机验收另需 Linux 和支持 C23 `_BitInt` 的 Clang。详细数字与原始采样可查[后端测量](backend-measurements.md)、[仿真测量](native-benchmark.md)和[代理任务](agent-trials.md)。
+
+```sh
+python3 -m experiments.syntax examples/blink/next.xdl --emit v -o blink.v
+python3 -m experiments.syntax examples/blink/next.xdl --emit sv -o blink.sv
+python3 -m experiments.syntax examples/blink/next.xdl --emit rtlil -o blink.il
+python3 -m experiments.syntax examples/blink/next.xdl --emit gates -o blink.gates.il
+yosys -p 'read_rtlil blink.il; hierarchy -check -top Blink; check -assert; stat'
+python3 -m experiments.syntax.check_formats
+python3 -m experiments.syntax.check_lowering
+python3 -m experiments.syntax.check_native
+```
 
 ### 两种 RTL 的共同验收
+
+[双格式专项](../experiments/syntax/check_formats.py)中两种格式各通过 42 份源例、108 组配置、11,238 个向量，外加 190 组嵌套位宽样本、保留字层次、时钟和存储专项。Yosys 对照两种格式的 108 组同拍等价检查全部通过。故意把 SystemVerilog 位宽转换放进 `.v` 时，严格解析按预期拒绝。
 
 1. **按语言检查。** 对 `.v` 运行 `iverilog -g2001 -tnull`，对 `.sv` 运行 `iverilog -g2012 -tnull`。只传入设计文件，避免测试台开启 SystemVerilog 模式掩盖 `.v` 的语法错误。重点验证位宽转换、透明锁存、掩码写循环和保留字转义。
 2. **按行为对照。** 两种输出分别跑[共同电路](syntax-results.md)、[时钟](clocking.md)、[层次实例](modules.md)和[存储与跨域](storage.md)回归。使用独立预期，核对位宽与溢出、有效沿、复位优先级、同址冲突、握手交付和综合网表重放。保留双沿状态默认拒绝综合的负例。遇到不支持的构造要定位到源码，禁止静默改变语义。
@@ -26,9 +42,19 @@
 
 先核对层次、时钟与复位极性、存储端口和状态单元，重放同一批独立激励，报告等价检查结果及不支持项。再分别记录导出时间、文件大小、读回时间、综合耗时、峰值内存和单元统计。分别从冷启动和一次编辑开始计时，直到取得首份通过验证的网表。给出适用负载、兼容风险和维护成本，单列采用建议。`.il` 属于综合中间表示，直接门级输出仍需独立验收。
 
-## 建议先做的比较
+[直出专项](../experiments/syntax/check_lowering.py)对字级 RTLIL 和门网表各运行 108 项同拍等价检查。以 SystemVerilog 为参考，在 `proc; opt_clean` 后用 `equiv_make` 按同名状态点配对，运行 `equiv_simple` 和 `equiv_status -assert`，故意把两个仲裁授权接到同一信号时两种路径都拒绝。该检查覆盖未重定时的共同电路。试验中若先做 `opt; techmap`，单独运行 `equiv_simple` 会在 36 组 `next` 中留下 19 组未证明。为解决这一问题，在 `proc; opt; techmap; opt_clean` 后另用 `equiv_make -make_assert` 生成断言，要求断言非空。组合电路用 SAT 检查，单时钟同步复位电路约束首拍 `rst=1`，从第二拍开始执行基例检查与时间归纳。两条路径各通过 108 组，改错复位值或计数步长均被拒绝。该证明限定在共同清单、二态逻辑和上述映射步骤，物理时序、四态行为、完整综合优化流程及多钟存储专项另行评价。
 
-给同一份已检查的电路建立两个小原型。一个用紧凑的电路表示直接解释执行，测出小改动后首次得到正确结果的成本。另一个接入 MLIR/CIRCT，测生成 RTL、验证和长时间仿真能复用多少基础设施。共同输入要保留位宽、符号、组合依赖、寄存器状态、时钟、复位、实例路径与源位置。可以直接复用合适的方言，先避免同时维护两套完整 IR。
+两条直出路径分别由 Yosys 单独读回、检查结构并执行 `synth -noabc`。Icarus 只读取综合后的设计与独立测试台。每条路径均通过 11,238 个基础样本、190 个嵌套位宽样本、6 组时钟专项、64 个计数器实例，以及 45 组 RAM、21 组同步 FIFO、事件桥和 9 组异步 FIFO。同步 FIFO 在[第三阶段](storage.md)之外增加了深度 16。字级路径保留 1 读 1 写端口，门级路径检查只包含细粒度单元与用户实例。尚未做工艺库映射或物理时序验证。
+
+### 仿真与代理修复
+
+[本机仿真](native.md)用 Clang 编译 C23 模型，108 组共同配置和 6 组事件测试通过。复用模型并重放预打包的 4 位计数器轨迹时，786,432 拍的中位数为 6.437 ms。冷启动到第二拍为 209.195 ms，Python 直接求值为 91.196 ms。选择路径时应考虑是否需要重编译、输入打包和四态语义。含未初始化存储、层次实例和跨域通道的设计继续走 RTL 验证。
+
+[三项代理首稿](agent-trials.md)使用预先冻结的输入和评分器。生成、诊断修复和行为修复各一题。两种 RTL、两种 `.il` 和本机仿真各通过 1,188 个样本。五次重放共用同三份答案。没有首稿失败触发二次尝试，当前无法估计反馈带来的修复收益。
+
+## 后续比较
+
+后续以已有直接求值、RTL 导出和 Clang 本机模型为基线，接入 MLIR/CIRCT 做小规模对照，测生成 RTL、验证和长时间仿真能复用多少基础设施。共同输入要保留位宽、符号、组合依赖、寄存器状态、时钟、复位、实例路径与源位置。可以直接复用合适的方言，先避免同时维护两套完整 IR。
 
 | 目标 | 候选路径与已知能力 | 决定采用前要验证的事 |
 | --- | --- | --- |

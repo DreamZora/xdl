@@ -42,6 +42,6 @@ python3 -m unittest experiments.syntax.test_gates
 | EventBridge | 单槽 | 27 | 14 |
 | AsyncFifo | 8 位，深度 4 | 153 | 64 |
 
-行为对照先用 `write_verilog -noattr` 把已构造的门网表交给 Icarus 12.0，再运行原有独立激励。三种语法在[共同清单](../experiments/syntax/suite.py)上的 108 组、11,238 个样本通过。另将 `next` 的 36 组逐一与 SystemVerilog 输出在 Yosys 中用 `equiv_make`、`equiv_simple` 和 `equiv_status -assert` 对照，全部通过。该检查依赖匹配的同拍状态点。时钟、层次、RAM 与跨域队列另外重放专用测试台。
+行为对照先用 `write_verilog -noattr` 把已构造的门网表交给 Icarus 12.0，再运行原有独立激励。三种语法在[共同清单](../experiments/syntax/suite.py)上的 108 组、11,238 个样本通过。另将 `next` 的 36 组逐一与 SystemVerilog 输出在 Yosys 中用 `equiv_make`、`equiv_simple` 和 `equiv_status -assert` 对照，全部通过。该检查依赖匹配的同拍状态点。后续[直出专项](compiler-evaluation.md#rtlil-评估)扩至三种语法共 108 组，并加入技术映射后的组合与时序证明。时钟、层次、RAM 与跨域队列另外重放专用测试台。
 
 门数与 DFF 数用于检查结构。当前未映射指定工艺库，也未验证物理时序、跨域偏斜或亚稳态。按位展开的数组随总位数增长，无法保留原始 RAM 宏。长进位链的时延尚未优化。二态等价和有限的四态样本不能覆盖任意 X/Z 输入下的算术传播。

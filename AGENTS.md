@@ -10,7 +10,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-仓库处于原型阶段。已有支持模块实例化、进程内增量构建和 SystemVerilog 输出的语法实验，完整语言和生产编译器仍未定型。按任务选读相关文档。
+仓库处于原型阶段。已有模块实例化、进程内增量构建、双格式 RTL、两种 RTLIL 层级和二态本机仿真实验，完整语言和生产编译器仍未定型。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -27,12 +27,16 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
 
 - 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。
+- `--emit sv` 和旧选项 `--emit rtl` 都生成 SystemVerilog。`--emit v` 生成 Verilog-2001。`--emit rtlil` 保留字级单元，`--emit gates` 直接生成单比特通用门网表，二者都用 `.il` 保存。扩展名不决定目标。
 - 查看图用 `python3 -m experiments.syntax examples/adder/next.xdl -P W=65 --emit ir`。对照迁移前的 RTL 和耗时用 `python3 -m experiments.syntax.compare_ir "$baseline"`，该命令会运行[从 4dfae1b 导出的基线代码](docs/ir.md#复现与开销)。
 - 三层工程用 `python3 -m experiments.syntax examples/hierarchy/Pair.xdl --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl`。加 `--emit signature` 查接口。多次编辑用[增量会话](docs/modules.md#连续编辑时怎么使用)。
 - 实例隔离用 `python3 -m experiments.syntax.check_instances`，需要 Icarus 和 Yosys。测冷暖构建用 `python3 -m experiments.syntax.measure_project`，只需 Python。
 - 单元测试用 `python3 -m unittest discover -s experiments/syntax -t .`。扩充三种语法的共同电路时，同时核对[向量清单](experiments/syntax/suite.py)和[独立参数清单](experiments/syntax/test_evidence.py)。测量规模与编译时间用 `python3 -m experiments.syntax.measure`。
 - 外部回归用 `python3 -m experiments.syntax.check next clocked step`，分频边界专项用 `python3 -m experiments.syntax.verify_rtl next clocked step`。这两项需要 PATH 中有 `iverilog`、`vvp`、`yosys`。
 - RAM、同步队列与跨域通道分别用 `python3 -m experiments.syntax.check_ram`、`python3 -m experiments.syntax.check_fifo`、`python3 -m experiments.syntax.check_channels`。映射后重放同组激励用 `python3 -m experiments.syntax.check_storage_netlists`。均需 Icarus 和 Yosys。
+- [第四阶段](docs/compiler-evaluation.md#第四阶段输出规划)的双 RTL 回归用 `python3 -m experiments.syntax.check_formats`，字级和门级回归用 `python3 -m experiments.syntax.check_lowering`，均需 Icarus 和 Yosys。Linux 下用 `python3 -m experiments.syntax.measure_backends --rounds 1 --tops Blink` 冒烟，正式测量保留多轮原始样本。
+- [本机事件仿真](docs/native.md)用 `python3 -m experiments.syntax.check_native`，对照性能用 `python3 -m experiments.syntax.measure_native`。需要 Linux、支持 C23 `_BitInt` 的 Clang 和 Icarus。
+- [代理首稿重放](docs/agent-trials.md)用 `python3 -m experiments.agent_trials --target sv`，需要 Icarus。评分器单测用 `python3 -m unittest experiments.agent_trials.test_trials`。保留首稿与反馈后的答案，模型作答次数和工具重放次数分开统计。
 - 时钟专项用 `python3 -m experiments.syntax.check_edges` 和 `python3 -m experiments.syntax.check_clocks`，依赖同上。保留同一状态双沿更新时默认拒绝综合的负例，行为仿真输出需显式传 `--sim-rtl`。
 - 对照三种写法的同拍行为用 `python3 -m experiments.syntax.equivalence`，需要 Yosys。独立参考向量仍需保留。边界值、故意注入的错误和共享使能实验用 `python3 -m experiments.syntax.probes`，需要 Icarus。
 
@@ -51,7 +55,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 - 算术变更分别检查运算结果和连接时的位宽、符号、扩展、截断及溢出。时序变更明确时钟域、复位优先级、采样时刻、延迟、未初始化值和存储器冲突行为中受影响的部分。
 - 让错误能被一次定位。诊断提供稳定错误码、源区间、期望与实际值，展开错误附实例路径和关键参数。命令行失败返回非零状态，保留易解析的输出，避免只给后端栈或整段生成代码。
 - 在已实现的路径上用同一输入核对独立参考结果、仿真、RTL 与网表。时序测试报告首个失配周期、信号和重放条件。文本快照用于结构检查，行为由独立预期验证。
-- [RTL 输出规划](docs/compiler-evaluation.md#第四阶段输出规划)同时覆盖 Verilog-2001 `.v` 与 SystemVerilog `.sv`。两种输出分别做语言检查，共用独立行为预期。RTLIL `.il` 单独评估 Yosys 读回和综合收益。
+- 两种 RTL 先分别用各自的语言模式单独解析设计文件，再加载测试台。切换格式时核对增量构建与干净构建，复用同一套独立行为预期。
 - 直接门级路径无需先写出再读回 RTL。说明交付的是组合门图、含状态的通用网表，还是指定工艺库的映射结果。遇到不支持的构造应明确报出。
 
 ## 按影响范围验证
