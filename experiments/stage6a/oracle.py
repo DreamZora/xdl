@@ -98,9 +98,9 @@ def verify_fault(case, result):
               f"expected={expected} actual={actual}")
     prefix = f"input.xdl:{DRIVERS[case.top]}: E_MISMATCH: {detail} inputs="
     lines = result.stdout.splitlines()
-    if (result.returncode <= 0 or len(lines) >= index or
+    if (result.returncode != 1 or len(lines) != index - 1 or
             not result.stderr.startswith(prefix)):
-        raise ValueError(f"expected {prefix} and nonzero exit, got {result.returncode} "
+        raise ValueError(f"expected {prefix} after {index-1} samples with exit 1, got {result.returncode} "
                          f"and {result.stderr.strip()!r}")
     _samples(case, lines)
     inputs, _ = json.JSONDecoder(object_pairs_hook=_unique_object).raw_decode(

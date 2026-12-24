@@ -80,13 +80,16 @@ class OracleTests(unittest.TestCase):
     def test_fault_requires_first_wrong_phase_location_input_and_exit(self):
         message = ('input.xdl:21:26: E_MISMATCH: sample 7 phase=before signal=ready_in '
                    'expected=1 actual=0 inputs={"ready_out":1,"valid_in":1,"data_in":52,"rst":0}')
-        proc = CompletedProcess([], 1, "", message)
+        trace = "".join(json.dumps(dict(sample=i+1, before=old if i else None, after=new)) + "\n"
+                        for i, (_, new, old) in enumerate(self.fifo.vectors[:6]))
+        proc = CompletedProcess([], 1, trace, message)
         self.assertIn("sample 7", oracle.verify_fault(self.fifo, proc))
         for old, new in [("21:26", "1:1"), ("phase=before", "phase=after"), ("7", "17"),
                          ("actual=0", "actual=1"), ("52", "35")]:
             with self.subTest(new=new), self.assertRaises(ValueError):
-                oracle.verify_fault(self.fifo, CompletedProcess([], 1, "", message.replace(old, new)))
-        for code, stdout in ((0, ""), (-9, ""), (1, '{"status":"ok"}')):
+                oracle.verify_fault(self.fifo, CompletedProcess([], 1, trace, message.replace(old, new)))
+        for code, stdout in ((0, trace), (-9, trace), (101, trace), (124, trace),
+                             (1, ""), (1, trace + '{"status":"ok"}')):
             with self.assertRaises(ValueError):
                 oracle.verify_fault(self.fifo, CompletedProcess([], code, stdout, message))
 
