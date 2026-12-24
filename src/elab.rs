@@ -120,7 +120,7 @@ impl Builder {
         }
         for port in &m.ports {
             let ty = self.ty(&port.ty)?;
-            if let Some(owner) = &port.domain {
+            if let Some(owner) = port.domain.as_ref().filter(|_| !m.named) {
                 return Err(Error::new(
                     owner.at,
                     "E_DOMAIN",
@@ -162,6 +162,7 @@ impl Builder {
                 self.pending.insert(reg.name.text.clone());
             }
         }
+        self.levels(m)?;
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
             for (name, expr) in &block.lets {
@@ -202,6 +203,7 @@ impl Builder {
         ) {
             return Err(wrong());
         }
+        self.check_owner(s, name.at)?;
         if !self.pending.remove(&name.text) {
             return Err(Error::new(
                 name.at,
@@ -235,6 +237,7 @@ impl Builder {
         if self.design.domains.values().any(|d| d.reset == name) {
             return Err(Error::new(at, "E_RESET", "reset used as data"));
         }
+        self.check_owner(s, at)?;
         Ok(self.node(at, s.ty, Op::Ref(name.to_owned())))
     }
 }
