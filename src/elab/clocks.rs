@@ -157,13 +157,17 @@ impl Builder {
     }
 
     pub(super) fn check_owner(&self, s: &Signal, at: Span) -> Result<()> {
-        if let Some(owner) = &s.domain {
+        self.check_domain(&s.name, s.domain.as_deref(), at)
+    }
+
+    pub(super) fn check_domain(&self, name: &str, domain: Option<&str>, at: Span) -> Result<()> {
+        if let Some(owner) = domain {
             let current = self.owner.as_deref().unwrap_or("outside sync");
             if current != owner {
                 return Err(Error::new(
                     at,
                     "E_CDC",
-                    format!("{} belongs to {owner}, accessed from {current}", s.name),
+                    format!("{name} belongs to {owner}, accessed from {current}"),
                 ));
             }
         }

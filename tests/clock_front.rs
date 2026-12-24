@@ -127,3 +127,28 @@ fn two_phases_require_separate_state_and_explicit_ownership() {
         "E_DOMAIN",
     );
 }
+
+#[test]
+fn illegal_alias_reports_both_domains_in_either_order() {
+    for src in [
+        LEVEL,
+        include_str!("../experiments/stage6b/fixtures/level_reversed.xdl"),
+    ] {
+        let with_alias = src.replace("next held", "let temp = held next held");
+        for access in [
+            "drive seen_out = temp",
+            "let other = !temp drive seen_out = other",
+        ] {
+            let bad = with_alias.replace("drive seen_out = sampled", access);
+            let err = compile("bridge", &bad, &Default::default()).unwrap_err();
+            assert_eq!(err.code, "E_CDC");
+            assert!(err
+                .message
+                .contains("temp belongs to src, accessed from dst"));
+        }
+        reject(
+            &with_alias.replace("let temp = held", "let early = temp let temp = held"),
+            "E_NAME",
+        );
+    }
+}

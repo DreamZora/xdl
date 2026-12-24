@@ -28,6 +28,7 @@ pub fn build(
         names: BTreeSet::new(),
         constants: BTreeMap::new(),
         index: BTreeMap::new(),
+        let_domains: BTreeMap::new(),
         pending: BTreeSet::new(),
         owner: None,
     };
@@ -46,6 +47,7 @@ struct Builder {
     names: BTreeSet<String>,
     constants: BTreeMap<String, BigUint>,
     index: BTreeMap<String, usize>,
+    let_domains: BTreeMap<String, String>,
     owner: Option<String>,
     // No unassigned output or register may leave elaboration.
     pending: BTreeSet<String>,
@@ -181,6 +183,18 @@ impl Builder {
             }
         }
         self.levels(m)?;
+        // Only ownership is visible ahead of a let. Preserve normal declaration
+        // order inside the block while diagnosing crossings in either order.
+        if self.design.domains.len() > 1 {
+            for block in &m.blocks {
+                if let Some(domain) = &block.domain {
+                    for (name, _) in &block.lets {
+                        self.let_domains
+                            .insert(name.text.clone(), domain.text.clone());
+                    }
+                }
+            }
+        }
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
             for (name, expr) in &block.lets {
@@ -242,7 +256,12 @@ impl Builder {
 
     fn reference(&mut self, name: &str, at: Span) -> Result<Id> {
         let unreadable = || Error::new(at, "E_NAME", format!("unknown or unreadable value {name}"));
-        let &i = self.index.get(name).ok_or_else(unreadable)?;
+        let Some(&i) = self.index.get(name) else {
+            if let Some(owner) = self.let_domains.get(name) {
+                self.check_domain(name, Some(owner), at)?;
+            }
+            return Err(unreadable());
+        };
         let s = &self.design.signals[i];
         if matches!(s.role, Role::Output { .. }) {
             return Err(unreadable());
