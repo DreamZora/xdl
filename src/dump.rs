@@ -1,6 +1,8 @@
-//! Flat xdl-ir-v1 inspection output. A logical object's identity is scoped by
+//! Hardware and project inspection output. A logical object's identity is scoped by
 //! the top-level parameters and never depends on node numbering or source lines.
-use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Type};
+mod project;
+
+use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Signal, Type};
 use crate::Span;
 use num_bigint::BigUint;
 use serde_json::{json, Map, Number, Value};
@@ -110,12 +112,30 @@ fn domains(design: &Design) -> Value {
     Value::Object(result)
 }
 
-pub fn dump(design: &Design) -> Value {
+fn interface(design: &Design) -> Value {
     let parameters: Map<_, _> = design
         .parameters
         .iter()
         .map(|(name, value)| (name.clone(), integer(value)))
         .collect();
+    let latch = design.latch.as_ref().map(|control| {
+        json!({
+            "gate": control.gate, "high": control.high, "at": location(control.at)
+        })
+    });
+    json!({
+        "source": design.source, "module": design.module,
+        "parameters": parameters, "domains": domains(design), "latch": latch
+    })
+}
+
+fn signal_type(s: &Signal) -> Value {
+    json!({
+        "at": location(s.at), "type": label(s.ty), "width": s.ty.width(), "domain": s.domain
+    })
+}
+
+pub fn dump(design: &Design) -> Value {
     let mut nodes: Vec<_> = design
         .nodes
         .iter()
@@ -144,14 +164,14 @@ pub fn dump(design: &Design) -> Value {
             }
             _ => "data",
         });
-        let mut record = json!({
-            "object_id": format!("{}.{}", design.module, s.name),
-            "at": location(s.at), "type": label(s.ty), "width": s.ty.width(),
-            "bits": {"low": 0, "high": s.ty.width() - 1},
-            "direction": direction, "domain": s.domain, "port_role": port_role
-        });
+        let mut record = signal_type(s);
+        record["object_id"] = json!(format!("{}.{}", design.module, s.name));
+        record["bits"] = json!({"low": 0, "high": s.ty.width() - 1});
+        record["direction"] = json!(direction);
+        record["port_role"] = json!(port_role);
         match &s.role {
             Role::Input => record["role"] = json!("input"),
+            Role::InstanceOutput => record["role"] = json!("instance_output"),
             Role::Output { drive } => {
                 record["role"] = json!("output");
                 let assignment = if design.latch.is_some() {
@@ -201,16 +221,13 @@ pub fn dump(design: &Design) -> Value {
         }
         signals.insert(s.name.clone(), record);
     }
-    let latch = design.latch.as_ref().map(|control| {
-        json!({
-            "gate": control.gate, "high": control.high, "at": location(control.at)
-        })
-    });
-    let mut result = json!({
-        "format": "xdl-ir-v1", "source": design.source,
-        "module": design.module, "at": location(design.at), "variant": "next",
-        "parameters": parameters, "domains": domains(design), "latch": latch
-    });
+    let mut result = interface(design);
+    result["format"] = json!("xdl-ir-v1");
+    result["at"] = location(design.at);
+    result["variant"] = json!("next");
+    if !design.instances.is_empty() {
+        result["instances"] = project::instances(design);
+    }
     result["signals"] = Value::Object(signals);
     result["nodes"] = Value::Array(nodes);
     result["sync_level"] = Value::Object(levels);
