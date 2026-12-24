@@ -1,16 +1,22 @@
+mod session;
 mod vectors;
 use num_bigint::BigUint;
+use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs;
 use std::io::{self, Write};
 use std::process::ExitCode;
+use xdl::project::{Build, Project};
 
 const USAGE: &str =
-    "Usage: xdl FILE [OPTIONS] [--emit sv|v|ir|timing] [--sim-rtl] [--no-source-comments] [-o FILE]
+    "Usage: xdl FILE [OPTIONS] [--emit sv|v|ir|signature|timing] [--sim-rtl] [--no-source-comments] [-o FILE]
        xdl FILE [OPTIONS] --sim VECTORS.jsonl
        xdl FILE [OPTIONS] --events EVENTS.jsonl
-OPTIONS: [-P NAME=VALUE]... [--timing FILE.xdlt]...
+       xdl FILE [--lib FILE]... [--timing FILE.xdlt]... --session
+OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--timing FILE.xdlt]...
+--session accepts one JSON object per line with optional params, emit (default check)
+and no_source_comments. Each request replaces the complete parameter override set.
 --timing adds explicit constraints to any mode. --emit timing prints L0 clock checks as JSON.
 For simulation, use - for stdin. Each JSON line has inputs and optional expect.
 --sim assumes one active edge and allows before. --events requires all clock levels
@@ -30,7 +36,123 @@ fn same_file(a: &str, b: &str) -> io::Result<bool> {
     }
 }
 
-fn run() -> Result<(), String> {
+struct Files {
+    top: String,
+    libraries: Vec<String>,
+    timing: BTreeSet<String>,
+}
+
+fn read_source(path: &str) -> Result<String, String> {
+    fs::read_to_string(path).map_err(|e| format!("{path}: E_IO: {e}"))
+}
+
+impl Files {
+    fn diagnostic(&self, e: xdl::Error) -> String {
+        let path = e.source.as_deref().unwrap_or(&self.top);
+        format!(
+            "{path}:{}:{}: {}: {} (end column {})",
+            e.at.line, e.at.column, e.code, e.message, e.at.end_column
+        )
+    }
+
+    fn with_timing<T>(
+        &self,
+        compile: impl FnOnce(&[(&str, &str)]) -> xdl::Result<T>,
+    ) -> Result<T, String> {
+        let mut selected = BTreeMap::new();
+        for file in &self.timing {
+            let invalid = |e| format!("{file}: E_TIMING_FILE: {e}");
+            let key = fs::canonicalize(file).map_err(invalid)?;
+            if let std::collections::btree_map::Entry::Vacant(entry) = selected.entry(key) {
+                let contents = fs::read_to_string(file).map_err(invalid)?;
+                entry.insert((file.as_str(), contents));
+            }
+        }
+        let files: Vec<_> = selected
+            .values()
+            .map(|(file, text)| (*file, text.as_str()))
+            .collect();
+        compile(&files).map_err(|e| self.diagnostic(e))
+    }
+
+    fn sources(&self) -> impl Iterator<Item = &String> {
+        std::iter::once(&self.top).chain(&self.libraries)
+    }
+
+    fn build(
+        &self,
+        project: &mut Project,
+        params: &BTreeMap<String, BigUint>,
+    ) -> Result<Build, String> {
+        let mut sources = BTreeMap::new();
+        for path in self.sources() {
+            if sources.insert(path.clone(), read_source(path)?).is_some() {
+                return Err(format!("{path}: E_MODULE: duplicate source"));
+            }
+        }
+        self.with_timing(|files| project.build_with_timing(&sources, &self.top, params, files))
+    }
+
+    fn artifact(
+        &self,
+        build: &Build,
+        target: &str,
+        comments: bool,
+        simulation: bool,
+    ) -> Result<Value, String> {
+        let root = build.root();
+        Ok(match target {
+            "ir" if self.libraries.is_empty() => xdl::dump(&root.design),
+            "ir" => build.dump(),
+            "signature" => build.signature(),
+            "timing" if build.definitions.len() > 1 => {
+                return Err(self.diagnostic(xdl::Error::new(
+                    root.design.at,
+                    "E_TIMING_UNSUPPORTED",
+                    "hierarchical timing reports require instance binding (7b)",
+                )));
+            }
+            "timing" => root.timing_json(),
+            _ => Value::String(
+                build
+                    .rtl(rtl_target(target), comments, simulation)
+                    .map_err(|e| self.diagnostic(e))?,
+            ),
+        })
+    }
+
+    fn replay(
+        &self,
+        graph: &xdl::ir::Design,
+        (events, file): (bool, String),
+    ) -> Result<ExitCode, String> {
+        let reader: Box<dyn io::BufRead> = if file == "-" {
+            Box::new(io::stdin().lock())
+        } else {
+            Box::new(io::BufReader::new(
+                fs::File::open(&file).map_err(|e| format!("{file}: {e}"))?,
+            ))
+        };
+        let mut stdout = io::stdout().lock();
+        if events {
+            vectors::events(graph, reader, &mut stdout)
+        } else {
+            vectors::run(graph, reader, &mut stdout)
+        }
+        .map_err(|e| self.diagnostic(e))?;
+        Ok(ExitCode::SUCCESS)
+    }
+}
+
+fn rtl_target(target: &str) -> &str {
+    if target == "rtl" {
+        "sv"
+    } else {
+        target
+    }
+}
+
+fn run() -> Result<ExitCode, String> {
     let mut args = env::args().skip(1);
     let mut source = None;
     let mut out = None;
@@ -40,6 +162,8 @@ fn run() -> Result<(), String> {
     let mut comments = true;
     let mut params = BTreeMap::new();
     let mut timing = BTreeSet::new();
+    let mut libraries = Vec::new();
+    let mut session = false;
     while let Some(arg) = args.next() {
         let mut take = || {
             args.next()
@@ -48,14 +172,16 @@ fn run() -> Result<(), String> {
         match arg.as_str() {
             "--help" | "-h" => {
                 println!("{USAGE}");
-                return Ok(());
+                return Ok(ExitCode::SUCCESS);
             }
             "--version" => {
                 println!("xdl {}", env!("CARGO_PKG_VERSION"));
-                return Ok(());
+                return Ok(ExitCode::SUCCESS);
             }
             "-o" | "--output" => out = Some(take()?),
             "--emit" => target = Some(take()?),
+            "--lib" => libraries.push(take()?),
+            "--session" if !session => session = true,
             "--timing" => {
                 timing.insert(take()?);
             }
@@ -93,81 +219,80 @@ fn run() -> Result<(), String> {
             _ => source = Some(arg),
         }
     }
-    let path = source.ok_or(USAGE)?;
+    libraries.sort();
+    let files = Files {
+        top: source.ok_or(USAGE)?,
+        libraries,
+        timing,
+    };
+    if session {
+        if vectors.is_some()
+            || target.is_some()
+            || sim_rtl
+            || !comments
+            || out.is_some()
+            || !params.is_empty()
+        {
+            return Err(
+                "--session accepts only --lib and --timing. Pass params and emit in each request"
+                    .into(),
+            );
+        }
+        return session::run(&files).map_err(|e| format!("E_IO: {e}"));
+    }
     if vectors.is_some() && (target.is_some() || sim_rtl || !comments || out.is_some()) {
         return Err(
             "--sim and --events cannot be combined with --emit, --sim-rtl, --no-source-comments or -o".into(),
         );
     }
     let target = target.as_deref().unwrap_or("sv");
-    if matches!(target, "ir" | "timing") && sim_rtl {
+    if matches!(target, "ir" | "signature" | "timing") && sim_rtl {
         return Err("--sim-rtl requires an RTL target".into());
     }
-    if matches!(target, "ir" | "timing") && !comments {
+    if matches!(target, "ir" | "signature" | "timing") && !comments {
         return Err("--no-source-comments requires an RTL target".into());
     }
-    let text = fs::read_to_string(&path).map_err(|e| format!("{path}: {e}"))?;
-    let diagnostic = |e: xdl::Error| {
-        let path = e.source.as_deref().unwrap_or(&path);
-        format!(
-            "{path}:{}:{}: {}: {} (end column {})",
-            e.at.line, e.at.column, e.code, e.message, e.at.end_column
-        )
-    };
-    let compiled = {
-        let mut selected = BTreeMap::new();
-        for file in &timing {
-            let invalid = |e| format!("{file}: E_TIMING_FILE: {e}");
-            let key = fs::canonicalize(file).map_err(invalid)?;
-            if let std::collections::btree_map::Entry::Vacant(entry) = selected.entry(key) {
-                let contents = fs::read_to_string(file).map_err(invalid)?;
-                entry.insert((file.as_str(), contents));
+    let artifact = if !files.libraries.is_empty() || target == "signature" {
+        let build = files.build(&mut Project::default(), &params)?;
+        if let Some(mode) = vectors {
+            let graph = build.simulation_design().map_err(|e| files.diagnostic(e))?;
+            return files.replay(&graph, mode);
+        }
+        files.artifact(&build, target, comments, sim_rtl)?
+    } else {
+        // Preserve the direct single-module path for latency-sensitive short tests.
+        let text = read_source(&files.top)?;
+        let compiled = files
+            .with_timing(|timing| xdl::compile_with_timing(&files.top, &text, &params, timing))?;
+        let graph = &compiled.design;
+        if let Some(mode) = vectors {
+            return files.replay(graph, mode);
+        }
+        match target {
+            "ir" => xdl::dump(graph),
+            "timing" => compiled.timing_json(),
+            _ => {
+                let emit = if sim_rtl {
+                    xdl::rtl::emit_sim
+                } else {
+                    xdl::rtl::emit
+                };
+                Value::String(
+                    emit(graph, rtl_target(target), comments).map_err(|e| files.diagnostic(e))?,
+                )
             }
         }
-        let files: Vec<_> = selected
-            .values()
-            .map(|(file, text)| (*file, text.as_str()))
-            .collect();
-        xdl::compile_with_timing(&path, &text, &params, &files).map_err(diagnostic)?
     };
-    let graph = &compiled.design;
-    if let Some((events, file)) = vectors {
-        let reader: Box<dyn io::BufRead> = if file == "-" {
-            Box::new(io::stdin().lock())
-        } else {
-            Box::new(io::BufReader::new(
-                fs::File::open(&file).map_err(|e| format!("{file}: {e}"))?,
-            ))
-        };
-        let mut stdout = io::stdout().lock();
-        return if events {
-            vectors::events(graph, reader, &mut stdout)
-        } else {
-            vectors::run(graph, reader, &mut stdout)
-        }
-        .map_err(diagnostic);
-    }
-    let code = if matches!(target, "ir" | "timing") {
-        let json = if target == "timing" {
-            compiled.timing_json()
-        } else {
-            xdl::dump(graph)
-        };
-        format!(
+    let code = match artifact {
+        Value::String(rtl) => rtl,
+        json => format!(
             "{}\n",
             serde_json::to_string_pretty(&json).map_err(|e| e.to_string())?
-        )
-    } else {
-        let emit = if sim_rtl {
-            xdl::rtl::emit_sim
-        } else {
-            xdl::rtl::emit
-        };
-        emit(graph, if target == "rtl" { "sv" } else { target }, comments).map_err(diagnostic)?
+        ),
     };
     if let Some(dest) = out {
         if fs::exists(&dest).map_err(|e| format!("{dest}: {e}"))? {
-            for input in std::iter::once(&path).chain(&timing) {
+            for input in files.sources().chain(&files.timing) {
                 if same_file(input, &dest).map_err(|e| format!("{input}: {e}"))? {
                     return Err(format!("output would overwrite input {input}"));
                 }
@@ -179,12 +304,12 @@ fn run() -> Result<(), String> {
             .write_all(code.as_bytes())
             .map_err(|e| e.to_string())?;
     }
-    Ok(())
+    Ok(ExitCode::SUCCESS)
 }
 
 fn main() -> ExitCode {
     match run() {
-        Ok(()) => ExitCode::SUCCESS,
+        Ok(code) => code,
         Err(message) => {
             eprintln!("{message}");
             ExitCode::FAILURE
