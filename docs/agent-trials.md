@@ -32,6 +32,18 @@ taskset -c 2 python3 -m experiments.agent_trials.measure
 
 最后一列按每次准备发题前至该题首次评分结束的墙钟读数取整，含题面传递、代理调度、答案保存和评分。两题存在并发，这列不能相加或据此推断推理速度。首次验收列是保存后从内存源码进入评分函数起，经过编译、向量构造、写盘、Icarus 编译和运行至通过的单次耗时。
 
+## 其他路径的交叉重放
+
+在两种 RTL 的评分完成后，将三份冻结首稿送入以下三条路径。每条路径的 12 份特化、1,188 个样本均通过。原单槽队列同时收发时丢数据的反例，在两条网表路径均于样本 3 检出，在本机模型于事件 8 检出，三处都对应第三拍上升沿后的 `valid_out`。这些重放没有产生额外模型答案。
+
+```sh
+python3 -m experiments.agent_trials --target rtlil
+python3 -m experiments.agent_trials --target gates
+python3 -m experiments.agent_trials --target native
+```
+
+前两条用 Yosys 综合后送入相同的 Icarus 测试台。最后一条使用 [Clang 二态本机模型](native.md)，要求 Linux 和支持 C23 `_BitInt` 的 Clang。未支持的设计会标为 `unsupported`。
+
 ## 配对重放与反例
 
 [配对脚本](../experiments/agent_trials/measure.py)在 Linux x86-64、Ryzen 9 7945HX、Python 3.14.4、Icarus 12.0 上执行。每题交替以 `sv` 和 `v` 先行，共 6 对，使用同一 Python 进程，外部工具每次新启动。下表为每次验证该题全部四种宽度的毫秒数，计时范围与首次验收相同。重放发生在其他开发任务并行期间，数据用于观察等待时间和波动。
