@@ -31,7 +31,18 @@ fn domains_preserve_edges_and_two_stage_release_in_either_order() {
                 source
             );
         }
-        assert_eq!(rtl::emit(&d, "sv", true).unwrap_err().code, "E_TARGET");
+        for target in ["v", "sv"] {
+            let rtl = rtl::emit(&d, target, true).unwrap();
+            assert_eq!(rtl.matches(r#"(* ASYNC_REG = "TRUE" *)"#).count(), 3);
+            assert!(rtl.contains("always @(posedge clk_src) begin"));
+            assert!(rtl.contains("always @(negedge clk_dst or negedge rst_dst_n) begin"));
+            assert!(rtl.contains("xdl$dst$release <= {xdl$dst$release[0], 1'b0};"));
+            assert!(rtl.contains("wire xdl$dst$reset = xdl$dst$release[1];"));
+            assert!(rtl.contains("always @(negedge clk_dst or posedge xdl$dst$reset) begin"));
+            assert!(rtl.contains("xdl$sampled$meta <= held;  // xdl:"));
+            assert!(rtl.contains("sampled <= xdl$sampled$meta;  // xdl:"));
+            assert!(rtl.contains("assign seen_out = sampled;"));
+        }
     }
 }
 

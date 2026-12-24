@@ -7,7 +7,7 @@ use std::io::{self, Write};
 use std::process::ExitCode;
 
 const USAGE: &str =
-    "Usage: xdl FILE [-P NAME=VALUE]... [--emit sv|v|ir] [--no-source-comments] [-o FILE]
+    "Usage: xdl FILE [-P NAME=VALUE]... [--emit sv|v|ir] [--sim-rtl] [--no-source-comments] [-o FILE]
        xdl FILE [-P NAME=VALUE]... --sim VECTORS.jsonl
 One JSON object per sample with inputs, optional before and expect. Use --sim - for stdin.";
 
@@ -17,6 +17,7 @@ fn run() -> Result<(), String> {
     let mut out = None;
     let mut target = None;
     let mut vectors = None;
+    let mut sim_rtl = false;
     let mut comments = true;
     let mut params = BTreeMap::new();
     while let Some(arg) = args.next() {
@@ -36,6 +37,7 @@ fn run() -> Result<(), String> {
             "-o" | "--output" => out = Some(take()?),
             "--emit" => target = Some(take()?),
             "--sim" if vectors.is_none() => vectors = Some(take()?),
+            "--sim-rtl" => sim_rtl = true,
             "--no-source-comments" => comments = false,
             "-P" => {
                 let item = take()?;
@@ -64,10 +66,15 @@ fn run() -> Result<(), String> {
         }
     }
     let path = source.ok_or(USAGE)?;
-    if vectors.is_some() && (target.is_some() || !comments || out.is_some()) {
-        return Err("--sim cannot be combined with --emit, --no-source-comments or -o".into());
+    if vectors.is_some() && (target.is_some() || sim_rtl || !comments || out.is_some()) {
+        return Err(
+            "--sim cannot be combined with --emit, --sim-rtl, --no-source-comments or -o".into(),
+        );
     }
     let target = target.as_deref().unwrap_or("sv");
+    if target == "ir" && sim_rtl {
+        return Err("--sim-rtl requires an RTL target".into());
+    }
     if target == "ir" && !comments {
         return Err("--no-source-comments requires an RTL target".into());
     }
@@ -96,7 +103,12 @@ fn run() -> Result<(), String> {
             serde_json::to_string_pretty(&xdl::dump(&graph)).map_err(|e| e.to_string())?
         )
     } else {
-        xdl::rtl::emit(
+        let emit = if sim_rtl {
+            xdl::rtl::emit_sim
+        } else {
+            xdl::rtl::emit
+        };
+        emit(
             &graph,
             if target == "rtl" { "sv" } else { target },
             comments,

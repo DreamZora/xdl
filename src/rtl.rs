@@ -1,13 +1,23 @@
 //! Direct RTL output from a checked, single-module hardware graph.
+mod clocks;
 mod names;
 mod verilog;
 
-use crate::ir::{Bin, Design, Domain, Id, Op, ResetMode, Role, Signal};
+use crate::ir::{Bin, Design, Edge, Id, Op, Role, Signal};
 use crate::{Error, Result, Span};
 use names::{ident, source_path};
 use std::fmt::Write;
 
 pub fn emit(d: &Design, target: &str, comments: bool) -> Result<String> {
+    render(d, target, comments, false)
+}
+
+/// Permit behavioral RTL for dual-edge updates. Never use this path for synthesis.
+pub fn emit_sim(d: &Design, target: &str, comments: bool) -> Result<String> {
+    render(d, target, comments, true)
+}
+
+fn render(d: &Design, target: &str, comments: bool, simulation: bool) -> Result<String> {
     if !matches!(target, "sv" | "v") {
         return Err(Error::new(
             d.at,
@@ -15,28 +25,12 @@ pub fn emit(d: &Design, target: &str, comments: bool) -> Result<String> {
             format!("unsupported RTL target {target}"),
         ));
     }
-    if let Some(domain) = d.domains.values().nth(1) {
-        return Err(Error::new(
-            domain.at,
-            "E_TARGET",
-            "multiple clock domains require --emit ir",
-        ));
-    }
-    for domain in d.domains.values() {
-        if domain.mode != ResetMode::Sync {
+    if !simulation {
+        if let Some(domain) = d.domains.values().find(|d| d.edge == Edge::Both) {
             return Err(Error::new(
                 domain.at,
                 "E_TARGET",
-                "only synchronous reset is supported in RTL",
-            ));
-        }
-    }
-    for s in &d.signals {
-        if matches!(s.role, Role::SyncLevel { .. }) {
-            return Err(Error::new(
-                s.at,
-                "E_TARGET",
-                "sync_level requires --emit ir",
+                "dual-edge update requires --sim-rtl (behavioral simulation only)",
             ));
         }
     }
@@ -58,13 +52,15 @@ pub fn emit(d: &Design, target: &str, comments: bool) -> Result<String> {
             }
         }
     }
-    for s in &d.signals {
-        if let Role::Output { drive } = s.role {
-            rtl.assign(d, s, drive, false);
+    if let Some(latch) = &d.latch {
+        rtl.latches(d, latch);
+    } else {
+        for s in &d.signals {
+            if let Role::Output { drive } = s.role {
+                rtl.assign(d, s, drive);
+            }
         }
-    }
-    if let Some(domain) = d.domains.values().next() {
-        rtl.registers(d, domain);
+        rtl.registers(d);
     }
     rtl.text.push_str("endmodule\n");
     Ok(rtl.text)
@@ -109,18 +105,14 @@ impl Rtl {
             .signals
             .iter()
             .filter_map(|s| match s.role {
-                Role::Input => Some(("input", s)),
-                Role::Output { .. } => Some(("output", s)),
+                Role::Input => Some(("input wire", s)),
+                Role::Output { .. } if d.latch.is_some() => Some(("output reg", s)),
+                Role::Output { .. } => Some(("output wire", s)),
                 _ => None,
             })
             .peekable();
         while let Some((direction, s)) = ports.next() {
-            write!(
-                self.text,
-                "    {direction} wire {}",
-                decl(&s.name, s.ty.width())
-            )
-            .unwrap();
+            write!(self.text, "    {direction} {}", decl(&s.name, s.ty.width())).unwrap();
             if ports.peek().is_some() {
                 self.text.push(',');
             }
@@ -128,56 +120,26 @@ impl Rtl {
         }
         self.text.push_str(");\n");
         for s in &d.signals {
-            if matches!(s.role, Role::Reg { .. }) {
-                write!(self.text, "    reg {};", decl(&s.name, s.ty.width())).unwrap();
-                self.end_line(s.at);
+            match s.role {
+                Role::Reg { .. } => {
+                    write!(self.text, "    reg {};", decl(&s.name, s.ty.width())).unwrap();
+                    self.end_line(s.at);
+                }
+                Role::SyncLevel { .. } => self.declare_level(s),
+                _ => {}
             }
         }
     }
 
-    fn assign(&mut self, d: &Design, s: &Signal, value: Id, sequential: bool) {
-        let name = ident(&s.name);
-        if sequential {
-            write!(self.text, "            {name} <= ").unwrap();
-        } else {
-            write!(self.text, "    assign {name} = ").unwrap();
-        }
+    fn assign(&mut self, d: &Design, s: &Signal, value: Id) {
+        write!(self.text, "    assign {} = ", ident(&s.name)).unwrap();
+        self.expression_line(d, value);
+    }
+
+    fn expression_line(&mut self, d: &Design, value: Id) {
         self.expression(d, value);
         self.text.push(';');
         self.end_line(d.nodes[value].at);
-    }
-
-    fn registers(&mut self, d: &Design, domain: &Domain) {
-        if !d.signals.iter().any(|s| matches!(s.role, Role::Reg { .. })) {
-            return;
-        }
-        let edge = if domain.rising { "posedge" } else { "negedge" };
-        let invert = if domain.active_high { "" } else { "!" };
-        write!(
-            self.text,
-            "    always @({edge} {}) begin",
-            ident(&domain.clock)
-        )
-        .unwrap();
-        self.end_line(domain.at);
-        writeln!(
-            self.text,
-            "        if ({invert}{}) begin",
-            ident(&domain.reset)
-        )
-        .unwrap();
-        for s in &d.signals {
-            if let Role::Reg { reset, .. } = s.role {
-                self.assign(d, s, reset, true);
-            }
-        }
-        self.text.push_str("        end else begin\n");
-        for s in &d.signals {
-            if let Role::Reg { next, .. } = s.role {
-                self.assign(d, s, next, true);
-            }
-        }
-        self.text.push_str("        end\n    end\n");
     }
 
     fn expression(&mut self, d: &Design, id: Id) {

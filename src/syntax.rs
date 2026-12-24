@@ -1,6 +1,6 @@
 //! Parse one module without evaluating constants, signal widths or clock domains.
 
-use crate::Span;
+use crate::{ir::ResetMode, Span};
 
 mod lexer;
 mod parser;
@@ -56,7 +56,14 @@ pub struct Reg {
 pub struct Reset {
     pub signal: Name,
     pub active_high: bool,
-    pub async_sync: bool,
+    pub mode: ResetMode,
+}
+
+#[derive(Debug)]
+pub struct Latch {
+    pub gate: Name,
+    pub high: bool,
+    pub at: Span,
 }
 
 #[derive(Debug)]
@@ -87,6 +94,7 @@ pub struct Module {
     /// In the shorthand form, a single domain named "default" is synthesized.
     pub named: bool,
     pub domains: Vec<Domain>,
+    pub latch: Option<Latch>,
     pub blocks: Vec<Block>,
     pub end: Span,
 }

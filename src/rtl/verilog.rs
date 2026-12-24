@@ -25,7 +25,9 @@ fn destinations(d: &Design) -> Vec<Option<&str>> {
             Role::Let { bind } => owners[bind] = owner,
             Role::Output { drive } => owners[drive] = owner,
             Role::Reg { reset, next } => {
-                owners[reset] = owner;
+                if let Some(reset) = reset {
+                    owners[reset] = owner;
+                }
                 owners[next] = owner;
             }
             _ => {}
@@ -84,7 +86,7 @@ impl Rtl {
         }
         for s in &d.signals {
             if let Role::Let { bind } = s.role {
-                self.assign(d, s, bind, false);
+                self.assign(d, s, bind);
             }
         }
     }

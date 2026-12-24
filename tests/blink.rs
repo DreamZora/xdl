@@ -41,7 +41,6 @@ fn rejects_invalid_controls_and_resets() {
         ("bit = 0", "bit", "E_RESET"),
         ("drive led = lit", "drive led = rst", "E_RESET"),
         ("drive led = lit", "drive led = clk", "E_CLOCK"),
-        ("rising(clk)", "both(clk)", "E_TARGET"),
         ("next lit", "next lit = 1 next lit", "E_DUP"),
     ] {
         assert_eq!(
@@ -51,5 +50,16 @@ fn rejects_invalid_controls_and_resets() {
             code,
             "{to}"
         );
+    }
+}
+
+#[test]
+fn both_is_an_ir_trigger_with_no_default_rtl_mapping() {
+    let src = SRC.replace("rising(clk)", "both(clk)");
+    let design = compile("blink", &src, &BTreeMap::new()).unwrap();
+    assert_eq!(dump(&design)["domains"]["default"]["edge"], "both");
+    for target in ["sv", "v"] {
+        let error = xdl::rtl::emit(&design, target, true).unwrap_err();
+        assert_eq!(error.code, "E_TARGET");
     }
 }

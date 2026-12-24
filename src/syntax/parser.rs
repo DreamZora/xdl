@@ -1,5 +1,7 @@
 use super::lexer::{lex, Token};
-use super::{Block, Domain, Expr, ExprKind, Module, Name, Port, Reg, Reset, Type};
+use super::{
+    Block, Domain, Expr, ExprKind, Latch, Module, Name, Port, Reg, Reset, ResetMode, Type,
+};
 use crate::{Error, Result, Span};
 
 pub fn parse(source: &str) -> Result<Module> {
@@ -85,6 +87,7 @@ impl<'a> Parser<'a> {
 
         let named = self.here().text == "domain";
         let mut domains = vec![];
+        let mut latch = None;
         let mut blocks = vec![];
         if named {
             while self.eat("domain") {
@@ -103,6 +106,23 @@ impl<'a> Parser<'a> {
             };
             domains.push(self.domain(id.clone(), false)?);
             blocks.push(self.block(Some(id), false)?);
+        } else if self.eat("latch") {
+            latch = Some(Latch {
+                at: self.here().at,
+                high: self.polarity()?,
+                gate: self.control()?,
+            });
+            self.need("{")?;
+            blocks.push(Block {
+                domain: None,
+                regs: vec![],
+                levels: vec![],
+                lets: self.equations("let")?,
+                next: vec![],
+                drives: self.equations("follow")?,
+                end: self.here().at,
+            });
+            self.need("}")?;
         } else {
             blocks.push(self.block(None, false)?);
         }
@@ -118,6 +138,7 @@ impl<'a> Parser<'a> {
             constants,
             named,
             domains,
+            latch,
             blocks,
             end,
         })
@@ -175,18 +196,20 @@ impl<'a> Parser<'a> {
         let reset = if named && self.eat("none") {
             None
         } else {
-            let async_sync = named && self.eat("async_sync");
-            if named && !async_sync {
+            let mode = if !named {
+                ResetMode::Sync
+            } else if self.eat("async_sync") {
+                ResetMode::AsyncSync
+            } else if self.eat("async") {
+                ResetMode::Async
+            } else {
                 self.need("sync")?;
-            }
-            let active_high = self.eat("high");
-            if !active_high {
-                self.need("low")?;
-            }
+                ResetMode::Sync
+            };
             Some(Reset {
+                mode,
+                active_high: self.polarity()?,
                 signal: self.control()?,
-                active_high,
-                async_sync,
             })
         };
         Ok(Domain {
@@ -195,6 +218,16 @@ impl<'a> Parser<'a> {
             clock,
             reset,
         })
+    }
+
+    fn polarity(&mut self) -> Result<bool> {
+        if self.eat("high") {
+            Ok(true)
+        } else if self.eat("low") {
+            Ok(false)
+        } else {
+            Err(self.expected("E_SYNTAX", "high or low"))
+        }
     }
 
     fn control(&mut self) -> Result<Name> {

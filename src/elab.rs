@@ -20,6 +20,7 @@ pub fn build(
             module: module.name.text.clone(),
             at: module.name.at,
             parameters: BTreeMap::new(),
+            latch: None,
             domains: BTreeMap::new(),
             signals: vec![],
             nodes: vec![],
@@ -146,11 +147,28 @@ impl Builder {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
             for reg in &block.regs {
                 let ty = self.ty(&reg.ty)?;
-                let init = reg.init.as_ref().ok_or_else(|| {
-                    Error::new(reg.name.at, "E_RESET", "expected register reset value")
-                })?;
-                let value = self.natural(init)?;
-                let reset = self.fit(expr::Value::Natural(value, init.at), ty, init.at)?;
+                let domain = &self.design.domains[self.owner.as_ref().expect("sync block")];
+                let reset = match (domain.reset.is_some(), &reg.init) {
+                    (false, None) => None,
+                    (true, Some(init)) => {
+                        let value = self.natural(init)?;
+                        Some(self.fit(expr::Value::Natural(value, init.at), ty, init.at)?)
+                    }
+                    (false, Some(init)) => {
+                        return Err(Error::new(
+                            init.at,
+                            "E_RESET",
+                            "reset none forbids a register reset value",
+                        ))
+                    }
+                    (true, None) => {
+                        return Err(Error::new(
+                            reg.name.at,
+                            "E_RESET",
+                            "expected register reset value",
+                        ))
+                    }
+                };
                 self.signal(
                     &reg.name,
                     ty,
@@ -234,7 +252,12 @@ impl Builder {
             Type::Reset => return Err(Error::new(at, "E_RESET", "reset used as data")),
             _ => (),
         }
-        if self.design.domains.values().any(|d| d.reset == name) {
+        if self
+            .design
+            .domains
+            .values()
+            .any(|d| d.reset.as_deref() == Some(name))
+        {
             return Err(Error::new(at, "E_RESET", "reset used as data"));
         }
         self.check_owner(s, at)?;

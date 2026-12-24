@@ -1,6 +1,6 @@
 //! Flat xdl-ir-v1 inspection output. A logical object's identity is scoped by
 //! the top-level parameters and never depends on node numbering or source lines.
-use crate::ir::{Bin, Design, Id, Op, ResetMode, Role, Type};
+use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Type};
 use crate::Span;
 use num_bigint::BigUint;
 use serde_json::{json, Map, Number, Value};
@@ -83,19 +83,27 @@ fn domains(design: &Design) -> Value {
             ResetMode::Async => "async",
             ResetMode::AsyncSync => "async_sync",
         };
+        let edge = match domain.edge {
+            Edge::Rising => "rising",
+            Edge::Falling => "falling",
+            Edge::Both => "both",
+        };
+        let reset = domain.reset.as_ref().map(|signal| {
+            json!({
+                "signal": signal,
+                "active_high": domain.active_high,
+                "mode": mode,
+                "priority": "before_update",
+                "release_stages": if domain.mode == ResetMode::AsyncSync { 2 } else { 0 }
+            })
+        });
         result.insert(
             name.clone(),
             json!({
                 "at": location(domain.at),
                 "clock": domain.clock,
-                "edge": if domain.rising { "rising" } else { "falling" },
-                "reset": {
-                    "signal": domain.reset,
-                    "active_high": domain.active_high,
-                    "mode": mode,
-                    "priority": "before_update",
-                    "release_stages": if domain.mode == ResetMode::AsyncSync { 2 } else { 0 }
-                }
+                "edge": edge,
+                "reset": reset
             }),
         );
     }
@@ -126,7 +134,14 @@ pub fn dump(design: &Design) -> Value {
             Type::Clock => "clock",
             Type::Reset => "reset",
             // Single-domain shorthand accepts a bit input as the reset.
-            Type::Bit if design.domains.values().any(|d| d.reset == s.name) => "reset",
+            Type::Bit
+                if design
+                    .domains
+                    .values()
+                    .any(|d| d.reset.as_ref() == Some(&s.name)) =>
+            {
+                "reset"
+            }
             _ => "data",
         });
         let mut record = json!({
@@ -139,7 +154,12 @@ pub fn dump(design: &Design) -> Value {
             Role::Input => record["role"] = json!("input"),
             Role::Output { drive } => {
                 record["role"] = json!("output");
-                record["drive"] = json!(drive);
+                let assignment = if design.latch.is_some() {
+                    "follow"
+                } else {
+                    "drive"
+                };
+                record[assignment] = json!(drive);
             }
             Role::Let { bind } => {
                 record["role"] = json!("wire");
@@ -147,7 +167,9 @@ pub fn dump(design: &Design) -> Value {
             }
             Role::Reg { reset, next } => {
                 record["role"] = json!("register");
-                record["reset_value"] = json!(reset);
+                if let Some(value) = reset {
+                    record["reset_value"] = json!(value);
+                }
                 record["next"] = json!(next);
             }
             Role::SyncLevel { source, source_at } => {
@@ -163,11 +185,14 @@ pub fn dump(design: &Design) -> Value {
                 record["role"] = json!("register");
                 let mut first = record.clone();
                 first["object_id"] = json!(format!("{}.{}", design.module, meta));
+                let domain = &design.domains[s.domain.as_ref().expect("sync_level has a domain")];
                 for (stage, value, at) in
                     [(&mut first, source, *source_at), (&mut record, &meta, s.at)]
                 {
-                    stage["reset_value"] = json!(nodes.len());
-                    nodes.push(node(nodes.len(), Type::Bit, s.at, &Op::Const(0u8.into())));
+                    if domain.reset.is_some() {
+                        stage["reset_value"] = json!(nodes.len());
+                        nodes.push(node(nodes.len(), Type::Bit, s.at, &Op::Const(0u8.into())));
+                    }
                     stage["next"] = json!(nodes.len());
                     nodes.push(node(nodes.len(), Type::Bit, at, &Op::Ref(value.clone())));
                 }
@@ -176,10 +201,15 @@ pub fn dump(design: &Design) -> Value {
         }
         signals.insert(s.name.clone(), record);
     }
+    let latch = design.latch.as_ref().map(|control| {
+        json!({
+            "gate": control.gate, "high": control.high, "at": location(control.at)
+        })
+    });
     let mut result = json!({
         "format": "xdl-ir-v1", "source": design.source,
         "module": design.module, "at": location(design.at), "variant": "next",
-        "parameters": parameters, "domains": domains(design), "latch": null
+        "parameters": parameters, "domains": domains(design), "latch": latch
     });
     result["signals"] = Value::Object(signals);
     result["nodes"] = Value::Array(nodes);

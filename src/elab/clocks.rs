@@ -1,5 +1,5 @@
 use super::*;
-use crate::ir::{Domain, ResetMode};
+use crate::ir::{Domain, Edge, Latch, ResetMode};
 
 impl Builder {
     fn control(&self, name: &Name, types: &[Type]) -> Result<()> {
@@ -16,41 +16,40 @@ impl Builder {
         ))
     }
 
-    pub(super) fn clocks(&mut self, m: &Module) -> Result<()> {
-        for domain in &m.domains {
-            if m.named {
-                self.declare(&domain.name)?;
-            }
-            if domain.edge.text == "both" {
-                return Err(Error::new(
-                    domain.edge.at,
-                    "E_TARGET",
-                    "dual-edge update is unsupported",
-                ));
-            }
-            self.control(&domain.clock, &[Type::Clock])?;
-            let reset = domain.reset.as_ref().ok_or_else(|| {
-                Error::new(domain.edge.at, "E_TARGET", "reset none is unsupported")
-            })?;
+    fn domain(&self, d: &syntax::Domain, named: bool) -> Result<Domain> {
+        self.control(&d.clock, &[Type::Clock])?;
+        let edge = match d.edge.text.as_str() {
+            "rising" => Edge::Rising,
+            "falling" => Edge::Falling,
+            "both" => Edge::Both,
+            _ => unreachable!("parser checks edges"),
+        };
+        if let Some(reset) = &d.reset {
             self.control(
                 &reset.signal,
-                if m.named {
+                if named {
                     &[Type::Reset]
                 } else {
                     &[Type::Bit, Type::Reset]
                 },
             )?;
-            let rising = domain.edge.text == "rising";
+            if edge == Edge::Both && reset.mode != ResetMode::Sync {
+                return Err(Error::new(
+                    d.edge.at,
+                    "E_RESET",
+                    "asynchronous reset requires one active edge",
+                ));
+            }
             for old in self
                 .design
                 .domains
                 .values()
-                .filter(|d| d.reset == reset.signal.text)
+                .filter(|old| old.reset.as_ref() == Some(&reset.signal.text))
             {
-                if !reset.async_sync
+                if reset.mode != ResetMode::AsyncSync
                     || old.mode != ResetMode::AsyncSync
                     || old.active_high != reset.active_high
-                    || (old.clock == domain.clock.text && old.rising == rising)
+                    || (old.clock == d.clock.text && old.edge == edge)
                 {
                     return Err(Error::new(
                         reset.signal.at,
@@ -59,21 +58,50 @@ impl Builder {
                     ));
                 }
             }
-            self.design.domains.insert(
-                domain.name.text.clone(),
-                Domain {
-                    at: domain.edge.at,
-                    clock: domain.clock.text.clone(),
-                    rising,
-                    reset: reset.signal.text.clone(),
-                    active_high: reset.active_high,
-                    mode: if reset.async_sync {
-                        ResetMode::AsyncSync
-                    } else {
-                        ResetMode::Sync
-                    },
-                },
-            );
+        }
+        let reset = d.reset.as_ref();
+        Ok(Domain {
+            at: d.edge.at,
+            clock: d.clock.text.clone(),
+            edge,
+            reset: reset.map(|r| r.signal.text.clone()),
+            active_high: reset.is_some_and(|r| r.active_high),
+            mode: reset.map_or(ResetMode::Sync, |r| r.mode),
+        })
+    }
+
+    pub(super) fn clocks(&mut self, m: &Module) -> Result<()> {
+        if !m.named {
+            if let Some(extra) = self
+                .design
+                .signals
+                .iter()
+                .filter(|s| s.ty == Type::Clock)
+                .nth(1)
+            {
+                return Err(Error::new(
+                    extra.at,
+                    "E_DOMAIN",
+                    "multiple clock inputs require named domains",
+                ));
+            }
+        }
+        if let Some(latch) = &m.latch {
+            self.control(&latch.gate, &[Type::Bit, Type::Clock])?;
+            self.design.latch = Some(Latch {
+                gate: latch.gate.text.clone(),
+                high: latch.high,
+                at: latch.at,
+            });
+        }
+        for domain in &m.domains {
+            if m.named {
+                self.declare(&domain.name)?;
+            }
+            let checked = self.domain(domain, m.named)?;
+            self.design
+                .domains
+                .insert(domain.name.text.clone(), checked);
         }
 
         for port in &m.ports {
@@ -100,7 +128,7 @@ impl Builder {
                 }
                 s.domain = Some(owner.text.clone());
             } else if let Some(default) = self.design.domains.get("default") {
-                if s.name != default.reset {
+                if default.reset.as_ref() != Some(&s.name) {
                     s.domain = Some("default".into());
                 }
             }
@@ -149,6 +177,14 @@ impl Builder {
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
             for (name, source) in &block.levels {
+                let destination = self.owner.as_ref().expect("sync block");
+                if self.design.domains[destination].edge == Edge::Both {
+                    return Err(Error::new(
+                        name.at,
+                        "E_CDC",
+                        format!("sync_level requires one destination edge in {destination}"),
+                    ));
+                }
                 let valid = self.index.get(&source.text).is_some_and(|&i| {
                     let s = &self.design.signals[i];
                     s.ty == Type::Bit

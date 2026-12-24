@@ -42,7 +42,8 @@ fn stage5_examples_keep_locations_and_domains() {
     let dst = &bridge.domains[1];
     assert_eq!(dst.edge.text, "falling");
     let reset = dst.reset.as_ref().unwrap();
-    assert!(reset.async_sync && !reset.active_high);
+    assert_eq!(reset.mode, ResetMode::AsyncSync);
+    assert!(!reset.active_high);
     let (sample, source) = &bridge.blocks[1].levels[0];
     assert_eq!(
         (sample.text.as_str(), source.text.as_str()),

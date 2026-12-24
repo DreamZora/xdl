@@ -198,6 +198,7 @@ mod tests {
             module: "Top".into(),
             at: AT,
             parameters: BTreeMap::from([("W".into(), 8u32.into())]),
+            latch: None,
             domains: BTreeMap::new(),
             signals: vec![Signal {
                 name: "clk".into(),

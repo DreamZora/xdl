@@ -1,7 +1,7 @@
-//! Two-state, one-active-edge interpreter for a checked single-module graph.
+//! Shared expression evaluator and implicit-edge interpreter for a checked module.
 //! Inputs and registers occupy slots beyond the expression array. Reference
 //! nodes snapshot those slots, so all updates read the same old register bank.
-use crate::ir::{Bin, Design, Id, Op, ResetMode, Role, Signal, Type};
+use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Signal, Type};
 use crate::{Error, Result};
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
@@ -16,14 +16,18 @@ pub struct Sample {
 }
 
 pub struct Interpreter<'a> {
+    circuit: Circuit<'a>,
+    registers: Vec<(Id, Id, Id)>,
+    initialized: bool,
+}
+
+struct Circuit<'a> {
     design: &'a Design,
     inputs: Vec<(&'a Signal, Id)>,
     outputs: Vec<(&'a Signal, Id)>,
-    registers: Vec<(Id, Id, Id)>,
     // Each Ref reads a resolved input/register slot or a preceding let root.
     references: Vec<Id>,
     values: Vec<BigUint>,
-    initialized: bool,
 }
 
 impl<'a> Interpreter<'a> {
@@ -36,36 +40,99 @@ impl<'a> Interpreter<'a> {
                 "interpreter requires combinational logic or one edge with synchronous reset",
             )
         };
+        if let Some(latch) = &design.latch {
+            return Err(unsupported(latch.at));
+        }
         let mut domains = design.domains.values();
         let domain = domains.next();
         if let Some(other) = domains.next() {
             return Err(unsupported(other.at));
         }
         if let Some(d) = domain {
-            if d.mode != ResetMode::Sync {
+            if d.mode != ResetMode::Sync || d.reset.is_none() || d.edge == Edge::Both {
                 return Err(unsupported(d.at));
             }
         }
+        let mut registers = vec![];
+        for (i, s) in design.signals.iter().enumerate() {
+            match s.role {
+                Role::Input if s.ty == Type::Clock && domain.is_none_or(|d| d.clock != s.name) => {
+                    return Err(unsupported(s.at));
+                }
+                Role::Reg {
+                    reset: Some(reset),
+                    next,
+                } => {
+                    registers.push((design.nodes.len() + i, reset, next));
+                }
+                Role::SyncLevel { .. } | Role::Reg { reset: None, .. } => {
+                    return Err(unsupported(s.at))
+                }
+                _ => (),
+            }
+        }
+        Ok(Self {
+            circuit: Circuit::new(design, false)?,
+            registers,
+            initialized: false,
+        })
+    }
+
+    /// Advance one active edge, or evaluate one combinational input vector.
+    /// Invalid input never advances the state.
+    pub fn step(&mut self, inputs: &Values) -> Result<Sample> {
+        self.validate(inputs, false)?;
+        let circuit = &mut self.circuit;
+        circuit.drive(inputs);
+        let mut before = None;
+        if let Some(d) = circuit.design.domains.values().next() {
+            let pin = d.reset.as_ref().expect("validated synchronous reset");
+            let reset = inputs[pin].is_one() == d.active_high;
+            if self.initialized {
+                circuit.settle();
+                before = Some(circuit.observe());
+            } else if !reset {
+                return Err(Error::new(
+                    d.at,
+                    "E_UNINITIALIZED",
+                    format!("first edge requires {}={}", pin, u8::from(d.active_high)),
+                ));
+            }
+            // Reset values are constants. Every next-state root is a snapshot
+            // in the node array, never a direct alias of a mutable state slot.
+            let (nodes, signals) = circuit.values.split_at_mut(circuit.design.nodes.len());
+            for &(slot, initial, next) in &self.registers {
+                signals[slot - nodes.len()].clone_from(&nodes[if reset { initial } else { next }]);
+            }
+            self.initialized = true;
+        }
+        circuit.settle();
+        Ok(Sample {
+            before,
+            after: circuit.observe(),
+        })
+    }
+
+    pub fn validate(&self, values: &Values, outputs: bool) -> Result<()> {
+        self.circuit.validate(values, outputs, |v| Some(v))
+    }
+}
+
+impl<'a> Circuit<'a> {
+    fn new(design: &'a Design, explicit_clocks: bool) -> Result<Self> {
         let count = design.nodes.len();
         let mut locations = BTreeMap::new();
         let mut sim = Self {
             design,
             inputs: vec![],
             outputs: vec![],
-            registers: vec![],
             references: vec![0; count],
             values: vec![BigUint::ZERO; count + design.signals.len()],
-            initialized: false,
         };
         for (i, s) in design.signals.iter().enumerate() {
             let slot = count + i;
             let location = match s.role {
-                Role::Input if s.ty == Type::Clock => {
-                    if domain.is_none_or(|d| d.clock != s.name) {
-                        return Err(unsupported(s.at));
-                    }
-                    continue;
-                }
+                Role::Input if s.ty == Type::Clock && !explicit_clocks => continue,
                 Role::Input => {
                     sim.inputs.push((s, slot));
                     slot
@@ -75,11 +142,7 @@ impl<'a> Interpreter<'a> {
                     continue;
                 }
                 Role::Let { bind } => bind,
-                Role::Reg { reset, next } => {
-                    sim.registers.push((slot, reset, next));
-                    slot
-                }
-                Role::SyncLevel { .. } => return Err(unsupported(s.at)),
+                Role::Reg { .. } | Role::SyncLevel { .. } => slot,
             };
             locations.insert(s.name.as_str(), location);
         }
@@ -110,47 +173,19 @@ impl<'a> Interpreter<'a> {
         Ok(sim)
     }
 
-    /// Advance one active edge, or evaluate one combinational input vector.
-    /// Invalid input never advances the state.
-    pub fn step(&mut self, inputs: &Values) -> Result<Sample> {
-        self.validate(inputs, false)?;
+    fn drive(&mut self, inputs: &Values) {
         for (s, id) in &self.inputs {
             self.values[*id].clone_from(&inputs[&s.name]);
         }
-        let mut before = None;
-        if let Some(d) = self.design.domains.values().next() {
-            let reset = inputs[&d.reset].is_one() == d.active_high;
-            if self.initialized {
-                self.settle();
-                before = Some(self.observe());
-            } else if !reset {
-                return Err(Error::new(
-                    d.at,
-                    "E_UNINITIALIZED",
-                    format!(
-                        "first edge requires {}={}",
-                        d.reset,
-                        u8::from(d.active_high)
-                    ),
-                ));
-            }
-            // Reset values are constants. Every next-state root is a snapshot
-            // in the node array, never a direct alias of a mutable state slot.
-            let (nodes, signals) = self.values.split_at_mut(self.design.nodes.len());
-            for &(slot, initial, next) in &self.registers {
-                signals[slot - nodes.len()].clone_from(&nodes[if reset { initial } else { next }]);
-            }
-            self.initialized = true;
-        }
-        self.settle();
-        Ok(Sample {
-            before,
-            after: self.observe(),
-        })
     }
 
     /// Validate a complete named interface, including bit ranges and extras.
-    pub fn validate(&self, values: &Values, outputs: bool) -> Result<()> {
+    fn validate<T>(
+        &self,
+        values: &BTreeMap<String, T>,
+        outputs: bool,
+        number: impl Fn(&T) -> Option<&BigUint>,
+    ) -> Result<()> {
         let (ports, label) = if outputs {
             (&self.outputs, "output")
         } else {
@@ -160,6 +195,7 @@ impl<'a> Interpreter<'a> {
             let v = values.get(&s.name).ok_or_else(|| {
                 Error::new(s.at, "E_VECTOR", format!("missing {label} {}", s.name))
             })?;
+            let Some(v) = number(v) else { continue };
             if v.bits() > s.ty.width() as u64 {
                 return Err(Error::new(
                     s.at,

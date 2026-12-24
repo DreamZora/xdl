@@ -27,6 +27,7 @@ pub struct Design {
     pub module: String,
     pub at: Span,
     pub parameters: BTreeMap<String, BigUint>,
+    pub latch: Option<Latch>,
     pub domains: BTreeMap<String, Domain>,
     pub signals: Vec<Signal>,
     pub nodes: Vec<Node>,
@@ -36,11 +37,25 @@ pub struct Design {
 pub struct Domain {
     pub at: Span,
     pub clock: String,
-    pub rising: bool,
-    pub reset: String,
+    pub edge: Edge,
+    pub reset: Option<String>,
     pub active_high: bool,
     pub mode: ResetMode,
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Edge {
+    Rising,
+    Falling,
+    Both,
+}
+
+#[derive(Debug)]
+pub struct Latch {
+    pub gate: String,
+    pub high: bool,
+    pub at: Span,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ResetMode {
     Sync,
@@ -62,7 +77,7 @@ pub enum Role {
     Input,
     Output { drive: Id },
     Let { bind: Id },
-    Reg { reset: Id, next: Id },
+    Reg { reset: Option<Id>, next: Id },
     SyncLevel { source: String, source_at: Span },
 }
 
