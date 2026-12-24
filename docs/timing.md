@@ -1,6 +1,6 @@
 # 时序约束与分析设计草案
 
-**已确定的范围**　时序从正式前端和硬件 IR 的第一版就要考虑。约束可以跟随源码和实例变更，分析可按器件、工艺和工具扩展。**以下语法、诊断和报告是提案**，尚不能交给当前 Python 编译器。现在已有[时钟与复位语义](clocking.md)、[独立 OpenSTA 反例](../experiments/sta_probe/README.md)。
+**已确定的范围**　时序从正式前端和硬件 IR 的第一版就要考虑。约束可以跟随源码和实例变更，分析可按[器件、工艺和工具扩展](target-extensions.md)。**以下语法、诊断和报告是提案**，尚不能交给当前 Python 编译器。现在已有[时钟与复位语义](clocking.md)、[独立 OpenSTA 反例](../experiments/sta_probe/README.md)。
 
 ## 从一行约束开始
 
