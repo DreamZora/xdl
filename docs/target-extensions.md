@@ -9,6 +9,8 @@
 - [nextpnr 的架构接口](https://github.com/YosysHQ/nextpnr/blob/08f929de7e5d41a6cf15a51280152d2934596e64/docs/archapi.md#L566-L583)分别查询单元弧、端口类别与各时钟沿的建立、保持、钟到输出延迟。[iCE40 实现](https://github.com/YosysHQ/nextpnr/blob/08f929de7e5d41a6cf15a51280152d2934596e64/ice40/arch.cc#L892-L907)还要查看触发器是否启用、LUT 使用哪些输入。某个配置下无这条弧，和缺少此弧的模型，是两种结果。
 - ASIC 需要关联标准单元和宏的 Liberty 视图，并区分理想时钟与传播时钟、估算互连与实际提取。即使脚本到了最后，也可能缺提取规则而采用估算值。见 [OpenROAD / OpenSTA 实现与反馈](studies/timing-tools.md#一条路径需要哪些证据)。
 
+[本地 SG13G2 三角对照](../experiments/sta_probe/ihp/README.md)使用相同的两级缓冲网表、0.7 ns 虚拟时钟、输入转换时间和输出负载，只更换 Liberty 文件。快、典型、慢三个角的最大检查裕量分别是 +102.54、+6.01、−146.24 ps。只跑典型角会漏报这条违例。本例尚未布局布线。
+
 ## 四个可以分开替换的部分
 
 | 提供者 | 提供什么 | 举例 |
