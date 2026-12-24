@@ -38,7 +38,10 @@ def run(compiler, cases, targets, only):
             row.update(status=status, error=str(exc))
             print(row, file=sys.stderr)
 
-    tops = [only] if only else list(FAULTS)
+    inventory = list(dict.fromkeys(c.top for c in cases))
+    if set(inventory) != set(FAULTS):
+        raise ValueError("fault coverage must match the independent inventory")
+    tops = [only] if only else inventory
     for target in targets:
         for top in tops:
             if top == "LevelBridge":
@@ -68,11 +71,11 @@ def run(compiler, cases, targets, only):
         record("E_DIV", lambda: diagnostic(compiler, source, {"CLK_HZ": 13, "BLINK_HZ": 2},
                                          "E_DIV", ["4:18", "13", "4"]))
         missing = edit(source, "next count = tick ? 0 : count +% 1", "")
-        record("E_MISSING", lambda: diagnostic(compiler, missing, {}, "E_MISSING", ["count"]))
+        record("E_MISSING", lambda: diagnostic(compiler, missing, {}, "E_MISSING", ["14:5", "count"]))
     if only in (None, "LevelBridge"):
         record("domains", lambda: check_domain(compiler))
     expected = {(t, c.top, tuple(sorted(c.params.items())), len(c.vectors))
-                for c in cases if c.top in tops for t in targets}
+                for c in cases if only is None or c.top == only for t in targets}
     actual = [(r["target"], r["top"], tuple(sorted(r["params"].items())), r["vectors"])
               for r in rows if r["test"] == "vectors"]
     if not rows or len(actual) != len(expected) or set(actual) != expected:

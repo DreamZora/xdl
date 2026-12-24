@@ -86,3 +86,19 @@ endmodule
         with self.assertRaises(ToolFailure) as failure:
             self.run_adder(self.dut.replace("input a", "input logic a"))
         self.assertEqual(failure.exception.tool, "iverilog")
+
+    def test_async_reset_cannot_pass_by_matching_only_after_edges(self):
+        case = next(c for c in oracle.load_cases() if c.params.get("CLK_HZ") == 18)
+        source = """module Blink(input clk, input rst, output reg led);
+reg [1:0] count;
+always @(posedge clk or posedge rst)
+    if (rst) begin count <= 0; led <= 0; end
+    else if (count == 2) begin count <= 0; led <= !led; end
+    else count <= count + 1;
+endmodule
+"""
+        with TemporaryDirectory() as directory:
+            work = Path(directory)
+            (work / "dut.v").write_text(source)
+            with self.assertRaisesRegex(ToolFailure, "before edge 23"):
+                oracle.validate(work, case, "v")

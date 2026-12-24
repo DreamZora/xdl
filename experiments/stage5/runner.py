@@ -131,7 +131,9 @@ def check_domain(compiler):
 def diagnostic(compiler, source, params, code, terms):
     with TemporaryDirectory() as tmp:
         error, _ = compiler.invoke(Path(tmp), source, params, "ir", error=code)
-    if any(term not in error for term in terms):
+    location, *required = terms
+    match = re.search(r"input\.xdl:" + re.escape(location) + ": " + code + r": (.*)", error)
+    if not match or any(not re.search(r"\b" + re.escape(term) + r"\b", match[1]) for term in required):
         raise ValueError(f"incomplete diagnostic: {error}")
     return {"diagnostic": code}
 

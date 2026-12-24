@@ -101,11 +101,11 @@ def validate(work: Path, case: Case, target: str, *, fault: bool = False) -> dic
     half = None
     if case.source.parent.name == "blink":
         half = case.params.get("CLK_HZ", 50_000_000) // (2 * case.params.get("BLINK_HZ", 1))
-        if half > 9:
-            # In addition to the short startup run, seed just the counter near rollover.
-            bench = testbench(half).replace("Blink dut(", f"{case.top} dut(")
-            (work / "tb.sv").write_text(bench)
-            check.run_tb(work, target)
+        # Observe the LED before each active edge as well. An asynchronously
+        # cleared register can pass every post-edge sample of a synchronous test.
+        bench = testbench(half).replace("Blink dut(", f"{case.top} dut(")
+        (work / "tb.sv").write_text(bench)
+        check.run_tb(work, target)
 
     cells, dffs = check.synthesize(work, case.top, target)
     if not cells or bool(dffs) != bool(design.domains):

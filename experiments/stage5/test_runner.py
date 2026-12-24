@@ -42,3 +42,20 @@ class CompilerTests(unittest.TestCase):
     def test_missing_candidate_never_falls_back(self):
         with self.assertRaises(FileNotFoundError):
             self.compiler.invoke(self.work, "invalid", {}, "v")
+
+    def test_location_and_number_match_complete_tokens(self):
+        from unittest.mock import Mock
+        from .runner import diagnostic
+        fake = Mock()
+        for error in ("tmp0/input.xdl:11:140: E_PARAM: W=0", "tmp0/input.xdl:1:14: E_PARAM: W=10"):
+            fake.invoke.return_value = (error, 0)
+            with self.assertRaises(ValueError):
+                diagnostic(fake, "", {}, "E_PARAM", ["1:14", "W", "0"])
+
+    def test_incomplete_fault_table_cannot_reduce_inventory(self):
+        from unittest.mock import patch
+        from . import __main__ as cli
+        with patch.dict(cli.FAULTS):
+            del cli.FAULTS["Fifo2"]
+            with self.assertRaisesRegex(ValueError, "fault coverage"):
+                cli.run(self.compiler, cli.load_cases(), ("sv", "v"), None)
