@@ -8,6 +8,7 @@ use num_traits::{One, Zero};
 use std::collections::BTreeMap;
 
 mod events;
+mod hierarchy;
 mod unknown;
 pub use events::{EventInterpreter, Observed};
 
@@ -124,6 +125,13 @@ impl<'a> Interpreter<'a> {
 
 impl<'a> Circuit<'a> {
     fn new(design: &'a Design, explicit_clocks: bool) -> Result<Self> {
+        if let Some(instance) = design.instances.first() {
+            return Err(Error::new(
+                instance.at,
+                "E_TARGET",
+                "hierarchical simulation requires Build::simulation_design()",
+            ));
+        }
         let count = design.nodes.len();
         let mut locations = BTreeMap::new();
         let mut sim = Self {
@@ -146,6 +154,9 @@ impl<'a> Circuit<'a> {
                     continue;
                 }
                 Role::Let { bind } => bind,
+                Role::InstanceOutput => {
+                    return Err(Error::new(s.at, "E_IR", "unbound instance output"))
+                }
                 Role::Reg { .. } | Role::SyncLevel { .. } => slot,
             };
             locations.insert(s.name.as_str(), location);

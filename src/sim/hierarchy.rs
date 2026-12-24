@@ -1,0 +1,188 @@
+//! Lower a checked single-clock project to the two interpreters' common graph.
+//! Only the execution model expands. The project retains shared definitions.
+
+use crate::ir::{Design, Id, Instance, Node, Op, Role, Signal};
+use crate::project::Build;
+use crate::{Error, Result};
+use std::collections::BTreeMap;
+
+impl Build {
+    /// Prepare one immutable model. Interpreter instances created from it each
+    /// own a fresh register bank, even across a cache hit on the entire project.
+    pub fn simulation_design(&self) -> Result<Design> {
+        let top = &self.root().design;
+        if top.instances.is_empty() {
+            return Ok(top.clone());
+        }
+        self.check_expansion()?;
+        let mut model = Design {
+            source: top.source.clone(),
+            module: top.module.clone(),
+            at: top.at,
+            parameters: top.parameters.clone(),
+            latch: None,
+            domains: top.domains.clone(),
+            signals: vec![],
+            nodes: vec![],
+            instances: vec![],
+        };
+        let mut registers = vec![];
+        let mut stack = vec![Frame::new(top, String::new(), None)];
+        while let Some(frame) = stack.last_mut() {
+            if let Some(call) = frame.calls.next() {
+                // Emit the caller through its actual arguments, then all child
+                // nodes, before any reference to the child's output.
+                frame.emit(&mut model.nodes, call.node_start);
+                let child = &self.definitions[&call.definition].design;
+                let path = format!("{}{}.", frame.prefix, call.name);
+                stack.push(Frame::new(child, path, Some(call)));
+                continue;
+            }
+            frame.emit(&mut model.nodes, frame.design.nodes.len());
+            let done = stack.pop().unwrap();
+            done.connect(stack.last(), &mut model, &mut registers);
+        }
+        // State occupies contiguous slots. Clocks, reset polarity and trigger
+        // mode have already been checked on every connection by elaboration.
+        model.signals.extend(registers);
+        Ok(model)
+    }
+
+    // The number of instances can grow exponentially even with a tiny number
+    // of specializations. Estimate the whole expansion once per definition
+    // before allocating the first frame, including the cost of qualified names.
+    fn check_expansion(&self) -> Result<()> {
+        let mut sizes = BTreeMap::<&str, (usize, usize)>::new();
+        for key in &self.order {
+            let d = &self.definitions[key].design;
+            if d.latch.is_some() || d.domains.len() > 1 {
+                return Err(Error::new(
+                    d.at,
+                    "E_TARGET",
+                    "hierarchy requires combinational or single-clock definitions",
+                ));
+            }
+            let mut records = 1usize + d.nodes.len() + d.signals.len();
+            let mut names = d.signals.iter().map(|s| s.name.len()).sum::<usize>();
+            for node in &d.nodes {
+                if let Op::Ref(name) = &node.op {
+                    names = names.saturating_add(name.len());
+                }
+            }
+            for call in &d.instances {
+                let (count, bytes) = sizes[call.definition.as_str()];
+                records = records.saturating_add(count);
+                names = names
+                    .saturating_add(bytes)
+                    .saturating_add((call.name.len() + 1).saturating_mul(count));
+            }
+            if records > 1 << 20 || names > 64 << 20 {
+                let mut err = Error::new(d.at, "E_TARGET", format!(
+                    "{key}: simulation expansion exceeds 1048576 records or 64 MiB of name storage"));
+                err.source = Some(d.source.clone());
+                return Err(err);
+            }
+            sizes.insert(key, (records, names));
+        }
+        Ok(())
+    }
+}
+
+struct Frame<'a> {
+    design: &'a Design,
+    prefix: String,
+    caller: Option<&'a Instance>,
+    calls: std::slice::Iter<'a, Instance>,
+    // Local node index to absolute index in the shared execution array.
+    ids: Vec<Id>,
+}
+
+impl<'a> Frame<'a> {
+    fn new(design: &'a Design, prefix: String, caller: Option<&'a Instance>) -> Self {
+        Self {
+            design,
+            prefix,
+            caller,
+            calls: design.instances.iter(),
+            ids: Vec::with_capacity(design.nodes.len()),
+        }
+    }
+
+    fn emit(&mut self, nodes: &mut Vec<Node>, end: Id) {
+        for n in &self.design.nodes[self.ids.len()..end] {
+            let op = match &n.op {
+                Op::Ref(name) => Op::Ref(format!("{}{name}", self.prefix)),
+                Op::Const(n) => Op::Const(n.clone()),
+                Op::Not(a) => Op::Not(self.ids[*a]),
+                Op::Mux(c, a, b) => Op::Mux(self.ids[*c], self.ids[*a], self.ids[*b]),
+                Op::Binary(op, a, b) => Op::Binary(*op, self.ids[*a], self.ids[*b]),
+                Op::Slice { value, low } => Op::Slice {
+                    value: self.ids[*value],
+                    low: *low,
+                },
+            };
+            self.ids.push(nodes.len());
+            nodes.push(Node {
+                at: n.at,
+                ty: n.ty,
+                op,
+            });
+        }
+    }
+
+    fn connect(self, parent: Option<&Frame<'_>>, model: &mut Design, registers: &mut Vec<Signal>) {
+        for s in &self.design.signals {
+            let role = match &s.role {
+                // Child data ports are wires. Control bindings use the single
+                // top domain and must never turn into extra vector inputs.
+                Role::Input => {
+                    if let Some((call, parent)) = self.caller.zip(parent) {
+                        if call.controls.contains_key(&s.name) {
+                            continue;
+                        }
+                        Role::Let {
+                            bind: parent.ids[call.inputs[&s.name]],
+                        }
+                    } else {
+                        Role::Input
+                    }
+                }
+                Role::Output { drive } if self.caller.is_none() => Role::Output {
+                    drive: self.ids[*drive],
+                },
+                Role::Output { drive } => Role::Let {
+                    bind: self.ids[*drive],
+                },
+                // The child's output binding already supplies "instance.port".
+                Role::InstanceOutput => continue,
+                Role::Let { bind } => Role::Let {
+                    bind: self.ids[*bind],
+                },
+                Role::Reg { reset, next } => Role::Reg {
+                    reset: reset.map(|id| self.ids[id]),
+                    next: self.ids[*next],
+                },
+                Role::SyncLevel { source, source_at } => Role::SyncLevel {
+                    source: format!("{}{source}", self.prefix),
+                    source_at: *source_at,
+                },
+            };
+            let target = if matches!(role, Role::Reg { .. }) {
+                &mut *registers
+            } else {
+                &mut model.signals
+            };
+            target.push(Signal {
+                name: format!("{}{}", self.prefix, s.name),
+                ty: s.ty,
+                at: s.at,
+                domain: if self.caller.is_some() {
+                    model.domains.keys().next().cloned()
+                } else {
+                    s.domain.clone()
+                },
+                role,
+            });
+        }
+    }
+}
