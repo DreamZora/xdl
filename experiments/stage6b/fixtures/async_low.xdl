@@ -1,0 +1,8 @@
+module AsyncSample(in clk: clock, in rst: reset, in d: bit @core, out q: bit @core) {
+    domain core = falling(clk) reset async low(rst)
+    sync core {
+        reg sample: bit = 0
+        next sample = d
+        drive q = sample
+    }
+}
