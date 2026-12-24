@@ -6,11 +6,15 @@ const BLINK: &str = "examples/blink/next.xdl";
 const ADDER: &str = "examples/adder/next.xdl";
 
 fn run(source: &str, options: &[&str], rows: &str) -> Output {
+    replay(source, options, "--sim", rows)
+}
+
+fn replay(source: &str, options: &[&str], mode: &str, rows: &str) -> Output {
     let mut proc = Command::new(env!("CARGO_BIN_EXE_xdl"))
         .env_clear()
         .arg(source)
         .args(options)
-        .args(["--sim", "-"])
+        .args([mode, "-"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -146,10 +150,125 @@ fn simulation_and_export_are_mutually_exclusive() {
     for options in [
         &["--emit", "sv"][..],
         &["--no-source-comments"],
+        &["--sim-rtl"],
         &["-o", "./"],
     ] {
         let out = run(BLINK, options, "");
         assert!(!out.status.success());
         assert!(String::from_utf8(out.stderr).unwrap().contains("--sim"));
     }
+}
+
+const HIGH: &str = "examples/clocks/high.xdl";
+
+#[test]
+fn unknown_event_is_observed_and_checked() {
+    let result = success(replay(
+        HIGH,
+        &[],
+        "--events",
+        r#"{"inputs":{"gate":0,"d":1},"expect":{"q":null}}
+{"inputs":{"gate":1,"d":1}}
+{"inputs":{"gate":0,"d":0},"expect":{"q":1}}"#,
+    ));
+    assert_eq!(
+        result,
+        [
+            json!({"event":1,"after":{"q":null}}),
+            json!({"event":2,"after":{"q":1}}),
+            json!({"event":3,"after":{"q":1}}),
+            json!({"engine":"interpreter","status":"ok","events":3,"checked":2}),
+        ]
+    );
+    for (gate, want, got) in [(0, "0", "null"), (1, "null", "1")] {
+        let text = format!(
+            r#"{{"inputs":{{"gate":{gate},"d":1}},"expect":{{"q":{want}}}}}
+INVALID"#
+        );
+        let err = failure(replay(HIGH, &[], "--events", &text), "E_MISMATCH");
+        assert!(
+            err.contains(&format!(
+                "event 1 signal=q expected={want} actual={got} inputs="
+            )),
+            "{err}"
+        );
+    }
+}
+
+#[test]
+fn event_numbers_keep_arbitrary_precision() {
+    let result = success(replay(
+        ADDER,
+        &["-P", "W=129"],
+        "--events",
+        r#"{"inputs":{"a":340282366920938463463374607431768211456,"b":7,"cin":1},"expect":{"sum_out":340282366920938463463374607431768211464,"carry":0}}"#,
+    ));
+    assert_eq!(
+        result[0]["after"]["sum_out"].to_string(),
+        "340282366920938463463374607431768211464"
+    );
+}
+
+#[test]
+fn event_schema_is_strict() {
+    for row in [
+        "",
+        r#"[{"rst":1,"clk":0}]"#,
+        r#"{"inputs":{"rst":1}}"#,
+        r#"{"inputs":{"rst":null,"clk":0}}"#,
+        r#"{"inputs":{"rst":1,"clk":2}}"#,
+        r#"{"inputs":{"rst":1,"clk":0,"clk":1}}"#,
+        r#"{"inputs":{"rst":1,"clk":0},"before":{"led":null}}"#,
+        r#"{"inputs":{"rst":1,"clk":0},"expect":null}"#,
+        r#"{"inputs":{"rst":1,"clk":0},"expect":{}}"#,
+        r#"{"inputs":{"rst":1,"clk":0},"expect":{"led":2}}"#,
+        r#"{"inputs":{"rst":1,"clk":0},"expect":{"led":"x"}}"#,
+        r#"{"inputs":{"rst":1,"clk":0},"expect":{"led":null,"extra":null}}"#,
+        r#"{"inputs":{"rst":1,"clk":0},"expect":{"led":null,"led":null}}"#,
+        r#"{"inputs":{"rst":1,"clk":0},"expect":{"led":null},"expect":{"led":null}}"#,
+    ] {
+        failure(replay(BLINK, &[], "--events", row), "E_VECTOR");
+    }
+    failure(
+        run(BLINK, &[], r#"{"inputs":{"rst":1},"expect":{"led":null}}"#),
+        "E_VECTOR",
+    );
+}
+
+#[test]
+fn explicit_clocks_are_a_separate_mode() {
+    for options in [
+        &["--events", "-"][..],
+        &["--sim", "-"],
+        &["--emit", "sv"],
+        &["--no-source-comments"],
+        &["--sim-rtl"],
+        &["-o", "./"],
+    ] {
+        failure(replay(BLINK, options, "--events", ""), "--events");
+    }
+}
+
+#[test]
+fn event_file_in_an_empty_environment() {
+    let result = success(
+        Command::new(env!("CARGO_BIN_EXE_xdl"))
+            .env_clear()
+            .args([
+                "examples/clocks/level.xdl",
+                "--events",
+                "examples/clocks/level.jsonl",
+            ])
+            .output()
+            .unwrap(),
+    );
+    assert_eq!(result.len(), 60);
+    assert_eq!(
+        result[58],
+        json!({"event":59,"after":{"held_out":0,"seen_out":0}})
+    );
+    assert_eq!(
+        result[59],
+        json!({"engine":"interpreter","status":"ok","events":59,"checked":59})
+    );
 }

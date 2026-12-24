@@ -1,37 +1,66 @@
-//! Newline-delimited JSON replay. Read, check and report one sample at a time.
-use serde::de::{self, Deserialize, Deserializer, MapAccess, Visitor};
+//! Newline-delimited JSON replay. Read, check and report one observation at a time.
+use num_bigint::BigUint;
+use serde::de::{self, Deserialize, DeserializeOwned, Deserializer, MapAccess, Visitor};
 use serde_json::{json, value::RawValue, Number, Value};
+use std::collections::BTreeMap;
 use std::fmt;
 use std::io::{BufRead, Write};
+use std::marker::PhantomData;
 use xdl::ir::{Design, Role};
-use xdl::sim::{Interpreter, Values};
+use xdl::sim::{EventInterpreter, Interpreter, Values};
 use xdl::{Error, Result};
 
-struct Pins(Values);
+// Only event expectations can specify an unknown port. Inputs stay two-state.
+trait Pin: From<BigUint> + PartialEq {
+    const UNKNOWN: Option<Self> = None;
+    fn json(&self) -> Value;
+}
+
+impl Pin for BigUint {
+    fn json(&self) -> Value {
+        Value::Number(
+            self.to_string()
+                .parse::<Number>()
+                .expect("unsigned decimal"),
+        )
+    }
+}
+
+impl Pin for Option<BigUint> {
+    const UNKNOWN: Option<Self> = Some(None);
+    fn json(&self) -> Value {
+        self.as_ref().map_or(Value::Null, Pin::json)
+    }
+}
+
+struct Pins<T = BigUint>(BTreeMap<String, T>);
 
 // Reading into a generic JSON map would silently discard duplicate keys.
 // Raw numbers keep their full decimal precision and reject booleans and floats.
-impl<'de> Deserialize<'de> for Pins {
+impl<'de, T: Pin> Deserialize<'de> for Pins<T> {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> std::result::Result<Self, D::Error> {
-        struct Ports;
-        impl<'de> Visitor<'de> for Ports {
-            type Value = Pins;
+        struct Ports<T>(PhantomData<T>);
+        impl<'de, T: Pin> Visitor<'de> for Ports<T> {
+            type Value = Pins<T>;
             fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-                f.write_str("a map of port names to nonnegative integers")
+                f.write_str("a map of port names to values")
             }
             fn visit_map<A: MapAccess<'de>>(
                 self,
                 mut map: A,
-            ) -> std::result::Result<Pins, A::Error> {
-                let mut values = Values::new();
+            ) -> std::result::Result<Pins<T>, A::Error> {
+                let mut values = BTreeMap::new();
                 while let Some(name) = map.next_key::<String>()? {
                     let raw = map.next_value::<&RawValue>()?.get();
-                    if !raw.bytes().all(|c| c.is_ascii_digit()) {
+                    let value = if raw.bytes().all(|c| c.is_ascii_digit()) {
+                        T::from(raw.parse::<BigUint>().map_err(de::Error::custom)?)
+                    } else if let ("null", Some(unknown)) = (raw, T::UNKNOWN) {
+                        unknown
+                    } else {
                         return Err(de::Error::custom(format!(
-                            "expected two-state unsigned integer for {name}, got {raw}"
+                            "expected unsigned integer for {name}, got {raw}"
                         )));
-                    }
-                    let value = raw.parse().map_err(de::Error::custom)?;
+                    };
                     if values.insert(name.clone(), value).is_some() {
                         return Err(de::Error::custom(format!("duplicate port {name}")));
                     }
@@ -39,7 +68,7 @@ impl<'de> Deserialize<'de> for Pins {
                 Ok(Pins(values))
             }
         }
-        deserializer.deserialize_map(Ports)
+        deserializer.deserialize_map(Ports(PhantomData))
     }
 }
 
@@ -53,42 +82,48 @@ struct Row {
     expect: Option<Pins>,
 }
 
-// An omitted expectation is distinct from explicitly supplying null.
-fn present<'de, D: Deserializer<'de>>(d: D) -> std::result::Result<Option<Pins>, D::Error> {
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Event {
+    inputs: Pins,
+    #[serde(default, deserialize_with = "present")]
+    expect: Option<Pins<Option<BigUint>>>,
+}
+
+// An omitted expectation is distinct from explicitly supplying a null map.
+fn present<'de, T: Pin, D: Deserializer<'de>>(
+    d: D,
+) -> std::result::Result<Option<Pins<T>>, D::Error> {
     Pins::deserialize(d).map(Some)
 }
 
-fn numbers(pins: &Values) -> Value {
+fn numbers<T: Pin>(pins: &BTreeMap<String, T>) -> Value {
     Value::Object(
         pins.iter()
-            .map(|(name, value)| {
-                let n = value
-                    .to_string()
-                    .parse::<Number>()
-                    .expect("unsigned decimal");
-                (name.clone(), Value::Number(n))
-            })
+            .map(|(name, value)| (name.clone(), value.json()))
             .collect(),
     )
 }
 
-fn compare(
+fn compare<T: Pin>(
     design: &Design,
-    index: usize,
-    phase: &str,
+    position: fmt::Arguments,
     inputs: &Values,
-    actual: &Values,
-    expected: &Values,
+    actual: &BTreeMap<String, T>,
+    expected: &BTreeMap<String, T>,
 ) -> Result<()> {
     for s in &design.signals {
         if let Role::Output { drive } = s.role {
             let (want, got) = (&expected[&s.name], &actual[&s.name]);
             if got != want {
-                let input_json = numbers(inputs);
-                let signal = &s.name;
                 let message = format!(
-                    "sample {index} phase={phase} signal={signal} expected={want} actual={got} inputs={input_json} in {} {:?}",
-                    design.module, design.parameters
+                    "{position} signal={} expected={} actual={} inputs={} in {} {:?}",
+                    s.name,
+                    want.json(),
+                    got.json(),
+                    numbers(inputs),
+                    design.module,
+                    design.parameters
                 );
                 return Err(Error::new(design.nodes[drive].at, "E_MISMATCH", message));
             }
@@ -97,53 +132,100 @@ fn compare(
     Ok(())
 }
 
-pub fn run(design: &Design, reader: impl BufRead, out: &mut impl Write) -> Result<()> {
-    let mut sim = Interpreter::new(design)?;
-    let mut samples = 0usize;
+fn replay<R: DeserializeOwned>(
+    design: &Design,
+    reader: impl BufRead,
+    out: &mut impl Write,
+    kind: &str,
+    mut step: impl FnMut(usize, R) -> Result<(Value, bool)>,
+) -> Result<()> {
+    let mut count = 0usize;
     let mut checked = 0usize;
     let io_error = |e| Error::new(design.at, "E_IO", format!("simulation I/O: {e}"));
     for line in reader.lines() {
-        samples += 1;
-        let invalid =
-            |s: String| Error::new(design.at, "E_VECTOR", format!("sample {samples}: {s}"));
-        let context = |mut e: Error| {
-            e.message = format!("sample {samples}: {}", e.message);
-            e
-        };
+        count += 1;
+        let invalid = |s: String| Error::new(design.at, "E_VECTOR", format!("{kind} {count}: {s}"));
         let line = line.map_err(io_error)?;
         // serde's derived struct decoder also accepts positional tuples.
         if !line.trim_start().starts_with('{') {
             return Err(invalid("expected a JSON object".into()));
         }
-        let row: Row = serde_json::from_str(&line).map_err(|e| invalid(e.to_string()))?;
-        if row.before.is_some() && (samples == 1 || design.domains.is_empty()) {
-            return Err(invalid("no before value for this sample".into()));
+        let row = serde_json::from_str(&line).map_err(|e| invalid(e.to_string()))?;
+        let (trace, compared) = step(count, row).map_err(|mut e| {
+            if e.code != "E_MISMATCH" {
+                e.message = format!("{kind} {count}: {}", e.message);
+            }
+            e
+        })?;
+        checked += usize::from(compared);
+        writeln!(out, "{trace}").map_err(io_error)?;
+    }
+    if count == 0 {
+        return Err(Error::new(design.at, "E_VECTOR", "empty vector stream"));
+    }
+    let end =
+        json!({"engine":"interpreter","status":"ok",format!("{kind}s"):count,"checked":checked});
+    writeln!(out, "{end}").map_err(io_error)
+}
+
+pub fn run(design: &Design, reader: impl BufRead, out: &mut impl Write) -> Result<()> {
+    let mut sim = Interpreter::new(design)?;
+    replay(design, reader, out, "sample", |index, row: Row| {
+        if row.before.is_some() && (index == 1 || design.domains.is_empty()) {
+            return Err(Error::new(
+                design.at,
+                "E_VECTOR",
+                "no before value for this sample",
+            ));
         }
         for Pins(expected) in row.before.iter().chain(&row.expect) {
-            sim.validate(expected, true).map_err(context)?;
+            sim.validate(expected, true)?;
         }
         let inputs = &row.inputs.0;
-        let sample = sim.step(inputs).map_err(context)?;
+        let sample = sim.step(inputs)?;
         if let Some(Pins(expected)) = row.before {
             compare(
                 design,
-                samples,
-                "before",
+                format_args!("sample {index} phase=before"),
                 inputs,
                 sample.before.as_ref().unwrap(),
                 &expected,
             )?;
         }
-        if let Some(Pins(expected)) = row.expect {
-            compare(design, samples, "after", inputs, &sample.after, &expected)?;
-            checked += 1;
+        if let Some(Pins(expected)) = &row.expect {
+            compare(
+                design,
+                format_args!("sample {index} phase=after"),
+                inputs,
+                &sample.after,
+                expected,
+            )?;
         }
-        let trace = json!({"sample":samples,"before":sample.before.as_ref().map(numbers),"after":numbers(&sample.after)});
-        writeln!(out, "{trace}").map_err(io_error)?;
-    }
-    if samples == 0 {
-        return Err(Error::new(design.at, "E_VECTOR", "empty vector stream"));
-    }
-    let end = json!({"engine":"interpreter","status":"ok","samples":samples,"checked":checked});
-    writeln!(out, "{end}").map_err(io_error)
+        let trace = json!({"sample":index,"before":sample.before.as_ref().map(numbers),"after":numbers(&sample.after)});
+        Ok((trace, row.expect.is_some()))
+    })
+}
+
+pub fn events(design: &Design, reader: impl BufRead, out: &mut impl Write) -> Result<()> {
+    let mut sim = EventInterpreter::new(design)?;
+    replay(design, reader, out, "event", |index, row: Event| {
+        if let Some(Pins(expected)) = &row.expect {
+            sim.validate_expected(expected)?;
+        }
+        let inputs = &row.inputs.0;
+        let after = sim.event(inputs)?;
+        if let Some(Pins(expected)) = &row.expect {
+            compare(
+                design,
+                format_args!("event {index}"),
+                inputs,
+                &after,
+                expected,
+            )?;
+        }
+        Ok((
+            json!({"event":index,"after":numbers(&after)}),
+            row.expect.is_some(),
+        ))
+    })
 }

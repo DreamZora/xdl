@@ -9,7 +9,10 @@ use std::process::ExitCode;
 const USAGE: &str =
     "Usage: xdl FILE [-P NAME=VALUE]... [--emit sv|v|ir] [--sim-rtl] [--no-source-comments] [-o FILE]
        xdl FILE [-P NAME=VALUE]... --sim VECTORS.jsonl
-One JSON object per sample with inputs, optional before and expect. Use --sim - for stdin.";
+       xdl FILE [-P NAME=VALUE]... --events EVENTS.jsonl
+Use - for stdin. Each JSON line has inputs and optional expect.
+--sim assumes one active edge and allows before. --events requires all clock levels
+and allows null for unknown outputs. --sim-rtl allows behavioral dual-edge RTL.";
 
 fn run() -> Result<(), String> {
     let mut args = env::args().skip(1);
@@ -36,7 +39,12 @@ fn run() -> Result<(), String> {
             }
             "-o" | "--output" => out = Some(take()?),
             "--emit" => target = Some(take()?),
-            "--sim" if vectors.is_none() => vectors = Some(take()?),
+            "--sim" | "--events" => {
+                if vectors.is_some() {
+                    return Err("specify --sim or --events only once".into());
+                }
+                vectors = Some((arg == "--events", take()?));
+            }
             "--sim-rtl" => sim_rtl = true,
             "--no-source-comments" => comments = false,
             "-P" => {
@@ -68,7 +76,7 @@ fn run() -> Result<(), String> {
     let path = source.ok_or(USAGE)?;
     if vectors.is_some() && (target.is_some() || sim_rtl || !comments || out.is_some()) {
         return Err(
-            "--sim cannot be combined with --emit, --sim-rtl, --no-source-comments or -o".into(),
+            "--sim and --events cannot be combined with --emit, --sim-rtl, --no-source-comments or -o".into(),
         );
     }
     let target = target.as_deref().unwrap_or("sv");
@@ -86,7 +94,7 @@ fn run() -> Result<(), String> {
         )
     };
     let graph = xdl::compile(&path, &text, &params).map_err(diagnostic)?;
-    if let Some(file) = vectors {
+    if let Some((events, file)) = vectors {
         let reader: Box<dyn io::BufRead> = if file == "-" {
             Box::new(io::stdin().lock())
         } else {
@@ -95,7 +103,12 @@ fn run() -> Result<(), String> {
             ))
         };
         let mut stdout = io::stdout().lock();
-        return vectors::run(&graph, reader, &mut stdout).map_err(diagnostic);
+        return if events {
+            vectors::events(&graph, reader, &mut stdout)
+        } else {
+            vectors::run(&graph, reader, &mut stdout)
+        }
+        .map_err(diagnostic);
     }
     let code = if target == "ir" {
         format!(
