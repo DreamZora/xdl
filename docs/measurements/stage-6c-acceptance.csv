@@ -1,0 +1,23 @@
+case,status,ports,events,unchanged,diagnostic
+comments,ok,,,,
+attribute,ok,clk,,,
+inline,ok,clk,,,
+board,ok,clk,,,
+merged,ok,clk,,ir sv v sim,
+board_switch,ok,clk,,,
+decimal,ok,clk,,,
+rational,ok,clk,,,
+waveform,ok,clk,,,
+independent,ok,clk_src clk_dst,59,,
+cdc,ok,,,,E_CDC
+board_mismatch,ok,,,,E_TIMING_CONFLICT
+attribute_conflict,ok,,,,E_TIMING_CONFLICT
+file_conflict,ok,,,,E_TIMING_CONFLICT
+missing_file,ok,,,,E_TIMING_FILE
+typo,ok,,,,E_TIMING_ATTRIBUTE
+empty,ok,,,,E_TIMING_ATTRIBUTE
+dimension,ok,,,,E_TIMING_UNIT
+zero,ok,,,,E_TIMING_VALUE
+data_pin,ok,,,,E_TIMING_TARGET
+enable,ok,,,,E_TIMING_TARGET
+unsupported,ok,,,,E_TIMING_UNSUPPORTED
