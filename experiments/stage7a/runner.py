@@ -90,7 +90,7 @@ def bank_rtl(work, rtl, target):
 
 
 def check_fault(result, case):
-    prefix = f"Pair.xdl:9:19: E_MISMATCH: {FAULT} inputs="
+    prefix = f"Pair.xdl:9:26: E_MISMATCH: {FAULT} inputs="
     lines = result.stdout.splitlines()
     if result.returncode != 1 or len(lines) != 1 or not result.stderr.startswith(prefix):
         raise ValueError(f"expected {prefix} after one sample, got exit {result.returncode} "

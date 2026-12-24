@@ -31,10 +31,12 @@ class TestRunner(unittest.TestCase):
 
     def test_first_fault_requires_source_and_only_matched_prefix(self):
         case = list(pairs())[1].case
+        # The source span belongs to the port token, even in a dotted expression.
+        self.assertEqual(case.source.read_text().splitlines()[8][25:29], "data")
         first = '{"sample":1,"before":null,"after":{"a":0,"b":0}}\n'
-        error = f"Pair.xdl:9:19: E_MISMATCH: {FAULT} inputs=" + '{"en_a":1,"en_b":0,"rst":0}'
+        error = f"Pair.xdl:9:26: E_MISMATCH: {FAULT} inputs=" + '{"en_a":1,"en_b":0,"rst":0}'
         check_fault(SimpleNamespace(returncode=1, stdout=first, stderr=error), case)
-        for stdout, stderr in ((first, error.replace("9:19", "10:19")), (first + first, error),
+        for stdout, stderr in ((first, error.replace("9:26", "10:26")), (first + first, error),
                                (first, error.replace("sample 2", "sample 3")),
                                (first, error.replace('"en_b":0', '"en_b":1'))):
             with self.assertRaises(ValueError):
