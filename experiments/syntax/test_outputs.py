@@ -58,3 +58,31 @@ class OutputTests(unittest.TestCase):
             b.rtl(target="invalid")
         with self.assertRaisesRegex(ValueError, "E_REQUEST"):
             request(Project(), path, [], '{"emit":"invalid"}')
+
+    def test_switch_between_word_level_and_gate_netlists(self):
+        top, *libs = [ROOT / src for src in (PAIR, LANE, COUNTER)]
+        project = Project()
+        for target in ("rtlil", "gates", "v", "rtlil", "sv"):
+            result = request(project, top, libs, json.dumps({"emit": target}))
+            cold = Project().build_files(top, libs).rtl(target=target)
+            self.assertEqual(result[target], cold)
+            if target in ("rtlil", "gates"):
+                self.assertEqual(cold.count("module "), 5)
+                self.assertEqual("cell $add " in cold, target == "rtlil")
+                self.assertEqual("cell $_XOR_ " in cold, target == "gates")
+                self.assertEqual(self.cli(top, "--lib", libs[0], "--lib", libs[1],
+                                          "--emit", target).stdout, cold)
+
+    def test_rejected_export_preserves_valid_output(self):
+        path = ROOT / "examples/clocks/both.xdl"
+        b = Project().build_files(path, [])
+        expected = b.rtl(simulation=True)
+        for target in ("rtlil", "gates"):
+            for simulation in (False, True):
+                with self.assertRaisesRegex(ValueError, "E_TARGET"):
+                    b.rtl(target=target, simulation=simulation)
+            result = self.cli(path, "--emit", target, "--sim-rtl")
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("--sim-rtl only applies to RTL", result.stderr)
+        self.assertEqual(b.rtl(simulation=True), expected)
