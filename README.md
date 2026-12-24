@@ -4,7 +4,14 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。当前可运行的是 Python 原型。
 
-从[十二篇项目调研与设计取舍](docs/studies/README.md)了解 XDL 准备借鉴哪些做法、哪些缺陷能写成测试，以及编译和仿真后端的评估次序。
+[调研索引](docs/studies/README.md)汇总语言、厂商示例、EDA 源码与工程师反馈。
+
+| 设计问题 | 进展 |
+| --- | --- |
+| 生成的 RTL 怎样对应源码 | [双格式源码注释与命名](docs/rtl-readability.md)已接入，默认开启 |
+| 怎样写约束、避免漏查路径 | [时序约束草案](docs/timing.md)比较局部声明与独立文件，附 [OpenSTA 反例](experiments/sta_probe/README.md) |
+| 换器件和工艺如何分析 | [目标包与分析适配器](docs/target-extensions.md)处于设计阶段，附 [SG13G2 三个工艺角实测](experiments/sta_probe/ihp/README.md) |
+| 怎样接入厂商原语与自研 IP | [自定义原语包草案](docs/primitives.md)和 [iCE40 复位优先级实验](experiments/primitive_probe/README.md) |
 
 [分频 Blink](examples/blink/next.xdl) 的核心如下。每拍所有寄存器都读取同一份旧状态，`tick` 是使能条件。
 
@@ -41,6 +48,8 @@ python3 -m experiments.syntax examples/blink/next.xdl --emit v -o blink.v
 python3 -m experiments.syntax examples/storage/fifo.xdl -P D=3 --emit rtlil -o fifo.il
 python3 -m experiments.syntax examples/storage/fifo.xdl -P D=3 --emit gates -o fifo.gates.il
 ```
+
+两种 RTL 在模块头显示源文件，行尾的 `// xdl:11:27` 表示 XDL 第 11 行第 27 列。可加 `--no-source-comments` 关闭。Verilog 的 `count$add` 表示为 `count` 产生的加法中间值。
 
 两种 `.il` 都直接从 XDL 硬件图生成，均可由 Yosys 的 `read_rtlil` 读回。详见[冷启动、单次编辑与硬件成本实测](docs/backend-measurements.md)。
 
@@ -125,4 +134,4 @@ python3 -m experiments.syntax.measure
 | 类似语言、已有工具和踩坑记录 | [相近项目](docs/related-projects.md) · [Chisel 与 SpinalHDL 的教训](docs/hdl-lessons.md) |
 | 代理协作与编译器路线 | [工程方法](docs/ai-engineering.md) · [后端评估](docs/compiler-evaluation.md) · [协作指引](AGENTS.md) |
 
-当前结果覆盖原型与通用单元。指定工艺库映射、物理时序、四态本机仿真和跨进程缓存仍待验证或实现。
+当前 XDL 编译链覆盖原型与通用单元。STA 和原语实验独立运行，完整目标映射、实现后物理时序、四态本机仿真和跨进程缓存仍待验证或实现。

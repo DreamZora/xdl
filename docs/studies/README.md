@@ -4,6 +4,17 @@
 
 **建议保留独立语法和具名 `next`，把域、位宽和接口纳入静态检查。** [第一阶段](../ir.md)已让三套语法共用保留时序和源码位置的电路表示。这样可以先在小电路上快速解释和纠错，长仿真再考虑编译到本机。[第四阶段](../compiler-evaluation.md#第四阶段输出规划)已支持 Verilog-2001 和 SystemVerilog，并保留两种层级的 RTLIL `.il` 接口。[正式架构](../architecture.md)采用 Rust 和独立硬件 IR，保留解释、LLVM ORC 及可选 CIRCT 路径，XDL 本身不依赖 Scala。
 
+## 时序、原语和 RTL 可读性
+
+| 需要决定的事 | 对照材料 | XDL 的处理 |
+| --- | --- | --- |
+| 约束能否和 HDL 一起维护 | [工程师原帖、内联注释实验、自动收集与实例作用域](constraint-workflows.md) | [局部声明和独立文件](../timing.md)共享一套绑定，普通注释只作解释 |
+| 如何判断时序是否真的通过 | [Vivado 与 Quartus](timing-fpga.md) · [OpenSTA、OpenROAD、VPR 与 nextpnr](timing-tools.md) | [按器件和工具扩展](../target-extensions.md)，独立检查场景、路径覆盖、例外和裕量 |
+| 如何接入原语而不改核心 | [AMD、Altera、Lattice 样例](primitives-vendors.md) · [OpenTitan、FuseSoC、Amaranth 与 Yosys 实现](primitives-tools.md) | [自定义原语包](../primitives.md)区分接口、实现、任务视图、引脚和证据 |
+| 怎样从波形或 RTL 找回代码 | [Chisel 与 CIRCT](chisel-rtl.md) · [SpinalHDL](spinal-rtl.md) | [源码位置注释和局部命名已接入](../rtl-readability.md)，物理引脚映射待实现 |
+
+本地独立复现了[假路径掩盖违例](../../experiments/sta_probe/README.md)、[同一网表更换三套 Liberty](../../experiments/sta_probe/ihp/README.md)和[直接绑定使能导致复位失效](../../experiments/primitive_probe/README.md)。约束语法、目标包和原语包仍是设计提案。
+
 ## 哪些项目回答了哪些问题
 
 | 研究与证据 | 值得带入 XDL 的做法 | 直接照搬的风险 |

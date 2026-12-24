@@ -42,7 +42,7 @@ python3 -m experiments.syntax examples/adder/next.xdl -P W=65
 | [外部 RTL 回归](../experiments/syntax/check.py) | Icarus 12.0 对同一批向量全部通过。Yosys 0.52 默认参数综合，按 `next`、`clocked`、`step` 汇总为 512、511、513 个通用单元，均含 95 个触发器，与[首轮结果](syntax-results.md)一致 |
 | [等价检查](../experiments/syntax/equivalence.py) | 72 项同拍、相同状态编码的特化对照通过。交换授权输出的负例被拒绝 |
 | [时钟专项](clocking.md) | 7 份样例覆盖上升沿、下降沿、同状态双沿、两种透明电平、同钟双状态、双钟复位与漏脉冲。双沿默认报 `E_TARGET` |
-| [迁移对比](../experiments/syntax/compare_ir.py) | 108 份特化和 7 个时钟样例共 115 份 RTL 与旧版逐字节一致。另查默认双沿拒绝 |
+| [迁移对比](../experiments/syntax/compare_ir.py) | 108 份特化和 7 个时钟样例共 115 份 RTL 在关闭[源码注释](rtl-readability.md)后与旧版逐字节一致。另查默认双沿拒绝 |
 | [图与导出](../experiments/syntax/test_ir.py) | 1,200 项异或链可迭代输出。破坏宽度、引用、跨域或复位信息会触发校验。[重复导出](../experiments/syntax/test_dump_ir.py)核对依赖顺序和引用类型 |
 
 [故障注入](../experiments/syntax/probes.py)先在旧版锁定预期，再在迁移后重放。以下三个错误在每种语法上都能编译，三个方案各自的首个行为差异一致。样本从 1 开始计数。

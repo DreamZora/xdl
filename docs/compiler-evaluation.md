@@ -9,7 +9,7 @@
 | 目标 | 命令行选项 | 实现和适用范围 |
 | --- | --- | --- |
 | Verilog-2001 `.v` | `--emit v` | 用定宽中间连线保留截断与扩位边界，锁存和循环使用 Verilog-2001 语法 |
-| SystemVerilog `.sv` | 省略选项、`--emit rtl` 或 `--emit sv` | 默认行为兼容，115 份早期 RTL 基线逐字节一致 |
+| SystemVerilog `.sv` | 省略选项、`--emit rtl` 或 `--emit sv` | 默认带[源码注释](rtl-readability.md)，关闭注释后 115 份早期 RTL 基线逐字节一致 |
 | 字级 RTLIL `.il` | `--emit rtlil` | [直接导出](../experiments/syntax/rtlil.py)宽位运算、层次连接、触发器、锁存和 `$mem_v2` |
 | [通用门网表](gates.md) `.gates.il` | `--emit gates` | 直接构造单比特门和状态单元，以 RTLIL 文本保存，存储器也按位展开 |
 
@@ -34,7 +34,7 @@ python3 -m experiments.syntax.check_native
 
 1. **按语言检查。** 对 `.v` 运行 `iverilog -g2001 -tnull`，对 `.sv` 运行 `iverilog -g2012 -tnull`。只传入设计文件，避免测试台开启 SystemVerilog 模式掩盖 `.v` 的语法错误。重点验证位宽转换、透明锁存、掩码写循环和保留字转义。
 2. **按行为对照。** 两种输出分别跑[共同电路](syntax-results.md)、[时钟](clocking.md)、[层次实例](modules.md)和[存储与跨域](storage.md)回归。使用独立预期，核对位宽与溢出、有效沿、复位优先级、同址冲突、握手交付和综合网表重放。保留双沿状态默认拒绝综合的负例。遇到不支持的构造要定位到源码，禁止静默改变语义。
-3. **按入口检查。** 单文件、`--lib` 工程和增量会话应支持相同的格式选择。输出缓存键包含格式，在同一进程按 `.sv → .v → .sv` 切换，逐次与对应格式的干净构建核对。
+3. **按入口检查。** 单文件、`--lib` 工程和增量会话应支持相同的格式选择。输出缓存键包含格式和源码注释开关，在同一进程按 `.sv → .v → .sv` 切换，逐次与对应格式的干净构建核对。
 
 ### RTLIL 评估
 
