@@ -11,7 +11,7 @@ from .verify_rtl import ROOT, run
 
 def cases():
     for depth in (5, 8):
-        for mode in ("read_old", "read_new"):
+        for mode in check_ram.POLICIES:
             yield "ram", 8, depth, mode
     for depth in check_fifo.DEPTHS:
         yield "fifo", 8, depth, ""
@@ -23,9 +23,7 @@ def cases():
 def replay(work, name, width, depth, mode):
     text = (ROOT / "examples/storage" / f"{name}.xdl").read_text()
     if name == "ram":
-        if text.count("read_old(") != 1:
-            raise ValueError("expected one read_old port")
-        text = text.replace("read_old(", f"{mode}(")
+        text = check_ram.select_mode(text, mode)
     params = {} if name == "event" else {"W": width, "D": depth}
     design = compile_source(text, params)
     # The original RTL is never passed to Icarus. Require mapped storage.
@@ -38,7 +36,7 @@ def replay(work, name, width, depth, mode):
         check.simulate(work, design, list(check_fifo.vectors(width, depth)))
         return
     if name == "ram":
-        bench, _ = check_ram.testbench(width, depth, mode == "read_new")
+        bench, _ = check_ram.testbench(width, depth, mode)
     else:
         bench = check_channels.testbench(design.name, width, depth)
     (work / "tb.sv").write_text(bench)

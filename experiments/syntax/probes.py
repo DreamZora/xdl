@@ -160,7 +160,7 @@ def storage_faults(work):
         print(f"Fifo mutation detected at {mismatch}")
 
     for circuit, edit, replacement, bench, mismatch in (
-        ("ram", "read_old", "read_new", check_ram.testbench(8, 5, False)[0],
+        ("ram", "read_old", "read_new", check_ram.testbench(8, 5, "read_old")[0],
          "sample 3 q=x1x1x1x1 expected=xxxxxxxx"),
         ("event", "accept link(ready_out)", "accept link(1)",
          check_channels.testbench("EventBridge", 1, 1), "withdrew blocked item 0"),

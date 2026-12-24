@@ -10,6 +10,17 @@ from .frontend import compile_source
 from .verify_rtl import ROOT, run
 
 
+POLICIES = ("read_old", "read_new", "read_now")
+
+
+def select_mode(source, mode):
+    pattern = "read_old(cells, raddr, re)"
+    if source.count(pattern) != 1 or mode not in POLICIES:
+        raise AssertionError(f"cannot select RAM mode {mode}")
+    return source.replace(pattern, "read_now(cells, raddr)" if mode == "read_now"
+                          else pattern.replace("read_old", mode))
+
+
 def stimuli(width, depth):
     full = (1 << width) - 1
     even = sum(1 << i for i in range(0, width, 2))
@@ -41,7 +52,7 @@ def stimuli(width, depth):
                w, rng.getrandbits(width), rng.getrandbits(width))
 
 
-def testbench(width, depth, forward):
+def testbench(width, depth, mode):
     address = max(1, (depth - 1).bit_length())
     zero = "0" * width
     words = ["x" * width] * depth
@@ -49,6 +60,7 @@ def testbench(width, depth, forward):
     calls = []
     for rst, re, r, we, w, data, mask in stimuli(width, depth):
         old = words[r] if r < depth else zero
+        before = old if mode == "read_now" else expected
         if rst:
             expected = zero
         else:
@@ -59,30 +71,32 @@ def testbench(width, depth, forward):
                     for i in reversed(range(width))
                 )
             if re:
-                expected = words[r] if forward and r < depth else old
-        calls.append(f"        tick({rst}, {re}, {r}, {we}, {w}, {data}, {mask}, {width}'b{expected});")
+                expected = words[r] if mode == "read_new" and r < depth else old
+        if mode == "read_now":
+            expected = words[r] if r < depth else zero
+        calls.append(f"        tick({rst}, {re}, {r}, {we}, {w}, {data}, {mask}, "
+                     f"{width}'b{before}, {width}'b{expected});")
     return f"""
 module tb;
     logic clk = 0, rst, re, we;
     logic [{address-1}:0] raddr, waddr;
-    logic [{width-1}:0] wdata, mask, previous;
+    logic [{width-1}:0] wdata, mask;
     wire [{width-1}:0] q;
     integer sample = 0;
     Ram dut(.*);
     task tick(input logic reset, ren, input logic [{address-1}:0] ra,
               input logic wen, input logic [{address-1}:0] wa,
-              input logic [{width-1}:0] data, enables, expected);
+              input logic [{width-1}:0] data, enables, previous, expected);
         rst = reset; re = ren; raddr = ra; we = wen;
         waddr = wa; wdata = data; mask = enables;
         #1;
-        if (sample && q !== previous)
+        if ((sample || {int(mode == "read_now")}) && q !== previous)
             $fatal(1, "before sample %0d q=%b expected=%b", sample + 1, q, previous);
         sample = sample + 1;
         clk = 1; #1;
         if (q !== expected)
             $fatal(1, "sample %0d q=%b expected=%b rst=%b re=%b ra=%d we=%b wa=%d data=%b mask=%b",
                    sample, q, expected, rst, re, raddr, we, waddr, wdata, mask);
-        previous = expected;
         clk = 0; #1;
     endtask
     initial begin
@@ -132,15 +146,13 @@ def structure(work, width, depth, policy):
 
 
 def verify(work, source):
-    if source.count("read_old(") != 1:
-        raise AssertionError("expected one read_old port")
-    samples = 0
+    configs = samples = 0
     for depth in (1, 3, 5, 8, 9):
         for width in (1, 8, 17):
-            for policy in ("read_old", "read_new"):
-                variant = source.replace("read_old(", policy + "(")
+            for policy in POLICIES:
+                variant = select_mode(source, policy)
                 design = compile_source(variant, {"D": depth, "W": width})
-                bench, count = testbench(width, depth, policy == "read_new")
+                bench, count = testbench(width, depth, policy)
                 (work / "dut.sv").write_text(design.rtl())
                 (work / "tb.sv").write_text(bench)
                 try:
@@ -149,13 +161,14 @@ def verify(work, source):
                         raise RuntimeError("incomplete simulation")
                 except RuntimeError as exc:
                     raise RuntimeError(f"Ram {policy} W={width} D={depth}: {exc}") from exc
+                configs += 1
                 samples += count
                 if width == 8 and depth in (5, 8):
                     structure(work, width, depth, policy)
         if depth in (5, 8):
             (work / "dut.sv").write_text(clear_array(8, depth))
             structure(work, 8, depth, "clear_array")
-    print(f"Ram: 30 configurations, {samples} samples and synthesis checks passed")
+    print(f"Ram: {configs} configurations, {samples} samples and synthesis checks passed")
 
 
 if __name__ == "__main__":
