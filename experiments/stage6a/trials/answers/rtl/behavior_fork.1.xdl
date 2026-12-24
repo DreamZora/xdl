@@ -1,0 +1,17 @@
+module Fork[W: pos = 8](in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_a: bit, in ready_b: bit, out ready_in: bit, out valid_a: bit, out data_a: uint[W], out valid_b: bit, out data_b: uint[W]) {
+    sync rising(clk) reset high(rst) {
+        reg va: bit = 0
+        reg vb: bit = 0
+        reg word: uint[W] = 0
+        let free = (!va | ready_a) & (!vb | ready_b)
+        let push = valid_in & free
+        next va = push | (va & !ready_a)
+        next vb = push | (vb & !ready_b)
+        next word = push ? data_in : word
+        drive ready_in = free
+        drive valid_a = va
+        drive data_a = va ? word : 0
+        drive valid_b = vb
+        drive data_b = vb ? word : 0
+    }
+}

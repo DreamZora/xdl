@@ -1,0 +1,96 @@
+{
+  "flow": "rtl",
+  "clock": "date -u, sampled after agent dispatch acknowledgment and after receipt of the reply; elapsed_ms includes orchestration delay, not pure inference time",
+  "tasks": {
+    "generate_blend": [
+      {
+        "dispatch_utc": "2026-12-24T12:35:38.636Z",
+        "received_utc": "2026-12-24T12:35:54.580Z",
+        "elapsed_ms": 15944,
+        "input_tokens": null,
+        "output_tokens": null,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 5562,
+        "detail": "",
+        "tool_ms": 82.006
+      }
+    ],
+    "generate_pairs": [
+      {
+        "dispatch_utc": "2026-12-24T12:36:16.611Z",
+        "received_utc": "2026-12-24T12:36:33.986Z",
+        "elapsed_ms": 17375,
+        "input_tokens": null,
+        "output_tokens": null,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 568,
+        "detail": "",
+        "tool_ms": 62.191
+      }
+    ],
+    "diagnostic_borrow": [
+      {
+        "dispatch_utc": "2026-12-24T12:36:56.654Z",
+        "received_utc": "2026-12-24T12:37:03.791Z",
+        "elapsed_ms": 7137,
+        "input_tokens": null,
+        "output_tokens": null,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 844,
+        "detail": "",
+        "tool_ms": 54.04
+      }
+    ],
+    "diagnostic_shift": [
+      {
+        "dispatch_utc": "2026-12-24T12:37:55.753Z",
+        "received_utc": "2026-12-24T12:38:07.574Z",
+        "elapsed_ms": 11821,
+        "input_tokens": null,
+        "output_tokens": null,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 568,
+        "detail": "",
+        "tool_ms": 52.231
+      }
+    ],
+    "behavior_distance": [
+      {
+        "dispatch_utc": "2026-12-24T12:38:31.963Z",
+        "received_utc": "2026-12-24T12:38:41.975Z",
+        "elapsed_ms": 10012,
+        "input_tokens": null,
+        "output_tokens": null,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 422,
+        "detail": "",
+        "tool_ms": 45.804
+      }
+    ],
+    "behavior_fork": [
+      {
+        "dispatch_utc": "2026-12-24T12:39:11.348Z",
+        "received_utc": "2026-12-24T12:39:20.400Z",
+        "elapsed_ms": 9052,
+        "input_tokens": null,
+        "output_tokens": null,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 568,
+        "detail": "",
+        "tool_ms": 57.95
+      }
+    ]
+  }
+}
