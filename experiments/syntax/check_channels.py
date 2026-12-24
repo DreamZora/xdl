@@ -146,6 +146,7 @@ module tb;
         if (received != D) $fatal(1, "drained %0d expected %0d", received, D);
         stream(2, 5, 0); // fast source, periodic simultaneous edges
         stream(5, 2, 1); // fast destination
+        stream(5, 7, 0); // relatively prime clock periods
         stream(4, 6, 1); // no simultaneous edges
         $display("PASS");
         $finish;

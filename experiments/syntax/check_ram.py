@@ -76,11 +76,11 @@ module tb;
         waddr = wa; wdata = data; mask = enables;
         #1;
         if (sample && q !== previous)
-            $fatal(1, "before sample %d q=%b expected=%b", sample + 1, q, previous);
+            $fatal(1, "before sample %0d q=%b expected=%b", sample + 1, q, previous);
         sample = sample + 1;
         clk = 1; #1;
         if (q !== expected)
-            $fatal(1, "sample %d q=%b expected=%b rst=%b re=%b ra=%d we=%b wa=%d data=%b mask=%b",
+            $fatal(1, "sample %0d q=%b expected=%b rst=%b re=%b ra=%d we=%b wa=%d data=%b mask=%b",
                    sample, q, expected, rst, re, raddr, we, waddr, wdata, mask);
         previous = expected;
         clk = 0; #1;

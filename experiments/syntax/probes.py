@@ -3,6 +3,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from . import check_channels, check_fifo, check_ram
 from .cases_blink import parameters, trace
 from .cases_flow import buffer, pipeline
 from .cases_fsm import arbiter
@@ -147,6 +148,40 @@ def enable_pipeline(work, variant):
     return len(tokenize(text)) - len(tokenize(original))
 
 
+def storage_faults(work):
+    # Run the same independent benches against well-typed but incorrect XDL.
+    fifo = source("storage", "fifo")
+    for edit, replacement, mismatch in (
+        ("count != D", "count != 0 | count == 0", "sample 4: ready_in=1 expected_ready_in=0"),
+        ("head == D - 1", "head == D", "sample 25: data_out=00000000 expected_data_out=00000101"),
+    ):
+        design = compile_source(mutate(fifo, edit, replacement), {"D": 3, "W": 8})
+        exercise(work, design, list(check_fifo.vectors(8, 3)), mismatch)
+        print(f"Fifo mutation detected at {mismatch}")
+
+    for circuit, edit, replacement, bench, mismatch in (
+        ("ram", "read_old", "read_new", check_ram.testbench(8, 5, False)[0],
+         "sample 3 q=x1x1x1x1 expected=xxxxxxxx"),
+        ("event", "accept link(ready_out)", "accept link(1)",
+         check_channels.testbench("EventBridge", 1, 1), "withdrew blocked item 0"),
+        ("async_fifo", "drive data_out = link.data",
+         "drive data_out = link.valid ? link.data ^ 1 : 0",
+         check_channels.testbench("AsyncFifo", 8, 4), "item 0: data="),
+    ):
+        altered = mutate(source("storage", circuit), edit, replacement)
+        (work / "dut.sv").write_text(compile_source(altered).rtl())
+        (work / "tb.sv").write_text(bench)
+        run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", "dut.sv", "tb.sv")
+        try:
+            run(work, "vvp", "sim")
+        except ToolFailure as exc:
+            if exc.tool != "vvp" or exc.code != 1 or mismatch not in str(exc):
+                raise
+            print(f"{circuit} mutation detected: {mismatch}")
+        else:
+            raise AssertionError(f"{circuit} mutation escaped: expected {mismatch}")
+
+
 def main():
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -161,6 +196,7 @@ def main():
         )
         exercise(work, compile_source(bad), list(buffer(8, 1)), "sample 11: data_out=")
         print("Negative control: bad handshake data detected before edge 11")
+        storage_faults(work)
 
 
 if __name__ == "__main__":

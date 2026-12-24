@@ -8,8 +8,6 @@ from .verify_rtl import ROOT
 
 
 EVENT = (ROOT / "examples/storage/event.xdl").read_text()
-
-
 FIFO = (ROOT / "examples/storage/async_fifo.xdl").read_text()
 
 
