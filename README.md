@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单模块检查、二态解释仿真、IR 查看和双格式 RTL。层次、存储、网表和本机代码仿真实验仍用 Python 原型。
+[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单模块检查、逐拍和多时钟事件仿真、IR 查看和双格式 RTL。层次、存储和网表仍用 Python 原型。[LLVM ORC 实验](experiments/orc/README.md)单独读取 Rust 导出的硬件图。
 
 ## Rust 快速开始
 
@@ -13,14 +13,15 @@ cargo build --release --locked
 target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl
 target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3
 target/release/xdl examples/adder/next.xdl -P W=65 --emit v -o target/adder.v
+target/release/xdl examples/clocks/level.xdl --events examples/clocks/level.jsonl
 target/release/xdl examples/clocks/level.xdl --emit ir
 ```
 
 第一条 `xdl` 命令直接执行[五拍 Blink 短测](docs/stage-6a.md)，第 4 拍 LED 亮，第 5 拍复位熄灭。用 `--sim -` 可从标准输入逐行传入 JSON，无需外部仿真工具。
 
-省略仿真选项时默认生成带源码位置的 SystemVerilog。可选 `--emit v` 生成 Verilog-2001，或用 `--no-source-comments` 关闭 RTL 注释。LevelBridge 支持跨域检查和 IR 查看，暂不生成多域 RTL。
+省略仿真选项时默认生成带源码位置的 SystemVerilog。可选 `--emit v` 生成 Verilog-2001，或用 `--no-source-comments` 关闭 RTL 注释。LevelBridge 支持跨域检查、IR 查看和双格式 RTL。`--events` 会按[事件文件](examples/clocks/level.jsonl)给出的时钟电平重放，59 个观察点逐项检查。
 
-[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 已验收](docs/stage-6a.md#实测结果)，[后续计划](docs/roadmap.md#第六阶段验收)依次覆盖多时钟事件与主钟声明。
+[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)和 [6b 事件与复位](docs/stage-6b.md#实测结果)已验收。[下一项是 6c 主钟声明](docs/roadmap.md#第六阶段验收)。
 
 ## 设计和原型
 
@@ -101,11 +102,12 @@ python3 -m experiments.syntax.measure_project
 
 `next` 只定义状态如何变化。触发条件写在 `sync rising(clk)`、`sync falling(clk)` 或[具名域](examples/clocks/level.xdl)上。高低电平透明锁存用 `latch high(gate)` 或 `latch low(gate)` 配合 `follow`。同一状态在双沿更新的 `both` 目前仅供行为仿真，默认生成 RTL 会报 `E_TARGET`。
 
-详见[时钟、复位和跨域的七个例子](docs/clocking.md)。最后两个命令需要 Icarus Verilog 和 Yosys。
+详见[时钟、复位和跨域的七个例子](docs/clocking.md)。以下先导出 Rust 版 RTL，再与独立事件表核对。最后三项需要 Icarus Verilog 和 Yosys。
 
 ```sh
-python3 -m experiments.syntax examples/clocks/level.xdl
-python3 -m experiments.syntax examples/clocks/both.xdl --sim-rtl
+target/release/xdl examples/clocks/level.xdl --emit sv
+target/release/xdl examples/clocks/both.xdl --sim-rtl
+python3 -m experiments.stage6b --compiler target/release/xdl
 python3 -m experiments.syntax.check_edges
 python3 -m experiments.syntax.check_clocks
 ```

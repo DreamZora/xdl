@@ -1,6 +1,6 @@
 # XDL 正式工具链架构
 
-**已采纳，2026-12-23。** 正式工具链用 Rust 实现。核心是独立、轻量、保留硬件语义的 XDL IR。仿真分解释和本机两条路径，RTL 与门级可直接输出。以每个目标平台一个可执行文件为交付目标。[Rust 首版](stage-5.md#第五阶段结果)已交付单模块检查和双格式 RTL，[6a](stage-6a.md)增加单模块二态解释执行，其他实验仍可用 [Python 原型](../README.md#生成-rtl-与网表)复查。
+**已采纳，2026-12-23。** 正式工具链用 Rust 实现。核心是独立、轻量、保留硬件语义的 XDL IR。仿真分解释和本机两条路径，RTL 与门级可直接输出。以每个目标平台一个可执行文件为交付目标。[Rust 首版](stage-5.md#第五阶段结果)已交付单模块检查和双格式 RTL，[6a](stage-6a.md)增加单模块二态解释执行，[6b](stage-6b.md)支持显式时钟事件、锁存和多域复位。其他实验仍可用 [Python 原型](../README.md#生成-rtl-与网表)复查。
 
 ```text
 XDL 源文件、参数、依赖
@@ -30,7 +30,7 @@ Rust 前端 ── 解析、类型检查、参数展开、增量失效、源位�
 | 场景 | 已决定的方向 | 后续验收 |
 | --- | --- | --- |
 | 高频编辑、短测、定位错误 | Rust 解释器直接消费已检查的图 | 测保存到首条有效诊断、首个正确输出的时间，提示源位置和具体实例 |
-| 长回归、同模型多次运行 | 以 [LLVM ORC](https://llvm.org/docs/ORCv2.html) 为进程内 JIT 路线，可复用已编译模型 | 对照[现有 Clang 实测](native-benchmark.md)，分测编译、加载、首拍、吞吐与峰值内存。短长切换阈值由同语义实测决定 |
+| 长回归、同模型多次运行 | 以 [LLVM ORC](https://llvm.org/docs/ORCv2.html) 为进程内 JIT 路线，可复用已编译模型 | 对照[现有 Clang 实测](native-benchmark.md)，分测编译、加载、首拍、吞吐与峰值内存。[6b 外置 ORC 测量](../experiments/orc/MEASURE.md#6b-首轮结果)尚未满足切换条件，Rust 版继续默认解释执行 |
 | 审阅、交付与下游综合 | 默认输出可读的 `.sv`，并列支持 `.v`、字级 `.il` 和通用门级 `.gates.il` | 各路径直接消费硬件图。通用门和工艺映射网表分开验收，直接输出不要求先执行外部综合 |
 | 复用硬件优化 | [CIRCT](https://circt.llvm.org/docs/VerilogGeneration/) 作为可选后端，保留 [Arc](https://circt.llvm.org/docs/Dialects/Arc/) 对照 | 记录转换损耗、版本、体积和失效范围。按[上游建议](https://circt.llvm.org/docs/GettingStarted/)配套验证 LLVM、MLIR 与 CIRCT 修订 |
 
