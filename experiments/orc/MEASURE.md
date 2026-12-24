@@ -34,7 +34,7 @@ taskset -c 13 python3 -m experiments.orc.measure --compiler target/release/xdl -
 - `edit_ms` 在同一路径改写源文件后重新计到第二条输出。每次完整重编译，不开启增量缓存。
 - `peak_kib` 和 `edit_peak_kib` 分别取原版和改动版各个工具调用的 GNU time `%M` 最大值。它反映单进程峰值，不含父进程准备的激励和预期，也不代表进程树的并发内存总量。工具调用的计时包装开销计入墙钟时间。
 
-这组数据包含输入编码差异、Python 逐拍调用及 LLVM 动态库加载。它不能单独推算 JIT 内核吞吐或 Rust 内嵌后的收益。按[路线图](../../docs/roadmap.md#两项可并行的评估)分负载核对 `total_ms` 和逐轮波动，结果全部正确且连续两个长度档稳定胜出才考虑切换。脚本不会自动切换引擎。
+这组数据包含输入编码差异、Python 逐拍调用及 LLVM 动态库加载。它不能单独推算 JIT 内核吞吐或 Rust 内嵌后的收益。按[7d 的引擎选择规则](../../docs/roadmap.md#7d-第一轮系统性性能优化)分负载核对 `total_ms` 和逐轮波动。脚本不会自动切换引擎。
 
 ## 6b 首轮结果
 
