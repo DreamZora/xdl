@@ -1,0 +1,5 @@
+module SubBorrow[W: pos = 8](in a: uint[W], in b: uint[W], in bin: bit, out diff: uint[W], out borrow: bit) {
+    let delta = a -% b
+    drive diff = bin ? (delta -% 1) : delta
+    drive borrow = (a < b) | ((a == b) & bin)
+}

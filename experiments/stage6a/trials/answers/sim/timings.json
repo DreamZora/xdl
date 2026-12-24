@@ -1,0 +1,103 @@
+{
+  "flow": "sim",
+  "clock": "UTC, 1 s resolution. First scheduler observation after dispatch and receipt. Includes message handling and scheduling delays.",
+  "tokens": null,
+  "tasks": {
+    "generate_blend": [
+      {
+        "attempt": 1,
+        "dispatch_utc": "2026-12-24 12:36:04 UTC",
+        "receipt_utc": "2026-12-24 12:36:28 UTC",
+        "elapsed_s": 24,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 5562,
+        "detail": "",
+        "tool_ms": 91.263
+      }
+    ],
+    "generate_pairs": [
+      {
+        "attempt": 1,
+        "dispatch_utc": "2026-12-24 12:36:28 UTC",
+        "receipt_utc": "2026-12-24 12:36:56 UTC",
+        "elapsed_s": 28,
+        "status": "compile",
+        "compiled": false,
+        "width": 1,
+        "passed_samples": 0,
+        "detail": "input.xdl:8:9: E_NAME: expected an identifier, got accept (end column 15)",
+        "tool_ms": 1.67
+      },
+      {
+        "attempt": 2,
+        "dispatch_utc": "2026-12-24 12:37:10 UTC",
+        "receipt_utc": "2026-12-24 12:37:38 UTC",
+        "elapsed_s": 28,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 568,
+        "detail": "",
+        "tool_ms": 19.867
+      }
+    ],
+    "diagnostic_borrow": [
+      {
+        "attempt": 1,
+        "dispatch_utc": "2026-12-24 12:37:38 UTC",
+        "receipt_utc": "2026-12-24 12:37:46 UTC",
+        "elapsed_s": 8,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 844,
+        "detail": "",
+        "tool_ms": 18.683
+      }
+    ],
+    "diagnostic_shift": [
+      {
+        "attempt": 1,
+        "dispatch_utc": "2026-12-24 12:38:17 UTC",
+        "receipt_utc": "2026-12-24 12:38:24 UTC",
+        "elapsed_s": 7,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 568,
+        "detail": "",
+        "tool_ms": 20.679
+      }
+    ],
+    "behavior_distance": [
+      {
+        "attempt": 1,
+        "dispatch_utc": "2026-12-24 12:38:49 UTC",
+        "receipt_utc": "2026-12-24 12:38:59 UTC",
+        "elapsed_s": 10,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 422,
+        "detail": "",
+        "tool_ms": 14.982
+      }
+    ],
+    "behavior_fork": [
+      {
+        "attempt": 1,
+        "dispatch_utc": "2026-12-24 12:39:28 UTC",
+        "receipt_utc": "2026-12-24 12:39:38 UTC",
+        "elapsed_s": 10,
+        "status": "passed",
+        "compiled": true,
+        "width": 65,
+        "passed_samples": 568,
+        "detail": "",
+        "tool_ms": 22.249
+      }
+    ]
+  }
+}

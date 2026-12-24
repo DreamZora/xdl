@@ -1,0 +1,7 @@
+module Distance[W: pos = 8](in a: uint[W], in b: uint[W], out less: bit, out distance: uint[W]) {
+    let sign_a = bit_at(a, W - 1)
+    let sign_b = bit_at(b, W - 1)
+    let lower = (sign_a != sign_b) ? sign_a : (a < b)
+    drive less = lower
+    drive distance = lower ? (b -% a) : (a -% b)
+}

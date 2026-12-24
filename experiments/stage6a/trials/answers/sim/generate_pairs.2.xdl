@@ -1,0 +1,18 @@
+module PairSum[W: pos = 8](in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit, out ready_in: bit, out valid_out: bit, out sum_out: uint[W+1]) {
+  sync rising(clk) reset high(rst) {
+    reg half: bit = 0
+    reg first: uint[W] = 0
+    reg full: bit = 0
+    reg total: uint[W+1] = 0
+    let ready = !full | !half | ready_out
+    let take_data = valid_in & ready
+    let complete = take_data & half
+    next half = half ^ take_data
+    next first = (take_data & !half) ? data_in : first
+    next full = complete | (full & !ready_out)
+    next total = complete ? (first +& data_in) : total
+    drive ready_in = ready
+    drive valid_out = full
+    drive sum_out = full ? total : 0
+  }
+}

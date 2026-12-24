@@ -1,0 +1,12 @@
+module Serial[W: pos = 8](in clk: clock, in rst: bit, in enable: bit, in right: bit, in serial_in: bit, out value: uint[W], out lost: bit) {
+    sync rising(clk) reset high(rst) {
+        reg q: uint[W] = 0
+        reg last: bit = 0
+        let leftward = slice(cat(q, serial_in), W-1, 0)
+        let rightward = slice(cat(serial_in, q), W, 1)
+        next q = enable ? (right ? rightward : leftward) : q
+        next last = enable ? (right ? bit_at(q, 0) : bit_at(q, W-1)) : last
+        drive value = q
+        drive lost = last
+    }
+}
