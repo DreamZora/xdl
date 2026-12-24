@@ -10,6 +10,9 @@ from .verify_rtl import ROOT
 EVENT = (ROOT / "examples/storage/event.xdl").read_text()
 
 
+FIFO = (ROOT / "examples/storage/async_fifo.xdl").read_text()
+
+
 class ChannelTests(unittest.TestCase):
     def test_event_ir(self):
         d = compile_source(EVENT)
@@ -63,3 +66,39 @@ class ChannelTests(unittest.TestCase):
         self.assertEqual(rtl.count("or posedge rst_n)"), 2)
         self.assertIn("posedge clk_src or posedge xdl$src$reset", rtl)
         self.assertIn("negedge clk_dst or posedge xdl$dst$reset", rtl)
+
+    def test_pointer_width_and_payload(self):
+        for depth in (2, 4, 8, 512):
+            d = compile_source(FIFO, {"D": depth, "W": 17})
+            ir = module_ir(d, "async_fifo.xdl")
+            link = ir["channels"]["link"]
+            self.assertEqual(link["mode"], "async_fifo")
+            self.assertEqual((link["depth"], link["width"]), (depth, 17))
+            self.assertEqual(link["gray_pointer_width"], depth.bit_length())
+            self.assertEqual(ir["nodes"][link["payload"]]["signal"], "data_in")
+            self.assertEqual(ir["signals"]["link.data"]["domain"], "dst")
+            self.assertEqual(ir["signals"]["link.data"]["type"], "uint[17]")
+
+    def test_illegal_queue_parameters_and_operands(self):
+        for depth in (1, 3, 5, 9):
+            with self.subTest(depth=depth), self.assertRaisesRegex(ValueError, "E_CHANNEL.*depth"):
+                compile_source(FIFO, {"D": depth})
+        for before, after, code in (
+            ("async_fifo[W, D]", "async_fifo[0, D]", "E_CHANNEL"),
+            ("valid_in, data_in)", "valid_in, valid_in)", "E_TYPE"),
+            ("valid_in, data_in)", "valid_in, link.data)", "E_CDC"),
+            ("valid_in, data_in)", "valid_in)", "E_SYNTAX"),
+            ("link.data", "data_in", "E_CDC"),
+            ("link.data", "link.valid", "E_TYPE"),
+        ):
+            with self.subTest(after=after), self.assertRaisesRegex(ValueError, code):
+                compile_source(FIFO.replace(before, after))
+
+    def test_invalid_payload_in_ir(self):
+        d = compile_source(FIFO)
+        link = d.channels["link"]
+        for bad in (replace(link, depth=3), replace(link, payload=None),
+                    replace(link, payload=link.offer), replace(link, payload=d.drives["data_out"])):
+            d.channels["link"] = bad
+            with self.assertRaisesRegex(ValueError, "E_IR"):
+                verify(d)

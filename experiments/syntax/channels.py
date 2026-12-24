@@ -11,15 +11,20 @@ class Channel:
     mode: str
     source: str
     destination: str
+    width: int | None = None
+    depth: int = 1
     offer: Expr | None = None
+    payload: Expr | None = None
     accept: Expr | None = None
 
     def outputs(self):
         yield "ready", "bit", self.source
         yield "valid", "bit", self.destination
+        if self.width is not None:
+            yield "data", self.width, self.destination
 
     def operands(self):
-        return (self.offer, self.accept)
+        return (arg for arg in (self.offer, self.payload, self.accept) if arg is not None)
 
     def check(self, domains, code):
         src, dst = domains.get(self.source), domains.get(self.destination)
@@ -28,7 +33,15 @@ class Channel:
         if (not src.async_sync or not dst.async_sync or src.reset != dst.reset or
                 src.active_high != dst.active_high):
             self.at.error(code, "both endpoints require the same async_sync reset and polarity")
-        if self.mode != "event_bridge":
+        if self.mode == "async_fifo":
+            if type(self.width) is not int or self.width < 1:
+                self.at.error(code, f"expected positive async_fifo width, got {self.width}")
+            if type(self.depth) is not int or self.depth < 2 or self.depth & (self.depth - 1):
+                self.at.error(code, f"expected power-of-two async_fifo depth >= 2, got {self.depth}")
+        elif self.mode == "event_bridge":
+            if self.width is not None or self.depth != 1:
+                self.at.error(code, "event_bridge has one slot without payload")
+        else:
             self.at.error(code, f"unsupported channel {self.mode}")
 
 
@@ -37,12 +50,21 @@ def declarations(p):
         at = p.here
         name = p.name(declare=True)
         p.need(":")
-        mode = p.need("event_bridge")
+        mode = p.here
+        width, depth = None, 1
+        if p.eat("async_fifo"):
+            p.need("[")
+            width = p.constant()
+            p.need(",")
+            depth = p.constant()
+            p.need("]")
+        else:
+            p.need("event_bridge")
         p.need("from")
         src = p.name()
         p.need("to")
         dst = p.name()
-        ch = Channel(at, mode.text, src, dst)
+        ch = Channel(at, mode.text, src, dst, width, depth)
         ch.check(p.design.domains, "E_CHANNEL")
         p.design.channels[name] = ch
         for field, kind, domain in ch.outputs():
@@ -69,6 +91,9 @@ def endpoints(p):
         p.need("(")
         if sending:
             ch.offer = p.typed("bit")
+            if ch.width is not None:
+                p.need(",")
+                ch.payload = p.typed(ch.width)
         else:
             ch.accept = p.typed("bit")
         p.need(")")

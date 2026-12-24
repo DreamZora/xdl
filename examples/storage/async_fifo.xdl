@@ -1,0 +1,19 @@
+module AsyncFifo[W: pos = 8, D: pos = 4](
+    in clk_src: clock, in clk_dst: clock, in rst_n: reset,
+    in valid_in: bit @src, in data_in: uint[W] @src, out ready_in: bit @src,
+    in ready_out: bit @dst, out valid_out: bit @dst, out data_out: uint[W] @dst
+) {
+    domain src = rising(clk_src) reset async_sync low(rst_n)
+    domain dst = falling(clk_dst) reset async_sync low(rst_n)
+    channel link: async_fifo[W, D] from src to dst
+
+    sync src {
+        send link(valid_in, data_in)
+        drive ready_in = link.ready
+    }
+    sync dst {
+        accept link(ready_out)
+        drive valid_out = link.valid
+        drive data_out = link.data
+    }
+}

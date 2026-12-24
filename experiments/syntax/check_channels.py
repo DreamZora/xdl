@@ -162,15 +162,20 @@ def verify(work, module, width, depth, rtl):
         raise RuntimeError("channel testbench did not finish")
     run(work, "yosys", "-q", "-p",
         f"read_verilog -sv dut.sv; hierarchy -check -top {module}; flatten; proc; opt; "
-        "memory_collect; write_json before.json; "
+        "memory_collect; check -assert; write_json before.json; "
         f"synth -top {module} -noabc; check -assert; write_json after.json")
 
-    def counts(file):
-        cells = json.loads((work / file).read_text())["modules"][module]["cells"]
-        return Counter(cell["type"] for cell in cells.values())
+    def netlist(file):
+        return json.loads((work / file).read_text())["modules"][module]["cells"].values()
 
-    memories = counts("before.json")["$mem_v2"]
-    cells = counts("after.json")
+    fields = ("SIZE", "WIDTH", "RD_PORTS", "WR_PORTS", "RD_CLK_ENABLE", "WR_CLK_ENABLE")
+    shapes = [tuple(int(c["parameters"][key], 2) for key in fields)
+              for c in netlist("before.json") if c["type"] == "$mem_v2"]
+    expected = [] if module == "EventBridge" else [(depth, width, 1, 1, 0, 1)]
+    if shapes != expected:
+        raise RuntimeError(f"expected memory {expected}, got {shapes}")
+    memories = len(shapes)
+    cells = Counter(cell["type"] for cell in netlist("after.json"))
     flops = sum(v for k, v in cells.items() if "DFF" in k)
     return f"memories={memories}, cells={sum(cells.values())}, DFFs={flops}"
 
@@ -178,6 +183,7 @@ def verify(work, module, width, depth, rtl):
 def main():
     examples = ROOT / "examples/storage"
     jobs = [("event", "EventBridge", 1, 1)]
+    jobs.extend(("async_fifo", "AsyncFifo", w, d) for d in (2, 4, 8) for w in (1, 8, 17))
     with TemporaryDirectory() as tmp:
         for name, module, width, depth in jobs:
             label = f"{module} W={width} D={depth}" if name != "event" else module

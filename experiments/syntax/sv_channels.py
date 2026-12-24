@@ -1,6 +1,5 @@
 """Lower a checked channel to two local state machines with registered crossings."""
 
-
 from typing import NamedTuple
 
 
@@ -39,6 +38,9 @@ def emit(name, ch, timing, expression):
         f"    wire {push} = {ready} && {expression(ch.offer)};",
         f"    wire {pop} = {valid} && {expression(ch.accept)};",
     ]
+    if ch.mode == "async_fifo":
+        lines.extend(fifo(name, prefix, ch, src, dst, expression(ch.payload)))
+        return lines
     req, ack = prefix + "req", prefix + "ack"
     seen_req, seen_ack = prefix + "seen_req", prefix + "seen_ack"
     lines.append(f"    reg {req}, {ack};")
@@ -55,5 +57,46 @@ def emit(name, ch, timing, expression):
         f"        if ({dst.reset}) {ack} <= 0;",
         f"        else if ({pop}) {ack} <= {seen_req};",
         "    end",
+    ]
+    return lines
+
+
+def pointer(base, bits, advance, timing):
+    # Gray is registered next to its binary counterpart. Never cross the
+    # combinational XOR or re-encode a sampled binary bus in the peer domain.
+    return [
+        f"    reg [{bits-1}:0] {base}, {base}_gray;",
+        f"    wire [{bits-1}:0] {base}_next = {base} + 1'b1;",
+        f"    always @({timing.trigger}) begin",
+        f"        if ({timing.reset}) begin",
+        f"            {base} <= 0;",
+        f"            {base}_gray <= 0;",
+        f"        end else if ({advance}) begin",
+        f"            {base} <= {base}_next;",
+        f"            {base}_gray <= {base}_next ^ ({base}_next >> 1);",
+        "        end",
+        "    end",
+    ]
+
+
+def fifo(name, prefix, ch, src, dst, payload):
+    bits = ch.depth.bit_length()  # address + wrap bit
+    w, r = prefix + "w", prefix + "r"
+    seen_w, seen_r = prefix + "seen_w", prefix + "seen_r"
+    mem = prefix + "words"
+    # Pointers a full lap apart differ in the top two Gray bits, even for D=2.
+    invert = 3 << (bits - 2)
+    lines = pointer(w, bits, prefix + "push", src) + pointer(r, bits, prefix + "pop", dst)
+    lines.extend(synchronize(seen_r, r + "_gray", src, bits))
+    lines.extend(synchronize(seen_w, w + "_gray", dst, bits))
+    lines += [
+        f"    assign {name}$ready = !{src.reset} && {prefix}dst_up && "
+        f"({w}_gray != ({seen_r} ^ {bits}'d{invert}));",
+        f"    assign {name}$valid = !{dst.reset} && {prefix}src_up && ({r}_gray != {seen_w});",
+        f"    reg [{ch.width-1}:0] {mem} [0:{ch.depth-1}];",
+        f"    always @({src.edge}) begin",
+        f"        if ({prefix}push) {mem}[{w}[{bits-2}:0]] <= {payload};",
+        "    end",
+        f"    assign {name}$data = {name}$valid ? {mem}[{r}[{bits-2}:0]] : {ch.width}'d0;",
     ]
     return lines

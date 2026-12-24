@@ -82,8 +82,12 @@ def module_ir(design: Design, source):
             data["channels"][name] = {
                 "mode": ch.mode, "at": location(ch.at), "source": ch.source,
                 "destination": ch.destination, "offer": ids[ch.offer], "accept": ids[ch.accept],
-                "stages": 2, "reset": "flush_both", "depth": 1,
+                "stages": 2, "reset": "flush_both", "depth": ch.depth,
             }
+            if ch.payload is not None:
+                data["channels"][name].update(
+                    payload=ids[ch.payload], width=ch.width, gray_pointer_width=ch.depth.bit_length()
+                )
     if design.instances:
         data["instances"] = {}
         for name, inst in design.instances.items():

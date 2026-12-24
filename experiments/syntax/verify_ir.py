@@ -97,7 +97,8 @@ def verify(d: Design):
     for name, ch in d.channels.items():
         ch.check(d.domains, "E_IR")
         if (name not in d.locations or name in taken or
-                ch.offer is None or ch.accept is None):
+                ch.offer is None or ch.accept is None or
+                (ch.payload is None) != (ch.width is None)):
             ch.at.error("E_IR", f"invalid endpoints for {name}")
         taken.add(name)
         for field, kind, domain in ch.outputs():
@@ -160,6 +161,8 @@ def verify(d: Design):
     for name, ch in d.channels.items():
         check(f"{name}.ready", ch.offer, "bit")
         check(f"{name}.valid", ch.accept, "bit")
+        if ch.payload is not None:
+            check(f"{name}.ready", ch.payload, ch.width)
     for name, expr in d.updates.items():
         check(name, expr, d.registers[name])
         domain = d.domains[d.owners[name]]
