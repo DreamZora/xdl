@@ -54,6 +54,23 @@ def module_ir(design: Design, source):
         },
         "signals": signals, "nodes": nodes,
     }
+    if design.memories:
+        data["memories"] = {}
+        for name, ram in design.memories.items():
+            r, w = ram.read, ram.write
+            signals[r.name] = {
+                "role": "read_port", "type": label(ram.width), "width": ram.width,
+                "domain": ram.domain, "at": location(design.locations[r.name]),
+            }
+            data["memories"][name] = {
+                "width": ram.width, "depth": ram.depth, "at": location(ram.at),
+                "domain": ram.domain, "address_width": ram.address_width,
+                "read": {"mode": r.mode, "latency": int(r.mode != "read_now"),
+                         "address": ids[r.address], "enable": ids.get(r.enable),
+                         "result": r.name, "at": location(r.at)},
+                "write": {"address": ids[w.address], "data": ids[w.data],
+                          "enable": ids[w.enable], "mask": ids.get(w.mask), "at": location(w.at)},
+            }
     if design.instances:
         data["instances"] = {}
         for name, inst in design.instances.items():

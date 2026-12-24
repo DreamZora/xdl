@@ -15,6 +15,7 @@ LEX = re.compile(
 KEYWORDS = set("""
 module inst in out pos where const domain none async sync rising falling both reset high low latch follow reg let state step if else
 comb emit next drive clock bit uint bits exact_div bit_at slice cat async_sync sync_level
+ram depth port read_old read_new read_now write
 """.split())
 PRECEDENCE = {
     "|": 2, "^": 3, "&": 4,

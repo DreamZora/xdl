@@ -1,5 +1,6 @@
 """Render a checked XDL design without changing its timing or expression types."""
 
+from . import sv_memory
 from .ir import Expr, width
 from .names import sv_id
 
@@ -82,6 +83,8 @@ def emit(design, *, simulation=False, symbol=None):
     for n, kind in design.registers.items():
         attr = '(* ASYNC_REG = "TRUE" *) ' if n in async_regs else ""
         lines.append(f"    {attr}reg {decl(n, width(kind))};")
+    for name, ram in design.memories.items():
+        lines.extend(sv_memory.declare(name, ram))
     for name, inst in design.instances.items():
         for port in inst.signature.outputs:
             lines.append(f"    wire {decl(name + '$' + port.name, width(port.kind))};")
@@ -103,9 +106,11 @@ def emit(design, *, simulation=False, symbol=None):
         for n, value in design.drives.items():
             lines.append(f"    assign {sv_id(n)} = {expression(value)};")
     for key, domain in design.domains.items():
-        trigger = clock_trigger(domain, simulation)
+        trigger = edge = clock_trigger(domain, simulation)
+        cond = None
         names = [n for n in design.registers if design.owners[n] == key]
-        if not names:
+        memories = [(n, r) for n, r in design.memories.items() if r.domain == key]
+        if not names and not memories:
             continue
         if domain.async_sync:
             cond, release = release_chain(domain, key, trigger)
@@ -113,6 +118,10 @@ def emit(design, *, simulation=False, symbol=None):
             trigger += f" or posedge {cond}"
         elif domain.reset:
             cond = ("" if domain.active_high else "!") + sv_id(domain.reset)
+        for name, ram in memories:
+            lines.extend(sv_memory.emit(name, ram, edge, trigger, cond, expression))
+        if not names:
+            continue
         lines.append(f"    always @({trigger}) begin")
         if domain.reset:
             lines.append(f"        if ({cond}) begin")

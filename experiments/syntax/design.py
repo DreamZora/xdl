@@ -5,6 +5,7 @@ from itertools import chain
 
 from .constraints import Constraint
 from .ir import Expr, Kind, Token, nodes
+from .memory import Ram
 
 
 @dataclass(frozen=True)
@@ -79,6 +80,7 @@ class Design:
     owners: dict[str, str] = field(default_factory=dict)
     latch: Latch | None = None
     registers: dict[str, Kind] = field(default_factory=dict)
+    memories: dict[str, Ram] = field(default_factory=dict)
     instances: dict[str, Instance] = field(default_factory=dict)
     synchronizers: dict[str, LevelSync] = field(default_factory=dict)
     initial: dict[str, Expr] = field(default_factory=dict)
@@ -95,7 +97,8 @@ class Design:
 
     def nodes(self):
         arguments = (arg for inst in self.instances.values() for arg in inst.inputs.values())
-        return nodes(chain(arguments, self.wires.values(), self.initial.values(),
+        ports = (arg for ram in self.memories.values() for arg in ram.operands())
+        return nodes(chain(arguments, ports, self.wires.values(), self.initial.values(),
                            self.updates.values(), self.drives.values()))
 
     @property

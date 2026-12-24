@@ -2,6 +2,7 @@
 
 from .clocked import clocked
 from .instances import parse_instance
+from .memory import declarations, read_port, writes
 from .parser import Parser, tokenize
 from .step import state, step
 
@@ -53,10 +54,16 @@ def compile_source(text, params=None):
 
 
 def bindings(p):
+    declarations(p)
     p.bindings()
-    while p.eat("inst"):
-        yield from parse_instance(p)
+    while p.here.text in ("inst", "port"):
+        if p.eat("inst"):
+            yield from parse_instance(p)
+        else:
+            p.need("port")
+            read_port(p)
         p.bindings()
+    writes(p)
 
 
 def body(p):

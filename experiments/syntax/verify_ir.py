@@ -93,6 +93,19 @@ def verify(d: Design):
             if d.owners.get(source) != owner and crossings.get(name) != source:
                 node.at.error("E_IR", f"unchecked crossing from {source} to {name}")
 
+    ports = {}
+    for name, ram in d.memories.items():
+        domain = d.domains.get(ram.domain)
+        if (not domain or domain.edge == "both" or d.owners.get(name) != ram.domain or
+                not ram.read or not ram.write or ram.depth < 1 or ram.width < 1):
+            ram.at.error("E_IR", f"invalid RAM {name}")
+        r = ram.read
+        if (r.mode not in ("read_now", "read_old", "read_new") or
+                (r.enable is None) != (r.mode == "read_now") or
+                d.owners.get(r.name) != ram.domain or r.name not in d.locations or r.name in ports):
+            r.at.error("E_IR", f"invalid read port for {name}")
+        ports[r.name] = ram
+
     # Only earlier lets are visible. Registers are cuts, so feedback through
     # old state is legal while a self-referential combinational wire is not.
     for name in d.locations:
@@ -100,6 +113,12 @@ def verify(d: Design):
             expr = d.wires[name]
             check(name, expr, expr.kind)
             readable[name] = expr.kind
+        elif name in ports:
+            ram = ports[name]
+            check(name, ram.read.address, ram.address_width)
+            if ram.read.enable:
+                check(name, ram.read.enable, "bit")
+            readable[name] = ram.width
         elif name in d.instances:
             inst = d.instances[name]
             owner = d.owners.get(name)
@@ -115,6 +134,14 @@ def verify(d: Design):
                 if d.owners.get(full) != owner:
                     inst.at.error("E_IR", f"invalid domain for {full}")
                 readable[full] = port.kind
+    for name, ram in d.memories.items():
+        w = ram.write
+        check(name, w.address, ram.address_width)
+        check(name, w.data, ram.width)
+        check(name, w.enable, "bit")
+        if w.mask:
+            check(name, w.mask, ram.width)
+
     for name, expr in d.updates.items():
         check(name, expr, d.registers[name])
         domain = d.domains[d.owners[name]]
