@@ -25,6 +25,8 @@ python3 -m unittest discover -s experiments/syntax -t .
 
 第一条命令输出默认 50 MHz 时钟、1 Hz 亮灭周期的 SystemVerilog。第二条把半周期缩短为 3 拍。可加 `-o blink.sv` 保存输出。频率必须是正整数且可精确分频。
 
+[第四阶段输出规划](docs/compiler-evaluation.md#第四阶段输出规划)将同时支持 Verilog-2001（`.v`）和 SystemVerilog（`.sv`），另行评估直接导出 Yosys RTLIL（`.il`）。当前 RTL 仅生成 SystemVerilog，`-o` 指定的扩展名不会切换格式。
+
 ## 查看硬件 IR
 
 三种语法共用[带类型的硬件 IR](docs/ir.md)。可用下面的命令检查参数展开后的位宽、操作数、时钟域和源码位置。默认仍输出 RTL。

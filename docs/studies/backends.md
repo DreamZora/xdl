@@ -1,6 +1,6 @@
 # 从 XDL 时序语义到 RTL、门级与仿真
 
-**建议先把时钟事件和状态边界留在电路中间表示（IR）里。** RTL、网表和仿真可以从同一份已检查的电路分支生成。仓库已有 SystemVerilog 输出和外部工具回归。[现有 LLVM 实验](../compiler-evaluation.md)只验证位运算，下面的 CIRCT 接入、直接门级和原生仿真均为方案，未在本仓库实测。
+**建议先把时钟事件和状态边界留在电路中间表示（IR）里。** RTL、网表和仿真可以从同一份已检查的电路分支生成。仓库已有 SystemVerilog 输出和外部工具回归。[第四阶段规划](../compiler-evaluation.md#第四阶段输出规划)将 Verilog-2001 `.v` 和 SystemVerilog `.sv` 并列为支持目标。[现有 LLVM 实验](../compiler-evaluation.md)只验证位运算，下面的 CIRCT 接入、直接门级和原生仿真均为方案，未在本仓库实测。
 
 ## 哪些语义必须由 XDL 保留
 
@@ -10,11 +10,13 @@
 - 区分边沿寄存器、透明锁存器与双沿更新同一状态。负沿可在目标支持时用极性位表达。双沿状态若没有等价目标原语，保留行为模型并拒绝综合，拆成两个单沿寄存器会改变状态数量和反馈路径。
 - 在电路层确定读取旧值、提交新值的时刻，再向 LLVM 生成仿真计算。位宽和异常边界也要先定义，例如 [LLVM 右移](https://llvm.org/docs/LangRef.html#lshr-instruction)在移位量达到位宽时产生 poison。若 XDL 要求返回零，需要显式保护。
 
-## 两条输出路径
+## RTL、门级与综合接口
 
 **RTL。** [CIRCT 的 Verilog 导出器](https://circt.llvm.org/docs/VerilogGeneration/)负责关键字冲突、名称和下游方言兼容。可将它与现有直接输出器并行对照。每种配置都保留源位置映射，验证同样的输入向量和复位时序，不能用输出格式选项改变电路行为。
 
-**门级。** [circt-synth 手册](https://circt.llvm.org/docs/Tools/circt-synth/)目前只承诺组合逻辑综合，默认产生与门和反相边组成的图。若选这条路，需要在寄存器和锁存器处切分组合逻辑，保存状态单元、使能及复位，再重连网表。另一条可试路径是从 XDL 直接生成 [Yosys RTLIL](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/more_scripting/load_design.html)，跳过 SystemVerilog 的写出和重解析。RTLIL 仍是中间表示。
+**门级。** [circt-synth 手册](https://circt.llvm.org/docs/Tools/circt-synth/)目前只承诺组合逻辑综合，默认产生与门和反相边组成的图。若选这条路，需要在寄存器和锁存器处切分组合逻辑，保存状态单元、使能及复位，再重连网表。
+
+**综合接口评估。** 计划从 XDL 硬件 IR 直接生成 [Yosys RTLIL](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/more_scripting/load_design.html) 文件 `.il`，用 `read_rtlil` 读回，和两种 RTL 入口走相同的综合流程。按[评估条件](../compiler-evaluation.md#rtlil-评估)记录结果，再决定是否正式支持。RTLIL 仍是中间表示。
 
 [Yosys 单元手册](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cell/word_reg.html)区分 `$adff`、`$dlatch`，还区分复位优先的 `$sdffe` 和使能优先的 `$sdffce`。映射错误可能只在禁能与复位重叠时暴露。交付工艺网表还应固定目标库，按[映射流程](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/synthesis/techmap_synth.html)检查触发器和组合门覆盖，列出残留的未映射单元。
 
