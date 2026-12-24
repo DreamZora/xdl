@@ -8,13 +8,27 @@ use crate::{Error, Result, Span};
 use names::{ident, source_path};
 use std::fmt::Write;
 
+/// Emit a standalone module. Use Build::rtl for all definitions of a project.
 pub fn emit(d: &Design, target: &str, comments: bool) -> Result<String> {
-    emit_definition(d, &d.module, target, comments, false)
+    standalone(d, target, comments, false)
 }
 
 /// Permit behavioral RTL for dual-edge updates. Never use this path for synthesis.
 pub fn emit_sim(d: &Design, target: &str, comments: bool) -> Result<String> {
-    emit_definition(d, &d.module, target, comments, true)
+    standalone(d, target, comments, true)
+}
+
+fn standalone(d: &Design, target: &str, comments: bool, simulation: bool) -> Result<String> {
+    // A caller without its children would leave unresolved modules. The
+    // execution graph instead contains qualified slots and loses call sites.
+    if !d.instances.is_empty() || d.signals.iter().any(|s| s.name.contains('.')) {
+        return Err(Error::new(
+            d.at,
+            "E_TARGET",
+            "use Build::rtl to emit a complete project",
+        ));
+    }
+    emit_definition(d, &d.module, target, comments, simulation)
 }
 
 /// The top retains its XDL name. Each child is emitted once per specialization.
