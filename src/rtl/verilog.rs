@@ -1,0 +1,91 @@
+//! Verilog-2001 has no size casts. A temporary wire fixes the width of
+//! every arithmetic result and slice before its parent can consume it.
+use super::{decl, Rtl};
+use crate::ir::{Bin, Design, Node, Op, Role, Type};
+use std::collections::HashMap;
+
+pub(super) fn sized_op(node: &Node) -> Option<&'static str> {
+    Some(match node.op {
+        Op::Binary(Bin::AddWrap, ..) => "add",
+        Op::Binary(Bin::SubWrap, ..) => "sub",
+        Op::Binary(Bin::AddWide, ..) => "add_wide",
+        Op::Slice { .. } if node.ty == Type::Bit => "bit",
+        Op::Slice { .. } => "slice",
+        _ => return None,
+    })
+}
+
+// Walk the graph once in reverse topological order. Shared subexpressions
+// inherit one consumer's name; assignment roots keep their original name.
+fn destinations(d: &Design) -> Vec<Option<&str>> {
+    let mut owners = vec![None; d.nodes.len()];
+    for s in &d.signals {
+        let owner = Some(s.name.as_str());
+        match s.role {
+            Role::Let { bind } => owners[bind] = owner,
+            Role::Output { drive } => owners[drive] = owner,
+            Role::Reg { reset, next } => {
+                owners[reset] = owner;
+                owners[next] = owner;
+            }
+            _ => {}
+        }
+    }
+    for (id, node) in d.nodes.iter().enumerate().rev() {
+        let Some(name) = owners[id] else { continue };
+        let mut mark = |arg: usize| {
+            owners[arg].get_or_insert(name);
+        };
+        match node.op {
+            Op::Ref(_) | Op::Const(_) => {}
+            Op::Not(arg) | Op::Slice { value: arg, .. } => mark(arg),
+            Op::Binary(_, left, right) => {
+                mark(left);
+                mark(right);
+            }
+            Op::Mux(cond, yes, no) => {
+                mark(cond);
+                mark(yes);
+                mark(no);
+            }
+        }
+    }
+    owners
+}
+
+impl Rtl {
+    pub(super) fn verilog_wires(&mut self, d: &Design) {
+        use std::fmt::Write;
+
+        // Declare all user signals before their first use by a temporary.
+        for s in &d.signals {
+            if matches!(s.role, Role::Let { .. }) {
+                write!(self.text, "    wire {};", decl(&s.name, s.ty.width())).unwrap();
+                self.end_line(s.at);
+            }
+        }
+        let mut counts = HashMap::new();
+        for (id, owner) in destinations(d).into_iter().enumerate() {
+            let node = &d.nodes[id];
+            let (Some(owner), Some(op)) = (owner, sized_op(node)) else {
+                continue;
+            };
+            let count = counts.entry((owner, op)).or_insert(0);
+            *count += 1;
+            let mut name = format!("{owner}${op}");
+            if *count > 1 {
+                write!(name, "${count}").unwrap();
+            }
+            write!(self.text, "    wire {} = ", decl(&name, node.ty.width())).unwrap();
+            self.expression(d, id);
+            self.text.push(';');
+            self.end_line(node.at);
+            self.aliases.as_mut().unwrap()[id] = Some(name);
+        }
+        for s in &d.signals {
+            if let Role::Let { bind } = s.role {
+                self.assign(d, s, bind, false);
+            }
+        }
+    }
+}

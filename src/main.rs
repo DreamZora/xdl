@@ -6,7 +6,7 @@ use std::io::{self, Write};
 use std::process::ExitCode;
 
 const USAGE: &str =
-    "Usage: xdl FILE [-P NAME=VALUE]... [--emit sv|ir] [--no-source-comments] [-o FILE]";
+    "Usage: xdl FILE [-P NAME=VALUE]... [--emit sv|v|ir] [--no-source-comments] [-o FILE]";
 
 fn run() -> Result<(), String> {
     let mut args = env::args().skip(1);

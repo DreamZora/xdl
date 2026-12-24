@@ -1,5 +1,6 @@
 //! Direct RTL output from a checked, single-module hardware graph.
 mod names;
+mod verilog;
 
 use crate::ir::{Bin, Design, Domain, Id, Op, ResetMode, Role, Signal};
 use crate::{Error, Result, Span};
@@ -7,7 +8,7 @@ use names::{ident, source_path};
 use std::fmt::Write;
 
 pub fn emit(d: &Design, target: &str, comments: bool) -> Result<String> {
-    if target != "sv" {
+    if !matches!(target, "sv" | "v") {
         return Err(Error::new(
             d.at,
             "E_TARGET",
@@ -42,14 +43,19 @@ pub fn emit(d: &Design, target: &str, comments: bool) -> Result<String> {
     let mut rtl = Rtl {
         text: String::new(),
         comments,
+        aliases: (target == "v").then(|| vec![None; d.nodes.len()]),
     };
     rtl.header(d);
-    for s in &d.signals {
-        if let Role::Let { bind } = s.role {
-            write!(rtl.text, "    wire {} = ", decl(&s.name, s.ty.width())).unwrap();
-            rtl.expression(d, bind);
-            rtl.text.push(';');
-            rtl.end_line(s.at);
+    if target == "v" {
+        rtl.verilog_wires(d);
+    } else {
+        for s in &d.signals {
+            if let Role::Let { bind } = s.role {
+                write!(rtl.text, "    wire {} = ", decl(&s.name, s.ty.width())).unwrap();
+                rtl.expression(d, bind);
+                rtl.text.push(';');
+                rtl.end_line(s.at);
+            }
         }
     }
     for s in &d.signals {
@@ -74,6 +80,7 @@ fn decl(name: &str, width: usize) -> String {
 struct Rtl {
     text: String,
     comments: bool,
+    aliases: Option<Vec<Option<String>>>,
 }
 
 impl Rtl {
@@ -178,10 +185,12 @@ impl Rtl {
         let width = node.ty.width();
         // Preserve XDL's result width before any surrounding operation can
         // change the evaluation width, e.g. wrapping add inside widening add.
-        if matches!(
-            node.op,
-            Op::Binary(Bin::AddWrap | Bin::SubWrap | Bin::AddWide, ..) | Op::Slice { .. }
-        ) {
+        if let Some(aliases) = &self.aliases {
+            if let Some(name) = &aliases[id] {
+                self.text.push_str(name);
+                return;
+            }
+        } else if verilog::sized_op(node).is_some() {
             write!(self.text, "{width}'").unwrap();
         }
         match &node.op {
@@ -230,3 +239,6 @@ impl Rtl {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

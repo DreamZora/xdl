@@ -59,7 +59,7 @@ const KEYWORDS: &[&str] = &[
     "realtime", "ref", "reg", "reject_on", "release", "repeat", "restrict", "return", "rnmos",
     "rpmos", "rtran", "rtranif0", "rtranif1", "s_always", "s_eventually", "s_nexttime",
     "s_until", "s_until_with", "scalared", "sequence", "shortint", "shortreal", "showcancelled",
-    "signed", "small", "solve", "specify", "specparam", "static", "string", "strong", "strong0",
+    "signed", "small", "soft", "solve", "specify", "specparam", "static", "string", "strong", "strong0",
     "strong1", "struct", "super", "supply0", "supply1", "sync_accept_on", "sync_reject_on",
     "table", "tagged", "task", "this", "throughout", "time", "timeprecision", "timeunit",
     "tran", "tranif0", "tranif1", "tri", "tri0", "tri1", "triand", "trior", "trireg", "type",
@@ -77,6 +77,7 @@ mod tests {
         assert!(KEYWORDS.windows(2).all(|pair| pair[0] < pair[1]));
         assert_eq!(ident("always"), "\\always ");
         assert_eq!(ident("always_ff"), "\\always_ff ");
+        assert_eq!(ident("soft"), "\\soft ");
         assert_eq!(ident("Always"), "Always");
         assert_eq!(ident("wire$add"), "wire$add");
     }
