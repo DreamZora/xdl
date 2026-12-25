@@ -1,5 +1,5 @@
-//! Exact primary-clock requirements. A constraint never changes the circuit's
-//! trigger edge or supplies a simulation stimulus.
+//! Exact clock bindings and I/O budgets. A constraint never changes the
+//! circuit's trigger edge or supplies a simulation stimulus.
 
 mod bind;
 mod hierarchy;

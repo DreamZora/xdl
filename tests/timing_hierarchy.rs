@@ -183,10 +183,22 @@ fn module_constraints_evaluate_constants_per_specialization() {
     for clause in ["require hz(HZ) == frequency(clk)", "clock clk = hz(HZ)"] {
         let text = format!("timing for Lane {{ {clause} }}");
         let narrow = text.replace("Lane", "Pair.narrow");
-        check(&mut p, &src, &[BOARD, ("lane.xdlt", &narrow)]).unwrap();
+        let report = check(&mut p, &src, &[BOARD, ("lane.xdlt", &narrow)])
+            .unwrap()
+            .timing_json();
+        let source = &binding(&report, "Pair.narrow")["sources"][0];
+        assert_eq!(source["operand"], "HZ");
+        assert_eq!(source["defined_at"]["line"], 4);
+        assert_eq!(source["expected_hz"], "50000000");
         let err = check(&mut p, &src, &[BOARD, ("lane.xdlt", &text)]).unwrap_err();
         assert_eq!(err.code, "E_TIMING_CONFLICT", "{err:?}");
-        for part in ["Pair.wide", "top.xdl:8:14", "100000000Hz", "50000000Hz"] {
+        for part in [
+            "Pair.wide",
+            "top.xdl:8:14",
+            "100000000Hz",
+            "50000000Hz",
+            "defined at lane.xdl:4:",
+        ] {
             assert!(err.message.contains(part), "{err:?}");
         }
     }
@@ -269,4 +281,41 @@ fn single_module_project_reports_the_same_top_level_constraints() {
     assert_eq!(report["requirements"][0]["expected_hz"], "50000000");
     assert_eq!(report["clocks"][0]["sources"].as_array().unwrap().len(), 3);
     assert_eq!(report["unconstrained_io"], json!(["rst", "led"]));
+}
+
+#[test]
+fn repeated_constraints_are_bounded_across_instances_and_do_not_poison_the_cache() {
+    // A small DAG with 512 leaf instances and 129 checks per leaf.
+    let mut src = pair();
+    let mut child = "Lane".to_string();
+    for depth in 0..9 {
+        let name = format!("Branch{depth}");
+        let parent = format!(
+            "module {name}[W: pos = 4](
+    in clk: clock, in rst: reset, in run: bit, out data: uint[W]
+) {{
+    sync rising(clk) reset high(rst) {{
+        inst first = {child}[W = W](clk = clk, rst = rst, run = run)
+        inst second = {child}[W = W](clk = clk, rst = rst, run = run)
+        drive data = first.data ^ second.data
+    }}
+}}"
+        );
+        let file = if depth == 8 {
+            "top.xdl".into()
+        } else {
+            format!("{name}.xdl")
+        };
+        src.insert(file, parent);
+        child = name;
+    }
+    let board = ("top.xdlt", "timing for Branch8 { clock clk = 20ns }");
+    let many = format!("timing for Lane {{\n{}}}", "clock clk = 20ns\n".repeat(129));
+    let mut project = Project::default();
+    check(&mut project, &src, &[board]).unwrap();
+    let error = check(&mut project, &src, &[board, ("many.xdlt", &many)]).unwrap_err();
+    assert_eq!(error.code, "E_LIMIT", "{error:?}");
+    assert_eq!(error.source.as_deref(), Some("many.xdlt"));
+    assert!(error.message.contains("65536 child constraints"));
+    assert!(!check(&mut project, &src, &[board]).unwrap().timing_rebound);
 }

@@ -128,6 +128,26 @@ impl<'a> Site<'a> {
                 },
             };
             let check = match entry {
+                Timing::Require { hz, .. }
+                | Timing::Clock {
+                    spec: ClockSpec::Hertz(hz),
+                    ..
+                } => {
+                    let freq = hertz(hz, &unit.constants)?;
+                    let defined_at = module
+                        .params
+                        .iter()
+                        .chain(&module.constants)
+                        .find(|(n, _)| n.text == hz.text)
+                        .map(|(n, _)| n.at);
+                    ClockCheck {
+                        origin,
+                        period: freq.period(),
+                        waveform: None,
+                        operand: Some(hz.text.clone()),
+                        defined_at,
+                    }
+                }
                 Timing::Clock { spec, .. } => {
                     let wave = waveform(spec, &unit.constants)?;
                     let explicit = matches!(
@@ -143,22 +163,6 @@ impl<'a> Site<'a> {
                         waveform: explicit.then_some(wave),
                         operand: None,
                         defined_at: None,
-                    }
-                }
-                Timing::Require { hz, .. } => {
-                    let freq = hertz(hz, &unit.constants)?;
-                    let defined_at = module
-                        .params
-                        .iter()
-                        .chain(&module.constants)
-                        .find(|(n, _)| n.text == hz.text)
-                        .map(|(n, _)| n.at);
-                    ClockCheck {
-                        origin,
-                        period: freq.period(),
-                        waveform: None,
-                        operand: Some(hz.text.clone()),
-                        defined_at,
                     }
                 }
                 Timing::Io(_) => unreachable!(),
@@ -203,6 +207,7 @@ impl<'a> Site<'a> {
         ir: &mut TimingIr,
         files: &[File<'_>],
         matched: &mut BTreeSet<usize>,
+        remaining_checks: &mut usize,
     ) -> Result<()> {
         let symbol = &self.call.definition;
         let d = &build.definitions[symbol].design;
@@ -233,6 +238,25 @@ impl<'a> Site<'a> {
                 }
             });
         let mut local = |entries: &[Timing], file: &str, external: bool| {
+            // Module-scoped constraints are replicated at every matching instance.
+            if let Some(entry) = entries.get(*remaining_checks) {
+                let at = match entry {
+                    Timing::Clock { at, .. } | Timing::Require { at, .. } => *at,
+                    Timing::Io(spec) => spec.at,
+                };
+                return Err(in_file(
+                    Error::new(
+                        at,
+                        "E_LIMIT",
+                        format!(
+                            "timing expansion exceeds 65536 child constraints at {}",
+                            self.path
+                        ),
+                    ),
+                    file,
+                ));
+            }
+            *remaining_checks -= entries.len();
             self.check(build, entries, file, external, &mut binding, ir)
                 .map_err(|mut e| {
                     e.message.push_str(&format!(
@@ -291,6 +315,7 @@ pub(crate) fn check_project(build: &Build, files: &[(&str, &str)]) -> Result<Tim
     let mut pending = vec![(d, build.top.clone(), None, d.instances.iter())];
     let mut sites = 0usize;
     let mut name_bytes = 0usize;
+    let mut remaining_checks = 65536;
     while let Some((parent, path, upstream, mut children)) = pending.pop() {
         if let Some(call) = children.next() {
             sites += 1;
@@ -316,7 +341,7 @@ pub(crate) fn check_project(build: &Build, files: &[(&str, &str)]) -> Result<Tim
                 parent,
                 root,
             };
-            site.resolve(build, &mut ir, &files, &mut matched)?;
+            site.resolve(build, &mut ir, &files, &mut matched, &mut remaining_checks)?;
             pending.push((parent, path, upstream, children));
             if !child.instances.is_empty() {
                 pending.push((child, site.path, root, child.instances.iter()));
