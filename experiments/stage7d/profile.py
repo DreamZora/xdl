@@ -11,6 +11,8 @@ from time import perf_counter_ns
 from .cases import SUITES, prepare, workloads
 from .measure import compare, digest
 
+DISPATCH_PARTS = ("validate_ns", "drive_ns")
+
 
 def transfer(cmd, work, expected, pipe):
     # Measure to child exit. Reading the completed file and all comparisons are outside.
@@ -36,6 +38,12 @@ def probe(path, work, n, expected, instrumented):
     if instrumented:
         if sum(row[k + "_ns"] for k in ("settle", "observe", "commit", "dispatch")) != row["kernel_ns"]:
             raise ValueError("inconsistent profile breakdown")
+        # Probes before 7d.2d reported dispatch as a single residual.
+        if any(key in row for key in DISPATCH_PARTS):
+            parts = [row.get(key) for key in DISPATCH_PARTS]
+            if (any(type(t) is not int or t < 0 for t in parts)
+                    or sum(parts) > row["dispatch_ns"]):
+                raise ValueError("inconsistent dispatch breakdown")
     return row
 
 
@@ -75,7 +83,7 @@ def main():
               "kernel_ns check_ns encode_ns encoded_bytes instrumented_ns settles settle_ns "
               "observe_ns commit_ns dispatch_ns allocations allocated_bytes pipe_ns file_ns").split()
     with args.csv.open("w", newline="") as f, TemporaryDirectory() as tmp:
-        writer = csv.DictWriter(f, fields, lineterminator="\n")
+        writer = csv.DictWriter(f, [*fields, *DISPATCH_PARTS], lineterminator="\n")
         writer.writeheader()
         work = Path(tmp)
         for i, case in enumerate(workloads(args.suite)):
@@ -102,6 +110,7 @@ def main():
                 for key in fields:
                     if key not in row:
                         row[key] = raw[key] if key in raw else debug[key]
+                row.update((key, debug.get(key)) for key in DISPATCH_PARTS)
                 writer.writerow(row)
             print(case.name, args.rounds, "matched", flush=True)
     if signatures != list(map(digest, binaries)):
