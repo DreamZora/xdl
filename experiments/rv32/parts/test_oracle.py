@@ -1,5 +1,6 @@
 import unittest
 
+from .registers import register_vectors, source
 from .oracle import WORDS, alu_vectors, decode, decode_vectors, imm_vectors, lane_vectors
 
 
@@ -18,6 +19,18 @@ class Components(unittest.TestCase):
         for i, o in lane_vectors():
             if not o["aligned"]:
                 self.assertEqual(o, dict(aligned=0, load=0, byte_en=0, wdata=0))
+
+    def test_bank(self):
+        rows = list(register_vectors())
+        self.assertIsNone(rows[0][1])
+        self.assertEqual(len({(p["rs1"], p["rs2"]) for p, _, _ in rows}), 1024)
+        self.assertEqual(rows[33][1], {"q1": 0, "q2": 2})
+        self.assertEqual(rows[33][2], rows[33][1])
+        for linear in (True, False):
+            text = source(linear=linear)
+            self.assertEqual(text.count("reg x"), 31)
+            self.assertEqual(text.count("next x"), 31)
+            self.assertEqual(text.count("let q"), 62)
 
     def test_signedness(self):
         operations = {i["op"]: o["y"] for i, o in alu_vectors()

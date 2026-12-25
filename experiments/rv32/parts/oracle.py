@@ -67,6 +67,12 @@ def imm_vectors():
                       (((v >> 11) & 1) << 20) | (v & 0xff000), 0xfef),
             }[name]
             yield dict(insn=encoded | base), dict(imm=value & MASK)
+    # R0 disassembly, then JALR -1 and AUIPC with the high bit set.
+    offsets = (0x80000000, 5, 0, 0, -1, -8, 256, 256, -14, 264, 0)
+    for word, offset in zip(WORDS, offsets, strict=True):
+        yield dict(insn=word), dict(imm=offset & MASK)
+    yield dict(insn=0xfff100e7), dict(imm=MASK)
+    yield dict(insn=0x80000017), dict(imm=0x80000000)
     for word in (0, 0xffffffff, 0x40005033):
         yield dict(insn=word), dict(imm=0)
 
