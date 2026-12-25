@@ -1,0 +1,85 @@
+{
+  "ACC_W": 32,
+  "DATA_W": 8,
+  "N": 4,
+  "cocotb": "2.0.1",
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "golden": {
+    "pairs": 55,
+    "sha256": "ecda9e44b02856787fa2e5e6f8a88f72001cd772b605f87a91fce75285815a65"
+  },
+  "license": "MIT",
+  "numpy": "2.5.5",
+  "pytest": "pytest 9.2.0",
+  "python": "3.12.13",
+  "replay": {
+    "cycles": 870,
+    "starts": 55,
+    "stimulus_sha256": "402379f29c11e396afc584d57f2909a2f996c230fc9277cae3ce10e95343202e",
+    "trials": {
+      "bad_sign": {
+        "first_error": "negate t=9 C[0][0] expected=-1 actual=127",
+        "samples": 873,
+        "sha256": "2adcc6a13713922caee455556887663a12288b1d8ba6a435f1f789f7555af7f5"
+      },
+      "clean": {
+        "first_error": null,
+        "samples": 873,
+        "sha256": "e2ac18266f5bfb1f9f77d2cade49ea1457db985b22889b96642b09719205e848"
+      },
+      "late_last": {
+        "first_error": "negate t=15 C[3][3] expected=-16 actual=0",
+        "samples": 873,
+        "sha256": "66df01c445a92ec6b2b1b4a95cf9a0acd62595a52f86051a293324809c1477b2"
+      }
+    }
+  },
+  "revision": "910063ac2019e1ac8646d64ad176afd2c22a5d91",
+  "runner_sha256": {
+    "__main__.py": "ebb07a6e8f315f112dc190c1b109ae4fc2d788b7870a16a4ce416efeed9f505f",
+    "flat.sv": "65a88dd752127afbe1a3eed8303a96f055243d90e191a4d7d71cb1d2b0f48201",
+    "oracle.py": "b22750d122d5e1f9d1681261181aceae7c1ea96a5f056341681f7f8727d26bff",
+    "replay.v": "a340a4a9f4f9bc8d7c3af2d7ca14a700031ef1669232cc21767aeff78d2598bd"
+  },
+  "seed": 20260701,
+  "source": "https://github.com/tinycomputers/tiny-tpu",
+  "upstream_matrix_seed": 42,
+  "upstream_passed": {
+    "golden": [
+      "test_expected_cycles",
+      "test_expected_result_cycles",
+      "test_golden_basic",
+      "test_shape_mismatch",
+      "test_to_q"
+    ],
+    "pe": [
+      "pe_basic",
+      "pe_random"
+    ],
+    "systolic_array": [
+      "single_row_path",
+      "weight_mapping_check",
+      "wiring_basic"
+    ],
+    "top": [
+      "cycle_count_matches",
+      "matmul_random_20",
+      "result_ready_cycle"
+    ]
+  },
+  "upstream_sha256": {
+    ".github/workflows/rtl.yml": "dfc4612600df96748868478ddf5f5e9a893f56a354c9d1aa8e5fd298ea1d2856",
+    "LICENSE": "5cd89b1096938f9d52e6824c5680cad5f96c6e52ea56e19f29613ede4900336b",
+    "rtl/controller.sv": "a4f38623eb9339cd5fb776fc33ff7954d18752c0130b3b9920bad756cdabaa8b",
+    "rtl/pe.sv": "e4ba80e45c24d7b1c6f7d7d74cb55825de222aa4287613bcda7a4d031683cecd",
+    "rtl/systolic_array.sv": "e20703c7ba632ed964e154efc441a7d2804e6bbede43736f725b96d4274fc30e",
+    "rtl/tiny_tpu_top.sv": "94799fd4e0e7c31bb38b2e35c133b0d0995f6314096145b15c1e2d236a06ce11",
+    "sim/Makefile": "af60cc141b5efc901a26821b719333ecc83e77a6694dbc5ceca32125b28f2400",
+    "sim/conftest.py": "bbf99ff3f80728e0cd46efb5e16001e7c3f92552e0971dd71f8697a363310044",
+    "sim/golden.py": "56c13dd0b1183088a78d983e485eed5777e0ea09131f6393ece11c044e60bd8c",
+    "sim/test_pe.py": "4dbfdb77c0568f5a3ca5eec29b051186e093a5fab62ecc6da1ffc222f03ce45c",
+    "sim/test_systolic_array.py": "cebaa6881188d5885912e9abbef0b0e86686467303c6f5d5237f3afc73e606ee",
+    "sim/test_top.py": "5a85793c9a452700f5d345fe528737d88162b0f8db30178b81157097b0460275"
+  },
+  "verilator": "Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429"
+}
