@@ -200,6 +200,7 @@ pub(super) fn check(
         let at = graph.pins[cycle[0]].at;
         let pins: Vec<_> = cycle.iter().map(|&id| &graph.pins[id]).collect();
         let mut msg = String::from("combinational loop (reads from)");
+        let mut child_pin = None;
         // An outer connection and an inner declaration have distinct spans.
         let mut todo = vec![(path.to_string(), d, pins, 0)];
         while let Some((prefix, design, steps, i)) = todo.pop() {
@@ -210,6 +211,9 @@ pub(super) fn check(
                 break;
             }
             let pin = steps[i];
+            if design.source != d.source {
+                child_pin.get_or_insert((&design.source, pin.at));
+            }
             write!(
                 msg,
                 " -> {prefix}.{} ({}:{}:{})",
@@ -235,7 +239,11 @@ pub(super) fn check(
                 }
             }
         }
-        return Err(Error::new(at, "E_COMB_LOOP", msg));
+        let mut error = Error::new(at, "E_COMB_LOOP", msg);
+        if let Some((file, pin)) = child_pin {
+            error = error.related(file, pin);
+        }
+        return Err(error);
     }
     Ok(())
 }

@@ -145,3 +145,39 @@ fn timing_ports_and_requirements_point_to_the_conflicting_origin() {
         instance(&error, "Counter", 4);
     }
 }
+
+#[test]
+fn child_argument_failure_does_not_report_parent_overrides_as_child_values() {
+    let mut sources = files();
+    sources.insert(
+        TOP.into(),
+        PAIR.replace("Lane[W = W]", "Lane[W = 5, W = W]"),
+    );
+    let error = Project::default()
+        .build(&sources, TOP, &Default::default())
+        .unwrap_err();
+    assert_eq!(error.code, "E_DUP");
+    instance(&error, "Pair.narrow", 5);
+    check(&error, TOP, 7, TOP, 7);
+    let (_, previous) = error.context.unwrap().secondary.unwrap();
+    assert!(error.at.column > previous.column);
+}
+
+#[test]
+fn combinational_loop_keeps_the_inner_port_and_outer_binding() {
+    let sources = BTreeMap::from([
+        (
+            TOP.into(),
+            "module Loop(out q:bit){\n inst u=Pass(x=u.y)\n drive q=u.y }".into(),
+        ),
+        (
+            LEAF.into(),
+            "module Pass(in x:bit,out y:bit){drive y=x}".into(),
+        ),
+    ]);
+    let error = Project::default()
+        .build(&sources, TOP, &Default::default())
+        .unwrap_err();
+    assert_eq!(error.code, "E_COMB_LOOP");
+    check(&error, TOP, 2, LEAF, 1);
+}

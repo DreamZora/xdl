@@ -71,22 +71,26 @@ impl Builder {
                     .iter()
                     .find(|(p, _)| p.text == param.text)
                     .unwrap();
-                return Err(Error::new(
+                let mut error = Error::new(
                     param.at,
                     "E_DUP",
                     format!("duplicate parameter {}", param.text),
                 )
-                .related(&self.design.source, previous.0.at));
+                .related(&self.design.source, previous.0.at);
+                error.context_mut().parameters = Some(values);
+                return Err(error);
             }
             let value = self.natural(expr).map_err(|e| {
-                Error::new(
+                let mut error = Error::new(
                     expr.at,
                     "E_CONST",
                     format!(
                         "{}.{} requires an elaboration constant: {}",
                         call.name.text, param.text, e.message
                     ),
-                )
+                );
+                error.context_mut().parameters = Some(values.clone());
+                error
             })?;
             values.insert(param.text.clone(), value);
         }

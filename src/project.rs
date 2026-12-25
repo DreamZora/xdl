@@ -474,7 +474,8 @@ impl Walk<'_> {
                     params: builder.arguments(call).map_err(|mut e| {
                         let instance = format!("{path}.{}", call.name.text);
                         e.message.push_str(&format!(" at {instance}"));
-                        e.in_instance(&instance, &builder.design.parameters)
+                        e.context_mut().instance = Some(instance);
+                        e
                     })?,
                 });
             }
