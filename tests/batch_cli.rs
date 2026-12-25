@@ -89,6 +89,31 @@ fn file_replay_matches_unbatched_including_reset_partial_tail_and_completion() {
 }
 
 #[test]
+fn reset_at_or_across_a_boundary_does_not_restart_sample_numbers() {
+    let mut rows = std::fs::read_to_string(SHORT)
+        .unwrap()
+        .trim_end()
+        .to_owned();
+    rows.push_str(
+        r#"
+{"inputs":{"rst":0},"before":{"led":0},"expect":{"led":0}}
+{"inputs":{"rst":0},"before":{"led":0},"expect":{"led":0}}
+{"inputs":{"rst":0},"before":{"led":0},"expect":{"led":1}}"#,
+    );
+    let reference = pipe(&[BLINK, &["-"]].concat(), &rows);
+    assert!(reference.status.success() && reference.stderr.is_empty());
+    let completion = reference.stdout.lines().last().unwrap().unwrap();
+    assert_eq!(
+        serde_json::from_str::<Value>(&completion).unwrap(),
+        json!({"engine":"interpreter","status":"ok","samples":8,"checked":8})
+    );
+    for size in ["4", "5", "6"] {
+        let args = [BLINK, &["-", "--batch-size", size]].concat();
+        assert_eq!(pipe(&args, &rows), reference, "batch {size}");
+    }
+}
+
+#[test]
 fn failed_rows_keep_only_the_successful_prefix_on_either_side_of_boundaries() {
     // Reset every time so the expected LED value is independent of position.
     let valid = "{\"inputs\":{\"rst\":1},\"expect\":{\"led\":0}}\n";
@@ -165,7 +190,7 @@ fn interact(
                     assert_eq!(serde_json::from_str::<Value>(&line).unwrap(), *want);
                 }
             }
-            if input.len() % batch == 0 {
+            if input.len().is_multiple_of(batch) {
                 writeln!(stdin, "{bad}").unwrap();
             }
             assert!(stdout.next().is_none());
