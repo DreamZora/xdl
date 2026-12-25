@@ -5,6 +5,7 @@ Both timers include save + close (no fsync), request, transport and JSON decodin
 Teardown, comparisons and the extra Verilog/IR checks are outside both timers.
 """
 import argparse
+from contextlib import closing
 import csv
 import json
 from pathlib import Path
@@ -17,6 +18,7 @@ from ..stage5.runner import edit
 from ..stage7a.session import definitions, request
 from ..stage7c.session import HIERARCHY
 from .cases import workloads
+from .measure import digest
 
 
 FIELDS = ("case", "edit", "round", "first", "cold_ns", "warm_ns",
@@ -180,19 +182,63 @@ def measure(binary, rounds):
                         process.kill()
 
 
+def paired(baseline, candidate, rounds):
+    # Separate projects and sessions keep one compiler's cache and file edits
+    # invisible to the other. Cold/warm order already flips on every edit.
+    # ABBA balances both build orders within each cold/warm order over four rounds.
+    with closing(measure(baseline, rounds)) as old, closing(measure(candidate, rounds)) as new:
+        for i in range(len(workloads()) * 5 * rounds):
+            candidate_first = i % 4 in (1, 2)
+            if candidate_first:
+                b, a = next(new), next(old)
+            else:
+                a, b = next(old), next(new)
+            if a[:4] != b[:4] or a[6:] != b[6:]:
+                raise ValueError(f"edit inventory or rebuild changed: {a}, {b}")
+            yield (*b, "candidate" if candidate_first else "baseline", *a[4:6])
+        if next(old, None) is not None or next(new, None) is not None:
+            raise ValueError("extra edit")
+
+
+def paired_identity(baseline, candidate, rounds):
+    return dict(baseline=digest(baseline), candidate=digest(candidate), rounds=rounds,
+                sources={str(p.relative_to(Path.cwd())): digest(p)
+                         for c in workloads() for p in c.sources})
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", required=True, type=Path)
-    cli.add_argument("--rounds", type=int, default=101)
+    cli.add_argument("--baseline", type=Path, help="interleave with a second compiler")
+    cli.add_argument("--rounds", type=int, help="default 101, or 404 with --baseline")
     cli.add_argument("--csv", required=True, type=Path)
     args = cli.parse_args()
-    if args.csv.exists() and args.csv.samefile(args.compiler):
-        cli.error("output would overwrite compiler")
-    rows = list(measure(args.compiler, args.rounds))
+    if args.rounds is None:
+        args.rounds = 404 if args.baseline else 101
+    targets = [args.csv]
+    fields = FIELDS
+    if args.baseline:
+        if args.csv.suffix != ".csv" or args.rounds < 1 or args.rounds % 4:
+            cli.error("paired edits require a .csv path and a positive multiple of four rounds")
+        targets.append(args.csv.with_suffix(".json"))
+    for path in targets:
+        if path.exists() and any(path.samefile(p) for p in (args.compiler, args.baseline) if p):
+            cli.error("output would overwrite compiler")
+    if args.baseline:
+        fields += ("first_build", "baseline_cold_ns", "baseline_warm_ns")
+        meta = paired_identity(args.baseline, args.compiler, args.rounds)
+        rows = list(paired(args.baseline, args.compiler, args.rounds))
+        if meta != paired_identity(args.baseline, args.compiler, args.rounds):
+            raise ValueError("compiler or sources changed during paired edits")
+    else:
+        rows = list(measure(args.compiler, args.rounds))
     with args.csv.open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(FIELDS)
+        writer.writerow(fields)
         writer.writerows(rows)
+    if args.baseline:
+        meta["csv_sha256"] = digest(args.csv)
+        targets[1].write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
     print(f"{len(rows)} checked pairs")
 
 

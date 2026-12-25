@@ -1,11 +1,28 @@
 """Guard the benchmark against accepting stale builds as fast edits."""
 import unittest
+from unittest.mock import patch
 
 from .cases import workloads
-from .edits import changes, check, compare, inventory
+from .edits import changes, check, compare, inventory, paired
 
 
 class Edits(unittest.TestCase):
+    def test_paired_sessions_balance_both_orders(self):
+        def trace(build, rounds):
+            for i in range(len(workloads()) * 5 * rounds):
+                yield ("c", i % 5, i // 5, ("cold", "warm")[i % 2], build, build+1, 1, 0,
+                       "E_NAME" if build == 3 else "sv")
+        with patch("experiments.stage7d.edits.measure", trace):
+            rows = list(paired(1, 2, 4))
+            for edit in range(5):
+                orders = {(r[3], r[9]) for r in rows[:20] if r[1] == edit}
+                self.assertEqual(len(orders), 4)
+            for row in rows:
+                self.assertEqual(row[4:6], (2, 3))
+                self.assertEqual(row[-2:], (1, 2))
+            with self.assertRaisesRegex(ValueError, "rebuild changed"):
+                list(paired(1, 3, 1))
+
     def test_sequence_and_dependency_scope(self):
         expected = {"counter": (1, 1), "adder65": (1, 1), "fifo2": (1, 1),
                     "pair": (5, 5), "uart": (2, 2), "rig": (11, 7)}
