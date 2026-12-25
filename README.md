@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、解释仿真、IR 查看和双格式 RTL。单模块另支持多时钟事件重放与主钟约束。存储和网表仍用 Python 原型。[LLVM ORC 实验](experiments/orc/README.md)单独读取 Rust 导出的硬件图。
+[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看和双格式 RTL。单模块另支持多时钟事件重放。存储和网表仍用 Python 原型。[LLVM ORC 实验](experiments/orc/README.md)单独读取 Rust 导出的硬件图。
 
 ## Rust 快速开始
 
@@ -24,7 +24,7 @@ target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xd
 
 最后一条命令把端口属性、模块声明和板文件的三处约束合并成一个 20 ns 主钟。`--emit timing` 输出[主钟报告](docs/stage-6c.md#如何阅读报告)，列出所有来源及未约束的端口。报告仅核对源码约束，不执行静态时序分析。
 
-[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[7a 层次与增量编译](docs/stage-7a.md#验收结果)已通过，下一项是 [7b 约束随实例绑定](docs/roadmap.md#第七阶段验收)。
+[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[7a 层次与增量编译](docs/stage-7a.md#验收结果)和 [7b 约束随实例绑定](docs/stage-7b.md#验收结果)已通过，下一项是 [7c 带队列的串口发送器](docs/roadmap.md#第七阶段验收)。
 
 ## 设计和原型
 
@@ -33,7 +33,7 @@ target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xd
 | 设计问题 | 进展 |
 | --- | --- |
 | 生成的 RTL 怎样对应源码 | [双格式源码注释与命名](docs/rtl-readability.md)已接入，默认开启 |
-| 怎样写约束、避免漏查路径 | [单模块主钟](docs/stage-6c.md)支持 `@period(…)`、`timing` 和 `.xdlt`。参见[时序设计](docs/timing.md)与 [OpenSTA 反例](experiments/sta_probe/README.md) |
+| 怎样写约束、避免漏查路径 | [单模块主钟](docs/stage-6c.md)和[层次时序报告](docs/stage-7b.md)支持 `@period(…)`、`timing` 和 `.xdlt`。参见[时序设计](docs/timing.md)与 [OpenSTA 反例](experiments/sta_probe/README.md) |
 | 换器件和工艺如何分析 | 已采纳[器件与工具扩展、四级时序分析](docs/target-extensions.md)，附 [SG13G2 三个工艺角实测](experiments/sta_probe/ihp/README.md) |
 | 怎样接入厂商原语与自研 IP | 已采纳[自动推断、抽象原语与厂商直连](docs/primitives.md)，附 [iCE40 复位优先级实验](experiments/primitive_probe/README.md) |
 
@@ -101,6 +101,17 @@ printf '%s\n' '{}' '{}' '{"params":{"W":16}}' | \
 ```
 
 第二条命令在[同一个进程](docs/stage-7a.md#连续编辑)中连续编译三次。先构建全部 5 份定义，再全部复用，最后改宽度只重建 3 份。用 `python3 -m experiments.stage7a --compiler target/release/xdl` 核对双格式 RTL、解释器、64 路状态隔离和编辑恢复，需 Icarus 和 Yosys。[Python 原型](docs/modules.md)保留原始对照。
+
+### 检查板级预算和实例要求
+
+```sh
+target/release/xdl examples/hierarchy/Pair.xdl \
+  --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl \
+  --timing examples/timing/Pair.xdlt --timing examples/timing/wide.xdlt \
+  --emit timing
+```
+
+[板文件](examples/timing/Pair.xdlt)定义一个 10 ns 主钟，四个子实例按接线共享它。[宽路要求](examples/timing/wide.xdlt)只检查 `Pair.wide`。输出 `a` 的 8 位预算均为 −0.3～1.6 ns，`rst`、`en_b` 和 `b` 仍未约束。只改外置预算可在会话中复用全部硬件。详见[报告、冲突定位与复测](docs/stage-7b.md)。
 
 ## 时钟与复位
 

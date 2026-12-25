@@ -20,7 +20,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL 和解释执行。单模块另支持多时钟事件重放和 L0 主钟检查。Python 原型保留独立对照、存储、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
+Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解释执行与 L0 主钟、接口预算检查。单模块另支持多时钟事件重放。Python 原型保留独立对照、存储、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -39,6 +39,8 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL 和解�
 
 从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
 
+- [7b 约束随实例绑定](docs/stage-7b.md)在下方 Pair 层次命令后加 `--timing examples/timing/Pair.xdlt --timing examples/timing/wide.xdlt --emit timing`。在会话中请求 `{"emit":"timing"}`，只改外置预算须重查时序并复用硬件，失败请求不得污染上次成功快照。
+- 7b 验收用 `python3 -m experiments.stage7b --compiler target/release/xdl`，单测用 `python3 -m unittest discover -s experiments/stage7b -t .`。进程内测量用 `cargo run --locked --release --example measure_timing`，端到端冒烟用 `python3 -m experiments.stage7b.latency --compiler target/release/xdl --rounds 2 --csv target/latency.csv`。静态版和峰值见[复现命令](docs/stage-7b.md#复现命令)。
 - [7a 层次编译](docs/stage-7a.md)用 `target/release/xdl examples/hierarchy/Pair.xdl --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl`，加 `--session` 启动逐行 JSON 会话。加 `--emit signature` 看顶层接口，或 `--emit ir` 查项目图。无 `--lib` 的单模块 IR 保持原格式。
 - 层次验收用 `python3 -m experiments.stage7a --compiler target/release/xdl`，需 Icarus 和 Yosys。验收单测用 `python3 -m unittest discover -s experiments/stage7a -t .`。构建计时用 `cargo run --locked --release --example measure_project`，Linux 下加 `-- --peaks` 记录峰值。跨版本 Fifo2 复测用 [stage7a.recheck](docs/stage-7a.md#复现命令)，另需 GNU time。
 - [6c 主钟](docs/stage-6c.md)用 `target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xdlt --emit timing`。用 `python3 -m experiments.stage6c --compiler target/release/xdl` 验收，单测用 `python3 -m unittest discover -s experiments/stage6c -t .`。检查未约束端口和 `sta: not_run`，L0 通过不能说明时序收敛。
