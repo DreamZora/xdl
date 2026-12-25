@@ -24,7 +24,7 @@ target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xd
 
 最后一条命令把端口属性、模块声明和板文件的三处约束合并成一个 20 ns 主钟。`--emit timing` 输出[主钟报告](docs/stage-6c.md#如何阅读报告)，列出所有来源及未约束的端口。报告仅核对源码约束，不执行静态时序分析。
 
-[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[7a 层次与增量编译](docs/stage-7a.md#验收结果)和 [7b 约束随实例绑定](docs/stage-7b.md#验收结果)已通过，下一项是 [7c 带队列的串口发送器](docs/roadmap.md#第七阶段验收)。
+[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[7a 层次与增量编译](docs/stage-7a.md#验收结果)、[7b 约束随实例绑定](docs/stage-7b.md#验收结果)和 [7c 带队列的串口发送器](docs/stage-7c.md#验收结果)已通过。下一项是 [7d.1 性能剖析与基准](docs/roadmap.md#7d-第一轮系统性性能优化)。
 
 ## 设计和原型
 
@@ -112,6 +112,17 @@ target/release/xdl examples/hierarchy/Pair.xdl \
 ```
 
 [板文件](examples/timing/Pair.xdlt)定义一个 10 ns 主钟，四个子实例按接线共享它。[宽路要求](examples/timing/wide.xdlt)只检查 `Pair.wide`。输出 `a` 的 8 位预算均为 −0.3～1.6 ns，`rst`、`en_b` 和 `b` 仍未约束。只改外置预算可在会话中复用全部硬件。详见[报告、冲突定位与复测](docs/stage-7b.md)。
+
+### 运行带队列的串口发送器
+
+[UartTx](examples/uart/UartTx.xdl) 把两槽队列接到单时钟 8N1 发送器。默认每位 3 拍，以下短测先送 `00`，再送 `ff`。第 30～32 拍保持停止位高电平，第 33 拍开始下一帧。
+
+```sh
+target/release/xdl examples/uart/UartTx.xdl --lib examples/fifo2/next.xdl \
+  --sim examples/uart/short.jsonl
+```
+
+[完整验收](docs/stage-7c.md)在每位 3 拍和 8 拍两档复查背压、同拍出入、帧中复位、停止位故障以及编辑恢复。解释器、两种 RTL 和综合后的通用网表共用一套独立预期。
 
 ## 时钟与复位
 

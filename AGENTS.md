@@ -39,6 +39,8 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解�
 
 从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
 
+- [7c 队列与 UART](docs/stage-7c.md)短测用 `target/release/xdl examples/uart/UartTx.xdl --lib examples/fifo2/next.xdl --sim examples/uart/short.jsonl`。完整验收用 `python3 -m experiments.stage7c --compiler target/release/xdl`，需 Icarus 和 Yosys。单测用 `python3 -m unittest discover -s experiments/stage7c -t .`。
+- UART 进程内测量用 `cargo run --locked --release --example measure_uart`，端到端冒烟用 `python3 -m experiments.stage7c.measure --compiler target/release/xdl --rounds 1 --bursts 1 --csv target/uart-smoke.csv`，需 GNU time。正式对照按[复现命令](docs/stage-7c.md#复现命令)固定源例、握手、两侧观察点和故障位置，单列传输与外部校验开销。
 - [7b 约束随实例绑定](docs/stage-7b.md)在下方 Pair 层次命令后加 `--timing examples/timing/Pair.xdlt --timing examples/timing/wide.xdlt --emit timing`。在会话中请求 `{"emit":"timing"}`，只改外置预算须重查时序并复用硬件，失败请求不得污染上次成功快照。
 - 7b 验收用 `python3 -m experiments.stage7b --compiler target/release/xdl`，单测用 `python3 -m unittest discover -s experiments/stage7b -t .`。进程内测量用 `cargo run --locked --release --example measure_timing`，端到端冒烟用 `python3 -m experiments.stage7b.latency --compiler target/release/xdl --rounds 2 --csv target/latency.csv`。静态版和峰值见[复现命令](docs/stage-7b.md#复现命令)。
 - [7a 层次编译](docs/stage-7a.md)用 `target/release/xdl examples/hierarchy/Pair.xdl --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl`，加 `--session` 启动逐行 JSON 会话。加 `--emit signature` 看顶层接口，或 `--emit ir` 查项目图。无 `--lib` 的单模块 IR 保持原格式。
