@@ -30,3 +30,34 @@ class Verification(unittest.TestCase):
             compare(b"ok\nwrong\n", b"ok\nexpected\n")
         with self.assertRaises(ValueError):
             verify("rust", self.bits, b"unexpected", self.bits, 3)
+
+
+class CompleteFeedback(unittest.TestCase):
+    def test_four_modes_balance_positions_and_neighbors(self):
+        from collections import Counter
+        from itertools import pairwise, permutations
+        from .feedback import MODES, order
+        for i in range(4):
+            rows = [order(i, r) for r in range(4)]
+            for position in zip(*rows):
+                self.assertEqual(Counter(position), Counter(MODES))
+            self.assertEqual(Counter(p for row in rows for p in pairwise(row)),
+                             Counter(permutations(MODES, 2)))
+
+    def test_accounting_excludes_short_run_and_keeps_rtl_build(self):
+        from .feedback import validate_trial
+        row = dict(export_ns=1, lint_ns=2, compile_ns=3, run_ns=100, verify_ns=4, total_ns=110,
+                   build_kib=60, peak_kib=80, run_kib=50, trace_bytes=10, first_two_ns=30,
+                   read_ns=9, kernel_ns=30, write_ns=5)
+        validate_trial(row, True)
+        for change in [dict(total_ns=104), dict(total_ns=140), dict(peak_kib=55),
+                       dict(kernel_ns=0), dict(run_ns=-1), dict(verify_ns=0)]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_trial(row | change, True)
+        with self.assertRaises(ValueError):
+            validate_trial(row, False)
+        cli = row | dict(export_ns=0, lint_ns=0, compile_ns=0, total_ns=104, build_kib=0,
+                         read_ns="", kernel_ns="", write_ns="")
+        validate_trial(cli, False)
+        with self.assertRaises(ValueError):
+            validate_trial(cli | {"kernel_ns": 30}, False)

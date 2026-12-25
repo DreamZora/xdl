@@ -1,6 +1,7 @@
 """Interleave identical checked replays. One fresh build per engine, case and round."""
 
 import argparse
+from contextlib import contextmanager
 import csv
 from hashlib import sha256
 import json
@@ -69,12 +70,14 @@ def two(data):
     return data[:data.index(b"\n", data.index(b"\n") + 1) + 1]
 
 
-def trial(engine, case, work, compiler, jobs, build_cpus, count, rust, rtl):
+def trial(engine, case, work, compiler, jobs, build_cpus, count, rust, rtl, *, batch_size=None):
     args = case.args(compiler)
     row = dict(export_ns=0, lint_ns=0, compile_ns=0, build_kib=0)
     if engine == "rust":
         short = args + ["--sim", "short.jsonl"]
         long = args + ["--sim", "inputs.jsonl"]
+        if batch_size is not None:
+            long.extend(["--batch-size", str(batch_size)])
         expected = rust
         first = two(rust) + completion("interpreter", 2)
     else:
@@ -102,6 +105,23 @@ def trial(engine, case, work, compiler, jobs, build_cpus, count, rust, rtl):
     row["peak_kib"] = max(short_rss, row["run_kib"], row["build_kib"])
     row["trace_bytes"] = len(expected)
     return row
+
+
+def prepare_trial(case, root):
+    count, rust, rtl, fingerprint = prepare(case, root)
+    for short, full in [("short.txt", "pins.txt"), ("short.jsonl", "inputs.jsonl")]:
+        (root / short).write_bytes(two((root / full).read_bytes()))
+    (root / "tb.sv").write_text(bench(case, count))
+    return count, rust, rtl, fingerprint
+
+
+@contextmanager
+def trial_directory(root):
+    with TemporaryDirectory(dir=root) as directory:
+        work = Path(directory)
+        for name in ("short.txt", "short.jsonl", "pins.txt", "inputs.jsonl", "tb.sv"):
+            (work / name).symlink_to(root / name)
+        yield work
 
 
 def main():
@@ -136,17 +156,11 @@ def main():
         writer = csv.DictWriter(f, columns, lineterminator="\n")
         writer.writeheader()
         for index, case in enumerate(cases):
-            count, rust, rtl, fingerprint = prepare(case, root)
-            for short, full in [("short.txt", "pins.txt"), ("short.jsonl", "inputs.jsonl")]:
-                (root / short).write_bytes(two((root / full).read_bytes()))
-            (root / "tb.sv").write_text(bench(case, count))
+            count, rust, rtl, fingerprint = prepare_trial(case, root)
             for i in range(args.rounds):
                 for pos in range(3):
                     engine = ENGINES[(i + pos + index) % 3]
-                    with TemporaryDirectory(dir=root) as directory:
-                        work = Path(directory)
-                        for name in ("short.txt", "short.jsonl", "pins.txt", "inputs.jsonl", "tb.sv"):
-                            (work / name).symlink_to(root / name)
+                    with trial_directory(root) as work:
                         row = trial(engine, case, work, compiler, args.jobs, args.build_cpus,
                                     count, rust, rtl)
                     writer.writerow(dict(case=case.name, round=i+1, position=pos+1, engine=engine,
