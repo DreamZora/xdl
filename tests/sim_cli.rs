@@ -272,3 +272,27 @@ fn event_file_in_an_empty_environment() {
         json!({"engine":"interpreter","status":"ok","events":59,"checked":59})
     );
 }
+
+#[test]
+fn slot_order_drives_diagnostics_but_json_keys_remain_sorted() {
+    let row = r#"{"inputs":{"a":255,"b":2,"cin":0}}"#;
+    let bad = r#"{"inputs":{"a":255,"b":2,"cin":0},"expect":{"carry":0,"sum_out":2}}"#;
+    for opts in [&[][..], &["--batch-size", "4"]] {
+        for mode in ["--sim", "--events"] {
+            let result = replay(ADDER, opts, mode, &format!("{row}\n{bad}\n"));
+            let (prefix, where_) = if mode == "--sim" {
+                (
+                    r#"{"after":{"carry":1,"sum_out":1},"before":null,"sample":1}"#,
+                    "sample 2 phase=after",
+                )
+            } else {
+                (r#"{"after":{"carry":1,"sum_out":1},"event":1}"#, "event 2")
+            };
+            assert_eq!(result.stdout, format!("{prefix}\n").as_bytes());
+            failure(
+                result,
+                &format!("E_MISMATCH: {where_} signal=sum_out expected=2 actual=1"),
+            );
+        }
+    }
+}
