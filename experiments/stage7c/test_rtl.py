@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from .rtl import FIFO, check_structure, parse_trace, replay
 
@@ -16,6 +17,15 @@ class TestRtl(unittest.TestCase):
                       "1 xx10\n2 1111", "1 xx10\n2 1111\n3 1111\nDONE", "1 xx10\n2 1111\nFAIL"):
             with self.subTest(trace=trace), self.assertRaises(ValueError):
                 parse_trace(trace, 2)
+
+    def test_mapped_replay_detects_changed_hardware(self):
+        with (patch("experiments.stage7c.rtl.prepare"),
+              patch("experiments.stage7c.rtl.write_dut"),
+              patch("experiments.stage7c.rtl.synthesize", return_value={}),
+              patch("experiments.stage7c.rtl.simulate",
+                    side_effect=[[(None, None, 1, 1)], [(None, None, 1, 0)]])):
+            with self.assertRaisesRegex(ValueError, "mapped sample 1 differs"):
+                replay(None, "", "sv", [dict(rst=1)])
 
     def test_reset_required(self):
         with self.assertRaisesRegex(ValueError, "reset"):

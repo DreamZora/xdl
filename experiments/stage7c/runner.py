@@ -125,7 +125,7 @@ def exercise(work, binary, target, case):
     if target == "interpreter":
         return simulate(work, cmd, case, source)
     design = success(invoke(work, cmd, "--emit", target))
-    rows, stats = rtl.replay(work, design, target, case.inputs, synth=case.name == "frames")
+    rows, stats = rtl.replay(work, design, target, case.inputs)
     return {**check(case, rows), **stats, "rtl_bytes": len(design.encode())}
 
 

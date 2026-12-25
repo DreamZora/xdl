@@ -73,7 +73,7 @@ def synthesize(work, target):
     run(work, "yosys", "-q", "-p",
         f"{yosys_read(target)}; hierarchy -check -top UartTx; proc; check -assert; "
         "write_json hierarchy.json; flatten -noscopeinfo; synth -top UartTx -noabc; "
-        "check -assert; write_json netlist.json")
+        "check -assert; write_json netlist.json; write_verilog -noattr mapped.v")
     check_structure(json.loads((work / "hierarchy.json").read_text())["modules"])
     modules = json.loads((work / "netlist.json").read_text())["modules"]
     if set(modules) != {"UartTx"}:
@@ -82,13 +82,27 @@ def synthesize(work, target):
     return dict(cells=len(cells), dffs=sum("DFF" in c["type"] for c in cells))
 
 
-def replay(work: Path, rtl: str, target: str, inputs: list[dict], *, synth=True):
-    """Return (pre-ready, pre-tx, post-ready, post-tx) rows and synthesis counts."""
+def prepare(work, inputs):
     if not inputs or inputs[0].get("rst") != 1:
         raise ValueError("UART stimuli must start with a reset")
-    write_dut(work, rtl, target)  # Parse the design alone in its own dialect.
     (work / "inputs.bin").write_text("".join(packed(INPUTS, row) + "\n" for row in inputs))
     (work / "tb.sv").write_text(TB.replace("@COUNT@", str(len(inputs))))
-    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", f"dut.{target}", "tb.sv")
-    rows = parse_trace(run(work, "vvp", "sim"), len(inputs))
-    return rows, synthesize(work, target) if synth else {}
+
+def simulate(work, source, count):
+    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", source, "tb.sv")
+    return parse_trace(run(work, "vvp", "sim"), count)
+
+
+def replay(work: Path, rtl: str, target: str, inputs: list[dict], *, synth=True):
+    """Return (pre-ready, pre-tx, post-ready, post-tx) rows and synthesis counts."""
+    prepare(work, inputs)
+    write_dut(work, rtl, target)  # Parse the design alone in its own dialect.
+    rows = simulate(work, f"dut.{target}", len(inputs))
+    if not synth:
+        return rows, {}
+    stats = synthesize(work, target)
+    mapped = simulate(work, "mapped.v", len(inputs))
+    for sample, (a, b) in enumerate(zip(rows, mapped, strict=True), 1):
+        if a != b:
+            raise ValueError(f"mapped sample {sample} differs from {target}: {b} vs {a}")
+    return rows, dict(**stats, mapped_samples=len(mapped))
