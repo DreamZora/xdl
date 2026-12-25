@@ -1,0 +1,28 @@
+{
+  "cpus": [
+    13
+  ],
+  "csv_sha256": "5ece939359a798f3d471e37025259226b63fde45d43417410f57bd9f587e5b1d",
+  "kernel": "7.0.0-48-generic",
+  "kind": "exploratory warm ORC session, not used for selection",
+  "processor": "AMD Ryzen 9 7945HX with Radeon Graphics",
+  "python": "3.14.4",
+  "rounds": 12,
+  "variants": {
+    "baseline": "cc87681a4976f9d23fda3445ea00bc022ba18af55575ec288d24b8af1b77f45c",
+    "direct": "7c6af910c540187a2e231a645ae95785b70371db20c992e5e8195c6d289a2fe1",
+    "small": "fa3774aecf1a1105511a7d6fbf1863220d312f71f0a1c9338bd6170c8bad1a84"
+  },
+  "vector_sha256": {
+    "adder65": "b26d83057c618016d6265e23acaa10a97588db42acf7c07aef565627cc1fae96",
+    "alu32": "550cd99f32d4402c160fa76a973be8a09c2bc7e9dc12e56c9989d675b66ee33b",
+    "counter": "dc90680306e0eef68feabb9b6da844012cd24fc16ba4d26372f6b51ada38cfc1",
+    "fifo2": "7c09000290465fab7a32700f614fefa1a67690beb9730328ea09ed1467ef675e",
+    "mac2": "8c6d7c9a6a235ad9a41c563a81f47f917dfab46886de8cca9e6b0146fae28b10",
+    "pair": "2020d99539f3d3dfcc15e180ec5a6b7091c1d58f849f9bf1553384bfc3e70c17",
+    "pipe": "d782c7a0386b26d96d3ffcc1e0879d9efaad9816932447cb2bf6d0a9b64c0ef7",
+    "rig": "a62199474c1d5eca66409c190d197e97aecd171fcd0d7547abeb9cdf5666a1df",
+    "round_robin": "6a3521156cedc27b8c99797f50d12c3cb6aef991cfd959b06220c4f4b64f508d",
+    "uart": "61717e3a914d397cc55d0a4a2e2aa74b1e24250ecec518da40ab946b5e919959"
+  }
+}
