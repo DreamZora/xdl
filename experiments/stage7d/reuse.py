@@ -111,6 +111,7 @@ def summary(path):
         change = median(int(r["shared_2_model_ns"])/int(r["fresh_2_model_ns"]) for r in rows) - 1
         line(case, pair("1_model_ns", 1000), pair("2_model_ns", 1000),
              f"{change:+.1%}", pair("2_kernel_ns"))
+    return groups
 
 
 def main():

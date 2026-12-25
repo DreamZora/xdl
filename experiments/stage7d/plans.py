@@ -110,6 +110,7 @@ def summary(path):
         line(case, pair[0][0]["nodes"],
              *(" / ".join(rows[0][k] or "—" for rows in pair) for k in COUNTS),
              " / ".join(f"{median(int(r['peak_kib']) for r in rows):g}" for rows in pair))
+    return groups
 
 
 def main():

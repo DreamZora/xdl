@@ -3,12 +3,11 @@
 import argparse
 import json
 from pathlib import Path
-from statistics import median
 
-from . import sampling, summary_2a
+from . import paired, sampling, summary_2a
 from .cases import FROZEN
 from .measure import digest
-from .summary import line, ms, read, spread, table
+from .summary import read
 
 
 def recheck(root):
@@ -25,10 +24,8 @@ def recheck(root):
             or any(repeat[k] != edits[k] for k in ("baseline", "candidate", "sources", "rounds"))):
         raise ValueError("inconsistent recheck identity or data")
     keys = [(c,) for c in FROZEN]
-    pairs = read(run / "paired.csv", ("case",), keys, 10, FROZEN)
     profiles = read(run / "profile.csv", ("case",), keys, 7, FROZEN)
-    table(["负载", "旧内核 ms / 波动带", "新内核 ms / 波动带", "配对变化", "新版更快的对数"])
-    for i, case in enumerate(FROZEN):
+    for case in FROZEN:
         if profile["arithmetic"][case] != sampling.expected_arithmetic(case):
             raise ValueError(f"{case}: inconsistent arithmetic")
         for row in profiles[case,]:
@@ -36,19 +33,7 @@ def recheck(root):
                     or int(row["kernel_ns"]) <= 0 or int(row["settle_ns"]) <= 0
                     or sum(int(row[k]) for k in sampling.PARTS) != int(row["instrumented_ns"])):
                 raise ValueError(f"{case}: inconsistent profile")
-        rows = pairs[case,]
-        ratios = []
-        for row in rows:
-            a, b = int(row["baseline_ns"]), int(row["candidate_ns"])
-            if (min(a, b) <= 0 or row["first"] != sampling.BUILDS[(i+int(row["round"])-1) % 2]
-                    or any(row[k+"_sha256"] != probes[k] for k in sampling.BUILDS)):
-                raise ValueError(f"{case}: inconsistent ordinary probes or order")
-            ratios.append(b/a)
-        times = []
-        for build in sampling.BUILDS:
-            field = build+"_ns"
-            times.append(f"{ms(rows, field):.3f} / {spread(rows, field)[1]:.1f}%")
-        line(case, *times, f"{median(ratios)-1:+.1%}", f"{sum(r < 1 for r in ratios)}/10")
+    paired.summary(run / "paired.csv", probes)
     print("\n### 冷热编辑复测 P95，单位 µs\n")
     summary_2a.edit_table(run / "edits-paired.csv", repeat["rounds"])
 

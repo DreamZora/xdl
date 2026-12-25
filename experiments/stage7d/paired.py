@@ -6,9 +6,28 @@ from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 
-from .cases import prepare, workloads
+from .cases import FROZEN, prepare, workloads
 from .measure import digest
 from .profile import probe
+from .sampling import BUILDS
+from .summary import line, ms, read, spread, table
+
+
+def summary(path, probes):
+    pairs = read(path, ("case",), [(c,) for c in FROZEN], 10, FROZEN)
+    table(["负载", "旧内核 ms / 波动带", "新内核 ms / 波动带", "配对变化", "新版更快的对数"])
+    for i, case in enumerate(FROZEN):
+        rows = pairs[case,]
+        ratios = []
+        for row in rows:
+            a, b = int(row["baseline_ns"]), int(row["candidate_ns"])
+            if (min(a, b) <= 0 or row["first"] != BUILDS[(i+int(row["round"])-1) % 2]
+                    or any(row[k+"_sha256"] != probes[k] for k in BUILDS)):
+                raise ValueError(f"{case}: inconsistent ordinary probes or order")
+            ratios.append(b/a)
+        times = [f"{ms(rows, k):.3f} / {spread(rows, k)[1]:.1f}%"
+                 for k in ("baseline_ns", "candidate_ns")]
+        line(case, *times, f"{median(ratios)-1:+.1%}", f"{sum(r < 1 for r in ratios)}/10")
 
 
 def main():
