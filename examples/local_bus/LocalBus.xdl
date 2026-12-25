@@ -1,0 +1,34 @@
+module LocalBus(
+    in clk: clock, in rst: bit,
+    in req_valid: bit, out req_ready: bit,
+    in addr: uint[32], in write_en: bit, in size_code: uint[2],
+    in strb: uint[4], in wdata: uint[32],
+    out rsp_valid: bit, in rsp_ready: bit,
+    out rsp_error: bit, out rdata: uint[32],
+    out image: uint[32], out effects: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        reg pending: bit = 0
+        reg failed: bit = 0
+        reg reply: uint[32] = 0
+        let ready = !pending
+        let take = req_valid & ready
+
+        inst device = LocalDevice(
+            clk = clk, rst = rst, commit_en = take, addr = addr,
+            write_en = write_en, size_code = size_code, strb = strb, wdata = wdata
+        )
+
+        // Snapshot read data before any register side effect.
+        next pending = take | (pending & !rsp_ready)
+        next failed = take ? device.error : failed
+        next reply = take ? device.value : reply
+
+        drive req_ready = ready
+        drive rsp_valid = pending
+        drive rsp_error = pending & failed
+        drive rdata = pending ? reply : 0
+        drive image = device.image
+        drive effects = device.effects
+    }
+}

@@ -1,0 +1,42 @@
+module LocalDevice(
+    in clk: clock, in rst: bit, in commit_en: bit,
+    in addr: uint[32], in write_en: bit, in size_code: uint[2],
+    in strb: uint[4], in wdata: uint[32],
+    out error: bit, out value: uint[32],
+    out image: uint[32], out effects: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        reg data: uint[32] = 0
+        reg count: uint[16] = 0
+
+        // A little-endian byte address selects the active lanes for reads and writes.
+        let lane = slice(addr, 1, 0)
+        let byte_ok = ((lane == 0) & (strb == 1)) | ((lane == 1) & (strb == 2))
+                    | ((lane == 2) & (strb == 4)) | ((lane == 3) & (strb == 8))
+        let half_ok = ((lane == 0) & (strb == 3)) | ((lane == 2) & (strb == 12))
+        let word_ok = (lane == 0) & (strb == 15)
+        let legal = ((size_code == 0) & byte_ok) | ((size_code == 1) & half_ok)
+                  | ((size_code == 2) & word_ok)
+        let clear_read = (addr == 4100) & (size_code == 2) & word_ok & !write_en
+        let mapped = (slice(addr, 31, 2) == 1024) & legal
+        let ok = mapped | clear_read
+        let update = commit_en & mapped & write_en
+        let clear = commit_en & clear_read
+
+        let d0 = bit_at(strb, 0) ? slice(wdata, 7, 0) : slice(data, 7, 0)
+        let d1 = bit_at(strb, 1) ? slice(wdata, 15, 8) : slice(data, 15, 8)
+        let d2 = bit_at(strb, 2) ? slice(wdata, 23, 16) : slice(data, 23, 16)
+        let d3 = bit_at(strb, 3) ? slice(wdata, 31, 24) : slice(data, 31, 24)
+        let r0 = bit_at(strb, 0) ? slice(data, 7, 0) : 0
+        let r1 = bit_at(strb, 1) ? slice(data, 15, 8) : 0
+        let r2 = bit_at(strb, 2) ? slice(data, 23, 16) : 0
+        let r3 = bit_at(strb, 3) ? slice(data, 31, 24) : 0
+
+        next data = clear ? 0 : (update ? cat(cat(d3, d2), cat(d1, d0)) : data)
+        next count = (update | clear) ? count +% 1 : count
+        drive error = !ok
+        drive value = (ok & !write_en) ? cat(cat(r3, r2), cat(r1, r0)) : 0
+        drive image = data
+        drive effects = count
+    }
+}
