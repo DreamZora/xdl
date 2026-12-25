@@ -16,10 +16,14 @@ const USAGE: &str =
        xdl FILE [OPTIONS] --events EVENTS.jsonl [--batch-size N]
        xdl FILE [--lib FILE]... [--timing FILE.xdlt]... --session
        xdl --session-v1
+       xdl --replay-bundle FILE [--verify-files]
 OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--timing FILE.xdlt]...
 --session-v1 reads one complete request per line, e.g.
   {\"version\":1,\"top\":\"Top.xdl\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
 Only version and top are required. Use events instead of sim for explicit clock levels.
+capture=true embeds source, timing and stimulus files on failure. seed records a u64.
+--replay-bundle reads a saved bundle object without the project. --verify-files also
+checks the current inputs against the snapshot. Exit 0 means the failure reproduced.
 --session accepts one JSON object per line with optional params, emit (default check)
 and no_source_comments. Each request replaces the complete parameter override set.
 --timing adds explicit constraints to any mode. --emit timing prints L0 clock checks as JSON.
@@ -143,6 +147,16 @@ fn run() -> Result<ExitCode, String> {
             return Err("--session-v1 takes all inputs from JSONL requests".into());
         }
         return session::v1::run().map_err(|e| format!("E_IO: {e}"));
+    }
+    if args.peek().is_some_and(|a| a == "--replay-bundle") {
+        args.next();
+        let file = args.next().ok_or("missing file after --replay-bundle")?;
+        let verify = match args.next().as_deref() {
+            None => false,
+            Some("--verify-files") if args.next().is_none() => true,
+            _ => return Err("expected --replay-bundle FILE [--verify-files]".into()),
+        };
+        return session::v1::replay(&file, verify).map_err(|e| format!("E_IO: {e}"));
     }
     let mut source = None;
     let mut out = None;

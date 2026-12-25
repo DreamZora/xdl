@@ -1,6 +1,8 @@
 //! One complete manifest per line. Only checked definitions survive a request.
+mod bundle;
 use super::parameters;
 use crate::{vectors, Files};
+pub use bundle::replay;
 use num_bigint::BigUint;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{json, value::RawValue, Value};
@@ -16,6 +18,11 @@ type Texts = BTreeMap<String, String>;
 #[serde(deny_unknown_fields)]
 struct Request {
     version: u32,
+    #[serde(default)]
+    capture: bool,
+    // Metadata for deterministic generators. Replay uses the actual recorded rows.
+    #[serde(default, rename = "seed")]
+    _seed: u64,
     top: String,
     #[serde(default)]
     libs: Vec<String>,
@@ -233,9 +240,14 @@ fn request(project: &mut Project, line: &[u8]) -> Reply {
                 reply
             })
         })?;
-        snapshot
-            .execute(project, &req, &mut trace)
-            .map_err(|e| diagnostic(&req, e))
+        snapshot.execute(project, &req, &mut trace).map_err(|e| {
+            let mut reply = diagnostic(&req, e);
+            if req.capture {
+                reply["bundle"] =
+                    bundle::capture(&req, line, snapshot, &reply["diagnostic"], trace.as_deref());
+            }
+            reply
+        })
     })()
     .unwrap_or_else(|reply| reply);
     Reply {

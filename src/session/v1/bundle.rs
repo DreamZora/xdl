@@ -1,0 +1,147 @@
+//! A failure reproducer is data, never a command to run or files to extract.
+//! Read the original paths only when explicitly comparing to a live project.
+use super::{diagnostic, failure, Request, Snapshot, VERSION};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, value::RawValue, Value};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
+use std::io::{self, Write};
+use std::process::ExitCode;
+use xdl::project::Project;
+
+const COMPILER: &str = concat!("xdl ", env!("CARGO_PKG_VERSION"));
+const COMMAND: [&str; 2] = ["xdl", "--session-v1"];
+
+fn digest(bytes: impl AsRef<[u8]>) -> String {
+    use std::fmt::Write;
+    let mut hex = String::with_capacity(64);
+    for byte in Sha256::digest(bytes) {
+        write!(hex, "{byte:02x}").unwrap();
+    }
+    hex
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Input {
+    path: String,
+    text: String,
+    sha256: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Bundle {
+    version: u32,
+    compiler: String,
+    command: Vec<String>,
+    request: Box<RawValue>,
+    files: Vec<Input>,
+    diagnostic: Value,
+    prefix_sha256: Option<String>,
+    manifest_sha256: String,
+}
+
+// Hash the canonical request (including overrides and seed) and an ordered
+// inventory of logical paths. The file digests cover the original UTF-8 bytes.
+fn manifest(request: &Value, files: &[Input]) -> String {
+    let entries: Vec<_> = files.iter().map(|f| (&f.path, &f.sha256)).collect();
+    digest(serde_json::to_vec(&(request, entries)).expect("serializable manifest"))
+}
+
+pub(super) fn capture(
+    req: &Request,
+    line: &[u8],
+    snapshot: Snapshot,
+    diagnostic: &Value,
+    trace: Option<&[u8]>,
+) -> Value {
+    let request: Value = serde_json::from_slice(line).expect("validated request");
+    let stimulus = req.stimulus().cloned().zip(snapshot.stimulus);
+    let files: Vec<_> = snapshot
+        .sources
+        .into_iter()
+        .chain(snapshot.timing)
+        .chain(stimulus)
+        .map(|(path, text)| Input {
+            sha256: digest(&text),
+            path,
+            text,
+        })
+        .collect();
+    json!({"version":VERSION,"compiler":COMPILER,"command":COMMAND,
+        "request":request,"files":files,"manifest_sha256":manifest(&request,&files),
+        "diagnostic":diagnostic,"prefix_sha256":trace.map(digest)})
+}
+
+fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
+    let invalid = |msg: &str| failure("E_BUNDLE", msg);
+    if bytes.iter().find(|c| !c.is_ascii_whitespace()) != Some(&b'{') {
+        return Err(invalid("expected a bundle object"));
+    }
+    let bundle: Bundle = serde_json::from_slice(bytes).map_err(|e| invalid(&e.to_string()))?;
+    if bundle.version != VERSION || bundle.compiler != COMPILER || bundle.command != COMMAND {
+        return Err(invalid("incompatible protocol, compiler or command"));
+    }
+    let bytes = bundle.request.get().as_bytes();
+    let req = Request::parse(bytes).map_err(|e| invalid(&e))?;
+    let request = serde_json::from_slice(bytes).map_err(|e| invalid(&e.to_string()))?;
+    if !req.capture || manifest(&request, &bundle.files) != bundle.manifest_sha256 {
+        return Err(invalid("changed request or dependency inventory"));
+    }
+    let mut inputs = BTreeMap::new();
+    for input in bundle.files {
+        if digest(&input.text) != input.sha256 {
+            return Err(failure(
+                "E_STALE",
+                &format!("changed embedded input {}", input.path),
+            ));
+        }
+        if inputs.insert(input.path, input.text).is_some() {
+            return Err(invalid("repeated input"));
+        }
+    }
+    if inputs.len()
+        != req.sources().count() + req.timing.len() + usize::from(req.stimulus().is_some())
+    {
+        return Err(invalid("wrong number of dependencies"));
+    }
+    let snapshot = Snapshot::load(&req, |name| {
+        let text = inputs
+            .remove(name)
+            .ok_or_else(|| invalid(&format!("missing input {name}")))?;
+        if verify && !std::fs::read(name).is_ok_and(|current| current == text.as_bytes()) {
+            return Err(failure(
+                "E_STALE",
+                &format!("missing or changed dependency {name}"),
+            ));
+        }
+        Ok(text)
+    })?;
+    let mut trace = None;
+    let error = snapshot
+        .execute(&mut Project::default(), &req, &mut trace)
+        .err()
+        .ok_or_else(|| invalid("expected an error, got success"))?;
+    let actual = diagnostic(&req, error);
+    if actual["diagnostic"] != bundle.diagnostic
+        || trace.as_deref().map(digest) != bundle.prefix_sha256
+    {
+        return Err(invalid("first diagnostic or successful prefix differs"));
+    }
+    Ok(json!({"version":VERSION,"ok":true,"reproduced":true,"diagnostic":actual["diagnostic"]}))
+}
+
+pub fn replay(file: &str, verify: bool) -> io::Result<ExitCode> {
+    let result = std::fs::read(file)
+        .map_err(|e| failure("E_IO", &format!("{file}: {e}")))
+        .and_then(|bytes| reproduce(&bytes, verify));
+    let (reply, status) = match result {
+        Ok(reply) => (reply, ExitCode::SUCCESS),
+        Err(reply) => (reply, ExitCode::FAILURE),
+    };
+    let mut out = io::stdout().lock();
+    writeln!(out, "{reply}")?;
+    out.flush()?;
+    Ok(status)
+}
