@@ -60,3 +60,10 @@ fn falling_edge_and_active_low_reset_do_not_change_dialect() {
         assert!(rtl.contains("sample <= (enable ? d : sample);"));
     }
 }
+
+#[test]
+fn negation_cannot_be_parsed_as_the_width_of_a_cast() {
+    let d = design("module T(in a:uint[2],out q:bit){drive q = !bit_at(a,0)}");
+    let rtl = emit(&d, "sv", true).unwrap();
+    assert!(rtl.contains("(!(1'(a >> 0)))"), "{rtl}");
+}

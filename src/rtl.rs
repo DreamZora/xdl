@@ -215,9 +215,12 @@ impl Rtl {
             Op::Ref(name) => self.text.push_str(&ident(name)),
             Op::Const(value) => write!(self.text, "{width}'d{value}").unwrap(),
             Op::Not(arg) => {
-                self.text.push_str("(!");
+                // Keep a width cast distinct from its size expression. Some
+                // SV parsers otherwise read !1'(x) as a zero-width cast.
+                let cast = self.aliases.is_none() && matches!(d.nodes[*arg].op, Op::Slice { .. });
+                self.text.push_str(if cast { "(!(" } else { "(!" });
                 self.expression(d, *arg);
-                self.text.push(')');
+                self.text.push_str(if cast { "))" } else { ")" });
             }
             Op::Mux(cond, yes, no) => {
                 self.text.push('(');
