@@ -188,9 +188,15 @@ impl<'a> Site<'a> {
                     .defined_at
                     .map(|a| format!(" defined at {}:{}:{}", d.source, a.line, a.column))
                     .unwrap_or_default();
-                return Err(Error::new(at,"E_TIMING_CONFLICT",format!(
-                    "{}.{} requires {operand}{expected}{defined} at {}, but {}.{root} is {actual} at {}",
-                    self.path,port.text,check.origin,build.top,master.sources[0])));
+                let primary = &master.sources[0];
+                return Err(Error::new(
+                    at,
+                    "E_TIMING_CONFLICT",
+                    format!(
+                        "{}.{} requires {operand}{expected}{defined} at {}, but {}.{root} is {actual} at {primary}",
+                        self.path, port.text, check.origin, build.top
+                    ),
+                ).related(&primary.file, primary.at));
             }
             binding
                 .as_mut()
@@ -341,7 +347,11 @@ pub(crate) fn check_project(build: &Build, files: &[(&str, &str)]) -> Result<Tim
                 parent,
                 root,
             };
-            site.resolve(build, &mut ir, &files, &mut matched, &mut remaining_checks)?;
+            site.resolve(build, &mut ir, &files, &mut matched, &mut remaining_checks)
+                .map_err(|e| {
+                    e.in_instance(&site.path, &child.parameters)
+                        .related(&parent.source, call.at)
+                })?;
             pending.push((parent, path, upstream, children));
             if !child.instances.is_empty() {
                 pending.push((child, site.path, root, child.instances.iter()));

@@ -209,19 +209,22 @@ pub(super) fn bind(
             || old.max != budget.max
             || old.terms != budget.terms
         {
-            return Err(located(Error::new(
-                origin.at,
-                "E_TIMING_CONFLICT",
-                format!(
-                    "{}.{}: {} at {} conflicts with {} at {}",
-                    design.module,
-                    budget.port,
-                    old.describe(),
-                    old.sources[0],
-                    budget.describe(),
-                    origin
-                ),
-            )));
+            return Err(located(
+                Error::new(
+                    origin.at,
+                    "E_TIMING_CONFLICT",
+                    format!(
+                        "{}.{}: {} at {} conflicts with {} at {}",
+                        design.module,
+                        budget.port,
+                        old.describe(),
+                        old.sources[0],
+                        budget.describe(),
+                        origin
+                    ),
+                )
+                .related(&old.sources[0].file, old.sources[0].at),
+            ));
         }
         old.sources.push(origin);
     } else {

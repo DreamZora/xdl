@@ -208,7 +208,8 @@ impl Scope<'_> {
                                     new,
                                     d.parameters
                                 ),
-                            ));
+                            )
+                            .related(&old.sources[0].file, old.sources[0].at));
                         }
                         old.default_waveform &= default_waveform;
                         old.sources.push(new);
@@ -368,7 +369,7 @@ pub(super) fn bind_root(scope: Scope<'_>, files: &[File<'_>]) -> Result<TimingIr
                     actual.frequency().hertz() / req.expected.hertz(),
                     design.parameters
                 ),
-            ));
+            ).related(&clock.sources[0].file, clock.sources[0].at));
         }
     }
     for (file, entries, external) in sets {

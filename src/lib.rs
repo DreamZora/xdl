@@ -88,6 +88,7 @@ pub fn compile_with_timing(
 ) -> Result<Compilation> {
     let module = syntax::parse(text)?;
     let (design, constants) = elab::build(source, &module, params)?;
-    let timing = timing::check(&design, &module, &constants, files)?;
+    let timing = timing::check(&design, &module, &constants, files)
+        .map_err(|error| error.in_instance(&design.module, &design.parameters))?;
     Ok(Compilation { design, timing })
 }

@@ -96,3 +96,52 @@ fn duplicate_declarations_refer_to_the_first_source_span() {
     check(&bad, LEAF, 5, LEAF, 2);
     instance(&bad, "Pair.narrow.counter", 8);
 }
+
+#[test]
+fn timing_conflicts_keep_both_constraints_and_the_bound_instance() {
+    let sources = files();
+    let board = ("clock.xdlt", "timing for Pair {\n clock clk = 20ns\n}");
+    let mut project = Project::default();
+    let args = Default::default();
+    let baseline = project
+        .build_with_timing(&sources, TOP, &args, &[board])
+        .unwrap();
+    for (path, width) in [("Pair", 8), ("Pair.wide.counter", 16)] {
+        let local = format!("timing for {path} {{ clock clk = 10ns }}");
+        for p in [&mut project, &mut Project::default()] {
+            let error = p
+                .build_with_timing(&sources, TOP, &args, &[("other.xdlt", &local), board])
+                .unwrap_err();
+            assert_eq!(error.code, "E_TIMING_CONFLICT");
+            check(&error, "other.xdlt", 1, board.0, 2);
+            instance(&error, path, width);
+        }
+    }
+    let restored = project
+        .build_with_timing(&sources, TOP, &args, &[board])
+        .unwrap();
+    assert_eq!(baseline.timing_json(), restored.timing_json());
+    assert!(restored.rebuilt.is_empty());
+    assert!(!restored.timing_rebound);
+}
+
+#[test]
+fn timing_ports_and_requirements_point_to_the_conflicting_origin() {
+    let board = ("board.xdlt", "timing for Counter {\n clock clk = 20ns\n output value relative rising(clk) min 0ns max 5ns\n}");
+    for (requirement, line) in [
+        ("require hz(100000000) == frequency(clk)", 2),
+        ("output value relative rising(clk) min 0ns max 6ns", 3),
+    ] {
+        let other = format!("timing for Counter {{ {requirement} }}");
+        let error = xdl::compile_with_timing(
+            LEAF,
+            COUNTER,
+            &Default::default(),
+            &[("z.xdlt", &other), board],
+        )
+        .unwrap_err();
+        assert_eq!(error.code, "E_TIMING_CONFLICT");
+        check(&error, "z.xdlt", 1, board.0, line);
+        instance(&error, "Counter", 4);
+    }
+}

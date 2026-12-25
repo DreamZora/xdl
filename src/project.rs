@@ -293,8 +293,9 @@ impl Project {
         if let Some(hit) = previous {
             result.timing = hit.timing.clone();
         } else {
-            let checked =
-                timing::check_project(&result, &inputs).map_err(|e| locate(e, top_path))?;
+            let checked = timing::check_project(&result, &inputs).map_err(|e| {
+                locate(e, top_path).in_instance(&result.top, &result.root().design.parameters)
+            })?;
             result.timing = Arc::new(checked);
             result.timing_rebound = true;
         }
