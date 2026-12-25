@@ -201,3 +201,70 @@ fn unsupported_synchronizer_is_reported_before_instruction_lowering() {
     assert_eq!(error.code, "E_TARGET");
     assert_eq!(error.at.line, 4);
 }
+
+#[test]
+fn sixty_four_independent_lanes_agree_with_a_single_connected_bank() {
+    use std::fmt::Write;
+    let mut files = sources();
+    let mut ports = String::new();
+    let mut body = String::new();
+    let mut drives = String::new();
+    for i in 0..64 {
+        let width = 6 + i % 2;
+        write!(ports, ",out q{i}:uint[{width}]").unwrap();
+        writeln!(
+            body,
+            "inst u{i}=Lane[W={width}](clk=c,rst=r,run=bit_at(en,{i}))"
+        )
+        .unwrap();
+        writeln!(drives, "drive q{i}=u{i}.data").unwrap();
+    }
+    files.insert(
+        "top".into(),
+        format!(
+            "module Bank(in c:clock,in r:reset,in en:uint[64]{ports}){{
+            sync rising(c) reset high(r){{ {body} {drives} }}
+        }}"
+        ),
+    );
+    let build = Project::default()
+        .build(&files, "top", &Default::default())
+        .unwrap();
+    let plans: Vec<_> = build
+        .root()
+        .design
+        .instances
+        .iter()
+        .map(|call| build.specialization_plan(&call.definition).unwrap())
+        .collect();
+    assert_eq!(plans.len(), 64);
+    assert!(!ptr::eq(plans[0], plans[1]));
+    let mut lanes: Vec<_> = plans
+        .iter()
+        .enumerate()
+        .map(|(i, plan)| {
+            assert!(ptr::eq(*plan, plans[i % 2]));
+            plan.interpreter().unwrap()
+        })
+        .collect();
+    let mut bank = build.simulation_plan().unwrap().interpreter().unwrap();
+    // Drive all lanes for 65 edges, then disable one more lane per edge.
+    for t in 0..=128u32 {
+        let rst = u32::from(t == 0);
+        let enable = u64::MAX << t.saturating_sub(65);
+        let input = Values::from([("r".into(), rst.into()), ("en".into(), enable.into())]);
+        let actual = bank.step(&input).unwrap();
+        for (i, lane) in lanes.iter_mut().enumerate() {
+            let run = ((enable >> i) & 1) as u32;
+            let sample = lane.step(&pins([("rst", rst), ("run", run)])).unwrap();
+            let output = format!("q{i}");
+            let expected = t.min(65 + i as u32) % (1 << (6 + i % 2));
+            assert_eq!(actual.after[&output], expected.into());
+            assert_eq!(sample.after["data"], actual.after[&output]);
+            assert_eq!(
+                sample.before.as_ref().map(|s| &s["data"]),
+                actual.before.as_ref().map(|s| &s[&output])
+            );
+        }
+    }
+}
