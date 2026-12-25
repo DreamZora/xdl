@@ -59,5 +59,7 @@ def chain():
 FAULTS = {
     "zero_extension": ("Mac1", "bit_at(mul.product, 15)", "bit_at(mul.product, 15) & 0",
                        (3, "sum0", 65532)),
+    "swapped_neighbors": ("Mac2", "first.act_out\n        drive act1 = second.act_out",
+                          "second.act_out\n        drive act1 = first.act_out", (2, "act0", 0)),
     "bypass_neighbor": ("Mac2", "act = first.act_out", "act = act", (2, "act1", 3)),
 }
