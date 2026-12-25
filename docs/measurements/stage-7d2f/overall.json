@@ -1,0 +1,49 @@
+{
+  "arithmetic": true,
+  "baseline": "84c5ac6b19cf34e373f965e5c6d76d68e58aa9479b5b4471555272f4bbfa2b08",
+  "baseline_profile": "5bb0b17b87896eeee26930e77f8d64d6368604e73408989d446820d058e80ea1",
+  "candidate": "cfac7f7d958c3e852bba5f3c1f052da575e05ceb614282c929f63231aa046937",
+  "candidate_profile": "6e70b55a460fd759899c7433c0a5709d35f34a285aa04a0e759c212a0716e40a",
+  "cpus": [
+    13
+  ],
+  "csv_sha256": "9cbed797033d3bd3d7dd9676fdd7c0d2144e2a444fb2616f98b4667d6af6cc2e",
+  "encoded_bytes": {
+    "adder65": 951139,
+    "alu32": 204302,
+    "counter": 1425746,
+    "fifo2": 5938606,
+    "mac2": 834762,
+    "pair": 1140508,
+    "pipe": 758669,
+    "rig": 663033,
+    "round_robin": 827400,
+    "uart": 1586778
+  },
+  "kernel": "7.0.0-48-generic",
+  "overall": true,
+  "processor": "AMD Ryzen 9 7945HX with Radeon Graphics",
+  "python": "3.14.4",
+  "rounds": 20,
+  "sources": {
+    "examples/adder/next.xdl": "e0081f86cd6778ea3ecfea6641762213d3104fc43494f956deaeddfe3260919d",
+    "examples/counter/next.xdl": "95fb9bd589748d6eb309652903da24bc3ffaca86af27e990a57037ac4bf21134",
+    "examples/edge_detect/next.xdl": "db61e38ad30c644892fe8382bd7cdd1bf591911280c2d0c0723a46f6cb315429",
+    "examples/fifo2/next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+    "examples/hierarchy/Lane.xdl": "9be897867497a235ecb103031435c2775fa7d78c6a7a8e14a4e017a6946a6ccc",
+    "examples/hierarchy/Pair.xdl": "65f4f643f1e6638eebc68a46b3a74e6375829f9cf3ea4f0e6ce90a3070802076",
+    "examples/mac/Mac1.xdl": "802194b3035f79dc016dccc2651897cfad5ac10c2ed549864eee8098ce385395",
+    "examples/mac/Mac2.xdl": "bae6f6b50a522a7649b4c4b4708101acdffd09531b43bbb1d6229ee7c34e4187",
+    "examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "examples/round_robin/Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+    "examples/round_robin/RoundRobinTx.xdl": "b097c1dfb33a2fbf2888f5a749723fdf5f7c02f194b57455a82fee87aa48bea5",
+    "examples/rv32/Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+    "examples/uart/UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+    "experiments/hierarchy_probe/Pipe.xdl": "13b50b516f1c363e9c0d6969d009166d56764bc03da3243f59a4690965250f5f",
+    "experiments/hierarchy_probe/rig/Rig.xdl": "30637f9edd413fb171123718a9d8ac7462914263cd577aed14d45da98bf9c6c8",
+    "experiments/hierarchy_probe/rig/lanes/Dual.xdl": "35c76e07afca87a677041c786653870ecb94c9a3c0e0521175bf8cede37afe9b",
+    "experiments/hierarchy_probe/rig/lanes/Sender.xdl": "2b9aac8fe4b70cabda6dfc7ae2a5c483453ad8b2ad975f01ad295e67f37df771",
+    "experiments/hierarchy_probe/rig/monitor/Monitor.xdl": "4f087fa1410cecb8ce9d20c9b7ebdeec404e3671e3a21080a7f27caff7f628e8"
+  },
+  "time": "time (GNU Time) UNKNOWN"
+}

@@ -1,0 +1,116 @@
+{
+  "baseline": "9a546d7b77f0d9240e441fe92fbac301b2b3a2d107a3066138a6d90a82a08d7f",
+  "candidate": "2357e6a3214ea89b2eea5f4ba32cda2184d4067469a32dba811b7a43b9ca8dd0",
+  "cases": {
+    "adder65": {
+      "expected_sha256": "7c995619e52620ee2f91ceb20aa3facd14750c82886f2d1921eeb8eeb70b3254",
+      "inputs_sha256": "11fbb5fecc7ba16da89509850bd0452c16bd06796c00914408baae8f17f90b66",
+      "params": {
+        "W": 65
+      },
+      "samples": 2,
+      "vector_sha256": "b26d83057c618016d6265e23acaa10a97588db42acf7c07aef565627cc1fae96"
+    },
+    "alu32": {
+      "expected_sha256": "ec48cc2128d41cb9d0e5bed82f323e30a07b4f40592b6dd8f0116e29e445dbb3",
+      "inputs_sha256": "8534eba66c1019c0652bac1fbdaac8ea5ad57d244a27be59c4e0aacb9171576f",
+      "params": {},
+      "samples": 2,
+      "vector_sha256": "550cd99f32d4402c160fa76a973be8a09c2bc7e9dc12e56c9989d675b66ee33b"
+    },
+    "counter": {
+      "expected_sha256": "c9a5a57b1a9c9b2554ca7bbcec7023cb5b8edecb3ab1e52aca0dcc3a01217af6",
+      "inputs_sha256": "81f721e7e8c09c9f07bb30e4e3f2c92ee1a2653a1ebbcc164b46d0380e7cde2f",
+      "params": {},
+      "samples": 2,
+      "vector_sha256": "dc90680306e0eef68feabb9b6da844012cd24fc16ba4d26372f6b51ada38cfc1"
+    },
+    "fifo2": {
+      "expected_sha256": "42920cde51f845109924a3fe5796e3911a89b4b422f7ff43cbaf26692b427407",
+      "inputs_sha256": "ac496d37029ab96a33e4211a6ce3b89aaa7366fe56b286aae619ed3cc6d9bf77",
+      "params": {},
+      "samples": 2,
+      "vector_sha256": "7c09000290465fab7a32700f614fefa1a67690beb9730328ea09ed1467ef675e"
+    },
+    "mac2": {
+      "expected_sha256": "486aa14448b5da265c3b6a7c2a98a02607c1cf95a0110d1d52416ae6e7da423e",
+      "inputs_sha256": "9f5ba31e62620fe225de7800d17412d3bdd6c90d3f545b462cd88667d6d599c1",
+      "params": {},
+      "samples": 2,
+      "vector_sha256": "8c6d7c9a6a235ad9a41c563a81f47f917dfab46886de8cca9e6b0146fae28b10"
+    },
+    "pair": {
+      "expected_sha256": "70671c65a2bd1a443f1ce23e7c8161882274f0eb2fba1079a3652b50ab9178cb",
+      "inputs_sha256": "93efa802be468c2752b8a9958dfd1a6fa85af591913b9f6c801529950f515124",
+      "params": {
+        "W": 8
+      },
+      "samples": 2,
+      "vector_sha256": "2020d99539f3d3dfcc15e180ec5a6b7091c1d58f849f9bf1553384bfc3e70c17"
+    },
+    "pipe": {
+      "expected_sha256": "10062abbcd6b842b9dc44741dcf6279bb391a9bca0c716d3b9f63b02770863cc",
+      "inputs_sha256": "d99c55aaedfe0bab60ea1a21eee94b10d067f99e445b9133ffcb30f394a00e03",
+      "params": {},
+      "samples": 2,
+      "vector_sha256": "d782c7a0386b26d96d3ffcc1e0879d9efaad9816932447cb2bf6d0a9b64c0ef7"
+    },
+    "rig": {
+      "expected_sha256": "7376165d2bb2ed307da4dd8d9380861e25dc310df7fa36805702316390478e92",
+      "inputs_sha256": "0209cc4d780d00bb216e262ea37de12f54ca87dffa5ce22bc02429c1c5b85f98",
+      "params": {},
+      "samples": 2,
+      "vector_sha256": "a62199474c1d5eca66409c190d197e97aecd171fcd0d7547abeb9cdf5666a1df"
+    },
+    "round_robin": {
+      "expected_sha256": "1c165bb585060af3a6c1d7172225e78cd3b5328d817367fbb07c86ac2b554085",
+      "inputs_sha256": "386f5ff54c8dce0c8dc20aa4e3cc9503f08ae3799d8a548e980a7fa27d7041f5",
+      "params": {
+        "DIV": 3
+      },
+      "samples": 2,
+      "vector_sha256": "6a3521156cedc27b8c99797f50d12c3cb6aef991cfd959b06220c4f4b64f508d"
+    },
+    "uart": {
+      "expected_sha256": "96101fee3c78aa3b57c14f738e38ace8551aaeed8119452a33d7289c1ac80d0c",
+      "inputs_sha256": "12fdadb083f48c21e59231a86c4292c97087d01424512a7ec90a5ff4a7ad393a",
+      "params": {
+        "DIV": 8
+      },
+      "samples": 2,
+      "vector_sha256": "61717e3a914d397cc55d0a4a2e2aa74b1e24250ecec518da40ab946b5e919959"
+    }
+  },
+  "cpus": [
+    13
+  ],
+  "csv_sha256": "3adfb06b1a8a4cb89bfca521cb8244dee687cef0979c1c2c3e3aa527dfc56bf3",
+  "kernel": "7.0.0-48-generic",
+  "processor": "AMD Ryzen 9 7945HX with Radeon Graphics",
+  "python": "3.14.4",
+  "rounds": 1010,
+  "sources": {
+    "examples/adder/next.xdl": "e0081f86cd6778ea3ecfea6641762213d3104fc43494f956deaeddfe3260919d",
+    "examples/counter/next.xdl": "95fb9bd589748d6eb309652903da24bc3ffaca86af27e990a57037ac4bf21134",
+    "examples/edge_detect/next.xdl": "db61e38ad30c644892fe8382bd7cdd1bf591911280c2d0c0723a46f6cb315429",
+    "examples/fifo2/next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+    "examples/hierarchy/Lane.xdl": "9be897867497a235ecb103031435c2775fa7d78c6a7a8e14a4e017a6946a6ccc",
+    "examples/hierarchy/Pair.xdl": "65f4f643f1e6638eebc68a46b3a74e6375829f9cf3ea4f0e6ce90a3070802076",
+    "examples/mac/Mac1.xdl": "802194b3035f79dc016dccc2651897cfad5ac10c2ed549864eee8098ce385395",
+    "examples/mac/Mac2.xdl": "bae6f6b50a522a7649b4c4b4708101acdffd09531b43bbb1d6229ee7c34e4187",
+    "examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "examples/round_robin/Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+    "examples/round_robin/RoundRobinTx.xdl": "b097c1dfb33a2fbf2888f5a749723fdf5f7c02f194b57455a82fee87aa48bea5",
+    "examples/rv32/Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+    "examples/uart/UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+    "experiments/hierarchy_probe/Pipe.xdl": "13b50b516f1c363e9c0d6969d009166d56764bc03da3243f59a4690965250f5f",
+    "experiments/hierarchy_probe/rig/Rig.xdl": "30637f9edd413fb171123718a9d8ac7462914263cd577aed14d45da98bf9c6c8",
+    "experiments/hierarchy_probe/rig/lanes/Dual.xdl": "35c76e07afca87a677041c786653870ecb94c9a3c0e0521175bf8cede37afe9b",
+    "experiments/hierarchy_probe/rig/lanes/Sender.xdl": "2b9aac8fe4b70cabda6dfc7ae2a5c483453ad8b2ad975f01ad295e67f37df771",
+    "experiments/hierarchy_probe/rig/monitor/Monitor.xdl": "4f087fa1410cecb8ce9d20c9b7ebdeec404e3671e3a21080a7f27caff7f628e8"
+  },
+  "versions": [
+    "xdl 0.6.0",
+    "xdl 0.6.0"
+  ]
+}

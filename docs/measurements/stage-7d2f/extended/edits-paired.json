@@ -1,0 +1,18 @@
+{
+  "baseline": "9a546d7b77f0d9240e441fe92fbac301b2b3a2d107a3066138a6d90a82a08d7f",
+  "candidate": "2357e6a3214ea89b2eea5f4ba32cda2184d4067469a32dba811b7a43b9ca8dd0",
+  "csv_sha256": "bf3b1acfed67043c5bf9954775e791d84f6a2ed12263845beac9f1ceacd41e82",
+  "rounds": 404,
+  "sources": {
+    "examples/fifo2/next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+    "examples/mac/Mac1.xdl": "802194b3035f79dc016dccc2651897cfad5ac10c2ed549864eee8098ce385395",
+    "examples/mac/Mac2.xdl": "bae6f6b50a522a7649b4c4b4708101acdffd09531b43bbb1d6229ee7c34e4187",
+    "examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "examples/round_robin/Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+    "examples/round_robin/RoundRobinTx.xdl": "b097c1dfb33a2fbf2888f5a749723fdf5f7c02f194b57455a82fee87aa48bea5",
+    "examples/rv32/Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+    "examples/uart/UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+    "experiments/hierarchy_probe/Pipe.xdl": "13b50b516f1c363e9c0d6969d009166d56764bc03da3243f59a4690965250f5f"
+  },
+  "suite": "extended"
+}

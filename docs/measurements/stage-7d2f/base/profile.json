@@ -1,0 +1,14 @@
+{
+  "compiler": "2357e6a3214ea89b2eea5f4ba32cda2184d4067469a32dba811b7a43b9ca8dd0",
+  "ordinary": "cfac7f7d958c3e852bba5f3c1f052da575e05ceb614282c929f63231aa046937",
+  "instrumented": "6e70b55a460fd759899c7433c0a5709d35f34a285aa04a0e759c212a0716e40a",
+  "capture": "slots",
+  "arithmetic": {
+    "counter": "u64",
+    "adder65": "u128",
+    "fifo2": "u64",
+    "pair": "u64",
+    "uart": "u64",
+    "rig": "u64"
+  }
+}
