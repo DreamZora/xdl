@@ -90,6 +90,60 @@ python3 -m experiments.stage7d.interactive --summary "$saved/interactive-repeat.
 python3 -m experiments.stage7d.transport --summary "$saved/transport.csv"
 ```
 
+## 7d.2b 采样与分配
+
+在仓库根用当前脚本比较 `3f6e4b8` 和 `4c9f513`。依赖和绑核方法同 [7d.2a](#7d2a-交互与批量输出)。使用空目录分别构建普通和插桩版，快照中只需 Rust 源码与构建依赖。路径、编译器和链接环境可能影响二进制摘要。首次运行可用 `--rounds 1` 冒烟，配对编辑至少 4 轮，正式汇总按下列轮次运行。
+
+```sh
+set -e
+out=$PWD/target/measure-7d2b
+triple=x86_64-unknown-linux-gnu
+export RUSTFLAGS="-C target-feature=+crt-static"
+for side in old new; do
+    rev=3f6e4b8
+    if [ "$side" = new ]; then rev=4c9f513; fi
+    mkdir -p "$out/$side"
+    git archive "$rev" | tar -xC "$out/$side"
+    (
+        cd "$out/$side"
+        cargo build --release --locked --target "$triple" --bin xdl --example profile_replay
+        cargo build --release --locked --target "$triple" --target-dir target/profiled \
+            --features profile-replay --example profile_replay
+        cp "target/$triple/release/xdl" .
+        cp "target/$triple/release/examples/profile_replay" .
+        cp "target/profiled/$triple/release/examples/profile_replay" profile_instrumented
+    )
+done
+old=$out/old
+new=$out/new
+taskset -c 13 python3 -m experiments.stage7d.sampling \
+    --baseline "$old/profile_replay" --candidate "$new/profile_replay" \
+    --baseline-profile "$old/profile_instrumented" --candidate-profile "$new/profile_instrumented" \
+    --rounds 10 --csv "$out/sampling.csv"
+for rounds in 101 1010; do
+    name=interactive
+    if [ "$rounds" = 1010 ]; then name=interactive-repeat; fi
+    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xdl" \
+        --candidate "$new/xdl" --rounds "$rounds" --csv "$out/$name.csv"
+done
+taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xdl" \
+    --candidate "$new/xdl" --batch-size 256 --rounds 7 --csv "$out/transport.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xdl" \
+    --compiler "$new/xdl" --rounds 404 --csv "$out/edits-paired.csv"
+python3 -m experiments.stage7d.sampling --summary "$out/sampling.csv"
+python3 -m experiments.stage7d.summary_2a "$out"
+```
+
+[采样脚本](sampling.py)固定十组完整激励。每轮先连续测两版普通程序，再反序运行两版插桩程序。各组轮换哪一版先跑。无插桩程序计内核时间，GNU time 记录进程峰值。插桩版分解时间，再从复位重放统计分配。探针必须写出与观察数对应的编码长度，全部输出逐端口核对独立预期。CLI 另按字节核对。`sampling` 限定从映射到槽位的对照。普通 `profile` 会把 `capture` 记录在同名 JSON，并拒绝普通版和插桩版的采样方式不一致。
+
+复核[已归档结果](../../docs/stage-7d2b.md)无需重新计时。
+
+```sh
+saved=docs/measurements/stage-7d2b
+python3 -m experiments.stage7d.sampling --summary "$saved/sampling.csv"
+python3 -m experiments.stage7d.summary_2a "$saved"
+```
+
 ## 配对复测
 
 若原六组中出现大幅波动，保留原始数据，另跑一次完整 `profile`，再用两个版本的无插桩 `profile_replay` 交错复测。每组十对，各有五次旧版先跑和五次新版先跑。用相同预解码输入，检查全部样本。`paired.csv` 保留两边的二进制与激励摘要，报告每对内核耗时之比的中位数减一。
@@ -112,7 +166,7 @@ taskset -c 13 python3 -m experiments.stage7d.paired --baseline "$old/$probe" --c
 - `replay.csv` 每轮轮换三条路径。RTL 路径每轮从空目录生成相同 SV，分别记录导出、单独解析、含测试台构建。仅 Verilator 的编译可用四核，单线程仿真。GNU time 包装和进程启退在计时内。`peak_kib` 取各命令报告的最大单进程 RSS，含编译。`run_kib` 单列完整轨迹运行峰值。没有相加并发子进程的内存。
 - `first_two_ns` 含构建及独立短进程到前两条核对完成的时间。`total_ns` 含同一次构建、完整重放进程 `run_ns` 和外部字节校验 `verify_ns`，不加短进程。Rust 两次都从源码建模，编译在运行时间内。RTL 复用已编译的可执行文件。每个进程重新加载和复位，不清操作系统页缓存。
 - 共用的 SV 测试台用 `$readmemb` 预载输入，沿前和沿后分别等待稳定，所有结果先留在内存。Icarus 的 VPI 与 Verilator 的 DPI-C 各调用四次同一单调时钟，分别计加载、内核与打印刷新。VPI 计时库在各轮前只编译一次。`kernel_ns` 包括激励赋值、延迟调度、求值和结果捕获。二者导出相同定宽二进制文本，无旧值的观察点填零。比较器核对每位和唯一完成行，工具结尾消息单独识别。
-- `profile.csv` 使用同一刺激。Rust 的 `kernel_ns` 来自无插桩库，预解码后逐次调用 `Interpreter::step`，保留完整输出映射。另列内存中工程构建、层次展平与初始化、解码、核对和编码。解码额外含独立预期，编码含完成行。CLI 的 `--sim` 只接收输入，外部核对 JSONL。内存分段不能直接相加预测 CLI 耗时。`pipe_ns` 与 `file_ns` 交错记录相同 CLI 输出到管道或文件，计至进程退出，文件回读和结果比较在计时外，未调用 `fsync`。
+- `profile.csv` 使用同一刺激。Rust 的 `kernel_ns` 来自无插桩库，预解码后保留所有观察值。7d.1 至 7d.2a 调用 `Interpreter::step` 保留映射。7d.2b 起调用 `Interpreter::step_into`，连续存储输出，轨迹分配计入内核。另列内存中工程构建、层次展平与初始化、解码、核对和编码。解码额外含独立预期，编码含完成行。CLI 的 `--sim` 只接收输入，外部核对 JSONL。内存分段不能直接相加预测 CLI 耗时。`pipe_ns` 与 `file_ns` 交错记录相同 CLI 输出到管道或文件，计至进程退出，文件回读和结果比较在计时外，未调用 `fsync`。
 - `instrumented_ns` 在另一份二进制上分解为求值、采样、状态提交与余项 `dispatch_ns`。余项含输入校验、驱动、循环与计时成本。再从复位单独重放，统计分配和重分配请求及新大小总和。该统计不代表存活字节或分配耗时。
 - `edits.csv` 每个负载每轮先恢复初始工程，再依次原样、移动注释、变更逻辑、写错名称、修复。冷热交错，从写入到完整回复解析，冷含进程启动，热复用会话。每轮核对 SV 或首条诊断、重建范围。首轮另查 Verilog-2001 与 IR，计时外执行。热会话只做构建，仿真仍从复位开始。
 
