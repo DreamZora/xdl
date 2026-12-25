@@ -130,7 +130,7 @@ impl<'a> Outputs<'a> {
         Self { ports, sorted }
     }
 
-    fn compare<T: Pin>(
+    fn compare<const STRUCTURED: bool, T: Pin>(
         &self,
         design: &Design,
         index: usize,
@@ -155,10 +155,12 @@ impl<'a> Outputs<'a> {
                     s.name, design.module, design.parameters
                 );
                 let mut error = Error::new(design.nodes[drive].at, "E_MISMATCH", message);
-                error.context_mut().event = Some(json!({
-                    "kind":kind, "index":index, "phase":phase.unwrap_or("after"),
-                    "signal":s.name, "expected":expected, "actual":actual, "inputs":inputs
-                }));
+                if STRUCTURED {
+                    error.context_mut().event = Some(json!({
+                        "kind":kind, "index":index, "phase":phase.unwrap_or("after"),
+                        "signal":s.name, "expected":expected, "actual":actual, "inputs":inputs
+                    }));
+                }
                 return Err(error);
             }
         }
@@ -245,7 +247,9 @@ impl<W: Write> Trace<W> {
     }
 }
 
-fn replay<R: DeserializeOwned>(
+// Only V1 consumes a diagnostic object. Keep the interactive CLI's text
+// error path free of event JSON construction and parameter map copies.
+fn replay<const STRUCTURED: bool, R: DeserializeOwned>(
     design: &Design,
     reader: impl BufRead,
     out: &mut Trace<impl Write>,
@@ -274,6 +278,9 @@ fn replay<R: DeserializeOwned>(
     for line in reader.lines() {
         count += 1;
         let row_error = |mut error: Error| {
+            if !STRUCTURED {
+                return error;
+            }
             let context = error.context_mut();
             context
                 .instance
@@ -316,14 +323,14 @@ pub fn planned(plan: &SimulationPlan, events: bool, text: &str, trace: &mut Vec<
     trace.clear();
     let mut out = Trace::new(trace, NonZeroUsize::MIN);
     if events {
-        replay_events(
+        replay_events::<true>(
             plan.design(),
             plan.event_interpreter()?,
             text.as_bytes(),
             &mut out,
         )
     } else {
-        replay_samples(
+        replay_samples::<true>(
             plan.design(),
             plan.interpreter()?,
             text.as_bytes(),
@@ -333,10 +340,10 @@ pub fn planned(plan: &SimulationPlan, events: bool, text: &str, trace: &mut Vec<
 }
 
 pub fn run(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -> Result<()> {
-    replay_samples(design, Interpreter::new(design)?, reader, out)
+    replay_samples::<false>(design, Interpreter::new(design)?, reader, out)
 }
 
-fn replay_samples(
+fn replay_samples<const STRUCTURED: bool>(
     design: &Design,
     mut sim: Interpreter<'_>,
     reader: impl BufRead,
@@ -345,7 +352,7 @@ fn replay_samples(
     let outputs = Outputs::new(sim.outputs());
     let mut before = vec![BigUint::ZERO; outputs.ports.len()];
     let mut after = before.clone();
-    replay(design, reader, out, "sample", |index, row: Row, line| {
+    replay::<STRUCTURED, _>(design, reader, out, "sample", |index, row: Row, line| {
         if row.before.is_some() && (index == 1 || design.domains.is_empty()) {
             return Err(Error::new(
                 design.at,
@@ -359,10 +366,24 @@ fn replay_samples(
         let inputs = &row.inputs.0;
         let has_before = sim.step_into(inputs, &mut before, &mut after)?;
         if let Some(Pins(expected)) = row.before {
-            outputs.compare(design, index, Some("before"), inputs, &before, &expected)?;
+            outputs.compare::<STRUCTURED, _>(
+                design,
+                index,
+                Some("before"),
+                inputs,
+                &before,
+                &expected,
+            )?;
         }
         if let Some(Pins(expected)) = &row.expect {
-            outputs.compare(design, index, Some("after"), inputs, &after, expected)?;
+            outputs.compare::<STRUCTURED, _>(
+                design,
+                index,
+                Some("after"),
+                inputs,
+                &after,
+                expected,
+            )?;
         }
         encode(
             line,
@@ -377,24 +398,24 @@ fn replay_samples(
 }
 
 pub fn events(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -> Result<()> {
-    replay_events(design, EventInterpreter::new(design)?, reader, out)
+    replay_events::<false>(design, EventInterpreter::new(design)?, reader, out)
 }
 
-fn replay_events(
+fn replay_events<const STRUCTURED: bool>(
     design: &Design,
     mut sim: EventInterpreter<'_>,
     reader: impl BufRead,
     out: &mut Trace<impl Write>,
 ) -> Result<()> {
     let outputs = Outputs::new(sim.outputs());
-    replay(design, reader, out, "event", |index, row: Event, line| {
+    replay::<STRUCTURED, _>(design, reader, out, "event", |index, row: Event, line| {
         if let Some(Pins(expected)) = &row.expect {
             sim.validate_expected(expected)?;
         }
         let inputs = &row.inputs.0;
         let after = sim.event_slots(inputs)?;
         if let Some(Pins(expected)) = &row.expect {
-            outputs.compare(design, index, None, inputs, after, expected)?;
+            outputs.compare::<STRUCTURED, _>(design, index, None, inputs, after, expected)?;
         }
         encode(
             line,
