@@ -7,7 +7,7 @@
 | Verilator 5.032 | 1 / 1 | 1 / 0 | 0 / −16 | 16/16 通过 |
 | Icarus 12.0 | 1 / x | 1 / 0 | 0 / x | 首项 `C[0][0]` 为 x，期望 −1，退出码 1 |
 
-这是一次上游 RTL 对照。没有运行上游 cocotb 套件、XDL 复刻或 NVDLA。Verilator 的结果不能排除四态仿真的未知值传播问题。Icarus 的结果也不能单独判定上游算术有错。
+这是一次上游 RTL 对照。当时只跑了单例。后续 [N0](../experiments/tiny_tpu/README.md) 已补跑上游套件和独立模型，XDL 复刻与 NVDLA 尚未执行。Verilator 的结果不能排除四态仿真的未知值传播问题。Icarus 的结果也不能单独判定上游算术有错。
 
 ## 复现一组顶层输入
 
