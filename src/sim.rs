@@ -5,15 +5,15 @@ use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Signal, Type};
 use crate::{Error, Result};
 use num_bigint::BigUint;
 use num_traits::One;
-use std::collections::BTreeMap;
+use std::{borrow::Cow, collections::BTreeMap, sync::OnceLock};
 
 mod events;
 mod hierarchy;
 mod plan;
-use plan::Program;
 mod unknown;
 mod word;
 pub use events::{EventInterpreter, Observed};
+use plan::Program;
 use word::{with_bank, Bank, Word};
 
 pub type Values = BTreeMap<String, BigUint>;
@@ -35,6 +35,42 @@ pub struct ReplayProfile {
     pub observe: std::time::Duration,
 }
 
+type ProgramCache = OnceLock<Result<Program>>;
+
+/// A checked specialization and its lazily compiled execution plans. Only
+/// immutable data is shared. Explicit events have a different input layout
+/// from implicit steps, so each mode compiles at most once independently.
+#[derive(Debug)]
+pub struct SimulationPlan {
+    design: Design,
+    steps: ProgramCache,
+    events: ProgramCache,
+}
+
+impl SimulationPlan {
+    fn new(design: Design) -> Self {
+        Self {
+            design,
+            steps: OnceLock::new(),
+            events: OnceLock::new(),
+        }
+    }
+
+    pub fn design(&self) -> &Design {
+        &self.design
+    }
+
+    /// Fresh state, including reset history, even after a cache hit.
+    pub fn interpreter(&self) -> Result<Interpreter<'_>> {
+        Interpreter::create(&self.design, Some(&self.steps))
+    }
+
+    /// Fresh clock history, unknown bits and synchronizers.
+    pub fn event_interpreter(&self) -> Result<EventInterpreter<'_>> {
+        EventInterpreter::create(&self.design, Some(&self.events))
+    }
+}
+
 pub struct Interpreter<'a> {
     circuit: Circuit<'a>,
     registers: Vec<(Id, Id, Id)>,
@@ -45,7 +81,7 @@ struct Circuit<'a> {
     design: &'a Design,
     inputs: Vec<(&'a Signal, Id)>,
     outputs: Vec<(&'a Signal, Id)>,
-    program: Program,
+    program: Cow<'a, Program>,
     bank: Bank,
     #[cfg(feature = "profile-replay")]
     profile: ReplayProfile,
@@ -54,6 +90,10 @@ struct Circuit<'a> {
 impl<'a> Interpreter<'a> {
     /// Instantiate a fresh state bank. The design must come from XDL elaboration.
     pub fn new(design: &'a Design) -> Result<Self> {
+        Self::create(design, None)
+    }
+
+    fn create(design: &'a Design, cache: Option<&'a ProgramCache>) -> Result<Self> {
         let unsupported = |at| {
             Error::new(
                 at,
@@ -79,7 +119,7 @@ impl<'a> Interpreter<'a> {
                 return Err(unsupported(s.at));
             }
         }
-        let circuit = Circuit::new(design, false)?;
+        let circuit = Circuit::new(design, false, cache)?;
         let mut registers = vec![];
         for (s, slot) in storage(design, false).zip(circuit.program.external..) {
             match s.role {
@@ -252,8 +292,16 @@ fn storage(design: &Design, explicit_clocks: bool) -> impl Iterator<Item = &Sign
 }
 
 impl<'a> Circuit<'a> {
-    fn new(design: &'a Design, explicit_clocks: bool) -> Result<Self> {
-        let program = Program::compile(design, explicit_clocks)?;
+    fn new(
+        design: &'a Design,
+        explicit_clocks: bool,
+        cache: Option<&'a ProgramCache>,
+    ) -> Result<Self> {
+        let compile = || Program::compile(design, explicit_clocks);
+        let program = match cache {
+            Some(cell) => Cow::Borrowed(cell.get_or_init(compile).as_ref().map_err(Clone::clone)?),
+            None => Cow::Owned(compile()?),
+        };
         let mut bank = Bank::new(design, program.slots);
         with_bank!(&mut bank, state => {
             for &id in &program.constants {

@@ -87,7 +87,14 @@ pub struct EventInterpreter<'a> {
 impl<'a> EventInterpreter<'a> {
     /// Compile the state update plan once. The design must come from elaboration.
     pub fn new(design: &'a Design) -> Result<Self> {
-        let mut circuit = Circuit::new(design, true)?;
+        Self::create(design, None)
+    }
+
+    pub(super) fn create(
+        design: &'a Design,
+        cache: Option<&'a super::ProgramCache>,
+    ) -> Result<Self> {
+        let mut circuit = Circuit::new(design, true, cache)?;
         with_bank!(&mut circuit.bank, state => state.init_unknown());
         // A domain may contain only combinational drives. Like the RTL
         // backend, instantiate a reset chain only if there is state to reset.

@@ -1,20 +1,50 @@
 //! Lower a checked single-clock project to the two interpreters' common graph.
 //! Only the execution model expands. The project retains shared definitions.
 
+use super::SimulationPlan;
 use crate::ir::{Design, Id, Instance, Node, Op, Role, Signal};
 use crate::project::Build;
 use crate::{Error, Result};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 impl Build {
     /// Prepare one immutable model. Interpreter instances created from it each
     /// own a fresh register bank, even across a cache hit on the entire project.
     pub fn simulation_design(&self) -> Result<Design> {
-        let top = &self.root().design;
+        self.expand(&self.top)
+    }
+
+    /// Reuse the root's immutable model and compiled instructions across runs.
+    pub fn simulation_plan(&self) -> Result<&SimulationPlan> {
+        self.specialization_plan(&self.top)
+    }
+
+    /// Run a checked specialization independently, with its own port boundary.
+    /// Use Instance::definition or a key from this Build's definitions.
+    pub fn specialization_plan(&self, symbol: &str) -> Result<&SimulationPlan> {
+        let definition = self.definitions.get(symbol).ok_or_else(|| {
+            Error::new(
+                self.root().design.at,
+                "E_MODULE",
+                format!("unknown specialization {symbol}"),
+            )
+        })?;
+        definition
+            .simulation
+            .get_or_init(|| {
+                let design = self.expand(symbol)?;
+                Ok(Box::new(SimulationPlan::new(design)))
+            })
+            .as_deref()
+            .map_err(Clone::clone)
+    }
+
+    fn expand(&self, symbol: &str) -> Result<Design> {
+        let top = &self.definitions[symbol].design;
         if top.instances.is_empty() {
             return Ok(top.clone());
         }
-        self.check_expansion()?;
+        let forward = self.check_expansion(symbol)?;
         let mut model = Design {
             source: top.source.clone(),
             module: top.module.clone(),
@@ -45,7 +75,7 @@ impl Build {
         // State occupies contiguous slots. Clocks, reset polarity and trigger
         // mode have already been checked on every connection by elaboration.
         model.signals.extend(registers);
-        if self.definitions.values().any(|d| d.forward) {
+        if forward {
             schedule(&mut model)?;
         }
         Ok(model)
@@ -54,9 +84,31 @@ impl Build {
     // The number of instances can grow exponentially even with a tiny number
     // of specializations. Estimate the whole expansion once per definition
     // before allocating the first frame, including the cost of qualified names.
-    fn check_expansion(&self) -> Result<()> {
+    fn check_expansion(&self, symbol: &str) -> Result<bool> {
+        // A standalone child must not inherit scheduling or limits from its
+        // callers or siblings. The full root already covers the build order.
+        let mut reachable = BTreeSet::new();
+        if symbol != self.top {
+            let mut pending = vec![symbol];
+            while let Some(key) = pending.pop() {
+                if reachable.insert(key) {
+                    pending.extend(
+                        self.definitions[key]
+                            .design
+                            .instances
+                            .iter()
+                            .map(|call| call.definition.as_str()),
+                    );
+                }
+            }
+        }
+        let mut forward = false;
         let mut sizes = BTreeMap::<&str, (usize, usize)>::new();
         for key in &self.order {
+            if !reachable.is_empty() && !reachable.contains(key.as_str()) {
+                continue;
+            }
+            forward |= self.definitions[key].forward;
             let d = &self.definitions[key].design;
             if d.latch.is_some() || d.domains.len() > 1 {
                 return Err(Error::new(
@@ -94,7 +146,7 @@ impl Build {
             }
             sizes.insert(key, (records, names));
         }
-        Ok(())
+        Ok(forward)
     }
 }
 

@@ -46,6 +46,9 @@ pub struct Definition {
     pub design: crate::ir::Design,
     pub(crate) constants: Params,
     pub(crate) forward: bool,
+    // Each new specialization starts empty. Only a reused definition with
+    // unchanged transitive children carries a simulation plan across builds.
+    pub(crate) simulation: OnceLock<Result<Box<crate::sim::SimulationPlan>>>,
 }
 
 #[derive(Debug, Default)]
@@ -505,6 +508,7 @@ impl Walk<'_> {
                 design,
                 constants,
                 forward,
+                simulation: OnceLock::new(),
             }),
         );
         self.next

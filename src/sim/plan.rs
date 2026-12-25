@@ -14,7 +14,7 @@ pub(super) enum Instruction {
     Binary(Bin, Id, Id, usize),
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub(super) struct Program {
     pub code: Vec<Instruction>,
     pub nodes: Vec<Id>,
