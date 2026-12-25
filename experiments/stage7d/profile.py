@@ -47,6 +47,16 @@ def capture_mode(ordinary, instrumented):
     return mode
 
 
+def arithmetic_mode(ordinary, instrumented):
+    # Up to 7d.2b both probes always used BigUint and omitted this field.
+    if "arithmetic" not in ordinary and "arithmetic" not in instrumented:
+        return "biguint"
+    mode = ordinary.get("arithmetic")
+    if mode != instrumented.get("arithmetic") or mode not in ("u64", "u128", "biguint"):
+        raise ValueError("inconsistent arithmetic in plain and instrumented builds")
+    return mode
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for arg in ("compiler", "ordinary", "instrumented", "csv"):
@@ -60,6 +70,7 @@ def main():
     compiler, ordinary, instrumented = binaries
     signatures = list(map(digest, binaries))
     capture = None
+    arithmetic = {}
     fields = ("case round first samples vector_sha256 nodes build_ns model_ns decode_ns "
               "kernel_ns check_ns encode_ns encoded_bytes instrumented_ns settles settle_ns "
               "observe_ns commit_ns dispatch_ns allocations allocated_bytes pipe_ns file_ns").split()
@@ -76,6 +87,9 @@ def main():
                          for pipe in order}
                 raw = probe(ordinary, work, n, expected, False)
                 debug = probe(instrumented, work, n, expected, True)
+                engine = arithmetic_mode(raw, debug)
+                if arithmetic.setdefault(case.name, engine) != engine:
+                    raise ValueError(f"{case.name}: arithmetic changed during replay")
                 mode = capture_mode(raw, debug)
                 if capture is not None and capture != mode:
                     raise ValueError("output capture changed during replay")
@@ -94,6 +108,7 @@ def main():
         raise ValueError("binary changed during replay")
     meta = dict(zip(("compiler", "ordinary", "instrumented"), signatures))
     meta["capture"] = capture
+    meta["arithmetic"] = arithmetic
     if args.suite != "base":
         meta["suite"] = args.suite
     args.csv.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")

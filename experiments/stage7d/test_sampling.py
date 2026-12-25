@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from . import sampling as s
-from .profile import capture_mode
+from .profile import arithmetic_mode, capture_mode
 
 
 class Sampling(unittest.TestCase):
@@ -53,6 +53,14 @@ class Sampling(unittest.TestCase):
                 s.validate(row | {field: bad}, True, 1)
 
     def test_arithmetic_must_match_across_probe_builds(self):
+        self.assertEqual(arithmetic_mode({}, {}), "biguint")
+        for name in ("u64", "u128", "biguint"):
+            marker = {"arithmetic": name}
+            self.assertEqual(arithmetic_mode(marker, marker), name)
+            with self.assertRaisesRegex(ValueError, "arithmetic"):
+                arithmetic_mode({}, marker)
+        with self.assertRaisesRegex(ValueError, "arithmetic"):
+            arithmetic_mode({"arithmetic": "fp"}, {"arithmetic": "fp"})
         raw = dict(instrumented=False, samples=3, kernel_ns=24, nodes=9, encoded_bytes=10,
                    capture="slots", arithmetic="u128")
         for detail in [dict(capture="slots"), dict(capture="slots", arithmetic="u64")]:

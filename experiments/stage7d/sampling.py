@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 from .cases import EXTENDED, FROZEN, prepare, workloads
 from .measure import digest, run, version
-from .profile import capture_mode, probe
+from .profile import arithmetic_mode, capture_mode, probe
 from .summary import line, ms, read, spread, table
 
 CASES = FROZEN | EXTENDED
@@ -64,8 +64,7 @@ def pair(paths, order, work, n, expected):
         detail = probe(paths[build+"_profile"], work, n, expected, True)
         raw = ordinary[build]
         raw["capture"] = capture_mode(raw, detail)
-        if raw.get("arithmetic") != detail.get("arithmetic"):
-            raise ValueError(f"{build}: inconsistent arithmetic in plain and instrumented builds")
+        raw["arithmetic"] = arithmetic_mode(raw, detail)
         if any(raw[k] != detail[k] for k in ("nodes", "encoded_bytes")):
             raise ValueError(f"{build}: inconsistent plain and instrumented builds")
         raw.update(instrumented_ns=detail["kernel_ns"], **{k: detail[k] for k in PROFILE})
@@ -104,9 +103,8 @@ def measure(args):
                                samples=n, vector_sha256=sha, capture=raw["capture"],
                                **{k: raw[k] for k in (*ORDINARY, "peak_kib", "instrumented_ns", *PROFILE)})
                     if args.arithmetic:
-                        # The 7d.2b probe predates arithmetic selection.
-                        row["arithmetic"] = raw.get("arithmetic", "biguint")
-                    elif "arithmetic" in raw:
+                        row["arithmetic"] = raw["arithmetic"]
+                    elif raw["arithmetic"] != "biguint":
                         raise ValueError("use --arithmetic to compare arithmetic paths")
                     validate(row, "rst" in case.inputs, size, args.arithmetic)
                     writer.writerow(row)
