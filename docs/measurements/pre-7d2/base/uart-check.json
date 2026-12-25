@@ -1,0 +1,453 @@
+{
+  "status": "ok",
+  "results": [
+    {
+      "target": "interpreter",
+      "div": 3,
+      "case": "frames",
+      "samples": 125,
+      "status": "ok",
+      "accepted": 4,
+      "stalled": 28,
+      "simultaneous": 2,
+      "full_exchange": 1,
+      "cancelled": 0,
+      "complete": 4
+    },
+    {
+      "target": "sv",
+      "div": 3,
+      "case": "frames",
+      "samples": 125,
+      "cells": 112,
+      "dffs": 33,
+      "mapped_samples": 125,
+      "rtl_bytes": 3354,
+      "status": "ok",
+      "accepted": 4,
+      "stalled": 28,
+      "simultaneous": 2,
+      "full_exchange": 1,
+      "cancelled": 0,
+      "complete": 4
+    },
+    {
+      "target": "v",
+      "div": 3,
+      "case": "frames",
+      "samples": 125,
+      "cells": 112,
+      "dffs": 33,
+      "mapped_samples": 125,
+      "rtl_bytes": 3996,
+      "status": "ok",
+      "accepted": 4,
+      "stalled": 28,
+      "simultaneous": 2,
+      "full_exchange": 1,
+      "cancelled": 0,
+      "complete": 4
+    },
+    {
+      "target": "interpreter",
+      "div": 3,
+      "case": "burst",
+      "samples": 7685,
+      "status": "ok",
+      "accepted": 256,
+      "stalled": 7336,
+      "simultaneous": 254,
+      "full_exchange": 253,
+      "cancelled": 0,
+      "complete": 256
+    },
+    {
+      "target": "sv",
+      "div": 3,
+      "case": "burst",
+      "samples": 7685,
+      "cells": 112,
+      "dffs": 33,
+      "mapped_samples": 7685,
+      "rtl_bytes": 3354,
+      "status": "ok",
+      "accepted": 256,
+      "stalled": 7336,
+      "simultaneous": 254,
+      "full_exchange": 253,
+      "cancelled": 0,
+      "complete": 256
+    },
+    {
+      "target": "v",
+      "div": 3,
+      "case": "burst",
+      "samples": 7685,
+      "cells": 112,
+      "dffs": 33,
+      "mapped_samples": 7685,
+      "rtl_bytes": 3996,
+      "status": "ok",
+      "accepted": 256,
+      "stalled": 7336,
+      "simultaneous": 254,
+      "full_exchange": 253,
+      "cancelled": 0,
+      "complete": 256
+    },
+    {
+      "target": "interpreter",
+      "div": 3,
+      "case": "reset",
+      "samples": 80,
+      "status": "ok",
+      "accepted": 5,
+      "stalled": 11,
+      "simultaneous": 2,
+      "full_exchange": 0,
+      "cancelled": 3,
+      "complete": 2
+    },
+    {
+      "target": "sv",
+      "div": 3,
+      "case": "reset",
+      "samples": 80,
+      "cells": 112,
+      "dffs": 33,
+      "mapped_samples": 80,
+      "rtl_bytes": 3354,
+      "status": "ok",
+      "accepted": 5,
+      "stalled": 11,
+      "simultaneous": 2,
+      "full_exchange": 0,
+      "cancelled": 3,
+      "complete": 2
+    },
+    {
+      "target": "v",
+      "div": 3,
+      "case": "reset",
+      "samples": 80,
+      "cells": 112,
+      "dffs": 33,
+      "mapped_samples": 80,
+      "rtl_bytes": 3996,
+      "status": "ok",
+      "accepted": 5,
+      "stalled": 11,
+      "simultaneous": 2,
+      "full_exchange": 0,
+      "cancelled": 3,
+      "complete": 2
+    },
+    {
+      "target": "interpreter",
+      "div": 3,
+      "case": "fault",
+      "samples": 65,
+      "first_error": "DIV=3 sample=32 frame=1 bit=stop tick=3/3 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}",
+      "driver": "UartTx.xdl:32:20",
+      "status": "ok"
+    },
+    {
+      "target": "sv",
+      "div": 3,
+      "case": "fault",
+      "samples": 65,
+      "first_error": "DIV=3 sample=32 frame=1 bit=stop tick=3/3 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}",
+      "cells": 114,
+      "dffs": 33,
+      "mapped_samples": 65,
+      "rtl_bytes": 3365,
+      "status": "ok"
+    },
+    {
+      "target": "v",
+      "div": 3,
+      "case": "fault",
+      "samples": 65,
+      "first_error": "DIV=3 sample=32 frame=1 bit=stop tick=3/3 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}",
+      "cells": 114,
+      "dffs": 33,
+      "mapped_samples": 65,
+      "rtl_bytes": 4007,
+      "status": "ok"
+    },
+    {
+      "target": "interpreter",
+      "div": 8,
+      "case": "frames",
+      "samples": 325,
+      "status": "ok",
+      "accepted": 4,
+      "stalled": 78,
+      "simultaneous": 2,
+      "full_exchange": 1,
+      "cancelled": 0,
+      "complete": 4
+    },
+    {
+      "target": "sv",
+      "div": 8,
+      "case": "frames",
+      "samples": 325,
+      "cells": 117,
+      "dffs": 34,
+      "mapped_samples": 325,
+      "rtl_bytes": 3354,
+      "status": "ok",
+      "accepted": 4,
+      "stalled": 78,
+      "simultaneous": 2,
+      "full_exchange": 1,
+      "cancelled": 0,
+      "complete": 4
+    },
+    {
+      "target": "v",
+      "div": 8,
+      "case": "frames",
+      "samples": 325,
+      "cells": 117,
+      "dffs": 34,
+      "mapped_samples": 325,
+      "rtl_bytes": 3996,
+      "status": "ok",
+      "accepted": 4,
+      "stalled": 78,
+      "simultaneous": 2,
+      "full_exchange": 1,
+      "cancelled": 0,
+      "complete": 4
+    },
+    {
+      "target": "interpreter",
+      "div": 8,
+      "case": "burst",
+      "samples": 20485,
+      "status": "ok",
+      "accepted": 256,
+      "stalled": 19986,
+      "simultaneous": 254,
+      "full_exchange": 253,
+      "cancelled": 0,
+      "complete": 256
+    },
+    {
+      "target": "sv",
+      "div": 8,
+      "case": "burst",
+      "samples": 20485,
+      "cells": 117,
+      "dffs": 34,
+      "mapped_samples": 20485,
+      "rtl_bytes": 3354,
+      "status": "ok",
+      "accepted": 256,
+      "stalled": 19986,
+      "simultaneous": 254,
+      "full_exchange": 253,
+      "cancelled": 0,
+      "complete": 256
+    },
+    {
+      "target": "v",
+      "div": 8,
+      "case": "burst",
+      "samples": 20485,
+      "cells": 117,
+      "dffs": 34,
+      "mapped_samples": 20485,
+      "rtl_bytes": 3996,
+      "status": "ok",
+      "accepted": 256,
+      "stalled": 19986,
+      "simultaneous": 254,
+      "full_exchange": 253,
+      "cancelled": 0,
+      "complete": 256
+    },
+    {
+      "target": "interpreter",
+      "div": 8,
+      "case": "reset",
+      "samples": 200,
+      "status": "ok",
+      "accepted": 5,
+      "stalled": 31,
+      "simultaneous": 2,
+      "full_exchange": 0,
+      "cancelled": 3,
+      "complete": 2
+    },
+    {
+      "target": "sv",
+      "div": 8,
+      "case": "reset",
+      "samples": 200,
+      "cells": 117,
+      "dffs": 34,
+      "mapped_samples": 200,
+      "rtl_bytes": 3354,
+      "status": "ok",
+      "accepted": 5,
+      "stalled": 31,
+      "simultaneous": 2,
+      "full_exchange": 0,
+      "cancelled": 3,
+      "complete": 2
+    },
+    {
+      "target": "v",
+      "div": 8,
+      "case": "reset",
+      "samples": 200,
+      "cells": 117,
+      "dffs": 34,
+      "mapped_samples": 200,
+      "rtl_bytes": 3996,
+      "status": "ok",
+      "accepted": 5,
+      "stalled": 31,
+      "simultaneous": 2,
+      "full_exchange": 0,
+      "cancelled": 3,
+      "complete": 2
+    },
+    {
+      "target": "interpreter",
+      "div": 8,
+      "case": "fault",
+      "samples": 165,
+      "first_error": "DIV=8 sample=82 frame=1 bit=stop tick=8/8 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}",
+      "driver": "UartTx.xdl:32:20",
+      "status": "ok"
+    },
+    {
+      "target": "sv",
+      "div": 8,
+      "case": "fault",
+      "samples": 165,
+      "first_error": "DIV=8 sample=82 frame=1 bit=stop tick=8/8 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}",
+      "cells": 120,
+      "dffs": 34,
+      "mapped_samples": 165,
+      "rtl_bytes": 3365,
+      "status": "ok"
+    },
+    {
+      "target": "v",
+      "div": 8,
+      "case": "fault",
+      "samples": 165,
+      "first_error": "DIV=8 sample=82 frame=1 bit=stop tick=8/8 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}",
+      "cells": 120,
+      "dffs": 34,
+      "mapped_samples": 165,
+      "rtl_bytes": 4007,
+      "status": "ok"
+    },
+    {
+      "target": "session",
+      "cold_comparisons": 28,
+      "edits": [
+        {
+          "edit": "base",
+          "div": 3,
+          "rebuilt": [
+            "Fifo2$W$8",
+            "UartTx"
+          ],
+          "reused": []
+        },
+        {
+          "edit": "unchanged",
+          "div": 3,
+          "rebuilt": [],
+          "reused": [
+            "Fifo2$W$8",
+            "UartTx"
+          ]
+        },
+        {
+          "edit": "divider",
+          "div": 8,
+          "rebuilt": [
+            "UartTx"
+          ],
+          "reused": [
+            "Fifo2$W$8"
+          ]
+        },
+        {
+          "edit": "comment",
+          "div": 8,
+          "rebuilt": [
+            "UartTx"
+          ],
+          "reused": [
+            "Fifo2$W$8"
+          ]
+        },
+        {
+          "edit": "fault",
+          "div": 8,
+          "rebuilt": [
+            "UartTx"
+          ],
+          "reused": [
+            "Fifo2$W$8"
+          ]
+        },
+        {
+          "edit": "repair",
+          "div": 8,
+          "rebuilt": [
+            "UartTx"
+          ],
+          "reused": [
+            "Fifo2$W$8"
+          ]
+        }
+      ],
+      "replays": [
+        {
+          "edit": "base",
+          "samples": 125
+        },
+        {
+          "edit": "unchanged",
+          "samples": 125
+        },
+        {
+          "edit": "divider",
+          "samples": 325
+        },
+        {
+          "edit": "comment",
+          "samples": 325
+        },
+        {
+          "edit": "fault",
+          "samples": 165,
+          "first_error": "DIV=8 sample=82 frame=1 bit=stop tick=8/8 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}",
+          "driver": "UartTx.xdl:33:20"
+        },
+        {
+          "edit": "repair",
+          "samples": 325
+        }
+      ],
+      "status": "ok"
+    }
+  ],
+  "sha256": "9a546d7b77f0d9240e441fe92fbac301b2b3a2d107a3066138a6d90a82a08d7f",
+  "version": "xdl 0.6.0",
+  "sources": {
+    "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+    "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c"
+  },
+  "oracle": "93d9403400f1f298d735eded371054140d72e542c129244c41efe626c1c20a1c"
+}
