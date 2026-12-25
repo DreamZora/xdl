@@ -19,6 +19,7 @@ fn checks_both_observations_even_on_repeated_reset() {
     let run = |text| measure(fixture("counter", 4), text);
     let r = run(COUNTER).unwrap();
     assert_eq!(r["samples"], 3);
+    assert_eq!(r["capture"], "slots");
     assert_eq!(r["instrumented"], cfg!(feature = "profile-replay"));
     if cfg!(feature = "profile-replay") {
         assert_eq!(r["settles"], 5);
@@ -46,14 +47,27 @@ fn checks_both_observations_even_on_repeated_reset() {
 fn full_width_input_expectation_and_wire_output() {
     let row = r#"{"inputs":{"a":36893488147419103231,"b":36893488147419103231,"cin":1},"expect":{"sum_out":36893488147419103231,"carry":1}}"#;
     let result = measure(fixture("adder", 65), row).unwrap();
-    let output = encode(&[Sample {
-        before: None,
-        after: decode(row).unwrap().remove(0).expect,
-    }]);
+    let design = xdl::compile(
+        "input.xdl",
+        include_str!("../adder/next.xdl"),
+        &fixture("adder", 65).params,
+    )
+    .unwrap();
+    let mut sim = Interpreter::new(&design).unwrap();
+    let names: Vec<_> = sim.outputs().map(|s| s.name.as_str()).collect();
+    assert_eq!(names, ["sum_out", "carry"]);
+    let rows = decode(row).unwrap();
+    let trace = replay(&mut sim, &rows, false).unwrap();
+    assert_eq!(trace.has_before, [false]);
+    assert_eq!(trace.values.len(), 2);
+    let output = encode(&names, &trace);
     assert_eq!(result["encoded_bytes"], output.len());
-    assert!(std::str::from_utf8(&output)
-        .unwrap()
-        .contains(r#""sum_out":36893488147419103231"#));
+    assert_eq!(
+        std::str::from_utf8(&output).unwrap(),
+        r#"{"after":{"carry":1,"sum_out":36893488147419103231},"before":null,"sample":1}
+{"checked":1,"engine":"interpreter","samples":1,"status":"ok"}
+"#
+    );
     if cfg!(feature = "profile-replay") {
         assert_eq!(result["settles"], 1);
         assert_eq!(result["commit_ns"], 0);
@@ -73,4 +87,37 @@ fn malformed_or_unchecked_streams_are_rejected() {
     ] {
         assert!(decode(text).is_err(), "{text}");
     }
+}
+
+#[test]
+fn retained_slots_match_all_rows_and_report_the_earliest_bad_phase() {
+    let design = xdl::compile(
+        "input.xdl",
+        include_str!("../counter/next.xdl"),
+        &fixture("counter", 4).params,
+    )
+    .unwrap();
+    let mut sim = Interpreter::new(&design).unwrap();
+    let names = ["value"];
+    let mut rows = decode(COUNTER).unwrap();
+    let trace = replay(&mut sim, &rows, true).unwrap();
+    assert_eq!(trace.has_before, [false, true, true]);
+    assert_eq!(trace.values.len(), 5);
+    check(&rows, &names, &trace).unwrap();
+    rows[2].expect.insert("extra".to_owned(), 0u32.into());
+    assert!(check(&rows, &names, &trace)
+        .unwrap_err()
+        .contains("sample 3 after"));
+    rows[2].before = None;
+    assert!(check(&rows, &names, &trace)
+        .unwrap_err()
+        .contains("sample 3 before"));
+    rows[1].expect.clear();
+    assert!(check(&rows, &names, &trace)
+        .unwrap_err()
+        .contains("sample 2 after"));
+    rows[0].before = Some(Values::new());
+    assert!(check(&rows, &names, &trace)
+        .unwrap_err()
+        .contains("sample 1 before"));
 }

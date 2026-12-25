@@ -2,12 +2,13 @@
 //! Use --features profile-replay in a separate build for diagnostic breakdowns.
 //! A case has sources (top first) and params. Every input must include a full
 //! expect map, plus before for all clocked samples after the first reset.
+use num_bigint::BigUint;
 use serde::de::{self, Deserializer, MapAccess, Visitor};
 use serde_json::{json, value::RawValue, Number, Value};
 use std::{collections::BTreeMap, fmt, fs, io::Write, time::Instant};
 use xdl::{
     project::Project,
-    sim::{Interpreter, Sample, Values},
+    sim::{Interpreter, Values},
 };
 
 #[cfg(feature = "profile-replay")]
@@ -80,32 +81,80 @@ fn decode(text: &str) -> Result<Vec<Vector>, String> {
     Ok(rows)
 }
 
-fn replay(
-    sim: &mut Interpreter,
-    inputs: &[Vector],
-    samples: &mut Vec<Sample>,
-) -> Result<(), String> {
-    for (i, row) in inputs.iter().enumerate() {
-        samples.push(
-            sim.step(&row.inputs)
-                .map_err(|e| format!("sample {} {e:?}", i + 1))?,
-        );
-    }
-    Ok(())
+// Values are stored in declaration order, one after slice followed by
+// the optional before slice. Presence comes from the simulator, never
+// from the reference rows. A zero-output module still has sample markers.
+struct Captures {
+    values: Vec<BigUint>,
+    has_before: Vec<bool>,
 }
 
-fn check(inputs: &[Vector], samples: &[Sample]) -> Result<(), String> {
-    if inputs.len() != samples.len() {
+impl Captures {
+    fn iter(&self, width: usize) -> impl Iterator<Item = (Option<&[BigUint]>, &[BigUint])> {
+        let mut slots = self.values.as_slice();
+        self.has_before.iter().map(move |&present| {
+            let (after, rest) = slots.split_at(width);
+            let (before, rest) = rest.split_at(if present { width } else { 0 });
+            slots = rest;
+            (present.then_some(before), after)
+        })
+    }
+}
+
+fn replay(sim: &mut Interpreter, inputs: &[Vector], clocked: bool) -> Result<Captures, String> {
+    let width = sim.outputs().len();
+    // Reserve the complete trace here, inside both the timing and allocation
+    // boundaries. The extra slice is scratch space for an absent before.
+    let slices = if clocked {
+        2 * inputs.len()
+    } else {
+        inputs.len() + 1
+    };
+    let mut values = Vec::new();
+    values
+        .try_reserve_exact(slices.checked_mul(width).ok_or("trace too wide")?)
+        .map_err(|e| format!("cannot reserve trace: {e}"))?;
+    let mut has_before = Vec::with_capacity(inputs.len());
+    for (i, row) in inputs.iter().enumerate() {
+        let start = values.len();
+        values.resize(start + 2 * width, BigUint::ZERO);
+        let (after, before) = values[start..].split_at_mut(width);
+        let present = sim
+            .step_into(&row.inputs, before, after)
+            .map_err(|e| format!("sample {} {e:?}", i + 1))?;
+        has_before.push(present);
+        if !present {
+            values.truncate(start + width);
+        }
+    }
+    Ok(Captures { values, has_before })
+}
+
+fn check(inputs: &[Vector], names: &[&str], samples: &Captures) -> Result<(), String> {
+    if inputs.len() != samples.has_before.len() {
         return Err("sample count mismatch".into());
     }
-    for (i, (row, sample)) in inputs.iter().zip(samples).enumerate() {
+    for (i, (row, (before, after))) in inputs.iter().zip(samples.iter(names.len())).enumerate() {
         for (phase, expected, actual) in [
-            ("before", row.before.as_ref(), sample.before.as_ref()),
-            ("after", Some(&row.expect), Some(&sample.after)),
+            ("before", row.before.as_ref(), before),
+            ("after", Some(&row.expect), Some(after)),
         ] {
-            if expected != actual {
+            let matches = match (expected, actual) {
+                (None, None) => true,
+                (Some(want), Some(pins)) => {
+                    want.len() == names.len()
+                        && names
+                            .iter()
+                            .zip(pins)
+                            .all(|(name, v)| want.get(*name) == Some(v))
+                }
+                _ => false,
+            };
+            if !matches {
+                let observed =
+                    actual.map(|pins| names.iter().copied().zip(pins).collect::<BTreeMap<_, _>>());
                 return Err(format!(
-                    "sample {} {phase} expected={expected:?} actual={actual:?} inputs={:?}",
+                    "sample {} {phase} expected={expected:?} actual={observed:?} inputs={:?}",
                     i + 1,
                     row.inputs
                 ));
@@ -115,12 +164,16 @@ fn check(inputs: &[Vector], samples: &[Sample]) -> Result<(), String> {
     Ok(())
 }
 
-fn numbers(pins: &Values) -> Value {
+// Keep JSON encoding separate from the measured capture and reference check.
+// serde_json orders the object keys independently of output slot order.
+fn numbers(names: &[&str], pins: &[BigUint]) -> Value {
     Value::Object(
-        pins.iter()
+        names
+            .iter()
+            .zip(pins)
             .map(|(pin, value)| {
                 (
-                    pin.clone(),
+                    (*pin).to_owned(),
                     Value::Number(value.to_string().parse::<Number>().unwrap()),
                 )
             })
@@ -128,14 +181,14 @@ fn numbers(pins: &Values) -> Value {
     )
 }
 
-fn encode(samples: &[Sample]) -> Vec<u8> {
+fn encode(names: &[&str], samples: &Captures) -> Vec<u8> {
     let mut out = Vec::new();
-    for (i, sample) in samples.iter().enumerate() {
-        let row = json!({"sample":i+1, "before":sample.before.as_ref().map(numbers),
-                         "after":numbers(&sample.after)});
+    for (i, (before, after)) in samples.iter(names.len()).enumerate() {
+        let row = json!({"sample":i+1, "before":before.map(|pins| numbers(names, pins)),
+                         "after":numbers(names, after)});
         writeln!(out, "{row}").unwrap();
     }
-    let n = samples.len();
+    let n = samples.has_before.len();
     let end = json!({"engine":"interpreter", "status":"ok","samples":n, "checked":n});
     writeln!(out, "{end}").unwrap();
     out
@@ -158,23 +211,23 @@ fn measure(case: Case, text: &str) -> Result<Value, String> {
     let built = Instant::now();
     let design = build.simulation_design().map_err(|e| format!("{e:?}"))?;
     let mut sim = Interpreter::new(&design).map_err(|e| format!("{e:?}"))?;
+    let names: Vec<_> = sim.outputs().map(|port| port.name.as_str()).collect();
+    let clocked = !design.domains.is_empty();
     let ready = Instant::now();
     let rows = decode(text)?;
     let decoded = Instant::now();
 
-    // Preallocate only the outer buffer. All step output maps and data
-    // allocations are part of kernel time. Retain both edge observations.
-    let mut samples = Vec::with_capacity(rows.len());
     let begin = Instant::now();
-    replay(&mut sim, &rows, &mut samples)?;
+    let samples = replay(&mut sim, &rows, clocked)?;
     let stop = Instant::now();
-    check(&rows, &samples)?;
+    check(&rows, &names, &samples)?;
     let checked = Instant::now();
-    let encoded = encode(&samples);
+    let encoded = encode(&names, &samples);
     let end = Instant::now();
     let report = json!({
         "instrumented": cfg!(feature = "profile-replay"),
-        "samples": samples.len(),
+        "capture": "slots",
+        "samples": samples.has_before.len(),
         "nodes": design.nodes.len(),
         "build_ns": (built-start).as_nanos(),
         "model_ns": (ready-built).as_nanos(),
@@ -196,11 +249,11 @@ fn measure(case: Case, text: &str) -> Result<Value, String> {
         report["observe_ns"] = json!(profile.observe.as_nanos());
         report["dispatch_ns"] = json!(residual.as_nanos());
 
+        drop(samples);
+        drop(encoded);
         let mut repeated = Interpreter::new(&design).map_err(|e| format!("{e:?}"))?;
-        samples.clear();
-        let (status, counts) = allocations::count(|| replay(&mut repeated, &rows, &mut samples));
-        status?;
-        check(&rows, &samples)?;
+        let (replayed, counts) = allocations::count(|| replay(&mut repeated, &rows, clocked));
+        check(&rows, &names, &replayed?)?;
         report["allocations"] = json!(counts.requests);
         report["allocated_bytes"] = json!(counts.bytes);
         report
