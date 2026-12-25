@@ -1,0 +1,261 @@
+//! One complete manifest per line. Only checked definitions survive a request.
+use super::parameters;
+use crate::{vectors, Files};
+use num_bigint::BigUint;
+use serde::{Deserialize, Deserializer, Serialize};
+use serde_json::{json, value::RawValue, Value};
+use std::collections::{BTreeMap, BTreeSet};
+use std::io::{self, BufRead, Write};
+use std::process::ExitCode;
+use xdl::{project::Project, Error, Span};
+
+const VERSION: u32 = 1;
+type Texts = BTreeMap<String, String>;
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Request {
+    version: u32,
+    top: String,
+    #[serde(default)]
+    libs: Vec<String>,
+    #[serde(default)]
+    timing: Vec<String>,
+    #[serde(default, deserialize_with = "parameters")]
+    params: BTreeMap<String, BigUint>,
+    #[serde(default)]
+    emit: Vec<String>,
+    #[serde(default)]
+    no_source_comments: bool,
+    #[serde(default, deserialize_with = "path")]
+    sim: Option<String>,
+    #[serde(default, deserialize_with = "path")]
+    events: Option<String>,
+}
+
+// Unlike Option's default decoder, accept omission but not explicit null.
+fn path<'de, D: Deserializer<'de>>(d: D) -> Result<Option<String>, D::Error> {
+    String::deserialize(d).map(Some)
+}
+
+impl Request {
+    fn parse(line: &[u8]) -> Result<Self, String> {
+        if line.iter().find(|c| !c.is_ascii_whitespace()) != Some(&b'{') {
+            return Err("expected a request object".into());
+        }
+        let req: Self = serde_json::from_slice(line).map_err(|e| e.to_string())?;
+        if req.version != VERSION {
+            return Err(format!("unsupported session version {}", req.version));
+        }
+        if req.sim.is_some() && req.events.is_some() {
+            return Err("sim and events are mutually exclusive".into());
+        }
+        let mut inputs = BTreeSet::new();
+        for input in req.sources().chain(&req.timing).chain(req.stimulus()) {
+            if input.is_empty() || input == "-" || !inputs.insert(input) {
+                return Err(format!("invalid or repeated file path {input:?}"));
+            }
+        }
+        let mut targets = BTreeSet::new();
+        for target in &req.emit {
+            if !matches!(target.as_str(), "sv" | "v" | "ir" | "signature" | "timing")
+                || !targets.insert(target.as_str())
+            {
+                return Err(format!("invalid or repeated artifact {target:?}"));
+            }
+        }
+        if req.no_source_comments && !targets.contains("sv") && !targets.contains("v") {
+            return Err("no_source_comments requires sv or v".into());
+        }
+        Ok(req)
+    }
+
+    fn sources(&self) -> impl Iterator<Item = &String> {
+        std::iter::once(&self.top).chain(&self.libs)
+    }
+
+    fn stimulus(&self) -> Option<&String> {
+        self.sim.as_ref().or(self.events.as_ref())
+    }
+}
+
+struct Snapshot {
+    sources: Texts,
+    timing: Texts,
+    stimulus: Option<String>,
+}
+
+impl Snapshot {
+    fn load<E>(req: &Request, mut read: impl FnMut(&str) -> Result<String, E>) -> Result<Self, E> {
+        let mut load = |name: &String| Ok((name.clone(), read(name)?));
+        Ok(Self {
+            sources: req.sources().map(&mut load).collect::<Result<_, E>>()?,
+            timing: req.timing.iter().map(&mut load).collect::<Result<_, E>>()?,
+            stimulus: req.stimulus().map(|p| read(p)).transpose()?,
+        })
+    }
+
+    fn execute(
+        &self,
+        project: &mut Project,
+        req: &Request,
+        trace: &mut Option<Vec<u8>>,
+    ) -> xdl::Result<Value> {
+        let timing: Vec<_> = self
+            .timing
+            .iter()
+            .map(|(p, t)| (p.as_str(), t.as_str()))
+            .collect();
+        let build = project.build_with_timing(&self.sources, &req.top, &req.params, &timing)?;
+        let mut artifacts = serde_json::Map::new();
+        let mut plan_reused = false;
+        let result = (|| {
+            for target in &req.emit {
+                let artifact = Files::artifact(
+                    req.libs.is_empty(),
+                    &build,
+                    target,
+                    !req.no_source_comments,
+                    false,
+                )?;
+                artifacts.insert(target.clone(), artifact);
+            }
+            if let Some(text) = &self.stimulus {
+                let plan = build.simulation_plan()?;
+                let events = req.events.is_some();
+                plan_reused = plan.has_program(events);
+                vectors::planned(plan, events, text, trace.insert(Vec::new()))?;
+            }
+            Ok(())
+        })();
+        result.map_err(|mut e: Error| {
+            let context = e.context_mut();
+            context.instance.get_or_insert_with(|| build.top.clone());
+            context
+                .parameters
+                .get_or_insert_with(|| build.root().design.parameters.clone());
+            if let (Some(path), Some(text), Some(index)) = (
+                req.stimulus(),
+                &self.stimulus,
+                context
+                    .event
+                    .as_ref()
+                    .and_then(|event| event["index"].as_u64()),
+            ) {
+                let line = index as usize;
+                let width = text
+                    .lines()
+                    .nth(line - 1)
+                    .unwrap_or_default()
+                    .chars()
+                    .count();
+                context.secondary.get_or_insert_with(|| {
+                    (
+                        path.clone(),
+                        Span {
+                            line,
+                            column: 1,
+                            end_column: width + 1,
+                        },
+                    )
+                });
+            }
+            e
+        })?;
+        let mut reply = json!({"version":VERSION,"ok":true,"top":build.top,
+            "rebuilt":build.rebuilt,"reused":build.reused,"timing_rebound":build.timing_rebound,
+            "plan_reused":plan_reused});
+        reply["artifacts"] = Value::Object(artifacts);
+        Ok(reply)
+    }
+}
+
+fn location(file: &str, at: Span) -> Value {
+    json!({"file":file,"line":at.line,"column":at.column,"end_column":at.end_column})
+}
+
+fn failure(code: &str, message: &str) -> Value {
+    json!({"version":VERSION,"ok":false,"diagnostic":{
+        "code":code,"message":message,"primary":null,"secondary":null,
+        "instance":null,"params":{},"event":null}})
+}
+
+fn diagnostic(req: &Request, error: Error) -> Value {
+    let mut reply = failure(error.code, &error.message);
+    let d = &mut reply["diagnostic"];
+    d["primary"] = location(error.source.as_deref().unwrap_or(&req.top), error.at);
+    let context = error.context.unwrap_or_default();
+    if let Some((file, at)) = &context.secondary {
+        d["secondary"] = location(file, *at);
+    }
+    d["instance"] = context.instance.map_or(Value::Null, Value::String);
+    d["event"] = context.event.unwrap_or(Value::Null);
+    for (name, value) in context.parameters.as_ref().unwrap_or(&req.params) {
+        d["params"][name] = serde_json::from_str(&value.to_string()).expect("decimal parameter");
+    }
+    reply
+}
+
+#[derive(Serialize)]
+struct Reply {
+    #[serde(flatten)]
+    fields: Value,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    trace: Option<Box<RawValue>>,
+}
+
+// Reuse the CLI encoder, including its successful prefix on failure. Reframe
+// complete lines without allocating a JSON tree for every observed pin.
+fn trace_array(mut bytes: Vec<u8>) -> Box<RawValue> {
+    if !bytes.is_empty() {
+        debug_assert_eq!(bytes.last(), Some(&b'\n'));
+        bytes.pop();
+        for byte in &mut bytes {
+            if *byte == b'\n' {
+                *byte = b',';
+            }
+        }
+    }
+    bytes.insert(0, b'[');
+    bytes.push(b']');
+    RawValue::from_string(String::from_utf8(bytes).expect("encoded UTF-8")).expect("encoded JSON")
+}
+
+fn request(project: &mut Project, line: &[u8]) -> Reply {
+    let mut trace = None;
+    let fields = (|| {
+        let req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
+        let snapshot = Snapshot::load(&req, |name| {
+            std::fs::read_to_string(name).map_err(|e| {
+                let mut reply = failure("E_IO", &format!("{name}: {e}"));
+                reply["diagnostic"]["primary"] =
+                    json!({"file":name,"line":1,"column":1,"end_column":1});
+                reply
+            })
+        })?;
+        snapshot
+            .execute(project, &req, &mut trace)
+            .map_err(|e| diagnostic(&req, e))
+    })()
+    .unwrap_or_else(|reply| reply);
+    Reply {
+        fields,
+        trace: trace.map(trace_array),
+    }
+}
+
+pub fn run() -> io::Result<ExitCode> {
+    let mut project = Project::default();
+    let mut out = io::stdout().lock();
+    let mut status = ExitCode::SUCCESS;
+    for line in io::stdin().lock().split(b'\n') {
+        let reply = request(&mut project, &line?);
+        if reply.fields["ok"] == false {
+            status = ExitCode::FAILURE;
+        }
+        serde_json::to_writer(&mut out, &reply)?;
+        writeln!(out)?;
+        out.flush()?;
+    }
+    Ok(status)
+}

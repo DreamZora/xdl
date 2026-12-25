@@ -63,6 +63,17 @@ impl SimulationPlan {
         &self.design
     }
 
+    /// Whether a replay in this mode would reuse compiled instructions.
+    /// A cached error or a plan for the other clocking mode is not a hit.
+    pub fn has_program(&self, explicit_clocks: bool) -> bool {
+        let cache = if explicit_clocks {
+            &self.events
+        } else {
+            &self.steps
+        };
+        matches!(cache.get(), Some(Ok(_)))
+    }
+
     /// Fresh state, including reset history, even after a cache hit.
     pub fn interpreter(&self) -> Result<Interpreter<'_>> {
         Interpreter::create(&self.design, Some(&self.steps))

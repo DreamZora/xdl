@@ -1,5 +1,6 @@
 //! JSONL requests share the checked project, never simulation state.
 //! Each request supplies a complete override set and rereads every input.
+pub(crate) mod v1;
 use crate::Files;
 use num_bigint::BigUint;
 use serde::de::{self, Deserializer, MapAccess, Visitor};
@@ -77,7 +78,14 @@ fn request(project: &mut Project, files: &Files, line: &[u8]) -> Result<Value, S
         "timing_rebound":build.timing_rebound
     });
     if emit != "check" {
-        reply[emit] = files.artifact(&build, emit, !req.no_source_comments, false)?;
+        reply[emit] = Files::artifact(
+            files.libraries.is_empty(),
+            &build,
+            emit,
+            !req.no_source_comments,
+            false,
+        )
+        .map_err(|e| files.diagnostic(e))?;
     }
     Ok(reply)
 }

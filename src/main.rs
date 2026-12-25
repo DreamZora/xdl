@@ -15,7 +15,11 @@ const USAGE: &str =
        xdl FILE [OPTIONS] --sim VECTORS.jsonl [--batch-size N]
        xdl FILE [OPTIONS] --events EVENTS.jsonl [--batch-size N]
        xdl FILE [--lib FILE]... [--timing FILE.xdlt]... --session
+       xdl --session-v1
 OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--timing FILE.xdlt]...
+--session-v1 reads one complete request per line, e.g.
+  {\"version\":1,\"top\":\"Top.xdl\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
+Only version and top are required. Use events instead of sim for explicit clock levels.
 --session accepts one JSON object per line with optional params, emit (default check)
 and no_source_comments. Each request replaces the complete parameter override set.
 --timing adds explicit constraints to any mode. --emit timing prints L0 clock checks as JSON.
@@ -92,23 +96,19 @@ impl Files {
     }
 
     fn artifact(
-        &self,
+        single_file: bool,
         build: &Build,
         target: &str,
         comments: bool,
         simulation: bool,
-    ) -> Result<Value, String> {
+    ) -> xdl::Result<Value> {
         let root = build.root();
         Ok(match target {
-            "ir" if self.libraries.is_empty() => xdl::dump(&root.design),
+            "ir" if single_file => xdl::dump(&root.design),
             "ir" => build.dump(),
             "signature" => build.signature(),
             "timing" => build.timing_json(),
-            _ => Value::String(
-                build
-                    .rtl(target, comments, simulation)
-                    .map_err(|e| self.diagnostic(e))?,
-            ),
+            _ => Value::String(build.rtl(target, comments, simulation)?),
         })
     }
 
@@ -137,7 +137,13 @@ impl Files {
 }
 
 fn run() -> Result<ExitCode, String> {
-    let mut args = env::args().skip(1);
+    let mut args = env::args().skip(1).peekable();
+    if args.peek().is_some_and(|a| a == "--session-v1") {
+        if args.count() != 1 {
+            return Err("--session-v1 takes all inputs from JSONL requests".into());
+        }
+        return session::v1::run().map_err(|e| format!("E_IO: {e}"));
+    }
     let mut source = None;
     let mut out = None;
     let mut target = None;
@@ -262,7 +268,14 @@ fn run() -> Result<ExitCode, String> {
         let graph = build.simulation_design().map_err(|e| files.diagnostic(e))?;
         return files.replay(&graph, mode, batch);
     }
-    let artifact = files.artifact(&build, target, comments, sim_rtl)?;
+    let artifact = Files::artifact(
+        files.libraries.is_empty(),
+        &build,
+        target,
+        comments,
+        sim_rtl,
+    )
+    .map_err(|e| files.diagnostic(e))?;
     let code = match artifact {
         Value::String(rtl) => rtl,
         json => format!(
