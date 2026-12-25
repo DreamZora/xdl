@@ -355,6 +355,108 @@ python3 -m experiments.stage7d.summary_2e "$out"
 python3 -m experiments.stage7d.summary_2a "$out"
 ```
 
+## 7d.2f 综合取舍
+
+[阶段结果](../../docs/stage-7d2f.md)保留 7d.2 开始前的十组输入。核对归档只需 Python 标准库和仓库中的源例。汇总按原始值比较两轮配对内核与旧版波动带，并对照优化前的七轮中位数。完整反馈、短测、峰值和链接布局分开列出。
+
+```sh
+python3 -m experiments.stage7d.summary_2f docs/measurements/stage-7d2f
+python3 -m unittest discover -s experiments/stage7d -t .
+```
+
+从仓库根重新采集。依赖沿用[重放方法](#重放方法)，还需 Git、GNU ld、Yosys 和 Linux `/proc`。旧版为 `ad7a2a5`，预编译对照为 `b317d03`，候选为 `7916a35`。使用空目录并按机器调整核号。三引擎和分段测量用 CPU 9，只有 Verilator 的 C++ 编译可用 8～11。链接对照用 12，其他配对用 13。每组只用一份普通探针计内核，插桩二进制仅记录分段与分配。
+
+```sh
+set -e
+out=$PWD/target/measure-7d2f
+triple=x86_64-unknown-linux-gnu
+old=$out/old
+new=$out/new
+mkdir -p "$out"/{base,extended,layout}
+for side in old new compiled; do
+    case "$side" in
+        old) rev=ad7a2a5 ;;
+        new) rev=7916a35 ;;
+        compiled) rev=b317d03 ;;
+    esac
+    mkdir "$out/$side"
+    git archive "$rev" | tar -xC "$out/$side"
+    (
+        cd "$out/$side"
+        export RUSTFLAGS="-C target-feature=+crt-static"
+        dir=target/$triple/release
+        set -- --example profile_replay
+        if [ "$side" != compiled ]; then set -- "$@" --bin xdl; fi
+        cargo build --release --locked --target "$triple" "$@"
+        cp "$dir/examples/profile_replay" .
+        cargo rustc --release --locked --target "$triple" --example profile_replay -- -C link-arg=-Wl,--sort-section=name
+        cp "$dir/examples/profile_replay" sorted
+        if [ "$side" != compiled ]; then
+            cp "$dir/xdl" .
+            cargo build --release --locked --target "$triple" --features profile-replay --example profile_replay
+            cp "$dir/examples/profile_replay" instrumented
+        fi
+    )
+done
+```
+
+先核对单文件、双格式和诊断。`check_formats` 用空环境启动两版编译器，单独解析每种 RTL 后才加载测试台。`check_session` 在同一进程切换十个工程，逐个注入末行失配，核对离线重放和修复。`check_bundles` 覆盖变更中的多文件工程和过期依赖。
+
+```sh
+python3 -m experiments.stage7d.check_formats --baseline "$old/xdl" --compiler "$new/xdl"
+python3 -m experiments.stage7d.check_session --compiler "$new/xdl"
+for s in stage5 stage5.check_extra stage6a stage6b stage6b.check_extra stage6c stage7a stage7b stage7c \
+         hierarchy_probe.rig hierarchy_probe.pipe round_robin local_bus rv32.parts mac stage7d.widths stage7d.check_bundles; do
+    python3 -m "experiments.$s" --compiler "$new/xdl"
+done
+for batch in 7 256; do
+    python3 -m experiments.stage6b.check_extra --compiler "$new/xdl" --batch-size "$batch"
+done
+```
+
+[短测](short.py)从新进程启动直到核对两条和完成行。[完整反馈](feedback.py)计入 GNU time、工具启动与独立核对，四种模式按平衡顺序交换位置和相邻项。批量只用于完整轨迹，短测和构建部分沿用原命令。短进程的时间不重复加到完整耗时。下面按顺序运行以免同核争用，原采集在不同核上也有并行任务。
+
+```sh
+for suite in base extended; do
+    taskset -c 9 python3 -m experiments.stage7d.measure --suite "$suite" --compiler "$new/xdl" --build-cpus 8-11 --rounds 7 --csv "$out/$suite/replay.csv"
+    taskset -c 9 python3 -m experiments.stage7d.profile --suite "$suite" --compiler "$new/xdl" --ordinary "$new/profile_replay" --instrumented "$new/instrumented" --rounds 7 --csv "$out/$suite/profile.csv"
+    dest=$out
+    if [ "$suite" = extended ]; then dest=$out/extended; fi
+    taskset -c 13 python3 -m experiments.stage7d.edits --suite "$suite" --baseline "$old/xdl" --compiler "$new/xdl" --rounds 404 --csv "$dest/edits-paired.csv"
+done
+taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xdl" --candidate "$new/xdl" --batch-size 256 --rounds 7 --csv "$out/transport.csv"
+for suffix in '' -repeat; do
+    if [ -z "$suffix" ]; then
+        stream=101 short=404 edits=6 feedback=12 kernels=20 long=long-session
+    else
+        stream=1010 short=1010 edits=40 feedback=16 kernels=10 long=long-repeat
+    fi
+    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xdl" --candidate "$new/xdl" --rounds "$stream" --csv "$out/interactive$suffix.csv"
+    taskset -c 13 python3 -m experiments.stage7d.short --baseline "$old/xdl" --candidate "$new/xdl" --rounds "$short" --csv "$out/short$suffix.csv"
+    taskset -c 13 python3 -m experiments.stage7d.long_session --compiler "$new/xdl" --rounds "$edits" --csv "$out/$long.csv"
+    taskset -c 9 python3 -m experiments.stage7d.feedback --baseline "$old/xdl" --candidate "$new/xdl" --rounds "$feedback" --csv "$out/feedback$suffix.csv"
+    taskset -c 13 python3 -m experiments.stage7d.sampling --overall --rounds "$kernels" --baseline "$old/profile_replay" --baseline-profile "$old/instrumented" --candidate "$new/profile_replay" --candidate-profile "$new/instrumented" --csv "$out/overall$suffix.csv"
+done
+for name in default old new sorted recheck compiled-profile_replay compiled-sorted; do
+    rounds=10
+    case "$name" in
+        default) a=old/profile_replay; b=new/profile_replay ;;
+        old) a=old/profile_replay; b=old/sorted ;;
+        new) a=new/profile_replay; b=new/sorted ;;
+        sorted) a=old/sorted; b=new/sorted ;;
+        recheck) a=new/profile_replay; b=new/sorted; rounds=20 ;;
+        compiled-*) probe=${name#compiled-}; a=compiled/$probe; b=new/$probe ;;
+    esac
+    for suite in base extended; do
+        taskset -c 12 python3 -m experiments.stage7d.paired --baseline "$out/$a" --candidate "$out/$b" --suite "$suite" --rounds "$rounds" --csv "$out/layout/$name-$suite.csv"
+    done
+done
+python3 -m experiments.stage7d.summary_2f "$out" --archive "$out/results" --layout-cpu 12
+python3 -m experiments.stage7d.summary_2f "$out/results"
+```
+
+`--archive` 只写入新目录，收集正式样本、工具版本和二进制摘要。汇总重新检查完整轮次、输入和产物长度、编译器身份、计时组成、诊断和复测顺序。带宽、端到端与内核各自计算。保留每次测量的极端值。
+
 ## 配对复测
 
 若原六组中出现大幅波动，保留原始数据，另跑一次完整 `profile`，再用两个版本的无插桩 `profile_replay` 交错复测。每组十对，各有五次旧版先跑和五次新版先跑。用相同预解码输入，检查全部样本。`paired.csv` 保留两边的二进制与激励摘要，报告每对内核耗时之比的中位数减一。
