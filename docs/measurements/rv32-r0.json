@@ -1,0 +1,338 @@
+{
+  "pico_revision": "ef203c2b0a3fb793280f5114941416c425c5b461",
+  "tools": {
+    "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+    "ld.lld-21": "Ubuntu LLD 21.1.8 (compatible with GNU linkers)",
+    "llvm-objcopy": "Ubuntu LLVM version 21.1.8",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "sail_riscv_sim": "0.17.1"
+  },
+  "sail_isa": "rv32i_zvl32b_zvl64b_zvl128b_zvl256b",
+  "sha256": {
+    "picorv32.v": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+    "COPYING": "041ebc727233e5bf096dd41260cbb81014d3d29ca007a15f3b1807d4e9ff288e",
+    "sail_riscv_sim": "9e4fc4527c8e77b23d85f0608f7511e52cbdfb33de879733b6dd984e479b5da9",
+    "sum.S": "093304971982ff6be0664a942a36e64a6e942edf86125603d3cadf621812fd9e",
+    "link.ld": "1f3ed20b7f694a3562b9052a2d7fbff15e734aad4967f9a13b73f5334cca0f6e",
+    "pico_tb.sv": "822d661e51a0bd19a62a1d87172fb9bdc6e2a210f0c82bd519e0553f978569b6",
+    "sum.elf": "da1277f6977be400d101efff599c5bd8f4254dbccedb17d7bc593cd19aaa2f70",
+    "image.bin": "aa57e1c37d8b4b179a267126d47e6551bf99f44afa98393264b291a28ebca781",
+    "sail.json": "d73ac897f81836b5c484aa9e1683b4f9e742e8508b249c4c84e088c087693dd2",
+    "sail.trace": "862eda48975ea44bc812b1ec94d1ab4a959cbbf07c1b13a35c18da1a8fb0a549",
+    "sail.ram": "d1a11c3d0b3be12b6032cf96ec7e1adc7b494344b348508ea496e8d99a3516b0",
+    "pico-0.ram": "d1a11c3d0b3be12b6032cf96ec7e1adc7b494344b348508ea496e8d99a3516b0",
+    "pico-2.ram": "d1a11c3d0b3be12b6032cf96ec7e1adc7b494344b348508ea496e8d99a3516b0",
+    "bug.ram": "d1a11c3d0b3be12b6032cf96ec7e1adc7b494344b348508ea496e8d99a3516b0"
+  },
+  "pc_stop": 2147483688,
+  "checked_bytes": 4096,
+  "exit_word": 1,
+  "picorv32_testbug_004": {
+    "first_commit": 0,
+    "write": [
+      5,
+      2147483649
+    ]
+  },
+  "pico": [
+    {
+      "ready_every": 1,
+      "cycles": 84,
+      "commits": 22,
+      "bus": [
+        [
+          "W",
+          2147483904,
+          15,
+          15
+        ],
+        [
+          "R",
+          2147483904,
+          15,
+          15
+        ],
+        [
+          "W",
+          2147483912,
+          15,
+          1
+        ]
+      ],
+      "first_divergence": {
+        "writeback": 3,
+        "duplicate": 4,
+        "missing": 18
+      }
+    },
+    {
+      "ready_every": 3,
+      "cycles": 92,
+      "commits": 22,
+      "bus": [
+        [
+          "W",
+          2147483904,
+          15,
+          15
+        ],
+        [
+          "R",
+          2147483904,
+          15,
+          15
+        ],
+        [
+          "W",
+          2147483912,
+          15,
+          1
+        ]
+      ],
+      "first_divergence": {
+        "writeback": 3,
+        "duplicate": 4,
+        "missing": 18
+      }
+    }
+  ],
+  "matched_commits": [
+    {
+      "order": 0,
+      "pc": 2147483648,
+      "insn": 2147484343,
+      "next_pc": 2147483652,
+      "write": [
+        5,
+        2147483648
+      ],
+      "memory": null
+    },
+    {
+      "order": 1,
+      "pc": 2147483652,
+      "insn": 5243667,
+      "next_pc": 2147483656,
+      "write": [
+        6,
+        5
+      ],
+      "memory": null
+    },
+    {
+      "order": 2,
+      "pc": 2147483656,
+      "insn": 915,
+      "next_pc": 2147483660,
+      "write": [
+        7,
+        0
+      ],
+      "memory": null
+    },
+    {
+      "order": 3,
+      "pc": 2147483660,
+      "insn": 6521779,
+      "next_pc": 2147483664,
+      "write": [
+        7,
+        5
+      ],
+      "memory": null
+    },
+    {
+      "order": 4,
+      "pc": 2147483664,
+      "insn": 4294116115,
+      "next_pc": 2147483668,
+      "write": [
+        6,
+        4
+      ],
+      "memory": null
+    },
+    {
+      "order": 5,
+      "pc": 2147483668,
+      "insn": 4261616867,
+      "next_pc": 2147483660,
+      "write": null,
+      "memory": null
+    },
+    {
+      "order": 6,
+      "pc": 2147483660,
+      "insn": 6521779,
+      "next_pc": 2147483664,
+      "write": [
+        7,
+        9
+      ],
+      "memory": null
+    },
+    {
+      "order": 7,
+      "pc": 2147483664,
+      "insn": 4294116115,
+      "next_pc": 2147483668,
+      "write": [
+        6,
+        3
+      ],
+      "memory": null
+    },
+    {
+      "order": 8,
+      "pc": 2147483668,
+      "insn": 4261616867,
+      "next_pc": 2147483660,
+      "write": null,
+      "memory": null
+    },
+    {
+      "order": 9,
+      "pc": 2147483660,
+      "insn": 6521779,
+      "next_pc": 2147483664,
+      "write": [
+        7,
+        12
+      ],
+      "memory": null
+    },
+    {
+      "order": 10,
+      "pc": 2147483664,
+      "insn": 4294116115,
+      "next_pc": 2147483668,
+      "write": [
+        6,
+        2
+      ],
+      "memory": null
+    },
+    {
+      "order": 11,
+      "pc": 2147483668,
+      "insn": 4261616867,
+      "next_pc": 2147483660,
+      "write": null,
+      "memory": null
+    },
+    {
+      "order": 12,
+      "pc": 2147483660,
+      "insn": 6521779,
+      "next_pc": 2147483664,
+      "write": [
+        7,
+        14
+      ],
+      "memory": null
+    },
+    {
+      "order": 13,
+      "pc": 2147483664,
+      "insn": 4294116115,
+      "next_pc": 2147483668,
+      "write": [
+        6,
+        1
+      ],
+      "memory": null
+    },
+    {
+      "order": 14,
+      "pc": 2147483668,
+      "insn": 4261616867,
+      "next_pc": 2147483660,
+      "write": null,
+      "memory": null
+    },
+    {
+      "order": 15,
+      "pc": 2147483660,
+      "insn": 6521779,
+      "next_pc": 2147483664,
+      "write": [
+        7,
+        15
+      ],
+      "memory": null
+    },
+    {
+      "order": 16,
+      "pc": 2147483664,
+      "insn": 4294116115,
+      "next_pc": 2147483668,
+      "write": [
+        6,
+        0
+      ],
+      "memory": null
+    },
+    {
+      "order": 17,
+      "pc": 2147483668,
+      "insn": 4261616867,
+      "next_pc": 2147483672,
+      "write": null,
+      "memory": null
+    },
+    {
+      "order": 18,
+      "pc": 2147483672,
+      "insn": 275947555,
+      "next_pc": 2147483676,
+      "write": null,
+      "memory": [
+        "W",
+        2147483904,
+        15,
+        15
+      ]
+    },
+    {
+      "order": 19,
+      "pc": 2147483676,
+      "insn": 268611075,
+      "next_pc": 2147483680,
+      "write": [
+        28,
+        15
+      ],
+      "memory": [
+        "R",
+        2147483904,
+        15,
+        15
+      ]
+    },
+    {
+      "order": 20,
+      "pc": 2147483680,
+      "insn": 4281208467,
+      "next_pc": 2147483684,
+      "write": [
+        29,
+        1
+      ],
+      "memory": null
+    },
+    {
+      "order": 21,
+      "pc": 2147483684,
+      "insn": 299017251,
+      "next_pc": 2147483688,
+      "write": null,
+      "memory": [
+        "W",
+        2147483912,
+        15,
+        1
+      ]
+    }
+  ]
+}
