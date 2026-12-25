@@ -119,3 +119,37 @@ fn loops_even_on_unused_pins_are_rejected_but_later_lets_are_still_hidden() {
         }
     }
 }
+
+// Repeating a definition in series doubles the length of the physical
+// witness at each level. Never materialize a 2^40 diagnostic.
+#[test]
+fn diagnose_exponential_paths_before_simulation_expansion() {
+    let mut sources = BTreeMap::from([
+        (
+            "leaf".into(),
+            "module M0(in a:bit,out y:bit){ drive y=a }".into(),
+        ),
+        (
+            "top".into(),
+            "module T(out y:bit){inst u=M40(a=u.y) drive y=u.y}".into(),
+        ),
+    ]);
+    for i in 1..=40 {
+        let prev = i - 1;
+        sources.insert(
+            i.to_string(),
+            format!(
+                "module M{i}(in a:bit,out y:bit){{
+            inst first=M{prev}(a=a)
+            inst last=M{prev}(a=first.y)
+            drive y=last.y
+        }}"
+            ),
+        );
+    }
+    let err = Project::default()
+        .build(&sources, "top", &Default::default())
+        .unwrap_err();
+    assert_eq!(err.code, "E_COMB_LOOP");
+    assert!(err.message.contains("truncated") && err.message.len() < 70_000);
+}

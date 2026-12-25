@@ -1,5 +1,6 @@
 //! Checked, in-memory source snapshots. Only the last successful build is a
 //! candidate for reuse. A Build can outlive its Project and owns no live state.
+mod connections;
 use crate::elab::Builder;
 use crate::syntax::{self, Binding, Module, Name};
 use crate::{rtl, timing, Error, Result, Span};
@@ -44,6 +45,7 @@ pub struct Project {
 pub struct Definition {
     pub design: crate::ir::Design,
     pub(crate) constants: Params,
+    pub(crate) forward: bool,
 }
 
 #[derive(Debug, Default)]
@@ -266,6 +268,7 @@ impl Project {
             clean,
             stack: Vec::new(),
             active: BTreeSet::new(),
+            cones: BTreeMap::new(),
         };
         walk.run(params)?;
         let mut result = walk.next;
@@ -329,6 +332,7 @@ struct Walk<'a> {
     clean: BTreeSet<String>,
     stack: Vec<Frame>,
     active: BTreeSet<String>,
+    cones: BTreeMap<String, connections::Summary>,
 }
 
 impl Walk<'_> {
@@ -490,10 +494,18 @@ impl Walk<'_> {
             })
             .collect();
         let (design, constants) = frame.builder.finish(m, &frame.path, &children)?;
+        let forward = connections::has_forward(&design);
+        if forward {
+            connections::check(&self.next, &design, &frame.path, &mut self.cones)?;
+        }
         self.active.remove(&design.module);
         self.next.definitions.insert(
             frame.symbol.clone(),
-            Arc::new(Definition { design, constants }),
+            Arc::new(Definition {
+                design,
+                constants,
+                forward,
+            }),
         );
         self.next
             .rendered

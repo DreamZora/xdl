@@ -30,8 +30,8 @@ impl Build {
         let mut stack = vec![Frame::new(top, String::new(), None)];
         while let Some(frame) = stack.last_mut() {
             if let Some(call) = frame.calls.next() {
-                // Emit the caller through its actual arguments, then all child
-                // nodes, before any reference to the child's output.
+                // The parent IDs must exist when wiring the child's inputs.
+                // A forward use of an output is scheduled after all calls.
                 frame.emit(&mut model.nodes, call.node_start);
                 let child = &self.definitions[&call.definition].design;
                 let path = format!("{}{}.", frame.prefix, call.name);
@@ -45,6 +45,9 @@ impl Build {
         // State occupies contiguous slots. Clocks, reset polarity and trigger
         // mode have already been checked on every connection by elaboration.
         model.signals.extend(registers);
+        if self.definitions.values().any(|d| d.forward) {
+            schedule(&mut model)?;
+        }
         Ok(model)
     }
 
@@ -192,4 +195,71 @@ impl<'a> Frame<'a> {
             });
         }
     }
+}
+
+/// Order the flattened expressions, including aliases for child data ports.
+/// The original design, instance names and per-instance register order are
+/// unchanged. Both clock modes use the resulting dependency-first model.
+fn schedule(model: &mut Design) -> Result<()> {
+    let wires: BTreeMap<_, _> = model
+        .signals
+        .iter()
+        .filter_map(|s| match s.role {
+            Role::Let { bind } => Some((s.name.as_str(), bind)),
+            _ => None,
+        })
+        .collect();
+    let order = crate::ir::dependency_order(model.nodes.len(), |id, stack| {
+        let op = &model.nodes[id].op;
+        if let Op::Ref(name) = op {
+            stack.extend(wires.get(name.as_str()));
+        }
+        stack.extend(op.operands());
+    })
+    .map_err(|cycle| {
+        Error::new(
+            model.nodes[cycle[0]].at,
+            "E_IR",
+            "cycle in checked simulation graph",
+        )
+    })?;
+    let mut target = vec![0; order.len()];
+    for (new, old) in order.into_iter().enumerate() {
+        target[old] = new;
+    }
+    for s in &mut model.signals {
+        match &mut s.role {
+            Role::Let { bind } => *bind = target[*bind],
+            Role::Output { drive } => *drive = target[*drive],
+            Role::Reg { reset, next } => {
+                *reset = reset.map(|id| target[id]);
+                *next = target[*next];
+            }
+            _ => (),
+        }
+    }
+    for node in &mut model.nodes {
+        match &mut node.op {
+            Op::Not(a) | Op::Slice { value: a, .. } => *a = target[*a],
+            Op::Binary(_, a, b) => {
+                *a = target[*a];
+                *b = target[*b];
+            }
+            Op::Mux(c, a, b) => {
+                *c = target[*c];
+                *a = target[*a];
+                *b = target[*b];
+            }
+            Op::Ref(_) | Op::Const(_) => (),
+        }
+    }
+    // Apply the permutation in place, without cloning constants or path strings.
+    for i in 0..target.len() {
+        while target[i] != i {
+            let dest = target[i];
+            model.nodes.swap(i, dest);
+            target.swap(i, dest);
+        }
+    }
+    Ok(())
 }

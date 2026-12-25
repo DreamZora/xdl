@@ -244,6 +244,24 @@ impl Builder {
         }
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
+            // Instance outputs are visible throughout their block. Plain
+            // lets remain lexical and are checked in declaration order.
+            for binding in &block.bindings {
+                if let Binding::Instance(call) = binding {
+                    if let Some((_, child)) = children.get(&call.name.text) {
+                        self.declare(&call.name)?;
+                        for out in &child.signals {
+                            if matches!(out.role, Role::Output { .. }) {
+                                let name = Name {
+                                    text: format!("{}.{}", call.name.text, out.name),
+                                    at: call.name.at,
+                                };
+                                self.signal(&name, out.ty, Role::InstanceOutput)?;
+                            }
+                        }
+                    }
+                }
+            }
             for binding in &block.bindings {
                 match binding {
                     Binding::Let(name, expr) => {

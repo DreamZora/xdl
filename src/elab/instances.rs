@@ -142,7 +142,6 @@ impl Builder {
         symbol: &str,
         child: &Design,
     ) -> Result<()> {
-        self.declare(&call.name)?;
         let name = &call.name.text;
         let at = call.name.at;
         let controls = self.controls(child, at)?;
@@ -211,8 +210,7 @@ impl Builder {
         for out in &child.signals {
             if matches!(out.role, Role::Output { .. }) {
                 let text = format!("{name}.{}", out.name);
-                outputs.insert(out.name.clone(), text.clone());
-                self.signal(&Name { text, at }, out.ty, Role::InstanceOutput)?;
+                outputs.insert(out.name.clone(), text);
             }
         }
         self.design.instances.push(Instance {

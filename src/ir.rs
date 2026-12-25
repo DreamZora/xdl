@@ -45,7 +45,8 @@ pub struct Instance {
     pub controls: BTreeMap<String, String>,
     pub inputs: BTreeMap<String, Id>,
     pub outputs: BTreeMap<String, String>,
-    /// Insert the child after its inputs and before any consumer in execution order.
+    /// End of this call's actual arguments in the caller's expression array.
+    /// A consumer can precede this offset when it reads a later instance.
     pub node_start: usize,
 }
 
@@ -130,4 +131,54 @@ pub enum Bin {
     Gt,
     Ge,
     Cat,
+}
+
+impl Op {
+    pub(crate) fn operands(&self) -> impl Iterator<Item = Id> {
+        let ids = match *self {
+            Self::Ref(_) | Self::Const(_) => [None, None, None],
+            Self::Not(a) | Self::Slice { value: a, .. } => [Some(a), None, None],
+            Self::Binary(_, a, b) => [Some(a), Some(b), None],
+            Self::Mux(a, b, c) => [Some(a), Some(b), Some(c)],
+        };
+        ids.into_iter().flatten()
+    }
+}
+
+/// Iterative postorder for either local pin dependencies or expanded
+/// expressions. Return the closed path on the first back edge.
+pub(crate) fn dependency_order(
+    n: usize,
+    mut push: impl FnMut(Id, &mut Vec<Id>),
+) -> std::result::Result<Vec<Id>, Vec<Id>> {
+    let mut order = Vec::with_capacity(n);
+    let mut active = Vec::new();
+    let mut state = vec![0u8; n];
+    let mut stack = vec![];
+    for start in 0..n {
+        stack.push(start);
+        while let Some(id) = stack.pop() {
+            // n is a sentinel for the end of the innermost DFS frame.
+            if id == n {
+                let done = active.pop().unwrap();
+                state[done] = 2;
+                order.push(done);
+                continue;
+            }
+            match state[id] {
+                2 => continue,
+                1 => {
+                    let first = active.iter().position(|&v| v == id).unwrap();
+                    active.push(id);
+                    return Err(active[first..].to_vec());
+                }
+                _ => {}
+            }
+            state[id] = 1;
+            active.push(id);
+            stack.push(n);
+            push(id, &mut stack);
+        }
+    }
+    Ok(order)
 }
