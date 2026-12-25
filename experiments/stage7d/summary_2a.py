@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import median
 
 from . import interactive, transport
-from .cases import FROZEN, workloads
+from .cases import SUITES, workloads
 from .edits import changes, inventory
 from .measure import digest
 from .summary import line, read, table
@@ -33,13 +33,14 @@ def validate(root):
     return rounds["edits-paired"]
 
 
-def edit_table(path, rounds):
+def edit_table(path, rounds, suite="base"):
     if rounds < 404 or rounds % 4:
         raise ValueError("incomplete paired edits")
     edits = ("unchanged", "comment", "body", "error", "repair")
-    groups = read(path, ("case", "edit"), product(FROZEN, edits), rounds, FROZEN)
+    frozen = SUITES[suite]
+    groups = read(path, ("case", "edit"), product(frozen, edits), rounds, frozen)
     table(["负载", "冷改逻辑", "热改逻辑", "冷诊断", "热诊断", "超限项 / 10"])
-    for case in workloads():
+    for case in workloads(suite):
         timings = []
         over = 0
         files = {p: p.read_text() for p in case.sources}
@@ -64,6 +65,7 @@ def edit_table(path, rounds):
                 if label in ("body", "error"):
                     timings.append(f"{a/1000:.1f} / {b/1000:.1f}")
         line(case.name, *timings, over)
+    return groups
 
 
 def main():

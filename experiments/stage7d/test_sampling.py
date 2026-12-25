@@ -126,3 +126,16 @@ class Sampling(unittest.TestCase):
                               (1, {"arithmetic": "biguint"}), (3, {"arithmetic": "u128"})]:
                 with self.subTest(i=i, change=change), self.assertRaises(ValueError):
                     report([*rows[:i], rows[i] | change, *rows[i+1:]])
+
+            meta["overall"] = True
+            with self.assertRaises(ValueError):
+                report(rows)
+            for row in rows:
+                if row["build"] == "baseline":
+                    row["capture"] = "maps"
+            self.assertEqual(report(rows).count("-25.0%"), 10)
+            with self.assertRaises(ValueError):
+                report([rows[0], rows[1] | {"capture": "maps"}, *rows[2:]])
+            meta["arithmetic"] = False
+            with self.assertRaises(ValueError):
+                report(rows)

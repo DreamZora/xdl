@@ -36,9 +36,12 @@ def expected_arithmetic(case):
     return "u128" if case == "adder65" else "u64"
 
 
-def validate(row, clocked, size, arithmetic=False):
+def validate(row, clocked, size, arithmetic=False, overall=False):
     n = int(row["samples"])
-    capture = "slots" if arithmetic or row["build"] == "candidate" else "maps"
+    if overall and not arithmetic:
+        raise ValueError("overall comparison requires the arithmetic column")
+    legacy = row["build"] == "baseline" and (not arithmetic or overall)
+    capture = "maps" if legacy else "slots"
     if ("arithmetic" in row) != arithmetic:
         raise ValueError(f"{row['case']}: arithmetic column does not match the measurement mode")
     if arithmetic:
@@ -85,6 +88,8 @@ def measure(args):
                 encoded_bytes={}, **{k: digest(p) for k, p in paths.items()})
     if args.arithmetic:
         meta["arithmetic"] = True
+    if args.overall:
+        meta["overall"] = True
     with TemporaryDirectory() as tmp, args.csv.open("w", newline="") as f:
         work = Path(tmp)
         fields = (*FIELDS, "arithmetic") if args.arithmetic else FIELDS
@@ -109,7 +114,7 @@ def measure(args):
                         row["arithmetic"] = raw["arithmetic"]
                     elif raw["arithmetic"] != "biguint":
                         raise ValueError("use --arithmetic to compare arithmetic paths")
-                    validate(row, "rst" in case.inputs, size, args.arithmetic)
+                    validate(row, "rst" in case.inputs, size, args.arithmetic, args.overall)
                     writer.writerow(row)
                 f.flush()
             if digest(work / "checked.jsonl") != sha:
@@ -125,6 +130,9 @@ def summary(path):
     meta = json.loads(path.with_suffix(".json").read_text())
     rounds = meta["rounds"]
     arithmetic = meta.get("arithmetic", False)
+    overall = meta.get("overall", False)
+    if not isinstance(overall, bool):
+        raise ValueError("invalid comparison mode")
     cases = workloads() + workloads("extended")
     if (not isinstance(arithmetic, bool) or rounds < 10 or rounds % 2 or meta["csv_sha256"] != digest(path)
             or meta["sources"] != sources(cases) or set(meta["encoded_bytes"]) != CASES.keys()
@@ -137,7 +145,7 @@ def summary(path):
             rows = groups[case.name, build]
             rows.sort(key=lambda row: int(row["round"]))
             for r, row in enumerate(rows):
-                validate(row, "rst" in case.inputs, meta["encoded_bytes"][case.name], arithmetic)
+                validate(row, "rst" in case.inputs, meta["encoded_bytes"][case.name], arithmetic, overall)
                 nodes.add(int(row["nodes"]))
                 if row["first"] != BUILDS[(i+r) % 2] or len(nodes) > 1:
                     raise ValueError(f"{case.name}: incorrect order or node count")
@@ -163,13 +171,18 @@ def summary(path):
         # Two requests per trace are still nonzero on the longest workload.
         line(case, per_sample("allocations", 6), per_sample("allocated_bytes", 3))
 
+    return groups
+
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for key in BINARIES:
         cli.add_argument("--" + key.replace("_", "-"), type=Path)
     cli.add_argument("--rounds", type=int, default=10)
-    cli.add_argument("--arithmetic", action="store_true",
+    modes = cli.add_mutually_exclusive_group()
+    modes.add_argument("--overall", action="store_true",
+                       help="compare original BigUint/maps to fixed width/slots")
+    modes.add_argument("--arithmetic", action="store_true",
                      help="compare 7d.2b BigUint and native arithmetic with identical slot capture")
     out = cli.add_mutually_exclusive_group(required=True)
     out.add_argument("--csv", type=Path)
@@ -183,6 +196,7 @@ def main():
     for target in (args.csv, args.csv.with_suffix(".json")):
         if target.exists() and any(target.samefile(getattr(args, k)) for k in BINARIES):
             cli.error("output would overwrite a probe")
+    args.arithmetic = args.arithmetic or args.overall
     measure(args)
 
 
