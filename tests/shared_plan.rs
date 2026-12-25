@@ -138,3 +138,66 @@ fn explicit_replays_have_independent_clocks_and_unknown_masks() {
         &[None, Some(0u32.into())]
     );
 }
+
+#[test]
+fn expansion_errors_use_the_current_exported_name() {
+    let files = BTreeMap::from([
+        (
+            "leaf".into(),
+            "module Leaf(in x:bit,out y:bit){ drive y=x }".into(),
+        ),
+        (
+            "wide".into(),
+            "module Wide[W:pos=2](in x:bit,out y:bit,out ignored:uint[1048577]){
+            inst u=Leaf(x=x)
+            drive y=u.y
+            drive ignored=0
+        }"
+            .into(),
+        ),
+        (
+            "top".into(),
+            "module Top(in x:bit,out y:bit){
+            inst u=Wide[W=2](x=x)
+            drive y=u.y
+        }"
+            .into(),
+        ),
+    ]);
+    let mut project = Project::default();
+    let args = Default::default();
+    let top = project.build(&files, "top", &args).unwrap();
+    let child = top.specialization_plan("Wide$W$2").unwrap_err();
+    assert!(child.message.contains("Wide$W$2"));
+    let hot = project.build(&files, "wide", &args).unwrap();
+    assert!(ptr::eq(&*top.definitions["Wide$W$2"], hot.root()));
+    let cold = Project::default().build(&files, "wide", &args).unwrap();
+    let expected = cold.simulation_plan().unwrap_err();
+    let actual = hot.simulation_plan().unwrap_err();
+    assert_eq!(actual.code, "E_TARGET");
+    assert_eq!(actual.source, expected.source);
+    assert_eq!(actual.at, expected.at);
+    assert_eq!(actual.message, expected.message);
+}
+
+#[test]
+fn unsupported_synchronizer_is_reported_before_instruction_lowering() {
+    let files = BTreeMap::from([(
+        "top".into(),
+        "module P(in c:clock,in r:reset,in a:bit @async,out q:uint[1048577] @d){
+        domain d=rising(c) reset sync high(r)
+        sync d {
+            sync_level v=a
+            drive q=0
+        }
+    }"
+        .into(),
+    )]);
+    let build = Project::default()
+        .build(&files, "top", &Default::default())
+        .unwrap();
+    let plan = build.simulation_plan().unwrap();
+    let error = plan.interpreter().err().unwrap();
+    assert_eq!(error.code, "E_TARGET");
+    assert_eq!(error.at.line, 4);
+}

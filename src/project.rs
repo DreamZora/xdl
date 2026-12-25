@@ -48,7 +48,7 @@ pub struct Definition {
     pub(crate) forward: bool,
     // Each new specialization starts empty. Only a reused definition with
     // unchanged transitive children carries a simulation plan across builds.
-    pub(crate) simulation: OnceLock<Result<Box<crate::sim::SimulationPlan>>>,
+    pub(crate) simulation: OnceLock<Box<crate::sim::SimulationPlan>>,
 }
 
 #[derive(Debug, Default)]

@@ -29,14 +29,14 @@ impl Build {
                 format!("unknown specialization {symbol}"),
             )
         })?;
-        definition
-            .simulation
-            .get_or_init(|| {
-                let design = self.expand(symbol)?;
-                Ok(Box::new(SimulationPlan::new(design)))
-            })
-            .as_deref()
-            .map_err(Clone::clone)
+        let cache = &definition.simulation;
+        if let Some(plan) = cache.get() {
+            return Ok(plan);
+        }
+        // Top and child exports can share a definition but have different
+        // symbols in expansion diagnostics. Only cache successful expansions.
+        let design = self.expand(symbol)?;
+        Ok(cache.get_or_init(|| Box::new(SimulationPlan::new(design))))
     }
 
     fn expand(&self, symbol: &str) -> Result<Design> {

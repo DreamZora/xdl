@@ -118,28 +118,28 @@ impl<'a> Interpreter<'a> {
             }
         }
         for s in &design.signals {
-            if s.ty == Type::Clock && domain.is_none_or(|d| d.clock != s.name) {
+            if (s.ty == Type::Clock && domain.is_none_or(|d| d.clock != s.name))
+                || matches!(
+                    s.role,
+                    Role::SyncLevel { .. } | Role::Reg { reset: None, .. }
+                )
+            {
                 return Err(unsupported(s.at));
             }
         }
         let circuit = Circuit::new(design, false, cache)?;
         let mut registers = vec![];
         for (s, slot) in storage(design, false).zip(circuit.program.external..) {
-            match s.role {
-                Role::Reg {
-                    reset: Some(reset),
-                    next,
-                } => {
-                    registers.push((
-                        slot,
-                        circuit.program.nodes[reset],
-                        circuit.program.nodes[next],
-                    ));
-                }
-                Role::SyncLevel { .. } | Role::Reg { reset: None, .. } => {
-                    return Err(unsupported(s.at))
-                }
-                _ => (),
+            if let Role::Reg {
+                reset: Some(reset),
+                next,
+            } = s.role
+            {
+                registers.push((
+                    slot,
+                    circuit.program.nodes[reset],
+                    circuit.program.nodes[next],
+                ));
             }
         }
         Ok(Self {
