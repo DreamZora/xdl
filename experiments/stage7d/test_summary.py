@@ -10,6 +10,7 @@ import unittest
 from .cases import EXTENDED
 from .summary import read, summarize
 from .summary_2a import edit_table, validate
+from .summary_2c import recheck
 from .measure import digest
 
 
@@ -35,6 +36,29 @@ class Inventory(unittest.TestCase):
             path.with_suffix(".json").write_text(json.dumps(meta))
             with self.assertRaisesRegex(ValueError, "compiler pair"):
                 validate(work)
+
+    def test_arithmetic_recheck_uses_same_binaries_and_balanced_order(self):
+        root = Path(__file__).resolve().parents[2] / "docs/measurements/stage-7d2c"
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            work = Path(tmp)
+            repeat = work / "recheck"
+            repeat.mkdir()
+            for name in ("sampling.json", "edits-paired.json"):
+                (work / name).write_bytes((root / name).read_bytes())
+            for path in (root / "recheck").iterdir():
+                (repeat / path.name).write_bytes(path.read_bytes())
+            recheck(work)
+            path = repeat / "paired.csv"
+            data = path.read_text()
+            path.write_text(data.replace(",baseline,", ",candidate,", 1))
+            with self.assertRaisesRegex(ValueError, "ordinary probes or order"):
+                recheck(work)
+            path.write_text(data)
+            path = repeat / "profile.json"
+            meta = json.loads(path.read_text())
+            path.write_text(json.dumps(meta | {"ordinary": meta["instrumented"]}))
+            with self.assertRaisesRegex(ValueError, "identity"):
+                recheck(work)
 
     def test_cross_suite_and_partial_run(self):
         with TemporaryDirectory() as tmp:

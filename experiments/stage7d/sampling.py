@@ -31,15 +31,18 @@ def sources(cases):
     return {str(p.relative_to(Path.cwd())): digest(p) for case in cases for p in case.sources}
 
 
+def expected_arithmetic(case):
+    # The 65-bit adder has a 66-bit sum. All other frozen graphs fit in u64.
+    return "u128" if case == "adder65" else "u64"
+
+
 def validate(row, clocked, size, arithmetic=False):
     n = int(row["samples"])
     capture = "slots" if arithmetic or row["build"] == "candidate" else "maps"
     if ("arithmetic" in row) != arithmetic:
         raise ValueError(f"{row['case']}: arithmetic column does not match the measurement mode")
     if arithmetic:
-        # The 65-bit adder has a 66-bit sum. All other frozen graphs fit in u64.
-        native = "u128" if row["case"] == "adder65" else "u64"
-        expected = native if row["build"] == "candidate" else "biguint"
+        expected = expected_arithmetic(row["case"]) if row["build"] == "candidate" else "biguint"
         if row["arithmetic"] != expected or int(row["settle_ns"]) <= 0:
             raise ValueError(f"{row['case']}: expected {expected} arithmetic and evaluation time")
     if (row["capture"] != capture or int(row["encoded_bytes"]) != size
