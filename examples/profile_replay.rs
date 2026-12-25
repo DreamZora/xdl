@@ -227,6 +227,7 @@ fn measure(case: Case, text: &str) -> Result<Value, String> {
     let report = json!({
         "instrumented": cfg!(feature = "profile-replay"),
         "capture": "slots",
+        "arithmetic": sim.arithmetic(),
         "samples": samples.has_before.len(),
         "nodes": design.nodes.len(),
         "build_ns": (built-start).as_nanos(),

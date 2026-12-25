@@ -20,6 +20,7 @@ fn checks_both_observations_even_on_repeated_reset() {
     let r = run(COUNTER).unwrap();
     assert_eq!(r["samples"], 3);
     assert_eq!(r["capture"], "slots");
+    assert_eq!(r["arithmetic"], "u64");
     assert_eq!(r["instrumented"], cfg!(feature = "profile-replay"));
     if cfg!(feature = "profile-replay") {
         assert_eq!(r["settles"], 5);
@@ -47,6 +48,12 @@ fn checks_both_observations_even_on_repeated_reset() {
 fn full_width_input_expectation_and_wire_output() {
     let row = r#"{"inputs":{"a":36893488147419103231,"b":36893488147419103231,"cin":1},"expect":{"sum_out":36893488147419103231,"carry":1}}"#;
     let result = measure(fixture("adder", 65), row).unwrap();
+    assert_eq!(result["arithmetic"], "u128");
+    let zero = r#"{"inputs":{"a":0,"b":0,"cin":0},"expect":{"sum_out":0,"carry":0}}"#;
+    assert_eq!(
+        measure(fixture("adder", 128), zero).unwrap()["arithmetic"],
+        "biguint"
+    );
     let design = xdl::compile(
         "input.xdl",
         include_str!("../adder/next.xdl"),
