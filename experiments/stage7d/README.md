@@ -55,6 +55,23 @@ taskset -c 13 python3 -m experiments.stage7d.profile --suite extended --compiler
 python3 -m experiments.stage7d.summary --suite extended "$extra"
 ```
 
+## 配对复测
+
+若原六组中出现大幅波动，保留原始数据，另跑一次完整 `profile`，再用两个版本的无插桩 `profile_replay` 交错复测。每组十对，各有五次旧版先跑和五次新版先跑。用相同预解码输入，检查全部样本。`paired.csv` 保留两边的二进制与激励摘要，报告每对内核耗时之比的中位数减一。
+
+```sh
+set -e
+old=target/stage7d-old
+mkdir -p "$old"
+git archive c564e1d | tar -xC "$old"
+triple=x86_64-unknown-linux-gnu
+export RUSTFLAGS="-C target-feature=+crt-static"
+(cd "$old" && cargo build --locked --release --target "$triple" --example profile_replay)
+cargo build --locked --release --target "$triple" --example profile_replay
+probe=target/$triple/release/examples/profile_replay
+taskset -c 13 python3 -m experiments.stage7d.paired --baseline "$old/$probe" --candidate "$probe" --csv target/paired.csv
+```
+
 ## 原始列与可比范围
 
 - `replay.csv` 每轮轮换三条路径。RTL 路径每轮从空目录生成相同 SV，分别记录导出、单独解析、含测试台构建。仅 Verilator 的编译可用四核，单线程仿真。GNU time 包装和进程启退在计时内。`peak_kib` 取各命令报告的最大单进程 RSS，含编译。`run_kib` 单列完整轨迹运行峰值。没有相加并发子进程的内存。
