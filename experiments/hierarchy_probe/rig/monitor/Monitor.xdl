@@ -1,0 +1,6 @@
+module Monitor(in clk: clock, in rst: bit, in serial: bit, out low_cycles: uint[16]) {
+    sync rising(clk) reset high(rst) {
+        inst count = Counter[W = 16](clk = clk, rst = rst, clear = 0, enable = !serial)
+        drive low_cycles = count.value
+    }
+}

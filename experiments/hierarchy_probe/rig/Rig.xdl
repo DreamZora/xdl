@@ -1,0 +1,13 @@
+module Rig(in clk: clock, in rst: bit, in a: bit, in b: bit, in c: bit, in d: bit,
+           out ta: bit, out tb: bit, out tc: bit, out td: bit, out n: uint[16]) {
+    sync rising(clk) reset high(rst) {
+        inst p = Dual(clk = clk, rst = rst, x = a, y = b)
+        inst q = Dual(clk = clk, rst = rst, x = c, y = d)
+        inst stats = Monitor(clk = clk, rst = rst, serial = p.tx_x)
+        drive ta = p.tx_x
+        drive tb = p.tx_y
+        drive tc = q.tx_x
+        drive td = q.tx_y
+        drive n = stats.low_cycles
+    }
+}

@@ -1,0 +1,8 @@
+module Dual(in clk: clock, in rst: bit, in x: bit, in y: bit, out tx_x: bit, out tx_y: bit) {
+    sync rising(clk) reset high(rst) {
+        inst fast = Sender[DIV = 3](clk = clk, rst = rst, event_in = x)
+        inst slow = Sender[DIV = 8](clk = clk, rst = rst, event_in = y)
+        drive tx_x = fast.serial
+        drive tx_y = slow.serial
+    }
+}

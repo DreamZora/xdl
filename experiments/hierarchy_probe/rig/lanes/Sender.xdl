@@ -1,0 +1,9 @@
+module Sender[DIV: pos = 3](in clk: clock, in rst: bit, in event_in: bit, out serial: bit) {
+    sync rising(clk) reset high(rst) {
+        inst edge_in = EdgeDetect(clk = clk, rst = rst, sample_in = event_in)
+        inst count = Counter[W = 8](clk = clk, rst = rst, clear = 0, enable = edge_in.pulse)
+        inst transmitter = UartTx[DIV = DIV](clk = clk, rst = rst,
+            valid_in = edge_in.pulse, data_in = count.value)
+        drive serial = transmitter.tx
+    }
+}
