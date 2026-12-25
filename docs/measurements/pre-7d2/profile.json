@@ -1,0 +1,6 @@
+{
+  "compiler": "e25d2b974ef720dd8803d841d8726e67d97911fdd28bdb57cb9120f577d137ca",
+  "ordinary": "232e56d25704f3b07396bf5d26b86545526e6724fdc8c1e3830a48c223c3163d",
+  "instrumented": "c11a861794a0799f52f54632913eccf12f84a196621c40d1570efc7f2ba2ed29",
+  "suite": "extended"
+}
