@@ -134,7 +134,7 @@ python3 -m experiments.stage7d.sampling --summary "$out/sampling.csv"
 python3 -m experiments.stage7d.summary_2a "$out"
 ```
 
-[采样脚本](sampling.py)固定十组完整激励。每轮先连续测两版普通程序，再反序运行两版插桩程序。各组轮换哪一版先跑。无插桩程序计内核时间，GNU time 记录进程峰值。插桩版分解时间，再从复位重放统计分配。探针必须写出与观察数对应的编码长度，全部输出逐端口核对独立预期。CLI 另按字节核对。`sampling` 限定从映射到槽位的对照。普通 `profile` 会把 `capture` 记录在同名 JSON，并拒绝普通版和插桩版的采样方式不一致。
+[采样脚本](sampling.py)固定十组完整激励。每轮先连续测两版普通程序，再反序运行两版插桩程序。各组轮换哪一版先跑。无插桩程序计内核时间，GNU time 记录进程峰值。插桩版分解时间，再从复位重放统计分配。探针必须写出与观察数对应的编码长度，全部输出逐端口核对独立预期。CLI 另按字节核对。`sampling` 默认限定从映射到槽位的对照。普通 `profile` 会把 `capture` 记录在同名 JSON，并拒绝普通版和插桩版的采样方式不一致。
 
 复核[已归档结果](../../docs/stage-7d2b.md)无需重新计时。
 
@@ -142,6 +142,70 @@ python3 -m experiments.stage7d.summary_2a "$out"
 saved=docs/measurements/stage-7d2b
 python3 -m experiments.stage7d.sampling --summary "$saved/sampling.csv"
 python3 -m experiments.stage7d.summary_2a "$saved"
+```
+
+## 7d.2c 定宽运算
+
+先运行 `cargo test --locked --test fixed_width`，再运行 `python3 -m experiments.stage7d.widths --compiler target/release/xdl`。后者需要 Python 3.10+、Icarus 与已构建的 Rust release，使用独立整数预期核对隐式单步、显式事件及两种 RTL，并注入丢进位错误。
+
+[采样脚本](sampling.py)的 `--arithmetic` 要求两版都保留完整的槽位轨迹，另记录 `arithmetic` 并报告求值耗时。7d.2b 没有此字段，按其实现记作 `biguint`。普通版和插桩版的标记必须一致。十组固定电路里，Adder65 应走 `u128`，其余九组走 `u64`。复核[验收报告](../../docs/stage-7d2c.md)中的原始数据可用以下命令。
+
+```sh
+saved=docs/measurements/stage-7d2c
+python3 -m experiments.stage7d.summary_2c "$saved"
+python3 -m experiments.stage7d.summary_2a "$saved"
+```
+
+以下为完整复测，沿用 [7d.2b](#7d2b-采样与分配) 依赖、绑核和计时边界。首次十组对照、原六组复测和两轮编辑分别保留，使用不同目录避免覆盖。重新构建前选用空输出目录。
+
+```sh
+set -e
+out=$PWD/target/measure-7d2c
+triple=x86_64-unknown-linux-gnu
+export RUSTFLAGS="-C target-feature=+crt-static"
+for side in old new; do
+    rev=320aa6e
+    if [ "$side" = new ]; then rev=41a6d1a; fi
+    mkdir -p "$out/$side"
+    git archive "$rev" | tar -xC "$out/$side"
+    (
+        cd "$out/$side"
+        cargo build --release --locked --target "$triple" --bin xdl --example profile_replay
+        cargo build --release --locked --target "$triple" --target-dir target/profiled \
+            --features profile-replay --example profile_replay
+        cp "target/$triple/release/xdl" .
+        cp "target/$triple/release/examples/profile_replay" .
+        cp "target/profiled/$triple/release/examples/profile_replay" profile_instrumented
+    )
+done
+old=$out/old
+new=$out/new
+python3 -m experiments.stage7d.widths --compiler "$old/xdl"
+python3 -m experiments.stage7d.widths --compiler "$new/xdl"
+for rounds in 101 1010; do
+    name=interactive
+    if [ "$rounds" = 1010 ]; then name=interactive-repeat; fi
+    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xdl" \
+        --candidate "$new/xdl" --rounds "$rounds" --csv "$out/$name.csv"
+done
+taskset -c 13 python3 -m experiments.stage7d.sampling --arithmetic \
+    --baseline "$old/profile_replay" --candidate "$new/profile_replay" \
+    --baseline-profile "$old/profile_instrumented" --candidate-profile "$new/profile_instrumented" \
+    --rounds 10 --csv "$out/sampling.csv"
+taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xdl" \
+    --candidate "$new/xdl" --batch-size 256 --rounds 7 --csv "$out/transport.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xdl" \
+    --compiler "$new/xdl" --rounds 404 --csv "$out/edits-paired.csv"
+mkdir -p "$out/recheck"
+taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$new/xdl" \
+    --ordinary "$new/profile_replay" --instrumented "$new/profile_instrumented" \
+    --rounds 7 --csv "$out/recheck/profile.csv"
+taskset -c 13 python3 -m experiments.stage7d.paired --baseline "$old/profile_replay" \
+    --candidate "$new/profile_replay" --csv "$out/recheck/paired.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xdl" \
+    --compiler "$new/xdl" --rounds 404 --csv "$out/recheck/edits-paired.csv"
+python3 -m experiments.stage7d.summary_2c "$out"
+python3 -m experiments.stage7d.summary_2a "$out"
 ```
 
 ## 配对复测
