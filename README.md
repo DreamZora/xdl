@@ -33,7 +33,7 @@ target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 \
 
 [第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[7a 层次与增量编译](docs/stage-7a.md#验收结果)、[7b 约束随实例绑定](docs/stage-7b.md#验收结果)和 [7c 带队列的串口发送器](docs/stage-7c.md#验收结果)已通过。
 
-[7d.1 性能剖析](docs/stage-7d1.md)已完成，六组负载逐拍对照 Rust、Icarus 与 Verilator。[工程清单实验](experiments/project_manifest/README.md)、[CPU 参考环境](experiments/rv32/README.md)和 [TPU 参考环境](experiments/tiny_tpu/README.md)可重放。[7d.2 前置验收](docs/pre-7d2.md)已完成双向接线、组合环诊断、双源仲裁、RV32 部件和两级有符号乘加。新增四组性能负载。[7d.2a 交互与批量传输](docs/stage-7d2a.md)、[7d.2b 采样与分配](docs/stage-7d2b.md)和 [7d.2c 定宽运算](docs/stage-7d2c.md)已验收。解释器按展开后最大位宽选择 `u64`、`u128` 或 `BigUint`。按[实施顺序](docs/roadmap.md#7d2-解释器与编译路径)，下一步评估执行计划。后续由以下两项工程继续验收。
+[7d.1 性能剖析](docs/stage-7d1.md)已完成，六组负载逐拍对照 Rust、Icarus 与 Verilator。[工程清单实验](experiments/project_manifest/README.md)、[CPU 参考环境](experiments/rv32/README.md)和 [TPU 参考环境](experiments/tiny_tpu/README.md)可重放。[7d.2 前置验收](docs/pre-7d2.md)已完成双向接线、组合环诊断、双源仲裁、RV32 部件和两级有符号乘加。新增四组性能负载。[7d.2a 交互与批量传输](docs/stage-7d2a.md)、[7d.2b 采样与分配](docs/stage-7d2b.md)、[7d.2c 定宽运算](docs/stage-7d2c.md)和 [7d.2d 执行计划](docs/stage-7d2d.md)已验收。解释器按展开后最大位宽选择 `u64`、`u128` 或 `BigUint` 并预编译操作。Rust 库可复用同一特化的计划，每次重放独立初始化。按[实施顺序](docs/roadmap.md#7d2-解释器与编译路径)，下一步验收常驻编辑与重放。后续由以下两项工程继续验收。
 
 - [RV32I 与总线](docs/rv32-plan.md)对照 PicoRV32 和 Sail，逐步运行裸机程序，验证 AXI4-Lite、AHB-Lite 和 AXI4。
 - [TPU 与卷积](docs/npu-plan.md)先逐拍复刻 tiny-tpu 完整计算顶层，再由 RV32 固件驱动分块卷积和 DMA，另用 NVDLA 的直接卷积路径检验更大规模的设计。

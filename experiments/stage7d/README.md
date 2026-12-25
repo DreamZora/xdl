@@ -208,6 +208,107 @@ python3 -m experiments.stage7d.summary_2c "$out"
 python3 -m experiments.stage7d.summary_2a "$out"
 ```
 
+## 7d.2d 执行计划
+
+用下列命令复查[取舍与数据](../../docs/stage-7d2d.md)。第一份汇总检查相邻实验的二进制摘要、槽位及指令数、轨迹、计时分项和复测。第二份检查逐条启动、完整传输与增量编辑。
+
+```sh
+saved=docs/measurements/stage-7d2d
+python3 -m experiments.stage7d.summary_2d "$saved"
+python3 -m experiments.stage7d.summary_2a "$saved"
+cargo test --locked --test plan_semantics --test shared_plan --test plan_workloads
+```
+
+[plans](plans.py) 在普通进程中先构建工程，再计 `model_ns`，含层次展开、编译指令、状态初始化和列出观察端口。输入与预期解码、预解码重放、独立核对和编码分开计。7d.2c 探针缺少槽位、指令两列，旧值留空。[reuse](reuse.py) 每对只构建一次工程，`--repeat` 先连续重建两次，再从同一个 `Build` 连续请求计划两次，`--repeat-reverse` 交换两种模式的次序。每次重新解码、从复位重放、核对全部观察点并编码。第二次建模包含重新分配状态。末列先按轮相加第二次建模和内核，再计算配对变化。两种模式都不带插桩。
+
+用空目录重新采集时从仓库根运行，沿用 [7d.2c](#7d2c-定宽运算) 的环境和 CPU 绑定。`compact`、`compiled`、`cache` 和 `dispatch` 分别比较相邻的实现，`retained` 核查单次运行相对只加预编译的变化，`overall` 直接比较 7d.2c 与最终候选。附加的 `layout-*` 实验固定在逻辑 CPU 11，使用 GNU ld 2.46 按名称排列节，核对布局敏感性。其余配对在逻辑 CPU 13。`profile-replay` 构建只测分项和分配。它的 `validate_ns`、`drive_ns` 已经包含在 `dispatch_ns` 内。
+
+```sh
+set -e
+out=$PWD/target/measure-7d2d
+triple=x86_64-unknown-linux-gnu
+export RUSTFLAGS="-C target-feature=+crt-static"
+for side in old compact compiled nested new; do
+    case "$side" in
+        old) rev=9ce87c7 ;;
+        compact) rev=7611996 ;;
+        compiled) rev=b317d03 ;;
+        nested) rev=033147e ;;
+        new) rev=b492fa2 ;;
+    esac
+    mkdir -p "$out/$side"
+    git archive "$rev" | tar -xC "$out/$side"
+    (
+        cd "$out/$side"
+        set -- --example profile_replay
+        if [ "$side" = old ] || [ "$side" = new ]; then set -- "$@" --bin xdl; fi
+        cargo build --release --locked --target "$triple" "$@"
+        cp "target/$triple/release/examples/profile_replay" .
+        if [ "$side" = compiled ] || [ "$side" = new ]; then
+            cargo rustc --locked --release --target "$triple" --example profile_replay -- \
+                -C link-arg=-Wl,--sort-section=name
+            cp "target/$triple/release/examples/profile_replay" "$out/sorted-$side"
+        fi
+        if [ "$side" = old ] || [ "$side" = new ]; then cp "target/$triple/release/xdl" .; fi
+        if [ "$side" = new ]; then
+            cargo build --release --locked --target "$triple" --target-dir target/profiled \
+                --features profile-replay --example profile_replay
+            cp "target/profiled/$triple/release/examples/profile_replay" profile_instrumented
+        fi
+    )
+done
+unset RUSTFLAGS
+old=$out/old
+new=$out/new
+for compiler in "$old/xdl" "$new/xdl"; do
+    python3 -m experiments.stage7d.widths --compiler "$compiler"
+done
+for rounds in 101 1010; do
+    name=interactive
+    if [ "$rounds" = 1010 ]; then name=interactive-repeat; fi
+    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xdl" \
+        --candidate "$new/xdl" --rounds "$rounds" --csv "$out/$name.csv"
+done
+for name in layout-default layout-compiled layout-new layout-paired; do
+    case "$name" in
+        layout-default) a=compiled/profile_replay; b=new/profile_replay ;;
+        layout-compiled) a=compiled/profile_replay; b=sorted-compiled ;;
+        layout-new) a=new/profile_replay; b=sorted-new ;;
+        layout-paired) a=sorted-compiled; b=sorted-new ;;
+    esac
+    taskset -c 11 python3 -m experiments.stage7d.plans --baseline "$out/$a" \
+        --candidate "$out/$b" --rounds 10 --csv "$out/$name.csv"
+done
+for name in compact compiled cache dispatch retained overall; do
+    case "$name" in
+        cache) a=compiled; b=nested ;;
+        dispatch) a=nested; b=new ;;
+        retained) a=compiled; b=new ;;
+        compact) a=old; b=compact ;;
+        compiled) a=compact; b=compiled ;;
+        overall) a=old; b=new ;;
+    esac
+    taskset -c 13 python3 -m experiments.stage7d.plans --baseline "$out/$a/profile_replay" \
+        --candidate "$out/$b/profile_replay" --rounds 10 --csv "$out/$name.csv"
+done
+taskset -c 13 python3 -m experiments.stage7d.reuse --probe "$new/profile_replay" \
+    --rounds 10 --csv "$out/reuse.csv"
+taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xdl" \
+    --candidate "$new/xdl" --rounds 7 --batch-size 256 --csv "$out/transport.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xdl" \
+    --compiler "$new/xdl" --rounds 404 --csv "$out/edits-paired.csv"
+mkdir -p "$out/profile"
+for suite in base extended; do
+    taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$new/xdl" \
+        --ordinary "$new/profile_replay" --instrumented "$new/profile_instrumented" \
+        --suite "$suite" --rounds 7 --csv "$out/profile/$suite.csv"
+done
+taskset -c 13 python3 -m experiments.stage7d.paired --baseline "$old/profile_replay" \
+    --candidate "$new/profile_replay" --csv "$out/profile/paired.csv"
+python3 -m experiments.stage7d.summary_2d "$out"
+python3 -m experiments.stage7d.summary_2a "$out"
+```
+
 ## 配对复测
 
 若原六组中出现大幅波动，保留原始数据，另跑一次完整 `profile`，再用两个版本的无插桩 `profile_replay` 交错复测。每组十对，各有五次旧版先跑和五次新版先跑。用相同预解码输入，检查全部样本。`paired.csv` 保留两边的二进制与激励摘要，报告每对内核耗时之比的中位数减一。
