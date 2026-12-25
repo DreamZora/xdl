@@ -45,6 +45,7 @@ class LiveReplies(unittest.TestCase):
 class Report(unittest.TestCase):
     def test_nearest_rank_and_inventory(self):
         self.assertEqual(percentiles(range(1, 102)), (51, 96))
+        self.assertEqual(percentiles(range(1, 1011)), (505.5, 960))
         tests = streams()
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "probe.csv"
@@ -65,6 +66,10 @@ class Report(unittest.TestCase):
             self.assertEqual(report(data).count("| +10.0% | 是 |"), 12)
             with self.assertRaises(ValueError):
                 report(data, 1)
+            with self.assertRaises(ValueError):
+                report(data, 1010)
+            repeat = [key + [1000] * 4 for _, key in schedule(tests, 1010)]
+            self.assertEqual(report(repeat, 1010).count("| +0.0% | 否 |"), 12)
             for bad in (data[:-1], data[::-1], [data[0], *data[:-1]]):
                 with self.assertRaises(ValueError):
                     report(bad)

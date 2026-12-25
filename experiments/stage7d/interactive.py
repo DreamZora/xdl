@@ -142,7 +142,8 @@ def schedule(tests, rounds):
 def summarize(path):
     tests = streams()
     meta = json.loads(path.with_suffix(".json").read_text())
-    if (meta["rounds"] != ROUNDS or meta["csv_sha256"] != digest(path)
+    rounds = meta["rounds"]
+    if (not isinstance(rounds, int) or rounds < ROUNDS or meta["csv_sha256"] != digest(path)
             or any(not re.fullmatch("[0-9a-f]{64}", meta[name]) for name in BUILDS)
             or any(meta[key] != expected for key, expected in inputs(tests).items())):
         raise ValueError("incomplete rounds or changed interactive inputs, binaries or CSV")
@@ -151,7 +152,7 @@ def summarize(path):
         reader = csv.reader(f)
         if tuple(next(reader, [])) != FIELDS:
             raise ValueError("wrong interactive columns")
-        for (_, key), row in zip(schedule(tests, ROUNDS), reader, strict=True):
+        for (_, key), row in zip(schedule(tests, rounds), reader, strict=True):
             if row[:4] != key or len(row) != len(FIELDS) or min(map(int, row[4:])) <= 0:
                 raise ValueError(f"missing, out-of-order or invalid interactive data for {key}")
             rows[key[0], key[3]].append(tuple(map(int, row[4:])))
@@ -199,10 +200,10 @@ def main():
         raise ValueError("source, reference or build changed during measurement")
     meta["csv_sha256"] = digest(args.csv)
     args.csv.with_suffix(".json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
-    if args.rounds == ROUNDS:
+    if args.rounds >= ROUNDS:
         summarize(args.csv)
     else:
-        print(f"{args.rounds} smoke rounds matched, formal report requires {ROUNDS}")
+        print(f"{args.rounds} smoke rounds matched, formal report requires at least {ROUNDS}")
 
 
 if __name__ == "__main__":
