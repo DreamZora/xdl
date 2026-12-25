@@ -22,7 +22,7 @@ pub fn build(
 
 pub(crate) struct Builder {
     pub(crate) design: Design,
-    names: BTreeSet<String>,
+    names: BTreeMap<String, Span>,
     constants: BTreeMap<String, BigUint>,
     index: BTreeMap<String, usize>,
     let_domains: BTreeMap<String, String>,
@@ -33,14 +33,15 @@ pub(crate) struct Builder {
 
 impl Builder {
     fn declare(&mut self, name: &Name) -> Result<()> {
-        if self.names.insert(name.text.clone()) {
-            return Ok(());
+        if let Some(previous) = self.names.insert(name.text.clone(), name.at) {
+            return Err(Error::new(
+                name.at,
+                "E_DUP",
+                format!("duplicate declaration of {}", name.text),
+            )
+            .related(&self.design.source, previous));
         }
-        Err(Error::new(
-            name.at,
-            "E_DUP",
-            format!("duplicate declaration of {}", name.text),
-        ))
+        Ok(())
     }
 
     fn signal(&mut self, name: &Name, ty: Type, role: Role) -> Result<()> {
@@ -89,7 +90,7 @@ impl Builder {
                 nodes: vec![],
                 instances: vec![],
             },
-            names: BTreeSet::new(),
+            names: BTreeMap::new(),
             constants: BTreeMap::new(),
             index: BTreeMap::new(),
             let_domains: BTreeMap::new(),
@@ -97,7 +98,14 @@ impl Builder {
             owner: None,
         };
 
-        b.parameters(module, overrides).map_err(|e| b.context(e))?;
+        b.parameters(module, overrides).map_err(|e| {
+            let mut e = b.context(e);
+            // Retain invalid overrides as well as already evaluated defaults.
+            let mut attempted = b.design.parameters.clone();
+            attempted.extend(overrides.clone());
+            e.context_mut().parameters = Some(attempted);
+            e
+        })?;
         Ok(b)
     }
 
@@ -140,7 +148,11 @@ impl Builder {
     }
 
     pub(crate) fn prepare(&mut self, m: &Module) -> Result<()> {
-        self.interface(m).map_err(|e| self.context(e))
+        self.interface(m).map_err(|e| {
+            let mut e = self.context(e);
+            e.context_mut().parameters = Some(self.design.parameters.clone());
+            e
+        })
     }
 
     fn interface(&mut self, m: &Module) -> Result<()> {
@@ -178,7 +190,8 @@ impl Builder {
         path: &str,
         children: &BTreeMap<String, (&str, &Design)>,
     ) -> Result<(Design, BTreeMap<String, BigUint>)> {
-        self.body(m, path, children).map_err(|e| self.context(e))?;
+        self.body(m, path, children)
+            .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
         Ok((self.design, self.constants))
     }
 
@@ -293,7 +306,10 @@ impl Builder {
                                 " binding {path}.{} to {symbol} ({}:{}:{})",
                                 call.name.text, child.source, child.at.line, child.at.column
                             ));
-                            e
+                            e.related(&child.source, child.at).in_instance(
+                                &format!("{path}.{}", call.name.text),
+                                &child.parameters,
+                            )
                         })?;
                     }
                 }
@@ -334,11 +350,16 @@ impl Builder {
         }
         self.check_owner(s, name.at)?;
         if !self.pending.remove(&name.text) {
+            let previous = match s.role {
+                Role::Reg { next: id, .. } | Role::Output { drive: id } => self.design.nodes[id].at,
+                _ => unreachable!("checked assignment target"),
+            };
             return Err(Error::new(
                 name.at,
                 "E_DUP",
                 format!("multiple definitions of {}", name.text),
-            ));
+            )
+            .related(&self.design.source, previous));
         }
         let ty = s.ty;
         let value = self.expr(expr, Some(ty))?;

@@ -66,11 +66,17 @@ impl Builder {
         let mut values = BTreeMap::new();
         for (param, expr) in &call.params {
             if values.contains_key(&param.text) {
+                let previous = call
+                    .params
+                    .iter()
+                    .find(|(p, _)| p.text == param.text)
+                    .unwrap();
                 return Err(Error::new(
                     param.at,
                     "E_DUP",
                     format!("duplicate parameter {}", param.text),
-                ));
+                )
+                .related(&self.design.source, previous.0.at));
             }
             let value = self.natural(expr).map_err(|e| {
                 Error::new(
@@ -152,15 +158,14 @@ impl Builder {
             .map(|s| (s.name.as_str(), s))
             .collect();
         let mut inputs = BTreeMap::new();
-        let mut seen = BTreeSet::new();
+        let mut seen = BTreeMap::new();
         for (pin, expr) in &call.inputs {
             let p = pin.text.as_str();
-            if !seen.insert(p) {
-                return Err(Error::new(
-                    pin.at,
-                    "E_DUP",
-                    format!("duplicate binding {name}.{p}"),
-                ));
+            if let Some(previous) = seen.insert(p, pin.at) {
+                return Err(
+                    Error::new(pin.at, "E_DUP", format!("duplicate binding {name}.{p}"))
+                        .related(&self.design.source, previous),
+                );
             }
             let port = ports.remove(p).ok_or_else(|| {
                 Error::new(pin.at, "E_PORT", format!("{symbol} has no input {p}"))
@@ -176,7 +181,8 @@ impl Builder {
                         expr.at,
                         code,
                         format!("{name}.{p} must bind directly to {required}, got {expr}"),
-                    ));
+                    )
+                    .related(&child.source, port.at));
                 }
             } else {
                 if matches!(port.ty, Type::Clock | Type::Reset) {
@@ -194,17 +200,18 @@ impl Builder {
                             " for {name}.{p} at {}:{}:{}",
                             child.source, port.at.line, port.at.column
                         ));
-                        e
+                        e.related(&child.source, port.at)
                     })?;
                 inputs.insert(pin.text.clone(), input);
             }
         }
-        if !ports.is_empty() {
+        if let Some(port) = ports.values().next() {
             return Err(Error::new(
                 at,
                 "E_PORT",
                 format!("{name} missing inputs {:?}", ports.keys()),
-            ));
+            )
+            .related(&child.source, port.at));
         }
         let mut outputs = BTreeMap::new();
         for out in &child.signals {

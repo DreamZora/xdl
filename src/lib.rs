@@ -41,6 +41,22 @@ impl Error {
     pub fn context_mut(&mut self) -> &mut ErrorContext {
         self.context.get_or_insert_with(Default::default)
     }
+
+    // Keep the most specific location and specialization as an error bubbles
+    // through outer instances. Allocate provenance only on the failure path.
+    pub(crate) fn related(mut self, file: &str, at: Span) -> Self {
+        self.context_mut()
+            .secondary
+            .get_or_insert_with(|| (file.to_owned(), at));
+        self
+    }
+
+    pub(crate) fn in_instance(mut self, path: &str, params: &BTreeMap<String, BigUint>) -> Self {
+        let ctx = self.context_mut();
+        ctx.instance.get_or_insert_with(|| path.to_owned());
+        ctx.parameters.get_or_insert_with(|| params.clone());
+        self
+    }
 }
 pub type Result<T> = std::result::Result<T, Error>;
 

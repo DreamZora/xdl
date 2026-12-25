@@ -144,7 +144,8 @@ impl Build {
                         at,
                         "E_MODULE",
                         format!("duplicate module {name}, also in {}", first.path),
-                    ),
+                    )
+                    .related(&first.path, syntax::module_name(&first.text)?.at),
                     path,
                 ));
             }
@@ -344,7 +345,7 @@ impl Walk<'_> {
         let top = self.next.top.clone();
         let source = self.next.sources[&top].clone();
         self.enter(source.clone(), top, params, None)
-            .map_err(|e| locate(e, &source.path))?;
+            .map_err(|e| locate(e, &source.path).in_instance(&self.next.top, params))?;
         while let Some(parent) = self.stack.last_mut() {
             if let Some(call) = parent.requests.next() {
                 let path = format!("{}.{}", parent.path, call.site.text);
@@ -357,7 +358,8 @@ impl Walk<'_> {
                             call.module.at,
                             "E_MODULE",
                             format!("unknown module {name} at {path}, supply it with --lib"),
-                        ),
+                        )
+                        .in_instance(&path, &call.params),
                         &from,
                     )
                 })?;
@@ -367,7 +369,9 @@ impl Walk<'_> {
                             at,
                             "E_CYCLE",
                             format!("recursive instance {path} -> {name}"),
-                        ),
+                        )
+                        .in_instance(&path, &call.params)
+                        .related(&child.path, child.parse()?.name.at),
                         &from,
                     ));
                 }
@@ -378,7 +382,7 @@ impl Walk<'_> {
                         let mut e = locate(e, &child.path);
                         e.message
                             .push_str(&format!(" at {path} ({from}:{}:{})", at.line, at.column));
-                        e
+                        e.related(&from, at).in_instance(&path, &call.params)
                     })?;
                 self.stack[parent_index]
                     .children
@@ -394,6 +398,7 @@ impl Walk<'_> {
                             " in instance {path} called from {}:{}:{}",
                             parent.source.path, at.line, at.column
                         ));
+                        e = e.related(&parent.source.path, at);
                     }
                     locate(e, &source.path)
                 })?;
@@ -450,23 +455,25 @@ impl Walk<'_> {
         }
         builder.prepare(m)?;
         let mut requests = Vec::new();
-        let mut names = BTreeSet::new();
+        let mut names = BTreeMap::new();
         for binding in m.blocks.iter().flat_map(|b| &b.bindings) {
             if let Binding::Instance(call) = binding {
-                if !names.insert(&call.name.text) {
+                if let Some(previous) = names.insert(&call.name.text, call.name.at) {
                     return Err(Error::new(
                         call.name.at,
                         "E_DUP",
                         format!("duplicate instance {}", call.name.text),
-                    ));
+                    )
+                    .related(&source.path, previous)
+                    .in_instance(&path, &builder.design.parameters));
                 }
                 requests.push(Request {
                     site: call.name.clone(),
                     module: call.module.clone(),
                     params: builder.arguments(call).map_err(|mut e| {
-                        e.message
-                            .push_str(&format!(" at {path}.{}", call.name.text));
-                        e
+                        let instance = format!("{path}.{}", call.name.text);
+                        e.message.push_str(&format!(" at {instance}"));
+                        e.in_instance(&instance, &builder.design.parameters)
                     })?,
                 });
             }
@@ -499,7 +506,8 @@ impl Walk<'_> {
         let (design, constants) = frame.builder.finish(m, &frame.path, &children)?;
         let forward = connections::has_forward(&design);
         if forward {
-            connections::check(&self.next, &design, &frame.path, &mut self.cones)?;
+            connections::check(&self.next, &design, &frame.path, &mut self.cones)
+                .map_err(|e| e.in_instance(&frame.path, &design.parameters))?;
         }
         self.active.remove(&design.module);
         self.next.definitions.insert(
