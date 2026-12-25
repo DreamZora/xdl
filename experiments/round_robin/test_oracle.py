@@ -35,6 +35,20 @@ class Contract(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unfinished"):
             score(list(vectors())[:-1])
 
+    def test_reject_source_changing_during_stall(self):
+        rows = list(vectors())
+        rows[11][0]["data_b"] += 1
+        with self.assertRaisesRegex(ValueError, "source b changed under backpressure"):
+            score(rows)
+
+    def test_detect_repeated_grant(self):
+        rows = list(vectors())
+        # First two grants of the simultaneous burst must go to A, then B.
+        self.assertEqual(rows[246][1]["source_b"], 1)
+        rows[246][1].update(source_b=0, payload=5)
+        with self.assertRaisesRegex(ValueError, "unfair grant at 247"):
+            score(rows)
+
     def test_manifest_stimulus(self):
         path = SOURCES[0].with_name("first.jsonl")
         self.assertEqual(stimulus(list(vectors())[:35]), path.read_text())

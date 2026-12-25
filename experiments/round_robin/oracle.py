@@ -1,6 +1,7 @@
 """Schedule transfers by queue depth and UART reservations, independently of XDL."""
 
 from collections import deque
+import json
 from pathlib import Path
 
 TOP = "RoundRobinTx"
@@ -98,12 +99,14 @@ def score(rows, div=3):
     serial = deque()
     frame = []
     stalled = None
+    held = [None, None]
     blocked = longest = simultaneous = alternations = 0
     last = None
     for n, (pins, before, after) in enumerate(rows, 1):
         if pins["rst"]:
             if n > 1 and frame and len(frame) != 5*div:
                 raise ValueError(f"unexpected interruption at {n}")
+            held = [None, None]
             for byte in serial:
                 dropped[byte >> 7].append(byte)
             for i, queue in enumerate(pending):
@@ -134,10 +137,13 @@ def score(rows, div=3):
                 serial.append(byte)
                 simultaneous += pins["valid_"+"ab"[i]] & before["ready_"+"ab"[i]]
             for i, name in enumerate("ab"):
-                if pins["valid_"+name] and before["ready_"+name]:
-                    byte = pins["data_"+name]
-                    accepted[i].append(byte)
-                    pending[i].append(byte)
+                word = pins["data_" + name] if pins["valid_" + name] else None
+                if held[i] is not None and word != held[i]:
+                    raise ValueError(f"source {name} changed under backpressure at {n}")
+                held[i] = word if not before["ready_" + name] else None
+                if word is not None and before["ready_" + name]:
+                    accepted[i].append(word)
+                    pending[i].append(word)
             if any(len(q) > 2 for q in pending):
                 raise ValueError(f"overflow at {n}")
         if frame or not after["tx"]:
@@ -160,8 +166,6 @@ def score(rows, div=3):
 
 
 def stimulus(rows, checks=True):
-    import json
-
     records = []
     for pins, before, after in rows:
         request = dict(inputs=pins)
