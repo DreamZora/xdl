@@ -1,0 +1,9 @@
+timing for Pair {
+    clock clk = period(10ns, rise = 0ns, fall = 4ns)
+    input en_a relative rising(clk) min 0.2ns max 1.1ns
+    output a relative rising(clk) {
+        trace min 0.2ns max 0.6ns
+        receiver setup 1ns hold 0.5ns
+        clock_skew min 0ns max 0ns
+    }
+}

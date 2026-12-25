@@ -1,0 +1,3 @@
+timing for Pair.wide {
+    clock clk = 10ns
+}
