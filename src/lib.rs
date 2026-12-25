@@ -9,6 +9,15 @@ pub struct Span {
     pub column: usize,
     pub end_column: usize,
 }
+/// Optional provenance for diagnostics emitted by project, timing and replay APIs.
+#[derive(Debug, Clone, Default)]
+pub struct ErrorContext {
+    pub secondary: Option<(String, Span)>,
+    pub instance: Option<String>,
+    pub parameters: Option<BTreeMap<String, BigUint>>,
+    pub event: Option<serde_json::Value>,
+}
+
 #[derive(Debug, Clone)]
 pub struct Error {
     /// A separate constraint file can be the primary diagnostic location.
@@ -16,6 +25,7 @@ pub struct Error {
     pub at: Span,
     pub code: &'static str,
     pub message: String,
+    pub context: Option<Box<ErrorContext>>,
 }
 impl Error {
     pub fn new(at: Span, code: &'static str, message: impl Into<String>) -> Self {
@@ -24,7 +34,12 @@ impl Error {
             at,
             code,
             message: message.into(),
+            context: None,
         }
+    }
+
+    pub fn context_mut(&mut self) -> &mut ErrorContext {
+        self.context.get_or_insert_with(Default::default)
     }
 }
 pub type Result<T> = std::result::Result<T, Error>;
