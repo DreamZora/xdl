@@ -25,7 +25,7 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解�
 | 要做的事 | 从这里开始 |
 | --- | --- |
 | 推进 Rust 工具链或验收迁移 | 查[分阶段计划](docs/roadmap.md)和[首版验收单](docs/stage-5.md)。直接验证本次候选二进制的产物，Python 参考结果单列 |
-| 推进多文件工程或优化调度 | 查[实施顺序](docs/roadmap.md#实施顺序与依赖)和[工程验收](docs/roadmap-review.md#工程验收条件)。区分端口双向依赖和实际组合环，保持原有握手延迟与逐实例状态 |
+| 推进多文件工程或优化调度 | 查[实施顺序](docs/roadmap.md#实施顺序与依赖)、[跨实例接线规则](docs/syntax.md#rust-跨实例接线)和[工程验收](docs/roadmap-review.md#工程验收条件)。区分端口双向依赖和实际组合环，保持原有握手延迟与逐实例状态 |
 | 复刻开源硬件或做系统联调 | 查 [RV32I 与总线](docs/rv32-plan.md)和 [TPU 与卷积](docs/npu-plan.md)。先固定上游修订、许可、配置、输入和独立判据。按指令提交、协议事件或逐拍结果分别核对，区分上游行为与 XDL 扩展 |
 | 编写新例或复查三种语法 | 默认使用 [next 草案](docs/syntax.md)，参考[逐电路结果](docs/syntax-results.md)和[验收标准](docs/syntax-plan.md) |
 | 涉及边沿、锁存、使能、复位或跨域 | 按[时钟设计](docs/clocking.md)核对触发事件，使用[时钟样例](examples/clocks/level.xdl) |
@@ -41,10 +41,11 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解�
 
 从仓库根运行 `git status -sb` 确认工作区，在已有修改上继续，避免覆盖他人的工作。语法原型用 Python 3.10+ 标准库，检查命令从根目录运行。
 
-- [7d.1 基准](experiments/stage7d/README.md)用 `python3 -m unittest discover -s experiments/stage7d -t .` 检查合同，用 `python3 -m experiments.stage7d.summary docs/measurements/stage-7d1` 核对正式样本。新测量另需 Linux、GNU time、Icarus 及 VPI 头文件、Verilator 和 C/C++ 工具链。`profile-replay` 特性仅用于分段和分配统计，内核吞吐用无插桩构建。
+- [7d.1 基准](experiments/stage7d/README.md)用 `python3 -m unittest discover -s experiments/stage7d -t .` 检查合同，用 `python3 -m experiments.stage7d.summary docs/measurements/stage-7d1` 核对正式样本。[扩充集](docs/pre-7d2.md)另用 `python3 -m experiments.stage7d.summary --suite extended docs/measurements/pre-7d2`。原六组内核配对复测用 `python3 -m experiments.stage7d.paired --baseline "$old_probe" --candidate "$new_probe" --csv target/paired.csv`，两份无插桩程序的构建见[复测命令](experiments/stage7d/README.md#配对复测)。新测量另需 Linux、GNU time、Icarus 及 VPI 头文件、Verilator 和 C/C++ 工具链。`profile-replay` 特性仅用于分段和分配统计，内核吞吐用无插桩构建。
 - [最小工程清单](experiments/project_manifest/README.md)用 Python 3.11+ 运行 `python3 -m experiments.project_manifest experiments/hierarchy_probe/rig/xdl.toml --compiler target/release/xdl`。单测用 `python3 -m unittest discover -s experiments/project_manifest -t .`。
 - [R0](experiments/rv32/README.md) 用 `python3 -m experiments.rv32 --pico "$PICO"`，需固定版 PicoRV32、LLVM 工具链、Sail 和 Icarus。[N0](experiments/tiny_tpu/README.md) 用 `python -m experiments.tiny_tpu "$TINY_TPU"`，需固定 tiny-tpu 修订、Verilator、cocotb 和独立 Python 环境。参考环境通过不能替代 XDL 实现验收。
-- [多文件与接线审查](docs/roadmap-review.md)用 `python3 -m experiments.hierarchy_probe.rig --compiler target/release/xdl` 和 `python3 -m experiments.hierarchy_probe.pipe --compiler target/release/xdl`，需 Icarus、Yosys。后者当前复现两种顺序的 `E_NAME` 也会成功退出。互连验收要求两种顺序均由 XDL 直接编译并通过重放，另查真实组合环被拒绝。
+- [多文件与接线审查](docs/roadmap-review.md)用 `python3 -m experiments.hierarchy_probe.rig --compiler target/release/xdl` 和 `python3 -m experiments.hierarchy_probe.pipe --compiler target/release/xdl`，需 Icarus、Yosys。两种顺序均须通过，查环和冷热恢复均须命中。大扇出检查用 `python3 -m experiments.hierarchy_probe.fanout --compiler target/release/xdl`，需 Linux 和 GNU time。
+- [双源仲裁](experiments/round_robin/README.md)、[R1 部件](experiments/rv32/parts/README.md)、[本地端点](experiments/local_bus/README.md)和 [N1a 乘加](experiments/mac/README.md)可先用 `python3 -m experiments.round_robin --compiler target/release/xdl` 验收仲裁，再替换模块名为 `experiments.rv32.parts`、`experiments.local_bus`、`experiments.mac` 可逐项核对。需 Icarus 和 Yosys。完整命令见[前置验收](docs/pre-7d2.md#复现)。
 - [7c 队列与 UART](docs/stage-7c.md)短测用 `target/release/xdl examples/uart/UartTx.xdl --lib examples/fifo2/next.xdl --sim examples/uart/short.jsonl`。完整验收用 `python3 -m experiments.stage7c --compiler target/release/xdl`，需 Icarus 和 Yosys。单测用 `python3 -m unittest discover -s experiments/stage7c -t .`。
 - UART 进程内测量用 `cargo run --locked --release --example measure_uart`，端到端冒烟用 `python3 -m experiments.stage7c.measure --compiler target/release/xdl --rounds 1 --bursts 1 --csv target/uart-smoke.csv`，需 GNU time。正式对照按[复现命令](docs/stage-7c.md#复现命令)固定源例、握手、两侧观察点和故障位置，单列传输与外部校验开销。
 - [7b 约束随实例绑定](docs/stage-7b.md)在下方 Pair 层次命令后加 `--timing examples/timing/Pair.xdlt --timing examples/timing/wide.xdlt --emit timing`。在会话中请求 `{"emit":"timing"}`，只改外置预算须重查时序并复用硬件，失败请求不得污染上次成功快照。
