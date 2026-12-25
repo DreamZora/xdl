@@ -12,7 +12,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from .cases import prepare, workloads
+from .cases import SUITES, prepare, workloads
 from .rtl import bench, build_clock, commands
 from ..orc.measure import completion
 
@@ -108,6 +108,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, required=True)
     cli.add_argument("--csv", type=Path, required=True)
+    cli.add_argument("--suite", choices=SUITES, default="base")
     cli.add_argument("--rounds", type=int, default=7)
     cli.add_argument("--jobs", type=int, default=4)
     cli.add_argument("--build-cpus", help="affinity override for the Verilator C++ build only")
@@ -115,7 +116,7 @@ def main():
     if min(args.jobs, args.rounds) < 1:
         cli.error("positive rounds and jobs required")
     compiler = args.compiler.resolve(strict=True)
-    cases = workloads()
+    cases = workloads(args.suite)
     sources = {str(p.relative_to(Path.cwd())): digest(p) for c in cases for p in c.sources}
     processor = next(line.split(":")[1].strip() for line in
                      Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("model name"))
@@ -124,6 +125,8 @@ def main():
                 iverilog=version("iverilog", "-V"), verilator=version("verilator", "--version"),
                 cxx=version("c++", "--version"), python=platform.python_version(),
                 kernel=platform.release(), processor=processor)
+    if args.suite != "base":
+        meta["suite"] = args.suite
     columns = ("case round position engine samples vector_sha256 export_ns lint_ns compile_ns "
                "first_two_ns run_ns verify_ns total_ns build_kib run_kib peak_kib trace_bytes "
                "read_ns kernel_ns write_ns").split()

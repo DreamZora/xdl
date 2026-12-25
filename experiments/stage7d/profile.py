@@ -8,7 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from .cases import prepare, workloads
+from .cases import SUITES, prepare, workloads
 from .measure import compare, digest
 
 
@@ -43,6 +43,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for arg in ("compiler", "ordinary", "instrumented", "csv"):
         cli.add_argument("--" + arg, type=Path, required=True)
+    cli.add_argument("--suite", choices=SUITES, default="base")
     cli.add_argument("--rounds", type=int, default=7)
     args = cli.parse_args()
     if args.rounds < 1:
@@ -57,7 +58,7 @@ def main():
         writer = csv.DictWriter(f, fields, lineterminator="\n")
         writer.writeheader()
         work = Path(tmp)
-        for i, case in enumerate(workloads()):
+        for i, case in enumerate(workloads(args.suite)):
             n, expected, _, fingerprint = prepare(case, work)
             cmd = case.args(compiler) + ["--sim", "inputs.jsonl"]
             for r in range(args.rounds):
@@ -78,8 +79,10 @@ def main():
             print(case.name, args.rounds, "matched", flush=True)
     if signatures != list(map(digest, binaries)):
         raise ValueError("binary changed during replay")
-    args.csv.with_suffix(".json").write_text(json.dumps(
-        dict(zip(("compiler", "ordinary", "instrumented"), signatures)), indent=2) + "\n")
+    meta = dict(zip(("compiler", "ordinary", "instrumented"), signatures))
+    if args.suite != "base":
+        meta["suite"] = args.suite
+    args.csv.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
 
 
 if __name__ == "__main__":

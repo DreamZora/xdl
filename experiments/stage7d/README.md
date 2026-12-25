@@ -1,6 +1,6 @@
 # 7d.1 基准合同
 
-对照同一份两态激励、引脚和观察顺序。用 [6b 流式基准](../orc/MEASURE.md)的三组最长轨迹（含开头两条）、7a 的 Pair 基本配置重复 32 遍、7c 的 DIV=8 UART 连发 256 帧和五层 Rig 重复 8 遍。共六组。初次复位前未知，省略第一次沿前。后续复位仍检查沿前，队列使用本拍下游就绪。组合加法器只检查组合结果。独立模型产生 [固定摘要](test_cases.py)，不读取候选硬件 IR 或输出。Pipe 现阶段只复现拒绝和外部顶层对照。
+对照同一份两态激励、引脚和观察顺序。用 [6b 流式基准](../orc/MEASURE.md)的三组最长轨迹（含开头两条）、7a 的 Pair 基本配置重复 32 遍、7c 的 DIV=8 UART 连发 256 帧和五层 Rig 重复 8 遍。共六组。初次复位前未知，省略第一次沿前。后续复位仍检查沿前，队列使用本拍下游就绪。组合加法器只检查组合结果。独立模型产生[固定摘要](cases.py)，不读取候选硬件 IR 或输出。默认仍为 7d.1 的六组，含 Pipe 的新增四组按下方扩充集单独运行。
 
 - Rust、Icarus 和 Verilator 各自输出完整轨迹。第一条不一致、未知位、缺行、多行、错误退出、超时均不能记为通过。故意翻转一位、打乱样本及删除尾部验证检查器。时间包围实际工作，预期的构造和工具安装排除。
 - 短测截至独立核对开头两项。长测覆盖完整轨迹，区分只运行已建好的模型、冷构建到通过、预解码内核、输出传输与外部检查。内核捕获所有结果，在计时段外逐条校验。三种引擎均从相同初态开始。
@@ -32,6 +32,28 @@ taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$dir/xdl" --ord
 ```
 
 快速检查时，三条 `stage7d` 命令分别加 `--rounds 1`，`stage7c.measure` 加 `--rounds 1 --bursts 1`。结果仅作冒烟。
+
+## 进入 7d.2 前的扩充集
+
+每轮 18,824 个样本。只增加三引擎重放和 Rust 分段剖析，原六组编辑与 7c 同机复测沿用上方命令，单独存档。在同一编译器上保留两个目录，便于逐负载复测。短测仍只取前两项，握手、复位和结果延迟以完整重放为准。
+
+| 负载 | 样本 | 观测 |
+| --- | ---: | --- |
+| [Pipe](../project_manifest/fixtures.py) | 6,464 | 两级队列 101 拍重放 64 遍，每段结束队列均已排空。检查后续复位沿前以及本拍下游就绪产生的反压 |
+| [RoundRobinTx](../round_robin/oracle.py) | 4,104 | 两路输入、仲裁选择、有效载荷、下游就绪和 UART 串行线。DIV=3 |
+| [Alu32](../rv32/parts/oracle.py) | 4,160 | 纯组合，覆盖 16 个操作码、边界和移位量。其余 R1 部件单独验收 |
+| [Mac2](../mac/oracle.py) | 4,096 | 权重装载、相邻两级的激活值与部分和。单个乘法器的穷举另验 |
+
+按上方命令重建静态编译器、普通与插桩版 `profile_replay`，沿用 `triple` 和 `dir`。用空目录保存正式七轮结果。汇总会拒绝混用两组报告、缺项或不完整轮次。
+
+```sh
+set -e
+extra=target/stage7d-extended
+mkdir -p "$extra"
+taskset -c 13 python3 -m experiments.stage7d.measure --suite extended --compiler "$dir/xdl" --build-cpus 10-13 --csv "$extra/replay.csv"
+taskset -c 13 python3 -m experiments.stage7d.profile --suite extended --compiler "$dir/xdl" --ordinary "$dir/examples/profile_replay" --instrumented "target/profiled/$triple/release/examples/profile_replay" --csv "$extra/profile.csv"
+python3 -m experiments.stage7d.summary --suite extended "$extra"
+```
 
 ## 原始列与可比范围
 
