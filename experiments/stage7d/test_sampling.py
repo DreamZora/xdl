@@ -10,9 +10,18 @@ import unittest
 from unittest.mock import patch
 
 from . import sampling as s
+from .profile import capture_mode
 
 
 class Sampling(unittest.TestCase):
+    def test_legacy_and_indexed_probes_cannot_be_mixed(self):
+        slots = {"capture": "slots"}
+        self.assertEqual(capture_mode({}, {}), "maps")
+        self.assertEqual(capture_mode(slots, slots), "slots")
+        for old, new in [({}, slots), (slots, {}), ({"capture": "other"},)*2]:
+            with self.assertRaisesRegex(ValueError, "capture"):
+                capture_mode(old, new)
+
     def test_instrumentation_never_supplies_throughput(self):
         order = []
 

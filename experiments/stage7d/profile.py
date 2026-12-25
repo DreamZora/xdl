@@ -39,6 +39,14 @@ def probe(path, work, n, expected, instrumented):
     return row
 
 
+def capture_mode(ordinary, instrumented):
+    # Probes from 7d.1 through 7d.2a produced owned maps with no marker.
+    mode = ordinary.get("capture", "maps")
+    if mode not in ("maps", "slots") or instrumented.get("capture", "maps") != mode:
+        raise ValueError("inconsistent output capture modes")
+    return mode
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for arg in ("compiler", "ordinary", "instrumented", "csv"):
@@ -51,6 +59,7 @@ def main():
     binaries = [p.resolve(strict=True) for p in (args.compiler, args.ordinary, args.instrumented)]
     compiler, ordinary, instrumented = binaries
     signatures = list(map(digest, binaries))
+    capture = None
     fields = ("case round first samples vector_sha256 nodes build_ns model_ns decode_ns "
               "kernel_ns check_ns encode_ns encoded_bytes instrumented_ns settles settle_ns "
               "observe_ns commit_ns dispatch_ns allocations allocated_bytes pipe_ns file_ns").split()
@@ -67,6 +76,10 @@ def main():
                          for pipe in order}
                 raw = probe(ordinary, work, n, expected, False)
                 debug = probe(instrumented, work, n, expected, True)
+                mode = capture_mode(raw, debug)
+                if capture is not None and capture != mode:
+                    raise ValueError("output capture changed during replay")
+                capture = mode
                 if debug["nodes"] != raw["nodes"] or debug["settles"] != (
                         2*n-1 if "rst" in case.inputs else n):
                     raise ValueError(f"{case.name}: mismatched builds or settle count")
@@ -80,6 +93,7 @@ def main():
     if signatures != list(map(digest, binaries)):
         raise ValueError("binary changed during replay")
     meta = dict(zip(("compiler", "ordinary", "instrumented"), signatures))
+    meta["capture"] = capture
     if args.suite != "base":
         meta["suite"] = args.suite
     args.csv.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")

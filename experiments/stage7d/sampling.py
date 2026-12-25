@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 from .cases import EXTENDED, FROZEN, prepare, workloads
 from .measure import digest, run, version
-from .profile import probe
+from .profile import capture_mode, probe
 from .summary import line, ms, read, spread, table
 
 CASES = FROZEN | EXTENDED
@@ -55,7 +55,8 @@ def pair(paths, order, work, n, expected):
     for build in reversed(order):
         detail = probe(paths[build+"_profile"], work, n, expected, True)
         raw = ordinary[build]
-        if any(raw.get(k) != detail.get(k) for k in ("nodes", "encoded_bytes", "capture")):
+        raw["capture"] = capture_mode(raw, detail)
+        if any(raw[k] != detail[k] for k in ("nodes", "encoded_bytes")):
             raise ValueError(f"{build}: inconsistent plain and instrumented builds")
         raw.update(instrumented_ns=detail["kernel_ns"], **{k: detail[k] for k in PROFILE})
     return ordinary
@@ -87,7 +88,7 @@ def measure(args):
                         raise ValueError(f"{case.name}: inconsistent node count")
                     nodes = raw["nodes"]
                     row = dict(case=case.name, round=r+1, first=order[0], build=build,
-                               samples=n, vector_sha256=sha, capture=raw.get("capture", "maps"),
+                               samples=n, vector_sha256=sha, capture=raw["capture"],
                                **{k: raw[k] for k in (*ORDINARY, "peak_kib", "instrumented_ns", *PROFILE)})
                     validate(row, "rst" in case.inputs, size)
                     writer.writerow(row)
