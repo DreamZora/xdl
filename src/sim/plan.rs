@@ -1,0 +1,121 @@
+//! Bind wires and widths once. The checked graph remains the source of names,
+//! port order and spans. Execution slots are private to this exact graph.
+use super::{check_width, storage, Bin, Design, Error, Id, Op, Result, Role};
+use std::collections::BTreeMap;
+
+#[derive(Clone, Copy, Debug)]
+pub(super) enum Instruction {
+    Copy(Id),
+    Not(Id),
+    Mux(Id, Id, Id),
+    Slice(Id, usize, usize),
+    // For Cat the immediate is the right operand's width. Other operations
+    // need the result width (including one for an uncertain comparison).
+    Binary(Bin, Id, Id, usize),
+}
+
+#[derive(Debug)]
+pub(super) struct Program {
+    pub code: Vec<Instruction>,
+    pub nodes: Vec<Id>,
+    pub constants: Vec<Id>,
+    // Instruction results, constants, inputs, finally mutable state.
+    pub external: usize,
+    pub slots: usize,
+}
+
+impl Program {
+    pub(super) fn compile(design: &Design, explicit: bool) -> Result<Self> {
+        if let Some(instance) = design.instances.first() {
+            return Err(Error::new(
+                instance.at,
+                "E_TARGET",
+                "hierarchical simulation requires Build::simulation_design()",
+            ));
+        }
+        let n = design.nodes.len();
+        let mut names = BTreeMap::new();
+        let mut snapshot = vec![false; n];
+        for signal in &design.signals {
+            match signal.role {
+                Role::Let { bind } => {
+                    names.insert(signal.name.as_str(), bind);
+                }
+                // An alias used for next must still observe the old register
+                // bank, even in a cycle of direct register-to-register moves.
+                Role::Reg { next, .. } if !explicit => snapshot[next] = true,
+                Role::InstanceOutput => {
+                    return Err(Error::new(signal.at, "E_IR", "unbound instance output"))
+                }
+                _ => (),
+            }
+        }
+        let mut constants = Vec::new();
+        let mut ops = 0;
+        for (id, node) in design.nodes.iter().enumerate() {
+            check_width(node)?;
+            match node.op {
+                Op::Const(_) => constants.push(id),
+                Op::Ref(_) if !snapshot[id] => (),
+                _ => ops += 1,
+            }
+        }
+        let external = ops + constants.len();
+        let mut slots = external;
+        for signal in storage(design, explicit) {
+            // Tag input and register positions beyond the source node IDs.
+            names.insert(signal.name.as_str(), n + (slots - external));
+            slots += 1;
+        }
+
+        let mut nodes = vec![0; n];
+        for (i, &id) in constants.iter().enumerate() {
+            nodes[id] = ops + i;
+        }
+        let mut code = Vec::with_capacity(ops);
+        for (id, node) in design.nodes.iter().enumerate() {
+            let width = node.ty.width();
+            let operation = match &node.op {
+                Op::Const(_) => continue,
+                Op::Ref(name) => {
+                    let &target = names.get(name.as_str()).ok_or_else(|| {
+                        Error::new(node.at, "E_IR", format!("unresolved reference {name}"))
+                    })?;
+                    let slot = if target >= n {
+                        external + (target - n)
+                    } else if target < id {
+                        nodes[target]
+                    } else {
+                        return Err(Error::new(node.at, "E_IR", "forward wire reference"));
+                    };
+                    if !snapshot[id] {
+                        nodes[id] = slot;
+                        continue;
+                    }
+                    Instruction::Copy(slot)
+                }
+                Op::Not(a) => Instruction::Not(nodes[*a]),
+                Op::Mux(c, a, b) => Instruction::Mux(nodes[*c], nodes[*a], nodes[*b]),
+                Op::Slice { value, low } => Instruction::Slice(nodes[*value], *low, width),
+                Op::Binary(kind, a, b) => {
+                    let bits = if matches!(kind, Bin::Cat) {
+                        design.nodes[*b].ty.width()
+                    } else {
+                        width
+                    };
+                    Instruction::Binary(*kind, nodes[*a], nodes[*b], bits)
+                }
+            };
+            nodes[id] = code.len();
+            code.push(operation);
+        }
+        debug_assert_eq!(code.len(), ops);
+        Ok(Self {
+            code,
+            nodes,
+            constants,
+            external,
+            slots,
+        })
+    }
+}

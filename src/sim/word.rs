@@ -1,6 +1,6 @@
 //! Select a representation for the whole checked graph, including intermediate
 //! carries and concatenations. All expression IDs use the same representation.
-use super::{Bin, Design, Id, Op};
+use super::{plan::Instruction, Bin, Design};
 use num_bigint::BigUint;
 use num_traits::{One, ToPrimitive, Zero};
 use std::ops::{Add, BitAnd, BitOr, BitXor, Shl};
@@ -138,7 +138,7 @@ impl<T: Word> State<T> {
         }
     }
 
-    pub(super) fn settle(&mut self, design: &Design, references: &[Id])
+    pub(super) fn settle(&mut self, code: &[Instruction])
     where
         for<'b> &'b T: Add<Output = T>
             + BitAnd<Output = T>
@@ -147,24 +147,21 @@ impl<T: Word> State<T> {
             + Shl<usize, Output = T>,
         for<'b> T: BitOr<&'b T, Output = T>,
     {
-        let nodes = &design.nodes;
         let v = &mut self.values;
-        for (id, node) in nodes.iter().enumerate() {
-            let width = node.ty.width();
-            v[id] = match node.op {
-                Op::Const(_) => continue,
-                Op::Ref(_) => v[references[id]].clone(),
-                Op::Not(a) => v[a].is_zero().into(),
-                Op::Mux(c, a, b) => v[if v[c].is_zero() { b } else { a }].clone(),
-                Op::Slice { value, low } => v[value].slice(low, width),
-                Op::Binary(kind, left, right) => {
+        for (id, &op) in code.iter().enumerate() {
+            v[id] = match op {
+                Instruction::Copy(a) => v[a].clone(),
+                Instruction::Not(a) => v[a].is_zero().into(),
+                Instruction::Mux(c, a, b) => v[if v[c].is_zero() { b } else { a }].clone(),
+                Instruction::Slice(value, low, width) => v[value].slice(low, width),
+                Instruction::Binary(kind, left, right, width) => {
                     let (a, b) = (&v[left], &v[right]);
                     match kind {
                         Bin::AddWrap => a.add_wrap(b, width),
                         Bin::SubWrap => a.sub_wrap(b, width),
                         // The checked result includes the carry or both operands.
                         Bin::AddWide => a + b,
-                        Bin::Cat => (a << nodes[right].ty.width()) | b,
+                        Bin::Cat => (a << width) | b,
                         Bin::And => a & b,
                         Bin::Or => a | b,
                         Bin::Xor => a ^ b,

@@ -94,6 +94,7 @@ impl<'a> EventInterpreter<'a> {
         let mut domains = Vec::new();
         let mut indices = BTreeMap::new();
         let slots: BTreeMap<_, _> = super::storage(design, true)
+            .zip(circuit.program.external..)
             .map(|(s, slot)| (&s.name, slot))
             .collect();
         let mut regs = Vec::new();
@@ -111,8 +112,8 @@ impl<'a> EventInterpreter<'a> {
                 Role::Reg { reset, next } => regs.push(Register {
                     domain,
                     slot,
-                    reset: *reset,
-                    next: *next,
+                    reset: reset.map(|id| circuit.program.nodes[id]),
+                    next: circuit.program.nodes[*next],
                 }),
                 Role::SyncLevel { source, .. } => {
                     // Append a private first stage. Both stages read old slots,

@@ -1,6 +1,6 @@
 //! Shared expression evaluator and implicit-edge interpreter for a checked module.
 //! Inputs and registers occupy slots beyond the expression array. Reference
-//! nodes snapshot those slots, so all updates read the same old register bank.
+//! aliases used for next state snapshot their source before simultaneous commit.
 use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Signal, Type};
 use crate::{Error, Result};
 use num_bigint::BigUint;
@@ -9,6 +9,8 @@ use std::collections::BTreeMap;
 
 mod events;
 mod hierarchy;
+mod plan;
+use plan::Program;
 mod unknown;
 mod word;
 pub use events::{EventInterpreter, Observed};
@@ -43,8 +45,7 @@ struct Circuit<'a> {
     design: &'a Design,
     inputs: Vec<(&'a Signal, Id)>,
     outputs: Vec<(&'a Signal, Id)>,
-    // Each Ref reads a resolved input/register slot or a preceding let root.
-    references: Vec<Id>,
+    program: Program,
     bank: Bank,
     #[cfg(feature = "profile-replay")]
     profile: ReplayProfile,
@@ -78,14 +79,19 @@ impl<'a> Interpreter<'a> {
                 return Err(unsupported(s.at));
             }
         }
+        let circuit = Circuit::new(design, false)?;
         let mut registers = vec![];
-        for (s, slot) in storage(design, false) {
+        for (s, slot) in storage(design, false).zip(circuit.program.external..) {
             match s.role {
                 Role::Reg {
                     reset: Some(reset),
                     next,
                 } => {
-                    registers.push((slot, reset, next));
+                    registers.push((
+                        slot,
+                        circuit.program.nodes[reset],
+                        circuit.program.nodes[next],
+                    ));
                 }
                 Role::SyncLevel { .. } | Role::Reg { reset: None, .. } => {
                     return Err(unsupported(s.at))
@@ -94,7 +100,7 @@ impl<'a> Interpreter<'a> {
             }
         }
         Ok(Self {
-            circuit: Circuit::new(design, false)?,
+            circuit,
             registers,
             initialized: false,
         })
@@ -117,7 +123,7 @@ impl<'a> Interpreter<'a> {
 
     /// Number of operations visited per combinational evaluation.
     pub fn instruction_count(&self) -> usize {
-        self.circuit.design.nodes.len()
+        self.circuit.program.code.len()
     }
 
     /// Output slots follow declaration order. Indices are local to this design.
@@ -198,7 +204,7 @@ impl<'a> Interpreter<'a> {
             #[cfg(feature = "profile-replay")]
             let start = std::time::Instant::now();
             with_bank!(&mut circuit.bank, state => {
-                let (nodes, signals) = state.values.split_at_mut(circuit.design.nodes.len());
+                let (nodes, signals) = state.values.split_at_mut(circuit.program.external);
                 for &(slot, initial, next) in &self.registers {
                     signals[slot - nodes.len()].clone_from(&nodes[if reset { initial } else { next }]);
                 }
@@ -233,7 +239,7 @@ fn check_width(node: &crate::ir::Node) -> Result<()> {
 
 // Keep all interface pins in declaration order, then a dense state bank.
 // Wire and output names are aliases and never require independent storage.
-fn storage(design: &Design, explicit_clocks: bool) -> impl Iterator<Item = (&Signal, Id)> {
+fn storage(design: &Design, explicit_clocks: bool) -> impl Iterator<Item = &Signal> {
     let inputs = design
         .signals
         .iter()
@@ -242,66 +248,40 @@ fn storage(design: &Design, explicit_clocks: bool) -> impl Iterator<Item = (&Sig
         .signals
         .iter()
         .filter(|s| matches!(s.role, Role::Reg { .. } | Role::SyncLevel { .. }));
-    inputs.chain(registers).zip(design.nodes.len()..)
+    inputs.chain(registers)
 }
 
 impl<'a> Circuit<'a> {
     fn new(design: &'a Design, explicit_clocks: bool) -> Result<Self> {
-        if let Some(instance) = design.instances.first() {
-            return Err(Error::new(
-                instance.at,
-                "E_TARGET",
-                "hierarchical simulation requires Build::simulation_design()",
-            ));
-        }
-        let count = design.nodes.len();
-        let mut locations = BTreeMap::new();
-        let mut sim = Self {
+        let program = Program::compile(design, explicit_clocks)?;
+        let mut bank = Bank::new(design, program.slots);
+        with_bank!(&mut bank, state => {
+            for &id in &program.constants {
+                let Op::Const(value) = &design.nodes[id].op else { unreachable!() };
+                state.values[program.nodes[id]].load(value);
+            }
+        });
+        let inputs = storage(design, explicit_clocks)
+            .take_while(|s| matches!(s.role, Role::Input))
+            .zip(program.external..)
+            .collect();
+        let outputs = design
+            .signals
+            .iter()
+            .filter_map(|s| match s.role {
+                Role::Output { drive } => Some((s, program.nodes[drive])),
+                _ => None,
+            })
+            .collect();
+        Ok(Self {
             design,
-            inputs: vec![],
-            outputs: vec![],
-            references: vec![0; count],
-            bank: Bank::new(design, count + storage(design, explicit_clocks).count()),
+            inputs,
+            outputs,
+            program,
+            bank,
             #[cfg(feature = "profile-replay")]
             profile: ReplayProfile::default(),
-        };
-        for (s, slot) in storage(design, explicit_clocks) {
-            if matches!(s.role, Role::Input) {
-                sim.inputs.push((s, slot));
-            }
-            locations.insert(s.name.as_str(), slot);
-        }
-        for s in &design.signals {
-            match s.role {
-                Role::Output { drive } => sim.outputs.push((s, drive)),
-                Role::Let { bind } => {
-                    locations.insert(s.name.as_str(), bind);
-                }
-                Role::InstanceOutput => {
-                    return Err(Error::new(s.at, "E_IR", "unbound instance output"))
-                }
-                _ => (),
-            }
-        }
-        for (id, node) in design.nodes.iter().enumerate() {
-            check_width(node)?;
-            match &node.op {
-                Op::Ref(name) => {
-                    let &slot = locations.get(name.as_str()).ok_or_else(|| {
-                        Error::new(node.at, "E_IR", format!("unresolved reference {name}"))
-                    })?;
-                    if slot >= id && slot < count {
-                        return Err(Error::new(node.at, "E_IR", "forward wire reference"));
-                    }
-                    sim.references[id] = slot;
-                }
-                Op::Const(value) => {
-                    with_bank!(&mut sim.bank, state => state.values[id].load(value))
-                }
-                _ => (),
-            }
-        }
-        Ok(sim)
+        })
     }
 
     fn drive(&mut self, inputs: &Values) {
@@ -365,7 +345,7 @@ impl<'a> Circuit<'a> {
     fn settle(&mut self) {
         #[cfg(feature = "profile-replay")]
         let start = std::time::Instant::now();
-        with_bank!(&mut self.bank, state => state.settle(self.design, &self.references));
+        with_bank!(&mut self.bank, state => state.settle(&self.program.code));
         #[cfg(feature = "profile-replay")]
         {
             self.profile.settle += start.elapsed();
