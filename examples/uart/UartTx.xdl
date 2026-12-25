@@ -1,0 +1,34 @@
+module UartTx[DIV: pos = 3](
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in data_in: uint[8],
+    out ready_in: bit, out tx: bit
+) {
+    const STOP = 9
+    const IDLE = 10
+
+    sync rising(clk) reset high(rst) {
+        // Symbol 0 is start, 1..8 are data bits in wire order.
+        reg symbol: uint[4] = IDLE
+        reg phase: uint[bits(DIV - 1)] = 0
+        reg payload: uint[8] = 0
+        reg line: bit = 1
+
+        let tick = phase == DIV - 1
+        let finish = (symbol == STOP) & tick
+        let take = (symbol == IDLE) | finish
+        inst queue = Fifo2[W = 8](clk = clk, rst = rst, valid_in = valid_in,
+                                  data_in = data_in, ready_out = take)
+        let launch = take & queue.valid_out
+        let send_bit = tick & (symbol < 8)
+        let rotated = cat(bit_at(payload, 0), slice(payload, 7, 1))
+
+        // Launch the next byte on the very edge that completes the stop bit.
+        next phase = (take | tick) ? 0 : phase +% 1
+        next symbol = launch ? 0 : (take ? IDLE : (tick ? symbol +% 1 : symbol))
+        next payload = launch ? queue.data_out : (send_bit ? rotated : payload)
+        next line = launch ? 0 : (send_bit ? bit_at(payload, 0) : (tick ? 1 : line))
+
+        drive ready_in = queue.ready_in
+        drive tx = line
+    }
+}
