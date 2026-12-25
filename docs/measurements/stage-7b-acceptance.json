@@ -1,0 +1,416 @@
+{
+  "revision": "b77c078",
+  "binaries": {
+    "release": {
+      "executable": "target/release/xdl",
+      "sha256": "c1e1306ec8d76d4f1333038d506f68ada25b7d47c180b80d39353efbd2b2dc8d",
+      "bytes": 2027816
+    },
+    "static": {
+      "executable": "target/x86_64-unknown-linux-gnu/release/xdl",
+      "sha256": "b6eaa41ca42f006e63d2f09007dc52d2b16f83f87d986273a8242a4022e5a6d2",
+      "bytes": 3134176
+    }
+  },
+  "status": "ok",
+  "results": [
+    {
+      "case": "board",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/10",
+          "8/5"
+        ],
+        "en_a": [
+          "1/5",
+          "11/10"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_b",
+        "rst"
+      ],
+      "unchanged": [
+        "ir",
+        "sv",
+        "v",
+        "sim"
+      ],
+      "samples": 530,
+      "variants": 3
+    },
+    {
+      "case": "specialize",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/10",
+          "8/5"
+        ],
+        "en_a": [
+          "1/5",
+          "11/10"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_b",
+        "rst"
+      ]
+    },
+    {
+      "case": "direct",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/10",
+          "8/5"
+        ],
+        "en_a": [
+          "1/5",
+          "11/10"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_b",
+        "rst"
+      ]
+    },
+    {
+      "case": "skew",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/8",
+          "37/20"
+        ],
+        "en_a": [
+          "1/5",
+          "11/10"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_b",
+        "rst"
+      ]
+    },
+    {
+      "case": "falling",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/10",
+          "8/5"
+        ],
+        "en_b": [
+          "-1/1000000000000000000",
+          "1/1000000"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_a",
+        "rst"
+      ]
+    },
+    {
+      "case": "equivalent",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/10",
+          "8/5"
+        ],
+        "en_a": [
+          "1/5",
+          "11/10"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_b",
+        "rst"
+      ]
+    },
+    {
+      "case": "wide",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/10",
+          "8/5"
+        ],
+        "en_a": [
+          "1/5",
+          "11/10"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_b",
+        "rst"
+      ]
+    },
+    {
+      "case": "shared",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/10",
+          "8/5"
+        ],
+        "en_a": [
+          "1/5",
+          "11/10"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_b",
+        "rst"
+      ]
+    },
+    {
+      "case": "paths",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/10",
+          "8/5"
+        ],
+        "en_a": [
+          "1/5",
+          "11/10"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_b",
+        "rst"
+      ]
+    },
+    {
+      "case": "renamed",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/10",
+          "8/5"
+        ],
+        "en_a": [
+          "1/5",
+          "11/10"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_b",
+        "rst"
+      ]
+    },
+    {
+      "case": "inline",
+      "status": "ok",
+      "bindings": 4,
+      "budgets": {
+        "a": [
+          "-3/10",
+          "8/5"
+        ],
+        "en_a": [
+          "1/5",
+          "11/10"
+        ]
+      },
+      "unconstrained": [
+        "b",
+        "en_b",
+        "rst"
+      ]
+    },
+    {
+      "case": "wrong_instance",
+      "status": "ok",
+      "diagnostic": "E_TIMING_TARGET"
+    },
+    {
+      "case": "wrong_leaf",
+      "status": "ok",
+      "diagnostic": "E_TIMING_TARGET"
+    },
+    {
+      "case": "no_master",
+      "status": "ok",
+      "diagnostic": "E_TIMING_TARGET"
+    },
+    {
+      "case": "wide_conflict",
+      "status": "ok",
+      "diagnostic": "E_TIMING_CONFLICT"
+    },
+    {
+      "case": "waveform_conflict",
+      "status": "ok",
+      "diagnostic": "E_TIMING_CONFLICT"
+    },
+    {
+      "case": "local_io",
+      "status": "ok",
+      "diagnostic": "E_TIMING_UNSUPPORTED"
+    },
+    {
+      "case": "missing_port",
+      "status": "ok",
+      "diagnostic": "E_TIMING_TARGET"
+    },
+    {
+      "case": "wrong_direction",
+      "status": "ok",
+      "diagnostic": "E_TIMING_TARGET"
+    },
+    {
+      "case": "clock_endpoint",
+      "status": "ok",
+      "diagnostic": "E_TIMING_TARGET"
+    },
+    {
+      "case": "reset_endpoint",
+      "status": "ok",
+      "diagnostic": "E_TIMING_TARGET"
+    },
+    {
+      "case": "unbound_reference",
+      "status": "ok",
+      "diagnostic": "E_TIMING_TARGET"
+    },
+    {
+      "case": "data_reference",
+      "status": "ok",
+      "diagnostic": "E_TIMING_TARGET"
+    },
+    {
+      "case": "wrong_unit",
+      "status": "ok",
+      "diagnostic": "E_TIMING_UNIT"
+    },
+    {
+      "case": "min_exceeds_max",
+      "status": "ok",
+      "diagnostic": "E_TIMING_VALUE"
+    },
+    {
+      "case": "trace_reversed",
+      "status": "ok",
+      "diagnostic": "E_TIMING_VALUE"
+    },
+    {
+      "case": "skew_reversed",
+      "status": "ok",
+      "diagnostic": "E_TIMING_VALUE"
+    },
+    {
+      "case": "missing_max",
+      "status": "ok",
+      "diagnostic": "E_TIMING_SYNTAX"
+    },
+    {
+      "case": "missing_skew",
+      "status": "ok",
+      "diagnostic": "E_TIMING_SYNTAX"
+    },
+    {
+      "case": "mixed",
+      "status": "ok",
+      "diagnostic": "E_TIMING_CONFLICT"
+    },
+    {
+      "case": "second_edge",
+      "status": "ok",
+      "diagnostic": "E_TIMING_CONFLICT"
+    },
+    {
+      "case": "different_terms",
+      "status": "ok",
+      "diagnostic": "E_TIMING_CONFLICT"
+    },
+    {
+      "case": "session",
+      "status": "ok",
+      "edits": [
+        {
+          "edit": "cold",
+          "rebuilt": 5,
+          "timing_rebound": true
+        },
+        {
+          "edit": "unchanged",
+          "rebuilt": 0,
+          "timing_rebound": false
+        },
+        {
+          "edit": "budget",
+          "rebuilt": 0,
+          "timing_rebound": true
+        },
+        {
+          "edit": "retarget",
+          "rebuilt": 0,
+          "timing_rebound": true
+        },
+        {
+          "edit": "restore_wide",
+          "rebuilt": 0,
+          "timing_rebound": true
+        },
+        {
+          "edit": "wide_conflict",
+          "error": "E_TIMING_CONFLICT"
+        },
+        {
+          "edit": "mixed_failure",
+          "error": "E_TIMING_CONFLICT"
+        },
+        {
+          "edit": "rollback",
+          "rebuilt": 0,
+          "timing_rebound": false
+        },
+        {
+          "edit": "removed",
+          "error": "E_TIMING_FILE"
+        },
+        {
+          "edit": "restore_board",
+          "rebuilt": 0,
+          "timing_rebound": true
+        },
+        {
+          "edit": "enable",
+          "rebuilt": 1,
+          "timing_rebound": true
+        },
+        {
+          "edit": "width",
+          "rebuilt": 3,
+          "timing_rebound": true
+        }
+      ],
+      "cold_comparisons": 48
+    }
+  ],
+  "version": "xdl 0.6.0"
+}
