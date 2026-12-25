@@ -247,74 +247,162 @@ impl<W: Write> Trace<W> {
     }
 }
 
-// Only V1 consumes a diagnostic object. Keep the interactive CLI's text
-// error path free of event JSON construction and parameter map copies.
+pub fn select_engine(name: Option<&str>, vectors: bool) -> std::result::Result<bool, String> {
+    match name {
+        None => Ok(false),
+        Some(_) if !vectors => Err("engine requires sim or events".into()),
+        Some("interpreter") => Ok(false),
+        Some("orc") => Ok(true),
+        Some(name) => Err(format!(
+            "unknown engine {name:?}, expected interpreter or orc"
+        )),
+    }
+}
+
+pub fn has_orc(plan: &SimulationPlan) -> bool {
+    #[cfg(feature = "llvm-orc")]
+    {
+        plan.has_orc()
+    }
+    #[cfg(not(feature = "llvm-orc"))]
+    {
+        let _ = plan;
+        false
+    }
+}
+
+#[cfg(feature = "llvm-orc")]
+mod jit;
+
+pub fn orc<const STRUCTURED: bool>(
+    plan: &SimulationPlan,
+    events: bool,
+    reader: impl BufRead,
+    out: &mut Trace<impl Write>,
+    interactive: bool,
+) -> Result<()> {
+    if events {
+        return Err(Error::new(
+            plan.design().at,
+            "E_TARGET",
+            "ORC does not support explicit clock events",
+        ));
+    }
+    #[cfg(feature = "llvm-orc")]
+    {
+        jit::run::<STRUCTURED>(plan, reader, out, interactive)
+    }
+    #[cfg(not(feature = "llvm-orc"))]
+    {
+        let _ = (reader, out, interactive);
+        Err(Error::new(
+            plan.design().at,
+            "E_TARGET",
+            "ORC requires a build with --features llvm-orc",
+        ))
+    }
+}
+
+struct Stream<'a, const STRUCTURED: bool> {
+    design: &'a Design,
+    kind: &'static str,
+}
+
+impl<const STRUCTURED: bool> Stream<'_, STRUCTURED> {
+    fn io(&self, e: io::Error) -> Error {
+        Error::new(self.design.at, "E_IO", format!("simulation I/O: {e}"))
+    }
+    fn decode<R: DeserializeOwned>(&self, index: usize, line: io::Result<String>) -> Result<R> {
+        let invalid = |s: String| {
+            Error::new(
+                self.design.at,
+                "E_VECTOR",
+                format!("{} {index}: {s}", self.kind),
+            )
+        };
+        let line = line.map_err(|e| self.io(e))?;
+        if !line.trim_start().starts_with('{') {
+            return Err(invalid("expected a JSON object".into()));
+        }
+        serde_json::from_str(&line).map_err(|e| invalid(e.to_string()))
+    }
+
+    fn at(&self, index: usize, mut error: Error) -> Error {
+        if error.code != "E_MISMATCH" {
+            error.message = format!("{} {index}: {}", self.kind, error.message);
+        }
+        error
+    }
+    fn context(&self, index: usize, mut error: Error) -> Error {
+        if STRUCTURED {
+            let context = error.context_mut();
+            context
+                .instance
+                .get_or_insert_with(|| self.design.module.clone());
+            context
+                .parameters
+                .get_or_insert_with(|| self.design.parameters.clone());
+            context
+                .event
+                .get_or_insert_with(|| json!({"kind":self.kind,"index":index}));
+        }
+        error
+    }
+    fn fail(&self, index: usize, mut error: Error, out: &mut Trace<impl Write>) -> Error {
+        if let Err(e) = out.flush() {
+            error
+                .message
+                .push_str(&format!(" (E_IO flushing earlier results: {e})"));
+        }
+        self.context(index, error)
+    }
+    fn record(&self, index: usize, line: &[u8], out: &mut Trace<impl Write>) -> Result<()> {
+        out.record(index, line)
+            .map_err(|e| self.context(index, self.io(e)))
+    }
+    fn finish(
+        &self,
+        count: usize,
+        checked: usize,
+        engine: &str,
+        out: &mut Trace<impl Write>,
+    ) -> Result<()> {
+        if count == 0 {
+            return Err(Error::new(
+                self.design.at,
+                "E_VECTOR",
+                "empty vector stream",
+            ));
+        }
+        let end =
+            json!({"engine":engine,"status":"ok",format!("{}s",self.kind):count,"checked":checked});
+        let mut line = Vec::new();
+        encode(&mut line, &end);
+        out.record(0, &line).map_err(|e| self.io(e))
+    }
+}
+
 fn replay<const STRUCTURED: bool, R: DeserializeOwned>(
     design: &Design,
     reader: impl BufRead,
     out: &mut Trace<impl Write>,
-    kind: &str,
+    kind: &'static str,
     mut step: impl FnMut(usize, R, &mut Vec<u8>) -> Result<bool>,
 ) -> Result<()> {
-    let mut count = 0usize;
-    let mut checked = 0usize;
-    let io_error = |e| Error::new(design.at, "E_IO", format!("simulation I/O: {e}"));
+    let stream = Stream::<STRUCTURED> { design, kind };
+    let mut count = 0;
+    let mut checked = 0;
     let mut encoded = Vec::with_capacity(256);
-    let mut observe = |index: usize, line: io::Result<String>, target: &mut Vec<u8>| {
-        let invalid = |s: String| Error::new(design.at, "E_VECTOR", format!("{kind} {index}: {s}"));
-        let line = line.map_err(io_error)?;
-        // serde's derived struct decoder also accepts positional tuples.
-        if !line.trim_start().starts_with('{') {
-            return Err(invalid("expected a JSON object".into()));
-        }
-        let row = serde_json::from_str(&line).map_err(|e| invalid(e.to_string()))?;
-        step(index, row, target).map_err(|mut e| {
-            if e.code != "E_MISMATCH" {
-                e.message = format!("{kind} {index}: {}", e.message);
-            }
-            e
-        })
-    };
     for line in reader.lines() {
         count += 1;
-        let row_error = |mut error: Error| {
-            if !STRUCTURED {
-                return error;
-            }
-            let context = error.context_mut();
-            context
-                .instance
-                .get_or_insert_with(|| design.module.clone());
-            context
-                .parameters
-                .get_or_insert_with(|| design.parameters.clone());
-            context
-                .event
-                .get_or_insert_with(|| json!({"kind":kind,"index":count}));
-            error
-        };
-        let compared = observe(count, line, &mut encoded).map_err(|mut error| {
-            // Deliver the successful prefix before reporting the first bad row.
-            if let Err(e) = out.flush() {
-                error
-                    .message
-                    .push_str(&format!(" (E_IO flushing earlier results: {e})"));
-            }
-            row_error(error)
-        })?;
+        let compared = stream
+            .decode(count, line)
+            .and_then(|row| step(count, row, &mut encoded).map_err(|e| stream.at(count, e)))
+            .map_err(|e| stream.fail(count, e, out))?;
         checked += usize::from(compared);
-        out.record(count, &encoded)
-            .map_err(io_error)
-            .map_err(row_error)?;
+        stream.record(count, &encoded, out)?;
     }
-    if count == 0 {
-        return Err(Error::new(design.at, "E_VECTOR", "empty vector stream"));
-    }
-    let end =
-        json!({"engine":"interpreter","status":"ok",format!("{kind}s"):count,"checked":checked});
-    // Zero closes even a partial batch at EOF.
-    encode(&mut encoded, &end);
-    out.record(0, &encoded).map_err(io_error)
+    stream.finish(count, checked, "interpreter", out)
 }
 
 /// Start a new replay, sharing only the immutable model. On failure the
@@ -343,6 +431,67 @@ pub fn run(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -
     replay_samples::<false>(design, Interpreter::new(design)?, reader, out)
 }
 
+impl Row {
+    fn validate(
+        &self,
+        design: &Design,
+        index: usize,
+        validate: impl Fn(&Values) -> Result<()>,
+    ) -> Result<()> {
+        if self.before.is_some() && (index == 1 || design.domains.is_empty()) {
+            return Err(Error::new(
+                design.at,
+                "E_VECTOR",
+                "no before value for this sample",
+            ));
+        }
+        for Pins(expected) in self.before.iter().chain(&self.expect) {
+            validate(expected)?;
+        }
+        Ok(())
+    }
+
+    fn report<const STRUCTURED: bool>(
+        &self,
+        design: &Design,
+        index: usize,
+        outputs: &Outputs<'_>,
+        before: Option<&[BigUint]>,
+        after: &[BigUint],
+        line: &mut Vec<u8>,
+    ) -> Result<bool> {
+        if let Some(Pins(expected)) = &self.before {
+            outputs.compare::<STRUCTURED, _>(
+                design,
+                index,
+                Some("before"),
+                &self.inputs.0,
+                before.expect("validated before phase"),
+                expected,
+            )?;
+        }
+        if let Some(Pins(expected)) = &self.expect {
+            outputs.compare::<STRUCTURED, _>(
+                design,
+                index,
+                Some("after"),
+                &self.inputs.0,
+                after,
+                expected,
+            )?;
+        }
+        encode(
+            line,
+            &SampleLine {
+                after: View(outputs, after),
+                before: before.map(|v| View(outputs, v)),
+                sample: index,
+            },
+        );
+        Ok(self.expect.is_some())
+    }
+}
+
 fn replay_samples<const STRUCTURED: bool>(
     design: &Design,
     mut sim: Interpreter<'_>,
@@ -353,47 +502,16 @@ fn replay_samples<const STRUCTURED: bool>(
     let mut before = vec![BigUint::ZERO; outputs.ports.len()];
     let mut after = before.clone();
     replay::<STRUCTURED, _>(design, reader, out, "sample", |index, row: Row, line| {
-        if row.before.is_some() && (index == 1 || design.domains.is_empty()) {
-            return Err(Error::new(
-                design.at,
-                "E_VECTOR",
-                "no before value for this sample",
-            ));
-        }
-        for Pins(expected) in row.before.iter().chain(&row.expect) {
-            sim.validate(expected, true)?;
-        }
-        let inputs = &row.inputs.0;
-        let has_before = sim.step_into(inputs, &mut before, &mut after)?;
-        if let Some(Pins(expected)) = row.before {
-            outputs.compare::<STRUCTURED, _>(
-                design,
-                index,
-                Some("before"),
-                inputs,
-                &before,
-                &expected,
-            )?;
-        }
-        if let Some(Pins(expected)) = &row.expect {
-            outputs.compare::<STRUCTURED, _>(
-                design,
-                index,
-                Some("after"),
-                inputs,
-                &after,
-                expected,
-            )?;
-        }
-        encode(
+        row.validate(design, index, |v| sim.validate(v, true))?;
+        let has_before = sim.step_into(&row.inputs.0, &mut before, &mut after)?;
+        row.report::<STRUCTURED>(
+            design,
+            index,
+            &outputs,
+            has_before.then_some(&before),
+            &after,
             line,
-            &SampleLine {
-                after: View(&outputs, &after),
-                before: has_before.then_some(View(&outputs, &before)),
-                sample: index,
-            },
-        );
-        Ok(row.expect.is_some())
+        )
     })
 }
 

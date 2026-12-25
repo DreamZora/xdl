@@ -38,6 +38,8 @@ struct Request {
     sim: Option<String>,
     #[serde(default, deserialize_with = "path")]
     events: Option<String>,
+    #[serde(default, deserialize_with = "path")]
+    engine: Option<String>,
 }
 
 // Unlike Option's default decoder, accept omission but not explicit null.
@@ -57,6 +59,7 @@ impl Request {
         if req.sim.is_some() && req.events.is_some() {
             return Err("sim and events are mutually exclusive".into());
         }
+        vectors::select_engine(req.engine.as_deref(), req.stimulus().is_some())?;
         for name in req.params.keys() {
             let mut chars = name.chars();
             if !chars
@@ -140,8 +143,15 @@ impl Snapshot {
             if let Some(text) = &self.stimulus {
                 let plan = build.simulation_plan()?;
                 let events = req.events.is_some();
-                plan_reused = plan.has_program(events);
-                vectors::planned(plan, events, text, trace.insert(Vec::new()))?;
+                let bytes = trace.insert(Vec::new());
+                if req.engine.as_deref() == Some("orc") {
+                    plan_reused = vectors::has_orc(plan);
+                    let mut out = vectors::Trace::new(bytes, std::num::NonZeroUsize::MIN);
+                    vectors::orc::<true>(plan, events, text.as_bytes(), &mut out, false)?;
+                } else {
+                    plan_reused = plan.has_program(events);
+                    vectors::planned(plan, events, text, bytes)?;
+                }
             }
             Ok(())
         })();

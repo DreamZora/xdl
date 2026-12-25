@@ -12,7 +12,7 @@ use xdl::project::{Build, Project};
 
 const USAGE: &str =
     "Usage: xdl FILE [OPTIONS] [--emit sv|v|ir|signature|timing] [--sim-rtl] [--no-source-comments] [-o FILE]
-       xdl FILE [OPTIONS] --sim VECTORS.jsonl [--batch-size N]
+       xdl FILE [OPTIONS] --sim VECTORS.jsonl [--engine interpreter|orc] [--batch-size N]
        xdl FILE [OPTIONS] --events EVENTS.jsonl [--batch-size N]
        xdl FILE [--lib FILE]... [--timing FILE.xdlt]... --session
        xdl --session-v1
@@ -28,6 +28,8 @@ checks the current inputs against the snapshot. Exit 0 means the failure reprodu
 and no_source_comments. Each request replaces the complete parameter override set.
 --timing adds explicit constraints to any mode. --emit timing prints L0 clock checks as JSON.
 For simulation, use - for stdin. Each JSON line has inputs and optional expect.
+The default engine is interpreter. orc requires an llvm-orc build and implicit
+two-state samples (up to 128 bits, combinational or one synchronous reset domain).
 --batch-size N groups up to N results per write (default 1). A full buffer,
 EOF or a failing input flushes earlier results. Use 1 for request/reply.
 --sim assumes one active edge and allows before. --events requires all clock levels
@@ -118,22 +120,37 @@ impl Files {
 
     fn replay(
         &self,
-        graph: &xdl::ir::Design,
+        build: &Build,
+        orc: bool,
         (events, file): (bool, String),
         batch: NonZeroUsize,
     ) -> Result<ExitCode, String> {
-        let reader: Box<dyn io::BufRead> = if file == "-" {
-            Box::new(io::stdin().lock())
+        let (reader, interactive): (Box<dyn io::BufRead>, bool) = if file == "-" {
+            (Box::new(io::stdin().lock()), true)
         } else {
-            Box::new(io::BufReader::new(
-                fs::File::open(&file).map_err(|e| format!("{file}: {e}"))?,
-            ))
+            let input = fs::File::open(&file).map_err(|e| format!("{file}: {e}"))?;
+            // A named pipe may wait for the previous result before writing.
+            let interactive = orc && !input.metadata().is_ok_and(|m| m.is_file());
+            (Box::new(io::BufReader::new(input)), interactive)
         };
         let mut stdout = vectors::Trace::new(io::stdout().lock(), batch);
-        if events {
-            vectors::events(graph, reader, &mut stdout)
+        if orc {
+            let plan = build.simulation_plan().map_err(|e| self.diagnostic(e))?;
+            vectors::orc::<false>(plan, events, reader, &mut stdout, interactive)
         } else {
-            vectors::run(graph, reader, &mut stdout)
+            let root = &build.root().design;
+            let expanded;
+            let graph = if root.instances.is_empty() {
+                root
+            } else {
+                expanded = build.simulation_design().map_err(|e| self.diagnostic(e))?;
+                &expanded
+            };
+            if events {
+                vectors::events(graph, reader, &mut stdout)
+            } else {
+                vectors::run(graph, reader, &mut stdout)
+            }
         }
         .map_err(|e| self.diagnostic(e))?;
         Ok(ExitCode::SUCCESS)
@@ -162,6 +179,7 @@ fn run() -> Result<ExitCode, String> {
     let mut out = None;
     let mut target = None;
     let mut vectors = None;
+    let mut engine = None;
     let mut batch = None;
     let mut sim_rtl = false;
     let mut comments = true;
@@ -189,6 +207,12 @@ fn run() -> Result<ExitCode, String> {
             "--session" if !session => session = true,
             "--timing" => {
                 timing.insert(take()?);
+            }
+            "--engine" => {
+                if engine.is_some() {
+                    return Err("specify --engine only once".into());
+                }
+                engine = Some(take()?);
             }
             "--batch-size" => {
                 if batch.is_some() {
@@ -236,6 +260,7 @@ fn run() -> Result<ExitCode, String> {
             _ => source = Some(arg),
         }
     }
+    let orc = vectors::select_engine(engine.as_deref(), vectors.is_some())?;
     if batch.is_some() && vectors.is_none() {
         return Err("--batch-size requires --sim or --events".into());
     }
@@ -274,13 +299,7 @@ fn run() -> Result<ExitCode, String> {
     }
     let build = files.build(&mut Project::default(), &params)?;
     if let Some(mode) = vectors {
-        let batch = batch.unwrap_or(NonZeroUsize::MIN);
-        let root = &build.root().design;
-        if root.instances.is_empty() {
-            return files.replay(root, mode, batch);
-        }
-        let graph = build.simulation_design().map_err(|e| files.diagnostic(e))?;
-        return files.replay(&graph, mode, batch);
+        return files.replay(&build, orc, mode, batch.unwrap_or(NonZeroUsize::MIN));
     }
     let artifact = Files::artifact(
         files.libraries.is_empty(),
