@@ -1,7 +1,7 @@
 import unittest
 
 from .oracle import A, CASES, EN_A
-from .runner import verify_bindings, verify_budget
+from .runner import verify_bindings, verify_budget, verify_locations
 
 
 def source(file, line, column=5):
@@ -30,6 +30,15 @@ class TestVerifier(unittest.TestCase):
         bindings[0]["sources"], bindings[1]["sources"] = bindings[1]["sources"], []
         with self.assertRaises(ValueError):
             verify_bindings(case, bindings)
+
+    def test_clock_binding_tracks_call_site_and_declaration(self):
+        wide = binding("Pair.wide", "Lane$W$16")
+        wide.update(file="Lane.xdl", declared_at=dict(line=2, column=8, end_column=11),
+                    call=dict(file="Pair.xdl", line=8, column=14, end_column=18))
+        verify_locations(CASES[0], [wide])
+        wide["call"]["line"] = 7
+        with self.assertRaises(ValueError):
+            verify_locations(CASES[0], [wide])
 
     def test_output_budget_must_retain_terms(self):
         budget = dict(port="a", direction="output", width=8, clock="clk", edge="rising",

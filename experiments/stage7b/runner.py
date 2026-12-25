@@ -51,6 +51,27 @@ def verify_bindings(case, bindings):
         sources(b, [loc for who, loc in case.requirements if who == path], path)
 
 
+def verify_locations(case, bindings):
+    files = {"Pair.xdl": case.top, "Lane.xdl": case.lane, "Counter.xdl": case.leaf}
+
+    def token(file, at):
+        row = files[file].splitlines()[at["line"] - 1]
+        return row[at["column"] - 1:at["end_column"] - 1]
+
+    for b in bindings:
+        path = b["instance"]
+        name = path.rsplit(".", 1)[-1]
+        parent, child = (("Lane.xdl", "Counter.xdl") if name == "counter"
+                         else ("Pair.xdl", "Lane.xdl"))
+        call = b["call"]
+        equal((call["file"], b["file"]), (parent, child), f"{path} source files")
+        equal(token(parent, call), name, f"{path} instance token")
+        equal(token(child, b["declared_at"]), b["port"], f"{path} clock port token")
+        for src in b["sources"]:
+            # A frequency-only requirement must not force a 50% waveform.
+            equal((src["period_ns"], src["explicit_waveform"]), ("10", False), path)
+
+
 def verify_report(case, text):
     report = json.loads(text, object_pairs_hook=_unique_object)
     fields = dict(format="xdl-timing-v1", module="Pair", instance="Pair",
@@ -63,6 +84,7 @@ def verify_report(case, text):
           ["clk", "10", "100000000", "0", "4"], "sole primary clock")
     sources(clock, [BOARD_ORIGIN], "clock")
     verify_bindings(case, report["clock_bindings"])
+    verify_locations(case, report["clock_bindings"])
     budgets = report["io_budgets"]
     pending = {"a", "b", "rst", "en_a", "en_b"}
     for expected in case.budgets:
