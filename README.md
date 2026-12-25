@@ -20,13 +20,20 @@ target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xd
 
 第一条 `xdl` 命令直接执行[五拍 Blink 短测](docs/stage-6a.md)，第 4 拍 LED 亮，第 5 拍复位熄灭。用 `--sim -` 可从标准输入逐行传入 JSON，无需外部仿真工具。
 
+交互调试默认每行立即返回。重放完整轨迹时，可在 `--sim` 或 `--events` 后加 `--batch-size 256` 合并输出。仍逐条检查，遇到错误先写出之前通过的结果，再报告首错。采用逐问逐答的调用方请保留默认值 1。
+
+```sh
+target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 \
+  --sim examples/blink/short.jsonl --batch-size 4
+```
+
 省略仿真选项时默认生成带源码位置的 SystemVerilog。可选 `--emit v` 生成 Verilog-2001，或用 `--no-source-comments` 关闭 RTL 注释。LevelBridge 支持跨域检查、IR 查看和双格式 RTL。`--events` 会按[事件文件](examples/clocks/level.jsonl)给出的时钟电平重放，59 个观察点逐项检查。
 
-最后一条命令把端口属性、模块声明和板文件的三处约束合并成一个 20 ns 主钟。`--emit timing` 输出[主钟报告](docs/stage-6c.md#如何阅读报告)，列出所有来源及未约束的端口。报告仅核对源码约束，不执行静态时序分析。
+上方 `--emit timing` 命令把端口属性、模块声明和板文件的三处约束合并成一个 20 ns 主钟。`--emit timing` 输出[主钟报告](docs/stage-6c.md#如何阅读报告)，列出所有来源及未约束的端口。报告仅核对源码约束，不执行静态时序分析。
 
 [第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[7a 层次与增量编译](docs/stage-7a.md#验收结果)、[7b 约束随实例绑定](docs/stage-7b.md#验收结果)和 [7c 带队列的串口发送器](docs/stage-7c.md#验收结果)已通过。
 
-[7d.1 性能剖析](docs/stage-7d1.md)已完成，六组负载逐拍对照 Rust、Icarus 与 Verilator。[工程清单实验](experiments/project_manifest/README.md)、[CPU 参考环境](experiments/rv32/README.md)和 [TPU 参考环境](experiments/tiny_tpu/README.md)可重放。[7d.2 前置验收](docs/pre-7d2.md)已完成双向接线、组合环诊断、双源仲裁、RV32 部件和两级有符号乘加。新增四组性能负载。按[实施顺序](docs/roadmap.md#实施顺序与依赖)，下一步优化解释器与编译路径。后续由以下两项工程继续验收。
+[7d.1 性能剖析](docs/stage-7d1.md)已完成，六组负载逐拍对照 Rust、Icarus 与 Verilator。[工程清单实验](experiments/project_manifest/README.md)、[CPU 参考环境](experiments/rv32/README.md)和 [TPU 参考环境](experiments/tiny_tpu/README.md)可重放。[7d.2 前置验收](docs/pre-7d2.md)已完成双向接线、组合环诊断、双源仲裁、RV32 部件和两级有符号乘加。新增四组性能负载。[7d.2a 交互与批量传输](docs/stage-7d2a.md)已验收。按[实施顺序](docs/roadmap.md#7d2-解释器与编译路径)，下一步优化采样与分配。后续由以下两项工程继续验收。
 
 - [RV32I 与总线](docs/rv32-plan.md)对照 PicoRV32 和 Sail，逐步运行裸机程序，验证 AXI4-Lite、AHB-Lite 和 AXI4。
 - [TPU 与卷积](docs/npu-plan.md)先逐拍复刻 tiny-tpu 完整计算顶层，再由 RV32 固件驱动分块卷积和 DMA，另用 NVDLA 的直接卷积路径检验更大规模的设计。
