@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from ..hierarchy_probe import pipe, rig
+from ..hierarchy_probe import rig
 from ..stage6a.oracle import vectors_text
 from ..syntax.check import simulate
 from ..syntax.verify_rtl import ROOT, run, write_dut
@@ -46,21 +46,24 @@ def pipeline():
     return rows
 
 
+def pipe_design(top):
+    domain = SimpleNamespace(clock="clk", edge="rising", async_sync=False, reset="rst", active_high=True)
+    return SimpleNamespace(name=top, latch=None, domains={"default": domain},
+                           inputs=dict(clk=1, rst=1, valid_in=1, data_in=8, ready_out=1),
+                           outputs=dict(ready_in=1, valid_out=1, data_out=8))
+
+
 def verify(compiler):
     rows = pipeline()
     for name, vectors in (("rig.jsonl", rig.stimulus().vectors[:96]),
                           ("pipe/backpressure.jsonl", rows)):
         if (HERE / name).read_text() != vectors_text(SimpleNamespace(vectors=vectors)):
             raise ValueError(f"{name}: fixture drift")
-    domain = SimpleNamespace(clock="clk", edge="rising", async_sync=False, reset="rst", active_high=True)
-    design = SimpleNamespace(name="Chain", latch=None, domains={"default": domain},
-                             inputs=dict(clk=1, rst=1, valid_in=1, data_in=8, ready_out=1),
-                             outputs=dict(ready_in=1, valid_out=1, data_out=8))
     with TemporaryDirectory() as tmp:
         path = Path(tmp)
         fifo = run(path, compiler, ROOT / "examples/fifo2/next.xdl", "--emit", "v")
-        write_dut(path, fifo + "\n" + (pipe.HERE / "Chain.v").read_text(), "v")
-        simulate(path, design, rows, "v")
+        write_dut(path, fifo + "\n" + (ROOT / "experiments/hierarchy_probe/Chain.v").read_text(), "v")
+        simulate(path, pipe_design("Chain"), rows, "v")
     print("Rig: 96 reference samples. Chain: 101 samples checked against Verilog.")
 
 

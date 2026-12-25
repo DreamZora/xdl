@@ -134,11 +134,16 @@ class Manifest(unittest.TestCase):
         source.write_text(source.read_text().replace("queue.ready_in", "missing.ready_in"))
         self.cli(failure="E_NAME")
 
-    def test_pipe_inputs_available_before_frontend_support(self):
+    def test_pipe_replays_all_frozen_samples(self):
         work, data = snapshot(HERE / "pipe/xdl.toml", self.base / "clone")
         vectors = (work / data["tests"]["backpressure"]).read_text().splitlines()
         self.assertEqual(len(vectors), len(pipeline()))
         self.assertEqual(data["top"], "Pipe")
+        report = self.cli(HERE / "pipe/xdl.toml")
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["traces"]["backpressure"]["samples"], 101)
+        self.assertEqual(report["hierarchy"]["Pipe"]["instances"],
+                         {"a": "Fifo2$W$8", "b": "Fifo2$W$8"})
 
 
 if __name__ == "__main__":

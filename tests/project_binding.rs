@@ -137,8 +137,8 @@ fn caller_scope_defaults_and_formal_order_determine_the_specialization() {
         4u32.into()
     );
     for (old, new, code) in [
-        ("x=x", "x=b.y", "E_NAME"),
-        ("x=x", "x=a.y", "E_NAME"),
+        ("x=x", "x=b.y", "E_COMB_LOOP"),
+        ("x=x", "x=a.y", "E_COMB_LOOP"),
         ("inst b", "inst a", "E_DUP"),
         ("in x:bit", "in x:uint[1]", "E_TYPE"),
         ("b.y", "b.x", "E_NAME"),
