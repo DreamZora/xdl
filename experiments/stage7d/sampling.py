@@ -133,10 +133,11 @@ def summary(path):
     print()
     table(["负载", "每样本分配次数 旧 / 新", "每样本请求字节 旧 / 新"])
     for case, (n, _) in CASES.items():
-        def per_sample(field):
-            return " / ".join(f"{median(int(r[field]) for r in groups[case, b])/n:.3f}"
+        def per_sample(field, digits):
+            return " / ".join(f"{median(int(r[field]) for r in groups[case, b])/n:.{digits}f}"
                               for b in BUILDS)
-        line(case, per_sample("allocations"), per_sample("allocated_bytes"))
+        # Two requests per trace are still nonzero on the longest workload.
+        line(case, per_sample("allocations", 6), per_sample("allocated_bytes", 3))
 
 
 def main():

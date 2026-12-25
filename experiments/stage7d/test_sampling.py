@@ -71,7 +71,9 @@ class Sampling(unittest.TestCase):
                     s.summary(path)
                 return output.getvalue()
 
-            self.assertEqual(report(rows).count("-25.0%"), 10)
+            table = report(rows)
+            self.assertEqual(table.count("-25.0%"), 10)
+            self.assertIn(f"{1/s.CASES['fifo2'][0]:.6f}", table)
             path.write_text("")
             with self.assertRaisesRegex(ValueError, "digest"):
                 s.summary(path)
