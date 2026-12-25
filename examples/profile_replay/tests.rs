@@ -24,6 +24,10 @@ fn checks_both_observations_even_on_repeated_reset() {
     assert_eq!(r["instrumented"], cfg!(feature = "profile-replay"));
     if cfg!(feature = "profile-replay") {
         assert_eq!(r["settles"], 5);
+        assert!(
+            r["validate_ns"].as_u64().unwrap() + r["drive_ns"].as_u64().unwrap()
+                <= r["dispatch_ns"].as_u64().unwrap()
+        );
         for key in ["allocations", "allocated_bytes"] {
             assert!(r[key].as_u64().unwrap() > 0);
         }
@@ -127,4 +131,27 @@ fn retained_slots_match_all_rows_and_report_the_earliest_bad_phase() {
     assert!(check(&rows, &names, &trace)
         .unwrap_err()
         .contains("sample 1 before"));
+}
+
+#[test]
+fn repeated_models_check_every_observation_with_fresh_state() {
+    for reverse in [false, true] {
+        let result = repeat(fixture("counter", 4), COUNTER, reverse);
+        if cfg!(feature = "profile-replay") {
+            assert!(result.is_err());
+            continue;
+        }
+        let result = result.unwrap();
+        assert_eq!(result["first"], if reverse { "shared" } else { "fresh" });
+        for mode in ["fresh", "shared"] {
+            let rows = result[mode].as_array().unwrap();
+            assert_eq!(rows.len(), 2);
+            for row in rows {
+                assert_eq!(row["samples"], 3);
+                assert_eq!(row["instructions"], 3);
+                assert_eq!(row["slots"], 10);
+                assert_eq!(row["encoded_bytes"], result["fresh"][0]["encoded_bytes"]);
+            }
+        }
+    }
 }

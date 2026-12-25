@@ -7,7 +7,7 @@ use serde::de::{self, Deserializer, MapAccess, Visitor};
 use serde_json::{json, value::RawValue, Number, Value};
 use std::{collections::BTreeMap, fmt, fs, io::Write, time::Instant};
 use xdl::{
-    project::Project,
+    project::{Build, Project},
     sim::{Interpreter, Values},
 };
 
@@ -194,7 +194,7 @@ fn encode(names: &[&str], samples: &Captures) -> Vec<u8> {
     out
 }
 
-fn measure(case: Case, text: &str) -> Result<Value, String> {
+fn build_case(case: Case) -> Result<(Build, Instant, Instant), String> {
     let top = case.sources.first().ok_or("missing top file")?;
     let mut sources = BTreeMap::new();
     for path in &case.sources {
@@ -208,9 +208,33 @@ fn measure(case: Case, text: &str) -> Result<Value, String> {
     let build = project
         .build(&sources, top, &case.params)
         .map_err(|e| format!("{e:?}"))?;
-    let built = Instant::now();
-    let design = build.simulation_design().map_err(|e| format!("{e:?}"))?;
-    let mut sim = Interpreter::new(&design).map_err(|e| format!("{e:?}"))?;
+    Ok((build, start, Instant::now()))
+}
+
+fn measure(case: Case, text: &str) -> Result<Value, String> {
+    let (build, start, built) = build_case(case)?;
+    let mut row = run(&build, text, false, built)?;
+    row["build_ns"] = json!((built - start).as_nanos());
+    Ok(row)
+}
+
+// Each run starts at reset and keeps all observations. The two modes differ
+// only in whether the graph and compiled program can outlive the interpreter.
+fn run(build: &Build, text: &str, shared: bool, built: Instant) -> Result<Value, String> {
+    let owned;
+    let (design, mut sim) = if shared {
+        let plan = build.simulation_plan().map_err(|e| format!("{e:?}"))?;
+        (
+            plan.design(),
+            plan.interpreter().map_err(|e| format!("{e:?}"))?,
+        )
+    } else {
+        owned = build.simulation_design().map_err(|e| format!("{e:?}"))?;
+        (
+            &owned,
+            Interpreter::new(&owned).map_err(|e| format!("{e:?}"))?,
+        )
+    };
     let names: Vec<_> = sim.outputs().map(|port| port.name.as_str()).collect();
     let clocked = !design.domains.is_empty();
     let ready = Instant::now();
@@ -232,7 +256,6 @@ fn measure(case: Case, text: &str) -> Result<Value, String> {
         "instructions": sim.instruction_count(),
         "samples": samples.has_before.len(),
         "nodes": design.nodes.len(),
-        "build_ns": (built-start).as_nanos(),
         "model_ns": (ready-built).as_nanos(),
         "decode_ns": (decoded-ready).as_nanos(),
         "kernel_ns": (stop-begin).as_nanos(),
@@ -251,10 +274,12 @@ fn measure(case: Case, text: &str) -> Result<Value, String> {
         report["commit_ns"] = json!(profile.commit.as_nanos());
         report["observe_ns"] = json!(profile.observe.as_nanos());
         report["dispatch_ns"] = json!(residual.as_nanos());
+        report["validate_ns"] = json!(profile.validate.as_nanos());
+        report["drive_ns"] = json!(profile.drive.as_nanos());
 
         drop(samples);
         drop(encoded);
-        let mut repeated = Interpreter::new(&design).map_err(|e| format!("{e:?}"))?;
+        let mut repeated = Interpreter::new(design).map_err(|e| format!("{e:?}"))?;
         let (replayed, counts) = allocations::count(|| replay(&mut repeated, &rows, clocked));
         check(&rows, &names, &replayed?)?;
         report["allocations"] = json!(counts.requests);
@@ -264,14 +289,40 @@ fn measure(case: Case, text: &str) -> Result<Value, String> {
     Ok(report)
 }
 
+fn repeat(case: Case, text: &str, reverse: bool) -> Result<Value, String> {
+    if cfg!(feature = "profile-replay") {
+        return Err("repeat requires an ordinary probe".into());
+    }
+    let (build, _, _) = build_case(case)?;
+    let mut report = json!({"first": if reverse { "shared" } else { "fresh" }});
+    for shared in [reverse, !reverse] {
+        let mut rows = Vec::new();
+        for _ in 0..2 {
+            rows.push(run(&build, text, shared, Instant::now())?);
+        }
+        report[if shared { "shared" } else { "fresh" }] = Value::Array(rows);
+    }
+    Ok(report)
+}
+
 fn main() -> Result<(), String> {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
-    let [input, vectors] = args.as_slice() else {
-        return Err("usage: profile_replay case.json vectors.jsonl".into());
+    let [input, vectors, flags @ ..] = args.as_slice() else {
+        return Err(
+            "usage: profile_replay case.json vectors.jsonl [--repeat|--repeat-reverse]".into(),
+        );
     };
     let read = |file: &str| fs::read_to_string(file).map_err(|e| format!("{file} {e}"));
     let case = serde_json::from_str(&read(input)?).map_err(|e| format!("{input} {e}"))?;
-    println!("{}", measure(case, &read(vectors)?)?);
+    let text = read(vectors)?;
+    let report = match flags {
+        [] => measure(case, &text)?,
+        [flag] if flag == "--repeat" || flag == "--repeat-reverse" => {
+            repeat(case, &text, flag == "--repeat-reverse")?
+        }
+        _ => return Err("expected --repeat or --repeat-reverse".into()),
+    };
+    println!("{report}");
     Ok(())
 }
 

@@ -33,6 +33,9 @@ pub struct ReplayProfile {
     pub settle: std::time::Duration,
     pub commit: std::time::Duration,
     pub observe: std::time::Duration,
+    /// Subintervals of dispatch, exclusive of settle, commit and observe.
+    pub validate: std::time::Duration,
+    pub drive: std::time::Duration,
 }
 
 type ProgramCache = OnceLock<Result<Program>>;
@@ -222,9 +225,18 @@ impl<'a> Interpreter<'a> {
         inputs: &Values,
         mut capture: impl FnMut(&Circuit<'a>, bool) -> T,
     ) -> Result<(Option<T>, T)> {
+        #[cfg(feature = "profile-replay")]
+        let start = std::time::Instant::now();
         self.validate(inputs, false)?;
         let circuit = &mut self.circuit;
+        #[cfg(feature = "profile-replay")]
+        let checked = std::time::Instant::now();
         circuit.drive(inputs);
+        #[cfg(feature = "profile-replay")]
+        {
+            circuit.profile.drive += checked.elapsed();
+            circuit.profile.validate += checked - start;
+        }
         let mut before = None;
         if let Some(d) = circuit.design.domains.values().next() {
             let pin = d.reset.as_ref().expect("validated synchronous reset");
