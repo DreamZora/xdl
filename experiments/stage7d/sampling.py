@@ -1,4 +1,4 @@
-"""Pair full-trace capture kernels, separately profiling sampling and allocations."""
+"""Pair full-trace kernels, separately profiling sampling, evaluation and allocations."""
 
 import argparse
 import csv
@@ -31,9 +31,17 @@ def sources(cases):
     return {str(p.relative_to(Path.cwd())): digest(p) for case in cases for p in case.sources}
 
 
-def validate(row, clocked, size):
+def validate(row, clocked, size, arithmetic=False):
     n = int(row["samples"])
-    capture = "slots" if row["build"] == "candidate" else "maps"
+    capture = "slots" if arithmetic or row["build"] == "candidate" else "maps"
+    if ("arithmetic" in row) != arithmetic:
+        raise ValueError(f"{row['case']}: arithmetic column does not match the measurement mode")
+    if arithmetic:
+        # The 65-bit adder has a 66-bit sum. All other frozen graphs fit in u64.
+        native = "u128" if row["case"] == "adder65" else "u64"
+        expected = native if row["build"] == "candidate" else "biguint"
+        if row["arithmetic"] != expected or int(row["settle_ns"]) <= 0:
+            raise ValueError(f"{row['case']}: expected {expected} arithmetic and evaluation time")
     if (row["capture"] != capture or int(row["encoded_bytes"]) != size
             or int(row["settles"]) != (2*n-1 if clocked else n)
             or sum(int(row[k]) for k in PARTS) != int(row["instrumented_ns"])
@@ -56,6 +64,8 @@ def pair(paths, order, work, n, expected):
         detail = probe(paths[build+"_profile"], work, n, expected, True)
         raw = ordinary[build]
         raw["capture"] = capture_mode(raw, detail)
+        if raw.get("arithmetic") != detail.get("arithmetic"):
+            raise ValueError(f"{build}: inconsistent arithmetic in plain and instrumented builds")
         if any(raw[k] != detail[k] for k in ("nodes", "encoded_bytes")):
             raise ValueError(f"{build}: inconsistent plain and instrumented builds")
         raw.update(instrumented_ns=detail["kernel_ns"], **{k: detail[k] for k in PROFILE})
@@ -71,9 +81,12 @@ def measure(args):
                 kernel=platform.release(), python=platform.python_version(),
                 time=version("/usr/bin/time", "--version"), sources=sources(cases),
                 encoded_bytes={}, **{k: digest(p) for k, p in paths.items()})
+    if args.arithmetic:
+        meta["arithmetic"] = True
     with TemporaryDirectory() as tmp, args.csv.open("w", newline="") as f:
         work = Path(tmp)
-        writer = csv.DictWriter(f, FIELDS, lineterminator="\n")
+        fields = (*FIELDS, "arithmetic") if args.arithmetic else FIELDS
+        writer = csv.DictWriter(f, fields, lineterminator="\n")
         writer.writeheader()
         for i, case in enumerate(cases):
             n, expected, _, sha = prepare(case, work)
@@ -90,7 +103,12 @@ def measure(args):
                     row = dict(case=case.name, round=r+1, first=order[0], build=build,
                                samples=n, vector_sha256=sha, capture=raw["capture"],
                                **{k: raw[k] for k in (*ORDINARY, "peak_kib", "instrumented_ns", *PROFILE)})
-                    validate(row, "rst" in case.inputs, size)
+                    if args.arithmetic:
+                        # The 7d.2b probe predates arithmetic selection.
+                        row["arithmetic"] = raw.get("arithmetic", "biguint")
+                    elif "arithmetic" in raw:
+                        raise ValueError("use --arithmetic to compare arithmetic paths")
+                    validate(row, "rst" in case.inputs, size, args.arithmetic)
                     writer.writerow(row)
                 f.flush()
             if digest(work / "checked.jsonl") != sha:
@@ -105,8 +123,9 @@ def measure(args):
 def summary(path):
     meta = json.loads(path.with_suffix(".json").read_text())
     rounds = meta["rounds"]
+    arithmetic = meta.get("arithmetic", False)
     cases = workloads() + workloads("extended")
-    if (rounds < 10 or rounds % 2 or meta["csv_sha256"] != digest(path)
+    if (not isinstance(arithmetic, bool) or rounds < 10 or rounds % 2 or meta["csv_sha256"] != digest(path)
             or meta["sources"] != sources(cases) or set(meta["encoded_bytes"]) != CASES.keys()
             or any(not re.fullmatch("[0-9a-f]{64}", meta[b]) for b in BINARIES)):
         raise ValueError("incomplete rounds, incorrect digest or changed inputs")
@@ -117,19 +136,22 @@ def summary(path):
             rows = groups[case.name, build]
             rows.sort(key=lambda row: int(row["round"]))
             for r, row in enumerate(rows):
-                validate(row, "rst" in case.inputs, meta["encoded_bytes"][case.name])
+                validate(row, "rst" in case.inputs, meta["encoded_bytes"][case.name], arithmetic)
                 nodes.add(int(row["nodes"]))
                 if row["first"] != BUILDS[(i+r) % 2] or len(nodes) > 1:
                     raise ValueError(f"{case.name}: incorrect order or node count")
-    table(["负载", "样本", "旧内核 ms / 波动带", "新内核 ms / 波动带",
-           "配对变化", "采样 ms 旧 / 新", "峰值 KiB 旧 / 新"])
+    header = ["运算路径 旧 / 新"] if arithmetic else []
+    phase, label = ("settle_ns", "求值") if arithmetic else ("observe_ns", "采样")
+    table(["负载", "样本", *header, "旧内核 ms / 波动带", "新内核 ms / 波动带",
+           "配对变化", f"{label} ms 旧 / 新", "峰值 KiB 旧 / 新"])
     for case, (n, _) in CASES.items():
         pair_rows = [groups[case, build] for build in BUILDS]
         change = median(int(b["kernel_ns"])/int(a["kernel_ns"]) for a, b in zip(*pair_rows)) - 1
         kernel = [f"{ms(rows, 'kernel_ns'):.3f} / {spread(rows, 'kernel_ns')[1]:.1f}%"
                   for rows in pair_rows]
-        line(case, n, *kernel, f"{change:+.1%}",
-             " / ".join(f"{ms(rows, 'observe_ns'):.3f}" for rows in pair_rows),
+        paths = [" / ".join(rows[0]["arithmetic"] for rows in pair_rows)] if arithmetic else []
+        line(case, n, *paths, *kernel, f"{change:+.1%}",
+             " / ".join(f"{ms(rows, phase):.3f}" for rows in pair_rows),
              " / ".join(f"{median(int(r['peak_kib']) for r in rows):g}" for rows in pair_rows))
     print()
     table(["负载", "每样本分配次数 旧 / 新", "每样本请求字节 旧 / 新"])
@@ -146,6 +168,8 @@ def main():
     for key in BINARIES:
         cli.add_argument("--" + key.replace("_", "-"), type=Path)
     cli.add_argument("--rounds", type=int, default=10)
+    cli.add_argument("--arithmetic", action="store_true",
+                     help="compare 7d.2b BigUint and native arithmetic with identical slot capture")
     out = cli.add_mutually_exclusive_group(required=True)
     out.add_argument("--csv", type=Path)
     out.add_argument("--summary", type=Path)

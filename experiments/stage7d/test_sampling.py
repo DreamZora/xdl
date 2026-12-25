@@ -1,4 +1,4 @@
-"""Protect the 7d.2b probe pairing, accounting and raw measurement inventory."""
+"""Protect the 7d.2b and 7d.2c probe pairing, accounting and raw measurement inventory."""
 
 from contextlib import redirect_stdout
 import csv
@@ -52,6 +52,15 @@ class Sampling(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 s.validate(row | {field: bad}, True, 1)
 
+    def test_arithmetic_must_match_across_probe_builds(self):
+        raw = dict(instrumented=False, samples=3, kernel_ns=24, nodes=9, encoded_bytes=10,
+                   capture="slots", arithmetic="u128")
+        for detail in [dict(capture="slots"), dict(capture="slots", arithmetic="u64")]:
+            with (patch.object(s, "run", return_value=(json.dumps(raw), b"", 9000, 800)),
+                  patch.object(s, "probe", return_value=detail),
+                  self.assertRaisesRegex(ValueError, "arithmetic")):
+                s.pair({k: k for k in s.BINARIES}, s.BUILDS, None, 3, b"x"*10)
+
     def test_report_requires_all_rounds_and_matching_builds(self):
         cases = s.workloads() + s.workloads("extended")
         meta = dict(rounds=10, sources=s.sources(cases), encoded_bytes=dict.fromkeys(s.CASES, 99),
@@ -71,7 +80,7 @@ class Sampling(unittest.TestCase):
 
             def report(data):
                 with path.open("w", newline="") as f:
-                    writer = csv.DictWriter(f, s.FIELDS, lineterminator="\n")
+                    writer = csv.DictWriter(f, data[0].keys(), lineterminator="\n")
                     writer.writeheader()
                     writer.writerows(data)
                 meta["csv_sha256"] = s.digest(path)
@@ -91,3 +100,21 @@ class Sampling(unittest.TestCase):
                         [rows[0] | {"nodes": 3}, *rows[1:]]]:
                 with self.assertRaises(ValueError):
                     report(bad)
+
+            meta["arithmetic"] = True
+            with self.assertRaisesRegex(ValueError, "arithmetic column"):
+                report(rows)
+            for row in rows:
+                row["capture"] = "slots"
+                row["arithmetic"] = ("biguint" if row["build"] == "baseline" else
+                                     "u128" if row["case"] == "adder65" else "u64")
+                row["settle_ns"] = 2_000_000
+                row["instrumented_ns"] = row["settle_ns"] + 3
+            table = report(rows)
+            self.assertEqual(table.count("biguint / u64"), 9)
+            self.assertEqual(table.count("biguint / u128"), 1)
+            self.assertEqual(table.count("2.000 / 2.000"), 10)
+            for i, change in [(0, {"capture": "maps"}), (0, {"arithmetic": "u64"}),
+                              (1, {"arithmetic": "biguint"}), (3, {"arithmetic": "u128"})]:
+                with self.subTest(i=i, change=change), self.assertRaises(ValueError):
+                    report([*rows[:i], rows[i] | change, *rows[i+1:]])
