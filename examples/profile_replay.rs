@@ -213,14 +213,16 @@ fn build_case(case: Case) -> Result<(Build, Instant, Instant), String> {
 
 fn measure(case: Case, text: &str) -> Result<Value, String> {
     let (build, start, built) = build_case(case)?;
-    let mut row = run(&build, text, false, built)?;
+    let mut row = run(&build, text, false)?;
     row["build_ns"] = json!((built - start).as_nanos());
     Ok(row)
 }
 
 // Each run starts at reset and keeps all observations. The two modes differ
 // only in whether the graph and compiled program can outlive the interpreter.
-fn run(build: &Build, text: &str, shared: bool, built: Instant) -> Result<Value, String> {
+fn run(build: &Build, text: &str, shared: bool) -> Result<Value, String> {
+    // Exclude destruction of the builder and source buffers from model time.
+    let built = Instant::now();
     let owned;
     let (design, mut sim) = if shared {
         let plan = build.simulation_plan().map_err(|e| format!("{e:?}"))?;
@@ -298,7 +300,7 @@ fn repeat(case: Case, text: &str, reverse: bool) -> Result<Value, String> {
     for shared in [reverse, !reverse] {
         let mut rows = Vec::new();
         for _ in 0..2 {
-            rows.push(run(&build, text, shared, Instant::now())?);
+            rows.push(run(&build, text, shared)?);
         }
         report[if shared { "shared" } else { "fresh" }] = Value::Array(rows);
     }
