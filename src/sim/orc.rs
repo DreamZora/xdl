@@ -1,0 +1,301 @@
+//! Optional batched, two-state simulation. A plan owns the executable code,
+//! each runner owns its register bank, and prepared data borrows the plan.
+mod lower;
+mod native;
+
+use super::{first_reset, storage, validate_ports, Role, Sample, Signal, SimulationPlan, Values};
+use crate::{Error, Result};
+use num_traits::{One, ToPrimitive};
+use std::time::Instant;
+
+#[derive(Debug)]
+pub(super) struct Compiled {
+    kernel: native::Kernel,
+    lower_ns: u64,
+    registers: usize,
+}
+
+/// Timings of the original compilation, unchanged on a plan hit.
+#[derive(Debug, Clone, Copy)]
+pub struct OrcTimings {
+    pub lower_ns: u64,
+    pub parse_ns: u64,
+    pub optimize_ns: u64,
+    pub compile_ns: u64,
+}
+
+impl SimulationPlan {
+    pub fn has_orc(&self) -> bool {
+        matches!(self.native.get(), Some(Ok(_)))
+    }
+
+    fn compile_orc(&self) -> Result<Compiled> {
+        let types = self
+            .design
+            .signals
+            .iter()
+            .map(|s| (s.at, &s.ty))
+            .chain(self.design.nodes.iter().map(|n| (n.at, &n.ty)));
+        for (at, ty) in types {
+            if ty.width() > 128 {
+                return Err(Error::new(
+                    at,
+                    "E_TARGET",
+                    "LLVM ORC supports values up to 128 bits",
+                ));
+            }
+        }
+        // Reuse implicit-edge eligibility, checked operand slots and snapshots.
+        let sim = self.interpreter()?;
+        let start = Instant::now();
+        let ir = lower::lower(&sim);
+        let lower_ns = start.elapsed().as_nanos() as u64;
+        let kernel =
+            native::compile(&ir).map_err(|message| Error::new(self.design.at, "E_ORC", message))?;
+        Ok(Compiled {
+            kernel,
+            lower_ns,
+            registers: sim.registers.len(),
+        })
+    }
+
+    /// Create a fresh runner, compiling this exact checked plan at most once.
+    pub fn orc(&self) -> Result<Orc<'_>> {
+        let compiled = self
+            .native
+            .get_or_init(|| self.compile_orc())
+            .as_ref()
+            .map_err(Clone::clone)?;
+        let inputs = storage(&self.design, false)
+            .take_while(|s| matches!(s.role, Role::Input))
+            .collect();
+        let outputs = self
+            .design
+            .signals
+            .iter()
+            .filter(|s| matches!(s.role, Role::Output { .. }))
+            .collect();
+        Ok(Orc {
+            plan: self,
+            compiled,
+            inputs,
+            outputs,
+            state: vec![0; compiled.registers],
+            initialized: false,
+        })
+    }
+}
+
+#[derive(Debug)]
+pub struct Orc<'a> {
+    plan: &'a SimulationPlan,
+    compiled: &'a Compiled,
+    inputs: Vec<&'a Signal>,
+    outputs: Vec<&'a Signal>,
+    state: Vec<u128>,
+    initialized: bool,
+}
+
+/// Packed stimuli can be reused by a fresh runner on the same plan.
+#[derive(Debug)]
+pub struct OrcInputs<'a> {
+    plan: &'a SimulationPlan,
+    rows: usize,
+    first_active: bool,
+    data: Vec<u128>,
+}
+
+impl OrcInputs<'_> {
+    pub fn len(&self) -> usize {
+        self.rows
+    }
+    pub fn is_empty(&self) -> bool {
+        self.rows == 0
+    }
+}
+
+/// Each sample occupies two contiguous rows in output declaration order.
+#[derive(Debug)]
+pub struct OrcTrace {
+    data: Vec<u128>,
+    rows: usize,
+    width: usize,
+    clocked: bool,
+    initial: bool,
+}
+
+impl OrcTrace {
+    pub fn len(&self) -> usize {
+        self.rows
+    }
+    pub fn is_empty(&self) -> bool {
+        self.rows == 0
+    }
+    pub fn before(&self, index: usize) -> Option<&[u128]> {
+        assert!(index < self.rows);
+        (self.clocked && (index != 0 || self.initial)).then(|| self.row(2 * index))
+    }
+    pub fn after(&self, index: usize) -> &[u128] {
+        assert!(index < self.rows);
+        self.row(2 * index + 1)
+    }
+    fn row(&self, index: usize) -> &[u128] {
+        let start = index * self.width;
+        &self.data[start..start + self.width]
+    }
+}
+
+impl<'a> Orc<'a> {
+    pub fn timings(&self) -> OrcTimings {
+        let kernel = &self.compiled.kernel;
+        OrcTimings {
+            lower_ns: self.compiled.lower_ns,
+            parse_ns: kernel.parse_ns,
+            optimize_ns: kernel.optimize_ns,
+            compile_ns: kernel.compile_ns,
+        }
+    }
+
+    pub fn outputs(&self) -> impl ExactSizeIterator<Item = &'a Signal> + '_ {
+        self.outputs.iter().copied()
+    }
+
+    pub fn validate(&self, values: &Values, outputs: bool) -> Result<()> {
+        let (ports, label) = if outputs {
+            (&self.outputs, "output")
+        } else {
+            (&self.inputs, "input")
+        };
+        validate_ports(
+            &self.plan.design,
+            ports.iter().copied(),
+            label,
+            values,
+            |v| Some(v),
+        )
+    }
+
+    pub fn batch(&self) -> OrcInputs<'a> {
+        OrcInputs {
+            plan: self.plan,
+            rows: 0,
+            data: Vec::new(),
+            first_active: false,
+        }
+    }
+
+    fn check_plan(&self, batch: &OrcInputs<'_>) -> Result<()> {
+        if !std::ptr::eq(self.plan, batch.plan) {
+            return Err(Error::new(
+                self.plan.design.at,
+                "E_VECTOR",
+                "ORC batch belongs to a different simulation plan",
+            ));
+        }
+        Ok(())
+    }
+
+    pub fn push(&self, batch: &mut OrcInputs<'a>, inputs: &Values) -> Result<()> {
+        self.check_plan(batch)?;
+        self.validate(inputs, false)?;
+        if batch.is_empty() {
+            if let Some(d) = self.plan.design.domains.values().next() {
+                let pin = d.reset.as_ref().expect("validated synchronous reset");
+                batch.first_active = inputs[pin].is_one() == d.active_high;
+                if !self.initialized {
+                    first_reset(d, batch.first_active)?;
+                }
+            }
+        }
+        batch.data.extend(
+            self.inputs
+                .iter()
+                .map(|s| inputs[&s.name].to_u128().expect("validated width")),
+        );
+        batch.rows += 1;
+        Ok(())
+    }
+
+    pub fn prepare<'m>(
+        &self,
+        inputs: impl IntoIterator<Item = &'m Values>,
+    ) -> Result<OrcInputs<'a>> {
+        let mut batch = self.batch();
+        for row in inputs {
+            self.push(&mut batch, row)?;
+        }
+        self.check_nonempty(&batch)?;
+        Ok(batch)
+    }
+
+    fn check_nonempty(&self, batch: &OrcInputs<'_>) -> Result<()> {
+        if batch.is_empty() {
+            return Err(Error::new(
+                self.plan.design.at,
+                "E_VECTOR",
+                "empty ORC input batch",
+            ));
+        }
+        Ok(())
+    }
+
+    /// Execute one whole batch. Successful calls continue from the last edge.
+    pub fn replay(&mut self, batch: &OrcInputs<'_>) -> Result<OrcTrace> {
+        self.check_plan(batch)?;
+        self.check_nonempty(batch)?;
+        let domain = self.plan.design.domains.values().next();
+        if let Some(d) = domain {
+            // A batch prepared on a running model may be used on a fresh one.
+            if !self.initialized {
+                first_reset(d, batch.first_active)?;
+            }
+        }
+        let too_large = || Error::new(self.plan.design.at, "E_VECTOR", "ORC trace too large");
+        let width = self.outputs.len();
+        let size = batch
+            .rows
+            .checked_mul(2)
+            .and_then(|n| n.checked_mul(width))
+            .ok_or_else(too_large)?;
+        let mut data = Vec::new();
+        data.try_reserve_exact(size).map_err(|_| too_large())?;
+        data.resize(size, 0);
+        let initial = self.initialized;
+        // SAFETY: the borrowed plan owns this kernel and fixes all three strides.
+        // Only push constructs input rows, including for zero input ports. The
+        // two output rows per sample and dense register bank are disjoint owned
+        // slices. Zero-width buffers are never accessed by the generated IR.
+        unsafe {
+            self.compiled.kernel.run(
+                batch.data.as_ptr(),
+                data.as_mut_ptr(),
+                self.state.as_mut_ptr(),
+                batch.rows as u64,
+                u64::from(initial),
+            );
+        }
+        self.initialized = domain.is_some();
+        Ok(OrcTrace {
+            data,
+            width,
+            rows: batch.rows,
+            clocked: self.initialized,
+            initial,
+        })
+    }
+
+    pub fn step(&mut self, inputs: &Values) -> Result<Sample> {
+        let batch = self.prepare([inputs])?;
+        let trace = self.replay(&batch)?;
+        let pins = |row: &[u128]| {
+            self.outputs()
+                .zip(row)
+                .map(|(s, v)| (s.name.clone(), (*v).into()))
+                .collect()
+        };
+        Ok(Sample {
+            before: trace.before(0).map(pins),
+            after: pins(trace.after(0)),
+        })
+    }
+}

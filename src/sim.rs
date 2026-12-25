@@ -9,6 +9,10 @@ use std::{borrow::Cow, collections::BTreeMap, sync::OnceLock};
 
 mod events;
 mod hierarchy;
+#[cfg(feature = "llvm-orc")]
+mod orc;
+#[cfg(feature = "llvm-orc")]
+pub use orc::{Orc, OrcInputs, OrcTimings, OrcTrace};
 mod plan;
 mod unknown;
 mod word;
@@ -48,6 +52,8 @@ pub struct SimulationPlan {
     design: Design,
     steps: ProgramCache,
     events: ProgramCache,
+    #[cfg(feature = "llvm-orc")]
+    native: OnceLock<Result<orc::Compiled>>,
 }
 
 impl SimulationPlan {
@@ -56,6 +62,8 @@ impl SimulationPlan {
             design,
             steps: OnceLock::new(),
             events: OnceLock::new(),
+            #[cfg(feature = "llvm-orc")]
+            native: OnceLock::new(),
         }
     }
 
@@ -255,12 +263,8 @@ impl<'a> Interpreter<'a> {
             if self.initialized {
                 circuit.settle();
                 before = Some(circuit.observe(|c| capture(c, true)));
-            } else if !reset {
-                return Err(Error::new(
-                    d.at,
-                    "E_UNINITIALIZED",
-                    format!("first edge requires {}={}", pin, u8::from(d.active_high)),
-                ));
+            } else {
+                first_reset(d, reset)?;
             }
             // Reset values are constants. Every next-state root is a snapshot
             // in the node array, never a direct alias of a mutable state slot.
@@ -285,6 +289,18 @@ impl<'a> Interpreter<'a> {
     pub fn validate(&self, values: &Values, outputs: bool) -> Result<()> {
         self.circuit.validate(values, outputs, |v| Some(v))
     }
+}
+
+fn first_reset(d: &crate::ir::Domain, active: bool) -> Result<()> {
+    if active {
+        return Ok(());
+    }
+    let pin = d.reset.as_ref().expect("validated synchronous reset");
+    Err(Error::new(
+        d.at,
+        "E_UNINITIALIZED",
+        format!("first edge requires {}={}", pin, u8::from(d.active_high)),
+    ))
 }
 
 // A syntactically tiny subtraction (0 -% 1) can materialize a value
@@ -375,31 +391,13 @@ impl<'a> Circuit<'a> {
         } else {
             (&self.inputs, "input")
         };
-        for (s, _) in ports {
-            let v = values.get(&s.name).ok_or_else(|| {
-                Error::new(s.at, "E_VECTOR", format!("missing {label} {}", s.name))
-            })?;
-            let Some(v) = number(v) else { continue };
-            if v.bits() > s.ty.width() as u64 {
-                return Err(Error::new(
-                    s.at,
-                    "E_VECTOR",
-                    format!("{label} {}={v} does not fit {} bits", s.name, s.ty.width()),
-                ));
-            }
-        }
-        if values.len() != ports.len() {
-            let extra = values
-                .keys()
-                .find(|k| !ports.iter().any(|(s, _)| s.name == **k))
-                .unwrap();
-            return Err(Error::new(
-                self.design.at,
-                "E_VECTOR",
-                format!("unexpected {label} {extra}"),
-            ));
-        }
-        Ok(())
+        validate_ports(
+            self.design,
+            ports.iter().map(|&(s, _)| s),
+            label,
+            values,
+            number,
+        )
     }
 
     fn observe<T>(&mut self, capture: impl FnOnce(&Self) -> T) -> T {
@@ -423,4 +421,38 @@ impl<'a> Circuit<'a> {
             self.profile.settles += 1;
         }
     }
+}
+
+fn validate_ports<'a, T>(
+    design: &Design,
+    ports: impl ExactSizeIterator<Item = &'a Signal> + Clone,
+    label: &str,
+    values: &BTreeMap<String, T>,
+    number: impl Fn(&T) -> Option<&BigUint>,
+) -> Result<()> {
+    for s in ports.clone() {
+        let v = values
+            .get(&s.name)
+            .ok_or_else(|| Error::new(s.at, "E_VECTOR", format!("missing {label} {}", s.name)))?;
+        let Some(v) = number(v) else { continue };
+        if v.bits() > s.ty.width() as u64 {
+            return Err(Error::new(
+                s.at,
+                "E_VECTOR",
+                format!("{label} {}={v} does not fit {} bits", s.name, s.ty.width()),
+            ));
+        }
+    }
+    if values.len() != ports.len() {
+        let extra = values
+            .keys()
+            .find(|k| !ports.clone().any(|s| s.name == **k))
+            .unwrap();
+        return Err(Error::new(
+            design.at,
+            "E_VECTOR",
+            format!("unexpected {label} {extra}"),
+        ));
+    }
+    Ok(())
 }
