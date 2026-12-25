@@ -2,6 +2,11 @@
 //! trigger edge or supplies a simulation stimulus.
 
 mod bind;
+mod hierarchy;
+mod io;
+pub(crate) use hierarchy::check_project;
+pub use hierarchy::{ClockBinding, ClockCheck};
+pub use io::IoBudget;
 mod report;
 pub(crate) use bind::check;
 pub use bind::{ClockConstraint, Origin, Requirement, TimingIr, Waveform};

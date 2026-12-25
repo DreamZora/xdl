@@ -1,4 +1,4 @@
-//! Single-module L0. Resolve constants after elaboration. Bind declarations
+//! L0 primary clocks and top-level pin budgets. Resolve constants after elaboration. Bind declarations
 //! before testing requirements so file order never grants precedence.
 use super::{seconds, Frequency, Period, PrimaryClock};
 use crate::ir::Design;
@@ -71,9 +71,11 @@ pub struct Requirement {
 pub struct TimingIr {
     pub clocks: BTreeMap<String, ClockConstraint>,
     pub requirements: Vec<Requirement>,
+    pub io: BTreeMap<String, super::IoBudget>,
+    pub bindings: Vec<super::ClockBinding>,
 }
 
-fn decimal(q: &Quantity) -> Result<BigRational> {
+pub(super) fn decimal(q: &Quantity) -> Result<BigRational> {
     let (whole, frac) = q.value.split_once('.').unwrap_or((&q.value, ""));
     let invalid = || Error::new(q.at, "E_TIMING_VALUE", "invalid decimal quantity");
     let scale = u32::try_from(frac.len()).map_err(|_| invalid())?;
@@ -83,7 +85,7 @@ fn decimal(q: &Quantity) -> Result<BigRational> {
     Ok(BigRational::new(numerator, BigInt::from(10).pow(scale)))
 }
 
-fn hertz(arg: &Name, constants: &BTreeMap<String, BigUint>) -> Result<Frequency> {
+pub(super) fn hertz(arg: &Name, constants: &BTreeMap<String, BigUint>) -> Result<Frequency> {
     let value: BigInt = if let Some(n) = constants.get(&arg.text) {
         n.clone().into()
     } else {
@@ -101,7 +103,10 @@ fn hertz(arg: &Name, constants: &BTreeMap<String, BigUint>) -> Result<Frequency>
     Frequency::new(BigRational::from_integer(value), "Hz", arg.at)
 }
 
-fn waveform(spec: &ClockSpec, constants: &BTreeMap<String, BigUint>) -> Result<Waveform> {
+pub(super) fn waveform(
+    spec: &ClockSpec,
+    constants: &BTreeMap<String, BigUint>,
+) -> Result<Waveform> {
     let period = match spec {
         ClockSpec::Period { value, .. } => Period::new(decimal(value)?, &value.unit, value.at)?,
         ClockSpec::Frequency(q) => Frequency::new(decimal(q)?, &q.unit, q.at)?.period(),
@@ -133,15 +138,15 @@ fn waveform(spec: &ClockSpec, constants: &BTreeMap<String, BigUint>) -> Result<W
     Ok(Waveform { period, rise, fall })
 }
 
-fn in_file(mut e: Error, file: &str) -> Error {
+pub(super) fn in_file(mut e: Error, file: &str) -> Error {
     e.source = Some(file.to_owned());
     e
 }
 
-struct Scope<'a> {
-    design: &'a Design,
-    module: &'a Module,
-    constants: &'a BTreeMap<String, BigUint>,
+pub(super) struct Scope<'a> {
+    pub design: &'a Design,
+    pub module: &'a Module,
+    pub constants: &'a BTreeMap<String, BigUint>,
 }
 
 impl Scope<'_> {
@@ -166,6 +171,7 @@ impl Scope<'_> {
         };
         for entry in entries {
             match entry {
+                Timing::Io(_) => continue, // needs the complete clock table
                 Timing::Clock {
                     at,
                     port,
@@ -242,19 +248,14 @@ impl Scope<'_> {
     }
 }
 
-pub(crate) fn check(
-    design: &Design,
-    module: &Module,
-    constants: &BTreeMap<String, BigUint>,
-    files: &[(&str, &str)],
-) -> Result<TimingIr> {
-    let scope = Scope {
-        design,
-        module,
-        constants,
-    };
-    let mut ir = TimingIr::default();
-    scope.bind(&mut ir, &module.timing, &design.source, false)?;
+pub(super) struct File<'a> {
+    pub file: &'a str,
+    pub target: Name,
+    pub entries: Vec<Timing>,
+}
+
+pub(super) fn parse_files<'a>(design: &Design, files: &[(&'a str, &str)]) -> Result<Vec<File<'a>>> {
+    let mut parsed = vec![];
     let mut files = files.to_vec();
     files.sort_unstable();
     files.dedup();
@@ -269,19 +270,70 @@ pub(crate) fn check(
     }
     for (file, text) in files {
         let (target, entries) = parse_timing(text).map_err(|e| in_file(e, file))?;
-        if target.text != design.module {
-            return Err(in_file(
-                Error::new(
-                    target.at,
-                    "E_TIMING_TARGET",
-                    format!("expected timing for {}, got {}", design.module, target.text),
-                ),
-                file,
-            ));
+        parsed.push(File {
+            file,
+            target,
+            entries,
+        });
+    }
+    Ok(parsed)
+}
+
+pub(crate) fn check(
+    design: &Design,
+    module: &Module,
+    constants: &BTreeMap<String, BigUint>,
+    files: &[(&str, &str)],
+) -> Result<TimingIr> {
+    let files = parse_files(design, files)?;
+    for f in &files {
+        if f.target.text != design.module {
+            return Err(unknown_target(design, f));
         }
-        scope
-            .bind(&mut ir, &entries, file, true)
-            .map_err(|e| in_file(e, file))?;
+    }
+    bind_root(
+        Scope {
+            design,
+            module,
+            constants,
+        },
+        &files,
+    )
+}
+
+pub(super) fn unknown_target(d: &Design, f: &File<'_>) -> Error {
+    in_file(
+        Error::new(
+            f.target.at,
+            "E_TIMING_TARGET",
+            format!(
+                "expected timing for {} or a reachable instance, got {}",
+                d.module, f.target.text
+            ),
+        ),
+        f.file,
+    )
+}
+
+/// Normalize all clocks first, irrespective of file and declaration order.
+pub(super) fn bind_root(scope: Scope<'_>, files: &[File<'_>]) -> Result<TimingIr> {
+    let design = scope.design;
+    let mut ir = TimingIr::default();
+    let top_files = files.iter().filter(|f| f.target.text == design.module);
+    let sets = std::iter::once((
+        design.source.as_str(),
+        scope.module.timing.as_slice(),
+        false,
+    ))
+    .chain(top_files.map(|f| (f.file, f.entries.as_slice(), true)));
+    for (file, entries, external) in sets.clone() {
+        scope.bind(&mut ir, entries, file, external).map_err(|e| {
+            if external {
+                in_file(e, file)
+            } else {
+                e
+            }
+        })?;
     }
     for req in &ir.requirements {
         let fail =
@@ -317,6 +369,18 @@ pub(crate) fn check(
                     design.parameters
                 ),
             ));
+        }
+    }
+    for (file, entries, external) in sets {
+        for entry in entries {
+            if let Timing::Io(spec) = entry {
+                let origin = Origin {
+                    file: file.to_owned(),
+                    at: spec.at,
+                    kind: if external { "file" } else { "module" },
+                };
+                super::io::bind(&mut ir, design, spec, origin)?;
+            }
         }
     }
     Ok(ir)

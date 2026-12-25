@@ -2,11 +2,12 @@
 //! candidate for reuse. A Build can outlive its Project and owns no live state.
 use crate::elab::Builder;
 use crate::syntax::{self, Binding, Module, Name};
-use crate::{rtl, timing, Compilation, Error, Result, Span};
+use crate::{rtl, timing, Error, Result, Span};
 use num_bigint::BigUint;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 use std::sync::{Arc, Mutex, OnceLock};
+use std::time::{Duration, Instant};
 
 type Params = BTreeMap<String, BigUint>;
 type Renders = Arc<Mutex<BTreeMap<(String, bool, bool), String>>>;
@@ -38,11 +39,27 @@ pub struct Project {
     external: Vec<(String, String)>,
 }
 
+/// Checked hardware is shared regardless of board and instance constraints.
+#[derive(Debug)]
+pub struct Definition {
+    pub design: crate::ir::Design,
+    pub(crate) constants: Params,
+}
+
+#[derive(Debug, Default)]
+pub struct BuildTimes {
+    pub hardware: Duration,
+    pub timing: Duration,
+}
+
 #[derive(Debug, Default, Clone)]
 pub struct Build {
+    /// Only the project has a physical top and complete clock connections.
+    pub timing: Arc<timing::TimingIr>,
+    pub timing_rebound: bool,
     /// Top retains its XDL name. Child symbols encode the effective parameters.
     pub top: String,
-    pub definitions: BTreeMap<String, Arc<Compilation>>,
+    pub definitions: BTreeMap<String, Arc<Definition>>,
     /// Each symbol occurs once, after all of its dependencies.
     pub order: Vec<String>,
     pub rebuilt: Vec<String>,
@@ -52,7 +69,7 @@ pub struct Build {
 }
 
 impl Build {
-    pub fn root(&self) -> &Compilation {
+    pub fn root(&self) -> &Definition {
         &self.definitions[&self.top]
     }
 
@@ -145,15 +162,14 @@ impl Build {
     }
 
     // Propagate source changes towards callers even if the port list stayed the same.
-    fn unchanged(&self, old: &Build, reuse_top_timing: bool) -> BTreeSet<String> {
+    fn unchanged(&self, old: &Build) -> BTreeSet<String> {
         let mut clean = BTreeSet::new();
         for key in &old.order {
             let d = &old.definitions[key].design;
-            if (reuse_top_timing || key != &old.top)
-                && self
-                    .sources
-                    .get(&d.module)
-                    .is_some_and(|s| Arc::ptr_eq(s, &old.sources[&d.module]))
+            if self
+                .sources
+                .get(&d.module)
+                .is_some_and(|s| Arc::ptr_eq(s, &old.sources[&d.module]))
                 && d.instances.iter().all(|i| clean.contains(&i.definition))
             {
                 clean.insert(key.clone());
@@ -214,25 +230,36 @@ impl Project {
         params: &Params,
         files: &[(&str, &str)],
     ) -> Result<Build> {
+        self.build_inner(sources, top_path, params, files, None)
+    }
+
+    /// As build_with_timing, with separate clocks for hardware versus
+    /// constraint resolution. No timer reads on the normal compiler path.
+    pub fn build_profiled(
+        &mut self,
+        sources: &BTreeMap<String, String>,
+        top_path: &str,
+        params: &Params,
+        files: &[(&str, &str)],
+    ) -> Result<(Build, BuildTimes)> {
+        let mut times = BuildTimes::default();
+        let build = self.build_inner(sources, top_path, params, files, Some(&mut times))?;
+        Ok((build, times))
+    }
+
+    fn build_inner(
+        &mut self,
+        sources: &BTreeMap<String, String>,
+        top_path: &str,
+        params: &Params,
+        files: &[(&str, &str)],
+        profile: Option<&mut BuildTimes>,
+    ) -> Result<Build> {
+        let start = profile.as_ref().map(|_| Instant::now());
         let mut next = Build::default();
         let old = self.previous.as_ref();
         next.index(sources, top_path, old)?;
-        let external: Vec<_> = files
-            .iter()
-            .map(|&(p, t)| (p.to_owned(), t.to_owned()))
-            .collect();
-        let clean = old
-            .map(|b| {
-                let same_top = b.top == next.top;
-                // Outside constraints belong exclusively to the selected root.
-                let same_timing = if same_top {
-                    self.external == external
-                } else {
-                    self.external.is_empty()
-                };
-                next.unchanged(b, same_timing)
-            })
-            .unwrap_or_default();
+        let clean = old.map(|b| next.unchanged(b)).unwrap_or_default();
         let mut walk = Walk {
             next,
             old,
@@ -240,10 +267,42 @@ impl Project {
             stack: Vec::new(),
             active: BTreeSet::new(),
         };
-        walk.run(params, files)?;
-        let result = walk.next;
+        walk.run(params)?;
+        let mut result = walk.next;
+        let bound = start.map(|_| Instant::now());
+
+        // A reused top means every reachable dependency was reused too. Track
+        // constraints independently: board edits must never discard RTL.
+        let mut inputs = files.to_vec();
+        inputs.sort_unstable();
+        inputs.dedup();
+        let same_files = self
+            .external
+            .iter()
+            .map(|(p, t)| (p.as_str(), t.as_str()))
+            .eq(inputs.iter().copied());
+        let previous =
+            old.filter(|b| same_files && b.top == result.top && result.rebuilt.is_empty());
+        if let Some(hit) = previous {
+            result.timing = hit.timing.clone();
+        } else {
+            let checked =
+                timing::check_project(&result, &inputs).map_err(|e| locate(e, top_path))?;
+            result.timing = Arc::new(checked);
+            result.timing_rebound = true;
+        }
+        if let (Some(times), Some(start), Some(bound)) = (profile, start, bound) {
+            times.hardware = bound - start;
+            times.timing = bound.elapsed();
+        }
+        // Only publish a snapshot once both layers are valid.
+        if !same_files {
+            self.external = inputs
+                .into_iter()
+                .map(|(p, t)| (p.to_owned(), t.to_owned()))
+                .collect();
+        }
         self.previous = Some(result.clone());
-        self.external = external;
         Ok(result)
     }
 }
@@ -274,10 +333,10 @@ struct Walk<'a> {
 
 impl Walk<'_> {
     /// Explicit postorder traversal also covers long chains and diamonds.
-    fn run(&mut self, params: &Params, files: &[(&str, &str)]) -> Result<()> {
+    fn run(&mut self, params: &Params) -> Result<()> {
         let top = self.next.top.clone();
         let source = self.next.sources[&top].clone();
-        self.enter(source.clone(), top, params, None, !files.is_empty())
+        self.enter(source.clone(), top, params, None)
             .map_err(|e| locate(e, &source.path))?;
         while let Some(parent) = self.stack.last_mut() {
             if let Some(call) = parent.requests.next() {
@@ -307,7 +366,7 @@ impl Walk<'_> {
                 }
                 let parent_index = self.stack.len() - 1;
                 let symbol = self
-                    .enter(child.clone(), path.clone(), &call.params, Some(at), false)
+                    .enter(child.clone(), path.clone(), &call.params, Some(at))
                     .map_err(|e| {
                         let mut e = locate(e, &child.path);
                         e.message
@@ -322,7 +381,7 @@ impl Walk<'_> {
                 let source = frame.source.clone();
                 let path = frame.path.clone();
                 let call_at = frame.call_at;
-                self.finish(frame, files).map_err(|mut e| {
+                self.finish(frame).map_err(|mut e| {
                     if let Some((parent, at)) = self.stack.last().zip(call_at) {
                         e.message.push_str(&format!(
                             " in instance {path} called from {}:{}:{}",
@@ -342,18 +401,10 @@ impl Walk<'_> {
         path: String,
         params: &Params,
         call_at: Option<Span>,
-        external: bool,
     ) -> Result<String> {
         let m = source.parse()?;
         let mut builder = Builder::start(&source.path, m, params)?;
         let top = self.stack.is_empty();
-        if !top && !m.timing.is_empty() {
-            return Err(Error::new(
-                m.name.at,
-                "E_TIMING_UNSUPPORTED",
-                "timing in a child requires hierarchical clock binding",
-            ));
-        }
         let specialized = || {
             let mut key = m.name.text.clone();
             for (name, _) in &m.params {
@@ -383,8 +434,7 @@ impl Walk<'_> {
             } else {
                 &symbol
             };
-            if (was_top || !external)
-                && self.clean.contains(previous)
+            if self.clean.contains(previous)
                 && old.definitions[previous].design.parameters == builder.design.parameters
             {
                 self.next.import(old, previous, &symbol);
@@ -427,7 +477,7 @@ impl Walk<'_> {
         Ok(symbol)
     }
 
-    fn finish(&mut self, frame: Frame, files: &[(&str, &str)]) -> Result<()> {
+    fn finish(&mut self, frame: Frame) -> Result<()> {
         let m = frame.source.parse()?;
         let children = frame
             .children
@@ -440,16 +490,10 @@ impl Walk<'_> {
             })
             .collect();
         let (design, constants) = frame.builder.finish(m, &frame.path, &children)?;
-        let timing = timing::check(
-            &design,
-            m,
-            &constants,
-            if self.stack.is_empty() { files } else { &[] },
-        )?;
         self.active.remove(&design.module);
         self.next.definitions.insert(
             frame.symbol.clone(),
-            Arc::new(Compilation { design, timing }),
+            Arc::new(Definition { design, constants }),
         );
         self.next
             .rendered

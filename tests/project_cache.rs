@@ -149,17 +149,21 @@ fn top_constraints_do_not_follow_a_design_into_its_parent() {
     let params = BTreeMap::from([("W".into(), 8u32.into())]);
     let files = [("board.xdlt", "timing for Lane { clock clk = 50MHz }")];
     let lane = p.build_with_timing(&src, LANE, &params, &files).unwrap();
-    assert_eq!(lane.root().timing.clocks.len(), 1);
+    assert_eq!(lane.timing.clocks.len(), 1);
     let pair = check(&mut p, &src, TOP, 8);
-    assert!(pair.definitions["Lane$W$8"].timing.clocks.is_empty());
+    assert!(pair.timing.clocks.is_empty());
+    assert!(Arc::ptr_eq(
+        &lane.definitions["Lane"],
+        &pair.definitions["Lane$W$8"]
+    ));
     let rebound = p.build_with_timing(&src, LANE, &params, &files).unwrap();
-    assert_eq!(rebound.root().timing.clocks.len(), 1);
+    assert_eq!(rebound.timing.clocks.len(), 1);
     src.insert(
         LANE.into(),
         src[LANE].replace("clk: clock", "clk: clock @period(20ns)"),
     );
     check(&mut p, &src, LANE, 8);
-    failure(&mut p, &src, "E_TIMING_UNSUPPORTED");
+    failure(&mut p, &src, "E_TIMING_TARGET");
 }
 
 #[test]
