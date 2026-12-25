@@ -1,0 +1,200 @@
+"""Time writes through complete SV or diagnostic responses over --session.
+
+Cold includes starting a new compiler process. Warm keeps one process per case.
+Both timers include save + close (no fsync), request, transport and JSON decoding.
+Teardown, comparisons and the extra Verilog/IR checks are outside both timers.
+"""
+import argparse
+import csv
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+from time import perf_counter_ns
+
+from ..hierarchy_probe.rig import GRAPH
+from ..stage5.runner import edit
+from ..stage7a.session import definitions, request
+from ..stage7c.session import HIERARCHY
+from .cases import workloads
+
+
+FIELDS = ("case", "edit", "round", "first", "cold_ns", "warm_ns",
+          "cold_rebuilt", "warm_rebuilt", "outcome")
+# Invert one top-level bit. Then misspell that reference and restore it.
+BITS = {"counter": ("next count = ", "clear"),
+        "adder65": ("let total = ", "cin"),
+        "fifo2": ("let push = ", "valid_in"),
+        "pair": ("run = ", "en_a"),
+        "uart": ("drive tx = ", "line"),
+        "rig": ("drive ta = ", "p.tx_x")}
+
+
+def inventory(case):
+    if case.name == "pair":
+        return definitions(case.params["W"])
+    if case.name == "uart":
+        return set(HIERARCHY)
+    if case.name == "rig":
+        return set(GRAPH)
+    return {case.top}
+
+
+def changes(case, sources):
+    top = next(iter(sources))
+    original = sources[top]
+    leaf = {"pair": "Counter", "rig": "Counter", "uart": "Fifo2"}.get(case.name, case.top)
+    path, = (p for p, text in sources.items() if text.startswith("module " + leaf))
+    moved = "// move source location\n" + sources[path]
+    affected = inventory(case)
+    if case.name == "rig":
+        affected = {"Rig", "Dual", "Monitor", "Counter$W$8", "Counter$W$16",
+                    "Sender$DIV$3", "Sender$DIV$8"}
+    prefix, bit = BITS[case.name]
+    text = moved if path == top else original
+    body = edit(text, prefix + bit, prefix + "!" + bit)
+    broken = edit(body, prefix + "!" + bit, prefix + "!missing_pin")
+    return (("unchanged", top, original, set()), ("comment", path, moved, affected),
+            ("body", top, body, {case.top}), ("error", top, broken, None),
+            ("repair", top, body, set()))
+
+
+def check(reply, case, rebuilt, path=None, text=None):
+    if rebuilt is None:
+        prefix, _ = text.split("missing_pin")
+        line = prefix.count("\n") + 1
+        column = len(prefix.rsplit("\n", 1)[-1]) + 1
+        marker = f"{path}:{line}:{column}: E_NAME:"
+        if (reply.get("ok") is not False or set(reply) != {"ok", "error"}
+                or marker not in reply["error"] or "missing_pin" not in reply["error"]):
+            raise ValueError(f"expected {marker} missing_pin, got {reply}")
+        return
+    if (reply.get("ok") is not True or reply.get("top") != case.top
+            or not reply.get("sv") or "error" in reply):
+        raise ValueError(f"{case.name}: missing SV or unexpected failure {reply.get('error')}")
+    for key, expected in (("rebuilt", rebuilt), ("reused", inventory(case) - rebuilt)):
+        if sorted(reply[key]) != sorted(expected):
+            raise ValueError(f"{case.name} {key}: expected {sorted(expected)}, got {reply[key]}")
+
+
+def launch(work, command):
+    return subprocess.Popen(command, cwd=work, stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+
+def finish(process, code):
+    streams = process.communicate(timeout=15)
+    if process.returncode != code or any(streams):
+        raise ValueError(f"unexpected session exit {process.returncode}: {streams}")
+
+
+def observe(process, case, extras):
+    reply = request(process, case.params, "sv")
+    stop = perf_counter_ns()
+    artifacts = [reply.get("sv"), reply.get("error")]
+    if extras and reply["ok"]:
+        for mode in ("v", "ir"):
+            extra = request(process, case.params, mode)
+            if extra.get("ok") is not True or not extra.get(mode) or extra["rebuilt"]:
+                raise ValueError(f"{case.name}: failed to reuse definitions for {mode}")
+            # Python considers True equal to 1, even deep in nested IR.
+            artifacts.append(json.dumps(extra[mode], sort_keys=True) if mode == "ir" else extra[mode])
+    return stop, reply, artifacts
+
+
+def compare(label, path, previous, cold, warm):
+    if cold != warm:
+        raise ValueError(f"{path} {label}: cold/warm divergence")
+    if label == "error":
+        return previous
+    current = warm[0]
+    if label == "comment" and f"xdl:{path}:2:8" not in current:
+        raise ValueError(f"{path}: stale source location")
+    if (current != previous) != (label in ("comment", "body")):
+        raise ValueError(f"{path} {label}: stale RTL or unstable recovery")
+    return current
+
+
+def samples(work, command, process, case, sources, rounds):
+    active = inventory(case)
+    sequence = changes(case, sources)
+    # Restoring a full round invalidates the moved leaf and all callers,
+    # including the edited top. The first build starts from an empty cache.
+    restore = next(changed for label, _, _, changed in sequence if label == "comment")
+    for number in range(1, rounds + 1):
+        for path, text in sources.items():
+            (work / path).write_text(text)
+        base = request(process, case.params, "sv")
+        check(base, case, active if number == 1 else restore)
+        previous = base["sv"]
+        for index, (label, path, text, rebuilt) in enumerate(sequence):
+            first = ("cold", "warm")[(number + index) % 2]
+            order = (first, "cold" if first == "warm" else "warm")
+            elapsed, results = {}, {}
+            for mode in order:
+                start = perf_counter_ns()
+                (work / path).write_text(text)
+                if mode == "cold":
+                    with launch(work, command) as fresh:
+                        try:
+                            stop, reply, artifacts = observe(fresh, case, number == 1)
+                            finish(fresh, int(rebuilt is None))
+                        finally:
+                            if fresh.poll() is None:
+                                fresh.kill()
+                    expected = None if rebuilt is None else active
+                else:
+                    stop, reply, artifacts = observe(process, case, number == 1)
+                    expected = rebuilt
+                elapsed[mode] = stop - start
+                check(reply, case, expected, path, text)
+                results[mode] = artifacts
+            previous = compare(label, path, previous, **results)
+            yield (case.name, label, number, first, elapsed["cold"], elapsed["warm"],
+                   len(active) if rebuilt is not None else "",
+                   len(rebuilt) if rebuilt is not None else "",
+                   "E_NAME" if rebuilt is None else "sv")
+
+
+def measure(binary, rounds):
+    if rounds < 1:
+        raise ValueError("rounds must be positive")
+    for case in workloads():
+        with TemporaryDirectory() as directory:
+            work = Path(directory)
+            sources = {Path(p.parent.name) / p.name: p.read_text() for p in case.sources}
+            if len(sources) != len(case.sources):
+                raise ValueError(f"duplicate fixture path in {case.name}")
+            for path in sources:
+                (work / path).parent.mkdir(exist_ok=True)
+            top, *libs = sources
+            command = [binary.resolve(), top, "--session"]
+            for path in libs:
+                command.extend(("--lib", path))
+            with launch(work, command) as process:
+                try:
+                    yield from samples(work, command, process, case, sources, rounds)
+                    finish(process, 1)  # The recovered session still reports the seeded error.
+                finally:
+                    if process.poll() is None:
+                        process.kill()
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--compiler", required=True, type=Path)
+    cli.add_argument("--rounds", type=int, default=101)
+    cli.add_argument("--csv", required=True, type=Path)
+    args = cli.parse_args()
+    if args.csv.exists() and args.csv.samefile(args.compiler):
+        cli.error("output would overwrite compiler")
+    rows = list(measure(args.compiler, args.rounds))
+    with args.csv.open("w", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(FIELDS)
+        writer.writerows(rows)
+    print(f"{len(rows)} checked pairs")
+
+
+if __name__ == "__main__":
+    main()
