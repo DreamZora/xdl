@@ -8,3 +8,36 @@
 - 7d.2 对各负载先争取内核至少快 20%，且超过该项噪声带。Counter、Pair 重点看短测和状态开销，Adder65 检验超宽回退，Fifo2、UART、Rig 优先看长段端到端与分配量。短编辑与诊断 P95 不应超过原值加上较大者（5% 或相应噪声带）。不以测量波动或减少检查换取默认切换。
 
 从仓库根执行 `python3 -m unittest experiments.stage7d.test_cases` 核对输入，依赖 Python 3.10+。每个阶段的结果只在实测机器和工作负载范围内解释。
+
+## 重放方法
+
+在仓库根执行。需要 Rust、Python、Linux、GNU time、taskset、C/C++、Make、Icarus（含 VPI 头文件）与 Verilator（支持定时和 DPI-C）。CPU 编号按本机可用范围调整。另建一份插桩二进制，默认版测吞吐。请使用空输出目录。
+
+```sh
+set -e
+triple=x86_64-unknown-linux-gnu
+out=target/stage7d
+mkdir -p "$out"
+export RUSTFLAGS="-C target-feature=+crt-static"
+cargo build --locked --release --target "$triple" --bin xdl --example profile_replay --example measure_uart
+cargo build --locked --release --target "$triple" --features profile-replay --target-dir target/profiled --example profile_replay
+dir=target/$triple/release
+python3 -m unittest discover -s experiments/stage7d -t .
+python3 -m experiments.stage7c --compiler "$dir/xdl" --json "$out/uart-check.json"
+taskset -c 13 "$dir/examples/measure_uart" > "$out/uart-edits.csv"
+taskset -c 13 python3 -m experiments.stage7c.measure --compiler "$dir/xdl" --csv "$out/uart-latency.csv"
+taskset -c 13 python3 -m experiments.stage7d.measure --compiler "$dir/xdl" --build-cpus 10-13 --csv "$out/replay.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --compiler "$dir/xdl" --csv "$out/edits.csv"
+taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$dir/xdl" --ordinary "$dir/examples/profile_replay" --instrumented "target/profiled/$triple/release/examples/profile_replay" --csv "$out/profile.csv"
+```
+
+快速检查时，三条 `stage7d` 命令分别加 `--rounds 1`，`stage7c.measure` 加 `--rounds 1 --bursts 1`。结果仅作冒烟。
+
+## 原始列与可比范围
+
+- `replay.csv` 每轮轮换三条路径。RTL 路径每轮从空目录生成相同 SV，分别记录导出、单独解析、含测试台构建。仅 Verilator 的编译可用四核，单线程仿真。GNU time 包装和进程启退在计时内。`peak_kib` 取各命令报告的最大单进程 RSS，含编译。`run_kib` 单列完整轨迹运行峰值。没有相加并发子进程的内存。
+- `first_two_ns` 含构建及独立短进程到前两条核对完成的时间。`total_ns` 含同一次构建、完整重放进程 `run_ns` 和外部字节校验 `verify_ns`，不加短进程。Rust 两次都从源码建模，编译在运行时间内。RTL 复用已编译的可执行文件。每个进程重新加载和复位，不清操作系统页缓存。
+- 共用的 SV 测试台用 `$readmemb` 预载输入，沿前和沿后分别等待稳定，所有结果先留在内存。Icarus 的 VPI 与 Verilator 的 DPI-C 各调用四次同一单调时钟，分别计加载、内核与打印刷新。VPI 计时库在各轮前只编译一次。`kernel_ns` 包括激励赋值、延迟调度、求值和结果捕获。二者导出相同定宽二进制文本，无旧值的观察点填零。比较器核对每位和唯一完成行，工具结尾消息单独识别。
+- `profile.csv` 使用同一刺激。Rust 的 `kernel_ns` 来自无插桩库，预解码后逐次调用 `Interpreter::step`，保留完整输出映射。另列内存中工程构建、层次展平与初始化、解码、核对和编码。解码额外含独立预期，编码含完成行。CLI 的 `--sim` 只接收输入，外部核对 JSONL。内存分段不能直接相加预测 CLI 耗时。`pipe_ns` 与 `file_ns` 交错记录相同 CLI 输出到管道或文件，计至进程退出，文件回读和结果比较在计时外，未调用 `fsync`。
+- `instrumented_ns` 在另一份二进制上分解为求值、采样、状态提交与余项 `dispatch_ns`。余项含输入校验、驱动、循环与计时成本。再从复位单独重放，统计分配和重分配请求及新大小总和。该统计不代表存活字节或分配耗时。
+- `edits.csv` 每个负载每轮先恢复初始工程，再依次原样、移动注释、变更逻辑、写错名称、修复。冷热交错，从写入到完整回复解析，冷含进程启动，热复用会话。每轮核对 SV 或首条诊断、重建范围。首轮另查 Verilog-2001 与 IR，计时外执行。热会话只做构建，仿真仍从复位开始。

@@ -11,6 +11,16 @@ from ..stage7a import oracle as pair
 from ..stage7c import oracle as uart
 
 
+FROZEN = {
+    "counter": (24578, "dc90680306e0eef68feabb9b6da844012cd24fc16ba4d26372f6b51ada38cfc1"),
+    "adder65": (12802, "b26d83057c618016d6265e23acaa10a97588db42acf7c07aef565627cc1fae96"),
+    "fifo2": (49154, "7c09000290465fab7a32700f614fefa1a67690beb9730328ea09ed1467ef675e"),
+    "pair": (16960, "2020d99539f3d3dfcc15e180ec5a6b7091c1d58f849f9bf1553384bfc3e70c17"),
+    "uart": (20485, "61717e3a914d397cc55d0a4a2e2aa74b1e24250ecec518da40ab946b5e919959"),
+    "rig": (6152, "a62199474c1d5eca66409c190d197e97aecd171fcd0d7547abeb9cdf5666a1df"),
+}
+
+
 @dataclass(frozen=True)
 class Case:
     name: str
@@ -102,4 +112,7 @@ def prepare(case, work):
     (work / "checked.jsonl").write_bytes(checked)
     (work / "case.json").write_text(json.dumps(dict(sources=list(map(str, case.sources)),
                                                    params=case.params)))
-    return count, bytes(rust), bytes(rtl), sha256(checked).hexdigest()
+    digest = sha256(checked).hexdigest()
+    if FROZEN[case.name] != (count, digest):
+        raise ValueError(f"{case.name}: independent stimulus or reference has changed")
+    return count, bytes(rust), bytes(rtl), digest
