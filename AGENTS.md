@@ -20,7 +20,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解释执行与 L0 主钟、接口预算检查。单模块另支持多时钟事件重放。Python 原型保留独立对照、存储、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
+Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 在进程内编译隐式沿二态重放。单模块另支持多时钟事件重放。Python 原型保留独立对照、存储、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -48,6 +48,7 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解�
 - [7d.2d 执行计划](docs/stage-7d2d.md)用 `cargo test --locked --test plan_semantics --test shared_plan --test plan_workloads` 检查旧值、状态隔离和依赖失效。只复用不可变计划，错误按当前导出名生成。用 `python3 -m experiments.stage7d.summary_2d docs/measurements/stage-7d2d` 核对建模、执行和布局对照，见[复现命令](experiments/stage7d/README.md#7d2d-执行计划)。
 - [7d.2e 常驻编辑](docs/stage-7d2e.md)用 `target/release/xdl --session-v1`，每行传完整清单，重放从初态开始。`capture` 会嵌入源码和激励，错误包只在明确请求时生成。用 `cargo test --locked --test session_v1 --test error_context --test replay_bundle` 和 `python3 -m experiments.stage7d.check_bundles --compiler target/release/xdl` 核对协议和空目录重放。用 `python3 -m experiments.stage7d.summary_2e docs/measurements/stage-7d2e` 复核长会话，[采集](experiments/stage7d/README.md#7d2e-常驻编辑与重放)需 Linux。
 - [7d.2f 综合验收](docs/stage-7d2f.md)用 `python3 -m experiments.stage7d.summary_2f docs/measurements/stage-7d2f` 核对十组输入、程序摘要和逐项结论。用 `python3 -m experiments.stage7d.check_formats --baseline "$old/xdl" --compiler "$new/xdl"` 对照双 RTL、签名和约束，需 Icarus、VPI 头和 C 编译器。用 `python3 -m experiments.stage7d.check_session --compiler "$new/xdl"` 查整条轨迹及末行故障恢复。二进制构建、完整反馈和重链接复测见[复现命令](experiments/stage7d/README.md#7d2f-综合取舍)。
+- [7d.3 进程内 ORC](docs/stage-7d3.md)在 Linux x86-64 上使用 LLVM 21 共享库和 `llvm-config`。运行 `cargo test --locked --all-targets --features llvm-orc`，另验默认构建。`--sim` 加 `--engine orc` 或 V1 请求加 `"engine":"orc"`，超出子集必须明确报错。按[复现命令](experiments/stage7d/README.md#7d3-进程内-orc)准备两版后用 `python3 -m experiments.stage7d.check_orc --compiler target/stage7d3/jit/xdl --standalone target/stage7d3/static/xdl`。用 `python3 -m experiments.stage7d.summary_3 docs/measurements/stage-7d3` 离线核验。
 - [最小工程清单](experiments/project_manifest/README.md)用 Python 3.11+ 运行 `python3 -m experiments.project_manifest experiments/hierarchy_probe/rig/xdl.toml --compiler target/release/xdl`。单测用 `python3 -m unittest discover -s experiments/project_manifest -t .`。
 - [R0](experiments/rv32/README.md) 用 `python3 -m experiments.rv32 --pico "$PICO"`，需固定版 PicoRV32、LLVM 工具链、Sail 和 Icarus。[N0](experiments/tiny_tpu/README.md) 用 `python -m experiments.tiny_tpu "$TINY_TPU"`，需固定 tiny-tpu 修订、Verilator、cocotb 和独立 Python 环境。参考环境通过不能替代 XDL 实现验收。
 - [多文件与接线审查](docs/roadmap-review.md)用 `python3 -m experiments.hierarchy_probe.rig --compiler target/release/xdl` 和 `python3 -m experiments.hierarchy_probe.pipe --compiler target/release/xdl`，需 Icarus、Yosys。两种顺序均须通过，查环和冷热恢复均须命中。大扇出检查用 `python3 -m experiments.hierarchy_probe.fanout --compiler target/release/xdl`，需 Linux 和 GNU time。
@@ -61,7 +62,7 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解�
 - [6c 主钟](docs/stage-6c.md)用 `target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xdlt --emit timing`。用 `python3 -m experiments.stage6c --compiler target/release/xdl` 验收，单测用 `python3 -m unittest discover -s experiments/stage6c -t .`。检查未约束端口和 `sta: not_run`，L0 通过不能说明时序收敛。
 - 复测约束代价用 `python3 -m experiments.stage6c.measure --compiler target/release/xdl --rounds 1 --csv target/blink.csv` 冒烟。跨版本的 `compare`、`recheck`、`counter` 命令及两份静态版的构建见[复现测量](docs/stage-6c.md#复现测量)，完整对照需 Linux x86-64、GNU time、Icarus 和 LLVM。
 - [6b 事件与复位](docs/stage-6b.md)用 `target/release/xdl examples/clocks/level.xdl --events examples/clocks/level.jsonl`。双 RTL 和解释器交叉验收用 `python3 -m experiments.stage6b --compiler target/release/xdl`，需 Icarus、Yosys。显式时钟扩充集用 `python3 -m experiments.stage6b.check_extra --compiler target/release/xdl`，单测用 `python3 -m unittest discover -s experiments/stage6b -t .`。未知输出要核对 `null`，双沿同写默认拒绝导出。
-- [可选 ORC 实验](experiments/orc/README.md)用 `python3 -m experiments.orc --compiler target/release/xdl`，需 Linux x86-64、带共享库的 LLVM 和 `llvm-config`，实测 21.1.8。单测用 `python3 -m unittest discover -s experiments/orc -t .`。[三路径计时](experiments/orc/MEASURE.md)用 `python3 -m experiments.orc.measure --compiler target/release/xdl --csv target/replay.csv`，另需 Icarus 和 GNU time。
+- [6b 外置 ORC 实验](experiments/orc/README.md)用 `python3 -m experiments.orc --compiler target/release/xdl`，需 Linux x86-64、带共享库的 LLVM 和 `llvm-config`，实测 21.1.8。单测用 `python3 -m unittest discover -s experiments/orc -t .`。[三路径计时](experiments/orc/MEASURE.md)用 `python3 -m experiments.orc.measure --compiler target/release/xdl --csv target/replay.csv`，另需 Icarus 和 GNU time。
 - [6a 单模块短测](docs/stage-6a.md)用 `target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl`。外部核对用 `python3 -m experiments.stage6a --compiler target/release/xdl`，验收单测用 `python3 -m unittest discover -s experiments/stage6a -t .`。
 - 第五阶段验收用 `python3 -m experiments.stage5 --compiler 路径 --json 结果.json`，显式 Python 对照用 `--reference` 替代 `--compiler 路径`。需 Icarus、Yosys 和 Git。验收程序单测用 `python3 -m unittest discover -s experiments/stage5 -t .`。
 - 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。

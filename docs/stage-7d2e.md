@@ -30,6 +30,7 @@ EOF
 | `emit` | 从 `ir`、`signature`、`v`、`sv`、`timing` 选择的数组，默认空。省略可只检查或只重放。两种 RTL 返回字符串，其余返回 JSON 对象。`timing` 是 [L0 源码约束检查](stage-7b.md)，STA 尚未运行 |
 | `no_source_comments` | 默认 `false`。设置为 `true` 时需至少请求一种 RTL |
 | `sim`、`events` | 至多一项。分别指定[单步样本](stage-6a.md)或[显式事件](stage-6b.md)的 JSONL 文件。省略则只构建。显式多时钟仍限单模块 |
+| `engine` | [7d.3](stage-7d3.md) 增加的可选字段。指定激励时可选 `"interpreter"`（默认），仅 `sim` 可选 `"orc"`。`plan_reused` 按所请求的执行计划判断。错误包保留原引擎，复现 ORC 请求需要相应构建 |
 | `capture`、`seed` | 默认关闭错误捕获。可用 `seed` 保存生成器的无符号 64 位种子。重放直接使用当时的激励和预期 |
 
 未知字段、重复键、重复输入路径或输出目标、空路径、路径 `-` 以及类型不符均报 `E_REQUEST`。同一约束文件通过相对路径变体或符号链接重复指定也被拒绝，保证离线时一份约束只有一个来源。原 CLI 对相同规范路径仍只选一份。源文件和激励读取失败报 `E_IO`，时序文件读取失败报 `E_TIMING_FILE`。

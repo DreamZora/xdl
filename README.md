@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看和双格式 RTL。单模块另支持多时钟事件重放。存储和网表仍用 Python 原型。[LLVM ORC 实验](experiments/orc/README.md)单独读取 Rust 导出的硬件图。
+[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看和双格式 RTL。单模块另支持多时钟事件重放。存储和网表仍用 Python 原型。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
 ## Rust 快速开始
 
@@ -19,6 +19,15 @@ target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xd
 ```
 
 第一条 `xdl` 命令直接执行[五拍 Blink 短测](docs/stage-6a.md)，第 4 拍 LED 亮，第 5 拍复位熄灭。用 `--sim -` 可从标准输入逐行传入 JSON，无需外部仿真工具。
+
+在 Linux x86-64 上安装 LLVM 21 共享库和对应的 `llvm-config` 后，可以试用进程内 JIT。用独立构建目录保留默认版。
+
+```sh
+cargo build --release --locked --features llvm-orc --bin xdl --target-dir target/orc
+target/orc/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl --engine orc
+```
+
+常驻请求可加 `"engine":"orc"` 复用已编译代码。支持组合逻辑或一个同步复位时钟域，含中间值在内最多 128 位。显式事件请用解释器。十组[完整反馈实测](docs/stage-7d3.md#命令行和常驻会话)均支持继续默认使用解释器。
 
 交互调试默认每行立即返回。重放完整轨迹时，可在 `--sim` 或 `--events` 后加 `--batch-size 256` 合并输出。仍逐条检查，遇到错误先写出之前通过的结果，再报告首错。采用逐问逐答的调用方请保留默认值 1。
 
@@ -42,7 +51,7 @@ EOF
 
 [第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[7a 层次与增量编译](docs/stage-7a.md#验收结果)、[7b 约束随实例绑定](docs/stage-7b.md#验收结果)和 [7c 带队列的串口发送器](docs/stage-7c.md#验收结果)已通过。
 
-[7d.1 性能剖析](docs/stage-7d1.md)已完成，六组负载逐拍对照 Rust、Icarus 与 Verilator。[工程清单实验](experiments/project_manifest/README.md)、[CPU 参考环境](experiments/rv32/README.md)和 [TPU 参考环境](experiments/tiny_tpu/README.md)可重放。[7d.2 前置验收](docs/pre-7d2.md)已完成双向接线、组合环诊断、双源仲裁、RV32 部件和两级有符号乘加。新增四组性能负载。[7d.2a 交互与批量传输](docs/stage-7d2a.md)、[7d.2b 采样与分配](docs/stage-7d2b.md)、[7d.2c 定宽运算](docs/stage-7d2c.md)、[7d.2d 执行计划](docs/stage-7d2d.md)、[7d.2e 常驻编辑与重放](docs/stage-7d2e.md)和 [7d.2f 综合验收](docs/stage-7d2f.md)已完成。解释器按展开后最大位宽选择 `u64`、`u128` 或 `BigUint` 并预编译操作。Rust 库可复用同一特化的计划，每次重放独立初始化。十组预解码内核对比优化前的配对耗时均降低超过 20%。完整回归建议显式批量输出，交互仍逐条响应。按[实施顺序](docs/roadmap.md#7d-第一轮系统性性能优化)，下一步验证 Rust 进程内 LLVM ORC。后续由以下两项工程继续验收。
+[7d.1 性能剖析](docs/stage-7d1.md)已完成，六组负载逐拍对照 Rust、Icarus 与 Verilator。[工程清单实验](experiments/project_manifest/README.md)、[CPU 参考环境](experiments/rv32/README.md)和 [TPU 参考环境](experiments/tiny_tpu/README.md)可重放。[7d.2 前置验收](docs/pre-7d2.md)已完成双向接线、组合环诊断、双源仲裁、RV32 部件和两级有符号乘加。新增四组性能负载。[7d.2a 交互与批量传输](docs/stage-7d2a.md)、[7d.2b 采样与分配](docs/stage-7d2b.md)、[7d.2c 定宽运算](docs/stage-7d2c.md)、[7d.2d 执行计划](docs/stage-7d2d.md)、[7d.2e 常驻编辑与重放](docs/stage-7d2e.md)和 [7d.2f 综合验收](docs/stage-7d2f.md)已完成。解释器按展开后最大位宽选择 `u64`、`u128` 或 `BigUint` 并预编译操作。Rust 库可复用同一特化的计划，每次重放独立初始化。十组预解码内核对比优化前的配对耗时均降低超过 20%。完整回归建议显式批量输出，交互仍逐条响应。[7d.3 进程内 ORC](docs/stage-7d3.md)已完成，下一步按[7d.4](docs/roadmap.md#7d-第一轮系统性性能优化)验证不同重放长度的引擎选择。后续由以下两项工程继续验收。
 
 - [RV32I 与总线](docs/rv32-plan.md)对照 PicoRV32 和 Sail，逐步运行裸机程序，验证 AXI4-Lite、AHB-Lite 和 AXI4。
 - [TPU 与卷积](docs/npu-plan.md)先逐拍复刻 tiny-tpu 完整计算顶层，再由 RV32 固件驱动分块卷积和 DMA，另用 NVDLA 的直接卷积路径检验更大规模的设计。

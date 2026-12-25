@@ -1,6 +1,6 @@
 # 用 LLVM ORC 逐拍重放硬件图
 
-这是独立的长仿真实验。默认 Rust 工具仍可在没有 Python 或 LLVM 的环境运行。实验使用 Linux x86-64、Python 3.10+ 标准库、共享版 LLVM 和同一安装的 `llvm-config`，实测 LLVM 21.1.8。从仓库根执行以下命令。
+这是 6b 的独立长仿真实验。Rust 进程内 JIT 的用法和边界见 [7d.3](../../docs/stage-7d3.md)。默认 Rust 工具仍可在没有 Python 或 LLVM 的环境运行。实验使用 Linux x86-64、Python 3.10+ 标准库、共享版 LLVM 和同一安装的 `llvm-config`，实测 LLVM 21.1.8。从仓库根执行以下命令。
 
 ```sh
 cargo build --release --locked

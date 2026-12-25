@@ -457,6 +457,66 @@ python3 -m experiments.stage7d.summary_2f "$out/results"
 
 `--archive` 只写入新目录，收集正式样本、工具版本和二进制摘要。汇总重新检查完整轮次、输入和产物长度、编译器身份、计时组成、诊断和复测顺序。带宽、端到端与内核各自计算。保留每次测量的极端值。
 
+## 7d.3 进程内 ORC
+
+[阶段结果](../../docs/stage-7d3.md)区分进程内探针、真实 CLI、常驻命中与连续编辑。离线复核六份正式记录只需 Python 标准库和仓库中的用例，逐项检查工具身份、原始数据摘要、独立激励、顺序、计划命中与计时分项。附带的 `bridge.csv` 是两种已撤回试改的探索数据，单独保留。
+
+```sh
+python3 -m experiments.stage7d.summary_3 docs/measurements/stage-7d3
+python3 -m unittest discover -s experiments/stage7d -t .
+```
+
+以下在 Linux x86-64 用 Bash 从仓库根执行。需要 Rust、Python 3.10+、GNU time、Git、taskset、readelf 和共享版 LLVM 21。若工具名带版本，先设 `export LLVM_CONFIG=llvm-config-21`。动态加载器需要能找到 libLLVM。默认版和静态版无需安装 LLVM。静态基线沿用 7d.2f 的 `7916a35`，本阶段编译器及探针可从 `55a5981` 取回。用新的输出目录，核号按本机调整。双 RTL 对照还需 Icarus。
+
+```sh
+set -e
+out="$PWD/target/stage7d3"
+cpu=13
+triple=x86_64-unknown-linux-gnu
+mkdir -p "$out"/{jit,static,results,old}
+jit="$out/jit"
+plain="$out/static"
+data="$out/results"
+cargo test --locked --all-targets
+cargo test --locked --all-targets --features llvm-orc
+cargo build --locked --release --features llvm-orc --bin xdl --example orc_replay --example orc_edits
+cp target/release/{xdl,examples/orc_replay,examples/orc_edits} "$jit/"
+LLVM_CONFIG=/does/not/exist RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xdl
+cp "target/$triple/release/xdl" "$plain/"
+git archive 7916a35 | tar -xC "$out/old"
+(
+    cd "$out/old"
+    RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xdl
+    cp "target/$triple/release/xdl" .
+)
+if readelf -lW "$plain/xdl" | grep INTERP || readelf -dW "$plain/xdl" | grep NEEDED; then exit 1; fi
+readelf -dW "$jit/xdl" | grep LLVM
+(
+    empty=$(mktemp -d)
+    cp "$plain/xdl" examples/blink/{next.xdl,short.jsonl} "$empty/"
+    cd "$empty"
+    env -i ./xdl next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim short.jsonl
+)
+python3 -m experiments.stage7d.check_orc --compiler "$jit/xdl" --standalone "$plain/xdl"
+python3 -m experiments.stage7d.check_formats --baseline "$out/old/xdl" --compiler "$plain/xdl"
+for test in check_session check_bundles widths; do
+    python3 -m "experiments.stage7d.$test" --compiler "$plain/xdl"
+done
+```
+
+同一 CPU 上顺序采集。`replay` 的首次及复用均执行整个批次，`feedback` 比较有预期的文件重放和真实 V1，`edits` 单独核对编辑后重建范围。`session6` 和 `session40` 每轮各 25 次变更，分别运行 6 和 40 轮。`short` 保留静态版原有的前两条结果口径。
+
+```sh
+taskset -c "$cpu" python3 -m experiments.stage7d.orc_measure --compiler "$jit/xdl" --probe "$jit/orc_replay" --rounds 10 --csv "$data/replay.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.orc_feedback --compiler "$jit/xdl" --standalone "$plain/xdl" --rounds 12 --csv "$data/feedback.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.orc_edits --probe "$jit/orc_edits" --rounds 10 --csv "$data/edits.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.short --baseline "$out/old/xdl" --candidate "$plain/xdl" --rounds 404 --csv "$data/short.csv"
+for rounds in 6 40; do
+    taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$jit/xdl" --engine orc --rounds "$rounds" --csv "$data/session$rounds.csv"
+done
+python3 -m experiments.stage7d.summary_3 "$data"
+```
+
 ## 配对复测
 
 若原六组中出现大幅波动，保留原始数据，另跑一次完整 `profile`，再用两个版本的无插桩 `profile_replay` 交错复测。每组十对，各有五次旧版先跑和五次新版先跑。用相同预解码输入，检查全部样本。`paired.csv` 保留两边的二进制与激励摘要，报告每对内核耗时之比的中位数减一。
