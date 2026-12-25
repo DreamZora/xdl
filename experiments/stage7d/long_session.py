@@ -58,7 +58,7 @@ class Snapshot:
     stride: int = 1
     leaf: str = "Counter.xdl"
 
-    def vectors(self, phase):
+    def vectors(self, phase, engine=None):
         text, trace = [], []
         mismatch = None
         for i, (pins, after, old) in enumerate(pair_vectors(self.width, self.stride, self.invert), 1):
@@ -79,16 +79,19 @@ class Snapshot:
             if not mismatch:
                 trace.append(dict(sample=i, before=old if i > 1 else None, after=after))
         if not mismatch:
-            trace.append(dict(engine="interpreter", status="ok", checked=self.count, samples=self.count))
+            trace.append(dict(engine=engine or "interpreter", status="ok",
+                              checked=self.count, samples=self.count))
         return "".join(text), trace, mismatch
 
-    def inputs(self, phase):
-        vectors, trace, mismatch = self.vectors(phase)
+    def inputs(self, phase, engine=None):
+        vectors, trace, mismatch = self.vectors(phase, engine)
         libs = ["Lane.xdl", self.leaf]
         if "Invert.xdl" in self.files:
             libs.append("Invert.xdl")
         message = dict(version=1, top="Pair.xdl", libs=libs, params=dict(W=self.width), emit=EMIT,
                        timing=["Pair.xdlt", "wide.xdlt"], sim="run.jsonl")
+        if engine is not None:
+            message["engine"] = engine
         return self.files | {"run.jsonl": vectors}, message, trace, mismatch
 
 
@@ -243,7 +246,7 @@ def identity(i, step, files, message):
                 fault_index=FAULT if step.phase else "", **cache)
 
 
-def rows(binary, rounds):
+def rows(binary, rounds, engine=None):
     command = [binary, "--session-v1"]
     with TemporaryDirectory() as tmp:
         work = {mode: Path(tmp) / mode for mode in ("cold", "warm")}
@@ -253,7 +256,7 @@ def rows(binary, rounds):
         with launch(work["warm"], command) as warm:
             try:
                 for i, step in enumerate(sequence(rounds)):
-                    files, message, trace, mismatch = step.snapshot.inputs(step.phase)
+                    files, message, trace, mismatch = step.snapshot.inputs(step.phase, engine)
                     row = identity(i, step, files, message)
                     order = ("cold", "warm") if row["first"] == "cold" else ("warm", "cold")
                     results = {}
@@ -295,14 +298,16 @@ def memory(status, label):
     return int(value.split()[1])
 
 
-def measure(binary, rounds, path):
+def measure(binary, rounds, path, engine=None):
     binary = binary.resolve(strict=True)
     cpu = next(s.split(":", 1)[1].strip() for s in Path("/proc/cpuinfo").read_text().splitlines()
                if s.startswith("model name"))
     meta = dict(compiler=digest(binary), version=version(binary, "--version"), protocol=1, processor=cpu,
                 rounds=rounds, cpus=sorted(os.sched_getaffinity(0)), kernel=platform.release(),
                 python=platform.python_version())
-    data = list(rows(binary, rounds))
+    if engine is not None:
+        meta["engine"] = engine
+    data = list(rows(binary, rounds, engine))
     if meta["compiler"] != digest(binary):
         raise ValueError("compiler changed during measurement")
     with path.open("w", newline="") as stream:
@@ -315,6 +320,9 @@ def measure(binary, rounds, path):
 
 def validate(path):
     meta = json.loads(path.with_suffix(".json").read_text())
+    engine = meta.get("engine")
+    if "engine" in meta and engine not in ("interpreter", "orc"):
+        raise ValueError("invalid session engine")
     rounds = meta["rounds"]
     if (rounds < 4 or rounds % 2 or meta["protocol"] != 1
             or not re.fullmatch("[0-9a-f]{64}", meta["compiler"])
@@ -328,7 +336,7 @@ def validate(path):
     previous_hwm = 0
     seen = {}
     for i, (row, step) in enumerate(zip(data, sequence(rounds), strict=True)):
-        files, message, _, _ = step.snapshot.inputs(step.phase)
+        files, message, _, _ = step.snapshot.inputs(step.phase, engine)
         expected = identity(i, step, files, message)
         for key in expected.keys() | set(CACHE):
             if row[key] != str(expected.get(key, "")):
@@ -371,6 +379,7 @@ def print_summary(data):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path)
+    cli.add_argument("--engine", choices=("interpreter", "orc"))
     cli.add_argument("--rounds", type=int, default=6)
     out = cli.add_mutually_exclusive_group(required=True)
     out.add_argument("--csv", type=Path)
@@ -383,7 +392,7 @@ def main():
     for target in (args.csv, args.csv.with_suffix(".json")):
         if target.exists() and target.samefile(args.compiler):
             cli.error("output would overwrite the compiler")
-    measure(args.compiler, args.rounds, args.csv)
+    measure(args.compiler, args.rounds, args.csv, args.engine)
     summary(args.csv)
 
 

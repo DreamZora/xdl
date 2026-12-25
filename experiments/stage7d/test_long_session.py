@@ -13,6 +13,21 @@ from . import summary_2e
 
 
 class LongSession(unittest.TestCase):
+    def test_engine_changes_completion_and_snapshot_but_not_observations(self):
+        for i, step in enumerate(run.sequence(1)):
+            snap = step.snapshot
+            old, msg, trace, event = snap.inputs(step.phase)
+            new, request, native, mismatch = snap.inputs(step.phase, "orc")
+            self.assertEqual(new, old)
+            self.assertEqual(request, msg | {"engine": "orc"})
+            self.assertEqual(mismatch, event)
+            if not event:
+                self.assertEqual(native[-1], trace[-1] | {"engine": "orc"})
+                native, trace = native[:-1], trace[:-1]
+            self.assertEqual(native, trace)
+            self.assertNotEqual(run.identity(i, step, old, msg)["snapshot_sha256"],
+                                run.identity(i, step, new, request)["snapshot_sha256"])
+
     def test_snapshots_continue_across_rounds(self):
         steps = list(run.sequence(4))
         self.assertEqual(len(steps), 101)
