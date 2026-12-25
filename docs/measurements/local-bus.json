@@ -1,0 +1,41 @@
+{
+  "compiler_sha256": "2a8e47defdf117c0ce97332185a19bcd503fe5b1a7e2ae084dc0dc3108bc03f5",
+  "faults": {
+    "hidden_error": "LocalBus.xdl:29:27: E_MISMATCH: sample 33 phase=after signal=rsp_error expected=1 actual=0 inputs={\"addr\":4100,\"req_valid\":1,\"rsp_ready\":1,\"rst\":0,\"size_code\":2,\"strb\":15,\"wdata\":1,\"write_en\":1} in LocalBus {} (end column 28)",
+    "missed_clear": "LocalBus.xdl:31:30: E_MISMATCH: sample 22 phase=after signal=image expected=0 actual=2712862676 inputs={\"addr\":4100,\"req_valid\":1,\"rsp_ready\":1,\"rst\":0,\"size_code\":2,\"strb\":15,\"wdata\":0,\"write_en\":0} in LocalBus {} (end column 35)",
+    "repeated_accept": "LocalBus.xdl:31:30: E_MISMATCH: sample 4 phase=after signal=image expected=2712847316 actual=2712862676 inputs={\"addr\":4097,\"req_valid\":1,\"rsp_ready\":0,\"rst\":0,\"size_code\":0,\"strb\":2,\"wdata\":65280,\"write_en\":1} in LocalBus {} (end column 35)",
+    "wrong_payload": "LocalBus.xdl:31:30: E_MISMATCH: sample 3 phase=after signal=image expected=2712847316 actual=4096 inputs={\"addr\":4096,\"req_valid\":1,\"rsp_ready\":1,\"rst\":0,\"size_code\":2,\"strb\":15,\"wdata\":2712847316,\"write_en\":1} in LocalBus {} (end column 35)"
+  },
+  "invalid": {
+    "direction": "LocalBus.xdl:19:13: E_PORT: LocalDevice has no input error binding LocalBus.device to LocalDevice (LocalDevice.xdl:1:8) in LocalBus {} (end column 18)",
+    "missing": "LocalBus.xdl:17:14: E_PORT: device missing inputs [\"size_code\"] binding LocalBus.device to LocalDevice (LocalDevice.xdl:1:8) in LocalBus {} (end column 20)",
+    "width": "LocalBus.xdl:19:64: E_TYPE: expected Uint(4), got Uint(2) for device.strb at LocalDevice.xdl:4:8 binding LocalBus.device to LocalDevice (LocalDevice.xdl:1:8) in LocalBus {} (end column 73)"
+  },
+  "nodes": {
+    "LocalBus": 39,
+    "LocalDevice": 193
+  },
+  "rtl": {
+    "sv": {
+      "cells": 349,
+      "flip_flops": 82,
+      "rtl_bytes": 4732
+    },
+    "v": {
+      "cells": 349,
+      "flip_flops": 82,
+      "rtl_bytes": 6410
+    }
+  },
+  "samples": 3129,
+  "sources": {
+    "LocalBus.xdl": "06927ae367eb62609ea217086138c5633fd615b3135aab1d6c5e94d1a670fdb2",
+    "LocalDevice.xdl": "982c25283a083c657597f75ccc990b68e45c84ab4c36aa3639d8ae6d402d2512"
+  },
+  "vectors_sha256": "80bcc6eb09f7092f40a46b2bdf9ad0a3fb7c115ad2085d2decd7aed2b847c1b1",
+  "versions": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ]
+}

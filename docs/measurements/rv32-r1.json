@@ -1,0 +1,133 @@
+{
+  "compiler_sha256": "2a8e47defdf117c0ce97332185a19bcd503fe5b1a7e2ae084dc0dc3108bc03f5",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "diagnostics": {
+    "overrun": "Probe.xdl:1:74: E_RANGE: invalid slice [32:1] of 32 bits in Probe {} (end column 79)",
+    "bad_width": "Probe.xdl:1:74: E_TYPE: expected Uint(32), got Uint(31) in Probe {} (end column 79)",
+    "variable_bit": "Probe.xdl:1:79: E_CONST: expected a compile-time natural number in Probe {} (end column 80)",
+    "shift": "Probe.xdl:1:77: E_SYNTAX: expected an expression, got > (end column 78)",
+    "write_index": "RegFile.xdl:4:20: E_VECTOR: sample 1: input rd=32 does not fit 5 bits (end column 22)"
+  },
+  "parts": {
+    "Imm32": {
+      "samples": 117,
+      "vectors_sha256": "5b8d12dd1062fa8581c01c833a8d8e854f6f058d51c96993d228a8b1b1236803",
+      "source_sha256": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+      "xdl_lines": 21,
+      "nodes": 96,
+      "sv": {
+        "cells": 185,
+        "dffs": 0,
+        "depth": 10,
+        "rtl_bytes": 1129
+      },
+      "v": {
+        "cells": 185,
+        "dffs": 0,
+        "depth": 10,
+        "rtl_bytes": 2330
+      },
+      "first_error": "Imm32.xdl:16:66: E_MISMATCH: sample 36 phase=after signal=imm expected=4294963202 actual=4294965250"
+    },
+    "Decode32": {
+      "samples": 3063,
+      "vectors_sha256": "13be34b774e57001ee8a598955e052f581d648cdd362731c17e3a399bd7d68ff",
+      "source_sha256": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+      "xdl_lines": 41,
+      "nodes": 278,
+      "sv": {
+        "cells": 276,
+        "dffs": 0,
+        "depth": 23,
+        "rtl_bytes": 2010
+      },
+      "v": {
+        "cells": 276,
+        "dffs": 0,
+        "depth": 23,
+        "rtl_bytes": 2461
+      },
+      "first_error": "Decode32.xdl:15:22: E_MISMATCH: sample 783 phase=after signal=kind expected=27 actual=0"
+    },
+    "Alu32": {
+      "samples": 4160,
+      "vectors_sha256": "ab560182c12718fc3cb06f048e79a1083471c65797f83c2218dc027e7874a48c",
+      "source_sha256": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+      "xdl_lines": 35,
+      "nodes": 180,
+      "sv": {
+        "cells": 1175,
+        "dffs": 0,
+        "depth": 29,
+        "rtl_bytes": 1769
+      },
+      "v": {
+        "cells": 1175,
+        "dffs": 0,
+        "depth": 29,
+        "rtl_bytes": 3562
+      },
+      "first_error": "Alu32.xdl:26:23: E_MISMATCH: sample 174 phase=after signal=y expected=1 actual=0"
+    },
+    "Lane32": {
+      "samples": 320,
+      "vectors_sha256": "11966d5ed61cc662549df9c015fc028d6a73c11873c9f69a61712c33cedfb484",
+      "source_sha256": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+      "xdl_lines": 24,
+      "nodes": 133,
+      "sv": {
+        "cells": 316,
+        "dffs": 0,
+        "depth": 9,
+        "rtl_bytes": 1743
+      },
+      "v": {
+        "cells": 316,
+        "dffs": 0,
+        "depth": 9,
+        "rtl_bytes": 2898
+      },
+      "first_error": "Lane32.xdl:21:25: E_MISMATCH: sample 241 phase=after signal=byte_en expected=8 actual=4"
+    },
+    "RegFile": {
+      "samples": 1187,
+      "vectors_sha256": "2c472ee8544145a1fe64bcef1fe9f09c5ff230399a5c0e9f3b81dafb0b43cce9",
+      "source_sha256": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+      "xdl_lines": 142,
+      "nodes": 591,
+      "sv": {
+        "cells": 3098,
+        "dffs": 992,
+        "depth": 6,
+        "rtl_bytes": 9451
+      },
+      "v": {
+        "cells": 3098,
+        "dffs": 992,
+        "depth": 6,
+        "rtl_bytes": 14613
+      },
+      "first_error": "RegFile.xdl:139:20: E_MISMATCH: sample 34 phase=before signal=q1 expected=0 actual=2"
+    }
+  },
+  "linear_read_control": {
+    "samples": 1187,
+    "vectors_sha256": "2c472ee8544145a1fe64bcef1fe9f09c5ff230399a5c0e9f3b81dafb0b43cce9",
+    "source_sha256": "3e7b99a453357f3b1faacec73e437e0ea652435f97c14a4dec28befe3fd67b75",
+    "xdl_lines": 142,
+    "nodes": 653,
+    "sv": {
+      "cells": 3218,
+      "dffs": 992,
+      "depth": 35,
+      "rtl_bytes": 9477
+    },
+    "v": {
+      "cells": 3218,
+      "dffs": 992,
+      "depth": 35,
+      "rtl_bytes": 11573
+    }
+  }
+}
