@@ -41,3 +41,5 @@ taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$dir/xdl" --ord
 - `profile.csv` 使用同一刺激。Rust 的 `kernel_ns` 来自无插桩库，预解码后逐次调用 `Interpreter::step`，保留完整输出映射。另列内存中工程构建、层次展平与初始化、解码、核对和编码。解码额外含独立预期，编码含完成行。CLI 的 `--sim` 只接收输入，外部核对 JSONL。内存分段不能直接相加预测 CLI 耗时。`pipe_ns` 与 `file_ns` 交错记录相同 CLI 输出到管道或文件，计至进程退出，文件回读和结果比较在计时外，未调用 `fsync`。
 - `instrumented_ns` 在另一份二进制上分解为求值、采样、状态提交与余项 `dispatch_ns`。余项含输入校验、驱动、循环与计时成本。再从复位单独重放，统计分配和重分配请求及新大小总和。该统计不代表存活字节或分配耗时。
 - `edits.csv` 每个负载每轮先恢复初始工程，再依次原样、移动注释、变更逻辑、写错名称、修复。冷热交错，从写入到完整回复解析，冷含进程启动，热复用会话。每轮核对 SV 或首条诊断、重建范围。首轮另查 Verilog-2001 与 IR，计时外执行。热会话只做构建，仿真仍从复位开始。
+
+正式轮次用 `python3 -m experiments.stage7d.summary target/stage7d` 核对候选身份、六组输入摘要、轮次数、求值次数和测量列，输出基准表。它不接受缩减轮数的报告。另按 7c 原命令保留 UART 的逐轮原始数据。
