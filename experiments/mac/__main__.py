@@ -76,7 +76,8 @@ def rtl_check(work, dut, target, case, fault=None):
         raise ValueError(f"{top}: unexpected DFF count {dffs}")
     depth, = re.findall(rf"Longest topological path in {top} \(length=(\d+)\)", log)
     write_dut(work, (work / "net.v").read_text(), "v")
-    simulate(work, case, case.vectors, "v")
+    # A flattened Horner chain can exceed the usual 30 s in event-driven vvp.
+    simulate(work, case, case.vectors, "v", simulation_timeout=120)
     return dict(rtl_bytes=len(dut.encode()), cells=len(cells), dffs=dffs, depth=int(depth))
 
 

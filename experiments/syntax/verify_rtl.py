@@ -68,9 +68,9 @@ class ToolFailure(RuntimeError):
         super().__init__(f"{self.tool} exited with {self.code}\n{result.stdout}")
 
 
-def run(directory, *args):
+def run(directory, *args, timeout=30):
     result = subprocess.run(args, cwd=directory, text=True, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, timeout=30)
+                            stderr=subprocess.STDOUT, timeout=timeout)
     if result.returncode:
         raise ToolFailure(result)
     return result.stdout

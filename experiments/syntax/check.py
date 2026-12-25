@@ -25,15 +25,15 @@ def packed(ports, values):
     return "".join(bits)
 
 
-def run_tb(work, target="sv"):
+def run_tb(work, target="sv", *, simulation_timeout=30):
     # The independent testbench may use SystemVerilog with either DUT language.
     run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", f"dut.{target}", "tb.sv")
-    trace = run(work, "vvp", "sim")
+    trace = run(work, "vvp", "sim", timeout=simulation_timeout)
     if "PASS" not in trace.splitlines():
         raise RuntimeError(f"testbench stopped before checking all vectors\n{trace}")
 
 
-def simulate(work, design, vectors, target="sv"):
+def simulate(work, design, vectors, target="sv", *, simulation_timeout=30):
     inputs = {n: bit_width(kind) for n, kind in design.inputs.items()}
     outputs = {n: bit_width(kind) for n, kind in design.outputs.items()}
     ports = inputs.copy()
@@ -98,7 +98,7 @@ def simulate(work, design, vectors, target="sv"):
     lines.extend([f"{clock} = {idle}; #1;" if clock else "", "end", '$display("PASS");',
                   "$finish;", "end", "endmodule"])
     (work / "tb.sv").write_text("\n".join(lines) + "\n")
-    run_tb(work, target)
+    run_tb(work, target, simulation_timeout=simulation_timeout)
 
 
 def synthesize(work, name, target="sv"):
