@@ -2,6 +2,8 @@
 
 **Rust 0.5.0 已通过单时钟层次验收。** 同一模块使用相同实参时共享一份检查结果和 RTL 定义。每处调用保留独立接线、源码位置和寄存器状态。可以在一个进程中连续编译，修改后仿真从初始状态重新开始。
 
+7a 之后，Rust 增加了[实例输出前向引用与组合环诊断](syntax.md#rust-跨实例接线)。下文保留 7a 的验收范围。
+
 ## 从 Pair 开始
 
 [Pair](../examples/hierarchy/Pair.xdl) 调用两次 [Lane](../examples/hierarchy/Lane.xdl)，各自再调用一个 [Counter](../examples/counter/next.xdl)。默认窄路为 8 位、宽路为 16 位。以下命令从仓库根目录运行。

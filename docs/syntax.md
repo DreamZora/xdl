@@ -130,6 +130,21 @@ outputs   = "emit" tuple ;
 
 状态转移两边都要返回完整元组，单元素也要有括号。整体条件只有一层，字段内可继续使用三元表达式。长度与类型都检查，但同型字段交换不触发类型错误。
 
+## Rust 跨实例接线
+
+同一组合主体或同一 `sync` 块先收集实例的特化签名，随后检查具名输入和表达式。`u.y` 可以读取本块中稍后声明的实例输出，也能在 `u` 自己的输入表达式里使用。`let` 仍从声明后可见。读取子实例输入、未知输出或尚未声明的 `let` 报 `E_NAME`。端口方向、位宽、时钟和复位仍按 [7a 的规则](stage-7a.md)检查。
+
+[两个队列串联](../experiments/hierarchy_probe/Pipe.xdl)时，`a` 读 `b.ready_in`，`b` 读 `a.valid_out` 和 `a.data_out`。交换下面两句不改变传输或延迟。
+
+```xdl
+inst a = Fifo2(clk = clk, rst = rst, valid_in = valid_in, data_in = data_in, ready_out = b.ready_in)
+inst b = Fifo2(clk = clk, rst = rst, valid_in = a.valid_out, data_in = a.data_out, ready_out = ready_out)
+```
+
+如果 `Pass` 直接以 `d` 驱动 `q`，则 `inst a = Pass(d = b.q)` 和 `inst b = Pass(d = a.q)` 构成组合环。编译时报 `E_COMB_LOOP`，按读取方向列出 `a.q → a.d → b.q → b.d → a.q` 及源码位置。若 `q` 由寄存器驱动，读取的是旧状态，当前组合路径到此结束。递归实例化仍报 `E_CYCLE`。
+
+[当前检查](../src/project/connections.rs)按信号和端口跟踪依赖，包括选择器两臂。它可能拒绝只有拆到单比特或证明条件互斥才知道无环的写法。可先将互不依赖的字段拆成具名端口。极长环路的诊断在约 64 KiB 处标明截断，仍返回失败。握手协议本身对组合依赖的额外限制需要独立验收。
+
 ## 范围
 
 首轮对照之后已加入同域 RAM 和有握手的跨域队列。通用动态索引、有符号数、自动调度和完整四态语义仍待定义。现有[输出器](compiler-evaluation.md#第四阶段输出规划)支持两种 RTL、字级 RTLIL 和通用门网表，另有[二态本机仿真](native.md)。原型的 Python 实现不限制正式编译器的实现语言。
