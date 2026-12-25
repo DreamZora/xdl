@@ -101,16 +101,20 @@ def summary(path):
                 raise ValueError(f"{case}: plan changed between rounds")
 
     table(["负载", "首次建模 µs 重建 / 共享", "重复建模 µs 重建 / 共享",
-           "重复建模配对变化", "第二次内核 ms 重建 / 共享"])
+           "重复建模配对变化", "第二次内核 ms 重建 / 共享", "第二次建模与内核合计变化"])
     for case in CASES:
         rows = groups[case,]
 
         def pair(key, scale=1):
             return " / ".join(f"{ms(rows, m+'_'+key)*scale:.3f}" for m in MODES)
 
+        def total(row, mode):
+            return sum(int(row[f"{mode}_2_{t}"]) for t in TIMES)
+
         change = median(int(r["shared_2_model_ns"])/int(r["fresh_2_model_ns"]) for r in rows) - 1
+        combined = median(total(r, "shared")/total(r, "fresh") for r in rows) - 1
         line(case, pair("1_model_ns", 1000), pair("2_model_ns", 1000),
-             f"{change:+.1%}", pair("2_kernel_ns"))
+             f"{change:+.1%}", pair("2_kernel_ns"), f"{combined:+.1%}")
     return groups
 
 

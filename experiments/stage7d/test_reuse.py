@@ -70,7 +70,9 @@ class Reuse(unittest.TestCase):
                     r.summary(path)
                 return out.getvalue()
 
-            self.assertEqual(summarize(rows).count("-75.0%"), 10)
+            output = summarize(rows)
+            self.assertEqual(output.count("-75.0%"), 10)
+            self.assertEqual(output.count("-37.5%"), 10)
             for key, value in (("first", "shared"), ("arithmetic", "biguint"),
                                ("slots", 61), ("vector_sha256", "bad")):
                 with self.subTest(key=key), self.assertRaises(ValueError):
