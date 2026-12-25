@@ -57,6 +57,16 @@ impl Request {
         if req.sim.is_some() && req.events.is_some() {
             return Err("sim and events are mutually exclusive".into());
         }
+        for name in req.params.keys() {
+            let mut chars = name.chars();
+            if !chars
+                .next()
+                .is_some_and(|c| c == '_' || c.is_ascii_alphabetic())
+                || !chars.all(|c| c == '_' || c.is_ascii_alphanumeric())
+            {
+                return Err(format!("invalid parameter name {name:?}"));
+            }
+        }
         let mut inputs = BTreeSet::new();
         for input in req.sources().chain(&req.timing).chain(req.stimulus()) {
             if input.is_empty() || input == "-" || !inputs.insert(input) {
@@ -232,13 +242,25 @@ fn request(project: &mut Project, line: &[u8]) -> Reply {
     let mut trace = None;
     let fields = (|| {
         let req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
+        let timing: BTreeSet<_> = req.timing.iter().map(String::as_str).collect();
+        let mut selected = BTreeSet::new();
         let snapshot = Snapshot::load(&req, |name| {
-            std::fs::read_to_string(name).map_err(|e| {
-                let mut reply = failure("E_IO", &format!("{name}: {e}"));
+            let constraint = timing.contains(name);
+            let io_error = |e: io::Error| {
+                let code = if constraint { "E_TIMING_FILE" } else { "E_IO" };
+                let mut reply = failure(code, &format!("{name}: {e}"));
                 reply["diagnostic"]["primary"] =
                     json!({"file":name,"line":1,"column":1,"end_column":1});
                 reply
-            })
+            };
+            // A saved manifest must be unambiguous without the original filesystem.
+            if constraint && !selected.insert(std::fs::canonicalize(name).map_err(io_error)?) {
+                return Err(failure(
+                    "E_REQUEST",
+                    &format!("duplicate timing file {name}"),
+                ));
+            }
+            std::fs::read_to_string(name).map_err(io_error)
         })?;
         snapshot.execute(project, &req, &mut trace).map_err(|e| {
             let mut reply = diagnostic(&req, e);

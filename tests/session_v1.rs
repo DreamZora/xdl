@@ -129,6 +129,8 @@ fn rejects_invalid_json_and_duplicate_fields_then_accepts_exact_wide_integers() 
         r#"{"version":1,"top":"missing","params":{"W":"8"}}"#,
         r#"{"version":1,"top":"missing","params":{"W":null}}"#,
         r#"{"version":1,"top":"missing","params":null}"#,
+        r#"{"version":1,"top":"examples/blink/next.xdl","capture":true,"params":{"$serde_json::private::Number":1}}"#,
+        r#"{"version":1,"top":"examples/blink/next.xdl","params":{"1W":1}}"#,
         r#"{"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":1237940039285380274899124224},"emit":["ir"]}"#,
         r#"{"version":1,"top":"examples/blink/next.xdl"}"#,
     ];
@@ -149,6 +151,28 @@ fn rejects_invalid_json_and_duplicate_fields_then_accepts_exact_wide_integers() 
     assert_eq!(check["ok"], true);
     assert_eq!(check["artifacts"], json!({}));
     assert!(check.get("trace").is_none());
+}
+
+#[test]
+fn timing_aliases_are_rejected_and_missing_constraints_keep_their_own_code() {
+    let request = |timing: Value| {
+        json!({"version":1,"top":PAIR,"libs":[LANE,COUNTER],
+        "capture":true,"timing":timing,"emit":["timing"]})
+        .to_string()
+    };
+    let replies = exchange(
+        &[
+            &request(json!([BOARD, format!("./{BOARD}")])),
+            &request(json!(["missing.xdlt"])),
+            &request(json!([BOARD])),
+        ],
+        1,
+    );
+    assert_eq!(replies[0]["diagnostic"]["code"], "E_REQUEST");
+    assert_eq!(replies[1]["diagnostic"]["code"], "E_TIMING_FILE");
+    assert_eq!(replies[1]["diagnostic"]["primary"]["file"], "missing.xdlt");
+    assert!(replies.iter().all(|r| r.get("bundle").is_none()));
+    assert_eq!(replies[2]["ok"], true);
 }
 
 #[test]
