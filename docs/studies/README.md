@@ -13,7 +13,7 @@
 | 如何接入原语而不改核心 | [AMD、Altera、Lattice 样例](primitives-vendors.md) · [OpenTitan、FuseSoC、Amaranth 与 Yosys 实现](primitives-tools.md) | [自定义原语包](../primitives.md)区分接口、实现、任务视图、引脚和证据 |
 | 怎样从波形或 RTL 找回代码 | [Chisel 与 CIRCT](chisel-rtl.md) · [SpinalHDL](spinal-rtl.md) | [源码位置注释和局部命名已接入](../rtl-readability.md)，物理引脚映射待实现 |
 
-本地独立复现了[假路径掩盖违例](../../experiments/sta_probe/README.md)、[同一网表更换三套 Liberty](../../experiments/sta_probe/ihp/README.md)和[直接绑定使能导致复位失效](../../experiments/primitive_probe/README.md)。Rust 已接入[单模块主钟约束](../stage-6c.md)。器件扩展、物理时序分析和原语包尚未集成。
+本地独立复现了[假路径掩盖违例](../../experiments/sta_probe/README.md)、[同一网表更换三套 Liberty](../../experiments/sta_probe/ihp/README.md)和[直接绑定使能导致复位失效](../../experiments/primitive_probe/README.md)。Rust 已接入[单模块主钟约束](../stage-6c.md)和[层次绑定与接口预算](../stage-7b.md)。器件扩展、物理时序分析和原语包尚未集成。
 
 ## 哪些项目回答了哪些问题
 
@@ -90,7 +90,7 @@
 | [3 已完成](../storage.md) | 明确 RAM、有限队列和跨域协议 | RAM 三种读模式，同步队列深度 1、2、3、5、8、9，确认桥和异步队列按握手验收。已记录综合结构并重放 16 份通用网表 |
 | [4 原型已完成](../compiler-evaluation.md#第四阶段输出规划) | 双格式 RTL、字级 RTLIL、直接门级、二态本机仿真与代理修复 | 两种 RTL、两种 `.il` 与本机路径各通过 108 组共同配置。已记录[四路综合与网表重放](../backend-measurements.md)、[仿真吞吐](../native-benchmark.md)与[代理首稿](../agent-trials.md) |
 
-[第五阶段 Rust 首版](../stage-5.md#第五阶段结果)已交付。[6a 二态短测](../stage-6a.md)与 [6b 多时钟事件与复位](../stage-6b.md)已由解释器和双格式 RTL 分别验收。另有[可选 ORC 实测](../../experiments/orc/MEASURE.md#6b-首轮结果)。[6c 主钟检查](../stage-6c.md#实测结果)已验收，[7a 单时钟层次与增量编译](../stage-7a.md)已完成。按[后续工作计划](../roadmap.md)从 7b 约束随实例绑定继续。
+[第五阶段 Rust 首版](../stage-5.md#第五阶段结果)已交付。[6a 二态短测](../stage-6a.md)与 [6b 多时钟事件与复位](../stage-6b.md)已由解释器和双格式 RTL 分别验收。另有[可选 ORC 实测](../../experiments/orc/MEASURE.md#6b-首轮结果)。[6c 主钟检查](../stage-6c.md#实测结果)已验收，[7a 单时钟层次与增量编译](../stage-7a.md)和 [7b 约束随实例绑定](../stage-7b.md)已完成。按[后续工作计划](../roadmap.md)继续 7c 的队列与串口发送器验收。
 
 评价 AI 迭代时从**保存编辑到首次得到通过独立验收的结果**计时。给模型固定版本、预算和可见反馈，分开测从零生成、定位错误与局部修复。保留首稿及一次反馈后的结果。对同一任务总数分别报告首次编译、首次行为正确和一次修复后累计正确率。记录模型用时、工具等待、输入输出 token 和失败成本。额外多次采样的成绩单列。
 

@@ -61,7 +61,7 @@ python3 -m unittest discover -s experiments/stage6c -t .
 python3 -m experiments.stage6c --compiler target/release/xdl --json target/6c.json
 ```
 
-外置约束不得改变硬件图、双格式 RTL 或仿真结果。L0 不执行静态时序分析，不创建假路径。层次连接与接口预算在 [7b](roadmap.md#第七阶段验收) 验收。
+外置约束不得改变硬件图、双格式 RTL 或仿真结果。L0 不执行静态时序分析，不创建假路径。层次连接与接口预算已在 [7b](stage-7b.md) 验收。
 
 ## 实测结果
 
