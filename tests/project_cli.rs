@@ -63,10 +63,11 @@ fn project_binding_is_independent_of_library_order() {
     let missing = failure(command(&[TOP]).output().unwrap(), "E_MODULE");
     let rows = exchange(&[TOP], &["--session"], "{}", 1);
     assert_eq!(rows[0]["error"], missing);
-    failure(
-        command(PAIR).args(["--emit", "timing"]).output().unwrap(),
-        "E_TIMING_UNSUPPORTED",
-    );
+    let timing = command(PAIR).args(["--emit", "timing"]).output().unwrap();
+    assert!(timing.status.success(), "{timing:?}");
+    let report: Value = serde_json::from_slice(&timing.stdout).unwrap();
+    assert_eq!(report["unconstrained_clocks"], json!(["clk"]));
+    assert_eq!(report["sta"], "not_run");
 }
 
 #[test]

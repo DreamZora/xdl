@@ -100,14 +100,7 @@ impl Files {
             "ir" if self.libraries.is_empty() => xdl::dump(&root.design),
             "ir" => build.dump(),
             "signature" => build.signature(),
-            "timing" if build.definitions.len() > 1 => {
-                return Err(self.diagnostic(xdl::Error::new(
-                    root.design.at,
-                    "E_TIMING_UNSUPPORTED",
-                    "hierarchical timing reports require instance binding (7b)",
-                )));
-            }
-            "timing" => root.timing_json(),
+            "timing" => build.timing_json(),
             _ => Value::String(
                 build
                     .rtl(target, comments, simulation)

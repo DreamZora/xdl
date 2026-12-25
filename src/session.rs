@@ -73,7 +73,8 @@ fn request(project: &mut Project, files: &Files, line: &[u8]) -> Result<Value, S
     }
     let build = files.build(project, &req.params)?;
     let mut reply = json!({
-        "ok": true, "top": build.top, "rebuilt": build.rebuilt, "reused": build.reused
+        "ok": true, "top": build.top, "rebuilt": build.rebuilt, "reused": build.reused,
+        "timing_rebound":build.timing_rebound
     });
     if emit != "check" {
         reply[emit] = files.artifact(&build, emit, !req.no_source_comments, false)?;
