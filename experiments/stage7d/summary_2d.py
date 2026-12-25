@@ -8,8 +8,17 @@ from statistics import median
 from . import paired, plans, reuse, summary_2a
 from .cases import SUITES, workloads
 from .profile import DISPATCH_PARTS
-from .sampling import CASES, PARTS, expected_arithmetic
+from .sampling import BUILDS, CASES, PARTS, expected_arithmetic
 from .summary import line, read, table
+
+# Each edge names the baseline and candidate revisions in the reproduction recipe.
+PAIRS = {"compact": ("old", "compact"), "compiled": ("compact", "compiled"),
+         "cache": ("compiled", "nested"), "dispatch": ("nested", "new"),
+         "retained": ("compiled", "new"), "overall": ("old", "new"),
+         "layout-default": ("compiled", "new"),
+         "layout-compiled": ("compiled", "sorted-compiled"),
+         "layout-new": ("new", "sorted-new"),
+         "layout-paired": ("sorted-compiled", "sorted-new")}
 
 
 def load(path):
@@ -60,20 +69,28 @@ def check_shapes(results, reused):
         final = shape("overall", "candidate")
         if (shape("compact", "candidate") != shape("compiled", "baseline")
                 or shape("compiled", "candidate") != final
+                or any(shape(name, side) != final for name in PAIRS
+                       if name not in ("compact", "compiled", "overall") for side in BUILDS)
                 or (shared["nodes"], shared["slots"], shared["instructions"]) != final):
             raise ValueError(f"{case}: inconsistent execution plans")
 
 
+def check_probes(pairs, shared):
+    identities = {"new": shared["probe"]}
+    for name, versions in PAIRS.items():
+        meta = pairs[name]
+        for side, version in zip(BUILDS, versions):
+            if (identities.setdefault(version, meta[side]) != meta[side]
+                    or meta["encoded_bytes"] != shared["encoded_bytes"]):
+                raise ValueError(f"{name}: inconsistent {version} probe or encoded sizes")
+
+
 def summary(root):
-    compact, compiled, overall, shared = [load(root / name) for name in
-                                         ("compact", "compiled", "overall", "reuse")]
-    if (compact["candidate"] != compiled["baseline"] or compact["baseline"] != overall["baseline"]
-            or overall["candidate"] != shared["probe"]
-            or any(data["encoded_bytes"] != overall["encoded_bytes"]
-                   for data in (compact, compiled, shared))):
-        raise ValueError("inconsistent plan comparison probes or encoded sizes")
+    pairs = {name: load(root / name) for name in PAIRS}
+    check_probes(pairs, load(root / "reuse"))
+    overall = pairs["overall"]
     results = {}
-    for name in ("compact", "compiled", "overall"):
+    for name in PAIRS:
         print(f"\n### {name}\n")
         results[name] = plans.summary(root / f"{name}.csv")
     print("\n### 共享特化\n")

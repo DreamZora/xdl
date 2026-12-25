@@ -1,7 +1,7 @@
 {
   "baseline": "4bae618808fad2a701cdad9801074ee465549572774d972072151dfb1db29427",
-  "candidate": "5e3ac83ed2974712b8ec73f9765e7875ea35f74060a9f55a9be12c0f2fb65b27",
-  "csv_sha256": "c0c2961a75669b882f5e58cdc03de62f955ae6f0dd0380f507dec1077ff7ac40",
+  "candidate": "e98aec7284efeb8e7456a21157c87dd4b0e8ea8269241cc34cd39db3a1a01d15",
+  "csv_sha256": "eda3bf6ddff6f379d23a4f76366a85035b76ffac3506638932dba56fd6fa3b70",
   "rounds": 404,
   "sources": {
     "examples/adder/next.xdl": "e0081f86cd6778ea3ecfea6641762213d3104fc43494f956deaeddfe3260919d",

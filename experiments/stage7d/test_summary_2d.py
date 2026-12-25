@@ -17,12 +17,23 @@ class PlanSummary(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 report.intervals(row | {field: value}, True, 70)
 
+    def test_probe_identity_follows_each_revision_across_runs(self):
+        pairs = {name: dict(baseline=a, candidate=b, encoded_bytes=1)
+                 for name, (a, b) in report.PAIRS.items()}
+        shared = dict(probe="new", encoded_bytes=1)
+        report.check_probes(pairs, shared)
+        pairs["dispatch"]["baseline"] = "compiled"
+        with self.assertRaisesRegex(ValueError, "dispatch"):
+            report.check_probes(pairs, shared)
+
     def test_shapes_agree_across_comparisons(self):
         compact = dict(nodes="11", slots="15", instructions="11")
         final = dict(nodes="11", slots="10", instructions="3")
         groups = {"compact": {("counter", "candidate"): [compact]},
                   "compiled": {("counter", "baseline"): [compact], ("counter", "candidate"): [final]},
                   "overall": {("counter", "candidate"): [final]}}
+        for name in report.PAIRS.keys() - groups.keys():
+            groups[name] = {("counter", side): [final] for side in report.BUILDS}
         with patch.object(report, "CASES", ["counter"]):
             report.check_shapes(groups, {("counter",): [final]})
             with self.assertRaisesRegex(ValueError, "counter"):
