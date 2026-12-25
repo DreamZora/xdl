@@ -101,9 +101,62 @@ impl<'a> Interpreter<'a> {
         &self.circuit.profile
     }
 
+    /// Output slots follow declaration order. Indices are local to this design.
+    pub fn outputs(&self) -> impl ExactSizeIterator<Item = &'a Signal> + '_ {
+        self.circuit.outputs.iter().map(|&(signal, _)| signal)
+    }
+
     /// Advance one active edge, or evaluate one combinational input vector.
     /// Invalid input never advances the state.
     pub fn step(&mut self, inputs: &Values) -> Result<Sample> {
+        let (before, after) = self.advance(inputs, |circuit, _| {
+            circuit
+                .outputs
+                .iter()
+                .map(|(s, id)| (s.name.clone(), circuit.values[*id].clone()))
+                .collect()
+        })?;
+        Ok(Sample { before, after })
+    }
+
+    /// Write into reusable buffers in [Self::outputs] order. Both slices must
+    /// have exactly one slot per output. Returns whether `before` was written.
+    /// The first reset and combinational samples leave `before` untouched.
+    /// Invalid input or buffer lengths change neither state nor output slots.
+    pub fn step_into(
+        &mut self,
+        inputs: &Values,
+        before: &mut [BigUint],
+        after: &mut [BigUint],
+    ) -> Result<bool> {
+        let n = self.circuit.outputs.len();
+        if before.len() != n || after.len() != n {
+            return Err(Error::new(
+                self.circuit.design.at,
+                "E_VECTOR",
+                format!(
+                    "expected {n} output slots per phase, got {} before and {} after",
+                    before.len(),
+                    after.len()
+                ),
+            ));
+        }
+        let (previous, ()) = self.advance(inputs, |circuit, old| {
+            let slots = if old { &mut *before } else { &mut *after };
+            for (slot, &(_, id)) in slots.iter_mut().zip(&circuit.outputs) {
+                slot.clone_from(&circuit.values[id]);
+            }
+        })?;
+        Ok(previous.is_some())
+    }
+
+    // Share validation, old-state evaluation and simultaneous commit across
+    // the owned and caller-buffered interfaces.
+    fn advance<T>(
+        &mut self,
+        inputs: &Values,
+        mut capture: impl FnMut(&Circuit<'a>, bool) -> T,
+    ) -> Result<(Option<T>, T)> {
         self.validate(inputs, false)?;
         let circuit = &mut self.circuit;
         circuit.drive(inputs);
@@ -113,7 +166,7 @@ impl<'a> Interpreter<'a> {
             let reset = inputs[pin].is_one() == d.active_high;
             if self.initialized {
                 circuit.settle();
-                before = Some(circuit.observe());
+                before = Some(circuit.observe(|c| capture(c, true)));
             } else if !reset {
                 return Err(Error::new(
                     d.at,
@@ -136,10 +189,7 @@ impl<'a> Interpreter<'a> {
             }
         }
         circuit.settle();
-        Ok(Sample {
-            before,
-            after: circuit.observe(),
-        })
+        Ok((before, circuit.observe(|c| capture(c, false))))
     }
 
     pub fn validate(&self, values: &Values, outputs: bool) -> Result<()> {
@@ -264,14 +314,10 @@ impl<'a> Circuit<'a> {
         Ok(())
     }
 
-    fn observe(&mut self) -> Values {
+    fn observe<T>(&mut self, capture: impl FnOnce(&Self) -> T) -> T {
         #[cfg(feature = "profile-replay")]
         let start = std::time::Instant::now();
-        let outputs = self
-            .outputs
-            .iter()
-            .map(|(s, id)| (s.name.clone(), self.values[*id].clone()))
-            .collect();
+        let outputs = capture(self);
         #[cfg(feature = "profile-replay")]
         {
             self.profile.observe += start.elapsed();

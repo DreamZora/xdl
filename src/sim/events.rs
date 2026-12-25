@@ -1,7 +1,7 @@
 //! Ordered input changes. Each row describes one instant, including all clocks.
 //! Sample every affected storage element before committing any of their values.
 use super::{Circuit, Values};
-use crate::ir::{Design, Domain, Edge, Id, ResetMode, Role};
+use crate::ir::{Design, Domain, Edge, Id, ResetMode, Role, Signal};
 use crate::{Error, Result};
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
@@ -81,7 +81,8 @@ pub struct EventInterpreter<'a> {
     clocks: Vec<Clock>,
     regs: Vec<Register>,
     unknown: Vec<BigUint>,
-    held: Observed,
+    // The last observation is also the stored output of a closed latch.
+    slots: Vec<Option<BigUint>>,
 }
 
 impl<'a> EventInterpreter<'a> {
@@ -136,16 +137,12 @@ impl<'a> EventInterpreter<'a> {
             }
             unknown[slot] = super::unknown::mask(signal.ty.width());
         }
-        let held = circuit
-            .outputs
-            .iter()
-            .map(|(s, _)| (s.name.clone(), None))
-            .collect();
+        let slots = vec![None; circuit.outputs.len()];
         Ok(Self {
             circuit,
             regs,
             unknown,
-            held,
+            slots,
             clocks: vec![Clock::default(); domains.len()],
             domains,
         })
@@ -155,13 +152,29 @@ impl<'a> EventInterpreter<'a> {
         self.circuit.validate(expected, true, Option::as_ref)
     }
 
+    /// Output slots follow declaration order, including unknown ports.
+    pub fn outputs(&self) -> impl ExactSizeIterator<Item = &'a Signal> + '_ {
+        self.circuit.outputs.iter().map(|&(signal, _)| signal)
+    }
+
     /// An invalid row leaves clock history, release chains and registers intact.
     pub fn event(&mut self, inputs: &Values) -> Result<Observed> {
+        self.event_slots(inputs)?;
+        Ok(self
+            .outputs()
+            .zip(&self.slots)
+            .map(|(s, value)| (s.name.clone(), value.clone()))
+            .collect())
+    }
+
+    /// Borrow the current observation in [Self::outputs] order. A port with
+    /// any unknown bit is `None`. A closed latch retains its last observation.
+    pub fn event_slots(&mut self, inputs: &Values) -> Result<&[Option<BigUint>]> {
         let circuit = &mut self.circuit;
         circuit.validate(inputs, false, |v| Some(v))?;
         if let Some(latch) = &circuit.design.latch {
             if inputs[&latch.gate].is_one() != latch.high {
-                return Ok(self.held.clone());
+                return Ok(&self.slots);
             }
         }
 
@@ -194,19 +207,14 @@ impl<'a> EventInterpreter<'a> {
             }
             circuit.settle_tracked(&mut self.unknown);
         }
-        let after: Observed = circuit
-            .outputs
-            .iter()
-            .map(|(s, id)| {
-                let value = self.unknown[*id]
-                    .is_zero()
-                    .then(|| circuit.values[*id].clone());
-                (s.name.clone(), value)
-            })
-            .collect();
-        if circuit.design.latch.is_some() {
-            self.held.clone_from(&after);
+        for (slot, &(_, id)) in self.slots.iter_mut().zip(&circuit.outputs) {
+            if self.unknown[id].is_zero() {
+                slot.get_or_insert(BigUint::ZERO)
+                    .clone_from(&circuit.values[id]);
+            } else {
+                *slot = None;
+            }
         }
-        Ok(after)
+        Ok(&self.slots)
     }
 }
