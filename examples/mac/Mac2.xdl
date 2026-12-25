@@ -1,0 +1,21 @@
+// Two stages in one synchronous domain. Observe both sides of the handoff.
+module Mac2(
+    in clk: clock, in rst: bit, in load0: bit, in load1: bit,
+    in w0: uint[8], in w1: uint[8], in act: uint[8], in psum: uint[32],
+    out weight0: uint[8], out weight1: uint[8], out act0: uint[8],
+    out act1: uint[8], out sum0: uint[32], out sum1: uint[32]
+) {
+    sync rising(clk) reset high(rst) {
+        inst first = Mac1(clk = clk, rst = rst, load = load0, w = w0,
+                          act = act, psum = psum)
+        inst second = Mac1(clk = clk, rst = rst, load = load1, w = w1,
+                           act = first.act_out, psum = first.sum_out)
+
+        drive weight0 = first.weight
+        drive weight1 = second.weight
+        drive act0 = first.act_out
+        drive act1 = second.act_out
+        drive sum0 = first.sum_out
+        drive sum1 = second.sum_out
+    }
+}
