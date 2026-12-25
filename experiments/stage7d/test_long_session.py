@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from . import long_session as run
+from . import summary_2e
 
 
 class LongSession(unittest.TestCase):
@@ -82,3 +83,15 @@ class LongSession(unittest.TestCase):
                     validate([*rows[:-1], rows[-1] | mutation])
             with self.assertRaises(ValueError):
                 validate(rows[:-1])
+
+    def test_repeat_includes_the_same_initial_build_and_all_first_150_edits(self):
+        rows = [dict(step=i, snapshot_sha256=str(i), response_sha256=str(i))
+                for i in range(1001)]
+        summary_2e.compare(rows[:151], rows)
+        with self.assertRaises(ValueError):
+            summary_2e.compare(rows[:150], rows)
+        for index, key in [(0, "snapshot_sha256"), (150, "response_sha256")]:
+            alternate = rows[:151]
+            alternate[index] = alternate[index] | {key: "different"}
+            with self.assertRaises(ValueError):
+                summary_2e.compare(alternate, rows)

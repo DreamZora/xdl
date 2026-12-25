@@ -344,7 +344,11 @@ def validate(path):
 
 
 def summary(path):
-    first, *edits = validate(path)
+    print_summary(validate(path))
+
+
+def print_summary(data):
+    first, *edits = data
     table(["连续编辑", "次数", "新进程 P50 / P95 µs", "常驻 P50 / P95 µs"])
     for name, selected in [
         ("全部", edits),
