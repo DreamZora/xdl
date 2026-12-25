@@ -24,27 +24,36 @@ pub struct OrcTimings {
     pub compile_ns: u64,
 }
 
+pub(super) fn check_width(design: &crate::ir::Design) -> Result<()> {
+    let types = design
+        .signals
+        .iter()
+        .map(|s| (s.at, s.ty))
+        .chain(design.nodes.iter().map(|n| (n.at, n.ty)));
+    for (at, ty) in types {
+        if ty.width() > 128 {
+            let mut error = Error::new(
+                at,
+                "E_TARGET",
+                format!(
+                    "LLVM ORC supports values up to 128 bits, got {} bits",
+                    ty.width()
+                ),
+            );
+            error.source = Some(design.source.clone());
+            return Err(error);
+        }
+    }
+    Ok(())
+}
+
 impl SimulationPlan {
     pub fn has_orc(&self) -> bool {
         matches!(self.native.get(), Some(Ok(_)))
     }
 
     fn compile_orc(&self) -> Result<Compiled> {
-        let types = self
-            .design
-            .signals
-            .iter()
-            .map(|s| (s.at, &s.ty))
-            .chain(self.design.nodes.iter().map(|n| (n.at, &n.ty)));
-        for (at, ty) in types {
-            if ty.width() > 128 {
-                return Err(Error::new(
-                    at,
-                    "E_TARGET",
-                    "LLVM ORC supports values up to 128 bits",
-                ));
-            }
-        }
+        check_width(&self.design)?;
         // Reuse implicit-edge eligibility, checked operand slots and snapshots.
         let sim = self.interpreter()?;
         let start = Instant::now();
