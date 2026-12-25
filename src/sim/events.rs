@@ -1,6 +1,6 @@
 //! Ordered input changes. Each row describes one instant, including all clocks.
 //! Sample every affected storage element before committing any of their values.
-use super::{Circuit, Values};
+use super::{with_bank, word::State, Bank, Circuit, Values, Word};
 use crate::ir::{Design, Domain, Edge, Id, ResetMode, Role, Signal};
 use crate::{Error, Result};
 use num_bigint::BigUint;
@@ -80,7 +80,6 @@ pub struct EventInterpreter<'a> {
     domains: Vec<&'a Domain>,
     clocks: Vec<Clock>,
     regs: Vec<Register>,
-    unknown: Vec<BigUint>,
     // The last observation is also the stored output of a closed latch.
     slots: Vec<Option<BigUint>>,
 }
@@ -89,7 +88,7 @@ impl<'a> EventInterpreter<'a> {
     /// Compile the state update plan once. The design must come from elaboration.
     pub fn new(design: &'a Design) -> Result<Self> {
         let mut circuit = Circuit::new(design, true)?;
-        let mut unknown = vec![BigUint::ZERO; circuit.values.len()];
+        with_bank!(&mut circuit.bank, state => state.init_unknown());
         // A domain may contain only combinational drives. Like the RTL
         // backend, instantiate a reset chain only if there is state to reset.
         let mut domains = Vec::new();
@@ -121,9 +120,7 @@ impl<'a> EventInterpreter<'a> {
                 Role::SyncLevel { source, .. } => {
                     // Append a private first stage. Both stages read old slots,
                     // even if the source register is also changing this instant.
-                    let meta = circuit.values.len();
-                    circuit.values.push(BigUint::ZERO);
-                    unknown.push(BigUint::one());
+                    let meta = with_bank!(&mut circuit.bank, state => state.add_stage());
                     for (slot, next) in [(meta, slots[source]), (slot, meta)] {
                         regs.push(Register {
                             domain,
@@ -135,17 +132,21 @@ impl<'a> EventInterpreter<'a> {
                 }
                 _ => unreachable!(),
             }
-            unknown[slot] = super::unknown::mask(signal.ty.width());
+            with_bank!(&mut circuit.bank, state => state.uninitialized(slot, signal.ty.width()));
         }
         let slots = vec![None; circuit.outputs.len()];
         Ok(Self {
             circuit,
             regs,
-            unknown,
             slots,
             clocks: vec![Clock::default(); domains.len()],
             domains,
         })
+    }
+
+    /// Numeric values and their unknown-bit masks use the same word size.
+    pub fn arithmetic(&self) -> &'static str {
+        self.circuit.bank.name()
     }
 
     pub fn validate_expected(&self, expected: &Observed) -> Result<()> {
@@ -187,34 +188,46 @@ impl<'a> EventInterpreter<'a> {
         self.clocks = clocks;
 
         circuit.drive(inputs);
-        circuit.settle_tracked(&mut self.unknown);
+        circuit.settle_tracked();
+        let changed =
+            with_bank!(&mut circuit.bank, state => state.commit_events(&self.regs, &actions));
+        if changed {
+            circuit.settle_tracked();
+        }
+        with_bank!(&circuit.bank, state => {
+            for (slot, &(_, id)) in self.slots.iter_mut().zip(&circuit.outputs) {
+                if state.unknown[id].is_zero() {
+                    state.values[id].store(slot.get_or_insert(BigUint::ZERO));
+                } else {
+                    *slot = None;
+                }
+            }
+        });
+        Ok(&self.slots)
+    }
+}
+
+impl<T: Word> State<T> {
+    // Synchronizers may read other state slots directly. Snapshot every
+    // source before updating the first destination, including its mask.
+    fn commit_events(&mut self, registers: &[Register], actions: &[Action]) -> bool {
         let mut writes = Vec::new();
-        for reg in &self.regs {
+        for reg in registers {
             let source = match actions[reg.domain] {
                 Action::Hold => continue,
                 Action::Reset => reg.reset, // synchronizer stages reset to zero
                 Action::Capture => Some(reg.next),
             };
             let (value, unknown) = source
-                .map(|id| (circuit.values[id].clone(), self.unknown[id].clone()))
-                .unwrap_or_default();
+                .map(|id| (self.values[id].clone(), self.unknown[id].clone()))
+                .unwrap_or_else(|| (T::zero(), T::zero()));
             writes.push((reg.slot, value, unknown));
         }
-        if !writes.is_empty() {
-            for (slot, value, unknown) in writes {
-                circuit.values[slot] = value;
-                self.unknown[slot] = unknown;
-            }
-            circuit.settle_tracked(&mut self.unknown);
+        let changed = !writes.is_empty();
+        for (slot, value, unknown) in writes {
+            self.values[slot] = value;
+            self.unknown[slot] = unknown;
         }
-        for (slot, &(_, id)) in self.slots.iter_mut().zip(&circuit.outputs) {
-            if self.unknown[id].is_zero() {
-                slot.get_or_insert(BigUint::ZERO)
-                    .clone_from(&circuit.values[id]);
-            } else {
-                *slot = None;
-            }
-        }
-        Ok(&self.slots)
+        changed
     }
 }

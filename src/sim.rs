@@ -4,13 +4,15 @@
 use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Signal, Type};
 use crate::{Error, Result};
 use num_bigint::BigUint;
-use num_traits::{One, Zero};
+use num_traits::One;
 use std::collections::BTreeMap;
 
 mod events;
 mod hierarchy;
 mod unknown;
+mod word;
 pub use events::{EventInterpreter, Observed};
+use word::{with_bank, Bank, Word};
 
 pub type Values = BTreeMap<String, BigUint>;
 
@@ -43,7 +45,7 @@ struct Circuit<'a> {
     outputs: Vec<(&'a Signal, Id)>,
     // Each Ref reads a resolved input/register slot or a preceding let root.
     references: Vec<Id>,
-    values: Vec<BigUint>,
+    bank: Bank,
     #[cfg(feature = "profile-replay")]
     profile: ReplayProfile,
 }
@@ -101,6 +103,11 @@ impl<'a> Interpreter<'a> {
         &self.circuit.profile
     }
 
+    /// Arithmetic representation selected from this graph's maximum width.
+    pub fn arithmetic(&self) -> &'static str {
+        self.circuit.bank.name()
+    }
+
     /// Output slots follow declaration order. Indices are local to this design.
     pub fn outputs(&self) -> impl ExactSizeIterator<Item = &'a Signal> + '_ {
         self.circuit.outputs.iter().map(|&(signal, _)| signal)
@@ -110,11 +117,9 @@ impl<'a> Interpreter<'a> {
     /// Invalid input never advances the state.
     pub fn step(&mut self, inputs: &Values) -> Result<Sample> {
         let (before, after) = self.advance(inputs, |circuit, _| {
-            circuit
-                .outputs
-                .iter()
-                .map(|(s, id)| (s.name.clone(), circuit.values[*id].clone()))
-                .collect()
+            with_bank!(&circuit.bank, state => circuit.outputs.iter()
+                .map(|(s, id)| (s.name.clone(), state.values[*id].snapshot()))
+                .collect())
         })?;
         Ok(Sample { before, after })
     }
@@ -143,9 +148,11 @@ impl<'a> Interpreter<'a> {
         }
         let (previous, ()) = self.advance(inputs, |circuit, old| {
             let slots = if old { &mut *before } else { &mut *after };
-            for (slot, &(_, id)) in slots.iter_mut().zip(&circuit.outputs) {
-                slot.clone_from(&circuit.values[id]);
-            }
+            with_bank!(&circuit.bank, state => {
+                for (slot, &(_, id)) in slots.iter_mut().zip(&circuit.outputs) {
+                    state.values[id].store(slot);
+                }
+            });
         })?;
         Ok(previous.is_some())
     }
@@ -178,10 +185,12 @@ impl<'a> Interpreter<'a> {
             // in the node array, never a direct alias of a mutable state slot.
             #[cfg(feature = "profile-replay")]
             let start = std::time::Instant::now();
-            let (nodes, signals) = circuit.values.split_at_mut(circuit.design.nodes.len());
-            for &(slot, initial, next) in &self.registers {
-                signals[slot - nodes.len()].clone_from(&nodes[if reset { initial } else { next }]);
-            }
+            with_bank!(&mut circuit.bank, state => {
+                let (nodes, signals) = state.values.split_at_mut(circuit.design.nodes.len());
+                for &(slot, initial, next) in &self.registers {
+                    signals[slot - nodes.len()].clone_from(&nodes[if reset { initial } else { next }]);
+                }
+            });
             self.initialized = true;
             #[cfg(feature = "profile-replay")]
             {
@@ -226,7 +235,7 @@ impl<'a> Circuit<'a> {
             inputs: vec![],
             outputs: vec![],
             references: vec![0; count],
-            values: vec![BigUint::ZERO; count + design.signals.len()],
+            bank: Bank::new(design),
             #[cfg(feature = "profile-replay")]
             profile: ReplayProfile::default(),
         };
@@ -262,7 +271,9 @@ impl<'a> Circuit<'a> {
                     }
                     sim.references[id] = slot;
                 }
-                Op::Const(value) => sim.values[id].clone_from(value),
+                Op::Const(value) => {
+                    with_bank!(&mut sim.bank, state => state.values[id].load(value))
+                }
                 _ => (),
             }
         }
@@ -270,9 +281,11 @@ impl<'a> Circuit<'a> {
     }
 
     fn drive(&mut self, inputs: &Values) {
-        for (s, id) in &self.inputs {
-            self.values[*id].clone_from(&inputs[&s.name]);
-        }
+        with_bank!(&mut self.bank, state => {
+            for (s, id) in &self.inputs {
+                state.values[*id].load(&inputs[&s.name]);
+            }
+        });
     }
 
     /// Validate a complete named interface, including bit ranges and extras.
@@ -328,51 +341,7 @@ impl<'a> Circuit<'a> {
     fn settle(&mut self) {
         #[cfg(feature = "profile-replay")]
         let start = std::time::Instant::now();
-        let nodes = &self.design.nodes;
-        for (id, node) in nodes.iter().enumerate() {
-            let v = &self.values;
-            let width = node.ty.width();
-            let result = match node.op {
-                Op::Const(_) => continue,
-                Op::Ref(_) => v[self.references[id]].clone(),
-                Op::Not(a) => BigUint::from(v[a].is_zero()),
-                Op::Mux(c, a, b) => v[if v[c].is_zero() { b } else { a }].clone(),
-                Op::Slice { value, low } => {
-                    let shifted = &v[value] >> low;
-                    if shifted.bits() <= width as u64 {
-                        shifted
-                    } else {
-                        shifted & ((BigUint::one() << width) - 1u32)
-                    }
-                }
-                Op::Binary(kind, left, right) => {
-                    let (a, b) = (&v[left], &v[right]);
-                    match kind {
-                        Bin::AddWrap => {
-                            let mut sum = a + b;
-                            if sum.bits() > width as u64 {
-                                sum.set_bit(width as u64, false);
-                            }
-                            sum
-                        }
-                        Bin::SubWrap if a < b => (BigUint::one() << width) - (b - a),
-                        Bin::SubWrap => a - b,
-                        Bin::AddWide => a + b,
-                        Bin::And => a & b,
-                        Bin::Or => a | b,
-                        Bin::Xor => a ^ b,
-                        Bin::Eq => (a == b).into(),
-                        Bin::Ne => (a != b).into(),
-                        Bin::Lt => (a < b).into(),
-                        Bin::Le => (a <= b).into(),
-                        Bin::Gt => (a > b).into(),
-                        Bin::Ge => (a >= b).into(),
-                        Bin::Cat => (a << nodes[right].ty.width()) | b,
-                    }
-                }
-            };
-            self.values[id] = result;
-        }
+        with_bank!(&mut self.bank, state => state.settle(self.design, &self.references));
         #[cfg(feature = "profile-replay")]
         {
             self.profile.settle += start.elapsed();
