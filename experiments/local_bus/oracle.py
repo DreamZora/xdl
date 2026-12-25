@@ -58,33 +58,34 @@ def vectors():
     plan = list(tasks())
     storage, effects = bytearray(4), 0
 
-    def status(reset, response=None):
-        err, data = (0, 0) if reset or response is None else response
-        return dict(req_ready=int(not reset and response is None),
-                    rsp_valid=int(not reset and response is not None), rsp_error=err,
+    def status(response=None):
+        err, data = (0, 0) if response is None else response
+        return dict(req_ready=int(response is None),
+                    rsp_valid=int(response is not None), rsp_error=err,
                     rdata=data, image=int.from_bytes(storage, "little"), effects=effects)
 
     def pins(req, ready, reset=0):
         return dict(rst=reset, req_valid=int(req is not None), rsp_ready=ready,
                     **vars(req or Request(0)))
 
-    yield pins(None, 1, 1), status(True), status(True)
-    yield pins(None, 1), status(False), status(False)
+    yield pins(None, 1, 1), status(), status()
+    yield pins(None, 1), status(), status()
     for i, (req, wait, abort) in enumerate(plan):
-        old = status(False)
+        old = status()
         error, data, count = execute(storage, req)
         effects += count
-        pending = status(False, (error, data))
+        pending = status((error, data))
         yield pins(req, 1), pending, old
         # The following request is offered early, with all fields fixed until accepted.
         following = plan[i+1][0] if i+1 < len(plan) else None
         for _ in range(wait):
             yield pins(following, 0), pending, pending
         if abort:
-            old = status(True, (error, data))
+            # Synchronous reset wins over the apparent response handshake.
+            old = pending
             effects = 0
             storage[:] = bytes(4)
-            yield pins(following, 1, 1), status(True), old
+            yield pins(following, 1, 1), status(), old
         else:
-            yield pins(following, 1), status(False), pending
-    yield pins(None, 1), status(False), status(False)
+            yield pins(following, 1), status(), pending
+    yield pins(None, 1), status(), status()

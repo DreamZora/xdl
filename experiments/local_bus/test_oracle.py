@@ -26,7 +26,9 @@ class EndpointTest(unittest.TestCase):
         for i, (p, after, before) in enumerate(rows):
             if p["rst"]:
                 cancelled += int(i > 0)
-                self.assertFalse(before["req_ready"] or before["rsp_valid"])
+                if i:
+                    self.assertTrue(before["rsp_valid"] and p["rsp_ready"])
+                self.assertTrue(after["req_ready"] and not after["rsp_valid"])
                 self.assertEqual(after["effects"], 0)
                 continue
             if p["req_valid"] and before["req_ready"]:
