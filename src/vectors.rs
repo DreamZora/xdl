@@ -153,6 +153,12 @@ impl<W: Write> Trace<W> {
     }
 
     fn record(&mut self, index: usize, value: &Value) -> io::Result<()> {
+        // Interactive replay keeps the original line writer. In particular,
+        // a larger second observation must never grow a batch buffer.
+        if self.batch == NonZeroUsize::MIN {
+            writeln!(self.dest, "{value}")?;
+            return self.dest.flush();
+        }
         serde_json::to_writer(&mut self.pending, value)?;
         self.pending.push(b'\n');
         if index.is_multiple_of(self.batch.get()) || self.pending.len() >= FLUSH_BYTES {
@@ -302,6 +308,16 @@ mod tests {
                 return Err(io::Error::other("sink offline"));
             }
             Ok(())
+        }
+    }
+
+    #[test]
+    fn interactive_output_never_allocates_a_batch() {
+        let mut trace = Trace::new(Vec::new(), NonZeroUsize::MIN);
+        for (i, value) in [json!(null), json!("y".repeat(256))].iter().enumerate() {
+            trace.record(i + 1, value).unwrap();
+            assert_eq!(trace.pending.capacity(), 0);
+            assert!(trace.dest.ends_with(format!("{value}\n").as_bytes()));
         }
     }
 
