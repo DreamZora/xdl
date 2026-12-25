@@ -9,9 +9,22 @@ pub(super) enum Instruction {
     Not(Id),
     Mux(Id, Id, Id),
     Slice(Id, usize, usize),
-    // For Cat the immediate is the right operand's width. Other operations
-    // need the result width (including one for an uncertain comparison).
-    Binary(Bin, Id, Id, usize),
+    // Select the operation during lowering so the hot loop dispatches once.
+    // Widths here describe the result (including AddWide's unknown mask).
+    AddWrap(Id, Id, usize),
+    SubWrap(Id, Id, usize),
+    AddWide(Id, Id, usize),
+    And(Id, Id),
+    Or(Id, Id, usize),
+    Xor(Id, Id),
+    Eq(Id, Id),
+    Ne(Id, Id),
+    Lt(Id, Id),
+    Le(Id, Id),
+    Gt(Id, Id),
+    Ge(Id, Id),
+    // Concatenation shifts by the width of the right operand.
+    Cat(Id, Id, usize),
 }
 
 #[derive(Clone, Debug)]
@@ -98,12 +111,22 @@ impl Program {
                 Op::Mux(c, a, b) => Instruction::Mux(nodes[*c], nodes[*a], nodes[*b]),
                 Op::Slice { value, low } => Instruction::Slice(nodes[*value], *low, width),
                 Op::Binary(kind, a, b) => {
-                    let bits = if matches!(kind, Bin::Cat) {
-                        design.nodes[*b].ty.width()
-                    } else {
-                        width
-                    };
-                    Instruction::Binary(*kind, nodes[*a], nodes[*b], bits)
+                    let (left, right) = (nodes[*a], nodes[*b]);
+                    match kind {
+                        Bin::AddWrap => Instruction::AddWrap(left, right, width),
+                        Bin::SubWrap => Instruction::SubWrap(left, right, width),
+                        Bin::AddWide => Instruction::AddWide(left, right, width),
+                        Bin::And => Instruction::And(left, right),
+                        Bin::Or => Instruction::Or(left, right, width),
+                        Bin::Xor => Instruction::Xor(left, right),
+                        Bin::Eq => Instruction::Eq(left, right),
+                        Bin::Ne => Instruction::Ne(left, right),
+                        Bin::Lt => Instruction::Lt(left, right),
+                        Bin::Le => Instruction::Le(left, right),
+                        Bin::Gt => Instruction::Gt(left, right),
+                        Bin::Ge => Instruction::Ge(left, right),
+                        Bin::Cat => Instruction::Cat(left, right, design.nodes[*b].ty.width()),
+                    }
                 }
             };
             nodes[id] = code.len();

@@ -1,7 +1,7 @@
 //! Track uninitialized bits alongside the ordinary two-state evaluator.
 //! A masked bit's numeric value is arbitrary. Never let that value influence
 //! a bit marked known. This does not add X or Z to the stimulus alphabet.
-use super::{plan::Instruction, with_bank, word::State, Bank, Bin, Circuit, Id, Word};
+use super::{plan::Instruction, with_bank, word::State, Bank, Circuit, Id, Word};
 use std::ops::{BitAnd, BitOr, BitXor, Shl};
 
 impl Circuit<'_> {
@@ -45,25 +45,43 @@ impl<T: Word> State<T> {
                     x[if v[c].is_zero() { b } else { a }].clone()
                 }
                 Instruction::Mux(_, a, b) => &x[a] | &x[b] | (&v[a] ^ &v[b]),
-                Instruction::Binary(_, a, b, _) if x[a].is_zero() && x[b].is_zero() => T::zero(),
-                Instruction::Binary(kind, a, b, width) => match kind {
-                    Bin::Cat => (&x[a] << width) | &x[b],
-                    Bin::And => (&x[a] & &x[b]) | (&x[a] & &v[b]) | (&x[b] & &v[a]),
-                    Bin::Or => {
-                        let ones = T::mask(width);
-                        let not_a = &ones ^ &v[a];
-                        let not_b = &ones ^ &v[b];
-                        (&x[a] & &x[b]) | (&x[a] & &not_b) | (&x[b] & &not_a)
+                // Avoid materializing wide masks for fully known operands.
+                Instruction::And(a, b)
+                | Instruction::Or(a, b, _)
+                | Instruction::Eq(a, b)
+                | Instruction::Ne(a, b)
+                    if x[a].is_zero() && x[b].is_zero() =>
+                {
+                    T::zero()
+                }
+                Instruction::Cat(a, b, width) => (&x[a] << width) | &x[b],
+                Instruction::And(a, b) => (&x[a] & &x[b]) | (&x[a] & &v[b]) | (&x[b] & &v[a]),
+                Instruction::Or(a, b, width) => {
+                    let ones = T::mask(width);
+                    let not_a = &ones ^ &v[a];
+                    let not_b = &ones ^ &v[b];
+                    (&x[a] & &x[b]) | (&x[a] & &not_b) | (&x[b] & &not_a)
+                }
+                Instruction::Xor(a, b) => &x[a] | &x[b],
+                Instruction::Eq(a, b) | Instruction::Ne(a, b) => {
+                    let diff = &v[a] ^ &v[b];
+                    // One definitely unequal bit is enough to decide equality.
+                    let uncertain = &x[a] | &x[b];
+                    ((&diff & &uncertain) == diff).into()
+                }
+                Instruction::AddWrap(a, b, width)
+                | Instruction::SubWrap(a, b, width)
+                | Instruction::AddWide(a, b, width) => {
+                    if x[a].is_zero() && x[b].is_zero() {
+                        T::zero()
+                    } else {
+                        T::mask(width)
                     }
-                    Bin::Xor => &x[a] | &x[b],
-                    Bin::Eq | Bin::Ne => {
-                        let diff = &v[a] ^ &v[b];
-                        // One definitely unequal bit is enough to decide equality.
-                        let uncertain = &x[a] | &x[b];
-                        ((&diff & &uncertain) == diff).into()
-                    }
-                    _ => T::mask(width),
-                },
+                }
+                Instruction::Lt(a, b)
+                | Instruction::Le(a, b)
+                | Instruction::Gt(a, b)
+                | Instruction::Ge(a, b) => (!x[a].is_zero() || !x[b].is_zero()).into(),
             };
         }
     }

@@ -1,6 +1,6 @@
 //! Select a representation for the whole checked graph, including intermediate
 //! carries and concatenations. All expression IDs use the same representation.
-use super::{plan::Instruction, Bin, Design};
+use super::{plan::Instruction, Design};
 use num_bigint::BigUint;
 use num_traits::{One, ToPrimitive, Zero};
 use std::ops::{Add, BitAnd, BitOr, BitXor, Shl};
@@ -154,25 +154,19 @@ impl<T: Word> State<T> {
                 Instruction::Not(a) => v[a].is_zero().into(),
                 Instruction::Mux(c, a, b) => v[if v[c].is_zero() { b } else { a }].clone(),
                 Instruction::Slice(value, low, width) => v[value].slice(low, width),
-                Instruction::Binary(kind, left, right, width) => {
-                    let (a, b) = (&v[left], &v[right]);
-                    match kind {
-                        Bin::AddWrap => a.add_wrap(b, width),
-                        Bin::SubWrap => a.sub_wrap(b, width),
-                        // The checked result includes the carry or both operands.
-                        Bin::AddWide => a + b,
-                        Bin::Cat => (a << width) | b,
-                        Bin::And => a & b,
-                        Bin::Or => a | b,
-                        Bin::Xor => a ^ b,
-                        Bin::Eq => (a == b).into(),
-                        Bin::Ne => (a != b).into(),
-                        Bin::Lt => (a < b).into(),
-                        Bin::Le => (a <= b).into(),
-                        Bin::Gt => (a > b).into(),
-                        Bin::Ge => (a >= b).into(),
-                    }
-                }
+                Instruction::AddWrap(a, b, width) => v[a].add_wrap(&v[b], width),
+                Instruction::SubWrap(a, b, width) => v[a].sub_wrap(&v[b], width),
+                Instruction::AddWide(a, b, _) => &v[a] + &v[b],
+                Instruction::And(a, b) => &v[a] & &v[b],
+                Instruction::Or(a, b, _) => &v[a] | &v[b],
+                Instruction::Xor(a, b) => &v[a] ^ &v[b],
+                Instruction::Eq(a, b) => (v[a] == v[b]).into(),
+                Instruction::Ne(a, b) => (v[a] != v[b]).into(),
+                Instruction::Lt(a, b) => (v[a] < v[b]).into(),
+                Instruction::Le(a, b) => (v[a] <= v[b]).into(),
+                Instruction::Gt(a, b) => (v[a] > v[b]).into(),
+                Instruction::Ge(a, b) => (v[a] >= v[b]).into(),
+                Instruction::Cat(a, b, width) => (&v[a] << width) | &v[b],
             };
         }
     }
