@@ -4,8 +4,9 @@ use serde::de::{self, Deserialize, DeserializeOwned, Deserializer, MapAccess, Vi
 use serde_json::{json, value::RawValue, Number, Value};
 use std::collections::BTreeMap;
 use std::fmt;
-use std::io::{BufRead, Write};
+use std::io::{self, BufRead, Write};
 use std::marker::PhantomData;
+use std::num::NonZeroUsize;
 use xdl::ir::{Design, Role};
 use xdl::sim::{EventInterpreter, Interpreter, Values};
 use xdl::{Error, Result};
@@ -132,43 +133,93 @@ fn compare<T: Pin>(
     Ok(())
 }
 
+// Only complete observations are buffered. A huge batch size cannot
+// preallocate its declared count or retain an entire long-running trace.
+const FLUSH_BYTES: usize = 64 * 1024;
+
+pub struct Trace<W> {
+    dest: W,
+    batch: NonZeroUsize,
+    pending: Vec<u8>,
+}
+
+impl<W: Write> Trace<W> {
+    pub fn new(dest: W, batch: NonZeroUsize) -> Self {
+        Self {
+            dest,
+            batch,
+            pending: Vec::new(),
+        }
+    }
+
+    fn record(&mut self, index: usize, value: &Value) -> io::Result<()> {
+        serde_json::to_writer(&mut self.pending, value)?;
+        self.pending.push(b'\n');
+        if index.is_multiple_of(self.batch.get()) || self.pending.len() >= FLUSH_BYTES {
+            self.flush()?;
+        }
+        Ok(())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        if !self.pending.is_empty() {
+            self.dest.write_all(&self.pending)?;
+            self.dest.flush()?;
+            self.pending.clear();
+        }
+        Ok(())
+    }
+}
+
 fn replay<R: DeserializeOwned>(
     design: &Design,
     reader: impl BufRead,
-    out: &mut impl Write,
+    out: &mut Trace<impl Write>,
     kind: &str,
     mut step: impl FnMut(usize, R) -> Result<(Value, bool)>,
 ) -> Result<()> {
     let mut count = 0usize;
     let mut checked = 0usize;
     let io_error = |e| Error::new(design.at, "E_IO", format!("simulation I/O: {e}"));
-    for line in reader.lines() {
-        count += 1;
-        let invalid = |s: String| Error::new(design.at, "E_VECTOR", format!("{kind} {count}: {s}"));
+    let mut observe = |index: usize, line: io::Result<String>| {
+        let invalid = |s: String| Error::new(design.at, "E_VECTOR", format!("{kind} {index}: {s}"));
         let line = line.map_err(io_error)?;
         // serde's derived struct decoder also accepts positional tuples.
         if !line.trim_start().starts_with('{') {
             return Err(invalid("expected a JSON object".into()));
         }
         let row = serde_json::from_str(&line).map_err(|e| invalid(e.to_string()))?;
-        let (trace, compared) = step(count, row).map_err(|mut e| {
+        step(index, row).map_err(|mut e| {
             if e.code != "E_MISMATCH" {
-                e.message = format!("{kind} {count}: {}", e.message);
+                e.message = format!("{kind} {index}: {}", e.message);
             }
             e
+        })
+    };
+    for line in reader.lines() {
+        count += 1;
+        let (trace, compared) = observe(count, line).map_err(|mut error| {
+            // Deliver the successful prefix before reporting the first bad row.
+            if let Err(e) = out.flush() {
+                error
+                    .message
+                    .push_str(&format!(" (E_IO flushing earlier results: {e})"));
+            }
+            error
         })?;
         checked += usize::from(compared);
-        writeln!(out, "{trace}").map_err(io_error)?;
+        out.record(count, &trace).map_err(io_error)?;
     }
     if count == 0 {
         return Err(Error::new(design.at, "E_VECTOR", "empty vector stream"));
     }
     let end =
         json!({"engine":"interpreter","status":"ok",format!("{kind}s"):count,"checked":checked});
-    writeln!(out, "{end}").map_err(io_error)
+    // Zero closes even a partial batch at EOF.
+    out.record(0, &end).map_err(io_error)
 }
 
-pub fn run(design: &Design, reader: impl BufRead, out: &mut impl Write) -> Result<()> {
+pub fn run(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -> Result<()> {
     let mut sim = Interpreter::new(design)?;
     replay(design, reader, out, "sample", |index, row: Row| {
         if row.before.is_some() && (index == 1 || design.domains.is_empty()) {
@@ -206,7 +257,7 @@ pub fn run(design: &Design, reader: impl BufRead, out: &mut impl Write) -> Resul
     })
 }
 
-pub fn events(design: &Design, reader: impl BufRead, out: &mut impl Write) -> Result<()> {
+pub fn events(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -> Result<()> {
     let mut sim = EventInterpreter::new(design)?;
     replay(design, reader, out, "event", |index, row: Event| {
         if let Some(Pins(expected)) = &row.expect {
@@ -228,4 +279,77 @@ pub fn events(design: &Design, reader: impl BufRead, out: &mut impl Write) -> Re
             row.expect.is_some(),
         ))
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[derive(Default)]
+    struct Sink {
+        writes: Vec<Vec<u8>>,
+        fail_flush: bool,
+    }
+
+    impl Write for Sink {
+        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+            self.writes.push(bytes.to_vec());
+            Ok(bytes.len())
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            if self.fail_flush {
+                return Err(io::Error::other("sink offline"));
+            }
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn byte_threshold_sends_complete_records_without_moving_the_next_boundary() {
+        let mut trace = Trace::new(Sink::default(), NonZeroUsize::new(3).unwrap());
+        trace.record(1, &json!(1)).unwrap();
+        assert!(trace.dest.writes.is_empty());
+        let large = json!("x".repeat(FLUSH_BYTES));
+        trace.record(2, &large).unwrap();
+        assert_eq!(trace.dest.writes, [format!("1\n{large}\n").as_bytes()]);
+        trace.record(3, &json!(3)).unwrap();
+        assert_eq!(trace.dest.writes[1], b"3\n");
+    }
+
+    #[test]
+    fn input_and_output_failures_keep_the_first_error() {
+        let design = xdl::compile(
+            "T.xdl",
+            "module T(in x:bit,out y:bit){drive y=x}",
+            &Default::default(),
+        )
+        .unwrap();
+        let good = b"{\"inputs\":{\"x\":1}}\n";
+        let mut trace = Trace::new(Sink::default(), NonZeroUsize::MAX);
+        let mut input = good.to_vec();
+        input.push(0xff);
+        let err = run(&design, &input[..], &mut trace).unwrap_err();
+        assert_eq!(err.code, "E_IO");
+        assert_eq!(
+            trace.dest.writes,
+            [b"{\"after\":{\"y\":1},\"before\":null,\"sample\":1}\n"]
+        );
+
+        for (rows, expected) in [
+            (good.as_slice(), "E_IO"),
+            (input.as_slice(), "E_IO"),
+            (&[good.as_slice(), b"bad"].concat(), "E_VECTOR"),
+        ] {
+            let sink = Sink {
+                fail_flush: true,
+                ..Sink::default()
+            };
+            let mut out = Trace::new(sink, NonZeroUsize::MAX);
+            let err = run(&design, rows, &mut out).unwrap_err();
+            assert_eq!(err.code, expected);
+            assert!(err.message.contains("sink offline"));
+            assert_eq!(out.dest.writes.len(), 1);
+        }
+    }
 }

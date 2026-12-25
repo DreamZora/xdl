@@ -6,19 +6,22 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs;
 use std::io::{self, Write};
+use std::num::NonZeroUsize;
 use std::process::ExitCode;
 use xdl::project::{Build, Project};
 
 const USAGE: &str =
     "Usage: xdl FILE [OPTIONS] [--emit sv|v|ir|signature|timing] [--sim-rtl] [--no-source-comments] [-o FILE]
-       xdl FILE [OPTIONS] --sim VECTORS.jsonl
-       xdl FILE [OPTIONS] --events EVENTS.jsonl
+       xdl FILE [OPTIONS] --sim VECTORS.jsonl [--batch-size N]
+       xdl FILE [OPTIONS] --events EVENTS.jsonl [--batch-size N]
        xdl FILE [--lib FILE]... [--timing FILE.xdlt]... --session
 OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--timing FILE.xdlt]...
 --session accepts one JSON object per line with optional params, emit (default check)
 and no_source_comments. Each request replaces the complete parameter override set.
 --timing adds explicit constraints to any mode. --emit timing prints L0 clock checks as JSON.
 For simulation, use - for stdin. Each JSON line has inputs and optional expect.
+--batch-size N groups up to N results per write (default 1). A full buffer,
+EOF or a failing input flushes earlier results. Use 1 for request/reply.
 --sim assumes one active edge and allows before. --events requires all clock levels
 and allows null for unknown outputs. --sim-rtl allows behavioral dual-edge RTL.";
 
@@ -113,6 +116,7 @@ impl Files {
         &self,
         graph: &xdl::ir::Design,
         (events, file): (bool, String),
+        batch: NonZeroUsize,
     ) -> Result<ExitCode, String> {
         let reader: Box<dyn io::BufRead> = if file == "-" {
             Box::new(io::stdin().lock())
@@ -121,7 +125,7 @@ impl Files {
                 fs::File::open(&file).map_err(|e| format!("{file}: {e}"))?,
             ))
         };
-        let mut stdout = io::stdout().lock();
+        let mut stdout = vectors::Trace::new(io::stdout().lock(), batch);
         if events {
             vectors::events(graph, reader, &mut stdout)
         } else {
@@ -138,6 +142,7 @@ fn run() -> Result<ExitCode, String> {
     let mut out = None;
     let mut target = None;
     let mut vectors = None;
+    let mut batch = None;
     let mut sim_rtl = false;
     let mut comments = true;
     let mut params = BTreeMap::new();
@@ -164,6 +169,18 @@ fn run() -> Result<ExitCode, String> {
             "--session" if !session => session = true,
             "--timing" => {
                 timing.insert(take()?);
+            }
+            "--batch-size" => {
+                if batch.is_some() {
+                    return Err("specify --batch-size only once".into());
+                }
+                let raw = take()?;
+                batch = Some(
+                    raw.parse::<NonZeroUsize>()
+                        .ok()
+                        .filter(|_| raw.bytes().all(|b| b.is_ascii_digit()))
+                        .ok_or("--batch-size requires a positive decimal integer")?,
+                );
             }
             "--sim" | "--events" => {
                 if vectors.is_some() {
@@ -198,6 +215,9 @@ fn run() -> Result<ExitCode, String> {
             }
             _ => source = Some(arg),
         }
+    }
+    if batch.is_some() && vectors.is_none() {
+        return Err("--batch-size requires --sim or --events".into());
     }
     libraries.sort();
     let files = Files {
@@ -234,12 +254,13 @@ fn run() -> Result<ExitCode, String> {
     }
     let build = files.build(&mut Project::default(), &params)?;
     if let Some(mode) = vectors {
+        let batch = batch.unwrap_or(NonZeroUsize::MIN);
         let root = &build.root().design;
         if root.instances.is_empty() {
-            return files.replay(root, mode);
+            return files.replay(root, mode, batch);
         }
         let graph = build.simulation_design().map_err(|e| files.diagnostic(e))?;
-        return files.replay(&graph, mode);
+        return files.replay(&graph, mode, batch);
     }
     let artifact = files.artifact(&build, target, comments, sim_rtl)?;
     let code = match artifact {
