@@ -309,6 +309,52 @@ python3 -m experiments.stage7d.summary_2d "$out"
 python3 -m experiments.stage7d.summary_2a "$out"
 ```
 
+## 7d.2e 常驻编辑与重放
+
+先核对[协议、结果和边界](../../docs/stage-7d2e.md)。从仓库根运行。第一份汇总复核两次长会话的输入、逐步失效、响应摘要、内存和修复前后的流式首错。第二份复核十组传输、旧编译会话和全部交互指标。采集长会话需要 Linux 的 `/proc`，示例以 Python 3.14.4、Rust 1.93.1 运行。
+
+```sh
+saved=docs/measurements/stage-7d2e
+python3 -m experiments.stage7d.summary_2e "$saved"
+python3 -m experiments.stage7d.summary_2a "$saved"
+python3 -m unittest experiments.stage7d.test_long_session
+cargo test --locked --test session_v1 --test replay_bundle --test error_context
+cargo build --locked --release --bin xdl
+python3 -m experiments.stage7d.check_bundles --compiler target/release/xdl
+```
+
+[错误包回归](check_bundles.py)独立于计时。在同一进程内编辑 150 次，保存实际失败输入，轮流改动一个源文件、约束或激励，核对 `E_STALE`，并换到空目录独立重放。[长会话](long_session.py)分别在两份独立目录执行同等写入和请求，每轮 25 次，初次构建单列。`--rounds` 取不小于 4 的偶数，保证同类编辑冷热在先次数相同。`--summary` 可单独检查任一长会话 CSV 和同名 JSON。
+
+重新测量使用空输出目录。构建三个版本时关闭插桩，所有测量均在同一个逻辑 CPU 串行运行。按本机可用核调整 `cpu`。
+
+```sh
+set -e
+out=$PWD/target/measure-7d2e
+cpu=13
+triple=x86_64-unknown-linux-gnu
+for rev in d3b8b27 dea2757 6b6f4f8; do
+    mkdir -p "$out/$rev"
+    git archive "$rev" | tar -xC "$out/$rev"
+    (
+        cd "$out/$rev"
+        RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --locked --target "$triple" --bin xdl
+        cp "target/$triple/release/xdl" .
+    )
+done
+old=$out/d3b8b27/xdl
+new=$out/6b6f4f8/xdl
+python3 -m experiments.stage7d.check_bundles --compiler "$new"
+taskset -c "$cpu" python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$out/dea2757/xdl" --rounds 1010 --csv "$out/before.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$new" --rounds 6 --csv "$out/long-session.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$new" --rounds 40 --csv "$out/long-repeat.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$new" --rounds 101 --csv "$out/interactive.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$new" --rounds 1010 --csv "$out/interactive-repeat.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.transport --baseline "$old" --candidate "$new" --csv "$out/transport.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.edits --baseline "$old" --compiler "$new" --rounds 404 --csv "$out/edits-paired.csv"
+python3 -m experiments.stage7d.summary_2e "$out"
+python3 -m experiments.stage7d.summary_2a "$out"
+```
+
 ## 配对复测
 
 若原六组中出现大幅波动，保留原始数据，另跑一次完整 `profile`，再用两个版本的无插桩 `profile_replay` 交错复测。每组十对，各有五次旧版先跑和五次新版先跑。用相同预解码输入，检查全部样本。`paired.csv` 保留两边的二进制与激励摘要，报告每对内核耗时之比的中位数减一。
