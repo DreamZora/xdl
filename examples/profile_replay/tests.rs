@@ -1,4 +1,6 @@
 use super::*;
+use std::collections::BTreeMap;
+use xdl::sim::Values;
 
 fn fixture(name: &str, width: u32) -> Case {
     Case {
@@ -71,7 +73,7 @@ fn full_width_input_expectation_and_wire_output() {
     let trace = replay(&mut sim, &rows, false).unwrap();
     assert_eq!(trace.has_before, [false]);
     assert_eq!(trace.values.len(), 2);
-    let output = encode(&names, &trace);
+    let output = encode("interpreter", &names, &trace);
     assert_eq!(result["encoded_bytes"], output.len());
     assert_eq!(
         std::str::from_utf8(&output).unwrap(),
