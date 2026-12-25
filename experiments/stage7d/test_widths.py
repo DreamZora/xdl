@@ -2,7 +2,7 @@
 
 import unittest
 
-from .widths import WIDTHS, cases, word_vectors
+from .widths import WIDTHS, cases, verify_events, word_vectors
 
 
 class Widths(unittest.TestCase):
@@ -32,6 +32,13 @@ class Widths(unittest.TestCase):
             if w > 1:
                 self.assertEqual(pins[half - 1, 1]["overflow"], 1)
                 self.assertEqual(pins[mask, 1]["overflow"], 0)
+
+    def test_event_validation_checks_the_wire_result(self):
+        case, _ = cases(1)
+        wrong = '{"event":1,"after":{}}'
+        for rows, error in ((1, "completion"), (len(case.vectors)+1, "event 1")):
+            with self.assertRaisesRegex(ValueError, error):
+                verify_events(case, "\n".join([wrong]*rows))
 
     def test_first_bad_carry(self):
         index, inputs = next((n, i) for n, (i, y) in enumerate(word_vectors(64), 1) if y["carry"])

@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from ..stage5.runner import edit
-from ..stage6a.oracle import vectors_text, verify_trace
+from ..stage6a.oracle import _check, vectors_text, verify_trace
 from ..stage7a.runner import invoke, success
 from ..syntax.check import simulate
 from ..syntax.verilog_probes import SIZING, vectors as sizing_vectors
@@ -59,14 +59,27 @@ def cases(w):
                           domains={}, latch=None, vectors=list(sizing_vectors(w)))
 
 
+def verify_events(case, stdout):
+    # Both circuits are combinational. Each input is a complete observation
+    # on the mask-tracking path as well as on the implicit-step path.
+    lines = stdout.splitlines()
+    n = len(case.vectors)
+    if len(lines) != n + 1:
+        raise ValueError(f"expected {n} events plus completion, got {len(lines)} lines")
+    for i, ((inputs, after), line) in enumerate(zip(case.vectors, lines[:-1], strict=True), 1):
+        _check(line, dict(event=i, after=after), f"event {i} inputs={inputs}")
+    _check(lines[-1], dict(engine="interpreter", status="ok", events=n, checked=n), "completion")
+
+
 def lost_carry(work, cmd, case, path):
-    # The first wrap is 1 + (2**64 - 1). Require this mismatch on all three paths.
+    # The first wrap is 1 + (2**64 - 1). Require this mismatch on all four paths.
     path.write_text(edit(case.source, "total < a", "0"))
-    result = invoke(work, cmd, "--sim", "vectors.jsonl")
-    if (result.returncode != 1 or len(result.stdout.splitlines()) != 13
-            or not result.stderr.startswith("Word.xdl:9:19: E_MISMATCH: sample 14 phase=after "
-                                            "signal=carry expected=1 actual=0 inputs=")):
-        raise ValueError(f"unexpected carry diagnostic: {result.stderr[:300]}")
+    for mode, where in (("--sim", "sample 14 phase=after"), ("--events", "event 14")):
+        result = invoke(work, cmd, mode, "vectors.jsonl")
+        fault = f"Word.xdl:9:19: E_MISMATCH: {where} signal=carry expected=1 actual=0 inputs="
+        if (result.returncode != 1 or len(result.stdout.splitlines()) != 13
+                or not result.stderr.startswith(fault)):
+            raise ValueError(f"unexpected {mode} carry diagnostic: {result.stderr[:300]}")
     for target in ("sv", "v"):
         write_dut(work, success(invoke(work, cmd, "--emit", target)), target)
         try:
@@ -84,6 +97,7 @@ def check(work, compiler, case, w):
     cmd = [compiler, path.name, "-P", f"W={w}"]
     (work / "vectors.jsonl").write_text(vectors_text(case))
     verify_trace(case, success(invoke(work, cmd, "--sim", "vectors.jsonl")))
+    verify_events(case, success(invoke(work, cmd, "--events", "vectors.jsonl")))
     for target in ("sv", "v"):
         write_dut(work, success(invoke(work, cmd, "--emit", target)), target)
         simulate(work, case, case.vectors, target)
@@ -108,8 +122,8 @@ def main():
                 samples += len(case.vectors)
     if digest(compiler) != before:
         raise ValueError("compiler changed during run")
-    print(f"{count} configurations, {samples} samples each on interpreter, SV and V")
-    print(f"Word W=64 carry fault detected at sample 14 on all three paths, compiler sha256 {before}")
+    print(f"{count} configurations, {samples} samples each on --sim, --events, SV and V")
+    print(f"Word W=64 carry fault detected at sample 14 on all four paths, compiler sha256 {before}")
 
 
 if __name__ == "__main__":
