@@ -20,6 +20,17 @@ pub struct Sample {
     pub after: Values,
 }
 
+/// Diagnostic timings for the profile_replay example. Never compare an
+/// instrumented kernel's throughput to that of an ordinary build.
+#[cfg(feature = "profile-replay")]
+#[derive(Default)]
+pub struct ReplayProfile {
+    pub settles: usize,
+    pub settle: std::time::Duration,
+    pub commit: std::time::Duration,
+    pub observe: std::time::Duration,
+}
+
 pub struct Interpreter<'a> {
     circuit: Circuit<'a>,
     registers: Vec<(Id, Id, Id)>,
@@ -33,6 +44,8 @@ struct Circuit<'a> {
     // Each Ref reads a resolved input/register slot or a preceding let root.
     references: Vec<Id>,
     values: Vec<BigUint>,
+    #[cfg(feature = "profile-replay")]
+    profile: ReplayProfile,
 }
 
 impl<'a> Interpreter<'a> {
@@ -83,6 +96,11 @@ impl<'a> Interpreter<'a> {
         })
     }
 
+    #[cfg(feature = "profile-replay")]
+    pub fn profile(&self) -> &ReplayProfile {
+        &self.circuit.profile
+    }
+
     /// Advance one active edge, or evaluate one combinational input vector.
     /// Invalid input never advances the state.
     pub fn step(&mut self, inputs: &Values) -> Result<Sample> {
@@ -105,11 +123,17 @@ impl<'a> Interpreter<'a> {
             }
             // Reset values are constants. Every next-state root is a snapshot
             // in the node array, never a direct alias of a mutable state slot.
+            #[cfg(feature = "profile-replay")]
+            let start = std::time::Instant::now();
             let (nodes, signals) = circuit.values.split_at_mut(circuit.design.nodes.len());
             for &(slot, initial, next) in &self.registers {
                 signals[slot - nodes.len()].clone_from(&nodes[if reset { initial } else { next }]);
             }
             self.initialized = true;
+            #[cfg(feature = "profile-replay")]
+            {
+                circuit.profile.commit += start.elapsed();
+            }
         }
         circuit.settle();
         Ok(Sample {
@@ -153,6 +177,8 @@ impl<'a> Circuit<'a> {
             outputs: vec![],
             references: vec![0; count],
             values: vec![BigUint::ZERO; count + design.signals.len()],
+            #[cfg(feature = "profile-replay")]
+            profile: ReplayProfile::default(),
         };
         for (i, s) in design.signals.iter().enumerate() {
             let slot = count + i;
@@ -238,14 +264,24 @@ impl<'a> Circuit<'a> {
         Ok(())
     }
 
-    fn observe(&self) -> Values {
-        self.outputs
+    fn observe(&mut self) -> Values {
+        #[cfg(feature = "profile-replay")]
+        let start = std::time::Instant::now();
+        let outputs = self
+            .outputs
             .iter()
             .map(|(s, id)| (s.name.clone(), self.values[*id].clone()))
-            .collect()
+            .collect();
+        #[cfg(feature = "profile-replay")]
+        {
+            self.profile.observe += start.elapsed();
+        }
+        outputs
     }
 
     fn settle(&mut self) {
+        #[cfg(feature = "profile-replay")]
+        let start = std::time::Instant::now();
         let nodes = &self.design.nodes;
         for (id, node) in nodes.iter().enumerate() {
             let v = &self.values;
@@ -290,6 +326,11 @@ impl<'a> Circuit<'a> {
                 }
             };
             self.values[id] = result;
+        }
+        #[cfg(feature = "profile-replay")]
+        {
+            self.profile.settle += start.elapsed();
+            self.profile.settles += 1;
         }
     }
 }
