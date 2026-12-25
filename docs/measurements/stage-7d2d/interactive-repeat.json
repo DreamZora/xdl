@@ -1,0 +1,47 @@
+{
+  "baseline": "4bae618808fad2a701cdad9801074ee465549572774d972072151dfb1db29427",
+  "candidate": "5e3ac83ed2974712b8ec73f9765e7875ea35f74060a9f55a9be12c0f2fb65b27",
+  "cases": {
+    "blink": {
+      "checked_sha256": "5559adb41b4e6f5f4dd19dbe2655142899f112e0307415a9fdf9435fb999c885",
+      "fault": "next.xdl:13:21: E_MISMATCH: sample 4 phase=after signal=led expected=0 actual=1 inputs={\"rst\":0} in Blink {\"BLINK_HZ\": 3, \"CLK_HZ\": 18} (end column 24)",
+      "fault_sample": 4,
+      "params": {
+        "BLINK_HZ": 3,
+        "CLK_HZ": 18
+      },
+      "samples": 5
+    },
+    "pipe": {
+      "checked_sha256": "d222fa0b4eaa289c2da1aa57d61d31c7b79d579116086b71389d3914f8f654b8",
+      "fault": "Pipe.xdl:8:28: E_MISMATCH: sample 6 phase=before signal=ready_in expected=1 actual=0 inputs={\"data_in\":4,\"ready_out\":0,\"rst\":0,\"valid_in\":1} in Pipe {} (end column 36)",
+      "fault_sample": 6,
+      "params": {},
+      "samples": 17
+    },
+    "round_robin": {
+      "checked_sha256": "8650a12879f057302a5e49f704549b1a7e426ec8de448c26c78bb7aa3f8b4543",
+      "fault": "RoundRobinTx.xdl:23:32: E_MISMATCH: sample 9 phase=after signal=source_b expected=1 actual=0 inputs={\"data_a\":0,\"data_b\":128,\"rst\":0,\"valid_a\":0,\"valid_b\":1} in RoundRobinTx {\"DIV\": 3} (end column 40)",
+      "fault_sample": 9,
+      "params": {
+        "DIV": 3
+      },
+      "samples": 35
+    }
+  },
+  "cpus": [
+    13
+  ],
+  "csv_sha256": "303681ecac0a236bc31ed1b07a14348e57d3989b3c90155a5891d53f0f954413",
+  "kernel": "7.0.0-48-generic",
+  "python": "3.14.4",
+  "rounds": 1010,
+  "sources": {
+    "examples/blink/next.xdl": "5a60b5227fc6f497d067ff3a7f8eb9eb57d69b83dc9613c2a0b95948a0f68a0d",
+    "examples/fifo2/next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+    "examples/round_robin/Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+    "examples/round_robin/RoundRobinTx.xdl": "b097c1dfb33a2fbf2888f5a749723fdf5f7c02f194b57455a82fee87aa48bea5",
+    "examples/uart/UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+    "experiments/hierarchy_probe/Pipe.xdl": "13b50b516f1c363e9c0d6969d009166d56764bc03da3243f59a4690965250f5f"
+  }
+}
