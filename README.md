@@ -24,7 +24,12 @@ target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xd
 
 最后一条命令把端口属性、模块声明和板文件的三处约束合并成一个 20 ns 主钟。`--emit timing` 输出[主钟报告](docs/stage-6c.md#如何阅读报告)，列出所有来源及未约束的端口。报告仅核对源码约束，不执行静态时序分析。
 
-[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[7a 层次与增量编译](docs/stage-7a.md#验收结果)、[7b 约束随实例绑定](docs/stage-7b.md#验收结果)和 [7c 带队列的串口发送器](docs/stage-7c.md#验收结果)已通过。下一项是 [7d.1 性能剖析与基准](docs/roadmap.md#7d-第一轮系统性性能优化)。
+[第五阶段验收结果与静态单文件构建](docs/stage-5.md#第五阶段结果)覆盖独立清单、14 个共同电路和故障注入。[6a 单域短测](docs/stage-6a.md#实测结果)、[6b 事件与复位](docs/stage-6b.md#实测结果)和 [6c 主钟声明](docs/stage-6c.md#实测结果)已验收。[7a 层次与增量编译](docs/stage-7a.md#验收结果)、[7b 约束随实例绑定](docs/stage-7b.md#验收结果)和 [7c 带队列的串口发送器](docs/stage-7c.md#验收结果)已通过。
+
+[后续计划](docs/roadmap.md#实施顺序与依赖)从 7d.1 性能剖析与[多文件互连](docs/roadmap-review.md)开始，同步准备两项开源工程的参考环境。两项均待实现。
+
+- [RV32I 与总线](docs/rv32-plan.md)对照 PicoRV32 和 Sail，逐步运行裸机程序，验证 AXI4-Lite、AHB-Lite 和 AXI4。
+- [TPU 与卷积](docs/npu-plan.md)先逐拍复刻 tiny-tpu 完整计算顶层，再由 RV32 固件驱动分块卷积和 DMA，另用 NVDLA 的直接卷积路径检验更大规模的设计。
 
 ## 设计和原型
 
