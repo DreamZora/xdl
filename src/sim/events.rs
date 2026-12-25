@@ -93,11 +93,8 @@ impl<'a> EventInterpreter<'a> {
         // backend, instantiate a reset chain only if there is state to reset.
         let mut domains = Vec::new();
         let mut indices = BTreeMap::new();
-        let slots: BTreeMap<_, _> = design
-            .signals
-            .iter()
-            .map(|s| &s.name)
-            .zip(design.nodes.len()..)
+        let slots: BTreeMap<_, _> = super::storage(design, true)
+            .map(|(s, slot)| (&s.name, slot))
             .collect();
         let mut regs = Vec::new();
         for signal in &design.signals {

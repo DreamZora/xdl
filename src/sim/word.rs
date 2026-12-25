@@ -12,7 +12,7 @@ pub(super) enum Bank {
 }
 
 impl Bank {
-    pub(super) fn new(design: &Design) -> Self {
+    pub(super) fn new(design: &Design, n: usize) -> Self {
         let width = design
             .nodes
             .iter()
@@ -20,7 +20,6 @@ impl Bank {
             .chain(design.signals.iter().map(|s| s.ty.width()))
             .max()
             .unwrap_or(1);
-        let n = design.nodes.len() + design.signals.len();
         match width {
             0..=64 => Self::U64(State::new(n)),
             65..=128 => Self::U128(State::new(n)),

@@ -228,6 +228,8 @@ fn measure(case: Case, text: &str) -> Result<Value, String> {
         "instrumented": cfg!(feature = "profile-replay"),
         "capture": "slots",
         "arithmetic": sim.arithmetic(),
+        "slots": sim.slot_count(),
+        "instructions": sim.instruction_count(),
         "samples": samples.has_before.len(),
         "nodes": design.nodes.len(),
         "build_ns": (built-start).as_nanos(),

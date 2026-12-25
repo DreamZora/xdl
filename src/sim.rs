@@ -73,17 +73,19 @@ impl<'a> Interpreter<'a> {
                 return Err(unsupported(d.at));
             }
         }
+        for s in &design.signals {
+            if s.ty == Type::Clock && domain.is_none_or(|d| d.clock != s.name) {
+                return Err(unsupported(s.at));
+            }
+        }
         let mut registers = vec![];
-        for (i, s) in design.signals.iter().enumerate() {
+        for (s, slot) in storage(design, false) {
             match s.role {
-                Role::Input if s.ty == Type::Clock && domain.is_none_or(|d| d.clock != s.name) => {
-                    return Err(unsupported(s.at));
-                }
                 Role::Reg {
                     reset: Some(reset),
                     next,
                 } => {
-                    registers.push((design.nodes.len() + i, reset, next));
+                    registers.push((slot, reset, next));
                 }
                 Role::SyncLevel { .. } | Role::Reg { reset: None, .. } => {
                     return Err(unsupported(s.at))
@@ -106,6 +108,16 @@ impl<'a> Interpreter<'a> {
     /// Arithmetic representation selected from this graph's maximum width.
     pub fn arithmetic(&self) -> &'static str {
         self.circuit.bank.name()
+    }
+
+    /// Number of numeric slots, including temporaries, inputs and state.
+    pub fn slot_count(&self) -> usize {
+        with_bank!(&self.circuit.bank, state => state.values.len())
+    }
+
+    /// Number of operations visited per combinational evaluation.
+    pub fn instruction_count(&self) -> usize {
+        self.circuit.design.nodes.len()
     }
 
     /// Output slots follow declaration order. Indices are local to this design.
@@ -219,6 +231,20 @@ fn check_width(node: &crate::ir::Node) -> Result<()> {
     Ok(())
 }
 
+// Keep all interface pins in declaration order, then a dense state bank.
+// Wire and output names are aliases and never require independent storage.
+fn storage(design: &Design, explicit_clocks: bool) -> impl Iterator<Item = (&Signal, Id)> {
+    let inputs = design
+        .signals
+        .iter()
+        .filter(move |s| matches!(s.role, Role::Input) && (explicit_clocks || s.ty != Type::Clock));
+    let registers = design
+        .signals
+        .iter()
+        .filter(|s| matches!(s.role, Role::Reg { .. } | Role::SyncLevel { .. }));
+    inputs.chain(registers).zip(design.nodes.len()..)
+}
+
 impl<'a> Circuit<'a> {
     fn new(design: &'a Design, explicit_clocks: bool) -> Result<Self> {
         if let Some(instance) = design.instances.first() {
@@ -235,29 +261,27 @@ impl<'a> Circuit<'a> {
             inputs: vec![],
             outputs: vec![],
             references: vec![0; count],
-            bank: Bank::new(design),
+            bank: Bank::new(design, count + storage(design, explicit_clocks).count()),
             #[cfg(feature = "profile-replay")]
             profile: ReplayProfile::default(),
         };
-        for (i, s) in design.signals.iter().enumerate() {
-            let slot = count + i;
-            let location = match s.role {
-                Role::Input if s.ty == Type::Clock && !explicit_clocks => continue,
-                Role::Input => {
-                    sim.inputs.push((s, slot));
-                    slot
+        for (s, slot) in storage(design, explicit_clocks) {
+            if matches!(s.role, Role::Input) {
+                sim.inputs.push((s, slot));
+            }
+            locations.insert(s.name.as_str(), slot);
+        }
+        for s in &design.signals {
+            match s.role {
+                Role::Output { drive } => sim.outputs.push((s, drive)),
+                Role::Let { bind } => {
+                    locations.insert(s.name.as_str(), bind);
                 }
-                Role::Output { drive } => {
-                    sim.outputs.push((s, drive));
-                    continue;
-                }
-                Role::Let { bind } => bind,
                 Role::InstanceOutput => {
                     return Err(Error::new(s.at, "E_IR", "unbound instance output"))
                 }
-                Role::Reg { .. } | Role::SyncLevel { .. } => slot,
-            };
-            locations.insert(s.name.as_str(), location);
+                _ => (),
+            }
         }
         for (id, node) in design.nodes.iter().enumerate() {
             check_width(node)?;
