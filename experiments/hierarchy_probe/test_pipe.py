@@ -18,13 +18,17 @@ class Interconnect(unittest.TestCase):
                 pipe.order(Path(tmp), "xdl", "Pipe.xdl", "", SimpleNamespace())
 
     def test_require_complete_loop_diagnostic(self):
-        witness = ("Loop.xdl:2:28: E_COMB_LOOP: Loop.left.d -> Loop.left.q (Pass.xdl:2:15) "
-                   "-> Loop.right.d -> Loop.right.q -> Loop.left.d")
+        witness = ("Loop.xdl:2:28: E_COMB_LOOP: Loop.left.q -> Loop.left.d (Pass.xdl:2:15) "
+                   "-> Loop.right.q -> Loop.right.d -> Loop.left.q")
         self.assertEqual(diagnostic(CompletedProcess([], 1, "", witness), "Loop"), witness)
         for token in ("E_COMB_LOOP", "Loop.left.d", "Loop.right.q", "Loop.xdl:2:28",
                       "Pass.xdl:2:15"):
             with self.subTest(token=token), self.assertRaises(ValueError):
                 diagnostic(CompletedProcess([], 1, "", witness.replace(token, "")), "Loop")
+        for broken in (witness.rsplit(" -> ", 1)[0], witness.replace(
+                "Loop.right.q -> Loop.right.d", "Loop.right.d -> Loop.right.q")):
+            with self.assertRaises(ValueError):
+                diagnostic(CompletedProcess([], 1, "", broken), "Loop")
         for code, out in ((0, ""), (1, "stale")):
             with self.assertRaises(ValueError):
                 diagnostic(CompletedProcess([], code, out, witness), "Loop")

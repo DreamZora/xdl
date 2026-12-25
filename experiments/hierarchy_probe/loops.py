@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+from itertools import groupby
 from types import SimpleNamespace
 
 from ..stage5.runner import edit
@@ -50,12 +51,19 @@ DIRECT = edit(RELAY, "drive q = stored", "drive q = d")
 def diagnostic(result, top):
     """Require both ends of every connection in the offending hierarchy."""
     error = result.stderr.strip()
-    paths = ["left", "right"]
     files = ["Loop", "Pass"] if top == "Loop" else ["Ring", "Stage", "Relay"]
-    if top == "Ring":
-        paths.extend(["left.inner", "right.inner"])
-    if (result.returncode != 1 or result.stdout or "E_COMB_LOOP:" not in error
-            or not all(f"{top}.{path}.{port}" in error for path in paths for port in ("d", "q"))
+    # A port can appear twice, for the caller connection and callee declaration.
+    pins = re.findall(rf"\b{top}\.(?:left|right)(?:\.inner)?\.[dq]\b", error)
+    chain = [pin for pin, _ in groupby(pins)]
+    expected = []
+    for side in ("left", "right"):
+        path = f"{top}.{side}"
+        expected.append(path + ".q")
+        if top == "Ring":
+            expected.extend((path + ".inner.q", path + ".inner.d"))
+        expected.append(path + ".d")
+    closed = any(chain == expected[i:] + expected[:i+1] for i in range(len(expected)))
+    if (result.returncode != 1 or result.stdout or "E_COMB_LOOP:" not in error or not closed
             or not all(re.search(rf"{name}\.xdl:\d+:\d+", error) for name in files)):
         raise ValueError(f"incomplete combinational loop diagnostic: {error}")
     return error

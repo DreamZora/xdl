@@ -1,0 +1,54 @@
+{
+  "compiler_sha256": "2a8e47defdf117c0ce97332185a19bcd503fe5b1a7e2ae084dc0dc3108bc03f5",
+  "vectors_sha256": "f216c90273f4278bda83fc439508ec96d9a803d5690c36454177790ce298cfa5",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "reference": {
+    "handshakes": "accepted=32 delivered=32 stalled=12 simultaneous=28",
+    "samples": 101,
+    "netlist_samples": 101,
+    "state_bits": 36,
+    "combinational_loops": 0
+  },
+  "Pipe.xdl": {
+    "interpreter_samples": 101,
+    "sv": {
+      "handshakes": "accepted=32 delivered=32 stalled=12 simultaneous=28",
+      "samples": 101,
+      "netlist_samples": 101,
+      "state_bits": 36,
+      "combinational_loops": 0
+    },
+    "v": {
+      "handshakes": "accepted=32 delivered=32 stalled=12 simultaneous=28",
+      "samples": 101,
+      "netlist_samples": 101,
+      "state_bits": 36,
+      "combinational_loops": 0
+    }
+  },
+  "Reversed.xdl": {
+    "interpreter_samples": 101,
+    "sv": {
+      "handshakes": "accepted=32 delivered=32 stalled=12 simultaneous=28",
+      "samples": 101,
+      "netlist_samples": 101,
+      "state_bits": 36,
+      "combinational_loops": 0
+    },
+    "v": {
+      "handshakes": "accepted=32 delivered=32 stalled=12 simultaneous=28",
+      "samples": 101,
+      "netlist_samples": 101,
+      "state_bits": 36,
+      "combinational_loops": 0
+    }
+  },
+  "lost_backpressure": "expected=2 saw=9",
+  "pure_loop": "Loop.xdl:2:10: E_COMB_LOOP: combinational loop (reads from) -> Loop.left.q (Loop.xdl:2:10) -> Loop.left.q (Pass.xdl:1:28) -> Loop.left.d (Pass.xdl:1:16) -> Loop.left.d (Loop.xdl:2:26) -> Loop.right.q (Loop.xdl:3:10) -> Loop.right.q (Pass.xdl:1:28) -> Loop.right.d (Pass.xdl:1:16) -> Loop.right.d (Loop.xdl:3:32) -> Loop.left.q (Loop.xdl:2:10) (end column 14)",
+  "body_edit": {
+    "diagnostic": "Ring.xdl:4:14: E_COMB_LOOP: combinational loop (reads from) -> Ring.right.q (Ring.xdl:4:14) -> Ring.right.q (Stage.xdl:1:57) -> Ring.right.inner.q (Stage.xdl:3:14) -> Ring.right.inner.q (Relay.xdl:1:57) -> Ring.right.inner.d (Relay.xdl:1:45) -> Ring.right.inner.d (Stage.xdl:3:54) -> Ring.right.d (Stage.xdl:1:45) -> Ring.right.d (Ring.xdl:4:59) -> Ring.left.q (Ring.xdl:3:14) -> Ring.left.q (Stage.xdl:1:57) -> Ring.left.inner.q (Stage.xdl:3:14) -> Ring.left.inner.q (Relay.xdl:1:57) -> Ring.left.inner.d (Relay.xdl:1:45) -> Ring.left.inner.d (Stage.xdl:3:54) -> Ring.left.d (Stage.xdl:1:45) -> Ring.left.d (Ring.xdl:3:53) -> Ring.right.q (Ring.xdl:4:14) (end column 19)",
+    "cold_warm_comparisons": 9,
+    "replayed_samples_per_snapshot": 17
+  }
+}
