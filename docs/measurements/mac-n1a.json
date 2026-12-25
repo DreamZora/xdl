@@ -1,0 +1,205 @@
+{
+  "compiler_sha256": "2a8e47defdf117c0ce97332185a19bcd503fe5b1a7e2ae084dc0dc3108bc03f5",
+  "linear": {
+    "Mac1": {
+      "nodes_per_definition": {
+        "Mac1": 28,
+        "Mul8": 82
+      },
+      "samples": 4096,
+      "stimulus_sha256": "1f84fa7cc12575f67e71dccbe39da4d14ef8ab44de8b936a2681a3e52e318371",
+      "sv": {
+        "cells": 871,
+        "depth": 54,
+        "dffs": 48,
+        "rtl_bytes": 2247
+      },
+      "v": {
+        "cells": 871,
+        "depth": 54,
+        "dffs": 48,
+        "rtl_bytes": 3741
+      }
+    },
+    "Mac2": {
+      "nodes_per_definition": {
+        "Mac1": 28,
+        "Mac2": 14,
+        "Mul8": 82
+      },
+      "samples": 4096,
+      "stimulus_sha256": "148eeb3f9ee5868289b1ba442e47bcb8dfc29b4f49aa4414912ba65fe0baee1d",
+      "sv": {
+        "cells": 1744,
+        "depth": 54,
+        "dffs": 96,
+        "rtl_bytes": 3752
+      },
+      "v": {
+        "cells": 1744,
+        "depth": 54,
+        "dffs": 96,
+        "rtl_bytes": 5246
+      }
+    },
+    "Mul8": {
+      "nodes_per_definition": {
+        "Mul8": 82
+      },
+      "samples": 65536,
+      "stimulus_sha256": "a39d6143d18b2daf3ffd3355a66c998a22498b1fc193173cd165d0bd2dabebf3",
+      "sv": {
+        "cells": 602,
+        "depth": 39,
+        "dffs": 0,
+        "rtl_bytes": 923
+      },
+      "v": {
+        "cells": 602,
+        "depth": 39,
+        "dffs": 0,
+        "rtl_bytes": 2242
+      }
+    },
+    "diagnostics": {
+      "index": "Mul8.xdl:12:21: E_RANGE: invalid slice [8:8] of 8 bits in Mul8 {} in instance Mac2.first.mul called from Mac1.xdl:11:14 (end column 27)",
+      "multiply": "Mul8.xdl:12:23: E_CONST: expected a compile-time natural number in Mul8 {} in instance Mac2.first.mul called from Mac1.xdl:11:14 (end column 24)",
+      "narrow": "Mul8.xdl:12:21: E_TYPE: expected Uint(16), got Uint(8) in Mul8 {} in instance Mac2.first.mul called from Mac1.xdl:11:14 (end column 22)"
+    },
+    "faults": {
+      "bypass_neighbor": {
+        "first_error": "sample 2 phase=after signal=act1 expected=0 actual=3",
+        "line": 12,
+        "source": "Mac2.xdl"
+      },
+      "swapped_neighbors": {
+        "first_error": "sample 2 phase=after signal=act0 expected=3 actual=0",
+        "line": 16,
+        "source": "Mac2.xdl"
+      },
+      "zero_extension": {
+        "first_error": "sample 3 phase=after signal=sum0 expected=4294967292 actual=65532",
+        "line": 12,
+        "source": "Mac1.xdl"
+      }
+    },
+    "sources": {
+      "Mac1.xdl": {
+        "lines": 22,
+        "sha256": "802194b3035f79dc016dccc2651897cfad5ac10c2ed549864eee8098ce385395"
+      },
+      "Mac2.xdl": {
+        "lines": 21,
+        "sha256": "bae6f6b50a522a7649b4c4b4708101acdffd09531b43bbb1d6229ee7c34e4187"
+      },
+      "Mul8.xdl": {
+        "lines": 13,
+        "sha256": "81f525b522c57220992b0edaee3cbbc162478ca21ca3bce50640b8dc5373ba74"
+      }
+    }
+  },
+  "seed": 192837,
+  "tree": {
+    "Mac1": {
+      "nodes_per_definition": {
+        "Mac1": 28,
+        "Mul8": 90
+      },
+      "samples": 4096,
+      "stimulus_sha256": "1f84fa7cc12575f67e71dccbe39da4d14ef8ab44de8b936a2681a3e52e318371",
+      "sv": {
+        "cells": 744,
+        "depth": 38,
+        "dffs": 48,
+        "rtl_bytes": 2649
+      },
+      "v": {
+        "cells": 744,
+        "depth": 38,
+        "dffs": 48,
+        "rtl_bytes": 4454
+      }
+    },
+    "Mac2": {
+      "nodes_per_definition": {
+        "Mac1": 28,
+        "Mac2": 14,
+        "Mul8": 90
+      },
+      "samples": 4096,
+      "stimulus_sha256": "148eeb3f9ee5868289b1ba442e47bcb8dfc29b4f49aa4414912ba65fe0baee1d",
+      "sv": {
+        "cells": 1456,
+        "depth": 40,
+        "dffs": 96,
+        "rtl_bytes": 4154
+      },
+      "v": {
+        "cells": 1456,
+        "depth": 40,
+        "dffs": 96,
+        "rtl_bytes": 5959
+      }
+    },
+    "Mul8": {
+      "nodes_per_definition": {
+        "Mul8": 90
+      },
+      "samples": 65536,
+      "stimulus_sha256": "a39d6143d18b2daf3ffd3355a66c998a22498b1fc193173cd165d0bd2dabebf3",
+      "sv": {
+        "cells": 449,
+        "depth": 25,
+        "dffs": 0,
+        "rtl_bytes": 1325
+      },
+      "v": {
+        "cells": 449,
+        "depth": 25,
+        "dffs": 0,
+        "rtl_bytes": 2955
+      }
+    },
+    "diagnostics": {
+      "index": "Mul8.xdl:24:21: E_RANGE: invalid slice [8:8] of 8 bits in Mul8 {} in instance Mac2.first.mul called from Mac1.xdl:11:14 (end column 27)",
+      "multiply": "Mul8.xdl:24:23: E_CONST: expected a compile-time natural number in Mul8 {} in instance Mac2.first.mul called from Mac1.xdl:11:14 (end column 24)",
+      "narrow": "Mul8.xdl:24:21: E_TYPE: expected Uint(16), got Uint(8) in Mul8 {} in instance Mac2.first.mul called from Mac1.xdl:11:14 (end column 22)"
+    },
+    "faults": {
+      "bypass_neighbor": {
+        "first_error": "sample 2 phase=after signal=act1 expected=0 actual=3",
+        "line": 12,
+        "source": "Mac2.xdl"
+      },
+      "swapped_neighbors": {
+        "first_error": "sample 2 phase=after signal=act0 expected=3 actual=0",
+        "line": 16,
+        "source": "Mac2.xdl"
+      },
+      "zero_extension": {
+        "first_error": "sample 3 phase=after signal=sum0 expected=4294967292 actual=65532",
+        "line": 12,
+        "source": "Mac1.xdl"
+      }
+    },
+    "sources": {
+      "Mac1.xdl": {
+        "lines": 22,
+        "sha256": "802194b3035f79dc016dccc2651897cfad5ac10c2ed549864eee8098ce385395"
+      },
+      "Mac2.xdl": {
+        "lines": 21,
+        "sha256": "bae6f6b50a522a7649b4c4b4708101acdffd09531b43bbb1d6229ee7c34e4187"
+      },
+      "Mul8.xdl": {
+        "lines": 25,
+        "sha256": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      }
+    }
+  },
+  "versions": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "xdl": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
