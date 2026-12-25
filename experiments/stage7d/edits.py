@@ -9,6 +9,7 @@ from contextlib import closing
 import csv
 import json
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
@@ -16,8 +17,8 @@ from time import perf_counter_ns
 from ..hierarchy_probe.rig import GRAPH
 from ..stage5.runner import edit
 from ..stage7a.session import definitions, request
-from ..stage7c.session import HIERARCHY
-from .cases import workloads
+from ..stage7c.session import FIFO, HIERARCHY
+from .cases import SUITES, workloads
 from .measure import digest
 
 
@@ -29,7 +30,13 @@ BITS = {"counter": ("next count = ", "clear"),
         "fifo2": ("let push = ", "valid_in"),
         "pair": ("run = ", "en_a"),
         "uart": ("drive tx = ", "line"),
-        "rig": ("drive ta = ", "p.tx_x")}
+        "rig": ("drive ta = ", "p.tx_x"),
+        "pipe": ("drive ready_in = ", "a.ready_in"),
+        "round_robin": ("drive source_b = ", "grant.source_b"),
+        "alu32": ("let sign1 = ", "arith"),
+        "mac2": ("load = ", "load0")}
+LEAF = {"pair": "Counter", "rig": "Counter", "uart": "Fifo2",
+        "pipe": "Fifo2", "round_robin": "Fifo2", "mac2": "Mul8"}
 
 
 def inventory(case):
@@ -39,19 +46,34 @@ def inventory(case):
         return set(HIERARCHY)
     if case.name == "rig":
         return set(GRAPH)
+    if case.name == "pipe":
+        return {case.top, FIFO}
+    if case.name == "round_robin":
+        return {case.top, FIFO, "Grant", f"UartTx$DIV${case.params['DIV']}"}
+    if case.name == "mac2":
+        return {case.top, "Mac1", "Mul8"}
     return {case.top}
+
+
+def declaration(text):
+    # Alu32 and the MAC sources include comments ahead of their module.
+    match, = re.finditer(r"^module (\w+)", text, re.MULTILINE)
+    return match.group(1), text.count("\n", 0, match.start()) + 1
 
 
 def changes(case, sources):
     top = next(iter(sources))
     original = sources[top]
-    leaf = {"pair": "Counter", "rig": "Counter", "uart": "Fifo2"}.get(case.name, case.top)
-    path, = (p for p, text in sources.items() if text.startswith("module " + leaf))
+    leaf = LEAF.get(case.name, case.top)
+    path, = (p for p, text in sources.items() if declaration(text)[0] == leaf)
     moved = "// move source location\n" + sources[path]
     affected = inventory(case)
     if case.name == "rig":
         affected = {"Rig", "Dual", "Monitor", "Counter$W$8", "Counter$W$16",
                     "Sender$DIV$3", "Sender$DIV$8"}
+    if case.name == "round_robin":
+        # The input queues and UART share Fifo2. The arbiter is independent.
+        affected.remove("Grant")
     prefix, bit = BITS[case.name]
     text = moved if path == top else original
     body = edit(text, prefix + bit, prefix + "!" + bit)
@@ -104,13 +126,13 @@ def observe(process, case, extras):
     return stop, reply, artifacts
 
 
-def compare(label, path, previous, cold, warm):
+def compare(label, path, previous, cold, warm, text=None):
     if cold != warm:
         raise ValueError(f"{path} {label}: cold/warm divergence")
     if label == "error":
         return previous
     current = warm[0]
-    if label == "comment" and f"xdl:{path}:2:8" not in current:
+    if label == "comment" and (text is None or f"xdl:{path}:{declaration(text)[1]}:8" not in current):
         raise ValueError(f"{path}: stale source location")
     if (current != previous) != (label in ("comment", "body")):
         raise ValueError(f"{path} {label}: stale RTL or unstable recovery")
@@ -151,17 +173,17 @@ def samples(work, command, process, case, sources, rounds):
                 elapsed[mode] = stop - start
                 check(reply, case, expected, path, text)
                 results[mode] = artifacts
-            previous = compare(label, path, previous, **results)
+            previous = compare(label, path, previous, text=text, **results)
             yield (case.name, label, number, first, elapsed["cold"], elapsed["warm"],
                    len(active) if rebuilt is not None else "",
                    len(rebuilt) if rebuilt is not None else "",
                    "E_NAME" if rebuilt is None else "sv")
 
 
-def measure(binary, rounds):
+def measure(binary, rounds, suite="base"):
     if rounds < 1:
         raise ValueError("rounds must be positive")
-    for case in workloads():
+    for case in workloads(suite):
         with TemporaryDirectory() as directory:
             work = Path(directory)
             sources = {Path(p.parent.name) / p.name: p.read_text() for p in case.sources}
@@ -182,12 +204,13 @@ def measure(binary, rounds):
                         process.kill()
 
 
-def paired(baseline, candidate, rounds):
+def paired(baseline, candidate, rounds, suite="base"):
     # Separate projects and sessions keep one compiler's cache and file edits
     # invisible to the other. Cold/warm order already flips on every edit.
     # ABBA balances both build orders within each cold/warm order over four rounds.
-    with closing(measure(baseline, rounds)) as old, closing(measure(candidate, rounds)) as new:
-        for i in range(len(workloads()) * 5 * rounds):
+    with (closing(measure(baseline, rounds, suite)) as old,
+          closing(measure(candidate, rounds, suite)) as new):
+        for i in range(len(workloads(suite)) * 5 * rounds):
             candidate_first = i % 4 in (1, 2)
             if candidate_first:
                 b, a = next(new), next(old)
@@ -200,14 +223,18 @@ def paired(baseline, candidate, rounds):
             raise ValueError("extra edit")
 
 
-def paired_identity(baseline, candidate, rounds):
-    return dict(baseline=digest(baseline), candidate=digest(candidate), rounds=rounds,
-                sources={str(p.relative_to(Path.cwd())): digest(p)
-                         for c in workloads() for p in c.sources})
+def paired_identity(baseline, candidate, rounds, suite="base"):
+    sources = {str(p.relative_to(Path.cwd())): digest(p)
+               for c in workloads(suite) for p in c.sources}
+    meta = dict(baseline=digest(baseline), candidate=digest(candidate), rounds=rounds, sources=sources)
+    if suite != "base":
+        meta["suite"] = suite
+    return meta
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--suite", choices=SUITES, default="base")
     cli.add_argument("--compiler", required=True, type=Path)
     cli.add_argument("--baseline", type=Path, help="interleave with a second compiler")
     cli.add_argument("--rounds", type=int, help="default 101, or 404 with --baseline")
@@ -226,12 +253,12 @@ def main():
             cli.error("output would overwrite compiler")
     if args.baseline:
         fields += ("first_build", "baseline_cold_ns", "baseline_warm_ns")
-        meta = paired_identity(args.baseline, args.compiler, args.rounds)
-        rows = list(paired(args.baseline, args.compiler, args.rounds))
-        if meta != paired_identity(args.baseline, args.compiler, args.rounds):
+        meta = paired_identity(args.baseline, args.compiler, args.rounds, args.suite)
+        rows = list(paired(args.baseline, args.compiler, args.rounds, args.suite))
+        if meta != paired_identity(args.baseline, args.compiler, args.rounds, args.suite):
             raise ValueError("compiler or sources changed during paired edits")
     else:
-        rows = list(measure(args.compiler, args.rounds))
+        rows = list(measure(args.compiler, args.rounds, args.suite))
     with args.csv.open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(fields)
