@@ -19,15 +19,17 @@ class Formats(unittest.TestCase):
 
     def test_switch_requires_same_definition_inventory(self):
         case = formats.workloads()[0]
-        row = dict(top=case.top, ok=True, artifacts=dict(sv="SV", v="V"), rebuilt=[], reused=[case.top])
+        artifacts = dict(sv="SV", v="V", ir={"bits": 1}, signature={}, timing={"sta": "not_run"})
+        row = dict(top=case.top, ok=True, artifacts=artifacts, rebuilt=[], reused=[case.top])
         first = row | dict(rebuilt=[case.top], reused=[])
 
         def check(second):
-            responses = b"\n".join(json.dumps(r).encode() for r in (first, second, row, row))
+            responses = b"\n".join(json.dumps(r).encode() for r in (first, second, row, row, row, row, row))
             with patch.object(formats, "invoke", return_value=responses):
                 return formats.warm_exports(None, "xdl", case)
 
-        self.assertEqual(list(check(row).values()), [b"SV", b"V", b"SV", b"V"])
+        self.assertEqual(list(check(row).values()),
+                         [b"SV", b"V", b"SV", b"V", '{"bits":1}', '{}', '{"sta":"not_run"}'])
         for change in (dict(rebuilt=[case.top]), dict(reused=[]), dict(top="Wrong")):
             with self.assertRaises(ValueError):
                 check(row | change)

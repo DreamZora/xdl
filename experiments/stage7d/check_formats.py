@@ -8,10 +8,12 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from .cases import SUITES, prepare, workloads
+from .long_session import encode
 from .measure import compare, digest, verify
 from .rtl import bench, build_clock
 
 DIALECTS = {"sv": "-g2012", "v": "-g2001"}
+REPORTS = ("ir", "signature", "timing")
 
 
 def invoke(work, cmd, **options):
@@ -26,6 +28,7 @@ def warm_exports(work, compiler, case):
     base = dict(version=1, top=str(case.sources[0]), libs=list(map(str, case.sources[1:])),
                 params=case.params)
     requests = [(target, plain) for plain in (False, True) for target in DIALECTS]
+    requests.extend((report, False) for report in REPORTS)
     data = "".join(json.dumps(dict(base, emit=[target], no_source_comments=plain)) + "\n"
                    for target, plain in requests)
     lines = invoke(work, [compiler, "--session-v1"], env={}, input=data.encode()).splitlines()
@@ -41,7 +44,8 @@ def warm_exports(work, compiler, case):
                 raise ValueError(f"{case.name}: invalid initial build")
         elif reply["rebuilt"] or reply["reused"] != active:
             raise ValueError(f"{case.name}: failed to reuse definitions exporting {key}")
-        exports[key] = reply["artifacts"][key[0]].encode()
+        result = reply["artifacts"][key[0]]
+        exports[key] = result.encode() if key[0] in DIALECTS else encode(result)
     return exports
 
 
@@ -93,6 +97,12 @@ def check(root, case, baseline, compiler):
     with TemporaryDirectory(dir=root) as directory:
         work = Path(directory)
         warm = warm_exports(work, compiler, case)
+        for name in REPORTS:
+            opts = ["--emit", name]
+            current = invoke(work, case.args(compiler) + opts, env={})
+            compare(current, invoke(work, case.args(baseline) + opts, env={}))
+            if encode(json.loads(current)) != warm[name, False]:
+                raise ValueError(f"{case.name}: different hot and cold {name}")
         (work / "pins.txt").symlink_to(root / "pins.txt")
         (work / "tb.sv").write_text(bench(case, count))
         for target in DIALECTS:
