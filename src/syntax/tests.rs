@@ -363,3 +363,124 @@ fn where_requires_one_comparison_per_clause() {
         );
     }
 }
+
+#[test]
+fn timing_targets_are_exact_instance_paths() {
+    let body = "{ clock clk = 20ns }";
+    let source = format!("timing for Pair.wide.counter {body}");
+    let (path, entries) = parse_timing(&source).unwrap();
+    assert_eq!(path.text, "Pair.wide.counter");
+    assert_eq!(
+        &source[path.at.column - 1..path.at.end_column - 1],
+        path.text
+    );
+    assert!(matches!(&entries[..], [Timing::Clock { .. }]));
+    for bad in ["Pair.", "Pair..counter", "Pair.*", "Pair.wide[0]", "Pair.0"] {
+        assert!(
+            parse_timing(&format!("timing for {bad} {body}")).is_err(),
+            "{bad}"
+        );
+    }
+}
+
+#[test]
+fn inline_and_external_io_delays_keep_units_signs_and_edge() {
+    let body = "{
+        input en_a relative rising(clk) min 0.2ns max 1.1ns
+        output a relative falling(clk) min -0.3ns max +1_600ps
+    }";
+    let (_, file) = parse_timing(&format!("timing for Pair {body}")).unwrap();
+    let module = parse(&format!(
+        "module Pair(in clk:clock, in en_a:bit, out a:bit) {{ timing {body} drive a=en_a }}"
+    ))
+    .unwrap();
+    for entries in [file, module.timing] {
+        let [Timing::Io(input), Timing::Io(output)] = &entries[..] else {
+            panic!("expected two I/O declarations");
+        };
+        assert!(input.input && input.rising);
+        assert_eq!((&*input.port.text, &*input.clock.text), ("en_a", "clk"));
+        assert!(!output.input && !output.rising);
+        assert_eq!((&*output.port.text, &*output.clock.text), ("a", "clk"));
+        assert_eq!((output.at.line, output.at.column), (3, 9));
+        let IoDelay::Direct { min, max } = &output.delay else {
+            panic!("expected direct output delay");
+        };
+        assert_eq!((&*min.value, &*min.unit), ("-0.3", "ns"));
+        assert_eq!((&*max.value, &*max.unit), ("1600", "ps"));
+        let line = body.lines().nth(2).unwrap();
+        assert_eq!(&line[min.at.column - 1..min.at.end_column - 1], "-0.3ns");
+        assert_eq!(&line[max.at.column - 1..max.at.end_column - 1], "+1_600ps");
+    }
+}
+
+#[test]
+fn detailed_output_requires_trace_receiver_and_clock_skew_in_order() {
+    let entry = "output a relative rising(clk) {
+        trace min 0.2ns max 0.6ns
+        receiver setup 1ns hold 0.5ns
+        clock_skew min -30ps max +10ps
+    }";
+    let parse_entry = |entry: &str| parse_timing(&format!("timing for Pair {{ {entry} }}"));
+    let (_, entries) = parse_entry(entry).unwrap();
+    let Timing::Io(io) = &entries[0] else {
+        panic!()
+    };
+    let IoDelay::Output {
+        trace_min,
+        trace_max,
+        setup,
+        hold,
+        skew_min,
+        skew_max,
+    } = &io.delay
+    else {
+        panic!("expected board and receiver components");
+    };
+    let values = [trace_min, trace_max, setup, hold, skew_min, skew_max];
+    assert_eq!(
+        values.map(|q| q.value.as_str()),
+        ["0.2", "0.6", "1", "0.5", "-30", "10"]
+    );
+    for (old, new) in [
+        ("output", "input"),
+        ("trace min", "trace max"),
+        (" max 0.6ns", ""),
+        ("setup 1ns hold 0.5ns", "hold 0.5ns setup 1ns"),
+        (" hold 0.5ns", ""),
+        ("clock_skew min -30ps max +10ps", ""),
+        ("clock_skew min", "clock_skew"),
+        (" max +10ps", ""),
+    ] {
+        let e = parse_entry(&entry.replace(old, new)).unwrap_err();
+        assert_eq!(e.code, "E_TIMING_SYNTAX", "{old}: {e:?}");
+    }
+}
+
+#[test]
+fn io_grammar_does_not_relax_unsigned_clock_syntax() {
+    for (entry, code) in [
+        ("input rst", "E_TIMING_UNSUPPORTED"),
+        (
+            "input x relative both(c) min 1ns max 2ns",
+            "E_TIMING_UNSUPPORTED",
+        ),
+        ("input x relative rising(c) max 2ns", "E_TIMING_SYNTAX"),
+        ("input x relative rising(c) min 1ns", "E_TIMING_SYNTAX"),
+        (
+            "output y relative rising(c) min --1ns max 2ns",
+            "E_TIMING_VALUE",
+        ),
+        (
+            "output y relative rising(c) min -1 max 2ns",
+            "E_TIMING_UNIT",
+        ),
+        ("clock c = -1ns", "E_TIMING_VALUE"),
+        ("clock c = period(2ns,rise=-1ns,fall=1ns)", "E_TIMING_VALUE"),
+    ] {
+        let e = parse_timing(&format!("timing for M {{ {entry} }}")).unwrap_err();
+        assert_eq!(e.code, code, "{entry}: {e:?}");
+    }
+    parse("module input(in output:bit,out relative:bit){let trace=output drive relative=trace}")
+        .unwrap();
+}

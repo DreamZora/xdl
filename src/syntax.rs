@@ -119,7 +119,37 @@ pub enum ClockSpec {
 }
 
 #[derive(Debug)]
+pub struct IoSpec {
+    pub at: Span,
+    pub input: bool,
+    pub port: Name,
+    pub clock: Name,
+    pub rising: bool,
+    pub delay: IoDelay,
+}
+
+// Timing::Io already boxes the entire declaration. Keep its quantities
+// together so the detailed form also needs only one allocation for the AST node.
+#[derive(Debug)]
+#[allow(clippy::large_enum_variant)]
+pub enum IoDelay {
+    Direct {
+        min: Quantity,
+        max: Quantity,
+    },
+    Output {
+        trace_min: Quantity,
+        trace_max: Quantity,
+        setup: Quantity,
+        hold: Quantity,
+        skew_min: Quantity,
+        skew_max: Quantity,
+    },
+}
+
+#[derive(Debug)]
 pub enum Timing {
+    Io(Box<IoSpec>),
     Clock {
         at: Span,
         port: Name,

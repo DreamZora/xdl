@@ -1,21 +1,31 @@
 //! Contextual grammar only. Timing words remain valid hardware identifiers.
+mod io;
+
 use super::{decimal, lex, Name, Parser, Token, Type};
 use crate::syntax::{ClockSpec, Quantity, Timing};
 use crate::{Error, Result};
 
-/// Parse one explicitly selected top-level constraint file.
+/// Parse an explicitly selected constraint file for a top or an instance path.
 pub fn parse_timing(source: &str) -> Result<(Name, Vec<Timing>)> {
     let tokens = lex(source);
     let mut p = Parser { tokens: &tokens };
     p.timing_need("timing")?;
     p.timing_need("for")?;
-    let module = p.name()?;
+    let mut target = p.name()?;
+    while p.eat(".") {
+        let part = p.name()?;
+        target.text.push('.');
+        target.text.push_str(&part.text);
+        if target.at.line == part.at.line {
+            target.at.end_column = part.at.end_column;
+        }
+    }
     let mut entries = Vec::new();
     p.timing_block(&mut entries)?;
     if !p.here().text.is_empty() {
         return Err(p.expected("E_TIMING_SYNTAX", "end of timing file"));
     }
-    Ok((module, entries))
+    Ok((target, entries))
 }
 
 impl Parser<'_> {
@@ -94,7 +104,7 @@ impl Parser<'_> {
     fn timing_block(&mut self, entries: &mut Vec<Timing>) -> Result<()> {
         self.timing_need("{")?;
         if self.here().text == "}" {
-            return Err(self.expected("E_TIMING_SYNTAX", "a clock declaration or requirement"));
+            return Err(self.expected("E_TIMING_SYNTAX", "a clock, requirement or I/O declaration"));
         }
         while !self.eat("}") {
             if self.here().text.is_empty() {
@@ -125,8 +135,10 @@ impl Parser<'_> {
             let port = self.name()?;
             self.timing_need(")")?;
             Ok(Timing::Require { at, hz, port })
+        } else if matches!(self.here().text, "input" | "output") {
+            self.io_spec()
         } else {
-            Err(self.expected("E_TIMING_UNSUPPORTED", "clock or require"))
+            Err(self.expected("E_TIMING_UNSUPPORTED", "clock, require, input or output"))
         }
     }
 
