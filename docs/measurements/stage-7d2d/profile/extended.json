@@ -1,0 +1,13 @@
+{
+  "compiler": "5e3ac83ed2974712b8ec73f9765e7875ea35f74060a9f55a9be12c0f2fb65b27",
+  "ordinary": "60afdb1ebd4189f523f6f1d72c39249ca85f097aee8c59527a1db09f465a90d0",
+  "instrumented": "cf331bb4b92fdc1b3a9ef6b00e05488d862c438af69d5bd627d12e4491e8ec63",
+  "capture": "slots",
+  "arithmetic": {
+    "pipe": "u64",
+    "round_robin": "u64",
+    "alu32": "u64",
+    "mac2": "u64"
+  },
+  "suite": "extended"
+}
