@@ -55,6 +55,41 @@ taskset -c 13 python3 -m experiments.stage7d.profile --suite extended --compiler
 python3 -m experiments.stage7d.summary --suite extended "$extra"
 ```
 
+## 7d.2a 交互与批量输出
+
+本阶段仅比较 XDL CLI。Linux 上需要 Rust、Python 3.10+、GNU time、Git、taskset。沿用静态构建。旧版 `ad7a2a5`、共用缓冲试验版 `57105dc` 与最终分开路径版 `d3b7963` 分别保留。用空目录运行。交互及传输以 `--rounds 1` 冒烟，配对编辑用 `--rounds 4`。正式汇总会拒绝缩减样本。构建只需每版各做一次。
+
+```sh
+set -e
+out=$PWD/target/measure-7d2a
+triple=x86_64-unknown-linux-gnu
+export RUSTFLAGS="-C target-feature=+crt-static"
+mkdir -p "$out/old"
+git archive ad7a2a5 | tar -xC "$out/old"
+(cd "$out/old" && cargo build --locked --release --target "$triple" --bin xdl)
+cargo build --locked --release --target "$triple" --bin xdl
+old="$out/old/target/$triple/release/xdl"
+new="$PWD/target/$triple/release/xdl"
+taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$new" --csv "$out/interactive.csv"
+taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$new" --rounds 1010 --csv "$out/interactive-repeat.csv"
+taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old" --candidate "$new" --batch-size 256 --csv "$out/transport.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old" --compiler "$new" --rounds 404 --csv "$out/edits-paired.csv"
+python3 -m experiments.stage6b.check_extra --compiler "$new" --batch-size 7
+```
+
+- [交互](interactive.py)每例每版各启动成功和故障两个进程，输入一行，读到正确的整行才继续。时限 5 秒。首响应和首错分别含各自进程启动至核对通过的时间。第二条和故障行的延迟从发送对应请求算起。首次 101 对，超限再测 1,010 对，两份都保留。每轮交换版本顺序。P95 取升序第 `ceil(0.95 × n)` 项，允许增幅取 5% 与基线 `3 × MAD / P50` 的较大者。
+- [传输](transport.py)同一输入文件分别跑旧版默认、新版默认和新版显式批量。每轮轮换三种模式、交换管道与文件顺序。每次均新建进程，计启动至完整输出与退出，复用 `profile.transfer`。管道收取在计时内，文件回读和两侧字节核对在计时外。没有 `fsync`。每组另用 GNU time 各测一次峰值。命令可加 `--cases pipe mac2` 做局部检查。仅完整十组至少七轮可汇总。
+- [构建会话](edits.py)用两个临时目录和两个常驻进程逐步交错。每版仍对照新进程。保留 `cold_ns`、`warm_ns` 为候选，另记 `baseline_cold_ns`、`baseline_warm_ns`。两种版本先后顺序与冷热先后顺序交叉，每四轮各组合出现一次。`--session` 未启用仿真批处理。
+- `interactive` 和 `transport` 的 `--summary` 输入为 CSV 文件，需要同名的 JSON。核对[验收记录](../../docs/stage-7d2a.md)时从仓库根执行以下命令。
+
+```sh
+saved=docs/measurements/stage-7d2a
+python3 -m experiments.stage7d.summary_2a "$saved"
+python3 -m experiments.stage7d.interactive --summary "$saved/interactive.csv"
+python3 -m experiments.stage7d.interactive --summary "$saved/interactive-repeat.csv"
+python3 -m experiments.stage7d.transport --summary "$saved/transport.csv"
+```
+
 ## 配对复测
 
 若原六组中出现大幅波动，保留原始数据，另跑一次完整 `profile`，再用两个版本的无插桩 `profile_replay` 交错复测。每组十对，各有五次旧版先跑和五次新版先跑。用相同预解码输入，检查全部样本。`paired.csv` 保留两边的二进制与激励摘要，报告每对内核耗时之比的中位数减一。
