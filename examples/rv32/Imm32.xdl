@@ -1,0 +1,21 @@
+// RV32I immediate for a supported opcode. Decode32 validates the function fields.
+module Imm32(in insn: uint[32], out imm: uint[32]) {
+    let opcode = slice(insn, 6, 0)
+    let zeros = insn & 0
+    let pad = bit_at(insn, 31) ? 4294967295 : zeros
+    let low_zero = bit_at(zeros, 0)
+    let i = cat(slice(pad, 19, 0), slice(insn, 31, 20))
+    let s = cat(cat(slice(pad, 19, 0), slice(insn, 31, 25)), slice(insn, 11, 7))
+    // B[12] and J[20] equal the sign bit, already included in pad.
+    let b_high = cat(slice(pad, 19, 0), bit_at(insn, 7))
+    let b = cat(cat(b_high, slice(insn, 30, 25)), cat(slice(insn, 11, 8), low_zero))
+    let u = cat(slice(insn, 31, 12), slice(zeros, 11, 0))
+    let j_high = cat(slice(pad, 11, 0), slice(insn, 19, 12))
+    let j = cat(cat(j_high, bit_at(insn, 20)), cat(slice(insn, 30, 21), low_zero))
+
+    drive imm = (opcode == 3) | (opcode == 19) | (opcode == 103) ? i :
+                opcode == 35 ? s :
+                opcode == 99 ? b :
+                (opcode == 23) | (opcode == 55) ? u :
+                opcode == 111 ? j : 0
+}
