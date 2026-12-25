@@ -10,7 +10,7 @@ use std::io::{self, BufRead, Write};
 use std::marker::PhantomData;
 use std::num::NonZeroUsize;
 use xdl::ir::{Design, Role, Signal};
-use xdl::sim::{EventInterpreter, Interpreter, Values};
+use xdl::sim::{EventInterpreter, Interpreter, SimulationPlan, Values};
 use xdl::{Error, Result};
 
 // Only event expectations can specify an unknown port. Inputs stay two-state.
@@ -133,7 +133,8 @@ impl<'a> Outputs<'a> {
     fn compare<T: Pin>(
         &self,
         design: &Design,
-        position: fmt::Arguments,
+        index: usize,
+        phase: Option<&str>,
         inputs: &Values,
         actual: &[T],
         expected: &BTreeMap<String, T>,
@@ -144,16 +145,21 @@ impl<'a> Outputs<'a> {
                 let Role::Output { drive } = s.role else {
                     unreachable!()
                 };
+                let (kind, position) = match phase {
+                    Some(p) => ("sample", format!("sample {index} phase={p}")),
+                    None => ("event", format!("event {index}")),
+                };
+                let (expected, actual, inputs) = (want.json(), got.json(), numbers(inputs));
                 let message = format!(
-                    "{position} signal={} expected={} actual={} inputs={} in {} {:?}",
-                    s.name,
-                    want.json(),
-                    got.json(),
-                    numbers(inputs),
-                    design.module,
-                    design.parameters
+                    "{position} signal={} expected={expected} actual={actual} inputs={inputs} in {} {:?}",
+                    s.name, design.module, design.parameters
                 );
-                return Err(Error::new(design.nodes[drive].at, "E_MISMATCH", message));
+                let mut error = Error::new(design.nodes[drive].at, "E_MISMATCH", message);
+                error.context_mut().event = Some(json!({
+                    "kind":kind, "index":index, "phase":phase.unwrap_or("after"),
+                    "signal":s.name, "expected":expected, "actual":actual, "inputs":inputs
+                }));
+                return Err(error);
             }
         }
         Ok(())
@@ -267,6 +273,19 @@ fn replay<R: DeserializeOwned>(
     };
     for line in reader.lines() {
         count += 1;
+        let row_error = |mut error: Error| {
+            let context = error.context_mut();
+            context
+                .instance
+                .get_or_insert_with(|| design.module.clone());
+            context
+                .parameters
+                .get_or_insert_with(|| design.parameters.clone());
+            context
+                .event
+                .get_or_insert_with(|| json!({"kind":kind,"index":count}));
+            error
+        };
         let compared = observe(count, line, &mut encoded).map_err(|mut error| {
             // Deliver the successful prefix before reporting the first bad row.
             if let Err(e) = out.flush() {
@@ -274,10 +293,12 @@ fn replay<R: DeserializeOwned>(
                     .message
                     .push_str(&format!(" (E_IO flushing earlier results: {e})"));
             }
-            error
+            row_error(error)
         })?;
         checked += usize::from(compared);
-        out.record(count, &encoded).map_err(io_error)?;
+        out.record(count, &encoded)
+            .map_err(io_error)
+            .map_err(row_error)?;
     }
     if count == 0 {
         return Err(Error::new(design.at, "E_VECTOR", "empty vector stream"));
@@ -289,8 +310,38 @@ fn replay<R: DeserializeOwned>(
     out.record(0, &encoded).map_err(io_error)
 }
 
+/// Start a new replay, sharing only the immutable model. On failure the
+/// caller receives the same complete JSONL prefix as the streaming CLI.
+pub fn planned(plan: &SimulationPlan, events: bool, text: &str, trace: &mut Vec<u8>) -> Result<()> {
+    trace.clear();
+    let mut out = Trace::new(trace, NonZeroUsize::MIN);
+    if events {
+        replay_events(
+            plan.design(),
+            plan.event_interpreter()?,
+            text.as_bytes(),
+            &mut out,
+        )
+    } else {
+        replay_samples(
+            plan.design(),
+            plan.interpreter()?,
+            text.as_bytes(),
+            &mut out,
+        )
+    }
+}
+
 pub fn run(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -> Result<()> {
-    let mut sim = Interpreter::new(design)?;
+    replay_samples(design, Interpreter::new(design)?, reader, out)
+}
+
+fn replay_samples(
+    design: &Design,
+    mut sim: Interpreter<'_>,
+    reader: impl BufRead,
+    out: &mut Trace<impl Write>,
+) -> Result<()> {
     let outputs = Outputs::new(sim.outputs());
     let mut before = vec![BigUint::ZERO; outputs.ports.len()];
     let mut after = before.clone();
@@ -308,22 +359,10 @@ pub fn run(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -
         let inputs = &row.inputs.0;
         let has_before = sim.step_into(inputs, &mut before, &mut after)?;
         if let Some(Pins(expected)) = row.before {
-            outputs.compare(
-                design,
-                format_args!("sample {index} phase=before"),
-                inputs,
-                &before,
-                &expected,
-            )?;
+            outputs.compare(design, index, Some("before"), inputs, &before, &expected)?;
         }
         if let Some(Pins(expected)) = &row.expect {
-            outputs.compare(
-                design,
-                format_args!("sample {index} phase=after"),
-                inputs,
-                &after,
-                expected,
-            )?;
+            outputs.compare(design, index, Some("after"), inputs, &after, expected)?;
         }
         encode(
             line,
@@ -338,7 +377,15 @@ pub fn run(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -
 }
 
 pub fn events(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -> Result<()> {
-    let mut sim = EventInterpreter::new(design)?;
+    replay_events(design, EventInterpreter::new(design)?, reader, out)
+}
+
+fn replay_events(
+    design: &Design,
+    mut sim: EventInterpreter<'_>,
+    reader: impl BufRead,
+    out: &mut Trace<impl Write>,
+) -> Result<()> {
     let outputs = Outputs::new(sim.outputs());
     replay(design, reader, out, "event", |index, row: Event, line| {
         if let Some(Pins(expected)) = &row.expect {
@@ -347,13 +394,7 @@ pub fn events(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>
         let inputs = &row.inputs.0;
         let after = sim.event_slots(inputs)?;
         if let Some(Pins(expected)) = &row.expect {
-            outputs.compare(
-                design,
-                format_args!("event {index}"),
-                inputs,
-                after,
-                expected,
-            )?;
+            outputs.compare(design, index, None, inputs, after, expected)?;
         }
         encode(
             line,
@@ -369,6 +410,101 @@ pub fn events(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn build(source: &str) -> xdl::project::Build {
+        let files = BTreeMap::from([("top.xdl".into(), source.into())]);
+        xdl::project::Project::default()
+            .build(&files, "top.xdl", &Default::default())
+            .unwrap()
+    }
+
+    #[test]
+    fn planned_samples_keep_only_the_prefix_and_first_bad_phase() {
+        let project = build(include_str!("../examples/counter/next.xdl"));
+        let plan = project.simulation_plan().unwrap();
+        let inputs = json!({"rst":0,"clear":0,"enable":1});
+        let reset = r#"{"inputs":{"rst":1,"clear":0,"enable":0}}"#;
+        let mut trace = vec![];
+        for (before, phase, actual) in [(3, "before", 0), (0, "after", 1)] {
+            let bad = json!({"inputs":inputs,"before":{"value":before},"expect":{"value":3}});
+            let text = format!("{reset}\n{bad}\ninvalid");
+            let error = planned(plan, false, &text, &mut trace).unwrap_err();
+            assert_eq!(error.code, "E_MISMATCH");
+            let context = error.context.unwrap();
+            assert_eq!(context.instance.as_deref(), Some("Counter"));
+            assert_eq!(context.parameters.unwrap()["W"], 4u32.into());
+            assert_eq!(
+                context.event,
+                Some(json!({
+                    "kind":"sample", "index":2, "phase":phase, "signal":"value",
+                    "inputs":inputs, "expected":3, "actual":actual
+                }))
+            );
+            assert_eq!(
+                trace,
+                b"{\"after\":{\"value\":0},\"before\":null,\"sample\":1}\n"
+            );
+        }
+        // Using the same plan with no reset must never resume the failed run.
+        let text = json!({"inputs":inputs}).to_string();
+        let error = planned(plan, false, &text, &mut trace).unwrap_err();
+        assert_eq!(error.code, "E_UNINITIALIZED");
+        assert_eq!(
+            error.context.unwrap().event,
+            Some(json!({"kind":"sample","index":1}))
+        );
+        assert!(trace.is_empty());
+    }
+
+    #[test]
+    fn planned_events_restart_clock_history_and_track_unknown_ports() {
+        let project = build(include_str!("../examples/clocks/phases.xdl"));
+        let plan = project.simulation_plan().unwrap();
+        let start = r#"{"inputs":{"clk":0,"a":1,"b":0},"expect":{"a_q":null,"b_q":null}}"#;
+        let rise = r#"{"inputs":{"clk":1,"a":1,"b":0},"expect":{"a_q":1,"b_q":null}}"#;
+        let text = format!("{start}\n{rise}");
+        let mut cli = Trace::new(Vec::new(), NonZeroUsize::MAX);
+        events(plan.design(), text.as_bytes(), &mut cli).unwrap();
+        let mut trace = vec![];
+        planned(plan, true, &text, &mut trace).unwrap();
+        assert_eq!(trace, cli.dest);
+        let bad = start.replace("\"a_q\":null", "\"a_q\":1");
+        let error = planned(plan, true, &bad, &mut trace).unwrap_err();
+        assert_eq!(error.code, "E_MISMATCH");
+        assert_eq!(
+            error.context.unwrap().event,
+            Some(json!({
+                "kind":"event","index":1,"phase":"after","signal":"a_q",
+                "inputs":{"clk":0,"a":1,"b":0},"expected":1,"actual":null
+            }))
+        );
+        assert!(trace.is_empty());
+        let malformed = format!("{start}\n{{\"inputs\":{{\"clk\":1,\"clk\":0}}}}");
+        let error = planned(plan, true, &malformed, &mut trace).unwrap_err();
+        assert_eq!(error.code, "E_VECTOR");
+        assert_eq!(
+            error.context.unwrap().event,
+            Some(json!({"kind":"event","index":2}))
+        );
+        assert_eq!(
+            trace,
+            b"{\"after\":{\"a_q\":null,\"b_q\":null},\"event\":1}\n"
+        );
+        planned(plan, true, &text, &mut trace).unwrap();
+        assert_eq!(trace, cli.dest);
+    }
+
+    #[test]
+    fn structured_mismatch_keeps_wide_decimal_values() {
+        let project = build("module Bus(in x:uint[129],out y:uint[129]){drive y=x}");
+        let plan = project.simulation_plan().unwrap();
+        let value = "340282366920938463463374607431768211456";
+        let text = format!(r#"{{"inputs":{{"x":{value}}},"expect":{{"y":0}}}}"#);
+        let error = planned(plan, false, &text, &mut vec![]).unwrap_err();
+        let event = error.context.unwrap().event.unwrap();
+        assert_eq!(event["actual"].to_string(), value);
+        assert_eq!(event["inputs"]["x"].to_string(), value);
+    }
 
     #[derive(Default)]
     struct Sink {
