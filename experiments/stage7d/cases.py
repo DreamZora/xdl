@@ -21,6 +21,15 @@ FROZEN = {
 }
 
 
+EXTENDED = {
+    "pipe": (6464, "d782c7a0386b26d96d3ffcc1e0879d9efaad9816932447cb2bf6d0a9b64c0ef7"),
+    "round_robin": (4104, "6a3521156cedc27b8c99797f50d12c3cb6aef991cfd959b06220c4f4b64f508d"),
+    "alu32": (4160, "550cd99f32d4402c160fa76a973be8a09c2bc7e9dc12e56c9989d675b66ee33b"),
+    "mac2": (4096, "8c6d7c9a6a235ad9a41c563a81f47f917dfab46886de8cca9e6b0146fae28b10"),
+}
+SUITES = {"base": FROZEN, "extended": EXTENDED}
+
+
 @dataclass(frozen=True)
 class Case:
     name: str
@@ -39,7 +48,22 @@ class Case:
         return args
 
 
-def workloads():
+def workloads(suite="base"):
+    if suite == "extended":
+        from ..mac import oracle as mac
+        from ..round_robin import oracle as rr
+        return [
+            Case("pipe", "Pipe", (rig.FIXTURE.with_name("Pipe.xdl"), uart.FIFO), {},
+                 dict(rst=1, valid_in=1, data_in=8, ready_out=1),
+                 dict(ready_in=1, valid_out=1, data_out=8)),
+            Case("round_robin", rr.TOP, rr.SOURCES, rr.PARAMS, rr.INPUTS, rr.OUTPUTS),
+            Case("alu32", "Alu32", (uart.EXAMPLES / "rv32/Alu32.xdl",), {},
+                 dict(a=32, b=32, op=4), dict(y=32)),
+            Case("mac2", "Mac2", mac.SOURCES, {}, mac.INPUTS, mac.OUTPUTS),
+        ]
+    if suite != "base":
+        raise ValueError(f"unknown suite: {suite}")
+
     result = [Case(name, c.top, (c.source,), c.params, *measure.interface(c))
               for name, c in zip(("counter", "adder65", "fifo2"), measure.cases(), strict=True)]
     result.append(Case("pair", "Pair", (pair.PAIR, pair.LANE, pair.COUNTER), {"W": 8},
@@ -56,7 +80,23 @@ def workloads():
 
 def vectors(case):
     """Yield (input, before or None, after). Repeated resets have a known before value."""
-    if case.name == "uart":
+    if case.name == "pipe":
+        from ..project_manifest.fixtures import pipeline
+        # Each group drains both queues. Use this edge's ready_out for before,
+        # even on a repeated reset. Only the very first before is unknown.
+        for i, (pins, after, before) in enumerate(pipeline() * 64):
+            yield pins, before if i else None, after
+    elif case.name == "round_robin":
+        from ..round_robin import oracle
+        yield from oracle.vectors()
+    elif case.name == "alu32":
+        from ..rv32.parts.oracle import alu_vectors
+        for pins, result in alu_vectors():
+            yield pins, None, result
+    elif case.name == "mac2":
+        from ..mac.oracle import chain
+        yield from chain()
+    elif case.name == "uart":
         trace = uart.schedule("burst", 8)
         for pins, (ready0, tx0, ready1, tx1) in zip(trace.inputs, trace.expected, strict=True):
             old = None if ready0 is None else dict(ready_in=ready0, tx=tx0)
@@ -113,6 +153,6 @@ def prepare(case, work):
     (work / "case.json").write_text(json.dumps(dict(sources=list(map(str, case.sources)),
                                                    params=case.params)))
     digest = sha256(checked).hexdigest()
-    if FROZEN[case.name] != (count, digest):
+    if FROZEN.get(case.name, EXTENDED.get(case.name)) != (count, digest):
         raise ValueError(f"{case.name}: independent stimulus or reference has changed")
     return count, bytes(rust), bytes(rtl), digest
