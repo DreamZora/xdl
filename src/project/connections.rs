@@ -24,13 +24,41 @@ pub(super) fn has_forward(d: &Design) -> bool {
     })
 }
 
-// A path stays local to one definition. Nested steps are expanded only for
-// the offending cycle, so diamonds share their witnesses.
-pub(super) type Summary = BTreeMap<String, BTreeMap<String, Vec<Pin>>>;
-#[derive(Clone)]
-pub(super) struct Pin {
+struct Pin {
     name: String,
     at: Span,
+}
+
+// Each reachable pin occurs at most once per output. A chain shared by
+// many inputs must not be copied into every input/output pair.
+#[derive(Default)]
+struct Cone {
+    steps: Vec<(Id, usize)>, // local pin, parent step towards the output
+    inputs: BTreeMap<String, usize>,
+}
+
+pub(super) struct Summary {
+    pins: Vec<Pin>,
+    outputs: BTreeMap<String, Cone>,
+}
+
+impl Summary {
+    // Materialize only the route actually needed by a cycle diagnostic.
+    fn route(&self, output: &str, input: &str) -> Vec<&Pin> {
+        let cone = &self.outputs[output];
+        let mut step = cone.inputs[input];
+        let mut path = vec![];
+        loop {
+            let (pin, parent) = cone.steps[step];
+            path.push(&self.pins[pin]);
+            if step == 0 {
+                break;
+            }
+            step = parent;
+        }
+        path.reverse();
+        path
+    }
 }
 
 struct Graph {
@@ -94,7 +122,7 @@ impl Graph {
         for call in &d.instances {
             for (out, wire) in &call.outputs {
                 let target = ids[wire.as_str()];
-                for input in summaries[&call.definition][out].keys() {
+                for input in summaries[&call.definition].outputs[out].inputs.keys() {
                     deps[target].push(ids[format!("{}.{input}", call.name).as_str()]);
                 }
             }
@@ -107,36 +135,30 @@ impl Graph {
         }
     }
 
-    // Search one cone per output. Save one concrete route for each reachable
-    // input. No recursive expansion of subinstances or repeated paths.
-    fn summary(&self) -> Summary {
-        let mut result = Summary::new();
-        let mut parents = vec![0; self.pins.len()];
+    fn summary(self) -> Summary {
+        let mut outputs = BTreeMap::new();
         let mut visited = vec![None; self.pins.len()];
-        for &output in &self.outputs {
-            let mut paths = BTreeMap::new();
+        for output in self.outputs {
+            let mut cone = Cone::default();
             let mut stack = vec![(output, 0)];
             while let Some((id, parent)) = stack.pop() {
                 if visited[id] == Some(output) {
                     continue;
                 }
                 visited[id] = Some(output);
-                parents[id] = parent;
+                let step = cone.steps.len();
+                cone.steps.push((id, parent));
                 if self.inputs.contains(&id) {
-                    let mut path = vec![self.pins[id].clone()];
-                    let mut i = id;
-                    while i != output {
-                        i = parents[i];
-                        path.push(self.pins[i].clone());
-                    }
-                    path.reverse();
-                    paths.insert(self.pins[id].name.clone(), path);
+                    cone.inputs.insert(self.pins[id].name.clone(), step);
                 }
-                stack.extend(self.deps[id].iter().map(|&n| (n, id)));
+                stack.extend(self.deps[id].iter().map(|&n| (n, step)));
             }
-            result.insert(self.pins[output].name.clone(), paths);
+            outputs.insert(self.pins[output].name.clone(), cone);
         }
-        result
+        Summary {
+            pins: self.pins,
+            outputs,
+        }
     }
 }
 
@@ -175,10 +197,11 @@ pub(super) fn check(
     if let Err(cycle) =
         crate::ir::dependency_order(graph.deps.len(), |id, stack| stack.extend(&graph.deps[id]))
     {
-        let pins: Vec<_> = cycle.iter().map(|&id| graph.pins[id].clone()).collect();
+        let at = graph.pins[cycle[0]].at;
+        let pins: Vec<_> = cycle.iter().map(|&id| &graph.pins[id]).collect();
         let mut msg = String::from("combinational loop (reads from)");
         // An outer connection and an inner declaration have distinct spans.
-        let mut todo = vec![(path.to_string(), d, pins.as_slice(), 0)];
+        let mut todo = vec![(path.to_string(), d, pins, 0)];
         while let Some((prefix, design, steps, i)) = todo.pop() {
             // Series composition of shared definitions can double a path
             // at each level. Bound only the rendering, never the loop check.
@@ -186,7 +209,7 @@ pub(super) fn check(
                 msg.push_str(" -> ... (path truncated at 64 KiB)");
                 break;
             }
-            let pin = &steps[i];
+            let pin = steps[i];
             write!(
                 msg,
                 " -> {prefix}.{} ({}:{}:{})",
@@ -196,12 +219,13 @@ pub(super) fn check(
             if i + 1 == steps.len() {
                 continue;
             }
+            let next = steps[i + 1];
             todo.push((prefix.clone(), design, steps, i + 1));
             if let Some((name, out)) = pin.name.split_once('.') {
                 let call = design.instances.iter().find(|c| c.name == name).unwrap();
                 if call.outputs.contains_key(out) {
-                    let (_, input) = steps[i + 1].name.split_once('.').unwrap();
-                    let route = &summaries[&call.definition][out][input];
+                    let (_, input) = next.name.split_once('.').unwrap();
+                    let route = summaries[&call.definition].route(out, input);
                     todo.push((
                         format!("{prefix}.{name}"),
                         &build.definitions[&call.definition].design,
@@ -211,7 +235,7 @@ pub(super) fn check(
                 }
             }
         }
-        return Err(Error::new(pins[0].at, "E_COMB_LOOP", msg));
+        return Err(Error::new(at, "E_COMB_LOOP", msg));
     }
     Ok(())
 }
