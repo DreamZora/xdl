@@ -40,6 +40,14 @@ def check_output(snapshot, maximum, width=8):
         raise ValueError(f"unexpected output a budget {actual}")
 
 
+def check_target(snapshot, target):
+    bindings = snapshot["timing"]["clock_bindings"]
+    sources = [(b["instance"], b["root_port"]) for b in bindings
+               for source in b["sources"] if source["file"] == "wide.xdlt"]
+    if sources != [(target, "clk")]:
+        raise ValueError(f"expected wide.xdlt on {target}, got {sources}")
+
+
 def unchanged(left, right):
     for mode in MODES:
         if left[mode] != right[mode]:
@@ -84,15 +92,15 @@ def edits(process, command, work):
     (work / "wide.xdlt").write_text(edit(wide, "Pair.wide", "Pair.narrow"))
     retarget = step("retarget", set(), True)
     unchanged(budget, retarget)
-    if retarget["timing"] == budget["timing"]:
-        raise ValueError("clock declaration lost its instance path")
+    check_target(budget, "Pair.wide")
+    check_target(retarget, "Pair.narrow")
     (work / "wide.xdlt").write_text(wide)
     if step("restore_wide", set(), True) != budget:
         raise ValueError("restored requirement did not reproduce the earlier report")
 
     # Check an isolated conflict, then the same error with a simultaneous
     # hardware edit. Neither failure can overwrite the previous snapshot.
-    details = ("E_TIMING_CONFLICT", "Pair.wide", "wide.xdlt:", "Pair.xdlt:", "10ns", "20ns")
+    details = ("E_TIMING_CONFLICT", "Pair.wide", "wide.xdlt:2:5", "Pair.xdlt:2:5", "10ns", "20ns")
     (work / "wide.xdlt").write_text(conflict)
     step("wide_conflict", error=details)
     (work / PAIR.name).write_text(inverted)

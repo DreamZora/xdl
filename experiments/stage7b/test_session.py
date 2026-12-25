@@ -5,7 +5,7 @@ import subprocess
 import unittest
 
 from ..stage7a.session import BASE
-from .session import check_output, check_reply, unchanged
+from .session import check_output, check_reply, check_target, unchanged
 
 
 class SessionTests(unittest.TestCase):
@@ -27,6 +27,14 @@ class SessionTests(unittest.TestCase):
         for maximum, width in (("17/10", 16), ("8/5", 8)):
             with self.assertRaises(ValueError):
                 check_output(row, maximum, width)
+
+    def test_retarget_drops_old_binding(self):
+        old = dict(instance="Pair.wide", root_port="clk", sources=[dict(file="wide.xdlt")])
+        new = old | dict(instance="Pair.narrow")
+        check_target({"timing": {"clock_bindings": [new]}}, "Pair.narrow")
+        for stale in ([old], [old, new], []):
+            with self.assertRaises(ValueError):
+                check_target({"timing": {"clock_bindings": stale}}, "Pair.narrow")
 
     def test_failed_edit(self):
         error = "wide.xdlt:1:24: E_TIMING_CONFLICT: Pair.wide"
