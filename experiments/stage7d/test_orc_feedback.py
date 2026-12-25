@@ -39,3 +39,22 @@ class FeedbackTest(unittest.TestCase):
                        ("round", "2"), ("mode", "orc"), ("peak_kib", "-2")))):
             with self.assertRaises(ValueError):
                 read_case(iter(bad), 0, "test", ref, 6)
+
+    def test_archives_cannot_mix_engines_or_candidates(self):
+        from .summary_3 import RUNS, check
+        meta = {k: dict(cpus=[1], processor="amd", kernel="test", python="3",
+                        compiler="jit", version="v", engine="orc") for k in RUNS}
+        for name in ("replay", "feedback"):
+            meta[name].update(time_sha256="time", cases={"case": 0})
+        meta["replay"]["probe"] = "replay"
+        meta["edits"]["probe"] = "edits"
+        meta["feedback"]["standalone"] = "static"
+        meta["short"].update(candidate="static", baseline="old", versions=["v", "v"])
+        check(meta)
+        for name, bad in (("session40", dict(engine="interpreter")),
+                          ("session6", dict(compiler="static")),
+                          ("short", dict(candidate="other")),
+                          ("edits", dict(cpus=[2])),
+                          ("feedback", dict(cases={"case": 1}))):
+            with self.assertRaises(ValueError):
+                check(meta | {name: meta[name] | bad})

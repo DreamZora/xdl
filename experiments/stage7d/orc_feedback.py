@@ -186,8 +186,12 @@ def main():
     if (not args.compiler or not args.standalone or args.csv.suffix != ".csv"
             or args.rounds < 1 or args.rounds % len(ORDERS)):
         cli.error("supply both CLI builds, a .csv file and a positive multiple of six rounds")
+    tools = [p.resolve(strict=True) for p in (args.compiler, args.standalone)]
+    for target in (args.csv, args.csv.with_suffix(".json")):
+        if target.exists() and any(target.samefile(p) for p in tools):
+            cli.error("output would overwrite a binary")
     args.csv.parent.mkdir(parents=True, exist_ok=True)
-    measure(args.csv, args.compiler.resolve(), args.standalone.resolve(), args.rounds)
+    measure(args.csv, *tools, args.rounds)
     if args.rounds >= ROUNDS:
         summary(args.csv)
 
