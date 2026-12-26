@@ -1,0 +1,34 @@
+// Eight ticks per period. A duty write changes the threshold, not the phase.
+module ApbPwm(
+    in clk: clock, in rst: bit,
+    in psel: bit, in penable: bit, in pwrite: bit, in paddr: uint[32],
+    in pwdata: uint[32], in pstrb: uint[4], in pprot: uint[3],
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    out pwm: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg enabled: bit = 0
+        reg duty: uint[4] = 0
+        reg phase: uint[3] = 0
+        let access = psel & penable
+        let control = paddr == 0
+        let threshold = paddr == 4
+        let readable = (control | threshold | (paddr == 8)) & (pstrb == 0)
+        let writable = (pstrb == 15) & ((control & (pwdata < 2)) | (threshold & (pwdata < 9)))
+        let update = access & pwrite & writable
+        let run = (update & control) ? bit_at(pwdata, 0) : enabled
+        let zeros = paddr & 0
+        let position = cat(bit_at(zeros, 0), phase)
+        let setting = threshold ? duty : position
+        let readback = control ? (enabled ? 1 : zeros) : cat(slice(zeros, 27, 0), setting)
+
+        next enabled = run
+        next duty = (update & threshold) ? slice(pwdata, 3, 0) : duty
+        next phase = (enabled & run) ? phase +% 1 : 0
+
+        drive pready = 1
+        drive pslverr = access & !(pwrite ? writable : readable)
+        drive prdata = (access & !pwrite & readable) ? readback : 0
+        drive pwm = enabled & (position < duty)
+    }
+}
