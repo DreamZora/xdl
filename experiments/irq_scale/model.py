@@ -17,7 +17,7 @@ def design(banks=32):
     return top, graph, {}
 
 
-def suite(banks=32, quick=True, *, latched=0, enables=0):
+def suite(banks=32, quick=True):
     if type(banks) is not int or not 1 <= banks <= 32:
         raise ValueError("expected 1 to 32 banks")
     rows, claims = [], []
@@ -40,8 +40,7 @@ def suite(banks=32, quick=True, *, latched=0, enables=0):
 
         before = observe()
         if rst:
-            pending = limit if latched else 0
-            enabled = sum(enables << (32*i) for i in range(banks))
+            pending = enabled = 0
         else:
             if before["accepted"]:
                 claims.append(before["winner"])
@@ -64,6 +63,13 @@ def suite(banks=32, quick=True, *, latched=0, enables=0):
     tick(banks-1, rst=1, claim=1, mask=MASK, pulse=limit)
 
     if not quick:
+        # Give each input a unique signature. In ten independent snapshots
+        # the bits seen at each readback position must spell its source ID.
+        for bit in range((sources-1).bit_length()):
+            tag = sum(1 << i for i in range(sources) if i >> bit & 1)
+            for i in range(banks):
+                tick(i, pulse=tag if not i else 0)
+            tick(rst=1)
         # Distinct masks and pending words expose swapped banks even if a
         # complete numbered sweep through a symmetric state would not.
         pattern = sum((0x80000001 ^ (0x13579bdf*i & MASK)) << (32*i) for i in range(banks))
