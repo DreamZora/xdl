@@ -1,11 +1,14 @@
 """Verify pin identities separately from direction and payload type."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from ...baselines import fixed, rle, runner
 from ...mcu import generate, replay, wiring
-from .trial import ROOT, lower, route, streams
+from .trial import ROOT, expand, lower, route, streams
+
+SAMPLES = json.loads(Path(__file__).with_name("samples.json").read_text())
 
 COMPILER = ROOT / "target/release/xdl"
 
@@ -17,11 +20,23 @@ class Projects(unittest.TestCase):
             with self.subTest(profile=profile), TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 generate.materialize(work, profile)
-                self.assertEqual(lower(work, profile)[0], count)
+                measured = SAMPLES[profile]
+                self.assertEqual(lower(work, profile), (count, measured["sha256"]))
+                self.assertEqual(len(expand(work, profile)), measured["bytes_expanded"])
+                self.assertEqual(count, measured["lines"])
+
+    def test_summary(self):
+        for name in (*generate.PROFILES, "FixedPipe", "Rle"):
+            rows = SAMPLES[name]
+            ns = sorted(rows["ns"])
+            self.assertEqual(len(ns), 101)
+            self.assertGreater(ns[0], 0)
+            self.assertEqual((rows["p50"], rows["p95"]), (ns[50], ns[95]))
 
     def test_bidirectional_projection(self):
         for spec, count in ((fixed, 1767), (rle, 2825)):
             wires = streams(spec)
+            self.assertEqual(sum(map(len, wires)), SAMPLES[Path(spec.SOURCES[0]).stem]["fields"])
             self.assertTrue(all(k == v for group in wires for k, v in group.items()))
             self.assertEqual(len(route(spec).vectors), count)
 
