@@ -135,7 +135,7 @@ def fabric(cfg):
                                drivers="\n".join(drivers))
 
 
-def harness(cfg, processor):
+def harness(cfg, processor, *, trace=TRACE):
     top = "CoreFabric" if processor else "BankFabric"
     spec, children, bindings, drivers = [], [], {}, []
     for i in range(cfg.masters):
@@ -145,10 +145,10 @@ def harness(cfg, processor):
         bindings.update({m+p: ("core." if core_link else m) + p for p in FORWARD})
         drivers.extend(f"        drive {m}{p} = fabric.{m}{p}" for p in REVERSE)
         if core_link:
-            spec.append(("", "out", TRACE))
+            spec.append(("", "out", trace))
             children.append(instance("core", "CoreAxi", {p: "fabric."+m+p for p in REVERSE}))
             drivers.extend(f"        drive {m}{p} = core.{p}" for p in FORWARD)
-            drivers.extend(f"        drive {p} = core.{p}" for p in TRACE)
+            drivers.extend(f"        drive {p} = core.{p}" for p in trace)
     for i in range(len(cfg.targets)):
         s = f"s{i}_"
         if processor:
@@ -163,16 +163,20 @@ def harness(cfg, processor):
     return top, "\n".join(lines) + "\n"
 
 
-def materialize(work, name):
+def materialize(work, name, *, trace=TRACE, cpu_sources=None):
     cfg = config(name)
     sources = {"Fabric": fabric(cfg)}
     paths = [HERE / f"{n}.xdl" for n in ("BusGrant", "AxiInbox")]
     top = "Fabric"
     if name == "cpu":
-        top, sources["CoreFabric"] = harness(cfg, True)
-        paths.extend(EXAMPLES / "axi_lite" / f"{n}.xdl" for n in ("AxiBridge", "CoreAxi"))
+        top, sources["CoreFabric"] = harness(cfg, True, trace=trace)
+        paths.append(EXAMPLES / "axi_lite/AxiBridge.xdl")
         paths.extend(EXAMPLES / "rv32" / f"{n}.xdl" for n in
-                     ("Core32", "Imm32", "RegFile", "Decode32", "Lane32", "Alu32"))
+                     ("Imm32", "RegFile", "Decode32", "Lane32", "Alu32"))
+        if cpu_sources is None:
+            paths.extend([EXAMPLES / "axi_lite/CoreAxi.xdl", EXAMPLES / "rv32/Core32.xdl"])
+        else:
+            sources.update(cpu_sources)
     elif name.startswith("banks"):
         top, sources["BankFabric"] = harness(cfg, False)
         paths.extend([HERE / "Bank.xdl", EXAMPLES / "axi_lite" / "AxiDevice.xdl"])

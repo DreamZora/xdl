@@ -54,9 +54,11 @@ def _references(mapping, dst, record, want, path="Mcu"):
                              f"got {_endpoint(mapping, actual, path)}")
 
 
-def check(name, mapping):
+def check(name, mapping, *, expected_graph=None):
     """Validate both named protocol bridges and every physical APB attachment."""
     graph, slots = _topology(name)
+    if expected_graph is not None:
+        graph = expected_graph
     defs = mapping["definitions"]
     check_hierarchy(defs, graph)
     if mapping["top"] != "Mcu":

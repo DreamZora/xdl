@@ -9,7 +9,7 @@ from ..stage7a.runner import check_hierarchy, invoke, success
 from . import bridge, firmware, generate, system
 
 
-def leaf(work, unit):
+def leaf(work, unit, *, directory="mcu"):
     top = next(iter(unit.GRAPH))
     domain = SimpleNamespace(clock="clk", reset="rst", edge="rising", active_high=True,
                              async_sync=False)
@@ -18,15 +18,19 @@ def leaf(work, unit):
     paths = {"Fifo2": "fifo2/next", "UartTx": "uart/UartTx", "AxiInbox": "interconnect/AxiInbox"}
     for key in unit.GRAPH:
         name = key.split("$")[0]
-        path = generate.EXAMPLES / (paths.get(name, "mcu/"+name) + ".xdl")
+        path = generate.EXAMPLES / (paths.get(name, directory+"/"+name) + ".xdl")
         (work / (name + ".xdl")).write_bytes(path.read_bytes())
     return ports, unit.GRAPH, {"": False} if unit is bridge else {}
 
 
 def project(work, name):
     generate.materialize(work, name)
+    return verify_project(work, name, system.design(name))
+
+
+def verify_project(work, name, design, *, firmware_source="poll.S"):
     meta = json.loads((work / "project.json").read_text())
-    ports, graph, links = system.design(name)
+    ports, graph, links = design
     libraries = sorted({n.split("$")[0] for n in graph if n != "Mcu"})
     base = 0x2000 if name == "moved" else 0x1000
     windows = [("ROM", 0x80000000, 1024), ("RAM", 0x80000400, 1024), ("IO", base, 4096)]
@@ -34,7 +38,7 @@ def project(work, name):
     expected = dict(version=1, top="Mcu", libraries=libraries, masters=2, policy="rr",
                     clock="clk", reset="rst", apb=addresses,
                     windows=[dict(name=k, base=v, size=s) for k, v, s in windows],
-                    firmware=dict(full=name != "basic", io_page=base >> 12, source="poll.S",
+                    firmware=dict(full=name != "basic", io_page=base >> 12, source=firmware_source,
                                   entry=firmware.BASE, exit=firmware.EXIT, linker="link.ld"))
     if meta.pop("sources") != files(work) or meta != expected:
         raise ValueError(f"{name}: inconsistent source or address manifest")

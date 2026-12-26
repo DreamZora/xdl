@@ -22,9 +22,9 @@ SLOTS = [
 ]
 
 
-def top_source(slots, base):
+def top_source(slots, base, *, trace=TRACE):
     # m0 and s2 are internal, but both sides of each transfer are observable.
-    spec = [("", "out", TRACE), ("m0_", "out", FORWARD | REVERSE),
+    spec = [("", "out", trace), ("m0_", "out", FORWARD | REVERSE),
             ("m1_", "in", FORWARD), ("m1_", "out", REVERSE)]
     soc = {"m1_"+p: "m1_"+p for p in FORWARD}
     for i in range(3):
@@ -66,12 +66,12 @@ def top_source(slots, base):
     return "\n".join(lines) + "\n"
 
 
-def materialize(work, name):
+def materialize(work, name, *, trace=TRACE, cpu_sources=None, firmware_source="poll.S"):
     count = PROFILES[name]
     base = 0x2000 if name == "moved" else 0x1000
     slots = SLOTS[:4] if name == "basic" else SLOTS.copy()
     slots.extend((f"extra{i}", "ApbGpio", {}, {}) for i in range(count))
-    interconnect(work, "cpu")
+    interconnect(work, "cpu", trace=trace, cpu_sources=cpu_sources)
     cfg = Config(2, (Window("ROM", 0x80000000, 1024), Window("RAM", 0x80000400, 1024),
                      Window("IO", base, 4096)))
     (work / "Fabric.xdl").write_text(fabric(cfg))
@@ -84,12 +84,12 @@ def materialize(work, name):
     for path in paths:
         (work / path.name).write_bytes(path.read_bytes())
     (work / "Fifo2.xdl").write_bytes((EXAMPLES / "fifo2/next.xdl").read_bytes())
-    (work / "Mcu.xdl").write_text(top_source(slots, base))
+    (work / "Mcu.xdl").write_text(top_source(slots, base, trace=trace))
     manifest = json.loads((work / "project.json").read_text())
     addresses = {s[0]: base + i*16 for i, s in enumerate(slots)}
     manifest.update(top="Mcu", libraries=sorted(p.stem for p in work.glob("*.xdl") if p.stem != "Mcu"),
                     windows=[vars(w) for w in cfg.targets], apb=addresses,
-                    firmware=dict(source="poll.S", full=name != "basic", io_page=base >> 12,
+                    firmware=dict(source=firmware_source, full=name != "basic", io_page=base >> 12,
                                   entry=0x80000000, exit=0x80000400, linker="link.ld"),
                     sources={p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(work.glob("*.xdl"))})
     (work / "project.json").write_text(json.dumps(manifest, indent=2) + "\n")

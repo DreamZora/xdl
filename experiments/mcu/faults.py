@@ -90,15 +90,15 @@ def _check(work, ports, binaries, rows, fault):
             raise ValueError(f"{target} {ports.name}: missed {marker}")
 
 
-def mutations(work, unit, binaries):
+def mutations(work, unit, binaries, *, cases=FAULTS, directory="mcu"):
     """Recreate each mutant separately, preserving all normal replay artifacts."""
     rows, _ = unit.suite()
     top = next(iter(unit.GRAPH))
     results = {}
-    for name, fault in FAULTS[top].items():
+    for name, fault in cases[top].items():
         with TemporaryDirectory(dir=work) as tmp:
             folder = Path(tmp)
-            ports, _, _ = leaf(folder, unit)
+            ports, _, _ = leaf(folder, unit, directory=directory)
             source = folder / f"{fault.child or top}.xdl"
             original = source.read_text()
             source.write_text(edit(original, fault.old, fault.new))
