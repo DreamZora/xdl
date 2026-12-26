@@ -1,0 +1,326 @@
+{
+  "cases": {
+    "conv/Quant": {
+      "changed_lines": 3,
+      "context": "parsed",
+      "diagnostic": "Quant.xdl:3:37: E_NAME: expected an identifier, got channel (end column 44)",
+      "edits": 5,
+      "input_bytes": 1174,
+      "ir_sha256": "8ad5c93bbdf525a16748b57e0e7243d9158e658fc57924087aa23d8eaf176fb7",
+      "kind": "isolated_input",
+      "outputs": {
+        "channel_data": {
+          "gates": "ab7964fc2be094c4965e864c786dde95f7b204938b0142707e1ab2ceab9278dc",
+          "rtlil": "ae8ee02bdb47b3df56cae0a096ca4768ced9b4fabe5bed828c2e2cdc35ac6406",
+          "sv": "46eb60b4f9ffc573bfff6de6e3e9030b133f40ec8a207838e08227e3ba83adf6",
+          "v": "3eb03c6e44c47b635b5f83a62a783c5967885fb37c1c3f42cbc28b6d97f8f6fb"
+        },
+        "lane": {
+          "gates": "fa40e241b807ac94a03dde927a1559aee8fc6639305c5a669ba2545e27e18469",
+          "rtlil": "aae9eb1e69ea5d3f092a28bd8694fa6d76256d3a85b927cad3a6df724c7686ab",
+          "sv": "c1c87dfea7564c03802171b26e7ccaa9c96699067a61582c14c34b7e1b16c7e4",
+          "v": "31942a4fafd568475c8dd20896ea2e12d817665dbdbd30ced93dabc56fd3c304"
+        }
+      },
+      "reduced": "parsed",
+      "restored_bytes": 1159,
+      "spans": [
+        [
+          3,
+          37,
+          44
+        ],
+        [
+          8,
+          16,
+          23
+        ],
+        [
+          8,
+          37,
+          44
+        ],
+        [
+          9,
+          16,
+          23
+        ],
+        [
+          9,
+          37,
+          44
+        ]
+      ],
+      "suggestion": "channel_data"
+    },
+    "dsp/Cordic": {
+      "changed_lines": 5,
+      "context": "parsed",
+      "diagnostic": "Cordic.xdl:17:13: E_NAME: expected an identifier, got accept (end column 19)",
+      "edits": 5,
+      "input_bytes": 2692,
+      "ir_sha256": "04a130cc9584122d203d43c00c9b3175906f8467f0910718e30ff499ea8d5999",
+      "kind": "local",
+      "outputs": {
+        "accept_data": {
+          "gates": "c7c8212f8e04be41274eb2fca118ec7d08b058ad89023993771e6ac74b1a024d",
+          "rtlil": "ebce7e87ccab7e5bc4343dea318269f1f0111f0c252a8c405d229726ca396aef",
+          "sv": "e8bb6a6f5f42778894400fcb9b8a00f55ebd4e015a030dc0ec53f59ab0e75f16",
+          "v": "e47a6e273537c80c5207449f2b30b77d3f4b6be2a1cc268765b2bb75a1175f5b"
+        },
+        "launch": {
+          "gates": "ef8c81ca06707fadb187551fb439d0d677295a6dbe9d4a2be076c15622f20016",
+          "rtlil": "57f27f44550f0787bb2425a01cf899e3ad3df9862482ef4487281a18947abfd1",
+          "sv": "70ae0298a585fb38712c99172b17f66717ba2e9fc051e7907f42ee9b0958c76b",
+          "v": "30b5d9517144cdd8d28297f8d7b08d787dc3dce75bb71e28159215aebbf5fa6e"
+        }
+      },
+      "reduced": "parsed",
+      "restored_bytes": 2692,
+      "spans": [
+        [
+          17,
+          13,
+          19
+        ],
+        [
+          45,
+          22,
+          28
+        ],
+        [
+          46,
+          18,
+          24
+        ],
+        [
+          47,
+          18,
+          24
+        ],
+        [
+          48,
+          18,
+          24
+        ]
+      ],
+      "suggestion": "accept_data"
+    },
+    "rle/Rle": {
+      "changed_lines": 5,
+      "context": "parsed",
+      "diagnostic": "Rle.xdl:19:13: E_NAME: expected an identifier, got send (end column 17)",
+      "edits": 5,
+      "input_bytes": 2002,
+      "ir_sha256": "9528d71f5497eb1be85e7da1e826eb704b7448ca6d6717cc15f0fa8cf64773ca",
+      "kind": "local",
+      "outputs": {
+        "alias": {
+          "gates": "0d43a93bdffef352976006187a59471b93bd0bede66f43993eae5bd24eea7ada",
+          "rtlil": "5d21320b60f5c5d82abfe0606a7af548969103ff1e021a702c77b7969d351ed1",
+          "sv": "d79053ad052b3e038c03c5613fafb24ebf06e1a55badb74adf6dd3d21a2b6a14",
+          "v": "71183f9b48626062799c789be82e5f26b0c2df7484326bbe3b3a712e6ec42cb4"
+        },
+        "pop": {
+          "gates": "bba3feb798ea2e25329f8bc741ebe19ab0faaf97476f6a9707f457e47c533753",
+          "rtlil": "1b261f456632d33c2c390743ec67c877d0d63e395413c790026862decc17d1b3",
+          "sv": "c291966756561b64c0db483ba8fe0e722dbdbe0be059879100a89997f30f4d36",
+          "v": "0a54006a8eb774a2ee617fbe94084357b31948fae028377ae138f05ff432609f"
+        },
+        "send_data": {
+          "gates": "8e9502486c30bea82a44306ed134532494c10e33cc0e6392585eb17e7e64ee09",
+          "rtlil": "3a451dffa92f6ea11a610e98609ed22e131e3605a3f325080a548b584931c0c3",
+          "sv": "458f0438dce1dc63bc8afe79e0b19b84ca4d88847efccf58cfbd00cf8ed4163a",
+          "v": "81037afc2aa2ff777079a2c31569468d8bc4f02d04434c4e2c8339078d6a41fc"
+        }
+      },
+      "reduced": "parsed",
+      "restored_bytes": 1997,
+      "spans": [
+        [
+          19,
+          13,
+          17
+        ],
+        [
+          25,
+          21,
+          25
+        ],
+        [
+          26,
+          22,
+          26
+        ],
+        [
+          27,
+          21,
+          25
+        ],
+        [
+          28,
+          35,
+          39
+        ]
+      ],
+      "suggestion": "send_data"
+    },
+    "window/Window": {
+      "changed_lines": 9,
+      "context": "E_NAME",
+      "diagnostic": "Window.xdl:24:13: E_NAME: expected an identifier, got from (end column 17)",
+      "edits": 9,
+      "input_bytes": 2416,
+      "ir_sha256": "e4912cd8a847b209f7dfaa94bf59afe1f14ad4fa99a322ce471814b58379a905",
+      "kind": "local",
+      "outputs": {
+        "from_data": {
+          "gates": "8fb0b6b37f9b8682833cfc58dc788286e299a4d4f4f13c8faeaf40b3a4e61a08",
+          "rtlil": "d485310b0215b885f97f9698471996f294b00bb29d855d13cb4f6dab70196b55",
+          "sv": "0da493a2e82b8a7b46372fd70410103ffc6ac6067309e38d9dc0dcddb9b2deb6",
+          "v": "1b29bd8bf37dbfe494c5b644287024adc9edba12c85f1d8d361f062b348e0a4d"
+        },
+        "take": {
+          "gates": "04986bf2f123e42ab5e015bf138978143630c27844868052c0bb3c22fb5d6f18",
+          "rtlil": "d2b5718389448a54f69abaa8dba73afcff4a1275ea0ca852a075ffa8757510f8",
+          "sv": "ec4818eae9eccef55a9a7eef29fb43cbb138739fbae725c5da47fe2ce61a23f6",
+          "v": "1827cfb4977cf2af001cab1a829ee2d11f0689021513fdefcbe90a9b92349480"
+        }
+      },
+      "reduced": "parsed",
+      "restored_bytes": 2416,
+      "spans": [
+        [
+          24,
+          13,
+          17
+        ],
+        [
+          28,
+          19,
+          23
+        ],
+        [
+          36,
+          32,
+          36
+        ],
+        [
+          37,
+          34,
+          38
+        ],
+        [
+          39,
+          18,
+          22
+        ],
+        [
+          40,
+          19,
+          23
+        ],
+        [
+          42,
+          27,
+          31
+        ],
+        [
+          43,
+          28,
+          32
+        ],
+        [
+          44,
+          27,
+          31
+        ]
+      ],
+      "suggestion": "from_data"
+    }
+  },
+  "channels": {
+    "storage/async_fifo": {
+      "diagnostic": "async_fifo.xdl:8:5: E_SYNTAX: expected }, got channel (end column 12)",
+      "statements": [
+        [
+          "channel",
+          8,
+          5
+        ],
+        [
+          "async_fifo",
+          8,
+          19
+        ],
+        [
+          "from",
+          8,
+          36
+        ],
+        [
+          "to",
+          8,
+          45
+        ],
+        [
+          "send",
+          11,
+          9
+        ],
+        [
+          "accept",
+          15,
+          9
+        ]
+      ]
+    },
+    "storage/event": {
+      "diagnostic": "event.xdl:8:5: E_SYNTAX: expected }, got channel (end column 12)",
+      "statements": [
+        [
+          "channel",
+          8,
+          5
+        ],
+        [
+          "event_bridge",
+          8,
+          19
+        ],
+        [
+          "from",
+          8,
+          32
+        ],
+        [
+          "to",
+          8,
+          41
+        ],
+        [
+          "send",
+          11,
+          9
+        ],
+        [
+          "accept",
+          15,
+          9
+        ]
+      ]
+    }
+  },
+  "compiler": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+  "frozen": "be5cfb157fbe",
+  "inputs": {
+    "conv/Quant": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+    "dsp/Cordic": "a7670a109995864a4426b64a93697adf83becc1c1e43aec6afab6fe47610e12b",
+    "dsp/CordicShift": "1e9b9917ab1f8cffb3a0082bcf5e81d67531da7b8bc495c1125db6170c469bda",
+    "rle/Rle": "0aab6672c81f9e84ff40691b67d993418f20ab0c4a86d661f715e1526d994e70",
+    "storage/async_fifo": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6",
+    "storage/event": "0bd759ff1b3818201062693ccb301b9fca84bfd36b61aa6973c58e60bdae2216",
+    "window/Window": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f"
+  },
+  "quick": false
+}

@@ -70,3 +70,57 @@ class Names(unittest.TestCase):
         source = EVENT.replace("clk_src", "channel")
         with self.assertRaisesRegex(ValueError, "local binding"):
             propose(source, "channel", isolated=True)
+
+    def test_global_loosening_admits_channel_named_send(self):
+        text = EVENT.replace("link", "send")
+        with self.assertRaisesRegex(ValueError, "8:13: E_NAME"):
+            parse(text, "context")
+        ch = parse(text, "reduced").design.channels["send"]
+        self.assertEqual((ch.offer.value, ch.accept.value), ("valid_in", "ready_out"))
+        with self.assertRaisesRegex(ValueError, "local binding"):
+            propose(text, "send")
+
+    def test_refuse_unrelated_or_stale_diagnostic(self):
+        from . import explain
+        msg = "M.xdl:1:37: E_NAME: expected an identifier, got send (end column 41)"
+        self.assertEqual(explain(LOCAL, msg).suggested, "send_data")
+        with self.assertRaisesRegex(ValueError, "declaration"):
+            explain("\n" + LOCAL, msg)
+        with self.assertRaisesRegex(ValueError, "identifier diagnostic"):
+            explain(LOCAL, msg.replace("E_NAME", "E_SYNTAX"))
+
+    def test_frozen_inputs_and_archived_proposals(self):
+        import json
+        from pathlib import Path
+        from . import explain
+        from .runner import CASES, INPUTS, TARGETS, conflict, load
+        report = json.loads(Path(__file__).with_name("results.json").read_text())
+        self.assertFalse(report["quick"])
+        self.assertEqual(report["inputs"], INPUTS)
+        self.assertEqual(set(report["cases"]), set(CASES))
+        for key, (name, word, line, col, count) in CASES.items():
+            text = load(key)
+            bad = conflict(text, name, word)
+            record = report["cases"][key]
+            libs = (load("dsp/CordicShift"),) if key == "dsp/Cordic" else ()
+            opts = dict(libs=libs, isolated=key == "conv/Quant")
+            proposal = explain(bad, record["diagnostic"], **opts)
+            self.assertEqual(record["spans"], [list(x) for x in proposal.spans])
+            self.assertEqual(record["spans"][0], [line, col, col + len(word)])
+            self.assertEqual(record["edits"], count)
+            self.assertEqual(record["changed_lines"], len({x[0] for x in proposal.spans}))
+            self.assertEqual(record["suggestion"], proposal.suggested)
+            self.assertEqual(propose(bad, word, preferred=name, **opts).repaired, text)
+            expected = {name, proposal.suggested}
+            if key == "rle/Rle":
+                expected.add("alias")
+            self.assertEqual(set(record["outputs"]), expected)
+            for output in record["outputs"].values():
+                self.assertEqual(set(output), set(TARGETS))
+                for fingerprint in output.values():
+                    self.assertEqual(len(bytes.fromhex(fingerprint)), 32)
+        self.assertEqual(set(report["channels"]), {"storage/event", "storage/async_fifo"})
+        for key, record in report["channels"].items():
+            sites = sorted([list(t) for t in parse(load(key)).syntax], key=lambda t: t[1:])
+            self.assertEqual(record["statements"], sites)
+            self.assertIn("8:5: E_SYNTAX:", record["diagnostic"])

@@ -1,5 +1,6 @@
 """Round-two F17 probe. No mutation of the shared parser or its keyword set."""
 from dataclasses import dataclass
+import re
 
 from ...syntax.frontend import body, compile_source
 from ...syntax.parser import IDENT, KEYWORDS, Parser
@@ -29,9 +30,9 @@ class Probe(Parser):
     def name(self, declare=False):
         at = self.here
         previous = self.tokens[self.index - 1].text
-        local = (declare and previous in ("let", "in") and at.text in CONTEXT
-                 and (previous != "in" or (self.index + 2 < len(self.tokens)
-                      and self.tokens[self.index + 2].text in ("bit", "uint"))))
+        data = (previous == "in" and self.index + 2 < len(self.tokens)
+                and self.tokens[self.index + 2].text in ("bit", "uint"))
+        local = declare and (previous == "let" or data) and at.text in CONTEXT
         if not ((self.policy == "context" and local)
                 or (self.policy == "reduced" and at.text in REDUCED)):
             return super().name(declare)
@@ -112,3 +113,17 @@ def propose(text, word, *, libs=(), preferred=None, isolated=False):
     if sorted(t.text for t in parsed.syntax) != sorted(t.text for t in p.syntax):
         raise ValueError("changed channel syntax")
     return Proposal(d.name, kind, word, preferred, spans, repaired)
+
+
+def explain(text, diagnostic, *, libs=(), isolated=False):
+    """Derive the suggestion from the actual Rust diagnostic, never a text search."""
+    match = re.fullmatch(
+        r".+:(\d+):(\d+): E_NAME: expected an identifier, got (\w+) "
+        r"\(end column (\d+)\)", diagnostic)
+    if not match:
+        raise ValueError("not a supported identifier diagnostic")
+    line, column, name, end = match.groups()
+    result = propose(text, name, libs=libs, isolated=isolated)
+    if (int(line), int(column), int(end)) != result.spans[0]:
+        raise ValueError("diagnostic does not point to the declaration")
+    return result
