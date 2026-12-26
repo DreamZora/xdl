@@ -49,6 +49,17 @@ class Wiring(unittest.TestCase):
                                  connections=dict(CLK=[2], ARST=[3], Q=pins[output]["bits"]))
         modules = dict(Pe=dict(ports=pins, cells=cells), Mul8=dict(cells={}))
         self.assertEqual(structure("Pe", modules)["state_bits"], 48)
+        self.assertEqual(structure("Pe", modules, "rtlil")["state_bits"], 48)
+        with self.assertRaisesRegex(ValueError, "multi-bit gate pin"):
+            structure("Pe", modules, "gates")
+        narrow = dict(type="$_DFF_PN0_", connections=dict(C=[2], R=[3], Q=[9]))
+        modules["Pe"]["cells"] = {"mul": cells["mul"], "q": narrow}
+        with self.assertRaisesRegex(ValueError, "wrong register type"):
+            structure("Pe", modules, "rtlil")
+        narrow["type"] = "$adff"
+        with self.assertRaisesRegex(ValueError, "wrong register type"):
+            structure("Pe", modules, "gates")
+        modules["Pe"]["cells"] = cells
         register = cells["dbg_weight"]
         register["connections"]["ARST"] = [4]
         with self.assertRaisesRegex(ValueError, "reset"):
