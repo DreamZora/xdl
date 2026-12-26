@@ -1,0 +1,23 @@
+// Horizontal neighbours share a row's weight bus, with one load select per column.
+module PeRow(
+    in clk: clock, in rst_n: reset,
+    in load0: bit @core, in load1: bit @core, in weight_in: uint[8] @core,
+    in act_in: uint[8] @core, in psum0: uint[32] @core, in psum1: uint[32] @core,
+    out act_out0: uint[8] @core, out psum_out0: uint[32] @core, out dbg_weight0: uint[8] @core,
+    out act_out1: uint[8] @core, out psum_out1: uint[32] @core, out dbg_weight1: uint[8] @core
+) {
+    domain core = rising(clk) reset async low(rst_n)
+    sync core {
+        inst left = Pe(clk = clk, rst_n = rst_n, load_weight = load0,
+                       weight_in = weight_in, act_in = act_in, psum_in = psum0)
+        inst right = Pe(clk = clk, rst_n = rst_n, load_weight = load1,
+                        weight_in = weight_in, act_in = left.act_out, psum_in = psum1)
+
+        drive act_out0 = left.act_out
+        drive psum_out0 = left.psum_out
+        drive dbg_weight0 = left.dbg_weight
+        drive act_out1 = right.act_out
+        drive psum_out1 = right.psum_out
+        drive dbg_weight1 = right.dbg_weight
+    }
+}
