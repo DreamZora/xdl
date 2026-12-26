@@ -43,6 +43,16 @@ pub(crate) fn emit_definition(
     path: Option<&str>,
     simulation: bool,
 ) -> Result<String> {
+    if matches!(target, "rtlil" | "gates") {
+        if simulation {
+            return Err(Error::new(
+                d.at,
+                "E_TARGET",
+                "--sim-rtl does not apply to direct netlists",
+            ));
+        }
+        return crate::rtlil::render(d, symbol, target, path, None, 0);
+    }
     Ok(render(d, symbol, target, path, simulation, false)?.text)
 }
 

@@ -63,6 +63,7 @@ pub type Result<T> = std::result::Result<T, Error>;
 mod dump;
 mod elab;
 pub mod rtl;
+mod rtlil;
 pub use dump::dump;
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
