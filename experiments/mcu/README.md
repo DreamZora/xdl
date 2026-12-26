@@ -19,3 +19,49 @@
 | 看门狗 | 60 周期，0 禁用，64 写 5a 喂狗，68 剩余，6c 原因位写一清除 | 周期 256 喂狗和禁用。独立超时产生一拍请求，板级模型回送共用复位，检查重启和引脚恢复 |
 
 先运行基本版 ELF，再逐项接入扩充外设，完整配置与 S 档共用扩充版 ELF。ROM、RAM、外部串行对端和复位回送不进入综合。时钟跨域、真实双向管脚、厂商原语和器件时序不在本次验收内。
+
+## 寄存器细节
+
+窗口大小 4 KiB。未分配的页内槽位返回 SLVERR，无匹配 AXI 窗口返回 DECERR。写数据只在成功的 ACCESS 完成沿生效。数据、锁存输出、计数、完成位和错误位复位为零，定时器周期复位为 16。UART 线路空闲为高，SPI 片选无效，I²C 两线均释放。各周期和位编号用十进制，下文地址和字节值带 `0x` 前缀。
+
+- UART 状态从位 0 到位 3 依次为可发送、可接收、溢出、帧错误。清除寄存器的位 2 和 3 对应两个错误位。后三个状态任一有效会拉高 IRQ。发送取低 8 位，队列满时写入报错。接收为空时读回 0。CPU 在本地桥拒绝读 `0x04` 所在字的窄访问，避免丢失接收数据。测试主机只发起整字读。
+- GPIO 可以读回输出锁存和输入引脚。PWM 和定时器的使能只接受 0、1。定时器位 0 既是到期标志也是 IRQ 源。写 1 清除时若恰好到期，保留新事件。
+- SPI 和 I²C 启动写低 8 位，忙时再启动报错。两者状态位 0 都是完成，向各自清除寄存器写 1 清除。SPI 位 1 是忙，I²C 位 1 是 NACK、位 2 是忙，下一次启动清除 NACK。I²C 仅向 `0x50` 写单字节，无读、仲裁和多主机。两线各自只输出拉低使能，由外部对端合成实际电平。
+- 看门狗周期为 16 位。已启动时写 `0x5a` 才能喂狗。超时后停用并置原因位 0，写 1 或复位可清除。重启用例在复位前由板级模型记录原因，片内没有跨复位保持的寄存器。
+
+## 从仓库根复测
+
+用 Python 3.10+ 和默认 release 二进制可单测或只测桥。运行固件用例另需能生成 RV32I 的 Clang、`ld.lld-21` 或 `ld.lld`、`llvm-objcopy`、`llvm-readelf`、`llvm-nm` 和 `llvm-objdump`。`--quick` 默认运行基本版固件，可加 `--only full`、`--only moved`、`--only scale`、`--only scale_plus` 或 `--only reboot` 选择系统。
+
+```sh
+cargo build --release --locked
+python3 -m unittest discover -s experiments/mcu -t .
+python3 -m experiments.mcu --compiler target/release/xdl --quick --only bridge
+python3 -m experiments.mcu --compiler target/release/xdl --quick
+```
+
+在空目录生成扩充版工程。`project.json` 记录顶层、源摘要、库、地址和固件参数，`addresses.h` 给出地址常量。可将输出格式换成 `v`、`map` 或 `ir`。生成器不写入固件，回归入口会单独编译 [poll.S](poll.S)、检查 ELF 并由行为 ROM 提供指令。
+
+```sh
+work=$(mktemp -d)
+python3 -m experiments.mcu.generate full "$work"
+(
+    set --
+    for source in "$work"/*.xdl; do
+        if [ "$source" != "$work/Mcu.xdl" ]; then
+            set -- "$@" --lib "$source"
+        fi
+    done
+    target/release/xdl "$work/Mcu.xdl" "$@" --emit sv > "$work/Mcu.sv"
+)
+```
+
+[完整验证](../../docs/stage-r4c.md)使用 Linux x86-64、Icarus 12、Yosys 0.52、GNU time 和 [LLVM 21](../stage7d/README.md#7d3-进程内-orc)。`--orc` 显式要求第二个引擎，去掉此选项仍可单用解释器。功能报告仅在工具和编译器二进制相同时逐字节比较，规模和编辑报告含实测时间。
+
+```sh
+cargo build --release --locked --features llvm-orc --target-dir target/r4a-orc
+python3 -m experiments.mcu --compiler target/release/xdl --orc target/r4a-orc/release/xdl --json target/mcu-r4c.json
+cmp docs/measurements/mcu-r4c.json target/mcu-r4c.json
+python3 -m experiments.mcu.measure --compiler target/release/xdl --orc target/r4a-orc/release/xdl --json target/mcu-r4c-scale.json
+python3 -m experiments.mcu.edits --compiler target/release/xdl --steps 1000 --json target/mcu-r4c-edits.json
+```

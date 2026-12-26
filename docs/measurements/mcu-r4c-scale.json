@@ -1,0 +1,757 @@
+{
+  "binaries": {
+    "interpreter": {
+      "sha256": "a4b8e1dfbfcf43d1f3b4b7fde175c2caba65aef7f2912c9e65a074e4a51a2f0d",
+      "version": "xdl 0.6.0"
+    },
+    "orc": {
+      "sha256": "87c7200060c97eb40dbb14587e9dadae21390ef34e0a806c0b83a3679246ec14",
+      "version": "xdl 0.6.0"
+    }
+  },
+  "cpu": "AMD Ryzen 9 7945HX with Radeon Graphics",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "firmware": {
+    "elf_sha256": "9b1e4a1f86a4d283f626009028fb791b229e5e3763b35a0b6800099f770841f5",
+    "entry": 2147483648,
+    "exit_addr": 2147484672,
+    "full": true,
+    "image_bytes": 388,
+    "image_sha256": "1f09222a5da1d71d109a44a3fc414c20ed0e862bed776580fbd1d8314b455a42",
+    "io_base": 4096,
+    "sources": {
+      "link.ld": "1453fbe5085dcf1a15e7c6fbe27245e3beb3736e579a6e5f06713e5a34265db5",
+      "poll.S": "2c0835a09d6ccec977b84a2a804c98f42a0df72001168492c4e1881b883e4e7a"
+    },
+    "tools": [
+      "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "Ubuntu LLD 21.1.8 (compatible with GNU linkers)",
+      "llvm-objcopy, compatible with GNU objcopy"
+    ]
+  },
+  "generator_sha256": "31fbbcba923b6734f71eb92ce3325cdf222a19d66c97dd4238f927e8d3969fdb",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "projects": {
+    "basic": {
+      "cold": {
+        "ir": {
+          "bytes": 1859207,
+          "ns": 27748039,
+          "peak_kib": 22256,
+          "sha256": "4f02faecb74f4c59032f3b9995a5c9d279d0241aedf840b28c70086349c5ae5b"
+        },
+        "map": {
+          "bytes": 1628549,
+          "ns": 29954371,
+          "peak_kib": 20224,
+          "sha256": "90c8a723dd174ae6f254390508fdf739e2ade3667cf6dd3775dfd8cdab3ba216"
+        },
+        "signature": {
+          "bytes": 23403,
+          "ns": 5164886,
+          "peak_kib": 6924,
+          "sha256": "ec0446f51733a854910f06e7b011290c0fac7dd3f4e0d87b07f973e34f731ad2"
+        },
+        "sv": {
+          "bytes": 109248,
+          "ns": 5651129,
+          "peak_kib": 6740,
+          "sha256": "7e77d6312f3d2535992324abbeffd9c5f6e81b54229a82329e35806b28221bad"
+        },
+        "timing": {
+          "bytes": 10111,
+          "ns": 4671569,
+          "peak_kib": 6140,
+          "sha256": "214866a3092d0de147dbb61ca85f782e9286989b36a3b95d0f5bbd54341b6d43"
+        },
+        "v": {
+          "bytes": 128189,
+          "ns": 4840149,
+          "peak_kib": 6752,
+          "sha256": "ffda85a74197556363d4acabd05d315a65d57d500a4fd0a08f63cca37e39f330"
+        }
+      },
+      "counts": {
+        "children": 21,
+        "clock_bindings": 17,
+        "clock_domains": 1,
+        "copies": {
+          "Alu32": 1,
+          "ApbGpio": 1,
+          "ApbPwm": 1,
+          "ApbTimer": 1,
+          "ApbUart": 1,
+          "AxiApb": 1,
+          "AxiBridge$CLEAR_WORD$1025": 1,
+          "AxiInbox": 3,
+          "BusGrant$MODE$1": 1,
+          "Core32": 1,
+          "CoreAxi": 1,
+          "CoreFabric": 1,
+          "Decode32": 1,
+          "Fabric": 1,
+          "Fifo2$W$8": 1,
+          "Imm32": 1,
+          "Lane32": 1,
+          "Mcu": 1,
+          "RegFile": 1,
+          "UartTx$DIV$4": 1
+        },
+        "definitions": 20,
+        "depth": 4,
+        "files": 20,
+        "max_ref_fanout": 35,
+        "memory_bits": 0,
+        "nodes": 4154,
+        "path_bytes": 323,
+        "register_bits": 1923,
+        "registers": 130,
+        "signals": 1359,
+        "simulation_signals": 1053,
+        "source": "Mcu.soc.core.cpu.dec.f3",
+        "specializations": 20,
+        "sta": "not_run",
+        "timing_constraints": 1,
+        "unconstrained_io": 125
+      },
+      "manifest_sha256": "305573a11e332b167bf80bd218e4c0bd80f7f3f3139cfe0c96f20eb442db89b5",
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "ApbGpio.xdl": "016c8781314fae1947c6f93d831cd0616eacea7f9b3e337fa6e060aed0b0fbc5",
+        "ApbPwm.xdl": "1ff5be06f6b65b53d0038ed4149f0354c181a9c569843d3ac959b86ab9e21971",
+        "ApbTimer.xdl": "b1254b7362be6d096c84a3aa0b503e2688de97aecdf4e6007f40faa9b6386c8f",
+        "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+        "AxiApb.xdl": "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede",
+        "AxiBridge.xdl": "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+        "CoreAxi.xdl": "87c6a45d73f7cea8251d0a0935b796b0c20af514da1fc4a14aeb34872b24c955",
+        "CoreFabric.xdl": "91c8381d065f6f6d82304f21d035fe4bb7f1cf086871e22294c0f0076a22576e",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Fabric.xdl": "9b65895fc8ff54af9a3e8c340e701a0345d7708e4e434298e3eec3afa71485d2",
+        "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "Mcu.xdl": "03dac88b1d002559151dea51f0d9a41bda42f6c29e541e4ad3f3a13ad6b71daa",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+      }
+    },
+    "full": {
+      "cold": {
+        "ir": {
+          "bytes": 2121742,
+          "ns": 32386557,
+          "peak_kib": 24528,
+          "sha256": "b48a5ed5fad9396c281b5c0572cc59e250f858b8aec9f18fdc28dd0e014912a2"
+        },
+        "map": {
+          "bytes": 1816010,
+          "ns": 27873950,
+          "peak_kib": 22504,
+          "sha256": "9f59dde900c5ab3f25f8db18a6c3ef89e1396a16e46c406568f64ab9c0740a33"
+        },
+        "signature": {
+          "bytes": 25539,
+          "ns": 6276286,
+          "peak_kib": 6948,
+          "sha256": "e99658eb5a9f387ff71102451fa157c2c7613e8d413397514b8562a3f925ba3f"
+        },
+        "sv": {
+          "bytes": 121948,
+          "ns": 6487354,
+          "peak_kib": 6892,
+          "sha256": "0e238dde6b8a18838c79e8dacac24a35325a222b13cf28dde2405c3f2d9d65e9"
+        },
+        "timing": {
+          "bytes": 11530,
+          "ns": 4967463,
+          "peak_kib": 7056,
+          "sha256": "ec004396757b0588c704e401f300d0a5819b53a6099bf6a845d0f347a07b2bfd"
+        },
+        "v": {
+          "bytes": 143662,
+          "ns": 6488316,
+          "peak_kib": 6624,
+          "sha256": "3846bc4c98ca293639f150c91afa7cf9207520ff1333b57c3e080edc6f2808b4"
+        }
+      },
+      "counts": {
+        "children": 24,
+        "clock_bindings": 20,
+        "clock_domains": 1,
+        "copies": {
+          "Alu32": 1,
+          "ApbGpio": 1,
+          "ApbI2c": 1,
+          "ApbPwm": 1,
+          "ApbSpi": 1,
+          "ApbTimer": 1,
+          "ApbUart": 1,
+          "ApbWatchdog": 1,
+          "AxiApb": 1,
+          "AxiBridge$CLEAR_WORD$1025": 1,
+          "AxiInbox": 3,
+          "BusGrant$MODE$1": 1,
+          "Core32": 1,
+          "CoreAxi": 1,
+          "CoreFabric": 1,
+          "Decode32": 1,
+          "Fabric": 1,
+          "Fifo2$W$8": 1,
+          "Imm32": 1,
+          "Lane32": 1,
+          "Mcu": 1,
+          "RegFile": 1,
+          "UartTx$DIV$4": 1
+        },
+        "definitions": 23,
+        "depth": 4,
+        "files": 23,
+        "max_ref_fanout": 35,
+        "memory_bits": 0,
+        "nodes": 4791,
+        "path_bytes": 349,
+        "register_bits": 2016,
+        "registers": 149,
+        "signals": 1502,
+        "simulation_signals": 1172,
+        "source": "Mcu.soc.core.cpu.dec.f3",
+        "specializations": 23,
+        "sta": "not_run",
+        "timing_constraints": 1,
+        "unconstrained_io": 137
+      },
+      "manifest_sha256": "9fd623fccbc385efb472e2d012d2ac96504e7810318cdc5363573d05b79d5672",
+      "simulation": {
+        "commits": 96,
+        "commits_through_exit": 96,
+        "engines": {
+          "interpreter": {
+            "commits_per_second": 1108,
+            "first": {
+              "bytes": 28599,
+              "ns": 7750163,
+              "peak_kib": 7656,
+              "sha256": "8400918047c6d53410bf85165f4d32589e85a45ce12d12a1d1a1bff94b252ddb"
+            },
+            "first_error": {
+              "diagnostic": "E_MISMATCH: sample 11 phase=before signal=retire expected=0 actual=1",
+              "ns": 7322959,
+              "peak_kib": 7684
+            },
+            "full": {
+              "bytes": 3103225,
+              "ns": 86617141,
+              "peak_kib": 7196,
+              "sha256": "8913131acdcee1a7afdb7c8ae6bcf114194187d09cdd2fb869ac24201ec4ac10"
+            },
+            "samples_per_second": 13161,
+            "session_first_ns": 84349928,
+            "session_reuse_ns": 78445494
+          },
+          "orc": {
+            "commits_per_second": 204,
+            "first": {
+              "bytes": 28591,
+              "ns": 414668642,
+              "peak_kib": 84916,
+              "sha256": "0525f3346ba1334d4f29245c4886c675c0374aed589e4eb0187ad5cc7606a5e3"
+            },
+            "first_error": {
+              "diagnostic": "E_MISMATCH: sample 11 phase=before signal=retire expected=0 actual=1",
+              "ns": 407945424,
+              "peak_kib": 85576
+            },
+            "full": {
+              "bytes": 3103217,
+              "ns": 471401391,
+              "peak_kib": 85624,
+              "sha256": "b95171d4cf0ee4abe9d37d5b5c0544a04616221c07496c169e3baa907d1d773a"
+            },
+            "samples_per_second": 2418,
+            "session_first_ns": 483920212,
+            "session_reuse_ns": 67905177
+          }
+        },
+        "exit_at": 1140,
+        "first_commit": 11,
+        "polls": [
+          1,
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "samples": 1140,
+        "stop_loop_commits": 0,
+        "tester_responses": 3,
+        "vector_sha256": "ee4218d6fac6f3a98f756b20405741b772089e332ae6557a6a0b1ec695011af7"
+      },
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "ApbGpio.xdl": "016c8781314fae1947c6f93d831cd0616eacea7f9b3e337fa6e060aed0b0fbc5",
+        "ApbI2c.xdl": "3a8c846cd9d675c399c58da7d563dcf6b728fc7ae61be51aa6cbd33927da0081",
+        "ApbPwm.xdl": "1ff5be06f6b65b53d0038ed4149f0354c181a9c569843d3ac959b86ab9e21971",
+        "ApbSpi.xdl": "f857b14d0a8235e3a7ddf5e892d82a611bc4a7ac71d40ab97cd2adaee3c9c7d6",
+        "ApbTimer.xdl": "b1254b7362be6d096c84a3aa0b503e2688de97aecdf4e6007f40faa9b6386c8f",
+        "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+        "ApbWatchdog.xdl": "3ecec1e2bcd9dfc3198009b5f009d1485d32e4f0e7d3fdd28fabad2e6680661f",
+        "AxiApb.xdl": "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede",
+        "AxiBridge.xdl": "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+        "CoreAxi.xdl": "87c6a45d73f7cea8251d0a0935b796b0c20af514da1fc4a14aeb34872b24c955",
+        "CoreFabric.xdl": "91c8381d065f6f6d82304f21d035fe4bb7f1cf086871e22294c0f0076a22576e",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Fabric.xdl": "9b65895fc8ff54af9a3e8c340e701a0345d7708e4e434298e3eec3afa71485d2",
+        "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "Mcu.xdl": "6c5254287ffc937339d3326a3a8e5ee8586dbb374df2ef31758f8e31e21cf974",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+      }
+    },
+    "moved": {
+      "cold": {
+        "ir": {
+          "bytes": 2121743,
+          "ns": 26157458,
+          "peak_kib": 24696,
+          "sha256": "aabc9030bd7f8afeb32fa030b79bfbac180f826dbb5055aa1b798ed1b43e794a"
+        },
+        "map": {
+          "bytes": 1816010,
+          "ns": 25644055,
+          "peak_kib": 22484,
+          "sha256": "2a408cdec417fa51304cad4f602f24b5d7d8c42cfbbb7cf03762d0313d243c75"
+        },
+        "signature": {
+          "bytes": 25539,
+          "ns": 5680271,
+          "peak_kib": 6916,
+          "sha256": "e99658eb5a9f387ff71102451fa157c2c7613e8d413397514b8562a3f925ba3f"
+        },
+        "sv": {
+          "bytes": 121949,
+          "ns": 6991710,
+          "peak_kib": 7108,
+          "sha256": "32d6548ba7d85ab22a7a1e785cb235cd013c6b0fced91c7a050a76a63656d53d"
+        },
+        "timing": {
+          "bytes": 11530,
+          "ns": 5330209,
+          "peak_kib": 7092,
+          "sha256": "76596550d19fc3be7d467c4823e96392f97908b67835d6140b16885a1f1cef60"
+        },
+        "v": {
+          "bytes": 143663,
+          "ns": 6466466,
+          "peak_kib": 6872,
+          "sha256": "f521250d101967fda9321d4cb6566bfebb5342521942e8829110ace06cd76346"
+        }
+      },
+      "counts": {
+        "children": 24,
+        "clock_bindings": 20,
+        "clock_domains": 1,
+        "copies": {
+          "Alu32": 1,
+          "ApbGpio": 1,
+          "ApbI2c": 1,
+          "ApbPwm": 1,
+          "ApbSpi": 1,
+          "ApbTimer": 1,
+          "ApbUart": 1,
+          "ApbWatchdog": 1,
+          "AxiApb": 1,
+          "AxiBridge$CLEAR_WORD$2049": 1,
+          "AxiInbox": 3,
+          "BusGrant$MODE$1": 1,
+          "Core32": 1,
+          "CoreAxi": 1,
+          "CoreFabric": 1,
+          "Decode32": 1,
+          "Fabric": 1,
+          "Fifo2$W$8": 1,
+          "Imm32": 1,
+          "Lane32": 1,
+          "Mcu": 1,
+          "RegFile": 1,
+          "UartTx$DIV$4": 1
+        },
+        "definitions": 23,
+        "depth": 4,
+        "files": 23,
+        "max_ref_fanout": 35,
+        "memory_bits": 0,
+        "nodes": 4791,
+        "path_bytes": 349,
+        "register_bits": 2016,
+        "registers": 149,
+        "signals": 1502,
+        "simulation_signals": 1172,
+        "source": "Mcu.soc.core.cpu.dec.f3",
+        "specializations": 23,
+        "sta": "not_run",
+        "timing_constraints": 1,
+        "unconstrained_io": 137
+      },
+      "manifest_sha256": "1d022f4891a463e7c11b2ac84ea93a31d5252226a0dc02d77b8f3823655afb8c",
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "ApbGpio.xdl": "016c8781314fae1947c6f93d831cd0616eacea7f9b3e337fa6e060aed0b0fbc5",
+        "ApbI2c.xdl": "3a8c846cd9d675c399c58da7d563dcf6b728fc7ae61be51aa6cbd33927da0081",
+        "ApbPwm.xdl": "1ff5be06f6b65b53d0038ed4149f0354c181a9c569843d3ac959b86ab9e21971",
+        "ApbSpi.xdl": "f857b14d0a8235e3a7ddf5e892d82a611bc4a7ac71d40ab97cd2adaee3c9c7d6",
+        "ApbTimer.xdl": "b1254b7362be6d096c84a3aa0b503e2688de97aecdf4e6007f40faa9b6386c8f",
+        "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+        "ApbWatchdog.xdl": "3ecec1e2bcd9dfc3198009b5f009d1485d32e4f0e7d3fdd28fabad2e6680661f",
+        "AxiApb.xdl": "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede",
+        "AxiBridge.xdl": "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+        "CoreAxi.xdl": "7f5ecd38884b13adaf45012a3a90a1c27e96a35cd283f76e15a1fd33f2660730",
+        "CoreFabric.xdl": "91c8381d065f6f6d82304f21d035fe4bb7f1cf086871e22294c0f0076a22576e",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Fabric.xdl": "84fcafa0b48173a8ca0e1aa5668ebfe7b8e830d3450170015b704268b214f0ca",
+        "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "Mcu.xdl": "5e0c844a0aba2ce2956b198863ed6a08cc2a08e14bdcec0dcc77fb30f19c6601",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+      }
+    },
+    "scale": {
+      "cold": {
+        "ir": {
+          "bytes": 2853976,
+          "ns": 36257496,
+          "peak_kib": 31988,
+          "sha256": "b44854e826654052cb5ed82306e98f11a2ea0592f3cef15aad539f039347c015"
+        },
+        "map": {
+          "bytes": 2917035,
+          "ns": 43228769,
+          "peak_kib": 32608,
+          "sha256": "0d90ead2e316577744b9641b86e65b92f21523fcec62823ba6057c8387c054dc"
+        },
+        "signature": {
+          "bytes": 25539,
+          "ns": 6834030,
+          "peak_kib": 7776,
+          "sha256": "e99658eb5a9f387ff71102451fa157c2c7613e8d413397514b8562a3f925ba3f"
+        },
+        "sv": {
+          "bytes": 177009,
+          "ns": 7982340,
+          "peak_kib": 8144,
+          "sha256": "fc99e061a600eaca7419b90ce14c98045825b27207123347fd2a044fce041d00"
+        },
+        "timing": {
+          "bytes": 43303,
+          "ns": 7229777,
+          "peak_kib": 7688,
+          "sha256": "5bdeb770c6bf95df176445306583f80b7a8d44e9dd2854e67284a80ac7c84956"
+        },
+        "v": {
+          "bytes": 207464,
+          "ns": 8440311,
+          "peak_kib": 8352,
+          "sha256": "19cc8e076f3b0f6dd35d752870809078a4d949a726eebf5abfc598abe95d6a9d"
+        }
+      },
+      "counts": {
+        "children": 100,
+        "clock_bindings": 96,
+        "clock_domains": 1,
+        "copies": {
+          "Alu32": 1,
+          "ApbGpio": 77,
+          "ApbI2c": 1,
+          "ApbPwm": 1,
+          "ApbSpi": 1,
+          "ApbTimer": 1,
+          "ApbUart": 1,
+          "ApbWatchdog": 1,
+          "AxiApb": 1,
+          "AxiBridge$CLEAR_WORD$1025": 1,
+          "AxiInbox": 3,
+          "BusGrant$MODE$1": 1,
+          "Core32": 1,
+          "CoreAxi": 1,
+          "CoreFabric": 1,
+          "Decode32": 1,
+          "Fabric": 1,
+          "Fifo2$W$8": 1,
+          "Imm32": 1,
+          "Lane32": 1,
+          "Mcu": 1,
+          "RegFile": 1,
+          "UartTx$DIV$4": 1
+        },
+        "definitions": 23,
+        "depth": 4,
+        "files": 23,
+        "max_ref_fanout": 85,
+        "memory_bits": 0,
+        "nodes": 12619,
+        "path_bytes": 1175,
+        "register_bits": 4448,
+        "registers": 225,
+        "signals": 3630,
+        "simulation_signals": 2844,
+        "source": "Mcu.bridge.paddr",
+        "specializations": 23,
+        "sta": "not_run",
+        "timing_constraints": 1,
+        "unconstrained_io": 137
+      },
+      "manifest_sha256": "677fe40d17416b008ffea0b1531b7ee4101f56a855f5a0b6d09bdf65ae16970f",
+      "simulation": {
+        "commits": 125,
+        "commits_through_exit": 91,
+        "engines": {
+          "interpreter": {
+            "commits_per_second": 818,
+            "first": {
+              "bytes": 28599,
+              "ns": 11023825,
+              "peak_kib": 9400,
+              "sha256": "8400918047c6d53410bf85165f4d32589e85a45ce12d12a1d1a1bff94b252ddb"
+            },
+            "first_error": {
+              "diagnostic": "E_MISMATCH: sample 11 phase=before signal=retire expected=0 actual=1",
+              "ns": 11665173,
+              "peak_kib": 9216
+            },
+            "full": {
+              "bytes": 4871209,
+              "ns": 152854595,
+              "peak_kib": 9412,
+              "sha256": "f0588052c7feac7622c3ebccdaaf1e1d460c01688082a84dc89abd42472286a5"
+            },
+            "samples_per_second": 11684,
+            "session_first_ns": 157607313,
+            "session_reuse_ns": 148627683
+          },
+          "orc": {
+            "commits_per_second": 149,
+            "first": {
+              "bytes": 28591,
+              "ns": 749048535,
+              "peak_kib": 97244,
+              "sha256": "0525f3346ba1334d4f29245c4886c675c0374aed589e4eb0187ad5cc7606a5e3"
+            },
+            "first_error": {
+              "diagnostic": "E_MISMATCH: sample 11 phase=before signal=retire expected=0 actual=1",
+              "ns": 748151397,
+              "peak_kib": 97772
+            },
+            "full": {
+              "bytes": 4871201,
+              "ns": 840361850,
+              "peak_kib": 98292,
+              "sha256": "65acd83338bafdc117f3427eb73d04b10d9678cbcf092d870164626d76fcc276"
+            },
+            "samples_per_second": 2125,
+            "session_first_ns": 850689737,
+            "session_reuse_ns": 106822668
+          }
+        },
+        "exit_at": 1410,
+        "first_commit": 11,
+        "polls": [
+          1,
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "samples": 1786,
+        "stop_loop_commits": 34,
+        "tester_responses": 155,
+        "vector_sha256": "5d19ca8564b7ad7c755c4cc5b06d8cd920dffc8784ccf58b1e89509f8514eb7a"
+      },
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "ApbGpio.xdl": "016c8781314fae1947c6f93d831cd0616eacea7f9b3e337fa6e060aed0b0fbc5",
+        "ApbI2c.xdl": "3a8c846cd9d675c399c58da7d563dcf6b728fc7ae61be51aa6cbd33927da0081",
+        "ApbPwm.xdl": "1ff5be06f6b65b53d0038ed4149f0354c181a9c569843d3ac959b86ab9e21971",
+        "ApbSpi.xdl": "f857b14d0a8235e3a7ddf5e892d82a611bc4a7ac71d40ab97cd2adaee3c9c7d6",
+        "ApbTimer.xdl": "b1254b7362be6d096c84a3aa0b503e2688de97aecdf4e6007f40faa9b6386c8f",
+        "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+        "ApbWatchdog.xdl": "3ecec1e2bcd9dfc3198009b5f009d1485d32e4f0e7d3fdd28fabad2e6680661f",
+        "AxiApb.xdl": "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede",
+        "AxiBridge.xdl": "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+        "CoreAxi.xdl": "87c6a45d73f7cea8251d0a0935b796b0c20af514da1fc4a14aeb34872b24c955",
+        "CoreFabric.xdl": "91c8381d065f6f6d82304f21d035fe4bb7f1cf086871e22294c0f0076a22576e",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Fabric.xdl": "9b65895fc8ff54af9a3e8c340e701a0345d7708e4e434298e3eec3afa71485d2",
+        "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "Mcu.xdl": "ed05173a91e6c1e860aa0cf91ec37675cad9c1ecdc32e4aa199744fb5f6fa5cc",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+      }
+    },
+    "scale_plus": {
+      "cold": {
+        "ir": {
+          "bytes": 2863645,
+          "ns": 40798786,
+          "peak_kib": 31936,
+          "sha256": "000cfccb0a3fb2b66343716e5cc3f8b40cfd8d9313cb39b036f9812246c62ca2"
+        },
+        "map": {
+          "bytes": 2931550,
+          "ns": 45074609,
+          "peak_kib": 32000,
+          "sha256": "7f1d984f8bc472fb86d5af8df0d507b106f6a44565916d2d080b5c916ba356fb"
+        },
+        "signature": {
+          "bytes": 25539,
+          "ns": 7215361,
+          "peak_kib": 7848,
+          "sha256": "e99658eb5a9f387ff71102451fa157c2c7613e8d413397514b8562a3f925ba3f"
+        },
+        "sv": {
+          "bytes": 177739,
+          "ns": 7874642,
+          "peak_kib": 8396,
+          "sha256": "66a64ebb4fb7e1055429b8ee39fb3a168ac9643707bff31b87ea65eaa75aba28"
+        },
+        "timing": {
+          "bytes": 43722,
+          "ns": 7572838,
+          "peak_kib": 8140,
+          "sha256": "747f6b48d8763a9102e8e7636711e5bfd04f5f70c55e250c9575fd3cb1a4ccc6"
+        },
+        "v": {
+          "bytes": 208311,
+          "ns": 8094426,
+          "peak_kib": 8280,
+          "sha256": "fb03fb2d91b45fb4050cbf8bcb5814e6081294b852b3dd068af394cb8153c161"
+        }
+      },
+      "counts": {
+        "children": 101,
+        "clock_bindings": 97,
+        "clock_domains": 1,
+        "copies": {
+          "Alu32": 1,
+          "ApbGpio": 78,
+          "ApbI2c": 1,
+          "ApbPwm": 1,
+          "ApbSpi": 1,
+          "ApbTimer": 1,
+          "ApbUart": 1,
+          "ApbWatchdog": 1,
+          "AxiApb": 1,
+          "AxiBridge$CLEAR_WORD$1025": 1,
+          "AxiInbox": 3,
+          "BusGrant$MODE$1": 1,
+          "Core32": 1,
+          "CoreAxi": 1,
+          "CoreFabric": 1,
+          "Decode32": 1,
+          "Fabric": 1,
+          "Fifo2$W$8": 1,
+          "Imm32": 1,
+          "Lane32": 1,
+          "Mcu": 1,
+          "RegFile": 1,
+          "UartTx$DIV$4": 1
+        },
+        "definitions": 23,
+        "depth": 4,
+        "files": 23,
+        "max_ref_fanout": 86,
+        "memory_bits": 0,
+        "nodes": 12722,
+        "path_bytes": 1186,
+        "register_bits": 4480,
+        "registers": 226,
+        "signals": 3658,
+        "simulation_signals": 2866,
+        "source": "Mcu.bridge.paddr",
+        "specializations": 23,
+        "sta": "not_run",
+        "timing_constraints": 1,
+        "unconstrained_io": 137
+      },
+      "manifest_sha256": "fe5d34c65f01f3f516fc9ea24269d464f1f9fcc34b0a4c5c433a3f3cd96380da",
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "ApbGpio.xdl": "016c8781314fae1947c6f93d831cd0616eacea7f9b3e337fa6e060aed0b0fbc5",
+        "ApbI2c.xdl": "3a8c846cd9d675c399c58da7d563dcf6b728fc7ae61be51aa6cbd33927da0081",
+        "ApbPwm.xdl": "1ff5be06f6b65b53d0038ed4149f0354c181a9c569843d3ac959b86ab9e21971",
+        "ApbSpi.xdl": "f857b14d0a8235e3a7ddf5e892d82a611bc4a7ac71d40ab97cd2adaee3c9c7d6",
+        "ApbTimer.xdl": "b1254b7362be6d096c84a3aa0b503e2688de97aecdf4e6007f40faa9b6386c8f",
+        "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+        "ApbWatchdog.xdl": "3ecec1e2bcd9dfc3198009b5f009d1485d32e4f0e7d3fdd28fabad2e6680661f",
+        "AxiApb.xdl": "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede",
+        "AxiBridge.xdl": "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+        "CoreAxi.xdl": "87c6a45d73f7cea8251d0a0935b796b0c20af514da1fc4a14aeb34872b24c955",
+        "CoreFabric.xdl": "91c8381d065f6f6d82304f21d035fe4bb7f1cf086871e22294c0f0076a22576e",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Fabric.xdl": "9b65895fc8ff54af9a3e8c340e701a0345d7708e4e434298e3eec3afa71485d2",
+        "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "Mcu.xdl": "fabd9f1baca4685a8bddde47f9d661c168adefcdcd34edb5ba19979fb075e220",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+      }
+    }
+  },
+  "python": "3.14.4",
+  "time": "time (GNU Time) UNKNOWN"
+}
