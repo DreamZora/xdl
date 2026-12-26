@@ -1,0 +1,11 @@
+// Capture while masked. A coincident pulse remains pending after a claim.
+module IrqCell(
+    in clk: clock, in rst: bit,
+    in pulse: bit, in take: bit, out pending: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg latched: bit = 0
+        next latched = pulse | (latched & !take)
+        drive pending = latched
+    }
+}
