@@ -1,0 +1,27 @@
+// Signed INT8 x INT8 plus INT32. Each input carries its two's-complement bits.
+module Pe(
+    in clk: clock, in rst_n: reset,
+    in load_weight: bit @core, in weight_in: uint[8] @core,
+    in act_in: uint[8] @core, in psum_in: uint[32] @core,
+    out act_out: uint[8] @core, out psum_out: uint[32] @core,
+    out dbg_weight: uint[8] @core
+) {
+    domain core = rising(clk) reset async low(rst_n)
+    sync core {
+        reg weight: uint[8] = 0
+        reg activation: uint[8] = 0
+        reg result: uint[32] = 0
+
+        // Loading the next weight does not bypass the resident one.
+        inst mul = Mul8(a = act_in, b = weight)
+        let sign_fill = bit_at(mul.product, 15) ? (mul.product | 65535) : (mul.product & 0)
+        let extended = cat(sign_fill, mul.product)
+
+        next weight = load_weight ? weight_in : weight
+        next activation = act_in
+        next result = psum_in +% extended
+        drive act_out = activation
+        drive psum_out = result
+        drive dbg_weight = weight
+    }
+}
