@@ -37,11 +37,10 @@ def image(work, elf):
     return source
 
 
-def fault_context(rows, sample):
-    # Both mutations target the initial, unstalled sum.S run. Use the original
-    # assembly for diagnostics only, never to drive the memory model.
-    order = sum(before["retire"] for pins, _, before in rows[:sample] if not pins["rst"])
-    c = contract.expected()[order]
+def fault_context(case, order):
+    if case.name not in ("sum", "sum_wait") or order >= len(case.commits):
+        return dict(case=case.name, order=order)
+    c = case.commits[order]
     assembly = [line.strip() for line in (HERE / "sum.S").read_text().splitlines()
                 if line.startswith("    ") and not line.strip().startswith(".")]
     return dict(order=order, pc=hex(c.pc), insn=hex(c.insn),

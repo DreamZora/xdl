@@ -8,6 +8,7 @@ from .__main__ import fault_context, image
 from .live import commit, observe
 from .oracle import GRAPH, cases, retirement, vectors
 from . import session
+from .replay import locate
 
 
 class MonitorTests(unittest.TestCase):
@@ -30,9 +31,10 @@ class MonitorTests(unittest.TestCase):
             observe('{"sample":6,"sample":6}', 6, before, before, "bad")
 
     def test_fault_context(self):
-        rows, _ = vectors(next(cases()), {})
+        case = next(cases())
+        plans = [(case, *vectors(case, {}))]
         for sample, order, mnemonic in ((5, 0, "lui"), (96, 18, "sw")):
-            context = fault_context(rows, sample)
+            context = fault_context(*locate(plans, sample))
             self.assertEqual(context["order"], order)
             self.assertEqual(context["assembly"].split()[0], mnemonic)
             self.assertEqual(context["memory"], expected()[order].memory)

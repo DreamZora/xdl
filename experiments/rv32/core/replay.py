@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from ...stage5.runner import edit
 from ...stage6a.oracle import vectors_text
 from ...stage7a.runner import check_hierarchy, invoke, success
-from ...syntax.verify_rtl import ROOT, run
+from ...syntax.verify_rtl import ROOT, ToolFailure, run
 from . import live, rtl, session
 from .oracle import GRAPH, vectors
 
@@ -61,25 +61,37 @@ def faults(work, commands, rows, mutations, fault_context):
                 if result["actual"] != mutation.actual:
                     raise ValueError(f"{target}: unexpected fault {result}")
             results[name] = dict(source=f"{TOP}:{location}", instance="Core32",
-                                 **fault_context(rows, sample), **result)
+                                 **fault_context(sample), **result)
         finally:
             top.write_text(source)
     return results
 
 
+def command_for(compiler):
+    return [compiler, TOP, *[arg for name in GRAPH if name != "Core32"
+                             for arg in ("--lib", name + ".xdl")]]
+
+
+def locate(plans, sample):
+    """Resolve a global sample to its program and current instruction."""
+    for case, rows, _ in plans:
+        if 0 < sample <= len(rows):
+            order = sum(old["retire"] for pins, _, old in rows[:sample-1] if not pins["rst"])
+            return case, order
+        sample -= len(rows)
+    raise ValueError("sample outside all programs")
+
+
 def replay(work, compiler, orc, scenarios, mutations, fault_context, *, swaps=False):
     report = dict(sources={}, cases={})
-    args = [TOP]
     for name in GRAPH:
         file = f"{name}.xdl"
         data = (ROOT / "examples/rv32" / file).read_bytes()
         report["sources"][file] = digest(data)
         (work / file).write_bytes(data)
-        if file != TOP:
-            args.extend(["--lib", file])
-    commands = {"interpreter": [compiler, *args]}
+    commands = {"interpreter": command_for(compiler)}
     if orc:
-        commands["orc"] = [orc, *args, "--engine", "orc"]
+        commands["orc"] = [*command_for(orc), "--engine", "orc"]
     rows = []
     plans = []
     for case in scenarios:
@@ -94,17 +106,26 @@ def replay(work, compiler, orc, scenarios, mutations, fault_context, *, swaps=Fa
                   commits=sum(len(case.commits) for case, _, _ in plans),
                   tools=[run(work, *cmd).splitlines()[0] for cmd in
                          ((compiler, "--version"), ("iverilog", "-V"), ("yosys", "-V"))])
-    report["engines"] = {
-        name: dict(binary_sha256=digest(command[0].read_bytes()),
-                   samples=live.replay(work, command, plans, name))
-        for name, command in commands.items()
-    }
-    command = commands["interpreter"]
-    modules = json.loads(success(invoke(work, command, "--emit", "ir")))["definitions"]
-    check_hierarchy(modules, GRAPH)
-    report["nodes"] = {name: len(module["nodes"]) for name, module in modules.items()}
-    report["rtl"] = {target: rtl.check(work, command, rows, target) for target in ("sv", "v")}
-    report["mutations"] = faults(work, commands, rows, mutations, fault_context)
+    def describe(sample):
+        return fault_context(*locate(plans, sample))
+
+    try:
+        report["engines"] = {
+            name: dict(binary_sha256=digest(command[0].read_bytes()),
+                       samples=live.replay(work, command, plans, name))
+            for name, command in commands.items()
+        }
+        command = commands["interpreter"]
+        modules = json.loads(success(invoke(work, command, "--emit", "ir")))["definitions"]
+        check_hierarchy(modules, GRAPH)
+        report["nodes"] = {name: len(module["nodes"]) for name, module in modules.items()}
+        report["rtl"] = {target: rtl.check(work, command, rows, target) for target in ("sv", "v")}
+        report["mutations"] = faults(work, commands, rows, mutations, describe)
+    except (ValueError, ToolFailure) as error:
+        match = re.search(r"sample (\d+)", str(error))
+        if not match or not 0 < int(match[1]) <= len(rows):
+            raise
+        raise ValueError(f"{error}\n{describe(int(match[1]))}") from error
     if swaps:
         report["sessions"] = {engine: session.check(work, cmd, engine)
                               for engine, cmd in commands.items()}
