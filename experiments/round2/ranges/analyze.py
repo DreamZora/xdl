@@ -33,10 +33,11 @@ class Cone:
     Never use a wrapped intermediate to prove the surrounding operation safe.
     """
 
-    def __init__(self, graph, signal, signed):
+    def __init__(self, graph, signal, signed, *, unsigned=()):
         self.nodes = graph["nodes"]
         self.signals = graph["signals"]
         self.signed = signed
+        self.unsigned = frozenset(unsigned)
         item = self.signals[signal]
         self.root = next(item[key] for key in ("bind", "drive", "next") if key in item)
         self.site = dict(file=graph["source"], signal=signal, **self.nodes[self.root]["at"])
@@ -60,12 +61,13 @@ class Cone:
         return a["id"] == b["id"] or (a["op"] == b["op"] == "ref" and a["signal"] == b["signal"])
 
     def evaluate(self, assumptions):
-        def signed(n):
-            return self.signed and n["type"] != "bit"
+        def signed(n, name=None):
+            return (self.signed and n["type"] != "bit"
+                    and n.get("signal", name) not in self.unsigned)
 
         for name, bound in assumptions.items():
             s = self.signals[name]
-            if s["role"] not in ("register", "input") or not inside(bound, limits(s["width"], signed(s))):
+            if s["role"] not in ("register", "input") or not inside(bound, limits(s["width"], signed(s, name))):
                 raise ValueError(f"invalid source assumption: {name} {bound}")
 
         @lru_cache(None)
@@ -118,7 +120,13 @@ class Cone:
                 return 0, 0
             if a != b or c != d:
                 return full
-            v = {"&": a & c, "|": a | c, "==": int(a == c), "!=": int(a != c)}[op]
+            # Equality compares raw bit patterns, even for a selector whose
+            # caller-specified interpretation differs from a literal.
+            if op in ("==", "!="):
+                mask = (1 << self.nodes[args[0]]["width"]) - 1
+                v = int(((a & mask) == (c & mask)) == (op == "=="))
+            else:
+                v = decode(a & c if op == "&" else a | c, width, neg)
             return v, v
 
         return visit(self.root, True)
