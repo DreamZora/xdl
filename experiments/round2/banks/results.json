@@ -1,0 +1,1359 @@
+{
+  "baseline": "be5cfb157fbe",
+  "configs": {
+    "chain1": {
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "lines": 1197,
+          "mapped": {
+            "combinational": 75,
+            "flops": 32
+          },
+          "raw": {
+            "enabled_data_flops": 24,
+            "output_flops": 8,
+            "parent_cells": {
+              "$_AND_": 1,
+              "$_MUX_": 8,
+              "$_NOT_": 2,
+              "$_XOR_": 2
+            }
+          },
+          "sha256": "e4b37f84ba91422baca6a3d8a523ba6ac8c1e86353d0b0ee65129b0d7a49781e"
+        },
+        "rtlil": {
+          "lines": 255,
+          "mapped": {
+            "combinational": 77,
+            "flops": 32
+          },
+          "raw": {
+            "memory_cells": 1,
+            "output_flops": 8,
+            "parent_cells": {
+              "$and": 1,
+              "$eq": 2,
+              "$mux": 1
+            },
+            "reads": 1,
+            "writes": 1
+          },
+          "sha256": "943f2a7ad7c4c596a6c20e7b979e39447f621a24c0f4a4fc31e628a5e5f50319"
+        },
+        "sv": {
+          "lines": 52,
+          "mapped": {
+            "combinational": 77,
+            "flops": 32
+          },
+          "raw": {
+            "memory_cells": 1,
+            "output_flops": 8,
+            "parent_cells": {
+              "$and": 1,
+              "$mux": 1,
+              "$not": 1
+            },
+            "reads": 1,
+            "writes": 1
+          },
+          "sha256": "9a760f9982077778530e15e99473118c4fb93324b351f237fd94cef8446b8be9"
+        },
+        "v": {
+          "lines": 52,
+          "mapped": {
+            "combinational": 77,
+            "flops": 32
+          },
+          "raw": {
+            "memory_cells": 1,
+            "output_flops": 8,
+            "parent_cells": {
+              "$and": 1,
+              "$mux": 1,
+              "$not": 1
+            },
+            "reads": 1,
+            "writes": 1
+          },
+          "sha256": "9a760f9982077778530e15e99473118c4fb93324b351f237fd94cef8446b8be9"
+        }
+      },
+      "instances": {
+        "b0": 8
+      },
+      "mode": "chain",
+      "n": 1,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 77,
+      "source_lines": 13,
+      "source_sha256": "f3558939c3e1f6de22a1fae37ac630bfcea4e761f25f54c3d3c8219857dee1fa",
+      "vectors_sha256": "aa777b49b202f2a6bc9433f7e98593671cd84023284d67044c4a4b73460bde77"
+    },
+    "chain3": {
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "lines": 1571,
+          "mapped": {
+            "combinational": 221,
+            "flops": 96
+          },
+          "raw": {
+            "enabled_data_flops": 72,
+            "output_flops": 24,
+            "parent_cells": {
+              "$_AND_": 3,
+              "$_MUX_": 24,
+              "$_NOT_": 6,
+              "$_OR_": 6,
+              "$_XOR_": 12
+            }
+          },
+          "sha256": "08f39670089686ba8d82d05beb6371e32c7edb5bd51ded5026f46cfa605a68e0"
+        },
+        "rtlil": {
+          "lines": 387,
+          "mapped": {
+            "combinational": 223,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 6,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "eec585b7c0ff4e62bcf9a4c70c917abad4a20983b9aae34e5c5628666ca10ce4"
+        },
+        "sv": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 223,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 4,
+              "$logic_not": 2,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "0bde1b1f9e9d15990e89d52be7d21ed7e5001ff9da3722225e69804e77c7c58e"
+        },
+        "v": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 223,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 4,
+              "$logic_not": 2,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "0bde1b1f9e9d15990e89d52be7d21ed7e5001ff9da3722225e69804e77c7c58e"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12
+      },
+      "mode": "chain",
+      "n": 3,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 281,
+      "source_lines": 17,
+      "source_sha256": "1982ae448cf53dab90777d5a0f9099929434493df8902c3270d4e4a93aeb386b",
+      "vectors_sha256": "0280422c7356794000841eac0b3012979f60077736e66f6abb9f18b26412c945"
+    },
+    "chain4": {
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "lines": 1870,
+          "mapped": {
+            "combinational": 295,
+            "flops": 128
+          },
+          "raw": {
+            "enabled_data_flops": 96,
+            "output_flops": 32,
+            "parent_cells": {
+              "$_AND_": 4,
+              "$_MUX_": 32,
+              "$_NOT_": 8,
+              "$_OR_": 16,
+              "$_XOR_": 24
+            }
+          },
+          "sha256": "f7d0d34bde8acb09e70571c141d86a0a8ea457f855854201680818bcf5816290"
+        },
+        "rtlil": {
+          "lines": 453,
+          "mapped": {
+            "combinational": 301,
+            "flops": 128
+          },
+          "raw": {
+            "memory_cells": 4,
+            "output_flops": 32,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 8,
+              "$mux": 4
+            },
+            "reads": 4,
+            "writes": 4
+          },
+          "sha256": "3bdc3b744557c531d038c6bcae68dd6e52da5c7e69135798061129afce551ac9"
+        },
+        "sv": {
+          "lines": 58,
+          "mapped": {
+            "combinational": 301,
+            "flops": 128
+          },
+          "raw": {
+            "memory_cells": 4,
+            "output_flops": 32,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 6,
+              "$logic_not": 2,
+              "$mux": 4
+            },
+            "reads": 4,
+            "writes": 4
+          },
+          "sha256": "9f9696849fab086b86a291b80afa9acea6950ea2a251d264b7542f912b3d0112"
+        },
+        "v": {
+          "lines": 58,
+          "mapped": {
+            "combinational": 301,
+            "flops": 128
+          },
+          "raw": {
+            "memory_cells": 4,
+            "output_flops": 32,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 6,
+              "$logic_not": 2,
+              "$mux": 4
+            },
+            "reads": 4,
+            "writes": 4
+          },
+          "sha256": "9f9696849fab086b86a291b80afa9acea6950ea2a251d264b7542f912b3d0112"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12,
+        "b3": 14
+      },
+      "mode": "chain",
+      "n": 4,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 1055,
+      "source_lines": 19,
+      "source_sha256": "2a7cd27f12d4d13dd83b6c9326b3af201032e483d069c7e19dacb7a88d819aba",
+      "vectors_sha256": "6246495338955e5e1e8a8e8b91c709d3895b1eb0222dacba5bc38897fbfbccf2"
+    },
+    "fixed1": {
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "lines": 1104,
+          "mapped": {
+            "combinational": 67,
+            "flops": 32
+          },
+          "raw": {
+            "enabled_data_flops": 24,
+            "output_flops": 8,
+            "parent_cells": {
+              "$_AND_": 1,
+              "$_NOT_": 1,
+              "$_XOR_": 1
+            }
+          },
+          "sha256": "ebc614545e24d0539ab4d8027b882e140bddbb618b5fc0ce5a24517c5430f99c"
+        },
+        "rtlil": {
+          "lines": 232,
+          "mapped": {
+            "combinational": 69,
+            "flops": 32
+          },
+          "raw": {
+            "memory_cells": 1,
+            "output_flops": 8,
+            "parent_cells": {
+              "$and": 1,
+              "$eq": 1
+            },
+            "reads": 1,
+            "writes": 1
+          },
+          "sha256": "c9b3ed76dd063675bc42ecd24970041fc8f99aab7ea1ef03d62af2809f8337c0"
+        },
+        "sv": {
+          "lines": 52,
+          "mapped": {
+            "combinational": 69,
+            "flops": 32
+          },
+          "raw": {
+            "memory_cells": 1,
+            "output_flops": 8,
+            "parent_cells": {
+              "$and": 1,
+              "$not": 1
+            },
+            "reads": 1,
+            "writes": 1
+          },
+          "sha256": "f7377b818e91b52e96f250ec5b4b04e7fef19604a1ce342474fb13ead41e5c9f"
+        },
+        "v": {
+          "lines": 52,
+          "mapped": {
+            "combinational": 69,
+            "flops": 32
+          },
+          "raw": {
+            "memory_cells": 1,
+            "output_flops": 8,
+            "parent_cells": {
+              "$and": 1,
+              "$not": 1
+            },
+            "reads": 1,
+            "writes": 1
+          },
+          "sha256": "f7377b818e91b52e96f250ec5b4b04e7fef19604a1ce342474fb13ead41e5c9f"
+        }
+      },
+      "instances": {
+        "b0": 8
+      },
+      "mode": "fixed",
+      "n": 1,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 77,
+      "source_lines": 13,
+      "source_sha256": "17582c5bb7ea3bdee7827a5a2a3319451d09cde8b46103ba8048965a6449e9bf",
+      "vectors_sha256": "783c09cd9805c17c7abd08764e3067e2ced86e63ede84fbb3a28b5b7c2dd2f5f"
+    },
+    "fixed3": {
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "lines": 1244,
+          "mapped": {
+            "combinational": 192,
+            "flops": 96
+          },
+          "raw": {
+            "enabled_data_flops": 72,
+            "output_flops": 24,
+            "parent_cells": {
+              "$_AND_": 3,
+              "$_NOT_": 3,
+              "$_OR_": 3,
+              "$_XOR_": 6
+            }
+          },
+          "sha256": "f651c4da1b4f96dc1b41955e776795d55e5fd258ed6476a05201594e38663f6d"
+        },
+        "rtlil": {
+          "lines": 318,
+          "mapped": {
+            "combinational": 194,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "cc313a4ce3163ecabb2aaf58834c78fe205354cd549bdca63924e91b803301e0"
+        },
+        "sv": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 194,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 2,
+              "$logic_not": 1
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "aed4b9c613ed49c8a0f9b1db9021470ac0265c74e55b02bf2ccc4a6195d4bfb2"
+        },
+        "v": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 194,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 2,
+              "$logic_not": 1
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "aed4b9c613ed49c8a0f9b1db9021470ac0265c74e55b02bf2ccc4a6195d4bfb2"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12
+      },
+      "mode": "fixed",
+      "n": 3,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 281,
+      "source_lines": 17,
+      "source_sha256": "c037a2d2e324ce404d7a386c385b1d6b7839554f672b0bfddc8762ca0932b47c",
+      "vectors_sha256": "53862275ef8ea5b87608da0984d67ffa4e57bb439a010f8d0be58fa5e8690998"
+    },
+    "fixed4": {
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "lines": 1370,
+          "mapped": {
+            "combinational": 255,
+            "flops": 128
+          },
+          "raw": {
+            "enabled_data_flops": 96,
+            "output_flops": 32,
+            "parent_cells": {
+              "$_AND_": 4,
+              "$_NOT_": 4,
+              "$_OR_": 8,
+              "$_XOR_": 12
+            }
+          },
+          "sha256": "866a6656120dba4430a54bc0e2eaee9ccdac709ea9508f8b60acd2918c4cecb9"
+        },
+        "rtlil": {
+          "lines": 361,
+          "mapped": {
+            "combinational": 259,
+            "flops": 128
+          },
+          "raw": {
+            "memory_cells": 4,
+            "output_flops": 32,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 4
+            },
+            "reads": 4,
+            "writes": 4
+          },
+          "sha256": "d1d47367764909d5d157c3b46a2228df509c16ad193da2c23d6b2c812cbb14d8"
+        },
+        "sv": {
+          "lines": 58,
+          "mapped": {
+            "combinational": 259,
+            "flops": 128
+          },
+          "raw": {
+            "memory_cells": 4,
+            "output_flops": 32,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 3,
+              "$logic_not": 1
+            },
+            "reads": 4,
+            "writes": 4
+          },
+          "sha256": "15773c9da68d36735e883395c2a6409a8624ffc5df72e7248dc2cbc39fd88625"
+        },
+        "v": {
+          "lines": 58,
+          "mapped": {
+            "combinational": 259,
+            "flops": 128
+          },
+          "raw": {
+            "memory_cells": 4,
+            "output_flops": 32,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 3,
+              "$logic_not": 1
+            },
+            "reads": 4,
+            "writes": 4
+          },
+          "sha256": "15773c9da68d36735e883395c2a6409a8624ffc5df72e7248dc2cbc39fd88625"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12,
+        "b3": 14
+      },
+      "mode": "fixed",
+      "n": 4,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 1055,
+      "source_lines": 19,
+      "source_sha256": "968027514a631fce2fa69d24c4efb9ac3b0bf9d85c29a30b66f8989db77539ed",
+      "vectors_sha256": "85583d8cf608fd24d4ddf55e74968e410265ab16112dfac1b7d64ab81393b142"
+    },
+    "tree1": {
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "lines": 1252,
+          "mapped": {
+            "combinational": 75,
+            "flops": 32
+          },
+          "raw": {
+            "enabled_data_flops": 24,
+            "output_flops": 8,
+            "parent_cells": {
+              "$_AND_": 9,
+              "$_MUX_": 8,
+              "$_NOT_": 1,
+              "$_XOR_": 1
+            }
+          },
+          "sha256": "1b79af7d3d98596495428688d68e1e0d7b012c378b75c1f5d032c994eedeb9fe"
+        },
+        "rtlil": {
+          "lines": 261,
+          "mapped": {
+            "combinational": 77,
+            "flops": 32
+          },
+          "raw": {
+            "memory_cells": 1,
+            "output_flops": 8,
+            "parent_cells": {
+              "$and": 2,
+              "$eq": 1,
+              "$mux": 1
+            },
+            "reads": 1,
+            "writes": 1
+          },
+          "sha256": "6118f24c8d75306856496ac90749eb9392850822e7172b48972dbd04c4dfeb21"
+        },
+        "sv": {
+          "lines": 53,
+          "mapped": {
+            "combinational": 77,
+            "flops": 32
+          },
+          "raw": {
+            "memory_cells": 1,
+            "output_flops": 8,
+            "parent_cells": {
+              "$and": 1,
+              "$mux": 1,
+              "$not": 1
+            },
+            "reads": 1,
+            "writes": 1
+          },
+          "sha256": "a02392db131e914aeeec577b171b35466c5351f86d6e545e31e244bfad19bb8a"
+        },
+        "v": {
+          "lines": 55,
+          "mapped": {
+            "combinational": 77,
+            "flops": 32
+          },
+          "raw": {
+            "memory_cells": 1,
+            "output_flops": 8,
+            "parent_cells": {
+              "$and": 1,
+              "$mux": 1,
+              "$not": 1
+            },
+            "reads": 1,
+            "writes": 1
+          },
+          "sha256": "fdd57f162a01eb7c890e0c1ce76a5c4b35d853f93cc43a24cc03877895820467"
+        }
+      },
+      "instances": {
+        "b0": 8
+      },
+      "mode": "tree",
+      "n": 1,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 77,
+      "source_lines": 14,
+      "source_sha256": "ee61d4197d901b631303c332e855975e66e5942a7264684916113449c2af91ef",
+      "vectors_sha256": "aa777b49b202f2a6bc9433f7e98593671cd84023284d67044c4a4b73460bde77"
+    },
+    "tree3": {
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "lines": 1554,
+          "mapped": {
+            "combinational": 216,
+            "flops": 96
+          },
+          "raw": {
+            "enabled_data_flops": 72,
+            "output_flops": 24,
+            "parent_cells": {
+              "$_AND_": 11,
+              "$_MUX_": 24,
+              "$_NOT_": 3,
+              "$_OR_": 3,
+              "$_XOR_": 6
+            }
+          },
+          "sha256": "68903841a482569fc5a9c9a6089a8a7e34c16e7293051720d8cde9bd4ed8bc7f"
+        },
+        "rtlil": {
+          "lines": 379,
+          "mapped": {
+            "combinational": 218,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 3,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "f064221edb7d63f265719af0f9324b1a8738f41bed0e5ee17377c161d02dd443"
+        },
+        "sv": {
+          "lines": 59,
+          "mapped": {
+            "combinational": 218,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 2,
+              "$logic_not": 1,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "3e8193a5af43d7288b82e95d14fd460fc3307c5d5b0f4cda8ff29f79003e549b"
+        },
+        "v": {
+          "lines": 65,
+          "mapped": {
+            "combinational": 218,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 2,
+              "$logic_not": 1,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "6e7b0983a11670341fdb195595afed64e8256718d367359867d5345435304808"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12
+      },
+      "mode": "tree",
+      "n": 3,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 281,
+      "source_lines": 20,
+      "source_sha256": "1dd2f4e3eb169bb8e5de62c4e24c9b07922f88ee1212c19d474623f0e8bd0a4a",
+      "vectors_sha256": "0280422c7356794000841eac0b3012979f60077736e66f6abb9f18b26412c945"
+    },
+    "tree4": {
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "lines": 2205,
+          "mapped": {
+            "combinational": 287,
+            "flops": 128
+          },
+          "raw": {
+            "enabled_data_flops": 96,
+            "output_flops": 32,
+            "parent_cells": {
+              "$_AND_": 36,
+              "$_MUX_": 56,
+              "$_NOT_": 4,
+              "$_OR_": 8,
+              "$_XOR_": 12
+            }
+          },
+          "sha256": "935c4d250284022fbb68b7ab950e15728edd9fbeca045bf702414336c7b12ef8"
+        },
+        "rtlil": {
+          "lines": 525,
+          "mapped": {
+            "combinational": 291,
+            "flops": 128
+          },
+          "raw": {
+            "memory_cells": 4,
+            "output_flops": 32,
+            "parent_cells": {
+              "$and": 8,
+              "$eq": 4,
+              "$mux": 7
+            },
+            "reads": 4,
+            "writes": 4
+          },
+          "sha256": "94e3fb561d867531ada3b05a4895d5d581e92c235cfa882655fb51ae461f16fa"
+        },
+        "sv": {
+          "lines": 65,
+          "mapped": {
+            "combinational": 291,
+            "flops": 128
+          },
+          "raw": {
+            "memory_cells": 4,
+            "output_flops": 32,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 3,
+              "$logic_not": 1,
+              "$mux": 4
+            },
+            "reads": 4,
+            "writes": 4
+          },
+          "sha256": "6a001fa1c068c20a8063e96a3b1cbaddc2d2e6b03b95b449d0319fb35e0b036c"
+        },
+        "v": {
+          "lines": 79,
+          "mapped": {
+            "combinational": 291,
+            "flops": 128
+          },
+          "raw": {
+            "memory_cells": 4,
+            "output_flops": 32,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 3,
+              "$logic_not": 1,
+              "$mux": 4
+            },
+            "reads": 4,
+            "writes": 4
+          },
+          "sha256": "642a1052ba499f29d1493f4456a797b14d37a437822c5c6f9a562d9f88c1f827"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12,
+        "b3": 14
+      },
+      "mode": "tree",
+      "n": 4,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 1055,
+      "source_lines": 26,
+      "source_sha256": "08e88269c3d5b54f610fbebf579180fbb51fc84a372739728c27d5cdf2766ec0",
+      "vectors_sha256": "6246495338955e5e1e8a8e8b91c709d3895b1eb0222dacba5bc38897fbfbccf2"
+    }
+  },
+  "faults": {
+    "drop_write": {
+      "first_difference": [
+        13,
+        "after",
+        "tap",
+        "01010101",
+        "00010000"
+      ],
+      "hardware": {
+        "gates": {
+          "lines": 1592,
+          "mapped": {
+            "combinational": 223,
+            "flops": 96
+          },
+          "raw": {
+            "enabled_data_flops": 72,
+            "output_flops": 24,
+            "parent_cells": {
+              "$_AND_": 4,
+              "$_MUX_": 24,
+              "$_NOT_": 7,
+              "$_OR_": 6,
+              "$_XOR_": 12
+            }
+          },
+          "sha256": "e9dd48aece31187ddb07d50bf829c607f8c8d504b18bf1df84ae40d8e1390bc2"
+        },
+        "rtlil": {
+          "lines": 410,
+          "mapped": {
+            "combinational": 225,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 6,
+              "$mux": 3,
+              "$not": 1
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "02d00dea17ec1f484e0469574c02561cef9617df5af93cf261c00862da3de5e5"
+        },
+        "sv": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 225,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 4,
+              "$logic_not": 3,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "a88555a7793f9584a50217ca24feff5f23c909706bdc4b026633ff7c073c3bb7"
+        },
+        "v": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 225,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 4,
+              "$eq": 4,
+              "$logic_not": 3,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "a88555a7793f9584a50217ca24feff5f23c909706bdc4b026633ff7c073c3bb7"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12
+      },
+      "mode": "chain",
+      "n": 3,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 281,
+      "source_lines": 17,
+      "source_sha256": "7f6ceadbfee0a959c6672861bd5f63d4c18b651f03e85fc9f460908ae1726234",
+      "vectors_sha256": "0280422c7356794000841eac0b3012979f60077736e66f6abb9f18b26412c945"
+    },
+    "invalid_read": {
+      "first_difference": [
+        14,
+        "before",
+        "tap",
+        "00000000",
+        "01010101"
+      ],
+      "hardware": {
+        "gates": {
+          "lines": 1571,
+          "mapped": {
+            "combinational": 221,
+            "flops": 96
+          },
+          "raw": {
+            "enabled_data_flops": 72,
+            "output_flops": 24,
+            "parent_cells": {
+              "$_AND_": 3,
+              "$_MUX_": 24,
+              "$_NOT_": 6,
+              "$_OR_": 6,
+              "$_XOR_": 12
+            }
+          },
+          "sha256": "f3ef42e2979a99ce52c8b9b8cfe24fd0bbf0231b72b6e31aea88f5c8a0e1ee44"
+        },
+        "rtlil": {
+          "lines": 387,
+          "mapped": {
+            "combinational": 223,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 6,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "0701c96eab2dc79a67d91f068b54662c3d75a3ce64b26a13468c1bc253ce31e5"
+        },
+        "sv": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 223,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 4,
+              "$logic_not": 2,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "278ebe3748aab8828fa47cb5d54e2674f88ce68ddf7519d19e560e10e25930cf"
+        },
+        "v": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 223,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 4,
+              "$logic_not": 2,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "278ebe3748aab8828fa47cb5d54e2674f88ce68ddf7519d19e560e10e25930cf"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12
+      },
+      "mode": "chain",
+      "n": 3,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 281,
+      "source_lines": 17,
+      "source_sha256": "4715eaef4d10001f26ed55c9cf52521d08ab26065b37f69efe4058319042e8b9",
+      "vectors_sha256": "0280422c7356794000841eac0b3012979f60077736e66f6abb9f18b26412c945"
+    },
+    "invalid_write": {
+      "first_difference": [
+        15,
+        "after",
+        "tap",
+        "01010101",
+        "11111110"
+      ],
+      "hardware": {
+        "gates": {
+          "lines": 1616,
+          "mapped": {
+            "combinational": 224,
+            "flops": 96
+          },
+          "raw": {
+            "enabled_data_flops": 72,
+            "output_flops": 24,
+            "parent_cells": {
+              "$_AND_": 3,
+              "$_MUX_": 24,
+              "$_NOT_": 7,
+              "$_OR_": 8,
+              "$_XOR_": 14
+            }
+          },
+          "sha256": "fed8f05d3ccbef2ecbee79b357207fedebb522a7f81f424c07914f1760fe459d"
+        },
+        "rtlil": {
+          "lines": 413,
+          "mapped": {
+            "combinational": 226,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 7,
+              "$mux": 3,
+              "$or": 1
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "ab214bda94f18181f16a869eb8f6a1af4c1425f5337dfdb2d66f9d23686696d1"
+        },
+        "sv": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 226,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 5,
+              "$logic_not": 2,
+              "$mux": 3,
+              "$or": 1
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "d1749861cf7cf980386556bbaa9fa6e0b45b82c301258a5f905126e768edd3a1"
+        },
+        "v": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 226,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 5,
+              "$logic_not": 2,
+              "$mux": 3,
+              "$or": 1
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "d1749861cf7cf980386556bbaa9fa6e0b45b82c301258a5f905126e768edd3a1"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12
+      },
+      "mode": "chain",
+      "n": 3,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 281,
+      "source_lines": 17,
+      "source_sha256": "2de9c19d61d682b757402c66165e082a3d8f9c544ae29684177aae7324d5a262",
+      "vectors_sha256": "0280422c7356794000841eac0b3012979f60077736e66f6abb9f18b26412c945"
+    },
+    "read_new": {
+      "first_difference": [
+        11,
+        "after",
+        "lanes",
+        "001100000010000000010000",
+        "001100000010000001010101"
+      ],
+      "hardware": {
+        "gates": {
+          "lines": 1940,
+          "mapped": {
+            "combinational": 344,
+            "flops": 96
+          },
+          "raw": {
+            "enabled_data_flops": 72,
+            "output_flops": 24,
+            "parent_cells": {
+              "$_AND_": 3,
+              "$_MUX_": 24,
+              "$_NOT_": 6,
+              "$_OR_": 6,
+              "$_XOR_": 12
+            }
+          },
+          "sha256": "6370ae5cfb9788c798ef04e7a22766ca0c42eef36f94d220399f38f34b66d978"
+        },
+        "rtlil": {
+          "lines": 459,
+          "mapped": {
+            "combinational": 346,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 6,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "fa5e0e2b0afc76d05b58c40d59178657c915e427807c9d1023be4cbd5ab3097e"
+        },
+        "sv": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 318,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 4,
+              "$logic_not": 2,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "872756bc6892352559507b97a0948f34651ec8354ccd02963dbb7c961c9ec204"
+        },
+        "v": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 318,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 4,
+              "$logic_not": 2,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "872756bc6892352559507b97a0948f34651ec8354ccd02963dbb7c961c9ec204"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12
+      },
+      "mode": "chain",
+      "n": 3,
+      "ram_sha256": "9d15b4a851f73c1e6b055f49a3360d2c473c195def33079cd64294e157a4cef1",
+      "samples": 281,
+      "source_lines": 17,
+      "source_sha256": "1982ae448cf53dab90777d5a0f9099929434493df8902c3270d4e4a93aeb386b",
+      "vectors_sha256": "0280422c7356794000841eac0b3012979f60077736e66f6abb9f18b26412c945"
+    },
+    "tap_swap": {
+      "first_difference": [
+        11,
+        "after",
+        "tap",
+        "00100000",
+        "00110000"
+      ],
+      "hardware": {
+        "gates": {
+          "lines": 1571,
+          "mapped": {
+            "combinational": 221,
+            "flops": 96
+          },
+          "raw": {
+            "enabled_data_flops": 72,
+            "output_flops": 24,
+            "parent_cells": {
+              "$_AND_": 3,
+              "$_MUX_": 24,
+              "$_NOT_": 6,
+              "$_OR_": 6,
+              "$_XOR_": 12
+            }
+          },
+          "sha256": "bc518a61f7eb5545e216b3f27c301c548facca1bdfbae5532f5e369f564530db"
+        },
+        "rtlil": {
+          "lines": 387,
+          "mapped": {
+            "combinational": 223,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 6,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "d73ec1ed98be5255d626b333368f835504bddebfbb756a4a7908af9f2635aabb"
+        },
+        "sv": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 223,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 4,
+              "$logic_not": 2,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "066cd00c29de02a36e5980828e5207615e2e0fdfbb2105b896d43cab2659727a"
+        },
+        "v": {
+          "lines": 56,
+          "mapped": {
+            "combinational": 223,
+            "flops": 96
+          },
+          "raw": {
+            "memory_cells": 3,
+            "output_flops": 24,
+            "parent_cells": {
+              "$and": 3,
+              "$eq": 4,
+              "$logic_not": 2,
+              "$mux": 3
+            },
+            "reads": 3,
+            "writes": 3
+          },
+          "sha256": "066cd00c29de02a36e5980828e5207615e2e0fdfbb2105b896d43cab2659727a"
+        }
+      },
+      "instances": {
+        "b0": 8,
+        "b1": 10,
+        "b2": 12
+      },
+      "mode": "chain",
+      "n": 3,
+      "ram_sha256": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8",
+      "samples": 281,
+      "source_lines": 17,
+      "source_sha256": "aef0babc4a87c8a467805f2d7aa66e3c550349d89067c60eef53d3a5288e1713",
+      "vectors_sha256": "0280422c7356794000841eac0b3012979f60077736e66f6abb9f18b26412c945"
+    }
+  },
+  "hardware": true,
+  "orc": "E_TARGET",
+  "protocol": "fc39b75",
+  "rejected": {
+    "second_read": "ram.xdl:11:22: E_RAM: duplicate read port for cells",
+    "signal_parameter": "Banks.xdl:8:27: E_CONST: b0.W requires an elaboration constant"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
