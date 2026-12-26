@@ -1,21 +1,13 @@
-//! Explicit name-to-file bindings. Only the live CLI and JSONL sessions access
-//! the filesystem. A replay bundle resolves these names from its own manifest.
+//! Explicit name-to-file bindings. Replay uses the embedded manifest and only
+//! checks actual file identities when --verify-files is selected.
 use serde::de::{self, Deserializer, MapAccess, Visitor};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 pub(crate) type Paths = BTreeMap<String, String>;
 
-pub(crate) fn identifier(name: &str) -> bool {
-    let mut chars = name.chars();
-    chars
-        .next()
-        .is_some_and(|c| c == '_' || c.is_ascii_alphabetic())
-        && chars.all(|c| c == '_' || c.is_ascii_alphanumeric())
-}
-
 pub(crate) fn add(paths: &mut Paths, name: &str, file: &str) -> Result<(), String> {
-    if !identifier(name) || paths.contains_key(name) {
+    if !super::identifier(name) || paths.contains_key(name) {
         return Err(format!("invalid or duplicate image name {name:?}"));
     }
     if file.is_empty() || file == "-" || file.contains('\0') {
@@ -33,14 +25,13 @@ pub(crate) fn distinct<'a>(
     if paths.is_empty() {
         return Ok(());
     }
-    // Missing inputs are reported by their respective loaders (E_IO or
-    // E_TIMING_FILE), preserving both the error code and source location.
-    let mut seen: BTreeSet<_> = other.filter_map(|path| crate::file_id(path).ok()).collect();
+    // Compare literal paths for missing inputs. The loaders still report
+    // individual read failures with the appropriate code and source location.
+    let identity = |path: &String| crate::file_id(path).map_err(|_| path.clone());
+    let mut seen: BTreeSet<_> = other.map(identity).collect();
     for file in paths.values() {
-        if let Ok(id) = crate::file_id(file) {
-            if !seen.insert(id) {
-                return Err(format!("image aliases another input {file:?}"));
-            }
+        if !seen.insert(identity(file)) {
+            return Err(format!("image aliases another input {file:?}"));
         }
     }
     Ok(())

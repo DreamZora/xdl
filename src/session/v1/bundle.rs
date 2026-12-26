@@ -127,6 +127,10 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
         }
         Ok(text)
     })?;
+    if verify {
+        req.check_image_paths()
+            .map_err(|e| failure("E_STALE", &e))?;
+    }
     let mut trace = None;
     let error = snapshot
         .execute(&mut Project::default(), &req, &mut trace)

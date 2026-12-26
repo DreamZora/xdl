@@ -253,6 +253,10 @@ fn bindings_must_be_explicit_unique_and_distinct_from_other_files() {
         p.rejects(&["lookup.xdl", "--image", bad], "E_IMAGE");
     }
     p.rejects(&["lookup.xdl", "--image", "CODE=absent"], "absent: E_IO");
+    p.rejects(
+        &["lookup.xdl", "--image", "CODE=absent", "--events", "absent"],
+        "E_IMAGE",
+    );
     for args in [
         ["--image", "CODE=CODE"],
         ["--image", "DATA=./code.hex"],
@@ -287,6 +291,29 @@ fn bindings_must_be_explicit_unique_and_distinct_from_other_files() {
         assert_eq!(r["diagnostic"]["primary"]["file"], "absent");
         assert!(r.get("bundle").is_none());
         assert_eq!(send(V1)["ok"], true);
+    });
+}
+
+#[cfg(unix)]
+#[test]
+fn verification_detects_new_hard_links_even_if_file_bytes_are_identical() {
+    let p = Project::new("alias");
+    p.write("code.hex", BAD);
+    p.write("other.hex", BAD);
+    p.session(&["--session-v1"], |send| {
+        let r = send(&V1.replace(
+            r#""CODE":"code.hex""#,
+            r#""CODE":"code.hex","DATA":"other.hex""#,
+        ));
+        let bundle = &r["bundle"];
+        p.replay(bundle, true, true);
+        fs::remove_file(p.0.join("other.hex")).unwrap();
+        fs::hard_link(p.0.join("code.hex"), p.0.join("other.hex")).unwrap();
+        p.replay(bundle, false, true);
+        assert_eq!(
+            p.replay(bundle, true, false)["diagnostic"]["code"],
+            "E_STALE"
+        );
     });
 }
 

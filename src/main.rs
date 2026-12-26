@@ -82,13 +82,17 @@ impl Files {
         std::iter::once(&self.top).chain(&self.libraries)
     }
 
-    fn build(
-        &self,
+    fn build<'a>(
+        &'a self,
         project: &mut Project,
         params: &BTreeMap<String, BigUint>,
+        other_inputs: impl Iterator<Item = &'a String>,
     ) -> Result<Build, String> {
-        images::distinct(&self.images, self.sources().chain(&self.timing))
-            .map_err(|e| format!("E_IMAGE: {e}"))?;
+        images::distinct(
+            &self.images,
+            self.sources().chain(&self.timing).chain(other_inputs),
+        )
+        .map_err(|e| format!("E_IMAGE: {e}"))?;
         let mut sources = BTreeMap::new();
         for path in self.sources() {
             if sources.insert(path.clone(), read_source(path)?).is_some() {
@@ -416,19 +420,13 @@ fn run() -> Result<ExitCode, String> {
     if matches!(target, "ir" | "signature" | "timing") && !comments {
         return Err("--no-source-comments requires an RTL target".into());
     }
-    if !verify.is_empty() || vectors.is_some() {
-        images::distinct(
-            &files.images,
-            verify.values().chain(
-                vectors
-                    .iter()
-                    .map(|(_, file)| file)
-                    .filter(|file| file.as_str() != "-"),
-            ),
-        )
-        .map_err(|e| format!("E_IMAGE: {e}"))?;
-    }
-    let build = files.build(&mut Project::default(), &params)?;
+    let other_inputs = verify.values().chain(
+        vectors
+            .iter()
+            .map(|(_, file)| file)
+            .filter(|file| file.as_str() != "-"),
+    );
+    let build = files.build(&mut Project::default(), &params, other_inputs)?;
     if let Some(map) = verify.remove("map") {
         let receipt = files.verify(&build, &map, &verify, comments, sim_rtl)?;
         writeln!(io::stdout().lock(), "{receipt}").map_err(|e| format!("E_IO: {e}"))?;

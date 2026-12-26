@@ -63,7 +63,7 @@ impl Request {
         }
         vectors::select_engine(req.engine.as_deref(), req.stimulus().is_some())?;
         for name in req.params.keys() {
-            if !images::identifier(name) {
+            if !super::identifier(name) {
                 return Err(format!("invalid parameter name {name:?}"));
             }
         }
@@ -96,6 +96,13 @@ impl Request {
             return Err("no_source_comments requires an RTL, netlist or mapping target".into());
         }
         Ok(req)
+    }
+
+    fn check_image_paths(&self) -> Result<(), String> {
+        images::distinct(
+            &self.images,
+            self.sources().chain(&self.timing).chain(self.stimulus()),
+        )
     }
 
     fn sources(&self) -> impl Iterator<Item = &String> {
@@ -272,11 +279,8 @@ fn request(project: &mut Project, line: &[u8]) -> Reply {
     let mut trace = None;
     let fields = (|| {
         let req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
-        images::distinct(
-            &req.images,
-            req.sources().chain(&req.timing).chain(req.stimulus()),
-        )
-        .map_err(|e| failure("E_REQUEST", &e))?;
+        req.check_image_paths()
+            .map_err(|e| failure("E_REQUEST", &e))?;
         let timing: BTreeSet<_> = req.timing.iter().map(String::as_str).collect();
         let mut selected = BTreeSet::new();
         let snapshot = Snapshot::load(&req, |name| {

@@ -23,6 +23,14 @@ struct Request {
     no_source_comments: bool,
 }
 
+fn identifier(name: &str) -> bool {
+    let mut chars = name.chars();
+    chars
+        .next()
+        .is_some_and(|c| c == '_' || c.is_ascii_alphabetic())
+        && chars.all(|c| c == '_' || c.is_ascii_alphanumeric())
+}
+
 fn check() -> String {
     "check".into()
 }
@@ -73,7 +81,7 @@ fn request(project: &mut Project, files: &Files, line: &[u8]) -> Result<Value, S
             ))
         }
     }
-    let build = files.build(project, &req.params)?;
+    let build = files.build(project, &req.params, std::iter::empty())?;
     let mut reply = json!({
         "ok": true, "top": build.top, "rebuilt": build.rebuilt, "reused": build.reused,
         "timing_rebound":build.timing_rebound
