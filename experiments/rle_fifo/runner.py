@@ -78,6 +78,19 @@ def inspect(raw, case, target, depth):
             raise ValueError("expected only two children and wires")
 
 
+def pointer_bits(module):
+    """Identify distinct Q bits, excluding feeds that alias a pointer or a constant."""
+    ff = {q for cell in module["cells"].values() if "DFF" in cell["type"]
+          for q in cell["connections"]["Q"]}
+
+    def find(name):
+        return set(module["netnames"].get(name, {}).get("bits", [])) & ff
+
+    head, tail = find("queue.head"), find("queue.tail")
+    extra = find(r"$\queue.cells$rdreg[0]$q") - head - tail
+    return dict(head=len(head), tail=len(tail), extra_read_address=len(extra))
+
+
 def hardware(work, case, depth, target, text, fault):
     top = case.name
     if target in ("v", "sv"):
@@ -100,6 +113,8 @@ def hardware(work, case, depth, target, text, fault):
     # Yosys keeps flattened hierarchy metadata alongside actual cells.
     counts = mapped(dict(cells={n: c for n, c in module["cells"].items()
                                 if c["type"] != "$scopeinfo"}))
+    if depth:
+        counts["pointers"] = pointer_bits(module)
     if target in ("rtlil", "gates"):
         check_language(work, "v")
     replay_hw(work, case, "sv" if target == "sv" else "v", fault)
