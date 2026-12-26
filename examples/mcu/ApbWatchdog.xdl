@@ -1,0 +1,44 @@
+// Pulse requests a peer reset. External reset also clears the sticky cause.
+module ApbWatchdog(
+    in clk: clock, in rst: bit,
+    in psel: bit, in penable: bit, in pwrite: bit, in paddr: uint[32],
+    in pwdata: uint[32], in pstrb: uint[4], in pprot: uint[3],
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    out wd_reset: bit, out wd_cause: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg period: uint[16] = 0
+        reg count: uint[16] = 0
+        reg pulse: bit = 0
+        reg cause: bit = 0
+
+        let access = psel & penable
+        let interval = paddr == 0
+        let feed = paddr == 4
+        let status = paddr == 12
+        let armed = period != 0
+        let readable = (pstrb == 0) & (interval | (paddr == 8) | status)
+        let writable = (pstrb == 15) & ((interval & (pwdata < 65536)) |
+                       (feed & armed & (pwdata == 90)) | (status & (pwdata < 2)))
+        let update = access & pwrite & writable
+        let program_period = update & interval
+        let reload = update & feed
+        let clear = update & status & bit_at(pwdata, 0)
+        let expire = (count == 1) & !program_period & !reload
+        let zeros = paddr & 0
+        let ticks = cat(slice(zeros, 15, 0), interval ? period : count)
+
+        // A feed on the final tick wins. A simultaneous W1C cannot hide expiry.
+        next period = program_period ? slice(pwdata, 15, 0) : expire ? 0 : period
+        next count = program_period ? slice(pwdata, 15, 0) :
+                     reload ? period : armed ? count -% 1 : 0
+        next pulse = expire
+        next cause = expire | (cause & !clear)
+
+        drive pready = 1
+        drive pslverr = access & !(pwrite ? writable : readable)
+        drive prdata = (access & !pwrite & readable) ? (status ? (cause ? 1 : 0) : ticks) : 0
+        drive wd_reset = pulse
+        drive wd_cause = cause
+    }
+}
