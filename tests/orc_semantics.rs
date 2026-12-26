@@ -326,7 +326,7 @@ fn unsupported_clocks_and_latches_stay_on_the_explicit_event_path() {
         let design = build(source, Values::new());
         let plan = design.simulation_plan().unwrap();
         assert!(
-            matches!(plan.orc(), Err(e) if e.code == "E_TARGET"),
+            matches!(plan.orc(), Err(e) if e.code == "E_TARGET" && e.message.starts_with("ORC requires")),
             "{source}"
         );
         assert!(!plan.has_orc());

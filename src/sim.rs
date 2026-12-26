@@ -84,7 +84,7 @@ impl SimulationPlan {
 
     /// Fresh state, including reset history, even after a cache hit.
     pub fn interpreter(&self) -> Result<Interpreter<'_>> {
-        Interpreter::create(&self.design, Some(&self.steps))
+        Interpreter::create(&self.design, Some(&self.steps), "interpreter")
     }
 
     /// Fresh clock history, unknown bits and synchronizers.
@@ -112,15 +112,19 @@ struct Circuit<'a> {
 impl<'a> Interpreter<'a> {
     /// Instantiate a fresh state bank. The design must come from XDL elaboration.
     pub fn new(design: &'a Design) -> Result<Self> {
-        Self::create(design, None)
+        Self::create(design, None, "interpreter")
     }
 
-    fn create(design: &'a Design, cache: Option<&'a ProgramCache>) -> Result<Self> {
+    fn create(
+        design: &'a Design,
+        cache: Option<&'a ProgramCache>,
+        engine: &'static str,
+    ) -> Result<Self> {
         let unsupported = |at| {
             Error::new(
                 at,
                 "E_TARGET",
-                "interpreter requires combinational logic or one edge with synchronous reset",
+                format!("{engine} requires combinational logic or one edge with synchronous reset"),
             )
         };
         if let Some(latch) = &design.latch {

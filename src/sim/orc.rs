@@ -55,7 +55,7 @@ impl SimulationPlan {
     fn compile_orc(&self) -> Result<Compiled> {
         check_width(&self.design)?;
         // Reuse implicit-edge eligibility, checked operand slots and snapshots.
-        let sim = self.interpreter()?;
+        let sim = super::Interpreter::create(&self.design, Some(&self.steps), "ORC")?;
         let start = Instant::now();
         let ir = lower::lower(&sim);
         let lower_ns = start.elapsed().as_nanos() as u64;
