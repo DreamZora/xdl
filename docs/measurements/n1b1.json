@@ -1,0 +1,73 @@
+{
+  "cases": {
+    "falling_high": {
+      "events": 28,
+      "outputs": {
+        "gates": "be599885c3423f8e68172be067a336fe131aee855b96bc3ace93888e5ad7b7c1",
+        "rtlil": "2bdd4dc9e5b26fb052d3c45527011bece178f4d1e7948771aa2bd576b7b6d2b0",
+        "sv": "e53edd4d79adc40ba46dffa61c6884a85b06d05e1f2159941fbf76a675790234",
+        "v": "e53edd4d79adc40ba46dffa61c6884a85b06d05e1f2159941fbf76a675790234"
+      }
+    },
+    "falling_low": {
+      "events": 28,
+      "outputs": {
+        "gates": "e36be1b48150f2a9d8c2c4fb366227be1b42edf25c778b63ac72844ea8b9ef09",
+        "rtlil": "a3c22ce8d24cad3b67162122089346559487aa2f44eb83c19c1277b48dc079cc",
+        "sv": "6486c53200de06bc717636ac3e7e1de111665700e666d879a09a350978e8223d",
+        "v": "6486c53200de06bc717636ac3e7e1de111665700e666d879a09a350978e8223d"
+      }
+    },
+    "rising_high": {
+      "events": 28,
+      "outputs": {
+        "gates": "00ad290a4fbe9f7aeeb5fd0fd078dfac96ded8c80ddc9bcbf972753fb564b2ef",
+        "rtlil": "bd0778526898feb518a69d5abf59a9d9ee5692f20510c0edfeab5bc6a6891db5",
+        "sv": "21b706632fc3945e1ed7f48ac6265681707ae7cd31a59c50d3d693382e68e0f7",
+        "v": "21b706632fc3945e1ed7f48ac6265681707ae7cd31a59c50d3d693382e68e0f7"
+      }
+    },
+    "rising_low": {
+      "events": 28,
+      "outputs": {
+        "gates": "fb651172383b81282909e8866423cf4adcda9e09b9d7a949af84b956e8d53bbf",
+        "rtlil": "fa33b2629a7fffe1be9b53d86be7f19e581823ade9b02ef69e110752f8ebb88d",
+        "sv": "4baaea6a33cce49db80716a2bdeb8a17fc4f7f15fd547dc51f0e89da696c9e3e",
+        "v": "4baaea6a33cce49db80716a2bdeb8a17fc4f7f15fd547dc51f0e89da696c9e3e"
+      }
+    }
+  },
+  "compiler": "1c706a99fe047922748716f9ce89fb93683f5cdbc6c82578f951bd0b0c089b15",
+  "faults": {
+    "bypass": {
+      "first_difference": "event 4 signal=second expected=0 actual=1",
+      "outputs": {
+        "gates": "202c00bf4a29f30db5d840014f514eea30a0b05c9bf58b5a7b922cfb7ffac425",
+        "rtlil": "67ccbc26a98ccf4c1ccf4f7e6b09088df1383c346cf70817500513a222aeebb8",
+        "sv": "f86e96428b5346b4de59357bfe805f8d753217e6444801a143d243e4e5177388",
+        "v": "f86e96428b5346b4de59357bfe805f8d753217e6444801a143d243e4e5177388"
+      }
+    },
+    "lost_pulse": {
+      "first_difference": "event 11 signal=first expected=0 actual=3",
+      "outputs": {
+        "gates": "fb651172383b81282909e8866423cf4adcda9e09b9d7a949af84b956e8d53bbf",
+        "rtlil": "fa33b2629a7fffe1be9b53d86be7f19e581823ade9b02ef69e110752f8ebb88d",
+        "sv": "4baaea6a33cce49db80716a2bdeb8a17fc4f7f15fd547dc51f0e89da696c9e3e",
+        "v": "4baaea6a33cce49db80716a2bdeb8a17fc4f7f15fd547dc51f0e89da696c9e3e"
+      }
+    }
+  },
+  "rejected": {
+    "clock": "E_CLOCK",
+    "edge": "E_CLOCK",
+    "mode": "E_RESET",
+    "polarity": "E_RESET",
+    "reset": "E_RESET"
+  },
+  "tools": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ]
+}
