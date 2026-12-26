@@ -1,0 +1,247 @@
+{
+  "baseline": {
+    "design": {
+      "hardware": {
+        "gates": {
+          "bytes": 279890,
+          "cells": 573,
+          "flops": 86,
+          "sha256": "5907f8152386987f0e0758282b7d8832fdf756abed7c4ac8a6e0cf9e7b5218ed"
+        },
+        "rtlil": {
+          "bytes": 26119,
+          "cells": 757,
+          "flops": 86,
+          "sha256": "75749badeb90659761587a86c9ed08bde2b531c825fed475ce3e778da46768c1"
+        },
+        "sv": {
+          "bytes": 4508,
+          "cells": 757,
+          "flops": 86,
+          "sha256": "8270d24a33b5e1bcfa4256286b6737a1fab05bcec5e6dd0fe7111cc55a427e5d"
+        },
+        "v": {
+          "bytes": 7201,
+          "cells": 757,
+          "flops": 86,
+          "sha256": "8e07a4a29127f7f699b7c079551c5381e657524de29eb0fa2d2ce7197449d0f2"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 2527,
+          "rtlil": 263,
+          "sv": 124,
+          "v": 157
+        },
+        "registers": 9,
+        "sources": {
+          "FixedPipe.xdl": "d467a0d3ef489d853ce5d1750975701f79e3538a6088c391812190d35d1d49d4",
+          "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+        },
+        "state_bits": 86
+      },
+      "vectors_sha256": "1b7517852326d85fcb54837e883e4743320f7bb0c505d43db47f52fc19a7cbc5"
+    },
+    "lines": 57
+  },
+  "engines": {
+    "interpreter": "232babbb93233e252a441bf3c175ea0cd653c1c623266ae838d1ba38c9ad038f",
+    "orc": "cb4d758e5420797db1faa0807adc3b0448c642dddc4c2f74bff8a3d999967eb6"
+  },
+  "nearest": {
+    "design": {
+      "hardware": {
+        "gates": {
+          "bytes": 284630,
+          "cells": 583,
+          "flops": 86,
+          "sha256": "b87272c7ab90f1d2642215ce4498d5f24024ccb11504920a8563682bdd5bc7ac"
+        },
+        "rtlil": {
+          "bytes": 26137,
+          "cells": 767,
+          "flops": 86,
+          "sha256": "ae93ec92e3ffb35d438f0ce27aeb9029129216e087069f23b82194fdf5cf8177"
+        },
+        "sv": {
+          "bytes": 4411,
+          "cells": 767,
+          "flops": 86,
+          "sha256": "be57363e79fad2a4f27ff6a2ade63f96f2764663d5739d611157c10103386d44"
+        },
+        "v": {
+          "bytes": 6971,
+          "cells": 767,
+          "flops": 86,
+          "sha256": "0213603c5436ff872e24ab03d65666d1d7f3364db8c966d4bdde59b1ae4f26fe"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 2569,
+          "rtlil": 260,
+          "sv": 120,
+          "v": 152
+        },
+        "registers": 9,
+        "sources": {
+          "FixedPipe.xdl": "77e24332d5554337e864d3b1dc4ebbd7a67acd0cefc0abce8dc5923ea0ad664c",
+          "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+        },
+        "state_bits": 86
+      },
+      "vectors_sha256": "1b7517852326d85fcb54837e883e4743320f7bb0c505d43db47f52fc19a7cbc5"
+    },
+    "half_up": {
+      "diagnostic": [
+        53,
+        25
+      ],
+      "first_difference": [
+        4,
+        "after",
+        "y",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 284207,
+          "cells": 582,
+          "flops": 86,
+          "sha256": "2b44bd142d336228d55655907369875401c6a151b11443cda5ccff9a9ebf442a"
+        },
+        "rtlil": {
+          "bytes": 25695,
+          "cells": 766,
+          "flops": 86,
+          "sha256": "b1c9a4cba1f778747077aa83d8783fc055b0f299f3e74d59973e12ed6244023f"
+        },
+        "sv": {
+          "bytes": 4392,
+          "cells": 766,
+          "flops": 86,
+          "sha256": "4f9479c68dcdc8e4935b4e8f81e28579d8b856307e8cf4a76c9894a65ca60487"
+        },
+        "v": {
+          "bytes": 6914,
+          "cells": 766,
+          "flops": 86,
+          "sha256": "3fd6a90f8ac8ff48bc0bd0777f02b2d88d357aec6359ce785336cec77e0924e8"
+        }
+      },
+      "line": 31,
+      "source": "FixedPipe.xdl"
+    },
+    "lines": 55
+  },
+  "paths": 10,
+  "quantize": {
+    "dsp/Fir5": 7
+  },
+  "samples": 1767,
+  "saturate": {
+    "design": {
+      "hardware": {
+        "gates": {
+          "bytes": 272726,
+          "cells": 533,
+          "flops": 86,
+          "sha256": "aa68ce13b6f948fec51cb4460a4e2467041ab0519353e73ca8c4632fd7ecb855"
+        },
+        "rtlil": {
+          "bytes": 26276,
+          "cells": 734,
+          "flops": 86,
+          "sha256": "2444b9075ca273b1d976514456e4e10bef988b067b5336f9823a6a1914eb4c15"
+        },
+        "sv": {
+          "bytes": 4483,
+          "cells": 734,
+          "flops": 86,
+          "sha256": "8072d501dc00eb3f8586891549f87d7e0bb7640aaf81f223591d76db6e9bdde1"
+        },
+        "v": {
+          "bytes": 7259,
+          "cells": 734,
+          "flops": 86,
+          "sha256": "d1139609a502d763d98f728ec54b54facec0a939d839d67dd8ba7c7f63faf462"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 2463,
+          "rtlil": 263,
+          "sv": 122,
+          "v": 157
+        },
+        "registers": 9,
+        "sources": {
+          "FixedPipe.xdl": "2893ddd986c8e03c41aa4479a95870128cb3de52698dd441c2b7ae501762f78f",
+          "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+        },
+        "state_bits": 86
+      },
+      "vectors_sha256": "1b7517852326d85fcb54837e883e4743320f7bb0c505d43db47f52fc19a7cbc5"
+    },
+    "high_wrap": {
+      "diagnostic": [
+        54,
+        25
+      ],
+      "first_difference": [
+        11,
+        "after",
+        "y",
+        127,
+        128
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 264399,
+          "cells": 483,
+          "flops": 82,
+          "sha256": "8d9d82724b783114fcbf7fa38ddcb996046879fa92890b1afe0115fac76ee7a7"
+        },
+        "rtlil": {
+          "bytes": 24857,
+          "cells": 676,
+          "flops": 82,
+          "sha256": "d53674d08d5fc12177b3a7aa13fdb2201286587cad561480791c2890d530b796"
+        },
+        "sv": {
+          "bytes": 4405,
+          "cells": 676,
+          "flops": 82,
+          "sha256": "c8181200a439b0d061fc5a07a602b2a29a20b0f3147f63055e3fa32c82dfce5f"
+        },
+        "v": {
+          "bytes": 7071,
+          "cells": 676,
+          "flops": 82,
+          "sha256": "29e8cbffa2121f30df6ee18a1d3ebaccc472cdbad9f1e03445d781027685368e"
+        }
+      },
+      "line": 39,
+      "source": "FixedPipe.xdl"
+    },
+    "lines": 56
+  },
+  "signed": {
+    "dsp/CordicShift": 8,
+    "dsp/Fir5": 10,
+    "dsp/FixedPipe": 2,
+    "mac/Mul8": 2,
+    "rv32/Alu32": 11,
+    "tiny_tpu/Pe": 2
+  },
+  "tools": [
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ],
+  "untyped": "FixedPipe.xdl:39:72: E_TYPE: cannot infer width of two untyped operands in FixedPipe {} (end column 73)"
+}
