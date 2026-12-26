@@ -12,7 +12,7 @@ OUTPUTS = dict(ready_in=1, valid_out=1, out_addr=8, out_sum=32, out_value=8,
                a_tile=128, b_tile=128, partial=512)
 
 
-def materialize(work: Path, compiler: Path) -> list[str]:
+def stage_sources(work: Path) -> list[Path]:
     files = array(work)
     local = []
     for name in LOCAL:
@@ -22,7 +22,12 @@ def materialize(work: Path, compiler: Path) -> list[str]:
             raise ValueError(f"refusing to overwrite {path}")
         path.write_bytes(data)
         local.append(path)
-    cmd = [str(compiler.resolve(strict=True)), local[0].name]
-    for file in local[1:] + files:
+    return local + files
+
+
+def materialize(work: Path, compiler: Path) -> list[str]:
+    top, *libraries = stage_sources(work)
+    cmd = [str(compiler.resolve(strict=True)), top.name]
+    for file in libraries:
         cmd.extend(["--lib", file.name])
     return cmd

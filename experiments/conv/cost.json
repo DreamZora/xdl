@@ -1,0 +1,218 @@
+{
+  "batch_size": 64,
+  "cold": {
+    "gates": {
+      "bytes": 2322206,
+      "ns": [
+        17620850,
+        21871518,
+        16658664,
+        15842212,
+        16568154,
+        19129571,
+        22177132,
+        23391090,
+        21385165,
+        19263754,
+        15584148
+      ],
+      "peak_kib": [
+        10168,
+        10028,
+        10136,
+        10176,
+        10260,
+        10136,
+        10224,
+        10040,
+        10176,
+        10168,
+        10240
+      ],
+      "sha256": "78123eb93ddc4807ad85038f35a1f69ad9ef507e65e498c9fd920ea55df43b5a"
+    },
+    "rtlil": {
+      "bytes": 196572,
+      "ns": [
+        5815895,
+        7737852,
+        5509319,
+        7371715,
+        5178659,
+        6865365,
+        7398906,
+        5850280,
+        6249008,
+        6943071,
+        5731086
+      ],
+      "peak_kib": [
+        6028,
+        6076,
+        5844,
+        5876,
+        5908,
+        5872,
+        5840,
+        5860,
+        6044,
+        6032,
+        5796
+      ],
+      "sha256": "ceae3df6c50786095ad7ab35d85e918410b3cd8163c34c202aa0cfc26d99c1ed"
+    },
+    "sim": {
+      "bytes": 1191433,
+      "ns": [
+        164794509,
+        153359919,
+        150266774,
+        150096215,
+        161056324,
+        178048534,
+        157333397,
+        174388215,
+        182021300,
+        149722473,
+        149681686
+      ],
+      "peak_kib": [
+        5900,
+        6200,
+        6336,
+        6360,
+        6072,
+        6428,
+        6184,
+        6104,
+        6100,
+        6340,
+        6148
+      ],
+      "sha256": "fd633ec213910aba215e7761908974b47346dc08ca02a0c9b1621b168dda4ddd"
+    },
+    "sv": {
+      "bytes": 42337,
+      "ns": [
+        6900110,
+        5106544,
+        5984802,
+        5318441,
+        6350989,
+        4859079,
+        5529297,
+        4942556,
+        7130803,
+        4527197,
+        4718976
+      ],
+      "peak_kib": [
+        5704,
+        5608,
+        5812,
+        5828,
+        5632,
+        5660,
+        5788,
+        5872,
+        5780,
+        5880,
+        5844
+      ],
+      "sha256": "4ea2e33fdaa8ea2117d8eebd46a0c4e143fd88530923cee265b79719e0c42a77"
+    },
+    "v": {
+      "bytes": 55381,
+      "ns": [
+        6822054,
+        5357314,
+        4537516,
+        5864246,
+        5051200,
+        4230500,
+        6827583,
+        4883616,
+        5340723,
+        4187278,
+        6238197
+      ],
+      "peak_kib": [
+        5656,
+        5660,
+        5676,
+        5820,
+        5896,
+        5888,
+        5960,
+        5660,
+        5600,
+        5952,
+        5760
+      ],
+      "sha256": "98f073f77f4e4fab31ee1b9f79da8bd82a711d8a6d879a6ede1dfee8649216a3"
+    }
+  },
+  "cold_rounds": 11,
+  "compiler_sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+  "counts": {
+    "children": 44,
+    "clock_bindings": 27,
+    "clock_domains": 1,
+    "copies": {
+      "Accumulate": 4,
+      "Array4": 1,
+      "Controller4": 1,
+      "Conv": 1,
+      "Input4": 1,
+      "Mul8": 16,
+      "Pe": 16,
+      "Quant": 1,
+      "Result4": 1,
+      "TileQueue": 1,
+      "TinyTpu": 1,
+      "Writeback": 1
+    },
+    "definitions": 12,
+    "depth": 4,
+    "files": 12,
+    "max_ref_fanout": 20,
+    "memory_bits": 512,
+    "nodes": 3408,
+    "path_bytes": 873,
+    "register_bits": 2616,
+    "registers": 91,
+    "signals": 993,
+    "simulation_signals": 833,
+    "source": "Conv.core.ctrl.stream_index",
+    "specializations": 12,
+    "sta": "not_run",
+    "timing_constraints": 1,
+    "unconstrained_io": 25
+  },
+  "cpu": "AMD Ryzen 9 7945HX with Radeon Graphics",
+  "kernel": "7.0.0-48-generic",
+  "order": [
+    "sv",
+    "v",
+    "rtlil",
+    "gates",
+    "sim"
+  ],
+  "python": "3.14.4",
+  "samples": 2236,
+  "sources": {
+    "Accumulate.xdl": "9824d5faf5efe5f36bab803890267a592dc30c494254750e4d89ccb506f40301",
+    "Array4.xdl": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+    "Controller4.xdl": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+    "Conv.xdl": "8f6249b40a2f13c89fc1dcbd555e71b46fe0fa400307888b3701a964ed582a7c",
+    "Input4.xdl": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+    "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "Pe.xdl": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+    "Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+    "Result4.xdl": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+    "TileQueue.xdl": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+    "TinyTpu.xdl": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+    "Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf"
+  },
+  "vectors_sha256": "3fac2d71958b0c033493cd3d99852d8c172e2d8bb740f74dac8748bc09e1d5c4"
+}
