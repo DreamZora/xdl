@@ -1,0 +1,791 @@
+{
+  "ApbIrq": {
+    "explicit": {
+      "hardware": {
+        "gates": {
+          "bytes": 381968,
+          "cells": 198,
+          "flops": 12,
+          "sha256": "364183311eb1460b115f024e1ff2fdf2e24f36924be9f459dc6fb5a453eb8f2c"
+        },
+        "rtlil": {
+          "bytes": 24191,
+          "cells": 198,
+          "flops": 12,
+          "sha256": "96db6bc139731c4442c389b323d1c0d05125a46b0d45d5c66fd75493af39689d"
+        },
+        "sv": {
+          "bytes": 3258,
+          "cells": 198,
+          "flops": 12,
+          "sha256": "84cf0c0908fe43aed5cabaeca92adc7ea6b2b6bebefa92caa0d128b80afdf972"
+        },
+        "v": {
+          "bytes": 4147,
+          "cells": 198,
+          "flops": 12,
+          "sha256": "ae250ec7ceddf8764b0a78183559e519a19a2ea75b6e309bee766ca721e1c756"
+        }
+      },
+      "mapping": {
+        "children": 0,
+        "locations": {
+          "gates": 3342,
+          "rtlil": 199,
+          "sv": 73,
+          "v": 78
+        },
+        "registers": 4,
+        "sources": {
+          "ApbIrq.xdl": "56d0bfcd7f4f443dfa5ad1108c40072ae8bf6415ce25e07caf57c0c5ca835e42"
+        },
+        "state_bits": 128
+      },
+      "vectors_sha256": "d9ae1e926b1ba1b2ef2331e08b154a5727bb0a5542e58f5aee6570dae04fcff4"
+    },
+    "faults": {
+      "rank": {
+        "diagnostic": [
+          54,
+          29
+        ],
+        "first_difference": [
+          43,
+          "after",
+          "irq_pending",
+          2,
+          0
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 420142,
+            "cells": 200,
+            "flops": 12,
+            "sha256": "1421462c468134569cc3bc0160d4e70c87104afb818a795f37f49eba246781a1"
+          },
+          "rtlil": {
+            "bytes": 26034,
+            "cells": 203,
+            "flops": 12,
+            "sha256": "4a97b645b2125bf0cf5e2273d324284bf109beaab34dbbc79d0238b76de37fe9"
+          },
+          "sv": {
+            "bytes": 3385,
+            "cells": 203,
+            "flops": 12,
+            "sha256": "788c34c7941efffc0d7a88546edf2657c27b9ec0e5079f56be4478bca92b331d"
+          },
+          "v": {
+            "bytes": 4314,
+            "cells": 203,
+            "flops": 12,
+            "sha256": "04028a741a092ba06e131c9f4a8a5690500bf82701d5cd9e381abbff1962dbe1"
+          }
+        },
+        "line": 44,
+        "source": "ApbIrq.xdl"
+      }
+    },
+    "ranked": {
+      "hardware": {
+        "gates": {
+          "bytes": 419950,
+          "cells": 200,
+          "flops": 12,
+          "sha256": "feb419049ffb48c83e8b09367f99c0e3c67a5042f15008071930c33906e873ca"
+        },
+        "rtlil": {
+          "bytes": 26028,
+          "cells": 200,
+          "flops": 12,
+          "sha256": "1e126b8c8f5d721be52bf25aadb10c16c37c84f04a04576853bc29a12ffa5f82"
+        },
+        "sv": {
+          "bytes": 3379,
+          "cells": 200,
+          "flops": 12,
+          "sha256": "c95ca578e91b539a0a33e2b14ab97886332b6c72e54e82d05be9ea819acfe266"
+        },
+        "v": {
+          "bytes": 4308,
+          "cells": 200,
+          "flops": 12,
+          "sha256": "e7e7b69cfd26c4fa8f67a9328fcc0d374c0659df24e48b3a4561c006ae1d1cfd"
+        }
+      },
+      "mapping": {
+        "children": 0,
+        "locations": {
+          "gates": 3669,
+          "rtlil": 211,
+          "sv": 75,
+          "v": 80
+        },
+        "registers": 4,
+        "sources": {
+          "ApbIrq.xdl": "28bbffae0f6fd0428ec7569bb89d5bfd55c3cb2b8626e60184411bf620949fca"
+        },
+        "state_bits": 128
+      },
+      "vectors_sha256": "d9ae1e926b1ba1b2ef2331e08b154a5727bb0a5542e58f5aee6570dae04fcff4"
+    },
+    "samples": 245
+  },
+  "ApbUart": {
+    "explicit": {
+      "hardware": {
+        "gates": {
+          "bytes": 172184,
+          "cells": 303,
+          "flops": 62,
+          "sha256": "667f3d325fd166bf5ee17692e29f1cc771f3f9bf8d82b5b9d08d9494ac308f93"
+        },
+        "rtlil": {
+          "bytes": 50021,
+          "cells": 300,
+          "flops": 62,
+          "sha256": "63485c31c3d0d00a9032c1497bbf7d280d7d0ee13a57796d74fa9bdff51cdce8"
+        },
+        "sv": {
+          "bytes": 7370,
+          "cells": 300,
+          "flops": 62,
+          "sha256": "0f3975e273a20d8b52312ef771a358c4bebda2a2d73ce34716b850aec59378cc"
+        },
+        "v": {
+          "bytes": 8983,
+          "cells": 300,
+          "flops": 62,
+          "sha256": "d2e96f3d6f1aaa9d5c4d39cf4fa865fade0a92b5f48d7f763e80d9a382940801"
+        }
+      },
+      "mapping": {
+        "children": 2,
+        "locations": {
+          "gates": 1651,
+          "rtlil": 441,
+          "sv": 176,
+          "v": 189
+        },
+        "registers": 19,
+        "sources": {
+          "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+          "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+          "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+        },
+        "state_bits": 62
+      },
+      "vectors_sha256": "c0b939fdf5b9dc7d4de00119127d4d32d2ebf985874d3ca60acd24be62101075"
+    },
+    "faults": {
+      "backpressure": {
+        "diagnostic": [
+          60,
+          32
+        ],
+        "first_difference": [
+          52,
+          "after",
+          "pslverr",
+          1,
+          0
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 172323,
+            "cells": 303,
+            "flops": 62,
+            "sha256": "c9d5b779a4955e3deecf9517023577281092ad38319fdc6670810f054c21b9c3"
+          },
+          "rtlil": {
+            "bytes": 49952,
+            "cells": 300,
+            "flops": 62,
+            "sha256": "62132659084a45af94797f5a7ef18f2a98818f127f0e92152b4701925e36ef02"
+          },
+          "sv": {
+            "bytes": 7427,
+            "cells": 300,
+            "flops": 62,
+            "sha256": "3902a8874d4a4771fb5169fb51a315f2d1833c251fcf7d502996afe2951d9b66"
+          },
+          "v": {
+            "bytes": 9078,
+            "cells": 300,
+            "flops": 62,
+            "sha256": "34d1ac3a566c805f1dc8bd4170cbb7f8b27f73f9cc350ab11e3f3880268eaf87"
+          }
+        },
+        "line": 60,
+        "source": "ApbUart.xdl"
+      },
+      "rank": {
+        "diagnostic": [
+          61,
+          31
+        ],
+        "first_difference": [
+          490,
+          "after",
+          "prdata",
+          60,
+          0
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 172648,
+            "cells": 303,
+            "flops": 62,
+            "sha256": "d34992a100273a8ad9a6faaaac182fe6607539e1c66ff9413ebd96c388379de4"
+          },
+          "rtlil": {
+            "bytes": 50299,
+            "cells": 300,
+            "flops": 62,
+            "sha256": "7459cc7c1db3bd09bf6ef40332bd29f34627c7873387d003c65104675d3c3d27"
+          },
+          "sv": {
+            "bytes": 7447,
+            "cells": 300,
+            "flops": 62,
+            "sha256": "568da2eb92408421c527f7181f12fbfca384577e26aa4a04a3c2fa6c61d6c694"
+          },
+          "v": {
+            "bytes": 9098,
+            "cells": 300,
+            "flops": 62,
+            "sha256": "6b05345c0a48245db855a72d0486674da1ee8fafdc7d5f39349ba88071677049"
+          }
+        },
+        "line": 45,
+        "source": "ApbUart.xdl"
+      }
+    },
+    "ranked": {
+      "hardware": {
+        "gates": {
+          "bytes": 172648,
+          "cells": 303,
+          "flops": 62,
+          "sha256": "9953142d2855610fe95f5fe6ff6db714b9569f7b396132a27bddc8b0d7431780"
+        },
+        "rtlil": {
+          "bytes": 50299,
+          "cells": 300,
+          "flops": 62,
+          "sha256": "6cf8213bbca9ee1b484de8147bb3f4f7d0f59efe21a3a191edc9d4ec700f6127"
+        },
+        "sv": {
+          "bytes": 7447,
+          "cells": 300,
+          "flops": 62,
+          "sha256": "0a1279e4bae7157a47337cdf4a51d3038b5830888175bd1c57134ef3809703a2"
+        },
+        "v": {
+          "bytes": 9098,
+          "cells": 300,
+          "flops": 62,
+          "sha256": "c1098968a6a30782e3a3b7eb7955247d9e18274f3496896fd3831deaf7490432"
+        }
+      },
+      "mapping": {
+        "children": 2,
+        "locations": {
+          "gates": 1656,
+          "rtlil": 445,
+          "sv": 178,
+          "v": 191
+        },
+        "registers": 19,
+        "sources": {
+          "ApbUart.xdl": "c1113d5f61574cced3b64700ca370a64fb09e77fa469d1eb73d53bd75ab4a42b",
+          "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+          "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+        },
+        "state_bits": 62
+      },
+      "vectors_sha256": "c0b939fdf5b9dc7d4de00119127d4d32d2ebf985874d3ca60acd24be62101075"
+    },
+    "samples": 617
+  },
+  "ApbWatchdog": {
+    "explicit": {
+      "hardware": {
+        "gates": {
+          "bytes": 223804,
+          "cells": 382,
+          "flops": 34,
+          "sha256": "2b5964db29b41e93e3c543b62cbead7447a42133d1f15455e6f5f75afb405410"
+        },
+        "rtlil": {
+          "bytes": 21708,
+          "cells": 533,
+          "flops": 34,
+          "sha256": "964998d77c62bca02a232ae1d00fbc67cafe669eef5a2c423d81c6d7d9c00847"
+        },
+        "sv": {
+          "bytes": 2658,
+          "cells": 533,
+          "flops": 34,
+          "sha256": "9f0ecb080f42302e2a5215c967a3bf2879600d688db23dae3c52f738608011a1"
+        },
+        "v": {
+          "bytes": 3383,
+          "cells": 533,
+          "flops": 34,
+          "sha256": "876da92f57aaeafb42aadf67b4640ad53331dfbbb88846c53f7af769832bbaea"
+        }
+      },
+      "mapping": {
+        "children": 0,
+        "locations": {
+          "gates": 1963,
+          "rtlil": 173,
+          "sv": 60,
+          "v": 65
+        },
+        "registers": 4,
+        "sources": {
+          "ApbWatchdog.xdl": "3ecec1e2bcd9dfc3198009b5f009d1485d32e4f0e7d3fdd28fabad2e6680661f"
+        },
+        "state_bits": 34
+      },
+      "vectors_sha256": "bc9bbfb122c19f155b99fce50b6a06789cec79760a3123e764ed08892ae2f78d"
+    },
+    "faults": {
+      "rank": {
+        "diagnostic": [
+          43,
+          26
+        ],
+        "first_difference": [
+          36,
+          "after",
+          "wd_cause",
+          1,
+          0
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 223682,
+            "cells": 380,
+            "flops": 34,
+            "sha256": "57f1c83c812be3b53355d551f63b37d4dd5ad4ea1dc72e836f4b12f3b421323d"
+          },
+          "rtlil": {
+            "bytes": 21381,
+            "cells": 531,
+            "flops": 34,
+            "sha256": "5e39a103f1b6dc912c600d3933d9b7fe4053cd9a84a70ea7035621775a4764d5"
+          },
+          "sv": {
+            "bytes": 2719,
+            "cells": 531,
+            "flops": 34,
+            "sha256": "4dd35500fa4b9f47b54fb63fd35f0bb049678238e810cd2b426bed2ef61d7a24"
+          },
+          "v": {
+            "bytes": 3482,
+            "cells": 531,
+            "flops": 34,
+            "sha256": "a38b260e8331171cd77e992d17df90f9e15481c0fe79659ec75900ba4ae582c5"
+          }
+        },
+        "line": 32,
+        "source": "ApbWatchdog.xdl"
+      },
+      "reload": {
+        "diagnostic": [
+          40,
+          32
+        ],
+        "first_difference": [
+          7,
+          "after",
+          "pslverr",
+          0,
+          1
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 223037,
+            "cells": 378,
+            "flops": 34,
+            "sha256": "78d7799316090a253fabe5e94293ebf326d8a53f8ce27b6ca4e346296486ddf4"
+          },
+          "rtlil": {
+            "bytes": 20766,
+            "cells": 529,
+            "flops": 34,
+            "sha256": "06ae93418e92efd26412a46b4e0362f59427fbd02fd4dc13ec323139ecf0cbde"
+          },
+          "sv": {
+            "bytes": 2705,
+            "cells": 529,
+            "flops": 34,
+            "sha256": "d88a8ebb61bccd00cf8865b4eaddc32736125d7f79857c877d9a2c785bccab84"
+          },
+          "v": {
+            "bytes": 3468,
+            "cells": 529,
+            "flops": 34,
+            "sha256": "9e75c84a1ea0b309de427b2616ad6d931abe326c9aa70909967edb3efd424e1a"
+          }
+        },
+        "line": 27,
+        "source": "ApbWatchdog.xdl"
+      }
+    },
+    "ranked": {
+      "hardware": {
+        "gates": {
+          "bytes": 223682,
+          "cells": 380,
+          "flops": 34,
+          "sha256": "042097a9d0e302a58113fa79c3cfcbc5ac748793178680cb7ffdf731ba591a2c"
+        },
+        "rtlil": {
+          "bytes": 21381,
+          "cells": 531,
+          "flops": 34,
+          "sha256": "3491e53fb700f7f5b1f40107ec19b759bd770eaa0d0217dd261ad30f114336eb"
+        },
+        "sv": {
+          "bytes": 2719,
+          "cells": 531,
+          "flops": 34,
+          "sha256": "157af25d0e5b25128881fb0341bd216c9efb4852b5fbcb5a137af91b6cb3f9bd"
+        },
+        "v": {
+          "bytes": 3482,
+          "cells": 531,
+          "flops": 34,
+          "sha256": "cab9584d46f66ad84633cb659055e61d589bda3f9a3dc871d9d4677e9e97aad1"
+        }
+      },
+      "mapping": {
+        "children": 0,
+        "locations": {
+          "gates": 1962,
+          "rtlil": 173,
+          "sv": 62,
+          "v": 67
+        },
+        "registers": 4,
+        "sources": {
+          "ApbWatchdog.xdl": "8c0012d2777655979b7069e4f50dde1a46dcf5b57d892f658af465f3acce4932"
+        },
+        "state_bits": 34
+      },
+      "vectors_sha256": "bc9bbfb122c19f155b99fce50b6a06789cec79760a3123e764ed08892ae2f78d"
+    },
+    "samples": 597
+  },
+  "FixedPipe": {
+    "explicit": {
+      "hardware": {
+        "gates": {
+          "bytes": 279890,
+          "cells": 573,
+          "flops": 86,
+          "sha256": "5907f8152386987f0e0758282b7d8832fdf756abed7c4ac8a6e0cf9e7b5218ed"
+        },
+        "rtlil": {
+          "bytes": 26119,
+          "cells": 757,
+          "flops": 86,
+          "sha256": "75749badeb90659761587a86c9ed08bde2b531c825fed475ce3e778da46768c1"
+        },
+        "sv": {
+          "bytes": 4508,
+          "cells": 757,
+          "flops": 86,
+          "sha256": "8270d24a33b5e1bcfa4256286b6737a1fab05bcec5e6dd0fe7111cc55a427e5d"
+        },
+        "v": {
+          "bytes": 7201,
+          "cells": 757,
+          "flops": 86,
+          "sha256": "8e07a4a29127f7f699b7c079551c5381e657524de29eb0fa2d2ce7197449d0f2"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 2527,
+          "rtlil": 263,
+          "sv": 124,
+          "v": 157
+        },
+        "registers": 9,
+        "sources": {
+          "FixedPipe.xdl": "d467a0d3ef489d853ce5d1750975701f79e3538a6088c391812190d35d1d49d4",
+          "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+        },
+        "state_bits": 86
+      },
+      "vectors_sha256": "1b7517852326d85fcb54837e883e4743320f7bb0c505d43db47f52fc19a7cbc5"
+    },
+    "faults": {
+      "split": {
+        "diagnostic": [
+          56,
+          25
+        ],
+        "first_difference": [
+          9,
+          "after",
+          "y",
+          0,
+          254
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 308685,
+            "cells": 573,
+            "flops": 86,
+            "sha256": "606670f13f5963e571e22dc3a68c776029e369a8a40c60a22af3974133f79af5"
+          },
+          "rtlil": {
+            "bytes": 28615,
+            "cells": 771,
+            "flops": 86,
+            "sha256": "c897c86f918e060766ee95c0306ce7d9c9000454f461b8afb259b0936e594f47"
+          },
+          "sv": {
+            "bytes": 4662,
+            "cells": 771,
+            "flops": 86,
+            "sha256": "9485d61b842ccb6bfcf62cd2b4c6272b51ef2a7b3e51269771fab06ce0f84fbe"
+          },
+          "v": {
+            "bytes": 7392,
+            "cells": 771,
+            "flops": 86,
+            "sha256": "e9a2f1c7e4ed1320781d318fd8da9025dfb5f991de2fd15fa58e501f3cd95175"
+          }
+        },
+        "line": 45,
+        "source": "FixedPipe.xdl"
+      }
+    },
+    "ranked": {
+      "hardware": {
+        "gates": {
+          "bytes": 308634,
+          "cells": 573,
+          "flops": 86,
+          "sha256": "fbd4076aa4824484de0cec7ee81c6d22fb41f9c1ecaba53975794fb233677e4e"
+        },
+        "rtlil": {
+          "bytes": 28612,
+          "cells": 784,
+          "flops": 86,
+          "sha256": "ed3e95bd1686b4b8bb4bf18a5c21c8540d4ea6c07a29f16c59814dc73fc1e915"
+        },
+        "sv": {
+          "bytes": 4659,
+          "cells": 784,
+          "flops": 86,
+          "sha256": "001a5f6434d6a896be7f8897903ac9fc55be28d928c34f864db8802ad05a6520"
+        },
+        "v": {
+          "bytes": 7389,
+          "cells": 784,
+          "flops": 86,
+          "sha256": "c18f83d627337c1f35fe9e27d701abc04c2fb3ff34e4d71b9cbddcd61dcfea85"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 2774,
+          "rtlil": 279,
+          "sv": 126,
+          "v": 159
+        },
+        "registers": 9,
+        "sources": {
+          "FixedPipe.xdl": "da867df036fac33402d23d6e889058fbac6bd44cb6a957720aad593f68777410",
+          "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+        },
+        "state_bits": 86
+      },
+      "vectors_sha256": "1b7517852326d85fcb54837e883e4743320f7bb0c505d43db47f52fc19a7cbc5"
+    },
+    "samples": 1767
+  },
+  "IrqCsr": {
+    "explicit": {
+      "hardware": {
+        "gates": {
+          "bytes": 518715,
+          "cells": 961,
+          "flops": 161,
+          "sha256": "0a4df1a7dc56c9049b68edbb97df1fb3ef5b41024249697c906996295dc764ad"
+        },
+        "rtlil": {
+          "bytes": 42360,
+          "cells": 955,
+          "flops": 161,
+          "sha256": "afc187ecb1b068ab88f48c2dfa4f2a4918879c74ad3e62a976a72043981ed873"
+        },
+        "sv": {
+          "bytes": 5949,
+          "cells": 955,
+          "flops": 161,
+          "sha256": "ca9396a6125de199fafe1a4ad71afc1f3ec466578c98194853e05af4e04f8d4f"
+        },
+        "v": {
+          "bytes": 7591,
+          "cells": 955,
+          "flops": 161,
+          "sha256": "e2fe783ab4dd9c57b81d99ae4aa44a8080cb5546e5aa7b4acb28cb7b8a439633"
+        }
+      },
+      "mapping": {
+        "children": 0,
+        "locations": {
+          "gates": 4383,
+          "rtlil": 360,
+          "sv": 130,
+          "v": 141
+        },
+        "registers": 8,
+        "sources": {
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4"
+        },
+        "state_bits": 194
+      },
+      "vectors_sha256": "f7bcc0c7feb79c8f99ac8bec025226d09fd5ba5999753f18e8e7fd1519d1fbd7"
+    },
+    "faults": {
+      "intent": {
+        "diagnostic": [
+          83,
+          23
+        ],
+        "first_difference": [
+          3,
+          "before",
+          "legal",
+          0,
+          1
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 545248,
+            "cells": 992,
+            "flops": 161,
+            "sha256": "69d3542e56ec254950d4d494fa547a5399392e4734dc187951a85e04f0b14398"
+          },
+          "rtlil": {
+            "bytes": 43097,
+            "cells": 1015,
+            "flops": 190,
+            "sha256": "474d401a803216db17978017e0da5e9178fd6b356c83773da5c6305b5124ee27"
+          },
+          "sv": {
+            "bytes": 5978,
+            "cells": 1015,
+            "flops": 190,
+            "sha256": "8852c044cfaabeda4029a727c39bf589e72a4f03ee71b0dc88ab239e2ea03ebe"
+          },
+          "v": {
+            "bytes": 7620,
+            "cells": 1015,
+            "flops": 190,
+            "sha256": "37a857d99a2bb48cd5a30dc572eaf681fcd8417fdd16451525cad13a336f4a95"
+          }
+        },
+        "line": 53,
+        "source": "IrqCsr.xdl"
+      },
+      "mask": {
+        "diagnostic": [
+          85,
+          33
+        ],
+        "first_difference": [
+          6,
+          "after",
+          "old_value",
+          2184,
+          136
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 533685,
+            "cells": 956,
+            "flops": 160,
+            "sha256": "bb3aa3d4ee7772db82172015992dbd83ceb704043052e9d6d31692962dd1badb"
+          },
+          "rtlil": {
+            "bytes": 43070,
+            "cells": 950,
+            "flops": 160,
+            "sha256": "caa2857b337137d01969c236ec31d943ea2f6916bc181bf185fb2e70bb13d776"
+          },
+          "sv": {
+            "bytes": 5979,
+            "cells": 950,
+            "flops": 160,
+            "sha256": "a4e27a9816c5db587ba594e3a1a8f0e35905c0ef11f4df343d93ba46f4e02f86"
+          },
+          "v": {
+            "bytes": 7621,
+            "cells": 950,
+            "flops": 160,
+            "sha256": "852c1fe8194b8ba7d493424d8835060ba7162e926fc29daab46a2d8ea0aebc8b"
+          }
+        },
+        "line": 74,
+        "source": "IrqCsr.xdl"
+      }
+    },
+    "ranked": {
+      "hardware": {
+        "gates": {
+          "bytes": 533685,
+          "cells": 961,
+          "flops": 161,
+          "sha256": "ab2cbc7be6b1a10a3adcf6966ef2bdeb609d4835dff9effd4761efbd01375477"
+        },
+        "rtlil": {
+          "bytes": 43070,
+          "cells": 984,
+          "flops": 190,
+          "sha256": "a8ebf4ecf7e01759b90b48c661d81cf3e9ab08ab1a660894172a5cb8e68c791b"
+        },
+        "sv": {
+          "bytes": 5980,
+          "cells": 984,
+          "flops": 190,
+          "sha256": "623fa6816b4fb34aa20d887ce997ceeb5812972ea1ec362c92bed2d0c1ae531a"
+        },
+        "v": {
+          "bytes": 7622,
+          "cells": 984,
+          "flops": 190,
+          "sha256": "c064f4473257533f08ec37bdc71640995e7b0690700265fc1dd319e8d389bede"
+        }
+      },
+      "mapping": {
+        "children": 0,
+        "locations": {
+          "gates": 4513,
+          "rtlil": 364,
+          "sv": 130,
+          "v": 141
+        },
+        "registers": 8,
+        "sources": {
+          "IrqCsr.xdl": "0c5c3cd02d325a866a0261734f13ab112aa635d8c151e7aebca7b38be6a1905f"
+        },
+        "state_bits": 194
+      },
+      "vectors_sha256": "f7bcc0c7feb79c8f99ac8bec025226d09fd5ba5999753f18e8e7fd1519d1fbd7"
+    },
+    "samples": 8
+  }
+}
