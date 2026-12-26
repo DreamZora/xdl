@@ -59,3 +59,22 @@ class Attribution(unittest.TestCase):
         self.assertEqual(delta["moved"], ["A.r"])
         moved["inventory"]["A"]["r"]["width"] = 4
         self.assertIn("A.r", changes(original, moved)["edits"])
+
+    def test_reject_wrong_leaf_stale_output_and_padded_bank(self):
+        from .report import attach
+
+        outputs, report = collect(fixture(), FILES, {}, {})
+        counts = {t: dict(raw_memory_bits=0, raw_flops=3, raw_read_ports=0,
+                          raw_write_ports=0, mapped_flops=2) for t in TARGETS}
+        live = attach(report, "A", "A", outputs, counts)
+        self.assertEqual(live["measured"]["sv"]["post_minus_estimate"], -1)
+        with self.assertRaisesRegex(ValueError, "mismatched synthesis root"):
+            attach(report, "B", "A", outputs, counts)
+        with self.assertRaisesRegex(ValueError, "stale"):
+            attach(report, "A", "A", outputs | {"sv": "stale"}, counts)
+        counts["rtlil"]["raw_write_ports"] += 1
+        with self.assertRaisesRegex(ValueError, "port count"):
+            attach(report, "A", "A", outputs, counts)
+        report["paths"]["A.b"] = "B"
+        with self.assertRaisesRegex(ValueError, "only leaf"):
+            attach(report, "A", "A", outputs, counts)

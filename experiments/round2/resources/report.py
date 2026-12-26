@@ -116,7 +116,7 @@ def changes(before, after):
         old, new = a.get(name), b.get(name)
         if old == new:
             continue
-        if old and new and old[1] | {"at": None} == new[1] | {"at": None}:
+        if old and new and (old[1] | {"at": None}) == (new[1] | {"at": None}):
             moved.append(name)
         else:
             edits[name] = dict(before=old, after=new)
@@ -125,3 +125,48 @@ def changes(before, after):
               for k in ("files", "images", "params")}
     delta = {k: after["estimate"][k] - n for k, n in before["estimate"].items()}
     return dict(inputs=inputs, edits=edits, moved=moved, delta=delta)
+
+
+def lineage(diff, after):
+    """Compute a conservative rebuild cone and expose all affected instance paths."""
+    direct = {key for key, file in after["sources"].items() if file in diff["inputs"]["files"]}
+    if diff["inputs"]["params"]:
+        direct.add(after["top"])
+    for key, resources in after["inventory"].items():
+        if any(obj.get("image") in diff["inputs"]["images"] for obj in resources.values()):
+            direct.add(key)
+    paths = after["paths"]
+    edited = {path for path, key in paths.items() if key in direct}
+    affected = set(edited)
+    for path in edited:
+        while "." in path:
+            path = path.rsplit(".", 1)[0]
+            affected.add(path)
+    return dict(direct=sorted(edited), rebuilt=sorted({paths[p] for p in affected}))
+
+
+def check_scope(report, path, module, outputs):
+    """Never present a submodule synthesis result as the cost of its parent."""
+    if report["paths"].get(path) != module or report["outputs"] != outputs:
+        raise ValueError("stale hardware evidence or mismatched synthesis root")
+    local = count(report["inventory"][module])
+    if any(key.startswith(path + ".") for key in report["paths"]):
+        raise ValueError("only leaf synthesis is supported")
+    return local
+
+
+def attach(report, path, module, outputs, measurements):
+    """Join one isolated leaf synthesis with its own source estimate, never the whole graph."""
+    local = check_scope(report, path, module, outputs)
+    estimated = local["register_bits"] + local["storage_bits"] + local["read_register_bits"]
+    result = {}
+    if set(measurements) != set(TARGETS):
+        raise ValueError("incomplete target set")
+    for t, actual in measurements.items():
+        raw = actual["raw_flops"] + actual["raw_memory_bits"]
+        if raw != estimated or any(actual["raw_" + key] != (0 if t == "gates" else local[role])
+                                   for key, role in (("read_ports", "reads"), ("write_ports", "writes"),
+                                                     ("memory_bits", "storage_bits"))):
+            raise ValueError(f"wrong raw state or port count: {path} {t}")
+        result[t] = dict(actual, post_minus_estimate=actual["mapped_flops"] - estimated)
+    return dict(path=path, module=module, estimated=estimated, measured=result)
