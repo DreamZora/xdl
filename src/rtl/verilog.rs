@@ -1,6 +1,6 @@
 //! Verilog-2001 has no size casts. A temporary wire fixes the width of
 //! every arithmetic result and slice before its parent can consume it.
-use super::{decl, Rtl};
+use super::{Rtl, Site};
 use crate::ir::{Bin, Design, Id, Node, Op, Role, Type};
 use std::collections::HashMap;
 
@@ -65,7 +65,9 @@ impl Rtl {
         // Declare all user signals before their first use by a temporary.
         for s in &d.signals {
             if matches!(s.role, Role::Let { .. }) {
-                write!(self.text, "    wire {};", decl(&s.name, s.ty.width())).unwrap();
+                self.text.push_str("    wire ");
+                self.declaration(s);
+                self.text.push(';');
                 self.end_line(s.at);
             }
         }
@@ -89,7 +91,10 @@ impl Rtl {
             if *count > 1 {
                 write!(name, "${count}").unwrap();
             }
-            write!(self.text, "    wire {} = ", decl(&name, node.ty.width())).unwrap();
+            self.text.push_str("    wire ");
+            self.width(node.ty.width());
+            self.name(&name, || Site::Generated(node.at, node.ty.width(), op));
+            self.text.push_str(" = ");
             self.expression(d, id);
             self.text.push(';');
             self.end_line(node.at);

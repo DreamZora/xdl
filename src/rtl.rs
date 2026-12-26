@@ -1,11 +1,14 @@
 //! Direct RTL output for one checked hardware definition, including its child instances.
 mod clocks;
+mod mapping;
 mod names;
 mod verilog;
 
 use crate::ir::{Bin, Design, Edge, Id, Op, Role, Signal};
 use crate::{Error, Result, Span};
-use names::{ident, source_path};
+use mapping::Site;
+use names::ident;
+pub(crate) use names::source_path;
 use std::fmt::Write;
 
 /// Emit a standalone module. Use Build::rtl for all definitions of a project.
@@ -28,7 +31,8 @@ fn standalone(d: &Design, target: &str, comments: bool, simulation: bool) -> Res
             "use Build::rtl to emit a complete project",
         ));
     }
-    emit_definition(d, &d.module, target, comments, simulation)
+    let path = comments.then(|| source_path(&d.source));
+    emit_definition(d, &d.module, target, path.as_deref(), simulation)
 }
 
 /// The top retains its XDL name. Each child is emitted once per specialization.
@@ -36,9 +40,20 @@ pub(crate) fn emit_definition(
     d: &Design,
     symbol: &str,
     target: &str,
-    comments: bool,
+    path: Option<&str>,
     simulation: bool,
 ) -> Result<String> {
+    Ok(render(d, symbol, target, path, simulation, false)?.text)
+}
+
+fn render(
+    d: &Design,
+    symbol: &str,
+    target: &str,
+    path: Option<&str>,
+    simulation: bool,
+    trace: bool,
+) -> Result<Rtl> {
     if !matches!(target, "sv" | "v") {
         return Err(Error::new(
             d.at,
@@ -57,17 +72,20 @@ pub(crate) fn emit_definition(
     }
     let mut rtl = Rtl {
         text: String::new(),
-        comments,
+        sites: trace.then(Vec::new),
+        comments: path.is_some(),
         aliases: (target == "v").then(|| vec![None; d.nodes.len()]),
     };
-    rtl.header(d, symbol);
+    rtl.header(d, symbol, path);
     if target == "v" {
         rtl.verilog_wires(d);
     } else {
         for s in &d.signals {
             if let Role::Let { bind } = s.role {
-                write!(rtl.text, "    wire {} = ", decl(&s.name, s.ty.width())).unwrap();
-                rtl.expression(d, bind);
+                rtl.text.push_str("    wire ");
+                rtl.declaration(s);
+                rtl.text.push_str(" = ");
+                rtl.driver(d, s, bind);
                 rtl.text.push(';');
                 rtl.end_line(s.at);
             }
@@ -85,23 +103,42 @@ pub(crate) fn emit_definition(
         rtl.registers(d);
     }
     rtl.text.push_str("endmodule\n");
-    Ok(rtl.text)
-}
-
-fn decl(name: &str, width: usize) -> String {
-    match width {
-        1 => ident(name).into_owned(),
-        _ => format!("[{}:0] {}", width - 1, ident(name)),
-    }
+    Ok(rtl)
 }
 
 struct Rtl {
     text: String,
+    sites: Option<Vec<(usize, usize, Site)>>,
     comments: bool,
     aliases: Option<Vec<Option<String>>>,
 }
 
 impl Rtl {
+    // Capture offsets at the write site. Ordinary RTL requests never
+    // allocate a map or clone names for the location index.
+    fn mark(&mut self, start: usize, site: impl FnOnce() -> Site) {
+        if let Some(sites) = &mut self.sites {
+            sites.push((start, self.text.len(), site()));
+        }
+    }
+
+    fn name(&mut self, name: &str, site: impl FnOnce() -> Site) {
+        let start = self.text.len();
+        self.text.push_str(&ident(name));
+        self.mark(start, site);
+    }
+
+    fn declaration(&mut self, s: &Signal) {
+        self.width(s.ty.width());
+        self.name(&s.name, || Site::Signal(s.name.clone()));
+    }
+
+    fn width(&mut self, width: usize) {
+        if width > 1 {
+            write!(self.text, "[{}:0] ", width - 1).unwrap();
+        }
+    }
+
     fn end_line(&mut self, at: Span) {
         if self.comments {
             write!(self.text, "  // xdl:{}:{}", at.line, at.column).unwrap();
@@ -109,17 +146,12 @@ impl Rtl {
         self.text.push('\n');
     }
 
-    fn header(&mut self, d: &Design, symbol: &str) {
-        write!(self.text, "module {}(", ident(symbol)).unwrap();
-        if self.comments && !d.source.is_empty() {
-            writeln!(
-                self.text,
-                "  // xdl:{}:{}:{}",
-                source_path(&d.source),
-                d.at.line,
-                d.at.column
-            )
-            .unwrap();
+    fn header(&mut self, d: &Design, symbol: &str, path: Option<&str>) {
+        self.text.push_str("module ");
+        self.name(symbol, || Site::Module);
+        self.text.push('(');
+        if let Some(path) = path.filter(|p| !p.is_empty()) {
+            writeln!(self.text, "  // xdl:{}:{}:{}", path, d.at.line, d.at.column).unwrap();
         } else {
             self.end_line(d.at);
         }
@@ -134,7 +166,8 @@ impl Rtl {
             })
             .peekable();
         while let Some((direction, s)) = ports.next() {
-            write!(self.text, "    {direction} {}", decl(&s.name, s.ty.width())).unwrap();
+            write!(self.text, "    {direction} ").unwrap();
+            self.declaration(s);
             if ports.peek().is_some() {
                 self.text.push(',');
             }
@@ -144,13 +177,17 @@ impl Rtl {
         for s in &d.signals {
             match s.role {
                 Role::Reg { .. } => {
-                    write!(self.text, "    reg {};", decl(&s.name, s.ty.width())).unwrap();
+                    self.text.push_str("    reg ");
+                    self.declaration(s);
+                    self.text.push(';');
                     self.end_line(s.at);
                 }
                 Role::SyncLevel { .. } => self.declare_level(s),
                 // Even a let or a width-fixing wire can read an instance output.
                 Role::InstanceOutput => {
-                    write!(self.text, "    wire {};", decl(&s.name, s.ty.width())).unwrap();
+                    self.text.push_str("    wire ");
+                    self.declaration(s);
+                    self.text.push(';');
                     self.end_line(s.at);
                 }
                 _ => {}
@@ -160,26 +197,24 @@ impl Rtl {
 
     fn instances(&mut self, d: &Design) {
         for instance in &d.instances {
-            write!(
-                self.text,
-                "    {} {}(",
-                ident(&instance.definition),
-                ident(&instance.name)
-            )
-            .unwrap();
+            write!(self.text, "    {} ", ident(&instance.definition)).unwrap();
+            self.name(&instance.name, || Site::Instance(instance.name.clone()));
+            self.text.push('(');
             let mut sep = "";
             for (port, control) in &instance.controls {
-                write!(self.text, "{sep}.{}({})", ident(port), ident(control)).unwrap();
+                self.pin(sep, &instance.name, port);
+                write!(self.text, "{})", ident(control)).unwrap();
                 sep = ", ";
             }
             for (port, &id) in &instance.inputs {
-                write!(self.text, "{sep}.{}(", ident(port)).unwrap();
+                self.pin(sep, &instance.name, port);
                 self.expression(d, id);
                 self.text.push(')');
                 sep = ", ";
             }
             for (port, wire) in &instance.outputs {
-                write!(self.text, "{sep}.{}({})", ident(port), ident(wire)).unwrap();
+                self.pin(sep, &instance.name, port);
+                write!(self.text, "{})", ident(wire)).unwrap();
                 sep = ", ";
             }
             self.text.push_str(");");
@@ -187,13 +222,25 @@ impl Rtl {
         }
     }
 
-    fn assign(&mut self, d: &Design, s: &Signal, value: Id) {
-        write!(self.text, "    assign {} = ", ident(&s.name)).unwrap();
-        self.expression_line(d, value);
+    fn pin(&mut self, sep: &str, instance: &str, port: &str) {
+        write!(self.text, "{sep}.").unwrap();
+        self.name(port, || Site::Pin(instance.to_owned(), port.to_owned()));
+        self.text.push('(');
     }
 
-    fn expression_line(&mut self, d: &Design, value: Id) {
+    fn assign(&mut self, d: &Design, s: &Signal, value: Id) {
+        write!(self.text, "    assign {} = ", ident(&s.name)).unwrap();
+        self.expression_line(d, s, value);
+    }
+
+    fn driver(&mut self, d: &Design, s: &Signal, value: Id) {
+        let start = self.text.len();
         self.expression(d, value);
+        self.mark(start, || Site::Driver(s.name.clone(), value));
+    }
+
+    fn expression_line(&mut self, d: &Design, s: &Signal, value: Id) {
+        self.driver(d, s, value);
         self.text.push(';');
         self.end_line(d.nodes[value].at);
     }

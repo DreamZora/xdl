@@ -1,6 +1,6 @@
 //! A separate nonblocking update block per domain keeps coincident edges
 //! independent of declaration order, including the first stage of sync_level.
-use super::{ident, Rtl};
+use super::{ident, Rtl, Site};
 use crate::ir::{Design, Domain, Edge, Id, Latch, ResetMode, Role, Signal};
 use std::collections::BTreeMap;
 use std::fmt::Write;
@@ -26,15 +26,19 @@ fn meta(s: &Signal) -> String {
 
 impl Rtl {
     pub(super) fn declare_level(&mut self, s: &Signal) {
-        write!(self.text, "    {ASYNC_REG} {};", meta(s)).unwrap();
+        write!(self.text, "    {ASYNC_REG} ").unwrap();
+        self.name(&meta(s), || Site::Generated(s.at, 1, "sync_meta"));
+        self.text.push(';');
         self.end_line(s.at);
-        write!(self.text, "    {ASYNC_REG} {};", ident(&s.name)).unwrap();
+        write!(self.text, "    {ASYNC_REG} ").unwrap();
+        self.declaration(s);
+        self.text.push(';');
         self.end_line(s.at);
     }
 
     fn update(&mut self, d: &Design, s: &Signal, value: Id, indent: &str) {
         write!(self.text, "{indent}{} <= ", ident(&s.name)).unwrap();
-        self.expression_line(d, value);
+        self.expression_line(d, s, value);
     }
 
     pub(super) fn latches(&mut self, d: &Design, latch: &Latch) {
@@ -70,13 +74,17 @@ impl Rtl {
         let reset = format!("xdl${name}$reset");
         let event = assertion(signal, domain.active_high);
         let active = condition(signal, domain.active_high);
-        write!(self.text, "    {ASYNC_REG} [1:0] {chain};").unwrap();
+        write!(self.text, "    {ASYNC_REG} [1:0] ").unwrap();
+        self.name(&chain, || Site::Generated(domain.at, 2, "release"));
+        self.text.push(';');
         self.end_line(domain.at);
         writeln!(self.text, "    always @({clock} or {event}) begin").unwrap();
         writeln!(self.text, "        if ({active}) {chain} <= 2'b11;").unwrap();
         writeln!(self.text, "        else {chain} <= {{{chain}[0], 1'b0}};").unwrap();
         self.text.push_str("    end\n");
-        writeln!(self.text, "    wire {reset} = {chain}[1];").unwrap();
+        self.text.push_str("    wire ");
+        self.name(&reset, || Site::Generated(domain.at, 1, "reset"));
+        writeln!(self.text, " = {chain}[1];").unwrap();
         reset
     }
 

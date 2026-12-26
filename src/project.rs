@@ -18,6 +18,7 @@ struct Source {
     path: String,
     text: String,
     module: OnceLock<Result<Module>>,
+    rtl_path: OnceLock<String>,
 }
 
 impl Source {
@@ -37,7 +38,6 @@ fn locate(mut e: Error, file: &str) -> Error {
 #[derive(Debug, Default)]
 pub struct Project {
     previous: Option<Build>,
-    external: Vec<(String, String)>,
 }
 
 /// Checked hardware is shared regardless of board and instance constraints.
@@ -70,12 +70,32 @@ pub struct Build {
     pub rebuilt: Vec<String>,
     pub reused: Vec<String>,
     sources: BTreeMap<String, Arc<Source>>,
+    // Keep exact constraint inputs with the immutable snapshot, even if a
+    // later build only changed comments and produced the same Timing IR.
+    pub(crate) external: Arc<Vec<(String, String)>>,
     rendered: BTreeMap<String, Renders>,
 }
 
 impl Build {
     pub fn root(&self) -> &Definition {
         &self.definitions[&self.top]
+    }
+
+    pub(crate) fn source_files(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.sources
+            .values()
+            .map(|s| (s.path.as_str(), s.text.as_str()))
+    }
+
+    // source_path may relativize an absolute path against the current
+    // directory. Freeze its first spelling for both cached RTL and maps.
+    pub(crate) fn comment_path(&self, d: &crate::ir::Design, comments: bool) -> Option<&str> {
+        comments.then(|| {
+            self.sources[&d.module]
+                .rtl_path
+                .get_or_init(|| rtl::source_path(&d.source))
+                .as_str()
+        })
     }
 
     pub(crate) fn module(&self, symbol: &str) -> &Module {
@@ -97,8 +117,14 @@ impl Build {
                 std::collections::btree_map::Entry::Vacant(new) => {
                     let d = &self.definitions[symbol].design;
                     new.insert(
-                        rtl::emit_definition(d, symbol, target, comments, simulation)
-                            .map_err(|e| locate(e, &d.source))?,
+                        rtl::emit_definition(
+                            d,
+                            symbol,
+                            target,
+                            self.comment_path(d, comments),
+                            simulation,
+                        )
+                        .map_err(|e| locate(e, &d.source))?,
                     )
                 }
             };
@@ -131,6 +157,7 @@ impl Build {
                         path: path.clone(),
                         text: text.clone(),
                         module: OnceLock::new(),
+                        rtl_path: OnceLock::new(),
                     }),
                 )
             };
@@ -283,11 +310,12 @@ impl Project {
         let mut inputs = files.to_vec();
         inputs.sort_unstable();
         inputs.dedup();
-        let same_files = self
-            .external
-            .iter()
-            .map(|(p, t)| (p.as_str(), t.as_str()))
-            .eq(inputs.iter().copied());
+        let same_files = old.is_some_and(|b| {
+            b.external
+                .iter()
+                .map(|(p, t)| (p.as_str(), t.as_str()))
+                .eq(inputs.iter().copied())
+        });
         let previous =
             old.filter(|b| same_files && b.top == result.top && result.rebuilt.is_empty());
         if let Some(hit) = previous {
@@ -304,12 +332,16 @@ impl Project {
             times.timing = bound.elapsed();
         }
         // Only publish a snapshot once both layers are valid.
-        if !same_files {
-            self.external = inputs
-                .into_iter()
-                .map(|(p, t)| (p.to_owned(), t.to_owned()))
-                .collect();
-        }
+        result.external = if let Some(previous) = old.filter(|_| same_files) {
+            previous.external.clone()
+        } else {
+            Arc::new(
+                inputs
+                    .into_iter()
+                    .map(|(p, t)| (p.to_owned(), t.to_owned()))
+                    .collect(),
+            )
+        };
         self.previous = Some(result.clone());
         Ok(result)
     }

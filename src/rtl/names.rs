@@ -15,7 +15,7 @@ pub(super) fn ident(name: &str) -> Cow<'_, str> {
     }
 }
 
-pub(super) fn source_path(source: &str) -> String {
+pub(crate) fn source_path(source: &str) -> String {
     let path = Path::new(source);
     let cwd = std::env::current_dir().ok();
     let local = cwd
