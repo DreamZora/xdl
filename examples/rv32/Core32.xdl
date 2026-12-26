@@ -1,0 +1,112 @@
+// R2, single issue. One split request/response port for code and data.
+module Core32(
+    in clk: clock, in rst: bit,
+    out req_valid: bit, in req_ready: bit, out fetch: bit,
+    out addr: uint[32], out write_en: bit, out size_code: uint[2],
+    out strb: uint[4], out wdata: uint[32],
+    in rsp_valid: bit, out rsp_ready: bit, in rsp_error: bit, in rdata: uint[32],
+    out retire: bit, out pc: uint[32], out insn: uint[32], out next_pc: uint[32],
+    out rd_we: bit, out rd: uint[5], out rd_data: uint[32],
+    out mem_addr: uint[32], out rmask: uint[4], out wmask: uint[4],
+    out mem_data: uint[32], out fault: uint[3]
+) {
+    const FETCH = 0
+    const FETCH_WAIT = 1
+    const DECODE = 2
+    const EXECUTE = 3
+    const ACCESS = 4
+    const ACCESS_WAIT = 5
+    const WRITEBACK = 6
+    const STOP = 7
+
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[3] = FETCH
+        reg ip: uint[32] = 2147483648
+        reg instruction: uint[32] = 0
+        reg lhs: uint[32] = 0
+        reg rhs: uint[32] = 0
+        reg result: uint[32] = 0
+        reg cause: uint[3] = 0
+
+        let fetching = phase == FETCH
+        let fetch_wait = phase == FETCH_WAIT
+        let decoding = phase == DECODE
+        let executing = phase == EXECUTE
+        let accessing = phase == ACCESS
+        let data_wait = phase == ACCESS_WAIT
+        let wb = phase == WRITEBACK
+        let stopped = phase == STOP
+
+        // These are Decode32 family numbers. Reject every other family in R2.
+        inst dec = Decode32(insn = instruction)
+        inst imm = Imm32(insn = instruction)
+        let lui = dec.kind == 1
+        let bne = dec.kind == 6
+        let load = dec.kind == 13
+        let store = dec.kind == 18
+        let addi = dec.kind == 19
+        let add_rr = dec.kind == 28
+        let memory = load | store
+        let writes = lui | addi | add_rr | load
+        let supported = writes | store | bne
+        let writeback_en = wb & writes & (dec.rd != 0)
+
+        inst regs = RegFile(clk = clk, rst = rst, we = writeback_en, rd = dec.rd,
+                            wd = result, rs1 = dec.rs1, rs2 = dec.rs2)
+
+        // Operands stay latched across all bus stalls. Only a completed
+        // successful read can put response data in the writeback register.
+        inst alu = Alu32(a = lhs, b = add_rr ? rhs : imm.imm, op = 0)
+        inst lane = Lane32(offset = slice(alu.y, 1, 0), size = 2, unsigned_load = 0,
+                           word = rdata, store_data = rhs)
+        let taken = bne & (lhs != rhs)
+        let target = ip +% imm.imm
+        let successor = taken ? target : ip +% 4
+        let bad_target = taken & (slice(target, 1, 0) != 0)
+        let bad_addr = memory & !lane.aligned
+        let reject = !supported | bad_target | bad_addr
+        let bus_error = (fetch_wait | data_wait) & rsp_valid & rsp_error
+
+        let requesting = fetching | accessing
+
+        next lhs = decoding ? regs.q1 : lhs
+        next rhs = decoding ? regs.q2 : rhs
+        next phase =
+            fetching ? (req_ready ? FETCH_WAIT : FETCH) :
+            fetch_wait ? (!rsp_valid ? FETCH_WAIT : (rsp_error ? STOP : DECODE)) :
+            decoding ? EXECUTE :
+            executing ? (reject ? STOP : (memory ? ACCESS : WRITEBACK)) :
+            accessing ? (req_ready ? ACCESS_WAIT : ACCESS) :
+            data_wait ? (!rsp_valid ? ACCESS_WAIT : (rsp_error ? STOP : WRITEBACK)) :
+            wb ? FETCH : STOP
+        next cause = bus_error ? (fetch_wait ? 4 : 5) :
+                     executing ? (!supported ? 1 : bad_target ? 2 : bad_addr ? 3 : 0) : cause
+        next ip = wb ? successor : ip
+        next instruction = (fetch_wait & rsp_valid) ? (rsp_error ? 0 : rdata) : instruction
+        next result = (data_wait & rsp_valid & !rsp_error & load) ? lane.load :
+                      executing ? (lui ? imm.imm : alu.y) : result
+
+        drive req_valid = requesting
+        drive fetch = fetching
+        drive addr = fetching ? ip : accessing ? alu.y : 0
+        drive write_en = accessing & store
+        drive size_code = requesting ? 2 : 0
+        drive strb = fetching ? 15 : accessing ? lane.byte_en : 0
+        drive wdata = (accessing & store) ? lane.wdata : 0
+        drive rsp_ready = fetch_wait | data_wait
+
+        // All observations are sampled before the writeback edge.
+        drive retire = wb
+        drive pc = (wb | stopped) ? ip : 0
+        drive insn = (wb | stopped) ? instruction : 0
+        drive next_pc = wb ? successor : 0
+        drive rd_we = writeback_en
+        drive rd = writeback_en ? dec.rd : 0
+        drive rd_data = writeback_en ? result : 0
+        drive mem_addr = (wb & memory) ? alu.y : 0
+        drive rmask = (wb & load) ? lane.byte_en : 0
+        drive wmask = (wb & store) ? lane.byte_en : 0
+        drive mem_data = (wb & load) ? result : (wb & store) ? lane.wdata : 0
+        drive fault = cause
+    }
+}
