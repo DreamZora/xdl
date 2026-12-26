@@ -1,8 +1,8 @@
 {
   "quick": false,
   "binaries": {
-    "compiler": "a6c4d230f57e7f5537283f36b1d19ec55dcd05d5a40cd091e3525c68dacb97c5",
-    "orc": "fae1118fd4cf47538659bb269fdd4e2c90ddba23ca1a314c7e2626114de83725"
+    "compiler": "75726f907719db8daf170baf8e5f7cc52dcd5473b9d6799df19a0391db5bb11d",
+    "orc": "ab5a8f6123e9e59047c08caf7e299640fab04f8fdc8c281f7f247123183bd910"
   },
   "version": "xdl 0.6.0",
   "configs": {

@@ -30,8 +30,8 @@ XDL 0.6.0、Python 3.14.4、Icarus 12.0、Yosys 0.52（fee39a328）下，四种�
 
 | 格式 | 产物字节 | 综合前阵列 | 综合后总单元 | 其中触发器 |
 | --- | ---: | ---: | ---: | ---: |
-| sv | 112,767 | 66 个 `$mem_v2` | 12,024 | 3,648 |
-| v | 119,400 | 66 个 `$mem_v2` | 12,024 | 3,648 |
+| sv | 111,999 | 66 个 `$mem_v2` | 12,024 | 3,648 |
+| v | 118,632 | 66 个 `$mem_v2` | 12,024 | 3,648 |
 | rtlil | 444,672 | 66 个 `$mem_v2` | 12,072 | 3,648 |
 | gates | 3,874,159 | 3,172 个触发器 | 12,054 | 3,597 |
 
@@ -44,7 +44,7 @@ target/release/xdl examples/storage/fifo.xdl --emit rtlil -P W=8 -P D=3 > target
 yosys -p 'read_rtlil target/fifo.il; hierarchy -check -top Fifo; synth -flatten -noabc -top Fifo; write_json target/fifo.json'
 ```
 
-两次全测分别开 6、4 个任务，JSON 报告逐字节一致。各组的源码、产物摘要、综合前单元分类、综合后规模及故障首差都在 `designs` 中。以下摘要不包含构建路径、工具版本与二进制哈希，编译器输出文本或 Yosys 优化变化仍会影响结果。详细 JSON 留在 `target/`。
+用 `a3907c7` 的 release 两次全测分别开 5、4 个任务，JSON 报告逐字节一致。各组的源码、产物摘要、综合前单元分类、综合后规模及故障首差都在 `designs` 中。以下摘要不包含构建路径、工具版本与二进制哈希，编译器输出文本或 Yosys 优化变化仍会影响结果。详细 JSON 留在 `target/`。
 
 ```sh
 python3 - <<'PY'
@@ -53,6 +53,6 @@ with open("target/8b-hardware.json") as report:
     designs = json.load(report)["designs"]
 data = json.dumps(designs, sort_keys=True, separators=(",", ":")).encode()
 print(hashlib.sha256(data).hexdigest())
-# f8d2086be036fb7c11512751feee7e740d61320b0a2e44318a919c649fa45a00
+# affd6d79066ee52bbe076d3da2b14c4d25c2aa3a8a7f2d25b6128b54fc9ca1be
 PY
 ```
