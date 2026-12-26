@@ -1,0 +1,45 @@
+// Each Elastic payload carries the 16-bit tag above its arithmetic field.
+module FixedPipe(
+    in clk: clock, in rst: bit, in valid_in: bit, in seq_in: uint[16],
+    in a: uint[8], in b: uint[8], in addend: uint[16], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out seq_out: uint[16], out y: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        // Q1.7 x Q1.7 + Q2.14. Keep both signs and all 14 fractional bits.
+        inst mul = Mul8(a = a, b = b)
+        let product_ext = cat(bit_at(mul.product, 15), mul.product)
+        let addend_ext = cat(bit_at(addend, 15), addend)
+        let total = product_ext +% addend_ext
+
+        inst s0 = Elastic[W = 33](clk = clk, rst = rst, valid_in = valid_in,
+                                    data_in = cat(seq_in, total), ready_out = s1.ready_in)
+        let tag1 = slice(s0.data_out, 32, 17)
+        let wide = slice(s0.data_out, 16, 0)
+
+        // Floor quotient and a nonnegative remainder, also for negative sums.
+        let quotient = slice(wide, 16, 7)
+        let guard = bit_at(wide, 6)
+        let sticky = slice(wide, 5, 0) != 0
+        let odd = bit_at(quotient, 0)
+        let increment = guard & (sticky | odd)
+        let nearest = increment ? quotient +% 1 : quotient
+
+        inst s1 = Elastic[W = 26](clk = clk, rst = rst, valid_in = s0.valid_out,
+                                    data_in = cat(tag1, nearest), ready_out = s2.ready_in)
+        let tag2 = slice(s1.data_out, 25, 10)
+        let rounded = slice(s1.data_out, 9, 0)
+
+        // Ten-bit encodings 896..1023 represent -128..-1.
+        let negative = bit_at(rounded, 9)
+        let high_clip = !negative & (rounded > 127)
+        let low_clip = negative & (rounded < 896)
+        let bounded = high_clip ? 127 : low_clip ? 128 : slice(rounded, 7, 0)
+
+        inst s2 = Elastic[W = 24](clk = clk, rst = rst, valid_in = s1.valid_out,
+                                    data_in = cat(tag2, bounded), ready_out = ready_out)
+        drive ready_in = s0.ready_in
+        drive valid_out = s2.valid_out
+        drive seq_out = slice(s2.data_out, 23, 8)
+        drive y = slice(s2.data_out, 7, 0)
+    }
+}

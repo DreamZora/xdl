@@ -1,0 +1,28 @@
+module Chain[W: pos = 8](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W]
+) where W <= 16 {
+    sync rising(clk) reset high(rst) {
+        reg full0: bit = 0
+        reg full1: bit = 0
+        reg full2: bit = 0
+        reg payload0: uint[W] = 0
+        reg payload1: uint[W] = 0
+        reg payload2: uint[W] = 0
+
+        let ready2 = !full2 | ready_out
+        let ready1 = !full1 | ready2
+        let ready0 = !full0 | ready1
+
+        next full0 = ready0 ? valid_in : full0
+        next full1 = ready1 ? full0 : full1
+        next full2 = ready2 ? full1 : full2
+        next payload0 = (ready0 & valid_in) ? data_in : payload0
+        next payload1 = (ready1 & full0) ? payload0 : payload1
+        next payload2 = (ready2 & full1) ? payload1 : payload2
+
+        drive ready_in = ready0
+        drive valid_out = full2
+        drive data_out = full2 ? payload2 : 0
+    }
+}
