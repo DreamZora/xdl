@@ -1,0 +1,1679 @@
+{
+  "binaries": {
+    "interpreter": "a4b8e1dfbfcf43d1f3b4b7fde175c2caba65aef7f2912c9e65a074e4a51a2f0d",
+    "orc": "87c7200060c97eb40dbb14587e9dadae21390ef34e0a806c0b83a3679246ec14"
+  },
+  "projects": {
+    "banks47": {
+      "bindings": 915,
+      "children": 98,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "banks": 47,
+        "clears": 24,
+        "denied_writes": 47,
+        "handshakes": {
+          "m0": {
+            "ar": 72,
+            "aw": 71,
+            "b": 71,
+            "r": 72,
+            "w": 71
+          },
+          "m1": {
+            "ar": 71,
+            "aw": 70,
+            "b": 70,
+            "r": 71,
+            "w": 70
+          }
+        },
+        "masks": 16,
+        "reads": 143,
+        "sentinels": 23,
+        "writes": 141
+      },
+      "files": {
+        "AxiDevice.xdl": "da410f1d9024ab277517d37a970e899ce66f60720f155f1139fbe7de3a74d480",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "Bank.xdl": "a6124134457f6e70e95a7c18405a185bb6eba415d9125f94fa9f78eba4356cd4",
+        "BankFabric.xdl": "1ba7b3b006cf54a6b347ad759b8ce03d9991034d9bc743a3f8c6ea07ab299d10",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Fabric.xdl": "4ab2868be9769b8ec2378d3eb273d38c278a3e9276d89a6b5aa1ae022cc29258"
+      },
+      "manifest_sha256": "fe85cf17ebf1a72b6107de5c03b87a3fb3407a91b3194553728f9b1226ad7200",
+      "rtl": {
+        "sv": {
+          "cells": 23550,
+          "flip_flops": 5648,
+          "rtl_bytes": 216077,
+          "sha256": "05e88be1d79ea74e835b75f4e54e84e8324a855ea1d27aa780a059226b56ed64",
+          "structure": {
+            "axi_input_bits": 222,
+            "axi_output_bits": 82,
+            "paths": 0,
+            "registers": 5648
+          }
+        },
+        "v": {
+          "cells": 23550,
+          "flip_flops": 5648,
+          "rtl_bytes": 220234,
+          "sha256": "f1c7647b6462b8b70ee11d57365e6bd29671fb55fbc61fac82226551c85d0bf5",
+          "structure": {
+            "axi_input_bits": 222,
+            "axi_output_bits": 82,
+            "paths": 0,
+            "registers": 5648
+          }
+        }
+      },
+      "samples": 1421,
+      "vectors_sha256": "05e32d53c66374510bed006bf7b8cb981c6c0be18154b48ee78d097145331a9f"
+    },
+    "banks48": {
+      "bindings": 934,
+      "children": 100,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "banks": 48,
+        "clears": 24,
+        "denied_writes": 48,
+        "handshakes": {
+          "m0": {
+            "ar": 73,
+            "aw": 72,
+            "b": 72,
+            "r": 73,
+            "w": 72
+          },
+          "m1": {
+            "ar": 73,
+            "aw": 72,
+            "b": 72,
+            "r": 73,
+            "w": 72
+          }
+        },
+        "masks": 16,
+        "reads": 146,
+        "sentinels": 24,
+        "writes": 144
+      },
+      "faults": {
+        "neighbor": {
+          "actual": 0,
+          "binding": "BankFabric.xdl:455:29 BankFabric.b0.awaddr expected BankFabric.fabric.s0_awaddr, got ['fabric.s1_awaddr']",
+          "expected": 2,
+          "injected_at": "BankFabric.xdl:455",
+          "phase": "after",
+          "sample": 735,
+          "signal": "m0_bresp",
+          "stale": "BankFabric.xdl:1:8: E_STALE_MAP: RTL map mismatch in sources for BankFabric (changed input \"BankFabric.xdl\") (end column 18)"
+        },
+        "swap": {
+          "actual": 0,
+          "binding": "BankFabric.xdl:73:27 BankFabric.fabric.s0_rdata expected BankFabric.b0.rdata, got ['b1.rdata']",
+          "expected": 270544897,
+          "injected_at": "BankFabric.xdl:73",
+          "phase": "after",
+          "sample": 495,
+          "signal": "m0_rdata",
+          "stale": "BankFabric.xdl:1:8: E_STALE_MAP: RTL map mismatch in sources for BankFabric (changed input \"BankFabric.xdl\") (end column 18)"
+        }
+      },
+      "files": {
+        "AxiDevice.xdl": "da410f1d9024ab277517d37a970e899ce66f60720f155f1139fbe7de3a74d480",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "Bank.xdl": "a6124134457f6e70e95a7c18405a185bb6eba415d9125f94fa9f78eba4356cd4",
+        "BankFabric.xdl": "920fdc2a05d44935bfcf303229afb79ceadc6d2cdb961d143a655cbca16605ad",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Fabric.xdl": "c11d32adce436c6b144bfd53692a39b2d219005d12c4da172c6356044142e2d3"
+      },
+      "manifest_sha256": "405dcf865a6eb09b34262abc14a0a93c20179b79c9c43ee964b42c782e5e7411",
+      "rtl": {
+        "sv": {
+          "cells": 24030,
+          "flip_flops": 5762,
+          "rtl_bytes": 220219,
+          "sha256": "8a993a516a2b3b47e9ce15d1720b8e2004a53ca0a98a4127afe3a5e590738fd3",
+          "structure": {
+            "axi_input_bits": 222,
+            "axi_output_bits": 82,
+            "paths": 0,
+            "registers": 5762
+          }
+        },
+        "v": {
+          "cells": 24030,
+          "flip_flops": 5762,
+          "rtl_bytes": 224410,
+          "sha256": "1553fde51c74230674a1d87a8cb6b125ea01217dd45605228b0cff24f00dc5f1",
+          "structure": {
+            "axi_input_bits": 222,
+            "axi_output_bits": 82,
+            "paths": 0,
+            "registers": 5762
+          }
+        }
+      },
+      "samples": 1451,
+      "vectors_sha256": "b5a561e87ab2ab5c0b058dc09c874f23ecc3c4d842b21a485817a6966f2a5728"
+    },
+    "banks49": {
+      "bindings": 953,
+      "children": 102,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "banks": 49,
+        "clears": 25,
+        "denied_writes": 49,
+        "handshakes": {
+          "m0": {
+            "ar": 75,
+            "aw": 74,
+            "b": 74,
+            "r": 75,
+            "w": 74
+          },
+          "m1": {
+            "ar": 74,
+            "aw": 73,
+            "b": 73,
+            "r": 74,
+            "w": 73
+          }
+        },
+        "masks": 16,
+        "reads": 149,
+        "sentinels": 24,
+        "writes": 147
+      },
+      "files": {
+        "AxiDevice.xdl": "da410f1d9024ab277517d37a970e899ce66f60720f155f1139fbe7de3a74d480",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "Bank.xdl": "a6124134457f6e70e95a7c18405a185bb6eba415d9125f94fa9f78eba4356cd4",
+        "BankFabric.xdl": "b5a8792ad0fd15d3bdb4681f113ce63532c94408728092b6f7b2a8a94b36e668",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Fabric.xdl": "f204900e2775cfcae6faf2f11c2c244502b7aaed9fdbc119274541af8850f2e6"
+      },
+      "manifest_sha256": "0e3d528de407ac364b051c5fd3a3609abbffa9bf62ca076dd255f550b4cd39ea",
+      "rtl": {
+        "sv": {
+          "cells": 24512,
+          "flip_flops": 5876,
+          "rtl_bytes": 224363,
+          "sha256": "f1c05269fbd6423c12c64cee0b06624551ce96f91a852b3e1aa5fb6ce493f8e7",
+          "structure": {
+            "axi_input_bits": 222,
+            "axi_output_bits": 82,
+            "paths": 0,
+            "registers": 5876
+          }
+        },
+        "v": {
+          "cells": 24512,
+          "flip_flops": 5876,
+          "rtl_bytes": 228588,
+          "sha256": "6f3251fcffc815df8d6b74e2a6f4c888199c754b366671cedc5eeecc6790a0d6",
+          "structure": {
+            "axi_input_bits": 222,
+            "axi_output_bits": 82,
+            "paths": 0,
+            "registers": 5876
+          }
+        }
+      },
+      "samples": 1481,
+      "vectors_sha256": "d994ccc07bfa1b83542332c6a16e9758028a19469a5c2965a65e124ddb0c1efb"
+    },
+    "cpu": {
+      "bindings": 41,
+      "children": 12,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "fetch_decerr": {
+          "both_pending": 5,
+          "clears": 0,
+          "commits": 1,
+          "cpu": 2,
+          "default_errors": 1,
+          "fault": 4,
+          "peer": 1,
+          "ram_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+          "rom_sha256": "7e8f05bd2f92047239ebd26053002d5e34594a3ea3b96aebe3b0d86514b79c92",
+          "same_address": {
+            "accepted": 148,
+            "addr": 2147483648,
+            "delivered": 152,
+            "winner": 0
+          },
+          "samples": 16,
+          "start": 146,
+          "target_requests": 2,
+          "writes": 0
+        },
+        "mmio": {
+          "both_pending": 61,
+          "clears": 1,
+          "commits": 9,
+          "cpu": 17,
+          "default_errors": 2,
+          "fault": 5,
+          "peer": 11,
+          "ram_sha256": "d926f139526eb0f7766ca48811b6611f27d58200b55f8edce34376bc55c29205",
+          "rom_sha256": "8ff1a23025efe4b88ba377abd21d626067ea1b8315ef5d2164c79c6c10b9e8d9",
+          "same_address": {
+            "accepted": 12,
+            "addr": 2147483652,
+            "delivered": 16,
+            "winner": 1
+          },
+          "samples": 145,
+          "start": 1,
+          "target_requests": 26,
+          "writes": 3
+        },
+        "sum": {
+          "both_pending": 59,
+          "clears": 0,
+          "commits": 22,
+          "cpu": 25,
+          "default_errors": 2,
+          "fault": 0,
+          "peer": 11,
+          "ram_sha256": "7b632c6864d9b263203be461b8a5f01fd5bec5724a641ec67d7ed56b8fe1e121",
+          "rom_sha256": "15e85f93b243744b3cea38fe1bccfceba79afd6cc82550958dc95fc9bf62332f",
+          "same_address": {
+            "accepted": 164,
+            "addr": 2147483648,
+            "delivered": 168,
+            "winner": 0
+          },
+          "samples": 229,
+          "start": 162,
+          "target_requests": 34,
+          "writes": 0
+        }
+      },
+      "faults": {
+        "core_address": {
+          "actual": 1,
+          "binding": "CoreFabric.xdl:115:30 CoreFabric.fabric.m0_awaddr expected CoreFabric.core.awaddr, got ['core.araddr']",
+          "expected": 0,
+          "injected_at": "CoreFabric.xdl:115",
+          "phase": "after",
+          "sample": 34,
+          "signal": "m0_bvalid",
+          "stale": "CoreFabric.xdl:1:8: E_STALE_MAP: RTL map mismatch in sources for CoreFabric (changed input \"CoreFabric.xdl\") (end column 18)"
+        },
+        "fetch": {
+          "actual": 0,
+          "binding": "CoreFabric.xdl:169:28 CoreFabric.core.rdata expected CoreFabric.fabric.m0_rdata, got ['fabric.m1_rdata']",
+          "expected": 1,
+          "injected_at": "CoreFabric.xdl:169",
+          "phase": "after",
+          "sample": 9,
+          "signal": "retire",
+          "stale": "CoreFabric.xdl:1:8: E_STALE_MAP: RTL map mismatch in sources for CoreFabric (changed input \"CoreFabric.xdl\") (end column 18)"
+        }
+      },
+      "files": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "AxiBridge.xdl": "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+        "CoreAxi.xdl": "87c6a45d73f7cea8251d0a0935b796b0c20af514da1fc4a14aeb34872b24c955",
+        "CoreFabric.xdl": "91c8381d065f6f6d82304f21d035fe4bb7f1cf086871e22294c0f0076a22576e",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Fabric.xdl": "532b6d5319257478448fa90210ce1c82010a590e03e5e9ec065ddd3a1f506bf8",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+      },
+      "manifest_sha256": "9586e332462474f43c688a98039651de0db66bf92a1220e8e3c094ffc1e5fc69",
+      "rtl": {
+        "sv": {
+          "cells": 8206,
+          "flip_flops": 1563,
+          "rtl_bytes": 69993,
+          "sha256": "3b9574f1661048f78dc1caa49123d4f26068a784a53db0ed9fc214c4c705cbae",
+          "structure": {
+            "axi_input_bits": 234,
+            "axi_output_bits": 374,
+            "paths": 0,
+            "registers": 1563
+          }
+        },
+        "v": {
+          "cells": 8206,
+          "flip_flops": 1563,
+          "rtl_bytes": 84247,
+          "sha256": "02b61018988ab5392b39648d751aff417d87aad3ca662b48341a837589da9a58",
+          "structure": {
+            "axi_input_bits": 234,
+            "axi_output_bits": 374,
+            "paths": 0,
+            "registers": 1563
+          }
+        }
+      },
+      "samples": 390,
+      "vectors_sha256": "d9d7e906c979114743f619abfaa2c6ac8eac58689fc2973c5ff006830d6dfb43"
+    },
+    "dual": {
+      "bindings": 22,
+      "children": 3,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "competition": {
+          "max_gap": 10,
+          "max_wait": 31,
+          "order": [
+            "m0R",
+            "m1R",
+            "m0W",
+            "m1W",
+            "m0R",
+            "m1R",
+            "m0W",
+            "m1W",
+            "m0R",
+            "m1R",
+            "m0W",
+            "m1W"
+          ],
+          "rr_bound": 40,
+          "waits": [
+            1,
+            11,
+            21,
+            31,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ]
+        },
+        "ports": {
+          "m0": {
+            "cancelled": {
+              "read": 1,
+              "write": 2
+            },
+            "first_valid_order": {
+              "aw_first": 2,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshake_order": {
+              "aw_first": 2,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshakes": {
+              "ar": 11,
+              "aw": 14,
+              "b": 12,
+              "r": 10,
+              "w": 13
+            },
+            "longest_stall": {
+              "ar": 39,
+              "aw": 39,
+              "b": 2,
+              "r": 2,
+              "w": 39
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 7,
+                "01": 0,
+                "10": 2,
+                "11": 3
+              },
+              "r": {
+                "00": 4,
+                "01": 0,
+                "10": 2,
+                "11": 4
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 49,
+              "aw": 69,
+              "b": 12,
+              "r": 7,
+              "w": 69
+            }
+          },
+          "m1": {
+            "cancelled": {
+              "read": 0,
+              "write": 1
+            },
+            "first_valid_order": {
+              "aw_first": 1,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshake_order": {
+              "aw_first": 1,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshakes": {
+              "ar": 10,
+              "aw": 12,
+              "b": 12,
+              "r": 10,
+              "w": 13
+            },
+            "longest_stall": {
+              "ar": 39,
+              "aw": 40,
+              "b": 2,
+              "r": 5,
+              "w": 40
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 6,
+                "01": 0,
+                "10": 2,
+                "11": 4
+              },
+              "r": {
+                "00": 4,
+                "01": 0,
+                "10": 2,
+                "11": 4
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 59,
+              "aw": 79,
+              "b": 10,
+              "r": 11,
+              "w": 79
+            }
+          },
+          "s0": {
+            "cancelled": {
+              "read": 0,
+              "write": 0
+            },
+            "first_valid_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshake_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshakes": {
+              "ar": 2,
+              "aw": 2,
+              "b": 2,
+              "r": 2,
+              "w": 2
+            },
+            "longest_stall": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              },
+              "r": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            }
+          },
+          "s1": {
+            "cancelled": {
+              "read": 0,
+              "write": 0
+            },
+            "first_valid_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshake_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshakes": {
+              "ar": 2,
+              "aw": 2,
+              "b": 2,
+              "r": 2,
+              "w": 2
+            },
+            "longest_stall": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              },
+              "r": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            }
+          },
+          "s2": {
+            "cancelled": {
+              "read": 0,
+              "write": 1
+            },
+            "first_valid_order": {
+              "aw_first": 0,
+              "together": 13,
+              "w_first": 0
+            },
+            "handshake_order": {
+              "aw_first": 6,
+              "together": 2,
+              "w_first": 5
+            },
+            "handshakes": {
+              "ar": 9,
+              "aw": 14,
+              "b": 13,
+              "r": 9,
+              "w": 13
+            },
+            "longest_stall": {
+              "ar": 2,
+              "aw": 2,
+              "b": 0,
+              "r": 0,
+              "w": 2
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 11,
+                "01": 0,
+                "10": 2,
+                "11": 0
+              },
+              "r": {
+                "00": 6,
+                "01": 0,
+                "10": 3,
+                "11": 0
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 14,
+              "aw": 10,
+              "b": 0,
+              "r": 0,
+              "w": 14
+            }
+          }
+        },
+        "samples": 310
+      },
+      "faults": {
+        "address": {
+          "actual": 1,
+          "binding": "Fabric.xdl:122:22 Fabric.box0.awaddr expected Fabric.m0_awaddr, got ['m0_araddr']",
+          "expected": 0,
+          "injected_at": "Fabric.xdl:122",
+          "phase": "after",
+          "sample": 6,
+          "signal": "m0_bvalid",
+          "stale": "Fabric.xdl:2:8: E_STALE_MAP: RTL map mismatch in sources for Fabric (changed input \"Fabric.xdl\") (end column 14)"
+        },
+        "ar_path": {
+          "actual": 0,
+          "expected": 1,
+          "injected_at": "Fabric.xdl:271",
+          "phase": "after",
+          "sample": 11,
+          "signal": "s2_arvalid",
+          "stale": "Fabric.xdl:271:45: E_STALE_MAP: Fabric.s2_arvalid expected references [\"route2\",\"send_ar\"], found [\"route2\",\"send_ar\",\"s2_arready\"] (end column 46)",
+          "sv": "AXI combinational path: s2_arready[0] -> s2_arvalid[0]",
+          "v": "AXI combinational path: s2_arready[0] -> s2_arvalid[0]"
+        },
+        "b_ready": {
+          "actual": 1,
+          "expected": 0,
+          "injected_at": "Fabric.xdl:167",
+          "phase": "after",
+          "sample": 32,
+          "signal": "m0_bvalid",
+          "stale": "Fabric.xdl:2:8: E_STALE_MAP: RTL map mismatch in sources for Fabric (changed input \"Fabric.xdl\") (end column 14)"
+        },
+        "default": {
+          "actual": 0,
+          "expected": 3,
+          "injected_at": "Fabric.xdl:218",
+          "phase": "after",
+          "sample": 68,
+          "signal": "m1_rresp",
+          "stale": "Fabric.xdl:2:8: E_STALE_MAP: RTL map mismatch in sources for Fabric (changed input \"Fabric.xdl\") (end column 14)"
+        },
+        "error": {
+          "actual": 0,
+          "expected": 2,
+          "injected_at": "Fabric.xdl:218",
+          "phase": "after",
+          "sample": 17,
+          "signal": "m0_rresp",
+          "stale": "Fabric.xdl:2:8: E_STALE_MAP: RTL map mismatch in sources for Fabric (changed input \"Fabric.xdl\") (end column 14)"
+        },
+        "owner": {
+          "actual": 0,
+          "expected": 1,
+          "injected_at": "Fabric.xdl:208",
+          "phase": "after",
+          "sample": 17,
+          "signal": "m0_rvalid",
+          "stale": "Fabric.xdl:2:8: E_STALE_MAP: RTL map mismatch in sources for Fabric (changed input \"Fabric.xdl\") (end column 14)"
+        },
+        "priority": {
+          "actual": 1,
+          "expected": 0,
+          "injected_at": "Fabric.xdl:157",
+          "phase": "after",
+          "sample": 200,
+          "signal": "s2_awvalid",
+          "stale": "Fabric.xdl:2:8: E_STALE_MAP: RTL map mismatch in sources for Fabric (changed input \"Fabric.xdl\") (end column 14)"
+        },
+        "rom_end": {
+          "actual": 1,
+          "expected": 0,
+          "injected_at": "Fabric.xdl:169",
+          "phase": "after",
+          "sample": 153,
+          "signal": "m1_rvalid",
+          "stale": "Fabric.xdl:2:8: E_STALE_MAP: RTL map mismatch in sources for Fabric (changed input \"Fabric.xdl\") (end column 14)"
+        },
+        "w_stall": {
+          "actual": 0,
+          "expected": 1,
+          "injected_at": "Fabric.xdl:215",
+          "phase": "after",
+          "sample": 7,
+          "signal": "s2_wvalid",
+          "stale": "Fabric.xdl:2:8: E_STALE_MAP: RTL map mismatch in sources for Fabric (changed input \"Fabric.xdl\") (end column 14)"
+        }
+      },
+      "files": {
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Fabric.xdl": "532b6d5319257478448fa90210ce1c82010a590e03e5e9ec065ddd3a1f506bf8"
+      },
+      "manifest_sha256": "aeb776eeaf489d43b364e501b7371ec4a5114e8a3441222a378ec4be35738d30",
+      "rtl": {
+        "sv": {
+          "cells": 1307,
+          "flip_flops": 336,
+          "rtl_bytes": 19854,
+          "sha256": "b08f554af7304a0514bc17a4d11a21976cf49fb8ca92011142872533a72083b2",
+          "structure": {
+            "axi_input_bits": 345,
+            "axi_output_bits": 415,
+            "paths": 0,
+            "registers": 336
+          }
+        },
+        "v": {
+          "cells": 1307,
+          "flip_flops": 336,
+          "rtl_bytes": 21162,
+          "sha256": "010cfd0eea1f62dd6ef58213efdfefcfab0785a9532a397fd4cc7767f9eee649",
+          "structure": {
+            "axi_input_bits": 345,
+            "axi_output_bits": 415,
+            "paths": 0,
+            "registers": 336
+          }
+        }
+      },
+      "samples": 310,
+      "vectors_sha256": "c86534703a7bce7353a9072d8ffe66eba260c7ae92002ca50ec882a0ada363ac"
+    },
+    "fixed": {
+      "bindings": 22,
+      "children": 3,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "competition": {
+          "max_gap": 10,
+          "max_wait": 71,
+          "order": [
+            "m0R",
+            "m0W",
+            "m0R",
+            "m0W",
+            "m0R",
+            "m0W",
+            "m1R",
+            "m1W",
+            "m1R",
+            "m1W",
+            "m1R",
+            "m1W"
+          ],
+          "rr_bound": null,
+          "waits": [
+            1,
+            11,
+            10,
+            10,
+            10,
+            10,
+            61,
+            71,
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "ports": {
+          "m0": {
+            "cancelled": {
+              "read": 1,
+              "write": 2
+            },
+            "first_valid_order": {
+              "aw_first": 2,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshake_order": {
+              "aw_first": 2,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshakes": {
+              "ar": 11,
+              "aw": 14,
+              "b": 12,
+              "r": 10,
+              "w": 13
+            },
+            "longest_stall": {
+              "ar": 19,
+              "aw": 20,
+              "b": 2,
+              "r": 2,
+              "w": 20
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 7,
+                "01": 0,
+                "10": 2,
+                "11": 3
+              },
+              "r": {
+                "00": 4,
+                "01": 0,
+                "10": 2,
+                "11": 4
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 29,
+              "aw": 39,
+              "b": 12,
+              "r": 7,
+              "w": 39
+            }
+          },
+          "m1": {
+            "cancelled": {
+              "read": 0,
+              "write": 1
+            },
+            "first_valid_order": {
+              "aw_first": 1,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshake_order": {
+              "aw_first": 1,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshakes": {
+              "ar": 10,
+              "aw": 12,
+              "b": 12,
+              "r": 10,
+              "w": 13
+            },
+            "longest_stall": {
+              "ar": 70,
+              "aw": 80,
+              "b": 2,
+              "r": 5,
+              "w": 80
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 6,
+                "01": 0,
+                "10": 2,
+                "11": 4
+              },
+              "r": {
+                "00": 4,
+                "01": 0,
+                "10": 2,
+                "11": 4
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 89,
+              "aw": 99,
+              "b": 10,
+              "r": 11,
+              "w": 99
+            }
+          },
+          "s0": {
+            "cancelled": {
+              "read": 0,
+              "write": 0
+            },
+            "first_valid_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshake_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshakes": {
+              "ar": 2,
+              "aw": 2,
+              "b": 2,
+              "r": 2,
+              "w": 2
+            },
+            "longest_stall": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              },
+              "r": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            }
+          },
+          "s1": {
+            "cancelled": {
+              "read": 0,
+              "write": 0
+            },
+            "first_valid_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshake_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshakes": {
+              "ar": 2,
+              "aw": 2,
+              "b": 2,
+              "r": 2,
+              "w": 2
+            },
+            "longest_stall": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              },
+              "r": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            }
+          },
+          "s2": {
+            "cancelled": {
+              "read": 0,
+              "write": 1
+            },
+            "first_valid_order": {
+              "aw_first": 0,
+              "together": 13,
+              "w_first": 0
+            },
+            "handshake_order": {
+              "aw_first": 3,
+              "together": 2,
+              "w_first": 8
+            },
+            "handshakes": {
+              "ar": 9,
+              "aw": 14,
+              "b": 13,
+              "r": 9,
+              "w": 13
+            },
+            "longest_stall": {
+              "ar": 2,
+              "aw": 2,
+              "b": 0,
+              "r": 0,
+              "w": 2
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 11,
+                "01": 0,
+                "10": 2,
+                "11": 0
+              },
+              "r": {
+                "00": 6,
+                "01": 0,
+                "10": 3,
+                "11": 0
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 14,
+              "aw": 16,
+              "b": 0,
+              "r": 0,
+              "w": 8
+            }
+          }
+        },
+        "samples": 310
+      },
+      "files": {
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Fabric.xdl": "114f5929381b9a7868c086412171573db670041a0175dbfca47b7b229fb3f7a3"
+      },
+      "manifest_sha256": "4a4ec442d4f97a75d0d3e3d066ef052b1921cfd2da956700ca425f7e72dcf266",
+      "rtl": {
+        "sv": {
+          "cells": 1301,
+          "flip_flops": 335,
+          "rtl_bytes": 19854,
+          "sha256": "56acbd2fac205db63517ead7ea5b909fd86fe8e83d32cf7d0cedd03aa2f5835c",
+          "structure": {
+            "axi_input_bits": 345,
+            "axi_output_bits": 415,
+            "paths": 0,
+            "registers": 335
+          }
+        },
+        "v": {
+          "cells": 1301,
+          "flip_flops": 335,
+          "rtl_bytes": 21162,
+          "sha256": "b40c327a35db9ac86bde85f7975c0c34e2719494e9d27598ff087e2dcdf52db8",
+          "structure": {
+            "axi_input_bits": 345,
+            "axi_output_bits": 415,
+            "paths": 0,
+            "registers": 335
+          }
+        }
+      },
+      "samples": 310,
+      "vectors_sha256": "2c3a2d5b92a3db03cb9a113b8cecdc64136bf5232172c94fb53ff3c09aee4411"
+    },
+    "moved": {
+      "bindings": 22,
+      "children": 3,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "competition": {
+          "max_gap": 10,
+          "max_wait": 31,
+          "order": [
+            "m0R",
+            "m1R",
+            "m0W",
+            "m1W",
+            "m0R",
+            "m1R",
+            "m0W",
+            "m1W",
+            "m0R",
+            "m1R",
+            "m0W",
+            "m1W"
+          ],
+          "rr_bound": 40,
+          "waits": [
+            1,
+            11,
+            21,
+            31,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ]
+        },
+        "ports": {
+          "m0": {
+            "cancelled": {
+              "read": 1,
+              "write": 2
+            },
+            "first_valid_order": {
+              "aw_first": 2,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshake_order": {
+              "aw_first": 2,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshakes": {
+              "ar": 11,
+              "aw": 14,
+              "b": 12,
+              "r": 10,
+              "w": 13
+            },
+            "longest_stall": {
+              "ar": 39,
+              "aw": 39,
+              "b": 2,
+              "r": 2,
+              "w": 39
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 7,
+                "01": 0,
+                "10": 2,
+                "11": 3
+              },
+              "r": {
+                "00": 4,
+                "01": 0,
+                "10": 2,
+                "11": 4
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 49,
+              "aw": 69,
+              "b": 12,
+              "r": 7,
+              "w": 69
+            }
+          },
+          "m1": {
+            "cancelled": {
+              "read": 0,
+              "write": 1
+            },
+            "first_valid_order": {
+              "aw_first": 1,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshake_order": {
+              "aw_first": 1,
+              "together": 10,
+              "w_first": 1
+            },
+            "handshakes": {
+              "ar": 10,
+              "aw": 12,
+              "b": 12,
+              "r": 10,
+              "w": 13
+            },
+            "longest_stall": {
+              "ar": 39,
+              "aw": 40,
+              "b": 2,
+              "r": 5,
+              "w": 40
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 6,
+                "01": 0,
+                "10": 2,
+                "11": 4
+              },
+              "r": {
+                "00": 4,
+                "01": 0,
+                "10": 2,
+                "11": 4
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 59,
+              "aw": 79,
+              "b": 10,
+              "r": 11,
+              "w": 79
+            }
+          },
+          "s0": {
+            "cancelled": {
+              "read": 0,
+              "write": 0
+            },
+            "first_valid_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshake_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshakes": {
+              "ar": 2,
+              "aw": 2,
+              "b": 2,
+              "r": 2,
+              "w": 2
+            },
+            "longest_stall": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              },
+              "r": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            }
+          },
+          "s1": {
+            "cancelled": {
+              "read": 0,
+              "write": 0
+            },
+            "first_valid_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshake_order": {
+              "aw_first": 0,
+              "together": 2,
+              "w_first": 0
+            },
+            "handshakes": {
+              "ar": 2,
+              "aw": 2,
+              "b": 2,
+              "r": 2,
+              "w": 2
+            },
+            "longest_stall": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              },
+              "r": {
+                "00": 1,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 0,
+              "aw": 0,
+              "b": 0,
+              "r": 0,
+              "w": 0
+            }
+          },
+          "s2": {
+            "cancelled": {
+              "read": 0,
+              "write": 1
+            },
+            "first_valid_order": {
+              "aw_first": 0,
+              "together": 13,
+              "w_first": 0
+            },
+            "handshake_order": {
+              "aw_first": 6,
+              "together": 2,
+              "w_first": 5
+            },
+            "handshakes": {
+              "ar": 9,
+              "aw": 14,
+              "b": 13,
+              "r": 9,
+              "w": 13
+            },
+            "longest_stall": {
+              "ar": 2,
+              "aw": 2,
+              "b": 0,
+              "r": 0,
+              "w": 2
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 11,
+                "01": 0,
+                "10": 2,
+                "11": 0
+              },
+              "r": {
+                "00": 6,
+                "01": 0,
+                "10": 3,
+                "11": 0
+              }
+            },
+            "samples": 310,
+            "stalls": {
+              "ar": 14,
+              "aw": 10,
+              "b": 0,
+              "r": 0,
+              "w": 14
+            }
+          }
+        },
+        "samples": 310
+      },
+      "files": {
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Fabric.xdl": "48cb533081830599ae3940bd62326b600ddfb4b21158015cf94864971edab72e"
+      },
+      "manifest_sha256": "80e64f2ed3af3995eb04d9a9118501ad09a16d23bb0d1e087387a90ac70f4ebe",
+      "rtl": {
+        "sv": {
+          "cells": 1314,
+          "flip_flops": 336,
+          "rtl_bytes": 19854,
+          "sha256": "5ab48f0fb0adab9ffa79743d56f8eed12efe3338d44ad20507e7992ab6bd62d5",
+          "structure": {
+            "axi_input_bits": 345,
+            "axi_output_bits": 415,
+            "paths": 0,
+            "registers": 336
+          }
+        },
+        "v": {
+          "cells": 1314,
+          "flip_flops": 336,
+          "rtl_bytes": 21162,
+          "sha256": "fb20e0c788ea569a899564a0b7470db22598e23868db5199687a69c50d69f86a",
+          "structure": {
+            "axi_input_bits": 345,
+            "axi_output_bits": 415,
+            "paths": 0,
+            "registers": 336
+          }
+        }
+      },
+      "samples": 310,
+      "vectors_sha256": "16a7b9fdffdd414f1f3d0a216468fefa2db80f45c73e1cee145d49a83d5b4a53"
+    },
+    "single": {
+      "bindings": 11,
+      "children": 2,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "competition": {
+          "max_gap": 10,
+          "max_wait": 11,
+          "order": [
+            "m0R",
+            "m0W",
+            "m0R",
+            "m0W",
+            "m0R",
+            "m0W"
+          ],
+          "rr_bound": 20,
+          "waits": [
+            1,
+            11,
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "ports": {
+          "m0": {
+            "cancelled": {
+              "read": 1,
+              "write": 2
+            },
+            "first_valid_order": {
+              "aw_first": 2,
+              "together": 11,
+              "w_first": 1
+            },
+            "handshake_order": {
+              "aw_first": 2,
+              "together": 11,
+              "w_first": 1
+            },
+            "handshakes": {
+              "ar": 12,
+              "aw": 15,
+              "b": 13,
+              "r": 11,
+              "w": 14
+            },
+            "longest_stall": {
+              "ar": 19,
+              "aw": 20,
+              "b": 2,
+              "r": 5,
+              "w": 20
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 7,
+                "01": 0,
+                "10": 1,
+                "11": 5
+              },
+              "r": {
+                "00": 4,
+                "01": 0,
+                "10": 1,
+                "11": 6
+              }
+            },
+            "samples": 178,
+            "stalls": {
+              "ar": 29,
+              "aw": 39,
+              "b": 12,
+              "r": 12,
+              "w": 39
+            }
+          },
+          "s0": {
+            "cancelled": {
+              "read": 0,
+              "write": 1
+            },
+            "first_valid_order": {
+              "aw_first": 0,
+              "together": 8,
+              "w_first": 0
+            },
+            "handshake_order": {
+              "aw_first": 3,
+              "together": 2,
+              "w_first": 3
+            },
+            "handshakes": {
+              "ar": 6,
+              "aw": 9,
+              "b": 8,
+              "r": 6,
+              "w": 8
+            },
+            "longest_stall": {
+              "ar": 2,
+              "aw": 2,
+              "b": 0,
+              "r": 0,
+              "w": 2
+            },
+            "resets": 6,
+            "responses": {
+              "b": {
+                "00": 7,
+                "01": 0,
+                "10": 1,
+                "11": 0
+              },
+              "r": {
+                "00": 4,
+                "01": 0,
+                "10": 2,
+                "11": 0
+              }
+            },
+            "samples": 178,
+            "stalls": {
+              "ar": 8,
+              "aw": 6,
+              "b": 0,
+              "r": 0,
+              "w": 8
+            }
+          }
+        },
+        "samples": 178
+      },
+      "files": {
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "Fabric.xdl": "add3e27b09724d4c30fb1b99d3b0809c4e66533b8140139437ab77261bf1629b"
+      },
+      "manifest_sha256": "00f4889b7c68af58723c3d16ed0ecb578fe60c5dcb4399a5213f8784a7cc2894",
+      "rtl": {
+        "sv": {
+          "cells": 623,
+          "flip_flops": 222,
+          "rtl_bytes": 13157,
+          "sha256": "4de4651c55f3b9244e16c482d0d5099a4961c4fdf970612760cdabb4afd6376c",
+          "structure": {
+            "axi_input_bits": 152,
+            "axi_output_bits": 152,
+            "paths": 0,
+            "registers": 222
+          }
+        },
+        "v": {
+          "cells": 623,
+          "flip_flops": 222,
+          "rtl_bytes": 14386,
+          "sha256": "c29ead109266a7af8769f188026eabb9437d894e180c3024a064c41f1d321618",
+          "structure": {
+            "axi_input_bits": 152,
+            "axi_output_bits": 152,
+            "paths": 0,
+            "registers": 222
+          }
+        }
+      },
+      "samples": 178,
+      "vectors_sha256": "4c63c86f4165d9dda718737e735adc3115ec4f5f9e3606fdc96d12ee947e83ef"
+    }
+  },
+  "quick": false,
+  "tools": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ]
+}

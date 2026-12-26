@@ -55,6 +55,6 @@
 
 ## 对 XDL 的反馈与下一步
 
-四份 XDL 共 247 行，`AxiLoop` 手写 19 条 AXI 连接，`CoreAxi` 另连 12 条本地信号。漏接 AWVALID、接反方向和 WSTRB 位宽错误由编译器拒绝，可定位接收实例和定义。把 AWADDR 接到 ARADDR 仍可编译，[映射](stage-rtl-map.md)结合独立接线表在 `AxiLoop.xdl` 第 22 行指出 `AxiLoop.device.awaddr` 应接 `AxiLoop.bridge.awaddr`。当前类型诊断还不能自动表达两端的协议角色。R4b 先用单主单从与多主多从的实际接线比较端口组及方向反转需求，保留逐字段重映射和可追溯的源位置。
+四份 XDL 共 247 行，`AxiLoop` 手写 19 条 AXI 连接，`CoreAxi` 另连 12 条本地信号。漏接 AWVALID、接反方向和 WSTRB 位宽错误由编译器拒绝，可定位接收实例和定义。把 AWADDR 接到 ARADDR 仍可编译，[映射](stage-rtl-map.md)结合独立接线表在 `AxiLoop.xdl` 第 22 行指出 `AxiLoop.device.awaddr` 应接 `AxiLoop.bridge.awaddr`。当前类型诊断还不能自动表达两端的协议角色。[R4b 的实际接线](stage-r4b.md#故障与语言反馈)已补充端点身份和非零偏移反例，相关要求汇总在[接口设计反馈](rv32-plan.md#接口设计反馈)。
 
-本轮 23 项专项单测通过，仓库 `experiments` 下已跟踪的 Python 单测共 410 项通过，Rust 的接线、层次仿真、RTL 与映射相关 16 项通过。R1 端点和 [R3 完整回归](stage-r3.md)已重跑，包含 Sail、PicoRV32 和六条执行路径各 8,044 拍。外部参考仅覆盖 R3 共同范围。未对 AXI 做形式证明、吞吐排名或器件 STA。下一步按[路线图](roadmap.md#实施顺序与依赖)进入 R4b，做参数化互连、地址冲突与响应归属检查，并加入 S 档工程。
+本轮 23 项专项单测通过，仓库 `experiments` 下已跟踪的 Python 单测共 410 项通过，Rust 的接线、层次仿真、RTL 与映射相关 16 项通过。R1 端点和 [R3 完整回归](stage-r3.md)已重跑，包含 Sail、PicoRV32 和六条执行路径各 8,044 拍。外部参考仅覆盖 R3 共同范围。未对 AXI 做形式证明、吞吐排名或器件 STA。后续参数化互连、地址冲突和响应归属检查见 [R4b 与 S 档工程](stage-r4b.md)。
