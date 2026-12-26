@@ -1,0 +1,32 @@
+// Fabric decodes the entire 16-byte window. Rebase its offset for AxiDevice.
+module Bank(
+    in clk: clock, in rst: bit,
+    in awvalid: bit, out awready: bit, in awaddr: uint[32], in awprot: uint[3],
+    in wvalid: bit, out wready: bit, in wdata: uint[32], in wstrb: uint[4],
+    out bvalid: bit, in bready: bit, out bresp: uint[2],
+    in arvalid: bit, out arready: bit, in araddr: uint[32], in arprot: uint[3],
+    out rvalid: bit, in rready: bit, out rdata: uint[32], out rresp: uint[2],
+    out image: uint[32], out effects: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        let local_aw = (awaddr & 15) | 4096
+        let local_ar = (araddr & 15) | 4096
+        inst device = AxiDevice(
+            clk = clk, rst = rst,
+            awvalid = awvalid, awaddr = local_aw, awprot = awprot,
+            wvalid = wvalid, wdata = wdata, wstrb = wstrb, bready = bready,
+            arvalid = arvalid, araddr = local_ar, arprot = arprot, rready = rready
+        )
+
+        drive awready = device.awready
+        drive wready = device.wready
+        drive bvalid = device.bvalid
+        drive bresp = device.bresp
+        drive arready = device.arready
+        drive rvalid = device.rvalid
+        drive rdata = device.rdata
+        drive rresp = device.rresp
+        drive image = device.image
+        drive effects = device.effects
+    }
+}
