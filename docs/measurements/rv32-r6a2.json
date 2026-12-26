@@ -1,0 +1,1666 @@
+{
+  "binaries": {
+    "interpreter": "a4b8e1dfbfcf43d1f3b4b7fde175c2caba65aef7f2912c9e65a074e4a51a2f0d",
+    "orc": "87c7200060c97eb40dbb14587e9dadae21390ef34e0a806c0b83a3679246ec14"
+  },
+  "projects": {
+    "irq": {
+      "bindings": {
+        "apb_fields": 100,
+        "apb_remaps": 20,
+        "apb_slots": 10,
+        "axi_fields": 19,
+        "fabric_bindings": 41,
+        "local_fields": 12
+      },
+      "children": 28,
+      "counts": {
+        "children": 28,
+        "clock_bindings": 24,
+        "clock_domains": 1,
+        "copies": {
+          "Alu32": 1,
+          "ApbGpio": 1,
+          "ApbI2c": 1,
+          "ApbIrq": 1,
+          "ApbMsip": 1,
+          "ApbMtime": 1,
+          "ApbPwm": 1,
+          "ApbSpi": 1,
+          "ApbTimer": 1,
+          "ApbUart": 1,
+          "ApbWatchdog": 1,
+          "AxiApb": 1,
+          "AxiBridge$CLEAR_WORD$1025": 1,
+          "AxiInbox": 3,
+          "BusGrant$MODE$1": 1,
+          "CoreAxi": 1,
+          "CoreFabric": 1,
+          "Decode32": 1,
+          "Fabric": 1,
+          "Fifo2$W$8": 1,
+          "Imm32": 1,
+          "IrqCore32": 1,
+          "IrqCsr": 1,
+          "Lane32": 1,
+          "Mcu": 1,
+          "RegFile": 1,
+          "UartTx$DIV$4": 1
+        },
+        "definitions": 27,
+        "depth": 4,
+        "files": 27,
+        "max_ref_fanout": 35,
+        "memory_bits": 0,
+        "nodes": 5634,
+        "path_bytes": 403,
+        "register_bits": 2529,
+        "registers": 167,
+        "signals": 1786,
+        "simulation_signals": 1383,
+        "source": "Mcu.soc.core.cpu.dec.f3",
+        "specializations": 27,
+        "sta": "not_run",
+        "timing_constraints": 1,
+        "unconstrained_io": 154
+      },
+      "decode": {
+        "base": 4096,
+        "reply_arms": 30,
+        "selects": 10
+      },
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "firmware": {
+        "elf_sha256": "7b92b00a3402183d6f230e9fe741df4bffbc8afdecd5ecba039343a61b2b0a44",
+        "entry": 2147483648,
+        "exit_addr": 2147484672,
+        "handler": 2147484160,
+        "image_bytes": 680,
+        "image_sha256": "c938e80f04da16a0599a74d0390b810433459540b7cf15290a5cf47c64685756",
+        "io_base": 4096,
+        "polling": false,
+        "sources": {
+          "devices.S": "8f675d48dab1f0988c4a1d6745d59e1ea24cddedee61be89fb1de50695f916bd",
+          "link.ld": "df361cbaff038a52b583d055e3d3a3919c837844368d5aafc30e13c3cafe2137"
+        },
+        "tools": [
+          "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "Ubuntu LLD 21.1.8 (compatible with GNU linkers)",
+          "llvm-objcopy, compatible with GNU objcopy"
+        ]
+      },
+      "interactive": [
+        "interpreter",
+        "orc"
+      ],
+      "manifest_sha256": "6ff884f722bac33fab1ab99ca2b89b1c7e8583e6530302e6de4a19eb5db0ffac",
+      "narrow_claim": {
+        "mcause": 5,
+        "mtval": 4217,
+        "pc": 2147484212,
+        "sample": 544,
+        "vectors_sha256": "7824880c1ae74eb1b2e817ea16a8e6d694634c4d6e91922bfe0bdba918bbd5cd"
+      },
+      "observations": {
+        "apb": {
+          "cancelled": 0,
+          "errors": 0,
+          "longest_stall": 0,
+          "reads": 8,
+          "setups": 21,
+          "stalls": 0,
+          "writes": 13
+        },
+        "commits": 166,
+        "devices": {
+          "claims": [
+            548,
+            855,
+            1102
+          ],
+          "completions": [
+            662,
+            909,
+            1156
+          ],
+          "gpio_rises": [
+            288,
+            857
+          ],
+          "ids": [
+            1,
+            2,
+            2
+          ],
+          "msip": [
+            187,
+            1358
+          ],
+          "mtip": [
+            259,
+            1569
+          ],
+          "polls": 2,
+          "read_at": 602,
+          "ready_at": 343,
+          "rx_at": 303,
+          "tx_at": 286
+        },
+        "entries": [
+          416,
+          723,
+          970,
+          1217,
+          1419
+        ],
+        "handlers": [
+          425,
+          732,
+          979,
+          1226,
+          1428
+        ],
+        "ports": {
+          "m0": 199,
+          "m1": 0,
+          "s0": 166,
+          "s1": 12,
+          "s2": 21
+        },
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "resume": 1665,
+        "resume_pc": 2147483904,
+        "returns": [
+          722,
+          969,
+          1216,
+          1418,
+          1656
+        ]
+      },
+      "rtl": {
+        "sv": {
+          "cells": 12742,
+          "flip_flops": 2347,
+          "rtl_bytes": 146438,
+          "sha256": "6771bb15c8a5bcd27b6746beaf6db7c5f7aa35c970dc5827fe4c982ec0a17533",
+          "structure": {
+            "axi_input_bits": 193,
+            "axi_output_bits": 263,
+            "paths": 0,
+            "registers": 2347
+          }
+        },
+        "v": {
+          "cells": 12742,
+          "flip_flops": 2347,
+          "rtl_bytes": 172066,
+          "sha256": "f402b8f15c0848f668b397658e17bb3aedbe3eda367dbb8a6fc7d0663c2fea90",
+          "structure": {
+            "axi_input_bits": 193,
+            "axi_output_bits": 263,
+            "paths": 0,
+            "registers": 2347
+          }
+        }
+      },
+      "samples": 1761,
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "ApbGpio.xdl": "016c8781314fae1947c6f93d831cd0616eacea7f9b3e337fa6e060aed0b0fbc5",
+        "ApbI2c.xdl": "3a8c846cd9d675c399c58da7d563dcf6b728fc7ae61be51aa6cbd33927da0081",
+        "ApbIrq.xdl": "56d0bfcd7f4f443dfa5ad1108c40072ae8bf6415ce25e07caf57c0c5ca835e42",
+        "ApbMsip.xdl": "72f3e15c392f8a9f12753431b6a007a75f06157edd05efd1ed794654a899c02f",
+        "ApbMtime.xdl": "6e8048de3d9c282b572a62e37327338fc2f5220ce537889a09715775dc17e54d",
+        "ApbPwm.xdl": "1ff5be06f6b65b53d0038ed4149f0354c181a9c569843d3ac959b86ab9e21971",
+        "ApbSpi.xdl": "f857b14d0a8235e3a7ddf5e892d82a611bc4a7ac71d40ab97cd2adaee3c9c7d6",
+        "ApbTimer.xdl": "b1254b7362be6d096c84a3aa0b503e2688de97aecdf4e6007f40faa9b6386c8f",
+        "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+        "ApbWatchdog.xdl": "3ecec1e2bcd9dfc3198009b5f009d1485d32e4f0e7d3fdd28fabad2e6680661f",
+        "AxiApb.xdl": "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede",
+        "AxiBridge.xdl": "92c2dd2bcd8c2cc9c682a36e955937b5642fc5851fc72c9106a047c3358faa9b",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "CoreAxi.xdl": "da352a51df5828e2822869f192b853acd7f6000194047389abea50f8d9ba4721",
+        "CoreFabric.xdl": "e04391ad2a5c8b8851e10968f07b0789058facb1fc408b2ad367ba747cd5a828",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Fabric.xdl": "9b65895fc8ff54af9a3e8c340e701a0345d7708e4e434298e3eec3afa71485d2",
+        "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+        "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "Mcu.xdl": "c6e0f359d034bbe4652529f598966fe1c1bec6dcec035ece106ce166d8cc11d6",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+      },
+      "vectors_sha256": "b9d5665ad01908ff8f1b1a0b83470efd42c259319f146502ebdda8225364be39"
+    },
+    "moved": {
+      "bindings": {
+        "apb_fields": 100,
+        "apb_remaps": 20,
+        "apb_slots": 10,
+        "axi_fields": 19,
+        "fabric_bindings": 41,
+        "local_fields": 12
+      },
+      "children": 28,
+      "counts": {
+        "children": 28,
+        "clock_bindings": 24,
+        "clock_domains": 1,
+        "copies": {
+          "Alu32": 1,
+          "ApbGpio": 1,
+          "ApbI2c": 1,
+          "ApbIrq": 1,
+          "ApbMsip": 1,
+          "ApbMtime": 1,
+          "ApbPwm": 1,
+          "ApbSpi": 1,
+          "ApbTimer": 1,
+          "ApbUart": 1,
+          "ApbWatchdog": 1,
+          "AxiApb": 1,
+          "AxiBridge$CLEAR_WORD$2049": 1,
+          "AxiInbox": 3,
+          "BusGrant$MODE$1": 1,
+          "CoreAxi": 1,
+          "CoreFabric": 1,
+          "Decode32": 1,
+          "Fabric": 1,
+          "Fifo2$W$8": 1,
+          "Imm32": 1,
+          "IrqCore32": 1,
+          "IrqCsr": 1,
+          "Lane32": 1,
+          "Mcu": 1,
+          "RegFile": 1,
+          "UartTx$DIV$4": 1
+        },
+        "definitions": 27,
+        "depth": 4,
+        "files": 27,
+        "max_ref_fanout": 35,
+        "memory_bits": 0,
+        "nodes": 5634,
+        "path_bytes": 403,
+        "register_bits": 2529,
+        "registers": 167,
+        "signals": 1786,
+        "simulation_signals": 1383,
+        "source": "Mcu.soc.core.cpu.dec.f3",
+        "specializations": 27,
+        "sta": "not_run",
+        "timing_constraints": 1,
+        "unconstrained_io": 154
+      },
+      "decode": {
+        "base": 8192,
+        "reply_arms": 30,
+        "selects": 10
+      },
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "firmware": {
+        "elf_sha256": "eeccf7422a380124e50ecb1675cd898142c07f064d9ba75bc01aa36c1f7909b6",
+        "entry": 2147483648,
+        "exit_addr": 2147484672,
+        "handler": 2147484160,
+        "image_bytes": 680,
+        "image_sha256": "e6f6e77f8e528cc91f367051bb280cfb38a2c5a68709ce71085b2d8a3ce60988",
+        "io_base": 8192,
+        "polling": false,
+        "sources": {
+          "devices.S": "8f675d48dab1f0988c4a1d6745d59e1ea24cddedee61be89fb1de50695f916bd",
+          "link.ld": "df361cbaff038a52b583d055e3d3a3919c837844368d5aafc30e13c3cafe2137"
+        },
+        "tools": [
+          "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "Ubuntu LLD 21.1.8 (compatible with GNU linkers)",
+          "llvm-objcopy, compatible with GNU objcopy"
+        ]
+      },
+      "interactive": [
+        "interpreter",
+        "orc"
+      ],
+      "manifest_sha256": "cd81dd0fb0c0e0e2f2ac90f21920abda7ac31416f27c009cdb72fa03d74ec5dd",
+      "narrow_claim": {
+        "mcause": 5,
+        "mtval": 8313,
+        "pc": 2147484212,
+        "sample": 544,
+        "vectors_sha256": "94057ac4781523a69e200169b0e2abf4083e3dd18c61e9dc23b70ad994d5c60d"
+      },
+      "observations": {
+        "apb": {
+          "cancelled": 0,
+          "errors": 0,
+          "longest_stall": 0,
+          "reads": 8,
+          "setups": 21,
+          "stalls": 0,
+          "writes": 13
+        },
+        "commits": 166,
+        "devices": {
+          "claims": [
+            548,
+            855,
+            1102
+          ],
+          "completions": [
+            662,
+            909,
+            1156
+          ],
+          "gpio_rises": [
+            288,
+            857
+          ],
+          "ids": [
+            1,
+            2,
+            2
+          ],
+          "msip": [
+            187,
+            1358
+          ],
+          "mtip": [
+            259,
+            1569
+          ],
+          "polls": 2,
+          "read_at": 602,
+          "ready_at": 343,
+          "rx_at": 303,
+          "tx_at": 286
+        },
+        "entries": [
+          416,
+          723,
+          970,
+          1217,
+          1419
+        ],
+        "handlers": [
+          425,
+          732,
+          979,
+          1226,
+          1428
+        ],
+        "ports": {
+          "m0": 199,
+          "m1": 0,
+          "s0": 166,
+          "s1": 12,
+          "s2": 21
+        },
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "resume": 1665,
+        "resume_pc": 2147483904,
+        "returns": [
+          722,
+          969,
+          1216,
+          1418,
+          1656
+        ]
+      },
+      "rtl": {
+        "sv": {
+          "cells": 12743,
+          "flip_flops": 2347,
+          "rtl_bytes": 146439,
+          "sha256": "ab838d64e8af76dcaa2eb8d3299d1df6ea57fbd893dfedb6ea6ef2d3be6d01b8",
+          "structure": {
+            "axi_input_bits": 193,
+            "axi_output_bits": 263,
+            "paths": 0,
+            "registers": 2347
+          }
+        },
+        "v": {
+          "cells": 12743,
+          "flip_flops": 2347,
+          "rtl_bytes": 172067,
+          "sha256": "8af3d95a15a16551d5ab5fcf98e809e3d8cc90387f2b555d654d2d814936d884",
+          "structure": {
+            "axi_input_bits": 193,
+            "axi_output_bits": 263,
+            "paths": 0,
+            "registers": 2347
+          }
+        }
+      },
+      "samples": 1761,
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "ApbGpio.xdl": "016c8781314fae1947c6f93d831cd0616eacea7f9b3e337fa6e060aed0b0fbc5",
+        "ApbI2c.xdl": "3a8c846cd9d675c399c58da7d563dcf6b728fc7ae61be51aa6cbd33927da0081",
+        "ApbIrq.xdl": "56d0bfcd7f4f443dfa5ad1108c40072ae8bf6415ce25e07caf57c0c5ca835e42",
+        "ApbMsip.xdl": "72f3e15c392f8a9f12753431b6a007a75f06157edd05efd1ed794654a899c02f",
+        "ApbMtime.xdl": "6e8048de3d9c282b572a62e37327338fc2f5220ce537889a09715775dc17e54d",
+        "ApbPwm.xdl": "1ff5be06f6b65b53d0038ed4149f0354c181a9c569843d3ac959b86ab9e21971",
+        "ApbSpi.xdl": "f857b14d0a8235e3a7ddf5e892d82a611bc4a7ac71d40ab97cd2adaee3c9c7d6",
+        "ApbTimer.xdl": "b1254b7362be6d096c84a3aa0b503e2688de97aecdf4e6007f40faa9b6386c8f",
+        "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+        "ApbWatchdog.xdl": "3ecec1e2bcd9dfc3198009b5f009d1485d32e4f0e7d3fdd28fabad2e6680661f",
+        "AxiApb.xdl": "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede",
+        "AxiBridge.xdl": "c3324e6819d154b0e00b66f6b4b8957196226ba0611600bc78736b41d93ed63e",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "CoreAxi.xdl": "1b0af390e3391989e18777b6822b8e50aba8ab20c9278b917c3c402cb7f36bd6",
+        "CoreFabric.xdl": "e04391ad2a5c8b8851e10968f07b0789058facb1fc408b2ad367ba747cd5a828",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Fabric.xdl": "84fcafa0b48173a8ca0e1aa5668ebfe7b8e830d3450170015b704268b214f0ca",
+        "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+        "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "Mcu.xdl": "e797e2373e8d69d762c783fde20b6857b22294a0579639df5021106bf085b06c",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+      },
+      "vectors_sha256": "065a8a775cf942c00816a981e7cd80b0380fe146e8fc7fdf8b5f7eddc9fee0c9"
+    },
+    "poll": {
+      "bindings": {
+        "apb_fields": 100,
+        "apb_remaps": 20,
+        "apb_slots": 10,
+        "axi_fields": 19,
+        "fabric_bindings": 41,
+        "local_fields": 12
+      },
+      "children": 28,
+      "counts": {
+        "children": 28,
+        "clock_bindings": 24,
+        "clock_domains": 1,
+        "copies": {
+          "Alu32": 1,
+          "ApbGpio": 1,
+          "ApbI2c": 1,
+          "ApbIrq": 1,
+          "ApbMsip": 1,
+          "ApbMtime": 1,
+          "ApbPwm": 1,
+          "ApbSpi": 1,
+          "ApbTimer": 1,
+          "ApbUart": 1,
+          "ApbWatchdog": 1,
+          "AxiApb": 1,
+          "AxiBridge$CLEAR_WORD$1025": 1,
+          "AxiInbox": 3,
+          "BusGrant$MODE$1": 1,
+          "CoreAxi": 1,
+          "CoreFabric": 1,
+          "Decode32": 1,
+          "Fabric": 1,
+          "Fifo2$W$8": 1,
+          "Imm32": 1,
+          "IrqCore32": 1,
+          "IrqCsr": 1,
+          "Lane32": 1,
+          "Mcu": 1,
+          "RegFile": 1,
+          "UartTx$DIV$4": 1
+        },
+        "definitions": 27,
+        "depth": 4,
+        "files": 27,
+        "max_ref_fanout": 35,
+        "memory_bits": 0,
+        "nodes": 5634,
+        "path_bytes": 403,
+        "register_bits": 2529,
+        "registers": 167,
+        "signals": 1786,
+        "simulation_signals": 1383,
+        "source": "Mcu.soc.core.cpu.dec.f3",
+        "specializations": 27,
+        "sta": "not_run",
+        "timing_constraints": 1,
+        "unconstrained_io": 154
+      },
+      "decode": {
+        "base": 4096,
+        "reply_arms": 30,
+        "selects": 10
+      },
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "firmware": {
+        "elf_sha256": "238155e6bf0f3d839f0a19e38aaa251e70838f8c46f5da133d186f6c4a1ab44f",
+        "entry": 2147483648,
+        "exit_addr": 2147484672,
+        "handler": 2147484160,
+        "image_bytes": 696,
+        "image_sha256": "f4ca49e8bf7d6d4915c03699931895eb96768529554a16c881e3c959ef0d2706",
+        "io_base": 4096,
+        "polling": true,
+        "sources": {
+          "devices.S": "8f675d48dab1f0988c4a1d6745d59e1ea24cddedee61be89fb1de50695f916bd",
+          "link.ld": "df361cbaff038a52b583d055e3d3a3919c837844368d5aafc30e13c3cafe2137"
+        },
+        "tools": [
+          "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "Ubuntu LLD 21.1.8 (compatible with GNU linkers)",
+          "llvm-objcopy, compatible with GNU objcopy"
+        ]
+      },
+      "interactive": [
+        "interpreter",
+        "orc"
+      ],
+      "manifest_sha256": "702de702ad80bb2f0705b22210a4ed397d4c1d5b5381a7567ba23f88e3ee648f",
+      "observations": {
+        "apb": {
+          "cancelled": 0,
+          "errors": 0,
+          "longest_stall": 0,
+          "reads": 8,
+          "setups": 21,
+          "stalls": 0,
+          "writes": 13
+        },
+        "commits": 160,
+        "devices": {
+          "claims": [
+            511,
+            790,
+            1009
+          ],
+          "completions": [
+            625,
+            844,
+            1063
+          ],
+          "gpio_rises": [
+            288,
+            792
+          ],
+          "ids": [
+            1,
+            2,
+            2
+          ],
+          "msip": [
+            187,
+            1264
+          ],
+          "mtip": [
+            259,
+            1501
+          ],
+          "polls": 2,
+          "read_at": 565,
+          "ready_at": 343,
+          "rx_at": 303,
+          "tx_at": 286
+        },
+        "entries": [],
+        "handlers": [
+          424,
+          703,
+          922,
+          1141,
+          1342
+        ],
+        "ports": {
+          "m0": 193,
+          "m1": 0,
+          "s0": 160,
+          "s1": 12,
+          "s2": 21
+        },
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "resume": 1606,
+        "resume_pc": 2147483904,
+        "returns": []
+      },
+      "rtl": {
+        "sv": {
+          "cells": 12742,
+          "flip_flops": 2347,
+          "rtl_bytes": 146438,
+          "sha256": "6771bb15c8a5bcd27b6746beaf6db7c5f7aa35c970dc5827fe4c982ec0a17533",
+          "structure": {
+            "axi_input_bits": 193,
+            "axi_output_bits": 263,
+            "paths": 0,
+            "registers": 2347
+          }
+        },
+        "v": {
+          "cells": 12742,
+          "flip_flops": 2347,
+          "rtl_bytes": 172066,
+          "sha256": "f402b8f15c0848f668b397658e17bb3aedbe3eda367dbb8a6fc7d0663c2fea90",
+          "structure": {
+            "axi_input_bits": 193,
+            "axi_output_bits": 263,
+            "paths": 0,
+            "registers": 2347
+          }
+        }
+      },
+      "samples": 1702,
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "ApbGpio.xdl": "016c8781314fae1947c6f93d831cd0616eacea7f9b3e337fa6e060aed0b0fbc5",
+        "ApbI2c.xdl": "3a8c846cd9d675c399c58da7d563dcf6b728fc7ae61be51aa6cbd33927da0081",
+        "ApbIrq.xdl": "56d0bfcd7f4f443dfa5ad1108c40072ae8bf6415ce25e07caf57c0c5ca835e42",
+        "ApbMsip.xdl": "72f3e15c392f8a9f12753431b6a007a75f06157edd05efd1ed794654a899c02f",
+        "ApbMtime.xdl": "6e8048de3d9c282b572a62e37327338fc2f5220ce537889a09715775dc17e54d",
+        "ApbPwm.xdl": "1ff5be06f6b65b53d0038ed4149f0354c181a9c569843d3ac959b86ab9e21971",
+        "ApbSpi.xdl": "f857b14d0a8235e3a7ddf5e892d82a611bc4a7ac71d40ab97cd2adaee3c9c7d6",
+        "ApbTimer.xdl": "b1254b7362be6d096c84a3aa0b503e2688de97aecdf4e6007f40faa9b6386c8f",
+        "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+        "ApbWatchdog.xdl": "3ecec1e2bcd9dfc3198009b5f009d1485d32e4f0e7d3fdd28fabad2e6680661f",
+        "AxiApb.xdl": "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede",
+        "AxiBridge.xdl": "92c2dd2bcd8c2cc9c682a36e955937b5642fc5851fc72c9106a047c3358faa9b",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "CoreAxi.xdl": "da352a51df5828e2822869f192b853acd7f6000194047389abea50f8d9ba4721",
+        "CoreFabric.xdl": "e04391ad2a5c8b8851e10968f07b0789058facb1fc408b2ad367ba747cd5a828",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Fabric.xdl": "9b65895fc8ff54af9a3e8c340e701a0345d7708e4e434298e3eec3afa71485d2",
+        "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+        "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "Mcu.xdl": "c6e0f359d034bbe4652529f598966fe1c1bec6dcec035ece106ce166d8cc11d6",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+      },
+      "vectors_sha256": "b7f9b839f2ed1b66fa808c2443648d328d51a0111ad8b73a15381aa3d2f92a34"
+    },
+    "poll_moved": {
+      "bindings": {
+        "apb_fields": 100,
+        "apb_remaps": 20,
+        "apb_slots": 10,
+        "axi_fields": 19,
+        "fabric_bindings": 41,
+        "local_fields": 12
+      },
+      "children": 28,
+      "counts": {
+        "children": 28,
+        "clock_bindings": 24,
+        "clock_domains": 1,
+        "copies": {
+          "Alu32": 1,
+          "ApbGpio": 1,
+          "ApbI2c": 1,
+          "ApbIrq": 1,
+          "ApbMsip": 1,
+          "ApbMtime": 1,
+          "ApbPwm": 1,
+          "ApbSpi": 1,
+          "ApbTimer": 1,
+          "ApbUart": 1,
+          "ApbWatchdog": 1,
+          "AxiApb": 1,
+          "AxiBridge$CLEAR_WORD$2049": 1,
+          "AxiInbox": 3,
+          "BusGrant$MODE$1": 1,
+          "CoreAxi": 1,
+          "CoreFabric": 1,
+          "Decode32": 1,
+          "Fabric": 1,
+          "Fifo2$W$8": 1,
+          "Imm32": 1,
+          "IrqCore32": 1,
+          "IrqCsr": 1,
+          "Lane32": 1,
+          "Mcu": 1,
+          "RegFile": 1,
+          "UartTx$DIV$4": 1
+        },
+        "definitions": 27,
+        "depth": 4,
+        "files": 27,
+        "max_ref_fanout": 35,
+        "memory_bits": 0,
+        "nodes": 5634,
+        "path_bytes": 403,
+        "register_bits": 2529,
+        "registers": 167,
+        "signals": 1786,
+        "simulation_signals": 1383,
+        "source": "Mcu.soc.core.cpu.dec.f3",
+        "specializations": 27,
+        "sta": "not_run",
+        "timing_constraints": 1,
+        "unconstrained_io": 154
+      },
+      "decode": {
+        "base": 8192,
+        "reply_arms": 30,
+        "selects": 10
+      },
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "firmware": {
+        "elf_sha256": "6d60417cd2c6d51d41b16760a9487da9a62bf211ead7f4c643ebf645ce839389",
+        "entry": 2147483648,
+        "exit_addr": 2147484672,
+        "handler": 2147484160,
+        "image_bytes": 696,
+        "image_sha256": "5f3bb843cba0e3012fd64368546750342330af694d1c3e9cbc14fe515bed781b",
+        "io_base": 8192,
+        "polling": true,
+        "sources": {
+          "devices.S": "8f675d48dab1f0988c4a1d6745d59e1ea24cddedee61be89fb1de50695f916bd",
+          "link.ld": "df361cbaff038a52b583d055e3d3a3919c837844368d5aafc30e13c3cafe2137"
+        },
+        "tools": [
+          "Ubuntu clang version 21.1.8 (6ubuntu1)",
+          "Ubuntu LLD 21.1.8 (compatible with GNU linkers)",
+          "llvm-objcopy, compatible with GNU objcopy"
+        ]
+      },
+      "interactive": [
+        "interpreter",
+        "orc"
+      ],
+      "manifest_sha256": "9f54ce0c75d0eb15ed2a7504a28c28ef77f67cee12e92767432dc1ceefea8a31",
+      "observations": {
+        "apb": {
+          "cancelled": 0,
+          "errors": 0,
+          "longest_stall": 0,
+          "reads": 8,
+          "setups": 21,
+          "stalls": 0,
+          "writes": 13
+        },
+        "commits": 160,
+        "devices": {
+          "claims": [
+            511,
+            790,
+            1009
+          ],
+          "completions": [
+            625,
+            844,
+            1063
+          ],
+          "gpio_rises": [
+            288,
+            792
+          ],
+          "ids": [
+            1,
+            2,
+            2
+          ],
+          "msip": [
+            187,
+            1264
+          ],
+          "mtip": [
+            259,
+            1501
+          ],
+          "polls": 2,
+          "read_at": 565,
+          "ready_at": 343,
+          "rx_at": 303,
+          "tx_at": 286
+        },
+        "entries": [],
+        "handlers": [
+          424,
+          703,
+          922,
+          1141,
+          1342
+        ],
+        "ports": {
+          "m0": 193,
+          "m1": 0,
+          "s0": 160,
+          "s1": 12,
+          "s2": 21
+        },
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "resume": 1606,
+        "resume_pc": 2147483904,
+        "returns": []
+      },
+      "rtl": {
+        "sv": {
+          "cells": 12743,
+          "flip_flops": 2347,
+          "rtl_bytes": 146439,
+          "sha256": "ab838d64e8af76dcaa2eb8d3299d1df6ea57fbd893dfedb6ea6ef2d3be6d01b8",
+          "structure": {
+            "axi_input_bits": 193,
+            "axi_output_bits": 263,
+            "paths": 0,
+            "registers": 2347
+          }
+        },
+        "v": {
+          "cells": 12743,
+          "flip_flops": 2347,
+          "rtl_bytes": 172067,
+          "sha256": "8af3d95a15a16551d5ab5fcf98e809e3d8cc90387f2b555d654d2d814936d884",
+          "structure": {
+            "axi_input_bits": 193,
+            "axi_output_bits": 263,
+            "paths": 0,
+            "registers": 2347
+          }
+        }
+      },
+      "samples": 1702,
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "ApbGpio.xdl": "016c8781314fae1947c6f93d831cd0616eacea7f9b3e337fa6e060aed0b0fbc5",
+        "ApbI2c.xdl": "3a8c846cd9d675c399c58da7d563dcf6b728fc7ae61be51aa6cbd33927da0081",
+        "ApbIrq.xdl": "56d0bfcd7f4f443dfa5ad1108c40072ae8bf6415ce25e07caf57c0c5ca835e42",
+        "ApbMsip.xdl": "72f3e15c392f8a9f12753431b6a007a75f06157edd05efd1ed794654a899c02f",
+        "ApbMtime.xdl": "6e8048de3d9c282b572a62e37327338fc2f5220ce537889a09715775dc17e54d",
+        "ApbPwm.xdl": "1ff5be06f6b65b53d0038ed4149f0354c181a9c569843d3ac959b86ab9e21971",
+        "ApbSpi.xdl": "f857b14d0a8235e3a7ddf5e892d82a611bc4a7ac71d40ab97cd2adaee3c9c7d6",
+        "ApbTimer.xdl": "b1254b7362be6d096c84a3aa0b503e2688de97aecdf4e6007f40faa9b6386c8f",
+        "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+        "ApbWatchdog.xdl": "3ecec1e2bcd9dfc3198009b5f009d1485d32e4f0e7d3fdd28fabad2e6680661f",
+        "AxiApb.xdl": "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede",
+        "AxiBridge.xdl": "c3324e6819d154b0e00b66f6b4b8957196226ba0611600bc78736b41d93ed63e",
+        "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+        "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+        "CoreAxi.xdl": "1b0af390e3391989e18777b6822b8e50aba8ab20c9278b917c3c402cb7f36bd6",
+        "CoreFabric.xdl": "e04391ad2a5c8b8851e10968f07b0789058facb1fc408b2ad367ba747cd5a828",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Fabric.xdl": "84fcafa0b48173a8ca0e1aa5668ebfe7b8e830d3450170015b704268b214f0ca",
+        "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+        "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "Mcu.xdl": "e797e2373e8d69d762c783fde20b6857b22294a0579639df5021106bf085b06c",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+      },
+      "vectors_sha256": "0a4135759c953ce9064e7d2c49e76d1a27998092d2efffde5a44b03e01850d1c"
+    }
+  },
+  "quick": false,
+  "tools": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ],
+  "units": {
+    "irq1": {
+      "children": 0,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "claims": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "completions": [
+          1,
+          1,
+          1
+        ],
+        "errors": 71,
+        "resets": 4,
+        "sources": 1
+      },
+      "rtl": {
+        "sv": {
+          "cells": 134,
+          "flip_flops": 3,
+          "rtl_bytes": 3172,
+          "sha256": "6ab7ef0246b7715f59c11176c86ff79a03498d2c273fa7a16fe1f5ff658c711e"
+        },
+        "v": {
+          "cells": 134,
+          "flip_flops": 3,
+          "rtl_bytes": 3911,
+          "sha256": "f9402a5027d785c648ef188f0f236d95daa4688e15fd76a9c1ee7175e7c9378a"
+        }
+      },
+      "samples": 207,
+      "sources": {
+        "ApbIrq.xdl": "852fc7639c06fd02723646129ace24bfb5a923fcfb49abab9e38cb7772500ab4"
+      },
+      "vectors_sha256": "e60cca04d1e056740b4437521c1c9008c57dbd3921e83ef779436f3b69420cdf"
+    },
+    "irq32": {
+      "children": 0,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "claims": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          1
+        ],
+        "completions": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "errors": 71,
+        "resets": 4,
+        "sources": 32
+      },
+      "rtl": {
+        "sv": {
+          "cells": 905,
+          "flip_flops": 99,
+          "rtl_bytes": 4104,
+          "sha256": "71181a170d6620dff409469938ae3cd105ce07c48f84aa41f02b902c3e14ae2d"
+        },
+        "v": {
+          "cells": 905,
+          "flip_flops": 99,
+          "rtl_bytes": 6439,
+          "sha256": "67e2941f4e03222310e6fd80b2476a99d3d39fb7a56223aeee739fee0c6980f9"
+        }
+      },
+      "samples": 357,
+      "sources": {
+        "ApbIrq.xdl": "eeb9dc859c16b5961eeb1cf3c7a6aa8f376c0043141db43d7ceba597e7e644e5"
+      },
+      "vectors_sha256": "e1253a3bbcf2acc304a5a2f2751154aa377da76332b465f1ab6a865dd95f27b5"
+    },
+    "irq4": {
+      "additional_sizes": {
+        "2": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 237,
+          "sources": {
+            "ApbIrq.xdl": "710bd52c820f880c7cbffac52dd443a761596b23a240798c7c3bf29010e76415"
+          },
+          "vectors_sha256": "fde5c6e735417fdb57c9340fb0fe549b1d7324f520d178cf80dffefb4d3e0209"
+        },
+        "3": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 241,
+          "sources": {
+            "ApbIrq.xdl": "a0d6ce67b1d68d0cb0e08828ed80ea26b5e486b75ae90bde11932c62d10cb9ee"
+          },
+          "vectors_sha256": "c04f92d094e7ce9f919c3036fe59a61e6b3aa63dae07a4370c6ac4148d35febc"
+        },
+        "5": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 249,
+          "sources": {
+            "ApbIrq.xdl": "3bb5a5c3793742011b07f62ff90662472c888c55bb63d4b0a4ac1b6509bf5238"
+          },
+          "vectors_sha256": "e7fea55f52527c8a23f32b35c90f44a1885ef287dda6cd9c0689191fd51b6a8b"
+        },
+        "6": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 253,
+          "sources": {
+            "ApbIrq.xdl": "a7ac2bf2ec7fc1cc577177197e084b4d021ed736f141a489d2c5c3a6a5ec7552"
+          },
+          "vectors_sha256": "98b5d0df1588e2a8e80b92c3046d1760eb8cb5c98c5d110193aa41256ffa8ce6"
+        },
+        "7": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 257,
+          "sources": {
+            "ApbIrq.xdl": "fbd733e38baef182392edacf3b6e3f12dbbdd84dfe63c3c43605d3835ae39185"
+          },
+          "vectors_sha256": "6b599319755dce61de1b21ea75aae9c86ddcea941c06f141ac68f2d5f54ca215"
+        },
+        "8": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 261,
+          "sources": {
+            "ApbIrq.xdl": "032b0617beb735d3f3a429a8569ac9750b633476176e489231820b19fe034767"
+          },
+          "vectors_sha256": "b2238f3f98a4edc5646a34e483539121489837fc5a061a926ed066a90743f108"
+        },
+        "9": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 265,
+          "sources": {
+            "ApbIrq.xdl": "58f6857da39b31a92cf459aac92d1ca899f9ede81ff901a2e7b9e276631321be"
+          },
+          "vectors_sha256": "d64150d9df13002115dca7ceddd07e88f5a1a9519cb136668b6adbbe9432114b"
+        },
+        "10": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 269,
+          "sources": {
+            "ApbIrq.xdl": "607fafc9becc8962ea1e4ef49d9cc550840bf997aeed2a83caf8fa0225ae14c1"
+          },
+          "vectors_sha256": "f3dc6b8e2ee6bbd1bc9a1d68284e66c8cf1830eaad98485d8d4bcd54f5b0c4d6"
+        },
+        "11": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 273,
+          "sources": {
+            "ApbIrq.xdl": "838e0c1ebc445cc2d1d9af1cad1af86835301580a272b47134526ef3a77dfb8a"
+          },
+          "vectors_sha256": "8364ce220d98b2e0cb9b9501e5a79da3787375a200cdd4ec76f923abfd15b36e"
+        },
+        "12": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 277,
+          "sources": {
+            "ApbIrq.xdl": "8af628395e0a964b82a7b9028e2bae25d3d6239dcaff8ebc1fb53082883b368a"
+          },
+          "vectors_sha256": "ea4fe34c0ba930f5d8a1e966177ca5f21ff2d2a1627b47ec34408a94ecaa5004"
+        },
+        "13": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 281,
+          "sources": {
+            "ApbIrq.xdl": "c51235e640456adca92404c9e2ce95dbeac0f747851a907777c02f843cd9c5a4"
+          },
+          "vectors_sha256": "40c56a0ad65525dd22554a39f4ba9c40f3e1c9405962bdd20e7523f6a4656783"
+        },
+        "14": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 285,
+          "sources": {
+            "ApbIrq.xdl": "548532811ccce0660a27f86d79d5ebcef5a46626b2ddbdbf30f150be2f202287"
+          },
+          "vectors_sha256": "f5114ab090b4b4492545e71e7447442e0b5ee410caa71ec435bd84f5ceca8793"
+        },
+        "15": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 289,
+          "sources": {
+            "ApbIrq.xdl": "6a08c2b0826f4b1cc1a414a43ee00688d3f90edc2572715eabc1232561a3a430"
+          },
+          "vectors_sha256": "533f3bff59ae3d03e9b5a390795225115659aa560aa68ef50e68d43a718630d9"
+        },
+        "16": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 293,
+          "sources": {
+            "ApbIrq.xdl": "fb0411ac050271e20557895043172b47d4cc28296ab01bdcacbf7e48a784abf0"
+          },
+          "vectors_sha256": "ae261fc3cc00403836ad99b0582a72921226e4aa69d80138cb4c6592bf8fe536"
+        },
+        "17": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 297,
+          "sources": {
+            "ApbIrq.xdl": "35d72600efc5cdf191412f12e1f45f3d1ffdf5e6465cf151cecb6af4f3a6a9e0"
+          },
+          "vectors_sha256": "a2f86105903b1c7bc7cdd9b3188939d31ec828532d331c74578de11c5b427583"
+        },
+        "18": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 301,
+          "sources": {
+            "ApbIrq.xdl": "e43c6ef32f8dc8dab5725f8f4f0de7a708b2676cfd322265c60720cff12d562f"
+          },
+          "vectors_sha256": "cfd1aa5edb9a952068c12deb7311e618ecfcbd3fa351ac322c1cc283c5a30498"
+        },
+        "19": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 305,
+          "sources": {
+            "ApbIrq.xdl": "3175fc24eb39bc9898f9589c6d198fa5f2c88d15cd10cb661032d45a3819863d"
+          },
+          "vectors_sha256": "c3a5352d0c725c688d529be8088dc6f57d44d348ac23d9e6d354e147db20e2bf"
+        },
+        "20": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 309,
+          "sources": {
+            "ApbIrq.xdl": "a621a3ce9c65eace3a593d97a97e8958856fabe6fe7609fcf6e6b30f9531334c"
+          },
+          "vectors_sha256": "2e51571ee65a811cce8a349dd589458f3a34bf176fdd6ef9807130a318ceb400"
+        },
+        "21": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 313,
+          "sources": {
+            "ApbIrq.xdl": "d5937e34b9cf6c1f2a29ec173ced43d53a5108dc454a7eefe7dbaae00f3362d5"
+          },
+          "vectors_sha256": "4d85043584605c679e87fced707ccc77faa80a8712d129da490e969c952b3c17"
+        },
+        "22": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 317,
+          "sources": {
+            "ApbIrq.xdl": "3852019677609f2d24c0391a310815b18cdd5413b494b126ad839545e76ab605"
+          },
+          "vectors_sha256": "69a7a9d90175adfb4050d53ac39df11717c57b88bd9ceed593aae8ac93245624"
+        },
+        "23": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 321,
+          "sources": {
+            "ApbIrq.xdl": "8c79f41669f803cd32f2538ea77a7a700566eed4b9e5da054d495c1fafe83843"
+          },
+          "vectors_sha256": "c6f69b7d96c2fa9ca77edd04b98031e1b4e545f8e1ed5636b0bebeab2cc5e89c"
+        },
+        "24": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 325,
+          "sources": {
+            "ApbIrq.xdl": "5ce8293ce46a3ba36a16ac715c5958731236722b2b8495d8f65bc39397ef601e"
+          },
+          "vectors_sha256": "00a341ccdec7c64781d8e56cd19b83a4955b8d0db60d7834b7ed5303503cdb12"
+        },
+        "25": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 329,
+          "sources": {
+            "ApbIrq.xdl": "bf69c426728c59b9777d47f9d1043d6c3bc82a2223adc96a61792cdfc0731e12"
+          },
+          "vectors_sha256": "f93853bd39fd4185ea2cacff0916a0d943e5eceec6cafe0a0df4629f0ce93266"
+        },
+        "26": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 333,
+          "sources": {
+            "ApbIrq.xdl": "660c62dc9bd6edbe2f5d53f26b299f4897f4dc348662d0926d956e801253e42e"
+          },
+          "vectors_sha256": "eaba3ec3344a246f6bfb64dd84a7b2597baac216cbc58908372606a325193796"
+        },
+        "27": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 337,
+          "sources": {
+            "ApbIrq.xdl": "8d0081babe320355212c2d8a6548cfc5180d703a261967ef6e2944c8d5751f08"
+          },
+          "vectors_sha256": "ecea095708b1442c28768f9d7760ec56937c3dbbdde78e1b21b552d3d18fb061"
+        },
+        "28": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 341,
+          "sources": {
+            "ApbIrq.xdl": "5a9e8f109b3d01bae58ae05da6ece08039282c4db00376632edb8ceef6c6a6e8"
+          },
+          "vectors_sha256": "c1ad5069dff54b788dc05615494cbae15b100c64f5a9b14aeb93fc3e8c4756dc"
+        },
+        "29": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 345,
+          "sources": {
+            "ApbIrq.xdl": "6b89fd6c8024961669bdac2bc60ca50995f9265d4eb718bcc33c20c180b00569"
+          },
+          "vectors_sha256": "f3f47b7cf7130d87b24135e5aa5bec13158ef9ed43e0a95a1c7f6099134d821a"
+        },
+        "30": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 349,
+          "sources": {
+            "ApbIrq.xdl": "e588439d83e0148ec75950e7fa5038a3553e3571e36b667d6117c34195b68fab"
+          },
+          "vectors_sha256": "8ad730dc2950528fae091735245ebe4cb78d528f0ea3752d3c6984b8f04f7eb4"
+        },
+        "31": {
+          "children": 0,
+          "engines": [
+            "interpreter",
+            "orc"
+          ],
+          "samples": 353,
+          "sources": {
+            "ApbIrq.xdl": "111e04946612ad2e5dbe247e1f427c895a10a8599b05a46555eede665ffb0c3c"
+          },
+          "vectors_sha256": "48b36512724bc9f799070130650a1f89b1cd6f1c84b168395296eb860694adb1"
+        }
+      },
+      "children": 0,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "claims": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          3,
+          4,
+          1
+        ],
+        "completions": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          3,
+          4
+        ],
+        "errors": 71,
+        "resets": 4,
+        "sources": 4
+      },
+      "rtl": {
+        "sv": {
+          "cells": 198,
+          "flip_flops": 12,
+          "rtl_bytes": 3258,
+          "sha256": "84cf0c0908fe43aed5cabaeca92adc7ea6b2b6bebefa92caa0d128b80afdf972"
+        },
+        "v": {
+          "cells": 198,
+          "flip_flops": 12,
+          "rtl_bytes": 4147,
+          "sha256": "ae250ec7ceddf8764b0a78183559e519a19a2ea75b6e309bee766ca721e1c756"
+        }
+      },
+      "samples": 245,
+      "sources": {
+        "ApbIrq.xdl": "56d0bfcd7f4f443dfa5ad1108c40072ae8bf6415ce25e07caf57c0c5ca835e42"
+      },
+      "vectors_sha256": "d9ae1e926b1ba1b2ef2331e08b154a5727bb0a5542e58f5aee6570dae04fcff4"
+    },
+    "local": {
+      "children": 6,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "fetch_fault": {
+          "first": 259,
+          "last": 312
+        },
+        "fetch_pulse": {
+          "first": 313,
+          "last": 352
+        },
+        "fetch_reset": {
+          "first": 353,
+          "last": 389
+        },
+        "fetch_success": {
+          "first": 213,
+          "last": 258
+        },
+        "fresh": {
+          "first": 144,
+          "last": 180
+        },
+        "live_read": {
+          "first": 113,
+          "last": 143
+        },
+        "load_fault": {
+          "first": 438,
+          "last": 495
+        },
+        "load_pulse": {
+          "first": 496,
+          "last": 537
+        },
+        "load_reset": {
+          "first": 538,
+          "last": 578
+        },
+        "load_success": {
+          "first": 390,
+          "last": 437
+        },
+        "masking": {
+          "first": 66,
+          "last": 112
+        },
+        "priority": {
+          "first": 1,
+          "last": 65
+        },
+        "reset_entry": {
+          "first": 181,
+          "last": 212
+        },
+        "store_fault": {
+          "first": 627,
+          "last": 684
+        },
+        "store_pulse": {
+          "first": 685,
+          "last": 726
+        },
+        "store_reset": {
+          "first": 727,
+          "last": 767
+        },
+        "store_success": {
+          "first": 579,
+          "last": 626
+        }
+      },
+      "faults": {
+        "priority": {
+          "actual": 2147483651,
+          "expected": 2147483659,
+          "injected_at": "IrqCsr.xdl:32",
+          "phase": "after",
+          "sample": 37,
+          "signal": "mcause"
+        },
+        "read": {
+          "actual": 0,
+          "expected": 2184,
+          "injected_at": "IrqCore32.xdl:116",
+          "phase": "after",
+          "sample": 25,
+          "signal": "rd_data"
+        },
+        "withdraw": {
+          "actual": 0,
+          "expected": 1,
+          "injected_at": "IrqCore32.xdl:51",
+          "phase": "before",
+          "sample": 240,
+          "signal": "req_valid"
+        }
+      },
+      "rtl": {
+        "sv": {
+          "cells": 7787,
+          "flip_flops": 1358,
+          "rtl_bytes": 33837,
+          "sha256": "6b17f1a9d1c972b3468bfe4d4180a18bf194c14378b37330b2bf3d160775147b"
+        },
+        "v": {
+          "cells": 7787,
+          "flip_flops": 1358,
+          "rtl_bytes": 47900,
+          "sha256": "3a0cd1a5948bd985625f08cbbffae17d5758137f177625d0616cd039ab94de60"
+        }
+      },
+      "samples": 767,
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+        "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+      },
+      "vectors_sha256": "4b6cb83b1c5e32c13d0816f923a75c222a9d078893ead1a25f930788220c879c"
+    },
+    "msip": {
+      "children": 0,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "errors": 69,
+        "reads": 25,
+        "resets": 4,
+        "writes": 8
+      },
+      "rtl": {
+        "sv": {
+          "cells": 55,
+          "flip_flops": 1,
+          "rtl_bytes": 1204,
+          "sha256": "019cfa89a2340e2e86520d28ae4d692690cc6064dd31b27cd783b397914e6883"
+        },
+        "v": {
+          "cells": 55,
+          "flip_flops": 1,
+          "rtl_bytes": 1317,
+          "sha256": "f99afe39742a1faf0771af34a0fce49d2db3279374b21b3acf4a6f2a5622aa5e"
+        }
+      },
+      "samples": 211,
+      "sources": {
+        "ApbMsip.xdl": "72f3e15c392f8a9f12753431b6a007a75f06157edd05efd1ed794654a899c02f"
+      },
+      "vectors_sha256": "a90d97ebde87d8155d825ace465739141e2eb52f9aa1b0113cbd582c2f12cfaa"
+    },
+    "mtime": {
+      "children": 0,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "errors": 111,
+        "reads": 84,
+        "resets": 4,
+        "writes": 16
+      },
+      "rtl": {
+        "sv": {
+          "cells": 988,
+          "flip_flops": 128,
+          "rtl_bytes": 2200,
+          "sha256": "bebeeb3d8ec4ed060bf5d30fef33b269c0c182987bb636ec44f5835fbdcd25d7"
+        },
+        "v": {
+          "cells": 988,
+          "flip_flops": 128,
+          "rtl_bytes": 2736,
+          "sha256": "9e4cf05924e371d3c02c034bde75dcb775fbc96a22cba303e5e9800d8d2443fa"
+        }
+      },
+      "samples": 429,
+      "sources": {
+        "ApbMtime.xdl": "6e8048de3d9c282b572a62e37327338fc2f5220ce537889a09715775dc17e54d"
+      },
+      "vectors_sha256": "803c52f01a5f6bbde21b93285524df7f2a4a78ca521deee2239521b4510b6337"
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "compiler": "a4b8e1dfbfcf43d1f3b4b7fde175c2caba65aef7f2912c9e65a074e4a51a2f0d",
+  "configurations": [
+    {
+      "elf_sha256": "c7516488c2e70b34423b82aca0beea3e6a3b8be25bdb80f60e2f175593c9f8df",
+      "plan_reused": false,
+      "profile": "traps",
+      "rebuilt": [
+        "AxiInbox",
+        "BusGrant$MODE$1",
+        "Fabric",
+        "MachineCsr",
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "RegFile",
+        "MachineCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "CoreAxi",
+        "CoreFabric",
+        "Fifo2$W$8",
+        "UartTx$DIV$4",
+        "ApbUart",
+        "ApbGpio",
+        "ApbPwm",
+        "ApbTimer",
+        "ApbSpi",
+        "ApbI2c",
+        "ApbWatchdog",
+        "AxiApb",
+        "Mcu"
+      ],
+      "response_sha256": "3debcde223051e9b4542bd078b9bfdb94a3a58fcdccca3fd2ec5e8f456b2b737",
+      "samples": 3088
+    },
+    {
+      "elf_sha256": "7b92b00a3402183d6f230e9fe741df4bffbc8afdecd5ecba039343a61b2b0a44",
+      "plan_reused": false,
+      "profile": "irq",
+      "rebuilt": [
+        "IrqCsr",
+        "IrqCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "CoreAxi",
+        "CoreFabric",
+        "ApbIrq",
+        "ApbMtime",
+        "ApbMsip",
+        "Mcu"
+      ],
+      "response_sha256": "40df54ead66e7ecd432972d371bddf4624a9662af977eb884d6ad7fdf2d4900e",
+      "samples": 1761
+    },
+    {
+      "elf_sha256": "238155e6bf0f3d839f0a19e38aaa251e70838f8c46f5da133d186f6c4a1ab44f",
+      "plan_reused": true,
+      "profile": "poll",
+      "rebuilt": [],
+      "response_sha256": "a6e206a3c71e9d4a761ab5785906c16702c978e0d5be3e5989744698067660bc",
+      "samples": 1702
+    },
+    {
+      "elf_sha256": "6d60417cd2c6d51d41b16760a9487da9a62bf211ead7f4c643ebf645ce839389",
+      "plan_reused": false,
+      "profile": "poll_moved",
+      "rebuilt": [
+        "Fabric",
+        "AxiBridge$CLEAR_WORD$2049",
+        "CoreAxi",
+        "CoreFabric",
+        "Mcu"
+      ],
+      "response_sha256": "9d75481a14d5cff13a677dcb00fe4002bb6b5817a6906b602a04b679d9a0cee9",
+      "samples": 1702
+    },
+    {
+      "elf_sha256": "eeccf7422a380124e50ecb1675cd898142c07f064d9ba75bc01aa36c1f7909b6",
+      "plan_reused": true,
+      "profile": "moved",
+      "rebuilt": [],
+      "response_sha256": "f42ce590b594f5406e2066fd338cf526a4afd49a43da16ff97ed254aa97104c2",
+      "samples": 1761
+    },
+    {
+      "elf_sha256": "6d60417cd2c6d51d41b16760a9487da9a62bf211ead7f4c643ebf645ce839389",
+      "plan_reused": true,
+      "profile": "poll_moved",
+      "rebuilt": [],
+      "response_sha256": "9d75481a14d5cff13a677dcb00fe4002bb6b5817a6906b602a04b679d9a0cee9",
+      "samples": 1702
+    },
+    {
+      "elf_sha256": "238155e6bf0f3d839f0a19e38aaa251e70838f8c46f5da133d186f6c4a1ab44f",
+      "plan_reused": false,
+      "profile": "poll",
+      "rebuilt": [
+        "Fabric",
+        "AxiBridge$CLEAR_WORD$1025",
+        "CoreAxi",
+        "CoreFabric",
+        "Mcu"
+      ],
+      "response_sha256": "a6e206a3c71e9d4a761ab5785906c16702c978e0d5be3e5989744698067660bc",
+      "samples": 1702
+    },
+    {
+      "elf_sha256": "7b92b00a3402183d6f230e9fe741df4bffbc8afdecd5ecba039343a61b2b0a44",
+      "plan_reused": true,
+      "profile": "irq",
+      "rebuilt": [],
+      "response_sha256": "40df54ead66e7ecd432972d371bddf4624a9662af977eb884d6ad7fdf2d4900e",
+      "samples": 1761
+    },
+    {
+      "elf_sha256": "c7516488c2e70b34423b82aca0beea3e6a3b8be25bdb80f60e2f175593c9f8df",
+      "plan_reused": false,
+      "profile": "traps",
+      "rebuilt": [
+        "MachineCsr",
+        "MachineCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "CoreAxi",
+        "CoreFabric",
+        "Mcu"
+      ],
+      "response_sha256": "3debcde223051e9b4542bd078b9bfdb94a3a58fcdccca3fd2ec5e8f456b2b737",
+      "samples": 3088
+    }
+  ]
+}

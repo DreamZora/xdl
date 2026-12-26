@@ -10,7 +10,7 @@
 
 ## 地址和副作用
 
-沿用 [R4c 七外设](../mcu/README.md#寄存器细节)。基址 `0x1000`，迁移至 `0x2000`。新增槽均为对齐全字，APB 读选通为 0、写选通为 15。非法偏移、选通和完成号返回 SLVERR，错误访问本身无副作用。
+沿用 [R4c 七外设](../mcu/README.md#寄存器细节)。基址 `0x1000`，迁移至 `0x2000`。新增槽在 APB 侧均为对齐全字，读选通为 0、写选通为 15。非法偏移、选通和完成号返回 SLVERR，错误访问本身无副作用。
 
 | 相对字节偏移 | 行为 |
 | --- | --- |
@@ -22,3 +22,46 @@
 | 0x90 | 位 0 读写 MSIP，其他位读零，复位零 |
 
 外部控制器支持 1～32 路，ID 从 1 开始，对应位号减一，较小 ID 优先。整机前四路依次为 UART 电平、GPIO 输入位 0 上升沿、SPI 和 I²C 完成电平。电平未清时完成后重新可见。边沿在屏蔽与服务期间都能挂起，多个事件合并为一位，认领同拍新边沿优先。控制器同一时刻只允许一个在服务的源，复位清除使能、服务状态和边沿记录。
+
+AXI4-Lite 的读通道没有访问宽度。CPU 桥对 UART 接收和认领这两个有副作用的字，在发出请求前拒绝窄读。其他普通寄存器的窄读由桥取整字，再由核选字节。外设页未作为指令存储器使用，未验证执行权限保护。整机运行中第二主机空闲。
+
+## 如何对照固件
+
+[devices.S](devices.S) 在 [link.ld](link.ld) 固定的入口运行。[检查器](firmware.py)独立组装预期字节，核对 ELF、符号和镜像。两版均先让三个中断类同时挂起，再分流。轮询版在全局中断关闭时读 `mip` 选择下一项，中断版仅打开 MIE，让硬件选择。事件由实际设备动作触发，串口发出 `0x41` 后送入 `0x5a`，第二次 GPIO 上升沿安排在第一个 GPIO 服务期内。
+
+[独立整机模型](system.py)提供逐拍预期。[总线检查器](bus.py)分别解码五个 AXI 端口、APB 和 RAM，检查认领、完成、清源及日志顺序。[架构检查器](audit.py)再查中断入口、MRET 和恢复首条指令。完整运行中，两台 XDL 引擎还按各自实际输出驱动存储和外部引脚，检查末态 1 KiB RAM。RTL 与综合网表按相同向量重放。
+
+## 从仓库根复测
+
+Python 3.10+ 和默认 release 可做核、控制器和定时器短测。整机还需要支持 RV32I 的 Clang、`ld.lld-21` 或 `ld.lld`、`llvm-readelf`、`llvm-nm` 和 `llvm-objcopy`。
+
+```sh
+cargo build --release --locked
+python3 -m unittest discover -s experiments/interrupts -t .
+python3 -m experiments.interrupts --compiler target/release/xdl --quick --only local
+python3 -m experiments.interrupts --compiler target/release/xdl --quick
+```
+
+`--only` 可选 `local`、`mtime`、`msip`、`irq1`、`irq4`、`irq32`，或以下四个整机配置。`irq` 和 `poll` 用原地址，`moved` 和 `poll_moved` 迁移外设。短测默认只跑 `irq`。在空目录生成含硬件源码、`project.json` 和 `addresses.h` 的工程，固件由上述回归命令构建。
+
+```sh
+work=$(mktemp -d)
+python3 -m experiments.interrupts.generate irq "$work"
+(
+    set --
+    for source in "$work"/*.xdl; do
+        if [ "$source" != "$work/Mcu.xdl" ]; then
+            set -- "$@" --lib "$source"
+        fi
+    done
+    target/release/xdl "$work/Mcu.xdl" "$@" --emit sv > "$work/Mcu.sv"
+)
+```
+
+双引擎与完整回归另需 Linux x86-64、LLVM 21、Icarus 和 Yosys。省略 `--orc` 只用解释器执行 XDL。`restore` 在单一解释器会话切换九次配置快照，逐次核对失效集合、映射、双 RTL、IR、时钟绑定和重放。规模验收见[独立集中器](../irq_scale/README.md#从仓库根复测)。
+
+```sh
+cargo build --release --locked --features llvm-orc --target-dir target/r4a-orc
+python3 -m experiments.interrupts --compiler target/release/xdl --orc target/r4a-orc/release/xdl --json target/rv32-r6a2.json
+python3 -m experiments.interrupts.restore --compiler target/release/xdl --json target/rv32-r6a2-restore.json
+```
