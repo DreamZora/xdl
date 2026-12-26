@@ -26,3 +26,26 @@ class Lowering(unittest.TestCase):
 
     def test_ordinary_load(self):
         self.assertEqual(merge(8, "q", "load", 255, "value"), "(load) ? value : q")
+
+
+class ProjectTrials(unittest.TestCase):
+    def test_replacements(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from .cases import TRIALS
+        from .check import prepare, replace_update, faults
+        from ...stage5.runner import edit
+        self.assertEqual(len(TRIALS), 5)
+        for trial in TRIALS:
+            with TemporaryDirectory() as tmp:
+                spec, case = prepare(Path(tmp), trial)
+                before = spec.SOURCES[0].read_text()
+                text = replace_update(before, trial, trial.candidate())
+                self.assertNotEqual(before, text)
+                self.assertEqual(text, replace_update(before, trial, trial.library()))
+                self.assertLess(text.rindex("        let "), text.index("        next "))
+                for file, old, new, (n, phase, pin, want, got) in faults(trial, before).values():
+                    self.assertEqual(file, spec.SOURCES[0].name)
+                    self.assertNotEqual(edit(text, old, new), text)
+                    self.assertEqual(case.vectors[n-1][1 if phase == "after" else 2][pin], want)
+                    self.assertNotEqual(want, got)
