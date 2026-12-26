@@ -2,10 +2,12 @@
 import argparse
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from ...baselines.runner import execute, interface
 from ...stage7d.measure import digest, version
+from .priority import render
 from .reference import INPUTS, OUTPUTS, suite
 
 DUT = Path(__file__).with_name("Launch.xdl")
@@ -32,12 +34,31 @@ def main():
     cli.add_argument("--compiler", required=True, type=Path)
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--quick", action="store_true")
+    cli.add_argument("--ordered", action="store_true", help="test the priority list lowering")
     args = cli.parse_args()
+    source = DUT.read_text()
+    if render(source) != source:
+        raise ValueError("library expansion changed the explicit baseline")
+    faults = FAULTS.copy()
+    if args.ordered:
+        faults["lost_completion"] = (DUT.name, "succeeded ? 1 : (dismiss ? 0 : success)",
+                                     "dismiss ? 0 : (succeeded ? 1 : success)",
+                                     FAULTS["lost_completion"][-1])
+    with TemporaryDirectory(prefix="control-") as directory:
+        project = Path(directory) / DUT.name
+        project.write_text(render(source, args.ordered))
+        _, original, replacement, _ = faults["lost_completion"]
+        if project.read_text().replace(original, replacement) != render(source, args.ordered, True):
+            raise ValueError("priority reversal disagrees with the tested mutation")
+        check(args, project, faults)
+
+
+def check(args, project, faults):
     engines = {"interpreter": args.compiler.resolve(strict=True)}
     if args.orc:
         engines["orc"] = args.orc.resolve(strict=True)
-    spec = SimpleNamespace(SOURCES=(DUT,), INPUTS=INPUTS, OUTPUTS=OUTPUTS,
-                           GRAPH={DUT.stem: {}}, FAULTS=FAULTS)
+    spec = SimpleNamespace(SOURCES=(project,), INPUTS=INPUTS, OUTPUTS=OUTPUTS,
+                           GRAPH={DUT.stem: {}}, FAULTS=faults)
     rows, details = suite()
     case = interface(spec, rows)
     tools = [version(engines["interpreter"], "--version")]
@@ -46,7 +67,7 @@ def main():
     report = dict(engines={k: digest(v) for k, v in engines.items()}, tools=tools,
                   samples=len(rows), details=details, paths=len(engines) + (0 if args.quick else 8),
                   design=execute(spec, case, engines, args.quick),
-                  faults={f: execute(spec, case, engines, args.quick, f) for f in FAULTS})
+                  faults={f: execute(spec, case, engines, args.quick, f) for f in faults})
     print(json.dumps(report, indent=2, sort_keys=True))
 
 
