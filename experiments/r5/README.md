@@ -17,3 +17,28 @@
 4. 原场景在 UART 写完成后第 2 拍及第二个中断领取后第 2 拍注入 GPIO，接收帧从发送写完成后第 17 拍开始，TX 按每位四拍解码。后续总线须按各自实际事件安排刺激，独立按本地时钟检查 mtime、比较器和中断源。定时信号的逐拍值不直接跨实现比较。合成等待拍只测试比较器，不能证明新总线的握手、外设时钟或时序正确。
 
 本节点不实现 AHB-Lite，不改原有电路、参考模型或固件。
+
+## 复测
+
+在仓库根执行。离线单测使用 Python 3.10+ 标准库。短测和全测都运行实际 XDL 解释器并覆盖两份固件。短测读取已审阅机器字，全测用支持 RV32I 与 Zicsr 的 Clang、LLD、LLVM objcopy、objdump、readelf 和 nm 重新构建及审核 ELF。也可以通过 `--compiler` 指定二进制。
+
+```sh
+python3 -m unittest discover -s experiments/r5 -t .
+cargo build --locked --release --bin xdl
+python3 -m experiments.r5 --quick
+python3 -m experiments.r5 --json target/r5.json
+diff -u experiments/r5/results.json target/r5.json
+```
+
+[归档](results.json)使用 XDL 0.6.0、Python 3.14.4、LLVM 21.1.8。不同构建需要分开检查工具元数据与两个 `projects` 对象。实测两种入口的工程结果相同，共 3,463 拍固件、512 拍扫描，两个程序都发送 `0x41`，完整 RAM 相同。按表中不同程序各自检查，轮询保留 386 个事件，中断保留 403 个事件。每条访存指令可产生多个事件，不能将事件数解释为总线吞吐。这里没有重新运行 ORC、综合或器件时序分析。
+
+## 后续对接
+
+[比较器](__init__.py)的 `native(rows, samples)` 从固定基线中提取期望值。输入三元组为外部输入、沿后输出、沿前输出。后续协议解码器需独立验证握手，再向 `capture(rows, completed, stores, rom=..., ram=...)` 传入不含扫描的执行行和两张按拍号索引的表。
+
+- `completed` 在 CPU 取得应答时记录五元组（F/R/W、字节地址、写选通、数据、响应）。读选通为零，提交观察点另保留读掩码。
+- `stores` 在 RAM 实际接受写入时记录三元组（字节地址、写选通、写数据）。两张表都限定同类事件每拍最多一次。
+- APB 仅计入 `psel & penable & pready`。领取或完成、软件中断访问、UART 接收还查对应设备沿后状态。提交与中断同时采集架构边界和写入后的 CSR，排除随时钟变化的实时 `mip` 电平，软件实际读取值仍由指令写回检查。
+- `compare(expected, actual)` 报告第一个有序事件偏差和两侧原拍号，再检查 TX 及两块存储。归档的 `ordered_sha256` 对去掉拍号的有序事件做紧凑 JSON 摘要。离线单测重建每份参考并核对归档，损坏事件不会被恢复后的最终 RAM 掩盖。
+
+[故障用例](test_events.py)在首个已接受的取指请求和应答之间插入七个无事件拍。反例逐项破坏地址、应答数据、两侧写选通、中断 PC、提交和第二主机空闲条件，并保留末态重复一次领取。所有检查均通过。

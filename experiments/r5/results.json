@@ -1,0 +1,70 @@
+{
+  "engine": "interpreter",
+  "projects": {
+    "irq": {
+      "active_master": "m0",
+      "events": {
+        "counts": {
+          "apb": 21,
+          "commit": 166,
+          "interrupt": 5,
+          "store": 12,
+          "transfer": 199
+        },
+        "ordered_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+        "tx": [
+          65
+        ]
+      },
+      "firmware_sha256": "c938e80f04da16a0599a74d0390b810433459540b7cf15290a5cf47c64685756",
+      "inputs": {
+        "final_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "samples": 1761,
+        "scan": 256,
+        "vectors_sha256": "acd8109b1770acaccfa4f32b8ca98732dcaf0f08612e83073c3f5b830f0f5675"
+      },
+      "original_manifest_sha256": "6ff884f722bac33fab1ab99ca2b89b1c7e8583e6530302e6de4a19eb5db0ffac"
+    },
+    "poll": {
+      "active_master": "m0",
+      "events": {
+        "counts": {
+          "apb": 21,
+          "commit": 160,
+          "store": 12,
+          "transfer": 193
+        },
+        "ordered_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+        "tx": [
+          65
+        ]
+      },
+      "firmware_sha256": "f4ca49e8bf7d6d4915c03699931895eb96768529554a16c881e3c959ef0d2706",
+      "inputs": {
+        "final_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "samples": 1702,
+        "scan": 256,
+        "vectors_sha256": "7ba0dd842e3f870576d7fdf783375151b6ea8aeaa7aaacb1f127a4c2281bbf1c"
+      },
+      "original_manifest_sha256": "702de702ad80bb2f0705b22210a4ed397d4c1d5b5381a7567ba23f88e3ee648f"
+    }
+  },
+  "rebuilt": true,
+  "tools": {
+    "firmware": {
+      "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "ld.lld-21": "Ubuntu LLD 21.1.8 (compatible with GNU linkers)",
+      "llvm-nm": "llvm-nm, compatible with GNU nm",
+      "llvm-objcopy": "llvm-objcopy, compatible with GNU objcopy",
+      "llvm-objdump": "Ubuntu LLVM version 21.1.8",
+      "llvm-readelf": "Ubuntu LLVM version 21.1.8"
+    },
+    "python": "3.14.4",
+    "xdl": "xdl 0.6.0",
+    "xdl_sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80"
+  }
+}
