@@ -1,0 +1,171 @@
+{
+  "bias": [
+    128,
+    -128,
+    127,
+    -127,
+    0
+  ],
+  "bounds": {
+    "biased": {
+      "max": 442496,
+      "min": -439040,
+      "signed_bits": 20
+    },
+    "clipped": {
+      "max": 127,
+      "min": -128,
+      "signed_bits": 8
+    },
+    "dot": {
+      "12": {
+        "max": 196608,
+        "min": -195072,
+        "signed_bits": 19
+      },
+      "16": {
+        "max": 262144,
+        "min": -260096,
+        "signed_bits": 20
+      },
+      "20": {
+        "max": 327680,
+        "min": -325120,
+        "signed_bits": 20
+      },
+      "24": {
+        "max": 393216,
+        "min": -390144,
+        "signed_bits": 20
+      },
+      "27": {
+        "max": 442368,
+        "min": -438912,
+        "signed_bits": 20
+      },
+      "3": {
+        "max": 49152,
+        "min": -48768,
+        "signed_bits": 17
+      },
+      "4": {
+        "max": 65536,
+        "min": -65024,
+        "signed_bits": 18
+      },
+      "8": {
+        "max": 131072,
+        "min": -130048,
+        "signed_bits": 19
+      }
+    },
+    "numerator": {
+      "max": 1327488,
+      "min": -1317120,
+      "signed_bits": 22
+    },
+    "product": {
+      "max": 16384,
+      "min": -16256,
+      "signed_bits": 16
+    },
+    "rounded": {
+      "max": 5186,
+      "min": -5145,
+      "signed_bits": 14
+    }
+  },
+  "cases": {
+    "limits": {
+      "clipped_high": 70,
+      "clipped_low": 70,
+      "half_steps": 70,
+      "pixels": {
+        "bytes": 189,
+        "max": -128,
+        "min": -128,
+        "sha256": "862f9ce7a5a41dfe7b39939ef07f18ad45be6179c173baebfe3b99a8acfe66a1"
+      },
+      "quantized": {
+        "bytes": 175,
+        "max": 127,
+        "min": -128,
+        "sha256": "c184a1b06844bf8c01bca76b3db13e8d561b9fd8bad6e6d18e26068ef5825c25"
+      },
+      "sums": {
+        "bytes": 700,
+        "max": 442368,
+        "min": -438912,
+        "sha256": "3c01d1fa91596034b60454267a516db78145196ac5b96f23d891af641911e3ba"
+      },
+      "weights": {
+        "bytes": 135,
+        "max": 127,
+        "min": -128,
+        "sha256": "2d7f9e370fd7366caec13c6b49e6cee4ce1956a5154a9281f3ac163a4149aa96"
+      }
+    },
+    "mixed": {
+      "clipped_high": 8,
+      "clipped_low": 8,
+      "half_steps": 4,
+      "pixels": {
+        "bytes": 189,
+        "max": 127,
+        "min": -128,
+        "sha256": "85eff06f64070f2375f64e2a9f56be4cef7b3d800467935b358a092ad7d7bfbf"
+      },
+      "quantized": {
+        "bytes": 175,
+        "max": 127,
+        "min": -128,
+        "sha256": "8af4a95a6278b1e5a03fb043dfad341f197a45e8ffa01c0bc592c79249bbe52b"
+      },
+      "sums": {
+        "bytes": 700,
+        "max": 23863,
+        "min": -34881,
+        "sha256": "54d85f321cb3911a7c919a1c8b0d36f92c0fa285dda3cb15f9f7dcca94a0b2bf"
+      },
+      "weights": {
+        "bytes": 135,
+        "max": 127,
+        "min": -128,
+        "sha256": "4b12e487b54b7afd2f5cb98e20e64b580160ad43585b5300667422241e4f590c"
+      }
+    },
+    "probe": {
+      "clipped_high": 0,
+      "clipped_low": 0,
+      "half_steps": 21,
+      "pixels": {
+        "bytes": 189,
+        "max": 94,
+        "min": -94,
+        "sha256": "ffb3973988834c0c9fe852925af4d881144f6e19ee485f044b46673ee215fcd4"
+      },
+      "quantized": {
+        "bytes": 175,
+        "max": 93,
+        "min": -113,
+        "sha256": "c2274671056d8d86ab82aa1c0ab1f4bb3e8d0fd614c74143a3f2efbb8a130184"
+      },
+      "sums": {
+        "bytes": 700,
+        "max": 7936,
+        "min": -9494,
+        "sha256": "efedc2208b8e53f5ba3b737e1def70623a64a27a43ac74acc50287429ce73148"
+      },
+      "weights": {
+        "bytes": 135,
+        "max": 96,
+        "min": -128,
+        "sha256": "ccc27aa7cee355dfffb832ee1a39b2dfc48e22b2ba78cacce7f22c73eefa2a94"
+      }
+    }
+  },
+  "scale": [
+    3,
+    256
+  ]
+}
