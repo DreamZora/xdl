@@ -23,3 +23,26 @@ python3 -m unittest discover -s experiments/rv32 -t .
 cargo build --release --locked
 python3 -m experiments.rv32.core --compiler target/release/xdl --json target/r2.json
 ```
+
+默认使用已核对的装载字节，在本地跑解释器、两种 RTL 和两份综合网表。运行器用 POSIX 计时器限制交互时间。完整复测在 Linux 进行，需 LLVM 21、`llvm-config` 和 [R0](../README.md) 的固定工具。以下假定 `PICO` 指向指定修订，`sail_riscv_sim` 及 `ld.lld-21` 已在 PATH。
+
+```sh
+set -e
+out=$(mktemp -d)
+cargo build --release --locked
+cp target/release/xdl "$out/default"
+cargo build --release --locked --features llvm-orc
+cp target/release/xdl "$out/jit"
+python3 -m experiments.rv32 --pico "$PICO" --keep "$out/r0" --json "$out/r0.json"
+python3 -m experiments.rv32.core.references --pico "$PICO"
+python3 -m experiments.rv32.core --compiler "$out/default" --orc "$out/jit" \
+  --elf "$out/r0/sum.elf" --swaps --json "$out/r2.json"
+cmp docs/measurements/rv32-r2.json "$out/r2.json"
+```
+
+- `--elf` 仅接受 R0 固定 ELF，重新用 `llvm-objcopy` 提取镜像，比较摘要和完整字节。[第二程序的外部复测](references.py)会在临时目录再次运行 R0，检查工具及配置，再链接第二组机器字。Sail 额外执行一条自循环验证最后的下一 PC，PicoRV32 测试台仅调整停止 PC。
+- [交互重放](live.py)通过 `--sim -` 仅发送输入。CPU 的输出只依赖状态，上拍沿后请求正是当前沿前请求。[存储模型](oracle.py)用实际请求更新字节数组，返回下一次采样的就绪和响应。无效响应期间改变读数据与错误位。比较器另按指令路径展开每拍预期，重建实际提交，核对完整 4 KiB 和请求顺序。每组至多 512 拍。
+- [RTL 回放](rtl.py)使用预先展开的同组输入和沿前、沿后观察值。两种语言分别独立解析、检查模块源码位置、层次和端口，再用 Icarus 运行。各自经过 Yosys `synth -flatten -noabc`、环路和锁存检查后重放。检查全部端口，任何多出或缺失的请求都会失败。
+- `--orc` 指定支持 LLVM 的程序并显式选择 ORC，校验回报的引擎。`--swaps` 启用[常驻会话换程序](session.py)。报告内 `stalls` 是请求和响应两个方向的等待拍数，`data` 各项依次为操作、字节地址、传输字和错误标记，错误读的数据无架构含义。换构建时二进制摘要和工具版本可能不同，需先核对差异来源。
+
+[验收记录和限制](../../../docs/stage-r2.md)列出实测范围。

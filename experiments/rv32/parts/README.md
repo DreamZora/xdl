@@ -1,6 +1,6 @@
 # R1 · RV32I 数据通路部件
 
-[CPU 计划](../../../docs/rv32-plan.md)的 R1 从 [RV32I](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html) 和[指令编码表](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv-32-64g.html)选取可独立核对的部件。[R0](../README.md) 的 11 个机器字也进入立即数与译码回归。R1 只识别指令种类并验证局部数据变换。取指、提交、异常行为、内存顺序与整核程序执行留给后续节点。
+[CPU 计划](../../../docs/rv32-plan.md)的 R1 从 [RV32I](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html) 和[指令编码表](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv-32-64g.html)选取可独立核对的部件。[R0](../README.md) 的 11 个机器字也进入立即数与译码回归。R1 只识别指令种类并验证局部数据变换。[R2](../../../docs/stage-r2.md)已将五个部件接入多周期核，取指与提交按两份程序核对。
 
 ## 复现
 
