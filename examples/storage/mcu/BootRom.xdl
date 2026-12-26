@@ -1,0 +1,38 @@
+// 0x80000000..0x800003ff. The MCU fabric issues one aligned AR or paired
+// AW+W, and takes the registered response on the next edge. Writes fail.
+module BootRom(
+    in clk: clock, in rst: bit,
+    in awvalid: bit, in awaddr: uint[32], in awprot: uint[3],
+    in wvalid: bit, in wdata: uint[32], in wstrb: uint[4], in bready: bit,
+    in arvalid: bit, in araddr: uint[32], in arprot: uint[3], in rready: bit,
+    in scan: bit, in scan_addr: uint[8],
+    out awready: bit, out wready: bit, out bvalid: bit, out bresp: uint[2],
+    out arready: bit, out rvalid: bit, out rdata: uint[32], out rresp: uint[2],
+    out probe: uint[32]
+) {
+    sync rising(clk) reset high(rst) {
+        reg reading: bit = 0
+        reg writing: bit = 0
+        reg value: uint[32] = 0
+        reg error: bit = 0
+        rom cells: uint[32] depth 256 init CODE
+
+        let index = scan ? scan_addr : slice(araddr, 9, 2)
+        port word = read_now(cells, index)
+        let aligned = (slice(araddr, 31, 10) == 2097152) & (slice(araddr, 1, 0) == 0)
+        next reading = arvalid
+        next writing = awvalid & wvalid
+        next value = (arvalid & aligned) ? word : 0
+        next error = arvalid & !aligned
+
+        drive awready = 1
+        drive wready = 1
+        drive arready = 1
+        drive bvalid = writing
+        drive bresp = writing ? 2 : 0
+        drive rvalid = reading
+        drive rresp = error ? 2 : 0
+        drive rdata = value
+        drive probe = scan ? word : 0
+    }
+}
