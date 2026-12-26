@@ -13,7 +13,7 @@ from ..mcu.measure import COMBINATIONAL
 from ..stage7a.runner import invoke, success
 from ..syntax.verify_rtl import run
 from . import audit, compat, csr, firmware, generate, local, system
-from .faults import CASES
+from .faults import CASES, aligned_fault
 
 UNITS = {"csr": csr, "local": local, "rv32i": local}
 
@@ -76,6 +76,8 @@ def check_system(work, name, binaries, quick):
             if actual != result["observations"]:
                 raise ValueError(f"{engine}: live exception trace differs from replay")
         result["interactive"] = list(binaries)
+        if name == "traps":
+            result["fault"] = aligned_fault(work, binaries, design[0], rows, info)
     return result
 
 
