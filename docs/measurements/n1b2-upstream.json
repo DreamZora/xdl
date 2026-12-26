@@ -1,0 +1,31 @@
+{
+  "cases": {
+    "Pe": {
+      "events": 1052,
+      "stimulus_sha256": "cbe64d29e0ad0887415c3421d2603b0d1d83c1ba63f3184d59a0f546dacba54e",
+      "trace_sha256": "89f767d65c44d01adcd98248bf9d4cb027f7094502940b44a1ac4d30a6e5f68a"
+    },
+    "PeColumn": {
+      "events": 1052,
+      "stimulus_sha256": "979f799723b91e6d245fcec49f7505679fa29313176be163772478ec1709b7d0",
+      "trace_sha256": "aecbb94fb546aa3fe2065eb590cd7eedd67954f7525492eb99cccab20bbc3200"
+    },
+    "PeRow": {
+      "events": 1052,
+      "stimulus_sha256": "9a23d10924a1a5acc9fe3a01ae3247b09cd12ab55e844f61cdd429c5ec3b0e8d",
+      "trace_sha256": "eb4a726a75f9a033438948fd4f11a2eb77ee77e86513418199d5d66b2f293533"
+    }
+  },
+  "license": "MIT",
+  "quick": false,
+  "revision": "910063ac2019e1ac8646d64ad176afd2c22a5d91",
+  "seed": 20261226,
+  "source": "https://github.com/tinycomputers/tiny-tpu",
+  "testbench_sha256": "9906c7243f152cc75cbad4dc9c02a2f9f5fbcbcc87881a3f3fc6e8953801c097",
+  "upstream_sha256": {
+    "LICENSE": "5cd89b1096938f9d52e6824c5680cad5f96c6e52ea56e19f29613ede4900336b",
+    "rtl/pe.sv": "e4ba80e45c24d7b1c6f7d7d74cb55825de222aa4287613bcda7a4d031683cecd",
+    "rtl/systolic_array.sv": "e20703c7ba632ed964e154efc441a7d2804e6bbede43736f725b96d4274fc30e"
+  },
+  "verilator": "Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429"
+}
