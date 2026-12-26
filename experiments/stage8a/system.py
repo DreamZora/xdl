@@ -11,8 +11,9 @@ from ..stage5.runner import edit
 from ..stage7d.measure import digest, version
 from ..syntax.check import packed
 from ..syntax.verify_rtl import ToolFailure
-from .system_cases import IRQ, TRAPS, byte_fault, prepare
+from .system_cases import IRQ, TRAPS, byte_fault, prepare, vectors_hash
 from .system_netlist import TARGETS, build, play
+from .system_sources import mapped
 
 
 def replay_pair(work, compiler, cases, target, quick):
@@ -57,6 +58,8 @@ def corrupt_sources(work, compiler, case, targets):
                 raise
         else:
             raise ValueError(f"{target}: interchanged controller bits passed")
+    if tuple(targets) == TARGETS:
+        record["netmap"] = mapped(work, compiler, bad, "swap", change=record)
     return record | dict(diagnostic=expected, targets=targets)
 
 
@@ -84,13 +87,16 @@ def corrupt_address(work, compiler, case, targets):
                 raise
         else:
             raise ValueError(f"{target}: missed {case.name} mtval corruption")
-    return record | event | dict(targets=targets, elf_sha256=case.report["firmware"]["elf_sha256"])
+    if tuple(targets) == TARGETS:
+        record["netmap"] = mapped(work, compiler, bad, f"aligned-{case.name}", change=record | event)
+    return record | event | dict(targets=targets, base_elf_sha256=case.report["firmware"]["elf_sha256"],
+                                 vectors_sha256=vectors_hash(rows))
 
 
 def compare(work, compiler, targets, quick):
     tools = [version(compiler, "--version"), version("yosys", "-V"), version("iverilog", "-V")]
     report = dict(compiler=digest(compiler), tools=tools, quick=quick, targets=targets,
-                  reference_sha256={IRQ.name: digest(IRQ)}, projects={}, builds={})
+                  reference_sha256={IRQ.name: digest(IRQ)}, projects={}, builds={}, netmaps={})
     costs = dict(compiler=report["compiler"], tools=tools, platform=platform.platform(), builds={})
     pairs = [("irq",)] if quick else [("irq", "poll"), ("moved", "poll_moved")]
     for profiles in pairs:
@@ -105,6 +111,8 @@ def compare(work, compiler, targets, quick):
             results[target], times[target] = replay_pair(work, compiler, cases, target, quick)
             print(f"{'+'.join(profiles)} {target}: {sum(len(c.rows) for c in cases)} samples, "
                   f"{results[target]['bytes']} bytes, {results[target]['replays']}", flush=True)
+        if tuple(targets) == TARGETS:
+            report["netmaps"][profiles[0]] = mapped(work, compiler, cases[0], profiles[0])
     if not quick:
         report["reference_sha256"][TRAPS.name] = digest(TRAPS)
         legacy = prepare(work / "traps", "traps")
