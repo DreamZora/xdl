@@ -97,7 +97,9 @@ def build(folder, compiler, case, target, *, synthesize=True, check_rtl=True):
     else:
         (folder / "input.il").write_bytes(source)
         read = "read_rtlil input.il"
-    program = f"{read}; hierarchy -check -top Mcu; proc; check -assert; write_json hierarchy.json"
+    # proc invokes opt_expr and rewrites comparison cells even on structural RTLIL.
+    process = "proc; " if target in RTL else ""
+    program = f"{read}; hierarchy -check -top Mcu; {process}check -assert; write_json hierarchy.json"
     if target not in RTL:
         program += "; write_verilog -noattr raw.v"
     if synthesize:
