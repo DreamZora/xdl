@@ -19,7 +19,14 @@ class OracleTests(unittest.TestCase):
             events = [old for pins, _, old in rows if not pins["rst"] and old["retire"]]
             self.assertEqual([e["pc"] for e in events], [c.pc for c in case.commits])
             self.assertEqual(previous["fault"], case.fault)
-            if case.cancel:
+            if case.cancel in ("request", "response"):
+                self.assertEqual(result["data"], [])
+                self.assertEqual(result["requests"], int(case.cancel == "response"))
+                self.assertEqual(rows[-1][0]["rsp_valid"], 0)
+                self.assertEqual(rows[-1][0]["rst"], 1)
+                self.assertGreater(result["stalls"][0], 0)
+                self.assertEqual(previous, request(BASE, fetch=1))
+            elif case.cancel:
                 self.assertEqual(result["data"], [("W", DATA, 15, False)])
                 self.assertEqual(rows[-1][0]["rsp_valid"], 1)
                 self.assertEqual(previous, request(BASE, fetch=1))

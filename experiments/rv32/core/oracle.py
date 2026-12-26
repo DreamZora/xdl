@@ -44,8 +44,8 @@ class Case:
     commits: list[Commit]
     seed: int = 0
     fault: int = 0
-    # End immediately before consuming this response, then synchronously reset.
-    cancel: bool = False
+    # Reset during an initial fetch stall, or on the first store response.
+    cancel: str = ""
 
 
 def cases(image=contract.INITIAL):
@@ -73,14 +73,26 @@ def cases(image=contract.INITIAL):
         data = (image[:4] + pack("<I", insn) + image[8:]).ljust(SIZE, b"\0")
         yield Case(name, data, data, contract.expected()[:1], fault=fault)
 
+    # bne x0, x0, +2 must fall through even with a misaligned potential target.
+    branch = 0x00001163
+    data = pack("<II", branch, 0xFFFFFFFF).ljust(SIZE, b"\0")
+    yield Case("not_taken", data, data, [Commit(0, BASE, branch, BASE+4)], fault=1)
+
     # Reset after the first store acceptance, simultaneously with its response.
     initial = image.ljust(SIZE, b"\0")
     yield Case("cancel_store", initial, initial[:256] + pack("<I", 15) + initial[260:],
-               contract.expected()[:18], cancel=True)
+               contract.expected()[:18], cancel="store")
+    for phase in ("request", "response"):
+        yield Case("cancel_" + phase, initial, initial, [], seed=3, cancel=phase)
 
 
 def phases(case):
     """Pre-edge outputs for a transfer with no extra wait cycles."""
+    if case.cancel in ("request", "response"):
+        yield request(BASE, fetch=1)
+        if case.cancel == "response":
+            yield RESPONSE
+        return
     for c in case.commits:
         yield request(c.pc, fetch=1)
         yield RESPONSE
@@ -134,6 +146,13 @@ class Memory:
         data = self.random.getrandbits(32)
         inputs = dict(rst=int(reset), req_ready=0, rsp_valid=0,
                       rsp_error=data & 1, rdata=data)
+        if reset:
+            # Reset wins over either handshake. Do not undo an earlier write.
+            if self.pending is not None and not self.wait:
+                inputs.update(rsp_valid=1, rsp_error=self.pending[0], rdata=self.pending[1])
+            self.pending = self.held = None
+            self.wait = self.delay()
+            return inputs
         if self.pending is not None:
             if pins["req_valid"]:
                 raise ValueError("second request before completion")
@@ -143,13 +162,13 @@ class Memory:
             else:
                 error, value = self.pending
                 inputs.update(rsp_valid=1, rsp_error=error, rdata=value)
-                if pins["rsp_ready"] or reset:
+                if pins["rsp_ready"]:
                     self.pending = None
                     self.wait = self.delay()
             return inputs
         if self.held is not None and self.held != pins:
             raise ValueError("request changed while blocked")
-        if reset or not pins["req_valid"]:
+        if not pins["req_valid"]:
             return inputs
         if self.wait:
             self.held = pins.copy()
@@ -196,6 +215,8 @@ def vectors(case, previous):
             rows.append((inputs, pins if blocked else following, pins))
             if not blocked:
                 break
+    if case.cancel == "request":
+        rows.append((memory.step(plan[-1]), plan[-1], plan[-1]))
     if case.cancel:
         rows.append((memory.step(plan[-1], reset=True), plan[0], plan[-1]))
     return rows, memory.finish()
