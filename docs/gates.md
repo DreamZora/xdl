@@ -1,5 +1,7 @@
 # 第四阶段实验 · 直接生成含状态的通用门网表
 
+本页记录 Python 原型。Rust 工具链的 `--emit rtlil`、`--emit gates` 和 `--emit netmap` 见 [8a 验收](stage-8a.md)。原生存储端口和跨域通道仍在迁移规划内。
+
 [门级输出器](../experiments/syntax/gates.py)直接遍历已检查的 XDL 硬件图，逐位构造组合门、触发器和锁存器。模块实例保留特化符号及各自的连接。生成时只用 Python 标准库，无需启动 Yosys，也无需写出再解析 Verilog。产物可用 Yosys 的 RTLIL 文本格式保存为 `.il`。
 
 | 选项 | XDL 输出的抽象层级 | 以存储器为例 |
