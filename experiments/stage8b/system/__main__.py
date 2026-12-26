@@ -38,7 +38,9 @@ def main():
     parser.add_argument("--json", type=Path)
     parser.add_argument("--cost", type=Path, help="save single-pass V1 response times separately")
     args = parser.parse_args()
-    cases = args.only or CASES
+    if args.cost and args.json and args.cost.resolve() == args.json.resolve():
+        parser.error("--cost and --json require separate files")
+    cases = list(dict.fromkeys(args.only or CASES))
     if args.cost and "r6a2/irq" not in cases:
         parser.error("edit measurements require r6a2/irq")
     compiler = args.compiler.resolve(strict=True)

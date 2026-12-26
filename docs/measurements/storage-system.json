@@ -1,0 +1,505 @@
+{
+  "edits": {
+    "guard": {
+      "outputs": {
+        "sv": "50f6fb6a7b2e800446daa47d04be711059de9f91b20fbc804f7bcbe0f0311f37",
+        "v": "e12beb7640ceb104beead0d297fb58516781db69965cb45a31ccae4433ecbfc5"
+      },
+      "plan_reused": false,
+      "rebuilt": [
+        "NativeMcu",
+        "ScratchRam"
+      ],
+      "rejected_map": "DATA",
+      "samples": 2017
+    },
+    "invalid": {
+      "code": "E_IMAGE",
+      "event": null,
+      "instance": "NativeMcu.scratch",
+      "message": "image DATA: expected one hexadecimal word in ScratchRam {} in instance NativeMcu.scratch called from NativeMcu.xdl:214:14",
+      "params": {},
+      "primary": {
+        "column": 1,
+        "end_column": 8,
+        "file": "data.hex",
+        "line": 256
+      },
+      "secondary": {
+        "column": 44,
+        "end_column": 48,
+        "file": "ScratchRam.xdl",
+        "line": 19
+      }
+    },
+    "irq": {
+      "outputs": {
+        "sv": "ea9afd37aa827f3b926e5ff6ff780d9bc3bed7fc8e09911c0b42cc9968e06325",
+        "v": "67759a26781dacc342030c12a7fa7f5098ed0b766d5b6bd54e29a7346e348eb1"
+      },
+      "plan_reused": false,
+      "rebuilt": [
+        "Alu32",
+        "ApbGpio",
+        "ApbI2c",
+        "ApbIrq",
+        "ApbMsip",
+        "ApbMtime",
+        "ApbPwm",
+        "ApbSpi",
+        "ApbTimer",
+        "ApbUart",
+        "ApbWatchdog",
+        "AxiApb",
+        "AxiBridge$CLEAR_WORD$1025",
+        "AxiInbox",
+        "BootRom",
+        "BusGrant$MODE$1",
+        "CoreAxi",
+        "CoreFabric",
+        "Decode32",
+        "Fabric",
+        "Fifo2$W$8",
+        "Imm32",
+        "IrqCore32",
+        "IrqCsr",
+        "Lane32",
+        "Mcu",
+        "NativeMcu",
+        "RegFile",
+        "ScratchRam",
+        "UartTx$DIV$4"
+      ],
+      "rejected_map": null,
+      "samples": 2017
+    },
+    "poll": {
+      "outputs": {
+        "sv": "303734f09464819eb0878022ea65201252aaeed11d8dd98cac5760a3e44c9d9d",
+        "v": "f8711e91d6324feafdd5afd623e4a6ddd486bb75dd52a39fb18add4a0a6477c4"
+      },
+      "plan_reused": false,
+      "rebuilt": [
+        "BootRom",
+        "NativeMcu"
+      ],
+      "rejected_map": "CODE",
+      "samples": 1958
+    },
+    "repair": {
+      "outputs": {
+        "sv": "50f6fb6a7b2e800446daa47d04be711059de9f91b20fbc804f7bcbe0f0311f37",
+        "v": "e12beb7640ceb104beead0d297fb58516781db69965cb45a31ccae4433ecbfc5"
+      },
+      "plan_reused": true,
+      "rebuilt": [],
+      "rejected_map": "DATA",
+      "samples": 2017
+    },
+    "restore_code": {
+      "outputs": {
+        "sv": "ea9afd37aa827f3b926e5ff6ff780d9bc3bed7fc8e09911c0b42cc9968e06325",
+        "v": "67759a26781dacc342030c12a7fa7f5098ed0b766d5b6bd54e29a7346e348eb1"
+      },
+      "plan_reused": false,
+      "rebuilt": [
+        "BootRom",
+        "NativeMcu"
+      ],
+      "rejected_map": null,
+      "samples": 2017
+    },
+    "restore_data": {
+      "outputs": {
+        "sv": "ea9afd37aa827f3b926e5ff6ff780d9bc3bed7fc8e09911c0b42cc9968e06325",
+        "v": "67759a26781dacc342030c12a7fa7f5098ed0b766d5b6bd54e29a7346e348eb1"
+      },
+      "plan_reused": false,
+      "rebuilt": [
+        "NativeMcu",
+        "ScratchRam"
+      ],
+      "rejected_map": null,
+      "samples": 2017
+    },
+    "unchanged": {
+      "outputs": {
+        "sv": "ea9afd37aa827f3b926e5ff6ff780d9bc3bed7fc8e09911c0b42cc9968e06325",
+        "v": "67759a26781dacc342030c12a7fa7f5098ed0b766d5b6bd54e29a7346e348eb1"
+      },
+      "plan_reused": true,
+      "rebuilt": [],
+      "rejected_map": null,
+      "samples": 2017
+    }
+  },
+  "endpoints": {
+    "BootRom": {
+      "samples": 102,
+      "targets": {
+        "gates": "53f870bd3e0e349a38a422e66c4bc0ed95179ef5f497b9f796847ce01b2b3a4f",
+        "rtlil": "0d97e67e92b658e8bada42697837a8a534c2174a39cc6aa350b6a638b467f5b6",
+        "sv": "24fe9e33b97605e2ad7601ae1fc9f46aa84d6c396954621d4c537f3532e56be8",
+        "v": "8f001f52882b696daf8438955ac69f9312a18ebc1fbfd55dea067747bcaf5bd5"
+      },
+      "vectors_sha256": "5fee91aac16d7535bc09b1e76df1d7b7390cf644dbf4dcefa424c7ecc4436f06"
+    },
+    "ScratchRam": {
+      "samples": 102,
+      "targets": {
+        "gates": "2b24655c374241eab83b1e452c390e3b3ec947edf40cffc4c6d8006c47f0cd0b",
+        "rtlil": "594a67eb1206273997d5fbc19c8a2e4853297765e2b513d8c827a242552a0532",
+        "sv": "9ef6fa459995d904938b9c76fb6e8f588ba35f04855a1a0b203848f2d1bee7a9",
+        "v": "6166252998f5940ba3cffc8e40715bf4f0872610ff6796d3908ba896bd499399"
+      },
+      "vectors_sha256": "25053e299f1616c720feb793c51a31c5ee7754a9de1324afa21147fe60cd9c4d"
+    }
+  },
+  "inputs": {
+    "r4c/basic": {
+      "final_sha256": "40e387a52543e3cfe8def76ba38bd30d1a24ff470f95be110c0602873ad58155",
+      "samples": 744,
+      "scan": 256,
+      "vectors_sha256": "8473e4d1feee6731b7a9deab59dfa66a8087e5437a76e7fc7b840b445950b0d3"
+    },
+    "r4c/full": {
+      "final_sha256": "40e387a52543e3cfe8def76ba38bd30d1a24ff470f95be110c0602873ad58155",
+      "samples": 1140,
+      "scan": 256,
+      "vectors_sha256": "7a89d6989b3abd3dfccf541429a67a25b259e70d2accee03eb097e116394e625"
+    },
+    "r4c/moved": {
+      "final_sha256": "40e387a52543e3cfe8def76ba38bd30d1a24ff470f95be110c0602873ad58155",
+      "samples": 1140,
+      "scan": 256,
+      "vectors_sha256": "6e98263173fecefedfc7b7be60b74d3eca7df1c8ff8d076b6123ca8ff9763ab0"
+    },
+    "r4c/reboot": {
+      "final_sha256": "40e387a52543e3cfe8def76ba38bd30d1a24ff470f95be110c0602873ad58155",
+      "samples": 1615,
+      "scan": 256,
+      "vectors_sha256": "ddda8f44baf084d4c39bf458e1e3d8ec78749786dcb54dd1b2a90a82a5a42acf"
+    },
+    "r4c/scale": {
+      "final_sha256": "40e387a52543e3cfe8def76ba38bd30d1a24ff470f95be110c0602873ad58155",
+      "samples": 1786,
+      "scan": 256,
+      "vectors_sha256": "23e2f9251426131883194a3dc4dda214068f30fcfd5e0b1eec42e6627b7a6d27"
+    },
+    "r4c/scale_plus": {
+      "final_sha256": "40e387a52543e3cfe8def76ba38bd30d1a24ff470f95be110c0602873ad58155",
+      "samples": 1808,
+      "scan": 256,
+      "vectors_sha256": "4cb546d7b175b62781640b027a2ac0fe74633fc156518117e582641836aa2bc8"
+    },
+    "r6a2/irq": {
+      "final_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+      "samples": 1761,
+      "scan": 256,
+      "vectors_sha256": "acd8109b1770acaccfa4f32b8ca98732dcaf0f08612e83073c3f5b830f0f5675"
+    },
+    "r6a2/moved": {
+      "final_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+      "samples": 1761,
+      "scan": 256,
+      "vectors_sha256": "cacc922c2611e20d6b6baae227bfa9541ce2ed8b0a7a7c6ab66f6258a38c7a86"
+    },
+    "r6a2/poll": {
+      "final_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+      "samples": 1702,
+      "scan": 256,
+      "vectors_sha256": "7ba0dd842e3f870576d7fdf783375151b6ea8aeaa7aaacb1f127a4c2281bbf1c"
+    },
+    "r6a2/poll_moved": {
+      "final_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+      "samples": 1702,
+      "scan": 256,
+      "vectors_sha256": "5bb8b5862b2406ce2b9116b12ee89df34fb3c5b41ba46168c42e0bb7a437a7ec"
+    }
+  },
+  "projects": {
+    "r4c/basic": {
+      "children": 24,
+      "clock_bindings": 20,
+      "engine": "interpreter",
+      "errors": 3,
+      "fetches": 62,
+      "firmware_sha256": "48f78e25693f973dda02974741564227043826cfc9a8c22033b93c777de3e992",
+      "images": {
+        "CODE": "52f12f25c6e8961e41f3e36d3c98c9f132b80330ea8316b11967a0a799e7068f",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "305573a11e332b167bf80bd218e4c0bd80f7f3f3139cfe0c96f20eb442db89b5",
+      "memory_bits": 16384,
+      "observations_sha256": "40616ad0a4daea5e974c6c69341cdd43ddd8607d830fe1e00762a86dfd497d02",
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "reads": 1,
+      "resets": [
+        1
+      ],
+      "sta": "not_run",
+      "storage_sources": {
+        "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+        "NativeMcu.xdl": "06482ed9e9c6931692495ac8ba6ce345ae515d0d9fbf68abb075bf0342a2cab3",
+        "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+      },
+      "writes": 2
+    },
+    "r4c/full": {
+      "children": 27,
+      "clock_bindings": 23,
+      "engine": "interpreter",
+      "errors": 3,
+      "fetches": 96,
+      "firmware_sha256": "1f09222a5da1d71d109a44a3fc414c20ed0e862bed776580fbd1d8314b455a42",
+      "images": {
+        "CODE": "acdc42db46e7acdfa5aa144b81be883f45f4a455a6f75aa26523bf7c4011b18d",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "9fd623fccbc385efb472e2d012d2ac96504e7810318cdc5363573d05b79d5672",
+      "memory_bits": 16384,
+      "observations_sha256": "ce42d919bd84975762a6d989e2252b25eba0a8e4f35049a6416060724afdd318",
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "reads": 1,
+      "resets": [
+        1
+      ],
+      "sta": "not_run",
+      "storage_sources": {
+        "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+        "NativeMcu.xdl": "98e908b035d9cac3e6470c2404e03677f0820c1f5f06a66b9b7b1e8bfc35e68d",
+        "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+      },
+      "writes": 2
+    },
+    "r4c/moved": {
+      "children": 27,
+      "clock_bindings": 23,
+      "engine": "interpreter",
+      "errors": 3,
+      "fetches": 96,
+      "firmware_sha256": "916e7be69d614ef1c77bca9071ec90859383f56a296992a49f1e2e651786cf45",
+      "images": {
+        "CODE": "86b39a5149a97ee6c56c3da15739d045f522556b8d38b9b361cae8e1134a99e8",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "1d022f4891a463e7c11b2ac84ea93a31d5252226a0dc02d77b8f3823655afb8c",
+      "memory_bits": 16384,
+      "observations_sha256": "ce42d919bd84975762a6d989e2252b25eba0a8e4f35049a6416060724afdd318",
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "reads": 1,
+      "resets": [
+        1
+      ],
+      "sta": "not_run",
+      "storage_sources": {
+        "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+        "NativeMcu.xdl": "98e908b035d9cac3e6470c2404e03677f0820c1f5f06a66b9b7b1e8bfc35e68d",
+        "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+      },
+      "writes": 2
+    },
+    "r4c/reboot": {
+      "children": 27,
+      "clock_bindings": 23,
+      "engine": "interpreter",
+      "errors": 6,
+      "fetches": 136,
+      "firmware_sha256": "1f09222a5da1d71d109a44a3fc414c20ed0e862bed776580fbd1d8314b455a42",
+      "images": {
+        "CODE": "acdc42db46e7acdfa5aa144b81be883f45f4a455a6f75aa26523bf7c4011b18d",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "9fd623fccbc385efb472e2d012d2ac96504e7810318cdc5363573d05b79d5672",
+      "memory_bits": 16384,
+      "observations_sha256": "c67e824503a0e2f18e5094a3b9286ea4d1fc2e51be1b3f32a753c757dcd51a5d",
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "reads": 2,
+      "resets": [
+        1,
+        476
+      ],
+      "sta": "not_run",
+      "storage_sources": {
+        "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+        "NativeMcu.xdl": "98e908b035d9cac3e6470c2404e03677f0820c1f5f06a66b9b7b1e8bfc35e68d",
+        "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+      },
+      "writes": 3
+    },
+    "r4c/scale": {
+      "children": 103,
+      "clock_bindings": 99,
+      "engine": "interpreter",
+      "errors": 3,
+      "fetches": 125,
+      "firmware_sha256": "1f09222a5da1d71d109a44a3fc414c20ed0e862bed776580fbd1d8314b455a42",
+      "images": {
+        "CODE": "acdc42db46e7acdfa5aa144b81be883f45f4a455a6f75aa26523bf7c4011b18d",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "677fe40d17416b008ffea0b1531b7ee4101f56a855f5a0b6d09bdf65ae16970f",
+      "memory_bits": 16384,
+      "observations_sha256": "7e2e13923f591b10e30ce41b6494debb3c0ccc186b2360cbd9e876bfeb27178d",
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "reads": 1,
+      "resets": [
+        1
+      ],
+      "sta": "not_run",
+      "storage_sources": {
+        "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+        "NativeMcu.xdl": "98e908b035d9cac3e6470c2404e03677f0820c1f5f06a66b9b7b1e8bfc35e68d",
+        "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+      },
+      "writes": 2
+    },
+    "r4c/scale_plus": {
+      "children": 104,
+      "clock_bindings": 100,
+      "engine": "interpreter",
+      "errors": 3,
+      "fetches": 127,
+      "firmware_sha256": "1f09222a5da1d71d109a44a3fc414c20ed0e862bed776580fbd1d8314b455a42",
+      "images": {
+        "CODE": "acdc42db46e7acdfa5aa144b81be883f45f4a455a6f75aa26523bf7c4011b18d",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "fe5d34c65f01f3f516fc9ea24269d464f1f9fcc34b0a4c5c433a3f3cd96380da",
+      "memory_bits": 16384,
+      "observations_sha256": "1b829044e88a40edc99e4a33209a3e4831024aa447ac034dbc6b070ad251a4b6",
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "reads": 1,
+      "resets": [
+        1
+      ],
+      "sta": "not_run",
+      "storage_sources": {
+        "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+        "NativeMcu.xdl": "98e908b035d9cac3e6470c2404e03677f0820c1f5f06a66b9b7b1e8bfc35e68d",
+        "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+      },
+      "writes": 2
+    },
+    "r6a2/irq": {
+      "children": 31,
+      "clock_bindings": 27,
+      "engine": "interpreter",
+      "errors": 0,
+      "fetches": 166,
+      "firmware_sha256": "c938e80f04da16a0599a74d0390b810433459540b7cf15290a5cf47c64685756",
+      "images": {
+        "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "6ff884f722bac33fab1ab99ca2b89b1c7e8583e6530302e6de4a19eb5db0ffac",
+      "memory_bits": 16384,
+      "observations_sha256": "de8d3ff45e74e80e070f132f1076e141e6fd16ae8a2bf373ca8977c11fd98ddc",
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "reads": 0,
+      "resets": [
+        1
+      ],
+      "sta": "not_run",
+      "storage_sources": {
+        "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+        "NativeMcu.xdl": "de697315ce44403f6abb1e8b131122a3cf5a6844eaa75f32a2aec3636afda8c2",
+        "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+      },
+      "writes": 12
+    },
+    "r6a2/moved": {
+      "children": 31,
+      "clock_bindings": 27,
+      "engine": "interpreter",
+      "errors": 0,
+      "fetches": 166,
+      "firmware_sha256": "e6f6e77f8e528cc91f367051bb280cfb38a2c5a68709ce71085b2d8a3ce60988",
+      "images": {
+        "CODE": "e87032f46ec46a284fc102305f2a401b8aef15c92731cfa37f0ae8236c515196",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "cd81dd0fb0c0e0e2f2ac90f21920abda7ac31416f27c009cdb72fa03d74ec5dd",
+      "memory_bits": 16384,
+      "observations_sha256": "de8d3ff45e74e80e070f132f1076e141e6fd16ae8a2bf373ca8977c11fd98ddc",
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "reads": 0,
+      "resets": [
+        1
+      ],
+      "sta": "not_run",
+      "storage_sources": {
+        "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+        "NativeMcu.xdl": "de697315ce44403f6abb1e8b131122a3cf5a6844eaa75f32a2aec3636afda8c2",
+        "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+      },
+      "writes": 12
+    },
+    "r6a2/poll": {
+      "children": 31,
+      "clock_bindings": 27,
+      "engine": "interpreter",
+      "errors": 0,
+      "fetches": 160,
+      "firmware_sha256": "f4ca49e8bf7d6d4915c03699931895eb96768529554a16c881e3c959ef0d2706",
+      "images": {
+        "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "702de702ad80bb2f0705b22210a4ed397d4c1d5b5381a7567ba23f88e3ee648f",
+      "memory_bits": 16384,
+      "observations_sha256": "c009407e29a52fa0f6f1d7efc418720511ed536c1f34d8b78936174c0b979d5e",
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "reads": 0,
+      "resets": [
+        1
+      ],
+      "sta": "not_run",
+      "storage_sources": {
+        "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+        "NativeMcu.xdl": "de697315ce44403f6abb1e8b131122a3cf5a6844eaa75f32a2aec3636afda8c2",
+        "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+      },
+      "writes": 12
+    },
+    "r6a2/poll_moved": {
+      "children": 31,
+      "clock_bindings": 27,
+      "engine": "interpreter",
+      "errors": 0,
+      "fetches": 160,
+      "firmware_sha256": "5f3bb843cba0e3012fd64368546750342330af694d1c3e9cbc14fe515bed781b",
+      "images": {
+        "CODE": "482cd51edd6b0d76bbdf8f26fa05236b4912d40187f2c5812a0184001609ec61",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "9f54ce0c75d0eb15ed2a7504a28c28ef77f67cee12e92767432dc1ceefea8a31",
+      "memory_bits": 16384,
+      "observations_sha256": "c009407e29a52fa0f6f1d7efc418720511ed536c1f34d8b78936174c0b979d5e",
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "reads": 0,
+      "resets": [
+        1
+      ],
+      "sta": "not_run",
+      "storage_sources": {
+        "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+        "NativeMcu.xdl": "de697315ce44403f6abb1e8b131122a3cf5a6844eaa75f32a2aec3636afda8c2",
+        "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+      },
+      "writes": 12
+    }
+  },
+  "tools": {
+    "compiler_sha256": "75726f907719db8daf170baf8e5f7cc52dcd5473b9d6799df19a0391db5bb11d",
+    "firmware": [
+      "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "Ubuntu LLD 21.1.8 (compatible with GNU linkers)",
+      "llvm-objcopy, compatible with GNU objcopy"
+    ],
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "orc_sha256": "ab5a8f6123e9e59047c08caf7e299640fab04f8fdc8c281f7f247123183bd910",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
