@@ -1,6 +1,7 @@
 """Cross-check expanded IR, netmap and isolated queue synthesis on bank replication."""
 from collections import Counter
 import json
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
