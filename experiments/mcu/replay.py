@@ -28,7 +28,7 @@ def project(work, name):
     return verify_project(work, name, system.design(name))
 
 
-def verify_project(work, name, design, *, firmware_source="poll.S"):
+def verify_project(work, name, design, *, firmware_source="poll.S", firmware_options=None):
     meta = json.loads((work / "project.json").read_text())
     ports, graph, links = design
     libraries = sorted({n.split("$")[0] for n in graph if n != "Mcu"})
@@ -39,7 +39,8 @@ def verify_project(work, name, design, *, firmware_source="poll.S"):
                     clock="clk", reset="rst", apb=addresses,
                     windows=[dict(name=k, base=v, size=s) for k, v, s in windows],
                     firmware=dict(full=name != "basic", io_page=base >> 12, source=firmware_source,
-                                  entry=firmware.BASE, exit=firmware.EXIT, linker="link.ld"))
+                                  entry=firmware.BASE, exit=firmware.EXIT, linker="link.ld",
+                                  **(firmware_options or {})))
     if meta.pop("sources") != files(work) or meta != expected:
         raise ValueError(f"{name}: inconsistent source or address manifest")
     header = (work / "addresses.h").read_text().splitlines()

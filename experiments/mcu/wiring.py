@@ -59,6 +59,7 @@ def check(name, mapping, *, expected_graph=None):
     graph, slots = _topology(name)
     if expected_graph is not None:
         graph = expected_graph
+        slots = [p for p in graph["Mcu"] if p not in ("soc", "bridge")]
     defs = mapping["definitions"]
     check_hierarchy(defs, graph)
     if mapping["top"] != "Mcu":
@@ -150,9 +151,10 @@ def check(name, mapping, *, expected_graph=None):
                 apb_remaps=len(slots)*2)
 
 
-def decode(name, ir):
+def decode(name, ir, *, extra_slots=()):
     """The source map lists references, not operators, masks or slot numbers."""
     _, slots = _topology(name)
+    slots.extend(extra_slots)
     unit = ir["definitions"]["Mcu"]
 
     def expr(index):

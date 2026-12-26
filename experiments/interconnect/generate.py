@@ -135,7 +135,7 @@ def fabric(cfg):
                                drivers="\n".join(drivers))
 
 
-def harness(cfg, processor, *, trace=TRACE):
+def harness(cfg, processor, *, trace=TRACE, core_inputs=None):
     top = "CoreFabric" if processor else "BankFabric"
     spec, children, bindings, drivers = [], [], {}, []
     for i in range(cfg.masters):
@@ -146,7 +146,11 @@ def harness(cfg, processor, *, trace=TRACE):
         drivers.extend(f"        drive {m}{p} = fabric.{m}{p}" for p in REVERSE)
         if core_link:
             spec.append(("", "out", trace))
-            children.append(instance("core", "CoreAxi", {p: "fabric."+m+p for p in REVERSE}))
+            pins = {p: "fabric."+m+p for p in REVERSE}
+            if core_inputs:
+                spec.append(("", "in", core_inputs))
+                pins.update({p: p for p in core_inputs})
+            children.append(instance("core", "CoreAxi", pins))
             drivers.extend(f"        drive {m}{p} = core.{p}" for p in FORWARD)
             drivers.extend(f"        drive {p} = core.{p}" for p in trace)
     for i in range(len(cfg.targets)):
@@ -163,14 +167,15 @@ def harness(cfg, processor, *, trace=TRACE):
     return top, "\n".join(lines) + "\n"
 
 
-def materialize(work, name, *, trace=TRACE, cpu_sources=None):
+def materialize(work, name, *, trace=TRACE, cpu_sources=None, core_inputs=None):
     cfg = config(name)
     sources = {"Fabric": fabric(cfg)}
     paths = [HERE / f"{n}.xdl" for n in ("BusGrant", "AxiInbox")]
     top = "Fabric"
     if name == "cpu":
-        top, sources["CoreFabric"] = harness(cfg, True, trace=trace)
-        paths.append(EXAMPLES / "axi_lite/AxiBridge.xdl")
+        top, sources["CoreFabric"] = harness(cfg, True, trace=trace, core_inputs=core_inputs)
+        if cpu_sources is None or "AxiBridge" not in cpu_sources:
+            paths.append(EXAMPLES / "axi_lite/AxiBridge.xdl")
         paths.extend(EXAMPLES / "rv32" / f"{n}.xdl" for n in
                      ("Imm32", "RegFile", "Decode32", "Lane32", "Alu32"))
         if cpu_sources is None:

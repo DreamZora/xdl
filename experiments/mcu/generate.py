@@ -22,11 +22,12 @@ SLOTS = [
 ]
 
 
-def top_source(slots, base, *, trace=TRACE):
+def top_source(slots, base, *, trace=TRACE, core_links=None, slot_links=None):
     # m0 and s2 are internal, but both sides of each transfer are observable.
     spec = [("", "out", trace), ("m0_", "out", FORWARD | REVERSE),
             ("m1_", "in", FORWARD), ("m1_", "out", REVERSE)]
     soc = {"m1_"+p: "m1_"+p for p in FORWARD}
+    soc.update(core_links or {})
     for i in range(3):
         prefix = f"s{i}_"
         spec.append((prefix, "out", FORWARD))
@@ -53,6 +54,9 @@ def top_source(slots, base, *, trace=TRACE):
         if module == "ApbGpio":
             args["gpio_in"] = "gpio_in"
         args.update({p: p for p in inputs})
+        for pin, value in (slot_links or {}).get(child, {}).items():
+            args[pin] = f"bind_{child}_{pin}"
+            body.append(f"        let {args[pin]} = {value}")
         body.append(instance(child, module, args))
         spec.extend([("", "in", inputs), ("", "out", outputs)])
         drives.extend(f"        drive {p} = {child}.{p}" for p in outputs)
@@ -66,12 +70,14 @@ def top_source(slots, base, *, trace=TRACE):
     return "\n".join(lines) + "\n"
 
 
-def materialize(work, name, *, trace=TRACE, cpu_sources=None, firmware_source="poll.S"):
+def materialize(work, name, *, trace=TRACE, cpu_sources=None, firmware_source="poll.S",
+                extra_slots=(), core_links=None, slot_links=None, firmware_options=None):
     count = PROFILES[name]
     base = 0x2000 if name == "moved" else 0x1000
     slots = SLOTS[:4] if name == "basic" else SLOTS.copy()
     slots.extend((f"extra{i}", "ApbGpio", {}, {}) for i in range(count))
-    interconnect(work, "cpu", trace=trace, cpu_sources=cpu_sources)
+    inputs = dict.fromkeys(core_links, 1) if core_links else None
+    interconnect(work, "cpu", trace=trace, cpu_sources=cpu_sources, core_inputs=inputs)
     cfg = Config(2, (Window("ROM", 0x80000000, 1024), Window("RAM", 0x80000400, 1024),
                      Window("IO", base, 4096)))
     (work / "Fabric.xdl").write_text(fabric(cfg))
@@ -84,13 +90,16 @@ def materialize(work, name, *, trace=TRACE, cpu_sources=None, firmware_source="p
     for path in paths:
         (work / path.name).write_bytes(path.read_bytes())
     (work / "Fifo2.xdl").write_bytes((EXAMPLES / "fifo2/next.xdl").read_bytes())
-    (work / "Mcu.xdl").write_text(top_source(slots, base, trace=trace))
+    slots.extend(extra_slots)
+    (work / "Mcu.xdl").write_text(top_source(slots, base, trace=trace,
+                                             core_links=core_links, slot_links=slot_links))
     manifest = json.loads((work / "project.json").read_text())
     addresses = {s[0]: base + i*16 for i, s in enumerate(slots)}
     manifest.update(top="Mcu", libraries=sorted(p.stem for p in work.glob("*.xdl") if p.stem != "Mcu"),
                     windows=[vars(w) for w in cfg.targets], apb=addresses,
                     firmware=dict(source=firmware_source, full=name != "basic", io_page=base >> 12,
-                                  entry=0x80000000, exit=0x80000400, linker="link.ld"),
+                                  entry=0x80000000, exit=0x80000400, linker="link.ld",
+                                  **(firmware_options or {})),
                     sources={p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(work.glob("*.xdl"))})
     (work / "project.json").write_text(json.dumps(manifest, indent=2) + "\n")
     header = ["#ifndef XDL_MAP_H", "#define XDL_MAP_H"]
