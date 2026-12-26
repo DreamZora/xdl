@@ -1,4 +1,5 @@
 """Structure checks must catch plausible defects before serializing a report."""
+from types import SimpleNamespace
 import unittest
 
 from ..stage6b.cases import CASES
@@ -46,6 +47,25 @@ class ClockShape(unittest.TestCase):
         cells["release"]["parameters"]["ARST_VALUE"] = "10"
         with self.assertRaisesRegex(ValueError, "polarity"):
             check_clock(case, {case.top: module}, "rtlil")
+
+    def test_shared_reset_must_release_separately(self):
+        # Both chains remain present, but one user may be wired to the other
+        # chain. A count of clocked bits or ASYNC_REG attributes cannot tell.
+        case = SimpleNamespace(name="shared", top="SharedReset", inputs=("clk", "rst", "a"),
+                               outputs=("held", "y"))
+        ports = {pin: dict(direction="input" if pin in case.inputs else "output", bits=[i])
+                 for i, pin in enumerate(case.inputs + case.outputs, start=2)}
+        flops = (("PP0", 8, 4), ("NP0", 10, 11), ("PP1", 3, "0"), ("PP1", 3, 7),
+                 ("NP1", 3, "0"), ("NP1", 3, 9), ("NP0", 10, 5))
+        cells = {q: dict(type=f"$_DFF_{kind}_", connections=dict(C=[2], R=[rst], D=[d], Q=[q]))
+                 for q, (kind, rst, d) in enumerate(flops, start=5)}
+        # The second release stages are Q8 (rising) and Q10 (falling).
+        names = dict(sync=dict(bits=[6, 7, 8, 9, 10, 11], attributes={"ASYNC_REG": "TRUE"}))
+        modules = {case.top: dict(ports=ports, cells=cells, netnames=names)}
+        self.assertEqual(check_clock(case, modules, "gates"), 7)
+        cells[5]["connections"]["R"] = [10]
+        with self.assertRaisesRegex(ValueError, "wrong release"):
+            check_clock(case, modules, "gates")
 
     def test_bad_reset_polarity(self):
         case, module = bridge()
