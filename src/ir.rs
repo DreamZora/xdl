@@ -39,6 +39,8 @@ pub struct Design {
 /// Words are stored in address order. No image means uninitialized RAM.
 #[derive(Debug, Clone)]
 pub struct Memory {
+    /// All port and size spans refer to the declaring file, even after inlining.
+    pub source: std::sync::Arc<str>,
     pub name: String,
     pub at: Span,
     pub domain: String,

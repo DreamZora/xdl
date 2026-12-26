@@ -8,6 +8,17 @@ use crate::ir::{Id, ReadMode};
 use num_traits::Zero;
 use std::ops::{BitAnd, BitOr, BitXor};
 
+fn port_error(
+    m: &crate::ir::Memory,
+    at: crate::Span,
+    code: &'static str,
+    message: String,
+) -> Error {
+    let mut error = Error::new(at, code, message);
+    error.source = Some(m.source.to_string());
+    error
+}
+
 impl Circuit<'_> {
     pub(super) fn settle_implicit(&mut self) -> Result<()> {
         if !self.track_bits {
@@ -37,7 +48,8 @@ impl<T: Word> State<T> {
         let mut available = Memory::<T>::BYTE_LIMIT;
         for m in &design.memories {
             if m.width == 0 || m.width > T::MAX_BITS {
-                return Err(Error::new(
+                return Err(port_error(
+                    m,
                     m.width_at,
                     "E_TARGET",
                     format!("invalid interpreter word width for {}", m.name),
@@ -45,7 +57,8 @@ impl<T: Word> State<T> {
             }
             let slot = Memory::<T>::word_bytes(m.width);
             if m.depth > available / slot {
-                return Err(Error::new(
+                return Err(port_error(
+                    m,
                     m.depth_at,
                     "E_TARGET",
                     format!("{} exceeds 64 MiB interpreter memory budget", m.name),
@@ -79,7 +92,8 @@ impl<T: Word> State<T> {
                 )
             };
             self.memories.push(bank.map_err(|e| {
-                Error::new(
+                port_error(
+                    m,
                     m.at,
                     "E_TARGET",
                     format!("cannot simulate {}: {e:?}", m.name),
@@ -116,7 +130,8 @@ impl<T: Word> State<T> {
             }
             let check = |node: Id, role: &str| {
                 if x(node).is_some_and(|bits| !bits.is_zero()) {
-                    return Err(Error::new(
+                    return Err(port_error(
+                        m,
                         design.nodes[node].at,
                         "E_UNINITIALIZED",
                         format!("unknown {role} for memory {}", m.name),
@@ -158,7 +173,8 @@ impl<T: Word> State<T> {
             });
             bank.edge_tracked(reset, read, enable, write, active.and_then(|w| x(w.data)))
                 .map_err(|e| {
-                    Error::new(
+                    port_error(
+                        m,
                         m.at,
                         "E_IR",
                         format!("invalid memory port {}: {e:?}", m.name),

@@ -96,3 +96,56 @@ fn forward_read_and_mask_follow_the_image_even_on_cached_replay() {
     assert!(again.rebuilt.is_empty());
     check(&again, 0x81);
 }
+
+#[test]
+fn inlined_errors_point_to_the_child_operand_and_depth() {
+    let top = "module Top(in c:clock, in r:bit, out q:uint[8]) {
+        sync rising(c) reset high(r) {
+            inst u=Lane(c=c,r=r)
+            drive q=u.q
+        }
+    }";
+    let lane = "module Lane(in c:clock, in r:bit, out q:uint[8]) {
+        sync rising(c) reset high(r) {
+            ram bank:uint[8] depth 4
+            port a=read_now(bank,0)
+            write bank(0,0,bit_at(a,0))
+            drive q=a
+        }
+    }";
+    let build = |text: &str| {
+        Project::default()
+            .build(
+                &BTreeMap::from([
+                    ("top.xdl".into(), top.into()),
+                    ("lane.xdl".into(), text.into()),
+                ]),
+                "top.xdl",
+                &Default::default(),
+            )
+            .unwrap()
+    };
+    let b = build(lane);
+    let mut sim = b.simulation_plan().unwrap().event_interpreter().unwrap();
+    let mut pins = Values::from([("c".into(), 0u32.into()), ("r".into(), 0u32.into())]);
+    sim.event(&pins).unwrap();
+    pins.insert("c".into(), 1u32.into());
+    let err = sim.event(&pins).unwrap_err();
+    assert_eq!(
+        (err.code, err.source.as_deref(), err.at.line, err.at.column),
+        ("E_UNINITIALIZED", Some("lane.xdl"), 5, 28)
+    );
+    assert!(err.message.contains("u.bank"));
+
+    let large = build(&lane.replace("depth 4", "depth 4194305"));
+    let err = large
+        .simulation_plan()
+        .unwrap()
+        .interpreter()
+        .err()
+        .unwrap();
+    assert_eq!(
+        (err.code, err.source.as_deref(), err.at.line, err.at.column),
+        ("E_TARGET", Some("lane.xdl"), 3, 36)
+    );
+}

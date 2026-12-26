@@ -20,7 +20,7 @@ impl Bank<'_> {
         Type::Uint((usize::BITS - (self.depth - 1).leading_zeros()).max(1) as usize)
     }
 
-    fn finish(&mut self) -> Result<Memory> {
+    fn finish(&mut self, source: &str) -> Result<Memory> {
         let name = &self.spec.name;
         let missing = |port| {
             Error::new(
@@ -34,6 +34,7 @@ impl Bank<'_> {
             return Err(missing("write"));
         }
         Ok(Memory {
+            source: Arc::from(source),
             name: name.text.clone(),
             at: name.at,
             width: self.width,
@@ -184,7 +185,9 @@ impl<'a> Ports<'a> {
         for spec in &block.memories {
             let index = self.ids[spec.name.text.as_str()];
             debug_assert_eq!(index, design.memories.len());
-            design.memories.push(self.banks[index].finish()?);
+            design
+                .memories
+                .push(self.banks[index].finish(&design.source)?);
         }
         Ok(())
     }
