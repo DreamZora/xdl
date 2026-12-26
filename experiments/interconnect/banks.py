@@ -29,6 +29,12 @@ def _operations(count):
     # Read every word, clear only even banks, then verify both the clears and
     # their untouched neighbors. The other master performs the destructive pass.
     for sweep in range(3):
+        if sweep == 1:
+            # DATA writes all have offset zero. With those alone, an AWADDR
+            # miswired to an idle neighbor (also zero) is invisible after rebasing.
+            for i in range(count):
+                yield i, i % 2, dict(awvalid=1, awaddr=0x1004 + 16*i,
+                                     wvalid=1, wdata=0xBAD, wstrb=15), dict(bvalid=1, bresp=2)
         for i in range(count):
             clear = sweep == 1 and i % 2 == 0
             addr = 0x1000 + 16*i + (4 if clear else 0)
@@ -80,5 +86,5 @@ def suite(count=48):
         local = ((dict(_port(inputs, prefix), rst=inputs["rst"]),
                   _port(after, prefix), _port(before, prefix)) for inputs, after, before in rows)
         transfers[prefix.removesuffix("_")] = protocol.check(local, single=True)["handshakes"]
-    return rows, dict(banks=count, writes=2*count, reads=3*count+2, masks=min(count+1, 16),
+    return rows, dict(banks=count, writes=3*count, denied_writes=count, reads=3*count+2, masks=min(count+1, 16),
                       clears=(count+1)//2, sentinels=count//2, handshakes=transfers)

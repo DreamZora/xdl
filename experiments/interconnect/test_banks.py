@@ -15,16 +15,18 @@ class Banks(unittest.TestCase):
         self.assertEqual(replies, [
             (25, "m0_", 2, 0), (30, "m1_", 3, 0),
             (35, "m0_", 0, 0x10203001), (40, "m1_", 0, 0x10203082),
-            (45, "m1_", 0, 0x10203001), (50, "m0_", 0, 0x10203082),
-            (55, "m0_", 0, 0), (60, "m1_", 0, 0x10203082),
+            (55, "m1_", 0, 0x10203001), (60, "m0_", 0, 0x10203082),
+            (65, "m0_", 0, 0), (70, "m1_", 0, 0x10203082),
         ])
-        self.assertEqual(rows[41][0]["m1_araddr"], 0x1004)
+        self.assertEqual(rows[41][0]["m0_awaddr"], 0x1004)
+        self.assertEqual(rows[44][1]["m0_bresp"], 2)
+        self.assertEqual(rows[51][0]["m1_araddr"], 0x1004)
 
     def test_scale_neighbors_and_distinct_live_state(self):
         for size in (1, 47, 48, 49):
             with self.subTest(size=size):
                 rows, stats = suite(size)
-                self.assertEqual(len(rows), 25*size + 11)
+                self.assertEqual(len(rows), 30*size + 11)
                 values = [p[m+"rdata"] for _, p, _ in rows for m in ("m0_", "m1_")
                           if p[m+"rvalid"] and not p[m+"rresp"]]
                 self.assertEqual(len(set(values[:size])), size)
