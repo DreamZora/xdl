@@ -1,5 +1,6 @@
 import unittest
 
+from . import probe
 from .compare import compare, locate
 from .layout import Index, View, pack
 
@@ -28,6 +29,15 @@ class Indices(unittest.TestCase):
                 view.at(0, i)
         with self.assertRaisesRegex(ValueError, "empty"):
             pack([])
+
+    def test_columns(self):
+        rows = list(probe.vectors("dynamic"))
+        self.assertEqual(rows, list(probe.vectors("tree")))
+        self.assertEqual(len(rows), 121)
+        self.assertEqual(sum(q["q"] != 0 for _, q, _ in rows), 30)
+        for pins, q, _ in rows[1:]:
+            if pins["sel"] == 3:
+                self.assertEqual(q["q"], 0)
 
     def test_sparse(self):
         idx = Index("sel", 2)
