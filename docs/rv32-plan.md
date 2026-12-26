@@ -1,6 +1,6 @@
 # 用 RISC-V SoC 检验 XDL
 
-**[R0 参考环境](../experiments/rv32/README.md)、[R1 五个部件](../experiments/rv32/parts/README.md)和[本地端点](../experiments/local_bus/README.md)已验收。[R2 多周期核](stage-r2.md)已跑通两份程序。[R3](stage-r3.md)已核对 38 种成功提交指令与两种环境停止。共用输出映射验收后，CPU 专项从 R4a 的 AXI4-Lite 桥和协议检查器开始。** 用 XDL 独立实现可运行相同程序的处理器，首个目标是复现一组固定配置下 PicoRV32 的 RV32I 可观察行为。对齐软件、访存和陷阱结果，允许指令耗时和内部状态机不同。复用现有 UART 作为存储器映射外设，让固件、总线和外部串行线互相核对。再以 CPU 作主机，驱动[开源 TPU 复刻工程](npu-plan.md)，检验控制、计算和访存能否独立验证后再组合。
+**[R0 参考环境](../experiments/rv32/README.md)、[R1 五个部件](../experiments/rv32/parts/README.md)和[本地端点](../experiments/local_bus/README.md)已验收。[R2 多周期核](stage-r2.md)已跑通两份程序。[R3](stage-r3.md)已核对 38 种成功提交指令与两种环境停止。[共用输出映射](stage-rtl-map.md)已验收，下一步进入 R4a 的 AXI4-Lite 桥和协议检查器。** 用 XDL 独立实现可运行相同程序的处理器，首个目标是复现一组固定配置下 PicoRV32 的 RV32I 可观察行为。对齐软件、访存和陷阱结果，允许指令耗时和内部状态机不同。复用现有 UART 作为存储器映射外设，让固件、总线和外部串行线互相核对。再以 CPU 作主机，驱动[开源 TPU 复刻工程](npu-plan.md)，检验控制、计算和访存能否独立验证后再组合。
 
 ## 选择哪颗核
 

@@ -42,4 +42,4 @@ history <= (enable ? 1'({history, serial_in} >> 0) : history);  // xdl:7:31
 - [Chisel 与 CIRCT](studies/chisel-rtl.md) 的案例说明，多实例可能来自同一行。应将模块定义、实例调用点、端口和接线结合阅读。[Pair](../examples/hierarchy/Pair.xdl) 中的 `narrow` 和 `wide` 仍分别出现在第 7、8 行。可用 [`--emit ir`](modules.md) 核对特化和实例关系。
 - [SpinalHDL 的用户反馈](studies/spinal-rtl.md)指出行号入名让移动代码影响波形分组。XDL 不把行号、文件名或全局遍历序号写进临时名。修改同一表达式内部仍可能改变局部消歧序号。注释不会增加端口、寄存器或 `dont_touch`。
 - [定位回归](../experiments/syntax/test_source_comments.py)核对插行、恢复、路径特殊字符、层次实例、RAM 和通道。另有[临时名与保留字测试](../experiments/syntax/test_verilog.py)和[移动文件的增量回归](../experiments/syntax/test_incremental.py)。修订 `315b2211df8f` 的两种 RTL 各通过 108 组配置、11,238 个样本，108 组同拍等价。关闭注释后 115 份 SystemVerilog 与早期基线逐字节相同。Verilog-2001 的临时名已改变。
-- **尚未实现** 优化后多来源位置表和物理对象反查。后续需要记录从逻辑对象、实例路径、位、特化和源码范围到实际 RTL、网表、原语引脚的一对多关系，支持回查波形与[时序路径](timing.md)。后端合并、复制或删除对象时记录原因。不能假设综合后注释或信号名仍在。
+- Rust 的 [`--emit map`](stage-rtl-map.md) 从写入位置生成独立的双 RTL 映射，核对开关注释时的实例路径、特化、位、调用和驱动。`--verify-map` 可拒绝过期映射。已在双实例基例上核对 Yosys 合并与删除，通用网表、原语引脚和物理对象反查待后续扩展。不能假设综合后注释或信号名仍在。

@@ -15,6 +15,8 @@ cargo build --release --locked
 target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl
 target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3
 target/release/xdl examples/adder/next.xdl -P W=65 --emit v -o target/adder.v
+target/release/xdl examples/adder/next.xdl -P W=65 --emit map -o target/adder.map.json
+target/release/xdl examples/adder/next.xdl -P W=65 --verify-map target/adder.map.json --verify-v target/adder.v
 target/release/xdl examples/clocks/level.xdl --events examples/clocks/level.jsonl
 target/release/xdl examples/clocks/level.xdl --emit ir
 target/release/xdl examples/timing/Blink.xdl --timing examples/timing/board50.xdlt --emit timing
@@ -47,7 +49,7 @@ target/release/xdl --session-v1 <<'EOF'
 EOF
 ```
 
-单次编译时省略仿真选项默认生成带源码位置的 SystemVerilog。可选 `--emit v` 生成 Verilog-2001，或用 `--no-source-comments` 关闭 RTL 注释。LevelBridge 支持跨域检查、IR 查看和双格式 RTL。`--events` 会按[事件文件](examples/clocks/level.jsonl)给出的时钟电平重放，59 个观察点逐项检查。
+单次编译时省略仿真选项默认生成带源码位置的 SystemVerilog。可选 `--emit v` 生成 Verilog-2001，或用 `--no-source-comments` 关闭 RTL 注释。`--emit map` 生成[双 RTL 位置表](docs/stage-rtl-map.md)，可追溯源文件、实例、位和驱动，核验时应使用同一组选项。LevelBridge 支持跨域检查、IR 查看和双格式 RTL。`--events` 会按[事件文件](examples/clocks/level.jsonl)给出的时钟电平重放，59 个观察点逐项检查。
 
 上方 `--emit timing` 命令把端口属性、模块声明和板文件的三处约束合并成一个 20 ns 主钟。`--emit timing` 输出[主钟报告](docs/stage-6c.md#如何阅读报告)，列出所有来源及未约束的端口。报告仅核对源码约束，不执行静态时序分析。
 
@@ -55,7 +57,7 @@ EOF
 
 [7d.1 性能剖析](docs/stage-7d1.md)已完成，六组负载逐拍对照 Rust、Icarus 与 Verilator。[工程清单实验](experiments/project_manifest/README.md)、[CPU 参考环境](experiments/rv32/README.md)和 [TPU 参考环境](experiments/tiny_tpu/README.md)可重放。[7d.2 前置验收](docs/pre-7d2.md)已完成双向接线、组合环诊断、双源仲裁、RV32 部件和两级有符号乘加。新增四组性能负载。[7d.2a 交互与批量传输](docs/stage-7d2a.md)、[7d.2b 采样与分配](docs/stage-7d2b.md)、[7d.2c 定宽运算](docs/stage-7d2c.md)、[7d.2d 执行计划](docs/stage-7d2d.md)、[7d.2e 常驻编辑与重放](docs/stage-7d2e.md)和 [7d.2f 综合验收](docs/stage-7d2f.md)已完成。解释器按展开后最大位宽选择 `u64`、`u128` 或 `BigUint` 并预编译操作。Rust 库可复用同一特化的计划，每次重放独立初始化。十组预解码内核对比优化前的配对耗时均降低超过 20%。完整回归建议显式批量输出，交互仍逐条响应。[7d.3 进程内 ORC](docs/stage-7d3.md)和 [7d.4 引擎选择与回归](docs/stage-7d4.md)已完成。[R2 多周期核](docs/stage-r2.md)已通过两份程序的六条路径核对。[R3](docs/stage-r3.md)已覆盖 RV32I 基础指令。
 
-**下一步** 先完成[双 RTL 的输出映射](docs/roadmap.md#映射前置验收)，随后做 AXI4-Lite 桥、参数化互连、APB 外设和机器态中断，再用同一系统验证网表直出与原生存储。N1b 跨层异步复位与处理单元可独立推进。
+[双 RTL 映射前置](docs/stage-rtl-map.md)和[现有展开限额复测](docs/scale-baseline.md)已完成。**下一步进入 [R4a](docs/rv32-plan.md#分步交付)**，先做 AXI4-Lite 桥与协议检查器。随后做参数化互连、APB 外设和机器态中断，再用同一系统验证网表直出与原生存储。N1b 跨层异步复位与处理单元可独立推进。
 
 - [RV32I 与总线](docs/rv32-plan.md)用 PicoRV32 和 Sail 对照。[Core32](examples/rv32/Core32.xdl) 已验证 38 种正常提交指令和 ECALL、EBREAK 两种外部停止行为，可[复测汇编、裸机 C 和随机程序](experiments/rv32/isa/README.md)。[XDL-SoC 计划](docs/rv32-plan.md#分步交付)覆盖机器态、外设、AHB-Lite 换总线、流水、AXI4 DMA、缓存和板级验证。
 - [TPU 与卷积](docs/npu-plan.md)先逐拍复刻 tiny-tpu 完整计算顶层，再由 RV32 固件驱动分块卷积和 DMA，另用 NVDLA 的直接卷积路径检验更大规模的设计。

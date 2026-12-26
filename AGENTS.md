@@ -33,7 +33,7 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解�
 | 修改存储器、队列或跨域协议 | 查[存储与跨域验收](docs/storage.md)。核对沿前交付、沿后状态、复位期间的在途项和实际综合端口 |
 | 编写时序约束、对接 STA | 按[时序设计](docs/timing.md)将 `@period(…)`、`timing` 和 `.xdlt` 归入同一 Timing IR。保留裸 `@域名`，不从注释读取约束。按[目标能力](docs/target-extensions.md)核对覆盖，缺少检查不能判定通过 |
 | 添加厂商原语或项目 IP | 查[原语包与模型边界](docs/primitives.md)。新增器件不能在核心分支硬编码，核对控制优先级、模拟视图和实际引脚 |
-| 修改硬件节点、图校验、RTL 或 JSON 输出 | 查[硬件 IR 与阶段验收](docs/ir.md)。前端保留类型、原始名称和源位置，各目标的名称转义放在输出器中 |
+| 修改硬件节点、图校验、RTL 或 JSON 输出 | 查[硬件 IR 与阶段验收](docs/ir.md)和[双 RTL 映射](docs/stage-rtl-map.md)。前端保留类型、原始名称和源位置，各目标的名称转义放在输出器中 |
 | 修改签名、约束、实例化或增量编译 | 查 [7a 实现与边界](docs/stage-7a.md)和[模块规则](docs/modules.md)。对照同一输入下的热构建与干净构建，核对 RTL、IR、诊断和失效范围 |
 | 从外部项目引入特性 | 先查[调研和设计取舍](docs/studies/README.md)里的来源、已知失效条件和验收用例 |
 | 设计参数、类型、接口、时序或诊断 | [HDL 特性、历史问题与反例](docs/hdl-lessons.md)、[相近项目与已知风险](docs/related-projects.md) |
@@ -54,6 +54,7 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解�
 - [最小工程清单](experiments/project_manifest/README.md)用 Python 3.11+ 运行 `python3 -m experiments.project_manifest experiments/hierarchy_probe/rig/xdl.toml --compiler target/release/xdl`。单测用 `python3 -m unittest discover -s experiments/project_manifest -t .`。
 - [R0](experiments/rv32/README.md) 用 `python3 -m experiments.rv32 --pico "$PICO"`，需固定版 PicoRV32、LLVM 工具链、Sail 和 Icarus。[N0](experiments/tiny_tpu/README.md) 用 `python -m experiments.tiny_tpu "$TINY_TPU"`，需固定 tiny-tpu 修订、Verilator、cocotb 和独立 Python 环境。参考环境通过不能替代 XDL 实现验收。
 - [R2 多周期核](experiments/rv32/core/README.md)用 `python3 -m unittest discover -s experiments/rv32 -t .` 和 `python3 -m experiments.rv32.core --compiler target/release/xdl` 检查提交、访存和双 RTL 及网表，需 Linux、Icarus 和 Yosys。加 `--orc "$jit" --swaps` 核对显式 ORC 和常驻会话换程序。外部参考与 ELF 复测见[运行命令](experiments/rv32/core/README.md#复测入口)。
+- [双 RTL 输出映射](docs/stage-rtl-map.md)用 `cargo test --locked --test rtl_map --test map_cli` 和 `python3 -m experiments.rtl_map --compiler target/release/xdl --json target/rtl-map.json`，需 Python 3.10+、Icarus 和 Yosys。用 `--emit map` 导出，`--verify-map` 只核对映射，检查已有文件另加 `--verify-sv`、`--verify-v`。复测[展开限额](docs/scale-baseline.md)用 `cargo test --locked --release --test expansion_limits -- --include-ignored --test-threads=1`。
 - [R3 基础指令](experiments/rv32/isa/README.md)用 `python3 -m experiments.rv32.isa --compiler target/release/xdl --local`，需 Linux、Python、Icarus、Yosys、Clang、LLD 和 LLVM 二进制工具。完整验收将 `--local` 换成 `--pico "$PICO" --orc "$jit"` 并准备 R0 的 Sail。分开记录正常提交与环境停止，寄存器写入还要通过后续读取验证。
 - [多文件与接线审查](docs/roadmap-review.md)用 `python3 -m experiments.hierarchy_probe.rig --compiler target/release/xdl` 和 `python3 -m experiments.hierarchy_probe.pipe --compiler target/release/xdl`，需 Icarus、Yosys。两种顺序均须通过，查环和冷热恢复均须命中。大扇出检查用 `python3 -m experiments.hierarchy_probe.fanout --compiler target/release/xdl`，需 Linux 和 GNU time。
 - [双源仲裁](experiments/round_robin/README.md)、[R1 部件](experiments/rv32/parts/README.md)、[本地端点](experiments/local_bus/README.md)和 [N1a 乘加](experiments/mac/README.md)可先用 `python3 -m experiments.round_robin --compiler target/release/xdl` 验收仲裁，再替换模块名为 `experiments.rv32.parts`、`experiments.local_bus`、`experiments.mac` 可逐项核对。需 Icarus 和 Yosys。完整命令见[前置验收](docs/pre-7d2.md#复现)。
