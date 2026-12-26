@@ -48,12 +48,13 @@ def expected(previous, name, active):
     return set()
 
 
-def walk(binary, folder, process):
+def walk(binary, folder, process, *, order=ORDER, build=snapshot, invalidated=expected,
+         same_firmware=(("poll", "legacy"),)):
     files, fingerprints, history = {}, {}, []
     previous = None
-    for name in ORDER:
-        current, active, count, elf = snapshot(name)
-        changed = expected(previous, name, active)
+    for name in order:
+        current, active, count, elf = build(name)
+        changed = invalidated(previous, name, active)
         apply(folder, files, current)
         files = current
         req = message("Mcu.xdl", files, ["ir", "map", "v", "sv", "timing"])
@@ -78,8 +79,9 @@ def walk(binary, folder, process):
         fingerprint = sha256(fresh.encode()).hexdigest()
         if fingerprints.setdefault(name, (elf, fingerprint)) != (elf, fingerprint):
             raise ValueError(f"{name}: restoration changed the ELF or response")
-        if name == "poll" and elf != fingerprints["legacy"][0]:
-            raise ValueError("polling firmware drifted between cores")
+        for current_profile, original in same_firmware:
+            if name == current_profile and elf != fingerprints[original][0]:
+                raise ValueError(f"{name}: firmware drifted between cores")
         history.append(dict(profile=name, samples=count, rebuilt=reply["rebuilt"],
                             plan_reused=reply["plan_reused"], elf_sha256=elf,
                             response_sha256=fingerprint))
@@ -87,8 +89,8 @@ def walk(binary, folder, process):
     return history
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(description=__doc__, order=ORDER, **options):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--compiler", required=True, type=Path)
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
@@ -98,7 +100,7 @@ def main():
     digest = sha256(binary.read_bytes()).hexdigest()
     with TemporaryDirectory() as tmp, launch(Path(tmp), [binary, "--session-v1"]) as process:
         try:
-            history = walk(binary, Path(tmp), process)
+            history = walk(binary, Path(tmp), process, order=order, **options)
             finish(process, 0)
         finally:
             if process.poll() is None:
@@ -108,7 +110,7 @@ def main():
     if args.json:
         report = dict(compiler=digest, configurations=history)
         args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print(" -> ".join(ORDER), "matched clean builds")
+    print(" -> ".join(order), "matched clean builds")
 
 
 if __name__ == "__main__":
