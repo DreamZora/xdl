@@ -142,7 +142,11 @@ def run_conv(work, binary, archive, rounds, quick):
                 snapshots[label] = dict(rebuilt=[])
                 continue
             original = "base" if label.startswith("undo") else label
-            changed = {"mirror": "TileQueue.xdl", "shared": "Mul8.xdl"}.get(label.removeprefix("undo_"))
+            changed = None
+            if previous:
+                updated = [name for name, text in current.items()
+                           if fingerprint(text) != previous["files"][name]]
+                changed, = updated
             conv.verify(work, command, art, changed)
             live, result = record(art, current, {}, {}, previous, expected, frozen[original],
                                   rounds if label in ("mirror", "shared") else 0)
