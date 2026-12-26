@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看和双格式 RTL。单模块另支持多时钟事件重放。存储和网表仍用 Python 原型。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
+[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。单模块另支持多时钟事件重放。原生存储仍用 Python 原型复查。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
 本仓库使用 Git SHA-256。早期记录中的 SHA-1 提交可按前缀查[迁移对照表](docs/commit-map.tsv)。表中 382 个提交依历史顺序排列，文档和复测命令已采用新编号。
 
@@ -57,9 +57,9 @@ EOF
 
 [7d.1 性能剖析](docs/stage-7d1.md)已完成，六组负载逐拍对照 Rust、Icarus 与 Verilator。[工程清单实验](experiments/project_manifest/README.md)、[CPU 参考环境](experiments/rv32/README.md)和 [TPU 参考环境](experiments/tiny_tpu/README.md)可重放。[7d.2 前置验收](docs/pre-7d2.md)已完成双向接线、组合环诊断、双源仲裁、RV32 部件和两级有符号乘加。新增四组性能负载。[7d.2a 交互与批量传输](docs/stage-7d2a.md)、[7d.2b 采样与分配](docs/stage-7d2b.md)、[7d.2c 定宽运算](docs/stage-7d2c.md)、[7d.2d 执行计划](docs/stage-7d2d.md)、[7d.2e 常驻编辑与重放](docs/stage-7d2e.md)和 [7d.2f 综合验收](docs/stage-7d2f.md)已完成。解释器按展开后最大位宽选择 `u64`、`u128` 或 `BigUint` 并预编译操作。Rust 库可复用同一特化的计划，每次重放独立初始化。十组预解码内核对比优化前的配对耗时均降低超过 20%。完整回归建议显式批量输出，交互仍逐条响应。[7d.3 进程内 ORC](docs/stage-7d3.md)和 [7d.4 引擎选择与回归](docs/stage-7d4.md)已完成。[R2 多周期核](docs/stage-r2.md)已通过两份程序的六条路径核对。[R3](docs/stage-r3.md)已覆盖 RV32I 基础指令。
 
-[双 RTL 映射前置](docs/stage-rtl-map.md)、[展开限额复测](docs/scale-baseline.md)、[R4a AXI4-Lite](docs/stage-r4a.md)、[R4b 参数化互连](docs/stage-r4b.md)、[R4c 单时钟 MCU](docs/stage-r4c.md)、[R6a.1 机器态与同步陷阱](docs/stage-r6a1.md)和 [R6a.2 中断驱动系统](docs/stage-r6a2.md)已完成。可[生成百实例互连](experiments/interconnect/README.md#从仓库根复测)、[运行七外设轮询固件](experiments/mcu/README.md#从仓库根复测)、[复测异常处理和 MRET](experiments/machine/README.md#从仓库根复测)、[对照中断与轮询](experiments/interrupts/README.md#从仓库根复测)或[复测千实例集中器](experiments/irq_scale/README.md#从仓库根复测)。
+[双 RTL 映射前置](docs/stage-rtl-map.md)、[展开限额复测](docs/scale-baseline.md)、[R4a AXI4-Lite](docs/stage-r4a.md)、[R4b 参数化互连](docs/stage-r4b.md)、[R4c 单时钟 MCU](docs/stage-r4c.md)、[R6a.1 机器态与同步陷阱](docs/stage-r6a1.md)、[R6a.2 中断驱动系统](docs/stage-r6a2.md)和 [8a 四种输出对照](docs/stage-8a.md)已完成。可[生成百实例互连](experiments/interconnect/README.md#从仓库根复测)、[运行七外设轮询固件](experiments/mcu/README.md#从仓库根复测)、[复测异常处理和 MRET](experiments/machine/README.md#从仓库根复测)、[对照中断与轮询](experiments/interrupts/README.md#从仓库根复测)或[复测千实例集中器](experiments/irq_scale/README.md#从仓库根复测)。
 
-**下一步进入 [8a 网表直出](docs/roadmap.md#实施顺序与依赖)**，保持同一整机和固件，比较双 RTL、字级 `.il` 与门级 `.gates.il`。查看[语言反馈清单](docs/language-feedback.md)了解工程反例、试验顺序与采纳条件。N1b 跨层异步复位与处理单元可独立推进。
+**下一步按[语言反馈清单](docs/language-feedback.md)试验 F02 寄存器字段。** 用中断核和 APB 控制器比较字段声明与现有 `next`，再按[路线图](docs/roadmap.md#实施顺序与依赖)推进 8b 原生存储。N1b 跨层异步复位与处理单元可独立推进。
 
 - [RV32I 与总线](docs/rv32-plan.md)用 PicoRV32 和 Sail 对照。[Core32](examples/rv32/Core32.xdl) 已验证 38 种正常提交指令和 ECALL、EBREAK 两种外部停止行为，可[复测汇编、裸机 C 和随机程序](experiments/rv32/isa/README.md)。[XDL-SoC 计划](docs/rv32-plan.md#分步交付)覆盖机器态、外设、AHB-Lite 换总线、流水、AXI4 DMA、缓存和板级验证。
 - [CoreAxi](examples/axi_lite/CoreAxi.xdl) 用 AXI4-Lite 访问行为 RAM 和 MMIO。另可通过[九拍示例](experiments/axi_lite/README.md#从仓库根复测)观察 XDL 桥与从设备直连后的读清零与响应阻塞。
@@ -90,6 +90,19 @@ drive led = lit
 ```
 
 ## 生成 RTL 与网表
+
+### Rust 直接输出
+
+```sh
+target/release/xdl examples/adder/next.xdl -P W=65 --emit rtlil -o target/adder.il
+target/release/xdl examples/adder/next.xdl -P W=65 --emit gates -o target/adder.gates.il
+target/release/xdl examples/adder/next.xdl -P W=65 --emit netmap -o target/adder.netmap.json
+target/release/xdl examples/adder/next.xdl -P W=65 --verify-map target/adder.netmap.json --verify-rtlil target/adder.il --verify-gates target/adder.gates.il
+```
+
+`--emit rtlil` 保留宽位运算和状态。`--emit gates` 输出单比特通用逻辑、状态单元与用户模块。`--emit netmap` 同时追溯 SV、V 和两种 RTLIL 的源位置与文件摘要。生成不调用外部工具。读回、等价、整机与成本结果见 [8a 报告](docs/stage-8a.md)。Rust 当前没有原生存储端口或特定器件映射。
+
+### Python 原型对照
 
 本节使用 Python 对照原型。在仓库根目录用 Python 3.10 或更高版本运行。原型仅依赖标准库，无需 Scala。
 

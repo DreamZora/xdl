@@ -20,7 +20,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 在进程内编译隐式沿二态重放。单模块另支持多时钟事件重放。Python 原型保留独立对照、存储、两种 RTLIL 层级和二态本机仿真实验。按任务选读相关文档。
+Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 在进程内编译隐式沿二态重放。单模块另支持多时钟事件重放。Python 原型保留独立对照、存储和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -33,7 +33,7 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解�
 | 修改存储器、队列或跨域协议 | 查[存储与跨域验收](docs/storage.md)。核对沿前交付、沿后状态、复位期间的在途项和实际综合端口 |
 | 编写时序约束、对接 STA | 按[时序设计](docs/timing.md)将 `@period(…)`、`timing` 和 `.xdlt` 归入同一 Timing IR。保留裸 `@域名`，不从注释读取约束。按[目标能力](docs/target-extensions.md)核对覆盖，缺少检查不能判定通过 |
 | 添加厂商原语或项目 IP | 查[原语包与模型边界](docs/primitives.md)。新增器件不能在核心分支硬编码，核对控制优先级、模拟视图和实际引脚 |
-| 修改硬件节点、图校验、RTL 或 JSON 输出 | 查[硬件 IR 与阶段验收](docs/ir.md)和[双 RTL 映射](docs/stage-rtl-map.md)。前端保留类型、原始名称和源位置，各目标的名称转义放在输出器中 |
+| 修改硬件节点、图校验、RTL 或 JSON 输出 | 查[硬件 IR 与阶段验收](docs/ir.md)、[双 RTL 映射](docs/stage-rtl-map.md)和[四种输出对照](docs/stage-8a.md)。前端保留类型、原始名称和源位置，各目标的名称转义放在输出器中 |
 | 修改签名、约束、实例化或增量编译 | 查 [7a 实现与边界](docs/stage-7a.md)和[模块规则](docs/modules.md)。对照同一输入下的热构建与干净构建，核对 RTL、IR、诊断和失效范围 |
 | 从外部项目引入特性 | 先查[调研和设计取舍](docs/studies/README.md)里的来源、已知失效条件和验收用例 |
 | 把工程问题反馈给 XDL | 查[语言反馈清单](docs/language-feedback.md)。有新证据时补最小复现、判错方法与下一次决定的阶段。试验保留现有写法对照，结论回链报告与提交 |
@@ -61,6 +61,7 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解�
 - [R4c 轮询 MCU](docs/stage-r4c.md)单测用 `python3 -m unittest discover -s experiments/mcu -t .`，先构建 release 以运行接线和窄读测试。仅测桥用 `python3 -m experiments.mcu --compiler target/release/xdl --quick --only bridge`。去掉 `--only bridge` 运行基本固件，另需 Clang、LLD 和 LLVM 二进制工具。双 RTL、综合网表、双引擎与百实例编辑见[复测入口](experiments/mcu/README.md#从仓库根复测)。改 MMIO 时核对地址迁移、读清零、写一清零、复位与端点身份。
 - [R6a.1 机器态](docs/stage-r6a1.md)单测用 `python3 -m unittest discover -s experiments/machine -t .`。核短测用 `python3 -m experiments.machine --compiler target/release/xdl --quick --only local`。去掉 `--only local` 运行陷阱固件，另需 Clang、LLD 和 LLVM 二进制工具。核对异常时分别检查原始地址、总线请求、陷入状态和返回首条指令。修改处理器时保留旧核回归，双 RTL、双引擎与配置切换见[复测入口](experiments/machine/README.md#从仓库根复测)。
 - [R6a.2 机器中断](docs/stage-r6a2.md)短测用 `python3 -m experiments.interrupts --compiler target/release/xdl --quick --only local`。整机去掉 `--only local`，需 LLVM 工具。改中断或 CSR 时复查在途访问、同拍再触发、窄读副作用和恢复 PC。见[配对固件与配置切换](experiments/interrupts/README.md#从仓库根复测)和[M 档集中器](experiments/irq_scale/README.md#从仓库根复测)，两组分开计数。
+- [8a 网表](docs/stage-8a.md)用 `cargo test --locked --test direct_netlists --test map_cli` 和 `python3 -m experiments.stage8a.small --compiler target/release/xdl --quick` 短测，另需 Yosys 与 Icarus。修改输出时用 `--emit netmap` 核对四格式，按[影响范围](experiments/stage8a/README.md#从仓库根复测)补等价、时钟、跨层追溯、整机或集中器重放。区分原始单元、综合重编码和器件结果。
 - [R3 基础指令](experiments/rv32/isa/README.md)用 `python3 -m experiments.rv32.isa --compiler target/release/xdl --local`，需 Linux、Python、Icarus、Yosys、Clang、LLD 和 LLVM 二进制工具。完整验收将 `--local` 换成 `--pico "$PICO" --orc "$jit"` 并准备 R0 的 Sail。分开记录正常提交与环境停止，寄存器写入还要通过后续读取验证。
 - [多文件与接线审查](docs/roadmap-review.md)用 `python3 -m experiments.hierarchy_probe.rig --compiler target/release/xdl` 和 `python3 -m experiments.hierarchy_probe.pipe --compiler target/release/xdl`，需 Icarus、Yosys。两种顺序均须通过，查环和冷热恢复均须命中。大扇出检查用 `python3 -m experiments.hierarchy_probe.fanout --compiler target/release/xdl`，需 Linux 和 GNU time。
 - [双源仲裁](experiments/round_robin/README.md)、[R1 部件](experiments/rv32/parts/README.md)、[本地端点](experiments/local_bus/README.md)和 [N1a 乘加](experiments/mac/README.md)可先用 `python3 -m experiments.round_robin --compiler target/release/xdl` 验收仲裁，再替换模块名为 `experiments.rv32.parts`、`experiments.local_bus`、`experiments.mac` 可逐项核对。需 Icarus 和 Yosys。完整命令见[前置验收](docs/pre-7d2.md#复现)。
