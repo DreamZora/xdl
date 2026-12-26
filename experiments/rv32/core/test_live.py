@@ -6,7 +6,8 @@ import unittest
 from ..contract import BASE, INITIAL, expected
 from .__main__ import fault_context, image
 from .live import commit, observe
-from .oracle import cases, retirement, vectors
+from .oracle import GRAPH, cases, retirement, vectors
+from . import session
 
 
 class MonitorTests(unittest.TestCase):
@@ -35,6 +36,20 @@ class MonitorTests(unittest.TestCase):
             self.assertEqual(context["order"], order)
             self.assertEqual(context["assembly"].split()[0], mnemonic)
             self.assertEqual(context["memory"], expected()[order].memory)
+
+    def test_reject_stale_firmware_or_reuse(self):
+        sum_case, _, edges, *_ = cases()
+        _, expected_trace, _ = session.program(sum_case, "interpreter")
+        artifacts = dict.fromkeys(session.EMIT)
+        artifacts["ir"] = dict(definitions=GRAPH)
+        reply = dict(ok=True, plan_reused=True, timing_rebound=False, rebuilt=[],
+                     reused=list(GRAPH), top="Core32", artifacts=artifacts,
+                     trace=json.loads(expected_trace))
+        session.verify(reply, expected_trace, True)
+        with self.assertRaisesRegex(ValueError, "reuse"):
+            session.verify(dict(reply, plan_reused=False), expected_trace, True)
+        with self.assertRaisesRegex(ValueError, "trace"):
+            session.verify(reply, session.program(edges, "interpreter")[1], True)
 
     def test_commit_monitor(self):
         for case in cases():

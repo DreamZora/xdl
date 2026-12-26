@@ -15,7 +15,7 @@ from ...stage7a.runner import check_hierarchy, invoke, success
 from ...syntax.verify_rtl import ROOT, run
 from .. import contract
 from ..__main__ import HERE, PINS
-from . import live, rtl
+from . import live, rtl, session
 from .oracle import GRAPH, cases, vectors
 
 TOP = "Core32.xdl"
@@ -94,7 +94,7 @@ def faults(work, commands, rows):
     return results
 
 
-def check(work, compiler, orc, elf):
+def check(work, compiler, orc, elf, swaps):
     raw = image(work, elf)
     report = dict(r0_elf_sha256=PINS["sum.elf"], image_sha256=digest(raw),
                   input="llvm-objcopy" if elf else "frozen", sources={}, cases={})
@@ -134,6 +134,12 @@ def check(work, compiler, orc, elf):
     report["nodes"] = {name: len(module["nodes"]) for name, module in modules.items()}
     report["rtl"] = {target: rtl.check(work, command, rows, target) for target in ("sv", "v")}
     report["mutations"] = faults(work, commands, rows)
+    if swaps:
+        report["sessions"] = {engine: session.check(work, cmd, engine)
+                              for engine, cmd in commands.items()}
+    for engine, cmd in commands.items():
+        if digest(cmd[0].read_bytes()) != report["engines"][engine]["binary_sha256"]:
+            raise ValueError(f"{engine} compiler changed during the run")
     return report
 
 
@@ -142,10 +148,13 @@ def main():
     parser.add_argument("--compiler", type=Path, required=True)
     parser.add_argument("--orc", type=Path, help="also run this LLVM-enabled binary with --engine orc")
     parser.add_argument("--elf", type=Path, help="extract the pinned R0 ELF instead of the frozen bytes")
+    parser.add_argument("--swaps", action="store_true",
+                        help="compare 100 firmware changes in one session with clean builds")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
-        result = check(Path(tmp), args.compiler.resolve(), args.orc and args.orc.resolve(), args.elf)
+        result = check(Path(tmp), args.compiler.resolve(), args.orc and args.orc.resolve(),
+                       args.elf, args.swaps)
     text = json.dumps(result, indent=2) + "\n"
     if args.json:
         args.json.write_text(text)
