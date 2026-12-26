@@ -1,0 +1,1656 @@
+{
+  "designs": {
+    "3x3x8": {
+      "edges": 137,
+      "faults": {},
+      "inputs": "7df851be2a2911c7ea05cf3c30b36bd12f7615e29d3dde72549c360fc95b8424",
+      "observed": {
+        "accepted": 71,
+        "held_cancelled": 2,
+        "progress": {
+          "attempts": 1,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 2,
+          "credited": 7,
+          "debited": 5,
+          "drains": 1,
+          "peak_wait": 1,
+          "premise_absent": 25
+        },
+        "resets": 4,
+        "stalled_last": 21,
+        "stalls": 21,
+        "terminal": 5,
+        "transfers": 5,
+        "unit": "windows"
+      },
+      "sources": {
+        "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f"
+      }
+    },
+    "4x4x1": {
+      "edges": 218,
+      "faults": {},
+      "inputs": "3bc23528471983a2182355e9ac2f579fae74716ff34d63e1bf48a412dc52c442",
+      "observed": {
+        "accepted": 117,
+        "held_cancelled": 2,
+        "progress": {
+          "attempts": 10,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 2,
+          "credited": 25,
+          "debited": 23,
+          "drains": 10,
+          "peak_wait": 1,
+          "premise_absent": 41
+        },
+        "resets": 4,
+        "stalled_last": 18,
+        "stalls": 28,
+        "terminal": 5,
+        "transfers": 23,
+        "unit": "windows"
+      },
+      "sources": {
+        "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f"
+      }
+    },
+    "5x6x10": {
+      "edges": 376,
+      "faults": {},
+      "inputs": "7cabac0cca93633f446de6d038f29409d33f41a1bdf87c30c3eb538b181beefb",
+      "observed": {
+        "accepted": 209,
+        "held_cancelled": 2,
+        "progress": {
+          "attempts": 22,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 2,
+          "credited": 73,
+          "debited": 71,
+          "drains": 22,
+          "peak_wait": 1,
+          "premise_absent": 97
+        },
+        "resets": 4,
+        "stalled_last": 18,
+        "stalls": 48,
+        "terminal": 5,
+        "transfers": 71,
+        "unit": "windows"
+      },
+      "sources": {
+        "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f"
+      }
+    },
+    "7x9x24": {
+      "edges": 778,
+      "faults": {},
+      "inputs": "f75d7aec7025597f5ecc032bf8e7c78d6d0328719b8c45d8cf8f36bd79842ffe",
+      "observed": {
+        "accepted": 419,
+        "held_cancelled": 2,
+        "progress": {
+          "attempts": 67,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 2,
+          "credited": 211,
+          "debited": 209,
+          "drains": 67,
+          "peak_wait": 1,
+          "premise_absent": 290
+        },
+        "resets": 4,
+        "stalled_last": 18,
+        "stalls": 148,
+        "terminal": 5,
+        "transfers": 209,
+        "unit": "windows"
+      },
+      "sources": {
+        "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f"
+      }
+    },
+    "7x9x8": {
+      "edges": 778,
+      "fault_edges": 778,
+      "fault_inputs": "b47532900d5d82b63a07b7894d6b92aac00ed6538caea622646fa9d6e93365e6",
+      "faults": {
+        "bleed": {
+          "injection": {
+            "end": [
+              27,
+              32
+            ],
+            "file": "Window.xdl",
+            "start": [
+              27,
+              24
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                52,
+                24
+              ],
+              "file": "Window.xdl",
+              "start": [
+                52,
+                9
+              ]
+            },
+            "key": [
+              21,
+              "after",
+              "valid_out",
+              0,
+              1
+            ],
+            "rule": "window"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                52,
+                24
+              ],
+              "file": "Window.xdl",
+              "start": [
+                52,
+                9
+              ]
+            },
+            "key": [
+              21,
+              "after",
+              "valid_out",
+              0,
+              1
+            ],
+            "rule": "pin"
+          }
+        },
+        "drop": {
+          "injection": {
+            "end": [
+              28,
+              34
+            ],
+            "file": "Window.xdl",
+            "start": [
+              28,
+              19
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                52,
+                24
+              ],
+              "file": "Window.xdl",
+              "start": [
+                52,
+                9
+              ]
+            },
+            "key": [
+              64,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "window"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                52,
+                24
+              ],
+              "file": "Window.xdl",
+              "start": [
+                52,
+                9
+              ]
+            },
+            "key": [
+              64,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "pin"
+          }
+        },
+        "move": {
+          "injection": {
+            "end": [
+              46,
+              42
+            ],
+            "file": "Window.xdl",
+            "start": [
+              46,
+              28
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                53,
+                19
+              ],
+              "file": "Window.xdl",
+              "start": [
+                53,
+                9
+              ]
+            },
+            "key": [
+              128,
+              "after",
+              "left",
+              6,
+              7
+            ],
+            "rule": "hold"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                53,
+                19
+              ],
+              "file": "Window.xdl",
+              "start": [
+                53,
+                9
+              ]
+            },
+            "key": [
+              128,
+              "after",
+              "left",
+              6,
+              7
+            ],
+            "rule": "pin"
+          }
+        },
+        "swap": {
+          "injection": {
+            "end": [
+              49,
+              58
+            ],
+            "file": "Window.xdl",
+            "start": [
+              49,
+              28
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                56,
+                21
+              ],
+              "file": "Window.xdl",
+              "start": [
+                56,
+                9
+              ]
+            },
+            "key": [
+              22,
+              "after",
+              "pixels",
+              388828138694768787969,
+              55484642125734548499
+            ],
+            "rule": "window"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                56,
+                21
+              ],
+              "file": "Window.xdl",
+              "start": [
+                56,
+                9
+              ]
+            },
+            "key": [
+              22,
+              "after",
+              "pixels",
+              388828138694768787969,
+              55484642125734548499
+            ],
+            "rule": "pin"
+          }
+        }
+      },
+      "inputs": "b47532900d5d82b63a07b7894d6b92aac00ed6538caea622646fa9d6e93365e6",
+      "observed": {
+        "accepted": 419,
+        "held_cancelled": 2,
+        "progress": {
+          "attempts": 67,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 2,
+          "credited": 211,
+          "debited": 209,
+          "drains": 67,
+          "peak_wait": 1,
+          "premise_absent": 290
+        },
+        "resets": 4,
+        "stalled_last": 18,
+        "stalls": 148,
+        "terminal": 5,
+        "transfers": 209,
+        "unit": "windows"
+      },
+      "sources": {
+        "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f"
+      }
+    },
+    "rle0": {
+      "edges": 4869,
+      "fault_edges": 4869,
+      "fault_inputs": "5b6aa1710457d03888372861bfffb2c473fd01e8d2f4719345e1f91c0f700a12",
+      "faults": {
+        "drop_last": {
+          "injection": {
+            "end": [
+              22,
+              36
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              22,
+              9
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                41,
+                24
+              ],
+              "file": "Rle.xdl",
+              "start": [
+                41,
+                9
+              ]
+            },
+            "key": [
+              2,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "run"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                41,
+                24
+              ],
+              "file": "Rle.xdl",
+              "start": [
+                41,
+                9
+              ]
+            },
+            "key": [
+              2,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "pin"
+          }
+        },
+        "duplicate": {
+          "injection": {
+            "end": [
+              19,
+              37
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              19,
+              19
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                42,
+                23
+              ],
+              "file": "Rle.xdl",
+              "start": [
+                42,
+                9
+              ]
+            },
+            "key": [
+              14,
+              "after",
+              "data_out",
+              255,
+              128
+            ],
+            "rule": "run"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                42,
+                23
+              ],
+              "file": "Rle.xdl",
+              "start": [
+                42,
+                9
+              ]
+            },
+            "key": [
+              14,
+              "after",
+              "data_out",
+              255,
+              128
+            ],
+            "rule": "pin"
+          }
+        },
+        "merge_frames": {
+          "injection": {
+            "end": [
+              29,
+              48
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              29,
+              27
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                40,
+                23
+              ],
+              "file": "Rle.xdl",
+              "start": [
+                40,
+                9
+              ]
+            },
+            "key": [
+              3,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "ready"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                40,
+                23
+              ],
+              "file": "Rle.xdl",
+              "start": [
+                40,
+                9
+              ]
+            },
+            "key": [
+              3,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "pin"
+          }
+        },
+        "wrap": {
+          "injection": {
+            "end": [
+              29,
+              64
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              29,
+              49
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                41,
+                24
+              ],
+              "file": "Rle.xdl",
+              "start": [
+                41,
+                9
+              ]
+            },
+            "key": [
+              1054,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "hold"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                41,
+                24
+              ],
+              "file": "Rle.xdl",
+              "start": [
+                41,
+                9
+              ]
+            },
+            "key": [
+              1054,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "pin"
+          }
+        }
+      },
+      "inputs": "5b6aa1710457d03888372861bfffb2c473fd01e8d2f4719345e1f91c0f700a12",
+      "observed": {
+        "accepted": 3838,
+        "held_cancelled": 2,
+        "progress": {
+          "attempts": 9,
+          "bound": 2,
+          "breaks": 0,
+          "cancelled": 3,
+          "credited": 3838,
+          "debited": 3835,
+          "drains": 9,
+          "peak_wait": 2,
+          "premise_absent": 4841
+        },
+        "resets": 5,
+        "stalled_last": 36,
+        "stalls": 1400,
+        "terminal": 39,
+        "transfers": 206,
+        "unit": "bytes"
+      },
+      "sources": {
+        "Rle.xdl": "0aab6672c81f9e84ff40691b67d993418f20ab0c4a86d661f715e1526d994e70"
+      }
+    },
+    "rle1": {
+      "edges": 4611,
+      "fault_edges": 4611,
+      "fault_inputs": "22f859af88df8c63c2fd9fbbd2fb01e2993576612d29c7d2c94a0dec1f623f23",
+      "faults": {
+        "advance_blocked": {
+          "injection": {
+            "end": [
+              17,
+              36
+            ],
+            "file": "fifo.xdl",
+            "start": [
+              17,
+              9
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                18,
+                24
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                18,
+                9
+              ]
+            },
+            "key": [
+              4,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "hold"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                18,
+                24
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                18,
+                9
+              ]
+            },
+            "key": [
+              4,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "pin"
+          }
+        },
+        "drop_last": {
+          "injection": {
+            "end": [
+              22,
+              36
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              22,
+              9
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                18,
+                24
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                18,
+                9
+              ]
+            },
+            "key": [
+              3,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "run"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                18,
+                24
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                18,
+                9
+              ]
+            },
+            "key": [
+              3,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "pin"
+          }
+        },
+        "duplicate": {
+          "injection": {
+            "end": [
+              19,
+              37
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              19,
+              19
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              3,
+              "after",
+              "ready_in",
+              1,
+              0
+            ],
+            "rule": "ready"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              3,
+              "after",
+              "ready_in",
+              1,
+              0
+            ],
+            "rule": "pin"
+          }
+        },
+        "flag_bypass": {
+          "injection": {
+            "end": [
+              21,
+              52
+            ],
+            "file": "BufferedRle.xdl",
+            "start": [
+              21,
+              26
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                21,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                21,
+                9
+              ]
+            },
+            "key": [
+              13,
+              "after",
+              "last_out",
+              1,
+              0
+            ],
+            "rule": "run"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                21,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                21,
+                9
+              ]
+            },
+            "key": [
+              2,
+              "after",
+              "last_out",
+              0,
+              1
+            ],
+            "rule": "pin"
+          }
+        },
+        "merge_frames": {
+          "injection": {
+            "end": [
+              29,
+              48
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              29,
+              27
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              4584,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "ready"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              4584,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "pin"
+          }
+        },
+        "wrap": {
+          "injection": {
+            "end": [
+              29,
+              64
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              29,
+              49
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              3559,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "ready"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              3559,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "pin"
+          }
+        }
+      },
+      "inputs": "22f859af88df8c63c2fd9fbbd2fb01e2993576612d29c7d2c94a0dec1f623f23",
+      "observed": {
+        "accepted": 3838,
+        "held_cancelled": 1,
+        "progress": {
+          "attempts": 13,
+          "bound": 3,
+          "breaks": 6,
+          "cancelled": 3,
+          "credited": 3838,
+          "debited": 3835,
+          "drains": 7,
+          "peak_wait": 3,
+          "premise_absent": 4575
+        },
+        "resets": 5,
+        "stalled_last": 31,
+        "stalls": 1389,
+        "terminal": 39,
+        "transfers": 206,
+        "unit": "bytes"
+      },
+      "sources": {
+        "BufferedRle.xdl": "be4a2d7e8c11a41e7f645a097658d37bea52adf4faddab647fa76b1b9ce5e030",
+        "Rle.xdl": "0aab6672c81f9e84ff40691b67d993418f20ab0c4a86d661f715e1526d994e70",
+        "fifo.xdl": "3b1e86eed2cf5617c8bfacf760416f5565a5be652f6804f6d289e6294f72e5ba"
+      }
+    },
+    "rle3": {
+      "edges": 4103,
+      "fault_edges": 4103,
+      "fault_inputs": "fd5e1e3a8299ac425be96fc670b348172031cbd7573ab2e693d12ccb0d5b4f1c",
+      "faults": {
+        "advance_blocked": {
+          "injection": {
+            "end": [
+              17,
+              36
+            ],
+            "file": "fifo.xdl",
+            "start": [
+              17,
+              9
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                18,
+                24
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                18,
+                9
+              ]
+            },
+            "key": [
+              5,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "hold"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                18,
+                24
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                18,
+                9
+              ]
+            },
+            "key": [
+              5,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "pin"
+          }
+        },
+        "drop_last": {
+          "injection": {
+            "end": [
+              22,
+              36
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              22,
+              9
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                18,
+                24
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                18,
+                9
+              ]
+            },
+            "key": [
+              3,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "run"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                18,
+                24
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                18,
+                9
+              ]
+            },
+            "key": [
+              3,
+              "after",
+              "valid_out",
+              1,
+              0
+            ],
+            "rule": "pin"
+          }
+        },
+        "duplicate": {
+          "injection": {
+            "end": [
+              19,
+              37
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              19,
+              19
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              6,
+              "before",
+              "ready_in",
+              1,
+              0
+            ],
+            "rule": "ready"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              6,
+              "before",
+              "ready_in",
+              1,
+              0
+            ],
+            "rule": "pin"
+          }
+        },
+        "flag_bypass": {
+          "injection": {
+            "end": [
+              21,
+              52
+            ],
+            "file": "BufferedRle.xdl",
+            "start": [
+              21,
+              26
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                21,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                21,
+                9
+              ]
+            },
+            "key": [
+              4,
+              "after",
+              "last_out",
+              1,
+              0
+            ],
+            "rule": "hold"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                21,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                21,
+                9
+              ]
+            },
+            "key": [
+              2,
+              "after",
+              "last_out",
+              0,
+              1
+            ],
+            "rule": "pin"
+          }
+        },
+        "merge_frames": {
+          "injection": {
+            "end": [
+              29,
+              48
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              29,
+              27
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              4078,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "ready"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              4078,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "pin"
+          }
+        },
+        "wrap": {
+          "injection": {
+            "end": [
+              29,
+              64
+            ],
+            "file": "Rle.xdl",
+            "start": [
+              29,
+              49
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              4068,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "ready"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                17,
+                23
+              ],
+              "file": "BufferedRle.xdl",
+              "start": [
+                17,
+                9
+              ]
+            },
+            "key": [
+              4068,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "pin"
+          }
+        }
+      },
+      "inputs": "fd5e1e3a8299ac425be96fc670b348172031cbd7573ab2e693d12ccb0d5b4f1c",
+      "observed": {
+        "accepted": 3838,
+        "held_cancelled": 1,
+        "progress": {
+          "attempts": 11,
+          "bound": 5,
+          "breaks": 4,
+          "cancelled": 3,
+          "credited": 3838,
+          "debited": 3835,
+          "drains": 7,
+          "peak_wait": 5,
+          "premise_absent": 4062
+        },
+        "resets": 5,
+        "stalled_last": 25,
+        "stalls": 1369,
+        "terminal": 39,
+        "transfers": 206,
+        "unit": "bytes"
+      },
+      "sources": {
+        "BufferedRle.xdl": "be4a2d7e8c11a41e7f645a097658d37bea52adf4faddab647fa76b1b9ce5e030",
+        "Rle.xdl": "0aab6672c81f9e84ff40691b67d993418f20ab0c4a86d661f715e1526d994e70",
+        "fifo.xdl": "3b1e86eed2cf5617c8bfacf760416f5565a5be652f6804f6d289e6294f72e5ba"
+      }
+    },
+    "writeback": {
+      "edges": 6770,
+      "fault_edges": 2236,
+      "fault_inputs": "fdc15368deb2ee1c6b944e501dd95678b64bb5c9fc4a102897b0ad2ba82cad7d",
+      "faults": {
+        "early_finish": {
+          "injection": {
+            "end": [
+              38,
+              60
+            ],
+            "file": "Writeback.xdl",
+            "start": [
+              38,
+              25
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                56,
+                23
+              ],
+              "file": "Conv.xdl",
+              "start": [
+                56,
+                9
+              ]
+            },
+            "key": [
+              2224,
+              "after",
+              "finished",
+              0,
+              1
+            ],
+            "rule": "completed"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                56,
+                23
+              ],
+              "file": "Conv.xdl",
+              "start": [
+                56,
+                9
+              ]
+            },
+            "key": [
+              2224,
+              "after",
+              "finished",
+              0,
+              1
+            ],
+            "rule": "pin"
+          }
+        },
+        "late_address": {
+          "injection": {
+            "end": [
+              41,
+              41
+            ],
+            "file": "Writeback.xdl",
+            "start": [
+              41,
+              9
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                52,
+                23
+              ],
+              "file": "Conv.xdl",
+              "start": [
+                52,
+                9
+              ]
+            },
+            "key": [
+              2223,
+              "after",
+              "out_addr",
+              174,
+              175
+            ],
+            "rule": "write"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                52,
+                23
+              ],
+              "file": "Conv.xdl",
+              "start": [
+                52,
+                9
+              ]
+            },
+            "key": [
+              2223,
+              "after",
+              "out_addr",
+              174,
+              175
+            ],
+            "rule": "pin"
+          }
+        },
+        "no_reservation": {
+          "injection": {
+            "end": [
+              23,
+              60
+            ],
+            "file": "Conv.xdl",
+            "start": [
+              23,
+              24
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                50,
+                23
+              ],
+              "file": "Conv.xdl",
+              "start": [
+                50,
+                9
+              ]
+            },
+            "key": [
+              226,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "ready"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                50,
+                23
+              ],
+              "file": "Conv.xdl",
+              "start": [
+                50,
+                9
+              ]
+            },
+            "key": [
+              226,
+              "after",
+              "ready_in",
+              0,
+              1
+            ],
+            "rule": "pin"
+          }
+        },
+        "overwrite": {
+          "injection": {
+            "end": [
+              33,
+              42
+            ],
+            "file": "Writeback.xdl",
+            "start": [
+              33,
+              9
+            ]
+          },
+          "named": {
+            "driver": {
+              "end": [
+                53,
+                22
+              ],
+              "file": "Conv.xdl",
+              "start": [
+                53,
+                9
+              ]
+            },
+            "key": [
+              125,
+              "after",
+              "out_sum",
+              4294932415,
+              3448
+            ],
+            "rule": "hold"
+          },
+          "pins": {
+            "driver": {
+              "end": [
+                53,
+                22
+              ],
+              "file": "Conv.xdl",
+              "start": [
+                53,
+                9
+              ]
+            },
+            "key": [
+              125,
+              "after",
+              "out_sum",
+              4294932415,
+              3448
+            ],
+            "rule": "pin"
+          }
+        },
+        "tail_k": {
+          "injection": {
+            "end": [
+              51,
+              38
+            ],
+            "file": "TileQueue.xdl",
+            "start": [
+              51,
+              9
+            ]
+          },
+          "named": null,
+          "pins": {
+            "driver": {
+              "end": [
+                67,
+                21
+              ],
+              "file": "Conv.xdl",
+              "start": [
+                67,
+                9
+              ]
+            },
+            "key": [
+              107,
+              "after",
+              "a_tile",
+              801280122417227169795929605172053172,
+              137711763709308542749117422091456693428
+            ],
+            "rule": "pin"
+          }
+        }
+      },
+      "inputs": "33788cf909b7fb863fa9d2075d75f728eb832f101ee6a865353d1c51f818d317",
+      "observed": {
+        "accepted": 1506,
+        "held_cancelled": 1,
+        "progress": {
+          "attempts": 140,
+          "bound": 16,
+          "breaks": 86,
+          "cancelled": 16,
+          "credited": 541,
+          "debited": 525,
+          "drains": 54,
+          "peak_wait": 16,
+          "premise_absent": 453
+        },
+        "resets": 5,
+        "stalled_last": 18,
+        "stalls": 453,
+        "terminal": 3,
+        "transfers": 525,
+        "unit": "words"
+      },
+      "sources": {
+        "Accumulate.xdl": "9824d5faf5efe5f36bab803890267a592dc30c494254750e4d89ccb506f40301",
+        "Array4.xdl": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+        "Controller4.xdl": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+        "Conv.xdl": "8f6249b40a2f13c89fc1dcbd555e71b46fe0fa400307888b3701a964ed582a7c",
+        "Input4.xdl": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+        "Pe.xdl": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+        "Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+        "Result4.xdl": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+        "TileQueue.xdl": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+        "TinyTpu.xdl": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+        "Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf"
+      }
+    }
+  },
+  "quick": false,
+  "tools": {
+    "compiler": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+    "python": "3.14.4",
+    "xdl": "xdl 0.6.0"
+  }
+}
