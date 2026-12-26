@@ -1,0 +1,766 @@
+{
+  "compiler": "87320b17b00a450f5e15317b162e8722aa5f6a95e114bed84634c2e25013d836",
+  "gates": {
+    "bank": {
+      "edges": 66131,
+      "lanes": 64,
+      "mapped_cells": {
+        "Bank": 64,
+        "Counter$W$16": 47,
+        "Counter$W$8": 23
+      },
+      "raw_cells": {
+        "Bank": 64,
+        "Counter$W$16": 95,
+        "Counter$W$8": 47
+      },
+      "sha256": "ab7c9c653e73216ba6aeee9479ecc2243023dc6ccf51e6e41073ae5a0f324e04"
+    },
+    "constraints": {
+      "renamed": {
+        "bindings": 4,
+        "budgets": {
+          "a": [
+            "-3/10",
+            "8/5"
+          ],
+          "en_a": [
+            "1/5",
+            "11/10"
+          ]
+        },
+        "mapped_cells": {
+          "Counter$W$16": 47,
+          "Counter$W$8": 23,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$16": 95,
+          "Counter$W$8": 47,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "0a929bd419022774a5c31a5e0df1fcd0578d69a567081a78b8f733e0d87918a6",
+        "unconstrained": [
+          "b",
+          "en_b",
+          "rst"
+        ]
+      },
+      "wide_conflict": {
+        "diagnostic": "E_TIMING_CONFLICT"
+      }
+    },
+    "events": {
+      "async_high": {
+        "events": 9,
+        "mapped_cells": {
+          "AsyncSample": 1
+        },
+        "raw_cells": {
+          "AsyncSample": 1
+        },
+        "sha256": "f49cee303786152c14f8055e02e00bafc4dfce79fc91b6465d26917cb697fbc7",
+        "state_bits": 1
+      },
+      "async_low": {
+        "events": 10,
+        "mapped_cells": {
+          "AsyncSample": 1
+        },
+        "raw_cells": {
+          "AsyncSample": 1
+        },
+        "sha256": "964273514d37985c1357560a61afc4d5e1481f2682c8759d90d55a880899be15",
+        "state_bits": 1
+      },
+      "falling": {
+        "events": 16,
+        "mapped_cells": {
+          "EdgeSample": 1
+        },
+        "raw_cells": {
+          "EdgeSample": 2
+        },
+        "sha256": "8e085e8f4a60dc235d40ddc0cbbe73ee26ff259706bb19b325f726942f073b4a",
+        "state_bits": 1
+      },
+      "high": {
+        "events": 8,
+        "mapped_cells": {
+          "Transparent": 1
+        },
+        "raw_cells": {
+          "Transparent": 1
+        },
+        "sha256": "067126188ab3425272e82ec4aa3d2e02dd0acddd7f521b3fce5000c24a7403bd",
+        "state_bits": 1
+      },
+      "level": {
+        "events": 59,
+        "mapped_cells": {
+          "LevelBridge": 5
+        },
+        "raw_cells": {
+          "LevelBridge": 5
+        },
+        "sha256": "679104d3a3cbb4b5d3a5741129a5d1e0d350738d880f6cb3597dcb93b0dede23",
+        "state_bits": 5
+      },
+      "level_reversed": {
+        "events": 59,
+        "mapped_cells": {
+          "LevelBridge": 5
+        },
+        "raw_cells": {
+          "LevelBridge": 5
+        },
+        "sha256": "febb81804e90170f4753be84df9724a9ee885d456d4791d64960a9b17645f732",
+        "state_bits": 5
+      },
+      "low": {
+        "events": 8,
+        "mapped_cells": {
+          "Transparent": 1
+        },
+        "raw_cells": {
+          "Transparent": 1
+        },
+        "sha256": "2450585cfe4b8da5ae11f86f78daa691f1ea05eed176257af5a2eecdff7c46f3",
+        "state_bits": 1
+      },
+      "phases": {
+        "events": 9,
+        "mapped_cells": {
+          "TwoPhases": 2
+        },
+        "raw_cells": {
+          "TwoPhases": 2
+        },
+        "sha256": "146aa9246600f49a57efecdba02eebd4755fe8a0e7bc4721ab23e0a2b17ef0f0",
+        "state_bits": 2
+      },
+      "rising": {
+        "events": 16,
+        "mapped_cells": {
+          "EdgeSample": 1
+        },
+        "raw_cells": {
+          "EdgeSample": 2
+        },
+        "sha256": "893ecb9ecf7638659fa02e48be00d105078a6a6344ff416f704bd6f212724d2b",
+        "state_bits": 1
+      }
+    },
+    "mutations": {
+      "cdc": {
+        "diagnostic": "E_CDC"
+      },
+      "dual_edge": {
+        "diagnostic": "E_TARGET"
+      },
+      "rising": {
+        "first_difference": "event 5 signal=q expected=1 actual=0",
+        "mapped_cells": {
+          "EdgeSample": 2
+        },
+        "raw_cells": {
+          "EdgeSample": 3
+        },
+        "sha256": "0c0733efc4346f1e2a481cf67aa7cc689dbaf2f757caaf7124c076ee692dbee5",
+        "state_bits": 1
+      },
+      "uart3": {
+        "fault": {
+          "first_error": "DIV=3 sample=32 frame=1 bit=stop tick=3/3 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}"
+        },
+        "mapped_cells": {
+          "Fifo2$W$8": 50,
+          "UartTx": 68
+        },
+        "raw_cells": {
+          "Fifo2$W$8": 66,
+          "UartTx": 105
+        },
+        "sha256": "c03d3d2ef1f68149b9521541c734cfc47bbdae8432a3051aa907340a9ab7a387"
+      },
+      "uart8": {
+        "fault": {
+          "first_error": "DIV=8 sample=82 frame=1 bit=stop tick=8/8 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}"
+        },
+        "mapped_cells": {
+          "Fifo2$W$8": 50,
+          "UartTx": 73
+        },
+        "raw_cells": {
+          "Fifo2$W$8": 66,
+          "UartTx": 114
+        },
+        "sha256": "14e6e4221c400696fd576c8f3b84c5f292727cd22c695a03b9fdb244bb0467c1"
+      }
+    },
+    "no_comments": {
+      "events": 59,
+      "mapped_cells": {
+        "LevelBridge": 5
+      },
+      "raw_cells": {
+        "LevelBridge": 5
+      },
+      "sha256": "2370519fa5fd16a2914bb4d55ecf6cc7ff6ac7e98746e570b9930e3031ddce6d",
+      "state_bits": 5
+    },
+    "pairs": {
+      "base": {
+        "mapped_cells": {
+          "Counter$W$16": 47,
+          "Counter$W$8": 23,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$16": 95,
+          "Counter$W$8": 47,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "a23dfa825784622f65c17af9f86fd51de034d174d2c876c9f31007abf4f38818"
+      },
+      "enable": {
+        "mapped_cells": {
+          "Counter$W$16": 47,
+          "Counter$W$8": 23,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 3
+        },
+        "raw_cells": {
+          "Counter$W$16": 95,
+          "Counter$W$8": 47,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 3
+        },
+        "samples": 530,
+        "sha256": "7d6544ed12c712c604d25292f950418f3285803d72c03f6d16dcaf2bac0992da"
+      },
+      "leaf": {
+        "mapped_cells": {
+          "Counter$W$16": 44,
+          "Counter$W$8": 20,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$16": 95,
+          "Counter$W$8": 47,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "7aff5d11a54b82b4154d20a6e4885aac371f29f1ad6dd6a2c47a8b46ebe6d7d9"
+      },
+      "small": {
+        "mapped_cells": {
+          "Counter$W$4": 11,
+          "Counter$W$8": 23,
+          "Lane$W$4": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$4": 23,
+          "Counter$W$8": 47,
+          "Lane$W$4": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "6206bb892b60df38960e838ea9de9d5eddbb61e99f574232245e851ca0089197"
+      },
+      "undo": {
+        "mapped_cells": {
+          "Counter$W$4": 11,
+          "Counter$W$8": 23,
+          "Lane$W$4": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$4": 23,
+          "Counter$W$8": 47,
+          "Lane$W$4": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "6206bb892b60df38960e838ea9de9d5eddbb61e99f574232245e851ca0089197"
+      },
+      "width": {
+        "mapped_cells": {
+          "Counter$W$16": 47,
+          "Counter$W$32": 95,
+          "Lane$W$16": 1,
+          "Lane$W$32": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$16": 95,
+          "Counter$W$32": 191,
+          "Lane$W$16": 1,
+          "Lane$W$32": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "dc54801e697729c3b566d0a2d8998ff4d5b504b609b64e9b7ff668a613e2f28d"
+      }
+    },
+    "synchronizers": {
+      "pin": {
+        "events": 10,
+        "mapped_cells": {
+          "Pin": 2
+        },
+        "raw_cells": {
+          "Pin": 2
+        },
+        "sha256": "e84250eb2fe75fe1cc66195391345f2bfca9aff06dbd9bd11d776871261cf3e0",
+        "state_bits": 2
+      },
+      "shared": {
+        "events": 24,
+        "mapped_cells": {
+          "SharedReset": 7
+        },
+        "raw_cells": {
+          "SharedReset": 7
+        },
+        "sha256": "62111f9be64fe56d1a1ace423d0b9b1753dd6b25c618526a438e2d2c34043e2f",
+        "state_bits": 7
+      }
+    },
+    "uart": {
+      "3": {
+        "burst": 7685,
+        "frames": 125,
+        "mapped_cells": {
+          "Fifo2$W$8": 50,
+          "UartTx": 66
+        },
+        "raw_cells": {
+          "Fifo2$W$8": 66,
+          "UartTx": 101
+        },
+        "reset": 80,
+        "sha256": "adf978d8c3bcedd2627c480bab5baf4d42772ed05350df24609309ad988cdc09"
+      },
+      "8": {
+        "burst": 20485,
+        "frames": 325,
+        "mapped_cells": {
+          "Fifo2$W$8": 50,
+          "UartTx": 71
+        },
+        "raw_cells": {
+          "Fifo2$W$8": 66,
+          "UartTx": 108
+        },
+        "reset": 200,
+        "sha256": "82f7d96c9dca2af3dcdb8f38d3f1c49ee9b9965b1f57a62c6945e04d2023661a"
+      }
+    }
+  },
+  "rtlil": {
+    "bank": {
+      "edges": 66131,
+      "lanes": 64,
+      "mapped_cells": {
+        "Bank": 64,
+        "Counter$W$16": 55,
+        "Counter$W$8": 25
+      },
+      "raw_cells": {
+        "Bank": 64,
+        "Counter$W$16": 4,
+        "Counter$W$8": 4
+      },
+      "sha256": "bd8f815a516bedca43a8aa6697027c649bb6f32543dd3f28bbcfaf555b2c9934"
+    },
+    "constraints": {
+      "renamed": {
+        "bindings": 4,
+        "budgets": {
+          "a": [
+            "-3/10",
+            "8/5"
+          ],
+          "en_a": [
+            "1/5",
+            "11/10"
+          ]
+        },
+        "mapped_cells": {
+          "Counter$W$16": 55,
+          "Counter$W$8": 25,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$16": 4,
+          "Counter$W$8": 4,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "ab2c680327a3dc23821fad2b68cf78dce13ab23fa2b33d444613cf832133e6a9",
+        "unconstrained": [
+          "b",
+          "en_b",
+          "rst"
+        ]
+      },
+      "wide_conflict": {
+        "diagnostic": "E_TIMING_CONFLICT"
+      }
+    },
+    "events": {
+      "async_high": {
+        "events": 9,
+        "mapped_cells": {
+          "AsyncSample": 1
+        },
+        "raw_cells": {
+          "AsyncSample": 1
+        },
+        "sha256": "5e3ecff93d0869a6bfdabab21385747c942701b4c5108019102e699fe145ccca",
+        "state_bits": 1
+      },
+      "async_low": {
+        "events": 10,
+        "mapped_cells": {
+          "AsyncSample": 1
+        },
+        "raw_cells": {
+          "AsyncSample": 1
+        },
+        "sha256": "3d27dcaa217ba1c13241e03de37f6d31e1e439daef60dd767e686800c8e4a0b8",
+        "state_bits": 1
+      },
+      "falling": {
+        "events": 16,
+        "mapped_cells": {
+          "EdgeSample": 1
+        },
+        "raw_cells": {
+          "EdgeSample": 2
+        },
+        "sha256": "03b31f51b646531b0a42058d343887681aa4bcd8b67275ae221493b625e3cbbc",
+        "state_bits": 1
+      },
+      "high": {
+        "events": 8,
+        "mapped_cells": {
+          "Transparent": 1
+        },
+        "raw_cells": {
+          "Transparent": 1
+        },
+        "sha256": "c401330aa12da3fe93bcb93ceb80af48078e6113586ed05a60e014ecc49732d1",
+        "state_bits": 1
+      },
+      "level": {
+        "events": 59,
+        "mapped_cells": {
+          "LevelBridge": 5
+        },
+        "raw_cells": {
+          "LevelBridge": 4
+        },
+        "sha256": "a0be92983a5caa08ff8931f8b775d8fb33e5157939fa42d1ad1e97b231bae1c9",
+        "state_bits": 5
+      },
+      "level_reversed": {
+        "events": 59,
+        "mapped_cells": {
+          "LevelBridge": 5
+        },
+        "raw_cells": {
+          "LevelBridge": 4
+        },
+        "sha256": "e6be184bfc2bbe05ae22bca30b3cef0fbf35f248e81862126613458040eff391",
+        "state_bits": 5
+      },
+      "low": {
+        "events": 8,
+        "mapped_cells": {
+          "Transparent": 1
+        },
+        "raw_cells": {
+          "Transparent": 1
+        },
+        "sha256": "6996711b22a81758fafccb8bc619149d88c8c2773b48a517e9a24b7b0442bda9",
+        "state_bits": 1
+      },
+      "phases": {
+        "events": 9,
+        "mapped_cells": {
+          "TwoPhases": 2
+        },
+        "raw_cells": {
+          "TwoPhases": 2
+        },
+        "sha256": "5170cc8466720bba7ad689b3b09cca8111691bb09a7709eb57e791d3dfac5df0",
+        "state_bits": 2
+      },
+      "rising": {
+        "events": 16,
+        "mapped_cells": {
+          "EdgeSample": 1
+        },
+        "raw_cells": {
+          "EdgeSample": 2
+        },
+        "sha256": "b19894eb20ece2e12d89d4e89c5ef02f8f26268fa154a6c633fbaa0485b6b013",
+        "state_bits": 1
+      }
+    },
+    "mutations": {
+      "cdc": {
+        "diagnostic": "E_CDC"
+      },
+      "dual_edge": {
+        "diagnostic": "E_TARGET"
+      },
+      "rising": {
+        "first_difference": "event 5 signal=q expected=1 actual=0",
+        "mapped_cells": {
+          "EdgeSample": 2
+        },
+        "raw_cells": {
+          "EdgeSample": 3
+        },
+        "sha256": "94a6e3f0b98573bc74323dc84a570d9aec6c0c8b6e37a00a3ed923863e03a332",
+        "state_bits": 1
+      },
+      "uart3": {
+        "fault": {
+          "first_error": "DIV=3 sample=32 frame=1 bit=stop tick=3/3 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}"
+        },
+        "mapped_cells": {
+          "Fifo2$W$8": 50,
+          "UartTx": 66
+        },
+        "raw_cells": {
+          "Fifo2$W$8": 24,
+          "UartTx": 26
+        },
+        "sha256": "fd6cbe47074f2b88f7f3eec0a2d14d3c3871bea876bd558a85fd9d3ca1bf0925"
+      },
+      "uart8": {
+        "fault": {
+          "first_error": "DIV=8 sample=82 frame=1 bit=stop tick=8/8 after tx expected=1 actual=0 inputs={'rst': 0, 'valid_in': 0, 'data_in': 0}"
+        },
+        "mapped_cells": {
+          "Fifo2$W$8": 50,
+          "UartTx": 72
+        },
+        "raw_cells": {
+          "Fifo2$W$8": 24,
+          "UartTx": 26
+        },
+        "sha256": "3186c0943b0eeaf6b63e4cc59b21cab7e73c4903cc7315466c89c887b6f207dd"
+      }
+    },
+    "no_comments": {
+      "events": 59,
+      "mapped_cells": {
+        "LevelBridge": 5
+      },
+      "raw_cells": {
+        "LevelBridge": 4
+      },
+      "sha256": "b3e3db49f3e6b2897dde42f2c33c71ea9ad5cee8a7f1ad1073d0ee57ba8cfad6",
+      "state_bits": 5
+    },
+    "pairs": {
+      "base": {
+        "mapped_cells": {
+          "Counter$W$16": 55,
+          "Counter$W$8": 25,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$16": 4,
+          "Counter$W$8": 4,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "5f1a6d7734fa836973ad22c36bc92efe3b54939492caab11280a61ef20befb25"
+      },
+      "enable": {
+        "mapped_cells": {
+          "Counter$W$16": 55,
+          "Counter$W$8": 25,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 3
+        },
+        "raw_cells": {
+          "Counter$W$16": 4,
+          "Counter$W$8": 4,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 3
+        },
+        "samples": 530,
+        "sha256": "97378c8dbc9a1d2ded8021d4de62112da8aea215dd4cf4caf69371ae99e34ce5"
+      },
+      "leaf": {
+        "mapped_cells": {
+          "Counter$W$16": 52,
+          "Counter$W$8": 22,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$16": 4,
+          "Counter$W$8": 4,
+          "Lane$W$16": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "c6546f8bd99386081b983d6b240743526c5c0d111f9b142dcd66c8a552613389"
+      },
+      "small": {
+        "mapped_cells": {
+          "Counter$W$4": 11,
+          "Counter$W$8": 25,
+          "Lane$W$4": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$4": 4,
+          "Counter$W$8": 4,
+          "Lane$W$4": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "29655e6b55699b265be8a877211bfd0f80ebcf7099cf9264ce1e36a7fa3064f8"
+      },
+      "undo": {
+        "mapped_cells": {
+          "Counter$W$4": 11,
+          "Counter$W$8": 25,
+          "Lane$W$4": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$4": 4,
+          "Counter$W$8": 4,
+          "Lane$W$4": 1,
+          "Lane$W$8": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "29655e6b55699b265be8a877211bfd0f80ebcf7099cf9264ce1e36a7fa3064f8"
+      },
+      "width": {
+        "mapped_cells": {
+          "Counter$W$16": 55,
+          "Counter$W$32": 117,
+          "Lane$W$16": 1,
+          "Lane$W$32": 1,
+          "Pair": 2
+        },
+        "raw_cells": {
+          "Counter$W$16": 4,
+          "Counter$W$32": 4,
+          "Lane$W$16": 1,
+          "Lane$W$32": 1,
+          "Pair": 2
+        },
+        "samples": 530,
+        "sha256": "ae7ef1a48d3f61885241d4c1b9593579b78f485c264f3174a364acdf67c09c88"
+      }
+    },
+    "synchronizers": {
+      "pin": {
+        "events": 10,
+        "mapped_cells": {
+          "Pin": 2
+        },
+        "raw_cells": {
+          "Pin": 2
+        },
+        "sha256": "00841896a5e2882a45bad01414f4f72f90933021ba82f6930dd2a905beb3b3dc",
+        "state_bits": 2
+      },
+      "shared": {
+        "events": 24,
+        "mapped_cells": {
+          "SharedReset": 7
+        },
+        "raw_cells": {
+          "SharedReset": 5
+        },
+        "sha256": "8706a06099924ef4fc9f84afaf7754b58b2d07433b8fa447ccce33f186275a46",
+        "state_bits": 7
+      }
+    },
+    "uart": {
+      "3": {
+        "burst": 7685,
+        "frames": 125,
+        "mapped_cells": {
+          "Fifo2$W$8": 50,
+          "UartTx": 64
+        },
+        "raw_cells": {
+          "Fifo2$W$8": 24,
+          "UartTx": 25
+        },
+        "reset": 80,
+        "sha256": "094787ea2c3c68c33d864d53cebafe7ecd1f08525a96a4e6b674354b017f4a69"
+      },
+      "8": {
+        "burst": 20485,
+        "frames": 325,
+        "mapped_cells": {
+          "Fifo2$W$8": 50,
+          "UartTx": 69
+        },
+        "raw_cells": {
+          "Fifo2$W$8": 24,
+          "UartTx": 25
+        },
+        "reset": 200,
+        "sha256": "f2eac1aa10da014dbce9d83321991125718fabe1de287e4ef421e9e5e6cc9e28"
+      }
+    }
+  },
+  "tools": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ]
+}

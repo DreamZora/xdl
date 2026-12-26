@@ -1,0 +1,1367 @@
+{
+  "compiler_sha256": "87320b17b00a450f5e15317b162e8722aa5f6a95e114bed84634c2e25013d836",
+  "core": [
+    {
+      "comments": true,
+      "locations": {
+        "gates": 18822,
+        "rtlil": 1835,
+        "sv": 567,
+        "v": 713
+      },
+      "outputs": {
+        "gates": {
+          "lines": 82046,
+          "sha256": "df835393381e4598be72a96396fb529b3756a9ea6c7eab0193df81f15ab9f969"
+        },
+        "rtlil": {
+          "lines": 7777,
+          "sha256": "b1c60cdb855aa499cedfb61c520b03149977c480f5e7316d047044eb7b20fbe8"
+        },
+        "sv": {
+          "lines": 403,
+          "sha256": "40b648055f7e96f9f218769b240856a8af6b423a7a1b42b57662e715c4660d1f"
+        },
+        "v": {
+          "lines": 706,
+          "sha256": "815bfa9802874d44118f49ecf2267f00882839d6c64ea72ce79adfa687b93e87"
+        }
+      }
+    },
+    {
+      "comments": false,
+      "locations": {
+        "gates": 18822,
+        "rtlil": 1835,
+        "sv": 567,
+        "v": 713
+      },
+      "outputs": {
+        "gates": {
+          "lines": 63518,
+          "sha256": "36bc8c34a6ba05568026f86e8ca3ca9924fbb062abd5b8816421f494810933d5"
+        },
+        "rtlil": {
+          "lines": 6236,
+          "sha256": "9b97dd1698466faecfdf76aa1e34865a85c3e84e1fba2f3c2545897b64908e4c"
+        },
+        "sv": {
+          "lines": 403,
+          "sha256": "8910bf674a95dad3ef2ad0a6da58bc96989e204de501bf7d796c64335b540d8a"
+        },
+        "v": {
+          "lines": 706,
+          "sha256": "17d22c78b6ce7c35cfd86de3999f820fe844c881f5c0f3b246fe748562312b3e"
+        }
+      }
+    }
+  ],
+  "edits": [
+    {
+      "edit": "original",
+      "locations": {
+        "gates": 212,
+        "rtlil": 55,
+        "sv": 46,
+        "v": 49
+      },
+      "outputs": {
+        "gates": {
+          "lines": 778,
+          "sha256": "9f02fb94a82df169f36549f2a87c1a9ee0a46979620bebcebcf5e7d5fd90419f"
+        },
+        "rtlil": {
+          "lines": 136,
+          "sha256": "38135312d8ea58866c787afd610ecf6f73bfdc43348d54c15e860995bfe98c21"
+        },
+        "sv": {
+          "lines": 42,
+          "sha256": "89c3703be61b416bcbea9d5581d964396917d18eda0bba584fff15726971da54"
+        },
+        "v": {
+          "lines": 48,
+          "sha256": "e8d6ba40e7a366c207f965d189e282b9b0c7a67480568924f2cba047244be31b"
+        }
+      },
+      "rebound": true,
+      "rebuilt": [
+        "TraceLane$STEP$1",
+        "TraceTop"
+      ],
+      "reused": [],
+      "samples_per_netlist": 260
+    },
+    {
+      "edit": "plain",
+      "locations": {
+        "gates": 212,
+        "rtlil": 55,
+        "sv": 46,
+        "v": 49
+      },
+      "outputs": {
+        "gates": {
+          "lines": 587,
+          "sha256": "4a13efba944add41fdacdc6e7411e9eda4fd25c3e9754e41921e653c61f3eadb"
+        },
+        "rtlil": {
+          "lines": 102,
+          "sha256": "7ab40346cf863abc1fc61146499cc0c9fc75f2a0ff6d54265b30b795b1dec972"
+        },
+        "sv": {
+          "lines": 42,
+          "sha256": "bceacd2c5eb41fec7dfb6c7cc83d81886a8edcfd94201aeda32f4cd98749d4de"
+        },
+        "v": {
+          "lines": 48,
+          "sha256": "18edba625214b176b2660314608bbf202593ced0f6e01338b6133e03739eee80"
+        }
+      },
+      "rebound": false,
+      "rebuilt": [],
+      "reused": [
+        "TraceLane$STEP$1",
+        "TraceTop"
+      ],
+      "samples_per_netlist": 260
+    },
+    {
+      "edit": "shift_plain",
+      "locations": {
+        "gates": 212,
+        "rtlil": 55,
+        "sv": 46,
+        "v": 49
+      },
+      "outputs": {
+        "gates": {
+          "lines": 587,
+          "sha256": "4a13efba944add41fdacdc6e7411e9eda4fd25c3e9754e41921e653c61f3eadb"
+        },
+        "rtlil": {
+          "lines": 102,
+          "sha256": "7ab40346cf863abc1fc61146499cc0c9fc75f2a0ff6d54265b30b795b1dec972"
+        },
+        "sv": {
+          "lines": 42,
+          "sha256": "bceacd2c5eb41fec7dfb6c7cc83d81886a8edcfd94201aeda32f4cd98749d4de"
+        },
+        "v": {
+          "lines": 48,
+          "sha256": "18edba625214b176b2660314608bbf202593ced0f6e01338b6133e03739eee80"
+        }
+      },
+      "rebound": true,
+      "rebuilt": [
+        "TraceLane$STEP$1",
+        "TraceTop"
+      ],
+      "reused": [],
+      "stale_map": "TraceTop.xdl:1:8: E_STALE_MAP: RTL map mismatch in sources for TraceTop (changed input \"TraceLane.xdl\") (end column 16)"
+    },
+    {
+      "edit": "shift",
+      "locations": {
+        "gates": 212,
+        "rtlil": 55,
+        "sv": 46,
+        "v": 49
+      },
+      "outputs": {
+        "gates": {
+          "lines": 778,
+          "sha256": "947a11b338acd7da165a31fa9e9598d1df00365c987043557439cccd9f90f0d1"
+        },
+        "rtlil": {
+          "lines": 136,
+          "sha256": "ff5e32b7dba52ec70833ad8db9d4939c48d4375329cab30954b8c7bcbf615dca"
+        },
+        "sv": {
+          "lines": 42,
+          "sha256": "abb62df870c44df5b322f318efd3f1f2b16114b083c2992744a956f0d236cde5"
+        },
+        "v": {
+          "lines": 48,
+          "sha256": "91622bd193f80a36b212cf4694ab1169b4f58e2b536cf25558b71f525d5ddfc5"
+        }
+      },
+      "rebound": false,
+      "rebuilt": [],
+      "reused": [
+        "TraceLane$STEP$1",
+        "TraceTop"
+      ],
+      "stale_files": [
+        "rtlil",
+        "gates"
+      ],
+      "stale_map": "TraceTop.xdl:1:8: E_STALE_MAP: RTL map mismatch in sources for TraceTop (changed input \"TraceLane.xdl\") (end column 16)"
+    },
+    {
+      "edit": "unshift",
+      "locations": {
+        "gates": 212,
+        "rtlil": 55,
+        "sv": 46,
+        "v": 49
+      },
+      "outputs": {
+        "gates": {
+          "lines": 778,
+          "sha256": "9f02fb94a82df169f36549f2a87c1a9ee0a46979620bebcebcf5e7d5fd90419f"
+        },
+        "rtlil": {
+          "lines": 136,
+          "sha256": "38135312d8ea58866c787afd610ecf6f73bfdc43348d54c15e860995bfe98c21"
+        },
+        "sv": {
+          "lines": 42,
+          "sha256": "89c3703be61b416bcbea9d5581d964396917d18eda0bba584fff15726971da54"
+        },
+        "v": {
+          "lines": 48,
+          "sha256": "e8d6ba40e7a366c207f965d189e282b9b0c7a67480568924f2cba047244be31b"
+        }
+      },
+      "rebound": true,
+      "rebuilt": [
+        "TraceLane$STEP$1",
+        "TraceTop"
+      ],
+      "reused": []
+    },
+    {
+      "edit": "step",
+      "locations": {
+        "gates": 395,
+        "rtlil": 81,
+        "sv": 63,
+        "v": 69
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1509,
+          "sha256": "08cc29c73a45421fb6c2c058741e786ff460fd21362f36e85293226eee746915"
+        },
+        "rtlil": {
+          "lines": 225,
+          "sha256": "e037a50580ee7fc65a33469fcb182db82a92d2ac3cd16915077cf393a0892e01"
+        },
+        "sv": {
+          "lines": 63,
+          "sha256": "10b5db6fd3467f5074f7ac3d9073fb4a775012f1ef908c477f27ba37ba1bdcf7"
+        },
+        "v": {
+          "lines": 75,
+          "sha256": "9dc818ee7155f0f8ef43f45e84cee965fbbcbc853a94315eebf8b2503e27a94d"
+        }
+      },
+      "rebound": true,
+      "rebuilt": [
+        "TraceLane$STEP$2",
+        "TraceTop"
+      ],
+      "reused": [
+        "TraceLane$STEP$1"
+      ],
+      "samples_per_netlist": 260,
+      "stale_files": [
+        "rtlil",
+        "gates"
+      ],
+      "stale_map": "TraceTop.xdl:1:8: E_STALE_MAP: TraceTop parameter RIGHT_STEP: saved 1, current 2 (end column 16)"
+    },
+    {
+      "edit": "swap",
+      "first_mismatch": {
+        "actual": 37,
+        "expected": 255,
+        "phase": "before",
+        "sample": 2,
+        "signal": "a"
+      },
+      "locations": {
+        "gates": 212,
+        "rtlil": 55,
+        "sv": 46,
+        "v": 49
+      },
+      "outputs": {
+        "gates": {
+          "lines": 778,
+          "sha256": "89a70855947907819187930463e3618e4e5caeb8dd9910ecbd34fc6c7d791c7e"
+        },
+        "rtlil": {
+          "lines": 136,
+          "sha256": "610e4f61e99eba3b8163b181dccffb30e149d88340876b541a6a28068ef4229a"
+        },
+        "sv": {
+          "lines": 42,
+          "sha256": "5b5e7e6dab46605be33bba2262f4515f6e73bf47cf58fb4ef3a3b43d73e9fb1e"
+        },
+        "v": {
+          "lines": 48,
+          "sha256": "9df20dbd1be7de21cede7fe2b0539a7f06576962522e9ca4b1e82292fe32a27c"
+        }
+      },
+      "rebound": true,
+      "rebuilt": [
+        "TraceTop"
+      ],
+      "reused": [
+        "TraceLane$STEP$1"
+      ],
+      "samples_per_netlist": 260,
+      "stale_map": "TraceTop.xdl:9:25: E_STALE_MAP: TraceTop.a expected references [\"left.value\"], found [\"right.value\"] (end column 30)"
+    },
+    {
+      "edit": "restore",
+      "locations": {
+        "gates": 212,
+        "rtlil": 55,
+        "sv": 46,
+        "v": 49
+      },
+      "outputs": {
+        "gates": {
+          "lines": 778,
+          "sha256": "9f02fb94a82df169f36549f2a87c1a9ee0a46979620bebcebcf5e7d5fd90419f"
+        },
+        "rtlil": {
+          "lines": 136,
+          "sha256": "38135312d8ea58866c787afd610ecf6f73bfdc43348d54c15e860995bfe98c21"
+        },
+        "sv": {
+          "lines": 42,
+          "sha256": "89c3703be61b416bcbea9d5581d964396917d18eda0bba584fff15726971da54"
+        },
+        "v": {
+          "lines": 48,
+          "sha256": "e8d6ba40e7a366c207f965d189e282b9b0c7a67480568924f2cba047244be31b"
+        }
+      },
+      "rebound": true,
+      "rebuilt": [
+        "TraceTop"
+      ],
+      "reused": [
+        "TraceLane$STEP$1"
+      ]
+    },
+    {
+      "edit": "budget",
+      "locations": {
+        "gates": 212,
+        "rtlil": 55,
+        "sv": 46,
+        "v": 49
+      },
+      "outputs": {
+        "gates": {
+          "lines": 778,
+          "sha256": "9f02fb94a82df169f36549f2a87c1a9ee0a46979620bebcebcf5e7d5fd90419f"
+        },
+        "rtlil": {
+          "lines": 136,
+          "sha256": "38135312d8ea58866c787afd610ecf6f73bfdc43348d54c15e860995bfe98c21"
+        },
+        "sv": {
+          "lines": 42,
+          "sha256": "89c3703be61b416bcbea9d5581d964396917d18eda0bba584fff15726971da54"
+        },
+        "v": {
+          "lines": 48,
+          "sha256": "e8d6ba40e7a366c207f965d189e282b9b0c7a67480568924f2cba047244be31b"
+        }
+      },
+      "rebound": true,
+      "rebuilt": [],
+      "reused": [
+        "TraceLane$STEP$1",
+        "TraceTop"
+      ],
+      "stale_map": "TraceTop.xdl:1:8: E_STALE_MAP: RTL map mismatch in timing_files for TraceTop (changed input \"board.xdlt\") (end column 16)"
+    },
+    {
+      "edit": "final",
+      "locations": {
+        "gates": 212,
+        "rtlil": 55,
+        "sv": 46,
+        "v": 49
+      },
+      "outputs": {
+        "gates": {
+          "lines": 778,
+          "sha256": "9f02fb94a82df169f36549f2a87c1a9ee0a46979620bebcebcf5e7d5fd90419f"
+        },
+        "rtlil": {
+          "lines": 136,
+          "sha256": "38135312d8ea58866c787afd610ecf6f73bfdc43348d54c15e860995bfe98c21"
+        },
+        "sv": {
+          "lines": 42,
+          "sha256": "89c3703be61b416bcbea9d5581d964396917d18eda0bba584fff15726971da54"
+        },
+        "v": {
+          "lines": 48,
+          "sha256": "e8d6ba40e7a366c207f965d189e282b9b0c7a67480568924f2cba047244be31b"
+        }
+      },
+      "rebound": true,
+      "rebuilt": [],
+      "reused": [
+        "TraceLane$STEP$1",
+        "TraceTop"
+      ]
+    }
+  ],
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "observations": {
+    "isolated_or": {
+      "count_bits": {
+        "before": [
+          28,
+          48,
+          51,
+          32,
+          34,
+          37,
+          40,
+          44
+        ],
+        "cleaned": [
+          20,
+          36,
+          39,
+          24,
+          26,
+          28,
+          30,
+          33
+        ],
+        "merged": [
+          20,
+          36,
+          39,
+          24,
+          26,
+          28,
+          30,
+          33
+        ]
+      },
+      "definition": "TraceLane$STEP$1",
+      "deleted": [
+        "$xdl$c46",
+        "$xdl$c47",
+        "$xdl$c48",
+        "$xdl$c49",
+        "$xdl$c50",
+        "$xdl$c51",
+        "$xdl$c52",
+        "$xdl$c53"
+      ],
+      "endpoints": {
+        "left": {
+          "clk": [
+            2
+          ],
+          "data": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "rst": [
+            3
+          ],
+          "twin": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ],
+          "value": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "right": {
+          "clk": [
+            2
+          ],
+          "data": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "rst": [
+            3
+          ],
+          "twin": [
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51
+          ],
+          "value": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        }
+      },
+      "instances": [
+        "TraceTop.left",
+        "TraceTop.right"
+      ],
+      "source": {
+        "add_a": {
+          "column": 13,
+          "end_column": 18,
+          "line": 7
+        },
+        "add_b": {
+          "column": 13,
+          "end_column": 18,
+          "line": 8
+        },
+        "count": {
+          "column": 13,
+          "end_column": 18,
+          "line": 6
+        },
+        "unused": {
+          "column": 13,
+          "end_column": 19,
+          "line": 9
+        }
+      },
+      "storage": [
+        "$xdl$c77",
+        "$xdl$c78",
+        "$xdl$c79",
+        "$xdl$c80",
+        "$xdl$c81",
+        "$xdl$c82",
+        "$xdl$c83",
+        "$xdl$c84"
+      ],
+      "sums": {
+        "after": [
+          [
+            "$xdl$c1",
+            "$xdl$c27",
+            "$xdl$c30",
+            "$xdl$c10",
+            "$xdl$c36",
+            "$xdl$c39",
+            "$xdl$c42",
+            "$xdl$c22"
+          ],
+          [
+            "$xdl$c1",
+            "$xdl$c27",
+            "$xdl$c30",
+            "$xdl$c10",
+            "$xdl$c36",
+            "$xdl$c39",
+            "$xdl$c42",
+            "$xdl$c22"
+          ]
+        ],
+        "before": [
+          [
+            "$xdl$c1",
+            "$xdl$c4",
+            "$xdl$c7",
+            "$xdl$c10",
+            "$xdl$c13",
+            "$xdl$c16",
+            "$xdl$c19",
+            "$xdl$c22"
+          ],
+          [
+            "$xdl$c24",
+            "$xdl$c27",
+            "$xdl$c30",
+            "$xdl$c33",
+            "$xdl$c36",
+            "$xdl$c39",
+            "$xdl$c42",
+            "$xdl$c45"
+          ]
+        ],
+        "shared_at": "opt_merge"
+      },
+      "truth_pairs": 65536,
+      "untracked": []
+    },
+    "original": {
+      "gates": {
+        "count_bits": {
+          "before": [
+            28,
+            48,
+            51,
+            32,
+            34,
+            37,
+            40,
+            44
+          ],
+          "cleaned": [
+            20,
+            35,
+            38,
+            22,
+            26,
+            28,
+            30,
+            33
+          ],
+          "merged": [
+            20,
+            35,
+            38,
+            22,
+            26,
+            28,
+            30,
+            33
+          ]
+        },
+        "definition": "TraceLane$STEP$1",
+        "deleted": [],
+        "endpoints": {
+          "left": {
+            "clk": [
+              2
+            ],
+            "data": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "rst": [
+              3
+            ],
+            "twin": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43
+            ],
+            "value": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27
+            ]
+          },
+          "right": {
+            "clk": [
+              2
+            ],
+            "data": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "rst": [
+              3
+            ],
+            "twin": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "value": [
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          }
+        },
+        "instances": [
+          "TraceTop.left",
+          "TraceTop.right"
+        ],
+        "shared_xor": [
+          "$xdl$c0",
+          "$xdl$c26",
+          "$xdl$c29",
+          "$xdl$c32",
+          "$xdl$c12",
+          "$xdl$c15",
+          "$xdl$c18",
+          "$xdl$c21"
+        ],
+        "source": {
+          "add_a": {
+            "column": 13,
+            "end_column": 18,
+            "line": 7
+          },
+          "add_b": {
+            "column": 13,
+            "end_column": 18,
+            "line": 8
+          },
+          "count": {
+            "column": 13,
+            "end_column": 18,
+            "line": 6
+          },
+          "unused": {
+            "column": 13,
+            "end_column": 19,
+            "line": 9
+          }
+        },
+        "storage": [
+          "$xdl$c77",
+          "$xdl$c78",
+          "$xdl$c79",
+          "$xdl$c80",
+          "$xdl$c81",
+          "$xdl$c82",
+          "$xdl$c83",
+          "$xdl$c84"
+        ],
+        "sums": {
+          "after": [
+            [
+              "$xdl$c1",
+              "$xdl$c27",
+              "$xdl$c30",
+              "$xdl$c33",
+              "$xdl$c36",
+              "$xdl$c39",
+              "$xdl$c42",
+              "$xdl$c45"
+            ],
+            [
+              "$xdl$c1",
+              "$xdl$c27",
+              "$xdl$c30",
+              "$xdl$c33",
+              "$xdl$c36",
+              "$xdl$c39",
+              "$xdl$c42",
+              "$xdl$c45"
+            ]
+          ],
+          "before": [
+            [
+              "$xdl$c1",
+              "$xdl$c4",
+              "$xdl$c7",
+              "$xdl$c10",
+              "$xdl$c13",
+              "$xdl$c16",
+              "$xdl$c19",
+              "$xdl$c22"
+            ],
+            [
+              "$xdl$c24",
+              "$xdl$c27",
+              "$xdl$c30",
+              "$xdl$c33",
+              "$xdl$c36",
+              "$xdl$c39",
+              "$xdl$c42",
+              "$xdl$c45"
+            ]
+          ],
+          "shared_at": "opt_merge"
+        },
+        "truth_pairs": 65536,
+        "untracked": []
+      },
+      "rtlil": {
+        "count_bits": {
+          "before": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "cleaned": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "merged": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "definition": "TraceLane$STEP$1",
+        "deleted": [
+          "$xdl$c2"
+        ],
+        "endpoints": {
+          "left": {
+            "clk": [
+              2
+            ],
+            "data": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "rst": [
+              3
+            ],
+            "twin": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43
+            ],
+            "value": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27
+            ]
+          },
+          "right": {
+            "clk": [
+              2
+            ],
+            "data": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "rst": [
+              3
+            ],
+            "twin": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "value": [
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          }
+        },
+        "instances": [
+          "TraceTop.left",
+          "TraceTop.right"
+        ],
+        "source": {
+          "add_a": {
+            "column": 13,
+            "end_column": 18,
+            "line": 7
+          },
+          "add_b": {
+            "column": 13,
+            "end_column": 18,
+            "line": 8
+          },
+          "count": {
+            "column": 13,
+            "end_column": 18,
+            "line": 6
+          },
+          "unused": {
+            "column": 13,
+            "end_column": 19,
+            "line": 9
+          }
+        },
+        "storage": [
+          "$xdl$c4"
+        ],
+        "sums": {
+          "after": [
+            "$xdl$c0",
+            "$xdl$c0"
+          ],
+          "before": [
+            "$xdl$c0",
+            "$xdl$c1"
+          ],
+          "shared_at": "opt_merge"
+        },
+        "untracked": []
+      }
+    },
+    "plain": {
+      "gates": {
+        "count_bits": {
+          "before": [
+            28,
+            48,
+            51,
+            32,
+            34,
+            37,
+            40,
+            44
+          ],
+          "cleaned": [
+            20,
+            35,
+            38,
+            22,
+            26,
+            28,
+            30,
+            33
+          ],
+          "merged": [
+            20,
+            35,
+            38,
+            22,
+            26,
+            28,
+            30,
+            33
+          ]
+        },
+        "definition": "TraceLane$STEP$1",
+        "deleted": [],
+        "endpoints": {
+          "left": {
+            "clk": [
+              2
+            ],
+            "data": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "rst": [
+              3
+            ],
+            "twin": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43
+            ],
+            "value": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27
+            ]
+          },
+          "right": {
+            "clk": [
+              2
+            ],
+            "data": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "rst": [
+              3
+            ],
+            "twin": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "value": [
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          }
+        },
+        "instances": [
+          "TraceTop.left",
+          "TraceTop.right"
+        ],
+        "shared_xor": [
+          "$xdl$c0",
+          "$xdl$c26",
+          "$xdl$c29",
+          "$xdl$c32",
+          "$xdl$c12",
+          "$xdl$c15",
+          "$xdl$c18",
+          "$xdl$c21"
+        ],
+        "source": {
+          "add_a": {
+            "column": 13,
+            "end_column": 18,
+            "line": 7
+          },
+          "add_b": {
+            "column": 13,
+            "end_column": 18,
+            "line": 8
+          },
+          "count": {
+            "column": 13,
+            "end_column": 18,
+            "line": 6
+          },
+          "unused": {
+            "column": 13,
+            "end_column": 19,
+            "line": 9
+          }
+        },
+        "storage": [
+          "$xdl$c77",
+          "$xdl$c78",
+          "$xdl$c79",
+          "$xdl$c80",
+          "$xdl$c81",
+          "$xdl$c82",
+          "$xdl$c83",
+          "$xdl$c84"
+        ],
+        "sums": {
+          "after": [
+            [
+              "$xdl$c1",
+              "$xdl$c27",
+              "$xdl$c30",
+              "$xdl$c33",
+              "$xdl$c36",
+              "$xdl$c39",
+              "$xdl$c42",
+              "$xdl$c45"
+            ],
+            [
+              "$xdl$c1",
+              "$xdl$c27",
+              "$xdl$c30",
+              "$xdl$c33",
+              "$xdl$c36",
+              "$xdl$c39",
+              "$xdl$c42",
+              "$xdl$c45"
+            ]
+          ],
+          "before": [
+            [
+              "$xdl$c1",
+              "$xdl$c4",
+              "$xdl$c7",
+              "$xdl$c10",
+              "$xdl$c13",
+              "$xdl$c16",
+              "$xdl$c19",
+              "$xdl$c22"
+            ],
+            [
+              "$xdl$c24",
+              "$xdl$c27",
+              "$xdl$c30",
+              "$xdl$c33",
+              "$xdl$c36",
+              "$xdl$c39",
+              "$xdl$c42",
+              "$xdl$c45"
+            ]
+          ],
+          "shared_at": "opt_merge"
+        },
+        "truth_pairs": 65536,
+        "untracked": []
+      },
+      "rtlil": {
+        "count_bits": {
+          "before": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "cleaned": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "merged": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "definition": "TraceLane$STEP$1",
+        "deleted": [
+          "$xdl$c2"
+        ],
+        "endpoints": {
+          "left": {
+            "clk": [
+              2
+            ],
+            "data": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "rst": [
+              3
+            ],
+            "twin": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43
+            ],
+            "value": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27
+            ]
+          },
+          "right": {
+            "clk": [
+              2
+            ],
+            "data": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "rst": [
+              3
+            ],
+            "twin": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "value": [
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          }
+        },
+        "instances": [
+          "TraceTop.left",
+          "TraceTop.right"
+        ],
+        "source": {
+          "add_a": {
+            "column": 13,
+            "end_column": 18,
+            "line": 7
+          },
+          "add_b": {
+            "column": 13,
+            "end_column": 18,
+            "line": 8
+          },
+          "count": {
+            "column": 13,
+            "end_column": 18,
+            "line": 6
+          },
+          "unused": {
+            "column": 13,
+            "end_column": 19,
+            "line": 9
+          }
+        },
+        "storage": [
+          "$xdl$c4"
+        ],
+        "sums": {
+          "after": [
+            "$xdl$c0",
+            "$xdl$c0"
+          ],
+          "before": [
+            "$xdl$c0",
+            "$xdl$c1"
+          ],
+          "shared_at": "opt_merge"
+        },
+        "untracked": []
+      }
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}

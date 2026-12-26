@@ -1,0 +1,178 @@
+{
+  "builds": {
+    "irq": {
+      "gates": {
+        "nofsm": {
+          "cells": 11748,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "normal": {
+          "cells": 11748,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "sha256": "71e0df4209cc1b78e3ccc8eb0fdf64185d89a1c0c5981ed58da8bb8f68b0f68f"
+      },
+      "rtlil": {
+        "nofsm": {
+          "cells": 12722,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "normal": {
+          "cells": 12722,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "sha256": "95caf6dfca10427bda7d38a46f049d394beb09cecdefa7506acf54c30093de0b"
+      },
+      "sv": {
+        "nofsm": {
+          "cells": 12722,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "normal": {
+          "cells": 12742,
+          "flip_flops": 2347,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 4,
+            "soc.core.cpu.phase": 8
+          }
+        },
+        "sha256": "6771bb15c8a5bcd27b6746beaf6db7c5f7aa35c970dc5827fe4c982ec0a17533"
+      },
+      "v": {
+        "nofsm": {
+          "cells": 12722,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "normal": {
+          "cells": 12742,
+          "flip_flops": 2347,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 4,
+            "soc.core.cpu.phase": 8
+          }
+        },
+        "sha256": "f402b8f15c0848f668b397658e17bb3aedbe3eda367dbb8a6fc7d0663c2fea90"
+      }
+    },
+    "moved": {
+      "gates": {
+        "nofsm": {
+          "cells": 11749,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "normal": {
+          "cells": 11749,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "sha256": "2fb300c9ca6231537defb20b675f48d4b9e79d89e35da369d897b20c72c80147"
+      },
+      "rtlil": {
+        "nofsm": {
+          "cells": 12723,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "normal": {
+          "cells": 12723,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "sha256": "c4d665f70cf4e921746f7fddd141d55e2ccd3f0b662a6a8be9dff7072a05c80c"
+      },
+      "sv": {
+        "nofsm": {
+          "cells": 12723,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "normal": {
+          "cells": 12743,
+          "flip_flops": 2347,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 4,
+            "soc.core.cpu.phase": 8
+          }
+        },
+        "sha256": "ab838d64e8af76dcaa2eb8d3299d1df6ea57fbd893dfedb6ea6ef2d3be6d01b8"
+      },
+      "v": {
+        "nofsm": {
+          "cells": 12723,
+          "flip_flops": 2340,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 2,
+            "soc.core.cpu.phase": 3
+          }
+        },
+        "normal": {
+          "cells": 12743,
+          "flip_flops": 2347,
+          "other": 2335,
+          "phase": {
+            "bridge.phase": 4,
+            "soc.core.cpu.phase": 8
+          }
+        },
+        "sha256": "8af3d95a15a16551d5ab5fcf98e809e3d8cc90387f2b555d654d2d814936d884"
+      }
+    }
+  },
+  "compiler": "87320b17b00a450f5e15317b162e8722aa5f6a95e114bed84634c2e25013d836",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}

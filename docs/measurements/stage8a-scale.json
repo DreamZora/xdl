@@ -1,0 +1,200 @@
+{
+  "baseline": "b3683521f8da4257accccbc5d4697c5be1e6fe18db194a186ea91b48555aa752",
+  "compiler": "87320b17b00a450f5e15317b162e8722aa5f6a95e114bed84634c2e25013d836",
+  "projects": {
+    "30": {
+      "children": 990,
+      "events": {
+        "banks": 30,
+        "claims": 963,
+        "distinct_winners": 960,
+        "resets": 14,
+        "sources": 960
+      },
+      "manifest_sha256": "c4fe4d36006173734aa03c230592fe2c7ffd072ad02a89cf566f6693e96207c3",
+      "outputs": {
+        "gates": {
+          "bytes": 1124393,
+          "cells": 17939,
+          "checked": {
+            "raw": 1403,
+            "synth": 1403
+          },
+          "flip_flops": 1920,
+          "raw_cells": 27635,
+          "raw_state_bits": 1920,
+          "raw_types": {
+            "$_AND_": 3096,
+            "$_MUX_": 7980,
+            "$_NOT_": 2040,
+            "$_OR_": 6239,
+            "$_SDFF_PP0_": 1920,
+            "$_XOR_": 6360
+          },
+          "scopeinfo": 990,
+          "sha256": "ae1c1d90e23691a0e30b6cc78ee8d26d8d994cee07688b89847c150a866e77e6"
+        },
+        "rtlil": {
+          "bytes": 181933,
+          "cells": 18225,
+          "checked": {
+            "raw": 1403,
+            "synth": 1403
+          },
+          "flip_flops": 1920,
+          "raw_cells": 7201,
+          "raw_state_bits": 1920,
+          "raw_types": {
+            "$and": 2042,
+            "$eq": 1080,
+            "$mux": 1110,
+            "$ne": 30,
+            "$not": 960,
+            "$or": 989,
+            "$sdff": 990
+          },
+          "scopeinfo": 990,
+          "sha256": "ef7de5cb33088cc834ba45a543ce173e9ebcf380fcc59427b1de19f065b0b81d"
+        }
+      },
+      "samples": 1403,
+      "sources": {
+        "IrqBank.xdl": "f2ef1f5e732d8433d8af22de200c0e68feb0794b148435e5a0551932955aef39",
+        "IrqCell.xdl": "23cbe4b3fd88d0adbe081a7c536945908275180716b8f319a91643fca72f9a0f",
+        "IrqTree.xdl": "9519461b925d97e9c236327450c1f7da27bbf04c27736c1c9a9e5a4e108da979"
+      },
+      "vectors_sha256": "b9cc2c6c462615913669e5c7f7fb9ff2018157013266e630bcabc0542176d5da"
+    },
+    "31": {
+      "children": 1023,
+      "events": {
+        "banks": 31,
+        "claims": 995,
+        "distinct_winners": 992,
+        "resets": 14,
+        "sources": 992
+      },
+      "manifest_sha256": "ed7a0f1c8b86745e8a99595ba8af3d46b5f5306478e0e4e4fa48ac8f7524e895",
+      "outputs": {
+        "gates": {
+          "bytes": 1155994,
+          "cells": 18535,
+          "checked": {
+            "raw": 1449,
+            "synth": 1449
+          },
+          "flip_flops": 1984,
+          "raw_cells": 28556,
+          "raw_state_bits": 1984,
+          "raw_types": {
+            "$_AND_": 3199,
+            "$_MUX_": 8246,
+            "$_NOT_": 2108,
+            "$_OR_": 6447,
+            "$_SDFF_PP0_": 1984,
+            "$_XOR_": 6572
+          },
+          "scopeinfo": 1023,
+          "sha256": "ed40b38a52a866f5253638acd4db982037180ebfa012d1e3af3c5a214444be79"
+        },
+        "rtlil": {
+          "bytes": 186177,
+          "cells": 18830,
+          "checked": {
+            "raw": 1449,
+            "synth": 1449
+          },
+          "flip_flops": 1984,
+          "raw_cells": 7441,
+          "raw_state_bits": 1984,
+          "raw_types": {
+            "$and": 2110,
+            "$eq": 1116,
+            "$mux": 1147,
+            "$ne": 31,
+            "$not": 992,
+            "$or": 1022,
+            "$sdff": 1023
+          },
+          "scopeinfo": 1023,
+          "sha256": "9516407286fd72481a34e3afe95c72c12893cc25566e26ba39aa533cf7f275ad"
+        }
+      },
+      "samples": 1449,
+      "sources": {
+        "IrqBank.xdl": "f2ef1f5e732d8433d8af22de200c0e68feb0794b148435e5a0551932955aef39",
+        "IrqCell.xdl": "23cbe4b3fd88d0adbe081a7c536945908275180716b8f319a91643fca72f9a0f",
+        "IrqTree.xdl": "5c9b0a9b3ba1361ad14e230cf28e57f5dcef081384940991901b60233cac74a9"
+      },
+      "vectors_sha256": "ac70c748d239cf399438ce30ab39b4369df887bbc6d00f4b2a8ac8deacd38181"
+    },
+    "32": {
+      "children": 1056,
+      "events": {
+        "banks": 32,
+        "claims": 1027,
+        "distinct_winners": 1024,
+        "resets": 14,
+        "sources": 1024
+      },
+      "manifest_sha256": "1b8c11250801127d6411bc7e168ee95cf1ef4677a9edb9a5380a17f37921830f",
+      "outputs": {
+        "gates": {
+          "bytes": 1187602,
+          "cells": 19130,
+          "checked": {
+            "raw": 1495,
+            "synth": 1495
+          },
+          "flip_flops": 2048,
+          "raw_cells": 29477,
+          "raw_state_bits": 2048,
+          "raw_types": {
+            "$_AND_": 3302,
+            "$_MUX_": 8512,
+            "$_NOT_": 2176,
+            "$_OR_": 6655,
+            "$_SDFF_PP0_": 2048,
+            "$_XOR_": 6784
+          },
+          "scopeinfo": 1056,
+          "sha256": "40bb07d5001572096c37e6496c9931d86fe20d9754a69c6b9316c2f8770dbf53"
+        },
+        "rtlil": {
+          "bytes": 190424,
+          "cells": 19434,
+          "checked": {
+            "raw": 1495,
+            "synth": 1495
+          },
+          "flip_flops": 2048,
+          "raw_cells": 7681,
+          "raw_state_bits": 2048,
+          "raw_types": {
+            "$and": 2178,
+            "$eq": 1152,
+            "$mux": 1184,
+            "$ne": 32,
+            "$not": 1024,
+            "$or": 1055,
+            "$sdff": 1056
+          },
+          "scopeinfo": 1056,
+          "sha256": "6dc297e581144ccd4d055135f3f5d36f6204172036b1c9f1e730c3dae07b3af2"
+        }
+      },
+      "samples": 1495,
+      "sources": {
+        "IrqBank.xdl": "f2ef1f5e732d8433d8af22de200c0e68feb0794b148435e5a0551932955aef39",
+        "IrqCell.xdl": "23cbe4b3fd88d0adbe081a7c536945908275180716b8f319a91643fca72f9a0f",
+        "IrqTree.xdl": "a4d93d6ea7f51eeee52165175579815714a1df5e2559f8524bd35d355d2818be"
+      },
+      "vectors_sha256": "d2bd2f4fb71e9c473bc9d98e0ec684f3bc8375ba076eaad279099f198a70bb2e"
+    }
+  },
+  "tools": [
+    "xdl 0.6.0",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "Icarus Verilog version 12.0 (stable) ()"
+  ]
+}

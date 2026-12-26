@@ -1,0 +1,248 @@
+{
+  "compiler": "87320b17b00a450f5e15317b162e8722aa5f6a95e114bed84634c2e25013d836",
+  "parts": {
+    "Alu32": {
+      "gates": {
+        "mapped_cells": {
+          "Alu32": 995
+        },
+        "raw_cells": {
+          "Alu32": 1358
+        },
+        "sha256": "09b91781cd63317d8006fc42ac5c7b95cc19cd1c0761b985cff9e0fcd0769e1f"
+      },
+      "rtlil": {
+        "mapped_cells": {
+          "Alu32": 1175
+        },
+        "raw_cells": {
+          "Alu32": 43
+        },
+        "sha256": "ddda2bd5fb2a57e455b9660ae9d4c3c296bddffe4be3e8b69cdb2b0bdd2f4ea3"
+      },
+      "sequences": {
+        "part": {
+          "samples": 4160,
+          "vectors_sha256": "ab560182c12718fc3cb06f048e79a1083471c65797f83c2218dc027e7874a48c"
+        }
+      },
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d"
+      }
+    },
+    "AxiBridge": {
+      "gates": {
+        "mapped_cells": {
+          "AxiBridge": 350
+        },
+        "raw_cells": {
+          "AxiBridge": 555
+        },
+        "sha256": "d087e25b07664de184713012de0515e365b8182b15086233c1a4c3d9f10daa4a"
+      },
+      "rtlil": {
+        "mapped_cells": {
+          "AxiBridge": 350
+        },
+        "raw_cells": {
+          "AxiBridge": 120
+        },
+        "sha256": "69b83f7e1bd3dbed0a348af08fa7241cb7b1d78dddce4ec4f48937ef6827ad1e"
+      },
+      "sequences": {
+        "split": {
+          "samples": 2260,
+          "vectors_sha256": "6a0729f469e2ebafe24f2d6bd0d47db41fc09e8c13b4cb624a55a4885cd4fac7"
+        }
+      },
+      "sources": {
+        "AxiBridge.xdl": "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3"
+      }
+    },
+    "Decode32": {
+      "gates": {
+        "mapped_cells": {
+          "Decode32": 278
+        },
+        "raw_cells": {
+          "Decode32": 791
+        },
+        "sha256": "69d499d8c0bef0a7b6310c7db1f9ee6f0ea6085a2f1491e3d3eb67c2c2e17208"
+      },
+      "rtlil": {
+        "mapped_cells": {
+          "Decode32": 276
+        },
+        "raw_cells": {
+          "Decode32": 109
+        },
+        "sha256": "b956c8b7721d11a41cbd9e52a2eb555dfa0e0116c7ffbce8649dfb8e0b0fe566"
+      },
+      "sequences": {
+        "part": {
+          "samples": 3063,
+          "vectors_sha256": "13be34b774e57001ee8a598955e052f581d648cdd362731c17e3a399bd7d68ff"
+        }
+      },
+      "sources": {
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28"
+      }
+    },
+    "Imm32": {
+      "gates": {
+        "mapped_cells": {
+          "Imm32": 185
+        },
+        "raw_cells": {
+          "Imm32": 339
+        },
+        "sha256": "5b5e82490ec1915246b483869f78423d7c720990f411ca34ac57e6ee41301627"
+      },
+      "rtlil": {
+        "mapped_cells": {
+          "Imm32": 185
+        },
+        "raw_cells": {
+          "Imm32": 18
+        },
+        "sha256": "1b01ecf54d41727e67ea11591c3d756bf090319bbcade4eeffd027535026e29d"
+      },
+      "sequences": {
+        "part": {
+          "samples": 117,
+          "vectors_sha256": "5b8d12dd1062fa8581c01c833a8d8e854f6f058d51c96993d228a8b1b1236803"
+        }
+      },
+      "sources": {
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796"
+      }
+    },
+    "IrqCore32": {
+      "gates": {
+        "mapped_cells": {
+          "Alu32": 995,
+          "Decode32": 278,
+          "Imm32": 185,
+          "IrqCore32": 1630,
+          "IrqCsr": 961,
+          "Lane32": 316,
+          "RegFile": 3090
+        },
+        "raw_cells": {
+          "Alu32": 1358,
+          "Decode32": 791,
+          "Imm32": 339,
+          "IrqCore32": 2732,
+          "IrqCsr": 2165,
+          "Lane32": 485,
+          "RegFile": 4309
+        },
+        "sha256": "f08337d983daf246f5661d52b4e681403f3c8d3d317a5a690221c3050167c899"
+      },
+      "rtlil": {
+        "mapped_cells": {
+          "Alu32": 1175,
+          "Decode32": 276,
+          "Imm32": 185,
+          "IrqCore32": 1882,
+          "IrqCsr": 955,
+          "Lane32": 316,
+          "RegFile": 3098
+        },
+        "raw_cells": {
+          "Alu32": 43,
+          "Decode32": 109,
+          "Imm32": 18,
+          "IrqCore32": 198,
+          "IrqCsr": 113,
+          "Lane32": 39,
+          "RegFile": 186
+        },
+        "sha256": "9597d9cb06e5481c029c2ffa0000c2896359edd0eb0c5af33b52b2c944ccfd82"
+      },
+      "sequences": {
+        "interrupts": {
+          "samples": 767,
+          "vectors_sha256": "4b6cb83b1c5e32c13d0816f923a75c222a9d078893ead1a25f930788220c879c"
+        },
+        "rv32i": {
+          "samples": 8018,
+          "vectors_sha256": "4df3200ae67c70ab81e0e7b04b039952cd7c72f318afff767b795dece833b1ad"
+        }
+      },
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+        "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+      }
+    },
+    "Lane32": {
+      "gates": {
+        "mapped_cells": {
+          "Lane32": 316
+        },
+        "raw_cells": {
+          "Lane32": 485
+        },
+        "sha256": "f047254659b8ba7b334292e724d94fde0111b6badfd0ddd562be0a7196874d11"
+      },
+      "rtlil": {
+        "mapped_cells": {
+          "Lane32": 316
+        },
+        "raw_cells": {
+          "Lane32": 39
+        },
+        "sha256": "8327462fea442a925720b11baa491755676e64fe042b40e6e86f72f001b9c7f0"
+      },
+      "sequences": {
+        "part": {
+          "samples": 320,
+          "vectors_sha256": "11966d5ed61cc662549df9c015fc028d6a73c11873c9f69a61712c33cedfb484"
+        }
+      },
+      "sources": {
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9"
+      }
+    },
+    "RegFile": {
+      "gates": {
+        "mapped_cells": {
+          "RegFile": 3090
+        },
+        "raw_cells": {
+          "RegFile": 4309
+        },
+        "sha256": "0a46cc79d48fae4ac2da36b285948a3db39e58dd80e065b26caa1ec4bccbe7ec"
+      },
+      "rtlil": {
+        "mapped_cells": {
+          "RegFile": 3098
+        },
+        "raw_cells": {
+          "RegFile": 186
+        },
+        "sha256": "d05fd41e881361cce9e3bd0a03cefbc55c028b0da7468d2484cdb281c38eacff"
+      },
+      "sequences": {
+        "part": {
+          "samples": 1187,
+          "vectors_sha256": "2c472ee8544145a1fe64bcef1fe9f09c5ff230399a5c0e9f3b81dafb0b43cce9"
+        }
+      },
+      "sources": {
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+      }
+    }
+  },
+  "samples": 19892,
+  "tools": [
+    "xdl 0.6.0",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "Icarus Verilog version 12.0 (stable) ()"
+  ]
+}

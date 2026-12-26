@@ -1,0 +1,207 @@
+{
+  "builds": {
+    "irq": {
+      "gates": {
+        "export": {
+          "bytes": 5726467,
+          "ns": 40725078,
+          "peak_kib": 18628,
+          "sha256": "71e0df4209cc1b78e3ccc8eb0fdf64185d89a1c0c5981ed58da8bb8f68b0f68f"
+        },
+        "replay_ns": {
+          "raw": {
+            "irq": 3437657704,
+            "narrow": 2555664019,
+            "poll": 3480801469
+          },
+          "synthesized": {
+            "irq": 6990318376,
+            "narrow": 3315646229,
+            "poll": 4612197357
+          }
+        },
+        "yosys": {
+          "ns": 8148048325,
+          "peak_kib": 137908
+        }
+      },
+      "rtlil": {
+        "export": {
+          "bytes": 738478,
+          "ns": 12384835,
+          "peak_kib": 8696,
+          "sha256": "95caf6dfca10427bda7d38a46f049d394beb09cecdefa7506acf54c30093de0b"
+        },
+        "replay_ns": {
+          "raw": {
+            "irq": 430243084,
+            "narrow": 217553995,
+            "poll": 414490157
+          },
+          "synthesized": {
+            "irq": 4530724059,
+            "narrow": 4153923392,
+            "poll": 4535904369
+          }
+        },
+        "yosys": {
+          "ns": 2451079849,
+          "peak_kib": 71228
+        }
+      },
+      "sv": {
+        "export": {
+          "bytes": 146438,
+          "ns": 11228000,
+          "peak_kib": 7764,
+          "sha256": "6771bb15c8a5bcd27b6746beaf6db7c5f7aa35c970dc5827fe4c982ec0a17533"
+        },
+        "replay_ns": {
+          "raw": {
+            "irq": 529264415,
+            "narrow": 291981927,
+            "poll": 543311636
+          },
+          "synthesized": {
+            "irq": 7337509844,
+            "narrow": 5348830899,
+            "poll": 7586082888
+          }
+        },
+        "yosys": {
+          "ns": 3498986900,
+          "peak_kib": 70504
+        }
+      },
+      "v": {
+        "export": {
+          "bytes": 172066,
+          "ns": 11092185,
+          "peak_kib": 7968,
+          "sha256": "f402b8f15c0848f668b397658e17bb3aedbe3eda367dbb8a6fc7d0663c2fea90"
+        },
+        "replay_ns": {
+          "raw": {
+            "irq": 436963169,
+            "narrow": 204243740,
+            "poll": 421221313
+          },
+          "synthesized": {
+            "irq": 5153400299,
+            "narrow": 3372136496,
+            "poll": 4578026523
+          }
+        },
+        "yosys": {
+          "ns": 2961816680,
+          "peak_kib": 74668
+        }
+      }
+    },
+    "moved": {
+      "gates": {
+        "export": {
+          "bytes": 5726467,
+          "ns": 31102326,
+          "peak_kib": 18408,
+          "sha256": "2fb300c9ca6231537defb20b675f48d4b9e79d89e35da369d897b20c72c80147"
+        },
+        "replay_ns": {
+          "raw": {
+            "moved": 2955339483,
+            "narrow": 2020445770,
+            "poll_moved": 2904475923
+          },
+          "synthesized": {
+            "moved": 4072964330,
+            "narrow": 2935534737,
+            "poll_moved": 4071515156
+          }
+        },
+        "yosys": {
+          "ns": 5929676933,
+          "peak_kib": 137424
+        }
+      },
+      "rtlil": {
+        "export": {
+          "bytes": 738478,
+          "ns": 11767725,
+          "peak_kib": 8648,
+          "sha256": "c4d665f70cf4e921746f7fddd141d55e2ccd3f0b662a6a8be9dff7072a05c80c"
+        },
+        "replay_ns": {
+          "raw": {
+            "moved": 415488854,
+            "narrow": 207707343,
+            "poll_moved": 401274019
+          },
+          "synthesized": {
+            "moved": 4631804541,
+            "narrow": 3236930565,
+            "poll_moved": 4749646407
+          }
+        },
+        "yosys": {
+          "ns": 2358819870,
+          "peak_kib": 70972
+        }
+      },
+      "sv": {
+        "export": {
+          "bytes": 146439,
+          "ns": 13246935,
+          "peak_kib": 7828,
+          "sha256": "ab838d64e8af76dcaa2eb8d3299d1df6ea57fbd893dfedb6ea6ef2d3be6d01b8"
+        },
+        "replay_ns": {
+          "raw": {
+            "moved": 440372759,
+            "narrow": 205001716,
+            "poll_moved": 429907313
+          },
+          "synthesized": {
+            "moved": 6089610968,
+            "narrow": 3790410648,
+            "poll_moved": 5622537578
+          }
+        },
+        "yosys": {
+          "ns": 3415620762,
+          "peak_kib": 70896
+        }
+      },
+      "v": {
+        "export": {
+          "bytes": 172067,
+          "ns": 12012224,
+          "peak_kib": 7800,
+          "sha256": "8af3d95a15a16551d5ab5fcf98e809e3d8cc90387f2b555d654d2d814936d884"
+        },
+        "replay_ns": {
+          "raw": {
+            "moved": 484571868,
+            "narrow": 241362147,
+            "poll_moved": 460342986
+          },
+          "synthesized": {
+            "moved": 4961056221,
+            "narrow": 3367347814,
+            "poll_moved": 4736900382
+          }
+        },
+        "yosys": {
+          "ns": 3192983158,
+          "peak_kib": 74552
+        }
+      }
+    }
+  },
+  "compiler": "87320b17b00a450f5e15317b162e8722aa5f6a95e114bed84634c2e25013d836",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "tools": [
+    "xdl 0.6.0",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "Icarus Verilog version 12.0 (stable) ()"
+  ]
+}
