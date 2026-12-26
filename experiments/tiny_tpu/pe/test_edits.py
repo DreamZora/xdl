@@ -36,16 +36,36 @@ class Edits(unittest.TestCase):
                 verify(good | bad, files, EVENTS, {"Pe", "PeRow"})
 
     def test_stale_expected_requires_the_entire_correct_prefix(self):
-        files = stimulus(self.rows) | {"PeRow.xdl": "right.psum_out"}
+        files = stimulus(self.rows) | {"PeRow.xdl": "drive psum_out1 = right.psum_out\n"
+                                                   "drive psum_out0 = left.psum_out"}
         event = dict(index=4, kind="event", phase="after", signal="psum_out1",
                      expected=33, actual=34, inputs=self.rows[3]["inputs"])
         diagnostic = dict(code="E_MISMATCH", event=event, instance="PeRow",
-                          primary=dict(file="PeRow.xdl", line=1, column=7, end_column=15),
+                          primary=dict(file="PeRow.xdl", line=1, column=25, end_column=33),
                           secondary=dict(file="row.jsonl", line=4))
         prefix = [dict(event=i, after=row["expect"]) for i, row in enumerate(self.rows[:3], 1)]
         good = dict(ok=False, diagnostic=diagnostic, trace=prefix)
         verify(good, files, EVENTS, "E_MISMATCH")
+        left = dict(file="PeRow.xdl", line=2, column=24, end_column=32)
         for response in (good | dict(trace=prefix[1:]),
+                         good | dict(diagnostic=diagnostic | dict(primary=left)),
                          good | dict(diagnostic=diagnostic | dict(event=event | dict(index=5)))):
             with self.assertRaises(ValueError):
                 verify(response, files, EVENTS, "E_MISMATCH")
+
+    def test_reset_diagnostic_must_identify_the_correct_call_and_pin(self):
+        files = stimulus(self.rows) | {
+            "PeRow.xdl": "inst left = Pe(clk = clk, rst_n = rst_n,\n"
+                         "inst right = Pe(clk = clk, rst_n = rst_n,",
+            "Pe.xdl": "domain core = rising(clk) reset sync low(rst_n)",
+        }
+        diag = dict(code="E_RESET", instance="PeRow.left",
+                    secondary=dict(file="Pe.xdl", line=1, column=15, end_column=21))
+        for line, column in [(1, 35), (2, 36), (1, 27)]:
+            pin = dict(file="PeRow.xdl", line=line, column=column, end_column=column + 5)
+            reply = dict(ok=False, diagnostic=diag | dict(primary=pin))
+            if (line, column) == (1, 35):
+                verify(reply, files, EVENTS, "E_RESET")
+            else:
+                with self.assertRaisesRegex(ValueError, "wrong reset mismatch"):
+                    verify(reply, files, EVENTS, "E_RESET")

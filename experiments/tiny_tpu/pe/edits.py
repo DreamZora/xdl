@@ -68,9 +68,15 @@ def schedule():
     yield "restore", initial, EVENTS, {"PeRow", "Pe"}
 
 
-def token(files, location):
-    line = files[location["file"]].splitlines()[location["line"] - 1]
-    return line[location["column"] - 1:location["end_column"] - 1]
+def points_to(files, location, prefix, token):
+    """A matching pin on the other instance is still the wrong source span."""
+    lines = files[location["file"]].splitlines()
+    if not 1 <= location["line"] <= len(lines):
+        return False
+    line = lines[location["line"] - 1]
+    start = location["column"] - 1
+    end = location["end_column"] - 1
+    return 0 <= start < end <= len(line) and line[:start].strip() == prefix and line[start:end] == token
 
 
 def verify(reply, files, req, expected):
@@ -82,7 +88,8 @@ def verify(reply, files, req, expected):
             raise ValueError(f"expected {expected}, got {d}")
         if expected == "E_RESET":
             if (d["instance"] != "PeRow.left" or d["secondary"]["file"] != PE or "trace" in reply
-                    or token(files, d["primary"]) != "rst_n" or token(files, d["secondary"]) != "rising"):
+                    or not points_to(files, d["primary"], "inst left = Pe(clk = clk, rst_n =", "rst_n")
+                    or not points_to(files, d["secondary"], "domain core =", "rising")):
                 raise ValueError(f"wrong reset mismatch: {d}")
         else:
             # Event 4 is the first active edge after reset. Right weight is zero.
@@ -90,7 +97,7 @@ def verify(reply, files, req, expected):
             first = dict(index=i, kind="event", phase="after", signal="psum_out1",
                          expected=33, actual=34, inputs=rows[i-1]["inputs"])
             if (encode(d["event"]) != encode(first) or d["instance"] != "PeRow"
-                    or token(files, d["primary"]) != "psum_out"
+                    or not points_to(files, d["primary"], "drive psum_out1 = right.", "psum_out")
                     or d["secondary"]["file"] != req["events"] or d["secondary"]["line"] != i
                     or encode(reply["trace"]) != encode(trace[:i-1])):
                 raise ValueError(f"wrong first difference: {d}")
