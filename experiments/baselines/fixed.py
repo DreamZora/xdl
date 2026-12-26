@@ -173,3 +173,23 @@ def audit(rows):
 def suite():
     rows = list(frames())
     return rows, audit(rows)
+
+
+# Each mutation changes a temporary copy of a single statement. First discrepancy
+# uses 1-based sample numbers and the actual unsigned machine representation.
+FAULTS = {
+    "half_up": ("FixedPipe.xdl", "guard & (sticky | odd)", "guard",
+                (4, "after", "y", 0, 1)),
+    "high_wrap": ("FixedPipe.xdl", "rounded > 127", "rounded > 128",
+                  (11, "after", "y", 127, 128)),
+    "low_wrap": ("FixedPipe.xdl", "rounded < 896", "rounded < 895",
+                 (12, "after", "y", 128, 127)),
+    "zero_extend": ("FixedPipe.xdl", "bit_at(mul.product, 15)", "bit_at(mul.product, 15) & 0",
+                    (13, "after", "y", 128, 127)),
+    "early_valid": ("FixedPipe.xdl", "drive valid_out = full3", "drive valid_out = full2",
+                    (3, "after", "valid_out", 0, 1)),
+    "duplicate_tag": ("FixedPipe.xdl", "move2 ? tag1 : tag2", "move2 ? tag1 : tag3",
+                      (8, "after", "seq_out", 2, 1)),
+    "lost_hold": ("FixedPipe.xdl", "move3 ? bounded : limited", "bounded",
+                  (5, "after", "y", 0, 2)),
+}

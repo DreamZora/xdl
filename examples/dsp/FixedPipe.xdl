@@ -1,0 +1,57 @@
+// Three independently stallable stages. Inputs and output carry two's-complement bits.
+module FixedPipe(
+    in clk: clock, in rst: bit, in valid_in: bit, in seq_in: uint[16],
+    in a: uint[8], in b: uint[8], in addend: uint[16], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out seq_out: uint[16], out y: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full1: bit = 0
+        reg tag1: uint[16] = 0
+        reg wide: uint[17] = 0
+        reg full2: bit = 0
+        reg tag2: uint[16] = 0
+        reg rounded: uint[10] = 0
+        reg full3: bit = 0
+        reg tag3: uint[16] = 0
+        reg limited: uint[8] = 0
+
+        let move3 = !full3 | ready_out
+        let move2 = !full2 | move3
+        let move1 = !full1 | move2
+
+        // Q1.7 x Q1.7 + Q2.14. Keep both signs and all 14 fractional bits.
+        inst mul = Mul8(a = a, b = b)
+        let product_ext = cat(bit_at(mul.product, 15), mul.product)
+        let addend_ext = cat(bit_at(addend, 15), addend)
+        let total = product_ext +% addend_ext
+
+        // Floor quotient and a nonnegative remainder, also for negative sums.
+        let quotient = slice(wide, 16, 7)
+        let guard = bit_at(wide, 6)
+        let sticky = slice(wide, 5, 0) != 0
+        let odd = bit_at(quotient, 0)
+        let increment = guard & (sticky | odd)
+        let nearest = increment ? quotient +% 1 : quotient
+
+        // Ten-bit encodings 896..1023 represent -128..-1.
+        let negative = bit_at(rounded, 9)
+        let high_clip = !negative & (rounded > 127)
+        let low_clip = negative & (rounded < 896)
+        let bounded = high_clip ? 127 : low_clip ? 128 : slice(rounded, 7, 0)
+
+        next full1 = move1 ? valid_in : full1
+        next tag1 = move1 ? seq_in : tag1
+        next wide = move1 ? total : wide
+        next full2 = move2 ? full1 : full2
+        next tag2 = move2 ? tag1 : tag2
+        next rounded = move2 ? nearest : rounded
+        next full3 = move3 ? full2 : full3
+        next tag3 = move3 ? tag2 : tag3
+        next limited = move3 ? bounded : limited
+
+        drive ready_in = move1
+        drive valid_out = full3
+        drive seq_out = full3 ? tag3 : 0
+        drive y = full3 ? limited : 0
+    }
+}
