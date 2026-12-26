@@ -210,7 +210,12 @@ def verify(label, expected, reply):
 
 def measure(binary, folder, process, steps):
     top, sources = project("banks48")
-    initial, *cycle = workload(sources)
+    return measure_steps(binary, folder, process, steps, top, workload(sources), verify)
+
+
+def measure_steps(binary, folder, process, steps, top, schedule, check):
+    """Time repeated edits to one project and compare each reply to a clean build."""
+    initial, *cycle = schedule
     req = message(top, initial[1], ["sv", "v", "timing"])
     previous, references, checks, rss, times = {}, {}, {}, [], []
     rebuilt = reused = faults = peak = 0
@@ -225,7 +230,7 @@ def measure(binary, folder, process, steps):
         reply = request(process, req)
         times.append(perf_counter_ns() - start)
         previous = files
-        checked = verify(label, expected, reply)
+        checked = check(label, expected, reply)
         if normalized(reply) != reference:
             raise ValueError(f"edit {i} {label}: different warm and clean replies")
         if label not in checks:
@@ -250,6 +255,11 @@ def measure(binary, folder, process, steps):
 
 
 def run(binary, steps):
+    return run_sessions(binary, steps, walk, measure)
+
+
+def run_sessions(binary, steps, configurations, edits):
+    """Use separate persistent processes for the configuration and edit series."""
     identity = digest(binary)
     cpu = next(line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
                if line.startswith("model name"))
@@ -262,10 +272,10 @@ def run(binary, steps):
             with launch(folder, [binary, "--session-v1"]) as p:
                 try:
                     if name == "configurations":
-                        result[name] = walk(binary, folder, p)
+                        result[name] = configurations(binary, folder, p)
                         finish(p, 0)
                     else:
-                        result[name] = measure(binary, folder, p, steps)
+                        result[name] = edits(binary, folder, p, steps)
                         finish(p, int(result[name]["expected_errors"] > 0))
                 finally:
                     if p.poll() is None:
