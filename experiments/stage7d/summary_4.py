@@ -62,6 +62,8 @@ def decide(sizes, sweeps, tails, default_ok):
 
 
 def verify_meta(meta, errors, previous):
+    if any(meta[name].get("extended", False) for name in FILES):
+        raise ValueError("extended sweeps cannot replace the primary measurements")
     ref = meta["paths"]
     for name, item in meta.items():
         if any(item[k] != ref[k] for k in ("cpus", "kernel", "python", "processor")):
@@ -111,6 +113,8 @@ def reports(cases, paths, packs, packed_short, defaults):
 
 def details(results):
     for route in ROUTES:
+        if not any(label == route for _, label, *_ in results):
+            continue
         print(f"\n### {route}\n")
         table(["负载", "样本", "解释器 / ORC ms", "收益 / 波动带",
                "复测解释器 / ORC ms", "复测收益 / 波动带", "较静态版收益 / 波动带，两轮"])
@@ -127,6 +131,50 @@ def details(results):
                         other = sweep[n]["static"]
                         static.append(f"{other['gain']:+.2%} / {other['band']:.2%}")
                 line(case, n, *columns, "，".join(static) or "—")
+
+
+def check_extension(pair, base, kind):
+    keys = ("processor", "kernel", "python", "cpus", "rounds", "sources", "time_sha256")
+    keys += (("compiler", "standalone", "version", "batch") if kind == "paths"
+             else ("probe", "llvm", "repeats"))
+    if (len(pair) != 2 or pair[0]["csv_sha256"] == pair[1]["csv_sha256"]
+            or any(item.get("extended") is not True or any(item[k] != base[k] for k in keys)
+                   for item in pair)):
+        raise ValueError(f"wrong or duplicate extended {kind} measurements")
+
+
+def extension(root, meta, results, defaults, full):
+    paths, packs = [], []
+    for target, key, validator in ((paths, "paths", engine_paths.validate),
+                                   (packs, "packed", engine_packed.validate)):
+        files = [root / f"{key}-extra{suffix}.csv" for suffix in ("", "-repeat")]
+        pair = [json.loads(p.with_suffix(".json").read_text(), object_pairs_hook=unique_fields)
+                for p in files]
+        check_extension(pair, meta[key], key)
+        target.extend(validator(path) for path in files)
+    print("\n独立加测，保留原六档判定。\n")
+    table(["负载", "入口", "加测长度", "原 2N 过线", "加测两轮相邻过线", "含强制短测的判定"])
+    extra = []
+    for case, route, main, tails, _ in results:
+        if route == "cli":
+            continue
+        source = packs if route == "packed" else paths
+        maximum = max(main[0])
+        eligible = all(pair["passes"] for sweep in main for pair in sweep[maximum].values())
+        # The extension has a fixed, published case inventory. On a different
+        # machine the original winners may differ. Report that, don't resample.
+        if (case, maximum) not in source[0]:
+            continue
+        sizes = (maximum, 2*maximum)
+        sweeps = [{n: comparison(data[case, n], ROUTES[route]) for n in sizes} for data in source]
+        verdict = decide(sizes, sweeps, tails, compare(*defaults[case])["p95_ok"])
+        extra.append((case, route, sweeps, tails, verdict))
+        line(case, route, f"{maximum} / {2*maximum}", "是" if eligible else "否",
+             "是" if verdict["adjacent"] else "否",
+             verdict["reason"] if eligible else "primary_2n_not_confirmed")
+    if full:
+        details(extra)
+    return extra
 
 
 def audit(root, full=False, baseline=None):
@@ -152,6 +200,7 @@ def audit(root, full=False, baseline=None):
         line(name, route, edges or "—", changes, verdict["reason"])
     if full:
         details(results)
+    extension(root, meta, results, default, full)
     print("\n### 静态短测\n")
     short.summary(root / "short.csv")
     sessions = [long_session.validate(root / f"{name}.csv") for name in SESSIONS]

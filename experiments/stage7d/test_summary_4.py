@@ -2,7 +2,7 @@
 
 import unittest
 
-from .summary_4 import FILES, compare, decide, intervals, verify_meta
+from .summary_4 import FILES, check_extension, compare, decide, intervals, verify_meta
 
 
 class EngineDecisions(unittest.TestCase):
@@ -45,6 +45,11 @@ class EngineDecisions(unittest.TestCase):
             meta[f"session-{engine}"].update(engine=engine, rounds=40)
         errors = dict(compiler="jit", standalone="plain")
         verify_meta(meta, errors, "old")
+        ext = [meta["packed"] | dict(extended=True, csv_sha256=n) for n in ("extra", "repeat")]
+        check_extension(ext, meta["packed"], "packed")
+        for mutation in (dict(probe="wrong"), dict(extended=False), dict(csv_sha256="extra")):
+            with self.assertRaises(ValueError):
+                check_extension([ext[0], ext[1] | mutation], meta["packed"], "packed")
         for name, change in (("paths-repeat", dict(csv_sha256="paths")),
                              ("packed-repeat", dict(probe="other")),
                              ("packed-short", dict(short_only=False)),

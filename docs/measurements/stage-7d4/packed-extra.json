@@ -1,0 +1,100 @@
+{
+  "cases": {
+    "adder65": [],
+    "alu32": [],
+    "counter": [
+      {
+        "encoded_bytes": {
+          "interpreter": 2862534,
+          "orc": 2862526
+        },
+        "samples": 49156,
+        "vector_sha256": "99bda406b340befc1983d0e9a50e0a58e7a36a62d81609a78dda4149ecf706a4"
+      },
+      {
+        "encoded_bytes": {
+          "interpreter": 5736110,
+          "orc": 5736102
+        },
+        "samples": 98312,
+        "vector_sha256": "daeabf35b6ca22c5e82395613c64e84150bedcbb9dbd045c9bc94a77a589dea2"
+      }
+    ],
+    "fifo2": [
+      {
+        "encoded_bytes": {
+          "interpreter": 11888286,
+          "orc": 11888278
+        },
+        "samples": 98308,
+        "vector_sha256": "35c385f01f7b183fb54b3a4ae1270f1e3201f175deb429c852c63009ba80e070"
+      },
+      {
+        "encoded_bytes": {
+          "interpreter": 23884265,
+          "orc": 23884257
+        },
+        "samples": 196616,
+        "vector_sha256": "7890e7e65a5885a4683ec06a0edbf27f41055efe0cb8f681f6f9730068507a10"
+      }
+    ],
+    "mac2": [],
+    "pair": [
+      {
+        "encoded_bytes": {
+          "interpreter": 2292060,
+          "orc": 2292052
+        },
+        "samples": 33920,
+        "vector_sha256": "c0287c0be1e747bb974270963c70ffda3e4ec8bf4bd3e91abbf34dd8ffdfe65f"
+      },
+      {
+        "encoded_bytes": {
+          "interpreter": 4595164,
+          "orc": 4595156
+        },
+        "samples": 67840,
+        "vector_sha256": "d71cd339663c50f92298701fc0075fa7667376c94f447e6b91ada4dba084ff19"
+      }
+    ],
+    "pipe": [],
+    "rig": [],
+    "round_robin": [],
+    "uart": []
+  },
+  "cpus": [
+    13
+  ],
+  "csv_sha256": "69b98839be8ae44a98b4c96cddef78e0c40f2af6b429f6cda8a7f70549b7b854",
+  "extended": true,
+  "instrumented": false,
+  "kernel": "7.0.0-48-generic",
+  "llvm": "21.1.8",
+  "probe": "3c301d3d5fed6b7fdc1269d60825c6023f4050893d84419012f5232652c22352",
+  "processor": "AMD Ryzen 9 7945HX with Radeon Graphics",
+  "python": "3.14.4",
+  "repeats": 4,
+  "rounds": 8,
+  "sources": {
+    "examples/adder/next.xdl": "e0081f86cd6778ea3ecfea6641762213d3104fc43494f956deaeddfe3260919d",
+    "examples/counter/next.xdl": "95fb9bd589748d6eb309652903da24bc3ffaca86af27e990a57037ac4bf21134",
+    "examples/edge_detect/next.xdl": "db61e38ad30c644892fe8382bd7cdd1bf591911280c2d0c0723a46f6cb315429",
+    "examples/fifo2/next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+    "examples/hierarchy/Lane.xdl": "9be897867497a235ecb103031435c2775fa7d78c6a7a8e14a4e017a6946a6ccc",
+    "examples/hierarchy/Pair.xdl": "65f4f643f1e6638eebc68a46b3a74e6375829f9cf3ea4f0e6ce90a3070802076",
+    "examples/mac/Mac1.xdl": "802194b3035f79dc016dccc2651897cfad5ac10c2ed549864eee8098ce385395",
+    "examples/mac/Mac2.xdl": "bae6f6b50a522a7649b4c4b4708101acdffd09531b43bbb1d6229ee7c34e4187",
+    "examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "examples/round_robin/Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+    "examples/round_robin/RoundRobinTx.xdl": "b097c1dfb33a2fbf2888f5a749723fdf5f7c02f194b57455a82fee87aa48bea5",
+    "examples/rv32/Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+    "examples/uart/UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+    "experiments/hierarchy_probe/Pipe.xdl": "13b50b516f1c363e9c0d6969d009166d56764bc03da3243f59a4690965250f5f",
+    "experiments/hierarchy_probe/rig/Rig.xdl": "30637f9edd413fb171123718a9d8ac7462914263cd577aed14d45da98bf9c6c8",
+    "experiments/hierarchy_probe/rig/lanes/Dual.xdl": "35c76e07afca87a677041c786653870ecb94c9a3c0e0521175bf8cede37afe9b",
+    "experiments/hierarchy_probe/rig/lanes/Sender.xdl": "2b9aac8fe4b70cabda6dfc7ae2a5c483453ad8b2ad975f01ad295e67f37df771",
+    "experiments/hierarchy_probe/rig/monitor/Monitor.xdl": "4f087fa1410cecb8ce9d20c9b7ebdeec404e3671e3a21080a7f27caff7f628e8"
+  },
+  "time": "time (GNU Time) UNKNOWN",
+  "time_sha256": "34ba90f8199989d88f2f02d40ddcee60be27a7f361db9fb7c100578cc8d7bf1e"
+}
