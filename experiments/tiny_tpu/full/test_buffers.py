@@ -35,8 +35,15 @@ def input_events():
             yield event(clk, 1, dict(start=0, a_in=0, b_in=0), a_buf=a, b_buf=b)
 
 
+def result_pins(t, south):
+    """Controller pins before the edge at age t."""
+    phase = 0 if t in (0, 15) else 1 if t < 5 else 2 if t < 12 else 3
+    return dict(fsm_state=phase, stream_cyc=t-5 if phase == 2 else 0,
+                drain_cyc=t-12 if phase == 3 else 0, done=int(t == 15), psum_south=south)
+
+
 def result_events():
-    """Drive tagged south lanes, but derive expected writes from launch time."""
+    """Check normal capture timing, then isolate every bit of the result port."""
     pins = dict(fsm_state=0, stream_cyc=0, drain_cyc=0, done=1, psum_south=1 << 127)
     yield event(0, 0, pins, c_buf=0)
     yield event(1, 0, pins, c_buf=0)
@@ -47,10 +54,8 @@ def result_events():
             return -(1 << 31) + 256 * tile + 4 * t + j
 
         for t in range(last + 1):
-            phase = 0 if t in (0, 15) else 1 if t < 5 else 2 if t < 12 else 3
             south = sum((tag(t, j) & 0xffffffff) << (32 * j) for j in range(4))
-            pins = dict(fsm_state=phase, stream_cyc=t-5 if phase == 2 else 0,
-                        drain_cyc=t-12 if phase == 3 else 0, done=int(t == 15), psum_south=south)
+            pins = result_pins(t, south)
             yield event(0, 1, pins, c_buf=pack(old, 32))
             old = tuple(tag(t, i % 4) if t == 9 + i//4 + i%4 else old[i] for i in range(16))
             yield event(1, 1, pins, c_buf=pack(old, 32))
@@ -58,6 +63,21 @@ def result_events():
             old = ZERO
             yield event(1, 0, pins, c_buf=0)
             yield event(1, 1, pins, c_buf=0)
+
+    # Four INT8 products cannot distinguish the upper sign bits of a word.
+    # Hold a capture slot at the standalone buffer and walk a one through
+    # its south lane. Clear that word before selecting the next position.
+    yield event(1, 0, pins, c_buf=0)
+    yield event(1, 1, pins, c_buf=0)
+    visible = 0
+    for word in range(16):
+        row, col = divmod(word, 4)
+        for bit in range(33):
+            value = 1 << bit if bit < 32 else 0
+            pins = result_pins(9 + row + col, value << (32 * col))
+            yield event(0, 1, pins, c_buf=visible)
+            visible = value << (32 * word)
+            yield event(1, 1, pins, c_buf=visible)
 
 
 class BufferStimuli(unittest.TestCase):
@@ -77,7 +97,22 @@ class BufferStimuli(unittest.TestCase):
         self.assertEqual(words[33][-1], -(1 << 31) + 63)
         self.assertEqual(words[63][-1], words[33][-1])
         self.assertEqual(words[64:66], [ZERO, ZERO])
-        self.assertEqual(words[-1][-1], -(1 << 31) + 575)
+        self.assertEqual(words[97][-1], -(1 << 31) + 575)
+
+    def test_every_result_bit(self):
+        rows = list(result_events())
+        self.assertEqual(len(rows), 1156)
+        hits = []
+        for low, high in zip(rows[100::2], rows[101::2], strict=True):
+            self.assertEqual(low["inputs"], dict(high["inputs"], clk=0))
+            self.assertEqual(high["inputs"]["clk"], 1)
+            word = high["expect"]["c_buf"]
+            if high["inputs"]["psum_south"]:
+                self.assertEqual(high["inputs"]["psum_south"], 1 << (len(hits) % 128))
+                hits.append(word)
+            else:
+                self.assertEqual(word, 0)
+        self.assertEqual(hits, [1 << i for i in range(512)])
 
 
 if __name__ == "__main__":
