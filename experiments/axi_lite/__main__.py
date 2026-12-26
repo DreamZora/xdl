@@ -6,7 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..syntax.verify_rtl import run
-from .replay import TOPS, run_top
+from .faults import connections, mutations
+from .replay import TOPS, relocation, run_top
 
 
 def main():
@@ -29,9 +30,15 @@ def main():
     for top in TOPS:
         with TemporaryDirectory() as tmp:
             result = run_top(Path(tmp), top, binaries)
+            result["faults"] = mutations(Path(tmp), top, binaries)
             report["tops"][top] = result
             print(f"{top}: {result['samples']} samples on {', '.join(result['engines'])}, "
                   "SV, V and both synthesized netlists")
+    with TemporaryDirectory() as tmp:
+        report["relocation"] = relocation(Path(tmp), binaries)
+        report["invalid"] = connections(Path(tmp), binaries)
+    faults = sum(len(top["faults"]) for top in report["tops"].values())
+    print(f"Relocated clear word, {faults} hardware mutations and 4 wiring faults checked")
     if builds != fingerprints():
         raise ValueError("compiler changed during replay")
     if args.json:

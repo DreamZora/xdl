@@ -153,3 +153,18 @@ def vectors(include_reserved=False):
         following = schedule[index + 1].req if index + 1 < len(schedule) else None
         yield from transaction(plan, following, index)
     yield reset, IDLE.copy(), IDLE.copy()
+
+
+def relocated():
+    """Move the destructive word to 0x1000. The old address is now ordinary RAM."""
+    idle = dict.fromkeys(INPUTS, 0)
+    request = dict(idle, req_valid=1, strb=2)
+    error = dict(QUIET, rsp_valid=1, rsp_error=1)
+    send = dict(QUIET, arvalid=1, araddr=0x1004)
+    yield dict(idle, rst=1), IDLE, QUIET
+    yield dict(request, addr=0x1001), error, IDLE
+    yield dict(idle, rsp_ready=1), IDLE, error
+    yield dict(request, addr=0x1005), send, IDLE
+    yield dict(idle, arready=1, rsp_ready=1), dict(QUIET, rready=1), send
+    yield (dict(idle, rsp_ready=1, rvalid=1, rdata=0x87654321), IDLE,
+           dict(QUIET, rsp_valid=1, rsp_data=0x87654321, rready=1))

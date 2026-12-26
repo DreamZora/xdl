@@ -169,3 +169,24 @@ def run_top(work: Path, top, binaries):
     report["rtl"] = {target: rtl_check(work, command, target, ports, rows, mapping)
                      for target in ("sv", "v")}
     return report
+
+
+def relocation(work, binaries):
+    """Check that CLEAR_WORD is a specialization, not a hardcoded byte address."""
+    cmds, _, ports = prepare(work, "AxiBridge", binaries)
+    cmd = cmds["interpreter"]
+    invalid = invoke(work, cmd, "-P", "CLEAR_WORD=1073741824")
+    if (invalid.returncode != 1 or invalid.stdout or
+            "E_CONSTRAINT: CLEAR_WORD <= 1073741823" not in invalid.stderr):
+        raise ValueError("missing CLEAR_WORD range check")
+    for args in cmds.values():
+        args.extend(["-P", "CLEAR_WORD=1024"])
+    mapping = json.loads(success(invoke(work, cmd, "--emit", "map")))
+    if mapping["definitions"]["AxiBridge"]["parameters"] != {"CLEAR_WORD": 1024}:
+        raise ValueError("incorrect relocated word")
+    rows = list(bridge.relocated())
+    (work / "vectors.jsonl").write_text(vectors_text(SimpleNamespace(vectors=rows)))
+    for engine, args in cmds.items():
+        protocol.check(simulation(work, args, engine, rows), single=True)
+    rtl = {target: rtl_check(work, cmd, target, ports, rows, mapping) for target in ("sv", "v")}
+    return dict(samples=len(rows), clear_word=1024, invalid=invalid.stderr.strip(), rtl=rtl)
