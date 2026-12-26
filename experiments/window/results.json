@@ -1,0 +1,1000 @@
+{
+  "compiler": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+  "designs": {
+    "3x3x8": {
+      "blocked": 20,
+      "cancelled": 2,
+      "corpus_sha256": "146151246681847cef2b043b9f40dca78934cd6bed70ce233f6318eb4bff7dd9",
+      "delivered": 5,
+      "events_sha256": "84a2b79c3469cf015197bddddbe68c06f6feebfe0deaa829e678d74d303670d3",
+      "frames": 5,
+      "hardware": {
+        "gates": {
+          "bytes": 147205,
+          "mapped": {
+            "cells": 366,
+            "flops": 178
+          },
+          "raw_cells": {
+            "$_AND_": 18,
+            "$_DFFE_PP_": 48,
+            "$_MUX_": 349,
+            "$_NOT_": 20,
+            "$_OR_": 16,
+            "$_SDFF_PP0_": 130,
+            "$_XOR_": 46
+          },
+          "raw_flops": 178,
+          "sha256": "ca15189430a17310baa44bedca89313a2279e6bc2d1566fdedecc40aac8d6bc9"
+        },
+        "rtlil": {
+          "bytes": 23439,
+          "mapped": {
+            "cells": 370,
+            "flops": 180
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 11,
+            "$eq": 2,
+            "$ge": 5,
+            "$lt": 4,
+            "$mem_v2": 2,
+            "$mux": 21,
+            "$not": 3,
+            "$or": 1,
+            "$sdff": 10,
+            "$sub": 2
+          },
+          "raw_flops": 130,
+          "sha256": "85b42a9d8f629884242d6b7d6dd0856cdb904f4ec6c9c5205dadd43d6c860d62"
+        },
+        "sv": {
+          "bytes": 4397,
+          "mapped": {
+            "cells": 370,
+            "flops": 180
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 130,
+          "sha256": "654c2607bd8e8cda06f42bdb005dc826c1630dbc1beb489cab386f6423ba7919"
+        },
+        "v": {
+          "bytes": 5066,
+          "mapped": {
+            "cells": 370,
+            "flops": 180
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 130,
+          "sha256": "c52ccb081b7f8b708ae4326a0175db67c501fc1f3c5860c06a033a3be26eea68"
+        }
+      },
+      "paused": 41,
+      "received": 71,
+      "samples": 137,
+      "sim_sha256": "7bec27a1884ae3152105786c55652b090b261b1ea4cc898c461318fa90320306",
+      "stalled_end": 21,
+      "state": {
+        "counters": 4,
+        "output": 78,
+        "storage": 48,
+        "tails": 48
+      }
+    },
+    "4x4x1": {
+      "blocked": 22,
+      "cancelled": 2,
+      "corpus_sha256": "bf784415409e39a2bfb7aeb52f8aa6a0240d04f1c7e0ad9148ae5cf5c6b3e73a",
+      "delivered": 23,
+      "events_sha256": "dae733a9dc4435b4e9a1b3bacde857228f6a7ffe182f5445682aecbfb71bf537",
+      "frames": 5,
+      "hardware": {
+        "gates": {
+          "bytes": 51885,
+          "mapped": {
+            "cells": 103,
+            "flops": 33
+          },
+          "raw_cells": {
+            "$_AND_": 14,
+            "$_DFFE_PP_": 8,
+            "$_MUX_": 69,
+            "$_NOT_": 22,
+            "$_OR_": 16,
+            "$_SDFF_PP0_": 25,
+            "$_XOR_": 46
+          },
+          "raw_flops": 33,
+          "sha256": "a87dd7ac2c6d06fbb39ae1b76d10ecf08e134088beb149d097b1e7115fa09173"
+        },
+        "rtlil": {
+          "bytes": 20733,
+          "mapped": {
+            "cells": 109,
+            "flops": 35
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 9,
+            "$eq": 2,
+            "$ge": 5,
+            "$mem_v2": 2,
+            "$mux": 19,
+            "$not": 3,
+            "$or": 1,
+            "$sdff": 10,
+            "$sub": 2
+          },
+          "raw_flops": 25,
+          "sha256": "9306e863dfa73e54bbf95b93f6fc7dd81bf786f45aa3fce19512b1b60519eba2"
+        },
+        "sv": {
+          "bytes": 4233,
+          "mapped": {
+            "cells": 109,
+            "flops": 35
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 2,
+            "$logic_not": 2,
+            "$mem_v2": 2,
+            "$mux": 13,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 25,
+          "sha256": "67cadce67b3344063fa9569679ab0c1d20e79cb0f67dc894445f80ec7d72b092"
+        },
+        "v": {
+          "bytes": 4902,
+          "mapped": {
+            "cells": 109,
+            "flops": 35
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 2,
+            "$logic_not": 2,
+            "$mem_v2": 2,
+            "$mux": 13,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 25,
+          "sha256": "407f54bb5fcd95be58331542a0afeccc9de43212ea4f12f53b04fafcf47a9942"
+        }
+      },
+      "paused": 69,
+      "received": 117,
+      "samples": 218,
+      "sim_sha256": "0ea5be3d1d976d8b54e3e091a10d9cc1a026c7444ea466e2fb05686e088cc869",
+      "stalled_end": 18,
+      "state": {
+        "counters": 4,
+        "output": 15,
+        "storage": 8,
+        "tails": 6
+      }
+    },
+    "5x6x10": {
+      "blocked": 27,
+      "cancelled": 2,
+      "corpus_sha256": "ae5d670b88950294554e35fbff1bbf75d2ba384106212fe3b87c53b8ef94041a",
+      "delivered": 71,
+      "events_sha256": "2293eb77175dd882c80ffa53000426387fb6bcb2ca94e2902609711b0da2196e",
+      "frames": 5,
+      "hardware": {
+        "gates": {
+          "bytes": 238536,
+          "mapped": {
+            "cells": 601,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$_AND_": 18,
+            "$_DFFE_PP_": 120,
+            "$_MUX_": 568,
+            "$_NOT_": 28,
+            "$_OR_": 43,
+            "$_SDFF_PP0_": 164,
+            "$_XOR_": 87
+          },
+          "raw_flops": 284,
+          "sha256": "cdfba0edb325f4f65e5789eb420c1f61827bc9b0e042cef43b487cc7c1d06370"
+        },
+        "rtlil": {
+          "bytes": 23562,
+          "mapped": {
+            "cells": 613,
+            "flops": 287
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 11,
+            "$eq": 2,
+            "$ge": 5,
+            "$lt": 4,
+            "$mem_v2": 2,
+            "$mux": 21,
+            "$not": 3,
+            "$or": 1,
+            "$sdff": 10,
+            "$sub": 2
+          },
+          "raw_flops": 164,
+          "sha256": "0b063789b69b18d6d8095804d3e2e7114c9ba503d115c8e79845875219e76936"
+        },
+        "sv": {
+          "bytes": 4406,
+          "mapped": {
+            "cells": 611,
+            "flops": 287
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 164,
+          "sha256": "ab69e3cbf5bd260cbe333f7ec75c835b117c4a34e5fd8674a13303531f1df266"
+        },
+        "v": {
+          "bytes": 5073,
+          "mapped": {
+            "cells": 611,
+            "flops": 287
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 164,
+          "sha256": "5d1b983a2acd21a31023c052a2d5e93ed32717776a2a64f5073d8cb201cab4fc"
+        }
+      },
+      "paused": 115,
+      "received": 209,
+      "samples": 376,
+      "sim_sha256": "960b710ad2ff147d77272853abda9fed61dab79edf9b8c3325b34ce063c980a1",
+      "stalled_end": 18,
+      "state": {
+        "counters": 6,
+        "output": 98,
+        "storage": 120,
+        "tails": 60
+      }
+    },
+    "7x9x24": {
+      "blocked": 79,
+      "cancelled": 2,
+      "corpus_sha256": "e0042bc64aea6fd908715fea73366676eb577acabf45bbd3dd653fc5579ba892",
+      "delivered": 209,
+      "events_sha256": "2d68ebd1272cf63bebc26819559889a87c72972de296d77b671e4b2b05040d95",
+      "frames": 5,
+      "hardware": {
+        "gates": {
+          "bytes": 640124,
+          "mapped": {
+            "cells": 1707,
+            "flops": 808
+          },
+          "raw_cells": {
+            "$_AND_": 18,
+            "$_DFFE_PP_": 432,
+            "$_MUX_": 1689,
+            "$_NOT_": 35,
+            "$_OR_": 77,
+            "$_SDFF_PP0_": 376,
+            "$_XOR_": 131
+          },
+          "raw_flops": 808,
+          "sha256": "3e156df98515e89eccfc542a9a8425b01baa9e3ab6fd2c8896dfd542d6b45181"
+        },
+        "rtlil": {
+          "bytes": 24035,
+          "mapped": {
+            "cells": 1628,
+            "flops": 812
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 11,
+            "$eq": 2,
+            "$ge": 5,
+            "$lt": 4,
+            "$mem_v2": 2,
+            "$mux": 21,
+            "$not": 3,
+            "$or": 1,
+            "$sdff": 10,
+            "$sub": 2
+          },
+          "raw_flops": 376,
+          "sha256": "b8ab3df853932d3854dbd10c2962d60e2090fd7810afef86e3405f121231833e"
+        },
+        "sv": {
+          "bytes": 4419,
+          "mapped": {
+            "cells": 1628,
+            "flops": 812
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 376,
+          "sha256": "634c346ed07158a34a995dd0c0e8f6b07e9e6626708f004c517e5c55c5798a2e"
+        },
+        "v": {
+          "bytes": 5086,
+          "mapped": {
+            "cells": 1628,
+            "flops": 812
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 376,
+          "sha256": "39a8be1cd38fc399edf8be0f84260d9e19ab4cf0550741fcde2d96f8253fe95a"
+        }
+      },
+      "paused": 207,
+      "received": 419,
+      "samples": 778,
+      "sim_sha256": "c39d55595d58b80252ae62b97450575877955d27af86534e58bef31338e06330",
+      "stalled_end": 18,
+      "state": {
+        "counters": 7,
+        "output": 225,
+        "storage": 432,
+        "tails": 144
+      }
+    },
+    "7x9x8": {
+      "blocked": 79,
+      "cancelled": 2,
+      "corpus_sha256": "1fb828de84c52c25c428ca5bd370369d61323973ff78aaeaa6ef01381a1c13ba",
+      "delivered": 209,
+      "events_sha256": "664a3db9891d8e6188750cbe86ecf45fd399914fd30baae943add24954182052",
+      "frames": 5,
+      "hardware": {
+        "gates": {
+          "bytes": 266548,
+          "mapped": {
+            "cells": 651,
+            "flops": 280
+          },
+          "raw_cells": {
+            "$_AND_": 18,
+            "$_DFFE_PP_": 144,
+            "$_MUX_": 601,
+            "$_NOT_": 35,
+            "$_OR_": 77,
+            "$_SDFF_PP0_": 136,
+            "$_XOR_": 131
+          },
+          "raw_flops": 280,
+          "sha256": "c21bdedcb96987fc8702c831a3a28e2c0b7380d75593ee88d3a7e00a73f405e0"
+        },
+        "rtlil": {
+          "bytes": 23474,
+          "mapped": {
+            "cells": 636,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 11,
+            "$eq": 2,
+            "$ge": 5,
+            "$lt": 4,
+            "$mem_v2": 2,
+            "$mux": 21,
+            "$not": 3,
+            "$or": 1,
+            "$sdff": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "01474d9f5b4fac4a4d322aa09eccbf224ca0c25f955bc4976ef4c8928f712c1e"
+        },
+        "sv": {
+          "bytes": 4397,
+          "mapped": {
+            "cells": 636,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "6ae4d2b80bb3c92695bac54926dbe59cfa89bb91a0495894e47974811a19df91"
+        },
+        "v": {
+          "bytes": 5066,
+          "mapped": {
+            "cells": 636,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "3a0b277aa52e9eee3f9dade673089b983ed348d94167fcb6a4476b8c63b72bc1"
+        }
+      },
+      "paused": 207,
+      "received": 419,
+      "samples": 778,
+      "sim_sha256": "5cbbe0bf45cf7f5f8430039a1d41f57a1cca0048de475394ade51eba39ae9ff2",
+      "stalled_end": 18,
+      "state": {
+        "counters": 7,
+        "output": 81,
+        "storage": 144,
+        "tails": 48
+      }
+    }
+  },
+  "faults": {
+    "bleed": {
+      "blocked": 79,
+      "cancelled": 2,
+      "corpus_sha256": "2012de746ae8e793e2d8f37f74406c51b4f3887961751475d260d9e3cbb72a97",
+      "delivered": 209,
+      "events_sha256": "b6f4979a84840844f61ffcb9cbc3f4320c3cd06f598b09da62d83bfcb0ae64e7",
+      "first_difference": [
+        21,
+        "after",
+        "valid_out",
+        "0",
+        "1"
+      ],
+      "frames": 5,
+      "hardware": {
+        "gates": {
+          "bytes": 266548,
+          "mapped": {
+            "cells": 651,
+            "flops": 280
+          },
+          "raw_cells": {
+            "$_AND_": 18,
+            "$_DFFE_PP_": 144,
+            "$_MUX_": 601,
+            "$_NOT_": 35,
+            "$_OR_": 77,
+            "$_SDFF_PP0_": 136,
+            "$_XOR_": 131
+          },
+          "raw_flops": 280,
+          "sha256": "66a6d75af42d432d4c66b9e8e8c5a8b4058562bcedd553d09860788962b787a7"
+        },
+        "rtlil": {
+          "bytes": 23474,
+          "mapped": {
+            "cells": 637,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 11,
+            "$eq": 2,
+            "$ge": 5,
+            "$lt": 4,
+            "$mem_v2": 2,
+            "$mux": 21,
+            "$not": 3,
+            "$or": 1,
+            "$sdff": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "2552587e1a9093daeb65d601386addd0ebc451a728e7db5a328bfd5fcda0bec7"
+        },
+        "sv": {
+          "bytes": 4397,
+          "mapped": {
+            "cells": 637,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "48ea34c2d119139d1fc4b2371520c690e37d0550e09626240f1b1c7976172591"
+        },
+        "v": {
+          "bytes": 5066,
+          "mapped": {
+            "cells": 637,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "abc9200beb7bdbae842000880250fa3ee96010d85c60a15a5e7f703184813bbc"
+        }
+      },
+      "paused": 207,
+      "received": 419,
+      "samples": 778,
+      "stalled_end": 18,
+      "state": {
+        "counters": 7,
+        "output": 81,
+        "storage": 144,
+        "tails": 48
+      }
+    },
+    "drop": {
+      "blocked": 79,
+      "cancelled": 2,
+      "corpus_sha256": "8a7dde899e02372e1214991493518c81328040b34a68befe981c3cda8189def0",
+      "delivered": 209,
+      "events_sha256": "e76c1f8959917b49dcdf63d72179ed864f347aa28941fa9a45e5b445cd553479",
+      "first_difference": [
+        64,
+        "after",
+        "valid_out",
+        "1",
+        "0"
+      ],
+      "frames": 5,
+      "hardware": {
+        "gates": {
+          "bytes": 267162,
+          "mapped": {
+            "cells": 653,
+            "flops": 280
+          },
+          "raw_cells": {
+            "$_AND_": 19,
+            "$_DFFE_PP_": 144,
+            "$_MUX_": 601,
+            "$_NOT_": 36,
+            "$_OR_": 77,
+            "$_SDFF_PP0_": 136,
+            "$_XOR_": 131
+          },
+          "raw_flops": 280,
+          "sha256": "68bd4eb0d1d2d0cfac2fc85f206552df43ec4f55688b09ec0c7ee9b6048a5e42"
+        },
+        "rtlil": {
+          "bytes": 24068,
+          "mapped": {
+            "cells": 638,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 12,
+            "$eq": 2,
+            "$ge": 5,
+            "$lt": 4,
+            "$mem_v2": 2,
+            "$mux": 21,
+            "$not": 4,
+            "$or": 1,
+            "$sdff": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "342df9300ee2c162eaac1a0e669d6270b5b94c73a0db91511cd702269a9e9dea"
+        },
+        "sv": {
+          "bytes": 4414,
+          "mapped": {
+            "cells": 638,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 8,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 3,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "4cdc179c447ae5d359bf4efed8c729bd16e98dc5bfaaa7397ac3cdd3e4511611"
+        },
+        "v": {
+          "bytes": 5083,
+          "mapped": {
+            "cells": 638,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 8,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 3,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "a9ab98a0d17c6da7c6f0e5288fc2ddfd5352338841d3d76bc82476461686b089"
+        }
+      },
+      "paused": 207,
+      "received": 419,
+      "samples": 778,
+      "stalled_end": 18,
+      "state": {
+        "counters": 7,
+        "output": 81,
+        "storage": 144,
+        "tails": 48
+      }
+    },
+    "move": {
+      "blocked": 79,
+      "cancelled": 2,
+      "corpus_sha256": "b21e081be96fad3dd3c1ffa40ecdcb14374ac9cdc3ec1383049e381899ad61ef",
+      "delivered": 209,
+      "events_sha256": "af3edba0ec68da763912f22f19fb791892cb79cbc2d1be9c2ddb82e7ec8a38b9",
+      "first_difference": [
+        128,
+        "after",
+        "left",
+        "0110",
+        "0111"
+      ],
+      "frames": 5,
+      "hardware": {
+        "gates": {
+          "bytes": 270218,
+          "mapped": {
+            "cells": 663,
+            "flops": 280
+          },
+          "raw_cells": {
+            "$_AND_": 18,
+            "$_DFFE_PP_": 144,
+            "$_MUX_": 608,
+            "$_NOT_": 35,
+            "$_OR_": 77,
+            "$_SDFF_PP0_": 136,
+            "$_XOR_": 139
+          },
+          "raw_flops": 280,
+          "sha256": "0c475c5996401782bfe6862c92145d69dfbccf59a3d9478fd52e4d485b05d170"
+        },
+        "rtlil": {
+          "bytes": 24058,
+          "mapped": {
+            "cells": 648,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 3,
+            "$and": 11,
+            "$eq": 2,
+            "$ge": 5,
+            "$lt": 4,
+            "$mem_v2": 2,
+            "$mux": 22,
+            "$not": 3,
+            "$or": 1,
+            "$sdff": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "13b08e191e666d861092e82f75b9736ee7f1ac11481d8ad2fb998bf9d8a84269"
+        },
+        "sv": {
+          "bytes": 4426,
+          "mapped": {
+            "cells": 648,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 3,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 17,
+            "$ne": 1,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "94fa6995a7c634bf8c82744dd3c570a885c7f0b18f547c8609976d08b14b0526"
+        },
+        "v": {
+          "bytes": 5145,
+          "mapped": {
+            "cells": 648,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 3,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 17,
+            "$ne": 1,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "8643bec28455c0d10d5d08c4def2894fc6ba7013cd3b05217fbcb80336734c5e"
+        }
+      },
+      "paused": 207,
+      "received": 419,
+      "samples": 778,
+      "stalled_end": 18,
+      "state": {
+        "counters": 7,
+        "output": 81,
+        "storage": 144,
+        "tails": 48
+      }
+    },
+    "swap": {
+      "blocked": 79,
+      "cancelled": 2,
+      "corpus_sha256": "e91d5edaebd959d55981ba771299303d0af269aa2216c496128adade8a2d0759",
+      "delivered": 209,
+      "events_sha256": "217249a7f36d2c87a994fb6926dddc554a1a603d1846349dd9919c0fc7e2439e",
+      "first_difference": [
+        22,
+        "after",
+        "pixels",
+        "000101010001010000010011000011000000101100001010000000110000001000000001",
+        "000000110000001000000001000011000000101100001010000101010001010000010011"
+      ],
+      "frames": 5,
+      "hardware": {
+        "gates": {
+          "bytes": 266548,
+          "mapped": {
+            "cells": 651,
+            "flops": 280
+          },
+          "raw_cells": {
+            "$_AND_": 18,
+            "$_DFFE_PP_": 144,
+            "$_MUX_": 601,
+            "$_NOT_": 35,
+            "$_OR_": 77,
+            "$_SDFF_PP0_": 136,
+            "$_XOR_": 131
+          },
+          "raw_flops": 280,
+          "sha256": "09e0ed94f4097a48fe19be37577c64aac3d26efdf7e1dac9f4513cb8a4eae8b1"
+        },
+        "rtlil": {
+          "bytes": 23474,
+          "mapped": {
+            "cells": 636,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 11,
+            "$eq": 2,
+            "$ge": 5,
+            "$lt": 4,
+            "$mem_v2": 2,
+            "$mux": 21,
+            "$not": 3,
+            "$or": 1,
+            "$sdff": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "907a85f37702dd44f9a53ab1d04e9b085762c0b8d7f5290c1e94ebba4d1d191b"
+        },
+        "sv": {
+          "bytes": 4397,
+          "mapped": {
+            "cells": 636,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "f0cbbbb51a4a7a115ff455ea282e686ceb6357d80e047cc5c855b7963c54cc9f"
+        },
+        "v": {
+          "bytes": 5066,
+          "mapped": {
+            "cells": 636,
+            "flops": 284
+          },
+          "raw_cells": {
+            "$add": 2,
+            "$and": 7,
+            "$eq": 2,
+            "$ge": 3,
+            "$logic_and": 4,
+            "$logic_not": 2,
+            "$lt": 1,
+            "$mem_v2": 2,
+            "$mux": 15,
+            "$or": 1,
+            "$sdffe": 10,
+            "$sub": 2
+          },
+          "raw_flops": 136,
+          "sha256": "3f197d889afe6f6ae8e909a5bf7502ca1d7d1e925f01794bd5545094458f21ae"
+        }
+      },
+      "paused": 207,
+      "received": 419,
+      "samples": 778,
+      "stalled_end": 18,
+      "state": {
+        "counters": 7,
+        "output": 81,
+        "storage": 144,
+        "tails": 48
+      }
+    }
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "orc": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd",
+  "quick": false,
+  "source": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+  "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+  "xdl": "xdl 0.6.0",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
