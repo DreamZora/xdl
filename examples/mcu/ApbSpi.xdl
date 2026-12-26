@@ -1,0 +1,53 @@
+// Mode 0, MSB first. Two system clocks per half-period including CS setup and hold.
+module ApbSpi(
+    in clk: clock, in rst: bit,
+    in psel: bit, in penable: bit, in pwrite: bit, in paddr: uint[32],
+    in pwdata: uint[32], in pstrb: uint[4], in pprot: uint[3],
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    in miso: bit, out sclk: bit, out mosi: bit, out cs_n: bit, out spi_irq: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg busy: bit = 0
+        reg done: bit = 0
+        reg phase: bit = 0
+        reg level: bit = 0
+        reg left: uint[4] = 0
+        reg tx: uint[8] = 0
+        reg rx: uint[8] = 0
+        reg received: uint[8] = 0
+
+        let access = psel & penable
+        let store = access & pwrite & (pstrb == 15)
+        let load = access & !pwrite & (pstrb == 0)
+        let start = store & (paddr == 0) & !busy
+        let status = load & (paddr == 4)
+        let data = load & (paddr == 8)
+        let ack = store & (paddr == 12)
+        let tick = busy & phase
+        let finish = tick & (left == 0)
+        let toggle = tick & (left != 0)
+        let sample = toggle & !level
+        let advance = toggle & level
+        let zeros = paddr & 0
+
+        // The last falling edge starts the CS hold interval. Completion
+        // publishes a whole byte and wins a simultaneous W1C.
+        next busy = start | (busy & !finish)
+        next done = finish | (done & !start & !(ack & bit_at(pwdata, 0)))
+        next phase = busy & !phase
+        next level = toggle ? !level : level
+        next left = start ? 8 : advance ? left -% 1 : left
+        next tx = start ? slice(pwdata, 7, 0) : advance ? cat(slice(tx, 6, 0), bit_at(zeros, 0)) : tx
+        next rx = sample ? cat(slice(rx, 6, 0), miso) : rx
+        next received = finish ? rx : received
+
+        drive pready = 1
+        drive pslverr = access & !(start | status | data | ack)
+        drive prdata = status ? cat(slice(zeros, 29, 0), cat(busy, done)) :
+                       data ? cat(slice(zeros, 23, 0), received) : 0
+        drive sclk = level
+        drive mosi = bit_at(tx, 7)
+        drive cs_n = !busy
+        drive spi_irq = done
+    }
+}
