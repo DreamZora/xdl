@@ -83,6 +83,16 @@ def inventory(modules, case, target):
     return result
 
 
+def read_design(target):
+    # proc invokes opt_expr and rewrites comparison cells even on structural RTLIL.
+    read = yosys_read(target, "input") if target in RTL else "read_rtlil input.il"
+    process = "proc; " if target in RTL else ""
+    program = f"{read}; hierarchy -check -top Mcu; {process}check -assert; write_json hierarchy.json"
+    if target not in RTL:
+        program += "; write_verilog -noattr raw.v"
+    return program
+
+
 def build(folder, compiler, case, target, *, synthesize=True, check_rtl=True):
     """Measure cold XDL and Yosys separately. Re-read and replay the same bytes."""
     cmd = ["/usr/bin/env", "PATH=", compiler, *command(case.folder, "Mcu"), "--emit", target]
@@ -93,15 +103,9 @@ def build(folder, compiler, case, target, *, synthesize=True, check_rtl=True):
         if check_rtl and stats["sha256"] != case.baseline["rtl"][target]["sha256"]:
             raise ValueError(f"{target}: R6a RTL changed")
         (folder / f"input.{target}").write_bytes(source)
-        read = yosys_read(target, "input")
     else:
         (folder / "input.il").write_bytes(source)
-        read = "read_rtlil input.il"
-    # proc invokes opt_expr and rewrites comparison cells even on structural RTLIL.
-    process = "proc; " if target in RTL else ""
-    program = f"{read}; hierarchy -check -top Mcu; {process}check -assert; write_json hierarchy.json"
-    if target not in RTL:
-        program += "; write_verilog -noattr raw.v"
+    program = read_design(target)
     if synthesize:
         program += ("; synth -top Mcu -flatten -noabc; check -assert; scc -expect 0; "
                     "write_json cells.json; write_verilog -noattr netlist.v")
