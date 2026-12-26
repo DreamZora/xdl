@@ -151,7 +151,7 @@ def check(name, mapping, *, expected_graph=None):
                 apb_remaps=len(slots)*2)
 
 
-def decode(name, ir, *, extra_slots=()):
+def decode(name, ir, *, extra_slots=(), bindings=None):
     """The source map lists references, not operators, masks or slot numbers."""
     _, slots = _topology(name)
     slots.extend(extra_slots)
@@ -165,7 +165,7 @@ def decode(name, ir, *, extra_slots=()):
         if op == "const":
             return node["value"]
         args = [expr(child) for child in node["args"]]
-        if op == "slice":
+        if op in ("slice", "bit_at"):
             return op, node["low"], node["width"], *args
         return op, *args
 
@@ -176,6 +176,8 @@ def decode(name, ir, *, extra_slots=()):
             raise ValueError(f"{_at(unit, signal['at'])} Mcu.{field} expected {str(want)[:120]}, "
                              f"got {str(got)[:120]}")
 
+    for key, expression in (bindings or {}).items():
+        verify(key, expression)
     verify("local_addr", ("&", "bridge.paddr", 15))
     base = 0x2000 if name == "moved" else 0x1000
     for i, site in enumerate(slots):

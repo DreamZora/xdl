@@ -9,7 +9,7 @@ from ..stage7a.runner import check_hierarchy, invoke, success
 from . import bridge, firmware, generate, system
 
 
-def leaf(work, unit, *, directory="mcu"):
+def leaf(work, unit, *, directory="mcu", sources=None):
     top = next(iter(unit.GRAPH))
     domain = SimpleNamespace(clock="clk", reset="rst", edge="rising", active_high=True,
                              async_sync=False)
@@ -18,6 +18,9 @@ def leaf(work, unit, *, directory="mcu"):
     paths = {"Fifo2": "fifo2/next", "UartTx": "uart/UartTx", "AxiInbox": "interconnect/AxiInbox"}
     for key in unit.GRAPH:
         name = key.split("$")[0]
+        if sources and name in sources:
+            (work / (name + ".xdl")).write_text(sources[name])
+            continue
         path = generate.EXAMPLES / (paths.get(name, directory+"/"+name) + ".xdl")
         (work / (name + ".xdl")).write_bytes(path.read_bytes())
     return ports, unit.GRAPH, {"": False} if unit is bridge else {}
