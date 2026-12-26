@@ -19,6 +19,7 @@ from .summary import line, table
 
 ROUNDS = 8
 REPEATS = 4
+SHORT_ROUNDS = 102
 TOP = ("samples", "repeats", "nodes", *COMMON, "prepare_ns", *JIT)
 PARTS = ("init_ns", "kernel_ns", "convert_ns", "check_ns", "encode_ns", "write_ns")
 TIMINGS = (*PARTS, "total_ns", "encoded_bytes")
@@ -122,7 +123,13 @@ def reference(samples, sha, expected):
                 encoded_bytes={engine: len(expected[engine]) for engine in ENGINES})
 
 
-def measure(path, probe, rounds):
+def selected(cases, work, short_only):
+    for item in inventory(cases, work):
+        if not short_only or item[1] == 2:
+            yield item
+
+
+def measure(path, probe, rounds, short_only=False):
     cases = workloads() + workloads("extended")
     processor = next(s.split(":", 1)[1].strip() for s in Path("/proc/cpuinfo").read_text().splitlines()
                      if s.startswith("model name"))
@@ -131,12 +138,14 @@ def measure(path, probe, rounds):
                 kernel=platform.release(), python=platform.python_version(), instrumented=False,
                 time=version(tools["time_sha256"], "--version"), sources=sources(cases),
                 cases={c.name: [] for c in cases}, **{k: digest(p) for k, p in tools.items()})
+    if short_only:
+        meta["short_only"] = True
     with TemporaryDirectory() as tmp, path.open("w", newline="") as f:
         work = Path(tmp)
         writer = csv.DictWriter(f, FIELDS, lineterminator="\n")
         writer.writeheader()
         nodes = {}
-        for name, n, sha, expected, start in inventory(cases, work):
+        for name, n, sha, expected, start in selected(cases, work, short_only):
             meta["cases"][name].append(reference(n, sha, expected))
             manifest = digest(work / "case.json")
             for number, first, engine in pairs(start, rounds):
@@ -161,7 +170,9 @@ def validate(path):
         raise ValueError("missing packed measurement metadata")
     cases = workloads() + workloads("extended")
     rounds, cpus = meta.get("rounds"), meta.get("cpus")
-    if (type(rounds) is not int or rounds < ROUNDS or rounds % 2
+    short_only = meta.get("short_only", False)
+    minimum = SHORT_ROUNDS if short_only else ROUNDS
+    if (type(short_only) is not bool or type(rounds) is not int or rounds < minimum or rounds % 2
             or type(meta.get("repeats")) is not int or meta["repeats"] != REPEATS
             or not isinstance(cpus, list) or not cpus or any(type(c) is not int or c < 0 for c in cpus)
             or sorted(set(cpus)) != cpus or meta.get("instrumented") is not False
@@ -177,7 +188,7 @@ def validate(path):
         reader = csv.DictReader(f)
         if tuple(reader.fieldnames or ()) != FIELDS:
             raise ValueError("unexpected packed measurement columns")
-        for name, n, sha, expected, start in inventory(cases, Path(tmp)):
+        for name, n, sha, expected, start in selected(cases, Path(tmp), short_only):
             refs[name].append(reference(n, sha, expected))
             groups[name, n] = {e: [] for e in ENGINES}
             for number, first, engine in pairs(start, rounds):
@@ -210,13 +221,17 @@ def summary(path):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--probe", type=Path)
-    cli.add_argument("--rounds", type=int, default=ROUNDS)
+    cli.add_argument("--rounds", type=int)
+    cli.add_argument("--short-only", action="store_true", help="repeat the two-sample P95 check")
     out = cli.add_mutually_exclusive_group(required=True)
     out.add_argument("--csv", type=Path)
     out.add_argument("--summary", type=Path)
     args = cli.parse_args()
     if args.summary:
         return summary(args.summary)
+    minimum = SHORT_ROUNDS if args.short_only else ROUNDS
+    if args.rounds is None:
+        args.rounds = minimum
     if not args.probe or args.rounds <= 0 or args.rounds % 2 or args.csv.suffix != ".csv":
         cli.error("supply a release probe, a positive even round count and a .csv path")
     probe = args.probe.resolve(strict=True)
@@ -224,11 +239,11 @@ def main():
         if target.exists() and target.samefile(probe):
             cli.error("output would overwrite a binary")
     args.csv.parent.mkdir(parents=True, exist_ok=True)
-    measure(args.csv, probe, args.rounds)
-    if args.rounds >= ROUNDS:
+    measure(args.csv, probe, args.rounds, args.short_only)
+    if args.rounds >= minimum:
         summary(args.csv)
     else:
-        print(f"smoke only, formal report requires at least {ROUNDS} pairs per length")
+        print(f"smoke only, formal report requires at least {minimum} pairs per length")
 
 
 if __name__ == "__main__":

@@ -101,5 +101,6 @@ class PackedTest(unittest.TestCase):
                                  ("engine", "orc"), ("nodes", 5), ("llvm", "21.1.9")):
                 reject([rows[0] | {field: value}, *rows[1:]])
             for change in (dict(cases={}), dict(csv_sha256="a"*64), dict(repeats=2),
-                           dict(sources={}), dict(rounds=2), dict(instrumented=True), dict(probe="x")):
+                           dict(sources={}), dict(rounds=2), dict(short_only=True),
+                           dict(instrumented=True), dict(probe="x")):
                 reject(rows, **change)
