@@ -132,5 +132,22 @@ def suite():
                       resets=sum(p["rst"] for p, _, _ in rows))
 
 
+FAULTS = {
+    "reverse": ("Cordic.xdl", "negative ? y -% sx.shifted : y +% sx.shifted",
+                "negative ? y +% sx.shifted : y -% sx.shifted",
+                (3, "after", "dbg_y", 636751, 3557553)),
+    "skip": ("Cordic.xdl", "idle ? index : index +% 1", "idle ? index : index == 6 ? 8 : index +% 1",
+             (9, "after", "dbg_step", 7, 8)),
+    "quadrant": ("Cordic.xdl", "quadrant == 3 ? opposite", "quadrant == 3 ? radius",
+                 (19, "after", "dbg_y", 3557553, 636751)),
+    "logical": ("CordicShift.xdl", "bit_at(value, 21)", "bit_at(value, 21) & 0",
+                (7, "after", "dbg_x", 1047779, 785635)),
+    "early": ("Cordic.xdl", "next done = index == 15", "next done = index == 14",
+              (17, "after", "valid_out", 0, 1)),
+    "gain": ("Cordic.xdl", "zero | 636751", "zero | 1048576",
+             (2, "after", "dbg_x", 636751, 1048576)),
+}
+
+
 if __name__ == "__main__":
     print(errors(range(TURN)))
