@@ -1,0 +1,586 @@
+{
+  "compiler": "75726f907719db8daf170baf8e5f7cc52dcd5473b9d6799df19a0391db5bb11d",
+  "edits": {
+    "depth": {
+      "after": {
+        "artifacts_sha256": "affad5a760ab20eee47a1ebc320aec45ea77f3ecb02ae18d37fba76c022113e5",
+        "at": {
+          "depth_at": {
+            "column": 34,
+            "end_column": 35,
+            "line": 9
+          },
+          "init_at": null,
+          "source": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          }
+        },
+        "counts": {
+          "gates": {
+            "mapped_comb_cells": 113,
+            "mapped_flop_error": 0,
+            "mapped_flops": 48,
+            "raw_comb_cells": 145,
+            "raw_flops": 48,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 110,
+            "mapped_flop_error": 0,
+            "mapped_flops": 48,
+            "raw_comb_cells": 8,
+            "raw_flops": 8,
+            "raw_memory_bits": 40,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          },
+          "sv": {
+            "mapped_comb_cells": 110,
+            "mapped_flop_error": 0,
+            "mapped_flops": 48,
+            "raw_comb_cells": 30,
+            "raw_flops": 8,
+            "raw_memory_bits": 40,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          },
+          "v": {
+            "mapped_comb_cells": 110,
+            "mapped_flop_error": 0,
+            "mapped_flops": 48,
+            "raw_comb_cells": 30,
+            "raw_flops": 8,
+            "raw_memory_bits": 40,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          }
+        },
+        "cycles": 120,
+        "estimate": {
+          "address_bits": 3,
+          "memory_bits": 40,
+          "read_ports": 1,
+          "read_register_bits": 8,
+          "state_bits": 48,
+          "write_ports": 1
+        },
+        "images": {},
+        "outputs": {
+          "gates": {
+            "lines": 1696,
+            "sha256": "b4ba55d3b5999103aef4762127caff055c12c7c9f2d51836a52463c237ddb43e"
+          },
+          "rtlil": {
+            "lines": 163,
+            "sha256": "2f1a94495fc99c976b83f62b31c8d2ae79a8a23dcc20e342688a00818743a946"
+          },
+          "sv": {
+            "lines": 33,
+            "sha256": "2d035b9a7a59f540a91b6fcfc6f9c7028bae61a4b7b96ef8d8c680c938d6f682"
+          },
+          "v": {
+            "lines": 33,
+            "sha256": "2d035b9a7a59f540a91b6fcfc6f9c7028bae61a4b7b96ef8d8c680c938d6f682"
+          }
+        },
+        "params": {
+          "D": 5,
+          "W": 8
+        },
+        "path": "Ram.cells",
+        "sources": {
+          "ram.xdl": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8"
+        }
+      },
+      "before": {
+        "artifacts_sha256": "841dffa01f15c080a1e397b93cdef505433578ac167ab406e5384cf1d9bf8630",
+        "at": {
+          "depth_at": {
+            "column": 34,
+            "end_column": 35,
+            "line": 9
+          },
+          "init_at": null,
+          "source": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          }
+        },
+        "counts": {
+          "gates": {
+            "mapped_comb_cells": 65,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 84,
+            "raw_flops": 32,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 67,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 8,
+            "raw_flops": 8,
+            "raw_memory_bits": 24,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          },
+          "sv": {
+            "mapped_comb_cells": 67,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 30,
+            "raw_flops": 8,
+            "raw_memory_bits": 24,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          },
+          "v": {
+            "mapped_comb_cells": 67,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 30,
+            "raw_flops": 8,
+            "raw_memory_bits": 24,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          }
+        },
+        "cycles": 114,
+        "estimate": {
+          "address_bits": 2,
+          "memory_bits": 24,
+          "read_ports": 1,
+          "read_register_bits": 8,
+          "state_bits": 32,
+          "write_ports": 1
+        },
+        "images": {},
+        "outputs": {
+          "gates": {
+            "lines": 1032,
+            "sha256": "ae241701e0d0d9f6b8787d0f5b7f800273daec4322455e84d49bfe3bc5fa8438"
+          },
+          "rtlil": {
+            "lines": 163,
+            "sha256": "d8108ba9dffdabb7e9fab1331a7d956ef3421012998fded3b58f052bd8876812"
+          },
+          "sv": {
+            "lines": 33,
+            "sha256": "fda2d8985c895e9c3269f1bd0d31d9627586ebb4baa369f8e121815b9107b831"
+          },
+          "v": {
+            "lines": 33,
+            "sha256": "fda2d8985c895e9c3269f1bd0d31d9627586ebb4baa369f8e121815b9107b831"
+          }
+        },
+        "params": {
+          "D": 3,
+          "W": 8
+        },
+        "path": "Ram.cells",
+        "sources": {
+          "ram.xdl": "6250a741bd1d5e217c605867303e1c66a3c836ada2fc16a9fe2cc50589b5e4d8"
+        }
+      },
+      "delta": {
+        "counts": {
+          "gates": {
+            "mapped_comb_cells": 48,
+            "mapped_flop_error": 0,
+            "mapped_flops": 16,
+            "raw_comb_cells": 61,
+            "raw_flops": 16,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 43,
+            "mapped_flop_error": 0,
+            "mapped_flops": 16,
+            "raw_comb_cells": 0,
+            "raw_flops": 0,
+            "raw_memory_bits": 16,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "sv": {
+            "mapped_comb_cells": 43,
+            "mapped_flop_error": 0,
+            "mapped_flops": 16,
+            "raw_comb_cells": 0,
+            "raw_flops": 0,
+            "raw_memory_bits": 16,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "v": {
+            "mapped_comb_cells": 43,
+            "mapped_flop_error": 0,
+            "mapped_flops": 16,
+            "raw_comb_cells": 0,
+            "raw_flops": 0,
+            "raw_memory_bits": 16,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          }
+        },
+        "estimate": {
+          "address_bits": 1,
+          "memory_bits": 16,
+          "read_ports": 0,
+          "read_register_bits": 0,
+          "state_bits": 16,
+          "write_ports": 0
+        }
+      },
+      "rejected": [
+        {
+          "gates": "gates:10:14: E_STALE_RTL: gates expected 0x33, found 0x32",
+          "map": "ram.xdl:1:8: E_STALE_MAP: Ram parameter D: saved 3, current 5 (end column 11)",
+          "rtlil": "rtlil:10:14: E_STALE_RTL: rtlil expected 0x33, found 0x32",
+          "sv": "sv:5:17: E_STALE_RTL: sv expected 0x32, found 0x31",
+          "v": "v:5:17: E_STALE_RTL: v expected 0x32, found 0x31"
+        },
+        {
+          "gates": "gates:10:14: E_STALE_RTL: gates expected 0x32, found 0x33",
+          "map": "ram.xdl:1:8: E_STALE_MAP: Ram parameter D: saved 5, current 3 (end column 11)",
+          "rtlil": "rtlil:10:14: E_STALE_RTL: rtlil expected 0x32, found 0x33",
+          "sv": "sv:5:17: E_STALE_RTL: sv expected 0x31, found 0x32",
+          "v": "v:5:17: E_STALE_RTL: v expected 0x31, found 0x32"
+        }
+      ],
+      "report_ns": [
+        {
+          "estimate": 175510,
+          "gates": 1460852,
+          "rtlil": 672723,
+          "sv": 1380341,
+          "v": 951446
+        },
+        {
+          "estimate": 153728,
+          "gates": 14141465,
+          "rtlil": 1063066,
+          "sv": 1032198,
+          "v": 1100145
+        },
+        {
+          "estimate": 166032,
+          "gates": 7003968,
+          "rtlil": 662624,
+          "sv": 7498526,
+          "v": 780696
+        }
+      ]
+    },
+    "image": {
+      "after": {
+        "artifacts_sha256": "345e5463acc19a3726e7ab6e829aa4dc8d6cf7a63bf4771fb61e0a47a1ea195e",
+        "at": {
+          "depth_at": {
+            "column": 34,
+            "end_column": 35,
+            "line": 9
+          },
+          "init_at": {
+            "column": 41,
+            "end_column": 45,
+            "line": 9
+          },
+          "source": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          }
+        },
+        "counts": {
+          "gates": {
+            "mapped_comb_cells": 65,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 84,
+            "raw_flops": 32,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 67,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 8,
+            "raw_flops": 8,
+            "raw_memory_bits": 24,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          },
+          "sv": {
+            "mapped_comb_cells": 67,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 30,
+            "raw_flops": 8,
+            "raw_memory_bits": 24,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          },
+          "v": {
+            "mapped_comb_cells": 67,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 30,
+            "raw_flops": 8,
+            "raw_memory_bits": 24,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          }
+        },
+        "cycles": 7,
+        "estimate": {
+          "address_bits": 2,
+          "memory_bits": 24,
+          "read_ports": 1,
+          "read_register_bits": 8,
+          "state_bits": 32,
+          "write_ports": 1
+        },
+        "images": {
+          "CODE": "883981587fee633b9d58d9ddf5677dda4e6da186d3d131db7427bcd1fa9ada52"
+        },
+        "outputs": {
+          "gates": {
+            "lines": 1035,
+            "sha256": "101577e2040587e77c159ad03eb61f20a3389587358544e116c12d03293d5b90"
+          },
+          "rtlil": {
+            "lines": 163,
+            "sha256": "2a24d26fdcf96cc19e43dc5936d224f8a0bba52042ba43d7ab2399f05810c8fd"
+          },
+          "sv": {
+            "lines": 38,
+            "sha256": "e5e014a79c097872339a78e41506d8e91a984057243ef3d306536474e281a44a"
+          },
+          "v": {
+            "lines": 38,
+            "sha256": "e5e014a79c097872339a78e41506d8e91a984057243ef3d306536474e281a44a"
+          }
+        },
+        "params": {
+          "D": 3,
+          "W": 8
+        },
+        "path": "Ram.cells",
+        "sources": {
+          "ram.xdl": "255034f5d4a5f25cc8899e37f60145edf8501c5de42be16d3712a3ad534960d7"
+        }
+      },
+      "before": {
+        "artifacts_sha256": "f076a5fdb1c841a12e01a5f1a11a082722c34bc050f60c3b8220ca73c8064960",
+        "at": {
+          "depth_at": {
+            "column": 34,
+            "end_column": 35,
+            "line": 9
+          },
+          "init_at": {
+            "column": 41,
+            "end_column": 45,
+            "line": 9
+          },
+          "source": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          }
+        },
+        "counts": {
+          "gates": {
+            "mapped_comb_cells": 65,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 84,
+            "raw_flops": 32,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 67,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 8,
+            "raw_flops": 8,
+            "raw_memory_bits": 24,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          },
+          "sv": {
+            "mapped_comb_cells": 67,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 30,
+            "raw_flops": 8,
+            "raw_memory_bits": 24,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          },
+          "v": {
+            "mapped_comb_cells": 67,
+            "mapped_flop_error": 0,
+            "mapped_flops": 32,
+            "raw_comb_cells": 30,
+            "raw_flops": 8,
+            "raw_memory_bits": 24,
+            "raw_read_ports": 1,
+            "raw_write_ports": 1
+          }
+        },
+        "cycles": 7,
+        "estimate": {
+          "address_bits": 2,
+          "memory_bits": 24,
+          "read_ports": 1,
+          "read_register_bits": 8,
+          "state_bits": 32,
+          "write_ports": 1
+        },
+        "images": {
+          "CODE": "c3dc1ae566a407899caadd10b74fc0bd55adbb60135f10d53649925acf35369f"
+        },
+        "outputs": {
+          "gates": {
+            "lines": 1035,
+            "sha256": "b69b7670a05b79c1cc41844f3bcb834c2700b6e20e5a2f343d04a3f4e35d33e6"
+          },
+          "rtlil": {
+            "lines": 163,
+            "sha256": "917bb5d82d87396149f763a6c3a04f65069c0784f880a90ef3de7355655756af"
+          },
+          "sv": {
+            "lines": 38,
+            "sha256": "0f5c978fc66bbbfb1bad644975a7109f133d1105574a6b2f6c12af4bba6cf457"
+          },
+          "v": {
+            "lines": 38,
+            "sha256": "0f5c978fc66bbbfb1bad644975a7109f133d1105574a6b2f6c12af4bba6cf457"
+          }
+        },
+        "params": {
+          "D": 3,
+          "W": 8
+        },
+        "path": "Ram.cells",
+        "sources": {
+          "ram.xdl": "255034f5d4a5f25cc8899e37f60145edf8501c5de42be16d3712a3ad534960d7"
+        }
+      },
+      "delta": {
+        "counts": {
+          "gates": {
+            "mapped_comb_cells": 0,
+            "mapped_flop_error": 0,
+            "mapped_flops": 0,
+            "raw_comb_cells": 0,
+            "raw_flops": 0,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 0,
+            "mapped_flop_error": 0,
+            "mapped_flops": 0,
+            "raw_comb_cells": 0,
+            "raw_flops": 0,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "sv": {
+            "mapped_comb_cells": 0,
+            "mapped_flop_error": 0,
+            "mapped_flops": 0,
+            "raw_comb_cells": 0,
+            "raw_flops": 0,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "v": {
+            "mapped_comb_cells": 0,
+            "mapped_flop_error": 0,
+            "mapped_flops": 0,
+            "raw_comb_cells": 0,
+            "raw_flops": 0,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          }
+        },
+        "estimate": {
+          "address_bits": 0,
+          "memory_bits": 0,
+          "read_ports": 0,
+          "read_register_bits": 0,
+          "state_bits": 0,
+          "write_ports": 0
+        }
+      },
+      "rejected": [
+        {
+          "gates": "gates:343:21: E_STALE_RTL: gates expected 0x31, found 0x30",
+          "map": "ram.xdl:9:41: E_STALE_MAP: RTL map mismatch in images for Ram.cells (changed input \"CODE\") (end column 45)",
+          "rtlil": "rtlil:92:32: E_STALE_RTL: rtlil expected 0x31, found 0x30",
+          "sv": "sv:16:23: E_STALE_RTL: sv expected 0x66, found 0x30",
+          "v": "v:16:23: E_STALE_RTL: v expected 0x66, found 0x30"
+        },
+        {
+          "gates": "gates:343:21: E_STALE_RTL: gates expected 0x30, found 0x31",
+          "map": "ram.xdl:9:41: E_STALE_MAP: RTL map mismatch in images for Ram.cells (changed input \"CODE\") (end column 45)",
+          "rtlil": "rtlil:92:32: E_STALE_RTL: rtlil expected 0x30, found 0x31",
+          "sv": "sv:16:23: E_STALE_RTL: sv expected 0x30, found 0x66",
+          "v": "v:16:23: E_STALE_RTL: v expected 0x30, found 0x66"
+        }
+      ],
+      "report_ns": [
+        {
+          "estimate": 258225,
+          "gates": 1360905,
+          "rtlil": 4815459,
+          "sv": 972325,
+          "v": 9377152
+        },
+        {
+          "estimate": 221266,
+          "gates": 13164682,
+          "rtlil": 1170757,
+          "sv": 798148,
+          "v": 1350354
+        },
+        {
+          "estimate": 307137,
+          "gates": 2099571,
+          "rtlil": 969390,
+          "sv": 7751150,
+          "v": 4587782
+        }
+      ]
+    }
+  },
+  "options": "synth -top Ram -flatten -noabc",
+  "revision": "a3907c760f4b51fefd0137509e0545f0d87e99ebe6a2cd50cd295a7d8f14a0c3",
+  "tools": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ]
+}
