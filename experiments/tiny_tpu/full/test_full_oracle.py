@@ -17,7 +17,7 @@ class FullOracleTests(unittest.TestCase):
         samples = list(trace())
         self.assertEqual(len(self.rows), 1740)
         text = ""
-        counts = [0, 0, 0]
+        launches = pulses = completed = resets = 0
         prev = CLEAR
         for sample, low, high in zip(samples, self.rows[::2], self.rows[1::2], strict=True):
             self.assertEqual(low["inputs"], dict(high["inputs"], clk=0))
@@ -30,10 +30,12 @@ class FullOracleTests(unittest.TestCase):
             text += (f"{pins['rst_n']} {pins['start']} "
                      f"{pins['a_in']:032x} {pins['b_in']:032x}\n")
             sample.check(prev["done"], unpack(prev["c_buf"], 32))
-            counts[0] += pins["start"]
-            counts[1] += prev["done"]
-            counts[2] += 1 - pins["rst_n"]
-        self.assertEqual(counts, [55, 53, 3])
+            launches += pins["start"]
+            pulses += prev["done"]
+            completed += int(sample.rst_n and sample.cycle == 15)
+            resets += 1 - pins["rst_n"]
+        # random9 is reset just after done, before the last element commits.
+        self.assertEqual((launches, pulses, completed, resets), (55, 54, 53, 3))
         reference = Path(__file__).resolve().parents[3] / "docs/measurements/tiny-tpu-n0.json"
         expected = json.loads(reference.read_text())["replay"]
         self.assertEqual(sha256(text.encode()).hexdigest(), expected["stimulus_sha256"])
