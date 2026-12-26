@@ -1,16 +1,16 @@
 module Banks(
     in clk: clock, in rst: bit, in re: bit, in ra: uint[2],
-    in we: bit, in wa: uint[2], in data: uint[8], in mask: uint[8],
+    in we: bit, in wa: uint[2], in wdata: uint[8], in mask: uint[8],
     in rb: uint[2], in wb: uint[2],
     out tap: uint[8], out lanes: uint[24]
 ) {
     sync rising(clk) reset high(rst) {
         inst b0 = Ram[W = 8, D = 3](clk = clk, rst = rst, re = re, raddr = ra,
-            we = we & (wb == 0), waddr = wa, wdata = data, mask = mask)
+            we = we & (wb == 0), waddr = wa, wdata = wdata, mask = mask)
         inst b1 = Ram[W = 8, D = 3](clk = clk, rst = rst, re = re, raddr = ra,
-            we = we & (wb == 1), waddr = wa, wdata = data, mask = mask)
+            we = we & (wb == 1), waddr = wa, wdata = wdata, mask = mask)
         inst b2 = Ram[W = 8, D = 3](clk = clk, rst = rst, re = re, raddr = ra,
-            we = we & (wb == 2), waddr = wa, wdata = data, mask = mask)
+            we = we & (wb == 2), waddr = wa, wdata = wdata, mask = mask)
         drive tap = rb == 0 ? b0.q : rb == 1 ? b1.q : rb == 2 ? b2.q : 0
         drive lanes = cat(cat(b2.q, b1.q), b0.q)
     }
