@@ -1,0 +1,11 @@
+module Stage(
+    in c: clock, in clear_n: reset, in enable: bit @unit,
+    in d: uint[2] @unit, out q: uint[2] @unit
+) {
+    domain unit = rising(c) reset async low(clear_n)
+    sync unit {
+        reg held: uint[2] = 0
+        next held = enable ? d : held
+        drive q = held
+    }
+}

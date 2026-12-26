@@ -1,0 +1,15 @@
+module Pipeline(
+    in clk: clock, in rst_n: reset, in run: bit @pipe, in data_in: uint[2] @pipe,
+    out first: uint[2] @pipe, out second: uint[2] @pipe, out data_out: uint[2] @pipe
+) {
+    domain pipe = rising(clk) reset async low(rst_n)
+    sync pipe {
+        reg tail: uint[2] = 3
+        inst a = Stage(c = clk, clear_n = rst_n, enable = run, d = data_in)
+        inst b = Stage(c = clk, clear_n = rst_n, enable = run, d = a.q)
+        next tail = run ? b.q : tail
+        drive first = a.q
+        drive second = b.q
+        drive data_out = tail
+    }
+}
