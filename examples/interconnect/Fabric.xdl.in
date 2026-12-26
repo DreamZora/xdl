@@ -1,0 +1,59 @@
+// Generated from Fabric.xdl.in. One registered service shared by all routes.
+module Fabric(
+    in clk: clock, in rst: bit,
+$ports
+) {
+    sync rising(clk) reset high(rst) {
+        reg busy: bit = 0
+        reg owner: bit = 0
+        reg writing: bit = 0
+        reg address: uint[32] = 0
+        reg protection: uint[3] = 0
+        reg word: uint[32] = 0
+        reg strobe: uint[4] = 0
+        reg send_aw: bit = 0
+        reg send_w: bit = 0
+        reg send_ar: bit = 0
+        reg reply: bit = 0
+        reg code: uint[2] = 0
+        reg value: uint[32] = 0
+$routes
+
+        // Grant only complete, previously buffered requests.
+$queues
+        inst arb = BusGrant[MODE = $mode](
+            clk = clk, rst = rst, enable = !busy,
+            req0 = box0.pending, req1 = $second
+        )
+        let issue = arb.take0 | arb.take1
+$selection
+$decode
+        let launch = issue & mapped
+        let miss = issue & !mapped
+
+        // A target may take the data before the address, or vice versa.
+        let waiting = busy & !reply & !send_aw & !send_w & !send_ar
+        let get_b = waiting & writing
+        let get_r = waiting & !writing
+$mux
+        let received = (get_b & target_bvalid) | (get_r & target_rvalid)
+        let done = reply & (writing ? upstream_bready : upstream_rready)
+
+        next busy = issue | (busy & !done)
+        next owner = issue ? arb.take1 : owner
+        next writing = issue ? choose_write : writing
+        next address = issue ? choose_addr : address
+        next protection = issue ? choose_prot : protection
+        next word = issue ? choose_data : word
+        next strobe = issue ? choose_mask : strobe
+        next send_aw = (launch & choose_write) | (send_aw & !target_awready)
+        next send_w = (launch & choose_write) | (send_w & !target_wready)
+        next send_ar = (launch & !choose_write) | (send_ar & !target_arready)
+        next reply = miss | received | (reply & !done)
+        next code = miss ? 3 : received ? (writing ? target_bresp : target_rresp) : code
+        next value = miss ? 0 : received ? target_rdata : value
+$route_state
+
+$drivers
+    }
+}
