@@ -35,10 +35,18 @@ class HardwareAudit(unittest.TestCase):
             shape(self.case, self.module)
 
     def test_gates(self):
-        cell = dict(type="$_DFFE_PP_", connections=dict(Q=[1], D=[2]))
-        module = dict(cells={str(i): deepcopy(cell) for i in range(6)})
+        cell = dict(type="$_DFFE_PP_", connections=dict(Q=[1], D=[2], C=[5], E=[6]))
+        module = dict(cells={str(i): deepcopy(cell) for i in range(6)},
+                      ports=self.module["ports"], netnames={})
         direct(self.case, "gates", module)
         self.assertEqual(mapped(module), dict(cells=6, flops=6))
+        module["netnames"]["q"] = dict(attributes={"init": "0"})
+        with self.assertRaisesRegex(ValueError, "initialization"):
+            direct(self.case, "gates", module)
+        module["netnames"].clear()
+        module["cells"]["0"]["connections"]["C"] = [9]
+        with self.assertRaisesRegex(ValueError, "clock"):
+            direct(self.case, "gates", module)
         module["cells"]["0"]["connections"]["D"].append(3)
         with self.assertRaisesRegex(ValueError, "multi-bit"):
             direct(self.case, "gates", module)

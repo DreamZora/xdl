@@ -56,9 +56,16 @@ def direct(case, target, module):
     cells = module["cells"].values()
     kinds = Counter(cell["type"] for cell in cells)
     if target == "gates":
-        extra = {"$_DFFE_PP_", "$_DFF_P_"}
+        extra = {"$_DFFE_PP_"}
         if any(len(bits) != 1 for cell in cells for bits in cell["connections"].values()):
             raise ValueError("multi-bit gate pin")
+        if kinds["$_DFFE_PP_"] != case.width * case.depth:
+            raise ValueError(f"expected {case.width * case.depth} bits of enabled storage")
+        for cell in cells:
+            if "DFF" in cell["type"] and cell["connections"]["C"] != module["ports"]["clk"]["bits"]:
+                raise ValueError("wrong clock for gate-level state")
+        if any("init" in net["attributes"] for net in module["netnames"].values()):
+            raise ValueError("unexpected initialization in gate-level design")
         storage = 0  # all memory bits are already counted as flip-flops
     else:
         extra = {"$mem_v2"}
