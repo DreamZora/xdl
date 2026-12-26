@@ -24,6 +24,8 @@ def pins(actual, expected):
         for phase in ("before", "after"):
             if phase == "before" and edge.sample == 1:
                 continue
+            if getattr(ref, phase) == getattr(edge, phase):
+                continue
             for field, value in getattr(ref, phase).items():
                 edge.check("pin", phase, field, value)
 
