@@ -61,7 +61,7 @@ EOF
 
 **[N2 完整 4×4 计算顶层](docs/stage-n2.md)、[三组 DSP 与游程编码器](docs/stage-baselines.md)和[第一轮候选筛选](docs/stage-round1.md)已完成。** [8b 原生存储](docs/stage-8b.md)已验证独立 Rust 端口，下一项是将存储语法、硬件图和镜像依赖接入编译器。
 
-[语言反馈清单](docs/language-feedback.md)跟踪 F01～F14。按[九类电路与两轮试验](docs/circuit-validation.md)检验普适性，8b 原生存储与 N3 分块卷积安排在两轮之间。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
+[语言反馈清单](docs/language-feedback.md)跟踪 F01～F20。[新增六项](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。按[九类电路与两轮试验](docs/circuit-validation.md)检验普适性，8b 原生存储与 N3 分块卷积安排在两轮之间。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
 
 - [RV32I 与总线](docs/rv32-plan.md)用 PicoRV32 和 Sail 对照。[Core32](examples/rv32/Core32.xdl) 已验证 38 种正常提交指令和 ECALL、EBREAK 两种外部停止行为，可[复测汇编、裸机 C 和随机程序](experiments/rv32/isa/README.md)。[XDL-SoC 计划](docs/rv32-plan.md#分步交付)覆盖机器态、外设、AHB-Lite 换总线、流水、AXI4 DMA、缓存和板级验证。
 - [CoreAxi](examples/axi_lite/CoreAxi.xdl) 用 AXI4-Lite 访问行为 RAM 和 MMIO。另可通过[九拍示例](experiments/axi_lite/README.md#从仓库根复测)观察 XDL 桥与从设备直连后的读清零与响应阻塞。
