@@ -69,6 +69,11 @@ def synth(work, target, top):
 
 
 def rtl_check(work, command, target, ports, rows, mapping):
+    interfaces = {} if ports.name == "AxiLoop" else {"": ports.name != "AxiDevice"}
+    return replay_rtl(work, command, target, ports, rows, mapping, TOPS[ports.name][1], interfaces)
+
+
+def replay_rtl(work, command, target, ports, rows, mapping, graph, interfaces):
     top = ports.name
     rtl = success(invoke(work, command, "--emit", target))
     digest = sha256(rtl.encode()).hexdigest()
@@ -78,7 +83,7 @@ def rtl_check(work, command, target, ports, rows, mapping):
     simulate(work, ports, rows, target)
     module = synth(work, target, top)
     hierarchy = json.loads((work / "hierarchy.json").read_text())["modules"]
-    check_hierarchy(hierarchy, TOPS[top][1], netlist=True)
+    check_hierarchy(hierarchy, graph, netlist=True)
     check_ports(hierarchy[top], ports.inputs, ports.outputs)
     check_ports(module, ports.inputs, ports.outputs)
     cells = [cell["type"] for cell in module["cells"].values()]
@@ -86,8 +91,8 @@ def rtl_check(work, command, target, ports, rows, mapping):
         raise ValueError(f"{top}: unexpected latch")
     result = dict(sha256=digest, rtl_bytes=len(rtl.encode()), cells=len(cells),
                   flip_flops=sum("DFF" in kind for kind in cells))
-    if top != "AxiLoop":
-        result["structure"] = protocol.structural(module, master=top != "AxiDevice")
+    if interfaces:
+        result["structure"] = protocol.structural_ports(module, interfaces)
     write_dut(work, (work / "netlist.v").read_text(), "v")
     simulate(work, ports, rows, "v")
     return result

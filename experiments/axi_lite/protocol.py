@@ -123,24 +123,33 @@ _REGISTER = re.compile(r"\$_(DFF_[PN]|DFFE_[PN]{2}|SDFF_[PN]{2}[01]|SDFFC?E_[PN]
 
 def structural(module, *, master):
     """Check every AXI input bit against every AXI output in a flat Yosys netlist."""
+    return structural_ports(module, {"": master})
+
+
+def _pins(interfaces):
+    for prefix, master in interfaces.items():
+        for ch, fields in PAYLOAD.items():
+            for pin, width in {**fields, ch + "valid": 1, ch + "ready": 1}.items():
+                outgoing = ((ch not in NEEDS) == master) != pin.endswith("ready")
+                yield prefix + pin, width, outgoing
+
+
+def structural_ports(module, interfaces):
+    """A prefix maps to True for a master. Also check paths between interfaces."""
     sources, sinks = [], []
     output_bits = 0
-    for ch, fields in PAYLOAD.items():
-        for pin, width in {**fields, ch + "valid": 1, ch + "ready": 1}.items():
-            outgoing = (ch not in NEEDS) == master
-            if pin.endswith("ready"):
-                outgoing = not outgoing
-            expected = "output" if outgoing else "input"
-            port = module["ports"].get(pin, {})
-            if port.get("direction") != expected or len(port.get("bits", [])) != width:
-                raise ValueError(f"{pin}: expected {expected} width {width}")
-            if outgoing:
-                output_bits += width
-            for i, bit in enumerate(port["bits"]):
-                if isinstance(bit, int):
-                    (sinks if outgoing else sources).append((bit, f"{pin}[{i}]"))
-                elif not outgoing or bit not in ("0", "1"):
-                    raise ValueError(f"{pin}[{i}]: unexpected net {bit}")
+    for pin, width, outgoing in _pins(interfaces):
+        expected = "output" if outgoing else "input"
+        port = module["ports"].get(pin, {})
+        if port.get("direction") != expected or len(port.get("bits", [])) != width:
+            raise ValueError(f"{pin}: expected {expected} width {width}")
+        if outgoing:
+            output_bits += width
+        for i, bit in enumerate(port["bits"]):
+            if isinstance(bit, int):
+                (sinks if outgoing else sources).append((bit, f"{pin}[{i}]"))
+            elif not outgoing or bit not in ("0", "1"):
+                raise ValueError(f"{pin}[{i}]: unexpected net {bit}")
 
     edges = defaultdict(set)
     registers = 0
