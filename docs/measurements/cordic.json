@@ -1,0 +1,344 @@
+{
+  "design": {
+    "hardware": {
+      "gates": {
+        "bytes": 405088,
+        "cells": 979,
+        "flops": 74,
+        "sha256": "ef8c81ca06707fadb187551fb439d0d677295a6dbe9d4a2be076c15622f20016"
+      },
+      "rtlil": {
+        "bytes": 31002,
+        "cells": 1237,
+        "flops": 74,
+        "sha256": "57f27f44550f0787bb2425a01cf899e3ad3df9862482ef4487281a18947abfd1"
+      },
+      "sv": {
+        "bytes": 4549,
+        "cells": 1237,
+        "flops": 74,
+        "sha256": "70ae0298a585fb38712c99172b17f66717ba2e9fc051e7907f42ee9b0958c76b"
+      },
+      "v": {
+        "bytes": 6856,
+        "cells": 1237,
+        "flops": 74,
+        "sha256": "30b5d9517144cdd8d28297f8d7b08d787dc3dce75bb71e28159215aebbf5fa6e"
+      }
+    },
+    "mapping": {
+      "children": 2,
+      "locations": {
+        "gates": 3512,
+        "rtlil": 288,
+        "sv": 109,
+        "v": 136
+      },
+      "registers": 5,
+      "sources": {
+        "Cordic.xdl": "a7670a109995864a4426b64a93697adf83becc1c1e43aec6afab6fe47610e12b",
+        "CordicShift.xdl": "1e9b9917ab1f8cffb3a0082bcf5e81d67531da7b8bc495c1125db6170c469bda"
+      },
+      "state_bits": 74
+    },
+    "vectors_sha256": "370efa4ab7ef4eeb2e3f626acf8d51ef9bea45afd12001cd08856c77c303c571"
+  },
+  "details": {
+    "accepted": 301,
+    "angles": [
+      2097152,
+      1238021,
+      654136,
+      332050,
+      166669,
+      83416,
+      41718,
+      20860,
+      10430,
+      5215,
+      2608,
+      1304,
+      652,
+      326,
+      163,
+      81
+    ],
+    "completions": 298,
+    "distinct_phases": 297,
+    "iterations": 16,
+    "limit_lsb": 2,
+    "max_error": {
+      "cosine": {
+        "lsb": "1.323240812",
+        "phase": 9828
+      },
+      "sine": {
+        "lsb": "1.418501271",
+        "phase": 31656
+      }
+    },
+    "reciprocal_gain": 636751,
+    "resets": 5
+  },
+  "engines": {
+    "interpreter": "232babbb93233e252a441bf3c175ea0cd653c1c623266ae838d1ba38c9ad038f",
+    "orc": "cb4d758e5420797db1faa0807adc3b0448c642dddc4c2f74bff8a3d999967eb6"
+  },
+  "faults": {
+    "early": {
+      "diagnostic": [
+        51,
+        27
+      ],
+      "first_difference": [
+        17,
+        "after",
+        "valid_out",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 405088,
+          "cells": 978,
+          "flops": 74,
+          "sha256": "fac4a96c601bfc2a63d9d592b8adbe3282eec86f6d70ab779605e4fb2468a024"
+        },
+        "rtlil": {
+          "bytes": 31002,
+          "cells": 1236,
+          "flops": 74,
+          "sha256": "f99db70a329726730030378e8b8b8e8bde6232ab1a0f745919053ce41f904b0c"
+        },
+        "sv": {
+          "bytes": 4549,
+          "cells": 1236,
+          "flops": 74,
+          "sha256": "0db229a2d48eea8db4be6b809028f6bdee23b634033fdb229b1e87b4b6524597"
+        },
+        "v": {
+          "bytes": 6856,
+          "cells": 1236,
+          "flops": 74,
+          "sha256": "49a1bd621dec1f24e6fc2963f0e4a1120a6ab9557aa9b5f0e2f1ae7c25dec3ae"
+        }
+      },
+      "line": 49,
+      "source": "Cordic.xdl"
+    },
+    "gain": {
+      "diagnostic": [
+        55,
+        23
+      ],
+      "first_difference": [
+        2,
+        "after",
+        "dbg_x",
+        636751,
+        1048576
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 405088,
+          "cells": 937,
+          "flops": 74,
+          "sha256": "ddfe6077f60004ee087c2ffbed9da1f94e7587963ba87679b6786bb9d4b9eea2"
+        },
+        "rtlil": {
+          "bytes": 31002,
+          "cells": 1235,
+          "flops": 74,
+          "sha256": "9a58dea5967729618680dc67f2fbfb9e48cc4675bc63e23a6d4f8b96b020a2de"
+        },
+        "sv": {
+          "bytes": 4550,
+          "cells": 1235,
+          "flops": 74,
+          "sha256": "e722ebbb06c7e1905edaccfe4fc5f0d168921ef652a55dcc163894e90d9dc9c3"
+        },
+        "v": {
+          "bytes": 6857,
+          "cells": 1235,
+          "flops": 74,
+          "sha256": "b7979a26b540725e316207b2bcd14b8ed4381f5ffda0ca0984f73b6a7e098db5"
+        }
+      },
+      "line": 20,
+      "source": "Cordic.xdl"
+    },
+    "logical": {
+      "diagnostic": [
+        55,
+        23
+      ],
+      "first_difference": [
+        7,
+        "after",
+        "dbg_x",
+        1047779,
+        785635
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 405396,
+          "cells": 988,
+          "flops": 74,
+          "sha256": "3e593b8d19ba36d34f9055b637c6970c9d5c9a198161578f843a21659942b519"
+        },
+        "rtlil": {
+          "bytes": 31333,
+          "cells": 1245,
+          "flops": 74,
+          "sha256": "c332f4a8e9d2caafd8571b4a610bbb3ad642d13a3b402ed0f9bf2dbc5da5bd92"
+        },
+        "sv": {
+          "bytes": 4558,
+          "cells": 1245,
+          "flops": 74,
+          "sha256": "4c5cc9105ebd9f97c2d616049e20602533a8cdbe36d6a2a17e855558cbaedefa"
+        },
+        "v": {
+          "bytes": 6865,
+          "cells": 1245,
+          "flops": 74,
+          "sha256": "9258eb23b5cbe52a982a68d3cf97fb078936d5847146bbf8ad289052fa39b758"
+        }
+      },
+      "line": 3,
+      "source": "CordicShift.xdl"
+    },
+    "quadrant": {
+      "diagnostic": [
+        56,
+        23
+      ],
+      "first_difference": [
+        19,
+        "after",
+        "dbg_y",
+        3557553,
+        636751
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 405044,
+          "cells": 968,
+          "flops": 74,
+          "sha256": "e3dd9213bcc45f77f52dc87661c8e0421052b6d99ff07d6bea6738ffaa7d6d75"
+        },
+        "rtlil": {
+          "bytes": 31000,
+          "cells": 1236,
+          "flops": 74,
+          "sha256": "df166840c1fcd8754ccca8aae852e00cdffce9d9f9b3331abae625445a39aa61"
+        },
+        "sv": {
+          "bytes": 4547,
+          "cells": 1236,
+          "flops": 74,
+          "sha256": "f1c63c2c1fd8614b6add25af3b639b87affabf037c2e4e43955a762391a45665"
+        },
+        "v": {
+          "bytes": 6854,
+          "cells": 1236,
+          "flops": 74,
+          "sha256": "846f3a68ba822e5c62a670ceae08e2f6a2fa06c8c4af5a69dad11f386cebaf40"
+        }
+      },
+      "line": 23,
+      "source": "Cordic.xdl"
+    },
+    "reverse": {
+      "diagnostic": [
+        56,
+        23
+      ],
+      "first_difference": [
+        3,
+        "after",
+        "dbg_y",
+        636751,
+        3557553
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 405081,
+          "cells": 979,
+          "flops": 74,
+          "sha256": "de14e4d469871297df9fec11cf860c10814677e6396f623e9100d1888ee92a53"
+        },
+        "rtlil": {
+          "bytes": 31002,
+          "cells": 1214,
+          "flops": 74,
+          "sha256": "2005d59226e43515c3e2104dc1565dc2a4d95173918105982eb7d370bbf2956b"
+        },
+        "sv": {
+          "bytes": 4549,
+          "cells": 1214,
+          "flops": 74,
+          "sha256": "e52d83c4f1dbd3c06b16bad79fcc4a6794e26370648ca00a415e978beee27508"
+        },
+        "v": {
+          "bytes": 6856,
+          "cells": 1214,
+          "flops": 74,
+          "sha256": "437ba7df264a23587ebf48af7c974060c15bc78565d9afec0379cf7fccb18b19"
+        }
+      },
+      "line": 42,
+      "source": "Cordic.xdl"
+    },
+    "skip": {
+      "diagnostic": [
+        54,
+        26
+      ],
+      "first_difference": [
+        9,
+        "after",
+        "dbg_step",
+        7,
+        8
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 408661,
+          "cells": 987,
+          "flops": 74,
+          "sha256": "d1d04b9ec4e6bba6ef2c815ed9fad4e532859f6ca349e1150b80ae007343af29"
+        },
+        "rtlil": {
+          "bytes": 31591,
+          "cells": 1244,
+          "flops": 74,
+          "sha256": "e803fc063cbcea2dff89cd27992e0246754f1f72581926903b32b66b26cbf532"
+        },
+        "sv": {
+          "bytes": 4576,
+          "cells": 1244,
+          "flops": 74,
+          "sha256": "26adc071e82a8a6922c163ad7b348de2095519735cbdaaf6316ceb1cb885cee1"
+        },
+        "v": {
+          "bytes": 6883,
+          "cells": 1244,
+          "flops": 74,
+          "sha256": "88a4cb0ace5fc7f52a16c44df650b1240fd96fee4dea294f7918b6c29f1bb736"
+        }
+      },
+      "line": 45,
+      "source": "Cordic.xdl"
+    }
+  },
+  "paths": 10,
+  "samples": 5245,
+  "seed": 2026122602,
+  "tools": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ],
+  "top": "Cordic"
+}
