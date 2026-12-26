@@ -1,0 +1,34 @@
+// Row-major packed matrices. C[3][3] commits on the edge AFTER done rises.
+module TinyTpu(
+    in clk: clock, in rst_n: reset, in start: bit @core,
+    in a_in: uint[128] @core, in b_in: uint[128] @core,
+    out c_buf: uint[512] @core, out done: bit @core,
+    out dbg_fsm_state: uint[3] @core,
+    out dbg_weight: uint[128] @core, out dbg_act: uint[128] @core,
+    out dbg_psum: uint[512] @core,
+    out dbg_west: uint[32] @core, out dbg_south: uint[128] @core
+) {
+    domain core = rising(clk) reset async low(rst_n)
+    sync core {
+        inst inputs4 = Input4(clk = clk, rst_n = rst_n, start = start,
+                              a_in = a_in, b_in = b_in)
+        inst ctrl = Controller4(clk = clk, rst_n = rst_n, start = start,
+                                a_buf = inputs4.a_buf, b_buf = inputs4.b_buf)
+        inst array4 = Array4(clk = clk, rst_n = rst_n,
+                             load_weight = ctrl.load_weight,
+                             weight_col = ctrl.weight_col, act_west = ctrl.act_west)
+        inst results = Result4(clk = clk, rst_n = rst_n,
+                               fsm_state = ctrl.fsm_state, stream_cyc = ctrl.stream_cyc,
+                               drain_cyc = ctrl.drain_cyc, done = ctrl.done,
+                               psum_south = array4.psum_south)
+
+        drive c_buf = results.c_buf
+        drive done = ctrl.done
+        drive dbg_fsm_state = ctrl.fsm_state
+        drive dbg_weight = array4.dbg_weight
+        drive dbg_act = array4.dbg_act
+        drive dbg_psum = array4.dbg_psum
+        drive dbg_west = ctrl.act_west
+        drive dbg_south = array4.psum_south
+    }
+}
