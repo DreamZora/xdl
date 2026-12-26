@@ -1,0 +1,77 @@
+// RV32 M-only subset. Direct trap vector, IALIGN=32, no asynchronous sources.
+// Decode is combinational. Only a retired instruction may access a CSR.
+module MachineCsr(
+    in clk: clock, in rst: bit,
+    in insn: uint[32], in src: uint[32], in commit: bit, in enter: bit,
+    in trap_pc: uint[32], in trap_cause: uint[32], in trap_value: uint[32],
+    out csr_op: bit, out legal: bit, out is_mret: bit, out old_value: uint[32],
+    out csr_read: bit, out csr_write: bit,
+    out mstatus: uint[32], out mtvec: uint[32], out mscratch: uint[32],
+    out mepc: uint[32], out mcause: uint[32], out mtval: uint[32]
+) {
+    sync rising(clk) reset high(rst) {
+        reg mie: bit = 0
+        reg mpie: bit = 0
+        reg vector: uint[32] = 2147483648
+        reg scratch: uint[32] = 0
+        reg epc: uint[32] = 0
+        reg cause: uint[32] = 0
+        reg tval: uint[32] = 0
+
+        let index = slice(insn, 31, 20)
+        let status_sel = index == 768   // 0x300
+        let vector_sel = index == 773   // 0x305
+        let scratch_sel = index == 832  // 0x340
+        let epc_sel = index == 833
+        let cause_sel = index == 834
+        let tval_sel = index == 835
+        let hart_sel = index == 3860    // 0xf14, read-only zero
+        let writable = status_sel | vector_sel | scratch_sel | epc_sel | cause_sel | tval_sel
+        let op = slice(insn, 13, 12)
+        let csr = (slice(insn, 6, 0) == 115) & (op != 0)
+        let returning = insn == 807403635  // 0x30200073
+        let replace = op == 1
+        let source = slice(insn, 19, 15)
+        // Suppression depends on the encoded register index, not its value.
+        let write_intent = replace | (source != 0)
+        let read_intent = !replace | (slice(insn, 11, 7) != 0)
+        let valid = csr & (writable | (hart_sel & !write_intent))
+        let access = commit & !enter & valid
+        let update = access & write_intent
+
+        let zeros = insn & 0
+        let status = (zeros | 6144) | (mie ? 8 : zeros) | (mpie ? 128 : zeros)
+        let current = status_sel ? status : vector_sel ? vector :
+                      scratch_sel ? scratch : epc_sel ? epc :
+                      cause_sel ? cause : tval_sel ? tval : 0
+        let operand = bit_at(insn, 14) ? cat(slice(zeros, 26, 0), source) :
+                      (source == 0) ? 0 : src
+        let data = replace ? operand : (op == 2) ? (current | operand) :
+                   (current & (operand ^ 4294967295))
+
+        // MPP is fixed at M. Entry pushes MIE onto MPIE, MRET restores it.
+        next mie = enter ? 0 : (commit & returning) ? mpie :
+                   (update & status_sel) ? bit_at(data, 3) : mie
+        next mpie = enter ? mie : (commit & returning) ? 1 :
+                    (update & status_sel) ? bit_at(data, 7) : mpie
+        next vector = (update & vector_sel) ? (data & 4294967292) : vector
+        next scratch = (update & scratch_sel) ? data : scratch
+        next epc = enter ? (trap_pc & 4294967292) :
+                   (update & epc_sel) ? (data & 4294967292) : epc
+        next cause = enter ? trap_cause : (update & cause_sel) ? data : cause
+        next tval = enter ? trap_value : (update & tval_sel) ? data : tval
+
+        drive csr_op = csr
+        drive legal = valid
+        drive is_mret = returning
+        drive old_value = valid ? current : 0
+        drive csr_read = access & read_intent
+        drive csr_write = update
+        drive mstatus = status
+        drive mtvec = vector
+        drive mscratch = scratch
+        drive mepc = epc
+        drive mcause = cause
+        drive mtval = tval
+    }
+}
