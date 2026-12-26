@@ -1,0 +1,187 @@
+// RV32I with machine-mode traps and interrupts. One split request/response port for code and data.
+module IrqCore32(
+    in clk: clock, in rst: bit,
+    in msip: bit, in mtip: bit, in meip: bit,
+    out req_valid: bit, in req_ready: bit, out fetch: bit,
+    out addr: uint[32], out write_en: bit, out size_code: uint[2],
+    out strb: uint[4], out wdata: uint[32],
+    in rsp_valid: bit, out rsp_ready: bit, in rsp_error: bit, in rdata: uint[32],
+    out retire: bit, out pc: uint[32], out insn: uint[32], out next_pc: uint[32],
+    out rd_we: bit, out rd: uint[5], out rd_data: uint[32],
+    out mem_addr: uint[32], out rmask: uint[4], out wmask: uint[4],
+    out mem_data: uint[32], out fault: uint[3],
+    out trap: bit, out csr_read: bit, out csr_write: bit,
+    out mstatus: uint[32], out mtvec: uint[32], out mscratch: uint[32],
+    out mepc: uint[32], out mcause: uint[32], out mtval: uint[32],
+    out mie: uint[32], out mip: uint[32], out interrupt: bit
+) {
+    const FETCH = 0
+    const FETCH_WAIT = 1
+    const DECODE = 2
+    const EXECUTE = 3
+    const ACCESS = 4
+    const ACCESS_WAIT = 5
+    const WRITEBACK = 6
+    const ENTER = 7
+
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[3] = FETCH
+        reg ip: uint[32] = 2147483648
+        reg instruction: uint[32] = 0
+        reg lhs: uint[32] = 0
+        reg rhs: uint[32] = 0
+        reg result: uint[32] = 0
+        reg pending_cause: uint[32] = 0
+        reg pending_value: uint[32] = 0
+
+        reg held_fetch: bit = 0
+
+        let at_fetch = phase == FETCH
+        let fetch_wait = phase == FETCH_WAIT
+        let decoding = phase == DECODE
+        let executing = phase == EXECUTE
+        let accessing = phase == ACCESS
+        let data_wait = phase == ACCESS_WAIT
+        let wb = phase == WRITEBACK
+        let exception = phase == ENTER
+
+        // Only a fresh instruction boundary may take an interrupt. Once an
+        // offer stalls, hold it through acceptance and finish the instruction.
+        inst csr = IrqCsr(clk = clk, rst = rst, insn = instruction, src = lhs,
+                          commit = wb, exception = exception, boundary = at_fetch & !held_fetch,
+                          msip = msip, mtip = mtip, meip = meip, trap_pc = ip,
+                          trap_cause = pending_cause, trap_value = pending_value)
+        let fetching = at_fetch & !csr.interrupt
+        let entering = exception | csr.interrupt
+
+        // Decode32 has already checked funct3/funct7 and reserved encodings.
+        // Group by kind before interpreting the overlapping instruction fields.
+        inst dec = Decode32(insn = instruction)
+        inst imm = Imm32(insn = instruction)
+        let kind = dec.kind
+        let lui = kind == 1
+        let auipc = kind == 2
+        let jal = kind == 3
+        let jalr = kind == 4
+        let branch = !(kind < 5) & (kind < 11)
+        let load = !(kind < 11) & (kind < 16)
+        let store = !(kind < 16) & (kind < 19)
+        let immediate_op = !(kind < 19) & (kind < 28)
+        let register_op = !(kind < 28) & (kind < 38)
+        let fence = kind == 38
+        let ecall = kind == 39
+        let ebreak = kind == 40
+        let jump = jal | jalr
+        let memory = load | store
+        let arithmetic = immediate_op | register_op
+        let writes = csr.legal | lui | auipc | jump | load | arithmetic
+        // Single outstanding transfer, no store buffer. FENCE has no deferred work.
+        let normal = csr.is_mret | writes | store | branch | fence
+        let writeback_en = wb & writes & (dec.rd != 0)
+
+        // Addresses use ADD regardless of the load/store width. Only SUB,
+        // SRA and SRAI use the alternate ALU function bit.
+        let alternate = (kind == 29) | (kind == 35) | (kind == 27)
+        let function_code = cat(alternate, slice(instruction, 14, 12))
+        inst alu = Alu32(a = lhs, b = register_op ? rhs : imm.imm,
+                         op = arithmetic ? function_code : 0)
+
+        let equal = lhs == rhs
+        let signed_lt = (lhs ^ 2147483648) < (rhs ^ 2147483648)
+        let unsigned_lt = lhs < rhs
+        let condition = (kind == 5) ? equal : (kind == 6) ? !equal :
+                        (kind == 7) ? signed_lt : (kind == 8) ? !signed_lt :
+                        (kind == 9) ? unsigned_lt : !unsigned_lt
+        let taken = jump | (branch & condition)
+        let relative = ip +% imm.imm
+        let fallthrough = ip +% 4
+        let target = jalr ? (alu.y & 4294967294) : relative
+        let successor = csr.is_mret ? csr.mepc : taken ? target : fallthrough
+        // All B/J immediates are even and JALR clears bit zero.
+        let bad_target = taken & bit_at(target, 1)
+
+        // Keep the response word in result. The register view is extended,
+        // the memory observation stays in its original byte lanes.
+        let size = slice(instruction, 13, 12)
+        inst lane = Lane32(offset = slice(alu.y, 1, 0), size = size,
+                           unsigned_load = bit_at(instruction, 14),
+                           word = result, store_data = rhs)
+        let byte0 = bit_at(lane.byte_en, 0) ? slice(result, 7, 0) : 0
+        let byte1 = bit_at(lane.byte_en, 1) ? slice(result, 15, 8) : 0
+        let byte2 = bit_at(lane.byte_en, 2) ? slice(result, 23, 16) : 0
+        let byte3 = bit_at(lane.byte_en, 3) ? slice(result, 31, 24) : 0
+        let read_data = cat(cat(byte3, byte2), cat(byte1, byte0))
+        // Sample the live mip read at retirement, including any input change
+        // since EXECUTE. Integer writeback and the CSR update share this edge.
+        let value = csr.legal ? csr.old_value : load ? lane.load : result
+        inst regs = RegFile(clk = clk, rst = rst, we = writeback_en, rd = dec.rd,
+                            wd = value, rs1 = dec.rs1, rs2 = dec.rs2)
+
+        let bad_addr = memory & !lane.aligned
+        let reject = !normal | bad_target | bad_addr
+        let bus_error = (fetch_wait | data_wait) & rsp_valid & rsp_error
+        let requesting = fetching | accessing
+        let computed = lui ? imm.imm : auipc ? relative : jump ? fallthrough : alu.y
+
+        next held_fetch = fetching & !req_ready
+        next lhs = decoding ? regs.q1 : lhs
+        next rhs = decoding ? regs.q2 : rhs
+        next phase =
+            fetching ? (req_ready ? FETCH_WAIT : FETCH) :
+            fetch_wait ? (!rsp_valid ? FETCH_WAIT : (rsp_error ? ENTER : DECODE)) :
+            decoding ? EXECUTE :
+            executing ? (reject ? ENTER : (memory ? ACCESS : WRITEBACK)) :
+            accessing ? (req_ready ? ACCESS_WAIT : ACCESS) :
+            data_wait ? (!rsp_valid ? ACCESS_WAIT : (rsp_error ? ENTER : WRITEBACK)) :
+            FETCH
+        // Preserve the effective byte address even for an aligned AXI word
+        // transaction. A fetch fault has no valid instruction word.
+        next pending_cause = bus_error ? (fetch_wait ? 1 : store ? 7 : 5) :
+                             (executing & reject) ? (ecall ? 11 : ebreak ? 3 :
+                             bad_target ? 0 : bad_addr ? (store ? 6 : 4) : 2) :
+                             pending_cause
+        next pending_value = bus_error ? (fetch_wait ? ip : alu.y) :
+                             (executing & reject) ? (ecall ? 0 : ebreak ? ip :
+                             bad_target ? target : bad_addr ? alu.y : instruction) :
+                             pending_value
+        next ip = entering ? csr.mtvec : wb ? successor : ip
+        next instruction = (fetch_wait & rsp_valid) ? (rsp_error ? 0 : rdata) : instruction
+        next result = (data_wait & rsp_valid & !rsp_error & load) ? rdata :
+                      executing ? computed : result
+
+        drive req_valid = requesting
+        drive fetch = fetching
+        drive addr = fetching ? ip : accessing ? alu.y : 0
+        drive write_en = accessing & store
+        drive size_code = fetching ? 2 : accessing ? size : 0
+        drive strb = fetching ? 15 : accessing ? lane.byte_en : 0
+        drive wdata = (accessing & store) ? lane.wdata : 0
+        drive rsp_ready = fetch_wait | data_wait
+
+        // All observations are sampled before the writeback edge.
+        drive retire = wb
+        drive pc = (wb | entering) ? ip : 0
+        drive insn = (wb | exception) ? instruction : 0
+        drive next_pc = wb ? successor : 0
+        drive rd_we = writeback_en
+        drive rd = writeback_en ? dec.rd : 0
+        drive rd_data = writeback_en ? value : 0
+        drive mem_addr = (wb & memory) ? alu.y : 0
+        drive rmask = (wb & load) ? lane.byte_en : 0
+        drive wmask = (wb & store) ? lane.byte_en : 0
+        drive mem_data = (wb & load) ? read_data : (wb & store) ? lane.wdata : 0
+        drive fault = 0
+        drive trap = entering
+        drive interrupt = csr.interrupt
+        drive mie = csr.mie
+        drive mip = csr.mip
+        drive csr_read = csr.csr_read
+        drive csr_write = csr.csr_write
+        drive mstatus = csr.mstatus
+        drive mtvec = csr.mtvec
+        drive mscratch = csr.mscratch
+        drive mepc = csr.mepc
+        drive mcause = csr.mcause
+        drive mtval = csr.mtval
+    }
+}

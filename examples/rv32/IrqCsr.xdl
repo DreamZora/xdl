@@ -1,0 +1,98 @@
+// RV32 M-only subset. Direct trap vector, IALIGN=32, three synchronous interrupt inputs.
+// Decode is combinational. Only a retired instruction may access a CSR.
+module IrqCsr(
+    in clk: clock, in rst: bit,
+    in insn: uint[32], in src: uint[32], in commit: bit, in exception: bit,
+    in boundary: bit, in msip: bit, in mtip: bit, in meip: bit,
+    in trap_pc: uint[32], in trap_cause: uint[32], in trap_value: uint[32],
+    out csr_op: bit, out legal: bit, out is_mret: bit, out old_value: uint[32],
+    out csr_read: bit, out csr_write: bit,
+    out mstatus: uint[32], out mtvec: uint[32], out mscratch: uint[32],
+    out mepc: uint[32], out mcause: uint[32], out mtval: uint[32],
+    out mie: uint[32], out mip: uint[32], out interrupt: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg global_ie: bit = 0
+        reg enables: uint[32] = 0
+        reg mpie: bit = 0
+        reg vector: uint[32] = 2147483648
+        reg scratch: uint[32] = 0
+        reg epc: uint[32] = 0
+        reg cause: uint[32] = 0
+        reg tval: uint[32] = 0
+
+        // The platform owns all three pending bits. CSR writes to mip are
+        // legal, with no effect on the state of the external sources.
+        let zeros = insn & 0
+        let pending = (msip ? 8 : zeros) | (mtip ? 128 : zeros) | (meip ? 2048 : zeros)
+        let enabled = pending & enables
+        let irq = boundary & global_ie & (enabled != 0)
+        let enter = exception | irq
+        // External, then software, then timer. Set bit 31 for an interrupt.
+        let irq_cause = bit_at(enabled, 11) ? (zeros | 2147483659) :
+                        bit_at(enabled, 3) ? (zeros | 2147483651) : (zeros | 2147483655)
+
+        let index = slice(insn, 31, 20)
+        let status_sel = index == 768   // 0x300
+        let enable_sel = index == 772   // 0x304
+        let pending_sel = index == 836  // 0x344
+        let vector_sel = index == 773   // 0x305
+        let scratch_sel = index == 832  // 0x340
+        let epc_sel = index == 833
+        let cause_sel = index == 834
+        let tval_sel = index == 835
+        let hart_sel = index == 3860    // 0xf14, read-only zero
+        let machine = status_sel | vector_sel | scratch_sel | epc_sel | cause_sel |
+                      tval_sel | enable_sel | pending_sel
+        let op = slice(insn, 13, 12)
+        let csr = (slice(insn, 6, 0) == 115) & (op != 0)
+        let returning = insn == 807403635  // 0x30200073
+        let replace = op == 1
+        let source = slice(insn, 19, 15)
+        // Suppression depends on the encoded register index, not its value.
+        let write_intent = replace | (source != 0)
+        let read_intent = !replace | (slice(insn, 11, 7) != 0)
+        let valid = csr & (machine | (hart_sel & !write_intent))
+        let access = commit & !enter & valid
+        let update = access & write_intent
+
+        let status = (zeros | 6144) | (global_ie ? 8 : zeros) | (mpie ? 128 : zeros)
+        let current = status_sel ? status : vector_sel ? vector :
+                      enable_sel ? enables : pending_sel ? pending :
+                      scratch_sel ? scratch : epc_sel ? epc :
+                      cause_sel ? cause : tval_sel ? tval : 0
+        let operand = bit_at(insn, 14) ? cat(slice(zeros, 26, 0), source) :
+                      (source == 0) ? 0 : src
+        let data = replace ? operand : (op == 2) ? (current | operand) :
+                   (current & (operand ^ 4294967295))
+
+        // MPP is fixed at M. Entry pushes MIE onto MPIE, MRET restores it.
+        next global_ie = enter ? 0 : (commit & returning) ? mpie :
+                   (update & status_sel) ? bit_at(data, 3) : global_ie
+        next mpie = enter ? global_ie : (commit & returning) ? 1 :
+                    (update & status_sel) ? bit_at(data, 7) : mpie
+        next enables = (update & enable_sel) ? (data & 2184) : enables
+        next vector = (update & vector_sel) ? (data & 4294967292) : vector
+        next scratch = (update & scratch_sel) ? data : scratch
+        next epc = enter ? (trap_pc & 4294967292) :
+                   (update & epc_sel) ? (data & 4294967292) : epc
+        next cause = exception ? trap_cause : irq ? irq_cause : (update & cause_sel) ? data : cause
+        next tval = exception ? trap_value : irq ? 0 : (update & tval_sel) ? data : tval
+
+        drive csr_op = csr
+        drive legal = valid
+        drive is_mret = returning
+        drive old_value = valid ? current : 0
+        drive csr_read = access & read_intent
+        drive csr_write = update
+        drive mie = enables
+        drive mip = pending
+        drive interrupt = irq
+        drive mstatus = status
+        drive mtvec = vector
+        drive mscratch = scratch
+        drive mepc = epc
+        drive mcause = cause
+        drive mtval = tval
+    }
+}
