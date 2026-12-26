@@ -41,4 +41,4 @@ cmp docs/measurements/rv32-r0.json "$work/result.json"
 
 [原始报告](../../docs/measurements/rv32-r0.json)保存版本、输入与结果散列、逐条提交和总线事件。两组 PicoRV32 重放分别用 84 拍与 92 拍，各 22 条提交与 Sail 及独立预期一致。每组两写一读，4 KiB 末态一致，退出字为 1。三类轨迹注入均在指定序号首次检出。另启用 [PicoRV32 内建故障](https://github.com/YosysHQ/picorv32/blob/ef203c2b0a3fb793280f5114941416c425c5b461/picorv32.v#L2020-L2024) `PICORV32_TESTBUG_004`。内存仍完全正确，首条 RVFI 记录中 x5 的值从 `0x80000000` 变为 `0x80000001`，第 0 条即报错。这一故障改变报告的写回值，未改变实际运算。
 
-本项只验收 R0 参考环境。XDL 核的实测范围另见 [R2](../../docs/stage-r2.md)。R0 未测试全部 RV32I 指令、异常、外设或总线。只取本程序需要的 RVFI 字段，没有进行形式证明、ISA 一致性认证或性能比较。
+本项只验收 R0 参考环境。XDL 核的实测范围另见 [R2](../../docs/stage-r2.md) 和 [R3](../../docs/stage-r3.md)。R0 未测试全部 RV32I 指令、异常、外设或总线。只取本程序需要的 RVFI 字段，没有进行形式证明、ISA 一致性认证或性能比较。

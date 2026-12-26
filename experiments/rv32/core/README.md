@@ -1,6 +1,6 @@
 # R2 多周期核的验收合同
 
-只覆盖 LUI、ADDI、ADD、BNE、LW、SW。固定小端、四字节对齐、32 个寄存器和复位地址 `0x80000000`。同一颗核换两份 4 KiB 镜像，按提交序号对照，外部环境在退出写的**提交沿**停机。处理器不识别程序、退出地址或预期结果。
+本套程序只覆盖 LUI、ADDI、ADD、BNE、LW、SW。当前核另有 [R3 基础指令验收](../isa/README.md)。自 R3 起，未支持的指令反例使用 FENCE.I，原 JAL 已转入正常回归。固定小端、四字节对齐、32 个寄存器和复位地址 `0x80000000`。同一颗核换两份 4 KiB 镜像，按提交序号对照，外部环境在退出写的**提交沿**停机。处理器不识别程序、退出地址或预期结果。
 
 - [R0 求和](../sum.S)使用同一份[已链接机器字](../contract.py)和[外部参考记录](../../../docs/measurements/rv32-r0.json)。22 条提交，五次循环，数据口依次写 15、读 15、写退出字 1。
 - [第二程序](variants.py)共 12 条提交。覆盖高寄存器、写 x0、模加回绕、负偏移、加载到 x0 仍应发读、前向分支跳过破坏哨兵的存储。两写两读。预期来自人工列举的路径，独立检查机器字、提交和末态。
@@ -37,7 +37,7 @@ python3 -m experiments.rv32 --pico "$PICO" --keep "$out/r0" --json "$out/r0.json
 python3 -m experiments.rv32.core.references --pico "$PICO"
 python3 -m experiments.rv32.core --compiler "$out/default" --orc "$out/jit" \
   --elf "$out/r0/sum.elf" --swaps --json "$out/r2.json"
-cmp docs/measurements/rv32-r2.json "$out/r2.json"
+cmp docs/measurements/rv32-r2-on-r3.json "$out/r2.json"
 ```
 
 - `--elf` 仅接受 R0 固定 ELF，重新用 `llvm-objcopy` 提取镜像，比较摘要和完整字节。[第二程序的外部复测](references.py)会在临时目录再次运行 R0，检查工具及配置，再链接第二组机器字。Sail 额外执行一条自循环验证最后的下一 PC，PicoRV32 测试台仅调整停止 PC。
@@ -45,4 +45,4 @@ cmp docs/measurements/rv32-r2.json "$out/r2.json"
 - [RTL 回放](rtl.py)使用预先展开的同组输入和沿前、沿后观察值。两种语言分别独立解析、检查模块源码位置、层次和端口，再用 Icarus 运行。各自经过 Yosys `synth -flatten -noabc`、环路和锁存检查后重放。检查全部端口，任何多出或缺失的请求都会失败。
 - `--orc` 指定支持 LLVM 的程序并显式选择 ORC，校验回报的引擎。`--swaps` 启用[常驻会话换程序](session.py)。报告内 `stalls` 是请求和响应两个方向的等待拍数，`data` 各项依次为操作、字节地址、传输字和错误标记，错误读的数据无架构含义。换构建时二进制摘要和工具版本可能不同，需先核对差异来源。
 
-[验收记录和限制](../../../docs/stage-r2.md)列出实测范围。
+[R2 原始结果](../../../docs/stage-r2.md)记录六条指令初版。上述命令核对[当前核的 R2 回归](../../../docs/measurements/rv32-r2-on-r3.json)。

@@ -1,0 +1,441 @@
+{
+  "r0_elf_sha256": "da1277f6977be400d101efff599c5bd8f4254dbccedb17d7bc593cd19aaa2f70",
+  "image_sha256": "aa57e1c37d8b4b179a267126d47e6551bf99f44afa98393264b291a28ebca781",
+  "input": "llvm-objcopy",
+  "sources": {
+    "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+    "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+    "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+    "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+    "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+    "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9"
+  },
+  "cases": {
+    "sum": {
+      "samples": 117,
+      "commits": 22,
+      "seed": 0,
+      "fault": 0,
+      "ram_sha256": "d1a11c3d0b3be12b6032cf96ec7e1adc7b494344b348508ea496e8d99a3516b0",
+      "requests": 25,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": [
+        [
+          "W",
+          2147483904,
+          15,
+          false
+        ],
+        [
+          "R",
+          2147483904,
+          15,
+          false
+        ],
+        [
+          "W",
+          2147483912,
+          1,
+          false
+        ]
+      ]
+    },
+    "sum_wait": {
+      "samples": 242,
+      "commits": 22,
+      "seed": 12992,
+      "fault": 0,
+      "ram_sha256": "d1a11c3d0b3be12b6032cf96ec7e1adc7b494344b348508ea496e8d99a3516b0",
+      "requests": 25,
+      "stalls": [
+        75,
+        50
+      ],
+      "data": [
+        [
+          "W",
+          2147483904,
+          15,
+          false
+        ],
+        [
+          "R",
+          2147483904,
+          15,
+          false
+        ],
+        [
+          "W",
+          2147483912,
+          1,
+          false
+        ]
+      ]
+    },
+    "edges": {
+      "samples": 69,
+      "commits": 12,
+      "seed": 0,
+      "fault": 0,
+      "ram_sha256": "cd4f81e7b2b2a32e051505c85fefce301ac3964b04736b97ed81af2ea1910de5",
+      "requests": 16,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": [
+        [
+          "W",
+          2147483904,
+          1,
+          false
+        ],
+        [
+          "R",
+          2147483908,
+          1437226410,
+          false
+        ],
+        [
+          "R",
+          2147483904,
+          1,
+          false
+        ],
+        [
+          "W",
+          2147483912,
+          1,
+          false
+        ]
+      ]
+    },
+    "edges_wait": {
+      "samples": 137,
+      "commits": 12,
+      "seed": 12992,
+      "fault": 0,
+      "ram_sha256": "cd4f81e7b2b2a32e051505c85fefce301ac3964b04736b97ed81af2ea1910de5",
+      "requests": 16,
+      "stalls": [
+        36,
+        32
+      ],
+      "data": [
+        [
+          "W",
+          2147483904,
+          1,
+          false
+        ],
+        [
+          "R",
+          2147483908,
+          1437226410,
+          false
+        ],
+        [
+          "R",
+          2147483904,
+          1,
+          false
+        ],
+        [
+          "W",
+          2147483912,
+          1,
+          false
+        ]
+      ]
+    },
+    "unsupported": {
+      "samples": 12,
+      "commits": 1,
+      "seed": 0,
+      "fault": 1,
+      "ram_sha256": "5b5e309febdfa429e14e1464b6e9d5cc52713b8e21e1d5de3d035df1b6cc532b",
+      "requests": 2,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": []
+    },
+    "illegal": {
+      "samples": 12,
+      "commits": 1,
+      "seed": 0,
+      "fault": 1,
+      "ram_sha256": "bc711b57ef909d3da0592ef1595f10e641ead6810f63009c65c8cb55aba2af46",
+      "requests": 2,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": []
+    },
+    "branch_align": {
+      "samples": 12,
+      "commits": 1,
+      "seed": 0,
+      "fault": 2,
+      "ram_sha256": "37d037ab7cd6032278d5188ce7cc0a2727664ef4b6ff41b65ee01e697196eab5",
+      "requests": 2,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": []
+    },
+    "load_align": {
+      "samples": 12,
+      "commits": 1,
+      "seed": 0,
+      "fault": 3,
+      "ram_sha256": "c7562256d23eeb4d90b97eaccaa880eecaea2c8b3f15cab70745341c2827315c",
+      "requests": 2,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": []
+    },
+    "store_align": {
+      "samples": 12,
+      "commits": 1,
+      "seed": 0,
+      "fault": 3,
+      "ram_sha256": "0f13723d90ad107f11ea85c4df3292978b4406728d75b8981a54d36bdb9aba55",
+      "requests": 2,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": []
+    },
+    "fetch_error": {
+      "samples": 10,
+      "commits": 1,
+      "seed": 0,
+      "fault": 4,
+      "ram_sha256": "fe9c74df93f37cd4a71d9847cbd7e416b05cd5e2c606b312db6fd92f0b75cad4",
+      "requests": 2,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": []
+    },
+    "load_error": {
+      "samples": 14,
+      "commits": 1,
+      "seed": 0,
+      "fault": 5,
+      "ram_sha256": "71f5c01e575dfd2f1455cdb95bafd55e76392bd4799864d2dadcc538cd8d72f6",
+      "requests": 3,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": [
+        [
+          "R",
+          2147483904,
+          3735928559,
+          true
+        ]
+      ]
+    },
+    "store_error": {
+      "samples": 14,
+      "commits": 1,
+      "seed": 0,
+      "fault": 5,
+      "ram_sha256": "e9ebe80c884a87eda15c1502a44786e327d57ccb3175883895feefb482a28587",
+      "requests": 3,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": [
+        [
+          "W",
+          2147483904,
+          0,
+          true
+        ]
+      ]
+    },
+    "not_taken": {
+      "samples": 12,
+      "commits": 1,
+      "seed": 0,
+      "fault": 1,
+      "ram_sha256": "93ad4b9524084b786fc168ad6b56477394065c0b65e920eaf8279f9e19247662",
+      "requests": 2,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": []
+    },
+    "cancel_store": {
+      "samples": 97,
+      "commits": 18,
+      "seed": 0,
+      "fault": 0,
+      "ram_sha256": "8a63f686ed65baf3aa6ce826615a557e9c1ac38004b29e4117c0081468a502ec",
+      "requests": 20,
+      "stalls": [
+        0,
+        0
+      ],
+      "data": [
+        [
+          "W",
+          2147483904,
+          15,
+          false
+        ]
+      ]
+    },
+    "cancel_request": {
+      "samples": 3,
+      "commits": 0,
+      "seed": 3,
+      "fault": 0,
+      "ram_sha256": "decedbd76131f93780910b50d26c0e51f8f3442e5412931e40bfbb97a27af419",
+      "requests": 0,
+      "stalls": [
+        1,
+        0
+      ],
+      "data": []
+    },
+    "cancel_response": {
+      "samples": 4,
+      "commits": 0,
+      "seed": 3,
+      "fault": 0,
+      "ram_sha256": "decedbd76131f93780910b50d26c0e51f8f3442e5412931e40bfbb97a27af419",
+      "requests": 1,
+      "stalls": [
+        1,
+        0
+      ],
+      "data": []
+    }
+  },
+  "samples": 779,
+  "vectors_sha256": "1b555bc300924c6246fcf9c077af435b88138f2c229cdbaf92fd03d82f6298c3",
+  "commits": 95,
+  "tools": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ],
+  "engines": {
+    "interpreter": {
+      "binary_sha256": "9adde434318ad0a55d9ee60d38bc621ba8024ebed3f2ad65d4aed21828d00e3f",
+      "samples": 779
+    },
+    "orc": {
+      "binary_sha256": "4ecb30e0d443c42acde17b9db260053c7efdbc7ed7f08139c577f629f9d969ef",
+      "samples": 779
+    }
+  },
+  "nodes": {
+    "Alu32": 180,
+    "Core32": 497,
+    "Decode32": 278,
+    "Imm32": 96,
+    "Lane32": 133,
+    "RegFile": 591
+  },
+  "rtl": {
+    "sv": {
+      "rtl_bytes": 24752,
+      "cells": 6564,
+      "flip_flops": 1163
+    },
+    "v": {
+      "rtl_bytes": 37081,
+      "cells": 6564,
+      "flip_flops": 1163
+    }
+  },
+  "mutations": {
+    "wrong_writeback": {
+      "source": "Core32.xdl:141",
+      "instance": "Core32",
+      "order": 0,
+      "pc": "0x80000000",
+      "insn": "0x800002b7",
+      "assembly": "lui   x5, 0x80000",
+      "memory": null,
+      "sample": 5,
+      "signal": "rd_data",
+      "expected": 2147483648,
+      "actual": 2147483649
+    },
+    "repeat_store": {
+      "source": "Core32.xdl:125",
+      "instance": "Core32",
+      "order": 18,
+      "pc": "0x80000018",
+      "insn": "0x1072a023",
+      "assembly": "sw    x7, 256(x5)",
+      "memory": [
+        "W",
+        2147483904,
+        15,
+        15
+      ],
+      "sample": 96,
+      "signal": "req_valid",
+      "expected": 0,
+      "actual": 1
+    }
+  },
+  "sessions": {
+    "interpreter": {
+      "requests": 101,
+      "replacements": 100,
+      "reused": 100,
+      "samples": 14242,
+      "order": [
+        "sum",
+        "edges",
+        "sum_wait",
+        "edges_wait"
+      ],
+      "artifacts": [
+        "ir",
+        "v",
+        "sv",
+        "timing"
+      ]
+    },
+    "orc": {
+      "requests": 101,
+      "replacements": 100,
+      "reused": 100,
+      "samples": 14242,
+      "order": [
+        "sum",
+        "edges",
+        "sum_wait",
+        "edges_wait"
+      ],
+      "artifacts": [
+        "ir",
+        "v",
+        "sv",
+        "timing"
+      ]
+    }
+  }
+}
