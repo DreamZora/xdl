@@ -60,7 +60,9 @@ EOF
 
 [双 RTL 映射前置](docs/stage-rtl-map.md)、[展开限额复测](docs/scale-baseline.md)、[R4a AXI4-Lite](docs/stage-r4a.md)、[R4b 参数化互连](docs/stage-r4b.md)、[R4c 单时钟 MCU](docs/stage-r4c.md)、[R6a.1 机器态与同步陷阱](docs/stage-r6a1.md)、[R6a.2 中断驱动系统](docs/stage-r6a2.md)和 [8a 四种输出对照](docs/stage-8a.md)已完成。可[生成百实例互连](experiments/interconnect/README.md#从仓库根复测)、[运行七外设轮询固件](experiments/mcu/README.md#从仓库根复测)、[复测异常处理和 MRET](experiments/machine/README.md#从仓库根复测)、[对照中断与轮询](experiments/interrupts/README.md#从仓库根复测)或[复测千实例集中器](experiments/irq_scale/README.md#从仓库根复测)。
 
-**[N2 完整 4×4 计算顶层](docs/stage-n2.md)、[三组 DSP 与游程编码器](docs/stage-baselines.md)和[第一轮候选筛选](docs/stage-round1.md)已完成。** [8b 原生存储](docs/stage-8b.md)已通过 66 组元件和十组 MCU 固件复测。[N3 分块卷积](docs/stage-n3.md)已逐拍验证三组完整卷积、图像窗口和带 FIFO 的游程编码器。可[导出 12 文件工程](experiments/conv/README.md)重放。下一项是[第二轮候选预登记](docs/circuit-validation.md#两轮试验怎样衔接)。
+**[N2 完整 4×4 计算顶层](docs/stage-n2.md)、[三组 DSP 与游程编码器](docs/stage-baselines.md)和[第一轮候选筛选](docs/stage-round1.md)已完成。** [8b 原生存储](docs/stage-8b.md)已通过 66 组元件和十组 MCU 固件复测。[N3 分块卷积](docs/stage-n3.md)已逐拍验证三组完整卷积、图像窗口和带 FIFO 的游程编码器。可[导出 12 文件工程](experiments/conv/README.md)重放。[第二轮候选筛选](docs/stage-round2.md)已完成十项公开对照，正式编译器和库接口保持不变。
+
+[R5.1](experiments/r5/README.md)已固定 AXI4-Lite 系统的轮询与中断两套固件对照。下一项是 [R5.2 AHB-Lite 独立验证](docs/rv32-plan.md#r5-换总线的验收顺序)，后续再接回相同的核、存储和外设。
 
 [语言反馈清单](docs/language-feedback.md)跟踪 F01～F20。[新增六项](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。按[九类电路与两轮试验](docs/circuit-validation.md)检验普适性，[N3 复核](docs/language-feedback.md#n3-的复核结果)记录数值边界、银行复制、停顿和跨帧漏检。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
 

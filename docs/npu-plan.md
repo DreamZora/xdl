@@ -2,7 +2,7 @@
 
 **[N0 参考环境](../experiments/tiny_tpu/README.md)已在 Verilator 验收。[N1a 同步乘加与两级传递](../experiments/mac/README.md)、[N1b.1 同钟父子异步复位](stage-n1b1.md)和 [N1b.2 上游 PE 与两种相邻连接](stage-n1b2.md)已在 XDL 验收。[N2 完整 4×4 计算顶层](stage-n2.md)已通过上游与四种输出对照。** 首个目标是用多文件 XDL 复刻 tinycomputers/tiny-tpu 的完整计算顶层，逐拍对照上游 SystemVerilog。再把它接到[自研 RV32I 系统](rv32-plan.md)，由固件调度一次分块卷积。第二个目标用 NVDLA 的实际工作负载检验更大的存储和控制逻辑。三个结果各自签收。
 
-按[主路线图](roadmap.md#实施顺序与依赖)，[DSP 与变长输出](stage-baselines.md)已验收。连同完整阵列与 MCU 完成[第一轮筛选](stage-round1.md)。[8b](stage-8b.md) 已验收同域存储、整机和四种输出。[N3](stage-n3.md) 已完成分块卷积、窗口与变长流对照。下一项是[第二轮候选预登记](circuit-validation.md#两轮试验怎样衔接)。阵列和卷积都是工程，不能据此引入专用语言构造。
+按[主路线图](roadmap.md#实施顺序与依赖)，[DSP 与变长输出](stage-baselines.md)已验收。连同完整阵列与 MCU 完成[第一轮筛选](stage-round1.md)。[8b](stage-8b.md) 已验收同域存储、整机和四种输出。[N3](stage-n3.md) 已完成分块卷积、窗口与变长流对照。[第二轮筛选](stage-round2.md)已完成。加速器线下一项 N4a 先核对[固件与存储容量](#让整个系统算完一层)。阵列和卷积都是工程，不能据此引入专用语言构造。
 
 [上游预检](npu-preflight.md)已用一组矩阵复现完成信号与末元素相差一拍。Verilator 5.032 通过，Icarus 12.0 的数组端口出现未知值，已缩小到独立反例。N0 以 Verilator 5.048 跑通上游 13 项测试及 RTL lint。独立重放覆盖 55 次启动和 873 个观察点，含两次复位中断。Icarus 12.0 在首个任务第 9 拍出现未知位，保留失败记录。
 
