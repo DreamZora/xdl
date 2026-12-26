@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。单模块另支持多时钟事件重放。Rust 支持[可初始化的 ROM、RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
+[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。单模块另支持多时钟事件重放。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
 本仓库使用 Git SHA-256。早期记录中的 SHA-1 提交可按前缀查[迁移对照表](docs/commit-map.tsv)。表中 382 个提交依历史顺序排列，文档和复测命令已采用新编号。
 
@@ -60,7 +60,7 @@ EOF
 
 [双 RTL 映射前置](docs/stage-rtl-map.md)、[展开限额复测](docs/scale-baseline.md)、[R4a AXI4-Lite](docs/stage-r4a.md)、[R4b 参数化互连](docs/stage-r4b.md)、[R4c 单时钟 MCU](docs/stage-r4c.md)、[R6a.1 机器态与同步陷阱](docs/stage-r6a1.md)、[R6a.2 中断驱动系统](docs/stage-r6a2.md)和 [8a 四种输出对照](docs/stage-8a.md)已完成。可[生成百实例互连](experiments/interconnect/README.md#从仓库根复测)、[运行七外设轮询固件](experiments/mcu/README.md#从仓库根复测)、[复测异常处理和 MRET](experiments/machine/README.md#从仓库根复测)、[对照中断与轮询](experiments/interrupts/README.md#从仓库根复测)或[复测千实例集中器](experiments/irq_scale/README.md#从仓库根复测)。
 
-**[N2 完整 4×4 计算顶层](docs/stage-n2.md)、[三组 DSP 与游程编码器](docs/stage-baselines.md)和[第一轮候选筛选](docs/stage-round1.md)已完成。** [8b 原生存储](docs/stage-8b.md)已接入 Rust 编译器、解释器和四种输出，整机使用原 R4c 与 R6a.2 固件复测。
+**[N2 完整 4×4 计算顶层](docs/stage-n2.md)、[三组 DSP 与游程编码器](docs/stage-baselines.md)和[第一轮候选筛选](docs/stage-round1.md)已完成。** [8b 原生存储](docs/stage-8b.md)已通过 66 组元件和十组 MCU 固件复测。下一项是 [N3 分块卷积](docs/npu-plan.md#让整个系统算完一层)。
 
 [语言反馈清单](docs/language-feedback.md)跟踪 F01～F20。[新增六项](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。按[九类电路与两轮试验](docs/circuit-validation.md)检验普适性，8b 原生存储与 N3 分块卷积安排在两轮之间。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
 
