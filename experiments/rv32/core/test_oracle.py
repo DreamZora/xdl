@@ -60,6 +60,21 @@ class OracleTests(unittest.TestCase):
                     memory.step(request(DATA+lane, mask=mask))
                     self.assertEqual(memory.step(RESPONSE)["rdata"], value)
 
+    def test_read_response_has_inactive_noise_only_in_wait_mode(self):
+        for case in list(cases())[:2]:
+            mem = Memory(case)
+            for _ in range(6):
+                if mem.step(request(DATA+1, mask=2))["req_ready"]:
+                    break
+            for _ in range(6):
+                reply = mem.step(RESPONSE)
+                if reply["rsp_valid"]:
+                    break
+            self.assertEqual(reply["rsp_valid"], 1)
+            self.assertEqual(reply["rdata"] & 0xFF00, 0xBE00)
+            self.assertEqual(bool(reply["rdata"] & ~0xFF00), bool(case.seed))
+            self.assertEqual(mem.events, [("R", DATA+1, 0xBE00, False)])
+
     def test_invalid_lane_or_address(self):
         for bad in (request(DATA+1, mask=1), request(DATA+1, mask=6),
                     request(DATA, fetch=1, mask=3)):

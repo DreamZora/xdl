@@ -202,6 +202,11 @@ class Memory:
         if op == "W" and not error:
             self.ram[region] = pins["wdata"].to_bytes(4, "little")[lane:lane+width]
         self.events.append((op, addr, pins["wdata"] if op == "W" else value, error))
+        if self.case.seed and op == "R" and width < 4:
+            # Only the selected lanes are defined. Exercise the CPU mask
+            # separately from load sign extension, even for reads into x0.
+            active = ((1 << (8*width))-1) << (8*lane)
+            value |= data & ~active
         self.pending = int(error), value if op != "W" and not error else data
         self.wait = self.delay()
         return inputs
