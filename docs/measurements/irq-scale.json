@@ -1,0 +1,148 @@
+{
+  "binaries": {
+    "interpreter": "a4b8e1dfbfcf43d1f3b4b7fde175c2caba65aef7f2912c9e65a074e4a51a2f0d",
+    "orc": "87c7200060c97eb40dbb14587e9dadae21390ef34e0a806c0b83a3679246ec14"
+  },
+  "projects": {
+    "30": {
+      "children": 990,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "banks": 30,
+        "claims": 963,
+        "distinct_winners": 960,
+        "resets": 14,
+        "sources": 960
+      },
+      "manifest_sha256": "c4fe4d36006173734aa03c230592fe2c7ffd072ad02a89cf566f6693e96207c3",
+      "rtl": {
+        "sv": {
+          "cells": 18225,
+          "flip_flops": 1920,
+          "rtl_bytes": 28728,
+          "sha256": "6ceb6595c55e0d4c483797170ac9f5c9e85547260cb1bc38fcae92aba9e561d3"
+        },
+        "v": {
+          "cells": 18225,
+          "flip_flops": 1920,
+          "rtl_bytes": 32627,
+          "sha256": "12c1735f88fb2f64c32df8746dad377cb4f6d32c92f0ff0983ec04c326fb44c0"
+        }
+      },
+      "samples": 1403,
+      "sources": {
+        "IrqBank.xdl": "f2ef1f5e732d8433d8af22de200c0e68feb0794b148435e5a0551932955aef39",
+        "IrqCell.xdl": "23cbe4b3fd88d0adbe081a7c536945908275180716b8f319a91643fca72f9a0f",
+        "IrqTree.xdl": "9519461b925d97e9c236327450c1f7da27bbf04c27736c1c9a9e5a4e108da979"
+      },
+      "vectors_sha256": "b9cc2c6c462615913669e5c7f7fb9ff2018157013266e630bcabc0542176d5da"
+    },
+    "31": {
+      "children": 1023,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "banks": 31,
+        "claims": 995,
+        "distinct_winners": 992,
+        "resets": 14,
+        "sources": 992
+      },
+      "manifest_sha256": "ed7a0f1c8b86745e8a99595ba8af3d46b5f5306478e0e4e4fa48ac8f7524e895",
+      "rtl": {
+        "sv": {
+          "cells": 18830,
+          "flip_flops": 1984,
+          "rtl_bytes": 29368,
+          "sha256": "39647a27f562c9ab0febc0a939dc110fdf88d98f1bc53c80416bbc0c648a77ed"
+        },
+        "v": {
+          "cells": 18830,
+          "flip_flops": 1984,
+          "rtl_bytes": 33267,
+          "sha256": "2d1cfd38ac4ecb28f8720bc4428dd00210ec6dac736e46a062bbd5c881b274de"
+        }
+      },
+      "samples": 1449,
+      "sources": {
+        "IrqBank.xdl": "f2ef1f5e732d8433d8af22de200c0e68feb0794b148435e5a0551932955aef39",
+        "IrqCell.xdl": "23cbe4b3fd88d0adbe081a7c536945908275180716b8f319a91643fca72f9a0f",
+        "IrqTree.xdl": "5c9b0a9b3ba1361ad14e230cf28e57f5dcef081384940991901b60233cac74a9"
+      },
+      "vectors_sha256": "ac70c748d239cf399438ce30ab39b4369df887bbc6d00f4b2a8ac8deacd38181"
+    },
+    "32": {
+      "children": 1056,
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "events": {
+        "banks": 32,
+        "claims": 1027,
+        "distinct_winners": 1024,
+        "resets": 14,
+        "sources": 1024
+      },
+      "faults": {
+        "lost_pulse": {
+          "actual": 0,
+          "expected": 1,
+          "module": "IrqCell",
+          "phase": "after",
+          "sample": 5,
+          "signal": "pending"
+        },
+        "swap_banks": {
+          "actual": 0,
+          "expected": 4294967295,
+          "module": "IrqTree",
+          "phase": "before",
+          "sample": 202,
+          "signal": "pending"
+        },
+        "swap_lanes": {
+          "actual": 2997529258,
+          "expected": 2863311530,
+          "module": "IrqBank",
+          "phase": "after",
+          "sample": 10,
+          "signal": "pending"
+        }
+      },
+      "manifest_sha256": "1b8c11250801127d6411bc7e168ee95cf1ef4677a9edb9a5380a17f37921830f",
+      "rtl": {
+        "sv": {
+          "cells": 19434,
+          "flip_flops": 2048,
+          "rtl_bytes": 30008,
+          "sha256": "497621948b4f84fd31b49127a5d3939beed250de2831ff3974a698737da5cd95"
+        },
+        "v": {
+          "cells": 19434,
+          "flip_flops": 2048,
+          "rtl_bytes": 33907,
+          "sha256": "e210b1976d527d72c17d94ada0c86d91d43c3465cfe3568e77776f0bf5327399"
+        }
+      },
+      "samples": 1495,
+      "sources": {
+        "IrqBank.xdl": "f2ef1f5e732d8433d8af22de200c0e68feb0794b148435e5a0551932955aef39",
+        "IrqCell.xdl": "23cbe4b3fd88d0adbe081a7c536945908275180716b8f319a91643fca72f9a0f",
+        "IrqTree.xdl": "a4d93d6ea7f51eeee52165175579815714a1df5e2559f8524bd35d355d2818be"
+      },
+      "vectors_sha256": "d2bd2f4fb71e9c473bc9d98e0ec684f3bc8375ba076eaad279099f198a70bb2e"
+    }
+  },
+  "quick": false,
+  "tools": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ]
+}
