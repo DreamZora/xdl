@@ -1,6 +1,8 @@
-"""Replay the independent R2 bus and retirement schedule on RTL and generic cells."""
+"""Replay the independent bus and retirement schedule on RTL and generic cells."""
 import json
 import re
+from tempfile import TemporaryDirectory
+from pathlib import Path
 from types import SimpleNamespace
 
 from ...stage7a.runner import check_hierarchy, check_ports, invoke, success
@@ -26,6 +28,19 @@ def check(work, command, rows, target, fault=None):
         if not (1 <= line <= len(source) and column > 0 and
                 source[line-1][column-1:].startswith(name)):
             raise ValueError(f"{target}: wrong source location {name}.xdl:{line}:{column}")
+    # Use different working files for the RTL, its synthesized replacement
+    # and the deliberately faulty variants. Keep only the accepted designs.
+    with TemporaryDirectory(dir=work) as tmp:
+        result = _simulate(Path(tmp), rtl, rows, target, fault)
+        if not fault:
+            out = work / "artifacts"
+            out.mkdir(exist_ok=True)
+            (out / f"Core32.{target}").write_text(rtl)
+            (out / f"Core32.{target}.netlist.v").write_bytes((Path(tmp) / "netlist.v").read_bytes())
+        return result
+
+
+def _simulate(work, rtl, rows, target, fault):
     write_dut(work, rtl, target)
 
     # The packed bench reserves a complete pre-edge word even on the initial

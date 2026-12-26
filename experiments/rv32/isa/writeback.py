@@ -30,8 +30,11 @@ def consumed(rows, sample, kind):
         if row["expect"]["retire"]:
             insn = row["expect"]["insn"]
             sources = decode(insn)
-            return (sources["rs1"] in missing or
-                    ((insn & 127) in (35, 51, 99) and sources["rs2"] in missing))
+            opcode = insn & 127
+            uses_first = opcode in (3, 19, 35, 51, 99, 103)
+            uses_second = opcode in (35, 51, 99)
+            return ((uses_first and sources["rs1"] in missing) or
+                    (uses_second and sources["rs2"] in missing))
     return False
 
 

@@ -33,5 +33,7 @@ class ReplayTests(unittest.TestCase):
         use = row(0x00108113, 2)  # addi x2, x1, 1
         overwrite = row(0x00100093, 1)  # addi x1, x0, 1
         self.assertTrue(consumed([lui, use], 2, 1))
+        # An overlapping immediate field in LUI is not a register read.
+        self.assertFalse(consumed([lui, row(0x00008137, 2)], 2, 1))
         self.assertFalse(consumed([lui, overwrite, use], 3, 1))
         self.assertFalse(consumed([lui, row(0, 0, rst=1), use], 3, 1))
