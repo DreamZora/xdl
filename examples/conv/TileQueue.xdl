@@ -1,0 +1,82 @@
+// One word from each stream per transfer. Bank = k mod 4, address = slot.
+// A and B are separate sets of four 1R1W banks. No partial tile is readable.
+module TileQueue(
+    in clk: clock, in rst: bit, in valid_in: bit,
+    in a_in: uint[32], in b_in: uint[32], in issue_ok: bit, in short_k: bit,
+    out ready_in: bit, out launch: bit, out a_tile: uint[128], out b_tile: uint[128],
+    out wr_mask: uint[4], out rd_mask: uint[4], out wr_slot: uint[1],
+    out rd_slot: uint[1], out used: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg block: uint[5] = 0
+        reg depth_index: uint[5] = 0
+        reg fill: uint[1] = 0
+        reg front: uint[1] = 0
+        reg count: uint[2] = 0
+        ram act0: uint[32] depth 2
+        ram act1: uint[32] depth 2
+        ram act2: uint[32] depth 2
+        ram act3: uint[32] depth 2
+        ram wt0: uint[32] depth 2
+        ram wt1: uint[32] depth 2
+        ram wt2: uint[32] depth 2
+        ram wt3: uint[32] depth 2
+
+        // When both slots are full, consume the old head before its first
+        // word is replaced. There is no combinational path from data in.
+        let pop = issue_ok & (count != 0)
+        let ready = (block != 18) & ((count != 2) | pop)
+        let put = ready & valid_in
+        let bank = slice(depth_index, 1, 0)
+        let end_k = depth_index == 26
+        let push = put & ((bank == 3) | end_k)
+        let w0 = put & (bank == 0)
+        let w1 = put & (bank == 1)
+        let w2 = put & (bank == 2)
+        let w3 = put & (bank == 3)
+        // The input stream carries poison in unused rows and columns.
+        let a = block >= 16 ? (a_in & 16777215) : a_in
+        let b = bit_at(block, 0) ? (b_in & 255) : b_in
+
+        port a0 = read_now(act0, front)
+        port a1 = read_now(act1, front)
+        port a2 = read_now(act2, front)
+        port a3 = read_now(act3, front)
+        port b0 = read_now(wt0, front)
+        port b1 = read_now(wt1, front)
+        port b2 = read_now(wt2, front)
+        port b3 = read_now(wt3, front)
+
+        // The last K block has three transfers. Discard stale bank 3.
+        let a_last = short_k ? 0 : a3
+        let b_last = short_k ? 0 : b3
+        let row0 = cat(cat(slice(a_last, 7, 0), slice(a2, 7, 0)), cat(slice(a1, 7, 0), slice(a0, 7, 0)))
+        let row1 = cat(cat(slice(a_last, 15, 8), slice(a2, 15, 8)), cat(slice(a1, 15, 8), slice(a0, 15, 8)))
+        let row2 = cat(cat(slice(a_last, 23, 16), slice(a2, 23, 16)), cat(slice(a1, 23, 16), slice(a0, 23, 16)))
+        let row3 = cat(cat(slice(a_last, 31, 24), slice(a2, 31, 24)), cat(slice(a1, 31, 24), slice(a0, 31, 24)))
+
+        write act0(fill, a, w0)
+        write act1(fill, a, w1)
+        write act2(fill, a, w2)
+        write act3(fill, a, w3)
+        write wt0(fill, b, w0)
+        write wt1(fill, b, w1)
+        write wt2(fill, b, w2)
+        write wt3(fill, b, w3)
+        next block = (put & end_k) ? block +% 1 : block
+        next depth_index = put ? (end_k ? 0 : depth_index +% 1) : depth_index
+        next fill = push ? fill +% 1 : fill
+        next front = pop ? front +% 1 : front
+        next count = push & !pop ? count +% 1 : pop & !push ? count -% 1 : count
+
+        drive ready_in = ready
+        drive launch = pop
+        drive a_tile = pop ? cat(cat(row3, row2), cat(row1, row0)) : 0
+        drive b_tile = pop ? cat(cat(b_last, b2), cat(b1, b0)) : 0
+        drive wr_mask = cat(cat(w3, w2), cat(w1, w0))
+        drive rd_mask = pop ? (short_k ? 7 : 15) : 0
+        drive wr_slot = fill
+        drive rd_slot = front
+        drive used = count
+    }
+}

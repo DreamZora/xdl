@@ -1,0 +1,18 @@
+// The four lanes of a row are independent INT32 two's-complement sums.
+// All 27 signed byte products fit in 20 signed bits before requantization.
+module Accumulate(
+    in clk: clock, in rst: bit, in update: bit, in first: bit,
+    in row: uint[128], out total: uint[128]
+) {
+    sync rising(clk) reset high(rst) {
+        reg previous: uint[128] = 0
+        let a = slice(previous, 31, 0) +% slice(row, 31, 0)
+        let b = slice(previous, 63, 32) +% slice(row, 63, 32)
+        let c = slice(previous, 95, 64) +% slice(row, 95, 64)
+        let d = slice(previous, 127, 96) +% slice(row, 127, 96)
+        let result = first ? row : cat(cat(d, c), cat(b, a))
+
+        next previous = update ? result : previous
+        drive total = result
+    }
+}
