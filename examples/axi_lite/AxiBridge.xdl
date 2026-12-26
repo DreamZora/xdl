@@ -1,0 +1,75 @@
+// Word index of a destructive read. A narrow access must not touch it.
+module AxiBridge[CLEAR_WORD: pos = 1025](
+    in clk: clock, in rst: bit,
+    in req_valid: bit, out req_ready: bit, in fetch: bit,
+    in addr: uint[32], in write_en: bit, in size_code: uint[2],
+    in strb: uint[4], in req_data: uint[32],
+    out rsp_valid: bit, in rsp_ready: bit, out rsp_error: bit, out rsp_data: uint[32],
+
+    out awvalid: bit, in awready: bit, out awaddr: uint[32], out awprot: uint[3],
+    out wvalid: bit, in wready: bit, out wdata: uint[32], out wstrb: uint[4],
+    in bvalid: bit, out bready: bit, in bresp: uint[2],
+    out arvalid: bit, in arready: bit, out araddr: uint[32], out arprot: uint[3],
+    in rvalid: bit, out rready: bit, in rdata: uint[32], in rresp: uint[2]
+) where CLEAR_WORD <= 1073741823 {
+    sync rising(clk) reset high(rst) {
+        reg busy: bit = 0
+        reg rejected: bit = 0
+        reg writing: bit = 0
+        reg send_aw: bit = 0
+        reg send_w: bit = 0
+        reg send_ar: bit = 0
+        reg address: uint[32] = 0
+        reg code_read: bit = 0
+        reg payload: uint[32] = 0
+        reg mask: uint[4] = 0
+
+        let lane = slice(addr, 1, 0)
+        let byte_ok = ((lane == 0) & (strb == 1)) | ((lane == 1) & (strb == 2))
+                    | ((lane == 2) & (strb == 4)) | ((lane == 3) & (strb == 8))
+        let half_ok = ((lane == 0) & (strb == 3)) | ((lane == 2) & (strb == 12))
+        let word_ok = (size_code == 2) & (lane == 0) & (strb == 15)
+        let lanes_ok = ((size_code == 0) & byte_ok) | ((size_code == 1) & half_ok) | word_ok
+        let destructive = (slice(addr, 31, 2) == CLEAR_WORD) & !write_en
+        let legal = lanes_ok & (!fetch | (word_ok & !write_en)) & (!destructive | word_ok)
+        let take = req_valid & !busy
+        let launch = take & legal
+
+        // B and R are accepted on the same edge as the local response.
+        // Only registered request state and local READY drive AXI READY.
+        let wait_b = busy & !rejected & writing & !send_aw & !send_w
+        let wait_r = busy & !rejected & !writing & !send_ar
+        let from_b = wait_b & bvalid
+        let from_r = wait_r & rvalid
+        let reply = rejected | from_b | from_r
+        let finish = reply & rsp_ready
+
+        next busy = take | (busy & !finish)
+        next rejected = (take & !legal) | (rejected & !finish)
+        next writing = take ? write_en : writing
+        next send_aw = (launch & write_en) | (send_aw & !awready)
+        next send_w = (launch & write_en) | (send_w & !wready)
+        next send_ar = (launch & !write_en) | (send_ar & !arready)
+        next address = launch ? addr & 4294967292 : address
+        next code_read = launch ? fetch : code_read
+        next payload = launch ? req_data : payload
+        next mask = launch ? strb : mask
+
+        drive req_ready = !busy
+        drive rsp_valid = reply
+        drive rsp_error = rejected | (from_b & (bresp != 0)) | (from_r & (rresp != 0))
+        drive rsp_data = (from_r & (rresp == 0)) ? rdata : 0
+
+        drive awvalid = send_aw
+        drive awaddr = send_aw ? address : 0
+        drive awprot = 0
+        drive wvalid = send_w
+        drive wdata = send_w ? payload : 0
+        drive wstrb = send_w ? mask : 0
+        drive bready = wait_b & rsp_ready
+        drive arvalid = send_ar
+        drive araddr = send_ar ? address : 0
+        drive arprot = (send_ar & code_read) ? 4 : 0
+        drive rready = wait_r & rsp_ready
+    }
+}
