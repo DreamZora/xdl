@@ -180,3 +180,94 @@ fn reject_ambiguous_objects_even_when_the_last_value_matches() {
     );
     fs::remove_file(map).unwrap();
 }
+
+#[test]
+fn direct_targets_match_sessions_without_invoking_external_tools() {
+    let targets = ["netmap", "rtlil", "gates"];
+    let batch = session(
+        &["--session-v1"],
+        json!({"version":1, "top":ADDER, "emit":targets, "no_source_comments":true}),
+    );
+    let map = &batch["artifacts"]["netmap"];
+    assert_eq!(map["format"], "xdl-netmap-v1");
+    assert_eq!(map["outputs"].as_object().unwrap().len(), 4);
+    for target in targets {
+        let output = cli(&[ADDER, "--emit", target, "--no-source-comments"])
+            .env("PATH", "")
+            .output()
+            .unwrap();
+        let expected = if target == "netmap" {
+            success(output)
+        } else {
+            assert!(output.status.success());
+            let text = String::from_utf8(output.stdout).unwrap();
+            assert!(!text.contains("\\src "));
+            assert_eq!(map["outputs"][target]["lines"], text.lines().count());
+            json!(text)
+        };
+        let live = session(
+            &[ADDER, "--session"],
+            json!({"emit":target,"no_source_comments":true}),
+        );
+        assert_eq!(live[target], expected);
+        assert_eq!(batch["artifacts"][target], expected);
+        failure(
+            cli(&[ADDER, "--emit", target, "--sim-rtl"])
+                .output()
+                .unwrap(),
+            "--sim-rtl",
+        );
+        failure(
+            cli(&["examples/clocks/both.xdl", "--emit", target])
+                .output()
+                .unwrap(),
+            "E_TARGET",
+        );
+    }
+}
+
+#[test]
+fn netlist_verification_requires_the_extended_map_and_exact_file() {
+    let dir = std::env::temp_dir().join(format!("xdl-netmap-{}", std::process::id()));
+    fs::create_dir_all(&dir).unwrap();
+    fs::copy(ADDER, dir.join("input.xdl")).unwrap();
+    let run = |args: &[&str]| {
+        cli(&["input.xdl"])
+            .current_dir(&dir)
+            .args(args)
+            .output()
+            .unwrap()
+    };
+    for target in ["netmap", "map", "gates", "rtlil"] {
+        assert!(run(&["--emit", target, "-o", target]).status.success());
+    }
+    let args = [
+        "--verify-map",
+        "netmap",
+        "--verify-rtlil",
+        "rtlil",
+        "--verify-gates",
+        "gates",
+    ];
+    assert_eq!(
+        success(run(&args))["verified"],
+        json!(["map", "gates", "rtlil"])
+    );
+    failure(
+        run(&["--verify-map", "map", "--verify-gates", "gates"]),
+        "E_STALE_MAP",
+    );
+    failure(
+        run(&["--verify-map", "netmap", "--verify-rtlil", "gates"]),
+        "E_STALE_RTL",
+    );
+    failure(
+        run(&["--verify-map", "netmap", "--no-source-comments"]),
+        "E_STALE_MAP",
+    );
+    let mut bad: Value = serde_json::from_slice(&fs::read(dir.join("netmap")).unwrap()).unwrap();
+    bad["definitions"]["Adder"]["signals"]["a"]["gates"]["line"] = json!(0);
+    fs::write(dir.join("netmap"), bad.to_string()).unwrap();
+    failure(run(&args), "E_STALE_MAP");
+    fs::remove_dir_all(dir).unwrap();
+}
