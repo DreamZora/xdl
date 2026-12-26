@@ -49,6 +49,12 @@ pub struct Memory<T> {
 }
 
 impl<T: Word> Memory<T> {
+    pub(super) const BYTE_LIMIT: usize = 64 << 20;
+
+    pub(super) fn word_bytes(width: usize) -> usize {
+        std::mem::size_of::<Bits<T>>().max(2 * width.div_ceil(8))
+    }
+
     /// A missing RAM image leaves every bit unknown. Images must be complete.
     pub fn ram(
         width: usize,
@@ -78,8 +84,7 @@ impl<T: Word> Memory<T> {
         }
         // Limit both the vector of slots and the two bit planes before allocating.
         // This is an execution bound per bank, not a source-level restriction.
-        let slot = std::mem::size_of::<Bits<T>>().max(2 * width.div_ceil(8));
-        if depth > (64 << 20) / slot {
+        if depth > Self::BYTE_LIMIT / Self::word_bytes(width) {
             return Err(MemoryError::Capacity);
         }
         let full = T::mask(width);
@@ -140,12 +145,20 @@ impl<T: Word> Memory<T> {
         )
     }
 
-    pub fn output(&self, address: usize) -> Bits<T> {
+    // A missing word denotes a known out-of-range zero. Borrow both
+    // planes so the evaluator can consume either without copying the other.
+    pub(super) fn observed(&self, address: usize) -> Option<&Bits<T>> {
         if self.mode == Read::Now {
-            self.read(address)
+            self.words.get(address)
         } else {
-            self.q.clone()
+            Some(&self.q)
         }
+    }
+
+    pub fn output(&self, address: usize) -> Bits<T> {
+        self.observed(address)
+            .cloned()
+            .unwrap_or_else(|| self.zero())
     }
 
     /// Apply one active edge atomically. Validate before updating any word or

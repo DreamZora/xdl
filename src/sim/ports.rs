@@ -1,7 +1,7 @@
 //! Connect the checked port nodes to the instance-local RAM/ROM banks.
 //! All edge inputs address settled slots. No active edge reads a word or
 //! register that has just been written by another port.
-use super::memory::{Bits, Memory, Read, Write};
+use super::memory::{Memory, Read, Write};
 use super::word::State;
 use super::{with_bank, Bank, Circuit, Design, Error, Program, Result, Word};
 use crate::ir::{Id, ReadMode};
@@ -34,17 +34,21 @@ impl<T: Word> State<T> {
         }
         // Apply an aggregate limit before allocating replicated banks. Widths
         // in a single program can differ, but share one arithmetic type.
-        let mut available = 64usize << 20;
+        let mut available = Memory::<T>::BYTE_LIMIT;
         for m in &design.memories {
-            let slot = std::mem::size_of::<Bits<T>>().max(2 * m.width.div_ceil(8));
-            if m.depth > available / slot || m.width == 0 || m.width > T::MAX_BITS {
+            if m.width == 0 || m.width > T::MAX_BITS {
                 return Err(Error::new(
-                    m.at,
+                    m.width_at,
                     "E_TARGET",
-                    format!(
-                        "{} exceeds 64 MiB interpreter memory budget or word width",
-                        m.name
-                    ),
+                    format!("invalid interpreter word width for {}", m.name),
+                ));
+            }
+            let slot = Memory::<T>::word_bytes(m.width);
+            if m.depth > available / slot {
+                return Err(Error::new(
+                    m.depth_at,
+                    "E_TARGET",
+                    format!("{} exceeds 64 MiB interpreter memory budget", m.name),
                 ));
             }
             available -= m.depth * slot;
@@ -85,7 +89,7 @@ impl<T: Word> State<T> {
         Ok(())
     }
 
-    // Return None for an inactive edge, Some(reset) for an active one.
+    // The action callback returns None for a held bank or Some(reset) on an edge.
     pub(super) fn commit_memories(
         &mut self,
         design: &Design,
@@ -96,6 +100,9 @@ impl<T: Word> State<T> {
         for<'b> &'b T: BitAnd<Output = T> + BitOr<Output = T> + BitXor<Output = T>,
         T: BitOr<Output = T>,
     {
+        if self.memories.is_empty() {
+            return Ok(false);
+        }
         let v = |node: Id| &self.values[program.nodes[node]];
         let x = |node: Id| self.unknown.get(program.nodes[node]);
         // Reject controls outside the current storage contract before the

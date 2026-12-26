@@ -129,7 +129,7 @@ impl Word for BigUint {
 
 pub(super) struct State<T> {
     pub values: Vec<T>,
-    // Explicit events and programs with memories track uninitialized bits.
+    // Explicit events and implicit programs with uninitialized RAM track uninitialized bits.
     pub unknown: Vec<T>,
     pub(super) memories: Vec<Memory<T>>,
 }
@@ -158,7 +158,9 @@ impl<T: Word> State<T> {
                 Instruction::Copy(a) => v[a].clone(),
                 Instruction::Read(index, addr) => {
                     let address = addr.map_or(0, |a| v[a].to_usize().unwrap_or(usize::MAX));
-                    self.memories[index].output(address).value
+                    self.memories[index]
+                        .observed(address)
+                        .map_or_else(T::zero, |word| word.value.clone())
                 }
                 Instruction::Not(a) => v[a].is_zero().into(),
                 Instruction::Mux(c, a, b) => v[if v[c].is_zero() { b } else { a }].clone(),

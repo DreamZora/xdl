@@ -45,7 +45,8 @@ impl<T: Word> State<T> {
                         bank.full.clone()
                     } else {
                         let address = addr.map_or(0, |a| v[a].to_usize().unwrap_or(usize::MAX));
-                        &bank.full ^ &bank.output(address).known
+                        bank.observed(address)
+                            .map_or_else(T::zero, |word| &bank.full ^ &word.known)
                     }
                 }
                 Instruction::Not(a) => x[a].clone(),

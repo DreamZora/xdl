@@ -192,18 +192,20 @@ impl<'a> EventInterpreter<'a> {
     /// opened has no known bits, even when its combinational driver is known.
     pub fn event_bits(&mut self, inputs: &Values) -> Result<BTreeMap<String, Bits<BigUint>>> {
         self.event_slots(inputs)?;
-        Ok(
-            with_bank!(&self.circuit.bank, state => self.circuit.outputs.iter().map(|&(s, slot)| {
-            let bits = if self.observed {
-                let full = (BigUint::one() << s.ty.width()) - 1u32;
-                let known = full ^ state.unknown[slot].snapshot();
-                Bits { value: state.values[slot].snapshot() & &known, known }
-            } else {
-                Bits { value: BigUint::ZERO, known: BigUint::ZERO }
-            };
-            (s.name.clone(), bits)
-        }).collect()),
-        )
+        let mut outputs = BTreeMap::new();
+        with_bank!(&self.circuit.bank, state => {
+            for &(signal, slot) in &self.circuit.outputs {
+                let bits = if self.observed {
+                    let full = (BigUint::one() << signal.ty.width()) - 1u32;
+                    let known = full ^ state.unknown[slot].snapshot();
+                    Bits { value: state.values[slot].snapshot() & &known, known }
+                } else {
+                    Bits { value: BigUint::ZERO, known: BigUint::ZERO }
+                };
+                outputs.insert(signal.name.clone(), bits);
+            }
+        });
+        Ok(outputs)
     }
 
     /// Borrow the current observation in [Self::outputs] order. A port with
@@ -226,11 +228,14 @@ impl<'a> EventInterpreter<'a> {
         circuit.drive(inputs);
         circuit.settle_tracked();
         let changed = with_bank!(&mut circuit.bank, state => {
-            let memory_changed = state.commit_memories(circuit.design, &circuit.program, |i| match actions[self.memory_domains[i]] {
-                Action::Hold => None,
-                Action::Reset => Some(true),
-                Action::Capture => Some(false),
-            })?;
+            let memory_changed = state.commit_memories(
+                circuit.design, &circuit.program,
+                |i| match actions[self.memory_domains[i]] {
+                    Action::Hold => None,
+                    Action::Reset => Some(true),
+                    Action::Capture => Some(false),
+                },
+            )?;
             state.commit_events(&self.regs, &actions) || memory_changed
         });
         self.clocks = clocks;
