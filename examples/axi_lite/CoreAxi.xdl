@@ -1,0 +1,53 @@
+// Replace the local memory boundary without changing the RV32I core.
+module CoreAxi(
+    in clk: clock, in rst: bit,
+    out awvalid: bit, in awready: bit, out awaddr: uint[32], out awprot: uint[3],
+    out wvalid: bit, in wready: bit, out wdata: uint[32], out wstrb: uint[4],
+    in bvalid: bit, out bready: bit, in bresp: uint[2],
+    out arvalid: bit, in arready: bit, out araddr: uint[32], out arprot: uint[3],
+    in rvalid: bit, out rready: bit, in rdata: uint[32], in rresp: uint[2],
+
+    out retire: bit, out pc: uint[32], out insn: uint[32], out next_pc: uint[32],
+    out rd_we: bit, out rd: uint[5], out rd_data: uint[32],
+    out mem_addr: uint[32], out rmask: uint[4], out wmask: uint[4],
+    out mem_data: uint[32], out fault: uint[3]
+) {
+    sync rising(clk) reset high(rst) {
+        inst cpu = Core32(
+            clk = clk, rst = rst, req_ready = bridge.req_ready,
+            rsp_valid = bridge.rsp_valid, rsp_error = bridge.rsp_error, rdata = bridge.rsp_data
+        )
+        inst bridge = AxiBridge(
+            clk = clk, rst = rst, req_valid = cpu.req_valid, fetch = cpu.fetch,
+            addr = cpu.addr, write_en = cpu.write_en, size_code = cpu.size_code,
+            strb = cpu.strb, req_data = cpu.wdata, rsp_ready = cpu.rsp_ready,
+            awready = awready, wready = wready, bvalid = bvalid, bresp = bresp,
+            arready = arready, rvalid = rvalid, rdata = rdata, rresp = rresp
+        )
+
+        drive awvalid = bridge.awvalid
+        drive awaddr = bridge.awaddr
+        drive awprot = bridge.awprot
+        drive wvalid = bridge.wvalid
+        drive wdata = bridge.wdata
+        drive wstrb = bridge.wstrb
+        drive bready = bridge.bready
+        drive arvalid = bridge.arvalid
+        drive araddr = bridge.araddr
+        drive arprot = bridge.arprot
+        drive rready = bridge.rready
+
+        drive retire = cpu.retire
+        drive pc = cpu.pc
+        drive insn = cpu.insn
+        drive next_pc = cpu.next_pc
+        drive rd_we = cpu.rd_we
+        drive rd = cpu.rd
+        drive rd_data = cpu.rd_data
+        drive mem_addr = cpu.mem_addr
+        drive rmask = cpu.rmask
+        drive wmask = cpu.wmask
+        drive mem_data = cpu.mem_data
+        drive fault = cpu.fault
+    }
+}
