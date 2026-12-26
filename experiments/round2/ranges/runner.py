@@ -4,7 +4,7 @@ import json
 import subprocess
 
 from .cases import ROOT, SOURCES, frozen
-from .oracle import compare
+from .oracle import compare, interpretation
 from .trials import PROJECTS, analyze
 
 
@@ -58,6 +58,7 @@ def run(binary, quick, orc=None):
     raw = {name: export(binary, name, "ir") for name in PROJECTS}
     design = graphs(raw)
     diagnoses = analyze(design)
+    signs = interpretation(design["Quant"])
     total, traces = compare(design, quick)
     engines = {"interpreter": {k: replay(binary, k, v, False) for k, v in traces.items()}}
     if orc:
@@ -73,4 +74,4 @@ def run(binary, quick, orc=None):
                 orc=sha256(orc.read_bytes()).hexdigest() if orc else None,
                 quick=quick, sources=SOURCES, artifacts=hashes,
                 ir={k: sha256(v).hexdigest() for k, v in raw.items()},
-                diagnoses=diagnoses, nearest_points=total, replays=engines), raw
+                diagnoses=diagnoses, signs=signs, nearest_points=total, replays=engines), raw

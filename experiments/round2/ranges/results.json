@@ -1,0 +1,341 @@
+{
+  "artifacts": {
+    "Counter": {
+      "gates": "8c04d9954768359d2b2249b8b4ecbab9d4aa97068ddd01fc76a90b8dfd7c4b87",
+      "rtlil": "0c0eb36af21a3b6491dd7e490fee6a932def5dec3e4e467275e3e376b8893558",
+      "sv": "569ab01b70ace3715eb8868c511343222deccfb25497fc86d41107910fc82bbc",
+      "v": "fdbbd1c7269eeb9f1e05f4684e34b01c12021fd89bad8a4020e0a0bc8ec47c3a"
+    },
+    "FixedPipe": {
+      "gates": "7b759b09761f949d51a4c466730d7d514079efb30bc5c899df0b7ce15723aedc",
+      "rtlil": "ecb1757ccfa931f0b80cf227a1f4e2597acb0c0cb7f52a6ddea1094058350a72",
+      "sv": "4e4d33d96f8fae4c9e1deddf7c2fba5e65f6422225bf6e81005340d9c77acc13",
+      "v": "f3b40f1e9345415a917ff033dd26a5bf68c8efaa38d0a927556e2e796907c27e"
+    },
+    "Quant": {
+      "gates": "bb8cdb0f7a88dd829237d5245480c61f851419fafa1e2f992acde3ddb8488d8a",
+      "rtlil": "b52a337e1a5d07bc744efbaa36d4bd9ac080424099671c87d03263b3af80a0e6",
+      "sv": "038df8b869696a83e288b7b40e610811bb1a84d881db881115f9455af10b53cf",
+      "v": "c484c71a7f067f30dad11ecdbfe8bfc7835a1ae092911bafed40767254b73aed"
+    },
+    "Writeback": {
+      "gates": "f1c094f99f73dc3b474fee7021d765d67bf97305a322495a4ccbed7eb9e6c4ae",
+      "rtlil": "22af30808255d4f7f3c8c7b14628323d4f5466b688ce8fc34612a548c0a76c6c",
+      "sv": "15011818cf8be3f021d02be970e86d7c3ac85f3807a5799bc25dd1ac10528801",
+      "v": "0f0652b5b37ef2549860edaa0e847c3481659343247ee6cdbebbf6a83b15a010"
+    }
+  },
+  "compiler": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+  "diagnoses": {
+    "address_job": {
+      "allowed": [
+        0,
+        174
+      ],
+      "bits": 8,
+      "bound": [
+        0,
+        174
+      ],
+      "signed": false,
+      "site": {
+        "column": 26,
+        "end_column": 27,
+        "file": "examples/conv/Writeback.xdl",
+        "line": 24,
+        "signal": "addr"
+      },
+      "status": "safe"
+    },
+    "address_local": {
+      "allowed": [
+        0,
+        174
+      ],
+      "bits": 8,
+      "reason": "intermediate wrap at 23:54",
+      "signed": false,
+      "site": {
+        "column": 26,
+        "end_column": 27,
+        "file": "examples/conv/Writeback.xdl",
+        "line": 24,
+        "signal": "addr"
+      },
+      "status": "unknown"
+    },
+    "counter": {
+      "allowed": [
+        0,
+        15
+      ],
+      "bits": 4,
+      "bound": [
+        0,
+        16
+      ],
+      "signed": false,
+      "site": {
+        "column": 28,
+        "end_column": 29,
+        "file": "examples/counter/next.xdl",
+        "line": 7,
+        "signal": "count"
+      },
+      "status": "intentional_wrap",
+      "witness": {
+        "encoded": 0,
+        "exact": 16,
+        "inputs": {
+          "clear": 0,
+          "count": 15,
+          "enable": 1
+        }
+      }
+    },
+    "direct_byte": {
+      "allowed": [
+        -128,
+        127
+      ],
+      "bits": 8,
+      "bound": [
+        -5145,
+        5186
+      ],
+      "signed": true,
+      "site": {
+        "column": 29,
+        "end_column": 30,
+        "file": "examples/conv/Quant.xdl",
+        "line": 18,
+        "signal": "rounded"
+      },
+      "status": "counterexample",
+      "witness": {
+        "encoded": -128,
+        "exact": 128,
+        "inputs": {
+          "lane": 4,
+          "value": 10880
+        }
+      }
+    },
+    "interface_33": {
+      "allowed": [
+        -4294967296,
+        4294967295
+      ],
+      "bits": 33,
+      "bound": [
+        -6442451328,
+        6442451325
+      ],
+      "signed": true,
+      "site": {
+        "column": 41,
+        "end_column": 43,
+        "file": "examples/conv/Quant.xdl",
+        "line": 11,
+        "signal": "scaled"
+      },
+      "status": "counterexample",
+      "witness": {
+        "encoded": -4294967294,
+        "exact": 4294967298,
+        "inputs": {
+          "lane": 4,
+          "value": 1431655766
+        }
+      }
+    },
+    "interface_34": {
+      "allowed": [
+        -8589934592,
+        8589934591
+      ],
+      "bits": 34,
+      "bound": [
+        -6442451328,
+        6442451325
+      ],
+      "signed": true,
+      "site": {
+        "column": 41,
+        "end_column": 43,
+        "file": "examples/conv/Quant.xdl",
+        "line": 11,
+        "signal": "scaled"
+      },
+      "status": "safe"
+    },
+    "layer_21": {
+      "allowed": [
+        -1048576,
+        1048575
+      ],
+      "bits": 21,
+      "bound": [
+        -1317120,
+        1327488
+      ],
+      "signed": true,
+      "site": {
+        "column": 41,
+        "end_column": 43,
+        "file": "examples/conv/Quant.xdl",
+        "line": 11,
+        "signal": "scaled"
+      },
+      "status": "counterexample",
+      "witness": {
+        "encoded": -1048574,
+        "exact": 1048578,
+        "inputs": {
+          "lane": 4,
+          "value": 349526
+        }
+      }
+    },
+    "layer_22": {
+      "allowed": [
+        -2097152,
+        2097151
+      ],
+      "bits": 22,
+      "bound": [
+        -1317120,
+        1327488
+      ],
+      "signed": true,
+      "site": {
+        "column": 41,
+        "end_column": 43,
+        "file": "examples/conv/Quant.xdl",
+        "line": 11,
+        "signal": "scaled"
+      },
+      "status": "safe"
+    },
+    "layer_rounded": {
+      "allowed": [
+        -8192,
+        8191
+      ],
+      "bits": 14,
+      "bound": [
+        -5145,
+        5186
+      ],
+      "signed": true,
+      "site": {
+        "column": 29,
+        "end_column": 30,
+        "file": "examples/conv/Quant.xdl",
+        "line": 18,
+        "signal": "rounded"
+      },
+      "status": "safe"
+    },
+    "reachable_17": {
+      "allowed": [
+        -512,
+        511
+      ],
+      "bits": 10,
+      "bound": [
+        -383,
+        384
+      ],
+      "signed": true,
+      "site": {
+        "column": 33,
+        "end_column": 34,
+        "file": "examples/dsp/FixedPipe.xdl",
+        "line": 34,
+        "signal": "nearest"
+      },
+      "status": "safe"
+    },
+    "register_17": {
+      "allowed": [
+        -512,
+        511
+      ],
+      "bits": 10,
+      "bound": [
+        -512,
+        512
+      ],
+      "signed": true,
+      "site": {
+        "column": 33,
+        "end_column": 34,
+        "file": "examples/dsp/FixedPipe.xdl",
+        "line": 34,
+        "signal": "nearest"
+      },
+      "status": "counterexample",
+      "witness": {
+        "encoded": -512,
+        "exact": 512,
+        "inputs": {
+          "wide": 65472
+        }
+      }
+    }
+  },
+  "ir": {
+    "Counter": "d327221c439223449e3956273bd5822887859a3a09507df9772ccb62dc3fddec",
+    "FixedPipe": "c28ecec578cdf79c0e498c4e5309a9b589bfdec35c651bea370e01ce202e7b7f",
+    "Quant": "c84744fef943cd37dd6a0d2ac17973f4d7ef4efc07c901aaef56294413fc8e49",
+    "Writeback": "23b21a087ebfce9211c2b9f9952d44d4e266bc5082464e105724c8d4afc8df87"
+  },
+  "nearest_points": 131072,
+  "orc": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd",
+  "quick": false,
+  "replays": {
+    "interpreter": {
+      "Counter": 20,
+      "FixedPipe": 1767,
+      "Quant": 14717,
+      "Writeback": 212
+    },
+    "orc": {
+      "Counter": 20,
+      "FixedPipe": 1767,
+      "Quant": 14717,
+      "Writeback": "E_TARGET"
+    }
+  },
+  "signs": {
+    "observations": [
+      {
+        "expected": 0,
+        "half_up": 0,
+        "x": 0,
+        "zero_extend": 0
+      },
+      {
+        "expected": -2,
+        "half_up": -1,
+        "x": -128,
+        "zero_extend": 127
+      }
+    ],
+    "site": {
+      "column": 16,
+      "end_column": 19,
+      "file": "examples/conv/Quant.xdl",
+      "line": 6,
+      "signal": "wide"
+    }
+  },
+  "sources": {
+    "examples/conv/Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+    "examples/conv/Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf",
+    "examples/counter/next.xdl": "95fb9bd589748d6eb309652903da24bc3ffaca86af27e990a57037ac4bf21134",
+    "examples/dsp/FixedPipe.xdl": "d467a0d3ef489d853ce5d1750975701f79e3538a6088c391812190d35d1d49d4",
+    "examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+  }
+}

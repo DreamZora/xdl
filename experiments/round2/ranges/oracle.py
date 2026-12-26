@@ -5,6 +5,7 @@ from itertools import islice, product
 from ...baselines import fixed
 from ...conv import quant
 from ...conv.reference import fixtures
+from .analyze import Cone
 from .trials import addresses, cones, point
 
 
@@ -70,3 +71,19 @@ def compare(graphs, quick):
         "Counter": list(counter_rows(count)),
         "Writeback": list(writeback_rows(addr)),
     }
+
+
+def interpretation(graph):
+    """Check explicit sign extension and two wrong host-side interpretations."""
+    wide = Cone(graph, "wide", True)
+    probes = (0, -128)  # zero agrees, then lane 4 is exactly -1.5
+    trials = []
+    for x in probes:
+        exact(wide, point(value=x), x)
+        correct = quant.quantize(x, 4)
+        unsigned = quant.quantize(x & 0xffffffff, 4)
+        half_up = (x*3 + 128) // 256
+        trials.append(dict(x=x, expected=correct, zero_extend=unsigned, half_up=half_up))
+    if [(p["expected"], p["zero_extend"], p["half_up"]) for p in trials] != [(0, 0, 0), (-2, 127, -1)]:
+        raise ValueError("wrong host interpretation did not diverge at the first negative half")
+    return dict(site=wide.site, observations=trials)

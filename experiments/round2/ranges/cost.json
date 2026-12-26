@@ -1,0 +1,525 @@
+{
+  "pairs": [
+    {
+      "check": 8821798,
+      "decode": 2640606,
+      "first": "decode"
+    },
+    {
+      "check": 9082097,
+      "decode": 2193537,
+      "first": "check"
+    },
+    {
+      "check": 15170415,
+      "decode": 1695823,
+      "first": "decode"
+    },
+    {
+      "check": 20301576,
+      "decode": 2330093,
+      "first": "check"
+    },
+    {
+      "check": 7945273,
+      "decode": 2528035,
+      "first": "decode"
+    },
+    {
+      "check": 9132792,
+      "decode": 2912347,
+      "first": "check"
+    },
+    {
+      "check": 8032817,
+      "decode": 1823312,
+      "first": "decode"
+    },
+    {
+      "check": 7947026,
+      "decode": 2513127,
+      "first": "check"
+    },
+    {
+      "check": 9857903,
+      "decode": 1846906,
+      "first": "decode"
+    },
+    {
+      "check": 13451609,
+      "decode": 2012087,
+      "first": "check"
+    },
+    {
+      "check": 7731963,
+      "decode": 1347980,
+      "first": "decode"
+    },
+    {
+      "check": 7680827,
+      "decode": 3782039,
+      "first": "check"
+    },
+    {
+      "check": 10988105,
+      "decode": 1731750,
+      "first": "decode"
+    },
+    {
+      "check": 13024587,
+      "decode": 4097571,
+      "first": "check"
+    },
+    {
+      "check": 191414633,
+      "decode": 8164214,
+      "first": "decode"
+    },
+    {
+      "check": 8294900,
+      "decode": 2059105,
+      "first": "check"
+    },
+    {
+      "check": 6836032,
+      "decode": 1788928,
+      "first": "decode"
+    },
+    {
+      "check": 7126887,
+      "decode": 2228593,
+      "first": "check"
+    },
+    {
+      "check": 6977727,
+      "decode": 1526155,
+      "first": "decode"
+    },
+    {
+      "check": 7831991,
+      "decode": 2084593,
+      "first": "check"
+    },
+    {
+      "check": 6970614,
+      "decode": 1491369,
+      "first": "decode"
+    },
+    {
+      "check": 7612008,
+      "decode": 2376421,
+      "first": "check"
+    },
+    {
+      "check": 16417826,
+      "decode": 2602204,
+      "first": "decode"
+    },
+    {
+      "check": 13402146,
+      "decode": 4844664,
+      "first": "check"
+    },
+    {
+      "check": 15955428,
+      "decode": 1550601,
+      "first": "decode"
+    },
+    {
+      "check": 13579308,
+      "decode": 5033508,
+      "first": "check"
+    },
+    {
+      "check": 243553437,
+      "decode": 1248323,
+      "first": "decode"
+    },
+    {
+      "check": 8931845,
+      "decode": 2383705,
+      "first": "check"
+    },
+    {
+      "check": 8082290,
+      "decode": 2309084,
+      "first": "decode"
+    },
+    {
+      "check": 8936815,
+      "decode": 2656556,
+      "first": "check"
+    },
+    {
+      "check": 8411638,
+      "decode": 2418510,
+      "first": "decode"
+    },
+    {
+      "check": 7706315,
+      "decode": 2458214,
+      "first": "check"
+    },
+    {
+      "check": 10124153,
+      "decode": 2096234,
+      "first": "decode"
+    },
+    {
+      "check": 12437284,
+      "decode": 2324213,
+      "first": "check"
+    },
+    {
+      "check": 7963678,
+      "decode": 1993191,
+      "first": "decode"
+    },
+    {
+      "check": 139366139,
+      "decode": 8366854,
+      "first": "check"
+    },
+    {
+      "check": 10745088,
+      "decode": 2195421,
+      "first": "decode"
+    },
+    {
+      "check": 8680903,
+      "decode": 2112125,
+      "first": "check"
+    },
+    {
+      "check": 6942000,
+      "decode": 1968044,
+      "first": "decode"
+    },
+    {
+      "check": 8275303,
+      "decode": 2313944,
+      "first": "check"
+    },
+    {
+      "check": 8142172,
+      "decode": 2063513,
+      "first": "decode"
+    },
+    {
+      "check": 8620932,
+      "decode": 2723211,
+      "first": "check"
+    },
+    {
+      "check": 8449840,
+      "decode": 2366312,
+      "first": "decode"
+    },
+    {
+      "check": 89969813,
+      "decode": 2417237,
+      "first": "check"
+    },
+    {
+      "check": 7412714,
+      "decode": 2122694,
+      "first": "decode"
+    },
+    {
+      "check": 8845143,
+      "decode": 2116232,
+      "first": "check"
+    },
+    {
+      "check": 7266469,
+      "decode": 2147270,
+      "first": "decode"
+    },
+    {
+      "check": 8032787,
+      "decode": 1767608,
+      "first": "check"
+    },
+    {
+      "check": 6541478,
+      "decode": 1364421,
+      "first": "decode"
+    },
+    {
+      "check": 48549668,
+      "decode": 1813995,
+      "first": "check"
+    },
+    {
+      "check": 6788642,
+      "decode": 1354212,
+      "first": "decode"
+    },
+    {
+      "check": 7312545,
+      "decode": 2282033,
+      "first": "check"
+    },
+    {
+      "check": 6362332,
+      "decode": 1405418,
+      "first": "decode"
+    },
+    {
+      "check": 7224020,
+      "decode": 1876001,
+      "first": "check"
+    },
+    {
+      "check": 55377293,
+      "decode": 1363098,
+      "first": "decode"
+    },
+    {
+      "check": 8848859,
+      "decode": 2804153,
+      "first": "check"
+    },
+    {
+      "check": 8318665,
+      "decode": 1973263,
+      "first": "decode"
+    },
+    {
+      "check": 9082317,
+      "decode": 2294246,
+      "first": "check"
+    },
+    {
+      "check": 41304599,
+      "decode": 2231278,
+      "first": "decode"
+    },
+    {
+      "check": 8307102,
+      "decode": 2153783,
+      "first": "check"
+    },
+    {
+      "check": 7895018,
+      "decode": 1883706,
+      "first": "decode"
+    },
+    {
+      "check": 8333933,
+      "decode": 2040821,
+      "first": "check"
+    },
+    {
+      "check": 31155047,
+      "decode": 1754403,
+      "first": "decode"
+    },
+    {
+      "check": 7540233,
+      "decode": 2259721,
+      "first": "check"
+    },
+    {
+      "check": 7410990,
+      "decode": 1636091,
+      "first": "decode"
+    },
+    {
+      "check": 19651455,
+      "decode": 2254502,
+      "first": "check"
+    },
+    {
+      "check": 7713127,
+      "decode": 1748081,
+      "first": "decode"
+    },
+    {
+      "check": 15214317,
+      "decode": 1513881,
+      "first": "check"
+    },
+    {
+      "check": 8686204,
+      "decode": 989367,
+      "first": "decode"
+    },
+    {
+      "check": 16539835,
+      "decode": 1989935,
+      "first": "check"
+    },
+    {
+      "check": 7938381,
+      "decode": 1915956,
+      "first": "decode"
+    },
+    {
+      "check": 19116992,
+      "decode": 2249382,
+      "first": "check"
+    },
+    {
+      "check": 7283191,
+      "decode": 2021484,
+      "first": "decode"
+    },
+    {
+      "check": 21040222,
+      "decode": 2242078,
+      "first": "check"
+    },
+    {
+      "check": 10956325,
+      "decode": 2041031,
+      "first": "decode"
+    },
+    {
+      "check": 12539135,
+      "decode": 1920565,
+      "first": "check"
+    },
+    {
+      "check": 7819006,
+      "decode": 1577050,
+      "first": "decode"
+    },
+    {
+      "check": 33560974,
+      "decode": 2250424,
+      "first": "check"
+    },
+    {
+      "check": 11809025,
+      "decode": 2290930,
+      "first": "decode"
+    },
+    {
+      "check": 11243013,
+      "decode": 1606225,
+      "first": "check"
+    },
+    {
+      "check": 6351932,
+      "decode": 1328924,
+      "first": "decode"
+    },
+    {
+      "check": 9671724,
+      "decode": 4802935,
+      "first": "check"
+    },
+    {
+      "check": 12954265,
+      "decode": 2069655,
+      "first": "decode"
+    },
+    {
+      "check": 11827550,
+      "decode": 1882714,
+      "first": "check"
+    },
+    {
+      "check": 10151224,
+      "decode": 1500046,
+      "first": "decode"
+    },
+    {
+      "check": 6664719,
+      "decode": 5294518,
+      "first": "check"
+    },
+    {
+      "check": 6098216,
+      "decode": 1407281,
+      "first": "decode"
+    },
+    {
+      "check": 10914637,
+      "decode": 1649496,
+      "first": "check"
+    },
+    {
+      "check": 7815289,
+      "decode": 1479587,
+      "first": "decode"
+    },
+    {
+      "check": 7871194,
+      "decode": 1575467,
+      "first": "check"
+    },
+    {
+      "check": 8429652,
+      "decode": 3759587,
+      "first": "decode"
+    },
+    {
+      "check": 11123238,
+      "decode": 1744935,
+      "first": "check"
+    },
+    {
+      "check": 8808343,
+      "decode": 1489326,
+      "first": "decode"
+    },
+    {
+      "check": 12281342,
+      "decode": 4759544,
+      "first": "check"
+    },
+    {
+      "check": 8446384,
+      "decode": 1637453,
+      "first": "decode"
+    },
+    {
+      "check": 10776698,
+      "decode": 2196312,
+      "first": "check"
+    },
+    {
+      "check": 8021426,
+      "decode": 1662530,
+      "first": "decode"
+    },
+    {
+      "check": 10852500,
+      "decode": 1615853,
+      "first": "check"
+    },
+    {
+      "check": 7801904,
+      "decode": 1392855,
+      "first": "decode"
+    },
+    {
+      "check": 8579453,
+      "decode": 1684843,
+      "first": "check"
+    },
+    {
+      "check": 8167250,
+      "decode": 1410247,
+      "first": "decode"
+    }
+  ],
+  "peak_traced_bytes": {
+    "check": 1229771,
+    "decode": 564088
+  },
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "summary": {
+    "check": {
+      "p50_ns": 8680903,
+      "p95_ns": 48549668
+    },
+    "decode": {
+      "p50_ns": 2059105,
+      "p95_ns": 4802935
+    }
+  }
+}
