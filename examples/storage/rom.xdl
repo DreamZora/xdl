@@ -1,0 +1,7 @@
+module Rom(in clk: clock, in rst: bit, in addr: uint[2], out q: uint[8]) {
+    sync rising(clk) reset high(rst) {
+        rom table: uint[8] depth 3 init CODE
+        port value = read_now(table, addr)
+        drive q = value
+    }
+}

@@ -1,0 +1,5 @@
+{"inputs":{"clk":0,"rst":1,"addr":0},"expect":{"q":10}}
+{"inputs":{"clk":1,"rst":1,"addr":1},"expect":{"q":165}}
+{"inputs":{"clk":1,"rst":0,"addr":2},"expect":{"q":255}}
+{"inputs":{"clk":1,"rst":0,"addr":3},"expect":{"q":0}}
+{"inputs":{"clk":0,"rst":0,"addr":1},"expect":{"q":165}}
