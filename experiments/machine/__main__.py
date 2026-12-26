@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..interconnect.measure import inventory
-from ..mcu import audit as poll_audit, firmware as poll, system as board
+from ..mcu import audit as poll_audit, firmware as poll
 from ..mcu import live, replay, wiring
 from ..mcu.faults import mutations
 from ..mcu.measure import COMBINATIONAL
@@ -33,21 +33,13 @@ def check_unit(work, name, binaries, quick):
     return result
 
 
-def poll_rows(image):
-    # Freeze the old core's entire schedule, including the second master's
-    # traffic. No new observations may change during the polling program.
-    extra = dict(trap=0, csr_read=0, csr_write=0, **csr.RESET)
-    return [(ins, after | extra, before | extra)
-            for ins, after, before in board.trace("full", image)]
-
-
 def check_system(work, name, binaries, quick):
     base = 0x2000 if name == "moved" else 0x1000
     profile = "moved" if name == "moved" else "full"
     design = generate.project(work, name)
     if name == "poll":
         image, info = poll.build(work / "firmware", True)
-        rows = poll_rows(image)
+        rows = system.poll_rows(image)
 
         def check(observed):
             return poll_audit.audit("full", observed)

@@ -4,6 +4,7 @@ from collections import deque
 from ..interconnect.model import MASTER
 from ..mcu import i2c, spi, system, uart
 from ..mcu.firmware import EXIT
+from . import csr
 from .core import Processor
 
 
@@ -38,3 +39,11 @@ def trace(image, io_base=0x1000):
                 raise ValueError(f"sample {n}: failed exit {pre['mem_data']} or pending reply")
             return rows
     raise ValueError("no committed exit within 8000 samples")
+
+
+def poll_rows(image):
+    # Freeze the old core's entire schedule, including the second master's
+    # traffic. No new observations may change during the polling program.
+    extra = dict(trap=0, csr_read=0, csr_write=0, **csr.RESET)
+    return [(ins, after | extra, before | extra)
+            for ins, after, before in system.trace("full", image)]
