@@ -1,0 +1,83 @@
+// One buffered request per direction. AXI pins see only registered state.
+module AxiDevice(
+    in clk: clock, in rst: bit,
+    in awvalid: bit, out awready: bit, in awaddr: uint[32], in awprot: uint[3],
+    in wvalid: bit, out wready: bit, in wdata: uint[32], in wstrb: uint[4],
+    out bvalid: bit, in bready: bit, out bresp: uint[2],
+    in arvalid: bit, out arready: bit, in araddr: uint[32], in arprot: uint[3],
+    out rvalid: bit, in rready: bit, out rdata: uint[32], out rresp: uint[2],
+    out image: uint[32], out effects: uint[16]
+) {
+    const DATA = 4096
+    const CLEAR = 4100
+    const FAULT = 4104
+    const OKAY = 0
+    const SLVERR = 2
+    const DECERR = 3
+
+    sync rising(clk) reset high(rst) {
+        reg have_aw: bit = 0
+        reg have_w: bit = 0
+        reg saved_addr: uint[32] = 0
+        reg saved_word: uint[32] = 0
+        reg saved_mask: uint[4] = 0
+        reg pending_b: bit = 0
+        reg write_code: uint[2] = 0
+        reg pending_r: bit = 0
+        reg read_code: uint[2] = 0
+        reg reply: uint[32] = 0
+        reg data: uint[32] = 0
+        reg count: uint[16] = 0
+
+        // AW and W can be separated by an arbitrary number of cycles.
+        let aw_open = !have_aw & !pending_b
+        let w_open = !have_w & !pending_b
+        let take_aw = aw_open & awvalid
+        let take_w = w_open & wvalid
+        let pair = (have_aw | take_aw) & (have_w | take_w)
+        let addr = have_aw ? saved_addr : awaddr
+        let word = have_w ? saved_word : wdata
+        let mask = have_w ? saved_mask : wstrb
+        let mapped = addr == DATA
+        let refused = (addr == CLEAR) | (addr == FAULT)
+        let update = pair & mapped & (mask != 0)
+
+        // AR snapshots the old word, even when a write commits on the same edge.
+        let take_ar = !pending_r & arvalid
+        let readable = (araddr == DATA) | (araddr == CLEAR)
+        let clear = take_ar & (araddr == CLEAR)
+
+        // Read-clear precedes the masked write; both count once on a collision.
+        let base = clear ? 0 : data
+        let d0 = bit_at(mask, 0) ? slice(word, 7, 0) : slice(base, 7, 0)
+        let d1 = bit_at(mask, 1) ? slice(word, 15, 8) : slice(base, 15, 8)
+        let d2 = bit_at(mask, 2) ? slice(word, 23, 16) : slice(base, 23, 16)
+        let d3 = bit_at(mask, 3) ? slice(word, 31, 24) : slice(base, 31, 24)
+
+        next have_aw = (have_aw | take_aw) & !pair
+        next have_w = (have_w | take_w) & !pair
+        next saved_addr = take_aw ? awaddr : saved_addr
+        next saved_word = take_w ? wdata : saved_word
+        next saved_mask = take_w ? wstrb : saved_mask
+        next pending_b = pair | (pending_b & !bready)
+        next write_code = pair ? (mapped ? OKAY : refused ? SLVERR : DECERR) : write_code
+
+        next pending_r = take_ar | (pending_r & !rready)
+        next read_code = take_ar ? (readable ? OKAY : araddr == FAULT ? SLVERR : DECERR) : read_code
+        next reply = take_ar ? (readable ? data : 0) : reply
+
+        next data = update ? cat(cat(d3, d2), cat(d1, d0)) : base
+        next count = (update & clear) ? count +% 2 : (update | clear) ? count +% 1 : count
+
+        drive awready = aw_open
+        drive wready = w_open
+        drive bvalid = pending_b
+        drive bresp = pending_b ? write_code : 0
+        drive arready = !pending_r
+        drive rvalid = pending_r
+        drive rdata = pending_r ? reply : 0
+        drive rresp = pending_r ? read_code : 0
+        drive image = data
+        drive effects = count
+    }
+}
