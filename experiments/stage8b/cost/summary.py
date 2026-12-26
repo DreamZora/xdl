@@ -36,5 +36,6 @@ def summarize(path):
 
 if __name__ == "__main__":
     root = Path(__file__).parent
-    for path in list(map(Path, sys.argv[1:])) or [root / "paired.csv", root / "repeat.csv"]:
+    archives = ("paired.csv", "repeat.csv", "final-a.csv", "final-b.csv")
+    for path in list(map(Path, sys.argv[1:])) or [root / name for name in archives]:
         summarize(path)
