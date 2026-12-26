@@ -1,0 +1,4 @@
+timing for TraceTop {
+    clock clk = 10ns
+    input data_a relative rising(clk) min 0.2ns max 1.1ns
+}

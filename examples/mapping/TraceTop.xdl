@@ -1,0 +1,14 @@
+module TraceTop[RIGHT_STEP: pos = 1](
+    in clk: clock, in rst: bit,
+    in data_a: uint[8], in data_b: uint[8],
+    out a: uint[8], out b: uint[8], out copy_a: uint[8], out copy_b: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst left = TraceLane[STEP = 1](clk = clk, rst = rst, data = data_a)
+        inst right = TraceLane[STEP = RIGHT_STEP](clk = clk, rst = rst, data = data_b)
+        drive a = left.value
+        drive b = right.value
+        drive copy_a = left.twin
+        drive copy_b = right.twin
+    }
+}

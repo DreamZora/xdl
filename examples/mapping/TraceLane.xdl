@@ -1,0 +1,14 @@
+module TraceLane[STEP: pos = 1](
+    in clk: clock, in rst: bit, in data: uint[8],
+    out value: uint[8], out twin: uint[8]
+) where STEP <= 255 {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[8] = 0
+        let add_a = count +% data
+        let add_b = count +% data
+        let unused = count ^ data
+        next count = count +% STEP
+        drive value = add_a
+        drive twin = add_b
+    }
+}

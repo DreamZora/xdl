@@ -1,0 +1,3 @@
+timing for TraceTop.right {
+    clock clk = 10ns
+}
