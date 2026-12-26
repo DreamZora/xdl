@@ -37,6 +37,12 @@ class OptimizationEvidence(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "untracked"):
             opt._gates(self.lanes(self.bits), True)
 
+    def test_lost_or_reversed_xor_alias_is_not_evidence(self):
+        lanes = self.lanes(self.bits)
+        lanes[0]["netnames"]["unused"]["bits"].reverse()
+        with self.assertRaisesRegex(ValueError, "operands"):
+            opt._gates(lanes, False)
+
     def test_load_on_one_bit_invalidates_deletion(self):
         _, merged, cleaned = self.lanes(self.dead)
         reg = next(c for c in merged["cells"].values() if c["type"] == "$_SDFF_PP0_")

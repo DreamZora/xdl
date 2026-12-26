@@ -160,6 +160,15 @@ def _gates(lanes, isolated):
         dead = _dead_bits(merged, cleaned)
         _require(_propagate(before, "$_OR_") == dead, "missing initial OR gates")
         return dict(result, deleted=dead)
+    for lane in (before, merged):
+        # Unlike the word-level XOR, this alias has a driver per bit.
+        # Compare its inputs explicitly before accepting any shared result.
+        drivers = _sources(lane)
+        for i, bit in enumerate(_bus(lane, "unused")):
+            cell = lane["cells"][drivers[bit]]
+            pins = cell["connections"]
+            _require(cell["type"] == "$_XOR_" and {pins["A"][0], pins["B"][0]} == {
+                _bus(lane, "count")[i], _bus(lane, "data")[i]}, f"unused[{i}] operands")
     xor = _propagate(merged, "$_XOR_")
     _require(xor == _propagate(cleaned, "$_XOR_") and set(xor) <= shared[2] & final[2],
              "lost shared propagation gates")
