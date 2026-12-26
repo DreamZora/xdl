@@ -82,7 +82,7 @@ def measure(path, builds, rounds):
     path.with_suffix(".json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
 
 
-def summary(path):
+def validate(path):
     meta = json.loads(path.with_suffix(".json").read_text())
     rounds = meta["rounds"]
     cases = workloads() + workloads("extended")
@@ -104,6 +104,11 @@ def summary(path):
                 raise ValueError(f"invalid short measurement for {key}")
             for values, ns in zip(timings[key[0]], row[3:], strict=True):
                 values.append(int(ns))
+    return timings
+
+
+def summary(path):
+    timings = validate(path)
     table(["负载", "旧版 P50 / P95 µs", "新版 P50 / P95 µs", "旧版波动带", "P95 变化", "超限"])
     for case, (old, new) in timings.items():
         a, b = percentiles(old)
