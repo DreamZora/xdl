@@ -355,6 +355,41 @@ python3 -m experiments.stage7d.summary_2e "$out"
 python3 -m experiments.stage7d.summary_2a "$out"
 ```
 
+### 8b.2 增补的镜像输入与离线重放
+
+本节用当前仓库的编译器。上面的 7d 历史版本和测量数据均不含镜像。运行 `cargo test --locked --test storage_session` 可复核[两种会话、镜像替换及错误包](../../tests/storage_session.rs)。
+
+- XDL 用 `init CODE` 引用逻辑名。命令行可重复指定 `--image CODE=code.hex`。固定文件会话 `--session` 在启动时绑定路径，每次构建重读文件。V1 每行给出完整的 `"images":{"CODE":"code.hex"}`，省略等于空对象。相对路径按进程工作目录解析。名称按 ASCII 标识符检查，镜像不能与其他输入指向同一文件。
+- ROM 必须初始化，RAM 可省略初值。镜像从地址 0 起，每行一个无 `0x` 前缀的十六进制字，允许空行与 `//` 注释，字数等于深度。缺少绑定、字数不符或超宽报 `E_IMAGE`。镜像内容出错时 V1 的 `primary` 指向镜像，`secondary` 指向引用处。读取失败报 `E_IO`，快照不完整时不会生成错误包。
+- 改动镜像文本会使使用它的特化和调用者失效。失败的构建保留上次成功快照。请求之间不延续仿真状态。解释器可用 `--events FILE --known-bits` 逐位查看 `value` 和 `known`。V1 保留整数或 `null` 的事件结果。ORC 暂不支持存储端口与显式事件。
+
+下面给[五字 RAM](../../examples/storage/ram.xdl) 加入镜像，将第二个字改成超出 8 位的 `100`，捕获首错后修复输入。用 Bash 在仓库根运行。
+
+```sh
+cargo build --locked --bin xdl
+(
+    set -eu
+    xdl=$PWD/target/debug/xdl
+    tmp=$(mktemp -d "$PWD/target/images.XXXXXXXX")
+    trap 'rm -r "$tmp"' EXIT
+    sed 's/depth D$/depth D init CODE/' examples/storage/ram.xdl > "$tmp/Ram.xdl"
+    cd "$tmp"
+    printf '12\n34\n56\n78\n9a\n' > code.hex
+    echo '{}' | "$xdl" Ram.xdl --image CODE=code.hex --session
+
+    printf '12\n100\n56\n78\n9a\n' > code.hex
+    req='{"version":1,"top":"Ram.xdl","images":{"CODE":"code.hex"},"capture":true}'
+    if echo "$req" | "$xdl" --session-v1 > reply.json; then exit 1; fi
+    python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)["bundle"]))' < reply.json > failure.json
+    "$xdl" --replay-bundle failure.json --verify-files
+    printf '12\n34\n56\n78\n9a\n' > code.hex
+    "$xdl" --replay-bundle failure.json
+    if "$xdl" --replay-bundle failure.json --verify-files; then exit 1; fi
+)
+```
+
+首次带 `--verify-files` 重放应复现 `code.hex` 第 2 行的 `E_IMAGE` 并退出 0。修复后离线重放仍可复现，加上 `--verify-files` 则报 `E_STALE`。保存响应中的 `bundle` 对象即可。它包含当时的请求、镜像原文和其他依赖，文件摘要覆盖原始 UTF-8 字节，清单摘要绑定逻辑名、路径和文件摘要。提交或转发错误包前应检查其中的源码、固件和激励。
+
 ## 7d.2f 综合取舍
 
 [阶段结果](../../docs/stage-7d2f.md)保留 7d.2 开始前的十组输入。核对归档只需 Python 标准库和仓库中的源例。汇总按原始值比较两轮配对内核与旧版波动带，并对照优化前的七轮中位数。完整反馈、短测、峰值和链接布局分开列出。
