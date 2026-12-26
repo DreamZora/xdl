@@ -27,7 +27,7 @@ print(" ".join([str(Path("target/release/xdl").resolve()), *case.args, "--emit",
 PYTHON
 ```
 
-在所打印的目录下执行第二行命令即可查看 SV。复跑完整[解释器与端点报告](../../../docs/measurements/storage-system.json)需要[固件工具链](../mcu/README.md#复现)、Icarus、Yosys 和带 [LLVM ORC](../simulation/README.md) 的第二个二进制。加 `--build` 重新构建并审核 ELF。加 `--hardware` 对独立端点执行四种输出检查。整机综合和重放使用 [system_hw](../system_hw/) 的单独入口。
+在所打印的目录下执行第二行命令即可查看 SV。复跑完整[解释器与端点报告](../../../docs/measurements/storage-system.json)需要[固件工具链](../mcu/README.md#复现)、Icarus、Yosys 和带 [LLVM ORC](../simulation/README.md) 的第二个二进制。加 `--build` 重新构建并审核 ELF。加 `--hardware` 对独立端点执行四种输出检查。整机综合和重放使用 [system_hw](../system_hw/README.md) 的单独入口。
 
 ```sh
 cargo build --locked --release --bin xdl --features llvm-orc --target-dir target/8b-orc

@@ -1,13 +1,13 @@
 # 8b　原生存储
 
-**8b.1 至 8b.3 已通过。** 从[三字 ROM](storage.md#rust-存储与镜像)入手，检查 Rust 端口、镜像依赖、层次仿真与四种输出。8b.4 用原固件复测整机，见[主线第 6 项](roadmap.md#实施顺序与依赖)。
+**8b.1 至 8b.4 已通过。** Rust 工具链支持同域 ROM、RAM 和同步 FIFO。[三字 ROM](storage.md#rust-存储与镜像)可直接运行。十组原固件经整机复验，下一项是 [N3 分块卷积](npu-plan.md#让整个系统算完一层)。
 
 | 次序 | 交付 | 退出条件 |
 | --- | --- | --- |
 | 8b.1 已通过 | 独立 RAM 与 FIFO 预期、固件镜像与事务、Rust 端口执行器 | 45 组 RAM、21 组 FIFO 的底层存储、十组 MCU 事务及完整初末态一致。查复位、读写同址、未知位、越界、宽度和故障 |
 | 8b.2 已通过 | 解析、类型化硬件图与镜像依赖 | 存储、读写端口、时钟和位宽有各自源位置。拒绝多驱动、错误地址宽度、跨域和不完整初值。区分注册读和组合读的环。镜像内容变化触发必要重建并与干净构建一致。缺少实现的目标明确拒绝 |
 | 8b.3 已通过 | 层次仿真和四种输出 | 用相同 66 组样例直接编译 XDL。逐实例独立状态，沿前后与已知位一致。双 RTL 和字级保留端口，门级只含允许单元。复跑综合、变异和映射。未初始化位不能交给纯二态路径后假报一致 |
-| 8b.4 验证中 | R4c 与 R6a.2 整机 | [原地址与固件](rv32-plan.md#分步交付)不变。按原拍号或协议事件比对取指、响应、副作用、中断、保护区和全部 RAM。复测镜像更新、回滚、冷暖编辑和适用引擎。全部通过后进入 N3 |
+| 8b.4 已通过 | R4c 与 R6a.2 整机 | [原地址与固件](rv32-plan.md#分步交付)不变。按原拍号或协议事件比对取指、响应、副作用、中断、保护区和全部 RAM。复测镜像更新、回滚、冷暖编辑和适用引擎。全部通过后进入 N3 |
 
 ## 8b.2 前端和镜像依赖
 
@@ -32,6 +32,39 @@
 **容量与边界。** 每份镜像限制单字 1,048,576 位，解码槽估算上限为 64 MiB。解释器按全部展开后的实例合计估算 64 MiB。双 RTL 限制字宽与深度分别可用有符号 32 位表示。两级直出还要求阵列总位数在有符号 32 位范围，并受每定义 1,048,576 位[展开预算](../src/rtlil.rs)约束。门级需为每一行的写地址译码计费。综合用 Yosys 通用单元，器件原语推断和布局布线另验。
 
 [未知地址反例](../experiments/stage8b/unknown_address/README.md)单独复核。有效地址已知时才逐位对照综合结果。用未初始化位索引 ROM 时，解释器保守地把全字标为未知，综合器可能合并相同位或将地址化简为常量。
+
+## 8b.4 原生存储整机
+
+[整机生成器](../experiments/stage8b/system/README.md)用 [BootRom](../examples/storage/mcu/BootRom.xdl) 和 [ScratchRam](../examples/storage/mcu/ScratchRam.xdl)接回原 MCU。控制器、取指、访存、写入与应答在 XDL 内闭环。保留原固件、地址、外部输入和观察拍号。两个端点各 256 × 32 位，复位不清 RAM。程序结束后附加 256 拍复位扫描，复用各自唯一的组合读口，覆盖所有未写位置和保护区。扫描逻辑计入硬件。
+
+| 固件 | 原执行拍 | 额外扫描拍 | 取指 | RAM 读 / 写 | 第二主机错误 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R4c 六组 | 8,233 | 1,536 | 642 | 7 / 13 | 21 |
+| R6a.2 四组 | 6,926 | 1,024 | 652 | 0 / 48 | 0 |
+
+- [解释器与端点归档](measurements/storage-system.json)由 `88f499c` 固定。重建 ELF 后逐拍核对总线握手、指令提交、中断、APB 副作用和外设输出。原固件只做整字写，两个独立端点各增加 102 拍，覆盖非零初值、16 种字节选通、未对齐、越界、ROM 拒写和复位保持。除解释器外，这两个序列也分别在四种输出综合前后重放。
+- [硬件归档](measurements/storage-system-hw.json)由 `e725116` 固定。每种格式在综合前后分别核对 15,159 个固件拍和 2,560 个扫描拍，共 40 件产物、80 次回放。双 RTL 和字级确认 1R0W ROM、1R1W RAM 与初值。直接门级查 ROM 常量和 8,192 个 RAM 使能触发器。[综合复查](../experiments/stage8b/system_hw/README.md#本轮对照)将基本配置中多出的 7 个触发器追到两个状态机的重编码。
+- [八步会话](../experiments/stage8b/system/edits.py)交替测试中断和轮询程序、保护字编辑、镜像末行损坏与恢复。程序变更只重建 `BootRom` 和顶层，数据变更只重建 `ScratchRam` 和顶层。错误同时指向数据第 256 行和存储声明。恢复至上次成功输入后复用计划。冷暖结果、双 RTL 和诊断逐条对照。保留[单次编辑时间](measurements/storage-edits.json)，不能由此估算稳态加速比。
+- 只覆盖原互连的单笔请求、同拍写地址和数据、次拍应答。外部刺激按原轨迹重放。未验任意 AXI 反压、拆分写或任意输入形式等价。10 ns 主钟仅查绑定，未运行器件 STA。十组显式 ORC 请求均在首个样本前拒绝。
+
+## 8b.2 至 8b.4 复测
+
+先构建默认版，另按 [7d.3](../experiments/stage7d/README.md#7d3-进程内-orc) 准备 LLVM 21。完整回放需要 Python、Icarus、Yosys、GNU time 和 RV32 固件工具链。可用下面的后两条命令检查已有归档。给最后一条加 `--compiler target/release/xdl` 可额外核对全部导出文件。检查归档不会重新综合或仿真。
+
+```sh
+cargo build --release --locked
+cargo build --release --locked --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.stage8b.simulation --orc target/8b-orc/release/xdl
+python3 -m experiments.stage8b.hardware --compiler target/release/xdl --jobs 4
+python3 -m experiments.stage8b.system --build --hardware --orc target/8b-orc/release/xdl
+python3 -m experiments.stage8b.system_hw --compiler target/release/xdl --jobs 4
+python3 -m experiments.stage8b.system.report --hardware docs/measurements/storage-system-hw.json
+python3 -m experiments.stage8b.system_hw --check docs/measurements/storage-system-hw.json
+```
+
+**修订与复验。** 硬件回放与解释器归档使用 `a3907c7` 的两份 release。`29e324b` 包含随后补的定位和只读快照修复。用该修订重新跑完 66 组存储的仿真与硬件、十组固件的解释器和两个独立端点。仿真和整机报告仅程序摘要不同，存储硬件 `designs` 摘要不变。整机四种输出重新导出后，40 份文件的字节数和 SHA-256 全部相同，沿用已回放的综合前后记录。
+
+默认与 LLVM 构建的 Rust 测试分别通过 264 项和 283 项。每份构建默认跳过的三项展开边界与两项向量测试另验。格式、两版 Clippy、[第五阶段](stage-5.md) 52 项和双 RTL 扩充集均通过。另复测 [8a 小电路](../experiments/stage8a/SMALL.md) 36 组、3 个变异和 N2 首块 34 个事件。
 
 ## 8b.1 如何复测
 

@@ -1,0 +1,34 @@
+{
+  "guard": {
+    "cold_ns": 258482685,
+    "warm_ns": 274403360
+  },
+  "invalid": {
+    "cold_ns": 17349458,
+    "warm_ns": 5527065
+  },
+  "irq": {
+    "cold_ns": 253903980,
+    "warm_ns": 311361845
+  },
+  "poll": {
+    "cold_ns": 283294500,
+    "warm_ns": 254323176
+  },
+  "repair": {
+    "cold_ns": 248620272,
+    "warm_ns": 256648531
+  },
+  "restore_code": {
+    "cold_ns": 318510565,
+    "warm_ns": 258751840
+  },
+  "restore_data": {
+    "cold_ns": 341160652,
+    "warm_ns": 257975823
+  },
+  "unchanged": {
+    "cold_ns": 271687552,
+    "warm_ns": 260791278
+  }
+}
