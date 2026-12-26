@@ -1,0 +1,38 @@
+// One system clock per tick. Each 64-bit register has consecutive low and
+// high words. An RV32 write targets one half at a time.
+module ApbMtime(
+    in clk: clock, in rst: bit,
+    in psel: bit, in penable: bit, in pwrite: bit, in paddr: uint[32],
+    in pwdata: uint[32], in pstrb: uint[4], in pprot: uint[3],
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    out mtip: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg ticks: uint[64] = 0
+        reg compare_lo: uint[32] = 4294967295
+        reg compare_hi: uint[32] = 4294967295
+
+        let access = psel & penable
+        let time_lo = paddr == 0
+        let time_hi = paddr == 4
+        let cmp_lo = paddr == 8
+        let cmp_hi = paddr == 12
+        let mapped = time_lo | time_hi | cmp_lo | cmp_hi
+        let legal = mapped & (pwrite ? (pstrb == 15) : (pstrb == 0))
+        let update = access & legal & pwrite
+        let ticks_lo = slice(ticks, 31, 0)
+        let ticks_hi = slice(ticks, 63, 32)
+        let word = time_lo ? ticks_lo : time_hi ? ticks_hi : cmp_lo ? compare_lo : compare_hi
+
+        // A counter write replaces the tick. Updating the deadline never stops time.
+        next ticks = (update & time_lo) ? cat(ticks_hi, pwdata) :
+                     (update & time_hi) ? cat(pwdata, ticks_lo) : ticks +% 1
+        next compare_lo = (update & cmp_lo) ? pwdata : compare_lo
+        next compare_hi = (update & cmp_hi) ? pwdata : compare_hi
+
+        drive pready = 1
+        drive pslverr = access & !legal
+        drive prdata = (access & legal & !pwrite) ? word : 0
+        drive mtip = !(ticks < cat(compare_hi, compare_lo))
+    }
+}
