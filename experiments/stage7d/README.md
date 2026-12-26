@@ -517,6 +517,10 @@ done
 python3 -m experiments.stage7d.summary_3 "$data"
 ```
 
+## 7d.4 引擎选择与回归
+
+[测量合同和复现](ENGINE.md)固定六档输入、首错、统计与四项独立加测。[结论](../../docs/stage-7d4.md)按新进程、常驻换输入和四次复用分别判断。执行 `python3 -m experiments.stage7d.summary_4 docs/measurements/stage-7d4 --full` 可从原始记录重新计算各组耗时、收益和波动带。
+
 ## 配对复测
 
 若原六组中出现大幅波动，保留原始数据，另跑一次完整 `profile`，再用两个版本的无插桩 `profile_replay` 交错复测。每组十对，各有五次旧版先跑和五次新版先跑。用相同预解码输入，检查全部样本。`paired.csv` 保留两边的二进制与激励摘要，报告每对内核耗时之比的中位数减一。
