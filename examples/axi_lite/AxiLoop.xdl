@@ -1,0 +1,36 @@
+// Only the local client and device observations cross the top-level boundary.
+module AxiLoop(
+    in clk: clock, in rst: bit,
+    in req_valid: bit, out req_ready: bit, in fetch: bit,
+    in addr: uint[32], in write_en: bit, in size_code: uint[2],
+    in strb: uint[4], in req_data: uint[32],
+    out rsp_valid: bit, in rsp_ready: bit, out rsp_error: bit, out rsp_data: uint[32],
+    out image: uint[32], out effects: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        inst bridge = AxiBridge(
+            clk = clk, rst = rst, req_valid = req_valid, fetch = fetch,
+            addr = addr, write_en = write_en, size_code = size_code,
+            strb = strb, req_data = req_data, rsp_ready = rsp_ready,
+            awready = device.awready, wready = device.wready,
+            bvalid = device.bvalid, bresp = device.bresp,
+            arready = device.arready, rvalid = device.rvalid,
+            rresp = device.rresp, rdata = device.rdata
+        )
+        inst device = AxiDevice(
+            clk = clk, rst = rst,
+            awvalid = bridge.awvalid, awaddr = bridge.awaddr, awprot = bridge.awprot,
+            wvalid = bridge.wvalid, wdata = bridge.wdata, wstrb = bridge.wstrb,
+            bready = bridge.bready,
+            arvalid = bridge.arvalid, araddr = bridge.araddr, arprot = bridge.arprot,
+            rready = bridge.rready
+        )
+
+        drive req_ready = bridge.req_ready
+        drive rsp_valid = bridge.rsp_valid
+        drive rsp_error = bridge.rsp_error
+        drive rsp_data = bridge.rsp_data
+        drive image = device.image
+        drive effects = device.effects
+    }
+}
