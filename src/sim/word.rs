@@ -48,7 +48,8 @@ macro_rules! with_bank {
 }
 pub(super) use with_bank;
 
-pub(super) trait Word: Clone + Ord + Zero + One + From<bool> {
+pub trait Word: Clone + Ord + Zero + One + From<bool> {
+    const MAX_BITS: usize;
     fn load(&mut self, value: &BigUint);
     fn store(&self, out: &mut BigUint);
     fn snapshot(&self) -> BigUint {
@@ -65,6 +66,7 @@ pub(super) trait Word: Clone + Ord + Zero + One + From<bool> {
 macro_rules! native {
     ($t:ty, $convert:ident) => {
         impl Word for $t {
+            const MAX_BITS: usize = <$t>::BITS as usize;
             fn load(&mut self, value: &BigUint) {
                 *self = value.$convert().expect("validated value fits graph width");
             }
@@ -91,6 +93,7 @@ native!(u64, to_u64);
 native!(u128, to_u128);
 
 impl Word for BigUint {
+    const MAX_BITS: usize = 1 << 20;
     fn load(&mut self, value: &BigUint) {
         self.clone_from(value);
     }

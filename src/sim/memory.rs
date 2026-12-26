@@ -1,0 +1,186 @@
+//! One instance's single-clock 1R1W storage. Callers decide when an active
+//! edge occurs and supply sampled addresses and controls. No global image cache.
+use super::word::Word;
+use std::ops::{BitAnd, BitOr, BitXor};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Read {
+    /// Registered output, before the masked write.
+    Old,
+    /// Registered output, after the masked write.
+    New,
+    /// Asynchronous port, addressed again on every observation.
+    Now,
+}
+
+/// Unknown positions have a canonical zero in `value`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Bits<T> {
+    pub value: T,
+    pub known: T,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct Write<T> {
+    pub address: usize,
+    pub data: T,
+    pub mask: T,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum MemoryError {
+    Width,
+    Depth,
+    Capacity,
+    ImageLength,
+    ImageWord(usize),
+    ReadOnly,
+    CombinationalEnable,
+    WriteWidth,
+}
+
+#[derive(Debug)]
+pub struct Memory<T> {
+    words: Vec<Bits<T>>,
+    full: T,
+    mode: Read,
+    read_only: bool,
+    q: Bits<T>,
+}
+
+impl<T: Word> Memory<T> {
+    /// A missing RAM image leaves every bit unknown. Images must be complete.
+    pub fn ram(
+        width: usize,
+        depth: usize,
+        mode: Read,
+        initial: Option<&[T]>,
+    ) -> Result<Self, MemoryError> {
+        Self::new(width, depth, mode, initial, false)
+    }
+
+    pub fn rom(width: usize, depth: usize, mode: Read, initial: &[T]) -> Result<Self, MemoryError> {
+        Self::new(width, depth, mode, Some(initial), true)
+    }
+
+    fn new(
+        width: usize,
+        depth: usize,
+        mode: Read,
+        initial: Option<&[T]>,
+        read_only: bool,
+    ) -> Result<Self, MemoryError> {
+        if width == 0 || width > T::MAX_BITS {
+            return Err(MemoryError::Width);
+        }
+        if depth == 0 {
+            return Err(MemoryError::Depth);
+        }
+        // Limit both the vector of slots and the two bit planes before allocating.
+        // This is an execution bound per bank, not a source-level restriction.
+        let slot = std::mem::size_of::<Bits<T>>().max(2 * width.div_ceil(8));
+        if depth > (64 << 20) / slot {
+            return Err(MemoryError::Capacity);
+        }
+        let full = T::mask(width);
+        if let Some(values) = initial {
+            if values.len() != depth {
+                return Err(MemoryError::ImageLength);
+            }
+            if let Some(index) = values.iter().position(|v| v > &full) {
+                return Err(MemoryError::ImageWord(index));
+            }
+        }
+        let q = Bits {
+            value: T::zero(),
+            known: T::zero(),
+        };
+        let mut words = Vec::new();
+        words
+            .try_reserve_exact(depth)
+            .map_err(|_| MemoryError::Capacity)?;
+        if let Some(values) = initial {
+            words.extend(values.iter().map(|v| Bits {
+                value: v.clone(),
+                known: full.clone(),
+            }));
+        } else {
+            words.resize(depth, q.clone());
+        }
+        Ok(Self {
+            words,
+            full,
+            mode,
+            read_only,
+            q,
+        })
+    }
+
+    fn zero(&self) -> Bits<T> {
+        Bits {
+            value: T::zero(),
+            known: self.full.clone(),
+        }
+    }
+
+    fn read(&self, address: usize) -> Bits<T> {
+        self.words
+            .get(address)
+            .cloned()
+            .unwrap_or_else(|| self.zero())
+    }
+
+    pub fn output(&self, address: usize) -> Bits<T> {
+        if self.mode == Read::Now {
+            self.read(address)
+        } else {
+            self.q.clone()
+        }
+    }
+
+    /// Apply one active edge atomically. Validate before updating any word or
+    /// read register. A disabled write is None. A Now port has no enable.
+    pub fn edge(
+        &mut self,
+        reset: bool,
+        read_addr: usize,
+        enable: bool,
+        write: Option<Write<T>>,
+    ) -> Result<(), MemoryError>
+    where
+        for<'b> &'b T: BitAnd<Output = T> + BitOr<Output = T> + BitXor<Output = T>,
+        T: BitOr<Output = T>,
+    {
+        if self.mode == Read::Now && !enable {
+            return Err(MemoryError::CombinationalEnable);
+        }
+        if let Some(w) = &write {
+            if self.read_only {
+                return Err(MemoryError::ReadOnly);
+            }
+            if w.mask > self.full || w.data > self.full {
+                return Err(MemoryError::WriteWidth);
+            }
+        }
+        if reset {
+            if self.mode != Read::Now {
+                self.q = self.zero();
+            }
+            return Ok(());
+        }
+        if self.mode == Read::Old && enable {
+            self.q = self.read(read_addr);
+        }
+        if let Some(w) = write {
+            if let Some(cell) = self.words.get_mut(w.address) {
+                let keep = &self.full ^ &w.mask;
+                cell.value = (&cell.value & &keep) | (&w.data & &w.mask);
+                cell.known = &cell.known | &w.mask;
+            }
+        }
+        if self.mode == Read::New && enable {
+            self.q = self.read(read_addr);
+        }
+        Ok(())
+    }
+}

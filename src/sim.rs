@@ -9,6 +9,7 @@ use std::{borrow::Cow, collections::BTreeMap, sync::OnceLock};
 
 mod events;
 mod hierarchy;
+pub mod memory;
 #[cfg(feature = "llvm-orc")]
 mod orc;
 #[cfg(feature = "llvm-orc")]
