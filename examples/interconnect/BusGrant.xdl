@@ -1,0 +1,16 @@
+// MODE 1 alternates on grants. MODE 2 gives m0 fixed priority.
+module BusGrant[MODE: pos = 1](
+    in clk: clock, in rst: bit, in enable: bit,
+    in req0: bit, in req1: bit, out take0: bit, out take1: bit
+) where MODE <= 2 {
+    sync rising(clk) reset high(rst) {
+        reg prefer1: bit = 0
+        let win0 = enable & req0 & (!req1 | !prefer1)
+        let win1 = enable & req1 & (!req0 | prefer1)
+
+        // A busy fabric disables both grants without advancing the turn.
+        next prefer1 = win0 ? 2 - MODE : win1 ? 0 : prefer1
+        drive take0 = win0
+        drive take1 = win1
+    }
+}

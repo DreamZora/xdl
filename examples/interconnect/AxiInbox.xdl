@@ -1,0 +1,64 @@
+// Each master owns independent AW, W and AR slots until its response is taken.
+module AxiInbox(
+    in clk: clock, in rst: bit,
+    in awvalid: bit, out awready: bit, in awaddr: uint[32], in awprot: uint[3],
+    in wvalid: bit, out wready: bit, in wdata: uint[32], in wstrb: uint[4],
+    out bvalid: bit, in bready: bit, out bresp: uint[2],
+    in arvalid: bit, out arready: bit, in araddr: uint[32], in arprot: uint[3],
+    out rvalid: bit, in rready: bit, out rdata: uint[32], out rresp: uint[2],
+    in take: bit, in return_read: bit, in return_write: bit,
+    in code: uint[2], in value: uint[32],
+    out pending: bit, out writing: bit, out addr: uint[32], out prot: uint[3],
+    out data: uint[32], out mask: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        reg have_aw: bit = 0
+        reg have_w: bit = 0
+        reg have_ar: bit = 0
+        reg write_addr: uint[32] = 0
+        reg write_prot: uint[3] = 0
+        reg write_data: uint[32] = 0
+        reg write_mask: uint[4] = 0
+        reg read_addr: uint[32] = 0
+        reg read_prot: uint[3] = 0
+        reg prefer_write: bit = 0
+
+        let save_aw = !have_aw & awvalid
+        let save_w = !have_w & wvalid
+        let save_ar = !have_ar & arvalid
+        let finish_w = return_write & bready
+        let finish_r = return_read & rready
+
+        // Only the grant edge samples this selection. The fabric holds it
+        // while busy, even if the other direction becomes eligible meanwhile.
+        let pair = have_aw & have_w
+        let choose_write = pair & (!have_ar | prefer_write)
+
+        next have_aw = save_aw | (have_aw & !finish_w)
+        next have_w = save_w | (have_w & !finish_w)
+        next have_ar = save_ar | (have_ar & !finish_r)
+        next write_addr = save_aw ? awaddr : write_addr
+        next write_prot = save_aw ? awprot : write_prot
+        next write_data = save_w ? wdata : write_data
+        next write_mask = save_w ? wstrb : write_mask
+        next read_addr = save_ar ? araddr : read_addr
+        next read_prot = save_ar ? arprot : read_prot
+        next prefer_write = take ? !choose_write : prefer_write
+
+        drive pending = have_ar | pair
+        drive writing = choose_write
+        drive addr = choose_write ? write_addr : read_addr
+        drive prot = choose_write ? write_prot : read_prot
+        drive data = write_data
+        drive mask = write_mask
+
+        drive awready = !have_aw
+        drive wready = !have_w
+        drive arready = !have_ar
+        drive bvalid = return_write
+        drive bresp = return_write ? code : 0
+        drive rvalid = return_read
+        drive rresp = return_read ? code : 0
+        drive rdata = return_read ? value : 0
+    }
+}
