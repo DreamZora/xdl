@@ -44,6 +44,33 @@ class OracleTests(unittest.TestCase):
                 self.assertEqual(rows[95][2], request(DATA, write=1, value=15))
                 self.assertEqual(rows[95][1], RESPONSE)
 
+    def test_narrow_writes_preserve_other_lanes(self):
+        for width in (1, 2):
+            for lane in range(0, 4, width):
+                with self.subTest(width=width, lane=lane):
+                    memory = Memory(next(cases()))
+                    mask = ((1 << width)-1) << lane
+                    value = (0x80 if width == 1 else 0xABCD) << (8*lane)
+                    req = request(DATA+lane, write=1, value=value, mask=mask)
+                    self.assertEqual(memory.step(req)["req_ready"], 1)
+                    memory.step(RESPONSE)
+                    expected = bytearray(INITIAL)
+                    expected[256+lane:256+lane+width] = value.to_bytes(4, "little")[lane:lane+width]
+                    self.assertEqual(memory.ram[:len(INITIAL)], expected)
+                    memory.step(request(DATA+lane, mask=mask))
+                    self.assertEqual(memory.step(RESPONSE)["rdata"], value)
+
+    def test_invalid_lane_or_address(self):
+        for bad in (request(DATA+1, mask=1), request(DATA+1, mask=6),
+                    request(DATA, fetch=1, mask=3)):
+            with self.assertRaisesRegex(ValueError, "bad transfer"):
+                Memory(next(cases())).step(bad)
+        memory = Memory(next(cases()))
+        original = bytes(memory.ram)
+        memory.step(request(BASE-1, write=1, value=0xAA000000, mask=8))
+        self.assertEqual(memory.step(RESPONSE)["rsp_error"], 1)
+        self.assertEqual(memory.ram, original)
+
     def test_no_second_write_during_response(self):
         memory = Memory(next(cases()))
         store = request(DATA, write=1, value=1)

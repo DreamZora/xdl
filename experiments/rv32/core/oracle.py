@@ -1,4 +1,4 @@
-"""R2 pin schedule from audited commits, independent of XDL and instruction decode."""
+"""Single-issue pin schedule from audited commits, independent of XDL and instruction decode."""
 
 from dataclasses import dataclass
 from hashlib import sha256
@@ -22,9 +22,9 @@ RESET = dict.fromkeys(INPUTS, 0) | {"rst": 1}
 SEED = 0x32C0
 
 
-def request(addr, *, fetch=0, write=0, value=0):
+def request(addr, *, fetch=0, write=0, value=0, mask=15):
     return dict(IDLE, req_valid=1, fetch=fetch, addr=addr, write_en=write,
-                size_code=2, strb=15, wdata=value)
+                size_code={1: 0, 2: 1, 4: 2}[mask.bit_count()], strb=mask, wdata=value)
 
 
 def retirement(c):
@@ -46,6 +46,11 @@ class Case:
     fault: int = 0
     # Reset during an initial fetch stall, or on the first store response.
     cancel: str = ""
+    # Out-of-range accesses fail unconditionally. R2 can also inject an
+    # error at an in-range address without changing the RAM contents.
+    inject_error: int | None = None
+    failed_request: dict | None = None
+    max_samples: int = 512
 
 
 def cases(image=contract.INITIAL):
@@ -71,7 +76,9 @@ def cases(image=contract.INITIAL):
         ("store_error", 0x1002A023, 5),
     ):
         data = (image[:4] + pack("<I", insn) + image[8:]).ljust(SIZE, b"\0")
-        yield Case(name, data, data, contract.expected()[:1], fault=fault)
+        yield Case(name, data, data, contract.expected()[:1], fault=fault,
+                   inject_error=BASE+4 if fault == 4 else DATA if fault == 5 else None,
+                   failed_request=request(DATA, write=int(name == "store_error")) if fault == 5 else None)
 
     # bne x0, x0, +2 must fall through even with a misaligned potential target.
     branch = 0x00001163
@@ -99,14 +106,14 @@ def phases(case):
         yield IDLE  # decode
         yield IDLE  # execute
         if c.memory:
-            op, addr, _, value = c.memory
-            yield request(addr, write=int(op == "W"), value=value if op == "W" else 0)
+            op, addr, mask, value = c.memory
+            yield request(addr, write=int(op == "W"), value=value if op == "W" else 0, mask=mask)
             yield RESPONSE
         yield retirement(c)
 
-    pc = case.commits[-1].next_pc
+    pc = case.commits[-1].next_pc if case.commits else BASE
     if case.fault or case.cancel:
-        insn = unpack_from("<I", case.image, pc - BASE)[0]
+        insn = 0 if case.fault == 4 else unpack_from("<I", case.final, pc - BASE)[0]
         yield request(pc, fetch=1)
         yield RESPONSE
         if case.fault != 4:
@@ -116,7 +123,9 @@ def phases(case):
             yield request(DATA, write=1, value=15)
             yield RESPONSE  # reset on this edge
         elif case.fault == 5:
-            yield request(DATA, write=int(case.name == "store_error"))
+            if case.failed_request is None:
+                raise ValueError("missing rejected data request")
+            yield case.failed_request
             yield RESPONSE
         if case.fault:
             for _ in range(3):
@@ -179,15 +188,19 @@ class Memory:
         inputs["req_ready"] = 1
         addr = pins["addr"]
         offset = addr - BASE
-        if not (0 <= offset <= SIZE-4 and offset % 4 == 0 and
-                pins["strb"] == 15 and pins["size_code"] == 2):
+        width = 1 << pins["size_code"]
+        lane = addr % 4
+        mask = ((1 << width) - 1) << lane
+        if (width > 4 or addr % width or pins["strb"] != mask or
+                (pins["fetch"] and (pins["write_en"] or width != 4))):
             raise ValueError(f"bad transfer: {pins}")
         op = "F" if pins["fetch"] else "W" if pins["write_en"] else "R"
-        error = ((self.case.fault == 4 and addr == BASE+4) or
-                 (self.case.fault == 5 and addr == DATA))
-        value = unpack_from("<I", self.ram, offset)[0]
+        outside = not 0 <= offset <= SIZE-width
+        error = outside or addr == self.case.inject_error
+        region = slice(offset, offset+width)
+        value = 0 if outside else int.from_bytes(self.ram[region], "little") << (8*lane)
         if op == "W" and not error:
-            self.ram[offset:offset+4] = pack("<I", pins["wdata"])
+            self.ram[region] = pins["wdata"].to_bytes(4, "little")[lane:lane+width]
         self.events.append((op, addr, pins["wdata"] if op == "W" else value, error))
         self.pending = int(error), value if op != "W" and not error else data
         self.wait = self.delay()
@@ -207,7 +220,7 @@ def vectors(case, previous):
     rows = [(RESET, plan[0], previous)]
     for index, (pins, following) in enumerate(zip(plan, plan[1:])):
         while True:
-            if len(rows) >= 512:
+            if len(rows) >= case.max_samples:
                 raise ValueError(f"{case.name}: timeout at phase {index}")
             inputs = memory.step(pins)
             blocked = ((pins["req_valid"] and not inputs["req_ready"]) or
