@@ -1,0 +1,5 @@
+module WordEnable[W: pos = 8](
+    in en: bit, in data: uint[W], in old: uint[W], out value: uint[W]
+) {
+    drive value = en ? data : old
+}
