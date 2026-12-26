@@ -149,14 +149,17 @@ fn caller_scope_defaults_and_formal_order_determine_the_specialization() {
 }
 
 #[test]
-fn multiple_domains_and_asynchronous_resets_remain_outside_project_scope() {
+fn multiple_domains_and_synchronized_release_remain_outside_project_scope() {
     let comb = "module Gate(in x:bit,out y:bit){drive y=!x}";
     let phases = include_str!("../examples/clocks/phases.xdl");
     let async_reset = "module T(in c:clock, in r:reset, in x:bit @d, out q:bit @d){
         domain d=rising(c) reset async high(r)
         sync d { reg v:bit=0 next v=x drive q=v }
     }";
-    for source in [phases, async_reset] {
+    let direct = async_reset.replace("next v=x", "inst u=Gate(x=x) next v=u.y");
+    build(&direct, &[("gate", comb)], &[]).unwrap();
+    let synchronized = async_reset.replace("async high", "async_sync high");
+    for source in [phases, &synchronized] {
         let top = source
             .replace("next first = a", "inst u=Gate(x=a) next first=u.y")
             .replace("next v=x", "inst u=Gate(x=x) next v=u.y");

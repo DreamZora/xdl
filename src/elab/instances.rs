@@ -1,7 +1,7 @@
 //! Check the caller's constants first. Connect hardware only after the callee
 //! has a checked interface for those exact parameters.
 use super::*;
-use crate::ir::{Edge, Instance, ResetMode};
+use crate::ir::{Domain, Edge, Instance, ResetMode};
 use crate::syntax::{ExprKind, Instance as Call};
 use std::fmt;
 
@@ -35,6 +35,19 @@ impl fmt::Display for Expr {
             }
         }
     }
+}
+
+fn reset_name(domain: &Domain) -> String {
+    let Some(pin) = &domain.reset else {
+        return "none".into();
+    };
+    let mode = match domain.mode {
+        ResetMode::Sync => "sync",
+        ResetMode::Async => "async",
+        ResetMode::AsyncSync => "async_sync",
+    };
+    let active = if domain.active_high { "high" } else { "low" };
+    format!("{mode} {active}({pin})")
 }
 
 impl Builder {
@@ -97,45 +110,69 @@ impl Builder {
         Ok(values)
     }
 
-    fn controls(&self, child: &Design, at: Span) -> Result<BTreeMap<String, String>> {
+    fn controls(&self, child: &Design, call: &Call) -> Result<BTreeMap<String, String>> {
         let mut pins = BTreeMap::new();
+        // Flattening shares one clock history. Direct async reset can use that
+        // same history, but a release synchronizer has its own state.
         for d in [&self.design, child] {
             if d.latch.is_some()
                 || d.domains.len() > 1
                 || d.domains
                     .values()
-                    .any(|domain| domain.edge == Edge::Both || domain.mode != ResetMode::Sync)
+                    .any(|domain| domain.edge == Edge::Both || domain.mode == ResetMode::AsyncSync)
                 || d.signals
                     .iter()
                     .any(|s| s.domain.as_deref() == Some("async"))
             {
-                return Err(Error::new(at,"E_DOMAIN",format!("{}: hierarchy requires combinational logic or one synchronous clock domain",d.module)));
+                return Err(Error::new(
+                    call.name.at,
+                    "E_DOMAIN",
+                    format!(
+                        "{}: hierarchy requires combinational logic or one single-edge domain \
+                         without async_sync or @async inputs",
+                        d.module
+                    ),
+                ));
             }
         }
         if let Some(domain) = child.domains.values().next() {
-            let parent = self
-                .owner
-                .as_ref()
-                .and_then(|k| self.design.domains.get(k))
-                .filter(|d| d.edge == domain.edge)
-                .ok_or_else(|| {
-                    Error::new(
-                        at,
-                        "E_CLOCK",
-                        format!(
-                            "{} requires an enclosing {:?} edge",
-                            child.module, domain.edge
-                        ),
-                    )
-                })?;
+            let name = &call.name.text;
+            let mismatch = |pin: &str, code, message| {
+                let at = call
+                    .inputs
+                    .iter()
+                    .find(|(p, _)| p.text == pin)
+                    .map_or(call.name.at, |(_, expr)| expr.at);
+                Error::new(at, code, message).related(&child.source, domain.at)
+            };
+            let parent = self.owner.as_ref().and_then(|k| self.design.domains.get(k));
+            let Some(parent) = parent.filter(|d| d.edge == domain.edge) else {
+                let actual = parent.map_or_else(
+                    || "no clock".into(),
+                    |d| format!("{:?}({})", d.edge, d.clock),
+                );
+                return Err(mismatch(
+                    &domain.clock,
+                    "E_CLOCK",
+                    format!(
+                        "{name}.{} requires a {:?} edge, enclosing domain has {actual}",
+                        domain.clock, domain.edge
+                    ),
+                ));
+            };
             if parent.reset.is_some() != domain.reset.is_some()
                 || parent.active_high != domain.active_high
                 || parent.mode != domain.mode
             {
-                return Err(Error::new(
-                    at,
+                let pin = domain.reset.as_deref().unwrap_or(&domain.clock);
+                return Err(mismatch(
+                    pin,
                     "E_RESET",
-                    format!("{} reset must match the enclosing domain", child.module),
+                    format!(
+                        "{name}.{pin} requires reset {}, enclosing domain has reset {}",
+                        reset_name(domain),
+                        reset_name(parent)
+                    ),
                 ));
             }
             pins.insert(domain.clock.clone(), parent.clock.clone());
@@ -154,7 +191,7 @@ impl Builder {
     ) -> Result<()> {
         let name = &call.name.text;
         let at = call.name.at;
-        let controls = self.controls(child, at)?;
+        let controls = self.controls(child, call)?;
         let mut ports: BTreeMap<_, _> = child
             .signals
             .iter()
