@@ -24,7 +24,7 @@ v1.15.0 中这两项与行注释分别控制。
 
 ## 给 XDL 的回归
 
-在仓库根运行以下命令。以修订 `07ac1d1` 的 [ShiftIn](../../examples/shift/next.xdl) 为基线，`.v` 中有一条 `xdl$width$0` 中间线，`.sv` 在寄存器赋值里直接用位宽转换。
+在仓库根运行以下命令。以修订 `1d38a293a158` 的 [ShiftIn](../../examples/shift/next.xdl) 为基线，`.v` 中有一条 `xdl$width$0` 中间线，`.sv` 在寄存器赋值里直接用位宽转换。
 
 ```sh
 python3 -m experiments.syntax examples/shift/next.xdl -P W=1 --emit v

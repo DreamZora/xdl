@@ -11,7 +11,7 @@ from ..stage6a.oracle import _unique_object
 from ..stage6b import runner as events
 from .cases import BOARDS, CASES, PLAIN
 
-# Fixture source, stimuli and independent expectations frozen in 42e2765.
+# Fixture source, stimuli and independent expectations frozen in fd5c8f8642b4.
 DIGEST = "310c5763ea3c2524f799658004da5f3dce693694f98897b9640983ae84df7b8b"
 TIMING = ("--emit", "timing")
 

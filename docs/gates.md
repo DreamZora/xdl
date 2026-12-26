@@ -30,7 +30,7 @@ python3 -m unittest experiments.syntax.test_gates
 
 ## 读回实测与边界
 
-在实现提交 `7eaaa2a` 对应的代码上，用 Yosys 0.52 执行 `read_rtlil`、`hierarchy -check`、`check -assert`，在进一步综合或映射前统计。总数包含 DFF。保留的数据通路、重复寄存器或恒定状态仍可能被下游优化。
+在实现提交 `e3ed5c6e7281` 对应的代码上，用 Yosys 0.52 执行 `read_rtlil`、`hierarchy -check`、`check -assert`，在进一步综合或映射前统计。总数包含 DFF。保留的数据通路、重复寄存器或恒定状态仍可能被下游优化。
 
 | 电路 | 参数 | 通用单元总数 | 其中 DFF |
 | --- | --- | ---: | ---: |

@@ -4,6 +4,8 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看和双格式 RTL。单模块另支持多时钟事件重放。存储和网表仍用 Python 原型。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
+本仓库使用 Git SHA-256。早期记录中的 SHA-1 提交可按前缀查[迁移对照表](docs/commit-map.tsv)。表中 382 个提交依历史顺序排列，文档和复测命令已采用新编号。
+
 ## Rust 快速开始
 
 用 Rust 和 Cargo 在仓库根目录构建，实测工具链为 1.93.1。编译完成后可单独运行 `xdl`。

@@ -68,7 +68,7 @@ Rust 支持单时钟层次设计、进程内增量构建、双格式 RTL、解�
 - 第五阶段验收用 `python3 -m experiments.stage5 --compiler 路径 --json 结果.json`，显式 Python 对照用 `--reference` 替代 `--compiler 路径`。需 Icarus、Yosys 和 Git。验收程序单测用 `python3 -m unittest discover -s experiments/stage5 -t .`。
 - 生成 RTL 用 `python3 -m experiments.syntax examples/blink/next.xdl -P CLK_HZ=12 -P BLINK_HZ=2`，默认输出到终端，可加 `-o 文件.sv`。
 - `--emit sv` 和旧选项 `--emit rtl` 都生成 SystemVerilog。`--emit v` 生成 Verilog-2001。`--emit rtlil` 保留字级单元，`--emit gates` 直接生成单比特通用门网表，二者都用 `.il` 保存。扩展名不决定目标。
-- 查看图用 `python3 -m experiments.syntax examples/adder/next.xdl -P W=65 --emit ir`。对照迁移前的 RTL 和耗时用 `python3 -m experiments.syntax.compare_ir "$baseline"`，该命令会运行[从 4dfae1b 导出的基线代码](docs/ir.md#复现与开销)。
+- 查看图用 `python3 -m experiments.syntax examples/adder/next.xdl -P W=65 --emit ir`。对照迁移前的 RTL 和耗时用 `python3 -m experiments.syntax.compare_ir "$baseline"`，该命令会运行[从 2a5d33c40f83 导出的基线代码](docs/ir.md#复现与开销)。
 - Python 三层对照用 `python3 -m experiments.syntax examples/hierarchy/Pair.xdl --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl`。加 `--emit signature` 查接口。多次编辑用[增量会话](docs/modules.md#连续编辑时怎么使用)。
 - Python 实例隔离用 `python3 -m experiments.syntax.check_instances`，需要 Icarus 和 Yosys。测冷暖构建用 `python3 -m experiments.syntax.measure_project`，只需 Python。
 - 单元测试用 `python3 -m unittest discover -s experiments/syntax -t .`。扩充三种语法的共同电路时，同时核对[向量清单](experiments/syntax/suite.py)和[独立参数清单](experiments/syntax/test_evidence.py)。测量规模与编译时间用 `python3 -m experiments.syntax.measure`。

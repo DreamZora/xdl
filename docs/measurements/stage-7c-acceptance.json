@@ -1,5 +1,5 @@
 {
-  "revision": "94fcce9",
+  "revision": "8156ed8bb035",
   "binaries": {
     "release": {
       "executable": "target/release/xdl",

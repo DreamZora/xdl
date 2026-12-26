@@ -37,7 +37,7 @@ def check(root, baseline, suite):
             count += 1
     clocks = sorted((root / "examples/clocks").glob("*.xdl"))
     if (count, len(defaults), len(clocks)) != (108, 42, 7):
-        raise SystemExit("expected the 4dfae1b corpus of 108 configurations and 7 clock cases")
+        raise SystemExit("expected the 2a5d33c40f83 corpus of 108 configurations and 7 clock cases")
     for path in clocks:
         text = path.read_text()
         old, new = baseline(text), compile_source(text)
@@ -85,7 +85,7 @@ def measure(tasks, compilers, variants, rounds):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("baseline", type=Path, help="trusted 4dfae1b checkout (executes its Python code)")
+    cli.add_argument("baseline", type=Path, help="trusted 2a5d33c40f83 checkout (executes its Python code)")
     cli.add_argument("--rounds", type=int, default=201, help="0 for RTL comparison only")
     args = cli.parse_args()
     if args.rounds < 0:

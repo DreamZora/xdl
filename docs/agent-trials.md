@@ -18,7 +18,7 @@ taskset -c 2 python3 -m experiments.agent_trials.measure
 
 ## 取样与结果
 
-先在 `308727c` 冻结[共用语法速查与预算](../experiments/agent_trials/briefing.txt)、题面、[独立向量](../experiments/agent_trials/cases.py)及[评分逻辑](../experiments/agent_trials/__main__.py)，再把三份首稿原样存入 `0a3bd99`。每题分别新建一个不继承会话历史的 Codex 子代理，均采用本次会话默认 GPT-6 系列配置。每个代理只能看共用说明及自己的题面，修复题附带原件与真实首个故障。约定不查资料、不运行工具、不再委派，每版最多 32 行完整源码。首稿失败时才允许根据第一条故障再答一次。模型精确服务修订、纯推理时间和输入输出 token 用量不可观测。
+先在 `cc18bf5981a1` 冻结[共用语法速查与预算](../experiments/agent_trials/briefing.txt)、题面、[独立向量](../experiments/agent_trials/cases.py)及[评分逻辑](../experiments/agent_trials/__main__.py)，再把三份首稿原样存入 `87382af5955c`。每题分别新建一个不继承会话历史的 Codex 子代理，均采用本次会话默认 GPT-6 系列配置。每个代理只能看共用说明及自己的题面，修复题附带原件与真实首个故障。约定不查资料、不运行工具、不再委派，每版最多 32 行完整源码。首稿失败时才允许根据第一条故障再答一次。模型精确服务修订、纯推理时间和输入输出 token 用量不可观测。
 
 | 题面与首稿 | 独立验收方法 | 每种 RTL 样本 | 首次 SV 验收耗时 | 调度至首次通过约耗时 |
 | --- | --- | ---: | ---: | ---: |
@@ -61,7 +61,7 @@ python3 -m experiments.agent_trials --target native
 
 ## 6a 新增六题与两组反馈
 
-在 `09e4c45` 固定[题面、独立预期](../experiments/stage6a/trials/cases.py)与已有的[作答预算](../experiments/agent_trials/briefing.txt)。每组按生成、编译诊断修复和行为修复各出两题。每题独立启动一个无历史的默认模型代理，保留原始回答。限 32 行，不用工具，不提供隐藏向量。修复题附带对应流程在 W=1 的原始故障。首次作答失败时，才将首个故障交回同一代理再答一次。未更换模型配置。精确服务修订与 token 用量不可见。
+在 `11081893af20` 固定[题面、独立预期](../experiments/stage6a/trials/cases.py)与已有的[作答预算](../experiments/agent_trials/briefing.txt)。每组按生成、编译诊断修复和行为修复各出两题。每题独立启动一个无历史的默认模型代理，保留原始回答。限 32 行，不用工具，不提供隐藏向量。修复题附带对应流程在 W=1 的原始故障。首次作答失败时，才将首个故障交回同一代理再答一次。未更换模型配置。精确服务修订与 token 用量不可见。
 
 [评分器](../experiments/stage6a/trials/__main__.py)先查模块名、接口、时钟、复位和 1、4、默认 8、65 四个位宽。原流程使用 Python 前端及 SV + Icarus。候选流程使用 Rust CLI 的 IR 和解释器。两条路径都对照独立期望，状态电路从复位开始，握手题分别检查沿前和沿后。下表列出首稿通过情况。工具毫秒数来自首次评分，包含四种配置的接口校验、激励准备、编译与重放，遇到错误提前停止。
 

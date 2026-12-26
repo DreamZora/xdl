@@ -16,7 +16,7 @@ python3 -m experiments.project_manifest.fixtures --compiler target/release/xdl
 - [Pipe 清单](pipe/xdl.toml)在 `--inputs` 下只冻结输入，状态为 `not_run`。末行的 `fixtures` 需 Icarus，先用两个独立队列生成沿前和沿后预期，再与[手写顶层](../hierarchy_probe/Chain.v)连接的 XDL 导出 FIFO 做 Verilog-2001 独立解析及 101 拍重放。包括一个复位拍，32 次收发、12 拍阻塞、28 次同拍收发。
 - 单测覆盖搬移目录和打乱库与时序文件顺序、未声明文件、缺件、重名、参数、约束与测试的独立变更、错误后修复、错误顶层和不完整重放。默认使用 `target/release/xdl`。
 
-下方命令要求 [Pipe](../hierarchy_probe/Pipe.xdl) 直接通过 101 拍的 XDL 重放。基线 `c564e1d` 在第 6 行报 `E_NAME`，此时验收失败。[互连专项](../hierarchy_probe/README.md)另测反向声明顺序、两种 RTL、综合后网表与真实组合环。
+下方命令要求 [Pipe](../hierarchy_probe/Pipe.xdl) 直接通过 101 拍的 XDL 重放。基线 `f1590b822245` 在第 6 行报 `E_NAME`，此时验收失败。[互连专项](../hierarchy_probe/README.md)另测反向声明顺序、两种 RTL、综合后网表与真实组合环。
 
 ```sh
 python3 -m experiments.project_manifest experiments/project_manifest/pipe/xdl.toml --compiler target/release/xdl

@@ -61,7 +61,7 @@ python3 -m experiments.stage6b.check_extra --compiler "$bin"
 
 ## 实测结果
 
-编译器修订 `8a49f4e`，Linux x86-64，Rust 1.93.1，Python 3.14.4，Icarus 12.0，Yosys 0.52。静态 PIE 为 2,532,992 字节，SHA-256 为 `cb531f6643ed433b5a65eab2e661c765faac0d50709a28bce15240fdae5e062a`。用 `readelf -l -d` 检查，无 `INTERP` 或 `NEEDED`。清空环境后仅凭二进制、源码及向量通过了 59 个 LevelBridge 事件。下面的独立回归使用同一静态文件。
+编译器修订 `0c49232eab26`，Linux x86-64，Rust 1.93.1，Python 3.14.4，Icarus 12.0，Yosys 0.52。静态 PIE 为 2,532,992 字节，SHA-256 为 `cb531f6643ed433b5a65eab2e661c765faac0d50709a28bce15240fdae5e062a`。用 `readelf -l -d` 检查，无 `INTERP` 或 `NEEDED`。清空环境后仅凭二进制、源码及向量通过了 59 个 LevelBridge 事件。下面的独立回归使用同一静态文件。
 
 | 路径 | [通过项](measurements/stage-6b-acceptance.csv) | 逐事件检查 | 额外检查 |
 | --- | ---: | --- | --- |

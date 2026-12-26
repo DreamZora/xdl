@@ -25,7 +25,7 @@ python3 -m experiments.stage7d.summary_4 docs/measurements/stage-7d4 --full
 python3 -m unittest discover -s experiments/stage7d -t .
 ```
 
-采集环境和 [7d.3](README.md#7d3-进程内-orc) 一致。需要 Linux x86-64、Bash、Rust、LLVM 21 共享库、`llvm-config`、Python、GNU time、Git 和 taskset。可设 `LLVM_CONFIG` 选择工具链。回归另需 Icarus 和 Yosys。下列命令使用新目录，避免覆写上一次结果。正式记录使用 7d.3 已归档的静态程序作为基线。异机复现可从 `36cf919` 重建该程序，并传入 `--baseline` 核对当地文件摘要。候选编译器和探针代码在 `9f1cb58` 已固定。
+采集环境和 [7d.3](README.md#7d3-进程内-orc) 一致。需要 Linux x86-64、Bash、Rust、LLVM 21 共享库、`llvm-config`、Python、GNU time、Git 和 taskset。可设 `LLVM_CONFIG` 选择工具链。回归另需 Icarus 和 Yosys。下列命令使用新目录，避免覆写上一次结果。正式记录使用 7d.3 已归档的静态程序作为基线。异机复现可从 `49e92d918596` 重建该程序，并传入 `--baseline` 核对当地文件摘要。候选编译器和探针代码在 `e3bd16b7cfbc` 已固定。
 
 ```sh
 set -e
@@ -36,7 +36,7 @@ data="$out/results"
 cpu=13
 triple=x86_64-unknown-linux-gnu
 mkdir -p "$jit" "$plain" "$data" "$out/old"
-git archive 36cf919 | tar -xC "$out/old"
+git archive 49e92d918596 | tar -xC "$out/old"
 (
     cd "$out/old"
     RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xdl

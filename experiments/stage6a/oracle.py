@@ -9,7 +9,7 @@ from ..stage5.runner import FAULTS, edit
 from ..syntax import measure_backends, suite
 from ..syntax.verify_rtl import ROOT
 
-# Inventory, stimuli and outputs, including pre-edge handshakes, from 662d274.
+# Inventory, stimuli and outputs, including pre-edge handshakes, from ac7394c3396c.
 DIGEST = "073ebf6dc26525f50f18ae564af1d81c059649ed141cedc407c76011a3cb56d0"
 TOPS = dict(encoder="Encoder", mux="Mux", adder="Adder", alu="Alu", blink="Blink",
             counter="Counter", shift="ShiftIn", pwm="Pwm", edge_detect="EdgeDetect",

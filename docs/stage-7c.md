@@ -120,7 +120,7 @@ target/release/xdl examples/uart/UartTx.xdl --lib examples/fifo2/next.xdl \
 
 ## 复现命令
 
-验收与计时脚本修订为 `94fcce9`。Rust 1.93.1，Python 3.14.4 标准库，Icarus 12.0，Yosys 0.52。端到端测量另需 Linux、`/usr/bin/time` 和 `taskset`。静态版与普通版摘要均保存在[验收记录](measurements/stage-7c-acceptance.json)。
+验收与计时脚本修订为 `8156ed8bb035`。Rust 1.93.1，Python 3.14.4 标准库，Icarus 12.0，Yosys 0.52。端到端测量另需 Linux、`/usr/bin/time` 和 `taskset`。静态版与普通版摘要均保存在[验收记录](measurements/stage-7c-acceptance.json)。
 
 ```sh
 cargo fmt --check

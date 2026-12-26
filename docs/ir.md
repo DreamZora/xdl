@@ -1,6 +1,6 @@
 # 第一阶段验收记录 · 带类型的硬件 IR
 
-**已完成。** 以 `4dfae1b` 为迁移前基线，三种语法共用同一份单模块硬件中间表示。原有编译命令继续生成 SystemVerilog。新增的 JSON 输出和二态测试求值器都能直接读取已检查的节点。阶段目标见[实施次序](studies/README.md#推荐实施次序和验收)。
+**已完成。** 以 `2a5d33c40f83` 为迁移前基线，三种语法共用同一份单模块硬件中间表示。原有编译命令继续生成 SystemVerilog。新增的 JSON 输出和二态测试求值器都能直接读取已检查的节点。阶段目标见[实施次序](studies/README.md#推荐实施次序和验收)。
 
 ## 从输出追到源码
 
@@ -73,11 +73,11 @@ python3 -m experiments.syntax.check_clocks
 
 ```sh
 baseline=$(mktemp -d)
-git archive 4dfae1b examples experiments | tar -x -C "$baseline"
+git archive 2a5d33c40f83 examples experiments | tar -x -C "$baseline"
 python3 -m experiments.syntax.compare_ir "$baseline"
 ```
 
-在 Linux x86-64、Ryzen 9 7945HX、Python 3.14.4 上用 `taskset -c 2` 固定到一个逻辑 CPU。对比 `4dfae1b` 和 `067f624` 的编译代码，使用同一进程、相同旧版源文件、种子 42。先核对所有输出并预热，再交错执行 201 轮。每个样例随机选择哪一版先运行。表中为每轮 14 个默认电路从解析到 RTL 输出的总时间中位数，包含新版 IR 校验，排除进程启动、文件读写、JSON 导出和外部工具。
+在 Linux x86-64、Ryzen 9 7945HX、Python 3.14.4 上用 `taskset -c 2` 固定到一个逻辑 CPU。对比 `2a5d33c40f83` 和 `e68a64378419` 的编译代码，使用同一进程、相同旧版源文件、种子 42。先核对所有输出并预热，再交错执行 201 轮。每个样例随机选择哪一版先运行。表中为每轮 14 个默认电路从解析到 RTL 输出的总时间中位数，包含新版 IR 校验，排除进程启动、文件读写、JSON 导出和外部工具。
 
 | 方案 | 迁移前 | 当前 | 增幅 |
 | --- | ---: | ---: | ---: |

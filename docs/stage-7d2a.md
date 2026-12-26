@@ -24,13 +24,13 @@ bin=target/release/xdl
 
 ### 为什么单独保留逐条路径
 
-1. [首版](measurements/stage-7d2a/shared/interactive.csv) `57105dc` 将每个结果写入同一可复用字节缓冲，即使每批只有 1 条。仲裁的第二条响应 P95 增加 5.7%。[扩大到 1,010 对](measurements/stage-7d2a/shared/interactive-repeat.csv)后仍增加 9.5%。这组首行 118 字节，第二行含沿前观察值，增至 196 字节。逐条请求没有合并收益，缓冲却可能需要扩容。
-2. [最终版](measurements/stage-7d2a/interactive.json) `d3b7963` 恢复直接写出交互行，只对 N 大于 1 的模式启用字节缓冲。单测要求逐条路径的批缓冲容量一直为 0。未单独量化扩容和序列化各自的代价。
+1. [首版](measurements/stage-7d2a/shared/interactive.csv) `595407600887` 将每个结果写入同一可复用字节缓冲，即使每批只有 1 条。仲裁的第二条响应 P95 增加 5.7%。[扩大到 1,010 对](measurements/stage-7d2a/shared/interactive-repeat.csv)后仍增加 9.5%。这组首行 118 字节，第二行含沿前观察值，增至 196 字节。逐条请求没有合并收益，缓冲却可能需要扩容。
+2. [最终版](measurements/stage-7d2a/interactive.json) `c60232d7d34d` 恢复直接写出交互行，只对 N 大于 1 的模式启用字节缓冲。单测要求逐条路径的批缓冲容量一直为 0。未单独量化扩容和序列化各自的代价。
 3. [首次 101 对](measurements/stage-7d2a/interactive.csv)中，Blink 和仲裁的第二条 P95 超限。[1,010 对复测](measurements/stage-7d2a/interactive-repeat.csv)中 12 项均在限内，其中仲裁第二条 P95 增加 2.2%。两批原始样本分别保留。结论限于本机与这三组轨迹，尾延迟仍需持续检查。
 
 ### 计时口径
 
-[复现命令](../experiments/stage7d/README.md#7d2a-交互与批量输出)以 `ad7a2a5` 为旧版，使用 [Linux x86-64 静态程序](measurements/stage-7d2a/transport.json)和逻辑 CPU 13。以下表格可用一个命令复核。原始数据还保留了被撤回的[共用缓冲试验](measurements/stage-7d2a/shared/transport.csv)。
+[复现命令](../experiments/stage7d/README.md#7d2a-交互与批量输出)以 `104d9be11075` 为旧版，使用 [Linux x86-64 静态程序](measurements/stage-7d2a/transport.json)和逻辑 CPU 13。以下表格可用一个命令复核。原始数据还保留了被撤回的[共用缓冲试验](measurements/stage-7d2a/shared/transport.csv)。
 
 ```sh
 python3 -m experiments.stage7d.summary_2a docs/measurements/stage-7d2a

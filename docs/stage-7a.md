@@ -60,7 +60,7 @@ Rust 调用方可直接使用 [Project::build](../src/project.rs)。传入完整
 
 ## 验收结果
 
-候选修订 `3f831bc`，Rust 1.93.1、Python 3.14.4、Linux x86-64、Icarus 12.0、Yosys 0.52。普通版和静态版各通过 [25 项验收](measurements/stage-7a-acceptance.csv)，逐项结果一致。以下每条路径独立核对同一组[参考数据](../experiments/stage7a/oracle.py)。
+候选修订 `0c4bfb3cd174`，Rust 1.93.1、Python 3.14.4、Linux x86-64、Icarus 12.0、Yosys 0.52。普通版和静态版各通过 [25 项验收](measurements/stage-7a-acceptance.csv)，逐项结果一致。以下每条路径独立核对同一组[参考数据](../experiments/stage7a/oracle.py)。
 
 | 检查 | 结果 |
 | --- | --- |
@@ -125,16 +125,16 @@ taskset -c 13 "$m" --peaks > "$out/peaks.csv"
 
 ```sh
 set -e
-for rev in d00e029 3f831bc; do
+for rev in 6606dc4943c9 0c4bfb3cd174; do
     dir=$(mktemp -d)
     git archive "$rev" Cargo.toml Cargo.lock src | tar -x -C "$dir"
-    if [ "$rev" = 3f831bc ]; then
-        git show 5d1d4ee:src/main.rs > "$dir/src/main.rs"
+    if [ "$rev" = 0c4bfb3cd174 ]; then
+        git show 9b5ead473762:src/main.rs > "$dir/src/main.rs"
     fi
     (cd "$dir" && RUSTFLAGS="-C target-feature=+crt-static" cargo build --locked --release --target x86_64-unknown-linux-gnu)
     cp "$dir/$bin" "$out/$rev"
 done
-taskset -c 13 python3 -m experiments.stage6c.compare --baseline "$out/d00e029" --compiler "$bin" --out "$out/pairs"
-taskset -c 13 python3 -m experiments.stage7a.recheck --baseline "$out/d00e029" --compiler "$bin" --out "$out/pairs"
-taskset -c 13 python3 -m experiments.stage7a.recheck --baseline "$out/d00e029" --compiler "$bin" --out "$out/pairs" --direct "$out/3f831bc"
+taskset -c 13 python3 -m experiments.stage6c.compare --baseline "$out/6606dc4943c9" --compiler "$bin" --out "$out/pairs"
+taskset -c 13 python3 -m experiments.stage7a.recheck --baseline "$out/6606dc4943c9" --compiler "$bin" --out "$out/pairs"
+taskset -c 13 python3 -m experiments.stage7a.recheck --baseline "$out/6606dc4943c9" --compiler "$bin" --out "$out/pairs" --direct "$out/0c4bfb3cd174"
 ```

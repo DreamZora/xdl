@@ -1,6 +1,6 @@
 # 第五阶段验收单 · 从 XDL 源文件到 Rust 生成的双格式 RTL
 
-**第五阶段已完成，2026-12-24。** [构建与实测结果](#第五阶段结果)见下文。 目标是让用户拿到一个独立可执行文件，改参数、查错误、导出两种可读 RTL，能用现有电路和独立工具验证结果。以 `c3c8662` 的源码和参考向量为起点。以下清单同时用于 Python 对照和 Rust 验收。
+**第五阶段已完成，2026-12-24。** [构建与实测结果](#第五阶段结果)见下文。 目标是让用户拿到一个独立可执行文件，改参数、查错误、导出两种可读 RTL，能用现有电路和独立工具验证结果。以 `ec98dc97bd38` 的源码和参考向量为起点。以下清单同时用于 Python 对照和 Rust 验收。
 
 ## 先限定要支持的输入
 
@@ -88,7 +88,7 @@ python3 -m experiments.stage5 --compiler ./target/release/xdl --json /tmp/xdl-ru
 
 ## 第五阶段结果
 
-**编译器修订 `674b4b1`，版本 0.1.0。** 在 Linux x86-64、Rust 与 Cargo 1.93.1、Python 3.14.4、Icarus 12.0、Yosys 0.52 上验证。Rust 的普通 release、静态 release 和 Python 对照各完成 [52 项检查](measurements/stage-5-acceptance.csv)。三者的行为、首错、结构计数和定位检查结果一致。完整 JSON 报告另含运行命令、工作区修订、编译器绝对路径、二进制及设计摘要。命令从仓库根目录执行。
+**编译器修订 `a3d826dbbe8f`，版本 0.1.0。** 在 Linux x86-64、Rust 与 Cargo 1.93.1、Python 3.14.4、Icarus 12.0、Yosys 0.52 上验证。Rust 的普通 release、静态 release 和 Python 对照各完成 [52 项检查](measurements/stage-5-acceptance.csv)。三者的行为、首错、结构计数和定位检查结果一致。完整 JSON 报告另含运行命令、工作区修订、编译器绝对路径、二进制及设计摘要。命令从仓库根目录执行。
 
 ```sh
 cargo fmt --check

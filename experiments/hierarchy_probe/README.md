@@ -25,4 +25,4 @@ python3 -m experiments.hierarchy_probe.pipe --compiler target/release/xdl --json
 python3 -m experiments.hierarchy_probe.fanout --compiler target/release/xdl
 ```
 
-加 `--baseline 旧版路径` 可交错测量并逐字比较两份 SV。[原始数据](../../docs/measurements/fanout.json)以 `93ba202` 为修复前版本，均为普通 release，逻辑 CPU 7。128 路时峰值 KiB 中位数由 109,288 降至 6,916。每个输出只保存每个可达引脚的一个父指针，诊断时才还原路径。稠密的输入输出关系仍可能有平方级开销。
+加 `--baseline 旧版路径` 可交错测量并逐字比较两份 SV。[原始数据](../../docs/measurements/fanout.json)以 `25ab7e855704` 为修复前版本，均为普通 release，逻辑 CPU 7。128 路时峰值 KiB 中位数由 109,288 降至 6,916。每个输出只保存每个可达引脚的一个父指针，诊断时才还原路径。稠密的输入输出关系仍可能有平方级开销。

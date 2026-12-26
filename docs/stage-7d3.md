@@ -31,7 +31,7 @@ JSON
 
 ## 命令行和常驻会话
 
-实测使用 AMD Ryzen 9 7945HX、CPU 13、Linux x86-64、Rust 1.93.1、LLVM 21.1.8、Python 3.14.4。编译器及探针源版本为 `55a5981`。保留[重放原始数据](measurements/stage-7d3/replay.csv)、[实际反馈数据](measurements/stage-7d3/feedback.csv)和[复现命令](../experiments/stage7d/README.md#7d3-进程内-orc)。下表各组三个数字依次为**静态解释器、链接 LLVM 的解释器、同一 LLVM 版的 ORC**。列值是中位数，变化取每轮 ORC 除以同一版解释器的比值中位数再减 1。正号代表耗时增加。
+实测使用 AMD Ryzen 9 7945HX、CPU 13、Linux x86-64、Rust 1.93.1、LLVM 21.1.8、Python 3.14.4。编译器及探针源版本为 `22a37fc1cc84`。保留[重放原始数据](measurements/stage-7d3/replay.csv)、[实际反馈数据](measurements/stage-7d3/feedback.csv)和[复现命令](../experiments/stage7d/README.md#7d3-进程内-orc)。下表各组三个数字依次为**静态解释器、链接 LLVM 的解释器、同一 LLVM 版的 ORC**。列值是中位数，变化取每轮 ORC 除以同一版解释器的比值中位数再减 1。正号代表耗时增加。
 
 十组都读带预期的完整 JSONL，六种顺序各跑两遍。新进程计入 GNU time、启动、构建、执行及接收全部输出，使用 `--batch-size 256`。常驻计时从发送已序列化的请求到读完一行响应，每种模式独立预热一次，此后核对计划命中。两者都在计时外逐字节核对独立预期，包括尾行。峰值为各次新进程的最大 RSS，含共享库驻留页。
 

@@ -57,7 +57,7 @@ python3 -m experiments.stage7d.summary --suite extended "$extra"
 
 ## 7d.2a 交互与批量输出
 
-本阶段仅比较 XDL CLI。Linux 上需要 Rust、Python 3.10+、GNU time、Git、taskset。沿用静态构建。旧版 `ad7a2a5`、共用缓冲试验版 `57105dc` 与最终分开路径版 `d3b7963` 分别保留。用空目录运行。交互及传输以 `--rounds 1` 冒烟，配对编辑用 `--rounds 4`。正式汇总会拒绝缩减样本。构建只需每版各做一次。
+本阶段仅比较 XDL CLI。Linux 上需要 Rust、Python 3.10+、GNU time、Git、taskset。沿用静态构建。旧版 `104d9be11075`、共用缓冲试验版 `595407600887` 与最终分开路径版 `c60232d7d34d` 分别保留。用空目录运行。交互及传输以 `--rounds 1` 冒烟，配对编辑用 `--rounds 4`。正式汇总会拒绝缩减样本。构建只需每版各做一次。
 
 ```sh
 set -e
@@ -65,7 +65,7 @@ out=$PWD/target/measure-7d2a
 triple=x86_64-unknown-linux-gnu
 export RUSTFLAGS="-C target-feature=+crt-static"
 mkdir -p "$out/old"
-git archive ad7a2a5 | tar -xC "$out/old"
+git archive 104d9be11075 | tar -xC "$out/old"
 (cd "$out/old" && cargo build --locked --release --target "$triple" --bin xdl)
 cargo build --locked --release --target "$triple" --bin xdl
 old="$out/old/target/$triple/release/xdl"
@@ -92,7 +92,7 @@ python3 -m experiments.stage7d.transport --summary "$saved/transport.csv"
 
 ## 7d.2b 采样与分配
 
-在仓库根用当前脚本比较 `3f6e4b8` 和 `4c9f513`。依赖和绑核方法同 [7d.2a](#7d2a-交互与批量输出)。使用空目录分别构建普通和插桩版，快照中只需 Rust 源码与构建依赖。路径、编译器和链接环境可能影响二进制摘要。首次运行可用 `--rounds 1` 冒烟，配对编辑至少 4 轮，正式汇总按下列轮次运行。
+在仓库根用当前脚本比较 `4d3ffbca1f70` 和 `67b68440eb1e`。依赖和绑核方法同 [7d.2a](#7d2a-交互与批量输出)。使用空目录分别构建普通和插桩版，快照中只需 Rust 源码与构建依赖。路径、编译器和链接环境可能影响二进制摘要。首次运行可用 `--rounds 1` 冒烟，配对编辑至少 4 轮，正式汇总按下列轮次运行。
 
 ```sh
 set -e
@@ -100,8 +100,8 @@ out=$PWD/target/measure-7d2b
 triple=x86_64-unknown-linux-gnu
 export RUSTFLAGS="-C target-feature=+crt-static"
 for side in old new; do
-    rev=3f6e4b8
-    if [ "$side" = new ]; then rev=4c9f513; fi
+    rev=4d3ffbca1f70
+    if [ "$side" = new ]; then rev=67b68440eb1e; fi
     mkdir -p "$out/$side"
     git archive "$rev" | tar -xC "$out/$side"
     (
@@ -164,8 +164,8 @@ out=$PWD/target/measure-7d2c
 triple=x86_64-unknown-linux-gnu
 export RUSTFLAGS="-C target-feature=+crt-static"
 for side in old new; do
-    rev=320aa6e
-    if [ "$side" = new ]; then rev=41a6d1a; fi
+    rev=5d66f94ccc23
+    if [ "$side" = new ]; then rev=9c6b3179cfe0; fi
     mkdir -p "$out/$side"
     git archive "$rev" | tar -xC "$out/$side"
     (
@@ -230,11 +230,11 @@ triple=x86_64-unknown-linux-gnu
 export RUSTFLAGS="-C target-feature=+crt-static"
 for side in old compact compiled nested new; do
     case "$side" in
-        old) rev=9ce87c7 ;;
-        compact) rev=7611996 ;;
-        compiled) rev=b317d03 ;;
-        nested) rev=033147e ;;
-        new) rev=b492fa2 ;;
+        old) rev=440320a3df66 ;;
+        compact) rev=cbf88b2fc678 ;;
+        compiled) rev=767eb7f3ad8a ;;
+        nested) rev=f0ee8a42bd66 ;;
+        new) rev=15260d661d01 ;;
     esac
     mkdir -p "$out/$side"
     git archive "$rev" | tar -xC "$out/$side"
@@ -332,7 +332,7 @@ set -e
 out=$PWD/target/measure-7d2e
 cpu=13
 triple=x86_64-unknown-linux-gnu
-for rev in d3b8b27 dea2757 6b6f4f8; do
+for rev in b5d739f36023 e91e22d59eba cbf390b34b09; do
     mkdir -p "$out/$rev"
     git archive "$rev" | tar -xC "$out/$rev"
     (
@@ -341,10 +341,10 @@ for rev in d3b8b27 dea2757 6b6f4f8; do
         cp "target/$triple/release/xdl" .
     )
 done
-old=$out/d3b8b27/xdl
-new=$out/6b6f4f8/xdl
+old=$out/b5d739f36023/xdl
+new=$out/cbf390b34b09/xdl
 python3 -m experiments.stage7d.check_bundles --compiler "$new"
-taskset -c "$cpu" python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$out/dea2757/xdl" --rounds 1010 --csv "$out/before.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$out/e91e22d59eba/xdl" --rounds 1010 --csv "$out/before.csv"
 taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$new" --rounds 6 --csv "$out/long-session.csv"
 taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$new" --rounds 40 --csv "$out/long-repeat.csv"
 taskset -c "$cpu" python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$new" --rounds 101 --csv "$out/interactive.csv"
@@ -364,7 +364,7 @@ python3 -m experiments.stage7d.summary_2f docs/measurements/stage-7d2f
 python3 -m unittest discover -s experiments/stage7d -t .
 ```
 
-从仓库根重新采集。依赖沿用[重放方法](#重放方法)，还需 Git、GNU ld、Yosys 和 Linux `/proc`。旧版为 `ad7a2a5`，预编译对照为 `b317d03`，候选为 `7916a35`。使用空目录并按机器调整核号。三引擎和分段测量用 CPU 9，只有 Verilator 的 C++ 编译可用 8～11。链接对照用 12，其他配对用 13。每组只用一份普通探针计内核，插桩二进制仅记录分段与分配。
+从仓库根重新采集。依赖沿用[重放方法](#重放方法)，还需 Git、GNU ld、Yosys 和 Linux `/proc`。旧版为 `104d9be11075`，预编译对照为 `767eb7f3ad8a`，候选为 `b8b6317f251f`。使用空目录并按机器调整核号。三引擎和分段测量用 CPU 9，只有 Verilator 的 C++ 编译可用 8～11。链接对照用 12，其他配对用 13。每组只用一份普通探针计内核，插桩二进制仅记录分段与分配。
 
 ```sh
 set -e
@@ -375,9 +375,9 @@ new=$out/new
 mkdir -p "$out"/{base,extended,layout}
 for side in old new compiled; do
     case "$side" in
-        old) rev=ad7a2a5 ;;
-        new) rev=7916a35 ;;
-        compiled) rev=b317d03 ;;
+        old) rev=104d9be11075 ;;
+        new) rev=b8b6317f251f ;;
+        compiled) rev=767eb7f3ad8a ;;
     esac
     mkdir "$out/$side"
     git archive "$rev" | tar -xC "$out/$side"
@@ -466,7 +466,7 @@ python3 -m experiments.stage7d.summary_3 docs/measurements/stage-7d3
 python3 -m unittest discover -s experiments/stage7d -t .
 ```
 
-以下在 Linux x86-64 用 Bash 从仓库根执行。需要 Rust、Python 3.10+、GNU time、Git、taskset、readelf 和共享版 LLVM 21。若工具名带版本，先设 `export LLVM_CONFIG=llvm-config-21`。动态加载器需要能找到 libLLVM。默认版和静态版无需安装 LLVM。静态基线沿用 7d.2f 的 `7916a35`，本阶段编译器及探针可从 `55a5981` 取回。用新的输出目录，核号按本机调整。双 RTL 对照还需 Icarus。
+以下在 Linux x86-64 用 Bash 从仓库根执行。需要 Rust、Python 3.10+、GNU time、Git、taskset、readelf 和共享版 LLVM 21。若工具名带版本，先设 `export LLVM_CONFIG=llvm-config-21`。动态加载器需要能找到 libLLVM。默认版和静态版无需安装 LLVM。静态基线沿用 7d.2f 的 `b8b6317f251f`，本阶段编译器及探针可从 `22a37fc1cc84` 取回。用新的输出目录，核号按本机调整。双 RTL 对照还需 Icarus。
 
 ```sh
 set -e
@@ -483,7 +483,7 @@ cargo build --locked --release --features llvm-orc --bin xdl --example orc_repla
 cp target/release/{xdl,examples/orc_replay,examples/orc_edits} "$jit/"
 LLVM_CONFIG=/does/not/exist RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xdl
 cp "target/$triple/release/xdl" "$plain/"
-git archive 7916a35 | tar -xC "$out/old"
+git archive b8b6317f251f | tar -xC "$out/old"
 (
     cd "$out/old"
     RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xdl
@@ -529,7 +529,7 @@ python3 -m experiments.stage7d.summary_3 "$data"
 set -e
 old=target/stage7d-old
 mkdir -p "$old"
-git archive c564e1d | tar -xC "$old"
+git archive f1590b822245 | tar -xC "$old"
 triple=x86_64-unknown-linux-gnu
 export RUSTFLAGS="-C target-feature=+crt-static"
 (cd "$old" && cargo build --locked --release --target "$triple" --example profile_replay)

@@ -38,7 +38,7 @@ taskset -c 13 python3 -m experiments.orc.measure --compiler target/release/xdl -
 
 ## 6b 首轮结果
 
-2026-12-24 使用 [xdl 0.3.0 静态候选](../../docs/stage-6b.md)运行上述默认 7 轮，编译器源码为 `8a49f4e`。Ryzen 9 7945HX，Linux x86-64，固定逻辑 CPU 13，Python 3.14.4，LLVM 21.1.8，Icarus 12.0。共 [189 条逐轮记录](../../docs/measurements/stage-6b-orc.csv)，所有原始、复用和编辑后结果均与独立预期相符。下表是各轮 `total_ms` 的中位数，单位 ms。样本列仅计复用段，计时包含最初两条和编译成本。
+2026-12-24 使用 [xdl 0.3.0 静态候选](../../docs/stage-6b.md)运行上述默认 7 轮，编译器源码为 `0c49232eab26`。Ryzen 9 7945HX，Linux x86-64，固定逻辑 CPU 13，Python 3.14.4，LLVM 21.1.8，Icarus 12.0。共 [189 条逐轮记录](../../docs/measurements/stage-6b-orc.csv)，所有原始、复用和编辑后结果均与独立预期相符。下表是各轮 `total_ms` 的中位数，单位 ms。样本列仅计复用段，计时包含最初两条和编译成本。
 
 | 负载 | 样本 | Rust 解释器 | ORC 实验 | SV + Icarus |
 | --- | ---: | ---: | ---: | ---: |

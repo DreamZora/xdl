@@ -12,7 +12,7 @@ from ..syntax.verify_rtl import ROOT, check_language, testbench
 
 MANIFEST = ROOT / "docs/stage-5-cases.csv"
 PARAMS = ("CLK_HZ", "BLINK_HZ", "W")
-# Pin the c3c8662 inputs and outputs, including sample order and pre-edge values.
+# Pin the ec98dc97bd38 inputs and outputs, including sample order and pre-edge values.
 VECTOR_SHA256 = "320380abbfdd0a712dbe90555fbd9ecb1d59be0dc0c0fd6b87821066026dfe86"
 
 

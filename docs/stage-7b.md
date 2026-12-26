@@ -64,7 +64,7 @@ target/release/xdl examples/hierarchy/Pair.xdl \
 
 ## 验收结果
 
-实现版本 `b77c078`。普通版 2,027,816 字节，Linux x86-64 静态 PIE 3,134,176 字节，比 0.5.0 静态版增加 115,792 字节。静态版无 `NEEDED` 和 `INTERP`，清空环境后可独立生成 Pair 报告。[双版本摘要和 SHA-256](measurements/stage-7b-acceptance.json)保留两个文件的身份，逐项结果一致，合并存放一份。
+实现版本 `7e90c508a07e`。普通版 2,027,816 字节，Linux x86-64 静态 PIE 3,134,176 字节，比 0.5.0 静态版增加 115,792 字节。静态版无 `NEEDED` 和 `INTERP`，清空环境后可独立生成 Pair 报告。[双版本摘要和 SHA-256](measurements/stage-7b-acceptance.json)保留两个文件的身份，逐项结果一致，合并存放一份。
 
 - [独立验收](../experiments/stage7b/oracle.py)每版 32/32。覆盖精确时间、符号、波形、同源、层次改名、参数、混用预算写法、错误路径与定位。三种板级输入下各跑 530 个独立预期样本，核对无约束、原板和非零偏斜时的 IR、SV、Verilog-2001 和解释器输出逐字相同。
 - [会话验收](../experiments/stage7b/session.py)每版 12 步，分别核对时序、IR、SV、Verilog-2001，共 48 次冷热对照。覆盖换目标、冲突、硬件与约束同时改错、删除文件、恢复和改参。
@@ -114,7 +114,7 @@ python3 -m unittest discover -s experiments/stage7b -t .
 python3 -m experiments.stage7b --compiler target/release/xdl --json target/7b-release.json
 ```
 
-静态版及计时示例在 Linux x86-64 上构建。CPU 编号按本机可用核心调整。延迟测试使用 `883ed97` 的[脚本](../experiments/stage7b/latency.py)。
+静态版及计时示例在 Linux x86-64 上构建。CPU 编号按本机可用核心调整。延迟测试使用 `ad656e2d5bcb` 的[脚本](../experiments/stage7b/latency.py)。
 
 ```sh
 RUSTFLAGS="-C target-feature=+crt-static" cargo build --locked --release \

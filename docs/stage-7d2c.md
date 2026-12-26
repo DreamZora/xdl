@@ -22,7 +22,7 @@
 - [独立整数模型](../experiments/stage7d/widths.py)生成 Word 和 Sizing 两组电路。新旧静态版和新版普通 release 均通过 22 种配置，`--sim`、`--events`、SystemVerilog、Verilog-2001 各核对 1,002 个样本。两种 RTL 分别单独解析后再仿真。故意将 Word 的进位固定为零，四条路径均在第 14 条检出，解释器指向 `Word.xdl:9:19`。此项没有做综合。
 - 从第五阶段至 7c、5 与 6b 扩充集、Rig、Pipe、仲裁、本地端点及 [R1](../experiments/rv32/parts/README.md)、[N1a](../experiments/mac/README.md) 均已复跑。R1 五个部件的 8,847 个样本及读口对照通过。N1a 两种乘法各穷举 65,536 个输入对，单级和两级各 4,096 拍。R1 与 N1a 完成解释器、双 RTL 与两份综合网表对照。
 - 显式时钟扩充集静态版每批 7 条、普通版每批 256 条均与各自逐条输出一致。各 89 组、26,718 个事件，26,640 个有独立数值预期，78 个初始观察点只核对结构与输出一致性。
-- Rust 默认与 `profile-replay` 各通过 158 项测试，格式与严格 Clippy 通过。Python 281 项通过。Rust 1.93.1、Python 3.14.4、Icarus 12.0、Yosys 0.52。普通 release 摘要为 `0eac6dd5…`。从 `320aa6e`、`41a6d1a` 两份快照重建的静态 CLI、普通与插桩探针共六个文件，分别与实测文件逐字节一致。
+- Rust 默认与 `profile-replay` 各通过 158 项测试，格式与严格 Clippy 通过。Python 281 项通过。Rust 1.93.1、Python 3.14.4、Icarus 12.0、Yosys 0.52。普通 release 摘要为 `0eac6dd5…`。从 `5d66f94ccc23`、`9c6b3179cfe0` 两份快照重建的静态 CLI、普通与插桩探针共六个文件，分别与实测文件逐字节一致。
 
 ## 内核与分配
 

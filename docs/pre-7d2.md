@@ -58,7 +58,7 @@ python3 -m experiments.mac --compiler "$bin" --json target/mac-n1a.json
 
 [同版六组](measurements/pre-7d2/base/replay.json)每轮 130,131 项，连同扩充集三引擎七轮共 **3,128,055** 个完整轨迹样本。另验 [3,030 对冷热编辑](measurements/pre-7d2/base/edits.csv)和 [7c UART 故障](measurements/pre-7d2/base/uart-check.json)。热改逻辑与热首诊断的 P95 均未超过 [7d.1 对应值](stage-7d1.md#编辑与首条诊断)。原六组短测均由 Rust 最早完成，整段含构建均为 Icarus 较快。Fifo2 的 Verilator 端到端波动带达 52.2%，不用于推断细小差异。
 
-[第一批内核测量](measurements/pre-7d2/base/profile-first.csv)的 Fifo2、UART、Rig 波动带分别为 22.5%、23.4%、32.7%，超过拟定的 20% 收益。保留所有轮次，用相同二进制完整[重测六组](measurements/pre-7d2/base/profile.csv)，三项降至 6.1%、0.4%、1.7%。另用 `c564e1d` 和当前普通静态探针做[交错复测](measurements/pre-7d2/base/paired.csv)，每组十对，新旧各先执行五次。按 Counter、Adder65、Fifo2、Pair、UART、Rig 排列，新版与旧版的配对内核耗时变化中位数为 +0.9%、+2.7%、−0.1%、+0.1%、+1.8%、+1.7%。首次大幅变化在配对时未复现，尚不能确定波动来源。下一阶段须同机配对复测。
+[第一批内核测量](measurements/pre-7d2/base/profile-first.csv)的 Fifo2、UART、Rig 波动带分别为 22.5%、23.4%、32.7%，超过拟定的 20% 收益。保留所有轮次，用相同二进制完整[重测六组](measurements/pre-7d2/base/profile.csv)，三项降至 6.1%、0.4%、1.7%。另用 `f1590b822245` 和当前普通静态探针做[交错复测](measurements/pre-7d2/base/paired.csv)，每组十对，新旧各先执行五次。按 Counter、Adder65、Fifo2、Pair、UART、Rig 排列，新版与旧版的配对内核耗时变化中位数为 +0.9%、+2.7%、−0.1%、+0.1%、+1.8%、+1.7%。首次大幅变化在配对时未复现，尚不能确定波动来源。下一阶段须同机配对复测。
 
 ```sh
 python3 -m experiments.stage7d.summary docs/measurements/pre-7d2/base

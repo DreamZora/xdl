@@ -21,7 +21,7 @@ CLI 的 `--engine orc` 与 V1 的 `"engine":"orc"` 保留显式选择。成功�
 - [库探针](../examples/engine_reuse.rs)每档 8 对独立进程。两种引擎均跑四遍，每遍都新建状态、核对和写出全部结果。第一遍计入建模、JIT 和打包成本，随后复用各自的计划及已解码或已打包的数据。判断用整个进程的时间。外部逐字节验证位于计时外。
 - 每一组重新采集第二轮。配对收益取 1 减去每对 ORC 耗时除以解释器耗时的中位数。正数表示节省时间。每档必须严格超过该轮基线的 `3 × MAD / P50`，且两轮在相同的相邻两档都通过。CLI 和 V1 还须同时超过静态解释器的波动带。
 - 默认短反馈与旧版独立比较。另用每组 102 对两拍输入，检查强制使用 ORC 时的 P95。短测增幅超过 5% 与基线波动带中较大者时，排除把所有长度交给该引擎。未实现或测量新的自动调度器。
-- 机器为 AMD Ryzen 9 7945HX、Linux x86-64，正式计时固定 CPU 13。Rust 1.93.1，LLVM 21.1.8，Python 3.14.4。编译器和探针源版本 `9f1cb58`。详见[测量合同和命令](../experiments/stage7d/ENGINE.md)及[离线判定程序](../experiments/stage7d/summary_4.py)。
+- 机器为 AMD Ryzen 9 7945HX、Linux x86-64，正式计时固定 CPU 13。Rust 1.93.1，LLVM 21.1.8，Python 3.14.4。编译器和探针源版本 `e3bd16b7cfbc`。详见[测量合同和命令](../experiments/stage7d/ENGINE.md)及[离线判定程序](../experiments/stage7d/summary_4.py)。
 
 ## 十组主测
 

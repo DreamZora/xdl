@@ -65,7 +65,7 @@ python3 -m experiments.stage6c --compiler target/release/xdl --json target/6c.js
 
 ## 实测结果
 
-编译器修订 `d00e029`，Rust 1.93.1，Linux x86-64，Python 3.14.4。普通 release 与静态候选的 [22 项结果](measurements/stage-6c-acceptance.csv)一致，10 个正例和 12 个负例均满足预期。三入口合并后，忽略硬件源位置的 IR 相同，关闭来源注释的 SV、Verilog-2001 逐字节一致，4 拍短测与独立预期一致。保留板卡频率，改 `BLINK_HZ=12500000` 可在两个非复位沿后观察第一次翻转。改名并加约束后的 LevelBridge 通过 [59 个独立事件](../examples/clocks/level.jsonl)，非法跨域直连仍被拒绝。
+编译器修订 `6606dc4943c9`，Rust 1.93.1，Linux x86-64，Python 3.14.4。普通 release 与静态候选的 [22 项结果](measurements/stage-6c-acceptance.csv)一致，10 个正例和 12 个负例均满足预期。三入口合并后，忽略硬件源位置的 IR 相同，关闭来源注释的 SV、Verilog-2001 逐字节一致，4 拍短测与独立预期一致。保留板卡频率，改 `BLINK_HZ=12500000` 可在两个非复位沿后观察第一次翻转。改名并加约束后的 LevelBridge 通过 [59 个独立事件](../examples/clocks/level.jsonl)，非法跨域直连仍被拒绝。
 
 静态 PIE 为 2,709,688 字节，`readelf -l -d` 未见 `INTERP` 或 `NEEDED`。清空环境后可读取三种声明并生成报告。静态版 SHA-256 为 `1d4577d01ad7ce3ee89659bf584e2ed9502103789a3a9c607fe82c4b2bd774e4`，普通版为 `689644b7e8bd12b86795961a03573d2a95e36429735471b6212fa4558e3d1cfe`。
 
@@ -130,14 +130,14 @@ Counter 的差异集中在管道重放段。冷启动配对差为 −0.154，同
 set -e
 mkdir -p target/stage6c
 out=target/stage6c
-for rev in 8a49f4e d00e029; do
+for rev in 0c49232eab26 6606dc4943c9; do
     dir=$(mktemp -d)
     git archive "$rev" | tar -x -C "$dir"
     (cd "$dir" && RUSTFLAGS="-C target-feature=+crt-static" cargo build --locked --release --target x86_64-unknown-linux-gnu)
     cp "$dir/target/x86_64-unknown-linux-gnu/release/xdl" "$out/$rev"
 done
-old="$out/8a49f4e"
-bin="$out/d00e029"
+old="$out/0c49232eab26"
+bin="$out/6606dc4943c9"
 taskset -c 13 python3 -m experiments.stage6c.measure --compiler "$bin" --rounds 101 --csv "$out/blink.csv"
 taskset -c 13 python3 -m experiments.stage6c.compare --baseline "$old" --compiler "$bin" --out "$out/pairs"
 taskset -c 13 python3 -m experiments.stage6c.recheck --baseline "$old" --compiler "$bin" --csv "$out/recheck.csv"

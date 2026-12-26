@@ -11,7 +11,7 @@ python3 -m unittest experiments.syntax.test_measure_backends
 PYTHONHASHSEED=0 taskset -c 10 python3 -m experiments.syntax.measure_backends --rounds 7 --json > /tmp/xdl-backends.json
 ```
 
-本次使用 `7eaaa2a` 的后端和示例，Linux x86-64、Ryzen 9 7945HX、Python 3.14.4、Yosys 0.52（`fee39a3`）、Icarus Verilog 12.0。在一个隔离目录中执行 `efd5139` 的[测量脚本](../experiments/syntax/measure_backends.py)，核对源码和示例与该修订相符。用种子 42 初始化一次随机序列，每轮先打乱负载和冷暖组合，再打乱四种目标的顺序。每次独立启动 Python 进程，串行执行。未清空操作系统文件缓存，CPU 10 未独占，测量期间同机有其他任务，微小差距不宜用于排序。
+本次使用 `e3ed5c6e7281` 的后端和示例，Linux x86-64、Ryzen 9 7945HX、Python 3.14.4、Yosys 0.52（`fee39a3`）、Icarus Verilog 12.0。在一个隔离目录中执行 `1a011f9c93a5` 的[测量脚本](../experiments/syntax/measure_backends.py)，核对源码和示例与该修订相符。用种子 42 初始化一次随机序列，每轮先打乱负载和冷暖组合，再打乱四种目标的顺序。每次独立启动 Python 进程，串行执行。未清空操作系统文件缓存，CPU 10 未独占，测量期间同机有其他任务，微小差距不宜用于排序。
 
 | 最终负载 | 编辑前 → 编辑后 | 重建定义 / 总定义 | 每次向量数 | 独立预期 |
 | --- | --- | ---: | ---: | --- |

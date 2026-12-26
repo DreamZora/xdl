@@ -32,7 +32,7 @@ python3 -m experiments.hierarchy_probe.pipe --compiler target/release/xdl
 
 ## 最先暴露的限制
 
-[两个 Fifo2 串联](../experiments/hierarchy_probe/Pipe.xdl)时，前一级向后一级给出 `valid_out` 与 `data_out`，后一级把 `ready_in` 接回前一级的 `ready_out`。基线 `c564e1d` 沿用[原型声明顺序](modules.md#语言和硬件边界)，要求先声明实例才能读取其输出，因此两种顺序都报 `E_NAME`，分别指向 `b.ready_in` 和 `a.valid_out`。
+[两个 Fifo2 串联](../experiments/hierarchy_probe/Pipe.xdl)时，前一级向后一级给出 `valid_out` 与 `data_out`，后一级把 `ready_in` 接回前一级的 `ready_out`。基线 `f1590b822245` 沿用[原型声明顺序](modules.md#语言和硬件边界)，要求先声明实例才能读取其输出，因此两种顺序都报 `E_NAME`，分别指向 `b.ready_in` 和 `a.valid_out`。
 
 [现有 FIFO](../examples/fifo2/next.xdl) 的前向数据和有效位由寄存器决定，反压可以组合传播。用同一份 XDL 导出的 FIFO 和[手写 Verilog 顶层](../experiments/hierarchy_probe/Chain.v)接线，Yosys 展平后检查到 **0 个组合环**。独立测试台发收各 32 字节，阻塞 12 拍，同拍收发 28 次。强制前一级始终就绪后，期望字节 2 时读到 9。[当前实验](../experiments/hierarchy_probe/README.md)要求两种声明顺序都能执行，同时保留手写顶层对照。
 

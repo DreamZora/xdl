@@ -16,7 +16,7 @@ TARGETS = ("interpreter", "sv", "v")
 FAULT_EVENT = 5
 FAULT_DETAIL = f"event {FAULT_EVENT} signal=q expected=1 actual=0"
 
-# Inventory, port order, stimuli and observations in 86d005c.
+# Inventory, port order, stimuli and observations in 796711fbd2d6.
 DIGEST = "dacf86ba9b00bc6b2297edda2850cf4ecdc5d86ca383ce807eea139d7f362b16"
 
 
