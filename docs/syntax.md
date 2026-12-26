@@ -90,6 +90,8 @@ reg     = "reg" id ":" type "=" constant ;
 | `cat(a,b)` | a 为高位，b 为低位，返回宽度之和的 uint |
 | `slice(x,hi,lo)`、`bit_at(x,i)` | 闭区间切片得到 uint，单独取位得到 bit。索引必须是界内常量 |
 
+Rust 的 `next` 存储声明和端口次序见[原生存储](storage.md#rust-存储与镜像)。镜像通过 `init` 引用构建输入，下方保留首轮对照的三种主体文法。
+
 ## 三种主体文法
 
 每个模块只用一种方案。纯组合模块省略状态声明、状态更新和时钟域，保留绑定与输出部分。下面的 `seq_body` 和 `comb_body` 对每个方案分别定义。

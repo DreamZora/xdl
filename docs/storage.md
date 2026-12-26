@@ -27,6 +27,30 @@ python3 -m experiments.syntax.probes
 
 把第二条改为 `-P D=3` 会在通道声明处收到 `E_CHANNEL`。同深度的同步 FIFO 可以使用。`W` 是字宽，`D` 是字数。具名域、复位与沿的含义见[时钟规则](clocking.md)。
 
+## Rust 存储与镜像
+
+用 `cargo build --release --locked` 构建后，从仓库根运行[三字 ROM](../examples/storage/rom.xdl)。同一时钟电平下，改变地址就能读到新值。五个事件依次得到 10、165、255、0、165，地址 3 已越界。
+
+```sh
+target/release/xdl examples/storage/rom.xdl --image CODE=examples/storage/rom.hex \
+  --events examples/storage/rom.jsonl --known-bits
+target/release/xdl examples/storage/rom.xdl --image CODE=examples/storage/rom.hex --emit ir
+target/release/xdl examples/storage/ram.xdl -P D=3 --emit sv
+target/release/xdl examples/storage/fifo.xdl -P D=3 --emit rtlil
+```
+
+```text
+rom table: uint[8] depth 3 init CODE
+port value = read_now(table, addr)
+```
+
+- 沿用下节的端口规则。`rom` 必须绑定镜像，恰好一读、禁止写。`ram` 可追加 `init DATA`，仍须一读一写。`rom` 和 `init` 只在声明的相应位置有特殊含义。文件路径属于构建输入。多个镜像分别传 `--image 名称=路径`，同一镜像可由多处声明引用。
+- [镜像](../examples/storage/rom.hex)是 UTF-8 文本，从地址 0 顺序排列，每个非空数据行写一个无符号十六进制字，允许空白和 `//` 注释。不可用 `0x`、下划线、未知数字或稀疏地址。字数必须等于深度，值必须装得进字宽。错误定位到文件行和 `init` 引用。缺少绑定时直接定位到引用。
+- 每个实例从镜像取得自己的初值。无镜像 RAM 上电未知，显式全零镜像上电全已知。复位阻止写入、清同步读结果、保留数组。组合读仍取当前地址。支持单上升沿或单下降沿、同步复位或无复位。无复位使用 `domain d = falling(clk) reset none`、数据口标 `@d`、主体写 `sync d`。双沿或异步复位下声明存储报 `E_RAM`。
+- 观察未知位用 `--events --known-bits`。上例首个 `after` 是 `{"q":{"known":255,"value":10}}`。`known` 的 1 表示已知，未知位置的 `value` 固定填零。`expect` 仍用整口数值或 `null`，后者表示至少一位未知。`--sim` 需要首拍同步复位并拒绝可见未知位。含存储的设计显式选 ORC 会收到 `E_TARGET`。
+
+[8b 验收](stage-8b.md)记录缓存、层次仿真、四种输出和容量边界。第三阶段原始实验使用 Python，跨域通道的 Rust 迁移另列 8c。
+
 ## RAM 端口与冲突
 
 在单一上升沿或下降沿的 `sync` 块内，寄存器与电平同步器之后声明 RAM。`port` 可和 `let`、`inst` 交错，引用须先定义。`write` 位于这些绑定之后、状态方程之前。每块 RAM 恰好一个读端口和一个写端口，两端同域。缺失或重复端口、双沿存储和零深度报 `E_RAM`。
