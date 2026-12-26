@@ -1,9 +1,22 @@
 import unittest
 
-from .loop import vectors
+from types import SimpleNamespace
+
+from ..stage6a.oracle import vectors_text
+from ..syntax.verify_rtl import ROOT
+from .loop import short, vectors
 
 
 class LoopTest(unittest.TestCase):
+    def test_standalone_trace(self):
+        rows = list(short())
+        self.assertEqual(len(rows), 9)
+        self.assertEqual((ROOT / "examples/axi_lite/short.jsonl").read_text(),
+                         vectors_text(SimpleNamespace(vectors=rows)))
+        self.assertEqual([after["effects"] for _, after, _ in rows], [0, 0, 1, 1, 1, 2, 2, 2, 2])
+        for _, after, _ in rows[5:8]:
+            self.assertEqual((after["image"], after["rsp_data"], after["rsp_valid"]), (0, 42, 1))
+
     def test_reject_before_destructive_read(self):
         rows = list(vectors())
         for sample, address in ((17, 0x1005), (21, 0x1006)):

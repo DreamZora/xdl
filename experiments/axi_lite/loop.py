@@ -73,3 +73,30 @@ def vectors():
             idle = dict(empty, req_ready=1)
         yield dict(active, rst=int(tx.reset_reply), rsp_ready=1), idle, reply
     yield blank, idle, idle
+
+
+def short():
+    """A complete write and a read-clear with the response held two edges."""
+    blank = dict.fromkeys(INPUTS, 0)
+    write = dict(blank, req_valid=1, addr=0x1000, write_en=1, size_code=2, strb=15, req_data=42)
+    read = dict(blank, req_valid=1, addr=0x1004, size_code=2, strb=15)
+    accept = dict(blank, rsp_ready=1)
+    waiting = dict.fromkeys(OUTPUTS, 0)
+    full = dict(waiting, image=42, effects=1)
+    cleared = dict(waiting, effects=2)
+    snapshot = dict(cleared, rsp_valid=1, rsp_data=42)
+    # All outputs of the wired pair depend only on state.
+    old = None
+    for pins, after in (
+        (dict(blank, rst=1), dict(waiting, req_ready=1)),
+        (write, waiting),
+        (blank, dict(full, rsp_valid=1)),
+        (accept, dict(full, req_ready=1)),
+        (read, full),
+        (blank, snapshot),
+        (blank, snapshot),
+        (blank, snapshot),
+        (accept, dict(cleared, req_ready=1)),
+    ):
+        yield pins, after, old
+        old = after
