@@ -1,0 +1,1829 @@
+{
+  "diagnostics": {
+    "bad_bit": {
+      "binding": "v: bit = 2",
+      "candidate": {
+        "code": "E_RANGE",
+        "column": 18,
+        "end_column": 19,
+        "line": 2,
+        "message": "2 does not fit Bit in P {\"W\": 8}",
+        "token": "2"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "before_suffix": {
+      "binding": "v = 2_u8",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 17,
+        "line": 2,
+        "message": "invalid decimal integer '2_u8'",
+        "token": "2_u8"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 17,
+        "line": 2,
+        "message": "invalid decimal integer '2_u8'",
+        "token": "2_u8"
+      }
+    },
+    "branches": {
+      "binding": "v: uint[W] = cond ? 0 : cond ? 127 : 255",
+      "candidate": "uint[8]",
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "condition": {
+      "binding": "v: uint[8] = (1 == 2) ? 1 : 0",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 25,
+        "end_column": 27,
+        "line": 2,
+        "message": "cannot infer width of two untyped operands in P {\"W\": 8}",
+        "token": "=="
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "empty_suffix": {
+      "binding": "v = 25u",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '25u'",
+        "token": "25u"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '25u'",
+        "token": "25u"
+      }
+    },
+    "inner": {
+      "binding": "v = cond ? 0 : cond ? 127 : 255u8",
+      "candidate": "uint[8]",
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 37,
+        "end_column": 42,
+        "line": 2,
+        "message": "invalid decimal integer '255u8'",
+        "token": "255u8"
+      }
+    },
+    "literal": {
+      "binding": "v = cond ? 128u8 : 127",
+      "candidate": "uint[8]",
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 25,
+        "line": 2,
+        "message": "invalid decimal integer '128u8'",
+        "token": "128u8"
+      }
+    },
+    "local": {
+      "binding": "v: uint[W] = cond ? 128 : 127",
+      "candidate": "uint[8]",
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "mismatch": {
+      "binding": "v = cond ? 1u8 : 2u9",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 18,
+        "end_column": 19,
+        "line": 2,
+        "message": "expected Uint(8), got Uint(9) in P {\"W\": 8}",
+        "token": "?"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 23,
+        "line": 2,
+        "message": "invalid decimal integer '1u8'",
+        "token": "1u8"
+      }
+    },
+    "narrow": {
+      "binding": "v: uint[8] = 1u7",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 22,
+        "end_column": 25,
+        "line": 2,
+        "message": "expected Uint(8), got Uint(7) in P {\"W\": 8}",
+        "token": "1u7"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "nonconstant": {
+      "binding": "v: uint[cond] = 0",
+      "candidate": {
+        "code": "E_CONST",
+        "column": 17,
+        "end_column": 21,
+        "line": 2,
+        "message": "expected a compile-time natural number in P {\"W\": 8}",
+        "token": "cond"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "not_width": {
+      "binding": "v: uint[8u8] = 0",
+      "candidate": {
+        "code": "E_CONST",
+        "column": 17,
+        "end_column": 20,
+        "line": 2,
+        "message": "expected a compile-time natural number in P {\"W\": 8}",
+        "token": "8u8"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "outer": {
+      "binding": "v = cond ? 0u8 : cond ? 127 : 255",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 31,
+        "end_column": 32,
+        "line": 2,
+        "message": "cannot infer width of two untyped operands in P {\"W\": 8}",
+        "token": "?"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 23,
+        "line": 2,
+        "message": "invalid decimal integer '0u8'",
+        "token": "0u8"
+      }
+    },
+    "overflow_literal": {
+      "binding": "v = cond ? 0 : 256u8",
+      "candidate": {
+        "code": "E_RANGE",
+        "column": 24,
+        "end_column": 29,
+        "line": 2,
+        "message": "256 does not fit Uint(8) in P {\"W\": 8}",
+        "token": "256u8"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 24,
+        "end_column": 29,
+        "line": 2,
+        "message": "invalid decimal integer '256u8'",
+        "token": "256u8"
+      }
+    },
+    "overflow_local": {
+      "binding": "v: uint[8] = cond ? 0 : 256",
+      "candidate": {
+        "code": "E_RANGE",
+        "column": 33,
+        "end_column": 36,
+        "line": 2,
+        "message": "256 does not fit Uint(8) in P {\"W\": 8}",
+        "token": "256"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "separator": {
+      "binding": "v = 2_55u8",
+      "candidate": "uint[8]",
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 19,
+        "line": 2,
+        "message": "invalid decimal integer '2_55u8'",
+        "token": "2_55u8"
+      }
+    },
+    "suffix_expr": {
+      "binding": "v = 1uW",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1uW'",
+        "token": "1uW"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1uW'",
+        "token": "1uW"
+      }
+    },
+    "too_wide": {
+      "binding": "v = 1u18446744073709551616",
+      "candidate": {
+        "code": "E_RANGE",
+        "column": 13,
+        "end_column": 35,
+        "line": 2,
+        "message": "invalid uint width 18446744073709551616 in P {\"W\": 8}",
+        "token": "1u18446744073709551616"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 35,
+        "line": 2,
+        "message": "invalid decimal integer '1u18446744073709551616'",
+        "token": "1u18446744073709551616"
+      }
+    },
+    "unit": {
+      "binding": "v = 1us",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1us'",
+        "token": "1us"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1us'",
+        "token": "1us"
+      }
+    },
+    "unsigned_only": {
+      "binding": "v = 1s8",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1s8'",
+        "token": "1s8"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1s8'",
+        "token": "1s8"
+      }
+    },
+    "untyped": {
+      "binding": "v = cond ? 128 : 127",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 18,
+        "end_column": 19,
+        "line": 2,
+        "message": "cannot infer width of two untyped operands in P {\"W\": 8}",
+        "token": "?"
+      },
+      "hint": "Bind the selection at a typed destination or use a typed branch.",
+      "original": {
+        "code": "E_TYPE",
+        "column": 18,
+        "end_column": 19,
+        "line": 2,
+        "message": "cannot infer width of two untyped operands in P {\"W\": 8}",
+        "token": "?"
+      }
+    },
+    "wide_sum": {
+      "binding": "v: uint[8] = 255u8 +& 1",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 28,
+        "end_column": 30,
+        "line": 2,
+        "message": "expected Uint(8), got Uint(9) in P {\"W\": 8}",
+        "token": "+&"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "wrap": {
+      "binding": "v = 255u8 +% 1",
+      "candidate": "uint[8]",
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 18,
+        "line": 2,
+        "message": "invalid decimal integer '255u8'",
+        "token": "255u8"
+      }
+    },
+    "wrap_context": {
+      "binding": "v: uint[8] = 255 +% 1",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 26,
+        "end_column": 28,
+        "line": 2,
+        "message": "cannot infer width of two untyped operands in P {\"W\": 8}",
+        "token": "+%"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "wrong_kind": {
+      "binding": "v: bit = 1u1",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 18,
+        "end_column": 21,
+        "line": 2,
+        "message": "expected Bit, got Uint(1) in P {\"W\": 8}",
+        "token": "1u1"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "zero_width": {
+      "binding": "v = 0u0",
+      "candidate": {
+        "code": "E_RANGE",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid uint width 0 in P {\"W\": 8}",
+        "token": "0u0"
+      },
+      "hint": null,
+      "original": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '0u0'",
+        "token": "0u0"
+      }
+    }
+  },
+  "memory": {
+    "cases": {
+      "8/128/0/current": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 98,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 24,
+              "$_MUX_": 73,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 8,
+              "$_XOR_": 8
+            },
+            "sha256": "61cb293dd7d3cc4d15548a1bdbc2be241703f3390cd57e250d6cbafb4d3146ed"
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "49579f21a2090359edc71fb1315fba81a5bc492da3b0c3f540c44ed99797975b"
+          },
+          "sv": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 10,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 18,
+              "$sdffe": 1
+            },
+            "sha256": "74462c44f4106d9d5810b5318e4252da814bc19859f156327533c50b7ef27223"
+          },
+          "v": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 10,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 18,
+              "$sdffe": 1
+            },
+            "sha256": "74462c44f4106d9d5810b5318e4252da814bc19859f156327533c50b7ef27223"
+          }
+        },
+        "identical": {
+          "gates": "61cb293dd7d3cc4d15548a1bdbc2be241703f3390cd57e250d6cbafb4d3146ed",
+          "ir": "e4b8148023e300affbd0342f9bf374b4f0248396e9e98dadf611ced59db2fe0f",
+          "rtlil": "49579f21a2090359edc71fb1315fba81a5bc492da3b0c3f540c44ed99797975b",
+          "sv": "74462c44f4106d9d5810b5318e4252da814bc19859f156327533c50b7ef27223",
+          "v": "74462c44f4106d9d5810b5318e4252da814bc19859f156327533c50b7ef27223"
+        },
+        "orc": "E_TARGET",
+        "samples": 114,
+        "source": "5176f9a55520c1c0cc373ba18af3fdcfdd1ba08e854bd73c39935653912e4729",
+        "trace": "1fdaff96e1fb95929845d285c81c0d9190d728fd63c984d970a803088266e8b6",
+        "vectors": "b0061274c098742c85454a1a67dafecb13f67003a1d62ec5c583427867e053af"
+      },
+      "8/128/0/literal": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 98,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 24,
+              "$_MUX_": 73,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 8,
+              "$_XOR_": 8
+            },
+            "sha256": "2c674c5507faca6c792aa385db1e03a3765e791afd3285087e0267092d37fd2e"
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "706356daca6701c9c7aff5b23dfae64368783372d9334bc3a63752184b0580c5"
+          },
+          "sv": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 10,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 18,
+              "$sdffe": 1
+            },
+            "sha256": "367a7f5d1c90f4eb97fffcea10b3087679b4c1c1db10f1b720bd9314dd0625bc"
+          },
+          "v": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 10,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 18,
+              "$sdffe": 1
+            },
+            "sha256": "a75e4a800c949e6997d1a34b178d9b0827f298c4c0de3da8e1b667e4ad3be895"
+          }
+        },
+        "orc": "E_TARGET",
+        "samples": 114,
+        "source": "829ebadf7e5cc24e326c08034c51486c7e856d5745d9ea19668540c32676d91d",
+        "trace": "1fdaff96e1fb95929845d285c81c0d9190d728fd63c984d970a803088266e8b6",
+        "vectors": "b0061274c098742c85454a1a67dafecb13f67003a1d62ec5c583427867e053af"
+      },
+      "8/128/0/local": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 98,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 24,
+              "$_MUX_": 73,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 8,
+              "$_XOR_": 8
+            },
+            "sha256": "b592623e69614279abcdb34999c05f00b9dadad2c77dc970411757876de47ac4"
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "8f207d7f8396a3089327a9c5047b032c3075d5b7b072c3612f66eda72ac47f9f"
+          },
+          "sv": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 10,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 18,
+              "$sdffe": 1
+            },
+            "sha256": "367a7f5d1c90f4eb97fffcea10b3087679b4c1c1db10f1b720bd9314dd0625bc"
+          },
+          "v": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 10,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 18,
+              "$sdffe": 1
+            },
+            "sha256": "729aea4534fe25d03be4834b95831d67a7927f0feeb6b83b2c1902a8f7fe29cb"
+          }
+        },
+        "orc": "E_TARGET",
+        "samples": 114,
+        "source": "7cab8d5cc556b100985bee7de1b943f3518c20eff4acc60d4d3560bfc099770c",
+        "trace": "1fdaff96e1fb95929845d285c81c0d9190d728fd63c984d970a803088266e8b6",
+        "vectors": "b0061274c098742c85454a1a67dafecb13f67003a1d62ec5c583427867e053af"
+      },
+      "9/128/0/current": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 98,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 27,
+              "$_MUX_": 82,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 8
+            },
+            "sha256": "6eacad4630c4f14c8f04ca6263774d6cf21d5338c0d990f25c252f42d2e01798",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "129d2a3521855874f1f83d7a834f98e8281d91da9d400b90666962c7bc0a72e4",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          },
+          "sv": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "f9e08a9b6d40683c5f1b5bbb0ab69cdfb8447aa7309c7050a5b6e87604d6a4f0",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          },
+          "v": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "f9e08a9b6d40683c5f1b5bbb0ab69cdfb8447aa7309c7050a5b6e87604d6a4f0",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          }
+        },
+        "identical": {
+          "gates": "6eacad4630c4f14c8f04ca6263774d6cf21d5338c0d990f25c252f42d2e01798",
+          "ir": "2718969a2820c2bfdd31279b218f220966da0daccba61967d1ab488fce786cb7",
+          "rtlil": "129d2a3521855874f1f83d7a834f98e8281d91da9d400b90666962c7bc0a72e4",
+          "sv": "f9e08a9b6d40683c5f1b5bbb0ab69cdfb8447aa7309c7050a5b6e87604d6a4f0",
+          "v": "f9e08a9b6d40683c5f1b5bbb0ab69cdfb8447aa7309c7050a5b6e87604d6a4f0"
+        },
+        "orc": "E_TARGET",
+        "samples": 114,
+        "source": "5176f9a55520c1c0cc373ba18af3fdcfdd1ba08e854bd73c39935653912e4729",
+        "trace": "c443c65e4948eed9d332c489c29f831a5a3abc88cd05f1be5125be4ad9ac1687",
+        "vectors": "7764957b3d4160c855950c411e7a930622e0f4cd0d67debe8daa92e57c0a112b"
+      },
+      "9/128/0/literal": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 98,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 27,
+              "$_MUX_": 82,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 8
+            },
+            "sha256": "2fcc21c8378ef42db3b42e0e88a8999fb9255b63671972c0b35a6c4627942620",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "676c3e23fb7314aa28a3a338b5dee19e8c65ec1d248107ef62e83b882abd7a95",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          },
+          "sv": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "af335ae339f4eb583a0488605bef7e85eb0ec4c36a74a6691db4622d2047d546",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          },
+          "v": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "ee7c2786043bda75b7768433f2dcb27a5892a96063be033be0924c237cedb6b1",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          }
+        },
+        "orc": "E_TARGET",
+        "samples": 114,
+        "source": "29c158815589294e25936d6cf53bcef9158ad8a73ad083fbbfbcc6319257ed08",
+        "trace": "c443c65e4948eed9d332c489c29f831a5a3abc88cd05f1be5125be4ad9ac1687",
+        "vectors": "7764957b3d4160c855950c411e7a930622e0f4cd0d67debe8daa92e57c0a112b"
+      },
+      "9/128/0/local": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 98,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 27,
+              "$_MUX_": 82,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 8
+            },
+            "sha256": "b8c7b255256bb8dd440ef9ff061297e60512564a59e21df521e36c9ae24a4075",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "03a1c61551f7970b12915ca5b4f8e789bb4d7dd1e6499ef740344b207668d63a",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          },
+          "sv": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "af335ae339f4eb583a0488605bef7e85eb0ec4c36a74a6691db4622d2047d546",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          },
+          "v": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "1dabe3355d2dc69a0762a722fd417de2aa0fbed93076ecd53c870d695ed84220",
+            "unwritten_differences": [
+              [
+                "mapped.v",
+                2,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                3,
+                "after",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ],
+              [
+                "mapped.v",
+                4,
+                "before",
+                "xxxxxxxxx",
+                "0xxxxxxxx"
+              ]
+            ]
+          }
+        },
+        "orc": "E_TARGET",
+        "samples": 114,
+        "source": "7cab8d5cc556b100985bee7de1b943f3518c20eff4acc60d4d3560bfc099770c",
+        "trace": "c443c65e4948eed9d332c489c29f831a5a3abc88cd05f1be5125be4ad9ac1687",
+        "vectors": "7764957b3d4160c855950c411e7a930622e0f4cd0d67debe8daa92e57c0a112b"
+      },
+      "9/128/1/current": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 98,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 27,
+              "$_MUX_": 82,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 8
+            },
+            "sha256": "6eacad4630c4f14c8f04ca6263774d6cf21d5338c0d990f25c252f42d2e01798"
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "129d2a3521855874f1f83d7a834f98e8281d91da9d400b90666962c7bc0a72e4"
+          },
+          "sv": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "f9e08a9b6d40683c5f1b5bbb0ab69cdfb8447aa7309c7050a5b6e87604d6a4f0"
+          },
+          "v": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "f9e08a9b6d40683c5f1b5bbb0ab69cdfb8447aa7309c7050a5b6e87604d6a4f0"
+          }
+        },
+        "identical": {
+          "gates": "6eacad4630c4f14c8f04ca6263774d6cf21d5338c0d990f25c252f42d2e01798",
+          "ir": "2718969a2820c2bfdd31279b218f220966da0daccba61967d1ab488fce786cb7",
+          "rtlil": "129d2a3521855874f1f83d7a834f98e8281d91da9d400b90666962c7bc0a72e4",
+          "sv": "f9e08a9b6d40683c5f1b5bbb0ab69cdfb8447aa7309c7050a5b6e87604d6a4f0",
+          "v": "f9e08a9b6d40683c5f1b5bbb0ab69cdfb8447aa7309c7050a5b6e87604d6a4f0"
+        },
+        "orc": "E_TARGET",
+        "samples": 117,
+        "source": "5176f9a55520c1c0cc373ba18af3fdcfdd1ba08e854bd73c39935653912e4729",
+        "trace": "e89860f75e790f37e40a69ac762a855459d99daf9043b4a61d66e92c6b9ab549",
+        "vectors": "b0603e7dbcbcb4a63a10822e989df9ff91597319b1de2d04ea1cb667aa70071b"
+      },
+      "9/128/1/literal": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 98,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 27,
+              "$_MUX_": 82,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 8
+            },
+            "sha256": "2fcc21c8378ef42db3b42e0e88a8999fb9255b63671972c0b35a6c4627942620"
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "676c3e23fb7314aa28a3a338b5dee19e8c65ec1d248107ef62e83b882abd7a95"
+          },
+          "sv": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "af335ae339f4eb583a0488605bef7e85eb0ec4c36a74a6691db4622d2047d546"
+          },
+          "v": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "ee7c2786043bda75b7768433f2dcb27a5892a96063be033be0924c237cedb6b1"
+          }
+        },
+        "orc": "E_TARGET",
+        "samples": 117,
+        "source": "29c158815589294e25936d6cf53bcef9158ad8a73ad083fbbfbcc6319257ed08",
+        "trace": "e89860f75e790f37e40a69ac762a855459d99daf9043b4a61d66e92c6b9ab549",
+        "vectors": "b0603e7dbcbcb4a63a10822e989df9ff91597319b1de2d04ea1cb667aa70071b"
+      },
+      "9/128/1/local": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 98,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 27,
+              "$_MUX_": 82,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 8
+            },
+            "sha256": "b8c7b255256bb8dd440ef9ff061297e60512564a59e21df521e36c9ae24a4075"
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "03a1c61551f7970b12915ca5b4f8e789bb4d7dd1e6499ef740344b207668d63a"
+          },
+          "sv": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "af335ae339f4eb583a0488605bef7e85eb0ec4c36a74a6691db4622d2047d546"
+          },
+          "v": {
+            "mapped": {
+              "cells": 100,
+              "flops": 32
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "1dabe3355d2dc69a0762a722fd417de2aa0fbed93076ecd53c870d695ed84220"
+          }
+        },
+        "orc": "E_TARGET",
+        "samples": 117,
+        "source": "7cab8d5cc556b100985bee7de1b943f3518c20eff4acc60d4d3560bfc099770c",
+        "trace": "e89860f75e790f37e40a69ac762a855459d99daf9043b4a61d66e92c6b9ab549",
+        "vectors": "b0603e7dbcbcb4a63a10822e989df9ff91597319b1de2d04ea1cb667aa70071b"
+      },
+      "9/384/0/current": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 109,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 27,
+              "$_MUX_": 82,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 8
+            },
+            "sha256": "b2d325a1acb9056dc1c699cab8efaa313b9cedb1bf8df8e0b92a9fe0f90804de"
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 111,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "4d3c3af935dbbf4459b5f028cab21e5acb3d4cfdd71f090afc045500d3bf72eb"
+          },
+          "sv": {
+            "mapped": {
+              "cells": 111,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "f82edad6082ad03c714cce10f7e1ff0e40a3d1f7b28f88d709bce93e87a5ec56"
+          },
+          "v": {
+            "mapped": {
+              "cells": 111,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "f82edad6082ad03c714cce10f7e1ff0e40a3d1f7b28f88d709bce93e87a5ec56"
+          }
+        },
+        "identical": {
+          "gates": "b2d325a1acb9056dc1c699cab8efaa313b9cedb1bf8df8e0b92a9fe0f90804de",
+          "ir": "8c7a0aaf562fccb4920b6b837b6c2da599a3ff8c29c6e50bdb416cc25de5d631",
+          "rtlil": "4d3c3af935dbbf4459b5f028cab21e5acb3d4cfdd71f090afc045500d3bf72eb",
+          "sv": "f82edad6082ad03c714cce10f7e1ff0e40a3d1f7b28f88d709bce93e87a5ec56",
+          "v": "f82edad6082ad03c714cce10f7e1ff0e40a3d1f7b28f88d709bce93e87a5ec56"
+        },
+        "orc": "E_TARGET",
+        "samples": 114,
+        "source": "2f5cab0b9b4d03390fd56c53df9b10c433c4365f7d3ae73546d9045cfc18ff03",
+        "trace": "b90f25a2dba1ed11d8da73fe0ac2c166d4c0e74fe21c6706516b7f22b9273dd7",
+        "vectors": "7764957b3d4160c855950c411e7a930622e0f4cd0d67debe8daa92e57c0a112b"
+      },
+      "9/384/0/literal": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 109,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 27,
+              "$_MUX_": 82,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 8
+            },
+            "sha256": "99f0e7ce9b2a597d1306fdb8719ac201d533bc3e9ecd94fe12ad2b60d80e44d8"
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 111,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "3209aa7c84991de7673f24e72f9cf18d7c93790fdc78482fff67298dd24c02e0"
+          },
+          "sv": {
+            "mapped": {
+              "cells": 111,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "db55d2d0670340bdbda4e4985f943c07a9bb6722fb6408b79dbe0825dec2ddbc"
+          },
+          "v": {
+            "mapped": {
+              "cells": 111,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "bbe9f729601fc44a8dccc7bdf7475e63ee120789b95b303da382768668b44ca2"
+          }
+        },
+        "orc": "E_TARGET",
+        "samples": 114,
+        "source": "6f8895eb7472e16ec804cdf3bc4a8a77160a76b32501117fd464bbabe8924852",
+        "trace": "b90f25a2dba1ed11d8da73fe0ac2c166d4c0e74fe21c6706516b7f22b9273dd7",
+        "vectors": "7764957b3d4160c855950c411e7a930622e0f4cd0d67debe8daa92e57c0a112b"
+      },
+      "9/384/0/local": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 109,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$_AND_": 3,
+              "$_DFFE_PP_": 27,
+              "$_MUX_": 82,
+              "$_NOT_": 4,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 8
+            },
+            "sha256": "1b7f881306ffafcdda5d8efb52ef08baa04abd858371f95f88031ba8c0dead97"
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 111,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$and": 2,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 4,
+              "$not": 1,
+              "$sdff": 1
+            },
+            "sha256": "06af859c42860be3eced0d86b4a19b6846337a6b1242d2a3713028ac103ef3f1"
+          },
+          "sv": {
+            "mapped": {
+              "cells": 111,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "db55d2d0670340bdbda4e4985f943c07a9bb6722fb6408b79dbe0825dec2ddbc"
+          },
+          "v": {
+            "mapped": {
+              "cells": 111,
+              "flops": 36
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 1,
+              "$mux": 20,
+              "$sdffe": 1
+            },
+            "sha256": "f9f1c7aed5e9e732eff10bc20ff7ad8ae5a7516abbcfdf4c85921e6ce3dc8a95"
+          }
+        },
+        "orc": "E_TARGET",
+        "samples": 114,
+        "source": "41e35e25d4b8e0244d34e564a27df6da6abcb41f8b4868629980ef4aac1ca417",
+        "trace": "b90f25a2dba1ed11d8da73fe0ac2c166d4c0e74fe21c6706516b7f22b9273dd7",
+        "vectors": "7764957b3d4160c855950c411e7a930622e0f4cd0d67debe8daa92e57c0a112b"
+      }
+    },
+    "frozen_suffix": {
+      "code": "E_TYPE",
+      "column": 28,
+      "end_column": 34,
+      "line": 12,
+      "message": "expected Uint(9), got Uint(8) in Ram {\"D\": 5, \"W\": 9}",
+      "token": "chosen"
+    }
+  },
+  "quant": {
+    "current": {
+      "hardware": {
+        "gates": {
+          "mapped": 422,
+          "raw": 1058,
+          "sha256": "fa40e241b807ac94a03dde927a1559aee8fc6639305c5a669ba2545e27e18469"
+        },
+        "rtlil": {
+          "mapped": 720,
+          "raw": 26,
+          "sha256": "aae9eb1e69ea5d3f092a28bd8694fa6d76256d3a85b927cad3a6df724c7686ab"
+        },
+        "sv": {
+          "mapped": 720,
+          "raw": 23,
+          "sha256": "c1c87dfea7564c03802171b26e7ccaa9c96699067a61582c14c34b7e1b16c7e4"
+        },
+        "v": {
+          "mapped": 720,
+          "raw": 23,
+          "sha256": "31942a4fafd568475c8dd20896ea2e12d817665dbdbd30ced93dabc56fd3c304"
+        }
+      },
+      "identical": {
+        "gates": "fa40e241b807ac94a03dde927a1559aee8fc6639305c5a669ba2545e27e18469",
+        "ir": "66b17a2cb2c3848c5b905712f53d99696a18bf27f2dde2edc7442e19e2e0bb87",
+        "rtlil": "aae9eb1e69ea5d3f092a28bd8694fa6d76256d3a85b927cad3a6df724c7686ab",
+        "sv": "c1c87dfea7564c03802171b26e7ccaa9c96699067a61582c14c34b7e1b16c7e4",
+        "v": "31942a4fafd568475c8dd20896ea2e12d817665dbdbd30ced93dabc56fd3c304"
+      },
+      "nodes": 84,
+      "samples": 14192,
+      "source": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+      "spec": "1dbdb41fa41a0e533fdf9f54e3032f9844f1f7ceba261a507af97590b320a7a9",
+      "vectors": "d3ab998ff73a825da549db070fa04d8793ea042fbe5c59116945e71f339e89dd"
+    },
+    "literal": {
+      "hardware": {
+        "gates": {
+          "mapped": 422,
+          "raw": 1024,
+          "sha256": "ee3bcaf08f0490099fe44c313cdb2211ba80e280f8883850b15512abe99aa340"
+        },
+        "rtlil": {
+          "mapped": 720,
+          "raw": 25,
+          "sha256": "bdc0aabab922d55db57ec8f2474c35bbbcce3772ca6151b260edf1e8f5b9e696"
+        },
+        "sv": {
+          "mapped": 720,
+          "raw": 23,
+          "sha256": "e1c7ff2e301b721b7c2f223c7f5a06d655c08a740a5e01b245a040fd6463483b"
+        },
+        "v": {
+          "mapped": 720,
+          "raw": 23,
+          "sha256": "b2452390c339c87d4363978e8166a0b729c05e6d6507be1581388eba9f8c4eea"
+        }
+      },
+      "nodes": 82,
+      "samples": 14192,
+      "source": "f53762eee420afd1e2584212070200ffd512993332d0f4837c03c7541b1ba6e1",
+      "spec": "1dbdb41fa41a0e533fdf9f54e3032f9844f1f7ceba261a507af97590b320a7a9",
+      "vectors": "d3ab998ff73a825da549db070fa04d8793ea042fbe5c59116945e71f339e89dd"
+    },
+    "local": {
+      "hardware": {
+        "gates": {
+          "mapped": 422,
+          "raw": 1024,
+          "sha256": "ee3bcaf08f0490099fe44c313cdb2211ba80e280f8883850b15512abe99aa340"
+        },
+        "rtlil": {
+          "mapped": 720,
+          "raw": 25,
+          "sha256": "bdc0aabab922d55db57ec8f2474c35bbbcce3772ca6151b260edf1e8f5b9e696"
+        },
+        "sv": {
+          "mapped": 720,
+          "raw": 23,
+          "sha256": "e1c7ff2e301b721b7c2f223c7f5a06d655c08a740a5e01b245a040fd6463483b"
+        },
+        "v": {
+          "mapped": 720,
+          "raw": 23,
+          "sha256": "d265f11a4e1bdd1ac86ed9fed6fcf344f07dd672fccb7d3b785db84613076388"
+        }
+      },
+      "nodes": 82,
+      "samples": 14192,
+      "source": "680ceae415e5f4a2809e80ff9f04a4e1cb0a0ff61b50675036e8af9cdc5b440c",
+      "spec": "1dbdb41fa41a0e533fdf9f54e3032f9844f1f7ceba261a507af97590b320a7a9",
+      "vectors": "d3ab998ff73a825da549db070fa04d8793ea042fbe5c59116945e71f339e89dd"
+    }
+  },
+  "quick": false,
+  "sha256": {
+    "candidate": "48fa201e813cae2fc8acc56f19ac61ed9b3bf565d75f0514612168c06ee99a4f",
+    "candidate_orc": "74be9fb63983f8fc107d1026972469584ce055a0a019686edf792312f51469ba",
+    "original": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+    "patch": "02866a01a42b5a1bf8621be34b5cd485652303f752b1afb6dfbacb238e4afbc9"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
