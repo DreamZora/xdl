@@ -71,7 +71,7 @@ pub struct Build {
     pub reused: Vec<String>,
     sources: BTreeMap<String, Arc<Source>>,
     /// Explicit logical names and exact contents. No filesystem lookup in elaboration.
-    pub images: Arc<BTreeMap<String, String>>,
+    images: Arc<BTreeMap<String, String>>,
     // Keep exact constraint inputs with the immutable snapshot, even if a
     // later build only changed comments and produced the same Timing IR.
     pub(crate) external: Arc<Vec<(String, String)>>,
@@ -79,6 +79,12 @@ pub struct Build {
 }
 
 impl Build {
+    /// Exact input text for this snapshot. Use Project::build_with_images
+    /// to replace an image and invalidate its consumers.
+    pub fn images(&self) -> &BTreeMap<String, String> {
+        &self.images
+    }
+
     pub fn root(&self) -> &Definition {
         &self.definitions[&self.top]
     }

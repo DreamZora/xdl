@@ -90,6 +90,8 @@ fn forward_read_and_mask_follow_the_image_even_on_cached_replay() {
     check(&a, 0x50);
     check(&a, 0x50);
     let b = build(&mut p, "34\n12\n81");
+    assert_eq!(a.images()["DATA"], "34\n12\n50");
+    assert_eq!(b.images()["DATA"], "34\n12\n81");
     check(&b, 0x81);
     check(&a, 0x50);
     let again = build(&mut p, "34\n12\n81");

@@ -226,7 +226,7 @@ impl Build {
             for name in def.design.memories.iter().filter_map(|m| m.image.as_ref()) {
                 images
                     .entry(name)
-                    .or_insert_with(|| hex(Sha256::digest(&self.images[name])));
+                    .or_insert_with(|| hex(Sha256::digest(&self.images()[name])));
             }
         }
         if !images.is_empty() {
