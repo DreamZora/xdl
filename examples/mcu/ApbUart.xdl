@@ -1,0 +1,65 @@
+// 8N1, four clocks per bit. The APB address is a device-local byte offset.
+module ApbUart(
+    in clk: clock, in rst: bit,
+    in psel: bit, in penable: bit, in pwrite: bit,
+    in paddr: uint[32], in pwdata: uint[32], in pstrb: uint[4], in pprot: uint[3],
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    in rx: bit, out tx: bit, out uart_irq: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg sync1: bit = 1
+        reg sync2: bit = 1
+        reg previous: bit = 1
+        reg busy: bit = 0
+        reg phase: uint[2] = 0
+        reg symbol: uint[4] = 0
+        reg payload: uint[8] = 0
+        reg received: uint[8] = 0
+        reg valid: bit = 0
+        reg overflow: bit = 0
+        reg framing: bit = 0
+
+        // Validate at the start midpoint, then sample every fourth clock.
+        let start = !busy & previous & !sync2
+        let sample = busy & (phase == 0)
+        let noise = sample & (symbol == 0) & sync2
+        let shift = sample & (symbol != 0) & (symbol != 9)
+        let stop = sample & (symbol == 9)
+        let complete = stop & sync2
+
+        let access = psel & penable
+        let writing = access & pwrite & ((pstrb == 1) | (pstrb == 15))
+        let reading = access & !pwrite & (pstrb == 0)
+        let transmit = writing & (paddr == 0)
+        let consume = reading & (paddr == 4)
+        let status = reading & (paddr == 8)
+        let clear = writing & (paddr == 12)
+        inst sender = UartTx[DIV = 4](clk = clk, rst = rst,
+                                      valid_in = transmit, data_in = slice(pwdata, 7, 0))
+
+        // A simultaneous consume makes room. A new error wins over W1C.
+        let full = valid & !consume
+        let flags = cat(cat(framing, overflow), cat(valid, sender.ready_in))
+        let zeros = paddr & 0
+
+        next sync1 = rx
+        next sync2 = sync1
+        next previous = sync2
+        next busy = start | (busy & !noise & !stop)
+        next phase = start ? 1 : busy ? phase -% 1 : 0
+        next symbol = start ? 0 : sample ? symbol +% 1 : symbol
+        next payload = shift ? cat(sync2, slice(payload, 7, 1)) : payload
+
+        next received = (complete & !full) ? payload : received
+        next valid = full | complete
+        next overflow = (complete & full) | (overflow & !(clear & bit_at(pwdata, 2)))
+        next framing = (stop & !sync2) | (framing & !(clear & bit_at(pwdata, 3)))
+
+        drive pready = 1
+        drive pslverr = access & !(consume | status | clear | (transmit & sender.ready_in))
+        drive prdata = status ? cat(slice(zeros, 27, 0), flags) :
+                       (consume & valid) ? cat(slice(zeros, 23, 0), received) : 0
+        drive tx = sender.tx
+        drive uart_irq = valid | overflow | framing
+    }
+}
