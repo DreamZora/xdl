@@ -1,0 +1,407 @@
+{
+  "binaries": {
+    "compiler": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+    "orc": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd"
+  },
+  "hardware": {
+    "gates": {
+      "bytes": 2322206,
+      "mapped": {
+        "cells": 13874,
+        "flops": 3029
+      },
+      "observations_per_replay": 13539,
+      "raw": {
+        "banks": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ],
+        "children": 44,
+        "data_flops": 512,
+        "definitions": 12,
+        "flops": 3128,
+        "memory_bits": 0,
+        "pes": 16,
+        "primitive_cells": 27393
+      },
+      "samples": 6770,
+      "sha256": "78123eb93ddc4807ad85038f35a1f69ad9ef507e65e498c9fd920ea55df43b5a"
+    },
+    "rtlil": {
+      "bytes": 196572,
+      "mapped": {
+        "cells": 19823,
+        "flops": 3030
+      },
+      "observations_per_replay": 13539,
+      "raw": {
+        "banks": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ],
+        "children": 44,
+        "data_flops": 0,
+        "definitions": 12,
+        "flops": 2616,
+        "memory_bits": 512,
+        "pes": 16,
+        "primitive_cells": 909
+      },
+      "samples": 6770,
+      "sha256": "ceae3df6c50786095ad7ab35d85e918410b3cd8163c34c202aa0cfc26d99c1ed"
+    },
+    "sv": {
+      "bytes": 42337,
+      "mapped": {
+        "cells": 19912,
+        "flops": 3032
+      },
+      "observations_per_replay": 13539,
+      "raw": {
+        "banks": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ],
+        "children": 44,
+        "data_flops": 0,
+        "definitions": 12,
+        "flops": 2616,
+        "memory_bits": 512,
+        "pes": 16,
+        "primitive_cells": 947
+      },
+      "samples": 6770,
+      "sha256": "4ea2e33fdaa8ea2117d8eebd46a0c4e143fd88530923cee265b79719e0c42a77"
+    },
+    "v": {
+      "bytes": 55381,
+      "mapped": {
+        "cells": 19948,
+        "flops": 3032
+      },
+      "observations_per_replay": 13539,
+      "raw": {
+        "banks": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ],
+        "children": 44,
+        "data_flops": 0,
+        "definitions": 12,
+        "flops": 2616,
+        "memory_bits": 512,
+        "pes": 16,
+        "primitive_cells": 947
+      },
+      "samples": 6770,
+      "sha256": "98f073f77f4e4fab31ee1b9f79da8bd82a711d8a6d879a6ede1dfee8649216a3"
+    }
+  },
+  "interpreter": {
+    "events": {
+      "checked": 13539,
+      "events": 13540,
+      "sha256": "ef36eb4c1f408d3cabddc993bb693776a32dea0f272b9a02e8232070bf7f5c6c"
+    },
+    "orc": "E_TARGET",
+    "runs": [
+      {
+        "cancelled": "computing",
+        "counts": {
+          "accepted": 12,
+          "input_wait": 7,
+          "load_compute": 7
+        },
+        "guarded_sha256": "a646d4cd8915848a6f637b1e2eb2e6216be8014466750fd3087c5b1cbcaf5595",
+        "launch_sha256": "fe94b827f0455bee6f4a6a265286f827f18748ede569565ee827058085bad146",
+        "launches": 1,
+        "name": "probe",
+        "samples": 20,
+        "write_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "writes": 0
+      },
+      {
+        "cancelled": "blocked",
+        "counts": {
+          "accepted": 36,
+          "commits": 7,
+          "input_wait": 83,
+          "last_wait": 0,
+          "load_compute": 24,
+          "output_wait": 1,
+          "same_slot": 7
+        },
+        "guarded_sha256": "a646d4cd8915848a6f637b1e2eb2e6216be8014466750fd3087c5b1cbcaf5595",
+        "launch_sha256": "c3c6037f2e8e407671f4fa8a2b0b0bb1df7174aeb58f806125391adc9f476c5e",
+        "launches": 8,
+        "name": "limits",
+        "samples": 125,
+        "write_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "writes": 0
+      },
+      {
+        "cancelled": null,
+        "counts": {
+          "accepted": 486,
+          "commits": 126,
+          "compute_writeback": 131,
+          "input_wait": 1523,
+          "last_wait": 9,
+          "load_compute": 358,
+          "output_wait": 226,
+          "same_slot": 123,
+          "triple_overlap": 50
+        },
+        "guarded_sha256": "bc398fb491c045c78022bbab83b3b14023629bbe554018d2caddb517b1e90c41",
+        "launch_sha256": "8feb2bd24fc63cff55fa4e4cd7eb74817471c06d0b01daf265ef799026f4e960",
+        "launches": 126,
+        "name": "mixed",
+        "samples": 2236,
+        "write_sha256": "8f0829072919f0a4ae9637b027583fd5ad3c0466ad0877992af4dea93f39e8ae",
+        "writes": 175
+      },
+      {
+        "cancelled": null,
+        "counts": {
+          "accepted": 486,
+          "commits": 126,
+          "compute_writeback": 155,
+          "input_wait": 1612,
+          "load_compute": 358,
+          "same_slot": 123,
+          "triple_overlap": 51
+        },
+        "guarded_sha256": "aa81df68c359e01e74a82500722b0f35271873fdfc54b966577ff708405ab4f9",
+        "launch_sha256": "f2583a94e89507e07d46dee5960408edfefad87e75ab97482f4b81a5957cd889",
+        "launches": 126,
+        "name": "probe",
+        "samples": 2153,
+        "write_sha256": "d3cb3d3f5a0a257d18ad83594ccf77c3653740adf76e41ed3dedf93d696edd20",
+        "writes": 175
+      },
+      {
+        "cancelled": null,
+        "counts": {
+          "accepted": 486,
+          "commits": 126,
+          "compute_writeback": 131,
+          "input_wait": 1523,
+          "last_wait": 9,
+          "load_compute": 358,
+          "output_wait": 226,
+          "same_slot": 123,
+          "triple_overlap": 50
+        },
+        "guarded_sha256": "7813d20d0a7f9c9bc90c09ea9a84578d4719eef76bbd869be8eb08afa669e6b7",
+        "launch_sha256": "8feb2bd24fc63cff55fa4e4cd7eb74817471c06d0b01daf265ef799026f4e960",
+        "launches": 126,
+        "name": "limits",
+        "samples": 2236,
+        "write_sha256": "b0a235b69b68b9080711a63b934be47a190c83ec7590007f34711e436c139ad5",
+        "writes": 175
+      }
+    ],
+    "samples": 6770,
+    "sha256": "3185a7620237f8c3f913346cc24dec12421080cd054ed8c4408c124df9f0f7e6"
+  },
+  "mutations": {
+    "early_capture": {
+      "actual": 9555672309484881062640458340352661995201493630549574335816373684338212596377183069355904416514420577613824052718977327608612339815009235148851868290,
+      "element": [
+        3,
+        0
+      ],
+      "expected": 9555672310564236567941558374226080300941490777690724569904593592769900199160748703513132533897112026910025470749125686771486226623777599277288616578,
+      "file": "Conv.xdl",
+      "line": 36,
+      "phase": "after",
+      "pin": "partial",
+      "sample": 38,
+      "tag": 1,
+      "tile_mnk": [
+        0,
+        0,
+        1
+      ]
+    },
+    "early_finish": {
+      "actual": 1,
+      "expected": 0,
+      "file": "Writeback.xdl",
+      "line": 38,
+      "phase": "after",
+      "pin": "finished",
+      "sample": 2224,
+      "tag": 126
+    },
+    "late_address": {
+      "actual": 175,
+      "expected": 174,
+      "file": "Writeback.xdl",
+      "line": 41,
+      "phase": "after",
+      "pin": "out_addr",
+      "sample": 2223,
+      "tag": 126
+    },
+    "missing_k": {
+      "actual": 5616025640939841357678858219743047505773059933021966721722857218846412352722202912399640262579035626023064976414575147447124831094973398400184088623,
+      "element": [
+        0,
+        0
+      ],
+      "expected": 9555672310564236567941558374226080300941490777690724569904593592769900199160748703513132533897112026910025470749125686771486226623777599277288616578,
+      "file": "Conv.xdl",
+      "line": 22,
+      "phase": "after",
+      "pin": "partial",
+      "sample": 38,
+      "tag": 1,
+      "tile_mnk": [
+        0,
+        0,
+        1
+      ]
+    },
+    "no_reservation": {
+      "actual": 1,
+      "expected": 0,
+      "file": "Conv.xdl",
+      "line": 23,
+      "phase": "after",
+      "pin": "ready_in",
+      "sample": 226,
+      "tag": 13
+    },
+    "overwrite": {
+      "actual": 3448,
+      "expected": 4294932415,
+      "file": "Writeback.xdl",
+      "line": 33,
+      "phase": "after",
+      "pin": "out_sum",
+      "sample": 125,
+      "tag": 7
+    },
+    "stale_weight": {
+      "actual": 18598503588982162896354850760950544255,
+      "element": [
+        0,
+        0
+      ],
+      "expected": 18598503588982162896354850760833432582,
+      "file": "TileQueue.xdl",
+      "line": 62,
+      "phase": "after",
+      "pin": "b_tile",
+      "sample": 39,
+      "tag": 2,
+      "tile_mnk": [
+        0,
+        0,
+        2
+      ]
+    },
+    "tail_k": {
+      "actual": 137711763709308542749117422091456693428,
+      "element": [
+        0,
+        3
+      ],
+      "expected": 801280122417227169795929605172053172,
+      "file": "TileQueue.xdl",
+      "line": 51,
+      "phase": "after",
+      "pin": "a_tile",
+      "sample": 107,
+      "tag": 6,
+      "tile_mnk": [
+        0,
+        0,
+        6
+      ]
+    },
+    "tail_m": {
+      "actual": 220182707961684610916511057607039426880,
+      "element": [
+        3,
+        0
+      ],
+      "expected": 5283827949439706535247257920,
+      "file": "TileQueue.xdl",
+      "line": 38,
+      "phase": "after",
+      "pin": "a_tile",
+      "sample": 1980,
+      "tag": 112,
+      "tile_mnk": [
+        8,
+        0,
+        0
+      ]
+    },
+    "tail_n": {
+      "actual": 120099670797496778905215790277956623091,
+      "element": [
+        0,
+        1
+      ],
+      "expected": 19014759007979786808682577133811,
+      "file": "TileQueue.xdl",
+      "line": 39,
+      "phase": "after",
+      "pin": "b_tile",
+      "sample": 124,
+      "tag": 7,
+      "tile_mnk": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "quick": false,
+  "sources": {
+    "Accumulate.xdl": "9824d5faf5efe5f36bab803890267a592dc30c494254750e4d89ccb506f40301",
+    "Array4.xdl": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+    "Controller4.xdl": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+    "Conv.xdl": "8f6249b40a2f13c89fc1dcbd555e71b46fe0fa400307888b3701a964ed582a7c",
+    "Input4.xdl": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+    "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "Pe.xdl": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+    "Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+    "Result4.xdl": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+    "TileQueue.xdl": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+    "TinyTpu.xdl": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+    "Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "version": "xdl 0.6.0"
+}
