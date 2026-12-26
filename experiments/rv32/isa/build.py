@@ -20,7 +20,9 @@ ALLOWED = frozenset("""
 
 
 def audit(work: Path, elf: str) -> None:
-    info = run(work, "llvm-readelf", "-SW", "-A", elf)
+    info = run(work, "llvm-readelf", "-h", "-SW", "-A", elf)
+    if not re.search(rf"Entry point address:\s+{BASE:#x}$", info, re.M):
+        raise ValueError("ELF entry does not match the reset PC")
     if not re.search(r"Value: rv32i2p1$", info, re.M):
         raise ValueError("expected exactly RV32I 2.1")
     executable = re.findall(r"\]\s+(\S+)\s+\S+\s+([0-9a-f]+)\s+\S+\s+([0-9a-f]+)"
@@ -30,8 +32,8 @@ def audit(work: Path, elf: str) -> None:
     if run(work, "llvm-nm", "--undefined-only", elf).strip():
         raise ValueError("unresolved firmware symbols")
     symbols = run(work, "llvm-nm", "--extern-only", elf)
-    if (not re.search(rf"^{BASE:x} T _start$", symbols, re.M) or
-            not re.search(r"^[0-9a-f]+ T stop$", symbols, re.M)):
+    stop = re.search(r"^([0-9a-f]+) T stop$", symbols, re.M)
+    if not (stop and re.search(rf"^{BASE:x} T _start$", symbols, re.M)):
         raise ValueError("expected entry at reset PC and global stop label")
 
     listing = run(work, "llvm-objdump", "-d", "--disassemble-zeroes", "-M",
@@ -40,14 +42,19 @@ def audit(work: Path, elf: str) -> None:
     image = (work / "image.bin").read_bytes()
     if not 0 < len(image) <= SIZE:
         raise ValueError(f"bad image size: {len(image)}")
+    end = int(stop[1], 16) - BASE
+    size = int(executable[0][2], 16)
+    if not 0 < end < size or end % 4 or image[end:end+4] != bytes.fromhex("6f000000"):
+        raise ValueError("stop must point at jal x0, stop")
     offset = 0
     for addr, word, op in re.findall(r"^([0-9a-f]+):\s+([0-9a-f]{8})\s+(\S+)", listing, re.M):
-        if (int(addr, 16) != BASE + offset or op not in ALLOWED or
-                int(word, 16).to_bytes(4, "little") != image[offset:offset+4]):
+        if int(addr, 16) != BASE + offset:
+            raise ValueError(f"missing 32-bit instruction at {BASE + offset:#x}")
+        if op not in ALLOWED or int(word, 16).to_bytes(4, "little") != image[offset:offset+4]:
             raise ValueError(f"unexpected RV32I instruction at {addr}: {word} {op}")
         offset += 4
-    if not offset or offset != int(executable[0][2], 16):
-        raise ValueError(f"incomplete disassembly: checked {offset} bytes")
+    if not offset or offset != size:
+        raise ValueError(f"incomplete disassembly at {BASE + offset:#x}")
 
 
 def _link(work, name, files, linker):
