@@ -1,0 +1,41 @@
+// One task at a time. The last write has a separate, later response.
+module Launch(
+    in clk: clock, in rst: bit, in config_write: bit, in start: bit,
+    in clear_status: bit, in issue_last: bit, in response: bit,
+    in response_error: bit, in config_data: uint[8],
+    out launched: bit, out busy: bit, out waiting: bit, out staged: uint[8],
+    out active: uint[8], out done: bit, out failed: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg kick: bit = 0
+        reg occupied: bit = 0
+        reg outstanding: bit = 0
+        reg shadow: uint[8] = 0
+        reg snapshot: uint[8] = 0
+        reg success: bit = 0
+        reg error_seen: bit = 0
+
+        let begin_task = start & !occupied
+        let issued = occupied & !outstanding & issue_last
+        let retired = outstanding & response
+        let succeeded = retired & !response_error
+        let rejected = retired & response_error
+        let dismiss = clear_status | begin_task
+
+        next kick = begin_task
+        next occupied = begin_task | (occupied & !retired)
+        next outstanding = issued | (outstanding & !retired)
+        next shadow = config_write ? config_data : shadow
+        next snapshot = begin_task ? shadow : snapshot
+        next success = succeeded | (success & !dismiss)
+        next error_seen = rejected | (error_seen & !dismiss)
+
+        drive launched = kick
+        drive busy = occupied
+        drive waiting = outstanding
+        drive staged = shadow
+        drive active = snapshot
+        drive done = success
+        drive failed = error_seen
+    }
+}
