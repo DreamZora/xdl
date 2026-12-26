@@ -6,7 +6,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from ..oracle import ZERO, pack, unpack
-from ..pe.__main__ import EXAMPLES, interpret
+from ..replay import interpret
+from .project import EXAMPLES
 
 
 def event(clk, rst_n, pins, **outputs):

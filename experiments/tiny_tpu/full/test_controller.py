@@ -4,7 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from ..pe.__main__ import EXAMPLES, interpret
+from ..replay import interpret
+from .project import EXAMPLES
 
 
 def expected(t, a, b):

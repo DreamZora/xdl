@@ -1,33 +1,34 @@
 """Exercise the trace, control wiring and state checks without EDA tools."""
 import unittest
 
-from .hardware import check_pair, stimulus, structure, verify_trace
+from ..replay import stimulus, verify_trace
+from .hardware import check_pair, structure
 from .oracle import INPUTS, OUTPUTS, vectors
 
 
 class Observations(unittest.TestCase):
     def test_input_order_and_initial_reset(self):
         rows = list(vectors("Pe", quick=True))
-        lines = stimulus("Pe", rows).splitlines()
+        lines = stimulus("Pe", rows, INPUTS["Pe"], OUTPUTS["Pe"]).splitlines()
         self.assertEqual(len(lines), len(rows))
         self.assertEqual(lines[0], "001" + "11111110" + "00000011" + f"{11:032b}")
         rows[0]["inputs"]["rst_n"] = 1
         with self.assertRaises(ValueError):
-            stimulus("Pe", rows)
+            stimulus("Pe", rows, INPUTS["Pe"], OUTPUTS["Pe"])
 
     def test_unknown_or_incomplete_after_first_fault_fails(self):
         rows = list(vectors("Pe", quick=True))[:2]
         trace = f"1 {1 << 40:048b}\n2 {0:048b}\nDONE\n"
         fault = (1, "act_out", 0, 1)
-        self.assertEqual(verify_trace("Pe", rows, trace, fault)["first_difference"], fault)
+        self.assertEqual(verify_trace("Pe", rows, trace, OUTPUTS["Pe"], fault)["first_difference"], fault)
         for bad in [trace[:-5], trace.replace("2 ", "3 "), trace.replace("2 0", "2 x"),
                     trace.replace("2 0", "2 "), trace.replace("1 ", "1 1")]:
             with self.assertRaises(ValueError):
-                verify_trace("Pe", rows, bad, fault)
+                verify_trace("Pe", rows, bad, OUTPUTS["Pe"], fault)
         with self.assertRaisesRegex(ValueError, "first difference"):
-            verify_trace("Pe", rows, trace, (2, "act_out", 0, 1))
+            verify_trace("Pe", rows, trace, OUTPUTS["Pe"], (2, "act_out", 0, 1))
         with self.assertRaisesRegex(ValueError, "first difference"):
-            verify_trace("Pe", rows, trace)
+            verify_trace("Pe", rows, trace, OUTPUTS["Pe"])
 
 
 def ports(top):

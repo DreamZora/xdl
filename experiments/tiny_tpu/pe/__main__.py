@@ -1,6 +1,5 @@
 """Replay single, horizontal and vertical PE designs, including real XDL faults."""
 import argparse
-from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,8 +9,9 @@ from ...stage6a.oracle import _check
 from ...stage7a.runner import invoke, success
 from ...syntax.verify_rtl import ROOT, run
 from ..__main__ import digest
-from .hardware import PAIRS, TARGETS, run_hardware
-from .oracle import INPUTS, SEED, vectors
+from ..replay import TARGETS, interpret, run_hardware
+from .hardware import PAIRS, structure
+from .oracle import INPUTS, OUTPUTS, SEED, vectors
 from .upstream import run_upstream
 
 EXAMPLES = ROOT / "examples" / "tiny_tpu"
@@ -44,30 +44,6 @@ def project(folder, compiler, top, mutation):
             text = edit(text, *mutation)
         (folder / name).write_text(text)
     return command
-
-
-def interpret(work, command, rows, fault):
-    text = "".join(json.dumps(row, separators=(",", ":")) + "\n" for row in rows)
-    (work / "events.jsonl").write_text(text)
-    proc = invoke(work, command, "--events", "events.jsonl", "--batch-size", "7")
-    lines = proc.stdout.splitlines()
-    if fault:
-        event, pin, want, got = fault
-        detail = f"E_MISMATCH: event {event} signal={pin} expected={want} actual={got} inputs="
-        if (proc.returncode != 1 or len(lines) != event - 1 or detail not in proc.stderr
-                or not proc.stderr.startswith(command[1] + ":")):
-            raise ValueError(f"expected {detail}, got {proc.stderr}")
-        _check(proc.stderr.split(detail)[1].split(" in ")[0], rows[event-1]["inputs"], "first fault")
-    else:
-        success(proc)
-        if len(lines) != len(rows) + 1:
-            raise ValueError("missing or extra events")
-        _check(lines.pop(), dict(events=len(rows), checked=len(rows),
-                                 status="ok", engine="interpreter"), "completion")
-    for i, line in enumerate(lines, 1):
-        _check(line, dict(event=i, after=rows[i-1]["expect"]), f"event {i}")
-    return dict(vectors_sha256=sha256(text.encode()).hexdigest(), matched=len(lines),
-                trace_sha256=sha256(proc.stdout.encode()).hexdigest())
 
 
 def check_map(work, command, top, hardware):
@@ -131,7 +107,7 @@ def replay(binary, top, quick, name=None):
         work = Path(temp)
         command = project(work, binary, top, mutation)
         interpreter = interpret(work, command, rows, fault)
-        hardware = run_hardware(work, command, top, rows, fault)
+        hardware = run_hardware(work, command, top, rows, INPUTS[top], OUTPUTS[top], structure, fault)
         if len({stats[phase]["trace_sha256"] for stats in hardware.values()
                 for phase in ("raw", "mapped")}) != 1:
             raise ValueError(f"{top}: inconsistent hardware traces")
