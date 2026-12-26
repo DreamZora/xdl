@@ -1,6 +1,6 @@
 # 双 RTL 输出映射
 
-**[8a 与 9a 共用的映射前置](roadmap.md#映射前置验收)已通过。** Rust 可导出两个完整 RTL 文件共用的位置表。启用或关闭源码注释时，都能从 XDL 的实例、位和驱动查到实际文件位置。工程可按[总线计划](rv32-plan.md#分步交付)进入 R4a。
+**[8a 与 9a 共用的映射前置](roadmap.md#映射前置验收)已通过。** Rust 可导出两个完整 RTL 文件共用的位置表。启用或关闭源码注释时，都能从 XDL 的实例、位和驱动查到实际文件位置。[R4a](stage-r4a.md) 已将它用于跨模块接线检查。
 
 ## 生成与核验
 
@@ -46,4 +46,4 @@ target/release/xdl "$@" --verify-map target/top.map.json \
 - **Core32** 六模块分别开关注释，每次回读 SV 的 567 处、V 的 713 处位置，含引脚、返回线、驱动及定宽临时线。按 [R3 完整流程](../experiments/rv32/isa/README.md#从仓库根复测)对照 Sail 和 PicoRV32。解释器、ORC、双 RTL 和两份综合网表各通过 36 组、8,044 拍。与 [R3 记录](measurements/rv32-r3.json)相比仅两个编译器二进制摘要改变。
 - **兼容性** 默认及 LLVM ORC 的 `cargo test --locked --all-targets` 分别通过 204 和 223 项，各跳过 3 项大型测试，再单独运行 [release 边界组](scale-baseline.md#复测)共 4 项通过。两版 Clippy 和格式检查通过。第五阶段 52 项及扩展组每种格式 36 个配置通过。用 `6888cf5d187a` 为基线执行[双 RTL 对照](../experiments/stage7d/check_formats.py)，10 组负载的两种格式和两种注释设置均逐字节一致，每种组合重放 148,955 个样本。没有测量新映射接口的吞吐或峰值开销。
 
-下一步在 R4a 复用这些位置和实例路径定位通道、桥和外设侧的首次偏差。8a 再增加字级和门级直出对象，9a 增加目标相关对象。
+后续 [R4a 检查](../experiments/axi_lite/replay.py)复用这些位置和实例路径核对通道和桥的连接。8a 再增加字级和门级直出对象，9a 增加目标相关对象。

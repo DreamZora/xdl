@@ -57,9 +57,10 @@ EOF
 
 [7d.1 性能剖析](docs/stage-7d1.md)已完成，六组负载逐拍对照 Rust、Icarus 与 Verilator。[工程清单实验](experiments/project_manifest/README.md)、[CPU 参考环境](experiments/rv32/README.md)和 [TPU 参考环境](experiments/tiny_tpu/README.md)可重放。[7d.2 前置验收](docs/pre-7d2.md)已完成双向接线、组合环诊断、双源仲裁、RV32 部件和两级有符号乘加。新增四组性能负载。[7d.2a 交互与批量传输](docs/stage-7d2a.md)、[7d.2b 采样与分配](docs/stage-7d2b.md)、[7d.2c 定宽运算](docs/stage-7d2c.md)、[7d.2d 执行计划](docs/stage-7d2d.md)、[7d.2e 常驻编辑与重放](docs/stage-7d2e.md)和 [7d.2f 综合验收](docs/stage-7d2f.md)已完成。解释器按展开后最大位宽选择 `u64`、`u128` 或 `BigUint` 并预编译操作。Rust 库可复用同一特化的计划，每次重放独立初始化。十组预解码内核对比优化前的配对耗时均降低超过 20%。完整回归建议显式批量输出，交互仍逐条响应。[7d.3 进程内 ORC](docs/stage-7d3.md)和 [7d.4 引擎选择与回归](docs/stage-7d4.md)已完成。[R2 多周期核](docs/stage-r2.md)已通过两份程序的六条路径核对。[R3](docs/stage-r3.md)已覆盖 RV32I 基础指令。
 
-[双 RTL 映射前置](docs/stage-rtl-map.md)和[现有展开限额复测](docs/scale-baseline.md)已完成。**下一步进入 [R4a](docs/rv32-plan.md#分步交付)**，先做 AXI4-Lite 桥与协议检查器。随后做参数化互连、APB 外设和机器态中断，再用同一系统验证网表直出与原生存储。N1b 跨层异步复位与处理单元可独立推进。
+[双 RTL 映射前置](docs/stage-rtl-map.md)、[现有展开限额复测](docs/scale-baseline.md)和 [R4a AXI4-Lite](docs/stage-r4a.md)已完成。**下一步进入 [R4b](docs/rv32-plan.md#分步交付)**，先做参数化互连、地址译码与仲裁。随后做 APB 外设和机器态中断，再用同一系统验证网表直出与原生存储。N1b 跨层异步复位与处理单元可独立推进。
 
 - [RV32I 与总线](docs/rv32-plan.md)用 PicoRV32 和 Sail 对照。[Core32](examples/rv32/Core32.xdl) 已验证 38 种正常提交指令和 ECALL、EBREAK 两种外部停止行为，可[复测汇编、裸机 C 和随机程序](experiments/rv32/isa/README.md)。[XDL-SoC 计划](docs/rv32-plan.md#分步交付)覆盖机器态、外设、AHB-Lite 换总线、流水、AXI4 DMA、缓存和板级验证。
+- [CoreAxi](examples/axi_lite/CoreAxi.xdl) 用 AXI4-Lite 访问行为 RAM 和 MMIO。另可通过[九拍示例](experiments/axi_lite/README.md#从仓库根复测)观察 XDL 桥与从设备直连后的读清零与响应阻塞。
 - [TPU 与卷积](docs/npu-plan.md)先逐拍复刻 tiny-tpu 完整计算顶层，再由 RV32 固件驱动分块卷积和 DMA，另用 NVDLA 的直接卷积路径检验更大规模的设计。
 
 [首个可用版本的系统验收](docs/roadmap.md#首个可用版本的系统验收)要求完整 MCU、带 DMA 的 TPU/NPU SoC 和多时钟 FPGA 实例。另按[大型工程规模计划](docs/scale-plan.md)分别检验编译、仿真、导出、时序和连续编辑成本。
