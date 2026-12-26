@@ -91,7 +91,7 @@ def same_cycle(work, design):
         "select -assert-any t:$equiv; equiv_simple; equiv_status -assert")
 
 
-def replay(work, design, target, vectors):
+def replay(work, design, target, vectors, *, mismatch=None):
     # This process reads only the candidate. Capture raw cells before synth.
     run(work, "yosys", "-q", "-p",
         f"read_rtlil candidate.il; hierarchy -check -top {design.name}; check -assert; "
@@ -102,7 +102,14 @@ def replay(work, design, target, vectors):
     stats = structure(target, design, modules)
     for artifact in ("raw.v", "synth.v"):
         write_dut(work, (work / artifact).read_text(), "v")
-        check.simulate(work, design, vectors, "v")
+        try:
+            check.simulate(work, design, vectors, "v")
+        except ToolFailure as exc:
+            if not mismatch or exc.tool != "vvp" or exc.code != 1 or mismatch not in str(exc):
+                raise
+        else:
+            if mismatch:
+                raise ValueError(f"{target}: {artifact} missed {mismatch}")
     return stats
 
 
@@ -133,9 +140,12 @@ def check_case(work, binary, name, params, vectors):
 
 
 FAULTS = {
-    "duplicate_grant": ("arbiter", "= won_a\n", "= won_b\n"),
-    "wrong_reset": ("counter", "uint[W] = 0", "uint[W] = 1"),
-    "wrong_step": ("counter", "count +% 1", "count +% 2"),
+    "duplicate_grant": ("arbiter", "= won_a\n", "= won_b\n",
+                        "sample 2: grant_a=0 expected_grant_a=1 inputs=011"),
+    "wrong_reset": ("counter", "uint[W] = 0", "uint[W] = 1",
+                    "sample 1: value=0001 expected_value=0000 inputs=101"),
+    "wrong_step": ("counter", "count +% 1", "count +% 2",
+                   "sample 2: value=0010 expected_value=0001 inputs=001"),
 }
 
 
@@ -151,7 +161,8 @@ def reject(work, design, proof, marker):
 
 def mutations(work, binary):
     detected = {}
-    for key, (name, old, new) in FAULTS.items():
+    defaults = {name: vectors for name, params, vectors in inventory() if not params}
+    for key, (name, old, new, mismatch) in FAULTS.items():
         text = source(name)
         design = compile_source(text)
         reference = emit(work, binary, "sv", text, {})
@@ -161,10 +172,11 @@ def mutations(work, binary):
         for target in ALLOWED:
             code = emit(work, binary, target, bad, {})
             (work / "candidate.il").write_text(code)
+            replay(work, design, target, defaults[name], mismatch=mismatch)
             reject(work, design, same_cycle, "unproven $equiv")
             reject(work, design, mapped_equivalent, "proof did fail")
             detected[key][target] = dict(sha256=sha256(code.encode()).hexdigest(),
-                                         before="unproven", mapped="failed")
+                                         before="unproven", mapped="failed", first_error=mismatch)
     return detected
 
 
