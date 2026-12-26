@@ -1,7 +1,8 @@
 mod session;
 mod vectors;
+mod verify_map;
 use num_bigint::BigUint;
-use serde_json::Value;
+use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs;
@@ -11,13 +12,17 @@ use std::process::ExitCode;
 use xdl::project::{Build, Project};
 
 const USAGE: &str =
-    "Usage: xdl FILE [OPTIONS] [--emit sv|v|ir|signature|timing] [--sim-rtl] [--no-source-comments] [-o FILE]
+    "Usage: xdl FILE [OPTIONS] [--emit sv|v|ir|signature|timing|map] [--sim-rtl] [--no-source-comments] [-o FILE]
+       xdl FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
+                [--sim-rtl] [--no-source-comments]
        xdl FILE [OPTIONS] --sim VECTORS.jsonl [--engine interpreter|orc] [--batch-size N]
        xdl FILE [OPTIONS] --events EVENTS.jsonl [--batch-size N]
        xdl FILE [--lib FILE]... [--timing FILE.xdlt]... --session
        xdl --session-v1
        xdl --replay-bundle FILE [--verify-files]
 OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--timing FILE.xdlt]...
+--emit map traces both RTL dialects. --verify-map checks a saved map against the
+current project and options. --verify-sv and --verify-v also compare the RTL files.
 --session-v1 reads one complete request per line, e.g.
   {\"version\":1,\"top\":\"Top.xdl\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
 Only version and top are required. Use events instead of sim for explicit clock levels.
@@ -114,8 +119,33 @@ impl Files {
             "ir" => build.dump(),
             "signature" => build.signature(),
             "timing" => build.timing_json(),
+            "map" => build.rtl_map(comments, simulation)?,
             _ => Value::String(build.rtl(target, comments, simulation)?),
         })
+    }
+
+    fn verify(
+        &self,
+        build: &Build,
+        map: &str,
+        rtl: &BTreeMap<String, String>,
+        comments: bool,
+        simulation: bool,
+    ) -> Result<Value, String> {
+        let saved = verify_map::parse(&read_source(map)?)
+            .map_err(|e| format!("{map}: E_STALE_MAP: invalid JSON: {e}"))?;
+        build
+            .verify_rtl_map(&saved, comments, simulation)
+            .map_err(|e| self.diagnostic(e))?;
+        let mut verified = vec!["map"];
+        for (target, path) in rtl {
+            let expected = build
+                .rtl(target, comments, simulation)
+                .map_err(|e| self.diagnostic(e))?;
+            verify_rtl(target, path, expected.as_bytes())?;
+            verified.push(target);
+        }
+        Ok(json!({"ok":true, "top":build.top, "verified":verified}))
     }
 
     fn replay(
@@ -157,6 +187,32 @@ impl Files {
     }
 }
 
+// Coordinates count bytes from one. A truncated or extended file diverges at
+// the end of the shorter prefix, including a missing final newline.
+fn verify_rtl(target: &str, path: &str, expected: &[u8]) -> Result<(), String> {
+    let actual = fs::read(path).map_err(|e| format!("{path}: E_IO: {e}"))?;
+    if actual == expected {
+        return Ok(());
+    }
+    let offset = actual
+        .iter()
+        .zip(expected)
+        .take_while(|(a, b)| a == b)
+        .count();
+    let prefix = &actual[..offset];
+    let line = prefix.iter().filter(|&&b| b == b'\n').count() + 1;
+    let column = prefix.rsplit(|&b| b == b'\n').next().unwrap().len() + 1;
+    let byte = |data: &[u8]| {
+        data.get(offset)
+            .map_or_else(|| "EOF".to_string(), |b| format!("0x{b:02x}"))
+    };
+    Err(format!(
+        "{path}:{line}:{column}: E_STALE_RTL: {target} expected {}, found {}",
+        byte(expected),
+        byte(&actual)
+    ))
+}
+
 fn run() -> Result<ExitCode, String> {
     let mut args = env::args().skip(1).peekable();
     if args.peek().is_some_and(|a| a == "--session-v1") {
@@ -178,6 +234,7 @@ fn run() -> Result<ExitCode, String> {
     let mut source = None;
     let mut out = None;
     let mut target = None;
+    let mut verify = BTreeMap::new();
     let mut vectors = None;
     let mut engine = None;
     let mut batch = None;
@@ -202,7 +259,13 @@ fn run() -> Result<ExitCode, String> {
                 return Ok(ExitCode::SUCCESS);
             }
             "-o" | "--output" => out = Some(take()?),
-            "--emit" => target = Some(take()?),
+            "--emit" if target.is_none() => target = Some(take()?),
+            "--verify-map" | "--verify-sv" | "--verify-v" => {
+                let kind = arg.trim_start_matches("--verify-").to_owned();
+                if verify.insert(kind, take()?).is_some() {
+                    return Err(format!("specify {arg} only once"));
+                }
+            }
             "--lib" => libraries.push(take()?),
             "--session" if !session => session = true,
             "--timing" => {
@@ -264,6 +327,17 @@ fn run() -> Result<ExitCode, String> {
     if batch.is_some() && vectors.is_none() {
         return Err("--batch-size requires --sim or --events".into());
     }
+    if !verify.is_empty() {
+        if !verify.contains_key("map") {
+            return Err("--verify-sv and --verify-v require --verify-map".into());
+        }
+        if target.is_some() || out.is_some() || vectors.is_some() || session {
+            return Err(
+                "--verify-map cannot be combined with --emit, -o, --sim, --events or --session"
+                    .into(),
+            );
+        }
+    }
     libraries.sort();
     let files = Files {
         top: source.ok_or(USAGE)?,
@@ -298,6 +372,11 @@ fn run() -> Result<ExitCode, String> {
         return Err("--no-source-comments requires an RTL target".into());
     }
     let build = files.build(&mut Project::default(), &params)?;
+    if let Some(map) = verify.remove("map") {
+        let receipt = files.verify(&build, &map, &verify, comments, sim_rtl)?;
+        writeln!(io::stdout().lock(), "{receipt}").map_err(|e| format!("E_IO: {e}"))?;
+        return Ok(ExitCode::SUCCESS);
+    }
     if let Some(mode) = vectors {
         return files.replay(&build, orc, mode, batch.unwrap_or(NonZeroUsize::MIN));
     }

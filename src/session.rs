@@ -64,7 +64,7 @@ fn request(project: &mut Project, files: &Files, line: &[u8]) -> Result<Value, S
     let req: Request = serde_json::from_slice(line).map_err(|e| format!("E_REQUEST: {e}"))?;
     let emit = req.emit.as_str();
     match emit {
-        "sv" | "v" | "rtl" => (),
+        "sv" | "v" | "rtl" | "map" => (),
         "ir" | "signature" | "timing" | "check" if !req.no_source_comments => (),
         _ => {
             return Err(format!(

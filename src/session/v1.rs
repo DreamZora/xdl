@@ -78,14 +78,16 @@ impl Request {
         }
         let mut targets = BTreeSet::new();
         for target in &req.emit {
-            if !matches!(target.as_str(), "sv" | "v" | "ir" | "signature" | "timing")
-                || !targets.insert(target.as_str())
+            if !matches!(
+                target.as_str(),
+                "sv" | "v" | "ir" | "signature" | "timing" | "map"
+            ) || !targets.insert(target.as_str())
             {
                 return Err(format!("invalid or repeated artifact {target:?}"));
             }
         }
-        if req.no_source_comments && !targets.contains("sv") && !targets.contains("v") {
-            return Err("no_source_comments requires sv or v".into());
+        if req.no_source_comments && !targets.iter().any(|&t| matches!(t, "sv" | "v" | "map")) {
+            return Err("no_source_comments requires sv, v or map".into());
         }
         Ok(req)
     }
