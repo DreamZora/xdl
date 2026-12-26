@@ -190,7 +190,7 @@ class Tester:
             self.sent = False
 
 
-def trace(name, image, *, reboot=False):
+def trace(name, image, *, reboot=False, stop_on_fault=False):
     board, mem = Board(name), Memory(image)
     full = name != "basic"
     if full:
@@ -236,6 +236,8 @@ def trace(name, image, *, reboot=False):
             serial = [spi.Peer(), i2c.Peer()]
             rx.clear()
         if pre["fault"]:
+            if stop_on_fault:
+                return rows
             raise ValueError(f"sample {n}: CPU fault at {pre['pc']:#x}")
         if pre["retire"] and pre["wmask"] and pre["mem_addr"] == firmware.EXIT:
             if pre["mem_data"] != 1:

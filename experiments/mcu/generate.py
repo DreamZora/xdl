@@ -45,7 +45,7 @@ def top_source(slots, base):
     drives.extend(f"        drive {p} = bridge.{p}" for p in APB)
     drives.extend(f"        drive {p} = bus_{p}" for p in REPLY)
     for i, (child, module, inputs, outputs) in enumerate(slots):
-        # One explicit APB field override. No renaming in the generated RTL.
+        # Override only the slot select and local address at each APB target.
         sel = f"select_{child}"
         body.append(f"        let {sel} = bridge.psel & (slice(bridge.paddr, 31, 4) == {base//16+i})")
         args = {p: f"bridge.{p}" for p in APB}
