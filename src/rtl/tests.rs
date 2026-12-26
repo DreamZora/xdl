@@ -67,3 +67,18 @@ fn negation_cannot_be_parsed_as_the_width_of_a_cast() {
     let rtl = emit(&d, "sv", true).unwrap();
     assert!(rtl.contains("(!(1'(a >> 0)))"), "{rtl}");
 }
+
+#[test]
+fn concat_preserves_mux_and_mask_widths_after_slicing() {
+    let d = design(
+        "module T(in a:uint[16], in s:bit, out y:uint[16]){
+            drive y = cat(s ? slice(a,15,8) : 0, slice(a,7,0) & 127)
+        }",
+    );
+    let sv = emit(&d, "sv", false).unwrap();
+    assert!(
+        sv.contains("{8'(s ? 8'(a >> 8) : 8'd0), 8'(8'(a >> 0) & 8'd127)}"),
+        "{sv}"
+    );
+    assert!(!emit(&d, "v", false).unwrap().contains("'("));
+}

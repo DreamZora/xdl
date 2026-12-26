@@ -255,6 +255,22 @@ impl Rtl {
         self.end_line(d.nodes[value].at);
     }
 
+    fn binary_operand(&mut self, d: &Design, parent: Bin, id: Id) {
+        // Yosys 0.52 can infer the pre-slice width of an SV bitwise or mux
+        // expression in a concatenation, displacing the adjacent field. Fix
+        // the width at this boundary. Arithmetic and slices are already sized.
+        if parent == Bin::Cat && self.aliases.is_none() {
+            let node = &d.nodes[id];
+            if matches!(
+                node.op,
+                Op::Binary(Bin::And | Bin::Or | Bin::Xor, ..) | Op::Mux(..)
+            ) {
+                write!(self.text, "{}'", node.ty.width()).unwrap();
+            }
+        }
+        self.expression(d, id);
+    }
+
     fn expression(&mut self, d: &Design, id: Id) {
         let node = &d.nodes[id];
         let width = node.ty.width();
@@ -296,7 +312,7 @@ impl Rtl {
             Op::Binary(op, l, r) => {
                 let cat = *op == Bin::Cat;
                 self.text.push(if cat { '{' } else { '(' });
-                self.expression(d, *l);
+                self.binary_operand(d, *op, *l);
                 self.text.push_str(match op {
                     Bin::AddWrap | Bin::AddWide => " + ",
                     Bin::SubWrap => " - ",
@@ -311,7 +327,7 @@ impl Rtl {
                     Bin::Ge => " >= ",
                     Bin::Cat => ", ",
                 });
-                self.expression(d, *r);
+                self.binary_operand(d, *op, *r);
                 self.text.push(if cat { '}' } else { ')' });
             }
         }
