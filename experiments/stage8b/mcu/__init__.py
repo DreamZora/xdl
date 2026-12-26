@@ -180,3 +180,30 @@ def replay(case, *, rom=None, ram=None, final=None):
     if final is not None:
         _check_bytes("observed RAM", RAM, final, case.final)
     return bytes(ram)
+
+
+def _export(case):
+    events = [dict(sample=e.sample, memory="rom" if e.port == "s0" else "ram",
+                   offset=e.address - (ROM if e.port == "s0" else RAM), write=e.op == "W",
+                   mask=e.mask, data=e.data) for e in case.events if e.port != "m1"]
+    return dict(stage=case.stage, profile=case.profile, rom=case.rom.hex(), ram=case.ram.hex(),
+                final=case.final.hex(), resets=case.resets, events=events)
+
+
+def summary(*, work=None, export=None):
+    report, payload = [], []
+    for stage, profiles in PROFILES.items():
+        for profile in profiles:
+            case = golden(stage, profile, work=work)
+            final = replay(case)
+            if export is not None:
+                payload.append(_export(case))
+            report.append(dict(stage=stage, profile=profile, samples=case.samples,
+                               fetches=sum(e.op == "F" for e in case.events),
+                               reads=sum(e.port == "s1" and e.op == "R" for e in case.events),
+                               writes=sum(e.port == "s1" and e.op == "W" for e in case.events),
+                               errors=sum(e.port == "m1" for e in case.events),
+                               rom_sha256=_digest(case.rom), final_sha256=_digest(final)))
+    if export is not None:
+        Path(export).write_text(json.dumps(payload, separators=(",", ":")) + "\n")
+    return report

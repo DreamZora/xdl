@@ -1,8 +1,11 @@
 """Exercise actual archived traces and mutations that a final signature can miss."""
 from dataclasses import replace
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from . import Event, RAM, ROM, SIZE, _apply, golden, replay
+from . import Event, RAM, ROM, SIZE, _apply, golden, replay, summary
 
 
 def mutate(case, target, **changes):
@@ -83,3 +86,36 @@ class MemoryTests(unittest.TestCase):
         fetch = next(e for e in case.events if e.port == "s0" and e.sample >= 476)
         self.assertEqual((fetch.sample, fetch.address), (481, ROM))
         self.assertFalse(any(e.sample == 476 for e in case.events))
+
+    def test_export_memory_only(self):
+        with TemporaryDirectory() as temp:
+            target = Path(temp) / "cases.json"
+            report = summary(export=target)
+            cases = json.loads(target.read_text())
+        self.assertEqual(len(cases), 10)
+        self.assertEqual([sum(r[k] for r in report) for k in
+                          ("samples", "fetches", "reads", "writes", "errors")],
+                         [15159, 1294, 7, 61, 21])
+        for case, row in zip(cases, report, strict=True):
+            with self.subTest(stage=row["stage"], profile=row["profile"]):
+                self.assertEqual((case["stage"], case["profile"]), (row["stage"], row["profile"]))
+                self.assertEqual(case["resets"], [1, 476] if row["profile"] == "reboot" else [1])
+                self.assertEqual(len(case["events"]), row["fetches"] + row["reads"] + row["writes"])
+                self.assertEqual(bytes.fromhex(case["ram"]), bytes(SIZE))
+                data = {"rom": bytes.fromhex(case["rom"]), "ram": bytearray(SIZE)}
+                self.assertEqual(len(data["rom"]), SIZE)
+                previous = 0
+                for item in case["events"]:
+                    n, offset = item["sample"], item["offset"]
+                    self.assertTrue(previous < n < row["samples"] and n not in case["resets"])
+                    previous = n
+                    self.assertIn(offset, range(0, SIZE, 4))
+                    block = data[item["memory"]]
+                    word = item["data"].to_bytes(4, "little")
+                    if item["write"]:
+                        self.assertEqual((item["memory"], item["mask"]), ("ram", 15))
+                        block[offset:offset+4] = word
+                    else:
+                        self.assertEqual(item["mask"], 0)
+                        self.assertEqual(block[offset:offset+4], word)
+                self.assertEqual(data["ram"].hex(), case["final"])
