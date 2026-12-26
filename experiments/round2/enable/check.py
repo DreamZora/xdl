@@ -1,4 +1,7 @@
 """Replace one RHS at a time. Both versions pass through the same replay code."""
+from collections import Counter
+from functools import cache
+import json
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -6,7 +9,7 @@ from types import SimpleNamespace
 
 from ...baselines import runner
 from ...stage5.runner import edit
-from ...stage7a.runner import invoke
+from ...stage7a.runner import invoke, success
 from .cases import FIRST, ROOT, VECTORS, inputs
 
 LIB = Path(__file__).with_name("WordEnable.xdl")
@@ -32,7 +35,7 @@ def snippet(top, component):
 
 
 def faults(top, component):
-    width, state, enable, data, _, _ = WORDS[top]
+    _, state, enable, data, _, _ = WORDS[top]
     name = next(iter(FIRST[top]))
     bad = "(enable | (count == 0))" if top == "Counter" else "1"
     old = f"en = {enable}," if component else f"{enable} ? {data} : {state}"
@@ -82,13 +85,58 @@ def wrong_width(spec, binary):
         return proc.stderr.strip()
 
 
+def logic(cells):
+    """Flattened one-bit gates. Stop a path at each FF or primary input."""
+    drivers = {}
+    types = Counter()
+    for cell in cells:
+        kind = cell["type"]
+        types[kind] += 1
+        if "DFF" in kind or kind == "$scopeinfo":
+            continue
+        pins = cell["connections"]
+        if not kind.startswith("$_") or len(pins.get("Y", [])) != 1:
+            raise ValueError(f"unclassified mapped cell: {kind}")
+        output, = pins["Y"]
+        if output in drivers:
+            raise ValueError(f"multiple drivers: {output}")
+        drivers[output] = [bit for pin in pins if pin != "Y" for bit in pins[pin]]
+
+    @cache
+    def depth(bit):
+        return 0 if bit not in drivers else 1 + max(depth(pin) for pin in drivers[bit])
+
+    return dict(combinational=len(drivers), metadata=types["$scopeinfo"],
+                depth=max(map(depth, drivers), default=0), kinds=dict(types))
+
+
+def hardware(spec, case, binary):
+    # Inspect the same mapped netlist that was replayed, before cleanup.
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        command = runner.project(work, binary, spec)
+        outputs = {fmt: success(invoke(work, command, "--emit", fmt)) for fmt in runner.FORMATS}
+        mapping = runner.mapping(work, command, spec, outputs)
+        targets = {}
+        for fmt, source in outputs.items():
+            info = runner.hardware(work, spec, case, fmt, source, None, mapping["state_bits"])
+            mapped = json.loads((work / "mapped.json").read_text())["modules"][case.name]
+            info.update(logic(mapped["cells"].values()))
+            if info["combinational"] + info["metadata"] + info["flops"] != info["cells"]:
+                raise ValueError(f"{case.name} {fmt}: unaccounted cells")
+            targets[fmt] = info
+    return dict(mapping=mapping, hardware=targets)
+
+
 def check(top, binaries, quick):
     result = {}
     for component, form in [(False, "explicit"), (True, "component")]:
         with TemporaryDirectory() as tmp:
             spec, case = prepare(Path(tmp), top, component)
             code = snippet(top, component)
-            data = runner.execute(spec, case, binaries, quick)
+            data = runner.execute(spec, case, binaries, quick=True)
+            if not quick:
+                data.update(hardware(spec, case, binaries["interpreter"]))
             if data["vectors_sha256"] != VECTORS[top]:
                 raise ValueError(f"{top}: changed vectors")
             data.update(samples=len(case.vectors), lines=len(code.splitlines()),

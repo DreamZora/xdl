@@ -1,11 +1,12 @@
 """Offline checks with no compiler, ORC or EDA dependencies."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from ...stage5.runner import edit
-from .cases import CASES, FIRST, ROOT, inputs
-from .check import LIB, prepare, snippet
+from .cases import CASES, FIRST, ROOT, VECTORS, inputs
+from .check import LIB, logic, prepare, snippet
 
 
 class WordEnableTests(unittest.TestCase):
@@ -49,3 +50,38 @@ class WordEnableTests(unittest.TestCase):
                         self.assertNotEqual(mutated, text)
                         self.assertEqual(mutated.replace(bad, src, 1), text)
                         self.assertEqual(diff, FIRST[top][name])
+
+    def test_depth_stops_at_state(self):
+        cells = [
+            dict(type="$_NOT_", connections=dict(A=[5], Y=[2])),
+            dict(type="$_AND_", connections=dict(A=[2], B=[3], Y=[4])),
+            dict(type="$_DFF_P_", connections=dict(D=[4], Q=[5])),
+            dict(type="$scopeinfo")
+        ]
+        counts = logic(cells)
+        self.assertEqual(counts["combinational"], 2)
+        self.assertEqual(counts["depth"], 2)
+        self.assertEqual(counts["metadata"], 1)
+        with self.assertRaisesRegex(ValueError, "multiple drivers"):
+            logic(cells + [cells[0]])
+
+    def test_archives_share_sources_and_outputs(self):
+        costs = json.loads(LIB.with_name("cost.json").read_text())
+        report = json.loads(LIB.with_name("results.json").read_text())
+        self.assertEqual(set(report["engines"]), {"interpreter", "orc"})
+        self.assertFalse(report["quick"])
+        for top in CASES:
+            for form in ("explicit", "component"):
+                result, cost = report["cases"][top][form], costs[top][form]
+                self.assertEqual(cost["compiler"], report["engines"]["interpreter"]["sha256"])
+                self.assertEqual(result["mapping"]["sources"], cost["sources"])
+                self.assertEqual(result["vectors_sha256"], VECTORS[top])
+                self.assertEqual(cost["vectors_sha256"], VECTORS[top])
+                self.assertEqual(result["mapping"]["state_bits"], cost["counts"]["register_bits"])
+                for step in ("check", "replay", "fault", "repair"):
+                    for mode in ("warm", "cold"):
+                        self.assertEqual(len(cost["times_ns"][step][mode]), 101)
+                for target in ("v", "sv", "rtlil", "gates"):
+                    self.assertEqual(len(cost["cold"][target]["ns"]), 7)
+                    self.assertEqual(cost["cold"][target]["sha256"],
+                                     result["hardware"][target]["sha256"])
