@@ -1,0 +1,12 @@
+module Hidden(
+    in c: clock, in r: bit, in en: bit, in p: uint[1], out q: uint[8]
+) {
+    sync rising(c) reset high(r) {
+        ram pointer: uint[1] depth 1
+        rom data: uint[8] depth 2 init CODE
+        port addr = read_now(pointer, 0)
+        port result = read_now(data, addr)
+        write pointer(0, p, en)
+        drive q = result
+    }
+}
