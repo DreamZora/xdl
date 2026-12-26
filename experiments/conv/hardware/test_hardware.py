@@ -4,7 +4,7 @@ import unittest
 
 from ...stage8b.system_hw.bench import compare
 from . import vectors
-from .structure import GRAPH, banks, connections, gate_banks
+from .structure import GRAPH, banks, connections, gate_banks, slots
 
 
 def ram_queue():
@@ -57,9 +57,23 @@ class Hardware(unittest.TestCase):
             with self.subTest(fault=fault), self.assertRaises(ValueError):
                 gate_banks(module)
 
+    def test_slot_address(self):
+        module = ram_queue()
+        module["ports"].update(rd_slot=dict(bits=[3]), wr_slot=dict(bits=[4]))
+        slots(module, banks(module), False)
+        pins = module["cells"]["ram0"]["connections"]
+        pins["RD_ADDR"] = [4]
+        with self.assertRaisesRegex(ValueError, "read address"):
+            slots(module, banks(module), False)
+        pins.update(RD_ADDR=[3], WR_ADDR=[3])
+        with self.assertRaisesRegex(ValueError, "write address"):
+            slots(module, banks(module), False)
+
     def test_result_rows(self):
         nodes = {name: dict(clk=[2], rst=[3]) for name in GRAPH["Conv"]}
         ports = dict(clk=[2], rst=[3], launch=[4], a_tile=[5], b_tile=[6], raw_done=[7], commit=[8])
+        for n, key in enumerate(("rd_slot", "wr_slot", "rd_mask", "wr_mask", "used", "ready_in"), 9):
+            nodes["queue"][key] = ports[key] = [n]
         nodes["queue"].update(launch=[4], a_tile=[5], b_tile=[6])
         nodes["core"].update(start=[4], a_in=[5], b_in=[6], done=[7], c_buf=list(range(512)))
         nodes["back"].update(tile=list(range(512, 1024)))

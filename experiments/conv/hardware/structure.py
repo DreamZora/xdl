@@ -65,6 +65,45 @@ def gate_banks(module):
     return sorted(names)
 
 
+def slots(module, names, gates):
+    """The observed slot index must select the real array data."""
+    rd = module["ports"]["rd_slot"]["bits"]
+    wr = module["ports"]["wr_slot"]["bits"]
+    if len(set(rd + wr)) != 2 or any(type(bit) is not int for bit in rd + wr):
+        raise ValueError("TileQueue: aliased or constant slots")
+    cells = module["cells"].values()
+    if gates:
+        # With depth two, each single-bit read selects word 0 or 1 directly.
+        reads = set()
+        for cell in cells:
+            p = cell["connections"]
+            if cell["type"] == "$_MUX_" and p["S"] == rd:
+                reads.add((p["A"][0], p["B"][0]))
+        for name in names:
+            a, b = [module["netnames"][f"xdl${name}${i}"]["bits"] for i in range(2)]
+            if not all(pair in reads for pair in zip(a, b)):
+                raise ValueError(f"TileQueue.{name}: gate read order differs from rd_slot")
+        return
+
+    # In RTL the write address is a don't-care when its enable is low.
+    # Accept that mux only if it shares its select with the full-word enable.
+    mux = {tuple(cell["connections"]["Y"]): cell["connections"]
+           for cell in cells if cell["type"] == "$mux"}
+    for cell in cells:
+        if cell["type"] != "$mem_v2":
+            continue
+        p = cell["connections"]
+        if p["RD_ADDR"] != rd:
+            raise ValueError("TileQueue: read address differs from rd_slot")
+        if p["WR_ADDR"] != wr:
+            address = mux.get(tuple(p["WR_ADDR"]), {})
+            enable = mux.get(tuple(p["WR_EN"]), {})
+            if (address.get("A") != ["x"] or address.get("B") != wr
+                    or enable.get("A") != ["0"]*32 or enable.get("B") != ["1"]*32
+                    or address["S"] != enable["S"]):
+                raise ValueError("TileQueue: active write address differs from wr_slot")
+
+
 def connections(module):
     """Follow 16 PE words through all four accumulators to the output buffer."""
     wires = {p: port["bits"] for p, port in module["ports"].items()}
@@ -73,6 +112,9 @@ def connections(module):
         for control in ("clk", "rst"):
             if pins[control] != wires[control]:
                 raise ValueError(f"Conv.{name}: wrong {control} connection")
+    for pin in ("rd_slot", "wr_slot", "rd_mask", "wr_mask", "used", "ready_in"):
+        if nodes["queue"][pin] != wires[pin]:
+            raise ValueError(f"Conv.queue.{pin}: changed queue observer")
     core = nodes["core"]
     queue = nodes["queue"]
     for pin, link in (("start", "launch"), ("a_in", "a_tile"), ("b_in", "b_tile")):
@@ -127,6 +169,7 @@ def inventory(modules, ports, target):
     names = (gate_banks if gates else banks)(modules["TileQueue"])
     if names != [f"{prefix}{i}" for prefix in ("act", "wt") for i in range(4)]:
         raise ValueError(f"TileQueue: unexpected banks {names}")
+    slots(modules["TileQueue"], names, gates)
     return dict(definitions=len(modules), children=sum(copies.values())-1, pes=copies["Pe"],
                 banks=names, memory_bits=0 if gates else 512, data_flops=512 if gates else 0,
                 primitive_cells=logic, flops=state)
