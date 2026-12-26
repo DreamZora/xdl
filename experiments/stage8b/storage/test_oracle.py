@@ -28,6 +28,33 @@ class StorageTests(unittest.TestCase):
         self.assertEqual(digest.hexdigest(),
                          "a9ad44d293aa1565d42365d06c21b33f7d8be4d33a9f8cdb2d581bb2cce10d09")
 
+    def test_fifo_delivery_coverage(self):
+        # Count offers only at the accepting edge. A held valid signal does
+        # not create another item. Reset discards the queue before handshakes.
+        accepted = delivered = cancelled = exchanged = stalled = 0
+        for case in cases():
+            if case.mode != "fifo":
+                continue
+            pending = 0
+            for row in case.rows():
+                p, b = row["inputs"], row["before"]
+                if p["rst"]:
+                    cancelled += pending
+                    pending = 0
+                else:
+                    put = p["valid_in"] and b["ready_in"]["value"]
+                    take = p["ready_out"] and b["valid_out"]["value"]
+                    accepted += put
+                    delivered += take
+                    exchanged += put and take and pending == case.depth
+                    stalled += b["valid_out"]["value"] and not p["ready_out"]
+                    pending += put - take
+                self.assertEqual(row["after"]["used"]["value"], pending, case.name)
+            self.assertEqual(pending, 0, case.name)
+        self.assertEqual(accepted, delivered + cancelled)
+        self.assertEqual((accepted, delivered, cancelled, exchanged, stalled),
+                         (3066, 2901, 165, 876, 2955))
+
     def test_masked_collision_and_hold(self):
         pins = dict(rst=0, re=1, we=1, waddr=0, raddr=0, wdata=0xa5, mask=0xff)
         stimuli = [dict(pins, rst=1), pins, dict(pins, wdata=0x3c, mask=0x0f),
