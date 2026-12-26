@@ -30,7 +30,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-Rust 支持单时钟层次设计和[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 在进程内编译隐式沿二态重放。单模块另支持多时钟事件重放。Python 原型保留独立对照、存储和二态本机仿真实验。按任务选读相关文档。
+Rust 支持单时钟层次设计和[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 在进程内编译隐式沿二态重放。单模块另支持多时钟事件重放。Rust 支持[同域 RAM、ROM 与同步 FIFO](docs/storage.md#rust-存储与镜像)。Python 原型保留独立对照、跨域通道和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -71,6 +71,7 @@ Rust 支持单时钟层次设计和[同钟父子直接异步复位](docs/stage-n
 - [R4c 轮询 MCU](docs/stage-r4c.md)单测用 `python3 -m unittest discover -s experiments/mcu -t .`，先构建 release 以运行接线和窄读测试。仅测桥用 `python3 -m experiments.mcu --compiler target/release/xdl --quick --only bridge`。去掉 `--only bridge` 运行基本固件，另需 Clang、LLD 和 LLVM 二进制工具。双 RTL、综合网表、双引擎与百实例编辑见[复测入口](experiments/mcu/README.md#从仓库根复测)。改 MMIO 时核对地址迁移、读清零、写一清零、复位与端点身份。
 - [R6a.1 机器态](docs/stage-r6a1.md)单测用 `python3 -m unittest discover -s experiments/machine -t .`。核短测用 `python3 -m experiments.machine --compiler target/release/xdl --quick --only local`。去掉 `--only local` 运行陷阱固件，另需 Clang、LLD 和 LLVM 二进制工具。核对异常时分别检查原始地址、总线请求、陷入状态和返回首条指令。修改处理器时保留旧核回归，双 RTL、双引擎与配置切换见[复测入口](experiments/machine/README.md#从仓库根复测)。
 - [R6a.2 机器中断](docs/stage-r6a2.md)短测用 `python3 -m experiments.interrupts --compiler target/release/xdl --quick --only local`。整机去掉 `--only local`，需 LLVM 工具。改中断或 CSR 时复查在途访问、同拍再触发、窄读副作用和恢复 PC。见[配对固件与配置切换](experiments/interrupts/README.md#从仓库根复测)和[M 档集中器](experiments/irq_scale/README.md#从仓库根复测)，两组分开计数。
+- [8b.2～8b.4 原生存储](docs/stage-8b.md)构建 release 后，用 `python3 -m experiments.stage8b.simulation --quick` 对照逐位事件，用 `python3 -m experiments.stage8b.hardware --quick` 检查四种输出综合前后，另需 Icarus 和 Yosys。全量去掉 `--quick`。整机用 `python3 -m experiments.stage8b.system --only r4c/basic` 短测。全已知轨迹成本用 `cargo build --release --locked --example storage_cost` 和 `target/release/examples/storage_cost`，见[测量说明](experiments/stage8b/cost/README.md)。区分无镜像与全零镜像，不能将 ORC 拒绝记为仿真通过。
 - [8b.1 存储端口](docs/stage-8b.md)用 `python3 -m experiments.stage8b` 导出向量并显式运行两项默认跳过的 Rust 集成测试。`--full` 另用 Icarus 重放 Python 双 RTL 并用 LLVM 工具链重建固件。区别端口重放与编译后的整机运行。
 - [第一轮候选](docs/stage-round1.md)用 `python3 -m experiments.round1 --quick` 复测。完整对照需默认 release、另建的 ORC、Icarus、Yosys 和固件工具，逐项保留原写法与综合成本。
 - [DSP 与变长输出](experiments/baselines/README.md)用 `python3 -m unittest discover -s experiments/baselines -t .` 验证参考和判错，`python3 -m experiments.baselines.summary` 复核归档。执行 `python3 -m experiments.baselines fir --compiler target/release/xdl --quick` 短测，另可选 `cordic`、`fixed`、`rle`。全量另验 ORC 和四种输出综合前后。
