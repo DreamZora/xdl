@@ -37,8 +37,8 @@ def task(work, binary, orc, case, source, fault=None):
     rows = list(model(case, stimuli(case)))
     report = coverage(case, rows)
     report.update(state=state(case), corpus_sha256=corpus_digest(source, case.params, rows))
-    (work / "input.xdl").write_text(source)
-    command = [binary, "input.xdl"]
+    (work / SOURCE.name).write_text(source)
+    command = [binary, SOURCE.name]
     for param, value in case.params.items():
         command.extend(("-P", f"{param}={value}"))
     widths = case.ports[1]
@@ -58,7 +58,7 @@ def task(work, binary, orc, case, source, fault=None):
                     "E_TARGET: LLVM ORC does not support memory recent" not in result.stderr):
                 raise ValueError(f"expected memory rejection, got {result.stderr}")
     mapping = json.loads(success(invoke(work, command, "--emit", "netmap")))
-    report["hardware"] = {t: hardware(work, binary, case, source, rows, t, mapping, fault)
+    report["hardware"] = {t: hardware(work, command, case, source, rows, t, mapping, fault)
                           for t in TARGETS}
     return report
 
@@ -70,9 +70,9 @@ def run(binary, orc, quick=False):
                   iverilog=version("iverilog", "-V"), vvp=version("vvp", "-V"), designs={})
     with TemporaryDirectory(prefix="xdl-window-") as tmp:
         work = Path(tmp)
-        (work / "input.xdl").write_text(source)
+        (work / SOURCE.name).write_text(source)
         for param in ("W", "H"):
-            result = invoke(work, [binary, "input.xdl", "-P", f"{param}=2", "--emit", "sv"])
+            result = invoke(work, [binary, SOURCE.name, "-P", f"{param}=2", "--emit", "sv"])
             message = f"E_CONSTRAINT: {param} >= 3 failed"
             if result.returncode != 1 or result.stdout or message not in result.stderr:
                 raise ValueError(f"expected {message}, got {result.stderr}")

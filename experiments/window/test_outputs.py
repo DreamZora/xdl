@@ -41,6 +41,26 @@ class OutputTests(unittest.TestCase):
             self.assertEqual(result["corpus_sha256"],
                              corpus_digest(edit(SOURCE.read_text(), old, new), CASES[0].params, rows))
 
+    def test_edits_and_hardware_use_the_same_outputs(self):
+        result = json.loads(Path(__file__).with_name("results.json").read_text())
+        cost = json.loads(Path(__file__).with_name("cost.json").read_text())
+        self.assertEqual(cost["compiler"], result["compiler"])
+        self.assertEqual(cost["sources"], {SOURCE.name: result["source"]})
+        design = result["designs"][CASES[0].name]
+        self.assertEqual(cost["samples"], design["samples"])
+        for target, hardware in design["hardware"].items():
+            run = cost["cold"][target]
+            self.assertEqual((run["sha256"], run["bytes"]), (hardware["sha256"], hardware["bytes"]))
+            self.assertEqual(len(run["ns"]), 11)
+            self.assertTrue(min(run["peak_kib"]) > 0)
+        self.assertEqual(set(cost["schedule"]), {"check", "replay", "fault", "repair"})
+        for name in cost["schedule"]:
+            for mode in ("cold", "warm"):
+                self.assertEqual(len(cost["times_ns"][name][mode]), 101)
+        first = cost["schedule"]["fault"]["diagnostic"]["event"]
+        self.assertEqual([first[k] for k in ("index", "phase", "signal", "expected", "actual")],
+                         [128, "after", "left", 6, 7])
+
     def test_two_distinct_arrays(self):
         case = Case(3, 3, 1)
         cells = {}

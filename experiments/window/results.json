@@ -10,7 +10,7 @@
       "frames": 5,
       "hardware": {
         "gates": {
-          "bytes": 147205,
+          "bytes": 148393,
           "mapped": {
             "cells": 366,
             "flops": 178
@@ -25,10 +25,10 @@
             "$_XOR_": 46
           },
           "raw_flops": 178,
-          "sha256": "ca15189430a17310baa44bedca89313a2279e6bc2d1566fdedecc40aac8d6bc9"
+          "sha256": "1409681dae0d996485b245b765bdf740bdebe96d2b8e426efcc8aea518da5690"
         },
         "rtlil": {
-          "bytes": 23439,
+          "bytes": 23596,
           "mapped": {
             "cells": 370,
             "flops": 180
@@ -47,10 +47,10 @@
             "$sub": 2
           },
           "raw_flops": 130,
-          "sha256": "85b42a9d8f629884242d6b7d6dd0856cdb904f4ec6c9c5205dadd43d6c860d62"
+          "sha256": "97a1aa38ab576efb1fa4e632a46982849c8927622ff10a13b12dd337a21aa3d3"
         },
         "sv": {
-          "bytes": 4397,
+          "bytes": 4398,
           "mapped": {
             "cells": 370,
             "flops": 180
@@ -70,10 +70,10 @@
             "$sub": 2
           },
           "raw_flops": 130,
-          "sha256": "654c2607bd8e8cda06f42bdb005dc826c1630dbc1beb489cab386f6423ba7919"
+          "sha256": "19652da3798e10bbd2cfcf6a327a957e5734d7ee3f6a86e3b479f28382c00bdb"
         },
         "v": {
-          "bytes": 5066,
+          "bytes": 5067,
           "mapped": {
             "cells": 370,
             "flops": 180
@@ -93,7 +93,7 @@
             "$sub": 2
           },
           "raw_flops": 130,
-          "sha256": "c52ccb081b7f8b708ae4326a0175db67c501fc1f3c5860c06a033a3be26eea68"
+          "sha256": "7067b2cc2df7865d66fd8a1defb198338063a4a79e85f9779cbc091459b2780d"
         }
       },
       "paused": 41,
@@ -117,7 +117,7 @@
       "frames": 5,
       "hardware": {
         "gates": {
-          "bytes": 51885,
+          "bytes": 52366,
           "mapped": {
             "cells": 103,
             "flops": 33
@@ -132,10 +132,10 @@
             "$_XOR_": 46
           },
           "raw_flops": 33,
-          "sha256": "a87dd7ac2c6d06fbb39ae1b76d10ecf08e134088beb149d097b1e7115fa09173"
+          "sha256": "72ec41003e3e6670a9292e0cb7b7dfd581f4f3c2e0011c79f3fe6225e92674c1"
         },
         "rtlil": {
-          "bytes": 20733,
+          "bytes": 20874,
           "mapped": {
             "cells": 109,
             "flops": 35
@@ -153,10 +153,10 @@
             "$sub": 2
           },
           "raw_flops": 25,
-          "sha256": "9306e863dfa73e54bbf95b93f6fc7dd81bf786f45aa3fce19512b1b60519eba2"
+          "sha256": "38612ec64096e0d7289194c84ec0bf4f2a84a67cbc6bdff4246ec2635b81e50a"
         },
         "sv": {
-          "bytes": 4233,
+          "bytes": 4234,
           "mapped": {
             "cells": 109,
             "flops": 35
@@ -175,10 +175,10 @@
             "$sub": 2
           },
           "raw_flops": 25,
-          "sha256": "67cadce67b3344063fa9569679ab0c1d20e79cb0f67dc894445f80ec7d72b092"
+          "sha256": "c91f74ec5b1f95ddc1ac5af2bdbb6bbb8e87911e9fdbc3778da9854e034c7599"
         },
         "v": {
-          "bytes": 4902,
+          "bytes": 4903,
           "mapped": {
             "cells": 109,
             "flops": 35
@@ -197,7 +197,7 @@
             "$sub": 2
           },
           "raw_flops": 25,
-          "sha256": "407f54bb5fcd95be58331542a0afeccc9de43212ea4f12f53b04fafcf47a9942"
+          "sha256": "2d5ea9c6282558e37b6523133bf7aac7d3ba6d2b344868b49fc64584ee809f7b"
         }
       },
       "paused": 69,
@@ -221,7 +221,7 @@
       "frames": 5,
       "hardware": {
         "gates": {
-          "bytes": 238536,
+          "bytes": 240444,
           "mapped": {
             "cells": 601,
             "flops": 284
@@ -236,10 +236,10 @@
             "$_XOR_": 87
           },
           "raw_flops": 284,
-          "sha256": "cdfba0edb325f4f65e5789eb420c1f61827bc9b0e042cef43b487cc7c1d06370"
+          "sha256": "ac6f5f929ddb05d5160e1be1049b3e8d21da5bcbc589f8376555e2efb57ed748"
         },
         "rtlil": {
-          "bytes": 23562,
+          "bytes": 23719,
           "mapped": {
             "cells": 613,
             "flops": 287
@@ -258,10 +258,10 @@
             "$sub": 2
           },
           "raw_flops": 164,
-          "sha256": "0b063789b69b18d6d8095804d3e2e7114c9ba503d115c8e79845875219e76936"
+          "sha256": "64a4fa71fbe07fb4954c783b0b92d6eeca9c8a3e72b7ddc87edfd923fa3639db"
         },
         "sv": {
-          "bytes": 4406,
+          "bytes": 4407,
           "mapped": {
             "cells": 611,
             "flops": 287
@@ -281,10 +281,10 @@
             "$sub": 2
           },
           "raw_flops": 164,
-          "sha256": "ab69e3cbf5bd260cbe333f7ec75c835b117c4a34e5fd8674a13303531f1df266"
+          "sha256": "9bdcd38fda654df8070562dc1a692e4d798c89d4ddbb65355d9563e6bcba9c38"
         },
         "v": {
-          "bytes": 5073,
+          "bytes": 5074,
           "mapped": {
             "cells": 611,
             "flops": 287
@@ -304,7 +304,7 @@
             "$sub": 2
           },
           "raw_flops": 164,
-          "sha256": "5d1b983a2acd21a31023c052a2d5e93ed32717776a2a64f5073d8cb201cab4fc"
+          "sha256": "95911abbf5caf39b4cac31af42c4310fa80de27a98c19e10ed03063b5308bc2a"
         }
       },
       "paused": 115,
@@ -328,7 +328,7 @@
       "frames": 5,
       "hardware": {
         "gates": {
-          "bytes": 640124,
+          "bytes": 644996,
           "mapped": {
             "cells": 1707,
             "flops": 808
@@ -343,10 +343,10 @@
             "$_XOR_": 131
           },
           "raw_flops": 808,
-          "sha256": "3e156df98515e89eccfc542a9a8425b01baa9e3ab6fd2c8896dfd542d6b45181"
+          "sha256": "07b901c18284862839d06c8c6d4461202b9cee9c61c21a4f4ae7c2d653a7d2bf"
         },
         "rtlil": {
-          "bytes": 24035,
+          "bytes": 24192,
           "mapped": {
             "cells": 1628,
             "flops": 812
@@ -365,10 +365,10 @@
             "$sub": 2
           },
           "raw_flops": 376,
-          "sha256": "b8ab3df853932d3854dbd10c2962d60e2090fd7810afef86e3405f121231833e"
+          "sha256": "9919ee416135480f804559f28dc2090ff3c68db8331c8a03c3944470c793edcc"
         },
         "sv": {
-          "bytes": 4419,
+          "bytes": 4420,
           "mapped": {
             "cells": 1628,
             "flops": 812
@@ -388,10 +388,10 @@
             "$sub": 2
           },
           "raw_flops": 376,
-          "sha256": "634c346ed07158a34a995dd0c0e8f6b07e9e6626708f004c517e5c55c5798a2e"
+          "sha256": "ce31f7c652c2a4dd85036afb31ad59b2bdb2d7c6d46521230f13bf0fec34a090"
         },
         "v": {
-          "bytes": 5086,
+          "bytes": 5087,
           "mapped": {
             "cells": 1628,
             "flops": 812
@@ -411,7 +411,7 @@
             "$sub": 2
           },
           "raw_flops": 376,
-          "sha256": "39a8be1cd38fc399edf8be0f84260d9e19ab4cf0550741fcde2d96f8253fe95a"
+          "sha256": "76e90d39a4ec559ac7cdcbbdf837f130942a4ae919f7454e4dd41bcd956c7db0"
         }
       },
       "paused": 207,
@@ -435,7 +435,7 @@
       "frames": 5,
       "hardware": {
         "gates": {
-          "bytes": 266548,
+          "bytes": 268716,
           "mapped": {
             "cells": 651,
             "flops": 280
@@ -450,10 +450,10 @@
             "$_XOR_": 131
           },
           "raw_flops": 280,
-          "sha256": "c21bdedcb96987fc8702c831a3a28e2c0b7380d75593ee88d3a7e00a73f405e0"
+          "sha256": "04986bf2f123e42ab5e015bf138978143630c27844868052c0bb3c22fb5d6f18"
         },
         "rtlil": {
-          "bytes": 23474,
+          "bytes": 23631,
           "mapped": {
             "cells": 636,
             "flops": 284
@@ -472,10 +472,10 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "01474d9f5b4fac4a4d322aa09eccbf224ca0c25f955bc4976ef4c8928f712c1e"
+          "sha256": "d2b5718389448a54f69abaa8dba73afcff4a1275ea0ca852a075ffa8757510f8"
         },
         "sv": {
-          "bytes": 4397,
+          "bytes": 4398,
           "mapped": {
             "cells": 636,
             "flops": 284
@@ -495,10 +495,10 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "6ae4d2b80bb3c92695bac54926dbe59cfa89bb91a0495894e47974811a19df91"
+          "sha256": "ec4818eae9eccef55a9a7eef29fb43cbb138739fbae725c5da47fe2ce61a23f6"
         },
         "v": {
-          "bytes": 5066,
+          "bytes": 5067,
           "mapped": {
             "cells": 636,
             "flops": 284
@@ -518,7 +518,7 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "3a0b277aa52e9eee3f9dade673089b983ed348d94167fcb6a4476b8c63b72bc1"
+          "sha256": "1827cfb4977cf2af001cab1a829ee2d11f0689021513fdefcbe90a9b92349480"
         }
       },
       "paused": 207,
@@ -551,7 +551,7 @@
       "frames": 5,
       "hardware": {
         "gates": {
-          "bytes": 266548,
+          "bytes": 268716,
           "mapped": {
             "cells": 651,
             "flops": 280
@@ -566,10 +566,10 @@
             "$_XOR_": 131
           },
           "raw_flops": 280,
-          "sha256": "66a6d75af42d432d4c66b9e8e8c5a8b4058562bcedd553d09860788962b787a7"
+          "sha256": "e68f79ab54c2798a2d4435fedb84f478eecd8dec67d515166f2f6a6db6d3d50c"
         },
         "rtlil": {
-          "bytes": 23474,
+          "bytes": 23631,
           "mapped": {
             "cells": 637,
             "flops": 284
@@ -588,10 +588,10 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "2552587e1a9093daeb65d601386addd0ebc451a728e7db5a328bfd5fcda0bec7"
+          "sha256": "9cb437a271ec8775776a964549cee8466829836bee6edc932fbcd09c0dd3f1b6"
         },
         "sv": {
-          "bytes": 4397,
+          "bytes": 4398,
           "mapped": {
             "cells": 637,
             "flops": 284
@@ -611,10 +611,10 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "48ea34c2d119139d1fc4b2371520c690e37d0550e09626240f1b1c7976172591"
+          "sha256": "e09fbca74892d1ec4a5121181337beefa9f0eedd50ebbe7b60770a403c449ba8"
         },
         "v": {
-          "bytes": 5066,
+          "bytes": 5067,
           "mapped": {
             "cells": 637,
             "flops": 284
@@ -634,7 +634,7 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "abc9200beb7bdbae842000880250fa3ee96010d85c60a15a5e7f703184813bbc"
+          "sha256": "214c59727a3f9591bcebcf298058c0296aee45378c5e88ec4bec8db11c5d317e"
         }
       },
       "paused": 207,
@@ -664,7 +664,7 @@
       "frames": 5,
       "hardware": {
         "gates": {
-          "bytes": 267162,
+          "bytes": 269336,
           "mapped": {
             "cells": 653,
             "flops": 280
@@ -679,10 +679,10 @@
             "$_XOR_": 131
           },
           "raw_flops": 280,
-          "sha256": "68bd4eb0d1d2d0cfac2fc85f206552df43ec4f55688b09ec0c7ee9b6048a5e42"
+          "sha256": "1e6c13d5cc9dfc5c4e979111c2771f2b91b80b4ca17a0f81e17232837487c98b"
         },
         "rtlil": {
-          "bytes": 24068,
+          "bytes": 24229,
           "mapped": {
             "cells": 638,
             "flops": 284
@@ -701,10 +701,10 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "342df9300ee2c162eaac1a0e669d6270b5b94c73a0db91511cd702269a9e9dea"
+          "sha256": "9e09c9fc284d43ca05d19319688abf40ed0673176841777d02165c477a7b5162"
         },
         "sv": {
-          "bytes": 4414,
+          "bytes": 4415,
           "mapped": {
             "cells": 638,
             "flops": 284
@@ -724,10 +724,10 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "4cdc179c447ae5d359bf4efed8c729bd16e98dc5bfaaa7397ac3cdd3e4511611"
+          "sha256": "b7e93628153fbe9a9a0d5f9663d2170c3c2ce573a809ac809335e43d818e4039"
         },
         "v": {
-          "bytes": 5083,
+          "bytes": 5084,
           "mapped": {
             "cells": 638,
             "flops": 284
@@ -747,7 +747,7 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "a9ab98a0d17c6da7c6f0e5288fc2ddfd5352338841d3d76bc82476461686b089"
+          "sha256": "81ef74146c2e960469428fc75fbc8e32ef24f532b0246559337c0eaa4bb48a8d"
         }
       },
       "paused": 207,
@@ -777,7 +777,7 @@
       "frames": 5,
       "hardware": {
         "gates": {
-          "bytes": 270218,
+          "bytes": 272418,
           "mapped": {
             "cells": 663,
             "flops": 280
@@ -792,10 +792,10 @@
             "$_XOR_": 139
           },
           "raw_flops": 280,
-          "sha256": "0c475c5996401782bfe6862c92145d69dfbccf59a3d9478fd52e4d485b05d170"
+          "sha256": "db17e2d07e2e9ca235dfbb39b75afc040667c1831deabc8ceca0ba810af937cd"
         },
         "rtlil": {
-          "bytes": 24058,
+          "bytes": 24219,
           "mapped": {
             "cells": 648,
             "flops": 284
@@ -814,10 +814,10 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "13b08e191e666d861092e82f75b9736ee7f1ac11481d8ad2fb998bf9d8a84269"
+          "sha256": "04963c94b6b70b5b62e0eee5366842517034c440381fbf5069c0bc124818ac79"
         },
         "sv": {
-          "bytes": 4426,
+          "bytes": 4427,
           "mapped": {
             "cells": 648,
             "flops": 284
@@ -838,10 +838,10 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "94fa6995a7c634bf8c82744dd3c570a885c7f0b18f547c8609976d08b14b0526"
+          "sha256": "6627ddfeeec7b7250034ac3dd0d30e25ce489c062fc434a302d37d7d42020d34"
         },
         "v": {
-          "bytes": 5145,
+          "bytes": 5146,
           "mapped": {
             "cells": 648,
             "flops": 284
@@ -862,7 +862,7 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "8643bec28455c0d10d5d08c4def2894fc6ba7013cd3b05217fbcb80336734c5e"
+          "sha256": "5fdba893b38df77da4065787b377c836807facf33544de04cc68253a681d599f"
         }
       },
       "paused": 207,
@@ -892,7 +892,7 @@
       "frames": 5,
       "hardware": {
         "gates": {
-          "bytes": 266548,
+          "bytes": 268716,
           "mapped": {
             "cells": 651,
             "flops": 280
@@ -907,10 +907,10 @@
             "$_XOR_": 131
           },
           "raw_flops": 280,
-          "sha256": "09e0ed94f4097a48fe19be37577c64aac3d26efdf7e1dac9f4513cb8a4eae8b1"
+          "sha256": "c748b44dd49780178885defa11ad411adfccb9000d507842fa87fa21fb44c528"
         },
         "rtlil": {
-          "bytes": 23474,
+          "bytes": 23631,
           "mapped": {
             "cells": 636,
             "flops": 284
@@ -929,10 +929,10 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "907a85f37702dd44f9a53ab1d04e9b085762c0b8d7f5290c1e94ebba4d1d191b"
+          "sha256": "146bb683bcfeb99633f1721765af65ee322f5c4ebad5ea609138119fde86636d"
         },
         "sv": {
-          "bytes": 4397,
+          "bytes": 4398,
           "mapped": {
             "cells": 636,
             "flops": 284
@@ -952,10 +952,10 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "f0cbbbb51a4a7a115ff455ea282e686ceb6357d80e047cc5c855b7963c54cc9f"
+          "sha256": "909fa2cd98ba6711185b99c2c69441697fe4733783c10a093a43ed8ed514d9cc"
         },
         "v": {
-          "bytes": 5066,
+          "bytes": 5067,
           "mapped": {
             "cells": 636,
             "flops": 284
@@ -975,7 +975,7 @@
             "$sub": 2
           },
           "raw_flops": 136,
-          "sha256": "3f197d889afe6f6ae8e909a5bf7502ca1d7d1e925f01794bd5545094458f21ae"
+          "sha256": "e7ec77e1199e2fff5ccdd0716a5f1e0a109f3ab621aed25b27796ca6cde5b1e2"
         }
       },
       "paused": 207,

@@ -4,7 +4,8 @@ from hashlib import sha256
 import json
 from types import SimpleNamespace
 
-from ..stage8a.small import ALLOWED, emit
+from ..stage7a.runner import invoke, success
+from ..stage8a.small import ALLOWED
 from ..stage8b.hardware.audit import flops, mapped, module_for, shape
 from ..stage8b.hardware.runner import replay
 from ..syntax.verify_rtl import check_language, run, write_dut, yosys_read
@@ -79,8 +80,8 @@ def placement(source, code, case, target, mapping):
             raise ValueError(f"missing {name} in {target}")
 
 
-def hardware(work, binary, case, source, rows, target, mapping, fault=None):
-    code = emit(work, binary, target, source, case.params)
+def hardware(work, command, case, source, rows, target, mapping, fault=None):
+    code = success(invoke(work, command, "--emit", target))
     placement(source, code, case, target, mapping)
     if target in ("sv", "v"):
         write_dut(work, code, target)
