@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。单模块另支持多时钟事件重放。原生存储仍用 Python 原型复查。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
+[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。单模块另支持多时钟事件重放。原生存储仍用 Python 原型复查。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
 本仓库使用 Git SHA-256。早期记录中的 SHA-1 提交可按前缀查[迁移对照表](docs/commit-map.tsv)。表中 382 个提交依历史顺序排列，文档和复测命令已采用新编号。
 
@@ -59,7 +59,7 @@ EOF
 
 [双 RTL 映射前置](docs/stage-rtl-map.md)、[展开限额复测](docs/scale-baseline.md)、[R4a AXI4-Lite](docs/stage-r4a.md)、[R4b 参数化互连](docs/stage-r4b.md)、[R4c 单时钟 MCU](docs/stage-r4c.md)、[R6a.1 机器态与同步陷阱](docs/stage-r6a1.md)、[R6a.2 中断驱动系统](docs/stage-r6a2.md)和 [8a 四种输出对照](docs/stage-8a.md)已完成。可[生成百实例互连](experiments/interconnect/README.md#从仓库根复测)、[运行七外设轮询固件](experiments/mcu/README.md#从仓库根复测)、[复测异常处理和 MRET](experiments/machine/README.md#从仓库根复测)、[对照中断与轮询](experiments/interrupts/README.md#从仓库根复测)或[复测千实例集中器](experiments/irq_scale/README.md#从仓库根复测)。
 
-**下一步按[路线图](docs/roadmap.md#实施顺序与依赖)做 N1b.1，同一时钟下检验父子模块的异步复位。** 随后复刻上游处理单元和完整 4×4 tiny-tpu，再用 FIR、CORDIC、定点流水线和[游程编码器](docs/circuit-validation.md#专用加速电路基线)检验数值、时序和变长输出。
+**[N1b.1 同钟父子异步复位](docs/stage-n1b1.md)已验收，下一步按[路线图](docs/roadmap.md#实施顺序与依赖)做 N1b.2，复刻 tiny-tpu 处理单元和相邻两级。** 随后核对完整 4×4 顶层，再用 FIR、CORDIC、定点流水线和[游程编码器](docs/circuit-validation.md#专用加速电路基线)检验数值、时序和变长输出。
 
 [语言反馈清单](docs/language-feedback.md)跟踪 F01～F14。按[九类电路与两轮试验](docs/circuit-validation.md)检验普适性，8b 原生存储与 N3 分块卷积安排在两轮之间。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
 
@@ -184,9 +184,10 @@ target/release/xdl examples/uart/UartTx.xdl --lib examples/fifo2/next.xdl \
 
 `next` 只定义状态如何变化。触发条件写在 `sync rising(clk)`、`sync falling(clk)` 或[具名域](examples/clocks/level.xdl)上。高低电平透明锁存用 `latch high(gate)` 或 `latch low(gate)` 配合 `follow`。同一状态在双沿更新的 `both` 目前仅供行为仿真，默认生成 RTL 会报 `E_TARGET`。
 
-详见[时钟、复位和跨域的七个例子](docs/clocking.md)。以下先导出 Rust 版 RTL，再与独立事件表核对。最后三项需要 Icarus Verilog 和 Yosys。
+[同钟层次](docs/clocking.md#单钟层次复位)可以在具名域中用 `reset async low(rst_n)`。下面的三级流水线短测在时钟不动时断言复位，释放后等到下一个有效沿再采样。最后三项需要 Icarus Verilog 和 Yosys。
 
 ```sh
+target/release/xdl examples/async_hierarchy/Pipeline.xdl --lib examples/async_hierarchy/Stage.xdl --events examples/async_hierarchy/short.jsonl
 target/release/xdl examples/clocks/level.xdl --emit sv
 target/release/xdl examples/clocks/both.xdl --sim-rtl
 python3 -m experiments.stage6b --compiler target/release/xdl
