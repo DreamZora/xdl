@@ -1,4 +1,6 @@
 """Pin the proof inputs and reject malformed but parseable direct outputs."""
+from subprocess import CompletedProcess
+from types import SimpleNamespace
 import unittest
 
 from ..syntax.frontend import compile_source
@@ -34,3 +36,21 @@ class Inventory(unittest.TestCase):
         modules["Counter"]["cells"].clear()
         with self.assertRaisesRegex(ValueError, "1 register bits, got 0"):
             small.structure("gates", design, modules)
+
+
+class NegativeControls(unittest.TestCase):
+    def test_success_or_wrong_tool_failure_cannot_count_as_rejection(self):
+        design = SimpleNamespace(name="Counter")
+        with self.assertRaisesRegex(ValueError, "missed the mutation"):
+            small.reject(None, design, lambda *_: None, "proof did fail")
+
+        def syntax_error(*_):
+            raise small.ToolFailure(CompletedProcess(["yosys"], 1, stdout="parser error"))
+
+        with self.assertRaisesRegex(small.ToolFailure, "parser error"):
+            small.reject(None, design, syntax_error, "proof did fail")
+
+    def test_refuse_induction_on_a_different_reset_convention(self):
+        design = compile_source(small.source("counter").replace("high(rst)", "low(rst)"))
+        with self.assertRaisesRegex(ValueError, "synchronous active-high"):
+            small.mapped_equivalent(None, design)
