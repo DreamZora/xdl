@@ -1,0 +1,74 @@
+// One APB transfer at a time. Buffer independent AXI reads and writes.
+module AxiApb(
+    in clk: clock, in rst: bit,
+    in awvalid: bit, out awready: bit, in awaddr: uint[32], in awprot: uint[3],
+    in wvalid: bit, out wready: bit, in wdata: uint[32], in wstrb: uint[4],
+    out bvalid: bit, in bready: bit, out bresp: uint[2],
+    in arvalid: bit, out arready: bit, in araddr: uint[32], in arprot: uint[3],
+    out rvalid: bit, in rready: bit, out rdata: uint[32], out rresp: uint[2],
+
+    out psel: bit, out penable: bit, out pwrite: bit, out paddr: uint[32],
+    out pwdata: uint[32], out pstrb: uint[4], out pprot: uint[3],
+    in pready: bit, in pslverr: bit, in prdata: uint[32]
+) {
+    const IDLE = 0
+    const SETUP = 1
+    const ACCESS = 2
+    const REPLY = 3
+
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[2] = IDLE
+        reg writing: bit = 0
+        reg address: uint[32] = 0
+        reg protection: uint[3] = 0
+        reg word: uint[32] = 0
+        reg strobe: uint[4] = 0
+        reg code: uint[2] = 0
+        reg value: uint[32] = 0
+
+        let idle = phase == IDLE
+        let setup = phase == SETUP
+        let access = phase == ACCESS
+        let reply = phase == REPLY
+        let selected = setup | access
+        let issue = idle & box.pending
+        inst box = AxiInbox(
+            clk = clk, rst = rst, take = issue,
+            awvalid = awvalid, awaddr = awaddr, awprot = awprot,
+            wvalid = wvalid, wdata = wdata, wstrb = wstrb, bready = bready,
+            arvalid = arvalid, araddr = araddr, arprot = arprot, rready = rready,
+            return_read = reply & !writing, return_write = reply & writing,
+            code = code, value = value
+        )
+
+        // Hold the selected request across setup and every wait state.
+        let complete = access & pready
+        let delivered = reply & (writing ? bready : rready)
+        next phase = issue ? SETUP : setup ? ACCESS :
+                     complete ? REPLY : delivered ? IDLE : phase
+        next writing = issue ? box.writing : writing
+        next address = issue ? box.addr : address
+        next protection = issue ? box.prot : protection
+        next word = issue ? box.data : word
+        next strobe = issue ? box.mask : strobe
+        next code = complete ? (pslverr ? 2 : 0) : code
+        next value = complete ? (pslverr ? 0 : prdata) : value
+
+        drive awready = box.awready
+        drive wready = box.wready
+        drive bvalid = box.bvalid
+        drive bresp = box.bresp
+        drive arready = box.arready
+        drive rvalid = box.rvalid
+        drive rdata = box.rdata
+        drive rresp = box.rresp
+
+        drive psel = selected
+        drive penable = access
+        drive pwrite = selected & writing
+        drive paddr = selected ? address : 0
+        drive pwdata = (selected & writing) ? word : 0
+        drive pstrb = (selected & writing) ? strobe : 0
+        drive pprot = selected ? protection : 0
+    }
+}
