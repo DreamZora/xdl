@@ -1,0 +1,59 @@
+// 65536 phase ticks per turn. Accept on valid_in & ready_in outside reset.
+// 16 rotation edges, then valid_out pulses once. Outputs are signed Q2.14.
+module Cordic(
+    in clk: clock, in rst: bit, in valid_in: bit, in phase: uint[16],
+    out ready_in: bit, out valid_out: bit, out cosine: uint[16], out sine: uint[16],
+    out dbg_step: uint[5], out dbg_x: uint[22], out dbg_y: uint[22], out dbg_z: uint[24]
+) {
+    sync rising(clk) reset high(rst) {
+        reg index: uint[5] = 16
+        reg x: uint[22] = 0
+        reg y: uint[22] = 0
+        reg z: uint[24] = 0
+        reg done: bit = 0
+
+        // The quadrant selects an axis. Compensate for the gain of 16 rotations.
+        let idle = index == 16
+        let launch = idle & valid_in
+        let quadrant = slice(phase, 15, 14)
+        let zero = x & 0
+        let radius = zero | 636751
+        let opposite = zero -% radius
+        let init_x = quadrant == 0 ? radius : quadrant == 2 ? opposite : 0
+        let init_y = quadrant == 1 ? radius : quadrant == 3 ? opposite : 0
+        let init_z = cat(slice(zero, 1, 0), cat(slice(phase, 13, 0), slice(zero, 7, 0)))
+
+        // Round atan(2^-i) to a 24-bit binary angle. Four groups of four.
+        let col = slice(index, 1, 0)
+        let row = slice(index, 3, 2)
+        let base = z & 0
+        let a0 = col == 0 ? 2097152 : col == 1 ? 1238021 : col == 2 ? 654136 : base | 332050
+        let a1 = col == 0 ? 166669 : col == 1 ? 83416 : col == 2 ? 41718 : base | 20860
+        let a2 = col == 0 ? 10430 : col == 1 ? 5215 : col == 2 ? 2608 : base | 1304
+        let a3 = col == 0 ? 652 : col == 1 ? 326 : col == 2 ? 163 : base | 81
+        let angle = row == 0 ? a0 : row == 1 ? a1 : row == 2 ? a2 : a3
+
+        // Take both shifts from the same pre-edge vector.
+        let amount = slice(index, 3, 0)
+        inst sx = CordicShift(value = x, amount = amount)
+        inst sy = CordicShift(value = y, amount = amount)
+        let negative = bit_at(z, 23)
+        let rotate_x = negative ? x +% sy.shifted : x -% sy.shifted
+        let rotate_y = negative ? y -% sx.shifted : y +% sx.shifted
+        let residual = negative ? z +% angle : z -% angle
+
+        next index = launch ? 0 : idle ? index : index +% 1
+        next x = launch ? init_x : idle ? x : rotate_x
+        next y = launch ? init_y : idle ? y : rotate_y
+        next z = launch ? init_z : idle ? z : residual
+        next done = index == 15
+        drive ready_in = idle
+        drive valid_out = done
+        drive cosine = done ? slice(x, 21, 6) : 0
+        drive sine = done ? slice(y, 21, 6) : 0
+        drive dbg_step = index
+        drive dbg_x = x
+        drive dbg_y = y
+        drive dbg_z = z
+    }
+}
