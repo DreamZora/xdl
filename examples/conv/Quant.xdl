@@ -1,0 +1,25 @@
+// Signed INT32 input. Round (value + bias[lane]) * 3 / 256 to nearest
+// with ties to even, then saturate to signed INT8. The interface carries bits.
+module Quant(in value: uint[32], in lane: uint[3], out q: uint[8]) {
+    // The scaled numerator needs 34 signed bits even before rounding.
+    let sign = bit_at(value, 31)
+    let wide = cat(cat(sign, sign), value)
+    let zero = wide & 0
+    let bias = lane == 0 ? 128 : lane == 1 ? zero -% 128 :
+               lane == 2 ? 127 : lane == 3 ? zero -% 127 : zero
+    let adjusted = wide +% bias
+    let scaled = (adjusted +% adjusted) +% adjusted
+
+    // floor(scaled / 256) and an unsigned remainder also work below zero.
+    let base = slice(scaled, 33, 8)
+    let half = bit_at(scaled, 7)
+    let sticky = slice(scaled, 6, 0) != 0
+    let increment = half & (sticky | bit_at(base, 0))
+    let rounded = increment ? base +% 1 : base
+
+    // 2^26 - 128 is the smallest in-range negative encoding.
+    let negative = bit_at(rounded, 25)
+    let high_clip = !negative & (rounded > 127)
+    let low_clip = negative & (rounded < 67108736)
+    drive q = high_clip ? 127 : low_clip ? 128 : slice(rounded, 7, 0)
+}
