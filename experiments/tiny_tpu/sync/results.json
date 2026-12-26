@@ -1,0 +1,155 @@
+{
+  "compiler": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+  "coverage": {
+    "complete": 53,
+    "done": 54,
+    "edges": 870,
+    "events": 1746,
+    "starts": 55
+  },
+  "explicit": {
+    "matched": 1746,
+    "trace_sha256": "d22497ead538f284341fadba6e13aadfd16581c29aa863d4e0b679543153060b",
+    "vectors_sha256": "12204a6267690a9b2fc462b5b249ac7b965e5543dac841026c07a47487572724"
+  },
+  "hardware": {
+    "gates": {
+      "bytes": 754686,
+      "mapped": {
+        "events": 1745,
+        "primitive_cells": 8481,
+        "state_bits": 1550,
+        "trace_sha256": "8f453025adb34326bb999b5a1c90862dbc875b4036fb2f7df312cebf5ba9402e"
+      },
+      "raw": {
+        "events": 1745,
+        "primitive_cells": 17084,
+        "state_bits": 1551,
+        "trace_sha256": "8f453025adb34326bb999b5a1c90862dbc875b4036fb2f7df312cebf5ba9402e"
+      },
+      "sha256": "b73900dd2bfa90c9441031d24e63084c2a3cd8cca85f57bc10c97cc6fe181881"
+    },
+    "rtlil": {
+      "bytes": 100735,
+      "mapped": {
+        "events": 1745,
+        "primitive_cells": 12643,
+        "state_bits": 1550,
+        "trace_sha256": "8f453025adb34326bb999b5a1c90862dbc875b4036fb2f7df312cebf5ba9402e"
+      },
+      "raw": {
+        "events": 1745,
+        "primitive_cells": 617,
+        "state_bits": 1551,
+        "trace_sha256": "8f453025adb34326bb999b5a1c90862dbc875b4036fb2f7df312cebf5ba9402e"
+      },
+      "sha256": "f9b661decfb3eac66a0d3f584b8af23f9d8c6151ca6360293b2cb12bc7667737"
+    },
+    "sv": {
+      "bytes": 23136,
+      "mapped": {
+        "events": 1745,
+        "primitive_cells": 12643,
+        "state_bits": 1550,
+        "trace_sha256": "8f453025adb34326bb999b5a1c90862dbc875b4036fb2f7df312cebf5ba9402e"
+      },
+      "raw": {
+        "events": 1745,
+        "primitive_cells": 709,
+        "state_bits": 1551,
+        "trace_sha256": "8f453025adb34326bb999b5a1c90862dbc875b4036fb2f7df312cebf5ba9402e"
+      },
+      "sha256": "c3226d118b73b63a28025d410dca56af1cea8c71be347de9296f3ceb62800467"
+    },
+    "v": {
+      "bytes": 30622,
+      "mapped": {
+        "events": 1745,
+        "primitive_cells": 12643,
+        "state_bits": 1550,
+        "trace_sha256": "8f453025adb34326bb999b5a1c90862dbc875b4036fb2f7df312cebf5ba9402e"
+      },
+      "raw": {
+        "events": 1745,
+        "primitive_cells": 689,
+        "state_bits": 1551,
+        "trace_sha256": "8f453025adb34326bb999b5a1c90862dbc875b4036fb2f7df312cebf5ba9402e"
+      },
+      "sha256": "457c829b0db650b400d1cc948462e499a81b75f0af4d0d67052043dbb25552fb"
+    }
+  },
+  "implicit": {
+    "edges": 870,
+    "orc_rejection": {
+      "compiler": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd",
+      "diagnostic": "Array4.xdl:6:60: E_TARGET: LLVM ORC supports values up to 128 bits, got 512 bits (end column 68)"
+    },
+    "trace_sha256": "cb98b389d9737ae915001d4fdcecb3a901041d7a90b1096a8883dd230b9e39ba",
+    "vectors_sha256": "62353078de66d75f9143de9e8dfc429d751d356f15518fc4c4fbf4fe8c0b7557"
+  },
+  "n2": {
+    "completed": 53,
+    "done": 54,
+    "edges": 870,
+    "first_pulse_difference": [
+      11,
+      "dbg_fsm_state",
+      1,
+      0
+    ],
+    "matched": 1740,
+    "resets": 3,
+    "seed": 20260701,
+    "starts": 55,
+    "stimulus_sha256": "402379f29c11e396afc584d57f2909a2f996c230fc9277cae3ce10e95343202e",
+    "trace_sha256": "85832d70867fa4c9c31be052425b9925f2dc5cf51a5a0a98fa8df0e0c888b68d",
+    "vectors_sha256": "45c06f0a05d07678558360160426e51d7b541bb77f15e08b337edc3f2407e5a4"
+  },
+  "sources": {
+    "Array4.xdl": {
+      "generated_sha256": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+      "lines": 85,
+      "original_sha256": "12b4fa529af43e1c6be012d9540a81cdbf6a7682c6dc1ce640d22c831f44da78"
+    },
+    "Controller4.xdl": {
+      "generated_sha256": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+      "lines": 69,
+      "original_sha256": "199d32676f054f9f4b5dd838bfe796a3c3e168f48f272a79c6bb40e113447baf"
+    },
+    "Input4.xdl": {
+      "generated_sha256": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+      "lines": 27,
+      "original_sha256": "7dfcc0fcbc22f6a39d496dfee64e28464acf8444bb99dab79fcd9154eb5d8e83"
+    },
+    "LICENSE.tiny-tpu": {
+      "generated_sha256": "5cd89b1096938f9d52e6824c5680cad5f96c6e52ea56e19f29613ede4900336b",
+      "lines": 21,
+      "original_sha256": "5cd89b1096938f9d52e6824c5680cad5f96c6e52ea56e19f29613ede4900336b"
+    },
+    "Mul8.xdl": {
+      "generated_sha256": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+      "lines": 25,
+      "original_sha256": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+    },
+    "Pe.xdl": {
+      "generated_sha256": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+      "lines": 27,
+      "original_sha256": "380f59a45bd84d272ba490f029a5eb92712afc11d717d037e05c46bf543a9883"
+    },
+    "Result4.xdl": {
+      "generated_sha256": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+      "lines": 67,
+      "original_sha256": "34538afe8433eb90d541f7a750be8aae17605afed58a9298cfc6c3d7456d2a13"
+    },
+    "TinyTpu.xdl": {
+      "generated_sha256": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+      "lines": 34,
+      "original_sha256": "fab93b329c01028c1a6452925fe11b18cb8bf8267ffffa045761f297c72206fd"
+    }
+  },
+  "tools": {
+    "compiler": "xdl 0.6.0",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
