@@ -80,14 +80,18 @@ impl Request {
         for target in &req.emit {
             if !matches!(
                 target.as_str(),
-                "sv" | "v" | "ir" | "signature" | "timing" | "map"
+                "sv" | "v" | "ir" | "signature" | "timing" | "map" | "netmap" | "rtlil" | "gates"
             ) || !targets.insert(target.as_str())
             {
                 return Err(format!("invalid or repeated artifact {target:?}"));
             }
         }
-        if req.no_source_comments && !targets.iter().any(|&t| matches!(t, "sv" | "v" | "map")) {
-            return Err("no_source_comments requires sv, v or map".into());
+        if req.no_source_comments
+            && !targets
+                .iter()
+                .any(|&t| matches!(t, "sv" | "v" | "map" | "netmap" | "rtlil" | "gates"))
+        {
+            return Err("no_source_comments requires an RTL, netlist or mapping target".into());
         }
         Ok(req)
     }

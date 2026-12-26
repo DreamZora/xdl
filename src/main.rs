@@ -12,8 +12,9 @@ use std::process::ExitCode;
 use xdl::project::{Build, Project};
 
 const USAGE: &str =
-    "Usage: xdl FILE [OPTIONS] [--emit sv|v|ir|signature|timing|map] [--sim-rtl] [--no-source-comments] [-o FILE]
+    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap] [--sim-rtl] [--no-source-comments] [-o FILE]
        xdl FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
+                [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
                 [--sim-rtl] [--no-source-comments]
        xdl FILE [OPTIONS] --sim VECTORS.jsonl [--engine interpreter|orc] [--batch-size N]
        xdl FILE [OPTIONS] --events EVENTS.jsonl [--batch-size N]
@@ -21,8 +22,9 @@ const USAGE: &str =
        xdl --session-v1
        xdl --replay-bundle FILE [--verify-files]
 OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--timing FILE.xdlt]...
---emit map traces both RTL dialects. --verify-map checks a saved map against the
-current project and options. --verify-sv and --verify-v also compare the RTL files.
+--emit map traces both RTL dialects. --emit netmap adds word and gate RTLIL.
+--verify-map checks a saved map against the current project and options.
+--verify-sv, --verify-v, --verify-rtlil and --verify-gates also compare files.
 --session-v1 reads one complete request per line, e.g.
   {\"version\":1,\"top\":\"Top.xdl\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
 Only version and top are required. Use events instead of sim for explicit clock levels.
@@ -120,6 +122,7 @@ impl Files {
             "signature" => build.signature(),
             "timing" => build.timing_json(),
             "map" => build.rtl_map(comments, simulation)?,
+            "netmap" => build.netmap(comments)?,
             _ => Value::String(build.rtl(target, comments, simulation)?),
         })
     }
@@ -134,9 +137,21 @@ impl Files {
     ) -> Result<Value, String> {
         let saved = verify_map::parse(&read_source(map)?)
             .map_err(|e| format!("{map}: E_STALE_MAP: invalid JSON: {e}"))?;
-        build
-            .verify_rtl_map(&saved, comments, simulation)
-            .map_err(|e| self.diagnostic(e))?;
+        let direct = saved["format"] == "xdl-netmap-v1";
+        if direct && simulation {
+            return Err("--sim-rtl does not apply to netmap".into());
+        }
+        if !direct && (rtl.contains_key("rtlil") || rtl.contains_key("gates")) {
+            return Err(format!(
+                "{map}: E_STALE_MAP: direct netlists require --emit netmap"
+            ));
+        }
+        if direct {
+            build.verify_netmap(&saved, comments)
+        } else {
+            build.verify_rtl_map(&saved, comments, simulation)
+        }
+        .map_err(|e| self.diagnostic(e))?;
         let mut verified = vec!["map"];
         for (target, path) in rtl {
             let expected = build
@@ -260,7 +275,7 @@ fn run() -> Result<ExitCode, String> {
             }
             "-o" | "--output" => out = Some(take()?),
             "--emit" if target.is_none() => target = Some(take()?),
-            "--verify-map" | "--verify-sv" | "--verify-v" => {
+            "--verify-map" | "--verify-sv" | "--verify-v" | "--verify-rtlil" | "--verify-gates" => {
                 let kind = arg.trim_start_matches("--verify-").to_owned();
                 if verify.insert(kind, take()?).is_some() {
                     return Err(format!("specify {arg} only once"));
@@ -329,7 +344,10 @@ fn run() -> Result<ExitCode, String> {
     }
     if !verify.is_empty() {
         if !verify.contains_key("map") {
-            return Err("--verify-sv and --verify-v require --verify-map".into());
+            return Err(
+                "--verify-sv, --verify-v, --verify-rtlil and --verify-gates require --verify-map"
+                    .into(),
+            );
         }
         if target.is_some() || out.is_some() || vectors.is_some() || session {
             return Err(
@@ -365,7 +383,7 @@ fn run() -> Result<ExitCode, String> {
         );
     }
     let target = target.as_deref().unwrap_or("sv");
-    if matches!(target, "ir" | "signature" | "timing") && sim_rtl {
+    if matches!(target, "ir" | "signature" | "timing" | "netmap") && sim_rtl {
         return Err("--sim-rtl requires an RTL target".into());
     }
     if matches!(target, "ir" | "signature" | "timing") && !comments {

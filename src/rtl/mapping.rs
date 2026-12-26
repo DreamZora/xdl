@@ -216,10 +216,47 @@ impl Build {
         Ok(map)
     }
 
+    /// Extend the original two-dialect map only when requested. Direct
+    /// netlists have no behavioral dual-edge mode.
+    pub fn netmap(&self, comments: bool) -> Result<Value> {
+        let mut map = self.rtl_map(comments, false)?;
+        map["format"] = json!("xdl-netmap-v1");
+        for target in ["rtlil", "gates"] {
+            let mut hash = Sha256::new();
+            let mut lines = 0;
+            for symbol in &self.order {
+                let d = &self.definitions[symbol].design;
+                let text = crate::rtlil::render(
+                    d,
+                    symbol,
+                    target,
+                    self.comment_path(d, comments),
+                    Some(&mut map["definitions"][symbol]),
+                    lines,
+                )
+                .map_err(|mut e| {
+                    e.source = Some(d.source.clone());
+                    e
+                })?;
+                hash.update(text.as_bytes());
+                lines += text.lines().count();
+            }
+            map["outputs"][target] = json!({"lines":lines, "sha256":hex(hash.finalize())});
+        }
+        Ok(map)
+    }
+
+    pub fn verify_netmap(&self, saved: &Value, comments: bool) -> Result<()> {
+        self.compare_map(saved, self.netmap(comments)?)
+    }
+
     /// A match requires the entire record, not just a digest copied from a
     /// previously valid output. No old locations are trusted for diagnostics.
     pub fn verify_rtl_map(&self, saved: &Value, comments: bool, simulation: bool) -> Result<()> {
-        let current = self.rtl_map(comments, simulation)?;
+        self.compare_map(saved, self.rtl_map(comments, simulation)?)
+    }
+
+    fn compare_map(&self, saved: &Value, current: Value) -> Result<()> {
         if current == *saved {
             return Ok(());
         }

@@ -116,7 +116,7 @@ fn invalid_requests_do_not_poison_a_session() {
         r#"{"params":{"W":2.0}}"#,
         r#"{"params":{"W":true}}"#,
         r#"{"params":{"W":"1"}}"#,
-        r#"{"emit":"rtlil"}"#,
+        r#"{"emit":"unknown"}"#,
         r#"{"emit":"ir","no_source_comments":true}"#,
     ];
     let lines = format!("{}\n{{}}\n", malformed.join("\n"));
