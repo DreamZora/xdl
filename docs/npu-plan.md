@@ -2,7 +2,7 @@
 
 **[N0 参考环境](../experiments/tiny_tpu/README.md)已在 Verilator 验收。[N1a 同步乘加与两级传递](../experiments/mac/README.md)已在 XDL 验收，完整的异步复位 PE 和阵列留给 N1b、N2。** 首个目标是用多文件 XDL 复刻 tinycomputers/tiny-tpu 的完整计算顶层，逐拍对照上游 SystemVerilog。再把它接到[自研 RV32I 系统](rv32-plan.md)，由固件调度一次分块卷积。第二个目标用 NVDLA 的实际工作负载检验更大的存储和控制逻辑。三个结果各自签收。
 
-按[主路线图](roadmap.md#实施顺序与依赖)，8a 之后首先交付 N1b、N2，再做 [DSP 基线](circuit-validation.md#dsp-基线)。完整阵列、MCU 与 DSP 共同检验第一轮候选。8b 和 N3 补齐存储与分块证据后，再做第二轮。阵列和卷积都是工程，不能据此引入专用语言构造。
+按[主路线图](roadmap.md#实施顺序与依赖)，8a 之后首先交付 N1b、N2，再做 [DSP 基线](circuit-validation.md#dsp-基线)和[变长输出对照](circuit-validation.md#专用加速电路基线)。连同完整阵列与 MCU 共同检验第一轮候选。8b 和 N3 补齐存储与分块证据后，再做第二轮。阵列和卷积都是工程，不能据此引入专用语言构造。
 
 [上游预检](npu-preflight.md)已用一组矩阵复现完成信号与末元素相差一拍。Verilator 5.032 通过，Icarus 12.0 的数组端口出现未知值，已缩小到独立反例。N0 以 Verilator 5.048 跑通上游 13 项测试及 RTL lint。独立重放覆盖 55 次启动和 873 个观察点，含两次复位中断。Icarus 12.0 在首个任务第 9 拍出现未知位，保留失败记录。
 

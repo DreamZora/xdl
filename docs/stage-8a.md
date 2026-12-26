@@ -76,6 +76,6 @@ yosys -p 'read_rtlil target/adder.gates.il; hierarchy -check -top Adder; check -
 
 ## 下一步
 
-根据更新后的[主路线图](roadmap.md#实施顺序与依赖)，先完成 N1b 同钟父子异步复位与上游 PE、N2 完整阵列和 DSP 基线，再进行第一轮候选试验。8b 继续负责原生 ROM、RAM 与同步 FIFO。
+根据更新后的[主路线图](roadmap.md#实施顺序与依赖)，先完成 N1b 同钟父子异步复位与上游 PE、N2 完整阵列、DSP 和变长输出基线，再进行第一轮候选试验。8b 继续负责原生 ROM、RAM 与同步 FIFO。
 
 本阶段为 [F02 的八个场景](language-feedback.md#f02-的适用边界)保留两处控制类对照。固定 [IrqCsr](../examples/rv32/IrqCsr.xdl) 的 `mie` 更新与[控制器](../examples/interrupts/ApbIrq.xdl.in)的挂起位，比较现有 `next`、库和通用候选。验证写意图、屏蔽、复位、认领同拍新边沿以及四种输出能否指回字段。仅这两处通过不足以决定扩充语法。
