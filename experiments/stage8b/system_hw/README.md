@@ -31,3 +31,9 @@ python3 -m experiments.stage8b.system_hw --check docs/measurements/storage-syste
 ```
 
 覆盖为固定固件与确定刺激的逐拍对照。每个格式的综合前后分别计数，不能将总拍数当作独立输入规模。器件存储映射、实际频率、面积、时序收敛和任意输入的形式等价均在此实验范围之外。
+
+## 本轮对照
+
+[硬件归档](../../../docs/measurements/storage-system-hw.json)记录实际执行回放的编译器 SHA-256。十组共 15,159 个原固件拍和 2,560 个扫描拍。四种输出各验综合前后，得到 40 份独立导出、80 次回放、121,272 个固件拍与 20,480 个扫描拍。后续位置诊断和镜像快照只读修订后，用 `--check` 加 `--compiler` 重验全部 40 份导出的字节数与摘要，结果一致。
+
+十组的双 RTL 综合结果均比同组的两种直接输出多 7 个触发器。以 `r4c/basic` 复查[8a 状态机重编码](../../../docs/stage-8a.md)时，在 `cells.json` 中按输出 Q 的位编号统计。Verilog 的 `board.bridge.phase` 和 `board.soc.core.cpu.phase` 分别占 4 位与 8 位，字级 RTLIL 分别占 2 位与 3 位。将 [Yosys 脚本](runner.py) 的 `synth -top NativeMcu -flatten -noabc` 增加 `-nofsm` 后重跑 Verilog，两处恢复到 2 位与 3 位，总触发器数从 10,180 降至 10,173，其他触发器在这三次综合中均为 10,168 个。此附加对照只查结构。
