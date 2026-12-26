@@ -56,3 +56,36 @@ class Recovery(unittest.TestCase):
         rows[n] = inputs, post, dict(pre, s0_rdata=pre["s0_rdata"] ^ 1)
         with self.assertRaisesRegex(ValueError, "expected Event"):
             audit.check(self.case, rows)
+
+
+class Endpoint(unittest.TestCase):
+    def test_strobes_and_reset_retention(self):
+        from .endpoints import suite
+
+        for rom in (True, False):
+            rows = suite(rom)
+            current = rows[3][1]["rdata"]
+            for mask in range(16):
+                write, _, reset, read, _ = rows[5 + 5*mask:10 + 5*mask]
+                self.assertEqual(write[0]["wstrb"], mask)
+                self.assertEqual(write[1]["bresp"], 2 if rom else 0)
+                self.assertEqual(reset[0]["rst"], 1)
+                changed = sum(255 << (8*i) for i in range(4) if mask >> i & 1)
+                self.assertEqual(current ^ read[1]["rdata"], 0 if rom else changed)
+                current = read[1]["rdata"]
+            self.assertEqual([p["rresp"] for _, p, _ in rows].count(2), 3)
+            self.assertEqual([p["bresp"] for _, p, _ in rows].count(2), 19 if rom else 3)
+
+    def test_reject_stale_plan_and_truncated_v1(self):
+        from .edits import _decode, _trace
+
+        rows = [({"rst": 1}, {"probe_ram": 1}, None)]
+        trace = _trace(rows)
+        header = (b'{"version":1,"ok":true,"top":"NativeMcu","plan_reused":false,'
+                  b'"rebuilt":["ScratchRam","NativeMcu"],"reused":[],"artifacts":{},"trace":')
+        graph = {"ScratchRam": {}, "NativeMcu": {"scratch": "ScratchRam"}}
+        self.assertEqual(_decode(header + trace, trace, graph, set(graph)), {})
+        with self.assertRaisesRegex(ValueError, "plan or definition"):
+            _decode(header + trace, trace, graph, set())
+        with self.assertRaisesRegex(ValueError, "observation"):
+            _decode(header + trace[:-1], trace, graph, set(graph))
