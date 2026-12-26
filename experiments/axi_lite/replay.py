@@ -152,6 +152,7 @@ def run_top(work: Path, top, binaries):
                     if not inputs["rst"] and inputs["req_valid"] and before["req_ready"]:
                         rejected += after["rsp_error"]
                 report["local_rejections"] = rejected
+                report.setdefault("paired", {})[engine] = live.replay(work, cmd, engine, live.paired)
                 try:
                     protocol.check(actual, single=True)
                 except ValueError as exc:

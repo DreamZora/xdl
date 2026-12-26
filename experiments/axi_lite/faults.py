@@ -8,7 +8,7 @@ from ..stage6a.oracle import vectors_text
 from ..stage7a.runner import invoke, success
 from ..syntax.check import simulate
 from ..syntax.verify_rtl import ToolFailure, write_dut
-from . import cpu, protocol
+from . import cpu, live, protocol
 from .replay import TOPS, prepare, synth, wiring
 
 
@@ -144,6 +144,11 @@ def mutations(work, top, binaries):
         if fault.transaction:
             event = cpu.records()[fault.transaction - 1]
             result.update(transaction=fault.transaction, event=event)
+        if name == "wait_ready":
+            for engine, args in commands.items():
+                result[engine] = decoded_failure(
+                    lambda: live.replay(work, args, engine, live.paired),
+                    "sample 8: no paired AW/W transfer")
         if name in ("early_b", "repeat_ar"):
             result["monitor"] = monitor(work, command, rows[:n+1], name)
 
