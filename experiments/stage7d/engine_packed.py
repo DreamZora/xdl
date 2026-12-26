@@ -109,9 +109,9 @@ def pairs(start, rounds):
             yield r+1, order[0], engine
 
 
-def inventory(cases, work):
+def inventory(cases, work, extended=False):
     for i, case in enumerate(cases):
-        streams = zip(lengths(case), series(case, work), strict=True)
+        streams = zip(lengths(case, extended), series(case, work, extended), strict=True)
         for j, (n, (samples, sha, expected)) in enumerate(streams):
             if samples != n or digest(work / "checked.jsonl") != sha:
                 raise ValueError(f"{case.name}: inconsistent input {n}")
@@ -123,13 +123,17 @@ def reference(samples, sha, expected):
                 encoded_bytes={engine: len(expected[engine]) for engine in ENGINES})
 
 
-def selected(cases, work, short_only):
-    for item in inventory(cases, work):
+def selected(cases, work, short_only, extended):
+    if extended and short_only:
+        raise ValueError("different length schedules")
+    if extended:
+        cases = [case for case in cases if case.name in ("counter", "fifo2", "pair")]
+    for item in inventory(cases, work, extended):
         if not short_only or item[1] == 2:
             yield item
 
 
-def measure(path, probe, rounds, short_only=False):
+def measure(path, probe, rounds, short_only=False, extended=False):
     cases = workloads() + workloads("extended")
     processor = next(s.split(":", 1)[1].strip() for s in Path("/proc/cpuinfo").read_text().splitlines()
                      if s.startswith("model name"))
@@ -138,6 +142,8 @@ def measure(path, probe, rounds, short_only=False):
                 kernel=platform.release(), python=platform.python_version(), instrumented=False,
                 time=version(tools["time_sha256"], "--version"), sources=sources(cases),
                 cases={c.name: [] for c in cases}, **{k: digest(p) for k, p in tools.items()})
+    if extended:
+        meta["extended"] = True
     if short_only:
         meta["short_only"] = True
     with TemporaryDirectory() as tmp, path.open("w", newline="") as f:
@@ -145,7 +151,7 @@ def measure(path, probe, rounds, short_only=False):
         writer = csv.DictWriter(f, FIELDS, lineterminator="\n")
         writer.writeheader()
         nodes = {}
-        for name, n, sha, expected, start in selected(cases, work, short_only):
+        for name, n, sha, expected, start in selected(cases, work, short_only, extended):
             meta["cases"][name].append(reference(n, sha, expected))
             manifest = digest(work / "case.json")
             for number, first, engine in pairs(start, rounds):
@@ -170,9 +176,11 @@ def validate(path):
         raise ValueError("missing packed measurement metadata")
     cases = workloads() + workloads("extended")
     rounds, cpus = meta.get("rounds"), meta.get("cpus")
+    extended = meta.get("extended", False)
     short_only = meta.get("short_only", False)
     minimum = SHORT_ROUNDS if short_only else ROUNDS
-    if (type(short_only) is not bool or type(rounds) is not int or rounds < minimum or rounds % 2
+    if (type(extended) is not bool or type(short_only) is not bool
+            or type(rounds) is not int or rounds < minimum or rounds % 2
             or type(meta.get("repeats")) is not int or meta["repeats"] != REPEATS
             or not isinstance(cpus, list) or not cpus or any(type(c) is not int or c < 0 for c in cpus)
             or sorted(set(cpus)) != cpus or meta.get("instrumented") is not False
@@ -188,7 +196,7 @@ def validate(path):
         reader = csv.DictReader(f)
         if tuple(reader.fieldnames or ()) != FIELDS:
             raise ValueError("unexpected packed measurement columns")
-        for name, n, sha, expected, start in selected(cases, Path(tmp), short_only):
+        for name, n, sha, expected, start in selected(cases, Path(tmp), short_only, extended):
             refs[name].append(reference(n, sha, expected))
             groups[name, n] = {e: [] for e in ENGINES}
             for number, first, engine in pairs(start, rounds):
@@ -222,7 +230,9 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--probe", type=Path)
     cli.add_argument("--rounds", type=int)
-    cli.add_argument("--short-only", action="store_true", help="repeat the two-sample P95 check")
+    schedule = cli.add_mutually_exclusive_group()
+    schedule.add_argument("--extended", action="store_true", help="repeat 2N and measure 4N on selected cases")
+    schedule.add_argument("--short-only", action="store_true", help="repeat the two-sample P95 check")
     out = cli.add_mutually_exclusive_group(required=True)
     out.add_argument("--csv", type=Path)
     out.add_argument("--summary", type=Path)
@@ -239,7 +249,7 @@ def main():
         if target.exists() and target.samefile(probe):
             cli.error("output would overwrite a binary")
     args.csv.parent.mkdir(parents=True, exist_ok=True)
-    measure(args.csv, probe, args.rounds, args.short_only)
+    measure(args.csv, probe, args.rounds, args.short_only, args.extended)
     if args.rounds >= minimum:
         summary(args.csv)
     else:

@@ -44,3 +44,22 @@ class EngineCases(unittest.TestCase):
                         self.assertEqual(reset["before"], old["after"])
                     else:
                         self.assertIsNone(reset["before"])
+
+    def test_four_contiguous_copies_agree_at_all_fifo_resets(self):
+        case = workloads()[2]
+        self.assertEqual(case.name, "fifo2")
+        size = CASES["fifo2"][0]
+        with TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            extended = series(case, work, extended=True)
+            n, _, first = next(extended)
+            self.assertEqual(n, 2*size)
+            n, _, second = next(extended)
+            self.assertEqual(n, 4*size)
+            rows = second["orc"].splitlines()
+            self.assertEqual(rows[:2*size], first["orc"].splitlines()[:-1])
+            for i in (size, 2*size, 3*size):
+                reset = json.loads(rows[i])
+                self.assertEqual(reset["sample"], i+1)
+                self.assertEqual(reset["before"], dict(data_out=168, ready_in=0, valid_out=1))
+                self.assertEqual(reset["after"], json.loads(rows[0])["after"])

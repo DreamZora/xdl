@@ -65,7 +65,7 @@ class PackedTest(unittest.TestCase):
                     m.check(row | dict(runs=runs), *args)
 
     def test_archive_verifies_order_counts_and_identity(self):
-        def inventory(cases, work):
+        def inventory(cases, work, extended=False):
             (work / "case.json").write_text("{}")
             (work / "checked.jsonl").write_bytes(b"trace")
             yield "counter", 2, m.digest(work / "checked.jsonl"), self.expected, 0
