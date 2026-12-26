@@ -1,4 +1,5 @@
 from copy import deepcopy
+from dataclasses import replace
 import unittest
 
 from ...round1.monitor.properties import Difference
@@ -42,6 +43,25 @@ class Contracts(unittest.TestCase):
                 named(case.binding, trace, case.rows)
             self.assertEqual(caught.exception.rule, rule)
             self.assertEqual(caught.exception.key[:3], (sample, "after", field))
+
+    def test_stability_without_a_golden_payload(self):
+        case = self.cases["7x9x8"]
+        bad = deepcopy(case.rows)
+        bad[127][1]["left"] = 7
+        pins(bad, bad)  # The same bug in a golden file defeats equality.
+        with self.assertRaises(Difference) as caught:
+            named(case.binding, bad, bad)
+        self.assertEqual(caught.exception.key, (128, "after", "left", 6, 7))
+        self.assertEqual(caught.exception.rule, "hold")
+
+    def test_tighter_deadlines_fail_on_the_unmodified_trace(self):
+        for name, first in (("rle0", 31), ("rle1", 31), ("rle3", 31), ("writeback", 2520)):
+            case = self.cases[name]
+            early = replace(case.binding, bound=case.binding.bound - 1)
+            with self.subTest(name=name), self.assertRaises(Difference) as caught:
+                named(early, case.rows, case.rows)
+            self.assertEqual(caught.exception.key, (first, "after", "pending", 0, 1))
+            self.assertEqual(caught.exception.rule, "drain")
 
     def test_visible_and_hidden_corruption(self):
         case = self.cases["rle1"]
