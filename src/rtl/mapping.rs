@@ -251,6 +251,22 @@ impl Build {
                 }
             }
         }
+        // Prefer the first changed specialization over derived timing
+        // fields (which also carry the current parameters).
+        if saved["top"] == self.top {
+            for (name, value) in &d.parameters {
+                let old = &saved["definitions"][&self.top]["parameters"][name];
+                if old.is_number() && old != &integer(value) {
+                    return Err(stale(
+                        d.at,
+                        format!(
+                            "{} parameter {name}: saved {old}, current {value}",
+                            self.top
+                        ),
+                    ));
+                }
+            }
+        }
         let field = [
             "format",
             "top",
@@ -265,10 +281,24 @@ impl Build {
         .into_iter()
         .find(|&key| current[key] != saved[key])
         .unwrap_or("fields");
-        Err(stale(
-            d.at,
-            format!("RTL map mismatch in {field} for {}", self.top),
-        ))
+        let changed_file = match field {
+            "sources" => self
+                .source_files()
+                .map(|(path, _)| path)
+                .find(|&path| current[field][path] != saved[field][path]),
+            "timing_files" => self
+                .external
+                .iter()
+                .enumerate()
+                .find(|(i, _)| current[field][*i] != saved[field][*i])
+                .map(|(_, (path, _))| path.as_str()),
+            _ => None,
+        };
+        let mut message = format!("RTL map mismatch in {field} for {}", self.top);
+        if let Some(path) = changed_file {
+            message.push_str(&format!(" (changed input {path:?})"));
+        }
+        Err(stale(d.at, message))
     }
 }
 
