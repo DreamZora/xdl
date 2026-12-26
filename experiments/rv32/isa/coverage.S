@@ -69,7 +69,22 @@ _start:
     lh    x5, 2(x30)
     lhu   x6, 2(x30)
     lw    x7, 0(x30)
-    sw    x7, -512(x31)
+    // Exercise the equality boundary, load/base alias and a wrapping AUIPC.
+    bge   x3, x3, 8f
+    sw    x0, 4(x30)
+8:  bltu  x3, x3, fail
+    blt   x3, x3, fail
+    bgeu  x3, x3, 9f
+    sw    x0, 4(x30)
+9:  auipc x12, 0x80000
+    addi  x13, x30, 0
+    lw    x13, 0(x13)
+    // The backwards JAL must sign-extend. Both paths skip the failure store.
+    jal   x0, 2f
+1:  jal   x0, 3f
+2:  jal   x14, 1b
+    sw    x0, 4(x30)
+3:  sw    x7, -512(x31)
     sw    x3, -256(x31)
 .globl stop
 stop:
