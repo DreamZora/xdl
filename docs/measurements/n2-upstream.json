@@ -1,0 +1,17 @@
+{
+  "events": 1740,
+  "license": "MIT",
+  "revision": "910063ac2019e1ac8646d64ad176afd2c22a5d91",
+  "source": "https://github.com/tinycomputers/tiny-tpu",
+  "stimulus_sha256": "19568603d432c0152021b3648b98b5cfa1088cbb5d7cbb68ea4c0d3f1813bb6c",
+  "testbench_sha256": "904927f247163fdc256513d204a78180e58fa2fd7f6360f7c78f0ce60f7a3b40",
+  "trace_sha256": "6f67fddef6a82c32c2c6af05cafb34f21c8bfbb7ebb40382fb45641cc156716d",
+  "upstream_sha256": {
+    "LICENSE": "5cd89b1096938f9d52e6824c5680cad5f96c6e52ea56e19f29613ede4900336b",
+    "rtl/controller.sv": "a4f38623eb9339cd5fb776fc33ff7954d18752c0130b3b9920bad756cdabaa8b",
+    "rtl/pe.sv": "e4ba80e45c24d7b1c6f7d7d74cb55825de222aa4287613bcda7a4d031683cecd",
+    "rtl/systolic_array.sv": "e20703c7ba632ed964e154efc441a7d2804e6bbede43736f725b96d4274fc30e",
+    "rtl/tiny_tpu_top.sv": "94799fd4e0e7c31bb38b2e35c133b0d0995f6314096145b15c1e2d236a06ce11"
+  },
+  "verilator": "Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429"
+}

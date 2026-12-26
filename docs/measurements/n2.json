@@ -1,0 +1,851 @@
+{
+  "cases": {
+    "Array4": {
+      "events": 50,
+      "hardware": {
+        "gates": {
+          "bytes": 253208,
+          "mapped": {
+            "primitive_cells": 7320,
+            "state_bits": 772
+          },
+          "raw": {
+            "primitive_cells": 15036,
+            "state_bits": 772
+          },
+          "sha256": "4f35cc416724f06ad5c21ce4fbe35e80ad352f227f8ec0e6af1c1fc09050a84a"
+        },
+        "rtlil": {
+          "bytes": 35501,
+          "mapped": {
+            "primitive_cells": 11480,
+            "state_bits": 772
+          },
+          "raw": {
+            "primitive_cells": 470,
+            "state_bits": 772
+          },
+          "sha256": "9293e33e9a92b4b04c7987ee44b345ba66fcb1209686256b2d27a7ad3b51aaf7"
+        },
+        "sv": {
+          "bytes": 11555,
+          "mapped": {
+            "primitive_cells": 11480,
+            "state_bits": 772
+          },
+          "raw": {
+            "primitive_cells": 536,
+            "state_bits": 772
+          },
+          "sha256": "5dc62aa4a8f91a7658e62c2b38cb4f7215b1ee2a12dc6e1d20cdb47fc703df51"
+        },
+        "v": {
+          "bytes": 14943,
+          "mapped": {
+            "primitive_cells": 11480,
+            "state_bits": 772
+          },
+          "raw": {
+            "primitive_cells": 536,
+            "state_bits": 772
+          },
+          "sha256": "49c22e70cf8206d428ec79cd5466214cebdcade64c2ae6927b3b81f250a12b3d"
+        }
+      },
+      "interpreter": {
+        "matched": 50,
+        "trace_sha256": "9868688fc5f0a4f4c784d78bc1a6860f5527a732f1061704b235f4105b872276",
+        "vectors_sha256": "2c372362252b83e03126f8c39faa8ef4da62136f1cc7b8f62d6e30f5ab1cdb0c"
+      },
+      "trace_sha256": "226a95032111116172c9b170357c8242436f3a35edc1109c0b6f11cd8906854e"
+    },
+    "Controller4": {
+      "events": 152,
+      "hardware": {
+        "gates": {
+          "bytes": 148024,
+          "mapped": {
+            "primitive_cells": 364,
+            "state_bits": 10
+          },
+          "raw": {
+            "primitive_cells": 469,
+            "state_bits": 11
+          },
+          "sha256": "bd4729e96d708e7e5cbe07006873e495b61bea30a1b55ec4a0e9de1c25145367"
+        },
+        "rtlil": {
+          "bytes": 35774,
+          "mapped": {
+            "primitive_cells": 364,
+            "state_bits": 10
+          },
+          "raw": {
+            "primitive_cells": 94,
+            "state_bits": 11
+          },
+          "sha256": "590fe47e1ab20b96585119ffdaa61a0fe3cb5f45990da7229f7765be2cdd10a3"
+        },
+        "sv": {
+          "bytes": 4086,
+          "mapped": {
+            "primitive_cells": 364,
+            "state_bits": 10
+          },
+          "raw": {
+            "primitive_cells": 120,
+            "state_bits": 11
+          },
+          "sha256": "0b5e56120bcf41f5cf1f56ed0159044fbc89355a114ca6d9f0ca92ef79dfcf59"
+        },
+        "v": {
+          "bytes": 6368,
+          "mapped": {
+            "primitive_cells": 364,
+            "state_bits": 10
+          },
+          "raw": {
+            "primitive_cells": 100,
+            "state_bits": 11
+          },
+          "sha256": "1219e014ea3c8784636a38056a36862fbb6e405341bc6bc08a9ee1d25777b5bd"
+        }
+      },
+      "interpreter": {
+        "matched": 152,
+        "trace_sha256": "1ba29e527cb6130fb49dd6f52ceb48c17dc5103d5cb18857059c48ca1d5dff91",
+        "vectors_sha256": "bffe133a3c2e2dcc8789494a5e8ac9a3a5cadbc2ee2de5d6e0d23cdda8e13b0d"
+      },
+      "trace_sha256": "16ae3f4513d4d08537d31d00027cb51d9f269c8d09986bfcbf799586ebe6c7e4"
+    },
+    "Input4": {
+      "events": 516,
+      "hardware": {
+        "gates": {
+          "bytes": 114090,
+          "mapped": {
+            "primitive_cells": 256,
+            "state_bits": 256
+          },
+          "raw": {
+            "primitive_cells": 512,
+            "state_bits": 256
+          },
+          "sha256": "a06692867e7f104f0b3a9356146737d834b2eb785f0f72b7b97aa7f412b99759"
+        },
+        "rtlil": {
+          "bytes": 5714,
+          "mapped": {
+            "primitive_cells": 256,
+            "state_bits": 256
+          },
+          "raw": {
+            "primitive_cells": 4,
+            "state_bits": 256
+          },
+          "sha256": "6418b9c8ebbaf05b4dd501cb5ae4759c099b111de065524668821af12a0c8ac9"
+        },
+        "sv": {
+          "bytes": 1338,
+          "mapped": {
+            "primitive_cells": 256,
+            "state_bits": 256
+          },
+          "raw": {
+            "primitive_cells": 7,
+            "state_bits": 256
+          },
+          "sha256": "79868257840e65e0c3b336490facaf62f6f238c2a5518537339bf31a151bac21"
+        },
+        "v": {
+          "bytes": 2379,
+          "mapped": {
+            "primitive_cells": 256,
+            "state_bits": 256
+          },
+          "raw": {
+            "primitive_cells": 7,
+            "state_bits": 256
+          },
+          "sha256": "9d4850ac21ed75f6f4f6cb95a0e7399986279f170c245c071ce4c0330de600be"
+        }
+      },
+      "interpreter": {
+        "matched": 516,
+        "trace_sha256": "24bf3c6506875bd69d05faa9c43ba734e8c6e2074ef63f3e956123b1b66176b9",
+        "vectors_sha256": "8fa6f53abe2c47a5a2fec47e01534e1e5df91081dfcf96b9f9fc663601d51ae5"
+      },
+      "trace_sha256": "b47e72eaa6d80056a844ab19c2e08015a0fa1a3f58832e233bcbc9715110c1f9"
+    },
+    "Result4": {
+      "events": 1156,
+      "hardware": {
+        "gates": {
+          "bytes": 236423,
+          "mapped": {
+            "primitive_cells": 548,
+            "state_bits": 512
+          },
+          "raw": {
+            "primitive_cells": 1067,
+            "state_bits": 512
+          },
+          "sha256": "d4185931c85bcf508925be38efd915fa6c7c614b77dc553f2fa4f09b2f08389b"
+        },
+        "rtlil": {
+          "bytes": 20028,
+          "mapped": {
+            "primitive_cells": 550,
+            "state_bits": 512
+          },
+          "raw": {
+            "primitive_cells": 49,
+            "state_bits": 512
+          },
+          "sha256": "c176c61cb44930d4bf04add5de5f6c694a6e76f4454271919d0ac27c59ee4bad"
+        },
+        "sv": {
+          "bytes": 3752,
+          "mapped": {
+            "primitive_cells": 550,
+            "state_bits": 512
+          },
+          "raw": {
+            "primitive_cells": 66,
+            "state_bits": 512
+          },
+          "sha256": "d866db5790d7ffb3a5b36392dff0da745b30c634e6196f90bba5dcc1f9119361"
+        },
+        "v": {
+          "bytes": 4527,
+          "mapped": {
+            "primitive_cells": 550,
+            "state_bits": 512
+          },
+          "raw": {
+            "primitive_cells": 66,
+            "state_bits": 512
+          },
+          "sha256": "be4f8695740b66807f90c5886bc8f57c8a88c38f6fbe847f8192ae42611b0f43"
+        }
+      },
+      "interpreter": {
+        "matched": 1156,
+        "trace_sha256": "98d19c4c07cc6873815d65ce2a11758f3492d3064119ae28c3f9e5498d7345df",
+        "vectors_sha256": "c227fce90a8d425f1a9686b8c2d5e25bd8ea267465d27c37f2004dd2e00e7a7a"
+      },
+      "trace_sha256": "0521359fe29229ae3ab29bf566dd238b25d65d33683f925c86076681b343b375"
+    },
+    "TinyTpu": {
+      "events": 1740,
+      "hardware": {
+        "gates": {
+          "bytes": 755609,
+          "mapped": {
+            "by_module": {
+              "Array4": 4,
+              "Controller4": 10,
+              "Input4": 256,
+              "Mul8": 0,
+              "Pe": 768,
+              "Result4": 512,
+              "TinyTpu": 0
+            },
+            "primitive_cells": 8488,
+            "state_bits": 1550
+          },
+          "raw": {
+            "by_module": {
+              "Array4": 4,
+              "Controller4": 11,
+              "Input4": 256,
+              "Mul8": 0,
+              "Pe": 768,
+              "Result4": 512,
+              "TinyTpu": 0
+            },
+            "primitive_cells": 17084,
+            "state_bits": 1551
+          },
+          "sha256": "04974aaa8a5bf9152e2a85b2fbf8495200ec22e7b313c69b175b683b5a412d5e"
+        },
+        "rtlil": {
+          "bytes": 100881,
+          "mapped": {
+            "by_module": {
+              "Array4": 4,
+              "Controller4": 10,
+              "Input4": 256,
+              "Mul8": 0,
+              "Pe": 768,
+              "Result4": 512,
+              "TinyTpu": 0
+            },
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "by_module": {
+              "Array4": 4,
+              "Controller4": 11,
+              "Input4": 256,
+              "Mul8": 0,
+              "Pe": 768,
+              "Result4": 512,
+              "TinyTpu": 0
+            },
+            "primitive_cells": 617,
+            "state_bits": 1551
+          },
+          "sha256": "89cad6e90ef9a47f060accae3fd536627f02f9ca83572162e5206604663ddf34"
+        },
+        "sv": {
+          "bytes": 23327,
+          "mapped": {
+            "by_module": {
+              "Array4": 4,
+              "Controller4": 10,
+              "Input4": 256,
+              "Mul8": 0,
+              "Pe": 768,
+              "Result4": 512,
+              "TinyTpu": 0
+            },
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "by_module": {
+              "Array4": 4,
+              "Controller4": 11,
+              "Input4": 256,
+              "Mul8": 0,
+              "Pe": 768,
+              "Result4": 512,
+              "TinyTpu": 0
+            },
+            "primitive_cells": 729,
+            "state_bits": 1551
+          },
+          "sha256": "2aacf80f2a2bf915efb0eab52a4370d4928907d6326e575c898b346160b5e857"
+        },
+        "v": {
+          "bytes": 30813,
+          "mapped": {
+            "by_module": {
+              "Array4": 4,
+              "Controller4": 10,
+              "Input4": 256,
+              "Mul8": 0,
+              "Pe": 768,
+              "Result4": 512,
+              "TinyTpu": 0
+            },
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "by_module": {
+              "Array4": 4,
+              "Controller4": 11,
+              "Input4": 256,
+              "Mul8": 0,
+              "Pe": 768,
+              "Result4": 512,
+              "TinyTpu": 0
+            },
+            "primitive_cells": 709,
+            "state_bits": 1551
+          },
+          "sha256": "ae2e43cf9e84a29609272890c20d3383a1391710ccf3e96eb5076e64ae962914"
+        }
+      },
+      "interpreter": {
+        "matched": 1740,
+        "trace_sha256": "85832d70867fa4c9c31be052425b9925f2dc5cf51a5a0a98fa8df0e0c888b68d",
+        "vectors_sha256": "45c06f0a05d07678558360160426e51d7b541bb77f15e08b337edc3f2407e5a4"
+      },
+      "mapping": {
+        "input_sites": {
+          "Array4": 96,
+          "Pe": 2,
+          "TinyTpu": 22
+        },
+        "locations": {
+          "gates": 6434,
+          "rtlil": 1113,
+          "sv": 608,
+          "v": 702
+        },
+        "next_lines": {
+          "Array4.load_col_oh": {
+            "gates": 18722,
+            "rtlil": 2601,
+            "sv": 254,
+            "v": 410,
+            "xdl": 79
+          },
+          "Controller4.done_pulse": {
+            "gates": 9298,
+            "rtlil": 1431,
+            "sv": 82,
+            "v": 153,
+            "xdl": 59
+          },
+          "Input4.a_store": {
+            "gates": 2437,
+            "rtlil": 147,
+            "sv": 24,
+            "v": 45,
+            "xdl": 22
+          },
+          "Pe.result": {
+            "gates": 17868,
+            "rtlil": 1981,
+            "sv": 141,
+            "v": 258,
+            "xdl": 22
+          },
+          "Result4.c33": {
+            "gates": 27408,
+            "rtlil": 3326,
+            "sv": 336,
+            "v": 513,
+            "xdl": 63
+          }
+        },
+        "paths": 37,
+        "sha256": "3cf43f6d29bc05bb1b138893105ab389b9353911a8dbc329f971726051912b8a",
+        "sources": {
+          "Array4.xdl": "12b4fa529af43e1c6be012d9540a81cdbf6a7682c6dc1ce640d22c831f44da78",
+          "Controller4.xdl": "199d32676f054f9f4b5dd838bfe796a3c3e168f48f272a79c6bb40e113447baf",
+          "Input4.xdl": "7dfcc0fcbc22f6a39d496dfee64e28464acf8444bb99dab79fcd9154eb5d8e83",
+          "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+          "Pe.xdl": "380f59a45bd84d272ba490f029a5eb92712afc11d717d037e05c46bf543a9883",
+          "Result4.xdl": "34538afe8433eb90d541f7a750be8aae17605afed58a9298cfc6c3d7456d2a13",
+          "TinyTpu.xdl": "fab93b329c01028c1a6452925fe11b18cb8bf8267ffffa045761f297c72206fd"
+        },
+        "updates": 27
+      },
+      "trace_sha256": "a42ed5cd0d7aa24ba42707876d4378b275f0139293db689ad35bab1f3d31fcc9"
+    }
+  },
+  "compiler": "232babbb93233e252a441bf3c175ea0cd653c1c623266ae838d1ba38c9ad038f",
+  "engine_boundary": {
+    "blink_samples": 5,
+    "compiler": "cb4d758e5420797db1faa0807adc3b0448c642dddc4c2f74bff8a3d999967eb6",
+    "rejected": [
+      [
+        "orc",
+        "--events"
+      ],
+      [
+        "orc",
+        "--sim"
+      ],
+      [
+        "interpreter",
+        "--sim"
+      ]
+    ]
+  },
+  "faults": {
+    "bad_sign": {
+      "events": 1740,
+      "first_difference": [
+        12,
+        "dbg_west",
+        255,
+        127
+      ],
+      "first_result": [
+        "negate",
+        9,
+        0,
+        -1,
+        127
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 757466,
+          "mapped": {
+            "primitive_cells": 8487,
+            "state_bits": 1549
+          },
+          "raw": {
+            "primitive_cells": 17084,
+            "state_bits": 1551
+          },
+          "sha256": "31910d4a3a63ac012c1d5a1e0956fbdd453be4434f2b2810b558dc7f2038b071"
+        },
+        "rtlil": {
+          "bytes": 101216,
+          "mapped": {
+            "primitive_cells": 12649,
+            "state_bits": 1549
+          },
+          "raw": {
+            "primitive_cells": 617,
+            "state_bits": 1551
+          },
+          "sha256": "e8c2674b2d71094b3031be2cff1ace3e09ce289a00c447741f4f36c86dc45569"
+        },
+        "sv": {
+          "bytes": 23340,
+          "mapped": {
+            "primitive_cells": 12649,
+            "state_bits": 1549
+          },
+          "raw": {
+            "primitive_cells": 729,
+            "state_bits": 1551
+          },
+          "sha256": "ac570efed3030bbdb5bc7dff0bbd51aa24ee9aea1374789afedd9c04a8ee8953"
+        },
+        "v": {
+          "bytes": 30824,
+          "mapped": {
+            "primitive_cells": 12649,
+            "state_bits": 1549
+          },
+          "raw": {
+            "primitive_cells": 709,
+            "state_bits": 1551
+          },
+          "sha256": "b1ccedd16e3ed757237427fc4609b28a3436580095c51451b49b4c7adfcd7668"
+        }
+      },
+      "interpreter": {
+        "matched": 1740,
+        "trace_sha256": "9f2925eba723647eca0807580104d174c2ee5c7b2d0aa2078b61ae3932a9f6f6",
+        "vectors_sha256": "cfb9569cb9ea23debd21b6088c0f1539ca8087557332db90076a0a451dfb557b"
+      },
+      "matched_prefix": 11,
+      "trace_sha256": "4531514e04e393e6d3bcef0b75e96a5a884e059c1244a48ea101a0cc08ec3f13"
+    },
+    "late_last": {
+      "events": 1740,
+      "first_difference": [
+        34,
+        "c_buf",
+        13407807883116368834658399385143396948284566512161735921992681612586741511840166878001313341993289873887608418681318466745917098871897171656352969235890175,
+        3121748540140250089043106497495861583546912826908658582611488835772567722315688965751284095213448099052063313834669182387118212578531885130448895
+      ],
+      "first_result": [
+        "negate",
+        15,
+        15,
+        -16,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 761504,
+          "mapped": {
+            "primitive_cells": 8520,
+            "state_bits": 1582
+          },
+          "raw": {
+            "primitive_cells": 17116,
+            "state_bits": 1583
+          },
+          "sha256": "4a5abfdf8faa43ae583010b41d890a00fe7779989a08a43e4f39a399e2bd4990"
+        },
+        "rtlil": {
+          "bytes": 101583,
+          "mapped": {
+            "primitive_cells": 12682,
+            "state_bits": 1582
+          },
+          "raw": {
+            "primitive_cells": 618,
+            "state_bits": 1583
+          },
+          "sha256": "eaec2149ced932a3e8714882ddf1f39c770a372925261d6afa6dde0ee0716142"
+        },
+        "sv": {
+          "bytes": 23615,
+          "mapped": {
+            "primitive_cells": 12682,
+            "state_bits": 1582
+          },
+          "raw": {
+            "primitive_cells": 732,
+            "state_bits": 1583
+          },
+          "sha256": "a6443338f5456db9b0fadf815cdcf3ec5c35f1448ec6800bb115e99eed76b8c9"
+        },
+        "v": {
+          "bytes": 31207,
+          "mapped": {
+            "primitive_cells": 12682,
+            "state_bits": 1582
+          },
+          "raw": {
+            "primitive_cells": 712,
+            "state_bits": 1583
+          },
+          "sha256": "eca06fabbddc72cea789258e13c5a662ec281f1d033890e39e7d72d43da6cb57"
+        }
+      },
+      "interpreter": {
+        "matched": 1740,
+        "trace_sha256": "6cab14a6a30da9e7918a6a176c28609b9fc3e74ac6f1f8940ee1fdae14ba05f3",
+        "vectors_sha256": "84814bb95e1196a1df96274e862a705ef7ec3a3749f7addf7d22d083da127c00"
+      },
+      "matched_prefix": 33,
+      "trace_sha256": "15ee9a0aa3fdc12fc2776deeae10fff8e3b2224e8bb59dc45dcd7356f6022bf0"
+    },
+    "swap_axes": {
+      "events": 1740,
+      "first_difference": [
+        142,
+        "dbg_west",
+        33151,
+        32641
+      ],
+      "first_result": [
+        "cancel",
+        9,
+        0,
+        0,
+        64516
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 754841,
+          "mapped": {
+            "primitive_cells": 8488,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 17084,
+            "state_bits": 1551
+          },
+          "sha256": "ef0d1d87ee07330a352b6d38459c28e46e18096b44d6aab2ef9e9c45c527a896"
+        },
+        "rtlil": {
+          "bytes": 100875,
+          "mapped": {
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 617,
+            "state_bits": 1551
+          },
+          "sha256": "421d731308f3ec4c9526edcac666b012c2010a745e269429c0809cbcff0fa66f"
+        },
+        "sv": {
+          "bytes": 23321,
+          "mapped": {
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 729,
+            "state_bits": 1551
+          },
+          "sha256": "41e949c9a2f57f7bdeda0d47aadb291be73068e53fef1b3e3cdc2e40d849fc87"
+        },
+        "v": {
+          "bytes": 30807,
+          "mapped": {
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 709,
+            "state_bits": 1551
+          },
+          "sha256": "3c1916e6107a4b0ab0146124012dfc847290adb2e740365229f899441bdf3581"
+        }
+      },
+      "interpreter": {
+        "matched": 1740,
+        "trace_sha256": "47e941f7096c1b21c0a0531b7f21edd113581a33d5f8b301a9242074053fb7ed",
+        "vectors_sha256": "e04705f61ef7d7968ebdea94eeb25a03e589992e85a168b9c822ccb46102af6b"
+      },
+      "matched_prefix": 141,
+      "trace_sha256": "dece0a2cb051095864f0f25c3bed6366fb1ad4dbeca118289f5fc122abc70ef9"
+    },
+    "swap_columns": {
+      "events": 1740,
+      "first_difference": [
+        6,
+        "dbg_weight",
+        1029966112851457085400932155393,
+        1109194275384168167072480624642
+      ],
+      "first_result": [
+        "negate",
+        9,
+        0,
+        -1,
+        -2
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 755609,
+          "mapped": {
+            "primitive_cells": 8488,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 17084,
+            "state_bits": 1551
+          },
+          "sha256": "a02ac8580be279337737147c3afe2e457b9f14a2ddf1f6d7fb38cd9a81c2db49"
+        },
+        "rtlil": {
+          "bytes": 100881,
+          "mapped": {
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 617,
+            "state_bits": 1551
+          },
+          "sha256": "dcc5f52ac1d752cb458f559c68aae7bb9119bddbde0faebdb7e2755b71fc1683"
+        },
+        "sv": {
+          "bytes": 23327,
+          "mapped": {
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 729,
+            "state_bits": 1551
+          },
+          "sha256": "962027133a1126ce84e10bae288aa53c68109fe231b9f5646949c1c3f6c5215f"
+        },
+        "v": {
+          "bytes": 30813,
+          "mapped": {
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 709,
+            "state_bits": 1551
+          },
+          "sha256": "590418088a1af10eda35366c2ec1f1ec7ae5d1afb1f0f5b5ac8f4745ada2411a"
+        }
+      },
+      "interpreter": {
+        "matched": 1740,
+        "trace_sha256": "dfc79fdc596fa557020f14c0e293e12571a48f5b95a7016ac2ec568fd0479591",
+        "vectors_sha256": "1165d6376257049f839dbb028d8764c96e2dfa560116c2693838752a1ab4bce9"
+      },
+      "matched_prefix": 5,
+      "trace_sha256": "3ea0fdca57eaa2729c4a563f9148432e805812aabe581ba76bee31623eee4b7e"
+    },
+    "swap_rows": {
+      "events": 1740,
+      "first_difference": [
+        6,
+        "dbg_weight",
+        1029966112851457085400932155393,
+        1029966112851457085383752286213
+      ],
+      "first_result": [
+        "negate",
+        9,
+        0,
+        -1,
+        -5
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 755609,
+          "mapped": {
+            "primitive_cells": 8488,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 17084,
+            "state_bits": 1551
+          },
+          "sha256": "8df8d302bf2b60fc45fce5d5f266fe97bd3fe68a4f57225d545232cde3d7099c"
+        },
+        "rtlil": {
+          "bytes": 100881,
+          "mapped": {
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 617,
+            "state_bits": 1551
+          },
+          "sha256": "70ca176cb36dcf013ab43c82440db04069b86cd4cf628a988bdb6be862e8d179"
+        },
+        "sv": {
+          "bytes": 23327,
+          "mapped": {
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 729,
+            "state_bits": 1551
+          },
+          "sha256": "60ae8cf9be43c1ae74dc4601e3154d670c7f3535ff25e504e4e48740e6da27a9"
+        },
+        "v": {
+          "bytes": 30813,
+          "mapped": {
+            "primitive_cells": 12650,
+            "state_bits": 1550
+          },
+          "raw": {
+            "primitive_cells": 709,
+            "state_bits": 1551
+          },
+          "sha256": "d9d252994a0ea4951087a32b1afcc0b5563dcfc48f56ea2a85fb27d7d21581a7"
+        }
+      },
+      "interpreter": {
+        "matched": 1740,
+        "trace_sha256": "1a4f0c24ce1d048dc29f3887edc2c9e5980adb3e8186eab9ff34ad33a64d877b",
+        "vectors_sha256": "c1c615f1d7484e54c51bae53cf47d46be5807cb8893f886c4a73fdffa7fb2335"
+      },
+      "matched_prefix": 5,
+      "trace_sha256": "2b066e736f825ab327b4370c400e5ce4b7b06bbf521bddb9822ab39b50c35a61"
+    }
+  },
+  "quick": false,
+  "tools": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ],
+  "upstream": {
+    "events": 1740,
+    "license": "MIT",
+    "revision": "910063ac2019e1ac8646d64ad176afd2c22a5d91",
+    "source": "https://github.com/tinycomputers/tiny-tpu",
+    "stimulus_sha256": "19568603d432c0152021b3648b98b5cfa1088cbb5d7cbb68ea4c0d3f1813bb6c",
+    "testbench_sha256": "904927f247163fdc256513d204a78180e58fa2fd7f6360f7c78f0ce60f7a3b40",
+    "trace_sha256": "6f67fddef6a82c32c2c6af05cafb34f21c8bfbb7ebb40382fb45641cc156716d",
+    "upstream_sha256": {
+      "LICENSE": "5cd89b1096938f9d52e6824c5680cad5f96c6e52ea56e19f29613ede4900336b",
+      "rtl/controller.sv": "a4f38623eb9339cd5fb776fc33ff7954d18752c0130b3b9920bad756cdabaa8b",
+      "rtl/pe.sv": "e4ba80e45c24d7b1c6f7d7d74cb55825de222aa4287613bcda7a4d031683cecd",
+      "rtl/systolic_array.sv": "e20703c7ba632ed964e154efc441a7d2804e6bbede43736f725b96d4274fc30e",
+      "rtl/tiny_tpu_top.sv": "94799fd4e0e7c31bb38b2e35c133b0d0995f6314096145b15c1e2d236a06ce11"
+    },
+    "verilator": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)"
+  },
+  "workload": {
+    "completed": 53,
+    "done": 54,
+    "edges": 870,
+    "resets": 3,
+    "seed": 20260701,
+    "starts": 55,
+    "stimulus_sha256": "402379f29c11e396afc584d57f2909a2f996c230fc9277cae3ce10e95343202e"
+  }
+}
