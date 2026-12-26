@@ -64,4 +64,4 @@ with TemporaryDirectory() as tmp:
 PY
 ```
 
-该专项在 Icarus 的未知值处应以非零状态退出。N0 只签收上游参考环境和测试合同。[N1b.2 的单个 PE 和两种相邻连接](pe/README.md)已另行核对 XDL、两种 RTL 与两种网表。N2 将复用本组顶层参考轨迹验收完整阵列。
+该专项在 Icarus 的未知值处应以非零状态退出。N0 只签收上游参考环境和测试合同。[N1b.2 的单个 PE 和两种相邻连接](pe/README.md)已另行核对 XDL、两种 RTL 与两种网表。[N2](full/README.md) 已复用本组 55 次启动验收完整阵列，额外核对每个处理单元的调试口。

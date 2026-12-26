@@ -73,4 +73,4 @@
 
 只修改右侧输入却沿用旧预期时，事件 4 的 `psum_out1` 从 33 变成 34。诊断指回 `right.psum_out` 和向量第 4 行。同名端口误指左侧要被判错。这些时间只描述小型两级工程的反馈成本。
 
-复测 [N0](../experiments/tiny_tpu/README.md#重放) 的 13 项上游测试和 873 个参考观察、[N1a](../experiments/mac/README.md) 两种同步乘加实现及 [N1b.1](../experiments/async_hierarchy/README.md#从仓库根复测) 的异步复位。三份报告分别与既有参考相同。N0 的完整阵列由上游实现。下一步 [N2](npu-plan.md#分步交付) 用多文件 XDL 接入 16 个 PE、控制器和缓冲，再逐元素检查 `done` 与末项有效相差一拍。
+复测 [N0](../experiments/tiny_tpu/README.md#重放) 的 13 项上游测试和 873 个参考观察、[N1a](../experiments/mac/README.md) 两种同步乘加实现及 [N1b.1](../experiments/async_hierarchy/README.md#从仓库根复测) 的异步复位。三份报告分别与既有参考相同。N0 的完整阵列由上游实现。后续 [N2](stage-n2.md) 已用多文件 XDL 接入 16 个 PE、控制器和缓冲，逐元素检查 `done` 与末项有效相差一拍。
