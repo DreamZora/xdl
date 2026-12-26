@@ -1,0 +1,58 @@
+// Raster input. The low P bits of pixels hold the top-left pixel.
+module Window[W: pos = 9, H: pos = 7, P: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in pixel: uint[P], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit,
+    out left: uint[bits(W - 1)], out top_y: uint[bits(H - 1)],
+    out last_out: bit, out pixels: uint[9 * P]
+) where W >= 3 where H >= 3 {
+    sync rising(clk) reset high(rst) {
+        reg x: uint[bits(W - 1)] = 0
+        reg y: uint[bits(H - 1)] = 0
+        reg upper_tail: uint[2 * P] = 0
+        reg middle_tail: uint[2 * P] = 0
+        reg lower_tail: uint[2 * P] = 0
+        reg pending: bit = 0
+        reg out_x: uint[bits(W - 1)] = 0
+        reg out_y: uint[bits(H - 1)] = 0
+        reg last: bit = 0
+        reg patch: uint[9 * P] = 0
+        ram recent: uint[P] depth W
+        ram older: uint[P] depth W
+
+        let space = !pending | ready_out
+        let take = space & valid_in
+        let end_row = x == W - 1
+        let end_frame = end_row & (y == H - 1)
+        let complete = (x >= 2) & (y >= 2)
+        let put = take & complete
+
+        // Sample old words before replacing this column. Hide unwritten rows.
+        port previous = read_now(recent, x)
+        port two_back = read_now(older, x)
+        let upper = cat(y >= 2 ? two_back : 0, upper_tail)
+        let middle = cat(y >= 1 ? previous : 0, middle_tail)
+        let lower = cat(pixel, lower_tail)
+        write recent(x, pixel, take)
+        write older(x, previous, take & (y >= 1))
+
+        next x = take ? (end_row ? 0 : x +% 1) : x
+        next y = (take & end_row) ? (end_frame ? 0 : y +% 1) : y
+        // The first two columns always replace both tail pixels before use.
+        next upper_tail = take ? slice(upper, 3 * P - 1, P) : upper_tail
+        next middle_tail = take ? slice(middle, 3 * P - 1, P) : middle_tail
+        next lower_tail = take ? slice(lower, 3 * P - 1, P) : lower_tail
+        next pending = space ? put : pending
+        next out_x = put ? x -% 2 : out_x
+        next out_y = put ? y -% 2 : out_y
+        next last = put ? end_frame : last
+        next patch = put ? cat(lower, cat(middle, upper)) : patch
+
+        drive ready_in = space
+        drive valid_out = pending
+        drive left = pending ? out_x : 0
+        drive top_y = pending ? out_y : 0
+        drive last_out = pending & last
+        drive pixels = pending ? patch : 0
+    }
+}
