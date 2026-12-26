@@ -29,6 +29,12 @@ def restart(rows):
 
 
 def closed_loop(work, command, engine, rows, image):
+    expected = b"\x01\0\0\0\x21\x03\0\0" + bytes(1016)
+    return drive_board(work, command, engine, rows, image, 0x1000, expected, restart)
+
+
+def drive_board(work, command, engine, rows, image, io_base, expected_ram, check):
+    """Drive memory and serial inputs from accepted transfers, then check actual RAM."""
     def exchange(process, active):
         memory = system.Memory(image)
         actual, rx = [], deque()
@@ -56,12 +62,12 @@ def closed_loop(work, command, engine, rows, image):
                 memory.step(before)
                 for peer in peers:
                     peer.step(after)
-                if before["penable"] and before["pwrite"] and before["paddr"] == 0x1000:
+                if before["penable"] and before["pwrite"] and before["paddr"] == io_base:
                     rx.extend([1]*16 + uart.frame(0x5a))
             reset = bool(after["wd_reset"])
         _finish(process, active, len(rows))
-        if memory.ram != b"\x01\0\0\0\x21\x03\0\0" + bytes(1016):
+        if memory.ram != expected_ram:
             raise ValueError("live RAM or sentinel corrupted")
-        return restart(actual)
+        return check(actual)
 
     return replay(work, command, engine, exchange)
