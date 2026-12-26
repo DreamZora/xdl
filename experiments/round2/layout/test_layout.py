@@ -39,3 +39,33 @@ class CoordinateLayout(unittest.TestCase):
         del plan.origins["older.write"]
         with self.assertRaisesRegex(ValueError, "missing older.write"):
             plan.expand()
+
+
+class DynamicCoverage(unittest.TestCase):
+    def test_old_head_and_fourth_bank_mask(self):
+        # The independent oracle supplies expected pin values. The full command
+        # checks the corresponding before/after samples on generated XDL.
+        from ...conv.oracle import corpus
+        rows, _ = corpus()
+        collisions = []
+        tails = 0
+        for i, row in enumerate(rows, 1):
+            before = row["before"]
+            if row["inputs"]["rst"] or not before["launch"]:
+                continue
+            if before["rd_mask"] == 7:
+                tails += 1
+                for r in range(4):
+                    self.assertEqual((before["a_tile"] >> (32 * r + 24)) & 255, 0)
+                self.assertEqual(before["b_tile"] >> 96, 0)
+            if (before["wr_slot"] == before["rd_slot"]
+                    and before["wr_mask"] & before["rd_mask"]):
+                collisions.append(i)
+        self.assertEqual((len(collisions), tails), (376, 55))
+        self.assertIn(168, collisions)
+        old = rows[167]["before"]
+        new = rows[167]["inputs"]
+        self.assertEqual((old["wr_slot"], old["wr_mask"], old["rd_mask"]), (1, 1, 15))
+        column = sum(((old["a_tile"] >> (32 * r)) & 255) << (8 * r) for r in range(4))
+        self.assertEqual((column, old["b_tile"] & 0xffffffff), (0x9db27be2, 0xf00df2fe))
+        self.assertEqual((new["a_in"], new["b_in"]), (0xba69e986, 0xf3f5f508))
