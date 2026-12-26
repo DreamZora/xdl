@@ -1,0 +1,159 @@
+--- a/src/elab/expr.rs
++++ b/src/elab/expr.rs
+@@ -73,6 +73,19 @@
+     pub(super) fn expr(&mut self, e: &Expr, hint: Option<Type>) -> Result<Value> {
+         let at = e.at;
+         let id = match &e.kind {
++            ExprKind::Sized(raw, width) => {
++                let bits = width
++                    .parse::<usize>()
++                    .ok()
++                    .filter(|&n| n > 0)
++                    .ok_or_else(|| {
++                        Error::new(at, "E_RANGE", format!("invalid uint width {width}"))
++                    })?;
++                let value = raw
++                    .parse()
++                    .map_err(|_| Error::new(at, "E_CONST", "invalid number"))?;
++                self.fit(Value::Natural(value, at), Type::Uint(bits), at)?
++            }
+             ExprKind::Number(raw) => {
+                 return Ok(Value::Natural(
+                     raw.parse()
+--- a/src/elab/instances.rs
++++ b/src/elab/instances.rs
+@@ -9,6 +9,7 @@
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+         match &self.kind {
+             ExprKind::Number(s) | ExprKind::Ref(s) => f.write_str(s),
++            ExprKind::Sized(value, width) => write!(f, "{value}u{width}"),
+             ExprKind::Not(e) => write!(f, "!({e})"),
+             ExprKind::Mux(c, y, n) => write!(f, "({c} ? {y} : {n})"),
+             ExprKind::Call(name, args) => {
+--- a/src/elab.rs
++++ b/src/elab.rs
+@@ -252,7 +252,7 @@
+                 if let Some(domain) = &block.domain {
+                     for binding in &block.bindings {
+                         let name = match binding {
+-                            Binding::Let(name, _) => name,
++                            Binding::Let(name, ..) => name,
+                             Binding::Read(read) => &read.name,
+                             Binding::Instance(_) => continue,
+                         };
+@@ -284,8 +284,13 @@
+             }
+             for binding in &block.bindings {
+                 match binding {
+-                    Binding::Let(name, expr) => {
+-                        let bind = self.expr(expr, None)?.node(expr.at)?;
++                    Binding::Let(name, annotation, expr) => {
++                        let hint = annotation.as_ref().map(|ty| self.ty(ty)).transpose()?;
++                        let value = self.expr(expr, hint)?;
++                        let bind = match hint {
++                            Some(ty) => self.fit(value, ty, expr.at)?,
++                            None => value.node(expr.at)?,
++                        };
+                         self.signal(name, self.design.nodes[bind].ty, Role::Let { bind })?;
+                     }
+                     Binding::Read(read) => memories.read(self, read)?,
+--- a/src/syntax/parser.rs
++++ b/src/syntax/parser.rs
+@@ -335,9 +335,14 @@
+         while matches!(self.here().text, "let" | "inst" | "port") {
+             let keyword = self.take();
+             let name = self.name()?;
++            let ty = if keyword.text == "let" && self.eat(":") {
++                Some(self.data_type()?)
++            } else {
++                None
++            };
+             self.need("=")?;
+             if keyword.text == "let" {
+-                bindings.push(Binding::Let(name, self.expr()?));
++                bindings.push(Binding::Let(name, ty, self.expr()?));
+             } else if keyword.text == "port" {
+                 bindings.push(Binding::Read(self.read_port(name)?));
+             } else {
+@@ -445,15 +450,27 @@
+             height = h + 1;
+             ExprKind::Not(Box::new(arg))
+         } else if token.text.starts_with(|c: char| c.is_ascii_digit()) {
+-            if !decimal(token.text) {
+-                return Err(Error::new(
++            self.take();
++            let invalid = || {
++                Error::new(
+                     at,
+                     "E_SYNTAX",
+                     format!("invalid decimal integer '{}'", token.text),
+-                ));
+-            }
+-            self.take();
+-            ExprKind::Number(token.text.replace('_', ""))
++                )
++            };
++            if let Some((number, width)) = token.text.split_once('u') {
++                if !decimal(number)
++                    || width.is_empty()
++                    || !width.bytes().all(|b| b.is_ascii_digit())
++                {
++                    return Err(invalid());
++                }
++                ExprKind::Sized(number.replace('_', ""), width.to_owned())
++            } else if decimal(token.text) {
++                ExprKind::Number(token.text.replace('_', ""))
++            } else {
++                return Err(invalid());
++            }
+         } else if token.identifier() {
+             self.take();
+             if self.eat("(") {
+--- a/src/syntax/tests.rs
++++ b/src/syntax/tests.rs
+@@ -12,7 +12,7 @@
+             end_column: 15
+         }
+     );
+-    let Binding::Let(_, wide) = &adder.blocks[0].bindings[0] else {
++    let Binding::Let(_, None, wide) = &adder.blocks[0].bindings[0] else {
+         panic!("expected the wide sum");
+     };
+     assert!(matches!(&wide.kind, ExprKind::Binary(op, ..) if op == "+&"));
+@@ -85,7 +85,7 @@
+             ExprKind::Binary(op, l, r) => format!("({} {op} {})", repr(l), repr(r)),
+             ExprKind::Not(v) => format!("!{}", repr(v)),
+             ExprKind::Mux(c, t, f) => format!("({} ? {} : {})", repr(c), repr(t), repr(f)),
+-            ExprKind::Call(_, _) => panic!(),
++            ExprKind::Call(_, _) | ExprKind::Sized(_, _) => panic!(),
+         }
+     }
+     let module =
+@@ -313,7 +313,7 @@
+     }",
+     )
+     .unwrap();
+-    let [Binding::Instance(a), Binding::Let(_, z), Binding::Instance(b)] =
++    let [Binding::Instance(a), Binding::Let(_, None, z), Binding::Instance(b)] =
+         &m.blocks[0].bindings[..]
+     else {
+         panic!("expected inst, let, inst");
+--- a/src/syntax.rs
++++ b/src/syntax.rs
+@@ -22,6 +22,7 @@
+ #[derive(Debug)]
+ pub enum ExprKind {
+     Number(String), // decimal, separators removed
++    Sized(String, String),
+     Ref(String),
+     Call(String, Vec<Expr>),
+     Not(Box<Expr>),
+@@ -113,7 +114,7 @@
+ /// Preserve source order so a later binding can read an earlier instance output.
+ #[derive(Debug)]
+ pub enum Binding {
+-    Let(Name, Expr),
++    Let(Name, Option<Type>, Expr),
+     Instance(Instance),
+     Read(ReadPort),
+ }
