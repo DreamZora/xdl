@@ -1,0 +1,82 @@
+{
+  "gates": {
+    "default": {
+      "flops": 3029,
+      "front": 1,
+      "other": 3026,
+      "phase": 2,
+      "read_registers": {}
+    },
+    "nofsm": {
+      "flops": 3029,
+      "front": 1,
+      "other": 3026,
+      "phase": 2,
+      "read_registers": {}
+    },
+    "sha256": "78123eb93ddc4807ad85038f35a1f69ad9ef507e65e498c9fd920ea55df43b5a"
+  },
+  "rtlil": {
+    "default": {
+      "flops": 3030,
+      "front": 1,
+      "other": 3026,
+      "phase": 2,
+      "read_registers": {
+        "$\\queue.act0$rdreg[0]$q": 1
+      }
+    },
+    "nofsm": {
+      "flops": 3030,
+      "front": 1,
+      "other": 3026,
+      "phase": 2,
+      "read_registers": {
+        "$\\queue.act0$rdreg[0]$q": 1
+      }
+    },
+    "sha256": "ceae3df6c50786095ad7ab35d85e918410b3cd8163c34c202aa0cfc26d99c1ed"
+  },
+  "sv": {
+    "default": {
+      "flops": 3032,
+      "front": 1,
+      "other": 3026,
+      "phase": 4,
+      "read_registers": {
+        "$\\queue.act0$rdreg[0]$q": 1
+      }
+    },
+    "nofsm": {
+      "flops": 3030,
+      "front": 1,
+      "other": 3026,
+      "phase": 2,
+      "read_registers": {
+        "$\\queue.act0$rdreg[0]$q": 1
+      }
+    },
+    "sha256": "4ea2e33fdaa8ea2117d8eebd46a0c4e143fd88530923cee265b79719e0c42a77"
+  },
+  "v": {
+    "default": {
+      "flops": 3032,
+      "front": 1,
+      "other": 3026,
+      "phase": 4,
+      "read_registers": {
+        "$\\queue.act0$rdreg[0]$q": 1
+      }
+    },
+    "nofsm": {
+      "flops": 3030,
+      "front": 1,
+      "other": 3026,
+      "phase": 2,
+      "read_registers": {
+        "$\\queue.act0$rdreg[0]$q": 1
+      }
+    },
+    "sha256": "98f073f77f4e4fab31ee1b9f79da8bd82a711d8a6d879a6ede1dfee8649216a3"
+  }
+}
