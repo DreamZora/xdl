@@ -51,6 +51,20 @@ class PhysicalChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "south boundary"):
             check_array(module)
 
+    def test_result_register_order(self):
+        regs = {f"c{i//4}{i%4}": dict(bits=list(range(10+32*i, 42+32*i))) for i in range(16)}
+        cells = {name: dict(type="$adff", parameters=dict(CLK_POLARITY="1", ARST_POLARITY="0",
+                            ARST_VALUE="0"), connections=dict(CLK=[2], ARST=[3], Q=s["bits"]))
+                 for name, s in regs.items()}
+        output = list(range(10, 522))
+        ports = dict(clk=dict(bits=[2]), rst_n=dict(bits=[3]), c_buf=dict(bits=output))
+        module = dict(ports=ports, netnames=regs, cells=cells)
+        self.assertEqual(check_state("Result4", module, "rtlil"), 512)
+        # Both sign-extension bits always agree for a sum of four INT8 products.
+        output[24], output[25] = output[25], output[24]
+        with self.assertRaisesRegex(ValueError, "bit order"):
+            check_state("Result4", module, "rtlil")
+
     def test_selector_reset_and_polarity(self):
         module = array_fixture()
         params = dict(CLK_POLARITY="1", ARST_POLARITY="0", ARST_VALUE="0001")

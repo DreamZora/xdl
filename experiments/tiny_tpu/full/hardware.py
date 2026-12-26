@@ -66,7 +66,7 @@ def check_array(module):
         raise ValueError("Array4: shorted or constant PE outputs")
 
 
-def check_top(module):
+def check_top(module, delayed=False):
     wires = {p: info["bits"] for p, info in module["ports"].items()}
     nodes = {name: module["cells"][name]["connections"] for name in CHILDREN[TOP]}
     for name, kind in CHILDREN[TOP].items():
@@ -86,7 +86,11 @@ def check_top(module):
                             ("dbg_fsm_state", "ctrl", "fsm_state"),
                             ("dbg_west", "ctrl", "act_west"), ("dbg_south", "array4", "psum_south"),
                             *((s, "array4", s) for s in ("dbg_act", "dbg_psum", "dbg_weight"))):
-        if nodes[node][pin] != wires[name]:
+        if delayed and name == "c_buf":
+            if (nodes[node][pin][:480] != wires[name][:480]
+                    or module["netnames"]["prev"]["bits"] != wires[name][480:]):
+                raise ValueError("TinyTpu.c_buf: incorrect delay injection")
+        elif nodes[node][pin] != wires[name]:
             raise ValueError(f"TinyTpu.{name}: expected {node}.{pin}")
 
 
@@ -104,7 +108,14 @@ def register(cell, raw_target):
     raise ValueError(f"unexpected register type or polarity: {kind}")
 
 
-def check_state(name, module, raw_target):
+STATE_ORDER = {
+    "Pe": ["activation", "result", "weight"],
+    "Input4": ["a_store", "b_store"],
+    "Result4": [f"c{r}{c}" for r in range(4) for c in range(4)],
+}
+
+
+def check_state(name, module, raw_target, mutation=None):
     mapped = raw_target is None
     ports = module["ports"]
     bits, widths, logic = {}, [], []
@@ -130,12 +141,15 @@ def check_state(name, module, raw_target):
             bits[bit] = (value >> i) & 1
     if raw_target in ("gates", "rtlil"):
         check_cells(raw_target, logic)
-    expected = WIDTHS.get(name, [])
+    expected = [32] if mutation == "late_last" and name == TOP else WIDTHS.get(name, [])
     if raw_target and raw_target != "gates" and sorted(widths) != expected:
         raise ValueError(f"{name}: unexpected register widths {widths}")
     count = sum(expected)
     if name == "Controller4" and mapped and ports["fsm_state"]["bits"][2] == "0":
         count -= 1  # Only state codes 0..3 are reachable.
+    masked = name == "Input4" and mapped and mutation == "bad_sign"
+    if masked:
+        count -= 1  # The injected sign bit is tied low. All 255 other bits must remain.
     if len(bits) != count:
         raise ValueError(f"{name}: {len(bits)} register bits, expected {count}")
     if name == "Array4":
@@ -144,14 +158,19 @@ def check_state(name, module, raw_target):
             raise ValueError("Array4: reset must select column zero")
     elif any(bits.values()):
         raise ValueError(f"{name}: expected reset to zero")
-    if name in ("Input4", "Result4", "Pe"):
+    if name in STATE_ORDER:
         outputs = [b for pin in PORTS[name][1] for b in ports[pin]["bits"]]
-        if sorted(outputs) != sorted(bits):
+        order = [b for reg in STATE_ORDER[name] for b in module["netnames"][reg]["bits"]]
+        if outputs != order:
+            raise ValueError(f"{name}: register bit order changed")
+        if masked and outputs.pop(7) != "0":
+            raise ValueError("Input4: expected only a_buf[7] tied low")
+        if set(outputs) != bits.keys():
             raise ValueError(f"{name}: outputs must be independent registers")
     return count
 
 
-def structure(top, modules, raw_target, fault):
+def structure(top, modules, raw_target, _fault, *, mutation=None):
     copies = Counter()
 
     def visit(name):
@@ -166,13 +185,9 @@ def structure(top, modules, raw_target, fault):
     for name, module in modules.items():
         check_ports(module, *PORTS[name])
         total += copies[name] * (len(module["cells"]) - len(CHILDREN[name]))
-        if not fault:
-            states[name] = check_state(name, module, raw_target) * copies[name]
-    if fault:
-        # Mutations deliberately change connectivity or add storage.
-        return dict(primitive_cells=total)
+        states[name] = check_state(name, module, raw_target, mutation) * copies[name]
     if "Array4" in modules:
         check_array(modules["Array4"])
     if top == TOP:
-        check_top(modules[TOP])
+        check_top(modules[TOP], mutation == "late_last")
     return dict(state_bits=sum(states.values()), by_module=states, primitive_cells=total)

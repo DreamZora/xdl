@@ -31,11 +31,11 @@ def taps(t, a, b, previous):
                 dbg_psum=sums, dbg_west=west, dbg_south=sums >> 384)
 
 
-def vectors():
+def vectors(samples=None):
     """Low then rising for each N0 sample. Preserve the three low reset checks."""
     before = CLEAR
     previous = a = b = ZERO
-    for sample in trace():
+    for sample in (trace() if samples is None else samples):
         inputs = dict(rst_n=sample.rst_n, start=sample.start,
                       a_in=pack(sample.a, 8), b_in=pack(sample.b, 8))
         if not sample.rst_n:
