@@ -247,3 +247,9 @@ def trace(name, image, *, reboot=False):
                 raise ValueError("final RAM, restart count or pending response")
             return rows
     raise ValueError(f"{name} simulation did not drain")
+
+
+def suite(name, image):
+    rows = trace(name, image)
+    from .audit import audit
+    return rows, audit(name, rows)
