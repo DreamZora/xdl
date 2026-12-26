@@ -42,6 +42,15 @@ class FixedPoint(unittest.TestCase):
         self.assertEqual([r[1]["y"] for r in rows[7:12]], [2, 0, 254, 127, 128])
         self.assertEqual([r[2]["seq_out"] for r in rows[7:12]], [1, 2, 3, 4, 5])
 
+    def test_old_head_does_not_transfer_on_reset(self):
+        rows, _ = suite()
+        edges = [(before, after) for pins, after, before in rows
+                 if pins["rst"] and pins["ready_out"] and before["valid_out"]]
+        self.assertTrue(edges)
+        for before, after in edges:
+            self.assertGreater(before["seq_out"], 0)
+            self.assertEqual(after, dict(ready_in=1, valid_out=0, seq_out=0, y=0))
+
     def test_audit_rejects_repetition_stall_violation_and_truncation(self):
         rows, _ = suite()
         rows[8][2]["seq_out"] = 1

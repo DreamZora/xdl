@@ -52,9 +52,9 @@ def frames():
     pending = deque()
     seq = 0
 
-    def observe(edge, reset, ready):
-        valid = bool(pending and pending[0][0] <= edge and not reset)
-        return dict(ready_in=int(not reset and (len(pending) < LATENCY or ready)),
+    def observe(edge, ready):
+        valid = bool(pending and pending[0][0] <= edge)
+        return dict(ready_in=int(len(pending) < LATENCY or ready),
                     valid_out=int(valid), seq_out=pending[0][1] if valid else 0,
                     y=pending[0][2] if valid else 0)
 
@@ -67,7 +67,7 @@ def frames():
         pins = dict(rst=reset, valid_in=int(item is not None),
                     seq_in=seq + 1 if item is not None else 0, a=a & 255, b=b & 255,
                     addend=addend & 65535, ready_out=ready)
-        before = observe(edge, reset, ready)
+        before = observe(edge, ready)
         if reset:
             pending.clear()
         else:
@@ -76,7 +76,7 @@ def frames():
             if item is not None and before["ready_in"]:
                 seq += 1
                 pending.append((edge + LATENCY, seq, result(pins)))
-        after = observe(edge + 1, reset, ready)
+        after = observe(edge + 1, ready)
         return pins, after, before if edge > 1 else dict.fromkeys(OUTPUTS, 0)
 
     yield step(reset=1)
@@ -123,8 +123,10 @@ def audit(rows):
     waiting = blocked = None
     for n, (pins, after, before) in enumerate(rows, 1):
         if pins["rst"]:
-            if any(before.values()) or any(after.values()):
-                raise ValueError(f"{n}: reset exposed a transfer")
+            # Synchronous reset cancels transfers even when the old head
+            # is still visible just before the edge.
+            if after != dict(ready_in=1, valid_out=0, seq_out=0, y=0):
+                raise ValueError(f"{n}: pipeline not empty after reset")
             cancelled += len(outstanding)
             outstanding.clear()
             waiting = blocked = None
