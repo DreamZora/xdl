@@ -1,6 +1,6 @@
 # N0 · tiny-tpu 参考环境
 
-[加速器计划](../../docs/npu-plan.md)的 N0 在 Verilator 5.048 下通过。复核对象为 [tinycomputers/tiny-tpu](https://github.com/tinycomputers/tiny-tpu/tree/910063ac2019e1ac8646d64ad176afd2c22a5d91) 的物理 4×4、权重驻留、有符号 INT8 乘数与 INT32 部分和。按[上游 MIT 许可](https://github.com/tinycomputers/tiny-tpu/blob/910063ac2019e1ac8646d64ad176afd2c22a5d91/LICENSE)保留来源。仓库只保存独立测试和[结果摘要](../../docs/measurements/tiny-tpu-n0.json)，运行时读取本地指定修订的原始文件。
+[加速器计划](../../docs/npu-plan.md)的 N0 在 Verilator 5.048 下通过。复核对象为 [tinycomputers/tiny-tpu](https://github.com/tinycomputers/tiny-tpu/tree/910063ac2019e1ac8646d64ad176afd2c22a5d91) 的物理 4×4、权重驻留、有符号 INT8 乘数与 INT32 部分和。按[上游 MIT 许可](https://github.com/tinycomputers/tiny-tpu/blob/910063ac2019e1ac8646d64ad176afd2c22a5d91/LICENSE)保留来源。本组保存独立测试和[结果摘要](../../docs/measurements/tiny-tpu-n0.json)，运行时读取本地指定修订的原始文件。
 
 ## 重放
 
@@ -64,4 +64,4 @@ with TemporaryDirectory() as tmp:
 PY
 ```
 
-该专项在 Icarus 的未知值处应以非零状态退出。N0 只签收上游参考环境和测试合同。XDL 版 PE、完整阵列、XDL 双格式 RTL 及网表仍按后续节点分别验收。
+该专项在 Icarus 的未知值处应以非零状态退出。N0 只签收上游参考环境和测试合同。[N1b.2 的单个 PE 和两种相邻连接](pe/README.md)已另行核对 XDL、两种 RTL 与两种网表。N2 将复用本组顶层参考轨迹验收完整阵列。

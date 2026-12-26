@@ -59,7 +59,7 @@ EOF
 
 [双 RTL 映射前置](docs/stage-rtl-map.md)、[展开限额复测](docs/scale-baseline.md)、[R4a AXI4-Lite](docs/stage-r4a.md)、[R4b 参数化互连](docs/stage-r4b.md)、[R4c 单时钟 MCU](docs/stage-r4c.md)、[R6a.1 机器态与同步陷阱](docs/stage-r6a1.md)、[R6a.2 中断驱动系统](docs/stage-r6a2.md)和 [8a 四种输出对照](docs/stage-8a.md)已完成。可[生成百实例互连](experiments/interconnect/README.md#从仓库根复测)、[运行七外设轮询固件](experiments/mcu/README.md#从仓库根复测)、[复测异常处理和 MRET](experiments/machine/README.md#从仓库根复测)、[对照中断与轮询](experiments/interrupts/README.md#从仓库根复测)或[复测千实例集中器](experiments/irq_scale/README.md#从仓库根复测)。
 
-**[N1b.1 同钟父子异步复位](docs/stage-n1b1.md)已验收，下一步按[路线图](docs/roadmap.md#实施顺序与依赖)做 N1b.2，复刻 tiny-tpu 处理单元和相邻两级。** 随后核对完整 4×4 顶层，再用 FIR、CORDIC、定点流水线和[游程编码器](docs/circuit-validation.md#专用加速电路基线)检验数值、时序和变长输出。
+**[N1b.2 处理单元与相邻两级](docs/stage-n1b2.md)已验收，下一步按[路线图](docs/roadmap.md#实施顺序与依赖)做 N2，复刻 tiny-tpu 完整 4×4 计算顶层。** 随后用 FIR、CORDIC、定点流水线和[游程编码器](docs/circuit-validation.md#专用加速电路基线)检验数值、时序和变长输出。
 
 [语言反馈清单](docs/language-feedback.md)跟踪 F01～F14。按[九类电路与两轮试验](docs/circuit-validation.md)检验普适性，8b 原生存储与 N3 分块卷积安排在两轮之间。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
 
