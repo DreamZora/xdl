@@ -15,6 +15,7 @@ mod orc;
 #[cfg(feature = "llvm-orc")]
 pub use orc::{Orc, OrcInputs, OrcTimings, OrcTrace};
 mod plan;
+mod ports;
 mod unknown;
 mod word;
 pub use events::{EventInterpreter, Observed};
@@ -106,6 +107,7 @@ struct Circuit<'a> {
     outputs: Vec<(&'a Signal, Id)>,
     program: Cow<'a, Program>,
     bank: Bank,
+    track_bits: bool,
     #[cfg(feature = "profile-replay")]
     profile: ReplayProfile,
 }
@@ -181,6 +183,11 @@ impl<'a> Interpreter<'a> {
     /// Arithmetic representation selected from this graph's maximum width.
     pub fn arithmetic(&self) -> &'static str {
         self.circuit.bank.name()
+    }
+
+    /// Whether this implicit plan propagates unknown bits from uninitialized RAM.
+    pub fn tracks_unknown(&self) -> bool {
+        self.circuit.track_bits
     }
 
     /// Number of numeric slots, including temporaries, inputs and state.
@@ -266,7 +273,7 @@ impl<'a> Interpreter<'a> {
             let pin = d.reset.as_ref().expect("validated synchronous reset");
             let reset = inputs[pin].is_one() == d.active_high;
             if self.initialized {
-                circuit.settle();
+                circuit.settle_implicit()?;
                 before = Some(circuit.observe(|c| capture(c, true)));
             } else {
                 first_reset(d, reset)?;
@@ -276,6 +283,15 @@ impl<'a> Interpreter<'a> {
             #[cfg(feature = "profile-replay")]
             let start = std::time::Instant::now();
             with_bank!(&mut circuit.bank, state => {
+                if !circuit.design.memories.is_empty() {
+                    state.commit_memories(circuit.design, &circuit.program, |_| Some(reset))?;
+                }
+                if circuit.track_bits {
+                    let (nodes, signals) = state.unknown.split_at_mut(circuit.program.external);
+                    for &(slot, initial, next) in &self.registers {
+                        signals[slot - nodes.len()].clone_from(&nodes[if reset { initial } else { next }]);
+                    }
+                }
                 let (nodes, signals) = state.values.split_at_mut(circuit.program.external);
                 for &(slot, initial, next) in &self.registers {
                     signals[slot - nodes.len()].clone_from(&nodes[if reset { initial } else { next }]);
@@ -287,7 +303,7 @@ impl<'a> Interpreter<'a> {
                 circuit.profile.commit += start.elapsed();
             }
         }
-        circuit.settle();
+        circuit.settle_implicit()?;
         Ok((before, circuit.observe(|c| capture(c, false))))
     }
 
@@ -347,7 +363,14 @@ impl<'a> Circuit<'a> {
             None => Cow::Owned(compile()?),
         };
         let mut bank = Bank::new(design, program.slots);
+        // Implicit replay requires an initial synchronous reset. With
+        // complete images all node inputs are then known by construction.
+        let track_bits = explicit_clocks || design.memories.iter().any(|m| m.initial.is_none());
         with_bank!(&mut bank, state => {
+            if track_bits {
+                state.init_unknown();
+            }
+            state.init_memories(design)?;
             for &id in &program.constants {
                 let Op::Const(value) = &design.nodes[id].op else { unreachable!() };
                 state.values[program.nodes[id]].load(value);
@@ -371,6 +394,7 @@ impl<'a> Circuit<'a> {
             outputs,
             program,
             bank,
+            track_bits,
             #[cfg(feature = "profile-replay")]
             profile: ReplayProfile::default(),
         })

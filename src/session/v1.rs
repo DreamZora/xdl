@@ -1,6 +1,6 @@
 //! One complete manifest per line. Only checked definitions survive a request.
 mod bundle;
-use super::parameters;
+use super::{images, parameters};
 use crate::{vectors, Files};
 pub use bundle::replay;
 use num_bigint::BigUint;
@@ -28,6 +28,8 @@ struct Request {
     libs: Vec<String>,
     #[serde(default)]
     timing: Vec<String>,
+    #[serde(default, deserialize_with = "images::deserialize")]
+    images: images::Paths,
     #[serde(default, deserialize_with = "parameters")]
     params: BTreeMap<String, BigUint>,
     #[serde(default)]
@@ -61,17 +63,17 @@ impl Request {
         }
         vectors::select_engine(req.engine.as_deref(), req.stimulus().is_some())?;
         for name in req.params.keys() {
-            let mut chars = name.chars();
-            if !chars
-                .next()
-                .is_some_and(|c| c == '_' || c.is_ascii_alphabetic())
-                || !chars.all(|c| c == '_' || c.is_ascii_alphanumeric())
-            {
+            if !images::identifier(name) {
                 return Err(format!("invalid parameter name {name:?}"));
             }
         }
         let mut inputs = BTreeSet::new();
-        for input in req.sources().chain(&req.timing).chain(req.stimulus()) {
+        for input in req
+            .sources()
+            .chain(&req.timing)
+            .chain(req.stimulus())
+            .chain(req.images.values())
+        {
             if input.is_empty() || input == "-" || !inputs.insert(input) {
                 return Err(format!("invalid or repeated file path {input:?}"));
             }
@@ -108,6 +110,7 @@ impl Request {
 struct Snapshot {
     sources: Texts,
     timing: Texts,
+    images: Texts,
     stimulus: Option<String>,
 }
 
@@ -117,6 +120,11 @@ impl Snapshot {
         Ok(Self {
             sources: req.sources().map(&mut load).collect::<Result<_, E>>()?,
             timing: req.timing.iter().map(&mut load).collect::<Result<_, E>>()?,
+            images: req
+                .images
+                .iter()
+                .map(|(name, path)| read(path).map(|text| (name.clone(), text)))
+                .collect::<Result<_, E>>()?,
             stimulus: req.stimulus().map(|p| read(p)).transpose()?,
         })
     }
@@ -132,7 +140,13 @@ impl Snapshot {
             .iter()
             .map(|(p, t)| (p.as_str(), t.as_str()))
             .collect();
-        let build = project.build_with_timing(&self.sources, &req.top, &req.params, &timing)?;
+        let build = project.build_with_images(
+            &self.sources,
+            &req.top,
+            &req.params,
+            &timing,
+            &self.images,
+        )?;
         let mut artifacts = serde_json::Map::new();
         let mut plan_reused = false;
         let result = (|| {
@@ -216,7 +230,7 @@ fn failure(code: &str, message: &str) -> Value {
 fn diagnostic(req: &Request, error: Error) -> Value {
     let mut reply = failure(error.code, &error.message);
     let d = &mut reply["diagnostic"];
-    d["primary"] = location(error.source.as_deref().unwrap_or(&req.top), error.at);
+    d["primary"] = location(images::source(&req.images, &req.top, &error), error.at);
     let context = error.context.unwrap_or_default();
     if let Some((file, at)) = &context.secondary {
         d["secondary"] = location(file, *at);
@@ -258,6 +272,11 @@ fn request(project: &mut Project, line: &[u8]) -> Reply {
     let mut trace = None;
     let fields = (|| {
         let req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
+        images::distinct(
+            &req.images,
+            req.sources().chain(&req.timing).chain(req.stimulus()),
+        )
+        .map_err(|e| failure("E_REQUEST", &e))?;
         let timing: BTreeSet<_> = req.timing.iter().map(String::as_str).collect();
         let mut selected = BTreeSet::new();
         let snapshot = Snapshot::load(&req, |name| {

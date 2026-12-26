@@ -32,6 +32,50 @@ pub struct Design {
     pub signals: Vec<Signal>,
     pub nodes: Vec<Node>,
     pub instances: Vec<Instance>,
+    pub memories: Vec<Memory>,
+}
+
+/// A checked single-clock memory. A missing write port denotes a ROM.
+/// Words are stored in address order. No image means uninitialized RAM.
+#[derive(Debug, Clone)]
+pub struct Memory {
+    pub name: String,
+    pub at: Span,
+    pub domain: String,
+    pub width: usize,
+    pub width_at: Span,
+    pub depth_at: Span,
+    pub depth: usize,
+    pub init_at: Option<Span>,
+    pub image: Option<String>,
+    pub initial: Option<std::sync::Arc<[BigUint]>>,
+    pub read: ReadPort,
+    pub write: Option<WritePort>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ReadMode {
+    Old,
+    New,
+    Now,
+}
+
+#[derive(Debug, Clone)]
+pub struct ReadPort {
+    pub name: String,
+    pub at: Span,
+    pub mode: ReadMode,
+    pub address: Id,
+    pub enable: Option<Id>,
+}
+
+#[derive(Debug, Clone)]
+pub struct WritePort {
+    pub at: Span,
+    pub address: Id,
+    pub data: Id,
+    pub enable: Id,
+    pub mask: Option<Id>,
 }
 
 /// A call site belongs to its caller. Node IDs refer to the caller's graph.
@@ -91,6 +135,7 @@ pub struct Signal {
 }
 #[derive(Debug, Clone)]
 pub enum Role {
+    Memory { index: usize },
     InstanceOutput,
     Input,
     Output { drive: Id },

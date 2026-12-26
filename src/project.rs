@@ -70,6 +70,8 @@ pub struct Build {
     pub rebuilt: Vec<String>,
     pub reused: Vec<String>,
     sources: BTreeMap<String, Arc<Source>>,
+    /// Explicit logical names and exact contents. No filesystem lookup in elaboration.
+    pub images: Arc<BTreeMap<String, String>>,
     // Keep exact constraint inputs with the immutable snapshot, even if a
     // later build only changed comments and produced the same Timing IR.
     pub(crate) external: Arc<Vec<(String, String)>>,
@@ -203,6 +205,10 @@ impl Build {
                 .sources
                 .get(&d.module)
                 .is_some_and(|s| Arc::ptr_eq(s, &old.sources[&d.module]))
+                && d.memories
+                    .iter()
+                    .filter_map(|m| m.image.as_ref())
+                    .all(|name| self.images.get(name) == old.images.get(name))
                 && d.instances.iter().all(|i| clean.contains(&i.definition))
             {
                 clean.insert(key.clone());
@@ -263,7 +269,20 @@ impl Project {
         params: &Params,
         files: &[(&str, &str)],
     ) -> Result<Build> {
-        self.build_inner(sources, top_path, params, files, None)
+        self.build_with_images(sources, top_path, params, files, &BTreeMap::new())
+    }
+
+    /// Provide one complete source, constraint and memory snapshot. Image keys
+    /// are logical identifiers from `init`, not paths resolved by the library.
+    pub fn build_with_images(
+        &mut self,
+        sources: &BTreeMap<String, String>,
+        top_path: &str,
+        params: &Params,
+        files: &[(&str, &str)],
+        images: &BTreeMap<String, String>,
+    ) -> Result<Build> {
+        self.build_inner(sources, top_path, params, files, images, None)
     }
 
     /// As build_with_timing, with separate clocks for hardware versus
@@ -276,7 +295,14 @@ impl Project {
         files: &[(&str, &str)],
     ) -> Result<(Build, BuildTimes)> {
         let mut times = BuildTimes::default();
-        let build = self.build_inner(sources, top_path, params, files, Some(&mut times))?;
+        let build = self.build_inner(
+            sources,
+            top_path,
+            params,
+            files,
+            &BTreeMap::new(),
+            Some(&mut times),
+        )?;
         Ok((build, times))
     }
 
@@ -286,11 +312,17 @@ impl Project {
         top_path: &str,
         params: &Params,
         files: &[(&str, &str)],
+        images: &BTreeMap<String, String>,
         profile: Option<&mut BuildTimes>,
     ) -> Result<Build> {
         let start = profile.as_ref().map(|_| Instant::now());
-        let mut next = Build::default();
         let old = self.previous.as_ref();
+        let mut next = Build {
+            images: old
+                .filter(|b| b.images.as_ref() == images)
+                .map_or_else(|| Arc::new(images.clone()), |b| b.images.clone()),
+            ..Build::default()
+        };
         next.index(sources, top_path, old)?;
         let clean = old.map(|b| next.unchanged(b)).unwrap_or_default();
         let mut walk = Walk {
@@ -486,6 +518,7 @@ impl Walk<'_> {
                 return Ok(symbol);
             }
         }
+        builder.images = Arc::clone(&self.next.images);
         builder.prepare(m)?;
         let mut requests = Vec::new();
         let mut names = BTreeMap::new();

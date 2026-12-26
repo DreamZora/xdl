@@ -1,10 +1,11 @@
 //! Direct RTL output for one checked hardware definition, including its child instances.
 mod clocks;
 mod mapping;
+mod memory;
 mod names;
 mod verilog;
 
-use crate::ir::{Bin, Design, Edge, Id, Op, Role, Signal};
+use crate::ir::{Bin, Design, Edge, Id, Op, ReadMode, Role, Signal};
 use crate::{Error, Result, Span};
 use mapping::Site;
 use names::ident;
@@ -80,6 +81,7 @@ fn render(
             ));
         }
     }
+    memory::check(d)?;
     let mut rtl = Rtl {
         text: String::new(),
         sites: trace.then(Vec::new),
@@ -102,6 +104,9 @@ fn render(
         }
     }
     rtl.instances(d);
+    for m in &d.memories {
+        rtl.memory(d, m);
+    }
     if let Some(latch) = &d.latch {
         rtl.latches(d, latch);
     } else {
@@ -184,24 +189,25 @@ impl Rtl {
             self.end_line(s.at);
         }
         self.text.push_str(");\n");
+        for m in &d.memories {
+            self.declare_memory(m);
+        }
         for s in &d.signals {
-            match s.role {
-                Role::Reg { .. } => {
-                    self.text.push_str("    reg ");
-                    self.declaration(s);
-                    self.text.push(';');
-                    self.end_line(s.at);
+            // Declare port results before lets and width-fixing wires use them.
+            let kind = match s.role {
+                Role::Memory { index } if d.memories[index].read.mode == ReadMode::Now => "wire",
+                Role::Reg { .. } | Role::Memory { .. } => "reg",
+                Role::InstanceOutput => "wire",
+                Role::SyncLevel { .. } => {
+                    self.declare_level(s);
+                    continue;
                 }
-                Role::SyncLevel { .. } => self.declare_level(s),
-                // Even a let or a width-fixing wire can read an instance output.
-                Role::InstanceOutput => {
-                    self.text.push_str("    wire ");
-                    self.declaration(s);
-                    self.text.push(';');
-                    self.end_line(s.at);
-                }
-                _ => {}
-            }
+                _ => continue,
+            };
+            write!(self.text, "    {kind} ").unwrap();
+            self.declaration(s);
+            self.text.push(';');
+            self.end_line(s.at);
         }
     }
 

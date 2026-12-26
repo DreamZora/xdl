@@ -79,6 +79,12 @@ impl Rtl {
                 pins.push((id, format!("{}${port}", instance.name)));
             }
         }
+        for m in &d.memories {
+            for (pin, id) in super::memory::pins(m) {
+                let role = if pin == "data" { "wdata" } else { pin };
+                pins.push((id, format!("{}${role}", m.name)));
+            }
+        }
         let mut counts = HashMap::new();
         for (id, owner) in destinations(d, &pins).into_iter().enumerate() {
             let node = &d.nodes[id];

@@ -85,6 +85,12 @@ impl Graph {
                     bindings.push((id, drive));
                 }
                 Role::Let { bind } => bindings.push((id, bind)),
+                Role::Memory { index } => {
+                    let read = &d.memories[index].read;
+                    if read.mode == crate::ir::ReadMode::Now {
+                        bindings.push((id, read.address));
+                    }
+                }
                 // Old state is a source, never follow next or reset.
                 Role::Reg { .. } | Role::SyncLevel { .. } | Role::InstanceOutput => (),
             }

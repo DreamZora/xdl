@@ -1,6 +1,6 @@
 //! Select a representation for the whole checked graph, including intermediate
 //! carries and concatenations. All expression IDs use the same representation.
-use super::{plan::Instruction, Design};
+use super::{memory::Memory, plan::Instruction, Design};
 use num_bigint::BigUint;
 use num_traits::{One, ToPrimitive, Zero};
 use std::ops::{Add, BitAnd, BitOr, BitXor, Shl};
@@ -48,7 +48,7 @@ macro_rules! with_bank {
 }
 pub(super) use with_bank;
 
-pub trait Word: Clone + Ord + Zero + One + From<bool> {
+pub trait Word: Clone + Ord + Zero + One + From<bool> + ToPrimitive {
     const MAX_BITS: usize;
     fn load(&mut self, value: &BigUint);
     fn store(&self, out: &mut BigUint);
@@ -129,8 +129,9 @@ impl Word for BigUint {
 
 pub(super) struct State<T> {
     pub values: Vec<T>,
-    // Only explicit events track uninitialized bits.
+    // Explicit events and programs with memories track uninitialized bits.
     pub unknown: Vec<T>,
+    pub(super) memories: Vec<Memory<T>>,
 }
 
 impl<T: Word> State<T> {
@@ -138,6 +139,7 @@ impl<T: Word> State<T> {
         Self {
             values: vec![T::zero(); count],
             unknown: Vec::new(),
+            memories: Vec::new(),
         }
     }
 
@@ -154,6 +156,10 @@ impl<T: Word> State<T> {
         for (id, &op) in code.iter().enumerate() {
             v[id] = match op {
                 Instruction::Copy(a) => v[a].clone(),
+                Instruction::Read(index, addr) => {
+                    let address = addr.map_or(0, |a| v[a].to_usize().unwrap_or(usize::MAX));
+                    self.memories[index].output(address).value
+                }
                 Instruction::Not(a) => v[a].is_zero().into(),
                 Instruction::Mux(c, a, b) => v[if v[c].is_zero() { b } else { a }].clone(),
                 Instruction::Slice(value, low, width) => v[value].slice(low, width),

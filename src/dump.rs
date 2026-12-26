@@ -2,10 +2,11 @@
 //! the top-level parameters and never depends on node numbering or source lines.
 mod project;
 
-use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Signal, Type};
+use crate::ir::{Bin, Design, Edge, Id, Op, ReadMode, ResetMode, Role, Signal, Type};
 use crate::Span;
 use num_bigint::BigUint;
 use serde_json::{json, Map, Number, Value};
+use sha2::{Digest, Sha256};
 
 pub(crate) fn location(at: Span) -> Value {
     json!({"line": at.line, "column": at.column, "end_column": at.end_column})
@@ -77,7 +78,66 @@ fn node(id: Id, ty: Type, at: Span, op: &Op) -> Value {
     entry
 }
 
-fn domains(design: &Design) -> Value {
+pub(crate) fn hex(bytes: impl IntoIterator<Item = u8>) -> String {
+    use std::fmt::Write;
+    let mut result = String::with_capacity(64);
+    for byte in bytes {
+        write!(result, "{byte:02x}").unwrap();
+    }
+    result
+}
+
+// Storage roots are local node IDs in the IR. Sidecars use stable reference
+// and source information instead. Neither format exposes the Vec index.
+pub(crate) fn memories(d: &Design, at: &str, pin: impl Fn(Id) -> Value) -> Value {
+    let mut result = Map::new();
+    for m in &d.memories {
+        let read = &m.read;
+        let mode = match read.mode {
+            ReadMode::Old => "read_old",
+            ReadMode::New => "read_new",
+            ReadMode::Now => "read_now",
+        };
+        let write = m.write.as_ref().map(|w| {
+            json!({
+                (at):location(w.at),
+                "address":pin(w.address), "data":pin(w.data), "enable":pin(w.enable),
+                "mask":w.mask.map(&pin)
+            })
+        });
+        // Lowest address first. Pad the most significant byte of each word
+        // with zero bits rather than hashing the spelling of a hex literal.
+        let initial_sha256 = m.initial.as_ref().map(|words| {
+            let mut hash = Sha256::new();
+            for word in words.iter() {
+                let mut bytes = word.to_bytes_le();
+                bytes.resize(m.width.div_ceil(8), 0);
+                hash.update(bytes);
+            }
+            hex(hash.finalize())
+        });
+        result.insert(
+            m.name.clone(),
+            json!({
+                (at):location(m.at), "kind":if m.write.is_some() {"ram"} else {"rom"},
+                "domain":m.domain, "width":m.width, "depth":m.depth,
+                "width_at":location(m.width_at), "depth_at":location(m.depth_at),
+                "address_width":d.nodes[read.address].ty.width(),
+                "image":m.image, "init_at":m.init_at.map(location),
+                "initial_sha256":initial_sha256,
+                "read":{
+                    (at):location(read.at), "mode":mode,
+                    "latency":usize::from(read.mode != ReadMode::Now),
+                    "result":read.name, "address":pin(read.address), "enable":read.enable.map(&pin)
+                },
+                "write":write
+            }),
+        );
+    }
+    Value::Object(result)
+}
+
+pub(crate) fn domains(design: &Design) -> Value {
     let mut result = Map::new();
     for (name, domain) in &design.domains {
         let mode = match domain.mode {
@@ -171,6 +231,10 @@ pub fn dump(design: &Design) -> Value {
         record["port_role"] = json!(port_role);
         match &s.role {
             Role::Input => record["role"] = json!("input"),
+            Role::Memory { index } => {
+                record["role"] = json!("read_port");
+                record["memory"] = json!(design.memories[*index].name);
+            }
             Role::InstanceOutput => record["role"] = json!("instance_output"),
             Role::Output { drive } => {
                 record["role"] = json!("output");
@@ -227,6 +291,9 @@ pub fn dump(design: &Design) -> Value {
     result["variant"] = json!("next");
     if !design.instances.is_empty() {
         result["instances"] = project::instances(design);
+    }
+    if !design.memories.is_empty() {
+        result["memories"] = memories(design, "at", Value::from);
     }
     result["signals"] = Value::Object(signals);
     result["nodes"] = Value::Array(nodes);

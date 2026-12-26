@@ -519,6 +519,41 @@ pub fn events(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>
     replay_events::<false>(design, EventInterpreter::new(design)?, reader, out)
 }
 
+/// Opt-in event observations expose each output's known mask without
+/// changing the existing null-or-integer expectation contract.
+pub fn events_known(
+    design: &Design,
+    reader: impl BufRead,
+    out: &mut Trace<impl Write>,
+) -> Result<()> {
+    let mut sim = EventInterpreter::new(design)?;
+    let outputs = Outputs::new(sim.outputs());
+    replay::<false, _>(design, reader, out, "event", |index, row: Event, line| {
+        if let Some(Pins(expected)) = &row.expect {
+            sim.validate_expected(expected)?;
+        }
+        let inputs = &row.inputs.0;
+        let bits = sim.event_bits(inputs)?;
+        if let Some(Pins(expected)) = &row.expect {
+            let actual: Vec<_> = outputs
+                .ports
+                .iter()
+                .map(|s| {
+                    let b = &bits[&s.name];
+                    (b.known.count_ones() == s.ty.width() as u64).then(|| b.value.clone())
+                })
+                .collect();
+            outputs.compare::<false, _>(design, index, None, inputs, &actual, expected)?;
+        }
+        let after: BTreeMap<_, _> = bits
+            .into_iter()
+            .map(|(name, b)| (name, json!({"value":b.value.json(),"known":b.known.json()})))
+            .collect();
+        encode(line, &json!({"event":index, "after":after}));
+        Ok(row.expect.is_some())
+    })
+}
+
 fn replay_events<const STRUCTURED: bool>(
     design: &Design,
     mut sim: EventInterpreter<'_>,

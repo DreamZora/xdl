@@ -1,5 +1,6 @@
 //! JSONL requests share the checked project, never simulation state.
 //! Each request supplies a complete override set and rereads every input.
+pub(crate) mod images;
 pub(crate) mod v1;
 use crate::Files;
 use num_bigint::BigUint;

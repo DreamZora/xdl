@@ -42,7 +42,7 @@ pub enum MemoryError {
 #[derive(Debug)]
 pub struct Memory<T> {
     words: Vec<Bits<T>>,
-    full: T,
+    pub(super) full: T,
     mode: Read,
     read_only: bool,
     q: Bits<T>,
@@ -130,6 +130,16 @@ impl<T: Word> Memory<T> {
             .unwrap_or_else(|| self.zero())
     }
 
+    fn sample(&self, address: Option<usize>) -> Bits<T> {
+        address.map_or_else(
+            || Bits {
+                value: T::zero(),
+                known: T::zero(),
+            },
+            |a| self.read(a),
+        )
+    }
+
     pub fn output(&self, address: usize) -> Bits<T> {
         if self.mode == Read::Now {
             self.read(address)
@@ -146,6 +156,23 @@ impl<T: Word> Memory<T> {
         read_addr: usize,
         enable: bool,
         write: Option<Write<T>>,
+    ) -> Result<(), MemoryError>
+    where
+        for<'b> &'b T: BitAnd<Output = T> + BitOr<Output = T> + BitXor<Output = T>,
+        T: BitOr<Output = T>,
+    {
+        self.edge_tracked(reset, Some(read_addr), enable, write, None)
+    }
+
+    // Inputs to the public standalone port are fully known. The interpreter
+    // also needs to store unknown data bits and sample unknown read addresses.
+    pub(super) fn edge_tracked(
+        &mut self,
+        reset: bool,
+        read_addr: Option<usize>,
+        enable: bool,
+        write: Option<Write<T>>,
+        data_unknown: Option<&T>,
     ) -> Result<(), MemoryError>
     where
         for<'b> &'b T: BitAnd<Output = T> + BitOr<Output = T> + BitXor<Output = T>,
@@ -169,17 +196,21 @@ impl<T: Word> Memory<T> {
             return Ok(());
         }
         if self.mode == Read::Old && enable {
-            self.q = self.read(read_addr);
+            self.q = self.sample(read_addr);
         }
         if let Some(w) = write {
             if let Some(cell) = self.words.get_mut(w.address) {
                 let keep = &self.full ^ &w.mask;
-                cell.value = (&cell.value & &keep) | (&w.data & &w.mask);
-                cell.known = &cell.known | &w.mask;
+                let known = match data_unknown {
+                    Some(unknown) if !unknown.is_zero() => &w.mask & &(&self.full ^ unknown),
+                    _ => w.mask,
+                };
+                cell.value = (&cell.value & &keep) | (&w.data & &known);
+                cell.known = (&cell.known & &keep) | known;
             }
         }
         if self.mode == Read::New && enable {
-            self.q = self.read(read_addr);
+            self.q = self.sample(read_addr);
         }
         Ok(())
     }

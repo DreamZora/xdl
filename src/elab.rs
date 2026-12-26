@@ -2,6 +2,7 @@
 mod clocks;
 mod expr;
 mod instances;
+mod memory;
 
 use crate::ir::{Design, Id, Op, Role, Signal, Type};
 use crate::syntax::{self, Binding, Expr, Module, Name};
@@ -22,6 +23,7 @@ pub fn build(
 
 pub(crate) struct Builder {
     pub(crate) design: Design,
+    pub(crate) images: std::sync::Arc<BTreeMap<String, String>>,
     names: BTreeMap<String, Span>,
     constants: BTreeMap<String, BigUint>,
     index: BTreeMap<String, usize>,
@@ -89,7 +91,9 @@ impl Builder {
                 signals: vec![],
                 nodes: vec![],
                 instances: vec![],
+                memories: vec![],
             },
+            images: Default::default(),
             names: BTreeMap::new(),
             constants: BTreeMap::new(),
             index: BTreeMap::new(),
@@ -240,14 +244,17 @@ impl Builder {
             }
         }
         self.levels(m)?;
+        let mut memories = memory::Ports::collect(self, m)?;
         // Only ownership is visible ahead of a let. Preserve normal declaration
         // order inside the block while diagnosing crossings in either order.
         if self.design.domains.len() > 1 {
             for block in &m.blocks {
                 if let Some(domain) = &block.domain {
                     for binding in &block.bindings {
-                        let Binding::Let(name, _) = binding else {
-                            continue;
+                        let name = match binding {
+                            Binding::Let(name, _) => name,
+                            Binding::Read(read) => &read.name,
+                            Binding::Instance(_) => continue,
                         };
                         self.let_domains
                             .insert(name.text.clone(), domain.text.clone());
@@ -281,6 +288,7 @@ impl Builder {
                         let bind = self.expr(expr, None)?.node(expr.at)?;
                         self.signal(name, self.design.nodes[bind].ty, Role::Let { bind })?;
                     }
+                    Binding::Read(read) => memories.read(self, read)?,
                     Binding::Instance(call) => {
                         let &(symbol, child) = children.get(&call.name.text).ok_or_else(|| {
                             let name = &call.module.text;
@@ -314,6 +322,10 @@ impl Builder {
                     }
                 }
             }
+            for write in &block.writes {
+                memories.write(self, write)?;
+            }
+            memories.finish_block(&mut self.design, block)?;
             for (name, expr) in &block.next {
                 self.assign(name, expr, true)?;
             }

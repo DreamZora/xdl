@@ -39,6 +39,15 @@ impl<T: Word> State<T> {
         for (id, &op) in code.iter().enumerate() {
             x[id] = match op {
                 Instruction::Copy(a) => x[a].clone(),
+                Instruction::Read(index, addr) => {
+                    let bank = &self.memories[index];
+                    if addr.is_some_and(|a| !x[a].is_zero()) {
+                        bank.full.clone()
+                    } else {
+                        let address = addr.map_or(0, |a| v[a].to_usize().unwrap_or(usize::MAX));
+                        &bank.full ^ &bank.output(address).known
+                    }
+                }
                 Instruction::Not(a) => x[a].clone(),
                 Instruction::Slice(value, low, width) => x[value].slice(low, width),
                 Instruction::Mux(c, a, b) if x[c].is_zero() => {

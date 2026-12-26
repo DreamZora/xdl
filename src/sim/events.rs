@@ -1,6 +1,6 @@
 //! Ordered input changes. Each row describes one instant, including all clocks.
 //! Sample every affected storage element before committing any of their values.
-use super::{with_bank, word::State, Bank, Circuit, Values, Word};
+use super::{memory::Bits, with_bank, word::State, Bank, Circuit, Values, Word};
 use crate::ir::{Design, Domain, Edge, Id, ResetMode, Role, Signal};
 use crate::{Error, Result};
 use num_bigint::BigUint;
@@ -80,6 +80,8 @@ pub struct EventInterpreter<'a> {
     domains: Vec<&'a Domain>,
     clocks: Vec<Clock>,
     regs: Vec<Register>,
+    memory_domains: Vec<usize>,
+    observed: bool,
     // The last observation is also the stored output of a closed latch.
     slots: Vec<Option<BigUint>>,
 }
@@ -95,7 +97,6 @@ impl<'a> EventInterpreter<'a> {
         cache: Option<&'a super::ProgramCache>,
     ) -> Result<Self> {
         let mut circuit = Circuit::new(design, true, cache)?;
-        with_bank!(&mut circuit.bank, state => state.init_unknown());
         // A domain may contain only combinational drives. Like the RTL
         // backend, instantiate a reset chain only if there is state to reset.
         let mut domains = Vec::new();
@@ -139,10 +140,22 @@ impl<'a> EventInterpreter<'a> {
             }
             with_bank!(&mut circuit.bank, state => state.uninitialized(slot, signal.ty.width()));
         }
+        let memory_domains = design
+            .memories
+            .iter()
+            .map(|m| {
+                *indices.entry(&m.domain).or_insert_with(|| {
+                    domains.push(&design.domains[&m.domain]);
+                    domains.len() - 1
+                })
+            })
+            .collect();
         let slots = vec![None; circuit.outputs.len()];
         Ok(Self {
             circuit,
             regs,
+            memory_domains,
+            observed: false,
             slots,
             clocks: vec![Clock::default(); domains.len()],
             domains,
@@ -173,6 +186,26 @@ impl<'a> EventInterpreter<'a> {
             .collect())
     }
 
+    /// Advance exactly one event and preserve each output's known-bit mask.
+    /// A 1 in the mask means the corresponding bit of the value is known.
+    /// Unknown positions have canonical zero data. A latch that has never
+    /// opened has no known bits, even when its combinational driver is known.
+    pub fn event_bits(&mut self, inputs: &Values) -> Result<BTreeMap<String, Bits<BigUint>>> {
+        self.event_slots(inputs)?;
+        Ok(
+            with_bank!(&self.circuit.bank, state => self.circuit.outputs.iter().map(|&(s, slot)| {
+            let bits = if self.observed {
+                let full = (BigUint::one() << s.ty.width()) - 1u32;
+                let known = full ^ state.unknown[slot].snapshot();
+                Bits { value: state.values[slot].snapshot() & &known, known }
+            } else {
+                Bits { value: BigUint::ZERO, known: BigUint::ZERO }
+            };
+            (s.name.clone(), bits)
+        }).collect()),
+        )
+    }
+
     /// Borrow the current observation in [Self::outputs] order. A port with
     /// any unknown bit is `None`. A closed latch retains its last observation.
     pub fn event_slots(&mut self, inputs: &Values) -> Result<&[Option<BigUint>]> {
@@ -190,12 +223,18 @@ impl<'a> EventInterpreter<'a> {
             .zip(&self.domains)
             .map(|(clock, domain)| clock.advance(domain, inputs))
             .collect::<Result<Vec<_>>>()?;
-        self.clocks = clocks;
-
         circuit.drive(inputs);
         circuit.settle_tracked();
-        let changed =
-            with_bank!(&mut circuit.bank, state => state.commit_events(&self.regs, &actions));
+        let changed = with_bank!(&mut circuit.bank, state => {
+            let memory_changed = state.commit_memories(circuit.design, &circuit.program, |i| match actions[self.memory_domains[i]] {
+                Action::Hold => None,
+                Action::Reset => Some(true),
+                Action::Capture => Some(false),
+            })?;
+            state.commit_events(&self.regs, &actions) || memory_changed
+        });
+        self.clocks = clocks;
+        self.observed = true;
         if changed {
             circuit.settle_tracked();
         }

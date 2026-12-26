@@ -82,3 +82,57 @@ fn concat_preserves_mux_and_mask_widths_after_slicing() {
     );
     assert!(!emit(&d, "v", false).unwrap().contains("'("));
 }
+
+#[test]
+fn masked_forwarding_reuses_the_only_array_read() {
+    let source = include_str!("../../examples/storage/ram.xdl")
+        .replace("rising(clk) reset high(rst)", "falling(clk) reset low(rst)")
+        .replace("read_old", "read_new")
+        .replace("cells, raddr", "cells, raddr +% 1")
+        .replace("waddr, wdata", "waddr, wdata -% 1");
+    let d = design(&source);
+    for target in ["v", "sv"] {
+        let rtl = emit(&d, target, true).unwrap();
+        assert!(rtl.contains("reg [7:0] cells [0:4];  // xdl:9:13"));
+        assert!(!rtl.contains("initial"));
+        assert_eq!(rtl.matches("always @(negedge clk)").count(), 2);
+        assert!(rtl.contains("if (!rst) result <= 8'd0;"));
+        assert!(rtl.contains("rst && xdl$cells$ram$we && (xdl$cells$ram$wa < 3'd5)"));
+        assert_eq!(rtl.matches("cells[").count(), 2); // one read plus one bit write
+        assert!(rtl.contains("xdl$cells$ram$word & ~xdl$cells$ram$mask"));
+        if target == "v" {
+            assert!(rtl.contains("wire [2:0] cells$ra$add = (raddr + 3'd1);"));
+            assert!(rtl.contains("wire [7:0] cells$wdata$sub = (wdata - 8'd1);"));
+        }
+    }
+}
+
+#[test]
+fn initialized_rom_is_self_contained_and_escapes_keywords() {
+    let source = "module T(in clk: clock, in a: uint[1] @core, out q: uint[8] @core) {
+        domain core = rising(clk) reset none
+        sync core {
+            rom table: uint[8] depth 2 init image
+            port output = read_now(table, a)
+            drive q = output
+        }
+    }";
+    let build = crate::project::Project::default()
+        .build_with_images(
+            &[("T.xdl".into(), source.into())].into(),
+            "T.xdl",
+            &Default::default(),
+            &[],
+            &[("image".into(), "0a\nff\n".into())].into(),
+        )
+        .unwrap();
+    for target in ["v", "sv"] {
+        let rtl = build.rtl(target, false, false).unwrap();
+        assert!(rtl.contains(r"reg [7:0] \table  [0:1];"));
+        assert!(rtl.contains(r"\table [0] = 8'ha;"));
+        assert!(rtl.contains(r"\table [1] = 8'hff;"));
+        assert!(rtl.contains(r"xdl$table$rom$word = \table [xdl$table$rom$ra];"));
+        assert!(rtl.contains(r"assign \output  = xdl$table$rom$word;"));
+        assert!(!rtl.contains("always") && !rtl.contains("$readmem"));
+    }
+}

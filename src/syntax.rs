@@ -82,11 +82,40 @@ pub struct Instance {
     pub inputs: Vec<(Name, Expr)>,
 }
 
+#[derive(Debug)]
+pub struct Memory {
+    pub name: Name,
+    pub read_only: bool,
+    pub ty: Type,
+    pub depth: Expr,
+    pub image: Option<Name>,
+}
+
+#[derive(Debug)]
+pub struct ReadPort {
+    pub name: Name,
+    pub memory: Name,
+    pub at: Span,
+    pub mode: crate::ir::ReadMode,
+    pub address: Expr,
+    pub enable: Option<Expr>,
+}
+
+#[derive(Debug)]
+pub struct WritePort {
+    pub memory: Name,
+    pub address: Expr,
+    pub data: Expr,
+    pub enable: Expr,
+    pub mask: Option<Expr>,
+}
+
 /// Preserve source order so a later binding can read an earlier instance output.
 #[derive(Debug)]
 pub enum Binding {
     Let(Name, Expr),
     Instance(Instance),
+    Read(ReadPort),
 }
 
 #[derive(Debug)]
@@ -94,7 +123,9 @@ pub struct Block {
     pub domain: Option<Name>,
     pub regs: Vec<Reg>,
     pub levels: Vec<(Name, Name)>,
+    pub memories: Vec<Memory>,
     pub bindings: Vec<Binding>,
+    pub writes: Vec<WritePort>,
     pub next: Vec<(Name, Expr)>,
     pub drives: Vec<(Name, Expr)>,
     pub end: Span,

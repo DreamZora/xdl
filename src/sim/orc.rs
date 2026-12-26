@@ -25,6 +25,18 @@ pub struct OrcTimings {
 }
 
 pub(super) fn check_width(design: &crate::ir::Design) -> Result<()> {
+    if let Some(memory) = design.memories.first() {
+        let mut error = Error::new(
+            memory.at,
+            "E_TARGET",
+            format!(
+                "LLVM ORC does not support memory {}. Use the interpreter",
+                memory.name
+            ),
+        );
+        error.source = Some(design.source.clone());
+        return Err(error);
+    }
     let types = design
         .signals
         .iter()

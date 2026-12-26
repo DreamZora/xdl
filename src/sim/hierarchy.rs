@@ -2,7 +2,7 @@
 //! Only the execution model expands. The project retains shared definitions.
 
 use super::SimulationPlan;
-use crate::ir::{Design, Id, Instance, Node, Op, Role, Signal};
+use crate::ir::{Design, Id, Instance, Memory, Node, Op, ReadMode, Role, Signal};
 use crate::project::Build;
 use crate::{Error, Result};
 use std::collections::{BTreeMap, BTreeSet};
@@ -79,6 +79,7 @@ impl Build {
             signals: vec![],
             nodes: vec![],
             instances: vec![],
+            memories: vec![],
         };
         let mut registers = vec![];
         let mut stack = vec![Frame::new(top, String::new(), None)];
@@ -142,8 +143,11 @@ impl Build {
                     "hierarchy requires combinational or single-clock definitions",
                 ));
             }
-            let mut records = 1usize + d.nodes.len() + d.signals.len();
+            let mut records = 1usize + d.nodes.len() + d.signals.len() + d.memories.len();
             let mut names = d.signals.iter().map(|s| s.name.len()).sum::<usize>();
+            for memory in &d.memories {
+                names = names.saturating_add(memory.name.len() + memory.read.name.len());
+            }
             for node in &d.nodes {
                 // After inlining the top source path would mask the actual
                 // definition of any out-of-range child operation.
@@ -218,6 +222,17 @@ impl<'a> Frame<'a> {
     }
 
     fn connect(self, parent: Option<&Frame<'_>>, model: &mut Design, registers: &mut Vec<Signal>) {
+        let first = model.memories.len();
+        for source in &self.design.memories {
+            let mut memory = source.clone();
+            memory.name.insert_str(0, &self.prefix);
+            memory.read.name.insert_str(0, &self.prefix);
+            if self.caller.is_some() {
+                memory.domain = model.domains.keys().next().expect("checked domain").clone();
+            }
+            remap_ports(&mut memory, &self.ids);
+            model.memories.push(memory);
+        }
         for s in &self.design.signals {
             let role = match &s.role {
                 // Child data ports are wires. Control bindings use the single
@@ -242,6 +257,9 @@ impl<'a> Frame<'a> {
                 },
                 // The child's output binding already supplies "instance.port".
                 Role::InstanceOutput => continue,
+                Role::Memory { index } => Role::Memory {
+                    index: first + *index,
+                },
                 Role::Let { bind } => Role::Let {
                     bind: self.ids[*bind],
                 },
@@ -274,6 +292,19 @@ impl<'a> Frame<'a> {
     }
 }
 
+// Renumber every sampled operand both on inlining and after a forward
+// connection changes evaluation order. Only asynchronous reads form a wire.
+fn remap_ports(memory: &mut Memory, ids: &[Id]) {
+    memory.read.address = ids[memory.read.address];
+    memory.read.enable = memory.read.enable.map(|id| ids[id]);
+    if let Some(write) = &mut memory.write {
+        write.address = ids[write.address];
+        write.data = ids[write.data];
+        write.enable = ids[write.enable];
+        write.mask = write.mask.map(|id| ids[id]);
+    }
+}
+
 /// Order the flattened expressions, including aliases for child data ports.
 /// The original design, instance names and per-instance register order are
 /// unchanged. Both clock modes use the resulting dependency-first model.
@@ -283,6 +314,10 @@ fn schedule(model: &mut Design) -> Result<()> {
         .iter()
         .filter_map(|s| match s.role {
             Role::Let { bind } => Some((s.name.as_str(), bind)),
+            Role::Memory { index } => {
+                let read = &model.memories[index].read;
+                (read.mode == ReadMode::Now).then_some((s.name.as_str(), read.address))
+            }
             _ => None,
         })
         .collect();
@@ -314,6 +349,9 @@ fn schedule(model: &mut Design) -> Result<()> {
             }
             _ => (),
         }
+    }
+    for memory in &mut model.memories {
+        remap_ports(memory, &target);
     }
     for node in &mut model.nodes {
         match &mut node.op {

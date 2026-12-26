@@ -140,6 +140,7 @@ impl<'a> PrimaryClock<'a> {
                 Role::Input => "input",
                 Role::Output { .. } => "output",
                 Role::Let { .. } => "combinational binding",
+                Role::Memory { .. } => "memory read port",
                 Role::InstanceOutput => "instance output",
                 Role::Reg { .. } => "register",
                 Role::SyncLevel { .. } => "synchronizer",
@@ -232,6 +233,7 @@ mod tests {
             }],
             nodes: vec![],
             instances: vec![],
+            memories: vec![],
         }
     }
 

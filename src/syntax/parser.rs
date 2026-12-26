@@ -1,3 +1,4 @@
+mod memory;
 mod timing;
 pub use timing::parse_timing;
 
@@ -135,7 +136,9 @@ impl<'a> Parser<'a> {
                 domain: None,
                 regs: vec![],
                 levels: vec![],
+                memories: vec![],
                 bindings: self.bindings()?,
+                writes: vec![],
                 next: vec![],
                 drives: self.equations("follow")?,
                 end: self.here().at,
@@ -305,7 +308,9 @@ impl<'a> Parser<'a> {
             self.need("=")?;
             levels.push((name, self.name()?));
         }
+        let memories = self.memories(domain.is_some())?;
         let bindings = self.bindings()?;
+        let writes = self.writes()?;
         let next = self.equations("next")?;
         let drives = self.equations("drive")?;
         let end = self.here().at;
@@ -316,7 +321,9 @@ impl<'a> Parser<'a> {
             domain,
             regs,
             levels,
+            memories,
             bindings,
+            writes,
             next,
             drives,
             end,
@@ -325,12 +332,14 @@ impl<'a> Parser<'a> {
 
     fn bindings(&mut self) -> Result<Vec<Binding>> {
         let mut bindings = vec![];
-        while matches!(self.here().text, "let" | "inst") {
+        while matches!(self.here().text, "let" | "inst" | "port") {
             let keyword = self.take();
             let name = self.name()?;
             self.need("=")?;
             if keyword.text == "let" {
                 bindings.push(Binding::Let(name, self.expr()?));
+            } else if keyword.text == "port" {
+                bindings.push(Binding::Read(self.read_port(name)?));
             } else {
                 let module = self.name()?;
                 let params = if self.eat("[") {

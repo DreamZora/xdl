@@ -6,6 +6,8 @@ use std::collections::BTreeMap;
 #[derive(Clone, Copy, Debug)]
 pub(super) enum Instruction {
     Copy(Id),
+    // None reads the result register. Now depends on its address slot.
+    Read(usize, Option<Id>),
     Not(Id),
     Mux(Id, Id, Id),
     Slice(Id, usize, usize),
@@ -64,7 +66,7 @@ impl Program {
             }
         }
         let mut constants = Vec::new();
-        let mut ops = 0;
+        let mut ops = design.memories.len();
         for (id, node) in design.nodes.iter().enumerate() {
             check_width(node)?;
             match node.op {
@@ -77,7 +79,7 @@ impl Program {
         let mut slots = external;
         for signal in storage(design, explicit) {
             // Tag input and register positions beyond the source node IDs.
-            names.insert(signal.name.as_str(), n + (slots - external));
+            names.insert(signal.name.as_str(), n + slots);
             slots += 1;
         }
 
@@ -86,7 +88,30 @@ impl Program {
             nodes[id] = ops + i;
         }
         let mut code = Vec::with_capacity(ops);
-        for (id, node) in design.nodes.iter().enumerate() {
+        // Insert one read per port. Synchronous outputs are independent of
+        // the address until the active edge. An asynchronous output must be
+        // resampled after evaluating its address, before any consumers run.
+        let mut reads = Vec::with_capacity(design.memories.len());
+        for (index, memory) in design.memories.iter().enumerate() {
+            let address =
+                (memory.read.mode == crate::ir::ReadMode::Now).then_some(memory.read.address);
+            reads.push((address, index));
+        }
+        reads.sort_unstable();
+        let mut reads = reads.into_iter().peekable();
+        for id in 0..=n {
+            while let Some(&(address, index)) = reads.peek() {
+                if address.is_some_and(|address| address >= id) {
+                    break;
+                }
+                let name = &design.memories[index].read.name;
+                names.insert(name.as_str(), n + code.len());
+                code.push(Instruction::Read(index, address.map(|a| nodes[a])));
+                reads.next();
+            }
+            let Some(node) = design.nodes.get(id) else {
+                break;
+            };
             let width = node.ty.width();
             let operation = match &node.op {
                 Op::Const(_) => continue,
@@ -95,7 +120,7 @@ impl Program {
                         Error::new(node.at, "E_IR", format!("unresolved reference {name}"))
                     })?;
                     let slot = if target >= n {
-                        external + (target - n)
+                        target - n
                     } else if target < id {
                         nodes[target]
                     } else {
@@ -131,6 +156,13 @@ impl Program {
             };
             nodes[id] = code.len();
             code.push(operation);
+        }
+        if let Some((_, index)) = reads.next() {
+            return Err(Error::new(
+                design.memories[index].read.at,
+                "E_IR",
+                "invalid memory read address",
+            ));
         }
         debug_assert_eq!(code.len(), ops);
         Ok(Self {

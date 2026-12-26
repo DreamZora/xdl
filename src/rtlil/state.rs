@@ -4,11 +4,11 @@ use crate::Span;
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
 
-struct Clock {
-    input: String,
-    rising: bool,
-    reset: Option<String>,
-    high: bool,
+pub(super) struct Clock {
+    pub(super) input: String,
+    pub(super) rising: bool,
+    pub(super) reset: Option<String>,
+    pub(super) high: bool,
     asynchronous: bool,
 }
 
@@ -19,12 +19,12 @@ fn polarity(high: bool) -> char {
         'N'
     }
 }
-fn flag(high: bool) -> String {
+pub(super) fn flag(high: bool) -> String {
     format!("1'{}", u8::from(high))
 }
 
 impl Writer<'_> {
-    fn flop(&mut self, at: Span, clk: &Clock, q: &Sig, d: &Sig, init: &BigUint) {
+    pub(super) fn flop(&mut self, at: Span, clk: &Clock, q: &Sig, d: &Sig, init: &BigUint) {
         let edge = polarity(clk.rising);
         if self.gates {
             for i in 0..q.width {
@@ -123,6 +123,10 @@ impl Writer<'_> {
             let mut fields = &[][..];
             match &s.role {
                 Role::Input | Role::InstanceOutput => continue,
+                Role::Memory { index } => {
+                    self.memory(&d.memories[*index], nodes, clock(), &q);
+                    continue;
+                }
                 Role::Let { bind } => self.connect(&q, &nodes[*bind].text),
                 Role::Output { drive } => {
                     if let Some(latch) = &d.latch {

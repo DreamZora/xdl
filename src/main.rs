@@ -3,6 +3,7 @@ mod vectors;
 mod verify_map;
 use num_bigint::BigUint;
 use serde_json::{json, Value};
+use session::images;
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs;
@@ -17,18 +18,20 @@ const USAGE: &str =
                 [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
                 [--sim-rtl] [--no-source-comments]
        xdl FILE [OPTIONS] --sim VECTORS.jsonl [--engine interpreter|orc] [--batch-size N]
-       xdl FILE [OPTIONS] --events EVENTS.jsonl [--batch-size N]
-       xdl FILE [--lib FILE]... [--timing FILE.xdlt]... --session
+       xdl FILE [OPTIONS] --events EVENTS.jsonl [--known-bits] [--batch-size N]
+       xdl FILE [--lib FILE]... [--timing FILE.xdlt]... [--image NAME=FILE]... --session
        xdl --session-v1
        xdl --replay-bundle FILE [--verify-files]
-OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--timing FILE.xdlt]...
+OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--timing FILE.xdlt]... [--image NAME=FILE]...
+--image binds init NAME to one hex word per line, in address order.
+Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 --emit map traces both RTL dialects. --emit netmap adds word and gate RTLIL.
 --verify-map checks a saved map against the current project and options.
 --verify-sv, --verify-v, --verify-rtlil and --verify-gates also compare files.
 --session-v1 reads one complete request per line, e.g.
   {\"version\":1,\"top\":\"Top.xdl\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
 Only version and top are required. Use events instead of sim for explicit clock levels.
-capture=true embeds source, timing and stimulus files on failure. seed records a u64.
+capture=true embeds source, timing, image and stimulus files on failure. seed records a u64.
 --replay-bundle reads a saved bundle object without the project. --verify-files also
 checks the current inputs against the snapshot. Exit 0 means the failure reproduced.
 --session accepts one JSON object per line with optional params, emit (default check)
@@ -40,26 +43,26 @@ two-state samples (up to 128 bits, combinational or one synchronous reset domain
 --batch-size N groups up to N results per write (default 1). A full buffer,
 EOF or a failing input flushes earlier results. Use 1 for request/reply.
 --sim assumes one active edge and allows before. --events requires all clock levels
-and allows null for unknown outputs. --sim-rtl allows behavioral dual-edge RTL.";
+and allows null for unknown outputs. --known-bits reports per-bit knowledge with --events. --sim-rtl allows behavioral dual-edge RTL.";
 
 // Canonical paths alone do not catch multiple hard links to one input.
-fn same_file(a: &str, b: &str) -> io::Result<bool> {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::MetadataExt;
-        let (a, b) = (fs::metadata(a)?, fs::metadata(b)?);
-        Ok(a.dev() == b.dev() && a.ino() == b.ino())
-    }
-    #[cfg(not(unix))]
-    {
-        Ok(fs::canonicalize(a)? == fs::canonicalize(b)?)
-    }
+#[cfg(unix)]
+fn file_id(path: &str) -> io::Result<(u64, u64)> {
+    use std::os::unix::fs::MetadataExt;
+    let file = fs::metadata(path)?;
+    Ok((file.dev(), file.ino()))
+}
+
+#[cfg(not(unix))]
+fn file_id(path: &str) -> io::Result<std::path::PathBuf> {
+    fs::canonicalize(path)
 }
 
 struct Files {
     top: String,
     libraries: Vec<String>,
     timing: BTreeSet<String>,
+    images: images::Paths,
 }
 
 fn read_source(path: &str) -> Result<String, String> {
@@ -68,7 +71,7 @@ fn read_source(path: &str) -> Result<String, String> {
 
 impl Files {
     fn diagnostic(&self, e: xdl::Error) -> String {
-        let path = e.source.as_deref().unwrap_or(&self.top);
+        let path = images::source(&self.images, &self.top, &e);
         format!(
             "{path}:{}:{}: {}: {} (end column {})",
             e.at.line, e.at.column, e.code, e.message, e.at.end_column
@@ -84,6 +87,8 @@ impl Files {
         project: &mut Project,
         params: &BTreeMap<String, BigUint>,
     ) -> Result<Build, String> {
+        images::distinct(&self.images, self.sources().chain(&self.timing))
+            .map_err(|e| format!("E_IMAGE: {e}"))?;
         let mut sources = BTreeMap::new();
         for path in self.sources() {
             if sources.insert(path.clone(), read_source(path)?).is_some() {
@@ -103,8 +108,13 @@ impl Files {
             .values()
             .map(|(file, text)| (*file, text.as_str()))
             .collect();
+        let images = self
+            .images
+            .iter()
+            .map(|(name, file)| read_source(file).map(|text| (name.clone(), text)))
+            .collect::<Result<_, _>>()?;
         project
-            .build_with_timing(&sources, &self.top, params, &files)
+            .build_with_images(&sources, &self.top, params, &files, &images)
             .map_err(|e| self.diagnostic(e))
     }
 
@@ -168,6 +178,7 @@ impl Files {
         build: &Build,
         orc: bool,
         (events, file): (bool, String),
+        known_bits: bool,
         batch: NonZeroUsize,
     ) -> Result<ExitCode, String> {
         let (reader, interactive): (Box<dyn io::BufRead>, bool) = if file == "-" {
@@ -191,7 +202,9 @@ impl Files {
                 expanded = build.simulation_design().map_err(|e| self.diagnostic(e))?;
                 &expanded
             };
-            if events {
+            if known_bits {
+                vectors::events_known(graph, reader, &mut stdout)
+            } else if events {
                 vectors::events(graph, reader, &mut stdout)
             } else {
                 vectors::run(graph, reader, &mut stdout)
@@ -254,10 +267,12 @@ fn run() -> Result<ExitCode, String> {
     let mut engine = None;
     let mut batch = None;
     let mut sim_rtl = false;
+    let mut known_bits = false;
     let mut comments = true;
     let mut params = BTreeMap::new();
     let mut timing = BTreeSet::new();
     let mut libraries = Vec::new();
+    let mut images = images::Paths::new();
     let mut session = false;
     while let Some(arg) = args.next() {
         let mut take = || {
@@ -282,6 +297,13 @@ fn run() -> Result<ExitCode, String> {
                 }
             }
             "--lib" => libraries.push(take()?),
+            "--image" => {
+                let item = take()?;
+                let (name, path) = item
+                    .split_once('=')
+                    .ok_or("E_IMAGE: expected NAME=FILE after --image")?;
+                images::add(&mut images, name, path).map_err(|e| format!("E_IMAGE: {e}"))?;
+            }
             "--session" if !session => session = true,
             "--timing" => {
                 timing.insert(take()?);
@@ -310,6 +332,7 @@ fn run() -> Result<ExitCode, String> {
                 }
                 vectors = Some((arg == "--events", take()?));
             }
+            "--known-bits" if !known_bits => known_bits = true,
             "--sim-rtl" => sim_rtl = true,
             "--no-source-comments" => comments = false,
             "-P" => {
@@ -339,6 +362,9 @@ fn run() -> Result<ExitCode, String> {
         }
     }
     let orc = vectors::select_engine(engine.as_deref(), vectors.is_some())?;
+    if known_bits && (!matches!(&vectors, Some((true, _))) || orc) {
+        return Err("--known-bits requires --events with the interpreter".into());
+    }
     if batch.is_some() && vectors.is_none() {
         return Err("--batch-size requires --sim or --events".into());
     }
@@ -361,6 +387,7 @@ fn run() -> Result<ExitCode, String> {
         top: source.ok_or(USAGE)?,
         libraries,
         timing,
+        images,
     };
     if session {
         if vectors.is_some()
@@ -371,7 +398,7 @@ fn run() -> Result<ExitCode, String> {
             || !params.is_empty()
         {
             return Err(
-                "--session accepts only --lib and --timing. Pass params and emit in each request"
+                "--session accepts only --lib, --timing and --image. Pass params and emit in each request"
                     .into(),
             );
         }
@@ -389,6 +416,18 @@ fn run() -> Result<ExitCode, String> {
     if matches!(target, "ir" | "signature" | "timing") && !comments {
         return Err("--no-source-comments requires an RTL target".into());
     }
+    if !verify.is_empty() || vectors.is_some() {
+        images::distinct(
+            &files.images,
+            verify.values().chain(
+                vectors
+                    .iter()
+                    .map(|(_, file)| file)
+                    .filter(|file| file.as_str() != "-"),
+            ),
+        )
+        .map_err(|e| format!("E_IMAGE: {e}"))?;
+    }
     let build = files.build(&mut Project::default(), &params)?;
     if let Some(map) = verify.remove("map") {
         let receipt = files.verify(&build, &map, &verify, comments, sim_rtl)?;
@@ -396,7 +435,13 @@ fn run() -> Result<ExitCode, String> {
         return Ok(ExitCode::SUCCESS);
     }
     if let Some(mode) = vectors {
-        return files.replay(&build, orc, mode, batch.unwrap_or(NonZeroUsize::MIN));
+        return files.replay(
+            &build,
+            orc,
+            mode,
+            known_bits,
+            batch.unwrap_or(NonZeroUsize::MIN),
+        );
     }
     let artifact = Files::artifact(
         files.libraries.is_empty(),
@@ -415,8 +460,13 @@ fn run() -> Result<ExitCode, String> {
     };
     if let Some(dest) = out {
         if fs::exists(&dest).map_err(|e| format!("{dest}: {e}"))? {
-            for input in files.sources().chain(&files.timing) {
-                if same_file(input, &dest).map_err(|e| format!("{input}: {e}"))? {
+            let output_id = file_id(&dest).map_err(|e| format!("{dest}: {e}"))?;
+            for input in files
+                .sources()
+                .chain(&files.timing)
+                .chain(files.images.values())
+            {
+                if file_id(input).map_err(|e| format!("{input}: {e}"))? == output_id {
                     return Err(format!("output would overwrite input {input}"));
                 }
             }

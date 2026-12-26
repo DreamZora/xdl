@@ -7,7 +7,7 @@ use std::fmt::Write;
 
 const ASYNC_REG: &str = r#"(* ASYNC_REG = "TRUE" *) reg"#;
 
-fn condition(signal: &str, high: bool) -> String {
+pub(super) fn condition(signal: &str, high: bool) -> String {
     if high {
         signal.to_owned()
     } else {

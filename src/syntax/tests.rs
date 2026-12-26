@@ -484,3 +484,42 @@ fn io_grammar_does_not_relax_unsigned_clock_syntax() {
     parse("module input(in output:bit,out relative:bit){let trace=output drive relative=trace}")
         .unwrap();
 }
+
+#[test]
+fn parse_memory_ports_in_binding_order() {
+    let source = "module M(in clk:clock, in rst:bit) {
+        sync rising(clk) reset high(rst) {
+            rom table: uint[5] depth 1 + 2 init seed
+            ram outbox: uint[5] depth 4
+            port a = read_now(table, 0)
+            let b = a
+            port c = read_new(outbox, 1, 1)
+            write outbox(2, b, 1, 0)
+        }
+    }";
+    let m = parse(source).unwrap();
+    let block = &m.blocks[0];
+    assert!(block.memories[0].read_only);
+    assert_eq!(block.memories[0].image.as_ref().unwrap().text, "seed");
+    assert!(matches!(&block.memories[0].depth.kind, ExprKind::Binary(op, ..) if op == "+"));
+    assert!(!block.memories[1].read_only);
+    let [Binding::Read(a), Binding::Let(..), Binding::Read(c)] = &block.bindings[..] else {
+        panic!("read ports must retain lexical order");
+    };
+    assert!(a.enable.is_none() && c.enable.is_some());
+    assert_eq!(c.at.line, 7);
+    assert!(block.writes[0].mask.is_some());
+    for (old, new) in [
+        ("init seed", "init lib.seed"),
+        ("init seed", "init 42"),
+        ("table, 0", "table, 0, 1"),
+        ("outbox, 1, 1", "outbox, 1"),
+        ("write outbox(2, b, 1, 0)", "write outbox(2, b)"),
+        (
+            "write outbox(2, b, 1, 0)",
+            "write outbox(2, b, 1) let late = c",
+        ),
+    ] {
+        assert!(parse(&source.replace(old, new)).is_err(), "{new}");
+    }
+}

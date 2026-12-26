@@ -1,7 +1,7 @@
 //! Sidecar for the two RTL renderings. Offsets come from the emitter, never
 //! from parsing generated comments. All graph indices stay local to this pass.
 use super::render;
-use crate::dump::{integer, location};
+use crate::dump::{domains, hex, integer, location, memories};
 use crate::ir::{Design, Id, Op, Role, Signal, Type};
 use crate::project::Build;
 use crate::syntax::Binding;
@@ -12,20 +12,13 @@ use std::collections::BTreeMap;
 
 pub(super) enum Site {
     Module,
+    Memory(String),
+    MemoryPin(String, &'static str),
     Signal(String),
     Driver(String, Id),
     Instance(String),
     Pin(String, String),
     Generated(Span, usize, &'static str),
-}
-
-fn hex(bytes: impl IntoIterator<Item = u8>) -> String {
-    use std::fmt::Write;
-    let mut result = String::with_capacity(64);
-    for byte in bytes {
-        write!(result, "{byte:02x}").unwrap();
-    }
-    result
 }
 
 // Preserve repeated operands and their order. The source operator span and
@@ -52,6 +45,7 @@ fn signal(d: &Design, s: &Signal) -> Value {
         Role::Output { .. } => "output",
         Role::Reg { .. } => "reg",
         Role::Let { .. } => "let",
+        Role::Memory { .. } => "read_port",
         Role::InstanceOutput => "instance_output",
         Role::SyncLevel { .. } => "sync_level",
     };
@@ -71,6 +65,9 @@ fn signal(d: &Design, s: &Signal) -> Value {
         "source":location(s.at), "role":role, "usage":usage, "domain":s.domain,
         "lsb":0, "msb":s.ty.width()-1
     });
+    if let Role::Memory { index } = s.role {
+        item["memory"] = json!(d.memories[index].name);
+    }
     if let Role::SyncLevel { source, source_at } = &s.role {
         item["synchronizer"] = json!({
             "source":location(*source_at), "input":source,
@@ -136,11 +133,20 @@ impl Build {
                 }),
             );
         }
-        json!({
+        let mut def = json!({
             "module":d.module, "source":d.source, "at":location(d.at),
             "parameters":parameters, "signals":signals, "instances":instances,
             "generated":{}
-        })
+        });
+        if !d.memories.is_empty() {
+            def["domains"] = domains(d);
+            def["memories"] = memories(
+                d,
+                "source",
+                |id| json!({"source":location(d.nodes[id].at), "references":references(d,id)}),
+            );
+        }
+        def
     }
 
     // The instance edges in definitions are the authoritative, lossless
@@ -213,6 +219,19 @@ impl Build {
             "paths":self.paths(), "outputs":outputs
         });
         map["definitions"] = Value::Object(definitions);
+        // Include the exact text of each reachable input by digest, even when
+        // a comment-only edit leaves the normalized word stream unchanged.
+        let mut images = BTreeMap::new();
+        for def in self.definitions.values() {
+            for name in def.design.memories.iter().filter_map(|m| m.image.as_ref()) {
+                images
+                    .entry(name)
+                    .or_insert_with(|| hex(Sha256::digest(&self.images[name])));
+            }
+        }
+        if !images.is_empty() {
+            map["images"] = json!(images);
+        }
         Ok(map)
     }
 
@@ -304,11 +323,28 @@ impl Build {
                 }
             }
         }
+        if saved["top"] == self.top && saved["images"] != current["images"] {
+            for symbol in &self.order {
+                let owner = &self.definitions[symbol].design;
+                for memory in &owner.memories {
+                    let Some(name) = &memory.image else { continue };
+                    if saved["images"][name] != current["images"][name] {
+                        let mut err = Error::new(
+                            memory.init_at.unwrap_or(memory.at), "E_STALE_MAP",
+                            format!("RTL map mismatch in images for {symbol}.{} (changed input {name:?})", memory.name)
+                        );
+                        err.source = Some(owner.source.clone());
+                        return Err(err);
+                    }
+                }
+            }
+        }
         let field = [
             "format",
             "top",
             "options",
             "sources",
+            "images",
             "timing_files",
             "timing",
             "paths",
@@ -354,11 +390,24 @@ impl super::Rtl {
             last = end;
             let mut loc =
                 json!({"line":line,"column":start-line_start+1,"end_column":end-line_start+1});
-            if !matches!(site, Site::Driver(..)) {
+            if !matches!(site, Site::Driver(..) | Site::MemoryPin(..)) {
                 loc["name"] = json!(&self.text[start..end]);
             }
             let item = match site {
                 Site::Module => &mut *def,
+                Site::Memory(name) => &mut def["memories"][name],
+                Site::MemoryPin(name, pin) => {
+                    let (port, field) = match pin {
+                        "ra" => ("read", "address"),
+                        "re" => ("read", "enable"),
+                        "wa" => ("write", "address"),
+                        "we" => ("write", "enable"),
+                        "mask" => ("write", "mask"),
+                        "data" => ("write", "data"),
+                        _ => unreachable!("unknown memory pin {pin}"),
+                    };
+                    &mut def["memories"][name][port][field]
+                }
                 Site::Signal(name) => &mut def["signals"][name],
                 Site::Instance(name) => &mut def["instances"][name],
                 Site::Pin(name, port) => &mut def["instances"][name]["pins"][port],

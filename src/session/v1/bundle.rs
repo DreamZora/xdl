@@ -62,6 +62,12 @@ pub(super) fn capture(
         .sources
         .into_iter()
         .chain(snapshot.timing)
+        .chain(
+            snapshot
+                .images
+                .into_iter()
+                .map(|(name, text)| (req.images[&name].clone(), text)),
+        )
         .chain(stimulus)
         .map(|(path, text)| Input {
             sha256: digest(&text),
@@ -102,7 +108,10 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
         }
     }
     if inputs.len()
-        != req.sources().count() + req.timing.len() + usize::from(req.stimulus().is_some())
+        != req.sources().count()
+            + req.timing.len()
+            + req.images.len()
+            + usize::from(req.stimulus().is_some())
     {
         return Err(invalid("wrong number of dependencies"));
     }

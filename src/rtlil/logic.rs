@@ -16,25 +16,38 @@ impl Writer<'_> {
             text: format!("$xdl$n{}", values.len()),
             width,
         };
+        self.operation(at, &node.op, |id| &values[id], y)
+    }
+
+    // Memory control logic uses the same width-preserving lowering as ordinary
+    // expressions, with operands local to a port rather than to the module.
+    pub(super) fn operation<'s>(
+        &mut self,
+        at: Span,
+        op: &Op,
+        value: impl Fn(usize) -> &'s Sig,
+        y: Sig,
+    ) -> Sig {
+        let width = y.width;
         self.wire(&y, at, "", false);
-        match node.op {
-            Op::Slice { value, low } => self.connect(&y, &values[value].select(low, width)),
+        match *op {
+            Op::Slice { value: id, low } => self.connect(&y, &value(id).select(low, width)),
             Op::Binary(Bin::Cat, a, b) => {
-                self.connect(&y, &format!("{{ {} {} }}", values[a].text, values[b].text))
+                self.connect(&y, &format!("{{ {} {} }}", value(a).text, value(b).text))
             }
             _ if self.gates => {
                 let mut ctx = Gates(self, at);
                 let lanes = |i: usize| {
-                    (0..values[i].width)
-                        .map(|b| values[i].bit(b))
+                    (0..value(i).width)
+                        .map(|b| value(i).bit(b))
                         .collect::<Vec<_>>()
                 };
-                let mut result = match node.op {
+                let mut result = match *op {
                     Op::Binary(op, a, b) => bits::binary(&mut ctx, op, &lanes(a), &lanes(b)),
                     Op::Not(a) => lanes(a).into_iter().map(|v| ctx.invert(v)).collect(),
                     Op::Mux(s, t, f) => (0..width)
                         .map(|i| {
-                            ctx.choose(values[s].text.clone(), values[t].bit(i), values[f].bit(i))
+                            ctx.choose(value(s).text.clone(), value(t).bit(i), value(f).bit(i))
                         })
                         .collect(),
                     _ => unreachable!(),
@@ -51,21 +64,21 @@ impl Writer<'_> {
                     ("A_WIDTH", width.to_string()),
                     ("Y_WIDTH", width.to_string()),
                 ],
-                &[("A", &values[a].text), ("Y", &y.text)],
+                &[("A", &value(a).text), ("Y", &y.text)],
             ),
             Op::Mux(s, t, f) => self.cell(
                 at,
                 "$mux",
                 &[("WIDTH", width.to_string())],
                 &[
-                    ("S", &values[s].text),
-                    ("A", &values[f].text),
-                    ("B", &values[t].text),
+                    ("S", &value(s).text),
+                    ("A", &value(f).text),
+                    ("B", &value(t).text),
                     ("Y", &y.text),
                 ],
             ),
             Op::Binary(op, a, b) => {
-                let (a, b) = (&values[a], &values[b]);
+                let (a, b) = (value(a), value(b));
                 let kind = match op {
                     Bin::AddWide | Bin::AddWrap => "$add",
                     Bin::SubWrap => "$sub",

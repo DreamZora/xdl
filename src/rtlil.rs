@@ -2,6 +2,7 @@
 //! No external tools or Verilog intermediate are needed.
 mod bits;
 mod logic;
+mod memory;
 mod state;
 
 use crate::ir::{Design, Edge, Op, Role};
@@ -220,6 +221,40 @@ fn check(d: &Design, gates: bool) -> Result<()> {
         ));
     }
     let mut budget = 1usize << 20;
+    for m in &d.memories {
+        let size = m
+            .width
+            .checked_mul(m.depth)
+            .filter(|n| *n <= i32::MAX as usize)
+            .ok_or_else(|| {
+                Error::new(
+                    m.at,
+                    "E_TARGET",
+                    "RTLIL memory bit count exceeds signed 32-bit range",
+                )
+            })?;
+        // Even without an image the word-level array needs full-width mask
+        // and guard constants. Gates allocate every word and a row decoder.
+        let bits = if gates || m.initial.is_some() {
+            size
+        } else {
+            m.width
+        };
+        let decoder = if gates && m.write.is_some() {
+            d.nodes[m.read.address].ty.width().saturating_mul(m.depth)
+        } else {
+            0
+        };
+        budget = budget
+            .checked_sub(bits.saturating_add(decoder))
+            .ok_or_else(|| {
+                Error::new(
+                    m.at,
+                    "E_TARGET",
+                    "RTLIL memory expansion exceeds 1048576 bits per definition",
+                )
+            })?;
+    }
     for (width, at, expand) in d.signals.iter().map(|s| (s.ty.width(), s.at, gates)).chain(
         d.nodes
             .iter()

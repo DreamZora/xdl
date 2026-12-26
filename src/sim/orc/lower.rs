@@ -67,6 +67,7 @@ impl Builder {
                 self.value(width, format_args!("{op} {}, {}", slots[a], slots[b].name))
             };
             slots[i] = match op {
+                Read(..) => unreachable!("memory design rejected before ORC lowering"),
                 Copy(a) => slots[a].clone(),
                 Not(a) => self.value(1, format_args!("xor {}, true", slots[a])),
                 Mux(c, a, b) => self.value(
