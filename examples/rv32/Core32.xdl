@@ -1,4 +1,4 @@
-// R2, single issue. One split request/response port for code and data.
+// RV32I, single issue. One split request/response port for code and data.
 module Core32(
     in clk: clock, in rst: bit,
     out req_valid: bit, in req_ready: bit, out fetch: bit,
@@ -37,37 +37,72 @@ module Core32(
         let wb = phase == WRITEBACK
         let stopped = phase == STOP
 
-        // These are Decode32 family numbers. Reject every other family in R2.
+        // Decode32 has already checked funct3/funct7 and reserved encodings.
+        // Group by kind before interpreting the overlapping instruction fields.
         inst dec = Decode32(insn = instruction)
         inst imm = Imm32(insn = instruction)
-        let lui = dec.kind == 1
-        let bne = dec.kind == 6
-        let load = dec.kind == 13
-        let store = dec.kind == 18
-        let addi = dec.kind == 19
-        let add_rr = dec.kind == 28
+        let kind = dec.kind
+        let lui = kind == 1
+        let auipc = kind == 2
+        let jal = kind == 3
+        let jalr = kind == 4
+        let branch = !(kind < 5) & (kind < 11)
+        let load = !(kind < 11) & (kind < 16)
+        let store = !(kind < 16) & (kind < 19)
+        let immediate_op = !(kind < 19) & (kind < 28)
+        let register_op = !(kind < 28) & (kind < 38)
+        let fence = kind == 38
+        let ecall = kind == 39
+        let ebreak = kind == 40
+        let jump = jal | jalr
         let memory = load | store
-        let writes = lui | addi | add_rr | load
-        let supported = writes | store | bne
+        let arithmetic = immediate_op | register_op
+        let writes = lui | auipc | jump | load | arithmetic
+        // Single outstanding transfer, no store buffer. FENCE has no deferred work.
+        let normal = writes | store | branch | fence
         let writeback_en = wb & writes & (dec.rd != 0)
 
+        // Addresses use ADD regardless of the load/store width. Only SUB,
+        // SRA and SRAI use the alternate ALU function bit.
+        let alternate = (kind == 29) | (kind == 35) | (kind == 27)
+        let function_code = cat(alternate, slice(instruction, 14, 12))
+        inst alu = Alu32(a = lhs, b = register_op ? rhs : imm.imm,
+                         op = arithmetic ? function_code : 0)
+
+        let equal = lhs == rhs
+        let signed_lt = (lhs ^ 2147483648) < (rhs ^ 2147483648)
+        let unsigned_lt = lhs < rhs
+        let condition = (kind == 5) ? equal : (kind == 6) ? !equal :
+                        (kind == 7) ? signed_lt : (kind == 8) ? !signed_lt :
+                        (kind == 9) ? unsigned_lt : !unsigned_lt
+        let taken = jump | (branch & condition)
+        let relative = ip +% imm.imm
+        let fallthrough = ip +% 4
+        let target = jalr ? (alu.y & 4294967294) : relative
+        let successor = taken ? target : fallthrough
+        // All B/J immediates are even and JALR clears bit zero.
+        let bad_target = taken & bit_at(target, 1)
+
+        // Keep the response word in result. The register view is extended,
+        // the memory observation stays in its original byte lanes.
+        let size = slice(instruction, 13, 12)
+        inst lane = Lane32(offset = slice(alu.y, 1, 0), size = size,
+                           unsigned_load = bit_at(instruction, 14),
+                           word = result, store_data = rhs)
+        let byte0 = bit_at(lane.byte_en, 0) ? slice(result, 7, 0) : 0
+        let byte1 = bit_at(lane.byte_en, 1) ? slice(result, 15, 8) : 0
+        let byte2 = bit_at(lane.byte_en, 2) ? slice(result, 23, 16) : 0
+        let byte3 = bit_at(lane.byte_en, 3) ? slice(result, 31, 24) : 0
+        let read_data = cat(cat(byte3, byte2), cat(byte1, byte0))
+        let value = load ? lane.load : result
         inst regs = RegFile(clk = clk, rst = rst, we = writeback_en, rd = dec.rd,
-                            wd = result, rs1 = dec.rs1, rs2 = dec.rs2)
+                            wd = value, rs1 = dec.rs1, rs2 = dec.rs2)
 
-        // Operands stay latched across all bus stalls. Only a completed
-        // successful read can put response data in the writeback register.
-        inst alu = Alu32(a = lhs, b = add_rr ? rhs : imm.imm, op = 0)
-        inst lane = Lane32(offset = slice(alu.y, 1, 0), size = 2, unsigned_load = 0,
-                           word = rdata, store_data = rhs)
-        let taken = bne & (lhs != rhs)
-        let target = ip +% imm.imm
-        let successor = taken ? target : ip +% 4
-        let bad_target = taken & (slice(target, 1, 0) != 0)
         let bad_addr = memory & !lane.aligned
-        let reject = !supported | bad_target | bad_addr
+        let reject = !normal | bad_target | bad_addr
         let bus_error = (fetch_wait | data_wait) & rsp_valid & rsp_error
-
         let requesting = fetching | accessing
+        let computed = lui ? imm.imm : auipc ? relative : jump ? fallthrough : alu.y
 
         next lhs = decoding ? regs.q1 : lhs
         next rhs = decoding ? regs.q2 : rhs
@@ -80,17 +115,18 @@ module Core32(
             data_wait ? (!rsp_valid ? ACCESS_WAIT : (rsp_error ? STOP : WRITEBACK)) :
             wb ? FETCH : STOP
         next cause = bus_error ? (fetch_wait ? 4 : 5) :
-                     executing ? (!supported ? 1 : bad_target ? 2 : bad_addr ? 3 : 0) : cause
+                     executing ? (ecall ? 6 : ebreak ? 7 : !normal ? 1 :
+                                  bad_target ? 2 : bad_addr ? 3 : 0) : cause
         next ip = wb ? successor : ip
         next instruction = (fetch_wait & rsp_valid) ? (rsp_error ? 0 : rdata) : instruction
-        next result = (data_wait & rsp_valid & !rsp_error & load) ? lane.load :
-                      executing ? (lui ? imm.imm : alu.y) : result
+        next result = (data_wait & rsp_valid & !rsp_error & load) ? rdata :
+                      executing ? computed : result
 
         drive req_valid = requesting
         drive fetch = fetching
         drive addr = fetching ? ip : accessing ? alu.y : 0
         drive write_en = accessing & store
-        drive size_code = requesting ? 2 : 0
+        drive size_code = fetching ? 2 : accessing ? size : 0
         drive strb = fetching ? 15 : accessing ? lane.byte_en : 0
         drive wdata = (accessing & store) ? lane.wdata : 0
         drive rsp_ready = fetch_wait | data_wait
@@ -102,11 +138,11 @@ module Core32(
         drive next_pc = wb ? successor : 0
         drive rd_we = writeback_en
         drive rd = writeback_en ? dec.rd : 0
-        drive rd_data = writeback_en ? result : 0
+        drive rd_data = writeback_en ? value : 0
         drive mem_addr = (wb & memory) ? alu.y : 0
         drive rmask = (wb & load) ? lane.byte_en : 0
         drive wmask = (wb & store) ? lane.byte_en : 0
-        drive mem_data = (wb & load) ? result : (wb & store) ? lane.wdata : 0
+        drive mem_data = (wb & load) ? read_data : (wb & store) ? lane.wdata : 0
         drive fault = cause
     }
 }

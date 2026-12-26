@@ -66,7 +66,7 @@ def cases(image=contract.INITIAL):
     # A successful LUI is followed by one offending instruction. No store
     # (including the rejected, aligned SW) may change the sentinel.
     for name, insn, fault in (
-        ("unsupported", 0x0000006F, 1),  # JAL is outside the R2 subset
+        ("unsupported", 0x0000100F, 1),  # FENCE.I requires Zifencei
         ("illegal", 0xFFFFFFFF, 1),
         ("branch_align", 0x00029163, 2),  # bne x5, x0, +2
         ("load_align", 0x1022AE03, 3),    # lw x28, 258(x5)

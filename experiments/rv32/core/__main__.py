@@ -20,7 +20,7 @@ from .oracle import GRAPH, cases, vectors
 
 TOP = "Core32.xdl"
 MUTATIONS = {
-    "wrong_writeback": ("writeback_en ? result : 0", "writeback_en ? (result ^ 1) : 0",
+    "wrong_writeback": ("writeback_en ? value : 0", "writeback_en ? (value ^ 1) : 0",
                         5, "rd_data"),
     "repeat_store": ("drive req_valid = requesting",
                      "drive req_valid = requesting | (data_wait & store)", 96, "req_valid"),
