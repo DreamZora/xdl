@@ -74,3 +74,26 @@ def suite():
                    ties=sum(t % 128 == 64 for t in totals),
                    saturated=sum(not -128 <= round(Fraction(t, 128)) <= 127 for t in totals))
     return rows, details
+
+
+def tap_group(weights):
+    names = ("data_in", "d1", "d2", "d3", "d4")
+    return "\n".join(f"        inst m{i} = Mul8(a = {name}, b = {c % 256})"
+                     for i, (name, c) in enumerate(zip(names, weights, strict=True)))
+
+
+# First divergence uses raw unsigned port bits, including for negative samples.
+FAULTS = {
+    "reversed": ("Fir5.xdl", tap_group(COEFFICIENTS), tap_group(reversed(COEFFICIENTS)),
+                 (2, "after", "acc", 7104, 4160)),
+    "zero_extend": ("Fir5.xdl", "bit_at(m1.product, 15)", "bit_at(m1.product, 15) & 0",
+                    (4, "after", "acc", 517824, 59072)),
+    "advance_idle": ("Fir5.xdl", "valid_in ? data_in : d1", "data_in",
+                     (4, "after", "acc", 517824, 8787)),
+    "keep_history": ("Fir5.xdl", "next d1 = clear ? 0", "next d1 = clear ? d1",
+                     (16, "after", "acc", 0, 12928)),
+    "round_half_up": ("Fir5.xdl", "(rem == 64) & bit_at(whole, 0)", "rem == 64",
+                      (5, "after", "data_out", 44, 45)),
+    "wrap": ("Fir5.xdl", "fits ? slice(rounded, 7, 0) : bit_at(rounded, 11) ? 128 : 127",
+             "slice(rounded, 7, 0)", (10, "after", "data_out", 128, 45)),
+}
