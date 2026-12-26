@@ -1,7 +1,7 @@
 """Architectural landmarks independent of the CSR leaf's generated trace."""
 import unittest
 
-from .csr import IDLE, MRET, RESET, Model, encode, suite
+from .csr import IDLE, MRET, RESET, Model, encode, suite, sweep
 
 
 class MachineCsrTests(unittest.TestCase):
@@ -83,3 +83,12 @@ class MachineCsrTests(unittest.TestCase):
                 self.assertEqual((old["csr_read"], old["csr_write"]), (0, 0))
             if pins["rst"]:
                 self.assertEqual({k: new[k] for k in RESET}, RESET)
+
+    def test_every_csr_number(self):
+        rows = sweep()
+        self.assertEqual(len(rows), 8193)
+        for i in range(4096):
+            write, read = rows[1+2*i:3+2*i]
+            rw = i in (0x300, 0x305, 0x340, 0x341, 0x342, 0x343)
+            self.assertEqual((write[2]["legal"], read[2]["legal"]), (rw, rw or i == 0xf14))
+            self.assertFalse(read[2]["csr_write"])

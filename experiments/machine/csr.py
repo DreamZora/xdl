@@ -102,3 +102,14 @@ def suite():
                       entries=sum(p["enter"] and not p["rst"] for p, _, _ in rows),
                       returns=sum(old["is_mret"] and p["commit"] and not p["enter"]
                                   for p, _, old in rows))
+
+
+def sweep():
+    """A write and a non-writing read at each possible CSR number."""
+    model = Model()
+    rows = [model.step(IDLE | dict(rst=1))]
+    for address in range(4096):
+        for op, source in ((1, 5), (2, 0)):
+            pins = dict(insn=encode(address, op, source, 3), commit=1, src=0xaaaa5555)
+            rows.append(model.step(IDLE | pins))
+    return rows
