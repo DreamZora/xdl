@@ -147,6 +147,71 @@ enum Budget {
     Checks,
 }
 
+impl Budget {
+    fn input(self, offset: i32) -> (Sources, usize) {
+        let mut root = Root::default();
+        let (depth, sites) = match self {
+            Budget::Sites => {
+                let n = (2 + offset) as usize;
+                root.tails = (0..n).map(|i| format!("t{i}")).collect();
+                (15, 65534 + n)
+            }
+            Budget::PathBytes => {
+                // Each level i costs 2^i * (3 + 2i) bytes. Lengthening
+                // a affects 32767 paths, extending the tail only one.
+                root.extend_a = 450;
+                root.tails.push("t".repeat((448 + offset) as usize));
+                (15, 65535)
+            }
+            Budget::Checks => (8, 510),
+        };
+        (tree(depth, root), sites)
+    }
+}
+
+#[test]
+#[ignore = "materializes the complete 65536-path and 16 MiB RTL sidecar indexes"]
+fn rtl_path_index_is_complete_or_omitted_without_losing_edges() {
+    for budget in [Budget::Sites, Budget::PathBytes] {
+        let mut project = Project::default();
+        for offset in [0, 1, 0] {
+            let (src, sites) = budget.input(offset);
+            let build = project.build(&src, TOP, &Default::default()).unwrap();
+            let map = build.rtl_map(false, false).unwrap();
+            let defs = map["definitions"].as_object().unwrap();
+            let paths = map.get("paths").unwrap();
+            if offset > 0 {
+                assert!(paths.is_null(), "{budget:?}");
+            } else {
+                let index = paths.as_object().unwrap();
+                assert_eq!(index.len(), sites + 1);
+                assert_eq!(index["Top"], "Top");
+                for (path, symbol) in index {
+                    if path == "Top" {
+                        continue;
+                    }
+                    let (parent, name) = path.rsplit_once('.').unwrap();
+                    let caller = index[parent].as_str().unwrap();
+                    assert_eq!(symbol, &defs[caller]["instances"][name]["definition"]);
+                }
+                if matches!(budget, Budget::PathBytes) {
+                    let bytes = index.keys().map(String::len).sum::<usize>() - "Top".len();
+                    assert_eq!(bytes, 16 << 20);
+                }
+            }
+            // A client can still traverse every instance edge without the index.
+            assert_eq!(defs.len(), build.definitions.len());
+            for (name, unit) in &build.definitions {
+                let calls = defs[name]["instances"].as_object().unwrap();
+                assert_eq!(calls.len(), unit.design.instances.len());
+                for call in &unit.design.instances {
+                    assert_eq!(calls[&call.name]["definition"], call.definition);
+                }
+            }
+        }
+    }
+}
+
 #[test]
 #[ignore = "materializes timing bindings and 65536 child constraints"]
 fn timing_sites_names_and_constraints() {
@@ -155,32 +220,16 @@ fn timing_sites_names_and_constraints() {
         for (step, offset) in [-1, 0, 1, 0].into_iter().enumerate() {
             let mut files = vec![BOARD];
             let (all, extra);
-            let mut root = Root::default();
-            let (depth, sites) = match budget {
-                Budget::Sites => {
-                    let n = (2 + offset) as usize;
-                    root.tails = (0..n).map(|i| format!("t{i}")).collect();
-                    (15, 65534 + n)
-                }
-                Budget::PathBytes => {
-                    // Each level i costs 2^i * (3 + 2i) bytes. Lengthening
-                    // a affects 32767 paths, extending the tail only one.
-                    root.extend_a = 450;
-                    root.tails.push("t".repeat((448 + offset) as usize));
-                    (15, 65535)
-                }
-                Budget::Checks => {
-                    let checks = |n| "clock c = 10ns\n".repeat(n);
-                    all = format!("timing for L0 {{\n{}}}", checks(255));
-                    extra = format!(
-                        "timing for Top.b.b.b.b.b.b.b.b {{\n{}}}",
-                        checks((256 + offset) as usize)
-                    );
-                    files.extend([("all.xdlt", all.as_str()), ("last.xdlt", extra.as_str())]);
-                    (8, 510)
-                }
-            };
-            let src = tree(depth, root);
+            if matches!(budget, Budget::Checks) {
+                let checks = |n| "clock c = 10ns\n".repeat(n);
+                all = format!("timing for L0 {{\n{}}}", checks(255));
+                extra = format!(
+                    "timing for Top.b.b.b.b.b.b.b.b {{\n{}}}",
+                    checks((256 + offset) as usize)
+                );
+                files.extend([("all.xdlt", all.as_str()), ("last.xdlt", extra.as_str())]);
+            }
+            let (src, sites) = budget.input(offset);
             let plain = Project::default()
                 .build(&src, TOP, &Default::default())
                 .unwrap();
