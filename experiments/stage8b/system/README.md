@@ -13,7 +13,21 @@ cargo build --locked --release --bin xdl
 python3 -m experiments.stage8b.system --only r4c/basic
 ```
 
-复跑完整[解释器与端点报告](../../../docs/measurements/storage-system.json)需要[固件工具链](../mcu/README.md#复现)、Icarus、Yosys 和带 [LLVM ORC](../simulation/README.md) 的第二个二进制。加 `--build` 重新构建并审核 ELF。加 `--hardware` 对独立端点执行四种输出检查。整机综合和重放使用 [system_hw](../system_hw/) 的单独入口。
+若要保留工程并检查生成的 XDL，在仓库根用以下脚本创建新的空目录。原工程的 `project.json` 保留给 Mcu，运行 NativeMcu 需使用 `case.args` 里的完整源文件和镜像绑定。
+
+```sh
+python3 - <<'PYTHON'
+from pathlib import Path
+from tempfile import mkdtemp
+from experiments.stage8b.system import prepare
+work = Path(mkdtemp(prefix="native-mcu-", dir="target")).resolve()
+case = prepare(work, "r6a2", "irq")
+print(work)
+print(" ".join([str(Path("target/release/xdl").resolve()), *case.args, "--emit", "sv"]))
+PYTHON
+```
+
+在所打印的目录下执行第二行命令即可查看 SV。复跑完整[解释器与端点报告](../../../docs/measurements/storage-system.json)需要[固件工具链](../mcu/README.md#复现)、Icarus、Yosys 和带 [LLVM ORC](../simulation/README.md) 的第二个二进制。加 `--build` 重新构建并审核 ELF。加 `--hardware` 对独立端点执行四种输出检查。整机综合和重放使用 [system_hw](../system_hw/) 的单独入口。
 
 ```sh
 cargo build --locked --release --bin xdl --features llvm-orc --target-dir target/8b-orc
@@ -22,6 +36,8 @@ python3 -m experiments.stage8b.system --build --hardware --orc target/8b-orc/rel
 python3 -m experiments.stage8b.system.report --json target/8b-system.json
 diff -u docs/measurements/storage-system.json target/8b-system.json
 ```
+
+归档与硬件回放使用同一份默认二进制，编译器源码对应 `a3907c7`。合入 `412fc5d` 与 `29e324b` 后重新构建默认与 LLVM 版并完整重跑以上命令，解释器与端点报告仅 `tools.compiler_sha256` 和 `tools.orc_sha256` 改变。速度读数独立保存，不参与归档差异检查。
 
 同一次构建的两份整机报告可交叉检查。两个入口复用的程序、所有向量、整块 RAM 末态摘要必须相同。再对照 IRQ 与轮询两版程序在命令行和常驻会话产生的 SV、Verilog 字节摘要。
 
