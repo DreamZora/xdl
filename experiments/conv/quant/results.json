@@ -1,0 +1,149 @@
+{
+  "baseline": {
+    "samples": 14192,
+    "sat": "equivalent",
+    "source_sha256": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+    "targets": {
+      "gates": {
+        "mapped": 422,
+        "raw": 1058,
+        "sha256": "fa40e241b807ac94a03dde927a1559aee8fc6639305c5a669ba2545e27e18469"
+      },
+      "rtlil": {
+        "mapped": 720,
+        "raw": 26,
+        "sha256": "aae9eb1e69ea5d3f092a28bd8694fa6d76256d3a85b927cad3a6df724c7686ab"
+      },
+      "sv": {
+        "mapped": 720,
+        "raw": 23,
+        "sha256": "c1c87dfea7564c03802171b26e7ccaa9c96699067a61582c14c34b7e1b16c7e4"
+      },
+      "v": {
+        "mapped": 720,
+        "raw": 23,
+        "sha256": "31942a4fafd568475c8dd20896ea2e12d817665dbdbd30ced93dabc56fd3c304"
+      }
+    },
+    "vectors_sha256": "d3ab998ff73a825da549db070fa04d8793ea042fbe5c59116945e71f339e89dd"
+  },
+  "diagnostics": {
+    "oversize": "Quant.xdl:7:23: E_RANGE: 17179869184 does not fit Uint(34) in Quant {} (end column 34)",
+    "reserved": "Quant.xdl:3:37: E_NAME: expected an identifier, got channel (end column 44)",
+    "untyped": "Quant.xdl:7:21: E_TYPE: cannot infer width of two untyped operands in Quant {} (end column 22)"
+  },
+  "engines": {
+    "interpreter": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+    "orc": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd"
+  },
+  "faults": {
+    "half_up": {
+      "difference": {
+        "actual": -1,
+        "expected": -2,
+        "lane": 4,
+        "sample": 2,
+        "value": -128
+      },
+      "samples": 2,
+      "sat": "counterexample",
+      "source_sha256": "cf0fee96662dc4cfd660d61fd0f593fdd05a3dd709391dc0fee8b360b0c3d2a0",
+      "targets": {
+        "gates": {
+          "mapped": 409,
+          "raw": 1056,
+          "sha256": "70b4455d2371f57a462a070a8437dd52039d6772209dc79a5cc3ff3e2acc2ede"
+        },
+        "rtlil": {
+          "mapped": 702,
+          "raw": 24,
+          "sha256": "bc56bbdb2dda85ecb220644319bb4e700b7ee525ca8f67ba8998e80f11014061"
+        },
+        "sv": {
+          "mapped": 702,
+          "raw": 21,
+          "sha256": "410b74cdbaa30b7dd27bbbf9d6de9f164781fe5e12164f121b3675f430fa99a3"
+        },
+        "v": {
+          "mapped": 702,
+          "raw": 21,
+          "sha256": "f662cf6fdef9906d6ea6b5eb4641b4353dfa4537db732209226d66a74071308a"
+        }
+      },
+      "vectors_sha256": "b1a4f5ff3cf8e69ed9f75f5ee7b575484a6009ee6befb5038aa1939c63127257"
+    },
+    "narrow": {
+      "difference": {
+        "actual": -128,
+        "expected": 127,
+        "lane": 4,
+        "sample": 2,
+        "value": 1431655766
+      },
+      "samples": 2,
+      "sat": "counterexample",
+      "source_sha256": "19922fe818d2b33cb9d198cd1ba8fd2db9a5072c848b3cb694b8a2dce2d13560",
+      "targets": {
+        "gates": {
+          "mapped": 417,
+          "raw": 1058,
+          "sha256": "35ea3542b5812c112d69f364dd50245bb4aff98941664499f5d3a6adfd831227"
+        },
+        "rtlil": {
+          "mapped": 712,
+          "raw": 26,
+          "sha256": "0eb3a001ab7c001c85f7d062a763881c384a3a2bde042114ec9d5eaa4b29bdf9"
+        },
+        "sv": {
+          "mapped": 712,
+          "raw": 23,
+          "sha256": "0d1053d2748d27b8b36531ebcdaf320b8527c5c466af37dfff622940944f8190"
+        },
+        "v": {
+          "mapped": 712,
+          "raw": 23,
+          "sha256": "b324b29a90740d10d6996a4953b723d8d34e2abb3c2d8d0742ab9ffe9519c199"
+        }
+      },
+      "vectors_sha256": "efa46fc5c90ff6766a433ce28fe92e6c527254e5cc20bfef8c589a9dd88c2395"
+    },
+    "wrap": {
+      "difference": {
+        "actual": -128,
+        "expected": 127,
+        "lane": 4,
+        "sample": 2,
+        "value": 10880
+      },
+      "samples": 2,
+      "sat": "counterexample",
+      "source_sha256": "af06d93de45d147f4e873c53bedd8c3fc873f146fcea2e9c3a2c9fef62a2a69e",
+      "targets": {
+        "gates": {
+          "mapped": 138,
+          "raw": 1042,
+          "sha256": "69a30745729406d6917245a437e9bedbcb373ae2c1af20d3eb12f5e1b3a661d5"
+        },
+        "rtlil": {
+          "mapped": 244,
+          "raw": 24,
+          "sha256": "b6a8a3be0ff17a5b1d78684b7405c3120e6fccfb67c10831ddae62819dcaad0e"
+        },
+        "sv": {
+          "mapped": 244,
+          "raw": 21,
+          "sha256": "2636913256b740a12f382bdd396490f8b6fcc0b4ca51504ef0d8949a112262bd"
+        },
+        "v": {
+          "mapped": 244,
+          "raw": 21,
+          "sha256": "fd0fd8187e23987e00fc7930311db695d8087c397856b95e91c2cbcf1eb4b826"
+        }
+      },
+      "vectors_sha256": "4fbac462cf3fc67cf674100817c3fe396ab790974f0f764ba31e812bdca81971"
+    }
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "spec_sha256": "1dbdb41fa41a0e533fdf9f54e3032f9844f1f7ceba261a507af97590b320a7a9",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
