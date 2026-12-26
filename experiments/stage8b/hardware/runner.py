@@ -36,7 +36,7 @@ def inventory(quick):
     return tasks
 
 
-def synthesize(work, case, target, text):
+def synthesize(work, case, target, text, initial=None):
     if target in ("v", "sv"):
         write_dut(work, text, target)
         read = yosys_read(target) + "; proc"
@@ -60,9 +60,9 @@ def synthesize(work, case, target, text):
 
     raw = load("raw")
     if target in ("sv", "v"):
-        shape(case, raw)
+        shape(case, raw, initial)
     else:
-        direct(case, target, raw)
+        direct(case, target, raw, initial)
         check_language(work, "v", "raw")
     check_language(work, "v", "mapped")
     return original, dict(raw_cells=Counter(cell["type"] for cell in raw["cells"].values()),

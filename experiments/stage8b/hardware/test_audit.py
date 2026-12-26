@@ -26,6 +26,23 @@ class HardwareAudit(unittest.TestCase):
                 module["cells"]["cells"]["parameters"][key] = bad
                 direct(self.case, "rtlil", module)
 
+    def test_image_order_and_coverage(self):
+        image = (1, 0, 3)
+        self.bank["parameters"]["INIT"] = "110001"
+        gates = dict(ports=self.module["ports"], netnames={}, cells={})
+        for i in range(6):
+            gates["cells"][str(i)] = dict(type="$_DFFE_PP_", connections=dict(Q=[10+i], C=[5]))
+        for i, word in enumerate(("01", "00", "11")):
+            gates["netnames"][f"xdl$cells${i}"] = dict(attributes=dict(init=word), bits=[10+2*i, 11+2*i])
+        for target, module in (("rtlil", self.module), ("gates", gates)):
+            direct(self.case, target, module, image)
+            for bad in (None, (1, 0), (1, 0, 4), tuple(reversed(image))):
+                with self.subTest(target=target, bad=bad), self.assertRaises(ValueError):
+                    direct(self.case, target, module, bad)
+        gates["netnames"]["xdl$cells$1"]["bits"][0] = 11
+        with self.assertRaisesRegex(ValueError, "cover"):
+            direct(self.case, "gates", gates, image)
+
     def test_clock_and_duplicate(self):
         self.bank["connections"]["WR_CLK"] = [6]
         with self.assertRaisesRegex(ValueError, "clock"):

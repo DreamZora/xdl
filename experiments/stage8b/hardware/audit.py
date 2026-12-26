@@ -25,7 +25,13 @@ def module_for(case, modules):
     return module
 
 
-def shape(case, module):
+def image_words(case, initial):
+    if len(initial) != case.depth or any(not 0 <= n < 1 << case.width for n in initial):
+        raise ValueError("wrong image size or word width")
+    return [f"{n:0{case.width}b}" for n in initial]
+
+
+def shape(case, module, initial=None):
     """Inspect the actual memory cell, including the clock and unused initial bits."""
     banks = [cell for cell in module["cells"].values() if cell["type"].startswith("$mem")]
     if len(banks) != 1 or banks[0]["type"] != "$mem_v2":
@@ -37,8 +43,10 @@ def shape(case, module):
     actual = {key: int(p[key], 2) for key in expected}
     if actual != expected:
         raise ValueError(f"expected 1R1W {expected}, got {actual}")
-    if p["INIT"] != "x" * (case.width * case.depth):
-        raise ValueError("uninitialized storage contains known bits")
+    init = ("x" * (case.width * case.depth) if initial is None
+            else "".join(reversed(image_words(case, initial))))
+    if p["INIT"] != init:
+        raise ValueError("wrong memory initialization or word order")
     pins = bank["connections"]
     if pins["WR_CLK"] != module["ports"]["clk"]["bits"]:
         raise ValueError("write clock must be clk")
@@ -52,7 +60,23 @@ def flops(cells):
     return sum(len(cell["connections"]["Q"]) for cell in cells if "DFF" in cell["type"].upper())
 
 
-def direct(case, target, module):
+def gate_image(case, module, initial):
+    names = module["netnames"]
+    actual = {n: net["attributes"]["init"] for n, net in names.items() if "init" in net["attributes"]}
+    if initial is None:
+        if actual:
+            raise ValueError("unexpected initialization in gate-level design")
+        return
+    expected = {f"xdl$cells${i}": bits for i, bits in enumerate(image_words(case, initial))}
+    if actual != expected:
+        raise ValueError("wrong gate initialization or word order")
+    pins = [bit for n in actual for bit in names[n]["bits"]]
+    states = [c["connections"]["Q"][0] for c in module["cells"].values() if c["type"] == "$_DFFE_PP_"]
+    if len(set(pins)) != len(states) or Counter(pins) != Counter(states):
+        raise ValueError("initialization does not cover the storage flops")
+
+
+def direct(case, target, module, initial=None):
     cells = module["cells"].values()
     kinds = Counter(cell["type"] for cell in cells)
     if target == "gates":
@@ -64,12 +88,11 @@ def direct(case, target, module):
         for cell in cells:
             if "DFF" in cell["type"] and cell["connections"]["C"] != module["ports"]["clk"]["bits"]:
                 raise ValueError("wrong clock for gate-level state")
-        if any("init" in net["attributes"] for net in module["netnames"].values()):
-            raise ValueError("unexpected initialization in gate-level design")
+        gate_image(case, module, initial)
         storage = 0  # all memory bits are already counted as flip-flops
     else:
         extra = {"$mem_v2"}
-        if shape(case, module):
+        if shape(case, module, initial):
             raise ValueError("word-level read registers must be external to the memory")
         storage = case.width * case.depth
     unexpected = kinds.keys() - ALLOWED[target] - extra
