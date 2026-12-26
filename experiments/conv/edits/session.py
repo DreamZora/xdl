@@ -40,7 +40,7 @@ def diagnostic(reply, expected, sources):
     return dict(code=code, instance=instance, primary=primary)
 
 
-def check(reply, label, expected, files, cold=False):
+def check(reply, label, expected, files, verify=check_tile, cold=False):
     if isinstance(expected, tuple):
         return diagnostic(reply, expected, files)
     names = {Path(path).stem for path in files}
@@ -52,7 +52,7 @@ def check(reply, label, expected, files, cold=False):
             or reply["plan_reused"] is not (not rebuilt)
             or set(reply["artifacts"]) != {"v", "sv"}):
         raise ValueError(f"{label}: incorrect definition or plan reuse")
-    tile = check_tile(reply["trace"], label in ("bias", "fix_bias"))
+    tile = verify(reply["trace"], label in ("bias", "fix_bias"))
     return dict(rebuilt=sorted(rebuilt), plan_reused=not rebuilt,
                 tile_sha256=fingerprint(encode(tile)),
                 trace_sha256=fingerprint(encode(reply["trace"])),
@@ -64,23 +64,27 @@ def memory_kib(process):
     return dict(rss=memory(status, "VmRSS"), peak=memory(status, "VmHWM"))
 
 
-def measure(work, compiler, rounds):
+def measure(work, compiler, rounds, *, vectors=None, verify=check_tile, bias_only=False):
     """Both timers include saving the one changed file and reading the JSON reply."""
     trees = [work/"cold", work/"warm"]
     command = materialize(trees[0], compiler)
     sources = {p.name: p.read_text() for p in trees[0].glob("*.xdl")}
     materialize(trees[1], compiler)
+    if vectors is None:
+        vectors = stimulus()
     for tree in trees:
-        (tree/"run.jsonl").write_text(stimulus())
+        (tree/"run.jsonl").write_text(vectors)
     msg = dict(version=1, top=command[1], libs=command[3::2],
                sim="run.jsonl", emit=["v", "sv"])
     schedule = list(steps(sources))
+    if bias_only:
+        schedule = [step for step in schedule if step[0] in ("bias", "undo_bias")]
     samples = {label: dict(cold=[], warm=[]) for label, *_ in schedule}
     previous = sources
     checks, usage = {}, {}
-    with session(trees[1], compiler, errors=True) as warm:
+    with session(trees[1], compiler, errors=not bias_only) as warm:
         base = request(warm, msg)
-        check(base, "base", set(), sources, cold=True)
+        check(base, "base", set(), sources, verify, cold=True)
         usage["0"] = memory_kib(warm)
         for i in range(rounds):
             for j, (label, files, expected) in enumerate(schedule):
@@ -99,8 +103,8 @@ def measure(work, compiler, rounds):
                         elapsed = perf_counter_ns() - start
                     samples[label][mode].append(elapsed)
                 previous = files
-                check(replies["cold"], label, expected, files, cold=True)
-                summary = check(replies["warm"], label, expected, files)
+                check(replies["cold"], label, expected, files, verify, cold=True)
+                summary = check(replies["warm"], label, expected, files, verify)
                 result = normalized(replies["cold"])
                 if (result != normalized(replies["warm"])
                         or (label.startswith("undo_") and result != normalized(base))):
@@ -111,4 +115,4 @@ def measure(work, compiler, rounds):
                 if (count+1) % 100 == 0 or count+1 == rounds * len(schedule):
                     usage[str(count+1)] = memory_kib(warm)
     return dict(rounds=rounds, steps=checks, memory_kib=usage, times_ns=samples,
-                vectors_sha256=fingerprint(stimulus()))
+                vectors_sha256=fingerprint(vectors))

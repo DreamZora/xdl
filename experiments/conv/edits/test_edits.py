@@ -4,7 +4,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from ..project import materialize
+from ...stage7d.long_session import encode
+from ...stage8b.simulation.trace import samples
+from ..oracle import corpus
+from ..project import stage_sources
+from .layer import reference
 from . import steps, stimulus
 from .resources import shared_bits
 from .session import fingerprint
@@ -16,7 +20,7 @@ class Edits(unittest.TestCase):
         cls.archive = json.loads(Path(__file__).with_name("results.json").read_bytes())
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
-            materialize(folder, Path(__file__))  # Stages inputs only.
+            stage_sources(folder)
             cls.files = {p.name: p.read_text() for p in folder.glob("*.xdl")}
 
     def test_workload_and_archive(self):
@@ -62,6 +66,29 @@ class Edits(unittest.TestCase):
             self.assertEqual(rows["shared"][name], rows["mirror"][name])
             self.assertEqual(rows["shared"][name], rows["undo_shared"][name])
             self.assertNotEqual(rows["bias"][name], rows["shared"][name])
+
+    def test_layer_edits(self):
+        data = json.loads(Path(__file__).with_name("layer.json").read_bytes())
+        self.assertEqual(data["compiler_sha256"], self.archive["compiler_sha256"])
+        rows, _ = corpus(quick=True)
+        self.assertEqual(data["samples"], len(rows))
+        run = data["edits"]
+        self.assertEqual(run["rounds"], 21)
+        self.assertEqual(run["vectors_sha256"], fingerprint(samples(rows)))
+        for key in ("bias", "undo_bias"):
+            step = run["steps"][key]
+            first = self.archive["edits"]["steps"][key]
+            trace, words = reference(rows, key == "bias")
+            self.assertEqual(step["trace_sha256"], fingerprint(encode(trace)))
+            self.assertEqual(step["layer_sha256"], fingerprint(encode(words)))
+            self.assertEqual(step["outputs"], first["outputs"])
+            self.assertEqual(step["rebuilt"], first["rebuilt"])
+            for mode in ("cold", "warm"):
+                times = run["times_ns"][key][mode]
+                self.assertEqual(len(times), run["rounds"])
+                self.assertTrue(all(t > 0 for t in times))
+        self.assertNotEqual(run["steps"]["bias"]["layer_sha256"],
+                            run["steps"]["undo_bias"]["layer_sha256"])
 
     def test_bank_estimate_and_observed_alias(self):
         snap = self.archive["snapshots"]
