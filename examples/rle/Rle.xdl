@@ -1,0 +1,46 @@
+// Two run slots. A transfer requires valid and ready on a non-reset edge.
+module Rle(
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in data_in: uint[8], in last_in: bit, in ready_out: bit,
+    out ready_in: bit, out valid_out: bit,
+    out data_out: uint[8], out length_out: uint[8], out last_out: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg head_byte: uint[8] = 0
+        reg head_count: uint[8] = 0
+        reg head_last: bit = 0
+        reg tail_byte: uint[8] = 0
+        reg tail_count: uint[8] = 0
+        reg tail_last: bit = 0
+
+        // A new run seals the old one. An exact multiple of 255 needs no empty trailer.
+        let backed = tail_count != 0
+        let sealed = head_last | (head_count == 255) | backed
+        let pop = sealed & ready_out
+        let extend_tail = !tail_last & (tail_count != 255) & (tail_byte == data_in)
+        let ready = !backed | ready_out | extend_tail
+        let take = valid_in & ready
+
+        // Choose the surviving head after the possible transfer, then append.
+        let byte0 = pop ? tail_byte : head_byte
+        let count0 = pop ? tail_count : head_count
+        let last0 = pop ? tail_last : head_last
+        let keep_tail = backed & !pop
+        let extend_head = !keep_tail & !last0 & (count0 != 255) & (byte0 == data_in)
+        let to_head = take & ((count0 == 0) | extend_head)
+        let to_tail = take & !to_head
+
+        next head_byte = to_head ? data_in : byte0
+        next head_count = to_head ? count0 +% 1 : count0
+        next head_last = to_head ? last_in : last0
+        next tail_byte = to_tail ? data_in : tail_byte
+        next tail_count = to_tail ? (keep_tail ? tail_count +% 1 : 1) : (keep_tail ? tail_count : 0)
+        next tail_last = to_tail ? last_in : (keep_tail & tail_last)
+
+        drive ready_in = ready
+        drive valid_out = sealed
+        drive data_out = sealed ? head_byte : 0
+        drive length_out = sealed ? head_count : 0
+        drive last_out = head_last
+    }
+}

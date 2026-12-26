@@ -236,3 +236,19 @@ def suite():
     tick(33, 1, 1)
     drain()
     return rows, check(rows)
+
+
+# The first mismatching pin is in declaration order. The two adjacent
+# one-byte frames at the start both contain 0x80, so a duplicate can hide.
+FAULTS = {
+    "drop_last": ("Rle.xdl", "let take = valid_in & ready", "let take = valid_in & ready & !last_in",
+                  (2, "after", "valid_out", 1, 0)),
+    "duplicate": ("Rle.xdl", "sealed & ready_out", "sealed & ready_out & !head_last",
+                  (7, "after", "data_out", 255, 128)),
+    "wrap": ("Rle.xdl", "(count0 != 255)", "(count0 != 0)",
+             (1064, "after", "valid_out", 1, 0)),
+    "merge_frames": ("Rle.xdl", "!keep_tail & !last0 &", "!keep_tail &",
+                     (3, "after", "ready_in", 0, 1)),
+    "lost_stalled_flag": ("Rle.xdl", "drive last_out = head_last", "drive last_out = head_last & ready_out",
+                          (2, "after", "last_out", 1, 0)),
+}
