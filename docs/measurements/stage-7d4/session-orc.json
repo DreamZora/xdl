@@ -1,0 +1,14 @@
+{
+  "compiler": "4ecb30e0d443c42acde17b9db260053c7efdbc7ed7f08139c577f629f9d969ef",
+  "version": "xdl 0.6.0",
+  "protocol": 1,
+  "processor": "AMD Ryzen 9 7945HX with Radeon Graphics",
+  "rounds": 40,
+  "cpus": [
+    13
+  ],
+  "kernel": "7.0.0-48-generic",
+  "python": "3.14.4",
+  "engine": "orc",
+  "csv_sha256": "7840f2a78e9f8fffa46da1f3eb4118f0000551fdb79c48573fec96d857355b1a"
+}

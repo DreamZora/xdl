@@ -1,0 +1,1470 @@
+{
+  "compiler": "4ecb30e0d443c42acde17b9db260053c7efdbc7ed7f08139c577f629f9d969ef",
+  "faults": {
+    "adder65": {
+      "actual": {
+        "interpreter": "interpreter",
+        "orc": "orc"
+      },
+      "expected": [
+        "interpreter",
+        "orc"
+      ],
+      "fallback": null,
+      "faults": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 18446744073709551616,
+              "expected": 18446744073709551617,
+              "index": 1024,
+              "inputs": {
+                "a": 18446744073709551615,
+                "b": 0,
+                "cin": 1
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "sum_out"
+            },
+            "instance": "Adder",
+            "params": {
+              "W": 65
+            },
+            "primary": {
+              "column": 21,
+              "end_column": 26,
+              "file": "examples/adder/next.xdl",
+              "line": 8
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 104,
+              "file": "run.jsonl",
+              "line": 1024
+            }
+          },
+          "input_sha256": "d69d691345512c016ccafe82d0fb9c971dc22c9a2eeeb5c925c2ee37dfb88390",
+          "prefix_sha256": "24b7a54ce3295eebd2d76377e01c1496523cdf5a204e9c7c1da18d386ffb4122"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 18446744073709551616,
+              "expected": 18446744073709551617,
+              "index": 1025,
+              "inputs": {
+                "a": 18446744073709551615,
+                "b": 1,
+                "cin": 0
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "sum_out"
+            },
+            "instance": "Adder",
+            "params": {
+              "W": 65
+            },
+            "primary": {
+              "column": 21,
+              "end_column": 26,
+              "file": "examples/adder/next.xdl",
+              "line": 8
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 104,
+              "file": "run.jsonl",
+              "line": 1025
+            }
+          },
+          "input_sha256": "7ca680721dbd86cb4fa568f3b76de8656cfc24af37b30975d5fe636a15e048cf",
+          "prefix_sha256": "ca622d186f95cbdd929c7a126a5faedecb6427966b50b08e69e7ed70bad036c9"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 18446744073709551615,
+              "expected": 18446744073709551614,
+              "index": 2049,
+              "inputs": {
+                "a": 36893488147419103231,
+                "b": 18446744073709551616,
+                "cin": 0
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "sum_out"
+            },
+            "instance": "Adder",
+            "params": {
+              "W": 65
+            },
+            "primary": {
+              "column": 21,
+              "end_column": 26,
+              "file": "examples/adder/next.xdl",
+              "line": 8
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 123,
+              "file": "run.jsonl",
+              "line": 2049
+            }
+          },
+          "input_sha256": "a247e5ceb1f473fad88587bff09d47e4f4fb0ac2b90f1f88aaf654348fffa18f",
+          "prefix_sha256": "0bee509b53cf8213e6f2eeb660a8ee64b8d6c3ec49c160bbfdbb87701e116215"
+        }
+      ],
+      "frozen_sha256": "b26d83057c618016d6265e23acaa10a97588db42acf7c07aef565627cc1fae96",
+      "input_sha256": "f52087960871e90473d63752b1b786f2a70448479304b3abeaf3c08c58cee590",
+      "plan_reused_on_repair": true,
+      "samples": 2050,
+      "warmup_samples": 2
+    },
+    "alu32": {
+      "actual": {
+        "interpreter": "interpreter",
+        "orc": "orc"
+      },
+      "expected": [
+        "interpreter",
+        "orc"
+      ],
+      "fallback": null,
+      "faults": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 1024,
+              "inputs": {
+                "a": 19088743,
+                "b": 2147483648,
+                "op": 15
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "y"
+            },
+            "instance": "Alu32",
+            "params": {},
+            "primary": {
+              "column": 23,
+              "end_column": 24,
+              "file": "examples/rv32/Alu32.xdl",
+              "line": 26
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 66,
+              "file": "run.jsonl",
+              "line": 1024
+            }
+          },
+          "input_sha256": "20a14f83a7f06dc2599c57876cd46ef54e67f5275500927da058978d8573d4b5",
+          "prefix_sha256": "179485f6dcefc747765785899ad859306cb334009582608853b2d8533d2f2e48"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 2166572390,
+              "expected": 2166572391,
+              "index": 1025,
+              "inputs": {
+                "a": 19088743,
+                "b": 2147483647,
+                "op": 0
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "y"
+            },
+            "instance": "Alu32",
+            "params": {},
+            "primary": {
+              "column": 23,
+              "end_column": 24,
+              "file": "examples/rv32/Alu32.xdl",
+              "line": 26
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 74,
+              "file": "run.jsonl",
+              "line": 1025
+            }
+          },
+          "input_sha256": "f17f0acde631b52f0f7f7a6dc91c54458b58e39eb794a6ff4c74b9bb8e8e2d71",
+          "prefix_sha256": "6117b890fa3d22dd60753a452fed617aba55765208d42389aa1befe3039c33e5"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 2166572387,
+              "expected": 2166572386,
+              "index": 2049,
+              "inputs": {
+                "a": 2166572391,
+                "b": 4294967292,
+                "op": 0
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "y"
+            },
+            "instance": "Alu32",
+            "params": {},
+            "primary": {
+              "column": 23,
+              "end_column": 24,
+              "file": "examples/rv32/Alu32.xdl",
+              "line": 26
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 76,
+              "file": "run.jsonl",
+              "line": 2049
+            }
+          },
+          "input_sha256": "ce21ead27c8154969c84b425957da91ced89f170a5c871cd4569b8d31615375e",
+          "prefix_sha256": "b5385d32ac083c107497e9d292df2e57d044c6f15ad419401b99aedb8f0972c1"
+        }
+      ],
+      "frozen_sha256": "550cd99f32d4402c160fa76a973be8a09c2bc7e9dc12e56c9989d675b66ee33b",
+      "input_sha256": "bced2b0965142ba631295aed71a0a008281576a529f1383207e2bbffa38e1c1e",
+      "plan_reused_on_repair": true,
+      "samples": 2050,
+      "warmup_samples": 2
+    },
+    "counter": {
+      "actual": {
+        "interpreter": "interpreter",
+        "orc": "orc"
+      },
+      "expected": [
+        "interpreter",
+        "orc"
+      ],
+      "fallback": null,
+      "faults": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 4,
+              "expected": 5,
+              "index": 1024,
+              "inputs": {
+                "clear": 0,
+                "enable": 1,
+                "rst": 0
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "value"
+            },
+            "instance": "Counter",
+            "params": {
+              "W": 4
+            },
+            "primary": {
+              "column": 23,
+              "end_column": 28,
+              "file": "examples/counter/next.xdl",
+              "line": 8
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 84,
+              "file": "run.jsonl",
+              "line": 1024
+            }
+          },
+          "input_sha256": "cab37a5a7360f09899c60acbb44b69795018311ad875195f29b874b17f35d135",
+          "prefix_sha256": "705d63ab68de068fd09f3c657eea317e2a9f1d53218db050281b0d1cb538b5b1"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 6,
+              "expected": 7,
+              "index": 1025,
+              "inputs": {
+                "clear": 0,
+                "enable": 1,
+                "rst": 0
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "value"
+            },
+            "instance": "Counter",
+            "params": {
+              "W": 4
+            },
+            "primary": {
+              "column": 23,
+              "end_column": 28,
+              "file": "examples/counter/next.xdl",
+              "line": 8
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 84,
+              "file": "run.jsonl",
+              "line": 1025
+            }
+          },
+          "input_sha256": "959be0f324e7dfabe8de2f73f9848f9361c39db995f8d0120d3a36eeb84d4de4",
+          "prefix_sha256": "013eeb5e8d19c261a942efe6c67f0b1dd8f98342ae64086967d8afd413f88d15"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 5,
+              "expected": 4,
+              "index": 2049,
+              "inputs": {
+                "clear": 0,
+                "enable": 1,
+                "rst": 0
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "value"
+            },
+            "instance": "Counter",
+            "params": {
+              "W": 4
+            },
+            "primary": {
+              "column": 23,
+              "end_column": 28,
+              "file": "examples/counter/next.xdl",
+              "line": 8
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 84,
+              "file": "run.jsonl",
+              "line": 2049
+            }
+          },
+          "input_sha256": "813a0e8fdd7d2bdb5322e3028a33df95530cd0a95aca52df464459f9df02f4fc",
+          "prefix_sha256": "ec192eeeaa779eaeec37029190511a91f25e4f43fe58bb25ed5e381c6c744955"
+        }
+      ],
+      "frozen_sha256": "dc90680306e0eef68feabb9b6da844012cd24fc16ba4d26372f6b51ada38cfc1",
+      "input_sha256": "9c0d07f913093a6c3aa8f01d3034240df3c0812599923695c85506fa391bc0e3",
+      "plan_reused_on_repair": true,
+      "samples": 2050,
+      "warmup_samples": 2
+    },
+    "fifo2": {
+      "actual": {
+        "interpreter": "interpreter",
+        "orc": "orc"
+      },
+      "expected": [
+        "interpreter",
+        "orc"
+      ],
+      "fallback": null,
+      "faults": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 1,
+              "expected": 0,
+              "index": 1024,
+              "inputs": {
+                "data_in": 213,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 1
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "ready_in"
+            },
+            "instance": "Fifo2",
+            "params": {
+              "W": 8
+            },
+            "primary": {
+              "column": 26,
+              "end_column": 31,
+              "file": "examples/fifo2/next.xdl",
+              "line": 21
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 168,
+              "file": "run.jsonl",
+              "line": 1024
+            }
+          },
+          "input_sha256": "46561c97fda9fc493c8ae18540f198836b556f734ee0b0ad78a0f2aebbdd2cea",
+          "prefix_sha256": "fea28ccd9e46c2b6182ac3fc556c64da8902accf8578431f00f317def4e7ab39"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 1025,
+              "inputs": {
+                "data_in": 193,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 1
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "ready_in"
+            },
+            "instance": "Fifo2",
+            "params": {
+              "W": 8
+            },
+            "primary": {
+              "column": 26,
+              "end_column": 31,
+              "file": "examples/fifo2/next.xdl",
+              "line": 21
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 168,
+              "file": "run.jsonl",
+              "line": 1025
+            }
+          },
+          "input_sha256": "42b44936780f96ac19e6423a7ecc4a6ea1c233e0c8d63eff4dfc00871802e31b",
+          "prefix_sha256": "caeffbaf2ed0de375c541ed4af1a10369130dedb0d804f7911a137b4f56ca112"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 2049,
+              "inputs": {
+                "data_in": 115,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 1
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "ready_in"
+            },
+            "instance": "Fifo2",
+            "params": {
+              "W": 8
+            },
+            "primary": {
+              "column": 26,
+              "end_column": 31,
+              "file": "examples/fifo2/next.xdl",
+              "line": 21
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 168,
+              "file": "run.jsonl",
+              "line": 2049
+            }
+          },
+          "input_sha256": "9bae405f5e86d8645223a705b374acc8627b45bba12aab9a54e9dc32461c0381",
+          "prefix_sha256": "48849b9b18389ec00a94ae641311f14522e4fc1fc406f4e01f0493d56d7ff730"
+        }
+      ],
+      "frozen_sha256": "7c09000290465fab7a32700f614fefa1a67690beb9730328ea09ed1467ef675e",
+      "input_sha256": "bf658523e23bd38f9439b01751da27df278fef315e85691208d2aa4afd962f05",
+      "plan_reused_on_repair": true,
+      "samples": 2050,
+      "warmup_samples": 2
+    },
+    "mac2": {
+      "actual": {
+        "interpreter": "interpreter",
+        "orc": "orc"
+      },
+      "expected": [
+        "interpreter",
+        "orc"
+      ],
+      "fallback": null,
+      "faults": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 1024,
+              "inputs": {
+                "act": 169,
+                "load0": 1,
+                "load1": 1,
+                "psum": 1116658587,
+                "rst": 0,
+                "w0": 240,
+                "w1": 1
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "weight0"
+            },
+            "instance": "Mac2",
+            "params": {},
+            "primary": {
+              "column": 31,
+              "end_column": 37,
+              "file": "examples/mac/Mac2.xdl",
+              "line": 14
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 275,
+              "file": "run.jsonl",
+              "line": 1024
+            }
+          },
+          "input_sha256": "0bb2f1e9b4ceebd86bb95bfa53d2b63fcb1abbb8b330fd16d267174e3f98d331",
+          "prefix_sha256": "594eb4339869c681ea9b116053619c3c3fe3e71b807927de3d2695cf53019f51"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 240,
+              "expected": 241,
+              "index": 1025,
+              "inputs": {
+                "act": 147,
+                "load0": 0,
+                "load1": 0,
+                "psum": 2271749241,
+                "rst": 0,
+                "w0": 17,
+                "w1": 213
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "weight0"
+            },
+            "instance": "Mac2",
+            "params": {},
+            "primary": {
+              "column": 31,
+              "end_column": 37,
+              "file": "examples/mac/Mac2.xdl",
+              "line": 14
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 276,
+              "file": "run.jsonl",
+              "line": 1025
+            }
+          },
+          "input_sha256": "f62cb8dce534071453ae1d6b9c42a722d7b2a00e7be25982d4014a7021f70c1b",
+          "prefix_sha256": "aa8fca8c7659b17bb3a89e113ebe1feb561198306bbcc8f3264071592a230620"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 51,
+              "expected": 50,
+              "index": 2049,
+              "inputs": {
+                "act": 20,
+                "load0": 0,
+                "load1": 0,
+                "psum": 2101114230,
+                "rst": 0,
+                "w0": 213,
+                "w1": 215
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "weight0"
+            },
+            "instance": "Mac2",
+            "params": {},
+            "primary": {
+              "column": 31,
+              "end_column": 37,
+              "file": "examples/mac/Mac2.xdl",
+              "line": 14
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 272,
+              "file": "run.jsonl",
+              "line": 2049
+            }
+          },
+          "input_sha256": "a3d03973b1756741b23ab5a355b1a5324ba06e76215ab7b07ba54606388a524d",
+          "prefix_sha256": "c5a4236caf190429a13f9f95dd3da45ff0eeb25c9d426c34a2c5af8daba0c201"
+        }
+      ],
+      "frozen_sha256": "8c6d7c9a6a235ad9a41c563a81f47f917dfab46886de8cca9e6b0146fae28b10",
+      "input_sha256": "eefa2192f5d7d3b4e63a41c36c3c81148194cfd43350087c855f18d61217b84c",
+      "plan_reused_on_repair": true,
+      "samples": 2050,
+      "warmup_samples": 2
+    },
+    "pair": {
+      "actual": {
+        "interpreter": "interpreter",
+        "orc": "orc"
+      },
+      "expected": [
+        "interpreter",
+        "orc"
+      ],
+      "fallback": null,
+      "faults": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 72,
+              "expected": 73,
+              "index": 1024,
+              "inputs": {
+                "en_a": 1,
+                "en_b": 0,
+                "rst": 0
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "a"
+            },
+            "instance": "Pair",
+            "params": {
+              "W": 8
+            },
+            "primary": {
+              "column": 26,
+              "end_column": 30,
+              "file": "examples/hierarchy/Pair.xdl",
+              "line": 9
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 91,
+              "file": "run.jsonl",
+              "line": 1024
+            }
+          },
+          "input_sha256": "815e8da996f72d85c7c8e8c2b07f277a72a7c6a0c7f2ebee381a3cb0a287ccb7",
+          "prefix_sha256": "05eda5eb8e6e05c1fbc0d5f2497c6478b97f70290f7dfe85b14664f4a6667972"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 74,
+              "expected": 75,
+              "index": 1025,
+              "inputs": {
+                "en_a": 1,
+                "en_b": 1,
+                "rst": 0
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "a"
+            },
+            "instance": "Pair",
+            "params": {
+              "W": 8
+            },
+            "primary": {
+              "column": 26,
+              "end_column": 30,
+              "file": "examples/hierarchy/Pair.xdl",
+              "line": 9
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 91,
+              "file": "run.jsonl",
+              "line": 1025
+            }
+          },
+          "input_sha256": "0f9b989cfa7dcbd31e36cfd7dde28e3a07936bcd8b7011168efd5445c5f69122",
+          "prefix_sha256": "605168ab9cffb70a07e1f9bd0679c9f81b08b3e8873d5b8f6eafdc3710618297"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 49,
+              "expected": 48,
+              "index": 2049,
+              "inputs": {
+                "en_a": 1,
+                "en_b": 1,
+                "rst": 0
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "a"
+            },
+            "instance": "Pair",
+            "params": {
+              "W": 8
+            },
+            "primary": {
+              "column": 26,
+              "end_column": 30,
+              "file": "examples/hierarchy/Pair.xdl",
+              "line": 9
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 91,
+              "file": "run.jsonl",
+              "line": 2049
+            }
+          },
+          "input_sha256": "e3bdca60d6422c005df09b76f8d8cf60448b2c26d2e124e38be56eee70246010",
+          "prefix_sha256": "a84c5d0ca9582a7266c617c18fa2a4179ebeaebd806976f0ada99051e68cb701"
+        }
+      ],
+      "frozen_sha256": "2020d99539f3d3dfcc15e180ec5a6b7091c1d58f849f9bf1553384bfc3e70c17",
+      "input_sha256": "69480d5a1885061c0c4bdbe4784befc5bc3c37baecc43c96b849e62222275b0c",
+      "plan_reused_on_repair": true,
+      "samples": 2050,
+      "warmup_samples": 2
+    },
+    "pipe": {
+      "actual": {
+        "interpreter": "interpreter",
+        "orc": "orc"
+      },
+      "expected": [
+        "interpreter",
+        "orc"
+      ],
+      "fallback": null,
+      "faults": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 1,
+              "expected": 0,
+              "index": 1024,
+              "inputs": {
+                "data_in": 6,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "ready_in"
+            },
+            "instance": "Pipe",
+            "params": {},
+            "primary": {
+              "column": 28,
+              "end_column": 36,
+              "file": "experiments/hierarchy_probe/Pipe.xdl",
+              "line": 8
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 162,
+              "file": "run.jsonl",
+              "line": 1024
+            }
+          },
+          "input_sha256": "b4aa0a0c95bba38c0a22df9200cadc1aa9d9a002f479954bfdb200281b91cd5c",
+          "prefix_sha256": "9f0043d63c1b723f37be0c6d76eb41f5854a22f8e63017fab39147ebd3e5cb23"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 1,
+              "expected": 0,
+              "index": 1025,
+              "inputs": {
+                "data_in": 7,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "ready_in"
+            },
+            "instance": "Pipe",
+            "params": {},
+            "primary": {
+              "column": 28,
+              "end_column": 36,
+              "file": "experiments/hierarchy_probe/Pipe.xdl",
+              "line": 8
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 162,
+              "file": "run.jsonl",
+              "line": 1025
+            }
+          },
+          "input_sha256": "690fa99068a7df231a80233064e99a8b2bfd2f27c3e023f57a47a87ee3ba94ba",
+          "prefix_sha256": "2bdf0ea713f3a13a9f6e830f35fc66189cfc819d6ed7a14457eb322d69710aa2"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 1,
+              "expected": 0,
+              "index": 2049,
+              "inputs": {
+                "data_in": 18,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "ready_in"
+            },
+            "instance": "Pipe",
+            "params": {},
+            "primary": {
+              "column": 28,
+              "end_column": 36,
+              "file": "experiments/hierarchy_probe/Pipe.xdl",
+              "line": 8
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 165,
+              "file": "run.jsonl",
+              "line": 2049
+            }
+          },
+          "input_sha256": "06fcfe78319f6b300fb896cd66b134f121a7d552bb4232c5691d6419bfbffeac",
+          "prefix_sha256": "8e392fa4a131d2d5d709cff7e77337294712144db5b581c6039baad30483b870"
+        }
+      ],
+      "frozen_sha256": "d782c7a0386b26d96d3ffcc1e0879d9efaad9816932447cb2bf6d0a9b64c0ef7",
+      "input_sha256": "437c432f35b9fdd4ff5ec372984e33ac5c6a80e1a348c94f0c25bceef8c3194b",
+      "plan_reused_on_repair": true,
+      "samples": 2050,
+      "warmup_samples": 2
+    },
+    "rig": {
+      "actual": {
+        "interpreter": "interpreter",
+        "orc": "orc"
+      },
+      "expected": [
+        "interpreter",
+        "orc"
+      ],
+      "fallback": null,
+      "faults": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 1,
+              "expected": 0,
+              "index": 1024,
+              "inputs": {
+                "a": 0,
+                "b": 0,
+                "c": 0,
+                "d": 0,
+                "rst": 0
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "ta"
+            },
+            "instance": "Rig",
+            "params": {},
+            "primary": {
+              "column": 22,
+              "end_column": 26,
+              "file": "experiments/hierarchy_probe/rig/Rig.xdl",
+              "line": 7
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 137,
+              "file": "run.jsonl",
+              "line": 1024
+            }
+          },
+          "input_sha256": "6f656be801edeb95f9e1222bd8b3faaebcfbfd9d648ebf9d37595a705cd1be6e",
+          "prefix_sha256": "d1b0e52b7611709d091a4451cff8c625bbf9bcc3178a2b8af3b33b005a0eaae9"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 1,
+              "expected": 0,
+              "index": 1025,
+              "inputs": {
+                "a": 0,
+                "b": 0,
+                "c": 0,
+                "d": 0,
+                "rst": 0
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "ta"
+            },
+            "instance": "Rig",
+            "params": {},
+            "primary": {
+              "column": 22,
+              "end_column": 26,
+              "file": "experiments/hierarchy_probe/rig/Rig.xdl",
+              "line": 7
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 137,
+              "file": "run.jsonl",
+              "line": 1025
+            }
+          },
+          "input_sha256": "9f743a2778ca2892f12b1c84b2516dd4af1501670c17c3a68d5b2f2cfd0cd548",
+          "prefix_sha256": "92c58604934678ee1f97f078c95f86cbd775045980fdbe7efa54aaf30ed75b0e"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 2049,
+              "inputs": {
+                "a": 0,
+                "b": 0,
+                "c": 0,
+                "d": 0,
+                "rst": 0
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "ta"
+            },
+            "instance": "Rig",
+            "params": {},
+            "primary": {
+              "column": 22,
+              "end_column": 26,
+              "file": "experiments/hierarchy_probe/rig/Rig.xdl",
+              "line": 7
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 139,
+              "file": "run.jsonl",
+              "line": 2049
+            }
+          },
+          "input_sha256": "254d8e1c49017eee7b4ab4afee476315c2e993873131ae81114baf6245555c81",
+          "prefix_sha256": "a3b49c6519cec477c8124afc50391795e9736ea7e74b8599457a8f2f0e089466"
+        }
+      ],
+      "frozen_sha256": "a62199474c1d5eca66409c190d197e97aecd171fcd0d7547abeb9cdf5666a1df",
+      "input_sha256": "4bd1b250f283872e993eab4efd4e30b389471b00d6fccf7b5ae3eb656da7f009",
+      "plan_reused_on_repair": true,
+      "samples": 2050,
+      "warmup_samples": 2
+    },
+    "round_robin": {
+      "actual": {
+        "interpreter": "interpreter",
+        "orc": "orc"
+      },
+      "expected": [
+        "interpreter",
+        "orc"
+      ],
+      "fallback": null,
+      "faults": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 1024,
+              "inputs": {
+                "data_a": 24,
+                "data_b": 151,
+                "rst": 0,
+                "valid_a": 1,
+                "valid_b": 1
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "ready_a"
+            },
+            "instance": "RoundRobinTx",
+            "params": {
+              "DIV": 3
+            },
+            "primary": {
+              "column": 27,
+              "end_column": 35,
+              "file": "examples/round_robin/RoundRobinTx.xdl",
+              "line": 19
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 256,
+              "file": "run.jsonl",
+              "line": 1024
+            }
+          },
+          "input_sha256": "6b99fc66298e800406324dae5e783d7cddc0905a511c14bc59c8233ea6444367",
+          "prefix_sha256": "32c58fabe66bd996ffb19ca10018c4a086c17c619c3d7721f1c01ef0512688e5"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 1025,
+              "inputs": {
+                "data_a": 24,
+                "data_b": 151,
+                "rst": 0,
+                "valid_a": 1,
+                "valid_b": 1
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "ready_a"
+            },
+            "instance": "RoundRobinTx",
+            "params": {
+              "DIV": 3
+            },
+            "primary": {
+              "column": 27,
+              "end_column": 35,
+              "file": "examples/round_robin/RoundRobinTx.xdl",
+              "line": 19
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 256,
+              "file": "run.jsonl",
+              "line": 1025
+            }
+          },
+          "input_sha256": "5e7987c429ddb779548e4716d32fa141db6250dcb925b556d3083e3734fa4dac",
+          "prefix_sha256": "7fced1705493a4b5430c6e83829151e07eb287598e2edefdcbf08e0fcd807c7e"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 2049,
+              "inputs": {
+                "data_a": 41,
+                "data_b": 168,
+                "rst": 0,
+                "valid_a": 1,
+                "valid_b": 1
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "ready_a"
+            },
+            "instance": "RoundRobinTx",
+            "params": {
+              "DIV": 3
+            },
+            "primary": {
+              "column": 27,
+              "end_column": 35,
+              "file": "examples/round_robin/RoundRobinTx.xdl",
+              "line": 19
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 256,
+              "file": "run.jsonl",
+              "line": 2049
+            }
+          },
+          "input_sha256": "6355af4141e0d06b204c2718d715e63d7977bd443482f28960509d1aeb2c7223",
+          "prefix_sha256": "703e057dbfcbdc4aa13e62f31f307749198ffb26d432db6e591f42e3ccb4e427"
+        }
+      ],
+      "frozen_sha256": "6a3521156cedc27b8c99797f50d12c3cb6aef991cfd959b06220c4f4b64f508d",
+      "input_sha256": "75c999eb021bfd5ef650be9754bb7fe8eec0b057a25619de6b86a2606b20ae04",
+      "plan_reused_on_repair": true,
+      "samples": 2050,
+      "warmup_samples": 2
+    },
+    "uart": {
+      "actual": {
+        "interpreter": "interpreter",
+        "orc": "orc"
+      },
+      "expected": [
+        "interpreter",
+        "orc"
+      ],
+      "fallback": null,
+      "faults": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 1024,
+              "inputs": {
+                "data_in": 88,
+                "rst": 0,
+                "valid_in": 1
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "ready_in"
+            },
+            "instance": "UartTx",
+            "params": {
+              "DIV": 8
+            },
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "examples/uart/UartTx.xdl",
+              "line": 31
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 109,
+              "file": "run.jsonl",
+              "line": 1024
+            }
+          },
+          "input_sha256": "c9cdd1aae08d40073d6fa962a2081ed29f52ed5e8d308da893893c0123283eda",
+          "prefix_sha256": "3e6be1dfdf0052a6e8794173fe3dac2ee5838020c4131b38b3371cee376a68a4"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 1025,
+              "inputs": {
+                "data_in": 88,
+                "rst": 0,
+                "valid_in": 1
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "ready_in"
+            },
+            "instance": "UartTx",
+            "params": {
+              "DIV": 8
+            },
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "examples/uart/UartTx.xdl",
+              "line": 31
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 109,
+              "file": "run.jsonl",
+              "line": 1025
+            }
+          },
+          "input_sha256": "400e7d9304c44eb2cf86492183dbfca740f4be41d7303c7d214efd8b769a6a86",
+          "prefix_sha256": "60575f0946a3a784e27064bfbbdea73a59c599e0825297347c8d564f8dea0232"
+        },
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 1,
+              "index": 2049,
+              "inputs": {
+                "data_in": 13,
+                "rst": 0,
+                "valid_in": 1
+              },
+              "kind": "sample",
+              "phase": "before",
+              "signal": "ready_in"
+            },
+            "instance": "UartTx",
+            "params": {
+              "DIV": 8
+            },
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "examples/uart/UartTx.xdl",
+              "line": 31
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 109,
+              "file": "run.jsonl",
+              "line": 2049
+            }
+          },
+          "input_sha256": "c91f84db890b6b39cc4535469fc3262e4c5f5d5a16fbcec91f525e9f3acaa33f",
+          "prefix_sha256": "01aad334ee42e429207dd49ca1ddf5baa4899e5bd25af464a732abc798f9226c"
+        }
+      ],
+      "frozen_sha256": "61717e3a914d397cc55d0a4a2e2aa74b1e24250ecec518da40ab946b5e919959",
+      "input_sha256": "94840d68fe46e1b80fe493a20f0b759633304e6023afd747969172df50929b9b",
+      "plan_reused_on_repair": true,
+      "samples": 2050,
+      "warmup_samples": 2
+    }
+  },
+  "paths": [
+    "cli",
+    "session-v1"
+  ],
+  "rejected": {
+    "child": {
+      "build": "compiler",
+      "fallback": {
+        "actual": "interpreter",
+        "expected": "interpreter",
+        "explicit": true,
+        "mode": "sim",
+        "reason": "LLVM ORC supports values up to 128 bits, got 129 bits"
+      },
+      "first": {
+        "code": "E_TARGET",
+        "event": null,
+        "instance": "Top.c.d",
+        "params": {
+          "W": 128
+        },
+        "primary": {
+          "column": 6,
+          "end_column": 10,
+          "file": "leaf.xdl",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "input_sha256": "6f9022294b3d269e8ceadf4a3d7b41522e25368d3e8343b5aeae22147722630e",
+      "mode": "sim",
+      "requested": "orc",
+      "samples": 4
+    },
+    "clocks": {
+      "build": "compiler",
+      "fallback": {
+        "actual": "interpreter",
+        "expected": "interpreter",
+        "explicit": true,
+        "mode": "events",
+        "reason": "ORC does not support explicit clock events"
+      },
+      "first": {
+        "code": "E_TARGET",
+        "event": null,
+        "instance": "LevelBridge",
+        "params": {},
+        "primary": {
+          "column": 8,
+          "end_column": 19,
+          "file": "level.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "input_sha256": "95e650f79bcb4d6fdb1d3fddda3739c616e3e2b44722ea1d7e59ec0691fb5db1",
+      "mode": "events",
+      "requested": "orc",
+      "samples": 59
+    },
+    "disabled": {
+      "build": "standalone",
+      "fallback": {
+        "actual": "interpreter",
+        "expected": "interpreter",
+        "explicit": true,
+        "mode": "sim",
+        "reason": "ORC requires a build with --features llvm-orc"
+      },
+      "first": {
+        "code": "E_TARGET",
+        "event": null,
+        "instance": "EdgeSample",
+        "params": {},
+        "primary": {
+          "column": 8,
+          "end_column": 18,
+          "file": "rising.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "input_sha256": "e2b8efa45f1866ae21ab0b921936890b0721b7652a6f43a74ffd20628207535f",
+      "mode": "sim",
+      "requested": "orc",
+      "samples": 2
+    },
+    "events": {
+      "build": "compiler",
+      "fallback": {
+        "actual": "interpreter",
+        "expected": "interpreter",
+        "explicit": true,
+        "mode": "events",
+        "reason": "ORC does not support explicit clock events"
+      },
+      "first": {
+        "code": "E_TARGET",
+        "event": null,
+        "instance": "EdgeSample",
+        "params": {},
+        "primary": {
+          "column": 8,
+          "end_column": 18,
+          "file": "rising.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "input_sha256": "36723c47248172a999ec8b4e8dc35b9319be6898049eec7042930144567b1a1d",
+      "mode": "events",
+      "requested": "orc",
+      "samples": 4
+    },
+    "implicit": {
+      "build": "compiler",
+      "fallback": {
+        "actual": "interpreter",
+        "expected": "interpreter",
+        "explicit": true,
+        "mode": "events",
+        "reason": "ORC requires combinational logic or one edge with synchronous reset"
+      },
+      "first": {
+        "code": "E_TARGET",
+        "event": null,
+        "instance": "LevelBridge",
+        "params": {},
+        "primary": {
+          "column": 18,
+          "end_column": 24,
+          "file": "level.xdl",
+          "line": 6
+        },
+        "secondary": null
+      },
+      "input_sha256": "95e650f79bcb4d6fdb1d3fddda3739c616e3e2b44722ea1d7e59ec0691fb5db1",
+      "mode": "sim",
+      "requested": "orc",
+      "samples": 59
+    },
+    "width": {
+      "build": "compiler",
+      "fallback": {
+        "actual": "interpreter",
+        "expected": "interpreter",
+        "explicit": true,
+        "mode": "sim",
+        "reason": "LLVM ORC supports values up to 128 bits, got 129 bits"
+      },
+      "first": {
+        "code": "E_TARGET",
+        "event": null,
+        "instance": "Word",
+        "params": {
+          "W": 129
+        },
+        "primary": {
+          "column": 8,
+          "end_column": 9,
+          "file": "word.xdl",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "input_sha256": "880e20dcb73d3265821d6fe1cc485c6046c4daeca6a13d38bb1fbfb9e4aba0b1",
+      "mode": "sim",
+      "requested": "orc",
+      "samples": 49
+    }
+  },
+  "sources": {
+    "examples/adder/next.xdl": "e0081f86cd6778ea3ecfea6641762213d3104fc43494f956deaeddfe3260919d",
+    "examples/counter/next.xdl": "95fb9bd589748d6eb309652903da24bc3ffaca86af27e990a57037ac4bf21134",
+    "examples/edge_detect/next.xdl": "db61e38ad30c644892fe8382bd7cdd1bf591911280c2d0c0723a46f6cb315429",
+    "examples/fifo2/next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+    "examples/hierarchy/Lane.xdl": "9be897867497a235ecb103031435c2775fa7d78c6a7a8e14a4e017a6946a6ccc",
+    "examples/hierarchy/Pair.xdl": "65f4f643f1e6638eebc68a46b3a74e6375829f9cf3ea4f0e6ce90a3070802076",
+    "examples/mac/Mac1.xdl": "802194b3035f79dc016dccc2651897cfad5ac10c2ed549864eee8098ce385395",
+    "examples/mac/Mac2.xdl": "bae6f6b50a522a7649b4c4b4708101acdffd09531b43bbb1d6229ee7c34e4187",
+    "examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "examples/round_robin/Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+    "examples/round_robin/RoundRobinTx.xdl": "b097c1dfb33a2fbf2888f5a749723fdf5f7c02f194b57455a82fee87aa48bea5",
+    "examples/rv32/Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+    "examples/uart/UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+    "experiments/hierarchy_probe/Pipe.xdl": "13b50b516f1c363e9c0d6969d009166d56764bc03da3243f59a4690965250f5f",
+    "experiments/hierarchy_probe/rig/Rig.xdl": "30637f9edd413fb171123718a9d8ac7462914263cd577aed14d45da98bf9c6c8",
+    "experiments/hierarchy_probe/rig/lanes/Dual.xdl": "35c76e07afca87a677041c786653870ecb94c9a3c0e0521175bf8cede37afe9b",
+    "experiments/hierarchy_probe/rig/lanes/Sender.xdl": "2b9aac8fe4b70cabda6dfc7ae2a5c483453ad8b2ad975f01ad295e67f37df771",
+    "experiments/hierarchy_probe/rig/monitor/Monitor.xdl": "4f087fa1410cecb8ce9d20c9b7ebdeec404e3671e3a21080a7f27caff7f628e8",
+    "leaf.xdl": "8983ec10fc57c9b9e688a93c3e6f1d1f0bb3a3ad5511cefda33706c645897563",
+    "level.xdl": "1b922d6fc33628340ecd3b7ab2458d5f4fc0457a45855193a06d1f82bd6587ae",
+    "mid.xdl": "dd59298c979f394330217571a632a37e6809e0ecd431fc2300e9792773402f5c",
+    "rising.xdl": "95055c50c404ba7a7fb4ac0e14703aa45939ef983c91bc2f9e4fc2ade8f71569",
+    "top.xdl": "edfcff51874e028ea54c8f5fdf06827ed6a19cad657bacec19528c7f331fba22",
+    "word.xdl": "0f3c3c345c807121a4aa2c032c45d75b3f13bc3b2670f1aa2c6e0b9206b1b8f9"
+  },
+  "standalone": "f5724f515f914bab6a1b79ea3fd297b98c66ce0bf35c8fdb9a02e2d187e396a1"
+}
