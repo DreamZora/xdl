@@ -1,0 +1,436 @@
+{
+  "designs": {
+    "ScratchRam": {
+      "archive": "docs/measurements/storage-system.json",
+      "banks": {
+        "cells": [
+          19,
+          22,
+          32
+        ]
+      },
+      "expanded_sha256": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134",
+      "frozen_sha256": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134",
+      "generated_bytes": 450,
+      "generated_lines": 9,
+      "interpreter_samples": 102,
+      "memory_bits": 8192,
+      "original_bytes": 2044,
+      "original_lines": 50,
+      "origins": {
+        "cells.read": [
+          22,
+          114
+        ],
+        "cells.shape": [
+          19,
+          113
+        ],
+        "cells.write": [
+          32,
+          115
+        ],
+        "lane[0]": [
+          27,
+          120
+        ],
+        "lane[1]": [
+          28,
+          120
+        ],
+        "lane[2]": [
+          29,
+          120
+        ],
+        "lane[3]": [
+          30,
+          120
+        ],
+        "mask": [
+          31,
+          121
+        ],
+        "zero": [
+          26,
+          118
+        ]
+      },
+      "targets": {
+        "gates": {
+          "mapped": {
+            "cells": 17835,
+            "flops": 8228
+          },
+          "sha256": "2b24655c374241eab83b1e452c390e3b3ec947edf40cffc4c6d8006c47f0cd0b"
+        },
+        "rtlil": {
+          "mapped": {
+            "cells": 17835,
+            "flops": 8228
+          },
+          "sha256": "594a67eb1206273997d5fbc19c8a2e4853297765e2b513d8c827a242552a0532"
+        },
+        "sv": {
+          "mapped": {
+            "cells": 17835,
+            "flops": 8228
+          },
+          "sha256": "9ef6fa459995d904938b9c76fb6e8f588ba35f04855a1a0b203848f2d1bee7a9"
+        },
+        "v": {
+          "mapped": {
+            "cells": 17835,
+            "flops": 8228
+          },
+          "sha256": "6166252998f5940ba3cffc8e40715bf4f0872610ff6796d3908ba896bd499399"
+        }
+      },
+      "template_lines": 12
+    },
+    "TileQueue": {
+      "archive": "experiments/conv/results.json",
+      "banks": {
+        "act0": [
+          16,
+          41,
+          58
+        ],
+        "act1": [
+          17,
+          42,
+          59
+        ],
+        "act2": [
+          18,
+          43,
+          60
+        ],
+        "act3": [
+          19,
+          44,
+          61
+        ],
+        "wt0": [
+          20,
+          45,
+          62
+        ],
+        "wt1": [
+          21,
+          46,
+          63
+        ],
+        "wt2": [
+          22,
+          47,
+          64
+        ],
+        "wt3": [
+          23,
+          48,
+          65
+        ]
+      },
+      "expanded_sha256": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+      "frozen_sha256": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+      "generated_bytes": 1692,
+      "generated_lines": 37,
+      "interpreter_samples": 6770,
+      "memory_bits": 512,
+      "original_bytes": 3572,
+      "original_lines": 82,
+      "origins": {
+        "A[0,:]": [
+          53,
+          85
+        ],
+        "A[1,:]": [
+          54,
+          85
+        ],
+        "A[2,:]": [
+          55,
+          85
+        ],
+        "A[3,:]": [
+          56,
+          85
+        ],
+        "a_tile": [
+          74,
+          88
+        ],
+        "act0.read": [
+          41,
+          78
+        ],
+        "act0.shape": [
+          16,
+          77
+        ],
+        "act0.write": [
+          58,
+          79
+        ],
+        "act1.read": [
+          42,
+          78
+        ],
+        "act1.shape": [
+          17,
+          77
+        ],
+        "act1.write": [
+          59,
+          79
+        ],
+        "act2.read": [
+          43,
+          78
+        ],
+        "act2.shape": [
+          18,
+          77
+        ],
+        "act2.write": [
+          60,
+          79
+        ],
+        "act3.read": [
+          44,
+          78
+        ],
+        "act3.shape": [
+          19,
+          77
+        ],
+        "act3.write": [
+          61,
+          79
+        ],
+        "b_tile": [
+          75,
+          88
+        ],
+        "enable[0]": [
+          33,
+          83
+        ],
+        "enable[1]": [
+          34,
+          83
+        ],
+        "enable[2]": [
+          35,
+          83
+        ],
+        "enable[3]": [
+          36,
+          83
+        ],
+        "tail[0]": [
+          51,
+          80
+        ],
+        "tail[1]": [
+          52,
+          80
+        ],
+        "wr_mask": [
+          76,
+          89
+        ],
+        "wt0.read": [
+          45,
+          78
+        ],
+        "wt0.shape": [
+          20,
+          77
+        ],
+        "wt0.write": [
+          62,
+          79
+        ],
+        "wt1.read": [
+          46,
+          78
+        ],
+        "wt1.shape": [
+          21,
+          77
+        ],
+        "wt1.write": [
+          63,
+          79
+        ],
+        "wt2.read": [
+          47,
+          78
+        ],
+        "wt2.shape": [
+          22,
+          77
+        ],
+        "wt2.write": [
+          64,
+          79
+        ],
+        "wt3.read": [
+          48,
+          78
+        ],
+        "wt3.shape": [
+          23,
+          77
+        ],
+        "wt3.write": [
+          65,
+          79
+        ]
+      },
+      "targets": {
+        "gates": {
+          "mapped": {
+            "cells": 13874,
+            "flops": 3029
+          },
+          "sha256": "78123eb93ddc4807ad85038f35a1f69ad9ef507e65e498c9fd920ea55df43b5a"
+        },
+        "rtlil": {
+          "mapped": {
+            "cells": 19823,
+            "flops": 3030
+          },
+          "sha256": "ceae3df6c50786095ad7ab35d85e918410b3cd8163c34c202aa0cfc26d99c1ed"
+        },
+        "sv": {
+          "mapped": {
+            "cells": 19912,
+            "flops": 3032
+          },
+          "sha256": "4ea2e33fdaa8ea2117d8eebd46a0c4e143fd88530923cee265b79719e0c42a77"
+        },
+        "v": {
+          "mapped": {
+            "cells": 19948,
+            "flops": 3032
+          },
+          "sha256": "98f073f77f4e4fab31ee1b9f79da8bd82a711d8a6d879a6ede1dfee8649216a3"
+        }
+      },
+      "template_lines": 20
+    },
+    "Window": {
+      "archive": "experiments/window/results.json",
+      "banks": {
+        "older": [
+          21,
+          32,
+          37
+        ],
+        "recent": [
+          20,
+          31,
+          36
+        ]
+      },
+      "expanded_sha256": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+      "frozen_sha256": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+      "generated_bytes": 696,
+      "generated_lines": 13,
+      "interpreter_samples": 778,
+      "memory_bits": 144,
+      "original_bytes": 2416,
+      "original_lines": 58,
+      "origins": {
+        "older.read": [
+          32,
+          98
+        ],
+        "older.shape": [
+          21,
+          97
+        ],
+        "older.write": [
+          37,
+          99
+        ],
+        "patch": [
+          49,
+          107
+        ],
+        "recent.read": [
+          31,
+          98
+        ],
+        "recent.shape": [
+          20,
+          97
+        ],
+        "recent.write": [
+          36,
+          99
+        ],
+        "row[0]": [
+          33,
+          103
+        ],
+        "row[1]": [
+          34,
+          103
+        ],
+        "row[2]": [
+          35,
+          103
+        ],
+        "tail[0]": [
+          42,
+          104
+        ],
+        "tail[1]": [
+          43,
+          104
+        ],
+        "tail[2]": [
+          44,
+          104
+        ]
+      },
+      "targets": {
+        "gates": {
+          "mapped": {
+            "cells": 651,
+            "flops": 280
+          },
+          "sha256": "04986bf2f123e42ab5e015bf138978143630c27844868052c0bb3c22fb5d6f18"
+        },
+        "rtlil": {
+          "mapped": {
+            "cells": 636,
+            "flops": 284
+          },
+          "sha256": "d2b5718389448a54f69abaa8dba73afcff4a1275ea0ca852a075ffa8757510f8"
+        },
+        "sv": {
+          "mapped": {
+            "cells": 636,
+            "flops": 284
+          },
+          "sha256": "ec4818eae9eccef55a9a7eef29fb43cbb138739fbae725c5da47fe2ce61a23f6"
+        },
+        "v": {
+          "mapped": {
+            "cells": 636,
+            "flops": 284
+          },
+          "sha256": "1827cfb4977cf2af001cab1a829ee2d11f0689021513fdefcbe90a9b92349480"
+        }
+      },
+      "template_lines": 16
+    }
+  },
+  "quick": false,
+  "xdl": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
