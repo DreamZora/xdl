@@ -85,3 +85,8 @@ def stage_sources(work: Path) -> list[Path]:
         if not path.exists():
             path.write_bytes(data)
     return [work / name for name in sources]
+
+
+def command(work, binary):
+    top, *libs = stage_sources(work)
+    return [binary, top.name, *(item for p in libs for item in ("--lib", p.name))]
