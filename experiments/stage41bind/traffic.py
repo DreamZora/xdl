@@ -116,3 +116,29 @@ def summary(transactions):
         delivered_after=dict(Counter(str(t["delivered"]-t["accepted"]) for t in transactions
                                      if "delivered" in t)),
     )
+
+
+def transfers(events, outputs):
+    """Reconstruct accepted and cancelled sequence numbers solely from observed handshakes."""
+    require(len(outputs) == len(events) and len(events) % 2 == 0, "incomplete trace")
+    pending, transactions = deque(), []
+    for n, (before, after) in enumerate(zip(outputs[::2], outputs[1::2], strict=True), 1):
+        row = events[2*n-2]["inputs"]
+        if row["rst"]:
+            for entry in pending:
+                entry["reset"] = n
+            pending.clear()
+        else:
+            if before["valid_out"] and row["ready_out"]:
+                require(pending and pending[0].get("visible", n) < n, f"unexpected delivery {n}")
+                pending.popleft()["delivered"] = n
+            if before["ready_in"] and row["valid_in"]:
+                entry = dict(seq=row["seq_in"], accepted=n, value=result(row))
+                pending.append(entry)
+                transactions.append(entry)
+        if after["valid_out"]:
+            require(pending and (pending[0]["seq"], pending[0]["value"]) ==
+                    (after["seq_out"], after["y"]), f"wrong head at cycle {n}")
+            pending[0].setdefault("visible", n)
+    require(not pending, "pending transactions")
+    return transactions
