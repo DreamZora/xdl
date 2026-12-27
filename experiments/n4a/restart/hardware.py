@@ -13,7 +13,7 @@ from ...stage8b.system_hw.bench import replay
 from ...syntax.verify_rtl import run, yosys_read
 from . import GRAPH, INPUTS, OUTPUTS, TOP, command
 
-TARGETS = ("sv", "v", "rtlil", "gates")
+TARGETS = ("gates", "sv", "rtlil", "v")
 
 
 def check_links(modules, ports, target):

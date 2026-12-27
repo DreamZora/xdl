@@ -1,0 +1,257 @@
+{
+  "baseline_sha256": "874d30bccb128d802b12d4ae1b3c77a647082ec0500a8754ea8911cd44bfb9c9",
+  "compiler_sha256": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "events": {
+    "checked": 18097,
+    "events": 18098,
+    "sha256": "7804e4f8f6c170e9ecc7407d2206b4b1e203541cb6c237a9ac4a2fd6ab70ba2a"
+  },
+  "extra": 2279,
+  "faults": {
+    "blocked_output": {
+      "actual": 1,
+      "expected": 0,
+      "file": "ReConv.xdl",
+      "line": 40,
+      "phase": "after",
+      "pin": "valid_out",
+      "sample": 146,
+      "tag": 0
+    },
+    "busy_queue": {
+      "actual": 15,
+      "expected": 0,
+      "file": "ReConv.xdl",
+      "line": 24,
+      "phase": "after",
+      "pin": "rd_mask",
+      "sample": 21,
+      "tag": 0
+    },
+    "old_completion": {
+      "actual": 1,
+      "expected": 0,
+      "file": "Writeback.xdl",
+      "line": 38,
+      "phase": "after",
+      "pin": "finished",
+      "sample": 2382,
+      "tag": 0
+    },
+    "stale_commit": {
+      "actual": 1,
+      "expected": 0,
+      "file": "ReConv.xdl",
+      "line": 46,
+      "phase": "after",
+      "pin": "commit",
+      "sample": 21,
+      "tag": 0
+    }
+  },
+  "hardware": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "outputs": {
+      "gates": {
+        "mapped": {
+          "cells": 13880,
+          "flops": 3029
+        },
+        "observations_per_run": 18097,
+        "raw": {
+          "banks": [
+            "act0",
+            "act1",
+            "act2",
+            "act3",
+            "wt0",
+            "wt1",
+            "wt2",
+            "wt3"
+          ],
+          "clock_reset_clear_links": 27
+        },
+        "sha256": "c32eacb72657c5384b45e6bc421aa0e603d4e27df6c1ce8ba7ad84ceeee891b6"
+      },
+      "rtlil": {
+        "mapped": {
+          "cells": 19883,
+          "flops": 3030
+        },
+        "observations_per_run": 18097,
+        "raw": {
+          "banks": [
+            "act0",
+            "act1",
+            "act2",
+            "act3",
+            "wt0",
+            "wt1",
+            "wt2",
+            "wt3"
+          ],
+          "clock_reset_clear_links": 27
+        },
+        "sha256": "92903d34f90c990254e434511ca39d03552189c5afe642f60406b9c3be1a24b7"
+      },
+      "sv": {
+        "mapped": {
+          "cells": 19921,
+          "flops": 3032
+        },
+        "observations_per_run": 18097,
+        "raw": {
+          "banks": [
+            "act0",
+            "act1",
+            "act2",
+            "act3",
+            "wt0",
+            "wt1",
+            "wt2",
+            "wt3"
+          ],
+          "clock_reset_clear_links": 27
+        },
+        "sha256": "303c58b3857eea608b064577c06047724d86ae3b1a8a006bed0bff6b6032f47c"
+      },
+      "v": {
+        "mapped": {
+          "cells": 19975,
+          "flops": 3032
+        },
+        "observations_per_run": 18097,
+        "raw": {
+          "banks": [
+            "act0",
+            "act1",
+            "act2",
+            "act3",
+            "wt0",
+            "wt1",
+            "wt2",
+            "wt3"
+          ],
+          "clock_reset_clear_links": 27
+        },
+        "sha256": "5cc37c3d95d6ca9f6b1dfa4b4db128dc593356cf3f5bd1f43375e2340e191fc1"
+      }
+    },
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "license_sha256": "5cd89b1096938f9d52e6824c5680cad5f96c6e52ea56e19f29613ede4900336b",
+  "restarted_sha256": "0e64a4581856fc077c503437e269449a7dd1739f7a75a0f20c0cb530fdf1c97e",
+  "runs": [
+    {
+      "cancelled": "computing",
+      "counts": {
+        "accepted": 12,
+        "input_wait": 7,
+        "load_compute": 7
+      },
+      "guarded_sha256": "a646d4cd8915848a6f637b1e2eb2e6216be8014466750fd3087c5b1cbcaf5595",
+      "launch_sha256": "fe94b827f0455bee6f4a6a265286f827f18748ede569565ee827058085bad146",
+      "launches": 1,
+      "name": "probe",
+      "samples": 20,
+      "write_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "writes": 0
+    },
+    {
+      "cancelled": "blocked",
+      "counts": {
+        "accepted": 36,
+        "commits": 7,
+        "input_wait": 83,
+        "last_wait": 0,
+        "load_compute": 24,
+        "output_wait": 1,
+        "same_slot": 7
+      },
+      "guarded_sha256": "a646d4cd8915848a6f637b1e2eb2e6216be8014466750fd3087c5b1cbcaf5595",
+      "launch_sha256": "c3c6037f2e8e407671f4fa8a2b0b0bb1df7174aeb58f806125391adc9f476c5e",
+      "launches": 8,
+      "name": "limits",
+      "samples": 125,
+      "write_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "writes": 0
+    },
+    {
+      "cancelled": null,
+      "counts": {
+        "accepted": 486,
+        "commits": 126,
+        "compute_writeback": 131,
+        "input_wait": 1523,
+        "last_wait": 9,
+        "load_compute": 358,
+        "output_wait": 226,
+        "same_slot": 123,
+        "triple_overlap": 50
+      },
+      "guarded_sha256": "bc398fb491c045c78022bbab83b3b14023629bbe554018d2caddb517b1e90c41",
+      "launch_sha256": "8feb2bd24fc63cff55fa4e4cd7eb74817471c06d0b01daf265ef799026f4e960",
+      "launches": 126,
+      "name": "mixed",
+      "samples": 2236,
+      "write_sha256": "8f0829072919f0a4ae9637b027583fd5ad3c0466ad0877992af4dea93f39e8ae",
+      "writes": 175
+    },
+    {
+      "cancelled": null,
+      "counts": {
+        "accepted": 486,
+        "commits": 126,
+        "compute_writeback": 155,
+        "input_wait": 1612,
+        "load_compute": 358,
+        "same_slot": 123,
+        "triple_overlap": 51
+      },
+      "guarded_sha256": "aa81df68c359e01e74a82500722b0f35271873fdfc54b966577ff708405ab4f9",
+      "launch_sha256": "f2583a94e89507e07d46dee5960408edfefad87e75ab97482f4b81a5957cd889",
+      "launches": 126,
+      "name": "probe",
+      "samples": 2153,
+      "write_sha256": "d3cb3d3f5a0a257d18ad83594ccf77c3653740adf76e41ed3dedf93d696edd20",
+      "writes": 175
+    },
+    {
+      "cancelled": null,
+      "counts": {
+        "accepted": 486,
+        "commits": 126,
+        "compute_writeback": 131,
+        "input_wait": 1523,
+        "last_wait": 9,
+        "load_compute": 358,
+        "output_wait": 226,
+        "same_slot": 123,
+        "triple_overlap": 50
+      },
+      "guarded_sha256": "7813d20d0a7f9c9bc90c09ea9a84578d4719eef76bbd869be8eb08afa669e6b7",
+      "launch_sha256": "8feb2bd24fc63cff55fa4e4cd7eb74817471c06d0b01daf265ef799026f4e960",
+      "launches": 126,
+      "name": "limits",
+      "samples": 2236,
+      "write_sha256": "b0a235b69b68b9080711a63b934be47a190c83ec7590007f34711e436c139ad5",
+      "writes": 175
+    }
+  ],
+  "samples": 6770,
+  "sources": {
+    "Accumulate.xdl": "a37daef732958b2b438dca28215bab39ec839bff56c359ca150c888e51e50a6b",
+    "Array4.xdl": "b90282fbb56a0ec33c2250ed5216a2fe361ac2c86426d27620f68dd7cf4d0706",
+    "Controller4.xdl": "7fa3c590e27ce7fd4210508cdc9dc5079ca3b5ae47988e1141aa5bb39a91584d",
+    "Input4.xdl": "cf3ea256667be2de7759109f00f11ebeed2548d97f1a6811e661ce5be9cc86d4",
+    "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "Pe.xdl": "91cbd2ddbf028394098883cfc79f2a4d49ff34a89749fc6a2379f3f7185ffb5d",
+    "Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+    "ReConv.xdl": "f12a419e8b3e255a8ac19bb77271b7a5fb75152b8aa4d140faf03e1b239116ca",
+    "Result4.xdl": "42ee9f1c49f63796f1a370091074fe3ae609493d5b693e06b4683f994e1e330a",
+    "TileQueue.xdl": "bb4061becf5e3cd2b47f6583994ee943a0f27c88da825c5048679847088f2bca",
+    "TinyTpu.xdl": "bb7ccbd0213d0b40c83f275da4df9b4c56f513ac124dfcc7a1d6114e1d8ad782",
+    "Writeback.xdl": "ab1a91dd47b3262ddd5aaff68a0e4376643d32a403332176fe4dfb60ad150124"
+  },
+  "xdl": "xdl 0.6.0"
+}
