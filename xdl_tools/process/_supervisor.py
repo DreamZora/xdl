@@ -3,6 +3,7 @@ import ctypes
 import json
 import os
 from pathlib import Path
+import re
 import resource
 import signal
 from subprocess import DEVNULL, Popen, TimeoutExpired
@@ -53,6 +54,25 @@ def reap():
         sleep(0.005)
 
 
+def sample(pid, stats):
+    # Read only the direct tool while it is our child. Short commands may
+    # finish before the first sample. Never infer a zero-byte stack from that.
+    try:
+        proc = Path("/proc") / str(pid)
+        limits = (proc / "limits").read_text()
+        status = (proc / "status").read_text()
+    except OSError:
+        return
+    stack = re.search(r"^VmStk:\s+(\d+) kB", status, re.M)
+    limit = re.search(r"^Max stack size\s+(\d+|unlimited)", limits, re.M)
+    if stack and limit:
+        stats["samples"] += 1
+        stats["max_stack_map_kib"] = max(stats["max_stack_map_kib"] or 0, int(stack[1]))
+        soft = int(limit[1]) if limit[1].isdigit() else resource.RLIM_INFINITY
+        if soft not in stats["stack_soft_bytes"]:
+            stats["stack_soft_bytes"].append(soft)
+
+
 def execute(request):
     with Path("stdout").open("wb") as out, Path("stderr").open("wb") as err:
         try:
@@ -62,12 +82,15 @@ def execute(request):
             return dict(returncode=None, launch_error=str(exc))
         deadline = monotonic() + request["timeout"]
         timed_out = False
+        stats = dict(samples=0, max_stack_map_kib=None, stack_soft_bytes=[])
         try:
             while not cancelled and proc.poll() is None:
                 remaining = deadline - monotonic()
                 if remaining <= 0:
                     timed_out = True
                     break
+                if request.get("sample_resources"):
+                    sample(proc.pid, stats)
                 try:
                     proc.wait(timeout=min(0.1, remaining))
                 except TimeoutExpired:
@@ -77,8 +100,12 @@ def execute(request):
                 os.killpg(proc.pid, signal.SIGKILL)
                 proc.wait(timeout=5)
             orphans = reap()
-    return dict(returncode=proc.returncode, timeout=timed_out, cancelled=cancelled,
-                orphan_pids=orphans)
+    result = dict(returncode=proc.returncode, timeout=timed_out, cancelled=cancelled,
+                  orphan_pids=orphans)
+    if request.get("sample_resources"):
+        stats["peak_rss_kib"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+        result["resources"] = stats
+    return result
 
 
 if __name__ == "__main__":

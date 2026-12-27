@@ -1,5 +1,6 @@
 """Miniature N4 exercise using the shared export, mapping, packing and vvp calls."""
 from functools import partial
+import json
 import os
 from pathlib import Path
 import shutil
@@ -10,7 +11,8 @@ import unittest
 from unittest.mock import patch
 
 from experiments.n4a.hardware import bench, build
-from xdl_tools.process import checked, replay
+from xdl_tools.process import checked, dependencies, replay
+from xdl_tools.process.vvp import plugins
 
 
 SOURCE = """module PollSoc(in clk: clock, in rst: bit, in scan: bit, in scan_addr: uint[2],
@@ -70,6 +72,11 @@ class Hardware(unittest.TestCase):
             bench.branch(self.root, "v", "raw", self.trace)
         record, = self.records.iterdir()
         self.assertEqual((record / "inputs/trace.hex").read_bytes(), (self.root / "trace.hex").read_bytes())
+        request = json.loads((record / "request.json").read_bytes())
+        self.assertEqual(request["inputs"].keys(), {"sim", "trace.hex", "tb.v", "input.v"})
+        self.assertEqual(request["dependencies"], dependencies(plugins(record / "inputs/sim")))
+        self.assertTrue(request["sample_resources"])
         repeated = replay(record)
+        self.assertIn("peak_rss_kib", repeated.report["resources"])
         self.assertEqual(repeated.status, "invalid_output")
         self.assertEqual(repeated.log("stdout").strip(), "FAIL 2 after 1 0")

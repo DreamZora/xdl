@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from xdl_tools.process import ToolFailure, checked, execute, replay
+from xdl_tools.process.vvp import plugins
 from . import ERROR, GOOD
 
 
@@ -119,6 +120,31 @@ sys.exit(1)
         report = json.loads((record / "result.json").read_bytes())
         self.assertEqual(report["status"], "cancelled")
         self.assertFalse(Path(f"/proc/{int((record / 'stdout').read_text())}").exists())
+
+    def test_plugin_fingerprints_and_resources(self):
+        plugin = self.work / "example.vpi"
+        plugin.write_text("fixture")
+        program = self.work / "sim"
+        program.write_text(f'#! /usr/bin/vvp\n:vpi_module "{plugin}";\n:vpi_module "name";\n'
+                           f'code\n:vpi_module "/no/such/plugin";\n')
+        self.assertEqual(plugins(program), [plugin])
+        attempt = self.python("import time; time.sleep(.25)", runtime_files=plugins(program),
+                              sample_resources=True)
+        self.assertEqual(attempt.status, "ok")
+        data = attempt.report["resources"]
+        self.assertGreater(data["samples"], 0)
+        self.assertGreater(data["max_stack_map_kib"], 0)
+        self.assertGreater(data["peak_rss_kib"], 0)
+        self.assertEqual(data["stack_soft_bytes"], [attempt.report["stack_bytes"][0]])
+        plugin.write_text("modified")
+        with self.assertRaisesRegex(ValueError, "runtime dependency changed"):
+            replay(attempt.directory)
+        plugin.unlink()
+        missing = self.python("print('PASS')", runtime_files=plugins(program))
+        self.assertEqual(missing.status, "dependency_error")
+        self.assertEqual(missing.report["dependency_errors"], [str(plugin)])
+        self.assertIsNone(json.loads((missing.directory / "request.json").read_bytes())
+                          ["dependencies"][str(plugin)])
 
     def test_same_inputs_retry_is_separate(self):
         source = self.work / "value"

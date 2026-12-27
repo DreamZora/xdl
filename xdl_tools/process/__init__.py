@@ -62,6 +62,19 @@ def diagnostic(directory):
     return None
 
 
+def dependencies(paths):
+    records = {}
+    for item in paths:
+        path = Path(item)
+        if not path.is_absolute():
+            raise ValueError("dependency path must be absolute")
+        try:
+            records[str(path)] = digest(path) if path.is_file() else None
+        except OSError:
+            records[str(path)] = None
+    return records
+
+
 def classify(report):
     if report.get("launch_error"):
         return "launch_error"
@@ -77,6 +90,8 @@ def classify(report):
         return "exit_error"
     if report["orphan_pids"]:
         return "orphan"
+    if report.get("dependency_errors"):
+        return "dependency_error"
     if report["missing"]:
         return "missing_output"
     if report["invalid_stdout"]:
@@ -85,7 +100,8 @@ def classify(report):
 
 
 def execute(directory, *argv, records, inputs, outputs=(), timeout=30,
-            expected_stdout=None, time_report=None, replay_of=None):
+            expected_stdout=None, time_report=None, replay_of=None,
+            runtime_files=(), sample_resources=False):
     """Keep an isolated input copy, working files, logs and a machine-readable outcome.
 
     Filenames are local to the working directory. Arguments and executables are
@@ -123,7 +139,8 @@ def execute(directory, *argv, records, inputs, outputs=(), timeout=30,
             args[index] = os.path.abspath(tool)
             executables[args[index]] = digest(Path(tool))
     request = dict(argv=args, inputs=hashes, outputs=list(outputs), timeout=timeout,
-                   executables=executables,
+                   executables=executables, dependencies=dependencies(runtime_files),
+                   sample_resources=sample_resources,
                    expected_stdout=expected_stdout, time_report=time_report, replay_of=replay_of)
     save(root / "request.json", request)
     supervisor = Path(__file__).with_name("_supervisor.py").resolve()
@@ -156,6 +173,12 @@ def execute(directory, *argv, records, inputs, outputs=(), timeout=30,
         if match and code == 128 + int(match[1]):
             number = int(match[1])
     report["signal"] = number
+    if request["dependencies"]:
+        current = dependencies(request["dependencies"])
+        report["dependency_errors"] = [
+            path for path, previous in request["dependencies"].items()
+            if previous is None or previous != current[path]
+        ]
     report["diagnostic"] = diagnostic(root)
     report["outputs"] = {name: digest(work / name) for name in outputs
                          if not (work / name).is_symlink() and (work / name).is_file()
@@ -185,10 +208,14 @@ def replay(record, *, timeout=None):
         raise ValueError("recorded input changed")
     if any(digest(Path(tool)) != want for tool, want in request["executables"].items()):
         raise ValueError("recorded executable changed")
+    runtime = request.get("dependencies", {})
+    if dependencies(runtime) != runtime:
+        raise ValueError("recorded runtime dependency changed")
     return execute(root / "inputs", *request["argv"], records=root.parent,
                    inputs=request["inputs"], outputs=request["outputs"],
                    timeout=request["timeout"] if timeout is None else timeout,
                    expected_stdout=request["expected_stdout"], time_report=request["time_report"],
+                   runtime_files=runtime, sample_resources=request.get("sample_resources", False),
                    replay_of=str(root))
 
 

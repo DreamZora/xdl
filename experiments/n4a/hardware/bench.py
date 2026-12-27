@@ -2,6 +2,8 @@
 from pathlib import Path
 from time import perf_counter_ns
 
+from xdl_tools.process.vvp import plugins
+
 from ...stage7d.measure import digest
 from . import TOP
 from .build import tool
@@ -111,7 +113,8 @@ def replay(folder, file, trace):
     tool(folder, "iverilog", language, "-s", "tb", "-o", "sim", file, "tb.v",
          inputs=[file, "tb.v"], outputs=["sim"], timeout=1200)
     built = perf_counter_ns()
-    tool(folder, "vvp", "sim", inputs=["sim", "trace.hex"], timeout=10800,
+    tool(folder, "vvp", "sim", inputs=["sim", "trace.hex", file, "tb.v"], timeout=10800,
+         runtime_files=plugins(folder / "sim"), sample_resources=True,
          expected_stdout=f"PASS {trace['samples']}",
          validate=lambda text: check_log(text, trace["signals"], trace["samples"]))
     end = perf_counter_ns()
