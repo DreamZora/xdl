@@ -1,0 +1,1224 @@
+{
+  "bits": 1489,
+  "engine": "interpreter",
+  "mutations": {
+    "irq": {
+      "actual": 0,
+      "diagnostic": "DmaSoc.xdl:336:33: E_MISMATCH: sample 379 phase=after signal=local_fetch expected=1 actual=0 inputs={\"inject\":0,\"rst\":0,\"scan\":0,\"scan_addr\":0} in DmaSoc {} (end column 38)",
+      "expected": 1,
+      "mutated_sha256": "041154c80e2b45c60167934d497812b9adc19d8deacb7d88b88b86878b0a8c3c",
+      "phase": "after",
+      "sample": 379,
+      "signal": "local_fetch"
+    },
+    "shadowed_writeback": {
+      "actual": 0,
+      "diagnostic": "DmaSoc.xdl:292:32: E_MISMATCH: sample 4 phase=after signal=rd_data expected=8192 actual=0 inputs={\"inject\":0,\"rst\":0,\"scan\":0,\"scan_addr\":0} in DmaSoc {} (end column 39)",
+      "expected": 8192,
+      "mutated_sha256": "f835d3cadba8673e29b24406b0d3a032bc76873f3d8ef07bfb7390c138843514",
+      "phase": "after",
+      "sample": 4,
+      "signal": "rd_data"
+    }
+  },
+  "outputs": 147,
+  "pairs": {
+    "quiet": {
+      "equal_ram": true,
+      "retired_delta": 6,
+      "samples_delta": -1227,
+      "scratch_delta": 0
+    },
+    "race": {
+      "equal_ram": false,
+      "retired_delta": 18,
+      "samples_delta": -1222,
+      "scratch_delta": 3
+    },
+    "retry": {
+      "equal_ram": true,
+      "retired_delta": 6,
+      "samples_delta": -1298,
+      "scratch_delta": 0
+    }
+  },
+  "projects": {
+    "old/quiet": {
+      "cpu": {
+        "ctrl": 27,
+        "discarded": 0,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          440
+        ],
+        "irq_count": 1,
+        "killed_by_irq": 0,
+        "local": 723,
+        "mret_at": [
+          575
+        ],
+        "mret_count": 1,
+        "overlap": 0,
+        "pairs": 64,
+        "polls": 20,
+        "retired": 561,
+        "scratch": 0,
+        "services": [
+          2
+        ]
+      },
+      "dma": {
+        "acks": 1,
+        "cancelled": 0,
+        "done": 1,
+        "invalid": 0,
+        "protocol": {
+          "bypass_beats": {
+            "b": 0,
+            "r": 0
+          },
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "handshake_order": {
+            "aw_first": 0,
+            "together": 16,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 16,
+            "aw": 16,
+            "b": 16,
+            "r": 64,
+            "w": 64
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 1
+          },
+          "peak": {
+            "read": 1,
+            "write": 1
+          },
+          "resets": 1,
+          "responses": {
+            "b": {
+              "00": 16,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            },
+            "r": {
+              "00": 64,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            }
+          },
+          "samples": 3989,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 48
+          }
+        },
+        "read_errors": 0,
+        "starts": 1,
+        "write_errors": 0
+      },
+      "firmware_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370",
+      "manifest_sha256": "fffc563997b2b79fc44bd42e6611c9d21a52b34c07454d6a904aed132c76d82c",
+      "memory": {
+        "collisions": 0,
+        "commands": [
+          {
+            "ack": 535,
+            "error": 0,
+            "issued": 145,
+            "response": 432,
+            "start": 144
+          }
+        ],
+        "contested": [],
+        "cpu": {
+          "accepted_to_grant": {
+            "1": 135
+          },
+          "channels": {
+            "ar": {
+              "0": 132
+            },
+            "aw": {
+              "0": 3
+            },
+            "b": {
+              "0": 3
+            },
+            "r": {
+              "0": 132
+            },
+            "w": {
+              "0": 3
+            }
+          },
+          "eligible_wait": {
+            "0": 135
+          },
+          "request_to_reply": {
+            "read": {
+              "2": 132
+            },
+            "write": {
+              "2": 3
+            }
+          },
+          "wins": 0
+        },
+        "dma": {
+          "accepted_to_grant": {
+            "1": 80,
+            "3": 16,
+            "5": 16,
+            "7": 16
+          },
+          "channels": {
+            "ar": {
+              "0": 16
+            },
+            "aw": {
+              "0": 16
+            },
+            "b": {
+              "0": 16
+            },
+            "r": {
+              "0": 64
+            },
+            "w": {
+              "0": 16,
+              "1": 48
+            }
+          },
+          "eligible_wait": {
+            "0": 128
+          },
+          "request_to_reply": {
+            "read": {
+              "8": 16
+            },
+            "write": {
+              "8": 16
+            }
+          },
+          "wins": 0
+        },
+        "guards": 759,
+        "memory_sha256": "de419357a204a18307393c2220a4b4f0768463fb01231618f6475f4e5777a484",
+        "scratch": 0,
+        "writes": 67,
+        "writes_sha256": "2d72721d64ece11bfa5be400ba14b1b0c2e1443455f5ff47f92a64f90d1c77cd"
+      },
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "samples": 3989,
+      "scan": 256,
+      "vectors_sha256": "1de0141f230d9483d0daa538bc28bcc34b3548fbba701887e18a5e71406d1be6"
+    },
+    "old/race": {
+      "cpu": {
+        "ctrl": 7,
+        "discarded": 0,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          442
+        ],
+        "irq_count": 1,
+        "killed_by_irq": 0,
+        "local": 719,
+        "mret_at": [
+          577
+        ],
+        "mret_count": 1,
+        "overlap": 0,
+        "pairs": 64,
+        "polls": 0,
+        "retired": 563,
+        "scratch": 7,
+        "services": [
+          2
+        ]
+      },
+      "dma": {
+        "acks": 1,
+        "cancelled": 0,
+        "done": 1,
+        "invalid": 0,
+        "protocol": {
+          "bypass_beats": {
+            "b": 0,
+            "r": 0
+          },
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "handshake_order": {
+            "aw_first": 0,
+            "together": 16,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 16,
+            "aw": 16,
+            "b": 16,
+            "r": 64,
+            "w": 64
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 2
+          },
+          "peak": {
+            "read": 1,
+            "write": 1
+          },
+          "resets": 1,
+          "responses": {
+            "b": {
+              "00": 16,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            },
+            "r": {
+              "00": 64,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            }
+          },
+          "samples": 3997,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 50
+          }
+        },
+        "read_errors": 0,
+        "starts": 1,
+        "write_errors": 0
+      },
+      "firmware_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4",
+      "manifest_sha256": "2bd51b8dec95f87afe2cc244963049ce2240442ccd72dafd5c82ab1cd68ccace",
+      "memory": {
+        "collisions": 7,
+        "commands": [
+          {
+            "ack": 537,
+            "error": 0,
+            "issued": 145,
+            "response": 439,
+            "start": 144
+          }
+        ],
+        "contested": [
+          197,
+          241,
+          285,
+          329,
+          345,
+          373,
+          417
+        ],
+        "cpu": {
+          "accepted_to_grant": {
+            "1": 149
+          },
+          "channels": {
+            "ar": {
+              "0": 139
+            },
+            "aw": {
+              "0": 10
+            },
+            "b": {
+              "0": 10
+            },
+            "r": {
+              "0": 139
+            },
+            "w": {
+              "0": 10
+            }
+          },
+          "eligible_wait": {
+            "0": 149
+          },
+          "request_to_reply": {
+            "read": {
+              "2": 139
+            },
+            "write": {
+              "2": 10
+            }
+          },
+          "wins": 7
+        },
+        "dma": {
+          "accepted_to_grant": {
+            "1": 75,
+            "2": 5,
+            "3": 15,
+            "4": 1,
+            "5": 14,
+            "6": 2,
+            "7": 13,
+            "8": 3
+          },
+          "channels": {
+            "ar": {
+              "0": 16
+            },
+            "aw": {
+              "0": 16
+            },
+            "b": {
+              "0": 16
+            },
+            "r": {
+              "0": 64
+            },
+            "w": {
+              "0": 16,
+              "1": 46,
+              "2": 2
+            }
+          },
+          "eligible_wait": {
+            "0": 121,
+            "1": 7
+          },
+          "request_to_reply": {
+            "read": {
+              "8": 13,
+              "9": 3
+            },
+            "write": {
+              "8": 12,
+              "9": 4
+            }
+          },
+          "wins": 0
+        },
+        "guards": 755,
+        "memory_sha256": "07274a0499c5fe2f1592c63eb90efbc95da07907d7ad2391f2e5e05aaa8e36fb",
+        "scratch": 7,
+        "writes": 74,
+        "writes_sha256": "da8c421b4b89107c2ffcf6e8fa62dfed1a30d28d54fe80d42e26c4cbbf8e368d"
+      },
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "samples": 3997,
+      "scan": 256,
+      "vectors_sha256": "c689dc68cf900cea8a6e348eb9dcee817f86898a58af6ba14825e05c34262ffc"
+    },
+    "old/retry": {
+      "cpu": {
+        "ctrl": 32,
+        "discarded": 0,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          170,
+          624
+        ],
+        "irq_count": 2,
+        "killed_by_irq": 0,
+        "local": 758,
+        "mret_at": [
+          338,
+          771
+        ],
+        "mret_count": 2,
+        "overlap": 0,
+        "pairs": 64,
+        "polls": 21,
+        "retired": 591,
+        "scratch": 0,
+        "services": [
+          4,
+          2
+        ]
+      },
+      "dma": {
+        "acks": 2,
+        "cancelled": 0,
+        "done": 1,
+        "invalid": 0,
+        "protocol": {
+          "bypass_beats": {
+            "b": 0,
+            "r": 0
+          },
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "handshake_order": {
+            "aw_first": 0,
+            "together": 17,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 17,
+            "aw": 17,
+            "b": 17,
+            "r": 68,
+            "w": 68
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 1
+          },
+          "peak": {
+            "read": 1,
+            "write": 1
+          },
+          "resets": 1,
+          "responses": {
+            "b": {
+              "00": 16,
+              "01": 0,
+              "10": 1,
+              "11": 0
+            },
+            "r": {
+              "00": 68,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            }
+          },
+          "samples": 4185,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 51
+          }
+        },
+        "read_errors": 0,
+        "starts": 2,
+        "write_errors": 1
+      },
+      "firmware_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e",
+      "manifest_sha256": "66aa48b6580f4f92f05dd16c3ed2c4c39aa34599c0f137e50cd7b6a0f2317f54",
+      "memory": {
+        "collisions": 0,
+        "commands": [
+          {
+            "ack": 283,
+            "error": 1,
+            "issued": 145,
+            "response": 162,
+            "start": 144
+          },
+          {
+            "ack": 725,
+            "error": 0,
+            "issued": 332,
+            "response": 619,
+            "start": 331
+          }
+        ],
+        "contested": [],
+        "cpu": {
+          "accepted_to_grant": {
+            "1": 135
+          },
+          "channels": {
+            "ar": {
+              "0": 132
+            },
+            "aw": {
+              "0": 3
+            },
+            "b": {
+              "0": 3
+            },
+            "r": {
+              "0": 132
+            },
+            "w": {
+              "0": 3
+            }
+          },
+          "eligible_wait": {
+            "0": 135
+          },
+          "request_to_reply": {
+            "read": {
+              "2": 132
+            },
+            "write": {
+              "2": 3
+            }
+          },
+          "wins": 0
+        },
+        "dma": {
+          "accepted_to_grant": {
+            "1": 85,
+            "3": 17,
+            "5": 17,
+            "7": 17
+          },
+          "channels": {
+            "ar": {
+              "0": 17
+            },
+            "aw": {
+              "0": 17
+            },
+            "b": {
+              "0": 17
+            },
+            "r": {
+              "0": 68
+            },
+            "w": {
+              "0": 17,
+              "1": 51
+            }
+          },
+          "eligible_wait": {
+            "0": 136
+          },
+          "request_to_reply": {
+            "read": {
+              "8": 17
+            },
+            "write": {
+              "8": 17
+            }
+          },
+          "wins": 0
+        },
+        "guards": 759,
+        "memory_sha256": "8a15d2ecab465599aa3a401c1c33dbdd6b7d670e3e369ba9978f13f616fc2c3c",
+        "scratch": 0,
+        "writes": 71,
+        "writes_sha256": "86f589c242203b2bd864a896c2a0ef5d731881b83352263a131acbbfd771fbdc"
+      },
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "samples": 4185,
+      "scan": 256,
+      "vectors_sha256": "a46203eaa77f26d26c2142b3152aa40c7f3492f2ef75783e774e0ffac1a03230"
+    },
+    "pipe/quiet": {
+      "cpu": {
+        "ctrl": 30,
+        "discarded": 85,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          380
+        ],
+        "irq_count": 1,
+        "killed_by_irq": 0,
+        "local": 817,
+        "mret_at": [
+          460
+        ],
+        "mret_count": 1,
+        "overlap": 393,
+        "pairs": 64,
+        "polls": 23,
+        "retired": 567,
+        "scratch": 0,
+        "services": [
+          2
+        ]
+      },
+      "dma": {
+        "acks": 1,
+        "cancelled": 0,
+        "done": 1,
+        "invalid": 0,
+        "protocol": {
+          "bypass_beats": {
+            "b": 0,
+            "r": 0
+          },
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "handshake_order": {
+            "aw_first": 0,
+            "together": 16,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 16,
+            "aw": 16,
+            "b": 16,
+            "r": 64,
+            "w": 64
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 1
+          },
+          "peak": {
+            "read": 1,
+            "write": 1
+          },
+          "resets": 1,
+          "responses": {
+            "b": {
+              "00": 16,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            },
+            "r": {
+              "00": 64,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            }
+          },
+          "samples": 2762,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 48
+          }
+        },
+        "read_errors": 0,
+        "starts": 1,
+        "write_errors": 0
+      },
+      "firmware_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370",
+      "manifest_sha256": "b4075cc61cfd0f4fdc851f03a193112e8eb5efb2095d40fe57df1e5f85dfa9bb",
+      "memory": {
+        "collisions": 0,
+        "commands": [
+          {
+            "ack": 435,
+            "error": 0,
+            "issued": 86,
+            "response": 373,
+            "start": 85
+          }
+        ],
+        "contested": [],
+        "cpu": {
+          "accepted_to_grant": {
+            "1": 135
+          },
+          "channels": {
+            "ar": {
+              "0": 132
+            },
+            "aw": {
+              "0": 3
+            },
+            "b": {
+              "0": 3
+            },
+            "r": {
+              "0": 132
+            },
+            "w": {
+              "0": 3
+            }
+          },
+          "eligible_wait": {
+            "0": 135
+          },
+          "request_to_reply": {
+            "read": {
+              "2": 132
+            },
+            "write": {
+              "2": 3
+            }
+          },
+          "wins": 0
+        },
+        "dma": {
+          "accepted_to_grant": {
+            "1": 80,
+            "3": 16,
+            "5": 16,
+            "7": 16
+          },
+          "channels": {
+            "ar": {
+              "0": 16
+            },
+            "aw": {
+              "0": 16
+            },
+            "b": {
+              "0": 16
+            },
+            "r": {
+              "0": 64
+            },
+            "w": {
+              "0": 16,
+              "1": 48
+            }
+          },
+          "eligible_wait": {
+            "0": 128
+          },
+          "request_to_reply": {
+            "read": {
+              "8": 16
+            },
+            "write": {
+              "8": 16
+            }
+          },
+          "wins": 0
+        },
+        "guards": 759,
+        "memory_sha256": "de419357a204a18307393c2220a4b4f0768463fb01231618f6475f4e5777a484",
+        "scratch": 0,
+        "writes": 67,
+        "writes_sha256": "30c283a2bfb157fa531e9c6b825b29b309c284c5895569ce188a6c854ba35193"
+      },
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "samples": 2762,
+      "scan": 256,
+      "vectors_sha256": "dfd7bb71cb2ab385eb69138f98fabbd99bf16e0d0240ca7e60ee930b7cdf0594"
+    },
+    "pipe/race": {
+      "cpu": {
+        "ctrl": 7,
+        "discarded": 73,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          378
+        ],
+        "irq_count": 1,
+        "killed_by_irq": 1,
+        "local": 816,
+        "mret_at": [
+          459
+        ],
+        "mret_count": 1,
+        "overlap": 410,
+        "pairs": 64,
+        "polls": 0,
+        "retired": 581,
+        "scratch": 10,
+        "services": [
+          2
+        ]
+      },
+      "dma": {
+        "acks": 1,
+        "cancelled": 0,
+        "done": 1,
+        "invalid": 0,
+        "protocol": {
+          "bypass_beats": {
+            "b": 0,
+            "r": 0
+          },
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "handshake_order": {
+            "aw_first": 0,
+            "together": 16,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 16,
+            "aw": 16,
+            "b": 16,
+            "r": 64,
+            "w": 64
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 2
+          },
+          "peak": {
+            "read": 1,
+            "write": 1
+          },
+          "resets": 1,
+          "responses": {
+            "b": {
+              "00": 16,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            },
+            "r": {
+              "00": 64,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            }
+          },
+          "samples": 2775,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 50
+          }
+        },
+        "read_errors": 0,
+        "starts": 1,
+        "write_errors": 0
+      },
+      "firmware_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4",
+      "manifest_sha256": "92f9eb7b0024c8ffff410cbea2b9b2a08ce1633c6f776d28e124d68a79708ae8",
+      "memory": {
+        "collisions": 4,
+        "commands": [
+          {
+            "ack": 434,
+            "error": 0,
+            "issued": 86,
+            "response": 377,
+            "start": 85
+          }
+        ],
+        "contested": [
+          123,
+          196,
+          278,
+          351
+        ],
+        "cpu": {
+          "accepted_to_grant": {
+            "1": 155
+          },
+          "channels": {
+            "ar": {
+              "0": 142
+            },
+            "aw": {
+              "0": 13
+            },
+            "b": {
+              "0": 13
+            },
+            "r": {
+              "0": 142
+            },
+            "w": {
+              "0": 13
+            }
+          },
+          "eligible_wait": {
+            "0": 155
+          },
+          "request_to_reply": {
+            "read": {
+              "2": 142
+            },
+            "write": {
+              "2": 13
+            }
+          },
+          "wins": 4
+        },
+        "dma": {
+          "accepted_to_grant": {
+            "1": 76,
+            "2": 4,
+            "3": 14,
+            "4": 2,
+            "5": 14,
+            "6": 2,
+            "7": 14,
+            "8": 2
+          },
+          "channels": {
+            "ar": {
+              "0": 16
+            },
+            "aw": {
+              "0": 16
+            },
+            "b": {
+              "0": 16
+            },
+            "r": {
+              "0": 64
+            },
+            "w": {
+              "0": 16,
+              "1": 46,
+              "2": 2
+            }
+          },
+          "eligible_wait": {
+            "0": 124,
+            "1": 4
+          },
+          "request_to_reply": {
+            "read": {
+              "8": 14,
+              "9": 2
+            },
+            "write": {
+              "8": 14,
+              "9": 2
+            }
+          },
+          "wins": 0
+        },
+        "guards": 755,
+        "memory_sha256": "ff77da4f861ecfa1303bb01dba45e3babfadf0ec4589e6be707a6ad0ba560373",
+        "scratch": 10,
+        "writes": 77,
+        "writes_sha256": "3d45ef0596cd2657f2f22e646f75242652e89e2531de3d5dfacdef9770ad576e"
+      },
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "samples": 2775,
+      "scan": 256,
+      "vectors_sha256": "c95267ddea691981659b49d7fceadd7c2172c062d975c7809c493b0366410850"
+    },
+    "pipe/retry": {
+      "cpu": {
+        "ctrl": 35,
+        "discarded": 88,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          107,
+          493
+        ],
+        "irq_count": 2,
+        "killed_by_irq": 0,
+        "local": 855,
+        "mret_at": [
+          206,
+          585
+        ],
+        "mret_count": 2,
+        "overlap": 413,
+        "pairs": 64,
+        "polls": 24,
+        "retired": 597,
+        "scratch": 0,
+        "services": [
+          4,
+          2
+        ]
+      },
+      "dma": {
+        "acks": 2,
+        "cancelled": 0,
+        "done": 1,
+        "invalid": 0,
+        "protocol": {
+          "bypass_beats": {
+            "b": 0,
+            "r": 0
+          },
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "handshake_order": {
+            "aw_first": 0,
+            "together": 17,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 17,
+            "aw": 17,
+            "b": 17,
+            "r": 68,
+            "w": 68
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 1
+          },
+          "peak": {
+            "read": 1,
+            "write": 1
+          },
+          "resets": 1,
+          "responses": {
+            "b": {
+              "00": 16,
+              "01": 0,
+              "10": 1,
+              "11": 0
+            },
+            "r": {
+              "00": 68,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            }
+          },
+          "samples": 2887,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 51
+          }
+        },
+        "read_errors": 0,
+        "starts": 2,
+        "write_errors": 1
+      },
+      "firmware_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e",
+      "manifest_sha256": "6aa5d0d3e6cb6ae3d30a74a9427afb5650ec4228a4b159d7d05d645131303f11",
+      "memory": {
+        "collisions": 0,
+        "commands": [
+          {
+            "ack": 171,
+            "error": 1,
+            "issued": 86,
+            "response": 103,
+            "start": 85
+          },
+          {
+            "ack": 554,
+            "error": 0,
+            "issued": 202,
+            "response": 489,
+            "start": 201
+          }
+        ],
+        "contested": [],
+        "cpu": {
+          "accepted_to_grant": {
+            "1": 135
+          },
+          "channels": {
+            "ar": {
+              "0": 132
+            },
+            "aw": {
+              "0": 3
+            },
+            "b": {
+              "0": 3
+            },
+            "r": {
+              "0": 132
+            },
+            "w": {
+              "0": 3
+            }
+          },
+          "eligible_wait": {
+            "0": 135
+          },
+          "request_to_reply": {
+            "read": {
+              "2": 132
+            },
+            "write": {
+              "2": 3
+            }
+          },
+          "wins": 0
+        },
+        "dma": {
+          "accepted_to_grant": {
+            "1": 85,
+            "3": 17,
+            "5": 17,
+            "7": 17
+          },
+          "channels": {
+            "ar": {
+              "0": 17
+            },
+            "aw": {
+              "0": 17
+            },
+            "b": {
+              "0": 17
+            },
+            "r": {
+              "0": 68
+            },
+            "w": {
+              "0": 17,
+              "1": 51
+            }
+          },
+          "eligible_wait": {
+            "0": 136
+          },
+          "request_to_reply": {
+            "read": {
+              "8": 17
+            },
+            "write": {
+              "8": 17
+            }
+          },
+          "wins": 0
+        },
+        "guards": 759,
+        "memory_sha256": "8a15d2ecab465599aa3a401c1c33dbdd6b7d670e3e369ba9978f13f616fc2c3c",
+        "scratch": 0,
+        "writes": 71,
+        "writes_sha256": "5babbf70a7bf5919a22972c8243b844c69b0b85d4e94009718c0398b2379b31e"
+      },
+      "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "samples": 2887,
+      "scan": 256,
+      "vectors_sha256": "2d61cff4a97c45363f43d87293b607a60b348f48efc367353bfe96289f9d3f68"
+    }
+  },
+  "rebuilt": true,
+  "tools": {
+    "orc_sha256": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd",
+    "xdl": "xdl 0.6.0",
+    "xdl_sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80"
+  }
+}
