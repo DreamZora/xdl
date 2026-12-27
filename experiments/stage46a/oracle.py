@@ -141,7 +141,7 @@ def stream(name, params):
     model = Tokens(name, params)
     rng = Random(4601)
     for t in range(400):
-        x = dict(rst=int(t in (0, 19, 103, 257)))
+        x = dict(rst=int(t in (0, 19, 103, 257, 389)))
         for pin in inputs:
             if pin.startswith("ready_") or pin == "advance":
                 if t < 4:
@@ -157,7 +157,7 @@ def stream(name, params):
             if t < 22:
                 send = t != 0 and (side != "b" or t >= 3)
             else:
-                send = t < 380 and rng.randrange(3) != 0
+                send = (t < 380 and rng.randrange(3) != 0) or 390 <= t < 395
             x["valid_"+side] = int(side in held or send)
             x[pin] = held.get(side, 1 if t == 1 else rng.getrandbits(width))
         before = model.sample(x)
