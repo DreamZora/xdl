@@ -1,4 +1,5 @@
 {
+  "before_reset_fix": false,
   "case": "uart",
   "clocks": {
     "clk": {

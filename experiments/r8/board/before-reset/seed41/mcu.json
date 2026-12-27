@@ -1,4 +1,5 @@
 {
+  "before_reset_fix": true,
   "case": "mcu",
   "clocks": {
     "io_clk": {
@@ -77,7 +78,7 @@
     }
   },
   "definitions": 20,
-  "evidence_sha256": "625a2a9b9548af6c53f286986a80ba5df2cdca294f659ed32faaaa93eecaf643",
+  "evidence_sha256": "bebcadbf09e8bb31faebfc1eae7e267ed541b15e354225f34083b1e0ce1bb225",
   "hashes": {
     "device.cfg": "b8280cee5c9ac79af355b8ef51cc906da28b7a6f8451865f7a8f1139afcbf34f",
     "mapped.json": "2348cd448e008880c6162e3e1a39fb9033ba49faf9178cd2f91d4f997b0ad689",

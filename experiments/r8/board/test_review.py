@@ -94,3 +94,8 @@ class EarlyMcu(unittest.TestCase):
         self.d["trace"]["debug.json"] = "0"*64
         with self.assertRaisesRegex(ValueError, "diagnostic mapping"):
             summarize(self.d, "mcu")
+
+    def test_old_design_is_not_a_current_build(self):
+        del self.d["before_reset_fix"]
+        with self.assertRaisesRegex(ValueError, "RAM write inhibition"):
+            summarize(self.d, "mcu")

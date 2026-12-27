@@ -199,6 +199,17 @@ def compare_uart(data):
                 start=prior["start"], end=prior["end"])
 
 
+def reset_guard(data):
+    """Two writable memories require immediate inhibition on reset assertion."""
+    units = data["mapping"]["definitions"]
+    for name, memory in (("SharedRam", "cells"), ("R8Top", "bytes$slots")):
+        write = units[name]["memories"][memory]["write"]
+        expected = None if data.get("before_reset_fix") else dict(active_high=False, signal="rst_n")
+        if (write.get("async_assertion") != expected
+                or data["sv"].count("if (rst_n && xdl$"+memory+"$ram$write") != int(expected is not None)):
+            raise ValueError("wrong asynchronous RAM write inhibition")
+
+
 def summarize(data, case, seed=41):
     with TemporaryDirectory() as tmp:
         work, _, named = inputs(Path(tmp), case)
@@ -225,6 +236,7 @@ def summarize(data, case, seed=41):
             raise ValueError("source, timing or SV mismatch")
         if mcu:
             project = data["project"]
+            reset_guard(data)
             if (data["trace"]["debug.json"] != data["hashes"]["mapped.json"]
                     or any(not item["raw"] for item in data["endpoints"].values())):
                 raise ValueError("diagnostic mapping does not match routed design")
@@ -237,6 +249,7 @@ def summarize(data, case, seed=41):
                 raise ValueError("wrong MCU configuration, image or pin trace")
         timed, other = timing(data, clocks(data), work)
     return dict(case=case, target=data["target"]["selected"], tools=data["tools"],
+                before_reset_fix=data.get("before_reset_fix", False),
                 definitions=len(mapping["definitions"]), instances=len(mapping["paths"]),
                 io={k: v["site"] for k, v in data["io"].items()},
                 hashes=data["hashes"], sv_sha256=mapping["outputs"]["sv"]["sha256"],

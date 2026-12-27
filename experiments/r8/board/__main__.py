@@ -45,6 +45,8 @@ def main():
             with TemporaryDirectory(prefix=f"work-{case}-", dir=args.out.resolve()) as tmp:
                 write(args.out, flow(Path(tmp), case, args.compiler.resolve(strict=True), args.seed), args.seed)
         result = verify(args.check or args.out, case, args.seed)
+        if result["before_reset_fix"]:
+            print("Historical evidence only, before the reset fix")
         for pin, p in result["clocks"].items():
             print(f"{case} {pin} {p['clock_hz']} Hz, {p['registers']} FF, slack {p['slack_ps']:+} ps")
 
