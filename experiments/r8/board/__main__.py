@@ -1,0 +1,50 @@
+"""Route an ECP5 design or recompute the checked-in reduced evidence."""
+import argparse
+import gzip
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from .route import CASES, HERE, flow
+from .review import summarize
+
+
+def write(directory, data):
+    case = data["case"]
+    summary = summarize(data, case)
+    raw = json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
+    summary["evidence_sha256"] = sha256(raw).hexdigest()
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory/f"{case}.json.gz").write_bytes(gzip.compress(raw, mtime=0))
+    (directory/f"{case}.json").write_text(json.dumps(summary, indent=2, sort_keys=True)+"\n")
+
+
+def verify(directory, case):
+    raw = gzip.decompress((directory/f"{case}.json.gz").read_bytes())
+    summary = summarize(json.loads(raw), case)
+    summary["evidence_sha256"] = sha256(raw).hexdigest()
+    if summary != json.loads((directory/f"{case}.json").read_bytes()):
+        raise ValueError("stale report or changed evidence")
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", choices=CASES)
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--out", type=Path, default=Path("target/r8/board"))
+    parser.add_argument("--check", type=Path, nargs="?", const=HERE)
+    args = parser.parse_args()
+    for case in [args.case] if args.case else CASES:
+        if not args.check:
+            args.out.mkdir(parents=True, exist_ok=True)
+            with TemporaryDirectory(prefix=f"work-{case}-", dir=args.out.resolve()) as tmp:
+                write(args.out, flow(Path(tmp), case, args.compiler.resolve(strict=True)))
+        result = verify(args.check or args.out, case)
+        for pin, p in result["clocks"].items():
+            print(f"{case} {pin} {p['clock_hz']} Hz, {p['registers']} FF, slack {p['slack_ps']:+} ps")
+
+
+if __name__ == "__main__":
+    main()

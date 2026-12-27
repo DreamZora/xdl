@@ -1,0 +1,195 @@
+{
+  "case": "uart",
+  "clocks": {
+    "clk": {
+      "clock_hz": 25000000,
+      "delay_ps": 4682,
+      "end": {
+        "bel": "X60/Y3/SLICEB.FF1",
+        "registers": [
+          {
+            "bit": 2,
+            "file": "../fifo2/next.xdl",
+            "instance": "UartTx.queue",
+            "line": 8,
+            "signal": "front",
+            "sv_line": 13
+          }
+        ]
+      },
+      "fmax_mhz": 213.584,
+      "registers": 36,
+      "slack_ps": 35318,
+      "start": {
+        "bel": "X54/Y2/SLICED.FF0",
+        "registers": [
+          {
+            "bit": 4,
+            "file": "../uart/UartTx.xdl",
+            "instance": "UartTx",
+            "line": 12,
+            "signal": "phase",
+            "sv_line": 47
+          }
+        ]
+      },
+      "wire_ps": 3039
+    }
+  },
+  "definitions": 2,
+  "evidence_sha256": "6bfcab2bebec600c60ec01bd46ec0950cefc3b81c01ffb79fc7f5d0f80ce0518",
+  "hashes": {
+    "device.cfg": "3e20def0d55c3db9c71349e12dde0b147cad7420753dd046eaedc03aaed19c15",
+    "mapped.json": "38081fd27bf4516639e52be65a28ffa982b6de11be9b68244f595e4470d83e17",
+    "physical.json": "01437baa4777e0def00b93e02c503b8cb9d9a644aacfe60f028628881bd0aec5",
+    "report.json": "9eab1c288ecdb69386664a78a584817fb63c32d01c3a381aeadae744c3ce216b"
+  },
+  "images": {},
+  "instances": 2,
+  "io": {
+    "clk": "G2",
+    "data_in[0]": "A10",
+    "data_in[1]": "A11",
+    "data_in[2]": "A9",
+    "data_in[3]": "B10",
+    "data_in[4]": "B9",
+    "data_in[5]": "C10",
+    "data_in[6]": "A7",
+    "data_in[7]": "A8",
+    "ready_in": "B2",
+    "rst": "B11",
+    "tx": "L4",
+    "valid_in": "C11"
+  },
+  "mapped": {
+    "$scopeinfo": 1,
+    "CCU2C": 3,
+    "L6MUX21": 3,
+    "LUT4": 55,
+    "PFUMX": 15,
+    "TRELLIS_FF": 36
+  },
+  "resources": {
+    "DCCA": {
+      "available": 56,
+      "used": 1
+    },
+    "DP16KD": {
+      "available": 208,
+      "used": 0
+    },
+    "MULT18X18D": {
+      "available": 156,
+      "used": 0
+    },
+    "TRELLIS_COMB": {
+      "available": 83640,
+      "used": 67
+    },
+    "TRELLIS_FF": {
+      "available": 83640,
+      "used": 36
+    },
+    "TRELLIS_IO": {
+      "available": 365,
+      "used": 13
+    }
+  },
+  "routing_switches": 1041,
+  "simulation": null,
+  "sv_sha256": "9c8b451d1377937713c27c794bec6b5ce57c630abfa8005cb133b9b828d9de2a",
+  "target": {
+    "device": "ulx3s-85f",
+    "primitive": "ecp5-cells",
+    "toolchain": "ecp5-uart"
+  },
+  "tools": {
+    "compiler": "f2d7b7610a292481ce298ca21efb0b816a9177f5449e1ff3d573a0d231c98b6e",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "nextpnr": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.9-3)",
+    "pnr": [
+      "nextpnr-ecp5",
+      "--85k",
+      "--package",
+      "CABGA381",
+      "--speed",
+      "6",
+      "--seed",
+      "41",
+      "--router",
+      "router1",
+      "--placer",
+      "heap",
+      "--lpf",
+      "uart.lpf",
+      "--json",
+      "mapped.json",
+      "--report",
+      "report.json",
+      "--write",
+      "physical.json",
+      "--textcfg",
+      "device.cfg"
+    ],
+    "programs": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ecp5": "e04cb2d706765056c177e624f3acf4ca55d987faef6e3b81ce00c0eb302b5aed",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "synth": "read_verilog -sv uart.sv; synth_ecp5 -top UartTx -json mapped.json; check -assert",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "uart_baseline": {
+    "delay_ps": 6423,
+    "device": "ice40-hx1k",
+    "end": {
+      "bel": "X9/Y16/lc4",
+      "bit": 3,
+      "column": 13,
+      "file": "../fifo2/next.xdl",
+      "instance": "UartTx.queue",
+      "line": 8,
+      "next_line": 19,
+      "pin": "CEN",
+      "register": "front",
+      "sv_line": 13
+    },
+    "evidence_sha256": "cf072dd4e598a326a8650ccb984a4bd21b668fb5d18cda51ae81ba1c7f2e4e7f",
+    "registers": 36,
+    "slack_ps": 33577,
+    "start": {
+      "bel": "X7/Y13/lc6",
+      "bit": 1,
+      "column": 13,
+      "file": "../uart/UartTx.xdl",
+      "instance": "UartTx",
+      "line": 12,
+      "next_line": 26,
+      "pin": "O",
+      "register": "phase",
+      "sv_line": 47
+    }
+  },
+  "unconstrained_io": [
+    "rst",
+    "valid_in",
+    "data_in",
+    "ready_in",
+    "tx"
+  ],
+  "unmargined_paths": [
+    {
+      "delay_ps": 3936,
+      "end": "posedge $glbnet$clk$TRELLIS_IO_IN",
+      "start": "<async>"
+    },
+    {
+      "delay_ps": 8881,
+      "end": "<async>",
+      "start": "posedge $glbnet$clk$TRELLIS_IO_IN"
+    }
+  ],
+  "warnings": []
+}
