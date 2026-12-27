@@ -1,0 +1,330 @@
+{
+  "compiler": "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb",
+  "events": 63362,
+  "layouts": {
+    "dirty/handoff": {
+      "artifacts": {
+        "@root": {
+          "ir": "5cb1d176eb3efa6b4cdf10fd387e3e270991e3ed3b701f0169a11d2b712458cb",
+          "signature": "7ad4cb817fd7371c1f0cc5117c93b933d95311c1a61d503776301e6d2e5b8e50",
+          "sv": "1fe3546996bf267cb47a58eda66cb58ea304f6d23112f7032c48c85e17fc6782",
+          "timing": "f3d97fda905559429589998b8010c40e9f0fd427cda5d0c337bfab451f6098ba",
+          "v": "93426c8ef7fe99bb2b4a0d8ccd37d1c44a2e32eff3010754cd52bb43c27a47cc"
+        },
+        "machine": {
+          "ir": "3a89fcdcbbae16bd6ce76ad985844139f45db87a789a19eda5208b8e126e9877",
+          "signature": "69c1a0885c2ef48afa3bda38fcb5ae45cc421ce63a858eb84e250e5a65d1924b",
+          "sv": "bd0037a5208c1f963dc83e1d9563127619097a36b5821ffb4c291c4f43b31307",
+          "timing": "3261d1f3913943c7fab24c8b9b85f78b015779f8cd43db639c86102d76f09fa8",
+          "v": "6ec06689875a0543fc638d953ea6a7fdad32278957f6ab2ccbe6fbf99aa65bf4"
+        },
+        "pipeline": {
+          "ir": "4d36a3ec2ec0826735b7e1d5140f167deb9fa0f28cece7a8f13cbbd7afa7159d",
+          "signature": "7e636b6bd55c41f8a0bfb4aec497a208f6eecd967fd53da6d0394c7bd257b047",
+          "sv": "10b478ebca3282cbe490cd0367c3a290cedd6f54c1ec5adc863ee974d2362581",
+          "timing": "971478d005bdb3a85060df1e37e67e9ed0848950b725fd930a0d93b848e5addd",
+          "v": "f7bae1151b83133239f64758b28046e6f36869d27d72ec40711d984fbe725ae4"
+        }
+      },
+      "lock": "1c15459a43cfd3f0aec4bf337a9c475ea15283341ce5a1761cc845ab26ea12df",
+      "traces": {
+        "cut-0": {
+          "checked": 1856,
+          "engine": "interpreter",
+          "events": 1856,
+          "sha256": "d5f7436c060a833ea8c2d49c08dbed575289ec92517718760029afb315cb4870",
+          "status": "ok"
+        },
+        "cut-1": {
+          "checked": 1856,
+          "engine": "interpreter",
+          "events": 1856,
+          "sha256": "8ab31c996f33d02e4795a6de8ed636649f2c72f7799e658d5735a3a140c87479",
+          "status": "ok"
+        },
+        "cut-2": {
+          "checked": 1856,
+          "engine": "interpreter",
+          "events": 1856,
+          "sha256": "d000370b3168055065b4855b2cbb1a6e246aa343f39b38df129e8be9dd9fba63",
+          "status": "ok"
+        },
+        "cut-3": {
+          "checked": 1856,
+          "engine": "interpreter",
+          "events": 1856,
+          "sha256": "7f4cff4a42eded915ad50201bc641996c6a3eb043f5f699ee8ba4af37578475a",
+          "status": "ok"
+        },
+        "cut-4": {
+          "checked": 1856,
+          "engine": "interpreter",
+          "events": 1856,
+          "sha256": "e573022031f9012c238d6d66eba73e3f3c8eb794a3d1f98e9de1ab9d5736479e",
+          "status": "ok"
+        },
+        "dirty": {
+          "checked": 1856,
+          "engine": "interpreter",
+          "events": 1856,
+          "sha256": "bc5b04407115028de283e608d3fe827b9a34c3a2ba9e9b508380a224a544b614",
+          "status": "ok"
+        },
+        "evicted": {
+          "checked": 1856,
+          "engine": "interpreter",
+          "events": 1856,
+          "sha256": "349090d1b484d40cfa9bb15ed823e4f696a0ce1590d7e6c9d5f72f916c043ac9",
+          "status": "ok"
+        }
+      }
+    },
+    "dirty/off": {
+      "artifacts": {
+        "@root": {
+          "ir": "79761b5ff253b59cf93519be268ade21cb1967fb866e35ef3388b587fcb763c2",
+          "signature": "34abe8954a34e8e3c5df71fb36f598402d542546efced601e77cce3bed4b2a5e",
+          "sv": "fe80a767507fc56979e9335cba1a0e5e465f2f508d6d91d0fc9e0edfd864e8b9",
+          "timing": "621e21fc49e140951105c96b74c15ea83d94e29ca1b49e4568bdfe42f0f699dc",
+          "v": "a12bb791784bb3fc7281a08c4a95e80bf467eada4d9856a2d04ba0c2a7f0b8af"
+        },
+        "machine": {
+          "ir": "2bd9c6dc5ba0c07b64ec98b4af0ff03f3c3cb063b585f5d729043abde0ba9ca2",
+          "signature": "b365aa29a416370447dfbadaf3feca0e31782d2e32d19cc8b57832e45b513d04",
+          "sv": "3ca54193e9a5bb99066664bcce388979470da1bccf13ff2b96b6aac80afc25fe",
+          "timing": "5c5a61ab2a203182e2ed1de492f1ecc3aa8c6c72adbe7c1e6530bdce4223023b",
+          "v": "8964e48d14ab68f647aae8c6ffa59a9b01e2dc30ac3dfeb799afa40557f577c6"
+        },
+        "pipeline": {
+          "ir": "4d36a3ec2ec0826735b7e1d5140f167deb9fa0f28cece7a8f13cbbd7afa7159d",
+          "signature": "7e636b6bd55c41f8a0bfb4aec497a208f6eecd967fd53da6d0394c7bd257b047",
+          "sv": "10b478ebca3282cbe490cd0367c3a290cedd6f54c1ec5adc863ee974d2362581",
+          "timing": "971478d005bdb3a85060df1e37e67e9ed0848950b725fd930a0d93b848e5addd",
+          "v": "f7bae1151b83133239f64758b28046e6f36869d27d72ec40711d984fbe725ae4"
+        }
+      },
+      "lock": "b8c25fb76c6c805e15dd37f7e8397f8d19e9def163e6bd489029aea288b6c78f",
+      "traces": {
+        "uncached": {
+          "checked": 1856,
+          "engine": "interpreter",
+          "events": 1856,
+          "sha256": "e10a81b4034d9b5cabb7e4ba73331c99f3dd232fbef2cc1f27c62dee0814e14c",
+          "status": "ok"
+        }
+      }
+    },
+    "original/handoff": {
+      "artifacts": {
+        "@root": {
+          "ir": "fd96b093d2fb18b3119ab49591ff63523a32ecd270ce197d77a1a853d4837180",
+          "signature": "32430f171a0dead0d5f8f8b6878d24ef5286c09c9f15413b173c8ac917afd06e",
+          "sv": "37c0d44246b6de7ade3a53092f1a315f80525c9025c4818fc5553db035f1510d",
+          "timing": "a49896b4430705719dce647efe03d6d6d7a8765fddc4be9608ae69ae2119ef92",
+          "v": "bfb0813d49839ce5c53e6b03837635c94d2d235436c9a690adc735940fcb4881"
+        },
+        "machine": {
+          "ir": "0b449959b6fe604ac0348e1111123f6040e31e6549d5fd3b5da889c8a2739689",
+          "signature": "69c1a0885c2ef48afa3bda38fcb5ae45cc421ce63a858eb84e250e5a65d1924b",
+          "sv": "bbe89d9529565b693ea14318171c939d4e8542cc7984d8a6e20820be1bc3a4f9",
+          "timing": "3261d1f3913943c7fab24c8b9b85f78b015779f8cd43db639c86102d76f09fa8",
+          "v": "1dc0a0062694cc56be16c5160d764a35c605a30ca2cdeabad49dc203763e13ed"
+        },
+        "pipeline": {
+          "ir": "4d36a3ec2ec0826735b7e1d5140f167deb9fa0f28cece7a8f13cbbd7afa7159d",
+          "signature": "7e636b6bd55c41f8a0bfb4aec497a208f6eecd967fd53da6d0394c7bd257b047",
+          "sv": "10b478ebca3282cbe490cd0367c3a290cedd6f54c1ec5adc863ee974d2362581",
+          "timing": "971478d005bdb3a85060df1e37e67e9ed0848950b725fd930a0d93b848e5addd",
+          "v": "f7bae1151b83133239f64758b28046e6f36869d27d72ec40711d984fbe725ae4"
+        }
+      },
+      "lock": "ad08cd6d9a981688a41d2bf00fb9b82d405a61970056ff3bf258639a6b00270b",
+      "traces": {
+        "boot": {
+          "checked": 24257,
+          "engine": "interpreter",
+          "events": 24257,
+          "sha256": "faf7299ec5bc58dc48c2a9ae93d28712453f2f9ec22a7100281a7da029304414",
+          "status": "ok"
+        }
+      }
+    },
+    "original/off": {
+      "artifacts": {
+        "@root": {
+          "ir": "09b75f710e91ae6b9e39413b0f27b4701cf8f9fed910321441d8866e879d7b67",
+          "signature": "4993a468666a8929b5e2acd2884b0e832e38410b5c6fc12234cf6d40b25c1560",
+          "sv": "a5c61ab1d2ea77cce4db8ff31bcf937dd3455b97cf2b22adc334662289ac226a",
+          "timing": "8d92aebf1e948b94d9ae4207863d175fe02e815f256b356fe1a4dbf24ff6ff02",
+          "v": "b3353e8ff137f70532405ace045492dc297d84ee630e3b5420e7431c02a0084a"
+        },
+        "machine": {
+          "ir": "ef796371d969560003e017dd19892594c19d4ed5309268004b66ed6a2cdd0bb4",
+          "signature": "b365aa29a416370447dfbadaf3feca0e31782d2e32d19cc8b57832e45b513d04",
+          "sv": "1ef337404348362153727da9f0e364a8f56b0223c52c11ebf0f69c1ad0a2845a",
+          "timing": "5c5a61ab2a203182e2ed1de492f1ecc3aa8c6c72adbe7c1e6530bdce4223023b",
+          "v": "40cc550a49e84d5b080ef643eb7adf2f340cefd4d66d54945b87dd17e11ef7c3"
+        },
+        "pipeline": {
+          "ir": "4d36a3ec2ec0826735b7e1d5140f167deb9fa0f28cece7a8f13cbbd7afa7159d",
+          "signature": "7e636b6bd55c41f8a0bfb4aec497a208f6eecd967fd53da6d0394c7bd257b047",
+          "sv": "10b478ebca3282cbe490cd0367c3a290cedd6f54c1ec5adc863ee974d2362581",
+          "timing": "971478d005bdb3a85060df1e37e67e9ed0848950b725fd930a0d93b848e5addd",
+          "v": "f7bae1151b83133239f64758b28046e6f36869d27d72ec40711d984fbe725ae4"
+        }
+      },
+      "lock": "735d5a5acaa7bd2b6035b258b0371bf2d42ede21ab52be4b94dd588288bc52da",
+      "traces": {
+        "boot": {
+          "checked": 24257,
+          "engine": "interpreter",
+          "events": 24257,
+          "sha256": "8337a6d5572e9a183a559279f5dd97c1c8797d2dd4e13c4d74430d8f8037989e",
+          "status": "ok"
+        }
+      }
+    }
+  },
+  "moved": {
+    "dirty/handoff": 12992,
+    "dirty/off": 1856,
+    "original/handoff": 24257,
+    "original/off": 24257,
+    "original/switch": 256
+  },
+  "opt_in_same": true,
+  "switch": {
+    "faults": {
+      "bad_CODE": {
+        "code": "E_IMAGE",
+        "file": "code.hex",
+        "instance": "DmaSoc.boot"
+      },
+      "bad_DATA": {
+        "code": "E_IMAGE",
+        "file": "data.hex",
+        "instance": "DmaSoc.shared"
+      },
+      "caller_only": {
+        "code": "E_IMAGE"
+      },
+      "firmware_changed": {
+        "code": "E_LOCK"
+      },
+      "missing_CODE": {
+        "code": "E_INPUT"
+      },
+      "missing_DATA": {
+        "code": "E_INPUT"
+      },
+      "moved_image": {
+        "code": "E_LOCK"
+      },
+      "reverted_without_lock": {
+        "code": "E_LOCK"
+      },
+      "stale_CODE": {
+        "code": "E_LOCK"
+      },
+      "stale_DATA": {
+        "code": "E_LOCK"
+      },
+      "swapped": {
+        "actual": 9271,
+        "code": "E_MISMATCH",
+        "event": 1,
+        "expected": 1019454810,
+        "signal": "probe_ram"
+      },
+      "swapped_lock": {
+        "code": "E_LOCK"
+      },
+      "tampered_lock": {
+        "code": "E_LOCK"
+      },
+      "valid_wrong_ram": {
+        "actual": 1019454811,
+        "code": "E_MISMATCH",
+        "event": 1,
+        "expected": 1019454810,
+        "signal": "probe_ram"
+      },
+      "valid_wrong_rom": {
+        "actual": 2147501239,
+        "code": "E_MISMATCH",
+        "event": 2,
+        "expected": 666894447,
+        "signal": "probe_rom"
+      }
+    },
+    "initial": {
+      "lock": "735d5a5acaa7bd2b6035b258b0371bf2d42ede21ab52be4b94dd588288bc52da",
+      "outputs": {
+        "@root": {
+          "ir": "09b75f710e91ae6b9e39413b0f27b4701cf8f9fed910321441d8866e879d7b67",
+          "signature": "4993a468666a8929b5e2acd2884b0e832e38410b5c6fc12234cf6d40b25c1560",
+          "sv": "a5c61ab1d2ea77cce4db8ff31bcf937dd3455b97cf2b22adc334662289ac226a",
+          "timing": "8d92aebf1e948b94d9ae4207863d175fe02e815f256b356fe1a4dbf24ff6ff02",
+          "v": "b3353e8ff137f70532405ace045492dc297d84ee630e3b5420e7431c02a0084a"
+        },
+        "machine": {
+          "ir": "ef796371d969560003e017dd19892594c19d4ed5309268004b66ed6a2cdd0bb4",
+          "signature": "b365aa29a416370447dfbadaf3feca0e31782d2e32d19cc8b57832e45b513d04",
+          "sv": "1ef337404348362153727da9f0e364a8f56b0223c52c11ebf0f69c1ad0a2845a",
+          "timing": "5c5a61ab2a203182e2ed1de492f1ecc3aa8c6c72adbe7c1e6530bdce4223023b",
+          "v": "40cc550a49e84d5b080ef643eb7adf2f340cefd4d66d54945b87dd17e11ef7c3"
+        },
+        "pipeline": {
+          "ir": "4d36a3ec2ec0826735b7e1d5140f167deb9fa0f28cece7a8f13cbbd7afa7159d",
+          "signature": "7e636b6bd55c41f8a0bfb4aec497a208f6eecd967fd53da6d0394c7bd257b047",
+          "sv": "10b478ebca3282cbe490cd0367c3a290cedd6f54c1ec5adc863ee974d2362581",
+          "timing": "971478d005bdb3a85060df1e37e67e9ed0848950b725fd930a0d93b848e5addd",
+          "v": "f7bae1151b83133239f64758b28046e6f36869d27d72ec40711d984fbe725ae4"
+        }
+      },
+      "state": {
+        "@root": "rebuilt",
+        "machine": "rebuilt",
+        "pipeline": "rebuilt"
+      },
+      "trace": "ae82c601872f223d79a4faa959b2aa0d39258d7133b0e35b661a81ece0e0bc11"
+    },
+    "restored": {
+      "@root": "reused",
+      "machine": "reused",
+      "pipeline": "reused"
+    },
+    "selected": {
+      "lock": "b8c25fb76c6c805e15dd37f7e8397f8d19e9def163e6bd489029aea288b6c78f",
+      "outputs": {
+        "@root": {
+          "ir": "b6bcaf2ac51d3a4d0bd9dc30eaaf3a713bdcac59adf80e0a17994e93491e8e56",
+          "signature": "4993a468666a8929b5e2acd2884b0e832e38410b5c6fc12234cf6d40b25c1560",
+          "sv": "5bcb44a5b75ec1935cd0e4f5b92bbb7076f6d1c5ebaf4946d535e7db8b5487b3",
+          "timing": "8d92aebf1e948b94d9ae4207863d175fe02e815f256b356fe1a4dbf24ff6ff02",
+          "v": "580b1154814406e5a61c4022c77c0dab31ae2426bc9c73a032c55c294b577404"
+        },
+        "machine": {
+          "ir": "2bd9c6dc5ba0c07b64ec98b4af0ff03f3c3cb063b585f5d729043abde0ba9ca2",
+          "signature": "b365aa29a416370447dfbadaf3feca0e31782d2e32d19cc8b57832e45b513d04",
+          "sv": "3ca54193e9a5bb99066664bcce388979470da1bccf13ff2b96b6aac80afc25fe",
+          "timing": "5c5a61ab2a203182e2ed1de492f1ecc3aa8c6c72adbe7c1e6530bdce4223023b",
+          "v": "8964e48d14ab68f647aae8c6ffa59a9b01e2dc30ac3dfeb799afa40557f577c6"
+        },
+        "pipeline": {
+          "ir": "4d36a3ec2ec0826735b7e1d5140f167deb9fa0f28cece7a8f13cbbd7afa7159d",
+          "signature": "7e636b6bd55c41f8a0bfb4aec497a208f6eecd967fd53da6d0394c7bd257b047",
+          "sv": "10b478ebca3282cbe490cd0367c3a290cedd6f54c1ec5adc863ee974d2362581",
+          "timing": "971478d005bdb3a85060df1e37e67e9ed0848950b725fd930a0d93b848e5addd",
+          "v": "f7bae1151b83133239f64758b28046e6f36869d27d72ec40711d984fbe725ae4"
+        }
+      },
+      "state": {
+        "@root": "rebuilt",
+        "machine": "rebuilt",
+        "pipeline": "reused"
+      },
+      "trace": "d187ebaf097a57a16d976c60f7cd732810713bba2eff0397affbc10a25e2f7b2"
+    }
+  }
+}
