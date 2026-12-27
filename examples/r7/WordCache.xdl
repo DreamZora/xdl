@@ -1,6 +1,7 @@
 // One aligned word per upstream transfer, one outstanding word downstream.
 module WordCache(
-    in clk: clock, in rst: bit, in i_on: bit,
+    in clk: clock, in rst: bit, in i_on: bit, in d_on: bit, in cache_dma: bit,
+    in clean: bit, in invalidate: bit,
     in req_valid: bit, out req_ready: bit, in fetch: bit,
     in addr: uint[32], in write_en: bit, in req_data: uint[32],
     out rsp_valid: bit, in rsp_ready: bit, out rsp_error: bit, out rsp_data: uint[32],
@@ -14,6 +15,8 @@ module WordCache(
     const REPLY = 3
     const PASS = 0
     const FILL = 1
+    const EVICT = 2
+    const CLEAN = 3
 
     sync rising(clk) reset high(rst) {
         reg phase: uint[3] = 0
@@ -22,6 +25,7 @@ module WordCache(
         reg payload: uint[32] = 0
         reg writing: bit = 0
         reg code: bit = 0
+        reg drop_pending: bit = 0
         reg beat: uint[2] = 0
         reg temp0: uint[32] = 0
         reg temp1: uint[32] = 0
@@ -42,22 +46,56 @@ module WordCache(
         let fill = accepted & !m_rsp_error & (mode == FILL)
         let publish = fill & last
         let rom = slice(addr, 31, 10) == 2097152
-        let cached = i_on & fetch & rom & !write_en
-
-        inst i0 = CacheLine(clk = clk, rst = rst, base = base, index = index,
-                            install = publish & !bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data)
-        inst i1 = CacheLine(clk = clk, rst = rst, base = base, index = index,
-                            install = publish & bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data)
-        let hit = cached & (bank ? i1.match : i0.match)
-        let selected = bank ? i1.data : i0.data
-        let loaded = index == 0 ? temp0 : index == 1 ? temp1 : index == 2 ? temp2 : m_rsp_data
+        // The last data line is the uncached scratch/signature area.
+        let page = slice(addr, 9, 4)
+        let shared = (!(page < 4) & (page < 20)) | (!(page < 32) & (page < 48))
+        let ram_area = (slice(addr, 31, 10) == 2097168) & (page != 63)
+        let cached = fetch ? (i_on & rom & !write_en) : (d_on & ram_area & (cache_dma | !shared))
+        let writeback = (mode == EVICT) | (mode == CLEAN)
+        let victim_bank = (mode == CLEAN) ? !d0.dirty : bank
+        let write_done = accepted & !m_rsp_error & writeback & last
         let complete = accepted & (m_rsp_error | (mode == PASS) | publish)
+        let drop = complete & drop_pending & !m_rsp_error
+        let new_value = idle ? req_data : payload
+        let data_index = (!idle & writeback) ? beat : index
+
+        let found = fetch ? (bank ? i1.match : i0.match) : (bank ? d1.match : d0.match)
+        let hit = cached & found
+        let replace = (take & hit & write_en) | (publish & writing)
+        inst i0 = CacheLine(clk = clk, rst = rst, base = base, index = index,
+                            install = publish & code & !bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data,
+                            store = 0, value = 0, clean = 0, invalidate = 0)
+        inst i1 = CacheLine(clk = clk, rst = rst, base = base, index = index,
+                            install = publish & code & bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data,
+                            store = 0, value = 0, clean = 0, invalidate = 0)
+        inst d0 = CacheLine(clk = clk, rst = rst, base = base, index = data_index,
+                            install = publish & !code & !bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data,
+                            store = replace & !bank, value = new_value,
+                            clean = write_done & !victim_bank, invalidate = drop)
+        inst d1 = CacheLine(clk = clk, rst = rst, base = base, index = data_index,
+                            install = publish & !code & bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data,
+                            store = replace & bank, value = new_value,
+                            clean = write_done & victim_bank, invalidate = drop)
+        let selected = fetch ? (bank ? i1.data : i0.data) : (bank ? d1.data : d0.data)
+        let loaded = index == 0 ? temp0 : index == 1 ? temp1 : index == 2 ? temp2 : m_rsp_data
+
+        // Maintenance accompanies a bypass request. Clean both slots before
+        // forwarding that request. Invalidation waits for its successful reply.
+        let needs_clean = clean & (d0.dirty | d1.dirty)
+        let needs_evict = !fetch & (bank ? d1.dirty : d0.dirty)
+        let more_dirty = !victim_bank & d1.dirty
+        let old_base = victim_bank ? d1.victim : d0.victim
+        let old_data = victim_bank ? d1.data : d0.data
+        let target = cat(writeback ? old_base : base, cat(beat, beat & 0))
+        let bus_write = writeback | ((mode == PASS) & writing)
 
         next phase = take ? (hit ? REPLY : SEND) :
                      (offering & m_req_ready) ? WAIT :
                      accepted ? (complete ? REPLY : SEND) :
                      ((phase == REPLY) & rsp_ready) ? IDLE : phase
-        next mode = take ? (cached ? FILL : PASS) : mode
+        next mode = take ? (cached ? (needs_evict ? EVICT : FILL) : (needs_clean ? CLEAN : PASS)) :
+                    write_done ? ((mode == EVICT) ? FILL : more_dirty ? CLEAN : PASS) : mode
+        next drop_pending = take ? (invalidate & !cached) : drop_pending
         next address = take ? addr : address
         next payload = take ? req_data : payload
         next writing = take ? write_en : writing
@@ -74,10 +112,10 @@ module WordCache(
         drive rsp_error = (phase == REPLY) & failed
         drive rsp_data = ((phase == REPLY) & !failed & !writing) ? reply : 0
         drive m_req_valid = offering
-        drive m_addr = offering ? ((mode == PASS) ? address : cat(base, cat(beat, beat & 0))) : 0
+        drive m_addr = offering ? ((mode == PASS) ? address : target) : 0
         drive m_fetch = offering & code
-        drive m_write_en = offering & writing
-        drive m_req_data = (offering & writing) ? payload : 0
+        drive m_write_en = offering & bus_write
+        drive m_req_data = (offering & bus_write) ? (writeback ? old_data : payload) : 0
         drive m_rsp_ready = awaiting
     }
 }

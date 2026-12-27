@@ -2,24 +2,30 @@
 module CacheLine(
     in clk: clock, in rst: bit, in base: uint[28], in index: uint[2],
     in install: bit, in a: uint[32], in b: uint[32], in c: uint[32], in d: uint[32],
-    out match: bit, out data: uint[32]
+    in store: bit, in value: uint[32], in clean: bit, in invalidate: bit,
+    out match: bit, out data: uint[32], out dirty: bit, out victim: uint[28]
 ) {
     sync rising(clk) reset high(rst) {
         reg valid: bit = 0
+        reg modified: bit = 0
         reg tag: uint[28] = 0
         reg word0: uint[32] = 0
         reg word1: uint[32] = 0
         reg word2: uint[32] = 0
         reg word3: uint[32] = 0
 
-        next valid = valid | install
+        next valid = !invalidate & (valid | install)
+        next modified = !invalidate & (store | (modified & !install & !clean))
         next tag = install ? base : tag
-        next word0 = install ? a : word0
-        next word1 = install ? b : word1
-        next word2 = install ? c : word2
-        next word3 = install ? d : word3
+        // A write-allocate merges the new word on the final fill edge.
+        next word0 = (store & (index == 0)) ? value : install ? a : word0
+        next word1 = (store & (index == 1)) ? value : install ? b : word1
+        next word2 = (store & (index == 2)) ? value : install ? c : word2
+        next word3 = (store & (index == 3)) ? value : install ? d : word3
 
         drive match = valid & (base == tag)
         drive data = index == 0 ? word0 : index == 1 ? word1 : index == 2 ? word2 : word3
+        drive dirty = valid & modified
+        drive victim = tag
     }
 }
