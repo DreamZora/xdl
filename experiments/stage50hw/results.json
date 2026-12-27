@@ -1,0 +1,2422 @@
+{
+  "baseline": "722c6edb26554c0d230fe7089ba1cd2f464b51b059fb0565f0167bb3d524abe6",
+  "cases": {
+    "BlockAddress": {
+      "cost": {
+        "gates": {
+          "combinational": 397,
+          "depth": 44,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "rtlil": {
+          "combinational": 606,
+          "depth": 25,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "sv": {
+          "combinational": 606,
+          "depth": 25,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "v": {
+          "combinational": 606,
+          "depth": 25,
+          "flops": 26,
+          "ready_depth": 1
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          7,
+          11,
+          0
+        ]
+      ],
+      "netmap": "65e19b414ac68a34551b0d05993ddaf77a3da40ed1c8d02d3bd6086dd521f93c",
+      "nodes": 44,
+      "outputs": {
+        "gates": "5fe65babed34a530075f481d3543d3fed78a7e8d5e55f8d8a8e04b5ef89a8c09",
+        "rtlil": "748c470ce531f824598c869412ab4ea2b3605dc6f1c2443cc187b3d3544509b6",
+        "sv": "7d94cec0b6b8f09746316c7a31ea5cd69c212c82de4cef73a437b33219ac531a",
+        "v": "2f9aa83f8dc5a250709ddcbbbee21ee019d89b84f209734f5b0ec1bce2810cd7"
+      },
+      "samples": 1747,
+      "vectors": "c4a18fb848e7fca55d66322342f3997082e790f44626ad9a0a86be3ab4910b40"
+    },
+    "Fir5": {
+      "cost": {
+        "gates": {
+          "combinational": 893,
+          "depth": 42,
+          "flops": 52
+        },
+        "rtlil": {
+          "combinational": 1471,
+          "depth": 34,
+          "flops": 52
+        },
+        "sv": {
+          "combinational": 1471,
+          "depth": 34,
+          "flops": 52
+        },
+        "v": {
+          "combinational": 1465,
+          "depth": 34,
+          "flops": 52
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          8,
+          8,
+          1
+        ],
+        [
+          8,
+          8,
+          1
+        ],
+        [
+          8,
+          8,
+          1
+        ],
+        [
+          8,
+          8,
+          1
+        ],
+        [
+          8,
+          8,
+          1
+        ]
+      ],
+      "netmap": "1b570b6007e08ca36b7ee09bab10bdcb1828b74590be4ec845bcc4d3c76db4e5",
+      "nodes": 159,
+      "outputs": {
+        "gates": "01ffcc40d2f8c27eb43b39a85feb3a30546bd86e45224573ff2041453478d152",
+        "rtlil": "6b09c63752830be5c5de7bb158ac3afb609f5b94256395d059a4e22f4ac0e23b",
+        "sv": "e031594f4d5988d4f528347e2d2f85320da43e81c2b45a0b672d10a341cf2288",
+        "v": "c7946e977a53f095c76e9019d2bbd0c94974dc73593e0508de9e6c576cf1b9bf"
+      },
+      "samples": 795,
+      "vectors": "21cd5727865b22bad0ad22936bb2b51cd6e9994515863524b7d15f4a5adf314e"
+    },
+    "Nested": {
+      "cost": {
+        "gates": {
+          "combinational": 197,
+          "depth": 17,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 306,
+          "depth": 19,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 304,
+          "depth": 19,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 306,
+          "depth": 19,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          7,
+          2,
+          1
+        ]
+      ],
+      "netmap": "722ad47ef2965e54a79355c4a56e7ad06e75cbf5668deb0bd5fc4cf53b227738",
+      "nodes": 44,
+      "outputs": {
+        "gates": "ecac2fcb46eff2b3b46c5855984243227a4d16925438c55b0ffa7255de5953d0",
+        "rtlil": "6bc64f71af7767ab204511163a8b9084fffe7a0d2ac215d328670be20e39cb08",
+        "sv": "09673cbe82c67babd4de898c35f00c8c455c68884d573cc1bd72511b9744904e",
+        "v": "9f60ca07407cfbf21abd6da9314bc0697a64112d4a1bad9810c94e6d744ab07d"
+      },
+      "samples": 1024,
+      "vectors": "7a33b26088c2c23a3689a93ca180a128b9991a6fc3f75a744c84319dc09ea4be"
+    },
+    "Products_A17_B17": {
+      "cost": {
+        "gates": {
+          "combinational": 1463,
+          "depth": 105,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 2620,
+          "depth": 34,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 2620,
+          "depth": 34,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 2620,
+          "depth": 34,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          17,
+          17,
+          0
+        ],
+        [
+          17,
+          17,
+          1
+        ]
+      ],
+      "netmap": "7f8d406b6245d160585f50d2ae1fc58b6f721d441ddfc9a680a450cb200047f8",
+      "nodes": 6,
+      "outputs": {
+        "gates": "3ba76dfd6fa54352bcfea420d7d3019c6f7780ce6d6219f60c55fa951a17cf5a",
+        "rtlil": "cc0984ae0537451a862de090824f952291db71190027786f379b2634524377e3",
+        "sv": "ae2f388db0e522cc4eb1807cbad22c931a7163f77e7eb327f9591ec4596f0090",
+        "v": "9fac8e858727b895409f99479225f2f3dc9b238294698eebdbac6c3e20dc4cdc"
+      },
+      "samples": 61,
+      "vectors": "831c131dc7133bf4bedbd9797fc1d30c62088d65ba6008ca3607706cede06afb"
+    },
+    "Products_A17_B8": {
+      "cost": {
+        "gates": {
+          "combinational": 762,
+          "depth": 61,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1264,
+          "depth": 28,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1264,
+          "depth": 28,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1264,
+          "depth": 28,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          17,
+          8,
+          0
+        ],
+        [
+          17,
+          8,
+          1
+        ]
+      ],
+      "netmap": "4e89864720cc55c803458b64f097d9cf4a4c0abd9328f84270f7f7c23d6516db",
+      "nodes": 6,
+      "outputs": {
+        "gates": "4fe53a0f45157c9abd8f749fcd47c1a1d7ac4d99a1b83f4214e82d4ebd00b68d",
+        "rtlil": "4833af2562e17229f4710e120c28e0308b0be1024fbe658f7992160afdcb42e4",
+        "sv": "608e2d58779854147d697656b86f8758e9d73b8e177f2febafa07a2e02d2f29c",
+        "v": "5219383278b28e3a24e1a17950aa0e9c8367922cf8cfc32bdff9fd20a792d779"
+      },
+      "samples": 61,
+      "vectors": "67044b94015656d35f2ca414d90f43c29debae9fb2559d9a45d51e6c98e18d6a"
+    },
+    "Products_A1_B1": {
+      "cost": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 6,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 6,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 6,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "netmap": "96f8cc87eefef123d730ed4fb3bc8ae943739eeca15117e9c421b6ab6051ad41",
+      "nodes": 6,
+      "outputs": {
+        "gates": "f0b50c5357ada7795da2c613c0c7e0745eac337bc6e3ab202cbaf2c566a85c3c",
+        "rtlil": "116adca4fbcb178a63b2f6b9658a32b6a48efe37a151f122ca8c12f786b16cfa",
+        "sv": "47a5334532f368f39aac3fe8f24cda134e16fa2a4c1039f80f5bb2f9ed4d88dd",
+        "v": "10474655e8f5b3cce61ebac63bf8c7be918a7d6a08af7bb2d751afdeb67b72e8"
+      },
+      "samples": 4,
+      "vectors": "5924ee238fd4b62a9e235ce9add1d400e4def72fd9ffe2b0c733afdc8b1e26ed"
+    },
+    "Products_A1_B2": {
+      "cost": {
+        "gates": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "netmap": "2b350bcaf723c459b11d2afe1fdec7f10fd96ff3260fd2eb5db56543b955a6e6",
+      "nodes": 6,
+      "outputs": {
+        "gates": "b68dcff0d8e1e385795a859c9e3230b4e1157efca109110b3310b174b86e3a9a",
+        "rtlil": "a9edf0209bbe9a4bc3b61cf54c0f6e9d487d67a3ea57b63ff1c6f757d2e303c7",
+        "sv": "cb39f052f20a233c3d6250612ac9599ce351b603749f5579ef612b9da371a5d1",
+        "v": "6637c755eba16273fb368a23b8626b5b4c0d27b512a67f44758a0c3ced1b6071"
+      },
+      "samples": 8,
+      "vectors": "1de655752acb4667b6be95498f18b2c6c32e9a237a558cf4bfd4df4418cee94c"
+    },
+    "Products_A1_B3": {
+      "cost": {
+        "gates": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "netmap": "2f6bf747cc73762983a48d9b4603f22323607001733adf8141ba8a4b4cd85396",
+      "nodes": 6,
+      "outputs": {
+        "gates": "04dd9220d7aa1a4008d52e00e69e0523a8174e77f03c01613c86dce1fcc9f96b",
+        "rtlil": "2e5e6516c843f8af30e3e432bd01f5e2a5815d44b26bb7976f9dd459658c767d",
+        "sv": "04c88e39c0b53600ee408d2f4e3941dcc274f5c5eab120739ef0169257f9748e",
+        "v": "98c5c642bff063d9105c55ccf412454668497e78b0873dc009cdcc369fa1f81a"
+      },
+      "samples": 16,
+      "vectors": "c7108f6456085dd8c8a2ad464d79e07327a3410ded621deabe437b27c3c60d19"
+    },
+    "Products_A1_B4": {
+      "cost": {
+        "gates": {
+          "combinational": 15,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 22,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 22,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 22,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ],
+      "netmap": "7769e027cfbe5237c575c47f127a416157ec8951c9a4989b8ad38dc499af8186",
+      "nodes": 6,
+      "outputs": {
+        "gates": "7386df5e0a915155599793b0edbe0fa99b6cf651d124e1c117beefd3b4829aa2",
+        "rtlil": "1ba07f5a9da88a5f0d16f0362426f512300e4e1fdee80b35dc06f01534c26ba5",
+        "sv": "3b9b2001eae8d559eb304bcff579e4b960478e0ce231fe7ef5939013b623b3d2",
+        "v": "dc47be809761b6d4cb38813dbcce731239eaa19de652bb48d7a42be82f51066f"
+      },
+      "samples": 32,
+      "vectors": "ca139f6d45db0a77c868bdfa4798af267320011c0d033eaf146e866419c1485d"
+    },
+    "Products_A1_B5": {
+      "cost": {
+        "gates": {
+          "combinational": 19,
+          "depth": 7,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 27,
+          "depth": 7,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 27,
+          "depth": 7,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 27,
+          "depth": 7,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          1,
+          5,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      "netmap": "a210145bd1280512f7f75881282855bdb15677e7b81ba2fdbeb18c615ced25fa",
+      "nodes": 6,
+      "outputs": {
+        "gates": "4e3e49a1b71808967f7cd412d44483050eb33a8ffbc72b7bba6873d9f93f8f09",
+        "rtlil": "6ec5e8bacf2afed3655e101c180d89acf27548f60f1fab55a8189cd6cd64739f",
+        "sv": "85fe52051beaec0c1420313f3052d76ecb525144d0b9e99d8099390c7145dc29",
+        "v": "f0afd5e7c6aeecbd6c601191283ea8533df6267769f02bae84021b4e4c83c59a"
+      },
+      "samples": 64,
+      "vectors": "e05a4c0b587665a8d95598015bd76d7a50b768bb192f9040e0ef6af2f2b81149"
+    },
+    "Products_A1_B65": {
+      "cost": {
+        "gates": {
+          "combinational": 259,
+          "depth": 67,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 383,
+          "depth": 14,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 383,
+          "depth": 14,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 383,
+          "depth": 14,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          1,
+          65,
+          0
+        ],
+        [
+          1,
+          65,
+          1
+        ]
+      ],
+      "netmap": "b7081601cd357b454dc72b5677e8bb507253912b94c1d106324f8e84222008df",
+      "nodes": 6,
+      "outputs": {
+        "gates": "3b8a0f47161f18ada41f2cc1797cdd692dba5469a30b75d6642aa4983f4691ce",
+        "rtlil": "93cef701fed8528d420e2fabe5d7a3a87ce8ee0b6b204553a5da85c6c28b223c",
+        "sv": "9ec3289d71fe38d8c762ab5c2f1f446a6b9f5ad10798f96dc6cb6218fe44a808",
+        "v": "3cc50de00acf603d4df35fd86a14004fe43bbafab21ddee7eba7ec36712af349"
+      },
+      "samples": 26,
+      "vectors": "87619184a24994c0fbcf502d20ff04ca11a1cb8ac125331146ae02ea7e642db0"
+    },
+    "Products_A1_B66": {
+      "cost": {
+        "gates": {
+          "combinational": 263,
+          "depth": 68,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 389,
+          "depth": 14,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 389,
+          "depth": 14,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 389,
+          "depth": 14,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          1,
+          66,
+          0
+        ],
+        [
+          1,
+          66,
+          1
+        ]
+      ],
+      "netmap": "1ab75e21f31184a63f6084b5df3f4608ac80a92df1d7e740dc624d59e4186b53",
+      "nodes": 6,
+      "outputs": {
+        "gates": "0ec75607a9a1afe9a54af2c8ecf0056a918c7e0888dc10e6d787a3fcb86c6096",
+        "rtlil": "fd7de47be3f59426271328873f34f1ef1fb84df98785c47113d9720626623b5f",
+        "sv": "44a7ff9ad78c688e179a335e2befdfa4ee22d031accda5d16118b6fc87ef286b",
+        "v": "2e0fb68273f6ea0ec335af13fd75520cc7813194d4e16ff4b683c2e0835027d5"
+      },
+      "samples": 26,
+      "vectors": "b7a27b0f3ccbc0ba163ccfb8b5a2033200047e17ba086ba8fc6cfe26a90fd01a"
+    },
+    "Products_A2_B1": {
+      "cost": {
+        "gates": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "netmap": "16f9e373f3de24481c0de49c3dfef12352100edfb7fa9ec24c5b21de68096004",
+      "nodes": 6,
+      "outputs": {
+        "gates": "bad1c5a34e05ee0113c6a6ee0f69a6356a2271415a05bd5c8b0467220805de43",
+        "rtlil": "6ae4e1cabd1e5a1f4250fe94a4bbe7a276061ca5588e53e71785935c99993482",
+        "sv": "777b6a10dbd0b1750b5ec9c507fe7e7d120f86d499fe651b75b2380eff46a556",
+        "v": "4b70972b7f3371f058290d0df1e689ff6821baadd11561b68d41a58483070484"
+      },
+      "samples": 8,
+      "vectors": "ebbf6db66157b484bf37837f78faa3545f2c4009e7a3571a93d862cba7124c93"
+    },
+    "Products_A2_B2": {
+      "cost": {
+        "gates": {
+          "combinational": 16,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 23,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 23,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 23,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "netmap": "7a4fadba37a753af571880dc7d7e081abc0580064e3e765389d10b43c4779ed1",
+      "nodes": 6,
+      "outputs": {
+        "gates": "9c88ad7b9599d51f86cded43eda35c889db2b1db0ffd4616d1bf029899645c9c",
+        "rtlil": "a1b883d9138b09cced1e85a3395cbc1b244b251aae392a3cb58cfd6708e2ad88",
+        "sv": "31c4a4ae6f7af1d31d3d26803737adf78526a16de4509bc7e4663debce2e92d9",
+        "v": "b359c6f661a78b8ea4cdba2c41d43461dbf4b4796e68ce92616a8f597f9be4c5"
+      },
+      "samples": 16,
+      "vectors": "7dbbfa614898a6e7e2d00263b39b0128a544248a25eb280598ccd1107203fca6"
+    },
+    "Products_A2_B3": {
+      "cost": {
+        "gates": {
+          "combinational": 28,
+          "depth": 7,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 42,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 42,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 42,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      "netmap": "b50993a46ec88f3e8e81550e6e71f3ddd4405911ede659798c6a6a320b76e997",
+      "nodes": 6,
+      "outputs": {
+        "gates": "0ba97b2a4f0ca058b71e6269fe20a9143111ba0178b046c5635fbe505bf28da1",
+        "rtlil": "f3b8b7b9d647168133be0cfc4178cb2546920083ac84e87786f52508d65b7e5d",
+        "sv": "5372cad47cbc346a2c30007c26c34650a3c2056f6c7217b6116afead6c78aac9",
+        "v": "e6de875ed564b78842d84e52d3592dd5b337e93f2da50f2672f9e20cb44d4557"
+      },
+      "samples": 32,
+      "vectors": "9625f6dd8ffd34a415d0944d293ea1224bb6824a57354b2c6883a1e6e32525d6"
+    },
+    "Products_A2_B4": {
+      "cost": {
+        "gates": {
+          "combinational": 37,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 58,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 58,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 58,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "netmap": "3ddac4259ce56a0d1606fd0f9472fbf6db2c1da8b15050c76526f0d19a9d3f35",
+      "nodes": 6,
+      "outputs": {
+        "gates": "fb27972be899d3228c32f4831bb3b372de098089d1e576a64df0073b09e7c57c",
+        "rtlil": "30c064d8101998c48729df69e4a7cfb3c1f6610e855d6c7943ec654cf88eba28",
+        "sv": "208bebdb27659ac0997817cc277334b1a18a01847acf42bd4945e476f1a6d031",
+        "v": "64551d5288543fa3425c27ca1d7ae9d1f5abef6a143305e5963b616d0c8befb0"
+      },
+      "samples": 64,
+      "vectors": "02611d1e8c9019536e910afdd6ae898b1b9c26e9df0aeb587483d465e839f45e"
+    },
+    "Products_A2_B5": {
+      "cost": {
+        "gates": {
+          "combinational": 46,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          2,
+          5,
+          0
+        ],
+        [
+          2,
+          5,
+          1
+        ]
+      ],
+      "netmap": "ff5682e6ff69d748b6678ee4092ca855e34505ac1de8ee72790af35fad7b6112",
+      "nodes": 6,
+      "outputs": {
+        "gates": "c352b3a6a1d7707a50c7ddd04b585113285a882dbdd1b15ba2f8adee024f848b",
+        "rtlil": "b18abc33cc37426de785fa530e516396386b80858959f21b36a4d8a2de96815e",
+        "sv": "6cd67a9add535f88370eabf8562418a286280be1caf247ba8669940daa5dc0c8",
+        "v": "385f7a23c98c22726a3643cbc15956a703b4d903190d4e50d7b1000dd122a7aa"
+      },
+      "samples": 128,
+      "vectors": "1d94804ad6804da0acfe1e86ea99328a8c9a2e9b2650371e38b7520b96ddf71e"
+    },
+    "Products_A32_B32": {
+      "cost": {
+        "gates": {
+          "combinational": 5023,
+          "depth": 251,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 8511,
+          "depth": 44,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 8511,
+          "depth": 44,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 8511,
+          "depth": 44,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          32,
+          32,
+          0
+        ],
+        [
+          32,
+          32,
+          1
+        ]
+      ],
+      "netmap": "97270f0ed5501d0a54ed2a9cc6a9ea7a798acacc0b04e682b1d0ea2548d44b20",
+      "nodes": 6,
+      "outputs": {
+        "gates": "d79894fb9e7805c79f22a96eab354b2ab051cfdb792b55e3bb37a8a62adef069",
+        "rtlil": "b678df3f961cdc232166d0f2a3616da153763d9f268e8ac4837b5bed9e92cd5c",
+        "sv": "5aa45e784cbb5df5e086c35b1c7a1fd5856cbad9628674b2d19a2d7ffdd03ac3",
+        "v": "7b340f2faedfa27b2ad3965b539f5f08494628cf4212d7d4a33edc49e305557a"
+      },
+      "samples": 61,
+      "vectors": "740c89454136be4295f6abe41d8eb7eec1e2420b8532289ee79c4fe60ca654ee"
+    },
+    "Products_A3_B1": {
+      "cost": {
+        "gates": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ],
+      "netmap": "86f2510c070e222766e274c7970c277c96875b496ebded2c32a31051bb654b68",
+      "nodes": 6,
+      "outputs": {
+        "gates": "ee4496313915f8f0f6a1216e0f84efb453c0464a1a8f832ffee4395ae78ac2d9",
+        "rtlil": "d258ea37b551928fd676d411b9ee6d0eae29734561f0823fe42c07c9bd43d502",
+        "sv": "79109944910fb330b0c75977082ef94148fb5a43e4aa5a7a18ac860675e2f4ca",
+        "v": "1d6fb39d29b8031b6f91e6a8e197b69b9eb86df3d3582dac638d78d529b15f3c"
+      },
+      "samples": 16,
+      "vectors": "696253c6107ac1863544221ade5987166b5d55cfa51d575ab30bc85066583aaf"
+    },
+    "Products_A3_B2": {
+      "cost": {
+        "gates": {
+          "combinational": 28,
+          "depth": 7,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 42,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 42,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 42,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "netmap": "285bf3445b529a94c377ec2f4abc80b1f098d203f1a7a7e0eaee04dd7cfc5ff6",
+      "nodes": 6,
+      "outputs": {
+        "gates": "a2f0efa20c1d72eac6feac00dc72b3584b71cd6981ad72f017f03776fc5187c3",
+        "rtlil": "545650e5ac3f51947b8097696c0e526fde03bd97998d6e3fde99fd9c77913665",
+        "sv": "3fafbd61fe9fb55ef858748878a360b0a0536b7c005bb4380bd768a1463b8341",
+        "v": "8861eb879eceff6ad3cc8bab9b2037f15e45c3b2f041672fc07afec8af3f37bf"
+      },
+      "samples": 32,
+      "vectors": "4a00340e8a9d8f5e6e0017a3d0bd134873c5a7af9674d9df2357aff80805bfef"
+    },
+    "Products_A3_B3": {
+      "cost": {
+        "gates": {
+          "combinational": 43,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 68,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 68,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 68,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ],
+      "netmap": "d70290a0826de68c43d8a388bc754e1f3bf122160b8afc3f5ca3fafbc62854b7",
+      "nodes": 6,
+      "outputs": {
+        "gates": "d70c65dbd9371da7c50727456b451d0cef5934e60cdc8dd3eb72311d6db46d96",
+        "rtlil": "5e45ea12c2e64debb02f6035b40c4f7a93598ad0092b7985d10d2fcbd4c8140e",
+        "sv": "d5a1a4c1e698a544d819c656a9a68c0e160b42b9668b2c265e6725ccd14986ec",
+        "v": "44ac7a77371e479e0277cf8aae0c336fa023527c32db2338d4202ad86ec5d8fa"
+      },
+      "samples": 64,
+      "vectors": "61197ddc030b70c7ede74481cccd9c203fdc84354eedd78e257a9369df36dae6"
+    },
+    "Products_A3_B4": {
+      "cost": {
+        "gates": {
+          "combinational": 61,
+          "depth": 10,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 99,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 99,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 99,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          3,
+          4,
+          1
+        ]
+      ],
+      "netmap": "0d9aeee7326471115f697135056e3c1ae376d2dee89fd017065aa772feaccdc7",
+      "nodes": 6,
+      "outputs": {
+        "gates": "a5c62ec548222457864aad83e93cc4a8380e4c01d3160fb03e89809fec815b69",
+        "rtlil": "5944056e30e9472aa6f509841ac461c643232c51307c13fe59d445904e187e54",
+        "sv": "997d9d5962d5af4a9b6a5f95e3bdf506d985483608bbf2bc633eaf82669b4fbd",
+        "v": "244c1fa5895e6be566e9a58fd8d4d4077a003cab227349921129213247b05c4c"
+      },
+      "samples": 128,
+      "vectors": "add65f46a2a8846ac5a4060a4b3770093bce2e0a3d14fe6ad62698d6e5de61b3"
+    },
+    "Products_A3_B5": {
+      "cost": {
+        "gates": {
+          "combinational": 76,
+          "depth": 12,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 124,
+          "depth": 12,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 124,
+          "depth": 12,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 124,
+          "depth": 12,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          3,
+          5,
+          0
+        ],
+        [
+          3,
+          5,
+          1
+        ]
+      ],
+      "netmap": "60d413e3f2be81ab8d3ab7e37cf416716fce642d4ed748563d8ee28d580ae756",
+      "nodes": 6,
+      "outputs": {
+        "gates": "a7ea42b1744985098a8a63f72658300ce83c01149f664eea90e4206151c83c29",
+        "rtlil": "b0802c4e6ed54898284026088e9997609330a3212914fa352a0edb1589488698",
+        "sv": "54ffe958284d7983758ff18319b2f6ab4243dd03b5d8b88750e77f9e3b70873d",
+        "v": "2f4965f5d78ff54f822bbeaca6040ef1b74b257b7eb6cbd11371fb9bb97a0161"
+      },
+      "samples": 256,
+      "vectors": "df4861586d1705569ae1cc46f6f84a69b2f4628ccba9a33c3afbad2c348ef709"
+    },
+    "Products_A4_B1": {
+      "cost": {
+        "gates": {
+          "combinational": 15,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 22,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 22,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 22,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1
+        ]
+      ],
+      "netmap": "8f9a9e30176ce10020dc89c1bf3d269942dce8d93422f0522159838d602e29b4",
+      "nodes": 6,
+      "outputs": {
+        "gates": "5b6ce50b1e76e3d0de1420498ab48a6c968ccaf96fba5427ed27449267244562",
+        "rtlil": "761b3febbe7ecc14464aaa2018ecc5ffb88356eabf680dcc0111d8027c2c2645",
+        "sv": "06402044101b9f21b81787598fd3ce3499e5d19192f2989cdcfddbf6d4b99721",
+        "v": "308bbebf7304e7a6530db92cd632ef7d92dee4b3906dfb73336d845fd3b05655"
+      },
+      "samples": 32,
+      "vectors": "57350fbd1e01ba5d6e095e0c1e6f49399e9443a23958a5bedcdeb71013d489a9"
+    },
+    "Products_A4_B2": {
+      "cost": {
+        "gates": {
+          "combinational": 37,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 58,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 58,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 58,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          4,
+          2,
+          0
+        ],
+        [
+          4,
+          2,
+          1
+        ]
+      ],
+      "netmap": "7dca67dc34299b73954a551b3b33ef184570ecd7e91a0495a96efc14d6a0a7b8",
+      "nodes": 6,
+      "outputs": {
+        "gates": "baecb2ec9ec9a62905313c3d8220d5fb2fb29c78158de53a8f229bd45b086557",
+        "rtlil": "ce8bab16524eb8c1d15b76c247974d5f33323ff42f839e66e5bb3460fcc67c2f",
+        "sv": "56ff24231709bb3e75997a2d6d8b17d7c82ca09126b85b343842cd5586787eec",
+        "v": "89082efc075f0109bdc7c089c6442e66b2e9357c9d03a5bcd91be717c5789a1f"
+      },
+      "samples": 64,
+      "vectors": "120ecbe74af5d23aa130c7bf7743a9fad582ef109017c058cec14f455e88da58"
+    },
+    "Products_A4_B3": {
+      "cost": {
+        "gates": {
+          "combinational": 62,
+          "depth": 11,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 99,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 99,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 99,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          4,
+          3,
+          0
+        ],
+        [
+          4,
+          3,
+          1
+        ]
+      ],
+      "netmap": "6c74fe16cdc9d5f782ed542b9c5047fac3b2bc70e169981d427caaa608d8554d",
+      "nodes": 6,
+      "outputs": {
+        "gates": "00601fed87f711606e7893a7e641641a9a1d159465a765d306a8c1301d29978e",
+        "rtlil": "f6776344ca4097d7ec7320e0e7f84207a3c2f13c321cd1ae47123ac57bcfed64",
+        "sv": "011dc6bf1962e729818e5e40b1547aa6942c85295aaf3b073ac2dc9eb33a77d1",
+        "v": "16440f08d1dfef33f4fbf546711744d2391894cf786905baf616dbdd3899cd8c"
+      },
+      "samples": 128,
+      "vectors": "7783c1bd75afaa69eda887d2eaae59ffa1550a19ddc20c78bc4db12febb7d4d6"
+    },
+    "Products_A4_B4": {
+      "cost": {
+        "gates": {
+          "combinational": 81,
+          "depth": 12,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 134,
+          "depth": 15,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 134,
+          "depth": 15,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 134,
+          "depth": 15,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          4,
+          4,
+          0
+        ],
+        [
+          4,
+          4,
+          1
+        ]
+      ],
+      "netmap": "4e7a2bde67d82a7e27bf41353953d10a2a60df5e776d5267b409be1b4a299760",
+      "nodes": 6,
+      "outputs": {
+        "gates": "a7d2ae2398b9e928912de39e5ebf71253cc296fd3222515e78da2756505b573f",
+        "rtlil": "b4b50370cc24c90761d37edf6cf00632870d5ea5659a53fc8978f111a8d0113e",
+        "sv": "6270284c23310503d2b2413bb29d8888015cbef64ff8ad66b3e0062ac281bd33",
+        "v": "adc9343f8168414b0a6b8a122cefeac51473823519bbd6751ebf880a9a238c60"
+      },
+      "samples": 256,
+      "vectors": "e61d0a3329bf4ed5ffcfed4c0728093b7b238e0ff70208d558aa9f6725698ea7"
+    },
+    "Products_A4_B5": {
+      "cost": {
+        "gates": {
+          "combinational": 100,
+          "depth": 15,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 176,
+          "depth": 15,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 176,
+          "depth": 15,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 176,
+          "depth": 15,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          4,
+          5,
+          0
+        ],
+        [
+          4,
+          5,
+          1
+        ]
+      ],
+      "netmap": "5d6c853df3d97904d1364861f760255c8a4b866e740355beee4e80be307702c5",
+      "nodes": 6,
+      "outputs": {
+        "gates": "666504e799301a0f2d02274ae25f8828c3bb53e7a1b7b1ac1671aa5224007a41",
+        "rtlil": "f0156bd76c2828578cabe1f55de338c2953b4a25dcdf3d411b55ae560867f091",
+        "sv": "039888ec5162382675e052b521cad2bd44d2fe8b69237262d72dfe8a95349087",
+        "v": "c54241bc7aff5faa3520bf5713f6ce7e349cf474c46e4c2e3a0679946071707c"
+      },
+      "samples": 512,
+      "vectors": "08fdd8097e3ff066ad1d1f79a49abf07d1d7cc37f07248c922c2798bb204fa34"
+    },
+    "Products_A5_B1": {
+      "cost": {
+        "gates": {
+          "combinational": 19,
+          "depth": 7,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 27,
+          "depth": 7,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 27,
+          "depth": 7,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 27,
+          "depth": 7,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          5,
+          1,
+          0
+        ],
+        [
+          5,
+          1,
+          1
+        ]
+      ],
+      "netmap": "48e358c69e4b6eac1408cbee7d72cdfd693b459b8d3e82c9f9c14b131a58d1ba",
+      "nodes": 6,
+      "outputs": {
+        "gates": "4a840bdc24d93a91695a6e20c9c619bd066c6019eea0107f427abc270d2c272a",
+        "rtlil": "2f8694570b6335f311a0df193fb4af5b6cad251a4f29beedc6fdf06451b0159d",
+        "sv": "9e7202227cee57f62cbf9b88226cbbec487495ced4ddeb8cd0717ad21ef2559a",
+        "v": "a77d9dba568dd1533eef34dfb78626aec210312a23886db3428b27faecec4360"
+      },
+      "samples": 64,
+      "vectors": "eb3fcdddc843d67f9d0f47d4d86085eaa088b8c1a2168294a496e65a6e64dac0"
+    },
+    "Products_A5_B2": {
+      "cost": {
+        "gates": {
+          "combinational": 46,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          5,
+          2,
+          0
+        ],
+        [
+          5,
+          2,
+          1
+        ]
+      ],
+      "netmap": "1d141f0714a738dbdf9a6f4f56bda659a1c2f7781c49c008d54d4ca231cd33d9",
+      "nodes": 6,
+      "outputs": {
+        "gates": "12ae78774542cd8441bf71fc966783748f4aa865feecf1c3b407ce743c6907c6",
+        "rtlil": "9764c2367b526ad00a0a44805c3e13988fe1ecf9f31be61efc785291a90e65fb",
+        "sv": "5be82a8633cbae579fb2edbce2bd6c5eeabd3725319d3f7569b26b3c83a0c996",
+        "v": "b3d54d0063526c0536e76ed965f72e13ef0d378c3efd3f1ffbaf704565eb91a0"
+      },
+      "samples": 128,
+      "vectors": "9643fa6de78b171c8c39a2264b970b22c38e123fb712093640ff69678821f3e5"
+    },
+    "Products_A5_B3": {
+      "cost": {
+        "gates": {
+          "combinational": 78,
+          "depth": 13,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 124,
+          "depth": 12,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 124,
+          "depth": 12,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 124,
+          "depth": 12,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          5,
+          3,
+          0
+        ],
+        [
+          5,
+          3,
+          1
+        ]
+      ],
+      "netmap": "f2f8ada7ff8eef14b2228dccbeee589c6012b54218f426e9571fc5c308be540f",
+      "nodes": 6,
+      "outputs": {
+        "gates": "ee4c21eda5a5432afd49e637f55dc26b889a03d6a4a8c230da0d0525db90ca54",
+        "rtlil": "bba573e1c8fcfec2dbf6ddc0da59f03cf77b3093d22077ae9ca93632022f7af1",
+        "sv": "ab6e2765c9bb305665c6aec8bdff8c9996d19080f0a699298cce9814af450213",
+        "v": "38fd4319503ad447dd993cb2f5b580dc96cb6760a29126495ba68f279f097765"
+      },
+      "samples": 256,
+      "vectors": "41f6e8b2ce80db6c7908b6a23a96095cc9af734da5e936617c2b1fecfe93574a"
+    },
+    "Products_A5_B4": {
+      "cost": {
+        "gates": {
+          "combinational": 106,
+          "depth": 15,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 176,
+          "depth": 15,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 176,
+          "depth": 15,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 176,
+          "depth": 15,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          5,
+          4,
+          0
+        ],
+        [
+          5,
+          4,
+          1
+        ]
+      ],
+      "netmap": "e133376eda679071a7807c48b639e4d50e0511c4c197015ad57cc551acc9ab87",
+      "nodes": 6,
+      "outputs": {
+        "gates": "f6ebca735b073e6d7cfbfd38edc262ec06d637bcefd0b777c7563050c7e4af2a",
+        "rtlil": "626c805d335a11ad358b297a9726de41a336110b05601f08a073320ddaaed6e0",
+        "sv": "f8e14757c0cc19c8f695268131dc0a2115b822571c4ba7839a3d9289f5679e3d",
+        "v": "5d1a9920a7d85392a7a2faa8b98869494906c1ba65ff554cf0f566df513d6fbd"
+      },
+      "samples": 512,
+      "vectors": "0a07c741abf78214fd05d37eef8ebe9c44cc3fa62a8f63e878bef6bb7ebaac59"
+    },
+    "Products_A5_B5": {
+      "cost": {
+        "gates": {
+          "combinational": 128,
+          "depth": 17,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 223,
+          "depth": 17,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 223,
+          "depth": 17,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 223,
+          "depth": 17,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          5,
+          5,
+          0
+        ],
+        [
+          5,
+          5,
+          1
+        ]
+      ],
+      "netmap": "d58f77d9d9e51d8b5e67ab7c95c7c163fc0feef7241347fb3540a83a919703ba",
+      "nodes": 6,
+      "outputs": {
+        "gates": "80625e47475db781a44ac5ce5ae9c32924480917ba8dc1990527cd33fb54e47a",
+        "rtlil": "ab41889fc4d9ccfb34258e1683d1582d2002361f487267feac3adc7ee8e810be",
+        "sv": "5d7e189448f7468701f8f80e5136c50e5fd8991e4d2b542fa3421b516988c5e8",
+        "v": "3ecfb0ec553136f1a939d02d721a526418ce99358adeaa66360f9587a73a5a26"
+      },
+      "samples": 1024,
+      "vectors": "842aff6aecd6843251a9e7e25524d7b35647a3bafaea35f059fbaa52eeeb45c9"
+    },
+    "Products_A64_B64": {
+      "cost": {
+        "gates": {
+          "combinational": 19350,
+          "depth": 626,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 30454,
+          "depth": 54,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 30454,
+          "depth": 54,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 30454,
+          "depth": 54,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          64,
+          64,
+          0
+        ],
+        [
+          64,
+          64,
+          1
+        ]
+      ],
+      "netmap": "9460b290ed58e85932864670e0147ea22bd94c55e89b058b020f8a7cfde625c7",
+      "nodes": 6,
+      "outputs": {
+        "gates": "7e115a1e6bd2aa2d722536e2032e3a916cdf71f8178ad744916166f9ee15c209",
+        "rtlil": "ac1e7e07dc7c3f09c7ef36d907263cb9f7ad489fbe48a968c43c77b46b569f2c",
+        "sv": "0ff08ac8405eff83c23615e81876d838041494bb025dba2e2554ae34eb1eb5a0",
+        "v": "83684118907c9bd8947c899ba001e9cfc8dcf229ef830789ad817e42812676a7"
+      },
+      "samples": 61,
+      "vectors": "922d0ba31e408220bc8d3760ffe906a33375c5b717899b45c0ac7340a367bf4c"
+    },
+    "Products_A65_B1": {
+      "cost": {
+        "gates": {
+          "combinational": 259,
+          "depth": 67,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 383,
+          "depth": 14,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 383,
+          "depth": 14,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 383,
+          "depth": 14,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          65,
+          1,
+          0
+        ],
+        [
+          65,
+          1,
+          1
+        ]
+      ],
+      "netmap": "8f67c1dd73418ab5a30394aa99a2b79fe59a8229f42c077aee89e731a3244863",
+      "nodes": 6,
+      "outputs": {
+        "gates": "0619db9143c45011d21fd2293bce3870a2f4ba0f087a1b321e7eeb2ae767f146",
+        "rtlil": "ff9ddc79c0154227808c44bd930a6a3bc7a1d0befcd39298e6d02f140e56583c",
+        "sv": "c87d275b99e9d164330bd7c371251d11acfe83d12ba696479082e5983eea1af6",
+        "v": "e9d160cec8984998dcf8c16f229f21dbedbdbe368c8527b18bf4309a18f680c5"
+      },
+      "samples": 26,
+      "vectors": "3ebcbb4ee0f184ee587370a517559a0d7ec799803a3ea04fd77666429be37fa2"
+    },
+    "Products_A65_B65": {
+      "cost": {
+        "gates": {
+          "combinational": 19935,
+          "depth": 638,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 31612,
+          "depth": 54,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 31612,
+          "depth": 54,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 31612,
+          "depth": 54,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "experiments/stage50hw/Products.xdl:3:9: E_TARGET: LLVM ORC supports values up to 128 bits, got 130 bits (end column 22)"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          65,
+          65,
+          0
+        ],
+        [
+          65,
+          65,
+          1
+        ]
+      ],
+      "netmap": "5c757ba3581801595144725aee0080f092ba49e19946c8f31ef0e2e8b9c75aa1",
+      "nodes": 6,
+      "outputs": {
+        "gates": "ab89eb72f7d519995c20bf9aeaeca208fa1f700cafdbc818adb4151157833f1b",
+        "rtlil": "15fb88b303f9320efe7c205c965e212587eb36b4014f80b80946fdddc2a32371",
+        "sv": "9d80218d6cfd27386d6dcaeb919e74e42d05c7b5a94d327882b5f0040477cfc4",
+        "v": "11c97a076ebecca6b851809c901d2ace541dc5383c62aa7c338cbd522d6b642e"
+      },
+      "samples": 61,
+      "vectors": "99102ffe208c0582d6387c1a593e5ea91923fa71101b0875de4601d8966d259d"
+    },
+    "Products_A66_B1": {
+      "cost": {
+        "gates": {
+          "combinational": 263,
+          "depth": 68,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 389,
+          "depth": 14,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 389,
+          "depth": 14,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 389,
+          "depth": 14,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          66,
+          1,
+          0
+        ],
+        [
+          66,
+          1,
+          1
+        ]
+      ],
+      "netmap": "37dd55441d13b86d28ec5424735bf225f70c7a44a49600289e399151ec5df0df",
+      "nodes": 6,
+      "outputs": {
+        "gates": "4fe3ff569edd34d24471ce82385e2b4e6af8529f4042b7004168c5b37b212c1a",
+        "rtlil": "45e09d9daf0a720a6f26367ea8e38e17f8e209eae00fb9e5b82619e3bf68222a",
+        "sv": "8a359eb1ccb142f4d87cf3af3c2cae39265f72c7da39499b137e364a0360e139",
+        "v": "9b6c8e837dbfb70c33e9dd862e4d2fff53a7cc765c90a12c4c20bae3e9321715"
+      },
+      "samples": 26,
+      "vectors": "19e616be491f537b3a399b7736996f8570c2de7711d5feba7aab6574d1ebf3f0"
+    },
+    "Products_A8_B17": {
+      "cost": {
+        "gates": {
+          "combinational": 736,
+          "depth": 61,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1264,
+          "depth": 28,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1264,
+          "depth": 28,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1264,
+          "depth": 28,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          8,
+          17,
+          0
+        ],
+        [
+          8,
+          17,
+          1
+        ]
+      ],
+      "netmap": "f2738153f6891c508fd00168bdf5e67d87e59fa023e1de98b716aff7f8981f88",
+      "nodes": 6,
+      "outputs": {
+        "gates": "4dcb51898e93130fe170c6b72b7a08fbb418a025355b8cc0d4c1d7fade526740",
+        "rtlil": "b324182f15c49733ee5f2a704d1d16a5ed90520843f17d31c07c3f3e7eca51d6",
+        "sv": "e3237faa886f09ea6c2b170cdbf0c17e782d7fccb585b6a6b4f3eba5038bb17f",
+        "v": "d3ab40980fa541e2653620a789a5771ad7d20a59fd3963e3587616f365af1597"
+      },
+      "samples": 61,
+      "vectors": "dc5d190faa7fded74689c8b958c133865aceb16b937ce2695354fe504244726f"
+    },
+    "Products_A8_B8": {
+      "cost": {
+        "gates": {
+          "combinational": 331,
+          "depth": 34,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 610,
+          "depth": 24,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 610,
+          "depth": 24,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 610,
+          "depth": 24,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          8,
+          8,
+          0
+        ],
+        [
+          8,
+          8,
+          1
+        ]
+      ],
+      "netmap": "86c19875af927f8d5f27d3feef0f1679fbe1c0bbe561cc9cfd783fad71717741",
+      "nodes": 6,
+      "outputs": {
+        "gates": "8697163680812d7769d6140a5f16afe7fc6d6d3c5f5ab6132faa2082b1af4938",
+        "rtlil": "2e165e12949d4f94cc23258027045689f2b3681304aadd45e57af88cf0b21260",
+        "sv": "6e9177aa25f3c132943cb39f1b4186c3f0e5612269297ddcdb953c9fe49249c8",
+        "v": "f87508ad40c16dd987c0d41e4fb2f7253ba1091b98e06ac74948b971f0aceb73"
+      },
+      "samples": 61,
+      "vectors": "417bda8bf28116a77142e1f733f557248f5c23fb09002dc8b2c03a3e36118bb6"
+    },
+    "Products_A9_B120": {
+      "cost": {
+        "gates": {
+          "combinational": 5979,
+          "depth": 485,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 9663,
+          "depth": 41,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 9663,
+          "depth": 41,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 9663,
+          "depth": 41,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "experiments/stage50hw/Products.xdl:3:9: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 22)"
+      },
+      "first_difference": null,
+      "multipliers": [
+        [
+          9,
+          120,
+          0
+        ],
+        [
+          9,
+          120,
+          1
+        ]
+      ],
+      "netmap": "8c02405b7e773734214a459a35cdcecc48c3e087aae82824f94c705bbb238919",
+      "nodes": 6,
+      "outputs": {
+        "gates": "bc03782e239de9a9dd39e5549eac28efde0a05e84dbc642ee97f7fd1c00cdb98",
+        "rtlil": "ec44dfc4599ffc3ac2e47ace21bd53febacb2189d51db67e56d3d9538f272634",
+        "sv": "5899127e493740f87347362075c1ee4de9c270a7b764adf0dd441afe8ae7dba9",
+        "v": "e55f81a236c867dde3271e56fff7500398b7b9e93d61b5c1dbcb9c9e91711843"
+      },
+      "samples": 61,
+      "vectors": "d31509910acea96d8d209ac443eda554ab76afa679deb51dba5b6153cb7c4ee4"
+    },
+    "fault/BlockAddress": {
+      "cost": {
+        "gates": {
+          "combinational": 416,
+          "depth": 46,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "rtlil": {
+          "combinational": 710,
+          "depth": 36,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "sv": {
+          "combinational": 710,
+          "depth": 36,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "v": {
+          "combinational": 710,
+          "depth": 36,
+          "flops": 26,
+          "ready_depth": 1
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first_difference": [
+        2,
+        "after",
+        "address",
+        786303,
+        526335
+      ],
+      "multipliers": [
+        [
+          7,
+          11,
+          1
+        ]
+      ],
+      "netmap": "6568049d96e079a4e99a9a9dd46d220327f7c4965d0bf768eb28145e9c462d4a",
+      "nodes": 44,
+      "outputs": {
+        "gates": "02a773629ea4b698948ddea32450f10754a8040628535ac7830a1e833a6f0b17",
+        "rtlil": "3517d3fb1ffa35616669746cde17149a99fe88d7bf6535dd6e9218ce89326157",
+        "sv": "36ba591318539ddcf18eea420d2ad45cfd39eab3a099fbd1113301d5954d7ecf",
+        "v": "b509301cd26e1c594fb3127d83e4212b8dfbe9c6b6a30632eac2a55188e0df8f"
+      },
+      "samples": 1747,
+      "vectors": "c4a18fb848e7fca55d66322342f3997082e790f44626ad9a0a86be3ab4910b40"
+    },
+    "fault/BlockAddress-stall": {
+      "cost": {
+        "gates": {
+          "combinational": 397,
+          "depth": 44,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "rtlil": {
+          "combinational": 586,
+          "depth": 24,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "sv": {
+          "combinational": 586,
+          "depth": 24,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "v": {
+          "combinational": 586,
+          "depth": 24,
+          "flops": 26,
+          "ready_depth": 1
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first_difference": [
+        3,
+        "after",
+        "address",
+        786303,
+        0
+      ],
+      "multipliers": [
+        [
+          7,
+          11,
+          0
+        ]
+      ],
+      "netmap": "0f093f7e06b73ec35aadec3c1ed92af9d2c2fc7cf630d63c86d5d7775e11ca3a",
+      "nodes": 44,
+      "outputs": {
+        "gates": "603de7d710ea313b79573261e86ebd871b199c6e1e0ac0d401e3432f8cfe5360",
+        "rtlil": "8e0c2c9495a3f78e6035a21d5b15dbebbcc5a8a9ca28d23f221b30594dc40815",
+        "sv": "29a6ab7a7e1bc59d8dfbe5f42de41e638304e6e993707687cd7652438257622d",
+        "v": "ab731c55bcc24fd6fb2472f31131e8d3d50b93c9e53e2f99484bd4fa5954e7cd"
+      },
+      "samples": 1747,
+      "vectors": "c4a18fb848e7fca55d66322342f3997082e790f44626ad9a0a86be3ab4910b40"
+    },
+    "fault/Fir5": {
+      "cost": {
+        "gates": {
+          "combinational": 894,
+          "depth": 42,
+          "flops": 52
+        },
+        "rtlil": {
+          "combinational": 1538,
+          "depth": 46,
+          "flops": 52
+        },
+        "sv": {
+          "combinational": 1538,
+          "depth": 46,
+          "flops": 52
+        },
+        "v": {
+          "combinational": 1518,
+          "depth": 45,
+          "flops": 52
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first_difference": [
+        4,
+        "after",
+        "acc",
+        517824,
+        9920
+      ],
+      "multipliers": [
+        [
+          8,
+          8,
+          1
+        ],
+        [
+          8,
+          8,
+          0
+        ],
+        [
+          8,
+          8,
+          1
+        ],
+        [
+          8,
+          8,
+          1
+        ],
+        [
+          8,
+          8,
+          1
+        ]
+      ],
+      "netmap": "a6865019d65f2674b986d51274b5161889674f67c5f26f77b29ddb87c64aa430",
+      "nodes": 159,
+      "outputs": {
+        "gates": "6dd9e5b7b480f9f3a071857edfe5f471a21f2335681fd008e0e11c27ee808ab0",
+        "rtlil": "7a684b7085ffbadc41346dc4415729d9173773974f7d75d0569a395a2cf99efa",
+        "sv": "f36c7efa60648c0ed940bf7ee895616edf4689b55e56a03c6e02004b1785d431",
+        "v": "15ef93a4e77a66f00956ad8ee0679de80744d45d250667d7ddb5457b65e993c3"
+      },
+      "samples": 795,
+      "vectors": "21cd5727865b22bad0ad22936bb2b51cd6e9994515863524b7d15f4a5adf314e"
+    },
+    "fault/Products_A1_B65": {
+      "cost": {
+        "gates": {
+          "combinational": 259,
+          "depth": 67,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 382,
+          "depth": 14,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 382,
+          "depth": 14,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 382,
+          "depth": 14,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first_difference": [
+        12,
+        "after",
+        "unsigned_full",
+        18446744073709551616,
+        0
+      ],
+      "multipliers": [
+        [
+          1,
+          65,
+          0
+        ],
+        [
+          1,
+          65,
+          1
+        ]
+      ],
+      "netmap": "ec0b11108b952a94a9176852ba3eceb6adf1efd0c5e6a2209086abd74fe90435",
+      "nodes": 8,
+      "outputs": {
+        "gates": "300c9bc4b8c997855d09a5cc37ef2eb3a79041cbab84030ff30be760587f6125",
+        "rtlil": "d37ba67efaed38c15ab257f237551fcc72507469d7a82d52e8208713c2d5cab1",
+        "sv": "dd81536a50ad7e41d0d7e96ca2ff87819769a59e5c6032f903a6fdc425d88122",
+        "v": "1bc14bdd63d39da99411656a4949c42877a093ea5432c5ccc06e1fba76e47d58"
+      },
+      "samples": 26,
+      "vectors": "87619184a24994c0fbcf502d20ff04ca11a1cb8ac125331146ae02ea7e642db0"
+    },
+    "fault/Products_A3_B3": {
+      "cost": {
+        "gates": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 30,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 30,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 30,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first_difference": [
+        13,
+        "after",
+        "signed_full",
+        60,
+        4
+      ],
+      "multipliers": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ],
+      "netmap": "37930ba0f50807840d8a9b33d21a68792512721f4621cac2260241e4f018357a",
+      "nodes": 6,
+      "outputs": {
+        "gates": "82705c1f9338acd80bf18b06ef583fdce8a0b7f95cd4825cba696dba957a9446",
+        "rtlil": "e8a0a83c457720706d0519e18cba4ba80288253c2848762f7c99246497514a18",
+        "sv": "ed0076d37e74cc140c07dbbe8f9c63466cdbc9c49874a32fdcab45506dde8301",
+        "v": "73e9762a400890bf8bf7b48386b0095dd76a179ccf633af3d19cd0dea37d80b8"
+      },
+      "samples": 64,
+      "vectors": "61197ddc030b70c7ede74481cccd9c203fdc84354eedd78e257a9369df36dae6"
+    }
+  },
+  "files": {
+    "examples/stage46h/Fir5.xdl": "f70f71e50a2939476099a1d54bbc4465c6b3760f70bcff7b6883504ee8a49ec8",
+    "examples/stage46h/Products.xdl": "655d4f97613db4eb482b77ac031c94517fe9031eb5bb2e075d79e60d8a5eaf97",
+    "experiments/stage50hw/BlockAddress.xdl": "69f3fd19214e37dbfc495a542c54b6f8f5c6790a998c9bab2419c5eac1d6d825",
+    "experiments/stage50hw/Fir5.xdl": "e2ce2e7a9aa3514ea3464c4a75181e587867816a88d85f187bdc9905e03287a1",
+    "experiments/stage50hw/Nested.xdl": "62406a03f8584e8931b2768de5959c8c55e45d5a673c69ad590211a96b5d1a3c",
+    "experiments/stage50hw/Products.xdl": "da312ec17a593ad2ccf686ba76bb5e6664107596c544854904322e1ae4f36d45",
+    "experiments/stage50hw/library/BlockAddress.xdl": "e9621252a4e5766ec4e07e495d3542f52f8d88bb29173c6059cb2b5f4def54b9",
+    "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+    "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+    "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+    "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+    "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+  },
+  "tools": {
+    "compiler": "38b858a25f8e9233539a24e8fa89e12c7e3fa0ea56a50832b64e8678d2bb11e0",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "orc": "1d307440b765639fa41ab2eb4f388d0b4a14160b8553780020880b8bb1fb2e4b",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
