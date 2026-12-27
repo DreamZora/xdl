@@ -1,0 +1,2179 @@
+{
+  "cases": {
+    "EventBridge": {
+      "events": 17507,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 12,
+            "mapped_cells": 26,
+            "mapped_ff": 14,
+            "raw": {
+              "falling": 7,
+              "rising": 7
+            }
+          },
+          "rtlil": {
+            "mapped_async": 12,
+            "mapped_cells": 26,
+            "mapped_ff": 14,
+            "raw": {
+              "falling": 7,
+              "rising": 7
+            }
+          },
+          "sv": {
+            "mapped_async": 12,
+            "mapped_cells": 26,
+            "mapped_ff": 14,
+            "raw": {
+              "falling": 7,
+              "rising": 7
+            }
+          },
+          "v": {
+            "mapped_async": 12,
+            "mapped_cells": 26,
+            "mapped_ff": 14,
+            "raw": {
+              "falling": 7,
+              "rising": 7
+            }
+          }
+        },
+        "netmap_sha256": "49aac13fd8f3fa8d1d8ece0f83d302617971ea2083ff29aca145b2ce13b4d145",
+        "outputs": {
+          "gates": {
+            "lines": 318,
+            "sha256": "a2194de72c46445d3c6460db52140c38fc1626d1ef17d693d42b05df863d97c7"
+          },
+          "rtlil": {
+            "lines": 357,
+            "sha256": "457b1f130818c20554a8fff19c02a0deabf37b7d49a644eec2820e8823fd2448"
+          },
+          "sv": {
+            "lines": 68,
+            "sha256": "f605d47b4d153b51cb2c4ea702e701532babed94e12db84bb89f9fe606fb2d4f"
+          },
+          "v": {
+            "lines": 70,
+            "sha256": "ab59ce2c5bd891813f900a01dbd8c5afd9fb16e6359e00f0d93e85006b4d9f2f"
+          }
+        },
+        "sources": {
+          "event.xdl": "0bd759ff1b3818201062693ccb301b9fca84bfd36b61aa6973c58e60bdae2216"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "9ce28dd9a25d231e69d011c27d80088c297826cb74094677313abc714c3fe15a",
+        "implicit": "event.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+        "initial_unknown_bits": 2,
+        "orc": "event.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 19)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 64,
+            "blocked_input": 1087,
+            "blocked_output": 212,
+            "delivered": 64,
+            "simultaneous": 234
+          },
+          "destination": 5,
+          "first": 262,
+          "last": 5473,
+          "phase": 0,
+          "source": 2,
+          "steps": 2336
+        },
+        {
+          "activity": {
+            "accepted": 64,
+            "blocked_input": 269,
+            "blocked_output": 235,
+            "delivered": 64,
+            "simultaneous": 167
+          },
+          "destination": 2,
+          "first": 5474,
+          "last": 9211,
+          "phase": 1,
+          "source": 5,
+          "steps": 1666
+        },
+        {
+          "activity": {
+            "accepted": 64,
+            "blocked_input": 406,
+            "blocked_output": 60,
+            "delivered": 64,
+            "simultaneous": 68
+          },
+          "destination": 7,
+          "first": 9212,
+          "last": 13151,
+          "phase": 0,
+          "source": 5,
+          "steps": 2374
+        },
+        {
+          "activity": {
+            "accepted": 64,
+            "blocked_input": 514,
+            "blocked_output": 135,
+            "delivered": 64
+          },
+          "destination": 6,
+          "first": 13152,
+          "last": 17507,
+          "phase": 1,
+          "source": 4,
+          "steps": 2336
+        }
+      ],
+      "totals": {
+        "accepted": 260,
+        "blocked_input": 2314,
+        "blocked_output": 674,
+        "both_transfers": 0,
+        "cancelled": 2,
+        "delivered": 258,
+        "reset_with_edges": 1,
+        "simultaneous": 618
+      }
+    },
+    "Relay": {
+      "events": 22051,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 20,
+            "mapped_cells": 212,
+            "mapped_ff": 102,
+            "raw": {
+              "dffe": 32,
+              "falling": 40,
+              "rising": 32
+            }
+          },
+          "rtlil": {
+            "mapped_async": 20,
+            "mapped_cells": 231,
+            "mapped_ff": 102,
+            "raw": {
+              "falling": 40,
+              "mem": 1,
+              "rising": 32
+            }
+          },
+          "sv": {
+            "mapped_async": 20,
+            "mapped_cells": 231,
+            "mapped_ff": 102,
+            "raw": {
+              "falling": 40,
+              "mem": 1,
+              "rising": 32
+            }
+          },
+          "v": {
+            "mapped_async": 20,
+            "mapped_cells": 231,
+            "mapped_ff": 102,
+            "raw": {
+              "falling": 40,
+              "mem": 1,
+              "rising": 32
+            }
+          }
+        },
+        "netmap_sha256": "7b6f1921f3ea1aae676064597b625b929483747f307ff16d20c497f76a9ec971",
+        "outputs": {
+          "gates": {
+            "lines": 2967,
+            "sha256": "c1f5f9d1a86763def7faf2ff05b73596dcb8e43b1264fbe9e7ebffd6c0e13a87"
+          },
+          "rtlil": {
+            "lines": 852,
+            "sha256": "4e8fe6d165905b67165b21bbcb353007a0853bb9dba5d7ac685f6fe241622e0c"
+          },
+          "sv": {
+            "lines": 190,
+            "sha256": "0512ea371c4d656d3cc664ecbfe467de06be82d8ade1d5ab004ea3eb2bce94dc"
+          },
+          "v": {
+            "lines": 202,
+            "sha256": "2f04016e34c5cf0bf083d46dcde123be97154752fad1dd86bb4116e3996de3bd"
+          }
+        },
+        "sources": {
+          "Consumer.xdl": "e305fbb1a5a03f586c074b3ccc2e9512b143714bd36511a457e2ef52cefa142c",
+          "Producer.xdl": "41693c128e6ab7ece1ea6acd51f9265f6399b12dec5463a18cfa6bc39ad1e425",
+          "Relay.xdl": "0e7141d3077b396e35f86e1181d1483f30e1adebd658ec64cd618af5289fbe4c",
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "f2c9140395240279f547ce68f2bc2ccde3d81424938e018e3e3698da24e4cd4f",
+        "implicit": "Relay.xdl:9:22: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 28)",
+        "initial_unknown_bits": 50,
+        "orc": "Relay.xdl:2:8: E_TARGET: ORC does not support explicit clock events (end column 13)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 978,
+            "blocked_output": 241,
+            "both_transfers": 93,
+            "delivered": 256,
+            "simultaneous": 250
+          },
+          "destination": 5,
+          "first": 298,
+          "last": 5861,
+          "phase": 0,
+          "source": 2,
+          "steps": 2496
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 171,
+            "blocked_output": 475,
+            "both_transfers": 20,
+            "delivered": 256,
+            "simultaneous": 215
+          },
+          "destination": 2,
+          "first": 5862,
+          "last": 10663,
+          "phase": 1,
+          "source": 5,
+          "steps": 2150
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 439,
+            "blocked_output": 245,
+            "both_transfers": 12,
+            "delivered": 256,
+            "simultaneous": 101
+          },
+          "destination": 7,
+          "first": 10664,
+          "last": 16473,
+          "phase": 0,
+          "source": 5,
+          "steps": 3522
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 483,
+            "blocked_output": 243,
+            "delivered": 256
+          },
+          "destination": 6,
+          "first": 16474,
+          "last": 22051,
+          "phase": 1,
+          "source": 4,
+          "steps": 3002
+        }
+      ],
+      "totals": {
+        "accepted": 1037,
+        "blocked_input": 2109,
+        "blocked_output": 1236,
+        "both_transfers": 125,
+        "cancelled": 8,
+        "delivered": 1029,
+        "reset_with_edges": 1,
+        "simultaneous": 715
+      }
+    },
+    "Twins": {
+      "events": 172,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 4,
+            "mapped_cells": 80,
+            "mapped_ff": 44,
+            "raw": {
+              "falling": 26,
+              "rising": 18
+            }
+          },
+          "rtlil": {
+            "mapped_async": 4,
+            "mapped_cells": 100,
+            "mapped_ff": 44,
+            "raw": {
+              "falling": 26,
+              "rising": 18
+            }
+          },
+          "sv": {
+            "mapped_async": 4,
+            "mapped_cells": 100,
+            "mapped_ff": 44,
+            "raw": {
+              "falling": 26,
+              "rising": 18
+            }
+          },
+          "v": {
+            "mapped_async": 4,
+            "mapped_cells": 100,
+            "mapped_ff": 44,
+            "raw": {
+              "falling": 26,
+              "rising": 18
+            }
+          }
+        },
+        "netmap_sha256": "1f5ac1bad29e07096ea76fd97037041ca04c81aed09338b86c5e8b9cecf6c8d7",
+        "outputs": {
+          "gates": {
+            "lines": 1073,
+            "sha256": "5d2d3a6f5a55d8376e7e00f28f878cd54dcc716b7261459dd3ba49b9980f7978"
+          },
+          "rtlil": {
+            "lines": 289,
+            "sha256": "b9357c7c70a70c074648e11b40dea34890e4ae70719476b1e019a5d8fc79bfd9"
+          },
+          "sv": {
+            "lines": 101,
+            "sha256": "cc6573bfd2bfc918cdd54d6cb4e1bf41d8cb9eebeb908bb3bd57c4ed71e73ffa"
+          },
+          "v": {
+            "lines": 104,
+            "sha256": "c2cf72866f4a18f25ef98497a1ea90e761d1c3224a6decd40db443b0685713d6"
+          }
+        },
+        "sources": {
+          "Consumer.xdl": "e305fbb1a5a03f586c074b3ccc2e9512b143714bd36511a457e2ef52cefa142c",
+          "Producer.xdl": "41693c128e6ab7ece1ea6acd51f9265f6399b12dec5463a18cfa6bc39ad1e425",
+          "Twins.xdl": "2be0fc9d3e3a55bc4fd6af0d7c97e52543033f959bef1fa44c2db63419c394e4"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "bd8ed576c002aee2a1f2f73a09251bd11043f70f54a520771d923f57f7423961",
+        "implicit": "Twins.xdl:8:22: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 28)",
+        "initial_unknown_bits": 40,
+        "orc": "Twins.xdl:2:8: E_TARGET: ORC does not support explicit clock events (end column 13)"
+      },
+      "streams": [],
+      "totals": {
+        "cancelled": 0,
+        "reset_with_edges": 1,
+        "simultaneous": 25
+      }
+    },
+    "fifo_17x2": {
+      "events": 18325,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 16,
+            "mapped_cells": 115,
+            "mapped_ff": 56,
+            "raw": {
+              "dffe": 34,
+              "falling": 12,
+              "rising": 12
+            }
+          },
+          "rtlil": {
+            "mapped_async": 16,
+            "mapped_cells": 115,
+            "mapped_ff": 56,
+            "raw": {
+              "falling": 12,
+              "mem": 1,
+              "rising": 12
+            }
+          },
+          "sv": {
+            "mapped_async": 16,
+            "mapped_cells": 115,
+            "mapped_ff": 56,
+            "raw": {
+              "falling": 12,
+              "mem": 1,
+              "rising": 12
+            }
+          },
+          "v": {
+            "mapped_async": 16,
+            "mapped_cells": 115,
+            "mapped_ff": 56,
+            "raw": {
+              "falling": 12,
+              "mem": 1,
+              "rising": 12
+            }
+          }
+        },
+        "netmap_sha256": "1bb70300b3a2d6ab1472ac4a0984bb464e8be2332eae6bd4bb7e20a47140fe1e",
+        "outputs": {
+          "gates": {
+            "lines": 1720,
+            "sha256": "83941506e771ef38396e0aae7c3412f683a858aeb510b2263f462cd9f36a7e91"
+          },
+          "rtlil": {
+            "lines": 566,
+            "sha256": "a26dfffe25acbdedc3c74339bcfda4c3bcf0984892a97a234566a0d1e607b38f"
+          },
+          "sv": {
+            "lines": 90,
+            "sha256": "416e2cc2a26ea496072657291c01e877af9e1c4dfa59bd908dd037bdcdc2b894"
+          },
+          "v": {
+            "lines": 99,
+            "sha256": "f20e5a5f9557c3a97f5da908a11cf68341031512d4b30170a4e025ce4bcca80a"
+          }
+        },
+        "sources": {
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "4808d1900ce49b7397c995c7df1d361c056499b97af29ddab604d8e91bbde0eb",
+        "implicit": "async_fifo.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+        "initial_unknown_bits": 19,
+        "orc": "async_fifo.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 1043,
+            "blocked_output": 218,
+            "both_transfers": 32,
+            "delivered": 128,
+            "simultaneous": 238
+          },
+          "destination": 5,
+          "first": 274,
+          "last": 5562,
+          "phase": 0,
+          "source": 2,
+          "steps": 2371
+        },
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 261,
+            "blocked_output": 431,
+            "both_transfers": 17,
+            "delivered": 128,
+            "simultaneous": 196
+          },
+          "destination": 2,
+          "first": 5563,
+          "last": 9952,
+          "phase": 1,
+          "source": 5,
+          "steps": 1962
+        },
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 343,
+            "blocked_output": 60,
+            "delivered": 128,
+            "simultaneous": 69
+          },
+          "destination": 7,
+          "first": 9953,
+          "last": 13903,
+          "phase": 0,
+          "source": 5,
+          "steps": 2381
+        },
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 459,
+            "blocked_output": 140,
+            "delivered": 128
+          },
+          "destination": 6,
+          "first": 13904,
+          "last": 18325,
+          "phase": 1,
+          "source": 4,
+          "steps": 2372
+        }
+      ],
+      "totals": {
+        "accepted": 519,
+        "blocked_input": 2144,
+        "blocked_output": 881,
+        "both_transfers": 49,
+        "cancelled": 4,
+        "delivered": 515,
+        "reset_with_edges": 1,
+        "simultaneous": 652
+      }
+    },
+    "fifo_17x4": {
+      "events": 22051,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 20,
+            "mapped_cells": 208,
+            "mapped_ff": 98,
+            "raw": {
+              "dffe": 68,
+              "falling": 16,
+              "rising": 16
+            }
+          },
+          "rtlil": {
+            "mapped_async": 20,
+            "mapped_cells": 207,
+            "mapped_ff": 98,
+            "raw": {
+              "falling": 16,
+              "mem": 1,
+              "rising": 16
+            }
+          },
+          "sv": {
+            "mapped_async": 20,
+            "mapped_cells": 207,
+            "mapped_ff": 98,
+            "raw": {
+              "falling": 16,
+              "mem": 1,
+              "rising": 16
+            }
+          },
+          "v": {
+            "mapped_async": 20,
+            "mapped_cells": 207,
+            "mapped_ff": 98,
+            "raw": {
+              "falling": 16,
+              "mem": 1,
+              "rising": 16
+            }
+          }
+        },
+        "netmap_sha256": "2ad2fcd6c19d5dd6123a45f52ba32c2cca55d1900cd1b32974e8830b2f491595",
+        "outputs": {
+          "gates": {
+            "lines": 2884,
+            "sha256": "adf4dc6e72215bf34f736d1845a5f3161b0f08f1c12d287b19b3bbd1f1e5f95b"
+          },
+          "rtlil": {
+            "lines": 566,
+            "sha256": "694929cfe7bc4ba68b9ed8a3d681ebb30b961a22f12fd5b1f86e8adfc0cc415d"
+          },
+          "sv": {
+            "lines": 90,
+            "sha256": "b5d0fd10f5b8705a22f9e7ecb1213590c581de50444ff192e7100f9e93c827d7"
+          },
+          "v": {
+            "lines": 99,
+            "sha256": "b303111d1ed72d1501008a9e5b83a6f6b0952ac003a33dc2139cfabe155207b4"
+          }
+        },
+        "sources": {
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "c33f27c0e330e128a9bb62b9f083620f55d39e152076383fafa23da0a1eca8b6",
+        "implicit": "async_fifo.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+        "initial_unknown_bits": 19,
+        "orc": "async_fifo.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 978,
+            "blocked_output": 241,
+            "both_transfers": 93,
+            "delivered": 256,
+            "simultaneous": 250
+          },
+          "destination": 5,
+          "first": 298,
+          "last": 5861,
+          "phase": 0,
+          "source": 2,
+          "steps": 2496
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 171,
+            "blocked_output": 475,
+            "both_transfers": 20,
+            "delivered": 256,
+            "simultaneous": 215
+          },
+          "destination": 2,
+          "first": 5862,
+          "last": 10663,
+          "phase": 1,
+          "source": 5,
+          "steps": 2150
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 439,
+            "blocked_output": 245,
+            "both_transfers": 12,
+            "delivered": 256,
+            "simultaneous": 101
+          },
+          "destination": 7,
+          "first": 10664,
+          "last": 16473,
+          "phase": 0,
+          "source": 5,
+          "steps": 3522
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 483,
+            "blocked_output": 243,
+            "delivered": 256
+          },
+          "destination": 6,
+          "first": 16474,
+          "last": 22051,
+          "phase": 1,
+          "source": 4,
+          "steps": 3002
+        }
+      ],
+      "totals": {
+        "accepted": 1037,
+        "blocked_input": 2109,
+        "blocked_output": 1236,
+        "both_transfers": 125,
+        "cancelled": 8,
+        "delivered": 1029,
+        "reset_with_edges": 1,
+        "simultaneous": 715
+      }
+    },
+    "fifo_17x8": {
+      "events": 39675,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 24,
+            "mapped_cells": 375,
+            "mapped_ff": 174,
+            "raw": {
+              "dffe": 136,
+              "falling": 20,
+              "rising": 20
+            }
+          },
+          "rtlil": {
+            "mapped_async": 24,
+            "mapped_cells": 375,
+            "mapped_ff": 174,
+            "raw": {
+              "falling": 20,
+              "mem": 1,
+              "rising": 20
+            }
+          },
+          "sv": {
+            "mapped_async": 24,
+            "mapped_cells": 375,
+            "mapped_ff": 174,
+            "raw": {
+              "falling": 20,
+              "mem": 1,
+              "rising": 20
+            }
+          },
+          "v": {
+            "mapped_async": 24,
+            "mapped_cells": 375,
+            "mapped_ff": 174,
+            "raw": {
+              "falling": 20,
+              "mem": 1,
+              "rising": 20
+            }
+          }
+        },
+        "netmap_sha256": "ba1b2ed7786c4ed99933f7d6f31553b3b5c344d97de4c180557b13024ed26aa5",
+        "outputs": {
+          "gates": {
+            "lines": 5078,
+            "sha256": "36a9a5d94fb20685c7e379073af72eccbdd4ff9ecb7b288f393cc2fce89d9da1"
+          },
+          "rtlil": {
+            "lines": 566,
+            "sha256": "02a1e6f198acb7371b873b93929b917895b10abe5e774d5f3968c428c4cddd19"
+          },
+          "sv": {
+            "lines": 90,
+            "sha256": "e91b22fed8e8bec7644646be3aa15f9f4e5673295c3882868a817aa450b762a0"
+          },
+          "v": {
+            "lines": 99,
+            "sha256": "432babfe7e0e0ae6e38ae40802f49235048e2e89e5702d4f0eb008de6ca4620f"
+          }
+        },
+        "sources": {
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "3e9f9616e01adce91faeedac4436e1bd8ee9e7818d24b50a2916847667058ee4",
+        "implicit": "async_fifo.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+        "initial_unknown_bits": 19,
+        "orc": "async_fifo.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_input": 1954,
+            "blocked_output": 486,
+            "both_transfers": 186,
+            "delivered": 512,
+            "simultaneous": 501
+          },
+          "destination": 5,
+          "first": 346,
+          "last": 11420,
+          "phase": 0,
+          "source": 2,
+          "steps": 5001
+        },
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_output": 566,
+            "both_transfers": 132,
+            "delivered": 512,
+            "simultaneous": 256
+          },
+          "destination": 2,
+          "first": 11421,
+          "last": 17134,
+          "phase": 1,
+          "source": 5,
+          "steps": 2564
+        },
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_input": 871,
+            "blocked_output": 486,
+            "both_transfers": 27,
+            "delivered": 512,
+            "simultaneous": 201
+          },
+          "destination": 7,
+          "first": 17135,
+          "last": 28609,
+          "phase": 0,
+          "source": 5,
+          "steps": 7001
+        },
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_input": 965,
+            "blocked_output": 486,
+            "delivered": 512
+          },
+          "destination": 6,
+          "first": 28610,
+          "last": 39675,
+          "phase": 1,
+          "source": 4,
+          "steps": 5996
+        }
+      ],
+      "totals": {
+        "accepted": 2073,
+        "blocked_input": 3828,
+        "blocked_output": 2056,
+        "both_transfers": 345,
+        "cancelled": 16,
+        "delivered": 2057,
+        "reset_with_edges": 1,
+        "simultaneous": 1107
+      }
+    },
+    "fifo_1x2": {
+      "events": 18325,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 16,
+            "mapped_cells": 51,
+            "mapped_ff": 24,
+            "raw": {
+              "dffe": 2,
+              "falling": 12,
+              "rising": 12
+            }
+          },
+          "rtlil": {
+            "mapped_async": 16,
+            "mapped_cells": 51,
+            "mapped_ff": 24,
+            "raw": {
+              "falling": 12,
+              "mem": 1,
+              "rising": 12
+            }
+          },
+          "sv": {
+            "mapped_async": 16,
+            "mapped_cells": 51,
+            "mapped_ff": 24,
+            "raw": {
+              "falling": 12,
+              "mem": 1,
+              "rising": 12
+            }
+          },
+          "v": {
+            "mapped_async": 16,
+            "mapped_cells": 51,
+            "mapped_ff": 24,
+            "raw": {
+              "falling": 12,
+              "mem": 1,
+              "rising": 12
+            }
+          }
+        },
+        "netmap_sha256": "d083912218570257a2281abf2d6413f1799a4f38e79edafaac66326372377050",
+        "outputs": {
+          "gates": {
+            "lines": 776,
+            "sha256": "ebd4258b52862daafab79493783d3d55628ae21c73dc873a610978bb85ef7f99"
+          },
+          "rtlil": {
+            "lines": 566,
+            "sha256": "41290f424330e918a9a00bed0cf03c8b9c4b46cca6748c571a60164deb021eaf"
+          },
+          "sv": {
+            "lines": 90,
+            "sha256": "0227f82bef2612523f7a7a5556a5d8126593e9f76f7480c7fe4829793137d6a4"
+          },
+          "v": {
+            "lines": 99,
+            "sha256": "2e8ca82ffedbbf119fd5673053b7f9b08e8c738416a9fda0f1d7be736a9f42d7"
+          }
+        },
+        "sources": {
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "08f0a1291237ae812ae8011a90f6d6e6bf067ddef3de2bee3e38c342dd118cee",
+        "implicit": "async_fifo.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+        "initial_unknown_bits": 3,
+        "orc": "async_fifo.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 1043,
+            "blocked_output": 218,
+            "both_transfers": 32,
+            "delivered": 128,
+            "simultaneous": 238
+          },
+          "destination": 5,
+          "first": 274,
+          "last": 5562,
+          "phase": 0,
+          "source": 2,
+          "steps": 2371
+        },
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 261,
+            "blocked_output": 431,
+            "both_transfers": 17,
+            "delivered": 128,
+            "simultaneous": 196
+          },
+          "destination": 2,
+          "first": 5563,
+          "last": 9952,
+          "phase": 1,
+          "source": 5,
+          "steps": 1962
+        },
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 343,
+            "blocked_output": 60,
+            "delivered": 128,
+            "simultaneous": 69
+          },
+          "destination": 7,
+          "first": 9953,
+          "last": 13903,
+          "phase": 0,
+          "source": 5,
+          "steps": 2381
+        },
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 459,
+            "blocked_output": 140,
+            "delivered": 128
+          },
+          "destination": 6,
+          "first": 13904,
+          "last": 18325,
+          "phase": 1,
+          "source": 4,
+          "steps": 2372
+        }
+      ],
+      "totals": {
+        "accepted": 519,
+        "blocked_input": 2144,
+        "blocked_output": 881,
+        "both_transfers": 49,
+        "cancelled": 4,
+        "delivered": 515,
+        "reset_with_edges": 1,
+        "simultaneous": 652
+      }
+    },
+    "fifo_1x4": {
+      "events": 22051,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 20,
+            "mapped_cells": 80,
+            "mapped_ff": 34,
+            "raw": {
+              "dffe": 4,
+              "falling": 16,
+              "rising": 16
+            }
+          },
+          "rtlil": {
+            "mapped_async": 20,
+            "mapped_cells": 79,
+            "mapped_ff": 34,
+            "raw": {
+              "falling": 16,
+              "mem": 1,
+              "rising": 16
+            }
+          },
+          "sv": {
+            "mapped_async": 20,
+            "mapped_cells": 79,
+            "mapped_ff": 34,
+            "raw": {
+              "falling": 16,
+              "mem": 1,
+              "rising": 16
+            }
+          },
+          "v": {
+            "mapped_async": 20,
+            "mapped_cells": 79,
+            "mapped_ff": 34,
+            "raw": {
+              "falling": 16,
+              "mem": 1,
+              "rising": 16
+            }
+          }
+        },
+        "netmap_sha256": "442857d1178c3073a96080489567c8b1f159934866f2cea0e01b3d74931a7f27",
+        "outputs": {
+          "gates": {
+            "lines": 1140,
+            "sha256": "c49978c45d5e6cf462a5b5f941fee488e1a674b50905e60b21cc1eb18f605599"
+          },
+          "rtlil": {
+            "lines": 566,
+            "sha256": "1aae7b400cc93cf60378a2e6cbe3cec2fd3b077042cd70419879299f51003885"
+          },
+          "sv": {
+            "lines": 90,
+            "sha256": "67d5294aad3eb844997f8a936dfdf39cfe36dabedb1c8067f63fc71caffd5053"
+          },
+          "v": {
+            "lines": 99,
+            "sha256": "47d6c98a5964c14868167d54b5e72034a9062a378180b7bc8678b6fc3384640e"
+          }
+        },
+        "sources": {
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "2811e08b705860dd4331237f86aac1347dc7ba9b95137acfb31dd092290ae4fa",
+        "implicit": "async_fifo.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+        "initial_unknown_bits": 3,
+        "orc": "async_fifo.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 978,
+            "blocked_output": 241,
+            "both_transfers": 93,
+            "delivered": 256,
+            "simultaneous": 250
+          },
+          "destination": 5,
+          "first": 298,
+          "last": 5861,
+          "phase": 0,
+          "source": 2,
+          "steps": 2496
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 171,
+            "blocked_output": 475,
+            "both_transfers": 20,
+            "delivered": 256,
+            "simultaneous": 215
+          },
+          "destination": 2,
+          "first": 5862,
+          "last": 10663,
+          "phase": 1,
+          "source": 5,
+          "steps": 2150
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 439,
+            "blocked_output": 245,
+            "both_transfers": 12,
+            "delivered": 256,
+            "simultaneous": 101
+          },
+          "destination": 7,
+          "first": 10664,
+          "last": 16473,
+          "phase": 0,
+          "source": 5,
+          "steps": 3522
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 483,
+            "blocked_output": 243,
+            "delivered": 256
+          },
+          "destination": 6,
+          "first": 16474,
+          "last": 22051,
+          "phase": 1,
+          "source": 4,
+          "steps": 3002
+        }
+      ],
+      "totals": {
+        "accepted": 1037,
+        "blocked_input": 2109,
+        "blocked_output": 1236,
+        "both_transfers": 125,
+        "cancelled": 8,
+        "delivered": 1029,
+        "reset_with_edges": 1,
+        "simultaneous": 715
+      }
+    },
+    "fifo_1x8": {
+      "events": 39675,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 24,
+            "mapped_cells": 119,
+            "mapped_ff": 46,
+            "raw": {
+              "dffe": 8,
+              "falling": 20,
+              "rising": 20
+            }
+          },
+          "rtlil": {
+            "mapped_async": 24,
+            "mapped_cells": 119,
+            "mapped_ff": 46,
+            "raw": {
+              "falling": 20,
+              "mem": 1,
+              "rising": 20
+            }
+          },
+          "sv": {
+            "mapped_async": 24,
+            "mapped_cells": 119,
+            "mapped_ff": 46,
+            "raw": {
+              "falling": 20,
+              "mem": 1,
+              "rising": 20
+            }
+          },
+          "v": {
+            "mapped_async": 24,
+            "mapped_cells": 119,
+            "mapped_ff": 46,
+            "raw": {
+              "falling": 20,
+              "mem": 1,
+              "rising": 20
+            }
+          }
+        },
+        "netmap_sha256": "633c0a1b0145c93bc90344d56ddbb49a63b45518658d4c2267cb375750c2be65",
+        "outputs": {
+          "gates": {
+            "lines": 1734,
+            "sha256": "d69e6401c2be0a1dd013df2f102a4de3d3c4a23a5df290a0bc5a82f48fe13705"
+          },
+          "rtlil": {
+            "lines": 566,
+            "sha256": "b3791fb66eddbeb5ea086013fe55d0f7e92f40dd4d1db61f6fe8acc1fb4f0dff"
+          },
+          "sv": {
+            "lines": 90,
+            "sha256": "654341b210fb941fd7880e8d32b7014af592cf01fff1d6d8889947a7a8eda885"
+          },
+          "v": {
+            "lines": 99,
+            "sha256": "b4d1d17e64f163778f86806dfc5b0a6566f9f6f77dedd41053a4135fc663fe4b"
+          }
+        },
+        "sources": {
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "f1ea5d80b248e3083e82df15f7b4a3732d1865d3d1d7449f7d3f070b3b12ad52",
+        "implicit": "async_fifo.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+        "initial_unknown_bits": 3,
+        "orc": "async_fifo.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_input": 1954,
+            "blocked_output": 486,
+            "both_transfers": 186,
+            "delivered": 512,
+            "simultaneous": 501
+          },
+          "destination": 5,
+          "first": 346,
+          "last": 11420,
+          "phase": 0,
+          "source": 2,
+          "steps": 5001
+        },
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_output": 566,
+            "both_transfers": 132,
+            "delivered": 512,
+            "simultaneous": 256
+          },
+          "destination": 2,
+          "first": 11421,
+          "last": 17134,
+          "phase": 1,
+          "source": 5,
+          "steps": 2564
+        },
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_input": 871,
+            "blocked_output": 486,
+            "both_transfers": 27,
+            "delivered": 512,
+            "simultaneous": 201
+          },
+          "destination": 7,
+          "first": 17135,
+          "last": 28609,
+          "phase": 0,
+          "source": 5,
+          "steps": 7001
+        },
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_input": 965,
+            "blocked_output": 486,
+            "delivered": 512
+          },
+          "destination": 6,
+          "first": 28610,
+          "last": 39675,
+          "phase": 1,
+          "source": 4,
+          "steps": 5996
+        }
+      ],
+      "totals": {
+        "accepted": 2073,
+        "blocked_input": 3828,
+        "blocked_output": 2056,
+        "both_transfers": 345,
+        "cancelled": 16,
+        "delivered": 2057,
+        "reset_with_edges": 1,
+        "simultaneous": 1107
+      }
+    },
+    "fifo_8x2": {
+      "events": 18325,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 16,
+            "mapped_cells": 79,
+            "mapped_ff": 38,
+            "raw": {
+              "dffe": 16,
+              "falling": 12,
+              "rising": 12
+            }
+          },
+          "rtlil": {
+            "mapped_async": 16,
+            "mapped_cells": 79,
+            "mapped_ff": 38,
+            "raw": {
+              "falling": 12,
+              "mem": 1,
+              "rising": 12
+            }
+          },
+          "sv": {
+            "mapped_async": 16,
+            "mapped_cells": 79,
+            "mapped_ff": 38,
+            "raw": {
+              "falling": 12,
+              "mem": 1,
+              "rising": 12
+            }
+          },
+          "v": {
+            "mapped_async": 16,
+            "mapped_cells": 79,
+            "mapped_ff": 38,
+            "raw": {
+              "falling": 12,
+              "mem": 1,
+              "rising": 12
+            }
+          }
+        },
+        "netmap_sha256": "f2636dbcc7d2cbb082272f561407ccff77806034a0f43314a96d27207af81501",
+        "outputs": {
+          "gates": {
+            "lines": 1189,
+            "sha256": "d180b8d68617414b8edc35bf99759a218b3f0010ad6daa49a049f1789a21bd9f"
+          },
+          "rtlil": {
+            "lines": 566,
+            "sha256": "fa05dd33695f114a708249c05c572bd56406e1acab58b6c4db5216f583dc7cec"
+          },
+          "sv": {
+            "lines": 90,
+            "sha256": "2120b2fadf3cc4f07ff0fe8f99f6d90d39bf55bc1bdbc7a92fe8e79edbc2f8be"
+          },
+          "v": {
+            "lines": 99,
+            "sha256": "f9128bbc4321a76877cc23232bde1b53d57ce66237a1a51d1aa6135623221a18"
+          }
+        },
+        "sources": {
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "70b6857d6b3f1b21644fc50e0308d3279ecc5b8c968a1b6f57218a76829b2c55",
+        "implicit": "async_fifo.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+        "initial_unknown_bits": 10,
+        "orc": "async_fifo.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 1043,
+            "blocked_output": 218,
+            "both_transfers": 32,
+            "delivered": 128,
+            "simultaneous": 238
+          },
+          "destination": 5,
+          "first": 274,
+          "last": 5562,
+          "phase": 0,
+          "source": 2,
+          "steps": 2371
+        },
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 261,
+            "blocked_output": 431,
+            "both_transfers": 17,
+            "delivered": 128,
+            "simultaneous": 196
+          },
+          "destination": 2,
+          "first": 5563,
+          "last": 9952,
+          "phase": 1,
+          "source": 5,
+          "steps": 1962
+        },
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 343,
+            "blocked_output": 60,
+            "delivered": 128,
+            "simultaneous": 69
+          },
+          "destination": 7,
+          "first": 9953,
+          "last": 13903,
+          "phase": 0,
+          "source": 5,
+          "steps": 2381
+        },
+        {
+          "activity": {
+            "accepted": 128,
+            "blocked_input": 459,
+            "blocked_output": 140,
+            "delivered": 128
+          },
+          "destination": 6,
+          "first": 13904,
+          "last": 18325,
+          "phase": 1,
+          "source": 4,
+          "steps": 2372
+        }
+      ],
+      "totals": {
+        "accepted": 519,
+        "blocked_input": 2144,
+        "blocked_output": 881,
+        "both_transfers": 49,
+        "cancelled": 4,
+        "delivered": 515,
+        "reset_with_edges": 1,
+        "simultaneous": 652
+      }
+    },
+    "fifo_8x4": {
+      "events": 22051,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 20,
+            "mapped_cells": 136,
+            "mapped_ff": 62,
+            "raw": {
+              "dffe": 32,
+              "falling": 16,
+              "rising": 16
+            }
+          },
+          "rtlil": {
+            "mapped_async": 20,
+            "mapped_cells": 135,
+            "mapped_ff": 62,
+            "raw": {
+              "falling": 16,
+              "mem": 1,
+              "rising": 16
+            }
+          },
+          "sv": {
+            "mapped_async": 20,
+            "mapped_cells": 135,
+            "mapped_ff": 62,
+            "raw": {
+              "falling": 16,
+              "mem": 1,
+              "rising": 16
+            }
+          },
+          "v": {
+            "mapped_async": 20,
+            "mapped_cells": 135,
+            "mapped_ff": 62,
+            "raw": {
+              "falling": 16,
+              "mem": 1,
+              "rising": 16
+            }
+          }
+        },
+        "netmap_sha256": "3fd0dc5fca630a124ef71614f961db3cadf2ec4f7f53d440f9ac18b1ca96d661",
+        "outputs": {
+          "gates": {
+            "lines": 1903,
+            "sha256": "e8dddda2863712a84faaa39de8d2b341af1f330a0da294f71a8dd3f16d996cf1"
+          },
+          "rtlil": {
+            "lines": 566,
+            "sha256": "44d6f8e868b83048ca2dccdff9de3f0dd3c2714211c69168a9d6bdb53470fa1d"
+          },
+          "sv": {
+            "lines": 90,
+            "sha256": "3624cab7897fbd5e02815cb9d66c738fc3e456a46e4e7987b75bd083a24afef6"
+          },
+          "v": {
+            "lines": 99,
+            "sha256": "f12f69b33b740dc91de5ab15876b2c88e3dddaa01c6a9e2b6e47f4929782f69b"
+          }
+        },
+        "sources": {
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "93877163f416029eb709ca644d124c9e4829331d01d0ff39261f16f080e00118",
+        "implicit": "async_fifo.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+        "initial_unknown_bits": 10,
+        "orc": "async_fifo.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 978,
+            "blocked_output": 241,
+            "both_transfers": 93,
+            "delivered": 256,
+            "simultaneous": 250
+          },
+          "destination": 5,
+          "first": 298,
+          "last": 5861,
+          "phase": 0,
+          "source": 2,
+          "steps": 2496
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 171,
+            "blocked_output": 475,
+            "both_transfers": 20,
+            "delivered": 256,
+            "simultaneous": 215
+          },
+          "destination": 2,
+          "first": 5862,
+          "last": 10663,
+          "phase": 1,
+          "source": 5,
+          "steps": 2150
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 439,
+            "blocked_output": 245,
+            "both_transfers": 12,
+            "delivered": 256,
+            "simultaneous": 101
+          },
+          "destination": 7,
+          "first": 10664,
+          "last": 16473,
+          "phase": 0,
+          "source": 5,
+          "steps": 3522
+        },
+        {
+          "activity": {
+            "accepted": 256,
+            "blocked_input": 483,
+            "blocked_output": 243,
+            "delivered": 256
+          },
+          "destination": 6,
+          "first": 16474,
+          "last": 22051,
+          "phase": 1,
+          "source": 4,
+          "steps": 3002
+        }
+      ],
+      "totals": {
+        "accepted": 1037,
+        "blocked_input": 2109,
+        "blocked_output": 1236,
+        "both_transfers": 125,
+        "cancelled": 8,
+        "delivered": 1029,
+        "reset_with_edges": 1,
+        "simultaneous": 715
+      }
+    },
+    "fifo_8x8": {
+      "events": 39675,
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_async": 24,
+            "mapped_cells": 231,
+            "mapped_ff": 102,
+            "raw": {
+              "dffe": 64,
+              "falling": 20,
+              "rising": 20
+            }
+          },
+          "rtlil": {
+            "mapped_async": 24,
+            "mapped_cells": 231,
+            "mapped_ff": 102,
+            "raw": {
+              "falling": 20,
+              "mem": 1,
+              "rising": 20
+            }
+          },
+          "sv": {
+            "mapped_async": 24,
+            "mapped_cells": 231,
+            "mapped_ff": 102,
+            "raw": {
+              "falling": 20,
+              "mem": 1,
+              "rising": 20
+            }
+          },
+          "v": {
+            "mapped_async": 24,
+            "mapped_cells": 231,
+            "mapped_ff": 102,
+            "raw": {
+              "falling": 20,
+              "mem": 1,
+              "rising": 20
+            }
+          }
+        },
+        "netmap_sha256": "eccd6e4fba27f4522a7c073b6bb9676a1598f1d5003cf0ea9723d336e0e55d80",
+        "outputs": {
+          "gates": {
+            "lines": 3197,
+            "sha256": "15d77176f47fdb7a3739f187248d0a5647de8f49673b689173394e5b3fe6706e"
+          },
+          "rtlil": {
+            "lines": 566,
+            "sha256": "bc2d87876837d15bd5f59ea7902ceecca4752970ebbf03b84414fdfddbf6e1a7"
+          },
+          "sv": {
+            "lines": 90,
+            "sha256": "8dbdedd8aa8f70b5f448aa3efb150a27e415c7bc140bbc129245c384be5a05ec"
+          },
+          "v": {
+            "lines": 99,
+            "sha256": "c1466dcf55b41d4888cb3f367e853bd9e5a199a3c7f0d1d03704df66dcd82f17"
+          }
+        },
+        "sources": {
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "events_sha256": "51991f446f3ee8062c857314955a595a76abfbc468de45905e15b85219d9d074",
+        "implicit": "async_fifo.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+        "initial_unknown_bits": 10,
+        "orc": "async_fifo.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+      },
+      "streams": [
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_input": 1954,
+            "blocked_output": 486,
+            "both_transfers": 186,
+            "delivered": 512,
+            "simultaneous": 501
+          },
+          "destination": 5,
+          "first": 346,
+          "last": 11420,
+          "phase": 0,
+          "source": 2,
+          "steps": 5001
+        },
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_output": 566,
+            "both_transfers": 132,
+            "delivered": 512,
+            "simultaneous": 256
+          },
+          "destination": 2,
+          "first": 11421,
+          "last": 17134,
+          "phase": 1,
+          "source": 5,
+          "steps": 2564
+        },
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_input": 871,
+            "blocked_output": 486,
+            "both_transfers": 27,
+            "delivered": 512,
+            "simultaneous": 201
+          },
+          "destination": 7,
+          "first": 17135,
+          "last": 28609,
+          "phase": 0,
+          "source": 5,
+          "steps": 7001
+        },
+        {
+          "activity": {
+            "accepted": 512,
+            "blocked_input": 965,
+            "blocked_output": 486,
+            "delivered": 512
+          },
+          "destination": 6,
+          "first": 28610,
+          "last": 39675,
+          "phase": 1,
+          "source": 4,
+          "steps": 5996
+        }
+      ],
+      "totals": {
+        "accepted": 2073,
+        "blocked_input": 3828,
+        "blocked_output": 2056,
+        "both_transfers": 345,
+        "cancelled": 16,
+        "delivered": 2057,
+        "reset_with_edges": 1,
+        "simultaneous": 1107
+      }
+    }
+  },
+  "faults": {
+    "bad_bit": {
+      "after": "valid_in, data_in ^ 1",
+      "before": "valid_in, data_in",
+      "events": 62,
+      "expected_first": [
+        62,
+        "data_out",
+        186,
+        187
+      ],
+      "file": "async_fifo.xdl",
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_first": [
+              62,
+              "data_out",
+              186,
+              187
+            ],
+            "raw_first": [
+              62,
+              "data_out",
+              186,
+              187
+            ]
+          },
+          "rtlil": {
+            "mapped_first": [
+              62,
+              "data_out",
+              186,
+              187
+            ],
+            "raw_first": [
+              62,
+              "data_out",
+              186,
+              187
+            ]
+          },
+          "sv": {
+            "mapped_first": [
+              62,
+              "data_out",
+              186,
+              187
+            ],
+            "raw_first": [
+              62,
+              "data_out",
+              186,
+              187
+            ]
+          },
+          "v": {
+            "mapped_first": [
+              62,
+              "data_out",
+              186,
+              187
+            ],
+            "raw_first": [
+              62,
+              "data_out",
+              186,
+              187
+            ]
+          }
+        },
+        "netmap_sha256": "c0afe30dc05b3009eda59065245ea07ee120f9386fb41de7fb715b5ccc0979a4",
+        "outputs": {
+          "gates": {
+            "lines": 1970,
+            "sha256": "840dd54d8c38c232883d7f347e6590f3e2e3cd30a8904dab161e302ace495d7f"
+          },
+          "rtlil": {
+            "lines": 579,
+            "sha256": "0d6243521b0c904e3d29b57f2024ada7a7fca28d9227ecdf392cdf1ae3f5e744"
+          },
+          "sv": {
+            "lines": 90,
+            "sha256": "ad385b59ad69db77ffa766c68e6f55d6912aaa2264f6a8431197d44f77a08122"
+          },
+          "v": {
+            "lines": 99,
+            "sha256": "79f66abda73dcd67a83864207690b36b96116a347115d73b32f1c5d56871bb21"
+          }
+        },
+        "sources": {
+          "async_fifo.xdl": "94869b6abceda8fb7f29263090174b6ccc956f1b51772b1c533311fa74c72f0a"
+        }
+      },
+      "interpreter": {
+        "first": "async_fifo.xdl:17:31: E_MISMATCH: event 62 signal=data_out expected=186 actual=187 inputs={\"clk_dst\":0,\"clk_src\":0,\"data_in\":158,\"ready_out\":0,\"rst_n\":1,\"valid_in\":0} in AsyncFifo {\"D\": 4, \"W\": 8} (end column 35)",
+        "inputs": {
+          "clk_dst": 0,
+          "clk_src": 0,
+          "data_in": 158,
+          "ready_out": 0,
+          "rst_n": 1,
+          "valid_in": 0
+        }
+      },
+      "project": "fifo_8x4"
+    },
+    "delayed_sum": {
+      "after": "sum +% last_word",
+      "before": "sum +% value",
+      "events": 65,
+      "expected_first": [
+        65,
+        "total",
+        1,
+        0
+      ],
+      "file": "Consumer.xdl",
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_first": [
+              65,
+              "total",
+              1,
+              0
+            ],
+            "raw_first": [
+              65,
+              "total",
+              1,
+              0
+            ]
+          },
+          "rtlil": {
+            "mapped_first": [
+              65,
+              "total",
+              1,
+              0
+            ],
+            "raw_first": [
+              65,
+              "total",
+              1,
+              0
+            ]
+          },
+          "sv": {
+            "mapped_first": [
+              65,
+              "total",
+              1,
+              0
+            ],
+            "raw_first": [
+              65,
+              "total",
+              1,
+              0
+            ]
+          },
+          "v": {
+            "mapped_first": [
+              65,
+              "total",
+              1,
+              0
+            ],
+            "raw_first": [
+              65,
+              "total",
+              1,
+              0
+            ]
+          }
+        },
+        "netmap_sha256": "55ff1d2f872d17262ff872c03621955ea899e323a90256027b06feeee2336d3b",
+        "outputs": {
+          "gates": {
+            "lines": 2967,
+            "sha256": "695a83b6b65cdca6251dcb9a57595c5fc5e48550cb3999df41fc32c025185371"
+          },
+          "rtlil": {
+            "lines": 852,
+            "sha256": "0232cc832658787e4844f5b8e14df45561dcaa89a75501f0c91d84cebfee2601"
+          },
+          "sv": {
+            "lines": 190,
+            "sha256": "308574a3f88ea70efc8174081bdb93a8cb250430199620d25e85348e639d3d16"
+          },
+          "v": {
+            "lines": 202,
+            "sha256": "189c6210dbde05fe7bade9744912ae3b3c3fdb102f4314f61f01206bcab018e2"
+          }
+        },
+        "sources": {
+          "Consumer.xdl": "77eb2bccdbc7d9d43191d6ad06720a591d133db3b0e9dee7ae646a05bbc3126b",
+          "Producer.xdl": "41693c128e6ab7ece1ea6acd51f9265f6399b12dec5463a18cfa6bc39ad1e425",
+          "Relay.xdl": "0e7141d3077b396e35f86e1181d1483f30e1adebd658ec64cd618af5289fbe4c",
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "interpreter": {
+        "first": "Relay.xdl:31:28: E_MISMATCH: event 65 signal=total expected=1 actual=0 inputs={\"clk_dst\":0,\"clk_src\":0,\"ready_out\":1,\"rst_n\":1,\"valid_in\":0} in Relay {} (end column 33)",
+        "inputs": {
+          "clk_dst": 0,
+          "clk_src": 0,
+          "ready_out": 1,
+          "rst_n": 1,
+          "valid_in": 0
+        }
+      },
+      "project": "Relay"
+    },
+    "frozen_parent": {
+      "after": "next prev_word = prev_word",
+      "before": "next prev_word = source.value",
+      "events": 15,
+      "expected_first": [
+        15,
+        "prior",
+        1,
+        0
+      ],
+      "file": "Twins.xdl",
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_first": [
+              15,
+              "prior",
+              1,
+              0
+            ],
+            "raw_first": [
+              15,
+              "prior",
+              1,
+              0
+            ]
+          },
+          "rtlil": {
+            "mapped_first": [
+              15,
+              "prior",
+              1,
+              0
+            ],
+            "raw_first": [
+              15,
+              "prior",
+              1,
+              0
+            ]
+          },
+          "sv": {
+            "mapped_first": [
+              15,
+              "prior",
+              1,
+              0
+            ],
+            "raw_first": [
+              15,
+              "prior",
+              1,
+              0
+            ]
+          },
+          "v": {
+            "mapped_first": [
+              15,
+              "prior",
+              1,
+              0
+            ],
+            "raw_first": [
+              15,
+              "prior",
+              1,
+              0
+            ]
+          }
+        },
+        "netmap_sha256": "e2f9668711721d40c4be70ec0f943326cbab00b7d0831533dacf5c655e16c331",
+        "outputs": {
+          "gates": {
+            "lines": 1073,
+            "sha256": "e0bc71370ef69f800dad7e678d3998d69b1c9bbf22d7ac3c68927924143b14eb"
+          },
+          "rtlil": {
+            "lines": 289,
+            "sha256": "1fafb4e0d530c37b7fd858dd78db540269081736381777fdbea7902c6d674131"
+          },
+          "sv": {
+            "lines": 101,
+            "sha256": "1cd7ac668213e1bebae0d4e2b65b742b46e4541e8cb73d2646bbe712ed7415e5"
+          },
+          "v": {
+            "lines": 104,
+            "sha256": "0461d5e86c5b7fd37e3fc53056d78f0b95aa4ff5544d033d700b86f3f6d9d738"
+          }
+        },
+        "sources": {
+          "Consumer.xdl": "e305fbb1a5a03f586c074b3ccc2e9512b143714bd36511a457e2ef52cefa142c",
+          "Producer.xdl": "41693c128e6ab7ece1ea6acd51f9265f6399b12dec5463a18cfa6bc39ad1e425",
+          "Twins.xdl": "2cfbe63ed6186554a2bee1d697b1e97d825e048f569877d90bbbc6cead79053f"
+        }
+      },
+      "interpreter": {
+        "first": "Twins.xdl:15:23: E_MISMATCH: event 15 signal=prior expected=1 actual=0 inputs={\"clk_dst\":1,\"clk_src\":1,\"data_in\":3,\"ready_out\":1,\"rst_n\":1,\"valid_in\":1} in Twins {} (end column 32)",
+        "inputs": {
+          "clk_dst": 1,
+          "clk_src": 1,
+          "data_in": 3,
+          "ready_out": 1,
+          "rst_n": 1,
+          "valid_in": 1
+        }
+      },
+      "project": "Twins"
+    },
+    "skip_hold": {
+      "after": "accept link(1)",
+      "before": "accept link(ready_out)",
+      "events": 88,
+      "expected_first": [
+        88,
+        "valid_out",
+        1,
+        0
+      ],
+      "file": "event.xdl",
+      "hardware": {
+        "checks": {
+          "gates": {
+            "mapped_first": [
+              88,
+              "valid_out",
+              1,
+              0
+            ],
+            "raw_first": [
+              88,
+              "valid_out",
+              1,
+              0
+            ]
+          },
+          "rtlil": {
+            "mapped_first": [
+              88,
+              "valid_out",
+              1,
+              0
+            ],
+            "raw_first": [
+              88,
+              "valid_out",
+              1,
+              0
+            ]
+          },
+          "sv": {
+            "mapped_first": [
+              88,
+              "valid_out",
+              1,
+              0
+            ],
+            "raw_first": [
+              88,
+              "valid_out",
+              1,
+              0
+            ]
+          },
+          "v": {
+            "mapped_first": [
+              88,
+              "valid_out",
+              1,
+              0
+            ],
+            "raw_first": [
+              88,
+              "valid_out",
+              1,
+              0
+            ]
+          }
+        },
+        "netmap_sha256": "78523425033ab2ccbb73007b78ab3f2d12490ac7aca9ac2d2af7aab236459efe",
+        "outputs": {
+          "gates": {
+            "lines": 318,
+            "sha256": "5e505598786ee75a8d96641293970fb5f92e181599ee66f805818d570337413f"
+          },
+          "rtlil": {
+            "lines": 357,
+            "sha256": "efb1a6f01c75d3d27c9150c94e01c1053c12ef387ea0631faab4bdab6b464b35"
+          },
+          "sv": {
+            "lines": 68,
+            "sha256": "019b787dae21830fffb5b07968188abe520827e33d26a0fdfaef4cefb51aeaa3"
+          },
+          "v": {
+            "lines": 70,
+            "sha256": "bf526172904499cce7902eeb6c8d4f98b2d5a5fa0d1a190c91508b45e3f6a655"
+          }
+        },
+        "sources": {
+          "event.xdl": "8a043760181e6d7aca14a2c00c4a1eab1fbe0b6ea45b23d4ce1b5fd9a1ec102d"
+        }
+      },
+      "interpreter": {
+        "first": "event.xdl:16:32: E_MISMATCH: event 88 signal=valid_out expected=1 actual=0 inputs={\"clk_dst\":0,\"clk_src\":1,\"ready_out\":0,\"rst_n\":1,\"valid_in\":1} in EventBridge {} (end column 37)",
+        "inputs": {
+          "clk_dst": 0,
+          "clk_src": 1,
+          "ready_out": 0,
+          "rst_n": 1,
+          "valid_in": 1
+        }
+      },
+      "project": "EventBridge"
+    }
+  },
+  "invalid": {
+    "bypass": "async_fifo.xdl:17:26: E_CDC: data_in belongs to src, accessed from dst in AsyncFifo {\"D\": 4, \"W\": 8} (end column 33)",
+    "child_clock": "Twins.xdl:12:36: E_CLOCK: source.c must bind directly to clk_src, got clk_dst binding Twins.source to Producer (Producer.xdl:2:8) in Twins {} (end column 43)",
+    "child_reset": "Twins.xdl:12:55: E_RESET: source.clear_n requires reset async_sync high(clear_n) on its enclosing domain binding Twins.source to Producer (Producer.xdl:2:8) in Twins {} (end column 60)",
+    "fifo_clock": "Relay.xdl:15:42: E_CLOCK: queue.clk_dst requires a Falling edge of a matching enclosing clock in Relay {} (end column 49)",
+    "fifo_input": "Relay.xdl:16:53: E_CDC: sink.total belongs to egress, accessed from ingress for queue.data_in at async_fifo.xdl:3:31 binding Relay.queue to AsyncFifo$W$8$D$4 (async_fifo.xdl:1:8) in Relay {} (end column 58)",
+    "fifo_ready": "Relay.xdl:16:81: E_CDC: source.offer belongs to ingress, accessed from egress for queue.ready_out at async_fifo.xdl:4:8 binding Relay.queue to AsyncFifo$W$8$D$4 (async_fifo.xdl:1:8) in Relay {} (end column 86)",
+    "missing_send": "event.xdl:8:13: E_CHANNEL: missing send endpoint for link in EventBridge {} (end column 17)",
+    "non_power": "async_fifo.xdl:8:33: E_CHANNEL: expected power-of-two async_fifo depth >= 2 fitting 8-bit words, got 3 in AsyncFifo {\"D\": 4, \"W\": 8} (end column 34)",
+    "payload": "async_fifo.xdl:11:29: E_TYPE: expected Uint(8), got Bit in AsyncFifo {\"D\": 4, \"W\": 8} (end column 37)",
+    "reserved": "Producer.xdl:8:13: E_NAME: expected an identifier, got send at Twins.source (Twins.xdl:12:14) (end column 17)",
+    "reset_mode": "event.xdl:7:50: E_RESET: incompatible sharing of reset rst_n in EventBridge {} (end column 55)",
+    "same_clock": "event.xdl:8:44: E_CHANNEL: expected two distinct clocks in EventBridge {} (end column 47)",
+    "same_domain": "event.xdl:8:44: E_CHANNEL: expected two distinct clocks in EventBridge {} (end column 47)",
+    "split_reset": "event.xdl:8:13: E_CHANNEL: both endpoints require the same async_sync reset and polarity in EventBridge {} (end column 17)",
+    "too_shallow": "async_fifo.xdl:8:33: E_CHANNEL: expected power-of-two async_fifo depth >= 2 fitting 8-bit words, got 1 in AsyncFifo {\"D\": 4, \"W\": 8} (end column 34)",
+    "wrong_accept": "event.xdl:15:21: E_CDC: valid_in belongs to src, accessed from dst in EventBridge {} (end column 29)",
+    "wrong_owner": "event.xdl:12:31: E_CDC: link.valid belongs to dst, accessed from src in EventBridge {} (end column 36)"
+  },
+  "mode": "full",
+  "tools": {
+    "compiler_sha256": "cce72bd5286352fd3922ad46910e91ba504b914b16751c460dfbcd4bfd4ce1dc",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "python": "3.14.4",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "totals": {
+    "accepted": 12184,
+    "blocked_input": 28666,
+    "blocked_output": 14429,
+    "both_transfers": 1682,
+    "cancelled": 94,
+    "delivered": 12090,
+    "events": 279883,
+    "reset_with_edges": 12,
+    "simultaneous": 8780
+  }
+}
