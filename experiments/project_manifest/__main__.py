@@ -136,10 +136,7 @@ def check_trace(name, vectors, trace):
     return dict(samples=len(rows), sha256=sha256(trace).hexdigest())
 
 
-def replay(work, inputs, compiler):
-    compiler = compiler.resolve(strict=True)
-    identity = dict(version=invoke(work, [compiler], "--version").decode().strip(),
-                    sha256=sha256(compiler.read_bytes()).hexdigest())
+def command_for(compiler, inputs):
     command = [compiler, inputs["source"]]
     for name in inputs["libs"]:
         command.extend(["--lib", name])
@@ -147,7 +144,14 @@ def replay(work, inputs, compiler):
         command.extend(["--timing", name])
     for key, value in sorted(inputs["params"].items()):
         command.extend(["-P", f"{key}={value}"])
+    return command
 
+
+def replay(work, inputs, compiler):
+    compiler = compiler.resolve(strict=True)
+    identity = dict(version=invoke(work, [compiler], "--version").decode().strip(),
+                    sha256=sha256(compiler.read_bytes()).hexdigest())
+    command = command_for(compiler, inputs)
     graph = json.loads(invoke(work, command, "--emit", "ir"))
     if graph.get("format") == "xdl-project-v1":
         definitions, top = graph["definitions"], graph["top"]
