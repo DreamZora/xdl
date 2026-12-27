@@ -87,7 +87,10 @@ def main():
     cli.add_argument("--model", type=Path)
     cli.add_argument("--json", type=Path)
     cli.add_argument("--compare", action="store_true")
+    cli.add_argument("--optimized", action="store_true", help="compare with the optimized gate archive")
     opts = cli.parse_args()
+    if opts.optimized and not opts.compare:
+        cli.error("--optimized selects the reference for --compare")
     exe = opts.compiler.resolve(strict=True)
     binaries = {k: Path(shutil.which(k)).resolve(strict=True) for k in ("yosys", "yosys-abc", "iverilog", "vvp")}
     model = (opts.model or binaries["yosys"].parents[1]/"share/yosys/ice40/cells_sim.v").resolve(strict=True)
@@ -113,7 +116,8 @@ def main():
     require(hashes == {k: digest(v) for k, v in files.items()}, "changed model or compiler")
     report = dict(hashes=hashes, cases=results, yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
     if opts.compare:
-        saved = json.loads((ROOT/HERE/"device.json").read_bytes())
+        reference = "device-optimized.json" if opts.optimized else "device.json"
+        saved = json.loads((ROOT/HERE/reference).read_bytes())
         saved["hashes"]["xdl"] = hashes["xdl"]
         require(saved == report, "changed device results")
     if opts.json:
