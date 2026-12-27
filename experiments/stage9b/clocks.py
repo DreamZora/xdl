@@ -1,5 +1,6 @@
 """Join two L0 reports at an explicitly modelled, zero-phase clock output."""
 from fractions import Fraction
+from itertools import zip_longest
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,7 +11,7 @@ from . import EXAMPLES, HERE, hash_file, identifier, model, require
 
 
 def relation(pll, source, sink):
-    scope = f"{source['source']}.{pll['instance']} -> {sink['source']}.clk"
+    scope = f"{source['source']}.clk -> {pll['instance']}/{pll['output_pin']} -> {sink['source']}.clk"
     require(pll["relation"] == "multiply" and pll["phase_deg"] == 0, "E_RELATION", scope)
     require(pll["clock_owner"] == "adapter", "E_CLOCK_OWNER", scope)
     ratio = pll["multiply"]
@@ -25,6 +26,7 @@ def relation(pll, source, sink):
                 Fraction(clk["frequency_hz"])*period == 10**12, "E_WAVEFORM", scope)
         values.append(int(period))
     source_ps, sink_ps = values
+    scope += f", source {source_ps} ps, sink {sink_ps} ps, input {pll['input_hz']} Hz, x{ratio}"
     require(pll["input_hz"]*source_ps == 10**12, "E_INPUT_CLOCK", scope)
     require(pll["output_hz"] == ratio*pll["input_hz"] and sink_ps*ratio == source_ps and
             sink_ps % 2 == 0, "E_RATE", scope)
@@ -81,7 +83,8 @@ def verify_events(lines):
         require(name in expected and all(x.isdigit() for x in values), "E_EVENT", line)
         real[name].append([int(x) for x in values])
     for name, want in expected.items():
-        require(real[name] == want, "E_EVENT", f"{name} {real[name]} expected {want}")
+        for index, (got, required) in enumerate(zip_longest(real[name], want), 1):
+            require(got == required, "E_EVENT", f"{name} {index} actual {got} expected {required}")
     return real
 
 
