@@ -154,6 +154,7 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 | [工程](docs/import-project.md)与[编辑器](docs/import-editor.md) | `XDL_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/import_project -t .`，另重跑上表编辑器、资源与时序入口。工具读取传递输入，只在可信项目中运行 |
 | [RAM](docs/ram-defined.md)与[饱和](docs/narrow-fix.md) | `python3 -m experiments.ram_defined --compiler target/release/xdl` 和 `python3 -m experiments.narrow_fix --compiler target/release/xdl --orc "$jit" --json target/narrow.json`。保留首沿前、未知掩码、旧回归与新工程约定 |
 | [外部仿真](docs/vvp-fault.md) | `python3 -m unittest discover -s experiments/vvp_review -t .`，`python3 -m unittest discover -s experiments/vvp_allocator -t .`。按[现场重放](docs/vvp-review.md)或[本地四态构建](docs/vvp-allocator.md)的命令另建目录。核对工具、输入、观测与故障状态，二态结果不得冲销四态失败 |
+| [合并回归](experiments/stage19/README.md) | 按复测说明分别生成当前与历史报告。用 `python3 -m experiments.stage19 "$now" --default "$exe" --types "$typed" --orc "$jit" --both "$both"` 核对当前六份文件，离线检查用 `python3 -m unittest discover -s experiments/stage19 -t .` |
 
 ## 如何推进一次修改
 
