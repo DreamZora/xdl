@@ -16,6 +16,7 @@ BLINK = "examples/blink/next.xdl"
 ROWS = "examples/blink/short.jsonl"
 IMPORTS = "examples/imports"
 STD = "examples/std"
+WORDS = "examples/word_view"
 DOC = "experiments/stage18/QUICKSTART.md"
 
 
@@ -72,9 +73,15 @@ def check_default(root):
         else:
             trace = run(top, *flags, "--sim", f"{STD}/{name}.jsonl")
             require(json.loads(trace.splitlines()[-1])["checked"] == count, name)
+    view = (f"{WORDS}/ProductView.xdl", "--library", "std.words=stdlib/std/words.xdl")
+    samples = run(*view, "--sim", f"{WORDS}/short.jsonl")
+    require(json.loads(samples.splitlines()[-1])["checked"] == 8, "product and field window")
+    for kind in ("sv", "v", "rtlil", "gates"):
+        out = run(*view, "--emit", kind)
+        require(b"ProductView" in out and b"XWindow" in out, f"{kind} incomplete library view")
     trial = root / "Local.xdl"
-    trial.write_text("module T(in a:bit, out q:bit) { let v: bit = a drive q = v }")
-    run(trial.name, error=b"E_SYNTAX")
+    trial.write_text("module T(in a:bit, out q:bit) { let v: bit = a ? 2 : 0 drive q = v }")
+    run(trial.name, error=b"E_RANGE")
     trial.unlink()
     for kind in ("sv", "v", "rtlil", "gates"):
         out = run(BLINK, "--emit", kind)
@@ -104,18 +111,18 @@ def build(root, rev):
     # Read only committed sources, including the lockfile. Do not package a
     # pre-existing local executable or pick up untracked example modifications.
     source = subprocess.check_output(["git", "archive", rev, "Cargo.toml", "Cargo.lock",
-                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, IMPORTS, STD, DOC])
+                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, IMPORTS, STD, WORDS, DOC])
     with tarfile.open(fileobj=io.BytesIO(source)) as tar:
         tar.extractall(root, filter="data")
     env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"),
                RUSTFLAGS=f"-C target-feature=+crt-static --remap-path-prefix={root}=.")
     env.pop("CARGO_ENCODED_RUSTFLAGS", None)
-    subprocess.run(["cargo", "build", "--release", "--locked", "--no-default-features",
+    subprocess.run(["cargo", "build", "--release", "--locked", "--bin", "xdl",
                     "--target", TARGET, "-j4"], cwd=root, env=env, check=True)
     binary = root / "target" / TARGET / "release/xdl"
     elf = subprocess.check_output(["readelf", "-d", "-l", binary], env=dict(os.environ, LC_ALL="C"))
     require(b"NEEDED" not in elf and b"INTERP" not in elf, "dynamic dependencies")
-    paths = [root / BLINK, root / ROWS, root / "stdlib/examples/LimitStage.xdl",
+    paths = [root / BLINK, root / ROWS, root / WORDS / "ProductView.xdl", root / WORDS / "short.jsonl", root / "stdlib/examples/LimitStage.xdl",
              root / "stdlib/examples/short.jsonl", root / "stdlib/trial.xdl",
              *(root / "stdlib/trial").glob("*.xdl"),
              *(root / "stdlib/std").glob("*.xdl"),
@@ -123,8 +130,9 @@ def build(root, rev):
              *(root / IMPORTS).rglob("*.xdl"), *(root / IMPORTS).glob("*.jsonl")]
     files = {str(path.relative_to(root)): path.read_bytes() for path in paths}
     files.update({"xdl": binary.read_bytes(), "README.md": (root / DOC).read_bytes()})
-    metadata = dict(commit=rev, target=TARGET, features=[], channel="local-trial",
-                    version=tomllib.loads((root / "Cargo.toml").read_text())["package"]["version"],
+    cargo = tomllib.loads((root / "Cargo.toml").read_text())
+    metadata = dict(commit=rev, target=TARGET, features=cargo["features"]["default"], channel="local-trial",
+                    version=cargo["package"]["version"],
                     rustc=subprocess.check_output(["rustc", "-V"], text=True).strip(),
                     lock_sha256=digest((root / "Cargo.lock").read_bytes()),
                     sha256={k: digest(v) for k, v in files.items()})
