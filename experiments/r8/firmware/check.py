@@ -137,3 +137,9 @@ def execute(rom=None, *, fault="", blocked=2):
             *(("W", UART, byte) for byte in TX), ("W", RESULT, 1)])
     return dict(samples=n, boots=starts, interrupts=interrupts, returns=returns,
                 signature=signature, tx=bytes(tx).hex(), result=result)
+
+
+def audit(samples):
+    """Audit actual SoC events independently of the standalone software fixture."""
+    from .audit import audit as inspect
+    return inspect(samples)
