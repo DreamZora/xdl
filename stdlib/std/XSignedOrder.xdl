@@ -1,0 +1,11 @@
+// Two's-complement order. Equal signs preserve the unsigned order.
+module XSignedOrder[W: pos = 8](
+    in a: uint[W], in b: uint[W],
+    out less: bit, out minimum: uint[W], out maximum: uint[W]
+) {
+    let negative = bit_at(a, W - 1)
+    let lt = negative != bit_at(b, W - 1) ? negative : a < b
+    drive less = lt
+    drive minimum = lt ? a : b
+    drive maximum = lt ? b : a
+}

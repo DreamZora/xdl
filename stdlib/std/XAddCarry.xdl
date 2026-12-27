@@ -1,0 +1,24 @@
+// The same input words have separate unsigned and two's-complement interpretations.
+// carry_in contributes one in either interpretation. All outputs are combinational.
+module XAddCarry[W: pos = 8](
+    in a: uint[W], in b: uint[W], in carry_in: bit,
+    out sum: uint[W], out carry_out: bit, out overflow: bit,
+    out unsigned_sat: uint[W], out signed_sat: uint[W]
+) {
+    // Doubling both operands puts the incoming carry into column one.
+    let wide = cat(a, carry_in) +& cat(b, carry_in)
+    let wrapped = slice(wide, W, 1)
+    let carry = bit_at(wide, W + 1)
+    let sign = bit_at(a, W - 1)
+    let over = (sign == bit_at(b, W - 1)) & (sign != bit_at(wrapped, W - 1))
+
+    let zeros = a & 0
+    let ones = zeros -% 1
+    let high_limit = slice(cat(bit_at(zeros, 0), ones), W, 1)
+    let low_limit = ones ^ high_limit
+    drive sum = wrapped
+    drive carry_out = carry
+    drive overflow = over
+    drive unsigned_sat = carry ? ones : wrapped
+    drive signed_sat = over ? (sign ? low_limit : high_limit) : wrapped
+}

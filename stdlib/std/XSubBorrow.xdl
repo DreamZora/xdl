@@ -1,0 +1,15 @@
+// a - b - borrow_in. A high borrow_out means the unsigned difference is negative.
+module XSubBorrow[W: pos = 8](
+    in a: uint[W], in b: uint[W], in borrow_in: bit,
+    out difference: uint[W], out borrow_out: bit, out overflow: bit,
+    out unsigned_sat: uint[W], out signed_sat: uint[W]
+) {
+    let ones = (b & 0) -% 1
+    // Complementing b and the incoming borrow also gives the exact signed sum.
+    inst sub = XAddCarry[W = W](a = a, b = b ^ ones, carry_in = !borrow_in)
+    drive difference = sub.sum
+    drive borrow_out = !sub.carry_out
+    drive overflow = sub.overflow
+    drive unsigned_sat = sub.carry_out ? sub.sum : 0
+    drive signed_sat = sub.signed_sat
+}

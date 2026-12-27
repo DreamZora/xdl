@@ -1,0 +1,35 @@
+// Full distance, including W. The caller chooses whether to mask the amount.
+// Right fill is the input sign when arithmetic is high. Left always fills with zero.
+module XShift[W: pos = 8](
+    in data_in: uint[W], in amount: uint[bits(W)], in arithmetic: bit,
+    out left: uint[W], out right: uint[W]
+) where W <= 64 {
+    // Extend once so every stage also works at W=1 and at non-power-of-two widths.
+    let f1 = arithmetic & bit_at(data_in, W - 1)
+    let f2 = cat(f1, f1)
+    let f4 = cat(f2, f2)
+    let f8 = cat(f4, f4)
+    let f16 = cat(f8, f8)
+    let f32 = cat(f16, f16)
+    let fill = cat(f32, f32)
+    let zero = fill & 0
+    let word = slice(cat(fill, data_in), 63, 0)
+    let sel = slice(cat(zero, amount), 6, 0)
+
+    let l1 = bit_at(sel, 0) ? cat(slice(word, 62, 0), bit_at(zero, 0)) : word
+    let l2 = bit_at(sel, 1) ? cat(slice(l1, 61, 0), slice(zero, 1, 0)) : l1
+    let l4 = bit_at(sel, 2) ? cat(slice(l2, 59, 0), slice(zero, 3, 0)) : l2
+    let l8 = bit_at(sel, 3) ? cat(slice(l4, 55, 0), slice(zero, 7, 0)) : l4
+    let l16 = bit_at(sel, 4) ? cat(slice(l8, 47, 0), slice(zero, 15, 0)) : l8
+    let l32 = bit_at(sel, 5) ? cat(slice(l16, 31, 0), slice(zero, 31, 0)) : l16
+
+    let r1 = bit_at(sel, 0) ? cat(f1, slice(word, 63, 1)) : word
+    let r2 = bit_at(sel, 1) ? cat(f2, slice(r1, 63, 2)) : r1
+    let r4 = bit_at(sel, 2) ? cat(f4, slice(r2, 63, 4)) : r2
+    let r8 = bit_at(sel, 3) ? cat(f8, slice(r4, 63, 8)) : r4
+    let r16 = bit_at(sel, 4) ? cat(f16, slice(r8, 63, 16)) : r8
+    let r32 = bit_at(sel, 5) ? cat(f32, slice(r16, 63, 32)) : r16
+
+    drive left = bit_at(sel, 6) ? 0 : slice(l32, W - 1, 0)
+    drive right = bit_at(sel, 6) ? slice(fill, W - 1, 0) : slice(r32, W - 1, 0)
+}

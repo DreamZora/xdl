@@ -1,0 +1,10 @@
+// Fixed distance, no variable barrel. Right fill is sign or zero.
+module XShiftBy[W: pos = 8, N: pos = 1](
+    in data_in: uint[W], in arithmetic: bit,
+    out left: uint[W], out right: uint[W]
+) where N <= W {
+    let zeros = slice(data_in, N - 1, 0) & 0
+    let fill = arithmetic & bit_at(data_in, W - 1) ? zeros -% 1 : zeros
+    drive left = slice(cat(data_in, zeros), W - 1, 0)
+    drive right = slice(cat(fill, data_in), W + N - 1, N)
+}
