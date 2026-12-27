@@ -1,0 +1,87 @@
+"""Exercise shared vector replay with valid XDL names that collide in SV."""
+
+import os
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+import unittest
+
+from .check import simulate
+from .measure_backends import bench_ports
+from .project import Project
+from .verify_rtl import ToolFailure, check_language, run
+
+
+@unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"), "requires Icarus")
+class BenchNames(unittest.TestCase):
+    def replay(self, top, source, vectors, *, leaf=None, mismatch=None):
+        sources = {"top.xdl": source}
+        if leaf:
+            sources["leaf.xdl"] = leaf
+        build = Project().build(sources, top)
+        interface = bench_ports(build.definitions[top])
+        for target in ("sv", "v"):
+            with self.subTest(target=target), TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                if compiler := os.environ.get("XDL_COMPILER"):
+                    for path, text in sources.items():
+                        (work / path).write_text(text)
+                    libs = ["--lib", "leaf.xdl"] if leaf else []
+                    run(work, str(Path(compiler).resolve()), "top.xdl", *libs,
+                        "--emit", target, "-o", f"dut.{target}")
+                else:
+                    (work / f"dut.{target}").write_text(build.rtl(target=target))
+                check_language(work, target)
+                if mismatch is None:
+                    simulate(work, interface, vectors, target)
+                else:
+                    with self.assertRaises(ToolFailure) as error:
+                        simulate(work, interface, vectors, target)
+                    self.assertEqual((error.exception.tool, error.exception.code), ("vvp", 1))
+                    self.assertIn(mismatch, str(error.exception))
+
+    def test_names(self):
+        for top, pin, pout in [
+            ("Frame", "samples", "bins"),  # Original FFT spelling.
+            ("Probe", "samples", "y"),
+            ("Probe", "i", "dut"),
+            ("Probe", "expected_q", "q"),
+            ("Probe", "a", "bins"),
+            ("always", "input", "output"),
+            ("tb", "a", "b"),
+        ]:
+            with self.subTest(top=top, pin=pin, pout=pout):
+                self.replay(top, f"module {top}(in {pin}: bit, out {pout}: bit) "
+                            f"{{ drive {pout} = {pin} }}",
+                            [({pin: bit}, {pout: bit}) for bit in (0, 1)])
+
+    def test_child_named_tb(self):
+        source = """module Top(in x: bit, out y: bit) {
+            inst p = tb(a = x)
+            drive y = p.b
+        }"""
+        self.replay("Top", source, [({"x": bit}, {"y": bit}) for bit in (0, 1)],
+                    leaf="module tb(in a: bit, out b: bit) { drive b = a }")
+
+    def test_output_only(self):
+        self.replay("Top", "module Top(out samples: bit) { drive samples = 1 }",
+                    [({}, {"samples": 1})])
+
+    def test_clock_and_diagnostics(self):
+        source = """module Probe(in edge: clock, in rst: bit, in before_bins: bit,
+                                 in expected_bins: bit, out bins: bit) {
+            sync falling(edge) reset high(rst) {
+                reg q: bit = 0
+                next q = before_bins
+                drive bins = q
+            }
+        }"""
+        vectors = [
+            (dict(rst=r, before_bins=a, expected_bins=b), dict(bins=after), dict(bins=before))
+            for r, a, b, after, before in [(1, 1, 1, 0, 0), (0, 1, 0, 1, 0), (0, 0, 1, 0, 1)]
+        ]
+        self.replay("Probe", source, vectors)
+        self.replay("Probe", source.replace("next q = before_bins", "next q = expected_bins"),
+                    vectors, mismatch="sample 2: bins=0 expected_bins=1 inputs=010")
+        fault = source.replace("drive bins = q", "drive bins = q | (before_bins & !expected_bins)")
+        self.replay("Probe", fault, vectors, mismatch="sample 2: bins=1 before_bins=0 inputs=010")
