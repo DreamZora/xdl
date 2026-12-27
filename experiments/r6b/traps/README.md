@@ -48,7 +48,18 @@
 |RTLIL|6660|1322|69|
 |门级|6259|1322|84|
 
-四路重放均通过。触发器数量随输出及综合优化而异，未逐位归因。该结果不包含具体器件映射、STA 或形式证明。
+四路重放均通过。该结果不包含具体器件映射、STA 或形式证明。
+
+### 额外四个触发器的来源
+
+[逐位脚本](phase.py)核对源文件、四路输出以及 700 拍输入摘要，按原顺序执行综合。以 IR 中 48 个寄存器的层次名逐位追踪到实际 Q 引脚，拒绝重名归属或遗漏。四路在 [phase](../../../examples/rv32/PipeCore32.xdl#L27) 之外均有相同的 1319 个寄存器位。原来 1383 位中的 61 位被常量化或裁掉，包括 pending_cause 的高 28 位、csr.enables 中未实现的 29 位以及 csr.epc、csr.vector 各自的低两位。
+
+**差额来自同一个状态机由 3 位二进制改为 7 位独热编码。** Yosys 0.52 在两种 RTL 上识别 phase 并记录自动独热重编码，网表也有 onehot 属性。FRESH、OFFER、FETCH_WAIT、EXECUTE、DATA_WAIT、WRITEBACK、ENTER 依次对应 phase 的第 0、4、2、6、1、5、3 位。低三位的含义也随之变化。两种直接输出保留原有 3 位。详细编码、Q 引脚编号和其他寄存器位集合摘要见[归档](phase.json)。
+
+- 只给原脚本的 synth 增加 `-nofsm`，四路均为 1319 + 3 = 1322 个触发器。
+- 另在原脚本读入两种直接输出后加 `dffunmap -srst-only`，将同步复位拆成普通触发器和输入选择。RTLIL 的 phase 从 `$sdff` 变为 `$dff` 后也触发独热重编码，得到 1326。门级仍是三个单比特 `$_DFF_P_`，保持 1322。上述结论限本次输出和综合版本。
+
+原流程四组、关闭 FSM 四组和拆复位两组的映射网表都用相同的 700 拍重新验证。
 
 ## 复测
 
@@ -58,4 +69,5 @@
 python3 -m unittest discover -s experiments/r6b/traps -t .
 python3 -m experiments.r6b.traps --quick
 python3 -m experiments.r6b.traps --orc target/8b-orc/release/xdl --json /tmp/xdl-r6b-traps.json
+python3 -m experiments.r6b.traps.phase --json /tmp/xdl-r6b-phase.json
 ```
