@@ -1,12 +1,22 @@
 """Exercise logical library bindings through the public editor commands."""
 
+import os
+import subprocess
 import unittest
 
 from xdl_tools.editor.syntax import format_text, symbols
-from .test_server import span
+from . import COMPILER, EDITOR
+from .test_server import LspClient, span
 
 
 class LogicalNames(unittest.TestCase):
+    def test_reserved_key_segment_is_not_a_declaration(self):
+        source = ("import module as M\nimport common.module.util\n"
+                  "import fields.out as O\nimport std.bits as B\n"
+                  "module Top(in as:bit,out q:bit){drive q=as}")
+        names = symbols("file:///Top.xdl", source)
+        self.assertEqual([s["name"] for s in names], ["M", "util", "O", "B", "Top", "as", "q"])
+
     def test_format_and_symbols(self):
         source = ('import   common . math\nimport Trial\n'
                   'import core . // import ignored as hidden\n io   as  Pins\n'
@@ -24,3 +34,136 @@ class LogicalNames(unittest.TestCase):
                          ["math", "Trial", "Pins", "Old", "Top", "as", "q", "u"])
         self.assertEqual([s["location"]["range"] for s in names[:4]],
                          [span(0, 18, 22), span(1, 7, 12), span(3, 10, 14), span(4, 7, 10)])
+
+
+class LogicalWorkspace(LspClient):
+    def setUp(self):
+        super().setUp()
+        app = self.root / "app"
+        libs = self.root / "lib 目录"
+        app.mkdir()
+        libs.mkdir()
+        self.top = app / "Top.xdl"
+        self.entry = libs / "math.xdl"
+        self.trial = libs / "other.xdl"
+        self.leaf = libs / "Leaf.xdl"
+        self.source = ("import common.math\nmodule Top(in d:bit,out q:bit){\n"
+                       "inst u=math.Buffer(d=d)\ndrive q=u.q\n}\n")
+        self.buffer = ("import Trial\nmodule Buffer(in d:bit,out q:bit){\n"
+                       "inst v=Trial.Leaf(d=d)\ndrive q=v.q\n}\n")
+        self.top.write_text(self.source)
+        self.entry.write_text('library Arithmetic { export Buffer from "Buffer.xdl" }')
+        self.entry.with_name("Buffer.xdl").write_text(self.buffer)
+        self.trial.write_text('library Hardware { export Leaf from "Leaf.xdl" }')
+        self.leaf.write_text("module Leaf(in d:bit,out q:bit){\ndrive q=d\n}")
+        self.mappings = ('[libraries]\n"common.math"="../lib 目录/math.xdl"\n'
+                         'Trial="../lib 目录/other.xdl"\n')
+        self.manifest = app / "xdl.toml"
+        self.root_config = 'version=1\ntop="Top"\nsource="Top.xdl"\n'
+        self.manifest.write_text(self.root_config + self.mappings)
+
+    def test_repeatable_cli_and_unsaved_alias(self):
+        self.start("--library", f"common.math={os.path.relpath(self.entry)}",
+                   "--library", f"Trial={self.trial}")
+        a, b = self.top.as_uri(), self.leaf.as_uri()
+        self.open(a, self.source)
+        self.assertEqual(self.diagnostics(a, 1), [])
+        updated = self.source.replace("common.math", "common . math as M").replace("math.Buffer", "M.Buffer")
+        self.change(a, 2, {"text": updated})
+        self.assertEqual(self.diagnostics(a, 2), [])
+        doc = {"uri": a}
+        result = self.request("textDocument/documentSymbol", textDocument=doc)
+        self.assertEqual(result[0]["name"], "M")
+        self.assertEqual(result[0]["location"]["range"], span(0, 24, 25))
+        edit, = self.request("textDocument/formatting", textDocument=doc,
+                             options={"tabSize": 4, "insertSpaces": True})
+        self.assertTrue(edit["newText"].startswith("import common.math as M\n"))
+        self.open(b, self.leaf.read_text().replace("q=d", "q=missing"))
+        self.assertEqual(self.diagnostics(a, 2), [])
+        error, = self.diagnostics(b, 1)
+        self.assertEqual((error["code"], error["data"]["instance"]), ("E_NAME", "Top.u.v"))
+        self.assertEqual(error["range"], span(1, 8, 15))
+        self.change(b, 2, {"text": self.leaf.read_text()})
+        self.assertEqual((self.diagnostics(a, 2), self.diagnostics(b, 2)), ([], []))
+        self.shutdown()
+        self.assertEqual(self.top.read_text(), self.source)
+
+    def test_missing_key_cannot_discover_adjacent_file(self):
+        self.start()
+        (self.top.parent / "common").mkdir()
+        (self.top.parent / "common/math.xdl").write_text(self.entry.read_text())
+        self.open(self.top.as_uri(), self.source)
+        error, = self.diagnostics(self.top.as_uri(), 1)
+        self.assertEqual(error["code"], "E_IMPORT")
+        self.assertEqual(error["range"], span(0, 7, 18))
+        self.shutdown()
+
+    def test_duplicate_and_invalid_options(self):
+        key = f"common.math={self.entry}"
+        for args in (["--library", key, "--library", key],
+                     ["--project", self.manifest, "--library", key],
+                     ["--library", "bad..key=x.xdl"],
+                     ["--library", "key=x.txt"]):
+            with self.subTest(args=args):
+                proc = subprocess.run([*EDITOR, "lsp", "--compiler", COMPILER, *args],
+                                      input=b"", capture_output=True, timeout=8)
+                self.assertEqual((proc.returncode, proc.stdout), (2, b""))
+                self.assertNotIn(b"Traceback", proc.stderr)
+
+    def test_manifest_new_member_in_memory_and_rollback(self):
+        self.start("--project", self.manifest)
+        a, entry = self.top.as_uri(), self.entry.as_uri()
+        new = self.entry.with_name("Temp.xdl")
+        self.open(a, self.source)
+        self.assertEqual(self.diagnostics(a, 1), [])
+        self.open(entry, self.entry.read_text().replace("Buffer.xdl", "Temp.xdl"))
+        self.assertEqual(self.diagnostics(a, 1), [])
+        self.assertEqual(self.diagnostics(entry, 1)[0]["code"], "E_IO")
+        self.open(new.as_uri(), self.buffer)
+        for uri in (a, new.as_uri(), entry):
+            self.assertEqual(self.diagnostics(uri, 1), [])
+        self.close(new.as_uri())
+        self.assertEqual((self.diagnostics(new.as_uri()), self.diagnostics(a, 1)), ([], []))
+        self.assertEqual(self.diagnostics(entry, 1)[0]["code"], "E_IO")
+        self.close(entry)
+        self.assertEqual((self.diagnostics(entry), self.diagnostics(a, 1)), ([], []))
+        self.shutdown()
+        self.assertFalse(new.exists())
+
+    def package(self, child_owns):
+        package = self.root / "pkg"
+        package.mkdir()
+        self.manifest.write_text(self.root_config +
+                                 '[dependencies]\nchild={path="../pkg/xdl.toml",version="1.0.0"}\n'
+                                 + ("" if child_owns else self.mappings))
+        (package / "xdl.toml").write_text('version=1\ntop="Child"\nsource="Child.xdl"\n'
+                                         '[package]\nname="child"\nversion="1.0.0"\n'
+                                         + (self.mappings if child_owns else ""))
+        source = "module Top(in d:bit,out q:bit){inst u=Child(d=d) drive q=u.q}"
+        self.top.write_text(source)
+        child = package / "Child.xdl"
+        child.write_text(self.source.replace("Top", "Child") if child_owns else
+                         "module Child(in d:bit,out q:bit){drive q=d}")
+        return child
+
+    def test_parent_may_not_use_child_keys(self):
+        self.package(child_owns=True)
+        self.start("--project", self.manifest)
+        uri = self.top.as_uri()
+        self.open(uri, self.top.read_text())
+        self.assertEqual(self.diagnostics(uri, 1), [])
+        self.change(uri, 2, {"text": self.source})
+        self.assertEqual(self.diagnostics(uri, 2)[0]["code"], "E_IMPORT")
+        self.change(uri, 3, {"text": self.top.read_text()})
+        self.assertEqual(self.diagnostics(uri, 3), [])
+        self.shutdown()
+
+    def test_child_may_not_use_parent_keys(self):
+        child = self.package(child_owns=False)
+        self.start("--project", self.manifest)
+        uri = child.as_uri()
+        self.open(uri, self.source.replace("Top", "Child"))
+        self.assertEqual(self.diagnostics(uri, 1)[0]["code"], "E_IMPORT")
+        self.change(uri, 2, {"text": child.read_text()})
+        self.assertEqual(self.diagnostics(uri, 2), [])
+        self.shutdown()
