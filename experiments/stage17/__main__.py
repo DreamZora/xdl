@@ -39,7 +39,7 @@ def run(compiler, baseline, jobs):
         pending = pool.submit(regression, compiler)
         for arm in ("original", "trial") if baseline else ("original",):
             # Start the two large array simulations early, each in its own directory.
-            tasks = {top: pool.submit(project, compiler, top, arm == "trial")
+            tasks = {top: pool.submit(project, compiler, top, arm == "trial", jobs)
                      for top in reversed(SAMPLES)}
             report[arm] = tasks
         report["r8"] = pending.result()

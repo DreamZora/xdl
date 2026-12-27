@@ -1,0 +1,35 @@
+// Packet[11:10] is the destination. Sources must hold the entire packet until taken.
+module Fabric(
+    in clk: clock, in rst: bit, in offers: uint[3],
+    in a: uint[12], in b: uint[12], in c: uint[12], in ready: uint[3],
+    out present: uint[3], out item0: uint[12], out item1: uint[12],
+    out item2: uint[12], out taken: uint[3]
+) {
+    sync rising(clk) reset high(rst) {
+        inst pair = Merge(clk = clk, rst = rst,
+            left_valid = bit_at(offers, 0), left_data = a,
+            right_valid = bit_at(offers, 1), right_data = b,
+            ready = core.take_left)
+        let local = slice(core.packet, 11, 10) == 0
+        inst core = Merge(clk = clk, rst = rst,
+            left_valid = pair.active, left_data = pair.packet,
+            right_valid = bit_at(offers, 2), right_data = c,
+            ready = local ? zero.ready_in : transit.ready_in)
+        inst zero = XStored[W = 12](clk = clk, rst = rst, valid_in = core.active & local,
+            data_in = core.packet, ready_out = bit_at(ready, 0))
+        let east = bit_at(transit.data_out, 11)
+        inst transit = XStored[W = 12](clk = clk, rst = rst, valid_in = core.active & !local,
+            data_in = core.packet, ready_out = east ? two.ready_in : one.ready_in)
+        inst one = XStored[W = 12](clk = clk, rst = rst, valid_in = transit.valid_out & !east,
+            data_in = transit.data_out, ready_out = bit_at(ready, 1))
+        inst two = XStored[W = 12](clk = clk, rst = rst, valid_in = transit.valid_out & east,
+            data_in = transit.data_out, ready_out = bit_at(ready, 2))
+
+        // Empty stored slots retain data. All three external ports promise zero.
+        drive present = cat(two.valid_out, cat(one.valid_out, zero.valid_out))
+        drive item0 = zero.valid_out ? zero.data_out : 0
+        drive item1 = one.valid_out ? one.data_out : 0
+        drive item2 = two.valid_out ? two.data_out : 0
+        drive taken = cat(core.take_right, cat(pair.take_right, pair.take_left))
+    }
+}

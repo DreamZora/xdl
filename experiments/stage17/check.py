@@ -1,4 +1,5 @@
 """Replay every defined output pin. A missing idle value is a mismatch."""
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ from ..stage7d.measure import digest as file_hash
 from ..stage8b.hardware.audit import direct, mapped, shape
 from ..stage8b.storage.oracle import Case
 from ..stage8b.system_hw.bench import replay
-from ..syntax.verify_rtl import ROOT, check_language, run, yosys_read
+from ..syntax.verify_rtl import ROOT, run, yosys_read
 from . import SAMPLES, TARGETS, original
 
 
@@ -71,8 +72,10 @@ def inject(work, cmd, case, name):
         source.write_text(text)
 
 
-def hardware(work, cmd, case, ports, target):
-    code = success(invoke(work, cmd, "--emit", target, timeout=90)).encode()
+def hardware(folder, cmd, case, ports, target):
+    code = success(invoke(folder, cmd, "--emit", target, timeout=90)).encode()
+    work = folder / target
+    work.mkdir()
     rtl = target in ("sv", "v")
     source = work / (f"input.{target}" if rtl else "input.il")
     source.write_bytes(code)
@@ -101,15 +104,15 @@ def hardware(work, cmd, case, ports, target):
     check_ports(flat, ports.inputs, ports.outputs)
     counts = mapped(dict(cells={k: c for k, c in flat["cells"].items() if c["type"] != "$scopeinfo"}))
     if not rtl:
-        check_language(work, "v", "raw")
-    check_language(work, "v", "mapped")
+        run(work, "iverilog", "-g2001", "-tnull", "raw.v", timeout=240)
+    run(work, "iverilog", "-g2001", "-tnull", "mapped.v", timeout=240)
     bench = SimpleNamespace(ports=ports, rows=case.rows)
     replay(source if rtl else work / "raw.v", bench)
     replay(work / "mapped.v", bench)
     return dict(sha256=sha256(code).hexdigest(), bytes=len(code), **counts)
 
 
-def project(compiler, top, rewrite):
+def project(compiler, top, rewrite, workers=1):
     with TemporaryDirectory(prefix="xdl-17-") as folder:
         work = Path(folder)
         case = original(work, top)
@@ -135,7 +138,9 @@ def project(compiler, top, rewrite):
         if sources(work) != files:
             raise ValueError("a mutation leaked into the hardware comparison")
         print(top, "trial" if rewrite else "original", len(case.rows), "samples + faults", flush=True)
-        hw = {target: hardware(work, cmd, case, ports, target) for target in TARGETS}
+        with ThreadPoolExecutor(max_workers=workers if top == "Conv" else 1) as pool:
+            tasks = {t: pool.submit(hardware, work, cmd, case, ports, t) for t in TARGETS}
+            hw = {t: task.result() for t, task in tasks.items()}
         return dict(samples=len(case.rows), inputs=ports.inputs, outputs=ports.outputs,
                     vectors=sha256(vectors.encode()).hexdigest(), pins=sha256(raw.encode()).hexdigest(),
                     sources=files, migration=changes, faults=tests, hardware=hw)
@@ -143,11 +148,12 @@ def project(compiler, top, rewrite):
 
 def regression(compiler):
     with TemporaryDirectory(prefix="xdl-17-r8-") as folder:
-        data = replay_r8(compiler, None, Path(folder))
+        work = Path(folder)
+        data = replay_r8(compiler, None, work)
+        traces = {k: file_hash(work / k / "events.jsonl") for k in ("handoff", "off", "paused")}
     pinned = json.loads((ROOT / "experiments/r8/results.json").read_bytes())
     del pinned["engines"]["orc"]
-    if data != pinned:
+    if digest(data) != digest(pinned):
         raise ValueError("R8 differs from the archived interpreter, session or pin results")
-    cases = {name: c["pins"]["trace_sha256"] for name, c in data["cases"].items()}
     faults = [row for row in data["edits"] if "rejected" in row]
-    return dict(report=digest(data), pins=cases, edits=len(data["edits"]), faults=faults)
+    return dict(report=digest(data), events=traces, edits=len(data["edits"]), faults=faults)

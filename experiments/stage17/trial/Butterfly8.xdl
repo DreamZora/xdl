@@ -1,0 +1,13 @@
+// One real lane, with a shared scaling policy for sum and difference.
+module Butterfly8(
+    in a: uint[8], in b: uint[8], in half: bit,
+    out plus: uint[8], out minus: uint[8], out clipped: bit
+) {
+    inst x = XExtend[W = 8, E = 1](data_in = a)
+    inst y = XExtend[W = 8, E = 1](data_in = b)
+    inst add_lane = Narrow8(value = x.sign_ext +% y.sign_ext, half = half)
+    inst sub_lane = Narrow8(value = x.sign_ext -% y.sign_ext, half = half)
+    drive plus = add_lane.result
+    drive minus = sub_lane.result
+    drive clipped = add_lane.clipped | sub_lane.clipped
+}
