@@ -1,0 +1,55 @@
+{
+  "crc": "3d870ff3",
+  "logs": {
+    "fpga": {
+      "stages": {
+        "dots": 367500,
+        "feedback_mismatches": 0,
+        "final_count": 2100,
+        "final_mismatches": 0,
+        "first_cacc": null,
+        "sums": 367500
+      },
+      "transfers": {
+        "crc": "3d870ff3",
+        "first": null,
+        "mismatches": 0,
+        "reads": 9848,
+        "sha256": "4e155cdf0424bb240a6fd0700cde8c3a8c701dc946b507d60ce7ea313737db90",
+        "writes": 336
+      }
+    },
+    "obs": {
+      "stages": {
+        "dots": 367500,
+        "feedback_mismatches": 364698,
+        "final_count": 2100,
+        "final_mismatches": 2100,
+        "first_cacc": {
+          "actual": 13979,
+          "expected": -16851,
+          "k": 0,
+          "lane": 0,
+          "signal": "in_op",
+          "tick": 56904,
+          "x": 0,
+          "y": 1
+        },
+        "sums": 367500
+      },
+      "transfers": {
+        "crc": "532dc722",
+        "first": {
+          "actual": 128,
+          "address": "0x80000005",
+          "expected": 127
+        },
+        "mismatches": 939,
+        "reads": 9848,
+        "sha256": "77b7bf92ef4b078043386d1790550c2c0ba862377184f9112769bb9f76379ecd",
+        "writes": 336
+      }
+    }
+  },
+  "sha256": "4e155cdf0424bb240a6fd0700cde8c3a8c701dc946b507d60ce7ea313737db90"
+}
