@@ -1,0 +1,247 @@
+{
+  "baseline": {
+    "samples": 744,
+    "scan": 256
+  },
+  "compiler_sha256": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "program": {
+    "cpu": {
+      "busy": [
+        42,
+        42
+      ],
+      "commits": 2655,
+      "exit": 1,
+      "results": 700,
+      "transfers": 4488,
+      "uart": [
+        49,
+        50
+      ],
+      "uart_wait": [
+        0,
+        0
+      ]
+    },
+    "device_transactions": 964,
+    "exit_edge": 34906,
+    "jobs": [
+      {
+        "ack": 17122,
+        "done": 5128,
+        "inputs": 486,
+        "last_input": 5078,
+        "last_read": 17056,
+        "last_store": 5123,
+        "load": 175,
+        "name": "mixed",
+        "results": 175,
+        "stalls": 172,
+        "start": 2962
+      },
+      {
+        "ack": 34324,
+        "done": 22330,
+        "inputs": 486,
+        "last_input": 22280,
+        "last_read": 34258,
+        "last_store": 22325,
+        "load": 17377,
+        "name": "probe",
+        "results": 175,
+        "stalls": 172,
+        "start": 20164
+      }
+    ],
+    "scan": 1024,
+    "uart": "12"
+  },
+  "projects": {
+    "basic": {
+      "images": {
+        "CODE": "52f12f25c6e8961e41f3e36d3c98c9f132b80330ea8316b11967a0a799e7068f",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "305573a11e332b167bf80bd218e4c0bd80f7f3f3139cfe0c96f20eb442db89b5",
+      "outputs": {
+        "ir": "35b4774aa5db62466444f6baec318b423f6806955412aec59fb0a72c774b5e25",
+        "map": "0263c957b54930786057bdbfd823fbae79f391214cdc24df411df2884e45f085",
+        "sv": "c72cd34c2dca781c32c40175aaa4647e81fce4a39dda103c3ddc7e82da007fbd",
+        "v": "37585a0724667fa7c445defac60e222c022a0f175c874ac14b827733dd906a06"
+      },
+      "trace_sha256": "6e2d4f825a7a1f2907f23addfc156c8764ac55e9adddf8f7d9e0dea3d476faeb"
+    },
+    "both": {
+      "images": {
+        "CODE": "113fa4e9e4551612f7eeff3a97724c0980d597eecd57b927a09b4ea76cb298f2",
+        "DATA": "ef2b655494c31eea3265fb3edc2551f246e09b9ab89fa064545c0859650f0cbc"
+      },
+      "manifest_sha256": "d98f97e0a298b0b8c24eb04c2d62a65f2e01427dc074540f5b4ae83ca6875b6a",
+      "outputs": {
+        "ir": "fc244efa9531b650f9f713326657fc9e8b30545f8061bd5479b7b50c3493c169",
+        "map": "e2473ae835f724c87e2ecd3f1e08252e4ba62e40ab046755edcbe1a2e3eeb474",
+        "sv": "156fddac737319d09d5aadb00382d1916c72e0b0d02fffcee6a7c28a9c0db2b3",
+        "v": "1e414a7dff49b25c7ded6a2abf4e9cd7c679e4cb49be1f152b5b75b831c890e2"
+      },
+      "trace_sha256": "2a762caf49735cf76018c02836a70f64969c9ba55cccbeebe6ce39479f3ea3f2"
+    },
+    "data": {
+      "images": {
+        "CODE": "5199a94350b862d9f04a954831a6f6a1cc37f1ca530cb260d4f43030437cf1b2",
+        "DATA": "ef2b655494c31eea3265fb3edc2551f246e09b9ab89fa064545c0859650f0cbc"
+      },
+      "manifest_sha256": "6fdb825c4110c113a8ff9c9fd8ff702be2eab23fb53fcb79053f6e37a91f8862",
+      "outputs": {
+        "ir": "2cf68aa8fd542f1af5f92fc9e293c287df2c2a634f8b0d74c2497722738fb20a",
+        "map": "a9675697d65bd0d8d44047a529a94a6ff010521ee2dc90dad833c179904e5b97",
+        "sv": "cf3f9d619a43240f13e092c90883d596faac1b49a3549daed72714cedbe152bc",
+        "v": "7eadd663401a329819f36b9425d791a9ab9ba10ca010d2a7ec0cbfcd0f9ea400"
+      },
+      "trace_sha256": "c00b8670cae050f4ce4aff54b3dc2a52b6356f6c0acf67bca3ef471e93498cbd"
+    },
+    "poll": {
+      "images": {
+        "CODE": "5199a94350b862d9f04a954831a6f6a1cc37f1ca530cb260d4f43030437cf1b2",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "manifest_sha256": "ba09bd546925444e110beace3e885996883f28a5794e33b9f7c150276558aa57",
+      "outputs": {
+        "ir": "259e015ffb93dc9850dff8829f06900b101cd9affe728b88b8f46aad176b76a6",
+        "map": "22b0ab3e545dfe760db45dd23c7833dacbb61dea8eb82a49fe675f4e4ca99051",
+        "sv": "1aeb3589b46f4b1045cbfecfcd0e173f40b524bd5b9a94c202e73fedc5bb95d7",
+        "v": "e04b683e259c399efce2dc191678d20aa225c7d36fa29bfa6d5a719e7567edf2"
+      },
+      "trace_sha256": "99aac7e8efe74cd2a7171681e4e7c3cddffe1f9deb00f9023410221de7d72707"
+    }
+  },
+  "steps": [
+    {
+      "label": "basic",
+      "rebuilt": [
+        "Alu32",
+        "ApbGpio",
+        "ApbPwm",
+        "ApbTimer",
+        "ApbUart",
+        "AxiApb",
+        "AxiBridge$CLEAR_WORD$1025",
+        "AxiInbox",
+        "BootRom",
+        "BusGrant$MODE$1",
+        "Core32",
+        "CoreAxi",
+        "CoreFabric",
+        "Decode32",
+        "Fabric",
+        "Fifo2$W$8",
+        "Imm32",
+        "Lane32",
+        "Mcu",
+        "NativeMcu",
+        "RegFile",
+        "ScratchRam",
+        "UartTx$DIV$4"
+      ],
+      "reused": 0
+    },
+    {
+      "label": "poll",
+      "rebuilt": [
+        "Accumulate",
+        "Array4",
+        "BootRom",
+        "Controller4",
+        "ConvDevice",
+        "ConvEngine",
+        "CoreFabric",
+        "Fabric",
+        "Input4",
+        "Mul8",
+        "Pe",
+        "PollSoc",
+        "Quant",
+        "ReConv",
+        "Result4",
+        "ScratchRam",
+        "TileQueue",
+        "TinyTpu",
+        "Writeback"
+      ],
+      "reused": 14
+    },
+    {
+      "label": "data",
+      "rebuilt": [
+        "PollSoc",
+        "ScratchRam"
+      ],
+      "reused": 31
+    },
+    {
+      "label": "both",
+      "rebuilt": [
+        "BootRom",
+        "PollSoc"
+      ],
+      "reused": 31
+    },
+    {
+      "diagnostic": {
+        "code": "E_IMAGE",
+        "event": null,
+        "instance": "PollSoc.scratch",
+        "message": "image DATA: expected one hexadecimal word in ScratchRam {} in instance PollSoc.scratch called from PollSoc.xdl:118:14",
+        "params": {},
+        "primary": {
+          "column": 1,
+          "end_column": 2,
+          "file": "data.hex",
+          "line": 1024
+        },
+        "secondary": {
+          "column": 45,
+          "end_column": 49,
+          "file": "ScratchRam.xdl",
+          "line": 19
+        }
+      },
+      "label": "invalid"
+    },
+    {
+      "label": "both",
+      "rebuilt": [],
+      "reused": 33
+    },
+    {
+      "label": "data",
+      "rebuilt": [
+        "BootRom",
+        "PollSoc"
+      ],
+      "reused": 31
+    },
+    {
+      "label": "poll",
+      "rebuilt": [
+        "PollSoc",
+        "ScratchRam"
+      ],
+      "reused": 31
+    },
+    {
+      "label": "basic",
+      "rebuilt": [
+        "ApbGpio",
+        "ApbPwm",
+        "ApbTimer",
+        "BootRom",
+        "CoreFabric",
+        "Fabric",
+        "Mcu",
+        "NativeMcu",
+        "ScratchRam"
+      ],
+      "reused": 14
+    }
+  ]
+}
