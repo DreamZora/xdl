@@ -146,7 +146,10 @@ def symbols(uri: str, text: str) -> list[dict]:
     lines = text.split("\n")
     tokens = list(_tokens(lines))
     names = [word for word, *_ in tokens] + ["", ""]
-    imports = {ref.local for ref in header(text).references if ref.local} if names[0] == "import" else set()
+    imports = set()
+    if names[0] == "import":
+        imports = {ref.local for ref in header(text).references if ref.local}
+    last_binding = max((token[1:] for token in imports), default=(-1, -1))
     result = []
     module = block = ""
     depth = 0
@@ -160,6 +163,10 @@ def symbols(uri: str, text: str) -> list[dict]:
             if depth <= 1:
                 block = ""
         if not i or not re.fullmatch(IDENT, name):
+            continue
+        # A reserved word can occur in a key (e.g. module as M). Within
+        # the import list only the local binding token is a declaration.
+        if (row, start) <= last_binding and tokens[i] not in imports:
             continue
         kind = names[i - 1]
         if depth == 0 and names[i + 1:i + 3] == [":", "pos"]:
