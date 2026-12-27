@@ -1,0 +1,83 @@
+// One aligned word per upstream transfer, one outstanding word downstream.
+module WordCache(
+    in clk: clock, in rst: bit, in i_on: bit,
+    in req_valid: bit, out req_ready: bit, in fetch: bit,
+    in addr: uint[32], in write_en: bit, in req_data: uint[32],
+    out rsp_valid: bit, in rsp_ready: bit, out rsp_error: bit, out rsp_data: uint[32],
+    out m_req_valid: bit, in m_req_ready: bit, out m_fetch: bit,
+    out m_addr: uint[32], out m_write_en: bit, out m_req_data: uint[32],
+    in m_rsp_valid: bit, out m_rsp_ready: bit, in m_rsp_error: bit, in m_rsp_data: uint[32]
+) {
+    const IDLE = 0
+    const SEND = 1
+    const WAIT = 2
+    const REPLY = 3
+    const PASS = 0
+    const FILL = 1
+
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[3] = 0
+        reg mode: uint[2] = 0
+        reg address: uint[32] = 0
+        reg payload: uint[32] = 0
+        reg writing: bit = 0
+        reg code: bit = 0
+        reg beat: uint[2] = 0
+        reg temp0: uint[32] = 0
+        reg temp1: uint[32] = 0
+        reg temp2: uint[32] = 0
+        reg reply: uint[32] = 0
+        reg failed: bit = 0
+
+        let idle = phase == IDLE
+        let take = idle & req_valid
+        let offering = phase == SEND
+        let awaiting = phase == WAIT
+        let accepted = awaiting & m_rsp_valid
+        let last = beat == 3
+        let active_addr = idle ? addr : address
+        let base = slice(active_addr, 31, 4)
+        let index = slice(active_addr, 3, 2)
+        let bank = bit_at(active_addr, 4) ^ bit_at(active_addr, 6)
+        let fill = accepted & !m_rsp_error & (mode == FILL)
+        let publish = fill & last
+        let rom = slice(addr, 31, 10) == 2097152
+        let cached = i_on & fetch & rom & !write_en
+
+        inst i0 = CacheLine(clk = clk, rst = rst, base = base, index = index,
+                            install = publish & !bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data)
+        inst i1 = CacheLine(clk = clk, rst = rst, base = base, index = index,
+                            install = publish & bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data)
+        let hit = cached & (bank ? i1.match : i0.match)
+        let selected = bank ? i1.data : i0.data
+        let loaded = index == 0 ? temp0 : index == 1 ? temp1 : index == 2 ? temp2 : m_rsp_data
+        let complete = accepted & (m_rsp_error | (mode == PASS) | publish)
+
+        next phase = take ? (hit ? REPLY : SEND) :
+                     (offering & m_req_ready) ? WAIT :
+                     accepted ? (complete ? REPLY : SEND) :
+                     ((phase == REPLY) & rsp_ready) ? IDLE : phase
+        next mode = take ? (cached ? FILL : PASS) : mode
+        next address = take ? addr : address
+        next payload = take ? req_data : payload
+        next writing = take ? write_en : writing
+        next code = take ? fetch : code
+        next beat = take ? 0 : (accepted & !complete) ? beat +% 1 : beat
+        next temp0 = (fill & (beat == 0)) ? m_rsp_data : temp0
+        next temp1 = (fill & (beat == 1)) ? m_rsp_data : temp1
+        next temp2 = (fill & (beat == 2)) ? m_rsp_data : temp2
+        next reply = (take & hit) ? selected : complete ? (publish ? loaded : m_rsp_data) : reply
+        next failed = take ? 0 : complete ? m_rsp_error : failed
+
+        drive req_ready = idle
+        drive rsp_valid = phase == REPLY
+        drive rsp_error = (phase == REPLY) & failed
+        drive rsp_data = ((phase == REPLY) & !failed & !writing) ? reply : 0
+        drive m_req_valid = offering
+        drive m_addr = offering ? ((mode == PASS) ? address : cat(base, cat(beat, beat & 0))) : 0
+        drive m_fetch = offering & code
+        drive m_write_en = offering & writing
+        drive m_req_data = (offering & writing) ? payload : 0
+        drive m_rsp_ready = awaiting
+    }
+}

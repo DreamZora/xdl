@@ -1,0 +1,25 @@
+// One atomic 16-byte line. Tag includes the index so the caller can hash it.
+module CacheLine(
+    in clk: clock, in rst: bit, in base: uint[28], in index: uint[2],
+    in install: bit, in a: uint[32], in b: uint[32], in c: uint[32], in d: uint[32],
+    out match: bit, out data: uint[32]
+) {
+    sync rising(clk) reset high(rst) {
+        reg valid: bit = 0
+        reg tag: uint[28] = 0
+        reg word0: uint[32] = 0
+        reg word1: uint[32] = 0
+        reg word2: uint[32] = 0
+        reg word3: uint[32] = 0
+
+        next valid = valid | install
+        next tag = install ? base : tag
+        next word0 = install ? a : word0
+        next word1 = install ? b : word1
+        next word2 = install ? c : word2
+        next word3 = install ? d : word3
+
+        drive match = valid & (base == tag)
+        drive data = index == 0 ? word0 : index == 1 ? word1 : index == 2 ? word2 : word3
+    }
+}
