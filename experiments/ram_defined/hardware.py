@@ -6,7 +6,7 @@ from ..round3.scaling import ports
 from ..round3.scaling.hardware import compare
 from ..stage5.runner import edit
 from ..stage7a.runner import check_ports
-from ..stage8b.hardware.audit import direct, mapped, shape
+from ..stage8b.hardware.audit import direct, flops, mapped, shape
 from ..stage8b.storage.oracle import Case
 from ..stage8b.system_hw.bench import bench
 from ..syntax.check import packed
@@ -53,6 +53,21 @@ def check_raw(case, module, target, initial):
         shape(case, data, initial)
 
 
+def check_log_ports(work, target):
+    """Retain the original before-sharing checks alongside the new visibility bit."""
+    modules = json.loads((work / "ports.json").read_text())["modules"]
+    if set(modules) != {"ScaleLog", "Strip$W$4"}:
+        raise ValueError("wrong log hierarchy")
+    cells = [c for m in modules.values() for c in m["cells"].values()]
+    memories = sorted(tuple(int(c["parameters"][key], 2)
+                            for key in ("SIZE", "WIDTH", "RD_PORTS", "WR_PORTS"))
+                      for c in cells if c["type"] == "$mem_v2")
+    writes = 8 if target in ("sv", "v") else 1
+    expected = [] if target == "gates" else [(1, 1, 1, 1), (16, 8, 1, writes)]
+    if memories != expected or flops(cells) != (179 if target == "gates" else 50):
+        raise ValueError(f"wrong storage before sharing: {memories}, {flops(cells)} FFs")
+
+
 def synthesize(work, case, target, text, initial):
     if target in ("sv", "v"):
         write_dut(work, text, target)
@@ -64,8 +79,12 @@ def synthesize(work, case, target, text, initial):
         read = "read_rtlil dut.il"
         inspect = "write_verilog -noattr raw.v"
         raw = "raw.v"
+    ports_check = ""
+    if case.top == "ScaleLog":
+        ports_check = "opt_clean; memory_collect; write_json ports.json; design -load source;"
     run(work, "yosys", "-q", "-p",
         f"{read}; hierarchy -check -top {case.top}; check -assert; design -save source; "
+        f"{ports_check} "
         f"{inspect}; check -assert; write_json raw.json; design -load source; "
         f"synth -top {case.top} -flatten -noabc; check -assert; scc -expect 0; "
         "select -assert-none t:$mem*; write_json mapped.json; write_verilog -noattr mapped.v")
@@ -75,6 +94,8 @@ def synthesize(work, case, target, text, initial):
     modules = json.loads((work / "raw.json").read_text())["modules"]
     if case.top == "Ram" and set(modules) != {"Ram"}:
         raise ValueError("unexpected RAM hierarchy")
+    if case.top == "ScaleLog":
+        check_log_ports(work, target)
     check_raw(case, modules[case.top], target, initial)
     final = json.loads((work / "mapped.json").read_text())["modules"][case.top]
     inputs, outputs = case.ports

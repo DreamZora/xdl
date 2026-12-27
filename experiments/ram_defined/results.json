@@ -1,0 +1,159 @@
+{
+  "bit": {
+    "empty": {
+      "after": {
+        "bits": "000000",
+        "enabled_flops": 0
+      },
+      "before": {
+        "bits": "000000",
+        "enabled_flops": 1
+      }
+    },
+    "unwritten": {
+      "after": {
+        "bits": "000000",
+        "enabled_flops": 0
+      },
+      "before": {
+        "bits": "xxxxx0",
+        "enabled_flops": 1
+      }
+    },
+    "variable": {
+      "after": {
+        "bits": "xxxxx0",
+        "enabled_flops": 1
+      },
+      "before": {
+        "bits": "xxxxx0",
+        "enabled_flops": 1
+      }
+    }
+  },
+  "compiler": "e35db8f04960c0ca832c385a8aaf99c1ac75fd022a65008aa45ea4e27f2fa93a",
+  "image_only": {
+    "gates": {
+      "mapped": "0xxxxxxxx",
+      "raw": "xxxxxxxxx",
+      "remaining_matches": 227
+    },
+    "rtlil": {
+      "mapped": "0xxxxxxxx",
+      "raw": "xxxxxxxxx",
+      "remaining_matches": 227
+    },
+    "sv": {
+      "mapped": "0xxxxxxxx",
+      "raw": "xxxxxxxxx",
+      "remaining_matches": 227
+    },
+    "v": {
+      "mapped": "0xxxxxxxx",
+      "raw": "xxxxxxxxx",
+      "remaining_matches": 227
+    }
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "lost": {
+    "first": [
+      4,
+      "after",
+      "history",
+      "00001111",
+      "00000111"
+    ],
+    "hardware": {
+      "gates": {
+        "cells": 546,
+        "flops": 141
+      },
+      "rtlil": {
+        "cells": 600,
+        "flops": 141
+      },
+      "sv": {
+        "cells": 600,
+        "flops": 141
+      },
+      "v": {
+        "cells": 600,
+        "flops": 141
+      }
+    },
+    "samples": 2807,
+    "trace": "cd44bc2612c30ad9781f719a673380b39263ac438b1d367a800b568d1b5c56dc"
+  },
+  "widths": {
+    "W17/D5": {
+      "hardware": {
+        "gates": {
+          "cells": 172,
+          "flops": 49
+        },
+        "rtlil": {
+          "cells": 170,
+          "flops": 49
+        },
+        "sv": {
+          "cells": 170,
+          "flops": 49
+        },
+        "v": {
+          "cells": 170,
+          "flops": 49
+        }
+      },
+      "image": "aeec6cd696078c273d36ddb33500d5af1aeac51b1b65a725363f3ae5728dd8c6",
+      "samples": 120,
+      "trace": "1293f1a8cf043595e1ddbbd44102a503749ecf5b545f8b3b43d12e838ecbf8dd"
+    },
+    "W65/D3": {
+      "hardware": {
+        "gates": {
+          "cells": 108,
+          "flops": 33
+        },
+        "rtlil": {
+          "cells": 111,
+          "flops": 33
+        },
+        "sv": {
+          "cells": 111,
+          "flops": 33
+        },
+        "v": {
+          "cells": 111,
+          "flops": 33
+        }
+      },
+      "image": "f456c1ffc6a33cd5dae1ca90cf499aadeabb167b9e687175a8fc62476833374c",
+      "samples": 114,
+      "trace": "849e384b46c22d2c22538eef82e827a379d5e82a773f901efade01210ac06e64"
+    },
+    "W9/D1": {
+      "hardware": {
+        "gates": {
+          "cells": 55,
+          "flops": 17
+        },
+        "rtlil": {
+          "cells": 56,
+          "flops": 17
+        },
+        "sv": {
+          "cells": 48,
+          "flops": 17
+        },
+        "v": {
+          "cells": 48,
+          "flops": 17
+        }
+      },
+      "image": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "samples": 110,
+      "trace": "8042de695e067b30c5c452d0dfe747034aced4422a9cf2e12615d913177e1f04"
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}

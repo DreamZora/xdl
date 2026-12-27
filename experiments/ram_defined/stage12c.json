@@ -1,0 +1,1885 @@
+{
+  "channels": {
+    "storage/async_fifo": {
+      "gates": "113be9dba22cd910af4977627e5a60524bfd9bbdba3c57b0f2a9f924e2438a05",
+      "ir": "dedcf8bfee7efc8e5b1ba01ff52c820e6c16fae3a1508d99283c9793543c25b0",
+      "netmap": "8dbc2060af4001551ef02c1a0d8bdefc4729c56484ecf04dc7962ccec060c8a9",
+      "rtlil": "aeab6caadd2238562fdb4b95e509ad299920d55e87739a87b115017679eabe87",
+      "sv": "c59329de48f2f5f6f227ab296e2c4a73faa23453efad4b1e4378ba9eb888aeda",
+      "v": "029938c4f2ab4584adb21152dadc89440f710c8beb5cd35adeac2638794301d0"
+    },
+    "storage/event": {
+      "gates": "a2afa3621fb452088f183093800afdc51fdf7601435809d3189b8295a833a7fe",
+      "ir": "25a37911efe6bf59bd2983ad314cea6973c9cec42fa3c63374863d2a4cfd16bd",
+      "netmap": "75fea5653116cbc5acfb5919580770f185de1c7a71c2d68f74e466c453779061",
+      "rtlil": "265e19ab289f6c90138a64844f2f13313f0655195b89c4c3b6bcb3cd3a3232be",
+      "sv": "e4ead1f958966c8c64618e070d905216caf7ba9ddbd4342b9ab4967cad13a31c",
+      "v": "af5effd0a2028969b0aab3a1a8d427e3bab32ff2c3a045411945e210db2214cf"
+    }
+  },
+  "compilers": {
+    "baseline": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+    "candidate": "4525c85afa491e71c7380bd846de843a058507826cc16a26ce3a597c81be706f",
+    "compiler": "e35db8f04960c0ca832c385a8aaf99c1ac75fd022a65008aa45ea4e27f2fa93a",
+    "orc": "fa1f8056531e5da462596e2b3cf7d2f6cb837bed67bf8ace68d53fde0a6914c3"
+  },
+  "explicit": {
+    "log": {
+      "hardware": {
+        "gates": {
+          "mapped": {
+            "cells": 596,
+            "flops": 158
+          },
+          "raw_cells": {
+            "$_AND_": 4,
+            "$_DFFE_PP_": 129,
+            "$_MUX_": 275,
+            "$_NOT_": 20,
+            "$_OR_": 48,
+            "$_SDFF_PP0_": 8,
+            "$_XOR_": 67,
+            "Strip$W$4": 1
+          }
+        },
+        "rtlil": {
+          "mapped": {
+            "cells": 650,
+            "flops": 158
+          },
+          "raw_cells": {
+            "$and": 3,
+            "$eq": 1,
+            "$lt": 2,
+            "$mem_v2": 2,
+            "$mux": 5,
+            "$not": 2,
+            "$sdff": 1,
+            "Strip$W$4": 1
+          }
+        },
+        "sv": {
+          "mapped": {
+            "cells": 650,
+            "flops": 158
+          },
+          "raw_cells": {
+            "$logic_and": 9,
+            "$logic_not": 1,
+            "$mem_v2": 2,
+            "$mux": 20,
+            "$sdff": 1,
+            "Strip$W$4": 1
+          }
+        },
+        "v": {
+          "mapped": {
+            "cells": 650,
+            "flops": 158
+          },
+          "raw_cells": {
+            "$logic_and": 9,
+            "$logic_not": 1,
+            "$mem_v2": 2,
+            "$mux": 20,
+            "$sdff": 1,
+            "Strip$W$4": 1
+          }
+        }
+      },
+      "outputs": {
+        "gates": "4aed194844019a7b5e3c40855f1170f507522f21f13590130fb0c7faf2078a82",
+        "ir": "e82ca7785830d86f78ba41f30515b51fb20a29135ebaface58d128bab5caa69a",
+        "netmap": "019074c406656356bbc2292fa232db32521e81c566c3ab22f27c5ba4d44a0207",
+        "rtlil": "841564a467728e1171149a87d485de5888f40fb1ff87f1c503b240d3c8636f8c",
+        "sv": "da42d8015da5d67f3d6b0f53c4186955c58da83139e9b92908acccc6f27e7f12",
+        "v": "4727bf26679a95ef7b0d6a235a8967b2908155aab09467fd57fb16f9f46cb6bd"
+      },
+      "samples": 2807,
+      "sources": {
+        "ScaleLog.xdl": "8d3204bbf4adf83708662dce14791284e741f2b4b5bc48b7c7ec3c47cdcbd8e0",
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "trace": "d214931ea421098fff09402da36724a4c406b9618d9023e5ede1dfa673395ff1"
+    },
+    "quant": {
+      "hardware": {
+        "gates": {
+          "mapped": 422,
+          "raw": 1058,
+          "sha256": "fa40e241b807ac94a03dde927a1559aee8fc6639305c5a669ba2545e27e18469"
+        },
+        "rtlil": {
+          "mapped": 720,
+          "raw": 26,
+          "sha256": "aae9eb1e69ea5d3f092a28bd8694fa6d76256d3a85b927cad3a6df724c7686ab"
+        },
+        "sv": {
+          "mapped": 720,
+          "raw": 23,
+          "sha256": "c1c87dfea7564c03802171b26e7ccaa9c96699067a61582c14c34b7e1b16c7e4"
+        },
+        "v": {
+          "mapped": 720,
+          "raw": 23,
+          "sha256": "31942a4fafd568475c8dd20896ea2e12d817665dbdbd30ced93dabc56fd3c304"
+        }
+      },
+      "nodes": 84,
+      "outputs": {
+        "gates": "fa40e241b807ac94a03dde927a1559aee8fc6639305c5a669ba2545e27e18469",
+        "ir": "66b17a2cb2c3848c5b905712f53d99696a18bf27f2dde2edc7442e19e2e0bb87",
+        "netmap": "cb87d3cb098bcb38db6016a8b4ed02f4f71d7506a7019149f343b212b6118199",
+        "rtlil": "aae9eb1e69ea5d3f092a28bd8694fa6d76256d3a85b927cad3a6df724c7686ab",
+        "sv": "c1c87dfea7564c03802171b26e7ccaa9c96699067a61582c14c34b7e1b16c7e4",
+        "v": "31942a4fafd568475c8dd20896ea2e12d817665dbdbd30ced93dabc56fd3c304"
+      },
+      "samples": 14192,
+      "source": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+      "vectors": "d3ab998ff73a825da549db070fa04d8793ea042fbe5c59116945e71f339e89dd"
+    },
+    "ram": {
+      "W8/128/primed=False": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 108,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$_AND_": 6,
+              "$_DFFE_PP_": 25,
+              "$_MUX_": 84,
+              "$_NOT_": 7,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 8,
+              "$_XOR_": 11
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$and": 4,
+              "$eq": 1,
+              "$lt": 4,
+              "$mem_v2": 2,
+              "$mux": 7,
+              "$not": 2,
+              "$sdff": 1
+            }
+          },
+          "sv": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 22,
+              "$sdffe": 1
+            }
+          },
+          "v": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 22,
+              "$sdffe": 1
+            }
+          }
+        },
+        "outputs": {
+          "gates": "eff0b58fc62f436c6831f1cf84798a1de9f7ce9e26e11664419ba222f1ad5136",
+          "ir": "ca05cd53fb3dbd23e532250bb61f9569670f8cdebbab60fe60cc233b2bc4ae46",
+          "netmap": "54af40ab1135e9388ec9dd75e276882916aa7fcee06c86b40f437ad451caf21e",
+          "rtlil": "f715673df6b1ae9587dd338bcb2564b1d55bcb756df6d0f01a9f36467148f0bd",
+          "sv": "00cd9f670e3abc478be2b14017d447068268e2f0d9b6ba35e0be4aa40c73c713",
+          "v": "00cd9f670e3abc478be2b14017d447068268e2f0d9b6ba35e0be4aa40c73c713"
+        },
+        "samples": 114,
+        "source": "a35001ee6e85e8b765b7c54dcec1805f8677def231c01baf3f0afaec0dcc6f8d",
+        "trace": "61b5be8b8a2913ff3754046af5f06a4c8a502398278abf4304bdb8eceefdb8d2"
+      },
+      "W9/128/primed=False": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 108,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$_AND_": 6,
+              "$_DFFE_PP_": 28,
+              "$_MUX_": 94,
+              "$_NOT_": 7,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 11
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$and": 4,
+              "$eq": 1,
+              "$lt": 4,
+              "$mem_v2": 2,
+              "$mux": 7,
+              "$not": 2,
+              "$sdff": 1
+            }
+          },
+          "sv": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          },
+          "v": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          }
+        },
+        "outputs": {
+          "gates": "826efb25e21fd341c7c4a2d264b3801a12837ece1a03b41d5beb51b396bc6c8f",
+          "ir": "ac911ad19b695c7f81d965d16120db71b99df5b95a82d8529ad35f4f017c62f5",
+          "netmap": "5066ccf8db2c366d63aa08993de307994f6288acb130cea984d6b0c16372febf",
+          "rtlil": "0d75fc5a6660b62b15060b0d3a4eca1c4e1d74807c55f858160f18bf6fd28205",
+          "sv": "5d2d9c8a8664edac2ece74cf16b1333f08fac708a908143e7e30c281117eb75a",
+          "v": "5d2d9c8a8664edac2ece74cf16b1333f08fac708a908143e7e30c281117eb75a"
+        },
+        "samples": 114,
+        "source": "a35001ee6e85e8b765b7c54dcec1805f8677def231c01baf3f0afaec0dcc6f8d",
+        "trace": "aca8050cfa24cd419dbd908ec06a8d070047cbe54ec187359480fb3c254ed053"
+      },
+      "W9/128/primed=True": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 108,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$_AND_": 6,
+              "$_DFFE_PP_": 28,
+              "$_MUX_": 94,
+              "$_NOT_": 7,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 11
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$and": 4,
+              "$eq": 1,
+              "$lt": 4,
+              "$mem_v2": 2,
+              "$mux": 7,
+              "$not": 2,
+              "$sdff": 1
+            }
+          },
+          "sv": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          },
+          "v": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          }
+        },
+        "outputs": {
+          "gates": "1b4e57c533dc985c61983f95dc98baf11a9da7902cb56968e3ac8211c2cf48ae",
+          "ir": "8fc9953adede1b1132be3b55cfccf2f37a5f0871e8ec1fb1b623911ef74ce2ca",
+          "netmap": "1c6960404be858a59544c805d76c06258f02626b302e2915c3b403dc01e0bb6f",
+          "rtlil": "32c581a52afdabedbc953e32c7fef8c54409bb5b6b55384357b821c7458a2a01",
+          "sv": "aa6b0decadc890a70a2d65b05b31f6af43ce100e782caad1dd6f55e00f5da79a",
+          "v": "aa6b0decadc890a70a2d65b05b31f6af43ce100e782caad1dd6f55e00f5da79a"
+        },
+        "samples": 117,
+        "source": "ee872b129c68adf51c11789a6314c51f0c79c97948881a94b4df72212ac79637",
+        "trace": "318c2a8016c488d7a2aba87f621574339cae4d16a96f22cc1ab43dff3f3d880b"
+      },
+      "W9/384/primed=False": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 120,
+              "flops": 37
+            },
+            "raw_cells": {
+              "$_AND_": 6,
+              "$_DFFE_PP_": 28,
+              "$_MUX_": 94,
+              "$_NOT_": 7,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 11
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 123,
+              "flops": 37
+            },
+            "raw_cells": {
+              "$and": 4,
+              "$eq": 1,
+              "$lt": 4,
+              "$mem_v2": 2,
+              "$mux": 7,
+              "$not": 2,
+              "$sdff": 1
+            }
+          },
+          "sv": {
+            "mapped": {
+              "cells": 123,
+              "flops": 37
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          },
+          "v": {
+            "mapped": {
+              "cells": 123,
+              "flops": 37
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          }
+        },
+        "outputs": {
+          "gates": "a672cf54d98dcd2648e9687b8666c9252722b4d66ffcf3134404f4d44d6bf027",
+          "ir": "bcd6a573c2438fb3a92f5163890f89ef37b7cb6a43560783e23d1c05911c8706",
+          "netmap": "a3ec20e2c0e186efad1d5be4642c206e4c2991573127b56f1d256dd55eb5d2e9",
+          "rtlil": "9ff2c5dd7d3397204c6a9d6ab92ee5bee750a1464082c73e0d4a270142aa24d8",
+          "sv": "c8b71eeafc52a118d77f4918cf6c54b5418992e8175c9f86637b1de6f6cef2d8",
+          "v": "c8b71eeafc52a118d77f4918cf6c54b5418992e8175c9f86637b1de6f6cef2d8"
+        },
+        "samples": 114,
+        "source": "72fe7ff0bae0f2413cb1c39b3e5d077d62145768608a753d7149d9af6e1ccf2a",
+        "trace": "b3655176f883f289b8cdea23b337d2075888765d2c94b8649de3084042985a56"
+      }
+    },
+    "strip4": {
+      "hardware": {
+        "gates": {
+          "mapped_flops": 42,
+          "mapped_logic": 146,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "interpreter": "35d793ac23368b8b629de868615b858de3e80ac21d7ae1e66d0da0123d8b3dc4",
+      "orc": "20a647884230edf914b7663864a62c1e9e9ee09018e2d76fca7e598b9734f830",
+      "outputs": {
+        "gates": "6d3bf9aa5d9808d9baa42da233b879b8f861ba6c883e320fa7781dc9b2a95564",
+        "ir": "23087dc5e0f6c2ee30513ea8995b17e521a8d51feb195997ea0e868b8f3964b1",
+        "netmap": "fee849913a78a23e43d8edb3d5666106b34ef0a72a27cb226321adca5d77d598",
+        "rtlil": "948c937df8127339f2d3c0ff62e9577ffec54a4ea44592999087352c5f614662",
+        "sv": "155101a6e585ea04d8d75c417dcf785f0290e70dd497f1b9ba75de11ddcc837d",
+        "v": "9f3f4ebe52d170564f0bd0107c8758c2a82349ac1aef9086a19ea94ca416a3f3"
+      },
+      "samples": 2807,
+      "sources": {
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      }
+    },
+    "strip5": {
+      "hardware": {
+        "gates": {
+          "mapped_flops": 44,
+          "mapped_logic": 148,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "interpreter": "a61ed40d2d945701fc8d809e1fa714378bd65c04697a8006ca839b461dd1071d",
+      "orc": "1819b01f27b782a14446d39d79de9ae9e8c64ac8b74faad607338ea5987afbf2",
+      "outputs": {
+        "gates": "9af2ddc8def34fb779efe46f3b3fa05fae3cb6c209f274a5193486eceb6eedb9",
+        "ir": "54c36ac3833fc6b3b49e124ddfed609dacc149117fe260f9ae5843d13b73f2b0",
+        "netmap": "ab67406c5b12bd149d9f36da85a8326f66416bc3d71c65cdae4397957848822a",
+        "rtlil": "ce2c275ed92a763d44767f9d5ffbc799bf446f920781245a281487606315adf0",
+        "sv": "9e3b912f9584b4c8efe2ef5d7c5d48de8867f5ae8e8894470369e38068ce5b22",
+        "v": "d15f8099695778a34e4670d9bdc90c01de2ec8b8b3867df4c6b450aaedd6ea00"
+      },
+      "samples": 2807,
+      "sources": {
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      }
+    }
+  },
+  "quick": false,
+  "ram_contract": "zero-image-or-primed, visible-after-first-read",
+  "reserved": {
+    "conv/Quant": {
+      "baseline": {
+        "code": "E_NAME",
+        "column": 37,
+        "end_column": 44,
+        "line": 3,
+        "message": "expected an identifier, got channel",
+        "token": "channel"
+      },
+      "default": {
+        "code": "E_NAME",
+        "column": 37,
+        "end_column": 44,
+        "line": 3,
+        "message": "expected an identifier, got channel (reserved word). Try 'channel_data' and check callers of this port",
+        "token": "channel"
+      }
+    },
+    "dsp/Cordic": {
+      "baseline": {
+        "code": "E_NAME",
+        "column": 13,
+        "end_column": 19,
+        "line": 17,
+        "message": "expected an identifier, got accept",
+        "token": "accept"
+      },
+      "default": {
+        "code": "E_NAME",
+        "column": 13,
+        "end_column": 19,
+        "line": 17,
+        "message": "expected an identifier, got accept (reserved word). Try 'accept_data'",
+        "token": "accept"
+      }
+    },
+    "pos": {
+      "baseline": {
+        "code": "E_NAME",
+        "column": 13,
+        "end_column": 16,
+        "line": 8,
+        "message": "expected an identifier, got pos",
+        "token": "pos"
+      },
+      "default": {
+        "code": "E_NAME",
+        "column": 13,
+        "end_column": 16,
+        "line": 8,
+        "message": "expected an identifier, got pos (reserved word). Try 'pos_data'",
+        "token": "pos"
+      }
+    },
+    "rle/Rle": {
+      "baseline": {
+        "code": "E_NAME",
+        "column": 13,
+        "end_column": 17,
+        "line": 19,
+        "message": "expected an identifier, got send",
+        "token": "send"
+      },
+      "default": {
+        "code": "E_NAME",
+        "column": 13,
+        "end_column": 17,
+        "line": 19,
+        "message": "expected an identifier, got send (reserved word). Try 'send_data'",
+        "token": "send"
+      }
+    },
+    "step": {
+      "baseline": {
+        "code": "E_NAME",
+        "column": 36,
+        "end_column": 40,
+        "line": 3,
+        "message": "expected an identifier, got step",
+        "token": "step"
+      },
+      "default": {
+        "code": "E_NAME",
+        "column": 36,
+        "end_column": 40,
+        "line": 3,
+        "message": "expected an identifier, got step (reserved word). Try 'step_data' and check callers of this port",
+        "token": "step"
+      }
+    },
+    "window/Window": {
+      "baseline": {
+        "code": "E_NAME",
+        "column": 13,
+        "end_column": 17,
+        "line": 24,
+        "message": "expected an identifier, got from",
+        "token": "from"
+      },
+      "default": {
+        "code": "E_NAME",
+        "column": 13,
+        "end_column": 17,
+        "line": 24,
+        "message": "expected an identifier, got from (reserved word). Try 'from_data'",
+        "token": "from"
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "typed": {
+    "log": {
+      "hardware": {
+        "gates": {
+          "mapped": {
+            "cells": 596,
+            "flops": 158
+          },
+          "raw_cells": {
+            "$_AND_": 4,
+            "$_DFFE_PP_": 129,
+            "$_MUX_": 275,
+            "$_NOT_": 20,
+            "$_OR_": 48,
+            "$_SDFF_PP0_": 8,
+            "$_XOR_": 67,
+            "Strip$W$4": 1
+          }
+        },
+        "rtlil": {
+          "mapped": {
+            "cells": 650,
+            "flops": 158
+          },
+          "raw_cells": {
+            "$and": 3,
+            "$eq": 1,
+            "$lt": 2,
+            "$mem_v2": 2,
+            "$mux": 5,
+            "$not": 2,
+            "$sdff": 1,
+            "Strip$W$4": 1
+          }
+        },
+        "sv": {
+          "mapped": {
+            "cells": 650,
+            "flops": 158
+          },
+          "raw_cells": {
+            "$logic_and": 9,
+            "$logic_not": 1,
+            "$mem_v2": 2,
+            "$mux": 20,
+            "$sdff": 1,
+            "Strip$W$4": 1
+          }
+        },
+        "v": {
+          "mapped": {
+            "cells": 650,
+            "flops": 158
+          },
+          "raw_cells": {
+            "$logic_and": 9,
+            "$logic_not": 1,
+            "$mem_v2": 2,
+            "$mux": 20,
+            "$sdff": 1,
+            "Strip$W$4": 1
+          }
+        }
+      },
+      "outputs": {
+        "gates": "b524e7eacd7a3e4af8ecaabb208233282651626f298aaad1a39423f1560514ae",
+        "ir": "55ecd9fd4eeb66a0591446ef1602c17dc37a82ea27f2b3cb87d354d9bda68cec",
+        "netmap": "fc57d4c44ac336ec42dadae651acb6592fab74c1e8c04ec8c1370abb98bc6433",
+        "rtlil": "8e4b776812941d9863e765d86d79b6e062631a04592c3e705d2ca1209fdc025c",
+        "sv": "ab1b772aaeecec31ef1c04e5666aaba58665187f089ac9409c3f897f86d500a7",
+        "v": "ec87a6404beeeb65d8417904cf67fcb7a57fc51fa3b6e404989afc67eee14b16"
+      },
+      "samples": 2807,
+      "sources": {
+        "ScaleLog.xdl": "8d3204bbf4adf83708662dce14791284e741f2b4b5bc48b7c7ec3c47cdcbd8e0",
+        "Strip.xdl": "43223bd63e114dcc9f10f0d22bbd564a8af8143d867d2d1ad3d0ba5003435cf5"
+      },
+      "trace": "d214931ea421098fff09402da36724a4c406b9618d9023e5ede1dfa673395ff1"
+    },
+    "quant": {
+      "hardware": {
+        "gates": {
+          "mapped": 422,
+          "raw": 1024,
+          "sha256": "ee3bcaf08f0490099fe44c313cdb2211ba80e280f8883850b15512abe99aa340"
+        },
+        "rtlil": {
+          "mapped": 720,
+          "raw": 25,
+          "sha256": "bdc0aabab922d55db57ec8f2474c35bbbcce3772ca6151b260edf1e8f5b9e696"
+        },
+        "sv": {
+          "mapped": 720,
+          "raw": 23,
+          "sha256": "e1c7ff2e301b721b7c2f223c7f5a06d655c08a740a5e01b245a040fd6463483b"
+        },
+        "v": {
+          "mapped": 720,
+          "raw": 23,
+          "sha256": "d265f11a4e1bdd1ac86ed9fed6fcf344f07dd672fccb7d3b785db84613076388"
+        }
+      },
+      "nodes": 82,
+      "outputs": {
+        "gates": "ee3bcaf08f0490099fe44c313cdb2211ba80e280f8883850b15512abe99aa340",
+        "ir": "b6d2cb2cbe1e47a92e7d41ae0d4aa912091a1df247dfe2b0666b9ff279824604",
+        "netmap": "a00ed40db69bb9b83398d3a8b12016c5569b300ec706c9645defa47638fc1418",
+        "rtlil": "bdc0aabab922d55db57ec8f2474c35bbbcce3772ca6151b260edf1e8f5b9e696",
+        "sv": "e1c7ff2e301b721b7c2f223c7f5a06d655c08a740a5e01b245a040fd6463483b",
+        "v": "d265f11a4e1bdd1ac86ed9fed6fcf344f07dd672fccb7d3b785db84613076388"
+      },
+      "samples": 14192,
+      "source": "680ceae415e5f4a2809e80ff9f04a4e1cb0a0ff61b50675036e8af9cdc5b440c",
+      "vectors": "d3ab998ff73a825da549db070fa04d8793ea042fbe5c59116945e71f339e89dd"
+    },
+    "ram": {
+      "W8/128/primed=False": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 108,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$_AND_": 6,
+              "$_DFFE_PP_": 25,
+              "$_MUX_": 84,
+              "$_NOT_": 7,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 8,
+              "$_XOR_": 11
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$and": 4,
+              "$eq": 1,
+              "$lt": 4,
+              "$mem_v2": 2,
+              "$mux": 7,
+              "$not": 2,
+              "$sdff": 1
+            }
+          },
+          "sv": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 22,
+              "$sdffe": 1
+            }
+          },
+          "v": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 11,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 22,
+              "$sdffe": 1
+            }
+          }
+        },
+        "outputs": {
+          "gates": "079e90aab1e76ad68bfbc2837eb5942ce9b434e499feb57957be728944565b9b",
+          "ir": "64ff0d9e2ffda0cd9361389aa793cb99f4923361e3da6a4f0c9eeae886d98af2",
+          "netmap": "98e82a7792858575d069574d9aaa0c95bd17ea519a7f59a3a4f19c1f019f5a1a",
+          "rtlil": "12010926117507ec6de35c70e7c00a6d21e2b92fdbc752608d9f2b67ea5c3d60",
+          "sv": "54b1353aab44839b4583aca88ce21d36b489a36171ada6b0e776cb9e9067addb",
+          "v": "81bf49d947b62b0077b3bdb42e5bf137d34b69aecf60bcd60717f61878f50a01"
+        },
+        "samples": 114,
+        "source": "d1c18ba369addb6c2417348e4e5961e16bb0947a30885f831a798fc206dbe71b",
+        "trace": "61b5be8b8a2913ff3754046af5f06a4c8a502398278abf4304bdb8eceefdb8d2"
+      },
+      "W9/128/primed=False": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 108,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$_AND_": 6,
+              "$_DFFE_PP_": 28,
+              "$_MUX_": 94,
+              "$_NOT_": 7,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 11
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$and": 4,
+              "$eq": 1,
+              "$lt": 4,
+              "$mem_v2": 2,
+              "$mux": 7,
+              "$not": 2,
+              "$sdff": 1
+            }
+          },
+          "sv": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          },
+          "v": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          }
+        },
+        "outputs": {
+          "gates": "dd9f17607507a569bfebf07a799be5ad9869cb028764959cfead038f54a00315",
+          "ir": "143bf314553ad4eebb8e350bd01454192d0aac212d764804fa683bca449e05ff",
+          "netmap": "547864941b9610ccc029dcf4713e0346ab27b996fdc52fa801953a5ca9d2dbd0",
+          "rtlil": "72c8c79cd8048c5781c7f81d7799ac4571d481d8b17ee78c56c2b813217ee78b",
+          "sv": "db0a4c95ca08e34a8e5abfd744b6ae8acd9139c3f7df2391c0bc78f1a3d93067",
+          "v": "e8e2aa3b04a17aff741dca2dc246f4239c4f44279d1db316ae77214edb4302a5"
+        },
+        "samples": 114,
+        "source": "d1c18ba369addb6c2417348e4e5961e16bb0947a30885f831a798fc206dbe71b",
+        "trace": "aca8050cfa24cd419dbd908ec06a8d070047cbe54ec187359480fb3c254ed053"
+      },
+      "W9/128/primed=True": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 108,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$_AND_": 6,
+              "$_DFFE_PP_": 28,
+              "$_MUX_": 94,
+              "$_NOT_": 7,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 11
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$and": 4,
+              "$eq": 1,
+              "$lt": 4,
+              "$mem_v2": 2,
+              "$mux": 7,
+              "$not": 2,
+              "$sdff": 1
+            }
+          },
+          "sv": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          },
+          "v": {
+            "mapped": {
+              "cells": 111,
+              "flops": 33
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          }
+        },
+        "outputs": {
+          "gates": "d163ef33d18a595d6fd9376da5bd0ec2bf5564e603dd030db3bedbbbcba35058",
+          "ir": "e6bc3e5bd83a0d1ba830c68d56fffc0b7ca69e09c9fe014d763945bacf15b040",
+          "netmap": "bb1098c9052151f30df8a7aec4b14b00e3c3f83b00a6263669ff74121932afb8",
+          "rtlil": "67155a0eccb88b75074463575b94677ee44303441bb2b5e121fbeec0e03f6b11",
+          "sv": "f29ade95bc86e724b9d367775c58e50c51e27592edf5ca1f350f30677ec7db92",
+          "v": "2a7556090f4decc73c274bcf2dca7ceac1cd98cc349282dc4cde1abc08203ba4"
+        },
+        "samples": 117,
+        "source": "dd7b497912801a9501ec05cded4131bc808ca1146858662ebef694036be0d50f",
+        "trace": "318c2a8016c488d7a2aba87f621574339cae4d16a96f22cc1ab43dff3f3d880b"
+      },
+      "W9/384/primed=False": {
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "cells": 120,
+              "flops": 37
+            },
+            "raw_cells": {
+              "$_AND_": 6,
+              "$_DFFE_PP_": 28,
+              "$_MUX_": 94,
+              "$_NOT_": 7,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 9,
+              "$_XOR_": 11
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "cells": 123,
+              "flops": 37
+            },
+            "raw_cells": {
+              "$and": 4,
+              "$eq": 1,
+              "$lt": 4,
+              "$mem_v2": 2,
+              "$mux": 7,
+              "$not": 2,
+              "$sdff": 1
+            }
+          },
+          "sv": {
+            "mapped": {
+              "cells": 123,
+              "flops": 37
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          },
+          "v": {
+            "mapped": {
+              "cells": 123,
+              "flops": 37
+            },
+            "raw_cells": {
+              "$logic_and": 12,
+              "$logic_not": 1,
+              "$lt": 2,
+              "$mem_v2": 2,
+              "$mux": 24,
+              "$sdffe": 1
+            }
+          }
+        },
+        "outputs": {
+          "gates": "7087a6a5bf65e01d22236cc148e96c992e62f80d45bd8c49e964094c84156034",
+          "ir": "61bd3836786a8bcf374568c49d87a302b97132cd9df6a12827c8ad17e5b40920",
+          "netmap": "16567172b984d921d590cba562e7571939c26591aa596b1fcc8a5343ee9d290b",
+          "rtlil": "4d4a93d06aa534546155f2e6b09c2140ff3f1bc507fd7a5909fc941cc1ca2d89",
+          "sv": "06cef6919823a080bee5dcb3e64d18ff3cbf79bc558c9fdeb133f61753e529ac",
+          "v": "2caf11267657d66a67ce54aeb7efbd6d367d868ac3fee55aea201aa8fe2a2646"
+        },
+        "samples": 114,
+        "source": "d8f676cfbd30963ea6ac16c4e18965a69c9d5f71841ee76c28932316937cb803",
+        "trace": "b3655176f883f289b8cdea23b337d2075888765d2c94b8649de3084042985a56"
+      }
+    },
+    "strip4": {
+      "hardware": {
+        "gates": {
+          "mapped_flops": 42,
+          "mapped_logic": 146,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "interpreter": "35d793ac23368b8b629de868615b858de3e80ac21d7ae1e66d0da0123d8b3dc4",
+      "orc": "20a647884230edf914b7663864a62c1e9e9ee09018e2d76fca7e598b9734f830",
+      "outputs": {
+        "gates": "e8219d65c9579b8122ff5eecf2c55bcba07777c005781db9ffe3a17a55ceb726",
+        "ir": "45c679bf746d3d8fcafb2c38a2de096be73c48b82460d903c522371e47a1bd12",
+        "netmap": "01d6b6866aaa0dc54e09aa765244d8fafd60f322fcee4fc0164007e635071666",
+        "rtlil": "a0ab643e81b56764de321c5db95b35adb4bad195c7189a69f4b9302100286721",
+        "sv": "733b4a24680dab2f71339f3ceaaa32cb39e432a650f4804b93520167fdf3d572",
+        "v": "6a70cf019158ba08e76618fbd3aed030a48b5bf84f5b4783f15f474014ff155a"
+      },
+      "samples": 2807,
+      "sources": {
+        "Strip.xdl": "43223bd63e114dcc9f10f0d22bbd564a8af8143d867d2d1ad3d0ba5003435cf5"
+      }
+    },
+    "strip5": {
+      "hardware": {
+        "gates": {
+          "mapped_flops": 44,
+          "mapped_logic": 148,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "interpreter": "a61ed40d2d945701fc8d809e1fa714378bd65c04697a8006ca839b461dd1071d",
+      "orc": "1819b01f27b782a14446d39d79de9ae9e8c64ac8b74faad607338ea5987afbf2",
+      "outputs": {
+        "gates": "53fbff86e977f9ab41f839faf0a8927246ebfb082bb1f978ec5cc93e570d92b6",
+        "ir": "ab937c838cbb88a2149ee1568bf79f737b704cabdb8393f2a79a03b0cfc10fcd",
+        "netmap": "558c087fd9ce30d499d72aae4217682e8f973dcbd050864907ab613a5b35f8ef",
+        "rtlil": "6164ceb0d656da09292df2b0766fda51e042ec732d545c24a40ae785cfb3cfd2",
+        "sv": "abe450bc26019edf0e987ed11236153bf2e2eae7ae65085ad63e7a71f1336b8a",
+        "v": "0c5caa235f6ce308cde1c8fa3cd6cdd594cd2402596cfcf454e4cd8b382a4872"
+      },
+      "samples": 2807,
+      "sources": {
+        "Strip.xdl": "43223bd63e114dcc9f10f0d22bbd564a8af8143d867d2d1ad3d0ba5003435cf5"
+      }
+    }
+  },
+  "types": {
+    "bad_bit": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: bit = 2",
+      "candidate": {
+        "code": "E_RANGE",
+        "column": 18,
+        "end_column": 19,
+        "line": 2,
+        "message": "2 does not fit Bit in P {\"W\": 8}",
+        "token": "2"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "before_suffix": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 17,
+        "line": 2,
+        "message": "invalid decimal integer '2_u8'",
+        "token": "2_u8"
+      },
+      "binding": "v = 2_u8",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 17,
+        "line": 2,
+        "message": "invalid decimal integer '2_u8'",
+        "token": "2_u8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 17,
+        "line": 2,
+        "message": "invalid decimal integer '2_u8'",
+        "token": "2_u8"
+      }
+    },
+    "bias": {
+      "candidate": {
+        "code": "E_RANGE",
+        "column": 44,
+        "end_column": 48,
+        "line": 21,
+        "message": "2048 does not fit Uint(11) in Strip {\"W\": 4}",
+        "token": "2048"
+      },
+      "width": 4
+    },
+    "branches": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: uint[W] = cond ? 0 : cond ? 127 : 255",
+      "candidate": "uint[8]",
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "condition": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: uint[8] = (1 == 2) ? 1 : 0",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 25,
+        "end_column": 27,
+        "line": 2,
+        "message": "cannot infer width of two untyped operands of '=='. Give one operand a hardware type. The result type cannot determine operand widths in P {\"W\": 8}",
+        "token": "=="
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "empty_suffix": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '25u'",
+        "token": "25u"
+      },
+      "binding": "v = 25u",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '25u'",
+        "token": "25u"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '25u'",
+        "token": "25u"
+      }
+    },
+    "inner": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 37,
+        "end_column": 42,
+        "line": 2,
+        "message": "invalid decimal integer '255u8'",
+        "token": "255u8"
+      },
+      "binding": "v = cond ? 0 : cond ? 127 : 255u8",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 37,
+        "end_column": 42,
+        "line": 2,
+        "message": "invalid decimal integer '255u8'",
+        "token": "255u8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 37,
+        "end_column": 42,
+        "line": 2,
+        "message": "invalid decimal integer '255u8'",
+        "token": "255u8"
+      }
+    },
+    "literal": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 25,
+        "line": 2,
+        "message": "invalid decimal integer '128u8'",
+        "token": "128u8"
+      },
+      "binding": "v = cond ? 128u8 : 127",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 25,
+        "line": 2,
+        "message": "invalid decimal integer '128u8'",
+        "token": "128u8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 25,
+        "line": 2,
+        "message": "invalid decimal integer '128u8'",
+        "token": "128u8"
+      }
+    },
+    "local": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: uint[W] = cond ? 128 : 127",
+      "candidate": "uint[8]",
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "mismatch": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 23,
+        "line": 2,
+        "message": "invalid decimal integer '1u8'",
+        "token": "1u8"
+      },
+      "binding": "v = cond ? 1u8 : 2u9",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 23,
+        "line": 2,
+        "message": "invalid decimal integer '1u8'",
+        "token": "1u8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 23,
+        "line": 2,
+        "message": "invalid decimal integer '1u8'",
+        "token": "1u8"
+      }
+    },
+    "narrow": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: uint[8] = 1u7",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 22,
+        "end_column": 25,
+        "line": 2,
+        "message": "invalid decimal integer '1u7'",
+        "token": "1u7"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "nonconstant": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: uint[cond] = 0",
+      "candidate": {
+        "code": "E_CONST",
+        "column": 17,
+        "end_column": 21,
+        "line": 2,
+        "message": "expected a compile-time natural number in P {\"W\": 8}",
+        "token": "cond"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "not_width": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: uint[8u8] = 0",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 17,
+        "end_column": 20,
+        "line": 2,
+        "message": "invalid decimal integer '8u8'",
+        "token": "8u8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "outer": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 23,
+        "line": 2,
+        "message": "invalid decimal integer '0u8'",
+        "token": "0u8"
+      },
+      "binding": "v = cond ? 0u8 : cond ? 127 : 255",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 23,
+        "line": 2,
+        "message": "invalid decimal integer '0u8'",
+        "token": "0u8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 20,
+        "end_column": 23,
+        "line": 2,
+        "message": "invalid decimal integer '0u8'",
+        "token": "0u8"
+      }
+    },
+    "overflow_literal": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 24,
+        "end_column": 29,
+        "line": 2,
+        "message": "invalid decimal integer '256u8'",
+        "token": "256u8"
+      },
+      "binding": "v = cond ? 0 : 256u8",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 24,
+        "end_column": 29,
+        "line": 2,
+        "message": "invalid decimal integer '256u8'",
+        "token": "256u8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 24,
+        "end_column": 29,
+        "line": 2,
+        "message": "invalid decimal integer '256u8'",
+        "token": "256u8"
+      }
+    },
+    "overflow_local": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: uint[8] = cond ? 0 : 256",
+      "candidate": {
+        "code": "E_RANGE",
+        "column": 33,
+        "end_column": 36,
+        "line": 2,
+        "message": "256 does not fit Uint(8) in P {\"W\": 8}",
+        "token": "256"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "separator": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 19,
+        "line": 2,
+        "message": "invalid decimal integer '2_55u8'",
+        "token": "2_55u8"
+      },
+      "binding": "v = 2_55u8",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 19,
+        "line": 2,
+        "message": "invalid decimal integer '2_55u8'",
+        "token": "2_55u8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 19,
+        "line": 2,
+        "message": "invalid decimal integer '2_55u8'",
+        "token": "2_55u8"
+      }
+    },
+    "stale": {
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 28,
+        "end_column": 30,
+        "line": 28,
+        "message": "expected Uint(5), got Uint(4) in Strip {\"W\": 5}",
+        "token": "+%"
+      },
+      "width": 5
+    },
+    "stride": {
+      "candidate": {
+        "code": "E_RANGE",
+        "column": 31,
+        "end_column": 32,
+        "line": 27,
+        "message": "5 does not fit Uint(2) in Strip {\"W\": 2}",
+        "token": "5"
+      },
+      "width": 2
+    },
+    "suffix_expr": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1uW'",
+        "token": "1uW"
+      },
+      "binding": "v = 1uW",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1uW'",
+        "token": "1uW"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1uW'",
+        "token": "1uW"
+      }
+    },
+    "too_wide": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 35,
+        "line": 2,
+        "message": "invalid decimal integer '1u18446744073709551616'",
+        "token": "1u18446744073709551616"
+      },
+      "binding": "v = 1u18446744073709551616",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 35,
+        "line": 2,
+        "message": "invalid decimal integer '1u18446744073709551616'",
+        "token": "1u18446744073709551616"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 35,
+        "line": 2,
+        "message": "invalid decimal integer '1u18446744073709551616'",
+        "token": "1u18446744073709551616"
+      }
+    },
+    "unit": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1us'",
+        "token": "1us"
+      },
+      "binding": "v = 1us",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1us'",
+        "token": "1us"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1us'",
+        "token": "1us"
+      }
+    },
+    "unsigned_only": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1s8'",
+        "token": "1s8"
+      },
+      "binding": "v = 1s8",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1s8'",
+        "token": "1s8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '1s8'",
+        "token": "1s8"
+      }
+    },
+    "untyped": {
+      "baseline": {
+        "code": "E_TYPE",
+        "column": 18,
+        "end_column": 19,
+        "line": 2,
+        "message": "cannot infer width of two untyped operands in P {\"W\": 8}",
+        "token": "?"
+      },
+      "binding": "v = cond ? 128 : 127",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 18,
+        "end_column": 19,
+        "line": 2,
+        "message": "cannot infer width of two untyped operands of '?'. Use a typed branch or assign the selection to a typed destination in P {\"W\": 8}",
+        "token": "?"
+      },
+      "default": {
+        "code": "E_TYPE",
+        "column": 18,
+        "end_column": 19,
+        "line": 2,
+        "message": "cannot infer width of two untyped operands of '?'. Use a typed branch or assign the selection to a typed destination in P {\"W\": 8}",
+        "token": "?"
+      }
+    },
+    "wide_sum": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: uint[8] = 255u8 +& 1",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 22,
+        "end_column": 27,
+        "line": 2,
+        "message": "invalid decimal integer '255u8'",
+        "token": "255u8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "wrap": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 18,
+        "line": 2,
+        "message": "invalid decimal integer '255u8'",
+        "token": "255u8"
+      },
+      "binding": "v = 255u8 +% 1",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 18,
+        "line": 2,
+        "message": "invalid decimal integer '255u8'",
+        "token": "255u8"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 18,
+        "line": 2,
+        "message": "invalid decimal integer '255u8'",
+        "token": "255u8"
+      }
+    },
+    "wrap_context": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: uint[8] = 255 +% 1",
+      "candidate": {
+        "code": "E_TYPE",
+        "column": 26,
+        "end_column": 28,
+        "line": 2,
+        "message": "cannot infer width of two untyped operands of '+%'. Give one operand a hardware type. The result type cannot determine operand widths in P {\"W\": 8}",
+        "token": "+%"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "wrong_kind": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "binding": "v: bit = 1u1",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 18,
+        "end_column": 21,
+        "line": 2,
+        "message": "invalid decimal integer '1u1'",
+        "token": "1u1"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 10,
+        "end_column": 11,
+        "line": 2,
+        "message": "expected =, got :",
+        "token": ":"
+      }
+    },
+    "zero_width": {
+      "baseline": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '0u0'",
+        "token": "0u0"
+      },
+      "binding": "v = 0u0",
+      "candidate": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '0u0'",
+        "token": "0u0"
+      },
+      "default": {
+        "code": "E_SYNTAX",
+        "column": 13,
+        "end_column": 16,
+        "line": 2,
+        "message": "invalid decimal integer '0u0'",
+        "token": "0u0"
+      }
+    }
+  }
+}
