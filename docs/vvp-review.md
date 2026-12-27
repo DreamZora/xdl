@@ -64,3 +64,24 @@ python3 -m unittest discover -s experiments/process_review -t .
 首次两组对照在增强留存功能落地前运行，原始记录仅包含运行所需的 `sim` 和 `trace.hex` 摘要。四份记录均基于同一次冻结。最后一组额外查验五个插件、输入四文件及监护进程的资源采样。以上命令使用更新后的留存机制。
 
 主要提交为冻结与归档核对 `0e53be04b95f`、资源与插件留存 `d66d86055f43`、栈和管道对照 `9c8b4ccb3695`。
+
+## 另一条可选的二态回放路径
+
+[Verilator 入口](../experiments/vvp_review/verilator.py)仅读取冻结或失败现场的 RTL、`tb.v` 与 `trace.hex`，在新目录重新编译。原始文件逐字节核对，不启动 vvp。它使用 Verilator 5.048、一个仿真线程、`--timing --x-initial 0 --x-assign 0`。**只有二态证据。** 未知值与高阻可能被折入已知值，不能代替四态检查，也不能由这次成功推断之前的崩溃原因。
+
+- [实测](../experiments/vvp_review/verilator.json)使用与上文相同的 `compact.v`、`tb.v` 和 `trace.hex`，全部 10,746 拍通过，覆盖 21,491 处观察、174 个端口、每次 1,694 位。Verilator 对 `g4818` 和 `probe_rom` 报 `UNOPTFLAT`。保留两条原始告警，并要求 Yosys 对同一文件执行 `proc; simplemap; flatten; check -assert; scc -expect 0`。本次逐位图无组合环。其他 Verilator 警告会停止该路径。
+- 分别在临时副本翻转第 2 拍沿前 `pc[16]` 和第 10,746 拍沿后 `d_rdata[16]` 的期望值，均为错误预期 1、实测 0。逐项比对完整失败向量和首差位置。位序来自测试台声明与拼接，归档中按字母排序的键不提供位序。
+- [两拍最小例](../experiments/vvp_review/counter.py)复现默认编译将循环结束计数折叠为常量 `PASS 0`。[独立配置](../experiments/vvp_review/index.vlt)只把测试台的 `i` 公开给 Verilator，原测试台内容不变，[对照结果](../experiments/vvp_review/counter.json)为 `PASS 2`。本机的完整工程也须使用该配置才能收到正确的最终计数。
+- 两个故障在输出 `FAIL` 后，Verilator 又输出 `PASS 1` 和 `PASS 10745`。这两个不完整计数都保留为失败附带现象。[结果解析](../experiments/vvp_review/pins.py)要求正常回放的首行精确匹配全部拍数且没有其他状态行，不能只看程序退出码或搜索 `PASS`。
+
+从仓库根执行，需可用的 Verilator、Yosys、GNU Make 和支持协程的 C++ 编译器。执行器使用 Linux 与 procfs，编译并行度上限为 6。对已冻结的三文件，独立回放不要求安装 Icarus 或提供原 `sim`。
+
+```sh
+python3 -m experiments.vvp_review.counter --out target/verilator-counter
+python3 -m experiments.vvp_review.verilator --frozen target/vvp-review/frozen \
+  --out target/verilator-check --jobs 6
+```
+
+对增强记录后的 N4a 或 N4b 可信失败目录，使用 `python3 -m experiments.vvp_review.verilator --attempt "$record" --out target/verilator-review --jobs 6`。入口核验原记录、四个输入文件及测试台模板。只核对 `sim` 摘要，不执行它。早期缺少对应 RTL 或测试台的记录不能使用此入口。若原任务已失败，即使独立回放全部符合预期，仍保存 `prior_failure_retained` 并返回 2。独立回放发现功能失配时返回 1。
+
+[失败留存实测](../experiments/vvp_review/retained.json)用同一份冻结输入显式设置 50 毫秒 vvp 超时，单独生成一个真实超时记录，目的仅为验证失败后的操作。独立回放的正常轨迹和两次故障检查都通过，原状态仍为 `timeout`，原记录和输入摘要未变，命令返回 2。此超时不计为历史 SIGSEGV 的复现。
