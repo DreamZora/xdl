@@ -14,6 +14,10 @@ impl Token<'_> {
         )
     }
 
+    pub fn expression_builtin(self) -> bool {
+        matches!(self.text, "bits" | "exact_div" | "bit_at" | "slice" | "cat")
+    }
+
     pub fn reserved(self) -> bool {
         matches!(
             self.text,
@@ -49,11 +53,6 @@ impl Token<'_> {
                 | "clock"
                 | "bit"
                 | "uint"
-                | "bits"
-                | "exact_div"
-                | "bit_at"
-                | "slice"
-                | "cat"
                 | "async_sync"
                 | "sync_level"
                 | "ram"
@@ -70,7 +69,7 @@ impl Token<'_> {
                 | "to"
                 | "send"
                 | "accept"
-        )
+        ) || self.expression_builtin()
     }
 }
 

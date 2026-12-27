@@ -542,6 +542,11 @@ impl<'a> Parser<'a> {
             self.take();
             ExprKind::Number(token.text.replace('_', ""))
         } else if token.identifier() {
+            // There are no statement separators. Never consume the next
+            // statement's keyword as the last operand of this expression.
+            if token.reserved() && !(token.expression_builtin() && self.tokens[1].text == "(") {
+                return Err(self.expected("E_SYNTAX", "an expression"));
+            }
             self.take();
             if self.eat("(") {
                 let mut args = vec![];
