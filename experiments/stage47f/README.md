@@ -8,3 +8,18 @@
 - 用独立逐位和历史模型核对所有输出，区分重复相同表达式与独立输入。覆盖不同方向停顿、有效与无效数据、复位取消与恢复。独立核对实际 IR 特化数和每条实例路径，检查状态在两个调用点隔离。使用解释器、ORC、双 RTL、字级与直接门级综合前后交叉回放，记录触发器、组合单元与路径。
 - 检验锁内容被篡改、只换一侧映射、错误重锁、改名、私有叶替换与撤销。每步比较缓存侧与干净构建、真实重建单元、输出和诊断。测量限定同一工作负载，不能从一例推广性能结论。
 - 试验用展开后的 IR 检查普通模块能否安全视作只含组合逻辑的封闭变换。限定明确支持的节点和子模块，拒绝状态、隐藏的逐层状态、跨域、递归和未知结构。私有成员不能从外部调用。保留原生函数调用的拒绝。没有独立的硬件、修改或诊断优势时，继续使用普通 XDL 与工程检查工具。
+
+## 从仓库根复测
+
+```sh
+python3 -m unittest discover -s experiments/stage47f -t .
+python3 -m xdl_tools project examples/stage47f/xdl.toml --compiler target/p43/default/release/xdl --locked
+python3 -m experiments.stage47f --compiler target/p43/default/release/xdl --orc target/p43/jit/release/xdl --compare
+python3 -m experiments.stage47f.hardware --compiler target/p43/default/release/xdl --jobs 2 --compare
+```
+
+Python 3.11+。可替换为独立目录的默认 release 与启用 `llvm-orc` 的 release 二进制，后者运行时需要 LLVM 21 共享库。硬件命令还需 Icarus、Yosys、nextpnr-ice40、IceStorm、HX1K 与 [11 的模型和目标包](../../docs/stage-11.md)。硬件归档包含具体工具和模型摘要，换版本要单列，不能自动更新通过。每次工作目录打印在首行，位于 `target/stage47f/`。两条命令均不会覆盖源码或仓库归档。
+
+- [results.json](results.json) 保存工程锁、输出摘要、特化和实例、负例、冷热修改对照。时间另写本地 `times_ns.json`，以纳秒计，含清单解析、锁校验或写入、快照、缓存和必要的重编译及重放。仅用于排查，未控制外部负载和运行顺序。
+- [hardware.json](hardware.json) 保存 16 组实际导出、综合、器件与解码路径。工程命令会核对两份归档对应的锁、输入、netmap 和观测数。两条 `--compare` 命令仅允许 XDL 可执行文件摘要变化并显式报告。复建其它配置可在临时副本去掉 `--compare`，两份结果同步复审。
+- [判断与保留边界](../../docs/stage-47f.md)。程序用预先编译并成功检查的 IR 作分析，不修改语言和标准库。
