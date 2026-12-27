@@ -1,0 +1,1127 @@
+{
+  "analyses": 102,
+  "checked": 8364,
+  "clock": "ideal rising clk 10 ns",
+  "examples": "48df32b5b35582de348d5d973875fdd09354b1ac64bddd2e709cbb8ca4f79e74",
+  "formats": {
+    "rtlil": {
+      "budget_violations": [
+        "fast_1p32V_m40C",
+        "slow_1p08V_125C",
+        "typ_1p20V_25C"
+      ],
+      "capture": {
+        "capture": "g44/D",
+        "cell": "g44",
+        "declaration": {
+          "column": 13,
+          "end_column": 18,
+          "line": 10
+        },
+        "driver": {
+          "column": 27,
+          "end_column": 29,
+          "line": 13
+        },
+        "launch": "g44/Q"
+      },
+      "commands": {
+        "budget": {
+          "capture": "total[4]",
+          "commands": [
+            "set_max_delay 0.55 -from [get_cells {g32}] -to [get_pins {g44/D}]",
+            "set_min_delay 0.2 -from [get_cells {g32}] -to [get_pins {g44/D}]"
+          ],
+          "launch": "left[0]",
+          "line": 9,
+          "max_ps": 550,
+          "min_ps": 200,
+          "mode": "stream",
+          "reason": "Bound the low-bit to carry path independently of the 10 ns period.",
+          "source": "review.toml"
+        },
+        "multi": {
+          "capture": "total[4]",
+          "commands": [
+            "set_multicycle_path -setup -end 3 -from [get_cells {g32}] -to [get_pins {g44/D}]",
+            "set_multicycle_path -hold -start 2 -from [get_cells {g32}] -to [get_pins {g44/D}]"
+          ],
+          "hold_cycles": 2,
+          "hold_ref": "start",
+          "launch": "left[0]",
+          "line": 24,
+          "mode": "stable_three",
+          "reason": "Hold each input for three rising edges and consume only the third capture.",
+          "setup_cycles": 3,
+          "setup_ref": "end",
+          "source": "review.toml"
+        },
+        "static": {
+          "capture": "total[4]",
+          "check": "setup",
+          "commands": [
+            "set_false_path -setup -from [get_cells {g32}] -to [get_pins {g44/D}]"
+          ],
+          "launch": "left[0]",
+          "line": 17,
+          "mode": "fixed_lsb",
+          "reason": "After fill, lhs bit zero is held at zero throughout the static test.",
+          "source": "review.toml"
+        },
+        "uncertainty": {
+          "clock": "clk",
+          "commands": [
+            "set_clock_uncertainty -setup 0.2 [get_clocks clk]",
+            "set_clock_uncertainty -hold 0.04 [get_clocks clk]"
+          ],
+          "hold_ps": 40,
+          "line": 2,
+          "mode": "stream",
+          "reason": "Reserve setup and hold margin on the one ideal clock.",
+          "setup_ps": 200,
+          "source": "review.toml"
+        }
+      },
+      "launch": {
+        "capture": "g32/D",
+        "cell": "g32",
+        "declaration": {
+          "column": 13,
+          "end_column": 17,
+          "line": 8
+        },
+        "driver": {
+          "column": 21,
+          "end_column": 24,
+          "line": 11
+        },
+        "launch": "g32/Q"
+      },
+      "modes": {
+        "fixed_lsb": 128,
+        "rejected": {
+          "moving": "MOVED_STATIC i=2",
+          "unstable": "UNSTABLE i=7 slot=1"
+        },
+        "stable_three": 256
+      },
+      "netlist": "4abd1a25070717d8df90f58b7377e40d182abb95c81e11700386fdbdb86a65d0",
+      "readback": {
+        "base": [],
+        "budget": [
+          "set_max_delay -from [get_cells {g32}] -to [get_pins {g44/D}] 0.5500",
+          "set_min_delay -from [get_cells {g32}] -to [get_pins {g44/D}] 0.2000"
+        ],
+        "cut_both": [
+          "set_false_path -from [get_cells {g32}] -to [get_pins {g44/D}]"
+        ],
+        "cut_group": [
+          "set_false_path -setup -to [get_pins {g44/D}]"
+        ],
+        "flip_ref": [
+          "set_multicycle_path -hold -end -from [get_cells {g32}] -to [get_pins {g44/D}] 2",
+          "set_multicycle_path -setup -start -from [get_cells {g32}] -to [get_pins {g44/D}] 3"
+        ],
+        "masked_budget": [
+          "set_false_path -setup -from [get_cells {g32}] -to [get_pins {g44/D}]",
+          "set_max_delay -from [get_cells {g32}] -to [get_pins {g44/D}] 0.5500",
+          "set_min_delay -from [get_cells {g32}] -to [get_pins {g44/D}] 0.2000"
+        ],
+        "missing_margin": [
+          "set_clock_uncertainty -setup 0.2000 clk"
+        ],
+        "missing_min": [
+          "set_max_delay -from [get_cells {g32}] -to [get_pins {g44/D}] 0.5500"
+        ],
+        "multi": [
+          "set_multicycle_path -hold -from [get_cells {g32}] -to [get_pins {g44/D}] 2",
+          "set_multicycle_path -setup -from [get_cells {g32}] -to [get_pins {g44/D}] 3"
+        ],
+        "no_hold": [
+          "set_multicycle_path -setup -from [get_cells {g32}] -to [get_pins {g44/D}] 3"
+        ],
+        "reverse": [
+          "set_max_delay -from [get_cells {g44}] -to [get_pins {g32/D}] 0.5500",
+          "set_min_delay -from [get_cells {g44}] -to [get_pins {g32/D}] 0.2000"
+        ],
+        "static": [
+          "set_false_path -setup -from [get_cells {g32}] -to [get_pins {g44/D}]"
+        ],
+        "swapped": [
+          "set_clock_uncertainty -hold 0.2000 clk",
+          "set_clock_uncertainty -setup 0.0400 clk"
+        ],
+        "uncertainty": [
+          "set_clock_uncertainty -hold 0.0400 clk",
+          "set_clock_uncertainty -setup 0.2000 clk"
+        ],
+        "wrong_capture": [
+          "set_false_path -setup -from [get_cells {g32}] -to [get_pins {g43/D}]"
+        ],
+        "wrong_hold": [
+          "set_multicycle_path -hold -from [get_cells {g32}] -to [get_pins {g44/D}] 1",
+          "set_multicycle_path -setup -from [get_cells {g32}] -to [get_pins {g44/D}] 3"
+        ],
+        "wrong_launch": [
+          "set_false_path -setup -from [get_cells {g36}] -to [get_pins {g44/D}]"
+        ]
+      },
+      "source": "85cf6cfa4b9ef1c8f166838d2353621b78cb32a5b5d09d3275454840353a0c2c",
+      "violations": {
+        "fast_1p32V_m40C": {
+          "budget": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "missing_min": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "no_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ],
+          "swapped": [
+            [
+              "left[0]",
+              "total[0]",
+              "min"
+            ],
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ],
+            [
+              "right[0]",
+              "total[0]",
+              "min"
+            ],
+            [
+              "total[0]",
+              "sum[0]",
+              "min"
+            ],
+            [
+              "total[1]",
+              "sum[1]",
+              "min"
+            ],
+            [
+              "total[2]",
+              "sum[2]",
+              "min"
+            ],
+            [
+              "total[3]",
+              "sum[3]",
+              "min"
+            ],
+            [
+              "total[4]",
+              "sum[4]",
+              "min"
+            ]
+          ],
+          "wrong_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ]
+        },
+        "slow_1p08V_125C": {
+          "budget": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "missing_min": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "no_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ],
+          "swapped": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "wrong_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ]
+        },
+        "typ_1p20V_25C": {
+          "budget": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "missing_min": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "no_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ],
+          "swapped": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "wrong_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ]
+        }
+      }
+    },
+    "v": {
+      "budget_violations": [
+        "fast_1p32V_m40C",
+        "slow_1p08V_125C",
+        "typ_1p20V_25C"
+      ],
+      "capture": {
+        "capture": "g32/D",
+        "cell": "g32",
+        "declaration": {
+          "column": 13,
+          "end_column": 18,
+          "line": 10
+        },
+        "driver": {
+          "column": 27,
+          "end_column": 29,
+          "line": 13
+        },
+        "launch": "g32/Q"
+      },
+      "commands": {
+        "budget": {
+          "capture": "total[4]",
+          "commands": [
+            "set_max_delay 0.55 -from [get_cells {g33}] -to [get_pins {g32/D}]",
+            "set_min_delay 0.2 -from [get_cells {g33}] -to [get_pins {g32/D}]"
+          ],
+          "launch": "left[0]",
+          "line": 9,
+          "max_ps": 550,
+          "min_ps": 200,
+          "mode": "stream",
+          "reason": "Bound the low-bit to carry path independently of the 10 ns period.",
+          "source": "review.toml"
+        },
+        "multi": {
+          "capture": "total[4]",
+          "commands": [
+            "set_multicycle_path -setup -end 3 -from [get_cells {g33}] -to [get_pins {g32/D}]",
+            "set_multicycle_path -hold -start 2 -from [get_cells {g33}] -to [get_pins {g32/D}]"
+          ],
+          "hold_cycles": 2,
+          "hold_ref": "start",
+          "launch": "left[0]",
+          "line": 24,
+          "mode": "stable_three",
+          "reason": "Hold each input for three rising edges and consume only the third capture.",
+          "setup_cycles": 3,
+          "setup_ref": "end",
+          "source": "review.toml"
+        },
+        "static": {
+          "capture": "total[4]",
+          "check": "setup",
+          "commands": [
+            "set_false_path -setup -from [get_cells {g33}] -to [get_pins {g32/D}]"
+          ],
+          "launch": "left[0]",
+          "line": 17,
+          "mode": "fixed_lsb",
+          "reason": "After fill, lhs bit zero is held at zero throughout the static test.",
+          "source": "review.toml"
+        },
+        "uncertainty": {
+          "clock": "clk",
+          "commands": [
+            "set_clock_uncertainty -setup 0.2 [get_clocks clk]",
+            "set_clock_uncertainty -hold 0.04 [get_clocks clk]"
+          ],
+          "hold_ps": 40,
+          "line": 2,
+          "mode": "stream",
+          "reason": "Reserve setup and hold margin on the one ideal clock.",
+          "setup_ps": 200,
+          "source": "review.toml"
+        }
+      },
+      "launch": {
+        "capture": "g33/D",
+        "cell": "g33",
+        "declaration": {
+          "column": 13,
+          "end_column": 17,
+          "line": 8
+        },
+        "driver": {
+          "column": 21,
+          "end_column": 24,
+          "line": 11
+        },
+        "launch": "g33/Q"
+      },
+      "modes": {
+        "fixed_lsb": 128,
+        "rejected": {
+          "moving": "MOVED_STATIC i=2",
+          "unstable": "UNSTABLE i=7 slot=1"
+        },
+        "stable_three": 256
+      },
+      "netlist": "b1d81ad8bb9ad82e23170011a87f7c16fa0a56624da2a3c442453beaabbf7e56",
+      "readback": {
+        "base": [],
+        "budget": [
+          "set_max_delay -from [get_cells {g33}] -to [get_pins {g32/D}] 0.5500",
+          "set_min_delay -from [get_cells {g33}] -to [get_pins {g32/D}] 0.2000"
+        ],
+        "cut_both": [
+          "set_false_path -from [get_cells {g33}] -to [get_pins {g32/D}]"
+        ],
+        "cut_group": [
+          "set_false_path -setup -to [get_pins {g32/D}]"
+        ],
+        "flip_ref": [
+          "set_multicycle_path -hold -end -from [get_cells {g33}] -to [get_pins {g32/D}] 2",
+          "set_multicycle_path -setup -start -from [get_cells {g33}] -to [get_pins {g32/D}] 3"
+        ],
+        "masked_budget": [
+          "set_false_path -setup -from [get_cells {g33}] -to [get_pins {g32/D}]",
+          "set_max_delay -from [get_cells {g33}] -to [get_pins {g32/D}] 0.5500",
+          "set_min_delay -from [get_cells {g33}] -to [get_pins {g32/D}] 0.2000"
+        ],
+        "missing_margin": [
+          "set_clock_uncertainty -setup 0.2000 clk"
+        ],
+        "missing_min": [
+          "set_max_delay -from [get_cells {g33}] -to [get_pins {g32/D}] 0.5500"
+        ],
+        "multi": [
+          "set_multicycle_path -hold -from [get_cells {g33}] -to [get_pins {g32/D}] 2",
+          "set_multicycle_path -setup -from [get_cells {g33}] -to [get_pins {g32/D}] 3"
+        ],
+        "no_hold": [
+          "set_multicycle_path -setup -from [get_cells {g33}] -to [get_pins {g32/D}] 3"
+        ],
+        "reverse": [
+          "set_max_delay -from [get_cells {g32}] -to [get_pins {g33/D}] 0.5500",
+          "set_min_delay -from [get_cells {g32}] -to [get_pins {g33/D}] 0.2000"
+        ],
+        "static": [
+          "set_false_path -setup -from [get_cells {g33}] -to [get_pins {g32/D}]"
+        ],
+        "swapped": [
+          "set_clock_uncertainty -hold 0.2000 clk",
+          "set_clock_uncertainty -setup 0.0400 clk"
+        ],
+        "uncertainty": [
+          "set_clock_uncertainty -hold 0.0400 clk",
+          "set_clock_uncertainty -setup 0.2000 clk"
+        ],
+        "wrong_capture": [
+          "set_false_path -setup -from [get_cells {g33}] -to [get_pins {g31/D}]"
+        ],
+        "wrong_hold": [
+          "set_multicycle_path -hold -from [get_cells {g33}] -to [get_pins {g32/D}] 1",
+          "set_multicycle_path -setup -from [get_cells {g33}] -to [get_pins {g32/D}] 3"
+        ],
+        "wrong_launch": [
+          "set_false_path -setup -from [get_cells {g37}] -to [get_pins {g32/D}]"
+        ]
+      },
+      "source": "e3067b74366ec553c5a877938ff3ca37f44ad100f7373ee0b85d49567ae8c12e",
+      "violations": {
+        "fast_1p32V_m40C": {
+          "budget": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "missing_min": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "no_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ],
+          "swapped": [
+            [
+              "left[0]",
+              "total[0]",
+              "min"
+            ],
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ],
+            [
+              "right[0]",
+              "total[0]",
+              "min"
+            ],
+            [
+              "total[0]",
+              "sum[0]",
+              "min"
+            ],
+            [
+              "total[1]",
+              "sum[1]",
+              "min"
+            ],
+            [
+              "total[2]",
+              "sum[2]",
+              "min"
+            ],
+            [
+              "total[3]",
+              "sum[3]",
+              "min"
+            ],
+            [
+              "total[4]",
+              "sum[4]",
+              "min"
+            ]
+          ],
+          "wrong_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ]
+        },
+        "slow_1p08V_125C": {
+          "budget": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "missing_min": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "no_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ],
+          "swapped": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "wrong_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ]
+        },
+        "typ_1p20V_25C": {
+          "budget": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "missing_min": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "no_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ],
+          "swapped": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "wrong_hold": [
+            [
+              "left[0]",
+              "total[4]",
+              "min"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "inputs": {
+    "PipeAdd.xdl": "6912fe9ca568472c3ea2655ebf74f0a08895cfc286287d12c882651a1f3f1723",
+    "cells.toml": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
+    "events.jsonl": "2440fe97589ffafb837a065b84036feb1a162391a3d011796f9f1c45d4157155",
+    "opensta.toml": "194ab341aba8330e9494fe8e1c768e1dab8eed8fe36ed796606016c2ad75502d",
+    "p1.xdlt": "5eee664b17b340946272d7c5983133ee6f46e228b00ae9f542246b7892f61f36",
+    "p10.xdlt": "1a760d3f91df20e07da87f2d196714df975b05a115e84d82caeb584055546126",
+    "ports.xdlt": "4f4d07734bd979fc211b2d4f09c8a63b72691cd4e6b6ba7e04494e5b38f45ce4",
+    "sg13g2.toml": "f85a5c83a9bd729c4d5b78ec7a5452bfbdaa19afe3463ca4dede64164f6516fb"
+  },
+  "liberty": {
+    "fast_1p32V_m40C": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+    "slow_1p08V_125C": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+    "typ_1p20V_25C": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396"
+  },
+  "modes": "8bff98111e18641749d0ea7610fcc8c2a255726c27f56323b1e2a9b5b42c83b5",
+  "observed": 8280,
+  "pair": [
+    "left[0]",
+    "total[4]"
+  ],
+  "parasitics": "none extracted",
+  "paths": "9596058334494a5621eec90f0309f91b21ee670667cbdf1214b1bda2b8cd0419",
+  "review": "036758ebf4abf6e9d4fcd5599f5aceac3edf4fdf3d8b9217b4ff9538cb9381bb",
+  "scenes": {
+    "base": {
+      "changed_sdc": false,
+      "extra": [],
+      "first_effect": null,
+      "missing": [],
+      "observed": 82,
+      "review": "base",
+      "wrong_effect": 0
+    },
+    "budget": {
+      "changed_sdc": false,
+      "extra": [],
+      "first_effect": null,
+      "missing": [],
+      "observed": 82,
+      "review": "budget",
+      "wrong_effect": 0
+    },
+    "cut_both": {
+      "changed_sdc": true,
+      "extra": [],
+      "first_effect": null,
+      "missing": [
+        [
+          "left[0]",
+          "total[4]",
+          "min"
+        ]
+      ],
+      "observed": 80,
+      "review": "static",
+      "wrong_effect": 0
+    },
+    "cut_group": {
+      "changed_sdc": true,
+      "extra": [],
+      "first_effect": null,
+      "missing": [
+        [
+          "left[1]",
+          "total[4]",
+          "max"
+        ],
+        [
+          "left[2]",
+          "total[4]",
+          "max"
+        ],
+        [
+          "left[3]",
+          "total[4]",
+          "max"
+        ],
+        [
+          "right[0]",
+          "total[4]",
+          "max"
+        ],
+        [
+          "right[1]",
+          "total[4]",
+          "max"
+        ],
+        [
+          "right[2]",
+          "total[4]",
+          "max"
+        ],
+        [
+          "right[3]",
+          "total[4]",
+          "max"
+        ]
+      ],
+      "observed": 74,
+      "review": "static",
+      "wrong_effect": 0
+    },
+    "flip_ref": {
+      "changed_sdc": true,
+      "extra": [],
+      "first_effect": null,
+      "missing": [],
+      "observed": 82,
+      "review": "multi",
+      "wrong_effect": 0
+    },
+    "masked_budget": {
+      "changed_sdc": true,
+      "extra": [],
+      "first_effect": null,
+      "missing": [
+        [
+          "left[0]",
+          "total[4]",
+          "max"
+        ]
+      ],
+      "observed": 81,
+      "review": "budget",
+      "wrong_effect": 0
+    },
+    "missing_margin": {
+      "changed_sdc": true,
+      "extra": [],
+      "first_effect": [
+        "left[0]",
+        "total[0]",
+        "min"
+      ],
+      "missing": [],
+      "observed": 82,
+      "review": "uncertainty",
+      "wrong_effect": 41
+    },
+    "missing_min": {
+      "changed_sdc": true,
+      "extra": [],
+      "first_effect": [
+        "left[0]",
+        "total[4]",
+        "min"
+      ],
+      "missing": [],
+      "observed": 82,
+      "review": "budget",
+      "wrong_effect": 1
+    },
+    "multi": {
+      "changed_sdc": false,
+      "extra": [],
+      "first_effect": null,
+      "missing": [],
+      "observed": 82,
+      "review": "multi",
+      "wrong_effect": 0
+    },
+    "no_hold": {
+      "changed_sdc": true,
+      "extra": [],
+      "first_effect": [
+        "left[0]",
+        "total[4]",
+        "min"
+      ],
+      "missing": [],
+      "observed": 82,
+      "review": "multi",
+      "wrong_effect": 1
+    },
+    "reverse": {
+      "changed_sdc": true,
+      "extra": [],
+      "first_effect": [
+        "left[0]",
+        "total[4]",
+        "max"
+      ],
+      "missing": [],
+      "observed": 82,
+      "review": "budget",
+      "wrong_effect": 2
+    },
+    "static": {
+      "changed_sdc": false,
+      "extra": [],
+      "first_effect": null,
+      "missing": [],
+      "observed": 81,
+      "review": "static",
+      "wrong_effect": 0
+    },
+    "swapped": {
+      "changed_sdc": true,
+      "extra": [],
+      "first_effect": [
+        "left[0]",
+        "total[0]",
+        "max"
+      ],
+      "missing": [],
+      "observed": 82,
+      "review": "uncertainty",
+      "wrong_effect": 82
+    },
+    "uncertainty": {
+      "changed_sdc": false,
+      "extra": [],
+      "first_effect": null,
+      "missing": [],
+      "observed": 82,
+      "review": "uncertainty",
+      "wrong_effect": 0
+    },
+    "wrong_capture": {
+      "changed_sdc": true,
+      "extra": [
+        [
+          "left[0]",
+          "total[4]",
+          "max"
+        ]
+      ],
+      "first_effect": null,
+      "missing": [
+        [
+          "left[0]",
+          "total[3]",
+          "max"
+        ]
+      ],
+      "observed": 81,
+      "review": "static",
+      "wrong_effect": 0
+    },
+    "wrong_hold": {
+      "changed_sdc": true,
+      "extra": [],
+      "first_effect": [
+        "left[0]",
+        "total[4]",
+        "min"
+      ],
+      "missing": [],
+      "observed": 82,
+      "review": "multi",
+      "wrong_effect": 1
+    },
+    "wrong_launch": {
+      "changed_sdc": true,
+      "extra": [
+        [
+          "left[0]",
+          "total[4]",
+          "max"
+        ]
+      ],
+      "first_effect": null,
+      "missing": [
+        [
+          "right[0]",
+          "total[4]",
+          "max"
+        ]
+      ],
+      "observed": 81,
+      "review": "static",
+      "wrong_effect": 0
+    }
+  },
+  "stage": "L2",
+  "tools": {
+    "abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a",
+    "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "sta": "2.0.17",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "xdl": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

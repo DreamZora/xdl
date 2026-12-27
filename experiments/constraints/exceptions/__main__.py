@@ -88,8 +88,27 @@ def summarize(root, index):
     with (root/"paths.tsv").open("w") as handle:
         csv.writer(handle, delimiter="\t", lineterminator="\n").writerows(rows)
     report["paths"] = digest(root/"paths.tsv")
+    excerpts(root, index)
+    report["examples"] = digest(root/"examples.txt")
     serialize(root/"results.json", report)
     return report
+
+
+def excerpts(root, index):
+    """Raw, unedited target pair blocks for offline auditing."""
+    impl = index["formats"]["v"]
+    aliases = impl["mapping"]["aliases"]
+    first, last = aliases[TARGET[0]]["launch"], aliases[TARGET[1]]["capture"]
+    corner, = [name for name in impl["runs"] if name.startswith("typ_")]
+    lines = []
+    for label in ("base", "uncertainty", "budget", "masked_budget", "static", "multi", "no_hold"):
+        log = (root/"project/v"/f"{corner}-{label}.log").read_text()
+        lines.append("SCENE " + label)
+        for mode in ("min", "max"):
+            key = f"CHECK {first} {last} {mode}\n"
+            block = log.split(key, 1)[1].split("\nCHECK ", 1)[0]
+            lines.append(key + block.rstrip())
+    (root/"examples.txt").write_text("\n".join(lines) + "\n")
 
 
 def main():
@@ -110,9 +129,10 @@ def main():
             observed = json.loads((root/"results.json").read_bytes())
             for obj in (archive, observed):
                 del obj["tools"]["compiler"]
-            if archive != observed or digest(HERE/"paths.tsv") != observed["paths"]:
+            if (archive != observed or digest(HERE/"paths.tsv") != observed["paths"]
+                    or digest(HERE/"examples.txt") != observed["examples"]):
                 raise ValueError("E_STALE result differs from archived evidence")
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, RuntimeError) as exc:
         cli.error(str(exc))
     print(f"{report['analyses']} STA runs, {report['observed']} paths in {report['checked']} probes, "
           f"{len(FAULTS)} injected errors detected per implementation and corner")
