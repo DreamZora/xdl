@@ -1,0 +1,1735 @@
+{
+  "cases": {
+    "256_default_il": {
+      "LC": 12132,
+      "mapped": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 8018
+      },
+      "placement": "failed",
+      "sha256": {
+        "Ram.xdl": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+        "bench.sv": "fb526654712bc46710c23aa4b7128fcfb920209db585a6a90d9f65bba4ac1b9d",
+        "checks.jsonl": "2ad7e1fe99afe24aa324c5bfe0dbc0689bc25c31697a979e8c28df1976ed96a7",
+        "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "pins.pcf": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+        "ram.il": "afd0e85f4ba6691f681aa62c72145d2ffd0e355dcef77ce6ba496606f3715b76",
+        "stimulus.txt": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57"
+      },
+      "trace": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      }
+    },
+    "256_default_sv": {
+      "LC": 12147,
+      "mapped": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 8033
+      },
+      "placement": "failed",
+      "sha256": {
+        "Ram.xdl": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+        "bench.sv": "fb526654712bc46710c23aa4b7128fcfb920209db585a6a90d9f65bba4ac1b9d",
+        "checks.jsonl": "2ad7e1fe99afe24aa324c5bfe0dbc0689bc25c31697a979e8c28df1976ed96a7",
+        "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "pins.pcf": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+        "ram.sv": "ea3b4fcc81061b9e75bdb75fc7ebab49d94dc629b74027e29b4285d492596ff4",
+        "stimulus.txt": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57"
+      },
+      "trace": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      }
+    },
+    "256_forward_il": {
+      "LC": 237,
+      "chip": {
+        "output_regs": 16,
+        "sha256": "337fc2ab7712a3d10952350af63a4e0df4ee2f22d2a41eb677162016ce5eeb96",
+        "trace": {
+          "cycles": 1540,
+          "observations": 3079,
+          "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        }
+      },
+      "internal": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      },
+      "mapped": {
+        "SB_DFF": 72,
+        "SB_DFFSR": 51,
+        "SB_LUT4": 129,
+        "SB_RAM40_4K": 1
+      },
+      "paths": {
+        "blocks": {
+          "X10/Y5/ram": {
+            "read": 0,
+            "specified": 4096,
+            "write": 0
+          }
+        },
+        "ends_at_sink": true,
+        "feedback": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "launch_sink_ps": [
+          5509,
+          5379,
+          5453,
+          5379,
+          5432,
+          5379,
+          6454,
+          5008,
+          5008,
+          5008,
+          5432,
+          5379,
+          5379,
+          5379,
+          5379,
+          5008
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "cells.0.0_RDATA_9_SB_LUT4_O_LC/I1",
+              1274
+            ],
+            [
+              "cells.0.0_RDATA_9_SB_LUT4_O_LC/O",
+              399
+            ],
+            [
+              "q_SB_LUT4_O_3_I2_SB_LUT4_O_1_LC/I2",
+              1274
+            ],
+            [
+              "q_SB_LUT4_O_3_I2_SB_LUT4_O_1_LC/O",
+              378
+            ],
+            [
+              "q_SB_LUT4_O_3_LC/I3",
+              588
+            ],
+            [
+              "q_SB_LUT4_O_3_LC/O",
+              315
+            ],
+            [
+              "sink_SB_DFFSR_Q_9_DFFLC/I0",
+              1218
+            ]
+          ],
+          "bit": 6,
+          "ram": false,
+          "setup_ps": 468,
+          "start": "xdl$cells$ram$lanes_q_SB_DFFSR_Q_9_DFFLC/O",
+          "tco_ps": 540
+        },
+        "period_ps": 6454,
+        "q_wire_setup_ps": [
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1686,
+          1056,
+          1056,
+          1056,
+          1371,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056
+        ],
+        "ram_sink_ps": [
+          5008,
+          5379,
+          5008,
+          5379,
+          5323,
+          5379,
+          5638,
+          5008,
+          5008,
+          5008,
+          5323,
+          5379,
+          5379,
+          5379,
+          5379,
+          5008
+        ]
+      },
+      "physical": {
+        "ICESTORM_LC": 237,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 2,
+        "SB_IO": 84
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S 0000000000000000 xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 94,
+        "sha256": "b46732a8004bdcd3916f326d2bb7867748609d9ff9f3e39428b704fac7b860af"
+      },
+      "sha256": {
+        "Ram.xdl": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+        "bench.sv": "fb526654712bc46710c23aa4b7128fcfb920209db585a6a90d9f65bba4ac1b9d",
+        "checks.jsonl": "2ad7e1fe99afe24aa324c5bfe0dbc0689bc25c31697a979e8c28df1976ed96a7",
+        "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "pins.pcf": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+        "ram.il": "85864d065c03691f82752dcc21c828b949678746d7e0e10a512703e15a7e0779",
+        "stimulus.txt": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57"
+      },
+      "trace": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      }
+    },
+    "256_forward_sv": {
+      "LC": 223,
+      "chip": {
+        "output_regs": 16,
+        "sha256": "dcc1e236685217e6e3338397da29311fb06fb54812924f60668f15a50298c5c5",
+        "trace": {
+          "cycles": 1540,
+          "observations": 3079,
+          "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        }
+      },
+      "internal": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      },
+      "mapped": {
+        "SB_DFF": 40,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 34,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 132,
+        "SB_RAM40_4K": 1
+      },
+      "paths": {
+        "blocks": {
+          "X3/Y3/ram": {
+            "read": 0,
+            "specified": 4096,
+            "write": 0
+          }
+        },
+        "ends_at_sink": true,
+        "feedback": [],
+        "launch_sink_ps": [
+          5421,
+          5999,
+          5082,
+          5684,
+          5792,
+          5848,
+          6118,
+          5421,
+          6055,
+          6174,
+          6055,
+          5488,
+          4791,
+          5477,
+          5533,
+          4823
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "cells.0.0_WDATA_6_SB_DFFE_D_Q_SB_LUT4_O_LC/I2",
+              1645
+            ],
+            [
+              "cells.0.0_WDATA_6_SB_DFFE_D_Q_SB_LUT4_O_LC/O",
+              378
+            ],
+            [
+              "cells.0.0_RDATA_6_SB_LUT4_O_LC/I3",
+              588
+            ],
+            [
+              "cells.0.0_RDATA_6_SB_LUT4_O_LC/O",
+              315
+            ],
+            [
+              "q_SB_LUT4_O_9_LC/I2",
+              588
+            ],
+            [
+              "q_SB_LUT4_O_9_LC/O",
+              378
+            ],
+            [
+              "sink_SB_DFFSR_Q_6_DFFLC/I0",
+              1274
+            ]
+          ],
+          "bit": 9,
+          "ram": false,
+          "setup_ps": 468,
+          "start": "cells.0.0_WDATA_SB_DFFE_D_Q_SB_LUT4_O_I2_SB_DFFESR_Q_DFFLC/O",
+          "tco_ps": 540
+        },
+        "period_ps": 6174,
+        "q_wire_setup_ps": [
+          1686,
+          1686,
+          1686,
+          2001,
+          2057,
+          2113,
+          2057,
+          1742,
+          1742,
+          1742,
+          1742,
+          1742,
+          1056,
+          1798,
+          1798,
+          1056
+        ],
+        "ram_sink_ps": [
+          5421,
+          5106,
+          5050,
+          5050,
+          5792,
+          5848,
+          5106,
+          5421,
+          4791,
+          4791,
+          4791,
+          4791,
+          4791,
+          5477,
+          5533,
+          4791
+        ]
+      },
+      "physical": {
+        "ICESTORM_LC": 223,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 4,
+        "SB_IO": 84
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S 0000000000000000 xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 94,
+        "sha256": "b46732a8004bdcd3916f326d2bb7867748609d9ff9f3e39428b704fac7b860af"
+      },
+      "sha256": {
+        "Ram.xdl": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+        "bench.sv": "fb526654712bc46710c23aa4b7128fcfb920209db585a6a90d9f65bba4ac1b9d",
+        "checks.jsonl": "2ad7e1fe99afe24aa324c5bfe0dbc0689bc25c31697a979e8c28df1976ed96a7",
+        "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "pins.pcf": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+        "ram.sv": "8c3b8e14b74f62e2282449a0a957d8477d370d15c87634dc9ed2788136f81687",
+        "stimulus.txt": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57"
+      },
+      "trace": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      }
+    },
+    "256_manual_sv": {
+      "LC": 207,
+      "chip": {
+        "output_regs": 15,
+        "sha256": "b72fa051964cc51a880ab509b5755498ebd1f20dc68fb6d90d2a1869b4fe8f7d",
+        "trace": {
+          "cycles": 1540,
+          "observations": 3079,
+          "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        }
+      },
+      "internal": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      },
+      "mapped": {
+        "SB_DFF": 40,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 33,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 132,
+        "SB_RAM40_4K": 1
+      },
+      "paths": {
+        "blocks": {
+          "X10/Y5/ram": {
+            "read": 0,
+            "specified": 4096,
+            "write": 0
+          }
+        },
+        "ends_at_sink": true,
+        "feedback": [],
+        "launch_sink_ps": [
+          4476,
+          4791,
+          4476,
+          4105,
+          4606,
+          4847,
+          4837,
+          4837,
+          4837,
+          4522,
+          4791,
+          4116,
+          4172,
+          4105,
+          4179,
+          4476
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "q_SB_LUT4_O_5_LC/I3",
+              959
+            ],
+            [
+              "q_SB_LUT4_O_5_LC/O",
+              315
+            ],
+            [
+              "sink_SB_DFFSR_Q_10_DFFLC/I0",
+              959
+            ]
+          ],
+          "bit": 5,
+          "ram": true,
+          "setup_ps": 468,
+          "start": "cells.0.0_RAM/RDATA_10",
+          "tco_ps": 2146
+        },
+        "period_ps": 4847,
+        "q_wire_setup_ps": [
+          1056,
+          1056,
+          1056,
+          1056,
+          1427,
+          1427,
+          1742,
+          1742,
+          1742,
+          1427,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056
+        ],
+        "ram_sink_ps": [
+          4476,
+          4791,
+          4476,
+          4105,
+          4476,
+          4847,
+          4791,
+          4791,
+          4791,
+          4476,
+          4791,
+          4105,
+          4105,
+          4105,
+          4105,
+          4476
+        ]
+      },
+      "physical": {
+        "ICESTORM_LC": 207,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 4,
+        "SB_IO": 84
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S 0000000000000000 xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 94,
+        "sha256": "b46732a8004bdcd3916f326d2bb7867748609d9ff9f3e39428b704fac7b860af"
+      },
+      "sha256": {
+        "Ram.xdl": "5512c8cf81471e96085ed410467a829a89a2954de50ee9e185b4e0bb676d0648",
+        "bench.sv": "fb526654712bc46710c23aa4b7128fcfb920209db585a6a90d9f65bba4ac1b9d",
+        "checks.jsonl": "2ad7e1fe99afe24aa324c5bfe0dbc0689bc25c31697a979e8c28df1976ed96a7",
+        "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "pins.pcf": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+        "ram.sv": "729afdf8ad64441b4285477236c139e66b0888756e7806ff57863784ce199f2f",
+        "stimulus.txt": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57"
+      },
+      "trace": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      }
+    },
+    "512_default_il": {
+      "LC": 24369,
+      "mapped": {
+        "SB_DFFE": 8192,
+        "SB_DFFESR": 16,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 16159
+      },
+      "placement": "failed",
+      "sha256": {
+        "Ram.xdl": "90f8e770b05d4f20f5f15863f1986694f3fc6c1e6f03dcd79bc835bab9d60e9b",
+        "bench.sv": "58a9fc065b928f9cbbcd62aabfba940120a452f0cea86a256379c8c3180d8f5b",
+        "checks.jsonl": "4e3a5c6232445f180d5c11aacb998cfcec3c11ac7701ae28c0cc265ce1a3fd7d",
+        "data.hex": "95e4a89c6b4f7bef0dd3bd25af6b6f644bd22be3dff0e185b44e2880a3ef96f7",
+        "pins.pcf": "e60f0cd861ec35599f229fc636e0b13b6ebf413349951619f5f9f3e3f2e601eb",
+        "ram.il": "5e8329adc4552ae2fe19b8a4e911cc061dd05d61d437aada8c7ec4ba587c65aa",
+        "stimulus.txt": "ce9cfd537f6ee53e3bb084dd9564dd19414d0971c4a1b3a323d5067a947b99eb"
+      },
+      "trace": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      }
+    },
+    "512_default_sv": {
+      "LC": 24355,
+      "mapped": {
+        "SB_DFFE": 8192,
+        "SB_DFFESR": 16,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 16145
+      },
+      "placement": "failed",
+      "sha256": {
+        "Ram.xdl": "90f8e770b05d4f20f5f15863f1986694f3fc6c1e6f03dcd79bc835bab9d60e9b",
+        "bench.sv": "58a9fc065b928f9cbbcd62aabfba940120a452f0cea86a256379c8c3180d8f5b",
+        "checks.jsonl": "4e3a5c6232445f180d5c11aacb998cfcec3c11ac7701ae28c0cc265ce1a3fd7d",
+        "data.hex": "95e4a89c6b4f7bef0dd3bd25af6b6f644bd22be3dff0e185b44e2880a3ef96f7",
+        "pins.pcf": "e60f0cd861ec35599f229fc636e0b13b6ebf413349951619f5f9f3e3f2e601eb",
+        "ram.sv": "ae8582d83fb88c089b500cfd805b28443c082744349356de69d40c0657b09d02",
+        "stimulus.txt": "ce9cfd537f6ee53e3bb084dd9564dd19414d0971c4a1b3a323d5067a947b99eb"
+      },
+      "trace": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      }
+    },
+    "512_forward_il": {
+      "LC": 258,
+      "chip": {
+        "output_regs": 14,
+        "sha256": "a5e33f6da7657527a2cb00a821559e9eacf273daf7859926c0af68b1194b0692",
+        "trace": {
+          "cycles": 3076,
+          "observations": 6151,
+          "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+        }
+      },
+      "internal": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      },
+      "mapped": {
+        "SB_DFF": 73,
+        "SB_DFFSR": 51,
+        "SB_LUT4": 149,
+        "SB_RAM40_4K": 2
+      },
+      "paths": {
+        "blocks": {
+          "X10/Y5/ram": {
+            "read": 1,
+            "specified": 4096,
+            "write": 0
+          },
+          "X10/Y7/ram": {
+            "read": 1,
+            "specified": 4096,
+            "write": 0
+          }
+        },
+        "ends_at_sink": true,
+        "feedback": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "launch_sink_ps": [
+          5138,
+          5379,
+          5117,
+          5138,
+          5117,
+          5008,
+          5236,
+          5008,
+          5694,
+          5379,
+          5008,
+          5117,
+          5008,
+          5117,
+          5008,
+          5008
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "q_SB_LUT4_O_1_I2_SB_LUT4_O_1_LC/I3",
+              588
+            ],
+            [
+              "q_SB_LUT4_O_1_I2_SB_LUT4_O_1_LC/O",
+              315
+            ],
+            [
+              "q_SB_LUT4_O_1_LC/I3",
+              1274
+            ],
+            [
+              "q_SB_LUT4_O_1_LC/O",
+              315
+            ],
+            [
+              "sink_SB_DFFSR_Q_7_DFFLC/I0",
+              588
+            ]
+          ],
+          "bit": 8,
+          "ram": true,
+          "setup_ps": 468,
+          "start": "cells.0.1_RAM/RDATA_0",
+          "tco_ps": 2146
+        },
+        "period_ps": 5694,
+        "q_wire_setup_ps": [
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056
+        ],
+        "ram_sink_ps": [
+          5008,
+          5379,
+          5008,
+          5008,
+          5008,
+          5008,
+          5008,
+          5008,
+          5694,
+          5379,
+          5008,
+          5008,
+          5008,
+          5008,
+          5008,
+          5008
+        ]
+      },
+      "physical": {
+        "ICESTORM_LC": 258,
+        "ICESTORM_RAM": 2,
+        "SB_GB": 2,
+        "SB_IO": 86
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S 0000000000000000 xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 94,
+        "sha256": "9b6312fcd892d8e3c2cdad054a8d348eb6f500e3ef7fbcd053e982f6b8df8e6c"
+      },
+      "sha256": {
+        "Ram.xdl": "90f8e770b05d4f20f5f15863f1986694f3fc6c1e6f03dcd79bc835bab9d60e9b",
+        "bench.sv": "58a9fc065b928f9cbbcd62aabfba940120a452f0cea86a256379c8c3180d8f5b",
+        "checks.jsonl": "4e3a5c6232445f180d5c11aacb998cfcec3c11ac7701ae28c0cc265ce1a3fd7d",
+        "data.hex": "95e4a89c6b4f7bef0dd3bd25af6b6f644bd22be3dff0e185b44e2880a3ef96f7",
+        "pins.pcf": "e60f0cd861ec35599f229fc636e0b13b6ebf413349951619f5f9f3e3f2e601eb",
+        "ram.il": "0aa161db1bf54a7f822dc6d89b10fbc724673e8aa02af31dad956b294bdaca01",
+        "stimulus.txt": "ce9cfd537f6ee53e3bb084dd9564dd19414d0971c4a1b3a323d5067a947b99eb"
+      },
+      "trace": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      }
+    },
+    "512_forward_sv": {
+      "LC": 245,
+      "chip": {
+        "output_regs": 16,
+        "sha256": "2403211f97c53250f95e4220322f844d4df573b3a2953a34d6439a03f7cf6374",
+        "trace": {
+          "cycles": 3076,
+          "observations": 6151,
+          "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+        }
+      },
+      "internal": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      },
+      "mapped": {
+        "SB_DFF": 41,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 34,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 153,
+        "SB_RAM40_4K": 2
+      },
+      "paths": {
+        "blocks": {
+          "X10/Y3/ram": {
+            "read": 1,
+            "specified": 4096,
+            "write": 0
+          },
+          "X10/Y7/ram": {
+            "read": 1,
+            "specified": 4096,
+            "write": 0
+          }
+        },
+        "ends_at_sink": true,
+        "feedback": [],
+        "launch_sink_ps": [
+          5425,
+          5138,
+          5432,
+          5138,
+          4767,
+          5138,
+          4767,
+          5194,
+          4452,
+          4847,
+          4452,
+          5117,
+          4746,
+          5117,
+          5117,
+          4791
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "q_SB_LUT4_O_2_I0_SB_LUT4_O_LC/I2",
+              959
+            ],
+            [
+              "q_SB_LUT4_O_2_I0_SB_LUT4_O_LC/O",
+              378
+            ],
+            [
+              "cells.0.0_RDATA_5_SB_LUT4_O_LC/I3",
+              588
+            ],
+            [
+              "cells.0.0_RDATA_5_SB_LUT4_O_LC/O",
+              315
+            ],
+            [
+              "q_SB_LUT4_O_2_LC/I2",
+              588
+            ],
+            [
+              "q_SB_LUT4_O_2_LC/O",
+              378
+            ],
+            [
+              "sink_SB_DFFSR_Q_13_DFFLC/I0",
+              1218
+            ]
+          ],
+          "bit": 2,
+          "ram": false,
+          "setup_ps": 468,
+          "start": "q_SB_LUT4_O_I0_SB_LUT4_O_I1_SB_DFFESR_Q_DFFLC/O",
+          "tco_ps": 540
+        },
+        "period_ps": 5432,
+        "q_wire_setup_ps": [
+          1056,
+          1056,
+          1686,
+          1056,
+          1371,
+          1056,
+          1371,
+          1798,
+          1056,
+          1427,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056
+        ],
+        "ram_sink_ps": [
+          4105,
+          4105,
+          4735,
+          4476,
+          4420,
+          4105,
+          4420,
+          4847,
+          4105,
+          4847,
+          4420,
+          4105,
+          4105,
+          4791,
+          4105,
+          4791
+        ]
+      },
+      "physical": {
+        "ICESTORM_LC": 245,
+        "ICESTORM_RAM": 2,
+        "SB_GB": 4,
+        "SB_IO": 86
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S 0000000000000000 xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 94,
+        "sha256": "9b6312fcd892d8e3c2cdad054a8d348eb6f500e3ef7fbcd053e982f6b8df8e6c"
+      },
+      "sha256": {
+        "Ram.xdl": "90f8e770b05d4f20f5f15863f1986694f3fc6c1e6f03dcd79bc835bab9d60e9b",
+        "bench.sv": "58a9fc065b928f9cbbcd62aabfba940120a452f0cea86a256379c8c3180d8f5b",
+        "checks.jsonl": "4e3a5c6232445f180d5c11aacb998cfcec3c11ac7701ae28c0cc265ce1a3fd7d",
+        "data.hex": "95e4a89c6b4f7bef0dd3bd25af6b6f644bd22be3dff0e185b44e2880a3ef96f7",
+        "pins.pcf": "e60f0cd861ec35599f229fc636e0b13b6ebf413349951619f5f9f3e3f2e601eb",
+        "ram.sv": "d1816612ff4823f567dce7d4425e1eccd718e9081bd032285dc6989c40a4f9d7",
+        "stimulus.txt": "ce9cfd537f6ee53e3bb084dd9564dd19414d0971c4a1b3a323d5067a947b99eb"
+      },
+      "trace": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      }
+    },
+    "512_manual_sv": {
+      "LC": 228,
+      "chip": {
+        "output_regs": 16,
+        "sha256": "f6c6a89079c6116ee05ed4e0c7b776573b6c17c34956025d8322b7c25d7bfcf1",
+        "trace": {
+          "cycles": 3076,
+          "observations": 6151,
+          "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+        }
+      },
+      "internal": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      },
+      "mapped": {
+        "SB_DFF": 41,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 33,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 152,
+        "SB_RAM40_4K": 2
+      },
+      "paths": {
+        "blocks": {
+          "X10/Y3/ram": {
+            "read": 1,
+            "specified": 4096,
+            "write": 0
+          },
+          "X10/Y5/ram": {
+            "read": 1,
+            "specified": 4096,
+            "write": 0
+          }
+        },
+        "ends_at_sink": true,
+        "feedback": [],
+        "launch_sink_ps": [
+          4284,
+          4476,
+          4284,
+          4420,
+          4921,
+          4476,
+          4420,
+          4809,
+          4837,
+          4284,
+          4476,
+          4847,
+          4476,
+          4235,
+          4476,
+          4179
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "cells.0.0_RDATA_6_SB_LUT4_O_1_LC/I2",
+              588
+            ],
+            [
+              "cells.0.0_RDATA_6_SB_LUT4_O_1_LC/O",
+              378
+            ],
+            [
+              "q_SB_LUT4_O_4_LC/I1",
+              1274
+            ],
+            [
+              "q_SB_LUT4_O_4_LC/O",
+              399
+            ],
+            [
+              "sink_SB_DFFSR_Q_11_DFFLC/I0",
+              1274
+            ]
+          ],
+          "bit": 4,
+          "ram": false,
+          "setup_ps": 468,
+          "start": "forwarded_SB_DFFESR_Q_11_D_SB_LUT4_O_LC/O",
+          "tco_ps": 540
+        },
+        "period_ps": 4921,
+        "q_wire_setup_ps": [
+          1056,
+          1056,
+          1056,
+          1371,
+          1742,
+          1056,
+          1371,
+          1686,
+          1742,
+          1056,
+          1056,
+          1427,
+          1056,
+          1056,
+          1427,
+          1056
+        ],
+        "ram_sink_ps": [
+          4105,
+          4476,
+          4105,
+          4420,
+          4791,
+          4476,
+          4420,
+          4735,
+          4791,
+          4105,
+          4476,
+          4847,
+          4476,
+          4105,
+          4476,
+          4105
+        ]
+      },
+      "physical": {
+        "ICESTORM_LC": 228,
+        "ICESTORM_RAM": 2,
+        "SB_GB": 4,
+        "SB_IO": 86
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S 0000000000000000 xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 94,
+        "sha256": "9b6312fcd892d8e3c2cdad054a8d348eb6f500e3ef7fbcd053e982f6b8df8e6c"
+      },
+      "sha256": {
+        "Ram.xdl": "1c33754c786f78c935fbb330a698ef0ce5cb1061a36b106192f3c471ba537c35",
+        "bench.sv": "58a9fc065b928f9cbbcd62aabfba940120a452f0cea86a256379c8c3180d8f5b",
+        "checks.jsonl": "4e3a5c6232445f180d5c11aacb998cfcec3c11ac7701ae28c0cc265ce1a3fd7d",
+        "data.hex": "95e4a89c6b4f7bef0dd3bd25af6b6f644bd22be3dff0e185b44e2880a3ef96f7",
+        "pins.pcf": "e60f0cd861ec35599f229fc636e0b13b6ebf413349951619f5f9f3e3f2e601eb",
+        "ram.sv": "c65ba518655a1b3450b5579309935a45b31695a8ebf74f0540a6a9651935ac79",
+        "stimulus.txt": "ce9cfd537f6ee53e3bb084dd9564dd19414d0971c4a1b3a323d5067a947b99eb"
+      },
+      "trace": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      }
+    },
+    "8_default_il": {
+      "LC": 460,
+      "chip": {
+        "output_regs": 30,
+        "sha256": "5f0c09a1ba4ac8dbf730bbcecdd4296a43fa985fddf8d9f12e7f0cd3392854c0",
+        "trace": {
+          "cycles": 52,
+          "observations": 103,
+          "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        }
+      },
+      "internal": {
+        "cycles": 52,
+        "observations": 103,
+        "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+      },
+      "mapped": {
+        "SB_DFFE": 128,
+        "SB_DFFESR": 16,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 314
+      },
+      "paths": {
+        "blocks": {},
+        "ends_at_sink": false,
+        "feedback": [],
+        "launch_sink_ps": [
+          2282,
+          1911,
+          1967,
+          1967,
+          2282,
+          1596,
+          2975,
+          2282,
+          2282,
+          2282,
+          2282,
+          2282,
+          2282,
+          2282,
+          2282,
+          2136
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "sink_SB_DFFSR_Q_9_DFFLC/I0",
+              1967
+            ]
+          ],
+          "bit": 6,
+          "ram": false,
+          "setup_ps": 468,
+          "start": "result_SB_DFFESR_Q_9_D_SB_LUT4_O_LC/O",
+          "tco_ps": 540
+        },
+        "period_ps": 4823,
+        "q_wire_setup_ps": [
+          1742,
+          1371,
+          1427,
+          1427,
+          1742,
+          1056,
+          2435,
+          1742,
+          1742,
+          1742,
+          1742,
+          1742,
+          1742,
+          1742,
+          1742,
+          1596
+        ],
+        "ram_sink_ps": []
+      },
+      "physical": {
+        "ICESTORM_LC": 460,
+        "SB_GB": 3,
+        "SB_IO": 74
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S xxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 156,
+        "sha256": "a2b2f74bdadcd2abbed4126728376b9d1aa55ca19ad65801ae8f3fbf876a70be"
+      },
+      "sha256": {
+        "Ram.xdl": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+        "bench.sv": "81f77b8f9dca126d217c6c994f9ae4a159ca4ace9063ee77c094002dc66ef017",
+        "checks.jsonl": "351d696ce344d5ff5a7f2f6d309bd82a19ca36f3af4c78e36cdebf2b278e3d90",
+        "data.hex": "0d842291c97847b8098abb208b70f151a2213751f916928467b40721c741c135",
+        "pins.pcf": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+        "ram.il": "c05ae03f9d0f94c216f03c560bce844d0f1b56a3607c98feecdbce5951be5c8f",
+        "stimulus.txt": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092"
+      },
+      "trace": {
+        "cycles": 52,
+        "observations": 103,
+        "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+      }
+    },
+    "8_default_sv": {
+      "LC": 446,
+      "chip": {
+        "output_regs": 31,
+        "sha256": "af8cd268c9989c6eb0d3f6bdef6a2bef02993dea86e634b8e4964142582f6d57",
+        "trace": {
+          "cycles": 52,
+          "observations": 103,
+          "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        }
+      },
+      "internal": {
+        "cycles": 52,
+        "observations": 103,
+        "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+      },
+      "mapped": {
+        "SB_DFFE": 128,
+        "SB_DFFESR": 16,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 300
+      },
+      "paths": {
+        "blocks": {},
+        "ends_at_sink": false,
+        "feedback": [],
+        "launch_sink_ps": [
+          2653,
+          2226,
+          1911,
+          1911,
+          1911,
+          2597,
+          2541,
+          2541,
+          1911,
+          2282,
+          2338,
+          2597,
+          2653,
+          2499,
+          2653,
+          2282
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "sink_SB_DFFSR_Q_1_DFFLC/I0",
+              1645
+            ]
+          ],
+          "bit": 14,
+          "ram": false,
+          "setup_ps": 468,
+          "start": "result_SB_DFFESR_Q_1_D_SB_LUT4_O_LC/O",
+          "tco_ps": 540
+        },
+        "period_ps": 4767,
+        "q_wire_setup_ps": [
+          2113,
+          1686,
+          1371,
+          1371,
+          1371,
+          2057,
+          2001,
+          2001,
+          1371,
+          1742,
+          1798,
+          2057,
+          2113,
+          1959,
+          2113,
+          1742
+        ],
+        "ram_sink_ps": []
+      },
+      "physical": {
+        "ICESTORM_LC": 446,
+        "SB_GB": 3,
+        "SB_IO": 74
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S xxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 156,
+        "sha256": "a2b2f74bdadcd2abbed4126728376b9d1aa55ca19ad65801ae8f3fbf876a70be"
+      },
+      "sha256": {
+        "Ram.xdl": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+        "bench.sv": "81f77b8f9dca126d217c6c994f9ae4a159ca4ace9063ee77c094002dc66ef017",
+        "checks.jsonl": "351d696ce344d5ff5a7f2f6d309bd82a19ca36f3af4c78e36cdebf2b278e3d90",
+        "data.hex": "0d842291c97847b8098abb208b70f151a2213751f916928467b40721c741c135",
+        "pins.pcf": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+        "ram.sv": "1bf7660f07d3c568a12726c1f636197683786a1a66ec3540d666dad3f29f76d2",
+        "stimulus.txt": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092"
+      },
+      "trace": {
+        "cycles": 52,
+        "observations": 103,
+        "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+      }
+    },
+    "8_forward_il": {
+      "LC": 224,
+      "chip": {
+        "output_regs": 16,
+        "sha256": "93aebbf9463a073b92d216906a091e6fca97ebbe7f6bc21e1197a64c5f7f2fe9",
+        "trace": {
+          "cycles": 52,
+          "observations": 103,
+          "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        }
+      },
+      "internal": {
+        "cycles": 52,
+        "observations": 103,
+        "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+      },
+      "mapped": {
+        "SB_DFF": 67,
+        "SB_DFFSR": 51,
+        "SB_LUT4": 121,
+        "SB_RAM40_4K": 1
+      },
+      "paths": {
+        "blocks": {
+          "X10/Y7/ram": {
+            "read": 0,
+            "specified": 128,
+            "write": 0
+          }
+        },
+        "ends_at_sink": true,
+        "feedback": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "launch_sink_ps": [
+          5694,
+          5750,
+          5379,
+          6065,
+          5379,
+          5379,
+          5008,
+          6065,
+          5117,
+          5008,
+          5008,
+          5117,
+          5008,
+          5117,
+          5117,
+          5117
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "q_SB_LUT4_O_2_I2_SB_LUT4_O_1_LC/I3",
+              959
+            ],
+            [
+              "q_SB_LUT4_O_2_I2_SB_LUT4_O_1_LC/O",
+              315
+            ],
+            [
+              "q_SB_LUT4_O_2_LC/I3",
+              588
+            ],
+            [
+              "q_SB_LUT4_O_2_LC/O",
+              315
+            ],
+            [
+              "sink_SB_DFFSR_Q_8_DFFLC/I0",
+              1274
+            ]
+          ],
+          "bit": 7,
+          "ram": true,
+          "setup_ps": 468,
+          "start": "cells.0.0_RAM/RDATA_14",
+          "tco_ps": 2146
+        },
+        "period_ps": 6065,
+        "q_wire_setup_ps": [
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1742,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056
+        ],
+        "ram_sink_ps": [
+          5694,
+          5750,
+          5379,
+          6065,
+          5379,
+          5379,
+          5008,
+          6065,
+          5008,
+          5008,
+          5008,
+          5008,
+          5008,
+          5008,
+          5008,
+          5008
+        ]
+      },
+      "physical": {
+        "ICESTORM_LC": 224,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 2,
+        "SB_IO": 74
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S 0000000000000000 xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 94,
+        "sha256": "d229698797215e9afe99a3558435efa77ecb31aca90ce37a339ee3c2e8e56d65"
+      },
+      "sha256": {
+        "Ram.xdl": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+        "bench.sv": "81f77b8f9dca126d217c6c994f9ae4a159ca4ace9063ee77c094002dc66ef017",
+        "checks.jsonl": "351d696ce344d5ff5a7f2f6d309bd82a19ca36f3af4c78e36cdebf2b278e3d90",
+        "data.hex": "0d842291c97847b8098abb208b70f151a2213751f916928467b40721c741c135",
+        "pins.pcf": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+        "ram.il": "899c009f4cd508d9f60d6ed8d7d79b2bce8821703eee3474138164d6b6192bb7",
+        "stimulus.txt": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092"
+      },
+      "trace": {
+        "cycles": 52,
+        "observations": 103,
+        "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+      }
+    },
+    "8_forward_sv": {
+      "LC": 209,
+      "chip": {
+        "output_regs": 15,
+        "sha256": "29459dee5ef98f2b5544134b4677291309cb299dd86370e9aefaeccef646bbe7",
+        "trace": {
+          "cycles": 52,
+          "observations": 103,
+          "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        }
+      },
+      "internal": {
+        "cycles": 52,
+        "observations": 103,
+        "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+      },
+      "mapped": {
+        "SB_DFF": 35,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 34,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 123,
+        "SB_RAM40_4K": 1
+      },
+      "paths": {
+        "blocks": {
+          "X10/Y3/ram": {
+            "read": 0,
+            "specified": 128,
+            "write": 0
+          }
+        },
+        "ends_at_sink": true,
+        "feedback": [],
+        "launch_sink_ps": [
+          5138,
+          5432,
+          5138,
+          5425,
+          5117,
+          5453,
+          5138,
+          5138,
+          4791,
+          4476,
+          4476,
+          5488,
+          5194,
+          5117,
+          5117,
+          4823
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "cells.0.0_WDATA_2_SB_DFFE_D_Q_SB_LUT4_O_LC/I2",
+              1274
+            ],
+            [
+              "cells.0.0_WDATA_2_SB_DFFE_D_Q_SB_LUT4_O_LC/O",
+              378
+            ],
+            [
+              "cells.0.0_RDATA_2_SB_LUT4_O_LC/I3",
+              588
+            ],
+            [
+              "cells.0.0_RDATA_2_SB_LUT4_O_LC/O",
+              315
+            ],
+            [
+              "q_SB_LUT4_O_11_LC/I2",
+              588
+            ],
+            [
+              "q_SB_LUT4_O_11_LC/O",
+              378
+            ],
+            [
+              "sink_SB_DFFSR_Q_4_DFFLC/I0",
+              959
+            ]
+          ],
+          "bit": 11,
+          "ram": false,
+          "setup_ps": 468,
+          "start": "cells.0.0_WDATA_SB_DFFE_D_Q_SB_LUT4_O_I2_SB_DFFESR_Q_DFFLC/O",
+          "tco_ps": 540
+        },
+        "period_ps": 5488,
+        "q_wire_setup_ps": [
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1056,
+          1742,
+          1056,
+          1056,
+          1056,
+          1056,
+          1427,
+          1798,
+          1056,
+          1056,
+          1056
+        ],
+        "ram_sink_ps": [
+          4476,
+          4476,
+          4476,
+          4476,
+          4105,
+          4105,
+          4791,
+          4476,
+          4791,
+          4476,
+          4476,
+          4476,
+          4847,
+          4476,
+          4476,
+          4476
+        ]
+      },
+      "physical": {
+        "ICESTORM_LC": 209,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 4,
+        "SB_IO": 74
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S 0000000000000000 xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 94,
+        "sha256": "d229698797215e9afe99a3558435efa77ecb31aca90ce37a339ee3c2e8e56d65"
+      },
+      "sha256": {
+        "Ram.xdl": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+        "bench.sv": "81f77b8f9dca126d217c6c994f9ae4a159ca4ace9063ee77c094002dc66ef017",
+        "checks.jsonl": "351d696ce344d5ff5a7f2f6d309bd82a19ca36f3af4c78e36cdebf2b278e3d90",
+        "data.hex": "0d842291c97847b8098abb208b70f151a2213751f916928467b40721c741c135",
+        "pins.pcf": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+        "ram.sv": "e360679c942629ebd18b6e600b7a2a838e4c5a9e55feaf33beb1d84085e0338b",
+        "stimulus.txt": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092"
+      },
+      "trace": {
+        "cycles": 52,
+        "observations": 103,
+        "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+      }
+    },
+    "8_manual_sv": {
+      "LC": 193,
+      "chip": {
+        "output_regs": 16,
+        "sha256": "3f605e39d5fbab04a45cdf237d16f35485ba052384fcd54b18aabbb436c931ee",
+        "trace": {
+          "cycles": 52,
+          "observations": 103,
+          "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        }
+      },
+      "internal": {
+        "cycles": 52,
+        "observations": 103,
+        "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+      },
+      "mapped": {
+        "SB_DFF": 35,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 33,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 123,
+        "SB_RAM40_4K": 1
+      },
+      "paths": {
+        "blocks": {
+          "X10/Y5/ram": {
+            "read": 0,
+            "specified": 128,
+            "write": 0
+          }
+        },
+        "ends_at_sink": true,
+        "feedback": [],
+        "launch_sink_ps": [
+          4970,
+          4791,
+          4550,
+          4847,
+          4235,
+          5421,
+          4791,
+          4791,
+          4791,
+          4284,
+          4476,
+          4791,
+          4476,
+          4476,
+          4476,
+          4645
+        ],
+        "peak": {
+          "arcs": [
+            [
+              "q_SB_LUT4_O_5_LC/I3",
+              1274
+            ],
+            [
+              "q_SB_LUT4_O_5_LC/O",
+              315
+            ],
+            [
+              "sink_SB_DFFSR_Q_10_DFFLC/I0",
+              1218
+            ]
+          ],
+          "bit": 5,
+          "ram": true,
+          "setup_ps": 468,
+          "start": "cells.0.0_RAM/RDATA_10",
+          "tco_ps": 2146
+        },
+        "period_ps": 5421,
+        "q_wire_setup_ps": [
+          1056,
+          1371,
+          1056,
+          1056,
+          1056,
+          1686,
+          1056,
+          1742,
+          1056,
+          1056,
+          1056,
+          1056,
+          1427,
+          1427,
+          1056,
+          1596
+        ],
+        "ram_sink_ps": [
+          4105,
+          4791,
+          4105,
+          4847,
+          4105,
+          5421,
+          4791,
+          4791,
+          4791,
+          4105,
+          4476,
+          4791,
+          4476,
+          4476,
+          4476,
+          4645
+        ]
+      },
+      "physical": {
+        "ICESTORM_LC": 193,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 4,
+        "SB_IO": 74
+      },
+      "placement": "routed",
+      "raw_io": {
+        "first": "1 S 0000000000000000 xxxxxxxxxxxxxxxx",
+        "initial_unknown_bits": 94,
+        "sha256": "d229698797215e9afe99a3558435efa77ecb31aca90ce37a339ee3c2e8e56d65"
+      },
+      "sha256": {
+        "Ram.xdl": "eeb7706bb9971e29a5c0b7c6777ccd22fbd53143bb05b415cdce3c9f3156b6de",
+        "bench.sv": "81f77b8f9dca126d217c6c994f9ae4a159ca4ace9063ee77c094002dc66ef017",
+        "checks.jsonl": "351d696ce344d5ff5a7f2f6d309bd82a19ca36f3af4c78e36cdebf2b278e3d90",
+        "data.hex": "0d842291c97847b8098abb208b70f151a2213751f916928467b40721c741c135",
+        "pins.pcf": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+        "ram.sv": "1c9efad4e787c04599d7cdf603b6b800f797f440b6a78ddc0b561ffac0f6a265",
+        "stimulus.txt": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092"
+      },
+      "trace": {
+        "cycles": 52,
+        "observations": 103,
+        "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+      }
+    }
+  },
+  "compilers": {
+    "default": "0ddc223bdd33ef48a31f8ee3bf79d8a133bf5ac86eda3f3eae67b80b4b2a597d",
+    "forward_il": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3",
+    "forward_sv": "66e453e5add6832be3f4ed92f3cfbd5686219260d93138eecb3fc30ce97cf15e"
+  },
+  "faults": {
+    "256": {
+      "early": "Ram.xdl:16:25: E_MISMATCH: sample 2 phase=after signal=delayed expected=0 actual=23185 inputs={\"mask\":65535,\"raddr\":0,\"re\":1,\"rst\":0,\"waddr\":0,\"wdata\":0,\"we\":0} in Ram {\"D\": 256, \"W\": 16} (end column 30)",
+      "old": "Ram.xdl:15:19: E_MISMATCH: sample 261 phase=after signal=q expected=35310 actual=30225 inputs={\"mask\":65535,\"raddr\":128,\"re\":1,\"rst\":0,\"waddr\":128,\"wdata\":35310,\"we\":1} in Ram {\"D\": 256, \"W\": 16} (end column 24)"
+    },
+    "512": {
+      "early": "Ram.xdl:16:25: E_MISMATCH: sample 2 phase=after signal=delayed expected=0 actual=23185 inputs={\"mask\":65535,\"raddr\":0,\"re\":1,\"rst\":0,\"waddr\":0,\"wdata\":0,\"we\":0} in Ram {\"D\": 512, \"W\": 16} (end column 30)",
+      "old": "Ram.xdl:15:19: E_MISMATCH: sample 517 phase=after signal=q expected=28270 actual=37265 inputs={\"mask\":65535,\"raddr\":256,\"re\":1,\"rst\":0,\"waddr\":256,\"wdata\":28270,\"we\":1} in Ram {\"D\": 512, \"W\": 16} (end column 24)"
+    },
+    "8": {
+      "early": "Ram.xdl:16:25: E_MISMATCH: sample 2 phase=after signal=delayed expected=0 actual=23185 inputs={\"mask\":65535,\"raddr\":0,\"re\":1,\"rst\":0,\"waddr\":0,\"wdata\":0,\"we\":0} in Ram {\"D\": 8, \"W\": 16} (end column 30)",
+      "old": "Ram.xdl:15:19: E_MISMATCH: sample 13 phase=after signal=q expected=11410 actual=54125 inputs={\"mask\":65535,\"raddr\":4,\"re\":1,\"rst\":0,\"waddr\":4,\"wdata\":11410,\"we\":1} in Ram {\"D\": 8, \"W\": 16} (end column 24)"
+    }
+  },
+  "tools": {
+    "sha256": {
+      "cells_sim": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+      "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+      "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "versions": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  }
+}
