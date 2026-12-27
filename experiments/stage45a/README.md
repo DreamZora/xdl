@@ -23,3 +23,44 @@
 - 另设最小探针，区分结果上下文和操作数类型，检查旧写法兼容、标注范围、
   `bit` 与 `uint[1]`、无目标分支、参数改宽以及非法标注的错误码和源区间。
   单次迁移只证明可表达性，独立 AI 修改另行安排。
+
+## 从仓库根复测
+
+离线复核用 Python 3.10+。检查脚本会重建全部刺激和沿前、沿后观察的摘要，
+再核对故障、产物、资源、时序与样本覆盖。重新跑硬件才能复验归档值。
+
+```sh
+python3 -m unittest discover -s experiments/stage45a -t .
+python3 -m experiments.stage45a.measure --summary
+```
+
+重建需 Linux、Git、Rust、LLVM 21、Icarus 12 及[阶段 11 工具](../../docs/stage-11.md)。
+调用 `stage11.flow.tools` 检查 HX1K 数据库、原语模型与工具版本。
+重定位的工具包需先设好 `XDL_ICE_ROOT` 和 `PATH`。本次本机从
+`. target/p38/env.sh` 装入环境。仅用 target 下的独立临时目录构建冻结修订。
+
+```bash
+set -eu
+export LLVM_CONFIG=llvm-config-21
+mkdir -p target
+base=$(mktemp -d "$PWD/target/p45a.XXXXXXXX")
+export CARGO_TARGET_DIR="$base"
+mkdir "$base/source"
+git archive 4e1e630c Cargo.toml Cargo.lock build.rs src tests examples stdlib \
+    experiments/round3/scaling/Strip.xdl | tar -x -C "$base/source"
+for feature in '' experimental-local-types experimental-local-types,llvm-orc; do
+    cargo build --manifest-path "$base/source/Cargo.toml" --locked --release \
+        --bin xdl --features "$feature"
+    cp "$base/release/xdl" "$base/${feature:-plain}"
+    cargo test --manifest-path "$base/source/Cargo.toml" --locked --release \
+        --test local_types --features "$feature"
+done
+python3 -m experiments.stage45a.front --base "$base" --compare
+python3 -m experiments.stage45a --base "$base" --compare --jobs 3
+python3 -m experiments.stage45a.measure --base "$base"
+```
+
+工作目录下的 `front.json`、`run-*/results.json`、`samples.csv` 分开生成。
+`--compare` 对比探针或完整硬件结果。重建时编译器哈希变化会提示，
+仍检查源、IR 统计、产物和轨迹摘要、外部工具、资源与全部布线值。
+独立计时不要求重现旧耗时。结果与未测项见[阶段 45a](../../docs/stage-45a.md)。
