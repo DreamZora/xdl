@@ -310,3 +310,71 @@ fn long_logical_imports_are_iterative_and_index_only_the_header() {
     assert_eq!(module_name(&source).unwrap().text, "Top");
     assert!(parse(&source).is_err());
 }
+
+#[test]
+fn reserved_segments_are_valid_keys_but_require_usable_local_names() {
+    let src = "import std.bits as B
+        import bits as C
+        import a.module.util
+        import module as D
+        import module.from.clock as E
+        import a.module as F
+        import from as G
+        import from.math
+        import Z as import
+        module as(in x: bit, out y: bit) {
+            inst u = B.Buffer(data=x)
+            drive y = u.result
+        }";
+    let Header::Module { name, imports } = header(src).unwrap() else {
+        panic!("expected module header")
+    };
+    assert_eq!(name.text, "as");
+    assert_eq!(module_name(src).unwrap().at, name.at);
+    assert_eq!(parse(src).unwrap().name.at, name.at);
+    let tokens = lexer::lex_header(src);
+    assert_eq!(tokens[tokens.len() - 2].at, name.at);
+    let expected = [
+        ("std.bits", "B"),
+        ("bits", "C"),
+        ("a.module.util", "util"),
+        ("module", "D"),
+        ("module.from.clock", "E"),
+        ("a.module", "F"),
+        ("from", "G"),
+        ("from.math", "math"),
+        ("Z", "import"),
+    ];
+    assert_eq!(imports.len(), expected.len());
+    for (import, (path, local)) in imports.iter().zip(expected) {
+        assert!(import.logical);
+        assert_eq!(import.path.text, path);
+        assert_eq!(token(src, import.path.at), path);
+        assert_eq!(import.name.text, local);
+        assert_eq!(token(src, import.name.at), local);
+    }
+
+    for key in ["std.bits", "bits", "module", "foo.module"] {
+        let src = format!("import {key}\nmodule Top(in x:bit) {{}}");
+        for err in [
+            header(&src).unwrap_err(),
+            module_name(&src).unwrap_err(),
+            parse(&src).unwrap_err(),
+        ] {
+            assert_eq!(err.code, "E_NAME");
+            assert_eq!(err.at.line, 1);
+            assert_eq!(token(&src, err.at), key.rsplit('.').next().unwrap());
+            assert!(err.message.contains("as Alias"), "{}", err.message);
+        }
+    }
+    for src in [
+        "import std.bits as bit module Top",
+        "import bits from \"bits.xdl\" module Top",
+        "library bits { export B from \"B.xdl\" }",
+        "library L { export bits from \"bits.xdl\" }",
+    ] {
+        assert_eq!(header(src).unwrap_err().code, "E_NAME", "{src}");
+    }
+    let src = "import std.bits as B module Top(in x:bit) {inst u=B.bits(x=x)}";
+    assert_eq!(parse(src).unwrap_err().code, "E_NAME");
+}

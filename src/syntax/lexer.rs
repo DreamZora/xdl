@@ -81,14 +81,33 @@ pub(super) fn lex(source: &str) -> Vec<Token<'_>> {
 /// Stop at the module name, even with comments between header tokens.
 /// A library has no separate body, so its whole declaration must be checked.
 pub(super) fn lex_header(source: &str) -> Vec<Token<'_>> {
+    enum Next {
+        Directive,
+        Segment,
+        ModuleName,
+    }
+    let mut next = Next::Directive;
     lex_until(source, |tokens| match tokens[0].text {
         "library" => false,
-        "import" => tokens.len() >= 2 && tokens[tokens.len() - 2].text == "module",
+        "import" => {
+            // A logical key can itself contain `module`. Contextual words
+            // such as `import` and `as` can also be segment or alias names.
+            next = match next {
+                Next::ModuleName => return true,
+                Next::Segment => Next::Directive,
+                Next::Directive => match tokens[tokens.len() - 1].text {
+                    "import" | "." | "as" => Next::Segment,
+                    "module" => Next::ModuleName,
+                    _ => Next::Directive,
+                },
+            };
+            false
+        }
         _ => tokens.len() == 2,
     })
 }
 
-fn lex_until(source: &str, stop_after: impl Fn(&[Token<'_>]) -> bool) -> Vec<Token<'_>> {
+fn lex_until(source: &str, mut stop_after: impl FnMut(&[Token<'_>]) -> bool) -> Vec<Token<'_>> {
     let mut tokens = vec![];
     let mut end = Span {
         line: 1,

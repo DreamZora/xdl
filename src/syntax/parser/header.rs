@@ -1,5 +1,5 @@
 //! Parse only declaration metadata. Path resolution belongs to the project loader.
-use super::Parser;
+use super::{Parser, Token};
 use crate::syntax::{lexer::lex_header, Header, Import, Member, Name};
 use crate::{Error, Result};
 use std::collections::HashSet;
@@ -21,7 +21,7 @@ pub fn module_name(source: &str) -> Result<Name> {
     Parser::new(&tokens).module_header().map(|(name, _)| name)
 }
 
-impl Parser<'_> {
+impl<'a> Parser<'a> {
     pub(super) fn module_header(&mut self) -> Result<(Name, Vec<Import>)> {
         let imports = if self.here().text == "import" {
             self.imports()?
@@ -38,22 +38,15 @@ impl Parser<'_> {
         let mut paths = HashSet::new();
         let mut keys = HashSet::new();
         while self.eat("import") {
-            let mut name = self.name()?;
-            let logical = self.here().text != "from";
-            let path = if logical {
-                let mut key = name.clone();
-                while self.eat(".") {
-                    name = self.name()?;
-                    key.append_segment(&name);
-                }
-                if self.eat("as") {
-                    name = self.name()?;
-                }
+            let logical = self.tokens.get(1).is_none_or(|t| t.text != "from");
+            let (name, path) = if logical {
+                let (name, key) = self.logical_import()?;
                 // A second alias cannot import the same logical key twice.
                 unique(&mut keys, &key, "E_IMPORT")?;
                 unique(&mut names, &name, "E_IMPORT")?;
-                key
+                (name, key)
             } else {
+                let name = self.name()?;
                 unique(&mut names, &name, "E_IMPORT")?;
                 let path = self.source_path("E_IMPORT")?;
                 unique(&mut paths, &path, "E_IMPORT")?;
@@ -64,7 +57,7 @@ impl Parser<'_> {
                         "only logical imports support an alias",
                     ));
                 }
-                path
+                (name, path)
             };
             imports.push(Import {
                 name,
@@ -73,6 +66,39 @@ impl Parser<'_> {
             });
         }
         Ok(imports)
+    }
+
+    fn logical_import(&mut self) -> Result<(Name, Name)> {
+        let mut segment = self.key_segment()?;
+        let mut key = segment.name();
+        while self.eat(".") {
+            segment = self.key_segment()?;
+            key.append_segment(&segment.name());
+        }
+        let local = if self.eat("as") {
+            self.name()?
+        } else if segment.reserved() {
+            return Err(Error::new(
+                segment.at,
+                "E_NAME",
+                format!(
+                    "{} is reserved as a local name. Use 'as Alias' after the library key",
+                    segment.text
+                ),
+            ));
+        } else {
+            segment.name()
+        };
+        Ok((local, key))
+    }
+
+    // Logical keys belong to the project, so only their local binding is
+    // subject to XDL's reserved-word rules.
+    fn key_segment(&mut self) -> Result<Token<'a>> {
+        if !self.here().identifier() {
+            return Err(self.expected("E_NAME", "a library key segment"));
+        }
+        Ok(self.take())
     }
 
     fn library(&mut self) -> Result<Header> {
