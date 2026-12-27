@@ -1,0 +1,882 @@
+{
+  "compiler": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+  "reports": {
+    "bus": {
+      "baseline": "287376901f55c51d86617e2092ce1636d1882b1171a4c68d2248395925035505",
+      "corrected": {
+        "Join.xdl": "6fbb6bb88988286a7effc2649ca8207a4ef6373a7bb4d6f54a311173176ad821",
+        "Pair.xdl": "eebb3bf065818491833bed7b6dd93089b551451f24d2ca70167153703fc3f256",
+        "Slot.xdl": "33ec1431e1ee9dccd561ccfadccedf1954a30eae2de205c546389195bfcc7d9f"
+      },
+      "faults": {
+        "public": {
+          "bit": 0,
+          "default_matches": {
+            "Join.xdl": "#1 Pair.merge.offer 3 after drive L6",
+            "Slot.xdl": "#9 Pair.aw.valid 3 after next L10"
+          },
+          "default_stops": [
+            "history",
+            "limit"
+          ],
+          "edits": {
+            "Join.xdl": [
+              6
+            ],
+            "Slot.xdl": [
+              10
+            ]
+          },
+          "expanded_matches": {
+            "Join.xdl": "#1 Pair.merge.offer 3 after drive L6",
+            "Slot.xdl": "#9 Pair.aw.valid 3 after next L10"
+          },
+          "first": [
+            3,
+            "after",
+            "offer",
+            1,
+            0
+          ],
+          "rows": 93,
+          "stops": [
+            "initial_state"
+          ]
+        }
+      },
+      "samples": 32,
+      "sources": {
+        "Join.xdl": "ad840e31a9009b7270e3d542a4bba3f2cf7bfa32e93437a0d13642aa9423076d",
+        "Pair.xdl": "eebb3bf065818491833bed7b6dd93089b551451f24d2ca70167153703fc3f256",
+        "Slot.xdl": "db1f6d2ea3a7f3d94611953f2f8a1f8f36dbdcbcad1a27a9f292d4e519cea0e2"
+      },
+      "stimulus": "6b78178482bffe17e48956ab13a7c33f3a81d0236d956d4dd346a7e0648dc4c9"
+    },
+    "fft": {
+      "baseline": "7e12dc9b4d4e69cfeab72850ea4b797a9f9954dba65e248471cb6f1846cf8e3e",
+      "faults": {
+        "early_valid": {
+          "bit": 0,
+          "default_matches": {
+            "Fft4.xdl": "#1 Fft4.valid 2 after next L48"
+          },
+          "default_stops": [],
+          "edited_source": "f163e3ebf8a12fbd058fc0761aba3e203d3ed78d87a719aea6ea16e271b2519c",
+          "edits": {
+            "Fft4.xdl": [
+              48
+            ]
+          },
+          "expanded_matches": {
+            "Fft4.xdl": "#1 Fft4.valid 2 after next L48"
+          },
+          "first": [
+            2,
+            "after",
+            "valid_out",
+            0,
+            1
+          ],
+          "rows": 5,
+          "stops": []
+        },
+        "reverse": {
+          "bit": 26,
+          "default_matches": {
+            "Fft4.xdl": "#3 Fft4.y1 4 before bind L38"
+          },
+          "default_stops": [
+            "limit"
+          ],
+          "edited_source": "1a19c1fe830cd43ba197ae7eb60d26d4f074d6a5a16b783eb11afb0ff824720f",
+          "edits": {
+            "Fft4.xdl": [
+              37,
+              38
+            ]
+          },
+          "expanded_matches": {
+            "Fft4.xdl": "#3 Fft4.y1 4 before bind L38"
+          },
+          "first": [
+            4,
+            "after",
+            "spectrum",
+            144116283258961922,
+            18302629976588943362
+          ],
+          "rows": 126,
+          "stops": []
+        },
+        "truncate": {
+          "bit": 0,
+          "default_matches": {
+            "Narrow8.xdl": "#14 Fft4.sr.add_lane.rounded 3 before bind L9"
+          },
+          "default_stops": [
+            "limit"
+          ],
+          "edited_source": "2d0eb381318d45792730914850e0a9677538c47a2966165bf6662e9c06607625",
+          "edits": {
+            "Narrow8.xdl": [
+              9
+            ]
+          },
+          "expanded_matches": {
+            "Narrow8.xdl": "#14 Fft4.sr.add_lane.rounded 3 before bind L9"
+          },
+          "first": [
+            3,
+            "after",
+            "spectrum",
+            562958543486978,
+            281479271743489
+          ],
+          "nearest": false,
+          "rows": 112,
+          "scale_samples": [
+            2
+          ],
+          "stops": []
+        },
+        "wrap": {
+          "bit": 16,
+          "default_matches": {
+            "Narrow8.xdl": "#11 Fft4.rr.add_lane.result 5 before drive L12"
+          },
+          "default_stops": [
+            "limit"
+          ],
+          "edited_source": "e29210dea7feec0da2dea2661f8b0dbeb66764f3392faa60da75d7be8c302f37",
+          "edits": {
+            "Narrow8.xdl": [
+              12
+            ]
+          },
+          "expanded_matches": {
+            "Narrow8.xdl": "#11 Fft4.rr.add_lane.result 5 before drive L12"
+          },
+          "first": [
+            5,
+            "after",
+            "spectrum",
+            35747322050576384,
+            36028797027352576
+          ],
+          "rows": 110,
+          "stops": []
+        },
+        "wrong_scale": {
+          "bit": 0,
+          "default_matches": {
+            "Fft4.xdl": "#35 Fft4.half1 3 before bind L30"
+          },
+          "default_stops": [
+            "limit"
+          ],
+          "edited_source": "97e40be01dd9a9c89174fd9dba841b2e8fbe95eda490032ada9e17742e57e485",
+          "edits": {
+            "Fft4.xdl": [
+              30
+            ]
+          },
+          "expanded_matches": {
+            "Fft4.xdl": "#35 Fft4.half1 3 before bind L30"
+          },
+          "first": [
+            3,
+            "after",
+            "spectrum",
+            562958543486978,
+            281479271743489
+          ],
+          "nearest": true,
+          "rows": 123,
+          "scale_samples": [
+            2,
+            3
+          ],
+          "stops": []
+        }
+      },
+      "samples": 1610,
+      "sources": {
+        "Butterfly8.xdl": "5c87ff9986099fe4c4a381042dc075edeec8ad72ebf9bab60273e815aa6668b1",
+        "Fft4.xdl": "330d060b40c1b65dc0372fe7baa5f5f0fa55444ffe597843a7cb15a8c8848684",
+        "Narrow8.xdl": "5566cf9109c2142ee18b7445e43f320a0617ba63d008fdf179be3c1240c294cd"
+      },
+      "stimulus": "60b03b615addeef5af4ef74dbcb08fed02d17480e038f31f2f746572df024249"
+    },
+    "last": {
+      "baseline": "01e35bd1d08d346eca3f0edfaca7effe9683b4f6f118f539bf6983556e83b8b2",
+      "corrected": {
+        "Cursor.xdl": "488112bad351f002cdbeb48396666983d3c5ebfdb360808dfe35e88d29711baf",
+        "Readout.xdl": "7daf37299715de0df62f03dda3fa28038ea674238f2916f7cf833a6374c552a1",
+        "SelectByte.xdl": "5ae80261647f81c0a2ccbc2e721190fe86b80c76682d493b819388880b2afc04"
+      },
+      "faults": {
+        "public": {
+          "bit": 0,
+          "default_matches": {
+            "Cursor.xdl": "#3 Readout.seq.ending 4 after bind L9"
+          },
+          "default_stops": [
+            "history"
+          ],
+          "edits": {
+            "Cursor.xdl": [
+              9
+            ],
+            "Readout.xdl": [
+              11
+            ]
+          },
+          "expanded_matches": {
+            "Cursor.xdl": "#3 Readout.seq.ending 4 after bind L9"
+          },
+          "first": [
+            4,
+            "after",
+            "last",
+            0,
+            1
+          ],
+          "rows": 63,
+          "stops": [
+            "initial_state"
+          ]
+        }
+      },
+      "samples": 32,
+      "sources": {
+        "Cursor.xdl": "257dfd6375aea9a4d554220e7be6c8462f99fd6174d86950e2d68c5bc5963293",
+        "Readout.xdl": "6fed8bfb323e8d6f864c82a35e57f8dbd71c0634fe9e60b8c04d4526a5aec7f3",
+        "SelectByte.xdl": "5ae80261647f81c0a2ccbc2e721190fe86b80c76682d493b819388880b2afc04"
+      },
+      "stimulus": "e7e5cdcd4a9e72be04de67fb58bb88f3a8957575607471802d485ab781af92f4"
+    },
+    "mac_frames": {
+      "baseline": "6f1d1a79876fc825471f001fb10adf479f01dc60a85c32ad2fe8f78d05b582fb",
+      "faults": {
+        "delimiter": {
+          "bit": 0,
+          "default_matches": {
+            "MacFrames.xdl": "#3 MacFrames.octet 9 before bind L33"
+          },
+          "default_stops": [
+            "history",
+            "limit"
+          ],
+          "edited_source": "45ae90ffbd64e33dea8eff84616b9b34d867cc6284dddea13e6efd81a8ff11e0",
+          "edits": {
+            "MacFrames.xdl": [
+              33
+            ]
+          },
+          "expanded_matches": {
+            "MacFrames.xdl": "#3 MacFrames.octet 9 before bind L33"
+          },
+          "first": [
+            9,
+            "after",
+            "tx_data",
+            213,
+            212
+          ],
+          "rows": 1095,
+          "stops": [
+            "history"
+          ]
+        },
+        "gap": {
+          "bit": 0,
+          "default_matches": {
+            "MacFrames.xdl": "#2 MacFrames.slot 84 after next L42"
+          },
+          "default_stops": [
+            "history"
+          ],
+          "edited_source": "c5bc563ffbffa72305ddfa6e938e7866101bab60de3f8618de2d7c74809e2d44",
+          "edits": {
+            "MacFrames.xdl": [
+              42
+            ]
+          },
+          "expanded_matches": {
+            "MacFrames.xdl": "#2 MacFrames.slot 84 after next L42"
+          },
+          "first": [
+            84,
+            "after",
+            "tx_ready",
+            0,
+            1
+          ],
+          "rows": 26,
+          "stops": [
+            "history"
+          ]
+        },
+        "unchecked_fcs": {
+          "bit": 0,
+          "default_matches": {
+            "MacFrames.xdl": "#3 MacFrames.valid 158 before bind L40"
+          },
+          "default_stops": [
+            "history"
+          ],
+          "edited_source": "8976d6417f258522eea14ab0c891681ba863c33d9f5d45ebb770684e281e5176",
+          "edits": {
+            "MacFrames.xdl": [
+              40
+            ]
+          },
+          "expanded_matches": {
+            "MacFrames.xdl": "#3 MacFrames.valid 158 before bind L40"
+          },
+          "first": [
+            158,
+            "after",
+            "rx_good",
+            0,
+            1
+          ],
+          "rows": 39,
+          "stops": [
+            "history"
+          ]
+        }
+      },
+      "samples": 1496,
+      "sources": {
+        "CrcByte.xdl": "449d0d4d9c9fd717d6ea599e15914d3056ac41649e8231522a7b66e6f7ca45c5",
+        "MacFrames.xdl": "5105096e07101e3c2a5388f0ef2f39d2b278f7e67407f27123d2d1981709d35e"
+      },
+      "stimulus": "a7616a7936fa328a240111db0694d7f813b04530e32860c4556566295702a192"
+    },
+    "mask": {
+      "baseline": "7b6e5207159ab63eba6db2017d19d4002f2e46cccff02e108bf6857a8632c875",
+      "corrected": {
+        "Mask.xdl": "640841ca87075813bccd92b701d2fd8a6d36734a86a8ade388e53e5ac4566887",
+        "Place.xdl": "f7e3b0b1bf23ecaf8228dc7d80b5f3b5510b54d7150d1255664f2784321dc269",
+        "Store.xdl": "2901e4be1ec924c9650bc2d6ad887141c63207a5e2db4cdd18b5c71daaff3b83"
+      },
+      "faults": {
+        "public": {
+          "bit": 0,
+          "default_matches": {
+            "Store.xdl": "#0 Store.strb 3 after drive L11"
+          },
+          "default_stops": [],
+          "edits": {
+            "Mask.xdl": [
+              7
+            ],
+            "Store.xdl": [
+              11
+            ]
+          },
+          "expanded_matches": {
+            "Store.xdl": "#0 Store.strb 3 after drive L11"
+          },
+          "first": [
+            3,
+            "after",
+            "strb",
+            1,
+            0
+          ],
+          "rows": 14,
+          "stops": []
+        }
+      },
+      "samples": 64,
+      "sources": {
+        "Mask.xdl": "6b98f37f4cc9581d472dbbba7717441f8e8709e57f244ccbcdc3058e7f37ec92",
+        "Place.xdl": "f7e3b0b1bf23ecaf8228dc7d80b5f3b5510b54d7150d1255664f2784321dc269",
+        "Store.xdl": "4474638a763694528ac8806f8865934aa3ad8471a87d21b6ebde87fd72ace89f"
+      },
+      "stimulus": "b850ad57677c9698c5989406116b31bc13351752fbcb85c58e1f8be44bf39332"
+    },
+    "noc": {
+      "baseline": "c051b32bab218d4b0c639dbecb05aa2dbd1bcd16405074338a1cfe2e3d75bc4f",
+      "faults": {
+        "advance": {
+          "bit": 2,
+          "default_matches": {
+            "Fabric.xdl": "#8 Fabric.two.ready 5 before connect L26"
+          },
+          "default_stops": [
+            "history",
+            "limit"
+          ],
+          "edited_source": "1e80c3c2ac7ecb25f14fe7ebc3c745a5fddd154a441512a1436769935dca7d7a",
+          "edits": {
+            "Fabric.xdl": [
+              26
+            ]
+          },
+          "expanded_matches": {
+            "Fabric.xdl": "#8 Fabric.two.ready 5 before connect L26"
+          },
+          "first": [
+            5,
+            "after",
+            "present",
+            7,
+            3
+          ],
+          "rows": 200,
+          "stops": [
+            "history"
+          ]
+        },
+        "alias": {
+          "bit": 0,
+          "default_matches": {
+            "Fabric.xdl": "#0 Fabric.item2 4 after drive L30"
+          },
+          "default_stops": [
+            "history",
+            "limit"
+          ],
+          "edited_source": "bfdd9aad7dacd4e72ecc9ffcd7c95b5acc1700c2167d95d5ef41f483e8d95c41",
+          "edits": {
+            "Fabric.xdl": [
+              30
+            ]
+          },
+          "expanded_matches": {
+            "Fabric.xdl": "#0 Fabric.item2 4 after drive L30"
+          },
+          "first": [
+            4,
+            "after",
+            "item2",
+            2611,
+            0
+          ],
+          "rows": 252,
+          "stops": [
+            "initial_state"
+          ]
+        },
+        "fixed": {
+          "bit": 0,
+          "default_matches": {
+            "Merge.xdl": "#6 Fabric.pair.prefer_right 2 after next L19"
+          },
+          "default_stops": [
+            "initial_state",
+            "limit"
+          ],
+          "edited_source": "8bd09040def10c8d8cb37da3a651a747d364d530dfbd309aab5d8ab2280b5266",
+          "edits": {
+            "Merge.xdl": [
+              19
+            ]
+          },
+          "expanded_matches": {
+            "Merge.xdl": "#6 Fabric.pair.prefer_right 2 after next L19"
+          },
+          "first": [
+            2,
+            "after",
+            "taken",
+            2,
+            1
+          ],
+          "rows": 209,
+          "stops": [
+            "initial_state"
+          ]
+        },
+        "neighbor": {
+          "bit": 1,
+          "default_matches": {
+            "Fabric.xdl": "#10 Fabric.east 4 before bind L20"
+          },
+          "default_stops": [
+            "history",
+            "limit"
+          ],
+          "edited_source": "95916ef934569b8d2ef19cbc123d22aafaf334d2aabf17cb96f3d8ea6951ba48",
+          "edits": {
+            "Fabric.xdl": [
+              20
+            ]
+          },
+          "expanded_matches": {
+            "Fabric.xdl": "#10 Fabric.east 4 before bind L20"
+          },
+          "first": [
+            4,
+            "after",
+            "present",
+            4,
+            2
+          ],
+          "rows": 203,
+          "stops": [
+            "initial_state"
+          ]
+        },
+        "tail": {
+          "bit": 2,
+          "default_matches": {
+            "Fabric.xdl": "#4 Fabric.two.offer 4 before connect L25"
+          },
+          "default_stops": [
+            "history"
+          ],
+          "edited_source": "c02253554c94f1ececbb0b40a7adc2d6638287f776f5cce10dc0e5a802017d89",
+          "edits": {
+            "Fabric.xdl": [
+              25
+            ]
+          },
+          "expanded_matches": {
+            "Fabric.xdl": "#4 Fabric.two.offer 4 before connect L25"
+          },
+          "first": [
+            4,
+            "after",
+            "present",
+            4,
+            0
+          ],
+          "rows": 42,
+          "stops": [
+            "initial_state"
+          ]
+        }
+      },
+      "samples": 296,
+      "sources": {
+        "Fabric.xdl": "0ebfdb8a7f797f10dcb32207b26c014d8f5c1e383357e722abaf187e22ffb85f",
+        "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
+        "Slot.xdl": "9d18fda56811884b939af9300b98b0687cee70f1cbad98d4892a43156823dd33"
+      },
+      "stimulus": "6cfbcd663863339a89c20c90671742dbfe240f26075d758043e7880c7060948d"
+    },
+    "sign": {
+      "baseline": "89e74152857aba1a3718c9d0a51b419fc06d60eb88b4bd021029ec418a1ac80b",
+      "corrected": {
+        "Dot.xdl": "f334284a3f373cb2b77b77ffa0d55226bd82fd34b41b8bfe7c26ab2aed709b7c",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+        "Tile.xdl": "7df95c96aa4e358de04aebe498f15408cc090e56bbdb9a8bfbd0fca056e0281b"
+      },
+      "faults": {
+        "public": {
+          "bit": 0,
+          "default_matches": {},
+          "default_stops": [
+            "limit"
+          ],
+          "edits": {
+            "Dot.xdl": [
+              5
+            ],
+            "Tile.xdl": [
+              6
+            ]
+          },
+          "expanded_matches": {
+            "Tile.xdl": "#58 Tile.lower.a 1 after connect L6"
+          },
+          "first": [
+            1,
+            "after",
+            "row1",
+            16,
+            17
+          ],
+          "required_field": {
+            "Dot.xdl": [
+              ".right",
+              65536
+            ],
+            "Tile.xdl": [
+              ".lower.a",
+              255
+            ]
+          },
+          "rows": 96,
+          "stops": []
+        }
+      },
+      "samples": 14,
+      "sources": {
+        "Dot.xdl": "394362e4f033c22ea1b9b5eb6098850dc3a2964de2d26fa4ca4997011f6dd95d",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+        "Tile.xdl": "ac5469792c5a27ef86e41df10f6bb4278d2513ab8b1227cb5af576bda14f57e7"
+      },
+      "stimulus": "bc3aed4f3018bb90a7f23dd781d004882435648f67e7cd3f1f24c47ddf8f99d0"
+    },
+    "sortnet": {
+      "baseline": "df4a64ce5e6b878a6eebbd37824c90821b7fff4f6950e40887ecb88d589a92a4",
+      "faults": {
+        "pad_leak": {
+          "bit": 0,
+          "default_matches": {},
+          "default_stops": [
+            "history",
+            "limit"
+          ],
+          "edited_source": "a6a571652364c3350ee89583cc27b1585cff11429ab3b9aea59871ac41d6c22c",
+          "edits": {
+            "Sort8.xdl": [
+              50
+            ]
+          },
+          "expanded_matches": {
+            "Sort8.xdl": "#255 Sort8.lane5.pad 3 before connect L50"
+          },
+          "first": [
+            5,
+            "after",
+            "keys_out",
+            1047601,
+            1032976
+          ],
+          "required_field": {
+            "Sort8.xdl": [
+              ".lane5.pad",
+              1
+            ]
+          },
+          "rows": 289,
+          "stops": []
+        },
+        "reverse_ties": {
+          "bit": 0,
+          "default_matches": {},
+          "default_stops": [
+            "history",
+            "limit"
+          ],
+          "edited_source": "2d6024ba8794f6c8a04e6d0156e3359f217a931ec22a7caf6b4324441f68667f",
+          "edits": {
+            "Record.xdl": [
+              3
+            ]
+          },
+          "expanded_matches": {
+            "Record.xdl": "#233 Sort8.lane6.item 2 before drive L3"
+          },
+          "first": [
+            4,
+            "after",
+            "tags_out",
+            19088743,
+            1985229328
+          ],
+          "required_field": {
+            "Record.xdl": [
+              ".item",
+              112
+            ]
+          },
+          "rows": 289,
+          "stops": []
+        }
+      },
+      "samples": 650,
+      "sources": {
+        "Exchange.xdl": "13ac3bb0997b40424d0e33402e8419e552cf30d162decfcd782dcfb096d47971",
+        "Record.xdl": "c8b8a997dc418e1e156d61bff09cd8f2337ac110acb3eec02511e0db585e4cb0",
+        "Sort8.xdl": "d01be8addaa2880d92647a65d459f28064b7fa0f5e55a15048ab6f69a7fea666"
+      },
+      "stimulus": "4bc4b566aad548480c015a36c2479cb675a5d297beba16bdf9d4f083e5fb471e"
+    },
+    "video": {
+      "baseline": "ee5271fe96d3ed2322382c0a4d4028363ddc89e7b0f6774b7584a0de4d4cc54c",
+      "faults": {
+        "bleed": {
+          "bit": 0,
+          "default_matches": {
+            "Window.xdl": "#33 VideoEdge.window.complete 17 before bind L27"
+          },
+          "default_stops": [
+            "history"
+          ],
+          "edited_source": "00936365ec0915d7f860208e5587730ca65620e42186ea0a63bee864778592d9",
+          "edits": {
+            "Window.xdl": [
+              27
+            ]
+          },
+          "expanded_matches": {
+            "Window.xdl": "#39 VideoEdge.window.complete 17 before bind L27"
+          },
+          "first": [
+            18,
+            "after",
+            "valid_out",
+            0,
+            1
+          ],
+          "rows": 97,
+          "stops": [
+            "history"
+          ]
+        },
+        "drift": {
+          "bit": 0,
+          "default_matches": {},
+          "default_stops": [
+            "history",
+            "limit"
+          ],
+          "edited_source": "d955e497cebd0ab2910cfeb70265c691b3ee7dc8ceb3788483b5ee8be4f933cc",
+          "edits": {
+            "Window.xdl": [
+              24
+            ]
+          },
+          "expanded_matches": {
+            "Window.xdl": "#57 VideoEdge.window.take 93 before bind L24"
+          },
+          "first": [
+            94,
+            "after",
+            "strength",
+            255,
+            0
+          ],
+          "rows": 331,
+          "stops": [
+            "history",
+            "memory"
+          ]
+        },
+        "gradient": {
+          "bit": 2,
+          "default_matches": {
+            "VideoEdge.xdl": "#25 VideoEdge.rounded 19 before bind L29"
+          },
+          "default_stops": [
+            "history",
+            "limit"
+          ],
+          "edited_source": "d09baca2d7874bd5bad3f5f98d09e0d86962083fde4622247d89edf5b267223d",
+          "edits": {
+            "VideoEdge.xdl": [
+              29
+            ]
+          },
+          "expanded_matches": {
+            "VideoEdge.xdl": "#25 VideoEdge.rounded 19 before bind L29"
+          },
+          "first": [
+            19,
+            "after",
+            "strength",
+            16,
+            4
+          ],
+          "rows": 283,
+          "stops": [
+            "history",
+            "memory"
+          ]
+        },
+        "lost_pixel": {
+          "bit": 0,
+          "default_matches": {
+            "Window.xdl": "#26 VideoEdge.window.put 36 before bind L28"
+          },
+          "default_stops": [
+            "history"
+          ],
+          "edited_source": "344e8649e5859f0145f183d314a92615be8d00b43d39b9cbcb7c9803b27f015c",
+          "edits": {
+            "Window.xdl": [
+              28
+            ]
+          },
+          "expanded_matches": {
+            "Window.xdl": "#27 VideoEdge.window.put 36 before bind L28"
+          },
+          "first": [
+            37,
+            "after",
+            "valid_out",
+            1,
+            0
+          ],
+          "rows": 99,
+          "stops": [
+            "history"
+          ]
+        },
+        "lost_tail": {
+          "bit": 0,
+          "default_matches": {
+            "VideoEdge.xdl": "#16 VideoEdge.tag 37 before bind L33"
+          },
+          "default_stops": [
+            "history",
+            "limit"
+          ],
+          "edited_source": "b2aae7671b54c5276966b7bafb86c9e899eb32f9a743e5fec56911496cbd1a1d",
+          "edits": {
+            "VideoEdge.xdl": [
+              33
+            ]
+          },
+          "expanded_matches": {
+            "VideoEdge.xdl": "#16 VideoEdge.tag 37 before bind L33"
+          },
+          "first": [
+            37,
+            "after",
+            "last_out",
+            1,
+            0
+          ],
+          "rows": 126,
+          "stops": [
+            "history"
+          ]
+        },
+        "stall": {
+          "bit": 0,
+          "default_matches": {
+            "next.xdl": "#12 VideoEdge.stage.ready 90 before bind L8"
+          },
+          "default_stops": [
+            "history"
+          ],
+          "edited_source": "f7cb717b47e3c5fb8915088de3b58e6eef93971c2438538639782d45786da6da",
+          "edits": {
+            "next.xdl": [
+              8
+            ]
+          },
+          "expanded_matches": {
+            "next.xdl": "#12 VideoEdge.stage.ready 90 before bind L8"
+          },
+          "first": [
+            90,
+            "before",
+            "ready_in",
+            0,
+            1
+          ],
+          "rows": 95,
+          "stops": [
+            "history"
+          ]
+        }
+      },
+      "samples": 508,
+      "sources": {
+        "VideoEdge.xdl": "b60530bb8b6eb1f3316470028dcfab2e4a57a73abba64ed785aeb44c4a8aac97",
+        "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+        "next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+      },
+      "stimulus": "1b04285084bb035c4247a4d2518ef89ed55e4dedd4bd5f4acd3b1ed51dc72dcc"
+    }
+  }
+}
