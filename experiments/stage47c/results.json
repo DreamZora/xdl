@@ -1,0 +1,607 @@
+{
+  "AudioGate": {
+    "explicit": {
+      "decoder": {
+        "samples": 4,
+        "vectors_sha256": "3008aacf619b4da8354a5dac5f0fdf39784c24ed271a08dae88114ace7f18422"
+      },
+      "hardware": {
+        "gates": {
+          "combinational": 50,
+          "depth": 11,
+          "flops": 9,
+          "sha256": "6a6453adbd542ecc8a3a9fa31bd13f8db75e0722eea4a0b6fdcbcea13a780c08"
+        },
+        "rtlil": {
+          "combinational": 51,
+          "depth": 8,
+          "flops": 9,
+          "sha256": "cdbf04c2744f854644388a7c358f2810840c4065864191e08e11786170e68dbf"
+        },
+        "sv": {
+          "combinational": 51,
+          "depth": 8,
+          "flops": 9,
+          "sha256": "5707d17f8c812680236b91164ee9e51ff3bb8cc2d01ea41206acc227adc7620f"
+        },
+        "v": {
+          "combinational": 51,
+          "depth": 8,
+          "flops": 9,
+          "sha256": "eb802b5d25e9d789289f0e0b8e383fd292d674f1c60bbf71f143563b5da6136d"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 196,
+          "rtlil": 58,
+          "sv": 34,
+          "v": 35
+        },
+        "registers": 2,
+        "sources": {
+          "AudioGate.xdl": "c09c0f526222a6ee9874229c2990d8e4bd8e6aff6fda8b61c619f52f3df17a2f",
+          "AudioMode.xdl": "2b3de1146f8af0aa8228bb952eddf5389d7bef0f20c9a81b4e82088bbeeb7518"
+        },
+        "state_bits": 9
+      },
+      "samples": 2055,
+      "vectors_sha256": "d40ecef5d387ed570ba05c7c64106ad0076fd7133e7c0687e161779028d8fdd4"
+    },
+    "fault": {
+      "first_difference": [
+        2,
+        "after",
+        "sample_out",
+        255,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 23,
+          "depth": 8,
+          "flops": 9,
+          "sha256": "8c4d69578a9842fbd23a5f7906705cf042496bff623e03e1884b7bbc02461e54"
+        },
+        "rtlil": {
+          "combinational": 23,
+          "depth": 8,
+          "flops": 9,
+          "sha256": "9390c6b01245f4c66e57613a0d891f8e4f408ffd467b814fc0a7642480c7c62e"
+        },
+        "sv": {
+          "combinational": 23,
+          "depth": 8,
+          "flops": 9,
+          "sha256": "3c31ddccdb78eaf08dad2ab25ef8b569042154b7b18006a753fbf15cf1c9e73d"
+        },
+        "v": {
+          "combinational": 23,
+          "depth": 8,
+          "flops": 9,
+          "sha256": "7e83f49a32f9cd8eb1857f79973233ea31d0bb7f103291cd7c4454e1f2fbe452"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 237,
+          "rtlil": 76,
+          "sv": 38,
+          "v": 39
+        },
+        "registers": 2,
+        "sources": {
+          "AudioGate.xdl": "c09c0f526222a6ee9874229c2990d8e4bd8e6aff6fda8b61c619f52f3df17a2f",
+          "AudioMode.xdl": "33c22f2f561e7480b97317fdf09b70b90c0455b38079950ded2dfa5bd6ceb892"
+        },
+        "state_bits": 9
+      },
+      "samples": 2,
+      "trace": {
+        "arms": {
+          "/arms/0": {
+            "gates": [
+              196,
+              205
+            ],
+            "rtlil": [
+              113
+            ],
+            "xdl": 7
+          },
+          "/arms/1": {
+            "gates": [
+              175,
+              184
+            ],
+            "rtlil": [
+              103
+            ],
+            "xdl": 8
+          },
+          "/arms/2": {
+            "gates": [
+              154,
+              163
+            ],
+            "rtlil": [
+              93
+            ],
+            "xdl": 9
+          }
+        },
+        "map_sha256": "8eaf5ec0d4a74047e08d6ab263b77cccc170ffd45ad8e96d0644358e618d0cf2",
+        "members": {
+          "/members/Pass": {
+            "gates": 12,
+            "rtlil": 12,
+            "sv": 7,
+            "v": 7,
+            "xdl": 3
+          },
+          "/members/Quiet": {
+            "gates": 10,
+            "rtlil": 10,
+            "sv": 6,
+            "v": 6,
+            "xdl": 2
+          },
+          "/members/Reverse": {
+            "gates": 14,
+            "rtlil": 14,
+            "sv": 8,
+            "v": 8,
+            "xdl": 4
+          }
+        },
+        "spec_sha256": "8960c78f4aaffe3ab1980d3d99115795d2db7a9ee92c6574c2d2fcd3e34f262f"
+      },
+      "vectors_sha256": "d40ecef5d387ed570ba05c7c64106ad0076fd7133e7c0687e161779028d8fdd4"
+    },
+    "generated": {
+      "decoder": {
+        "samples": 4,
+        "vectors_sha256": "3008aacf619b4da8354a5dac5f0fdf39784c24ed271a08dae88114ace7f18422"
+      },
+      "hardware": {
+        "gates": {
+          "combinational": 58,
+          "depth": 11,
+          "flops": 9,
+          "sha256": "bf3bec0ee00b527242c51cdb6daa15d4bf06ccf5d184d397378e534024c95dc7"
+        },
+        "rtlil": {
+          "combinational": 59,
+          "depth": 9,
+          "flops": 9,
+          "sha256": "e20f12e80148e755e721d064cc3c56302bdf401954fc20e27f37981455f1580a"
+        },
+        "sv": {
+          "combinational": 59,
+          "depth": 9,
+          "flops": 9,
+          "sha256": "a96faa4f441c68a760eee4f81c1cb832d4c77efb91328a58d5a539edbb2e8725"
+        },
+        "v": {
+          "combinational": 59,
+          "depth": 9,
+          "flops": 9,
+          "sha256": "2518a5e13756c672e2335f80c7e47c1ded13ddd42b791190a307062035b13912"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 237,
+          "rtlil": 76,
+          "sv": 38,
+          "v": 39
+        },
+        "registers": 2,
+        "sources": {
+          "AudioGate.xdl": "c09c0f526222a6ee9874229c2990d8e4bd8e6aff6fda8b61c619f52f3df17a2f",
+          "AudioMode.xdl": "74a43e6542c32417f6c49fbf68d02d79bdf68bf505b99cb1f8bee50541330189"
+        },
+        "state_bits": 9
+      },
+      "samples": 2055,
+      "trace": {
+        "arms": {
+          "/arms/0": {
+            "gates": [
+              196,
+              205
+            ],
+            "rtlil": [
+              113
+            ],
+            "xdl": 7
+          },
+          "/arms/1": {
+            "gates": [
+              175,
+              184
+            ],
+            "rtlil": [
+              103
+            ],
+            "xdl": 8
+          },
+          "/arms/2": {
+            "gates": [
+              154,
+              163
+            ],
+            "rtlil": [
+              93
+            ],
+            "xdl": 9
+          }
+        },
+        "map_sha256": "dd9e9db8e2d2f94c7bac91981de937acce3e68578705e4526daa713352969c6f",
+        "members": {
+          "/members/Pass": {
+            "gates": 12,
+            "rtlil": 12,
+            "sv": 7,
+            "v": 7,
+            "xdl": 3
+          },
+          "/members/Quiet": {
+            "gates": 10,
+            "rtlil": 10,
+            "sv": 6,
+            "v": 6,
+            "xdl": 2
+          },
+          "/members/Reverse": {
+            "gates": 14,
+            "rtlil": 14,
+            "sv": 8,
+            "v": 8,
+            "xdl": 4
+          }
+        },
+        "spec_sha256": "84d70fed15ae2a71ecb442097b7a4a4e59278b45b1dd64b209acc5601fefa153"
+      },
+      "vectors_sha256": "d40ecef5d387ed570ba05c7c64106ad0076fd7133e7c0687e161779028d8fdd4"
+    }
+  },
+  "QueueMeter": {
+    "explicit": {
+      "decoder": {
+        "samples": 8,
+        "vectors_sha256": "ff6d2ad02be079a23c456dbc1eecdb40a8247e8790799019ac572b2baffef193"
+      },
+      "hardware": {
+        "gates": {
+          "combinational": 56,
+          "depth": 12,
+          "flops": 4,
+          "sha256": "4cf79142d50586dc4b5575ae258042d793cb610be28bb89db524f599fb20767e"
+        },
+        "rtlil": {
+          "combinational": 56,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "0756d22ee76c17eeacd9a56cae17e5716e8f58acf2cc65810f85747f2a6b337f"
+        },
+        "sv": {
+          "combinational": 56,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "8a3cabd6d4d4b8e038a2082372681c8dc792a82a2ff73fb324fa086a83b58456"
+        },
+        "v": {
+          "combinational": 56,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "4dcc89954d4b0f9146c62aaf42c3a145fd1c96ff517409502f1ce52f60f65c92"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 269,
+          "rtlil": 85,
+          "sv": 31,
+          "v": 33
+        },
+        "registers": 2,
+        "sources": {
+          "QueueMeter.xdl": "49fcac665ef51b77b94ad6f16b69a0e8a3e6d07644bbe9b954e60f5e03b999e4",
+          "QueueOp.xdl": "f7561472dfb4a1e9c5885cde10c76b11def7bd9c261934f6af5698e165bbd487"
+        },
+        "state_bits": 4
+      },
+      "samples": 437,
+      "vectors_sha256": "2382081095c1c10adba3163dba732ae2b39b2e37541818e33a1a8afa3748e314"
+    },
+    "fault": {
+      "first_difference": [
+        3,
+        "after",
+        "slots",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 59,
+          "depth": 13,
+          "flops": 4,
+          "sha256": "cdf78e869b4ead0e394a9d99dab39f1aa936d8832d4307aae4a8bb2474409a1e"
+        },
+        "rtlil": {
+          "combinational": 59,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "0f02e8198033949a3842ca19e0c2ada639fffaa0735d875ca925e7d3379b7243"
+        },
+        "sv": {
+          "combinational": 59,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "d59a75aaf7f305643a51c05eb8190433e375cbe5b3a5d028d5d0db68ee79a366"
+        },
+        "v": {
+          "combinational": 59,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "b06bde9b8bb2e48120987912181c37e553facfc56ed6e8baa41fd1783ce0d763"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 283,
+          "rtlil": 103,
+          "sv": 41,
+          "v": 43
+        },
+        "registers": 2,
+        "sources": {
+          "QueueMeter.xdl": "49fcac665ef51b77b94ad6f16b69a0e8a3e6d07644bbe9b954e60f5e03b999e4",
+          "QueueOp.xdl": "55cf6c99f3cd71cfdb927d7e01f4d493f9796355483b8cf8512a71e4f5e9a240"
+        },
+        "state_bits": 4
+      },
+      "samples": 3,
+      "trace": {
+        "arms": {
+          "/arms/0": {
+            "gates": [
+              402,
+              411
+            ],
+            "rtlil": [
+              192
+            ],
+            "xdl": 9
+          },
+          "/arms/1": {
+            "gates": [
+              381,
+              390
+            ],
+            "rtlil": [
+              182
+            ],
+            "xdl": 10
+          },
+          "/arms/2": {
+            "gates": [
+              360,
+              369
+            ],
+            "rtlil": [
+              172
+            ],
+            "xdl": 11
+          },
+          "/arms/3": {
+            "gates": [
+              339,
+              348
+            ],
+            "rtlil": [
+              162
+            ],
+            "xdl": 12
+          }
+        },
+        "map_sha256": "0c95c5f64c584384ca526baf97b2ee83833fa49b2a1eb60f9fb31a2922a7b490",
+        "members": {
+          "/members/Flush": {
+            "gates": 18,
+            "rtlil": 18,
+            "sv": 10,
+            "v": 10,
+            "xdl": 6
+          },
+          "/members/Hold": {
+            "gates": 16,
+            "rtlil": 16,
+            "sv": 9,
+            "v": 9,
+            "xdl": 5
+          },
+          "/members/Peek": {
+            "gates": 14,
+            "rtlil": 14,
+            "sv": 8,
+            "v": 8,
+            "xdl": 4
+          },
+          "/members/Pop": {
+            "gates": 12,
+            "rtlil": 12,
+            "sv": 7,
+            "v": 7,
+            "xdl": 3
+          },
+          "/members/Push": {
+            "gates": 10,
+            "rtlil": 10,
+            "sv": 6,
+            "v": 6,
+            "xdl": 2
+          }
+        },
+        "spec_sha256": "63821db49d1929af6444bd7bf9924916a528997f643f5caf0b88f9d60cc59224"
+      },
+      "vectors_sha256": "2382081095c1c10adba3163dba732ae2b39b2e37541818e33a1a8afa3748e314"
+    },
+    "generated": {
+      "decoder": {
+        "samples": 8,
+        "vectors_sha256": "ff6d2ad02be079a23c456dbc1eecdb40a8247e8790799019ac572b2baffef193"
+      },
+      "hardware": {
+        "gates": {
+          "combinational": 62,
+          "depth": 14,
+          "flops": 4,
+          "sha256": "b46abe8020ad5394cb7ecc8394d6f9e6cfcc05b4fd97adbbce186f0416c63144"
+        },
+        "rtlil": {
+          "combinational": 62,
+          "depth": 17,
+          "flops": 4,
+          "sha256": "4a5efb210a556ac7336f39ea1d679506f420d6afb882e9d05f8ae0fde6a2f89a"
+        },
+        "sv": {
+          "combinational": 62,
+          "depth": 17,
+          "flops": 4,
+          "sha256": "ef62aa1da13b2c5f69ae9a14ddaa787340a0c9f30158ce6df2459a719d34d656"
+        },
+        "v": {
+          "combinational": 62,
+          "depth": 17,
+          "flops": 4,
+          "sha256": "f2e7be99f73ada66ca407614e6fecc5bcb853206291f0e7423a58f6813962b6d"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 283,
+          "rtlil": 103,
+          "sv": 41,
+          "v": 43
+        },
+        "registers": 2,
+        "sources": {
+          "QueueMeter.xdl": "49fcac665ef51b77b94ad6f16b69a0e8a3e6d07644bbe9b954e60f5e03b999e4",
+          "QueueOp.xdl": "0673bd6636d4ca450ddde0184781a1071ef35254477db2e1cc540f5d0137b9e2"
+        },
+        "state_bits": 4
+      },
+      "samples": 437,
+      "trace": {
+        "arms": {
+          "/arms/0": {
+            "gates": [
+              402,
+              411
+            ],
+            "rtlil": [
+              192
+            ],
+            "xdl": 9
+          },
+          "/arms/1": {
+            "gates": [
+              381,
+              390
+            ],
+            "rtlil": [
+              182
+            ],
+            "xdl": 10
+          },
+          "/arms/2": {
+            "gates": [
+              360,
+              369
+            ],
+            "rtlil": [
+              172
+            ],
+            "xdl": 11
+          },
+          "/arms/3": {
+            "gates": [
+              339,
+              348
+            ],
+            "rtlil": [
+              162
+            ],
+            "xdl": 12
+          }
+        },
+        "map_sha256": "be3fb87c60c20f149ab56596649adb34e9a6ea3c004063707b8c373eb4c57327",
+        "members": {
+          "/members/Flush": {
+            "gates": 18,
+            "rtlil": 18,
+            "sv": 10,
+            "v": 10,
+            "xdl": 6
+          },
+          "/members/Hold": {
+            "gates": 16,
+            "rtlil": 16,
+            "sv": 9,
+            "v": 9,
+            "xdl": 5
+          },
+          "/members/Peek": {
+            "gates": 14,
+            "rtlil": 14,
+            "sv": 8,
+            "v": 8,
+            "xdl": 4
+          },
+          "/members/Pop": {
+            "gates": 12,
+            "rtlil": 12,
+            "sv": 7,
+            "v": 7,
+            "xdl": 3
+          },
+          "/members/Push": {
+            "gates": 10,
+            "rtlil": 10,
+            "sv": 6,
+            "v": 6,
+            "xdl": 2
+          }
+        },
+        "spec_sha256": "d41ef7b1a83f731ed68d2695db5a0c56e86078e35f0c9f6c254da865f8c3bacb"
+      },
+      "vectors_sha256": "2382081095c1c10adba3163dba732ae2b39b2e37541818e33a1a8afa3748e314"
+    }
+  },
+  "compiler_sha256": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "limits": {
+    "1": {
+      "samples": 2,
+      "vectors_sha256": "5f96ebae9a909c5a1e5766b2941caf39620d9bf8dc75ede7da3f3d01e45caa14"
+    },
+    "6": {
+      "samples": 64,
+      "vectors_sha256": "b7127c81c13a0c1456f59797b3ccfae40a722b013b21d382a4d4a207e671da23"
+    },
+    "64": {
+      "samples": 4,
+      "vectors_sha256": "331f7f4a0d70fdb46bad703eef869ad47b086296f7b87e48e3e439d3f71c0f1f"
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
