@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from . import cases
+from .sweep import sweep
 from .runner import EXPLICIT, FAULTS, HERE, LIB, MEMBERS, SHIFT, boundaries, execute
 from ..rtl_map.audit import require
 from ..stage7d.measure import digest, version
@@ -43,6 +44,7 @@ def main():
         tools.update(yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
     files = inventory()
     errors = boundaries(exe)
+    widths = sweep(exe)
 
     def check(plan):
         case, variant = plan
@@ -58,7 +60,7 @@ def main():
         results = dict(pool.map(check, plans()))
     require(files == inventory() and tools["compiler"] == digest(exe)
             and (not orc or tools["orc"] == digest(orc)), "inputs changed during replay")
-    report = dict(files=files, tools=tools, cases=results, refusals=errors)
+    report = dict(sweep=widths, files=files, tools=tools, cases=results, refusals=errors)
     text = json.dumps(report, indent=2, sort_keys=True)+"\n"
     if opts.compare:
         require((ROOT/HERE/"results.json").read_text() == text, "different report")

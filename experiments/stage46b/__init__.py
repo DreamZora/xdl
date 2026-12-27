@@ -51,11 +51,16 @@ def word(w):
                      count=cw, leading=cw, trailing=cw, any_set=1, all_set=1, parity=1), rows)
 
 
-def select(n, w):
+def select(n, w, *, wide=False):
     iw = width(n-1)
     rng = Random(46200+n+w)
     words = range(1 << (n*w)) if n*w <= 6 else [
         0, (1 << (n*w))-1, *[rng.getrandbits(n*w) for _ in range(64)]]
+    if n*w > 128 and not wide:
+        # Keep a distinct tag and exercise bit 64 of every input word. The
+        # full 66-payload run remains in the interpreter sweep.
+        tags = sum(((1 << (w-1)) | i) << (w*i) for i in range(n))
+        words = [words[0], words[1], tags, words[2]]
     rows = []
     for data, i in product(words, range(1 << iw)):
         fields = f"{data:0{w*n}b}"
