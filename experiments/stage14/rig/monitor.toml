@@ -1,0 +1,10 @@
+version = 1
+top = "Monitor"
+source = "../../hierarchy_probe/rig/monitor/Monitor.xdl"
+
+[package]
+name = "monitor"
+version = "1.0.0"
+
+[dependencies]
+count = { path = "count.toml", version = "1.0.0" }

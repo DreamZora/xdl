@@ -1,0 +1,191 @@
+"""Isolated XDL compilation with optional, content-addressed local reuse."""
+
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+
+from .manifest import ProjectError, digest, encoded, resolve
+
+EMITS = ("ir", "signature", "sv", "v", "timing")
+
+
+@dataclass(frozen=True)
+class Build:
+    report: dict
+    artifacts: dict
+
+
+def _hash(value):
+    return sha256(encoded(value)).hexdigest()
+
+
+def _publish(path, contents):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+        try:
+            temp.write(contents)
+            temp.close()
+            os.replace(temp.name, path)
+        finally:
+            Path(temp.name).unlink(missing_ok=True)
+
+
+def _snapshot(project, directory):
+    files = {p for unit in project.units().values() for p in unit.files()}
+    root = Path(os.path.commonpath(list(files)))
+
+    def dest(path):
+        return directory / path.relative_to(root)
+
+    for path in files:
+        dest(path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, dest(path))
+    copied = resolve(dest(project.manifest))
+    if copied.records() != project.records() or copied.target != project.target:
+        raise ProjectError("E_CHANGED", "inputs changed while copying or are not relocatable")
+    return copied
+
+
+def check_boundaries(unit, graph):
+    """Check real instance edges, including edges inside private definitions."""
+    if graph.get("format") != "xdl-project-v1":
+        return
+    owners = {p: owner for owner in unit.units().values()
+              for p in (owner.source, *owner.local_libs)}
+
+    def locate(node):
+        source = (unit.manifest.parent / node["source"]).resolve()
+        if source not in owners:
+            raise ProjectError("E_VISIBILITY", f"unknown source {node['source']} in project IR")
+        return owners[source], source
+
+    definitions = graph["definitions"]
+    for parent in definitions.values():
+        owner, _ = locate(parent)
+        for instance, edge in parent.get("instances", {}).items():
+            child = definitions[edge["definition"]]
+            callee, source = locate(child)
+            if owner is callee:
+                continue
+            if callee.name not in owner.dependencies or source != callee.source:
+                raise ProjectError("E_VISIBILITY", f"{owner.name}: {parent['module']}.{instance} "
+                                   f"requires a direct dependency exporting {child['module']}",
+                                   primary=dict(file=parent["source"], **edge["at"]),
+                                   provider=callee.name)
+
+
+def _trace(path, rows, events):
+    samples = path.read_bytes().splitlines()
+    counter = "event" if events else "sample"
+    count = len(samples)
+    end = {"status": "ok", "engine": "interpreter", counter + "s": count, "checked": count}
+    if not count or len(rows) != count + 1 or encoded(rows[-1]) != encoded(end):
+        raise ProjectError("E_TRACE", f"{path.name}: expected {count} checked {counter}s and completion")
+    for index, (raw, row) in enumerate(zip(samples, rows), 1):
+        stimulus = json.loads(raw)
+        if not stimulus.get("expect") or row.get(counter) != index:
+            raise ProjectError("E_TRACE", f"{path.name}:{index}: incomplete sample or expectation")
+        for field, phase in (("before", "before"), ("expect", "after")):
+            if field in stimulus and encoded(stimulus[field]) != encoded(row.get(phase)):
+                raise ProjectError("E_TRACE", f"{path.name}:{index}: incomplete or wrong {phase}")
+    return dict(**end, sha256=_hash(rows))
+
+
+def _compile(unit, compiler, events):
+    base = dict(version=1, top=unit.relative(unit.source), params=unit.params,
+                libs=[unit.relative(p) for p in unit.libs],
+                timing=sorted(unit.relative(p) for p in unit.timing))
+    requests = [dict(base, emit=EMITS)]
+    mode = "events" if events else "sim"
+    requests.extend({**base, mode: unit.relative(p)} for p in unit.tests.values())
+    payload = "".join(json.dumps(req) + "\n" for req in requests).encode()
+    result = subprocess.run([compiler, "--session-v1"], input=payload, cwd=unit.manifest.parent,
+                            capture_output=True, timeout=90)
+    answers = [json.loads(line) for line in result.stdout.splitlines()]
+    for name, answer in zip([None, *unit.tests], answers):
+        if answer.get("ok") is False:
+            info = answer.get("diagnostic", {})
+            raise ProjectError(info.get("code", "E_BUILD"), info.get("message", "compiler failed"),
+                               unit=unit.name, test=name, diagnostic=info)
+    if (result.returncode or len(answers) != len(requests)
+            or any(row.get("ok") is not True or row.get("version") != 1 for row in answers)):
+        raise ProjectError("E_TOOL", f"{unit.name}: invalid compiler response, exit {result.returncode}",
+                           stderr=result.stderr.decode(errors="replace")[:1000])
+    if answers[0]["top"] != unit.top:
+        raise ProjectError("E_TOP", f"{unit.name}: expected {unit.top}, got {answers[0]['top']}")
+    artifacts = answers[0]["artifacts"]
+    if set(artifacts) != set(EMITS):
+        raise ProjectError("E_TOOL", f"{unit.name}: missing compiler artifacts")
+    check_boundaries(unit, artifacts["ir"])
+    traces = {name: _trace(path, reply["trace"], events)
+              for (name, path), reply in zip(unit.tests.items(), answers[1:])}
+    return dict(artifacts=artifacts, traces=traces)
+
+
+def _cached(path, key):
+    try:
+        record = json.loads(path.read_bytes())
+        value = record["result"]
+        if record["sha256"] != _hash([key, value]) or set(value["artifacts"]) != set(EMITS):
+            raise ValueError("checksum or artifact mismatch")
+        return value
+    except (KeyError, TypeError, ValueError) as error:
+        raise ProjectError("E_CACHE", f"{path}: invalid cached unit: {error}") from error
+
+
+def _build(project, compiler, cache, events):
+    identity = digest(compiler)
+    results, pending = {}, {}
+    for name, unit in project.units().items():
+        key = _hash(["xdl-unit-v1", identity, events, name, unit.records(), unit.target])
+        entry = cache / (key + ".json") if cache else None
+        if entry and entry.exists():
+            value = _cached(entry, key)
+            state = "reused"
+        else:
+            value = _compile(unit, compiler, events)
+            state = "rebuilt"
+            if entry:
+                pending[entry] = encoded(dict(result=value, sha256=_hash([key, value])))
+        artifacts = value["artifacts"]
+        results[name] = dict(top=unit.top, state=state, key=key, traces=value["traces"],
+                             signature=artifacts["signature"],
+                             sha256={kind: sha256(data.encode()).hexdigest()
+                                     if isinstance(data, str) else _hash(data)
+                                     for kind, data in artifacts.items()})
+    if identity != digest(compiler):
+        raise ProjectError("E_CHANGED", "compiler changed during build")
+    for path, contents in pending.items():
+        _publish(path, contents)
+    report = dict(format="xdl-build-v1", status="passed", unit=project.name,
+                  compiler_sha256=identity, units=results)
+    return Build(report, artifacts)
+
+
+def build(manifest, compiler, *, cache=None, locked=False, write_lock=False, events=False, unit=None):
+    """Build a project or a single named unit. A failed build never updates the lock."""
+    if write_lock and (locked or unit):
+        raise ProjectError("E_LOCK", "write_lock needs a complete unlocked build")
+    project = resolve(manifest)
+    check = not write_lock and (locked or project.dependencies or project.lockfile.exists())
+    if check:
+        project.verify_lock()
+    if write_lock and any(project.lockfile in pkg.files() for pkg in project.units().values()):
+        raise ProjectError("E_LOCK", f"{project.lockfile}: cannot replace a declared input")
+    with TemporaryDirectory(prefix="xdl-project-") as temp:
+        copied = _snapshot(project, Path(temp))
+        if check and encoded(copied.lock()) != project.lockfile.read_bytes():
+            raise ProjectError("E_LOCK", "snapshot does not match dependency lock")
+        if unit and unit not in copied.units():
+            raise ProjectError("E_PACKAGE", f"unknown unit {unit}")
+        selected = copied.units()[unit] if unit else copied
+        result = _build(selected, Path(compiler).resolve(strict=True),
+                        Path(cache) if cache else None, events)
+        if write_lock:
+            _publish(project.lockfile, encoded(copied.lock()))
+        return result

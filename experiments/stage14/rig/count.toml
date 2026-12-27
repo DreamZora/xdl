@@ -1,0 +1,7 @@
+version = 1
+top = "Counter"
+source = "../../../examples/counter/next.xdl"
+
+[package]
+name = "count"
+version = "1.0.0"

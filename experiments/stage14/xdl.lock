@@ -1,0 +1,43 @@
+{
+  "dependencies": [
+    "grant",
+    "queue",
+    "serial"
+  ],
+  "format": "xdl-lock-v1",
+  "packages": {
+    "grant": {
+      "dependencies": [],
+      "path": "grant.toml",
+      "sha256": {
+        "../../examples/round_robin/Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+        "grant.toml": "1fcd0c2e179a0962439e663b6c72ef99fce9db2271cca7e7b3811c6046506159"
+      },
+      "top": "Grant",
+      "version": "1.0.0"
+    },
+    "queue": {
+      "dependencies": [],
+      "path": "queue.toml",
+      "sha256": {
+        "../../examples/fifo2/next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "queue.toml": "1052cd37b49725a69f5dfd875b575ac7a1039e5f9ced8fb60c1681e3fc34d202"
+      },
+      "top": "Fifo2",
+      "version": "1.0.0"
+    },
+    "serial": {
+      "dependencies": [
+        "queue"
+      ],
+      "path": "serial.toml",
+      "sha256": {
+        "../../examples/uart/UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+        "serial.toml": "94bb68c87367a193fbc0dcfeb649785104ae81a67abcefe9c5e8d2cae7cc7174"
+      },
+      "top": "UartTx",
+      "version": "1.0.0"
+    }
+  },
+  "target": null
+}

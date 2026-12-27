@@ -1,0 +1,12 @@
+version = 1
+top = "Dual"
+source = "../../hierarchy_probe/rig/lanes/Dual.xdl"
+libs = ["../../hierarchy_probe/rig/lanes/Sender.xdl", "../../../examples/edge_detect/next.xdl"]
+
+[package]
+name = "lanes"
+version = "1.0.0"
+
+[dependencies]
+count = { path = "count.toml", version = "1.0.0" }
+serial = { path = "../serial.toml", version = "1.0.0" }
