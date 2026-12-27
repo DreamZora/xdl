@@ -43,3 +43,12 @@ class TestHost(unittest.TestCase):
         for number, phase, pin, required, injected in FIRST.values():
             self.assertEqual(self.host.rows[number-1][1 if phase == "after" else 2][pin], required)
             self.assertNotEqual(required, injected)
+
+    def test_audit_rejects_damaged_store_and_response(self):
+        from .audit import check
+        for i, pin, detail in ((520, "store_sum", "bad result"), (2572, "rdata", "stalled")):
+            rows = self.host.rows.copy()
+            p, a, b = rows[i-1]
+            rows[i-1] = (p, a, b | {pin: b[pin] ^ 1})
+            with self.assertRaisesRegex(ValueError, detail):
+                check(rows, self.host.boundaries)
