@@ -1,0 +1,51 @@
+{
+  "baseline": {
+    "samples": 10746,
+    "status": "ok"
+  },
+  "bit_scc": 0,
+  "checks": {
+    "after": {
+      "actual": 0,
+      "bit": 16,
+      "expected": 1,
+      "partial_marker_after_failure": "PASS 10745",
+      "phase": "after",
+      "port": "d_rdata",
+      "sample": 10746,
+      "status": "mismatch",
+      "trace_sha256": "3ebb2dd4b84db98c8f3225c629a1bfb1b00dbdea6ff5162034e25e9205d70527"
+    },
+    "before": {
+      "actual": 0,
+      "bit": 16,
+      "expected": 1,
+      "partial_marker_after_failure": "PASS 1",
+      "phase": "before",
+      "port": "pc",
+      "sample": 2,
+      "status": "mismatch",
+      "trace_sha256": "420f35c00905dff411034945afb3d8b45a34d2fbabeb9c6769c2c322fe28df81"
+    }
+  },
+  "config_sha256": "97b54cc04c4137a5c61ec24912ff9003008d8fb7d5b9f9d76c037ebe941d12f0",
+  "engine": "verilator",
+  "inputs": {
+    "compact.v": "08cdc66497149b9f6b4ff40ffea19c6f8a3376e74cac5fd58b428439edc89cae",
+    "tb.v": "49eba60c5319d3c271fa950ecb98caa017dbe674dade46aa619ba17a0afcb92e",
+    "trace.hex": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413"
+  },
+  "observed_bits": 1694,
+  "outputs": 174,
+  "phases": 21491,
+  "prior_vvp": null,
+  "simulation": "two_state",
+  "simulator_sha256": "4c902cce32ca2b504cf6946536485b1e44b65545bc868bc0d1e1b8d798a39aa5",
+  "status": "passed",
+  "version": "Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429",
+  "warnings": [
+    "%Warning-UNOPTFLAT: compact.v:4422:14: Signal unoptimizable: Circular combinational logic: 'tb.dut.g4818'",
+    "%Warning-UNOPTFLAT: tb.v:3:960: Signal unoptimizable: Circular combinational logic: 'tb.probe_rom'"
+  ],
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}

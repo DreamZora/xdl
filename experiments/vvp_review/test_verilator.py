@@ -65,3 +65,30 @@ class Replay(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "trace.hex"):
                 source(root, True)
             self.assertEqual(json.loads((root / "result.json").read_bytes()), original)
+
+    def test_full_and_prior_failure_records(self):
+        here = Path(__file__).parent
+        frozen = json.loads((here / "results.json").read_bytes())["frozen"]
+        counter = json.loads((here / "counter.json").read_bytes())
+        self.assertTrue(counter["default"]["literal_zero"])
+        self.assertEqual(counter["observed"]["first_line"], "PASS 2")
+        independent, retained = (json.loads((here / name).read_bytes())
+                                 for name in ("verilator.json", "retained.json"))
+        self.assertEqual(independent["status"], "passed")
+        self.assertIsNone(independent["prior_vvp"])
+        self.assertEqual(retained["status"], "prior_failure_retained")
+        self.assertEqual(retained["prior_vvp"]["status"], "timeout")
+        self.assertEqual(independent["checks"], retained["checks"])
+        for report in (independent, retained):
+            self.assertEqual(report["simulation"], "two_state")
+            self.assertEqual(report["inputs"], {name: frozen["files"][name] for name in
+                                                ("compact.v", "tb.v", "trace.hex")})
+            self.assertEqual(report["config_sha256"], digest(here / "index.vlt"))
+            self.assertEqual(report["baseline"], {"status": "ok", "samples": 10746})
+            self.assertEqual(report["bit_scc"], 0)
+            for phase, sample, pin in [("before", 2, "pc"), ("after", 10746, "d_rdata")]:
+                event = report["checks"][phase]
+                self.assertEqual((event["phase"], event["sample"], event["port"]), (phase, sample, pin))
+                self.assertEqual((event["bit"], event["expected"], event["actual"]), (16, 1, 0))
+                self.assertEqual(event["status"], "mismatch")
+                self.assertEqual(event["partial_marker_after_failure"], f"PASS {sample - 1}")
