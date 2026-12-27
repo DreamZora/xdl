@@ -1,0 +1,759 @@
+{
+  "cases": {
+    "new-mask-gates": {
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_LUT4": 8048
+      },
+      "coarse": {
+        "array_ff": 4096
+      },
+      "early": {
+        "array_ff": 4096
+      },
+      "evidence": [],
+      "flops": 4112,
+      "sha256": {
+        "mapped.v": "ed1483de8b1a26ef1284cd9a31f286031a9b0bce3c6226807a2ad4460ef558c3",
+        "mapped.ys": "5aa6ad81b4bc6d7ef3cff2827f9d77206af87cde20812606fdd4781e271cdfe9",
+        "pins.txt": "11901a8e2ad113c89626637718d7bb3c2c94f95b18e4cef439a8b07cbb1a2fe4",
+        "source": "64c6fb77ac2f61a61d5c623396a3481be06bb038a53d513a11d46bda3026c080",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 150,
+        "first": {
+          "cycle": 258,
+          "observed": 41482,
+          "opposite": 62298
+        },
+        "observed": 2067
+      }
+    },
+    "new-mask-rtlil": {
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_LUT4": 8026
+      },
+      "coarse": {
+        "fanout": [
+          "$and.A",
+          "$mux.A"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$and.A",
+          "$mux.A"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': no output FF found.",
+        "Checking read port address `\\cells'[0] in module `\\Ram': no address FF found.",
+        "Mapping memory \\cells in module \\Ram:",
+        "created 256 $dff cells and 0 static cells of width 16."
+      ],
+      "flops": 4112,
+      "sha256": {
+        "mapped.v": "0ddd885e17691cbb1d39f0b600f33f6b5992a755a411bd45dbeb1b3843a1ca3a",
+        "mapped.ys": "5aa6ad81b4bc6d7ef3cff2827f9d77206af87cde20812606fdd4781e271cdfe9",
+        "pins.txt": "11901a8e2ad113c89626637718d7bb3c2c94f95b18e4cef439a8b07cbb1a2fe4",
+        "source": "fd5d58f484d27fb356715c1e565b30e90a5c50d7cc8cdcbd2468f0f89e872de9",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 150,
+        "first": {
+          "cycle": 258,
+          "observed": 41482,
+          "opposite": 62298
+        },
+        "observed": 2067
+      }
+    },
+    "new-mask-sv": {
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_LUT4": 8032
+      },
+      "coarse": {
+        "fanout": [
+          "$and.A",
+          "$mux.A"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$and.A",
+          "$mux.A"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 16
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': no output FF found.",
+        "Checking read port address `\\cells'[0] in module `\\Ram': no address FF found.",
+        "Mapping memory \\cells in module \\Ram:",
+        "created 256 $dff cells and 0 static cells of width 16."
+      ],
+      "flops": 4112,
+      "sha256": {
+        "mapped.v": "639ed0ea57b29d54ac42ab5ee26b33c9b2cf38b57df470b956dccefedf54b2c3",
+        "mapped.ys": "5cd44e170026ea0fea0c0eff74c2300aa309eefeee318214873512ab6bbdae71",
+        "pins.txt": "11901a8e2ad113c89626637718d7bb3c2c94f95b18e4cef439a8b07cbb1a2fe4",
+        "source": "5fdad5493b5c6e54676aea5d7f8d712345c3ab6c7afa5fa930a428f91bde999d",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 150,
+        "first": {
+          "cycle": 258,
+          "observed": 41482,
+          "opposite": 62298
+        },
+        "observed": 2067
+      }
+    },
+    "new-mask-v": {
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_LUT4": 8032
+      },
+      "coarse": {
+        "fanout": [
+          "$and.A",
+          "$mux.A"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$and.A",
+          "$mux.A"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 16
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': no output FF found.",
+        "Checking read port address `\\cells'[0] in module `\\Ram': no address FF found.",
+        "Mapping memory \\cells in module \\Ram:",
+        "created 256 $dff cells and 0 static cells of width 16."
+      ],
+      "flops": 4112,
+      "sha256": {
+        "mapped.v": "639ed0ea57b29d54ac42ab5ee26b33c9b2cf38b57df470b956dccefedf54b2c3",
+        "mapped.ys": "a25eb74ebb7c7246b557d945099f084bfbc6af585a84a1c701cb205c3cab31aa",
+        "pins.txt": "11901a8e2ad113c89626637718d7bb3c2c94f95b18e4cef439a8b07cbb1a2fe4",
+        "source": "5fdad5493b5c6e54676aea5d7f8d712345c3ab6c7afa5fa930a428f91bde999d",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 150,
+        "first": {
+          "cycle": 258,
+          "observed": 41482,
+          "opposite": 62298
+        },
+        "observed": 2067
+      }
+    },
+    "new-whole-gates": {
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_LUT4": 3909
+      },
+      "coarse": {
+        "array_ff": 4096
+      },
+      "early": {
+        "array_ff": 4096
+      },
+      "evidence": [],
+      "flops": 4112,
+      "sha256": {
+        "mapped.v": "70666da6abf90ca319646327436bbbf20490683ed43e65b8050df7142379c3ca",
+        "mapped.ys": "5aa6ad81b4bc6d7ef3cff2827f9d77206af87cde20812606fdd4781e271cdfe9",
+        "pins.txt": "dc2f86563f04ba52cb3fbb1d89fda10adfa5083dd7c10e3543126d25290863cc",
+        "source": "e1ec4fd8f8b76fbc3e9c35f663ccbd682889c71ac7d18fa4c96fecf1c3e8b4e2",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 288,
+        "first": {
+          "cycle": 258,
+          "observed": 0,
+          "opposite": 62298
+        },
+        "observed": 2067
+      }
+    },
+    "new-whole-rtlil": {
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_LUT4": 3891
+      },
+      "coarse": {
+        "fanout": [
+          "$and.A",
+          "$mux.A"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$and.A",
+          "$mux.A"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': no output FF found.",
+        "Checking read port address `\\cells'[0] in module `\\Ram': no address FF found.",
+        "Mapping memory \\cells in module \\Ram:",
+        "created 256 $dff cells and 0 static cells of width 16."
+      ],
+      "flops": 4112,
+      "sha256": {
+        "mapped.v": "a322c7e855ba96e426e8a13adf3ea1b5a0aeea88cee2a115db742ddfca635d57",
+        "mapped.ys": "5aa6ad81b4bc6d7ef3cff2827f9d77206af87cde20812606fdd4781e271cdfe9",
+        "pins.txt": "dc2f86563f04ba52cb3fbb1d89fda10adfa5083dd7c10e3543126d25290863cc",
+        "source": "fa02fefafdf41c76edb239c33f726bcf241f75d9e66227808562dd5c85cc740f",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 288,
+        "first": {
+          "cycle": 258,
+          "observed": 0,
+          "opposite": 62298
+        },
+        "observed": 2067
+      }
+    },
+    "new-whole-sv": {
+      "cells": {
+        "SB_DFFE": 17,
+        "SB_DFFESR": 1,
+        "SB_LUT4": 29,
+        "SB_RAM40_4K": 1
+      },
+      "coarse": {
+        "fanout": [],
+        "read_clocked": true,
+        "transparent": 1,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$mux.A"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "Write port 0: transparent.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "flops": 18,
+      "sha256": {
+        "mapped.v": "ccb3a3ccb53d01350f35e372f9ac2873c0c61089d43f742eaa3320caec4442a9",
+        "mapped.ys": "5cd44e170026ea0fea0c0eff74c2300aa309eefeee318214873512ab6bbdae71",
+        "pins.txt": "dc2f86563f04ba52cb3fbb1d89fda10adfa5083dd7c10e3543126d25290863cc",
+        "source": "4d564187324bc41a36459bcbcd38dac91faf4b1ae616eb3d8fd29e0211ab31f0",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 288,
+        "first": {
+          "cycle": 258,
+          "observed": 0,
+          "opposite": 62298
+        },
+        "observed": 2067
+      }
+    },
+    "new-whole-v": {
+      "cells": {
+        "SB_DFFE": 17,
+        "SB_DFFESR": 1,
+        "SB_LUT4": 29,
+        "SB_RAM40_4K": 1
+      },
+      "coarse": {
+        "fanout": [],
+        "read_clocked": true,
+        "transparent": 1,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$mux.A"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "Write port 0: transparent.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "flops": 18,
+      "sha256": {
+        "mapped.v": "ccb3a3ccb53d01350f35e372f9ac2873c0c61089d43f742eaa3320caec4442a9",
+        "mapped.ys": "a25eb74ebb7c7246b557d945099f084bfbc6af585a84a1c701cb205c3cab31aa",
+        "pins.txt": "dc2f86563f04ba52cb3fbb1d89fda10adfa5083dd7c10e3543126d25290863cc",
+        "source": "4d564187324bc41a36459bcbcd38dac91faf4b1ae616eb3d8fd29e0211ab31f0",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 288,
+        "first": {
+          "cycle": 258,
+          "observed": 0,
+          "opposite": 62298
+        },
+        "observed": 2067
+      }
+    },
+    "old-mask-gates": {
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_LUT4": 8089
+      },
+      "coarse": {
+        "array_ff": 4096
+      },
+      "early": {
+        "array_ff": 4096
+      },
+      "evidence": [],
+      "flops": 4112,
+      "sha256": {
+        "mapped.v": "f9154207998c7ae3e54437b0f66a6dfa45ba2edb87bcaafe5e8e882835e0c967",
+        "mapped.ys": "5aa6ad81b4bc6d7ef3cff2827f9d77206af87cde20812606fdd4781e271cdfe9",
+        "pins.txt": "9602675acea75be52bc45f16051e949d86c3e06b58b568ec9e543fd85625dd45",
+        "source": "e0b85c395e2e3fb4205125a409d2407356e3d4ee91fbea6dab56b6e396c92b40",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 150,
+        "first": {
+          "cycle": 258,
+          "observed": 62298,
+          "opposite": 41482
+        },
+        "observed": 2067
+      }
+    },
+    "old-mask-rtlil": {
+      "cells": {
+        "SB_DFF": 24,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 1,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 60,
+        "SB_RAM40_4K": 1
+      },
+      "coarse": {
+        "fanout": [],
+        "read_clocked": true,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$mux.B"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "Write port 0: non-transparent.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "flops": 73,
+      "sha256": {
+        "mapped.v": "3ffdacd541613dd914c08aac0adf8b5f4c0ec78e0d8c261f426e3b1a22d5c753",
+        "mapped.ys": "5aa6ad81b4bc6d7ef3cff2827f9d77206af87cde20812606fdd4781e271cdfe9",
+        "pins.txt": "9602675acea75be52bc45f16051e949d86c3e06b58b568ec9e543fd85625dd45",
+        "source": "2b4ce4b6a71e273d82303a0777f3c9bb50790a8b33b7b9c34259c8022e21e4b5",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 150,
+        "first": {
+          "cycle": 258,
+          "observed": 62298,
+          "opposite": 41482
+        },
+        "observed": 2067
+      }
+    },
+    "old-mask-sv": {
+      "cells": {
+        "SB_DFF": 40,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 1,
+        "SB_LUT4": 75,
+        "SB_RAM40_4K": 1
+      },
+      "coarse": {
+        "fanout": [],
+        "read_clocked": true,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$mux.B"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 16
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "Write port 0: non-transparent.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "flops": 73,
+      "sha256": {
+        "mapped.v": "13b054d15d0c08acf38e0e984945ccafa810915e24f8f1b5d44c7ee5bd0fc37e",
+        "mapped.ys": "5cd44e170026ea0fea0c0eff74c2300aa309eefeee318214873512ab6bbdae71",
+        "pins.txt": "9602675acea75be52bc45f16051e949d86c3e06b58b568ec9e543fd85625dd45",
+        "source": "863aa74ca0f148efe8aab01647117e8ae2e69acdec6d3528a6bb4da150e202a7",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 150,
+        "first": {
+          "cycle": 258,
+          "observed": 62298,
+          "opposite": 41482
+        },
+        "observed": 2067
+      }
+    },
+    "old-mask-v": {
+      "cells": {
+        "SB_DFF": 40,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 1,
+        "SB_LUT4": 75,
+        "SB_RAM40_4K": 1
+      },
+      "coarse": {
+        "fanout": [],
+        "read_clocked": true,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$mux.B"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 16
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "Write port 0: non-transparent.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "flops": 73,
+      "sha256": {
+        "mapped.v": "13b054d15d0c08acf38e0e984945ccafa810915e24f8f1b5d44c7ee5bd0fc37e",
+        "mapped.ys": "a25eb74ebb7c7246b557d945099f084bfbc6af585a84a1c701cb205c3cab31aa",
+        "pins.txt": "9602675acea75be52bc45f16051e949d86c3e06b58b568ec9e543fd85625dd45",
+        "source": "863aa74ca0f148efe8aab01647117e8ae2e69acdec6d3528a6bb4da150e202a7",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 150,
+        "first": {
+          "cycle": 258,
+          "observed": 62298,
+          "opposite": 41482
+        },
+        "observed": 2067
+      }
+    },
+    "old-whole-gates": {
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_LUT4": 3981
+      },
+      "coarse": {
+        "array_ff": 4096
+      },
+      "early": {
+        "array_ff": 4096
+      },
+      "evidence": [],
+      "flops": 4112,
+      "sha256": {
+        "mapped.v": "f98650cb77033de35725c48ba88b8a60a411ce121d6de02591c33a1428d8d6d2",
+        "mapped.ys": "5aa6ad81b4bc6d7ef3cff2827f9d77206af87cde20812606fdd4781e271cdfe9",
+        "pins.txt": "b2616d3e9f44a3671670104ef16a7e19d4d47fdf55bc9e893722a5706d6176a7",
+        "source": "a04454b7605e75dcaea134d3c8442e9a0f023913339de64837dd0f384b7bf37c",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 288,
+        "first": {
+          "cycle": 258,
+          "observed": 62298,
+          "opposite": 0
+        },
+        "observed": 2067
+      }
+    },
+    "old-whole-rtlil": {
+      "cells": {
+        "SB_DFF": 25,
+        "SB_DFFE": 17,
+        "SB_DFFESR": 1,
+        "SB_LUT4": 29,
+        "SB_RAM40_4K": 1
+      },
+      "coarse": {
+        "fanout": [],
+        "read_clocked": true,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$mux.B"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "Write port 0: non-transparent.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "flops": 43,
+      "sha256": {
+        "mapped.v": "b18039a9443716bfe19b017d18c1abeadc432b0c1df16e4212ed8bd3c60c910a",
+        "mapped.ys": "5aa6ad81b4bc6d7ef3cff2827f9d77206af87cde20812606fdd4781e271cdfe9",
+        "pins.txt": "b2616d3e9f44a3671670104ef16a7e19d4d47fdf55bc9e893722a5706d6176a7",
+        "source": "aabd77f8e692419c314b259ca25b17d7d35c1a2686dce8aa5ea694de80ea14f4",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 288,
+        "first": {
+          "cycle": 258,
+          "observed": 62298,
+          "opposite": 0
+        },
+        "observed": 2067
+      }
+    },
+    "old-whole-sv": {
+      "cells": {
+        "SB_DFF": 25,
+        "SB_DFFE": 17,
+        "SB_DFFESR": 1,
+        "SB_LUT4": 29,
+        "SB_RAM40_4K": 1
+      },
+      "coarse": {
+        "fanout": [],
+        "read_clocked": true,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$mux.B"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "Write port 0: non-transparent.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "flops": 43,
+      "sha256": {
+        "mapped.v": "fe297173b2ddedb1a52a552f793c27a834a9fba9c9fae4a242880eaaefe9d692",
+        "mapped.ys": "5cd44e170026ea0fea0c0eff74c2300aa309eefeee318214873512ab6bbdae71",
+        "pins.txt": "b2616d3e9f44a3671670104ef16a7e19d4d47fdf55bc9e893722a5706d6176a7",
+        "source": "7915409d8f709d89d68ba5addda8def439ff277b33b6dd4bffddea670b0049ff",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 288,
+        "first": {
+          "cycle": 258,
+          "observed": 62298,
+          "opposite": 0
+        },
+        "observed": 2067
+      }
+    },
+    "old-whole-v": {
+      "cells": {
+        "SB_DFF": 25,
+        "SB_DFFE": 17,
+        "SB_DFFESR": 1,
+        "SB_LUT4": 29,
+        "SB_RAM40_4K": 1
+      },
+      "coarse": {
+        "fanout": [],
+        "read_clocked": true,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "early": {
+        "fanout": [
+          "$mux.B"
+        ],
+        "read_clocked": false,
+        "transparent": 0,
+        "write_ports": 1
+      },
+      "evidence": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "Write port 0: non-transparent.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "flops": 43,
+      "sha256": {
+        "mapped.v": "fe297173b2ddedb1a52a552f793c27a834a9fba9c9fae4a242880eaaefe9d692",
+        "mapped.ys": "a25eb74ebb7c7246b557d945099f084bfbc6af585a84a1c701cb205c3cab31aa",
+        "pins.txt": "b2616d3e9f44a3671670104ef16a7e19d4d47fdf55bc9e893722a5706d6176a7",
+        "source": "7915409d8f709d89d68ba5addda8def439ff277b33b6dd4bffddea670b0049ff",
+        "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+      },
+      "simulation": {
+        "cycles": 1034,
+        "differing_after": 288,
+        "first": {
+          "cycle": 258,
+          "observed": 62298,
+          "opposite": 0
+        },
+        "observed": 2067
+      }
+    }
+  },
+  "control": {
+    "cells": {
+      "SB_DFFE": 4096,
+      "SB_DFFESR": 16,
+      "SB_LUT4": 3895
+    },
+    "coarse": {
+      "fanout": [
+        "$and.A",
+        "$mux.A"
+      ],
+      "read_clocked": false,
+      "transparent": 0,
+      "write_ports": 1
+    },
+    "early": {
+      "fanout": [
+        "$and.A",
+        "$mux.A"
+      ],
+      "read_clocked": false,
+      "transparent": 0,
+      "write_ports": 1
+    },
+    "evidence": [
+      "Checking read port `\\cells'[0] in module `\\Ram': no output FF found.",
+      "Checking read port address `\\cells'[0] in module `\\Ram': no address FF found.",
+      "Mapping memory \\cells in module \\Ram:",
+      "created 256 $dff cells and 0 static cells of width 16."
+    ],
+    "flops": 4112,
+    "lane_probe": "matched 16 inputs, at 1x11 direct=1 expanded=x",
+    "sha256": {
+      "mapped.v": "5685454701955031eba0b2738935b7b1cf0c430fd6fa418780a62599c2a4ae4e",
+      "mapped.ys": "5cd44e170026ea0fea0c0eff74c2300aa309eefeee318214873512ab6bbdae71",
+      "pins.txt": "dc2f86563f04ba52cb3fbb1d89fda10adfa5083dd7c10e3543126d25290863cc",
+      "source": "025105e7602b291b496e5e7e9c73fc28ee29f772aa8e33a10f9178fba2697343",
+      "stimulus.txt": "1f82e804a960fb7e5af8804cfb3b26c93b452cd80da838122928b62a12223fba"
+    },
+    "simulation": {
+      "cycles": 1034,
+      "differing_after": 288,
+      "first": {
+        "cycle": 258,
+        "observed": 0,
+        "opposite": 62298
+      },
+      "observed": 2067
+    }
+  },
+  "inputs": {
+    "Ram.xdl": "a50f773a39273e7a5781640e932c8d2d43f0b825e6acdf97c14313c606f69706",
+    "bench.sv": "3d0ae52ae4ffce0adbaa1cad110f82e68176f864a1a0d8848d60b773443240ba",
+    "control.sv": "1bbb7b465d8bca5ca47064524049d3ac7929ea8878faed310c941ef991be3ad7",
+    "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "library": "5b909e796ee26e7d18aca1637a4e396675d93b39300936dd31860490a6d3c13d",
+    "mapper": "b9f606a53b9fe24b1810601e4d74b057df287b8924989c0f1516ddc77b570d50",
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "xdl": "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  }
+}

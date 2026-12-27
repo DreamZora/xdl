@@ -34,6 +34,8 @@ def prepare(work, compiler, mode, writes, fmt):
     shutil.copyfile(SOCKET/"data.hex", work/"data.hex")
     args = [compiler, "Ram.xdl", "--image", "DATA=data.hex"]
     (work/"source").write_text(run(work, *args, "--emit", fmt))
+    if fmt in ("sv", "v"):
+        run(work, "iverilog", "-g2012" if fmt == "sv" else "-g2001", "-tnull", "source")
     (work/"netmap.json").write_text(run(work, *args, "--emit", "netmap"))
     meta = json.loads((work/"netmap.json").read_bytes())
     require(meta["images"] == {"DATA": digest(work/"data.hex")} and
