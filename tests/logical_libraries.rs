@@ -146,3 +146,39 @@ fn aliases_cannot_hide_cycles_or_implicitly_load_a_missing_key() {
         "E_IMPORT"
     );
 }
+
+#[test]
+fn an_unused_binding_cannot_trigger_extra_io_or_change_an_error() {
+    let sources = Files::from([
+        (
+            "Top.xdl".into(),
+            r#"import Wrong from "x.xdl"
+import Other from "y.xdl"
+module Top(in d:bit,out q:bit) { drive q=d }"#
+                .into(),
+        ),
+        (
+            "x.xdl".into(),
+            r#"library Bad { export Cell from "absent.xdl" }"#.into(),
+        ),
+        (
+            "y.xdl".into(),
+            r#"library Bad { export Cell from "ok.xdl" }"#.into(),
+        ),
+        (
+            "ok.xdl".into(),
+            "module Cell(in d:bit,out q:bit) { drive q=d }".into(),
+        ),
+    ]);
+    let read = |roots: &Files| {
+        let mut seen = vec![];
+        let mut files = Files::from([("Top.xdl".into(), sources["Top.xdl"].clone())]);
+        let _ = load_mapped_imports_at(&mut files, roots, |p, _, _| {
+            seen.push(p.to_owned());
+            sources.get(p).cloned().ok_or(())
+        });
+        seen
+    };
+    let unused = Files::from([("extras".into(), "x.xdl".into())]);
+    assert_eq!(read(&unused), read(&Files::new()));
+}

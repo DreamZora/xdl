@@ -90,7 +90,7 @@ pub fn load_mapped_imports_at<E>(
         .collect();
     // Distinct logical keys may point to same-named libraries. Keep the
     // path-only guard for repeated directory aliases in invalid legacy graphs.
-    let mapped: BTreeSet<_> = roots.values().map(|p| relative("", p)).collect();
+    let mut mapped = BTreeSet::new();
     let mut libraries = BTreeSet::new();
     while let Some((path, expected)) = todo.pop() {
         let Ok(header) = syntax::header(&sources[&path]) else {
@@ -107,6 +107,9 @@ pub fn load_mapped_imports_at<E>(
             Header::Module { imports, .. } if expected != Some(true) => {
                 for item in imports {
                     if let Some(file) = entry(&path, &item, roots) {
+                        if item.logical {
+                            mapped.insert(file.clone());
+                        }
                         add(file, item.path, true)?;
                     }
                 }
@@ -182,8 +185,7 @@ pub(super) struct Catalog {
     pub libraries: Texts,
     private: BTreeSet<String>,
     mapped: Texts,
-    declarations: Texts,
-    bindings: Vec<serde_json::Value>,
+    declarations: BTreeMap<String, (String, String)>,
 }
 
 fn problem(path: &str, item: &Name, code: &'static str, why: impl Into<String>) -> Error {
@@ -203,7 +205,11 @@ impl Catalog {
         Ok(())
     }
 
-    pub fn index(sources: &Texts, roots: &Texts) -> Result<Self> {
+    pub fn index(
+        sources: &Texts,
+        roots: &Texts,
+        mut bindings: Option<&mut Vec<serde_json::Value>>,
+    ) -> Result<Self> {
         let mut catalog = Self::default();
         let mut headers = BTreeMap::new();
         let mut libs = BTreeMap::new();
@@ -261,12 +267,15 @@ impl Catalog {
                 .filter(|m| m.public)
                 .map(|m| m.name.text.clone())
                 .collect();
-            if let Some(first) = catalog.declarations.insert(id.clone(), name.text.clone()) {
+            if let Some((_, first)) = catalog
+                .declarations
+                .insert(id.clone(), (name.text.clone(), path.to_string()))
+            {
                 return Err(problem(
                     path,
                     name,
                     "E_LIBRARY",
-                    format!("duplicate library {id}, previously declared as {first}"),
+                    format!("duplicate library {id}, also in {first}"),
                 ));
             }
             catalog
@@ -339,9 +348,12 @@ impl Catalog {
                         ),
                     ));
                 }
-                if item.logical {
-                    catalog.bindings.push(serde_json::json!({"source":path,"key":id,"local":item.name.text,"path":file,
-                        "library":declared,"line":item.path.at.line,"column":item.path.at.column}));
+                // Avoid allocating JSON during normal elaboration.
+                if let (true, Some(rows)) = (item.logical, bindings.as_deref_mut()) {
+                    rows.push(serde_json::json!({
+                        "source": path, "key": id, "local": item.name.text, "path": file,
+                        "library": declared, "line": item.path.at.line, "column": item.path.at.column,
+                    }));
                 }
                 if let Some(owner) = &scope.owner {
                     edges.entry(owner.clone()).or_default().push((
@@ -419,30 +431,28 @@ pub fn source_manifest(sources: &Texts) -> Result<serde_json::Value> {
 
 /// List logical binding edges as well as the source file inventory.
 pub fn source_manifest_with_libraries(sources: &Texts, roots: &Texts) -> Result<serde_json::Value> {
-    let graph = Catalog::index(sources, roots)?;
+    let mut bindings = Vec::new();
+    let graph = Catalog::index(sources, roots, Some(&mut bindings))?;
+    let names: BTreeMap<_, _> = graph
+        .declarations
+        .values()
+        .map(|(name, path)| (path, name.as_str()))
+        .collect();
     let mut files = vec![];
     for (path, text) in sources {
         let (name, library, kind, key) = if let Some((name, scope)) = graph.modules.get(path) {
+            let owner = scope.owner.as_ref().map(|id| &graph.declarations[id]);
             (
                 name.text.clone(),
-                scope
-                    .owner
-                    .as_ref()
-                    .map(|id| graph.declarations[id].clone()),
+                owner.map(|(declared, _)| declared.as_str()),
                 "module",
-                scope.owner.as_ref().filter(|id| {
-                    roots
-                        .get(*id)
-                        .is_some_and(|p| graph.mapped.contains_key(&relative("", p)))
-                }),
+                owner.and_then(|(_, index)| graph.mapped.get(index)),
             )
         } else {
-            let Header::Library { name, .. } = syntax::header(text)? else {
-                unreachable!()
-            };
+            let name = names[path];
             (
-                name.text.clone(),
-                Some(name.text),
+                name.to_owned(),
+                Some(name),
                 "library",
                 graph.mapped.get(path),
             )
@@ -459,8 +469,8 @@ pub fn source_manifest_with_libraries(sources: &Texts, roots: &Texts) -> Result<
         files.push(row);
     }
     let mut result = serde_json::json!({"format":"xdl-sources-v1","files":files});
-    if !graph.bindings.is_empty() {
-        result["bindings"] = graph.bindings.into();
+    if !bindings.is_empty() {
+        result["bindings"] = bindings.into();
     }
     Ok(result)
 }

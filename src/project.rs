@@ -172,7 +172,7 @@ impl Build {
             .map(|(name, src)| (src.path.as_str(), (name, src)))
             .collect();
         let mut index = if has_imports(sources) {
-            let catalog = imports::Catalog::index(sources, libraries)?;
+            let catalog = imports::Catalog::index(sources, libraries, None)?;
             catalog.check_top(top_path)?;
             catalog
         } else {
@@ -309,6 +309,11 @@ impl Build {
     }
 }
 
+struct SourceSnapshot<'a> {
+    files: &'a BTreeMap<String, String>,
+    libraries: &'a BTreeMap<String, String>,
+}
+
 impl Project {
     /// Each call provides a complete set of files, indexed by source path.
     pub fn build(
@@ -354,7 +359,17 @@ impl Project {
         images: &BTreeMap<String, String>,
         libraries: &BTreeMap<String, String>,
     ) -> Result<Build> {
-        self.build_inner(sources, top_path, params, files, images, (libraries, None))
+        self.build_inner(
+            SourceSnapshot {
+                files: sources,
+                libraries,
+            },
+            top_path,
+            params,
+            files,
+            images,
+            None,
+        )
     }
 
     /// As build_with_timing, with separate clocks for hardware versus
@@ -368,24 +383,27 @@ impl Project {
     ) -> Result<(Build, BuildTimes)> {
         let mut times = BuildTimes::default();
         let build = self.build_inner(
-            sources,
+            SourceSnapshot {
+                files: sources,
+                libraries: &BTreeMap::new(),
+            },
             top_path,
             params,
             files,
             &BTreeMap::new(),
-            (&BTreeMap::new(), Some(&mut times)),
+            Some(&mut times),
         )?;
         Ok((build, times))
     }
 
     fn build_inner(
         &mut self,
-        sources: &BTreeMap<String, String>,
+        sources: SourceSnapshot<'_>,
         top_path: &str,
         params: &Params,
         files: &[(&str, &str)],
         images: &BTreeMap<String, String>,
-        (libraries, profile): (&BTreeMap<String, String>, Option<&mut BuildTimes>),
+        profile: Option<&mut BuildTimes>,
     ) -> Result<Build> {
         let start = profile.as_ref().map(|_| Instant::now());
         let old = self.previous.as_ref();
@@ -395,7 +413,7 @@ impl Project {
                 .map_or_else(|| Arc::new(images.clone()), |b| b.images.clone()),
             ..Build::default()
         };
-        next.index(sources, top_path, old, libraries)?;
+        next.index(sources.files, top_path, old, sources.libraries)?;
         let clean = old.map(|b| next.unchanged(b)).unwrap_or_default();
         let mut walk = Walk {
             next,
