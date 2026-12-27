@@ -97,3 +97,22 @@ class Evidence(unittest.TestCase):
         newer["cases"][-1]["targets"]["ecp5_nobram"]["sink_ps"][4] -= 1
         with self.assertRaisesRegex(ValueError, "hardware evidence changed"):
             compare_rebuild(newer, self.report)
+
+    def test_changed_paths_match_placement_probe(self):
+        from .placement import captures
+        sites = json.loads((HERE/"placement.json").read_bytes())
+        self.assertEqual([sites[f"8/{v}/hx1k"]["moved"]
+                          for v in ("default_sv", "default_il", "manual_sv")], [16, 16, 0])
+        self.assertEqual(sites["256/forward_il/ecp5_nobram"]["moved"], 0)
+        for key, record in sites.items():
+            depth, variant, target = key.split("/")
+            a, b = (self.cases[int(depth), variant, image]["targets"][target]["sink_ps"]
+                    for image in ("original", "edited"))
+            self.assertEqual(record["paths"], {str(i): [x, y] for i, (x, y)
+                                                in enumerate(zip(a, b, strict=True)) if x != y})
+        chip = dict(ports={"delayed": dict(bits=list(range(16)))}, cells={
+            str(i): dict(type="TRELLIS_FF", connections={"Q": [i]}, attributes={"NEXTPNR_BEL": str(i)})
+            for i in range(16)})
+        chip["cells"]["4"]["attributes"]["NEXTPNR_BEL"] = "5"
+        with self.assertRaisesRegex(ValueError, "missing capture sites"):
+            captures(chip, False)
