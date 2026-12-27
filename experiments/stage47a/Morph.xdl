@@ -1,0 +1,18 @@
+module Morph(
+    in clk: clock, in rst: bit, in take: bit,
+    in pixels: uint[6], out frame: uint[6]
+) {
+    sync rising(clk) reset high(rst) {
+        reg stored: uint[6] = 0
+        let a = bit_at(pixels, 0)
+        let b = bit_at(pixels, 1)
+        let c = bit_at(pixels, 2)
+        let d = bit_at(pixels, 3)
+        let e = bit_at(pixels, 4)
+        let f = bit_at(pixels, 5)
+        let top = cat(b & c, cat(a & b, a))
+        let bottom = cat(b & c & e & f, cat(a & b & d & e, a & d))
+        next stored = take ? cat(bottom, top) : stored
+        drive frame = stored
+    }
+}

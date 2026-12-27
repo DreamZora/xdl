@@ -1,0 +1,30 @@
+#param LANES = 2
+#param W = 5
+#param DELAY = 2
+#param SKEW = 1
+import std.queues as Q
+
+module Deskew(
+    in clk: clock, in rst: bit, in advance: uint[${LANES}], in valid: uint[${LANES}],
+    in words: uint[${LANES*W}], out packets: uint[${LANES*(W+1)}]
+) {
+    sync rising(clk) reset high(rst) {
+#for lane in LANES
+#if SKEW == 0
+        inst lane_${lane} = Q.XDelay[W = ${W}, N = ${DELAY}](
+#else
+        inst lane_${lane} = Q.XDelay[W = ${W}, N = ${DELAY+lane}](
+#end
+            clk = clk, rst = rst, advance = bit_at(advance, ${lane}), valid_in = bit_at(valid, ${lane}),
+            data_in = slice(words, ${(lane+1)*W-1}, ${lane*W})
+        )
+        let packet_${lane} = cat(lane_${lane}.valid_out, lane_${lane}.data_out)
+#if lane == 0
+        let joined_0 = packet_0
+#else
+        let joined_${lane} = cat(packet_${lane}, joined_${lane[-1]})
+#end
+#end
+        drive packets = joined_${LANES-1}
+    }
+}

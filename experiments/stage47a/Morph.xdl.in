@@ -1,0 +1,41 @@
+#param ROWS = 2
+#param COLS = 3
+#param DILATE = 0
+module Morph(
+    in clk: clock, in rst: bit, in take: bit,
+    in pixels: uint[${ROWS*COLS}], out frame: uint[${ROWS*COLS}]
+) {
+    sync rising(clk) reset high(rst) {
+        reg frame_q: uint[${ROWS*COLS}] = 0
+#for r in ROWS
+#for c in COLS
+        let p_${r}_${c} = bit_at(pixels, ${r*COLS+c})
+#if c == 0
+        let h_${r}_${c} = p_${r}_${c}
+#else
+#if DILATE == 0
+        let h_${r}_${c} = p_${r}_${c} & p_${r}_${c[-1]}
+#else
+        let h_${r}_${c} = p_${r}_${c} | p_${r}_${c[-1]}
+#end
+#end
+#if r == 0
+        let v_${r}_${c} = h_${r}_${c}
+#else
+#if DILATE == 0
+        let v_${r}_${c} = h_${r}_${c} & h_${r[-1]}_${c}
+#else
+        let v_${r}_${c} = h_${r}_${c} | h_${r[-1]}_${c}
+#end
+#end
+#if r*COLS+c == 0
+        let bits_0 = slice(pixels, 0, 0)
+#else
+        let bits_${r*COLS+c} = cat(v_${r}_${c}, bits_${r*COLS+c-1})
+#end
+#end
+#end
+        next frame_q = take ? bits_${ROWS*COLS-1} : frame_q
+        drive frame = frame_q
+    }
+}

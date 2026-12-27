@@ -1,0 +1,18 @@
+import std.queues as Q
+
+module Deskew(
+    in clk: clock, in rst: bit, in advance: uint[2], in valid: uint[2],
+    in words: uint[10], out packets: uint[12]
+) {
+    sync rising(clk) reset high(rst) {
+        inst a = Q.XDelay[W = 5, N = 2](
+            clk = clk, rst = rst, advance = bit_at(advance, 0), valid_in = bit_at(valid, 0),
+            data_in = slice(words, 4, 0)
+        )
+        inst b = Q.XDelay[W = 5, N = 3](
+            clk = clk, rst = rst, advance = bit_at(advance, 1), valid_in = bit_at(valid, 1),
+            data_in = slice(words, 9, 5)
+        )
+        drive packets = cat(cat(b.valid_out, b.data_out), cat(a.valid_out, a.data_out))
+    }
+}

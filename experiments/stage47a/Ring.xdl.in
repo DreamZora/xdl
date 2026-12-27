@@ -1,0 +1,16 @@
+#param N = 3
+#param CLOSE = 0
+module Ring(in data: bit, out result: bit) {
+#for i in N
+#if i == 0
+#if CLOSE == 0
+    inst stage_0 = Invert(x = data)
+#else
+    inst stage_0 = Invert(x = stage_${N-1}.q)
+#end
+#else
+    inst stage_${i} = Invert(x = stage_${i[-1]}.q)
+#end
+#end
+    drive result = stage_${N-1}.q
+}

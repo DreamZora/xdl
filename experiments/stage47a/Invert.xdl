@@ -1,0 +1,3 @@
+module Invert(in x: bit, out q: bit) {
+    drive q = !x
+}
