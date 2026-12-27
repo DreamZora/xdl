@@ -1,6 +1,12 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from . import BURST, EMPTY, reference, schedule
+from xdl_tools.project import digest, resolve
+
+from . import BURST, EMPTY, HERE, reference, schedule
+from .project import generate
 
 
 class Transactions(unittest.TestCase):
@@ -50,3 +56,21 @@ class Transactions(unittest.TestCase):
         for lag in self.cases:
             with self.assertRaisesRegex(ValueError, "unstable source"):
                 reference(broken, lag)
+
+    def test_one_choice_binds_manifest_core_and_expected_events(self):
+        records = json.loads((HERE/"results.json").read_bytes())["cases"]
+        with TemporaryDirectory() as scratch:
+            for lag, radix in ((2, "8x9"), (3, "8")):
+                directory = Path(scratch)/radix
+                project = resolve(generate(directory, radix))
+                self.assertEqual(project.params, {"L": lag})
+                self.assertIn(f"where L == {lag}", project.source.read_text())
+                self.assertEqual(project.source.read_text().split(" {\n", 1)[1],
+                                 (HERE/"Dispatch.xdl").read_text().split(" {\n", 1)[1])
+                self.assertEqual(digest(project.dependencies["probe"].source),
+                                 records[f"{lag}-normal"]["files"]["Probe.xdl"])
+                events = [json.loads(line) for line in project.tests["latency"].read_text().splitlines()]
+                expected, _ = self.cases[lag]
+                self.assertEqual([e["expect"] for e in events], expected[:144])
+                with self.assertRaises(FileExistsError):
+                    generate(directory, radix)
