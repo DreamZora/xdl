@@ -30,7 +30,9 @@ struct Event {
 fn image(hex: &str, depth: usize) -> Vec<u64> {
     assert_eq!(hex.len(), 8 * depth);
     hex.as_bytes()
-        .chunks_exact(8)
+        .as_chunks::<8>()
+        .0
+        .iter()
         .map(|word| {
             let word = u32::from_str_radix(std::str::from_utf8(word).unwrap(), 16).unwrap();
             u64::from(word.swap_bytes())

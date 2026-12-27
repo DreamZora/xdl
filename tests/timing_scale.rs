@@ -126,7 +126,7 @@ fn pin_order_and_unconstrained_roots_are_independent_of_domain_order() {
     let mut p = Project::default();
     let all = check(&mut p, &sources, &[BOARD]).unwrap();
     assert_eq!(all.timing.bindings.len(), 12);
-    for pair in all.timing.bindings.chunks_exact(2) {
+    for pair in all.timing.bindings.as_chunks::<2>().0 {
         assert_eq!(pair[0].instance, pair[1].instance);
         assert_eq!(pair[0].port, "a");
         assert_eq!(pair[1].port, "b");
