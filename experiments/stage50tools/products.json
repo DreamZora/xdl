@@ -1,0 +1,178 @@
+{
+  "at": {
+    "column": 8,
+    "end_column": 16,
+    "line": 1
+  },
+  "domains": {},
+  "format": "xdl-ir-v1",
+  "latch": null,
+  "module": "Products",
+  "nodes": [
+    {
+      "args": [],
+      "at": {
+        "column": 32,
+        "end_column": 33,
+        "line": 5
+      },
+      "id": 0,
+      "op": "ref",
+      "signal": "a",
+      "type": "uint[3]",
+      "width": 3
+    },
+    {
+      "args": [],
+      "at": {
+        "column": 35,
+        "end_column": 36,
+        "line": 5
+      },
+      "id": 1,
+      "op": "ref",
+      "signal": "b",
+      "type": "uint[5]",
+      "width": 5
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "at": {
+        "column": 27,
+        "end_column": 31,
+        "line": 5
+      },
+      "id": 2,
+      "op": "umul",
+      "type": "uint[8]",
+      "width": 8
+    },
+    {
+      "args": [],
+      "at": {
+        "column": 30,
+        "end_column": 31,
+        "line": 6
+      },
+      "id": 3,
+      "op": "ref",
+      "signal": "a",
+      "type": "uint[3]",
+      "width": 3
+    },
+    {
+      "args": [],
+      "at": {
+        "column": 33,
+        "end_column": 34,
+        "line": 6
+      },
+      "id": 4,
+      "op": "ref",
+      "signal": "b",
+      "type": "uint[5]",
+      "width": 5
+    },
+    {
+      "args": [
+        3,
+        4
+      ],
+      "at": {
+        "column": 25,
+        "end_column": 29,
+        "line": 6
+      },
+      "id": 5,
+      "op": "smul",
+      "type": "uint[8]",
+      "width": 8
+    }
+  ],
+  "parameters": {
+    "A": 3,
+    "B": 5
+  },
+  "signals": {
+    "a": {
+      "at": {
+        "column": 8,
+        "end_column": 9,
+        "line": 2
+      },
+      "bits": {
+        "high": 2,
+        "low": 0
+      },
+      "direction": "input",
+      "domain": null,
+      "object_id": "Products.a",
+      "port_role": "data",
+      "role": "input",
+      "type": "uint[3]",
+      "width": 3
+    },
+    "b": {
+      "at": {
+        "column": 23,
+        "end_column": 24,
+        "line": 2
+      },
+      "bits": {
+        "high": 4,
+        "low": 0
+      },
+      "direction": "input",
+      "domain": null,
+      "object_id": "Products.b",
+      "port_role": "data",
+      "role": "input",
+      "type": "uint[5]",
+      "width": 5
+    },
+    "signed_full": {
+      "at": {
+        "column": 41,
+        "end_column": 52,
+        "line": 3
+      },
+      "bits": {
+        "high": 7,
+        "low": 0
+      },
+      "direction": "output",
+      "domain": null,
+      "drive": 5,
+      "object_id": "Products.signed_full",
+      "port_role": "data",
+      "role": "output",
+      "type": "uint[8]",
+      "width": 8
+    },
+    "unsigned_full": {
+      "at": {
+        "column": 9,
+        "end_column": 22,
+        "line": 3
+      },
+      "bits": {
+        "high": 7,
+        "low": 0
+      },
+      "direction": "output",
+      "domain": null,
+      "drive": 2,
+      "object_id": "Products.unsigned_full",
+      "port_role": "data",
+      "role": "output",
+      "type": "uint[8]",
+      "width": 8
+    }
+  },
+  "source": "experiments/stage50hw/Products.xdl",
+  "sync_level": {},
+  "variant": "next"
+}

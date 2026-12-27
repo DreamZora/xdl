@@ -80,7 +80,9 @@ def operands(nodes, root):
                 shift = -node["low"]
             elif op == "cat":
                 shift = nodes[args[1]]["width"] if i == 0 else 0
-            elif op in ("+%", "-%", "+&"):
+            elif op in ("+%", "-%", "+&", "umul", "smul"):
+                # Numeric bit i of a product can depend on either operand's
+                # low i+1 bits, including any carries from lower columns.
                 kind = "carry"
             elif op in ("==", "!=", "<", "<=", ">", ">=") or (op == "mux" and i == 0):
                 kind = "all"

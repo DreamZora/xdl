@@ -142,6 +142,11 @@ class _Cone:
                 return (a + b if op == "+%" else a - b), n
             elif op == "+&" and not signed:
                 value = raw(args[0]) + raw(args[1])
+            elif op in ("umul", "smul"):
+                # Input signedness is part of the operation. Interpret the
+                # full output pattern in the caller's reporting convention.
+                a, b = (_decode(raw(j), self.nodes[j]["width"], op == "smul") for j in args)
+                value = a * b
             elif op in _BINARY:
                 # XDL compares raw bit strings even in two's-complement reports.
                 value = _BINARY[op](raw(args[0]), raw(args[1]))
