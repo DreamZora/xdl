@@ -6,11 +6,12 @@ from shutil import copyfile
 from types import SimpleNamespace
 
 from xdl_tools.resources.synthesis import mapped_counts
-from ..baselines.runner import mapping, replay_hw
+from ..baselines.runner import replay_hw
 from ..stage7a.runner import check_hierarchy, check_ports, invoke, success
 from ..stage8a.tracking import DIRECT, FORMATS
 from ..syntax.verify_rtl import check_language, run, write_dut, yosys_read
 from .models import FAULTS, LEAVES, SPEC, digest
+from .tracking import inspect
 
 
 def verify_output(work, key, case, target, text, bits, fault):
@@ -66,7 +67,7 @@ def replay(work, key, case, command, bad, jobs):
     if fault:
         case = SimpleNamespace(**(vars(case) | {"vectors": case.vectors[:fault[0]]}))
     outputs = {t: success(invoke(work, command, "--emit", t, timeout=120)) for t in FORMATS}
-    source_map = mapping(work, command, SPEC[key], outputs)
+    source_map = inspect(work, command, SPEC[key], outputs)
     # Standalone SV for the explicit vs candidate combinational miter.
     (work / "whole.sv").write_text(outputs["sv"])
 
