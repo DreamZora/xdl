@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from . import CASES, HERE, compile_case, digest, require
-from .audit import validate
+from .audit import compare_rebuild, validate
 from .flow import ecp5, hx1k, prepare_tools
 from .negative import faults
 
@@ -40,16 +40,22 @@ def main():
     parser.add_argument("--rtl", type=Path, default=Path("target/forward/release/xdl"))
     parser.add_argument("--word", type=Path, default=Path("target/word/release/xdl"))
     parser.add_argument("--jobs", type=int, default=3, choices=range(1, 9))
-    parser.add_argument("--compare", action="store_true")
+    comparisons = parser.add_mutually_exclusive_group()
+    comparisons.add_argument("--compare", action="store_true", help="require identical programs")
+    comparisons.add_argument("--compare-rebuild", action="store_true",
+                             help="allow only different compiler identities")
     args = parser.parse_args()
     base = args.out.resolve()
     compilers = dict(default=args.compiler.resolve(strict=True),
                      forward_sv=args.rtl.resolve(strict=True), forward_il=args.word.resolve(strict=True))
     result = build(base, compilers, args.jobs)
     (base/"results.json").write_text(json.dumps(result, sort_keys=True, indent=2)+"\n")
-    validate(result)
-    if args.compare:
-        require(result == json.loads((HERE/"results.json").read_text()), "different device report")
+    if args.compare or args.compare_rebuild:
+        changed = compare_rebuild(result, json.loads((HERE/"results.json").read_bytes()))
+        print("different compiler builds", changed)
+        require(not changed or args.compare_rebuild, "different compiler identities")
+    else:
+        validate(result)
 
 
 if __name__ == "__main__":

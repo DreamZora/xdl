@@ -1,4 +1,5 @@
 """Validate a complete measurement set against the older, independent flows."""
+from copy import deepcopy
 from hashlib import sha256
 import json
 import re
@@ -119,3 +120,18 @@ def validate(report):
                 "missed endpoint loss")
     require("expected 2 S 0000000000000000 0000000000000000, got 2 S 0101101010010001"
             in negative["stale_bitstream"], "stale image undetected")
+
+
+def compare_rebuild(report, archived):
+    """Check all results, substituting only the freshly observed compiler identities."""
+    validate(report)
+    validate(archived)
+    pinned = deepcopy(archived)
+    actual = report["tools"]["compilers"]
+    changed = [k for k, value in pinned["tools"]["compilers"].items() if actual[k] != value]
+    pinned["tools"]["compilers"] = actual
+    for row in pinned["cases"]:
+        key = row["variant"] if row["variant"].startswith("forward") else "default"
+        row["compiler_sha256"] = actual[key]
+    require(report == pinned, "hardware evidence changed")
+    return changed

@@ -5,7 +5,7 @@ import json
 import unittest
 
 from . import HERE, compare, expected
-from .audit import validate
+from .audit import compare_rebuild, validate
 
 
 class Evidence(unittest.TestCase):
@@ -84,3 +84,16 @@ class Evidence(unittest.TestCase):
                     row["targets"]["ecp5"] = row["targets"]["ecp5_nobram"]
                 with self.assertRaises(ValueError):
                     validate(broken)
+
+    def test_rebuild_does_not_waive_changed_paths_or_tools(self):
+        newer = deepcopy(self.report)
+        newer["tools"]["compilers"]["forward_il"] = "a"*64
+        with self.assertRaises(ValueError):
+            compare_rebuild(newer, self.report)
+        for row in newer["cases"]:
+            if row["variant"] == "forward_il":
+                row["compiler_sha256"] = "a"*64
+        self.assertEqual(compare_rebuild(newer, self.report), ["forward_il"])
+        newer["cases"][-1]["targets"]["ecp5_nobram"]["sink_ps"][4] -= 1
+        with self.assertRaisesRegex(ValueError, "hardware evidence changed"):
+            compare_rebuild(newer, self.report)
