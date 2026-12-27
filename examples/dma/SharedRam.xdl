@@ -1,0 +1,202 @@
+// Two registered ingress queues contend for one physical access per cycle.
+// DATA is little endian. Scan borrows the read port while reset is asserted.
+module SharedRam(
+    in clk: clock, in rst: bit,
+    in scan: bit, in scan_addr: uint[8], in inject: bit, out probe: uint[32],
+
+    in c_awvalid: bit, in c_awaddr: uint[32], in c_awprot: uint[3],
+    in c_wvalid: bit, in c_wdata: uint[32], in c_wstrb: uint[4], in c_bready: bit,
+    in c_arvalid: bit, in c_araddr: uint[32], in c_arprot: uint[3], in c_rready: bit,
+    out c_awready: bit, out c_wready: bit, out c_bvalid: bit, out c_bresp: uint[2],
+    out c_arready: bit, out c_rvalid: bit, out c_rdata: uint[32], out c_rresp: uint[2],
+
+    in d_awvalid: bit, in d_awid: bit, in d_awaddr: uint[32], in d_awlen: uint[8],
+    in d_awsize: uint[3], in d_awburst: uint[2],
+    in d_wvalid: bit, in d_wdata: uint[32], in d_wstrb: uint[4], in d_wlast: bit,
+    in d_bready: bit,
+    in d_arvalid: bit, in d_arid: bit, in d_araddr: uint[32], in d_arlen: uint[8],
+    in d_arsize: uint[3], in d_arburst: uint[2], in d_rready: bit,
+    out d_awready: bit, out d_wready: bit, out d_bvalid: bit, out d_bid: bit, out d_bresp: uint[2],
+    out d_arready: bit, out d_rvalid: bit, out d_rid: bit, out d_rdata: uint[32],
+    out d_rresp: uint[2], out d_rlast: bit,
+
+    out c_req: bit, out d_req: bit,
+    out grant: bit, out grant_dma: bit, out grant_write: bit, out grant_addr: uint[32],
+    out grant_last: bit, out grant_error: bit,
+    out wr_fire: bit, out wr_data: uint[32], out wr_strb: uint[4],
+    out rd_fire: bit, out rd_data: uint[32]
+) {
+    const PAGE = 2097168
+    sync rising(clk) reset high(rst) {
+        reg cpu_aw: bit = 0
+        reg cpu_w: bit = 0
+        reg cpu_ar: bit = 0
+        reg cpu_dst: uint[32] = 0
+        reg cpu_src: uint[32] = 0
+        reg cpu_data: uint[32] = 0
+        reg cpu_mask: uint[4] = 0
+        reg cpu_b: bit = 0
+        reg cpu_bad_b: bit = 0
+        reg cpu_r: bit = 0
+        reg cpu_bad_r: bit = 0
+        reg cpu_reply: uint[32] = 0
+
+        reg dma_aw: bit = 0
+        reg dma_w: bit = 0
+        reg dma_ar: bit = 0
+        reg dma_dst: uint[32] = 0
+        reg dma_src: uint[32] = 0
+        reg dma_data: uint[32] = 0
+        reg dma_mask: uint[4] = 0
+        reg dma_last: bit = 0
+        reg dma_wid: bit = 0
+        reg dma_rid: bit = 0
+        reg dma_wleft: uint[8] = 0
+        reg dma_rleft: uint[8] = 0
+        reg dma_bad_w: bit = 0
+        reg dma_bad_r: bit = 0
+        reg dma_b: bit = 0
+        reg dma_bad_b: bit = 0
+        reg dma_r: bit = 0
+        reg dma_end: bit = 0
+        reg dma_reply: uint[32] = 0
+
+        reg prefer_dma: bit = 0
+        reg cpu_prefer_w: bit = 0
+        reg dma_prefer_w: bit = 0
+        reg injected: bit = 0
+        ram cells: uint[32] depth 256 init DATA
+
+        // AW, W and AR have independent one-element input slots.
+        let caw = !cpu_aw & !cpu_b
+        let cw = !cpu_w & !cpu_b
+        let car = !cpu_ar & !cpu_r
+        let daw = !dma_aw & !dma_b
+        let dw = !dma_w & !dma_b
+        let dar = !dma_ar & !dma_r
+        let take_caw = caw & c_awvalid
+        let take_cw = cw & c_wvalid
+        let take_car = car & c_arvalid
+        let take_daw = daw & d_awvalid
+        let take_dw = dw & d_wvalid
+        let take_dar = dar & d_arvalid
+
+        // Alternate eligible clients after each beat, then directions per client.
+        let c_write = cpu_aw & cpu_w
+        let d_write = dma_aw & dma_w
+        let d_read = dma_ar & !dma_r
+        let cpu = c_write | cpu_ar
+        let dma = d_write | d_read
+        let issue = (cpu | dma) & !scan
+        let owner = dma & (!cpu | prefer_dma)
+        let writing = owner ? (d_write & (!d_read | dma_prefer_w))
+                            : (c_write & (!cpu_ar | cpu_prefer_w))
+        let serve_c = issue & !owner
+        let serve_d = issue & owner
+        let put_c = serve_c & writing
+        let get_c = serve_c & !writing
+        let put_d = serve_d & writing
+        let get_d = serve_d & !writing
+        let wend = dma_wleft == 0
+        let rend = dma_rleft == 0
+        let finish = put_d & wend
+
+        // Reject an out-of-window burst before writing even its first beat.
+        let legal_aw = (slice(d_awaddr, 31, 10) == PAGE) & (slice(d_awaddr, 1, 0) == 0)
+                     & (d_awsize == 2) & (d_awburst == 1) & (d_awlen < 4)
+                     & ((slice(d_awaddr, 9, 2) +& d_awlen) < 256)
+        let legal_ar = (slice(d_araddr, 31, 10) == PAGE) & (slice(d_araddr, 1, 0) == 0)
+                     & (d_arsize == 2) & (d_arburst == 1) & (d_arlen < 4)
+                     & ((slice(d_araddr, 9, 2) +& d_arlen) < 256)
+        let addr = owner ? (writing ? dma_dst : dma_src) : (writing ? cpu_dst : cpu_src)
+        let bad_cpu = (slice(addr, 31, 10) != PAGE) | (slice(addr, 1, 0) != 0)
+        let bad_write = dma_bad_w | (dma_last != wend)
+        let bad = owner ? (writing ? bad_write : dma_bad_r) : bad_cpu
+        let fail_b = finish & inject & !injected
+        let data = owner ? dma_data : cpu_data
+        let mask = owner ? dma_mask : cpu_mask
+        let store = issue & writing & !bad & (mask != 0)
+        let load = issue & !writing & !bad
+        let index = scan ? scan_addr : slice(addr, 9, 2)
+        port word = read_now(cells, index)
+        let zero = slice(data, 7, 0) & 0
+        let b0 = bit_at(mask, 0) ? 255 : zero
+        let b1 = bit_at(mask, 1) ? 255 : zero
+        let b2 = bit_at(mask, 2) ? 255 : zero
+        let b3 = bit_at(mask, 3) ? 255 : zero
+        write cells(slice(addr, 9, 2), data, store, cat(cat(b3, b2), cat(b1, b0)))
+
+        next prefer_dma = issue ? !owner : prefer_dma
+        next cpu_prefer_w = serve_c ? !writing : cpu_prefer_w
+        next dma_prefer_w = serve_d ? !writing : dma_prefer_w
+        next injected = injected | fail_b
+
+        next cpu_aw = take_caw | (cpu_aw & !put_c)
+        next cpu_w = take_cw | (cpu_w & !put_c)
+        next cpu_ar = take_car | (cpu_ar & !get_c)
+        next cpu_dst = take_caw ? c_awaddr : cpu_dst
+        next cpu_data = take_cw ? c_wdata : cpu_data
+        next cpu_mask = take_cw ? c_wstrb : cpu_mask
+        next cpu_src = take_car ? c_araddr : cpu_src
+        next cpu_b = put_c | (cpu_b & !c_bready)
+        next cpu_bad_b = put_c ? bad : cpu_bad_b
+        next cpu_r = get_c | (cpu_r & !c_rready)
+        next cpu_bad_r = get_c ? bad : cpu_bad_r
+        next cpu_reply = get_c ? (bad ? 0 : word) : cpu_reply
+
+        next dma_aw = take_daw | (dma_aw & !finish)
+        next dma_w = take_dw | (dma_w & !put_d)
+        next dma_ar = take_dar | (dma_ar & !(get_d & rend))
+        next dma_wid = take_daw ? d_awid : dma_wid
+        next dma_rid = take_dar ? d_arid : dma_rid
+        next dma_dst = take_daw ? d_awaddr : put_d ? dma_dst +% 4 : dma_dst
+        next dma_src = take_dar ? d_araddr : get_d ? dma_src +% 4 : dma_src
+        next dma_data = take_dw ? d_wdata : dma_data
+        next dma_mask = take_dw ? d_wstrb : dma_mask
+        next dma_last = take_dw ? d_wlast : dma_last
+        next dma_wleft = take_daw ? d_awlen : put_d ? dma_wleft -% 1 : dma_wleft
+        next dma_rleft = take_dar ? d_arlen : get_d ? dma_rleft -% 1 : dma_rleft
+        next dma_bad_w = take_daw ? !legal_aw : put_d ? bad_write : dma_bad_w
+        next dma_bad_r = take_dar ? !legal_ar : dma_bad_r
+        next dma_b = finish | (dma_b & !d_bready)
+        next dma_bad_b = finish ? (bad_write | fail_b) : dma_bad_b
+        next dma_r = get_d | (dma_r & !d_rready)
+        next dma_end = get_d ? rend : dma_end
+        next dma_reply = get_d ? (bad ? 0 : word) : dma_reply
+
+        drive c_awready = caw
+        drive c_wready = cw
+        drive c_arready = car
+        drive c_bvalid = cpu_b
+        drive c_bresp = (cpu_b & cpu_bad_b) ? 2 : 0
+        drive c_rvalid = cpu_r
+        drive c_rresp = (cpu_r & cpu_bad_r) ? 2 : 0
+        drive c_rdata = cpu_r ? cpu_reply : 0
+        drive d_awready = daw
+        drive d_wready = dw
+        drive d_arready = dar
+        drive d_bvalid = dma_b
+        drive d_bid = dma_b & dma_wid
+        drive d_bresp = (dma_b & dma_bad_b) ? 2 : 0
+        drive d_rvalid = dma_r
+        drive d_rid = dma_r & dma_rid
+        drive d_rlast = dma_r & dma_end
+        drive d_rresp = (dma_r & dma_bad_r) ? 2 : 0
+        drive d_rdata = dma_r ? dma_reply : 0
+
+        drive probe = scan ? word : 0
+        drive c_req = cpu
+        drive d_req = dma
+        drive grant = issue
+        drive grant_dma = serve_d
+        drive grant_write = issue & writing
+        drive grant_addr = issue ? addr : 0
+        drive grant_last = issue & (!owner | (writing ? wend : rend))
+        drive grant_error = issue & bad
+        drive wr_fire = store
+        drive wr_data = store ? data : 0
+        drive wr_strb = store ? mask : 0
+        drive rd_fire = load
+        drive rd_data = load ? word : 0
+    }
+}
