@@ -1,0 +1,8 @@
+// The external model must supply this clock. The testbench owns reset.
+module FastToggle(in clk: clock @period(5ns), in rst: bit, out q: bit) {
+    sync rising(clk) reset high(rst) {
+        reg bit_q: bit = 0
+        next bit_q = !bit_q
+        drive q = bit_q
+    }
+}

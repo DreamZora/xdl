@@ -1,0 +1,8 @@
+module SampleTop(
+    in clk: clock @period(20ns), in rst: bit, in enable: bit, in data: bit, out q: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst sample = SampleReg(clk = clk, rst = rst, enable = enable, data = data)
+        drive q = sample.q
+    }
+}

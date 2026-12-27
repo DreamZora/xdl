@@ -1,0 +1,12 @@
+version = 1
+top = "SampleTop"
+source = "SampleTop.xdl"
+libs = ["SampleReg.xdl"]
+
+[tests]
+controls = "controls.jsonl"
+
+[target]
+device = "packages/lab.toml"
+primitive = "packages/cells.toml"
+toolchain = "packages/tools.toml"
