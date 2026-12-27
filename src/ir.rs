@@ -35,7 +35,9 @@ pub struct Design {
     pub memories: Vec<Memory>,
 }
 
-/// A checked single-clock memory. A missing write port denotes a ROM.
+/// A checked memory with one clock for writes and any registered read.
+/// A channel may drive a combinational read from its receiving domain.
+/// A missing write port denotes a ROM.
 /// Words are stored in address order. No image means uninitialized RAM.
 #[derive(Debug, Clone)]
 pub struct Memory {
@@ -88,6 +90,8 @@ pub struct Instance {
     pub at: Span,
     pub definition: String,
     pub domain: Option<String>,
+    /// Child domain name to enclosing domain name, independent of declaration order.
+    pub domains: BTreeMap<String, String>,
     pub controls: BTreeMap<String, String>,
     pub inputs: BTreeMap<String, Id>,
     pub outputs: BTreeMap<String, String>,
@@ -137,13 +141,27 @@ pub struct Signal {
 }
 #[derive(Debug, Clone)]
 pub enum Role {
-    Memory { index: usize },
+    Memory {
+        index: usize,
+    },
+    /// High after the domain's two local reset-release edges.
+    Released,
     InstanceOutput,
     Input,
-    Output { drive: Id },
-    Let { bind: Id },
-    Reg { reset: Option<Id>, next: Id },
-    SyncLevel { source: String, source_at: Span },
+    Output {
+        drive: Id,
+    },
+    Let {
+        bind: Id,
+    },
+    Reg {
+        reset: Option<Id>,
+        next: Id,
+    },
+    SyncLevel {
+        source: String,
+        source_at: Span,
+    },
 }
 
 #[derive(Debug, Clone)]

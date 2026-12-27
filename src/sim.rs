@@ -147,7 +147,7 @@ impl<'a> Interpreter<'a> {
             if (s.ty == Type::Clock && domain.is_none_or(|d| d.clock != s.name))
                 || matches!(
                     s.role,
-                    Role::SyncLevel { .. } | Role::Reg { reset: None, .. }
+                    Role::Released | Role::SyncLevel { .. } | Role::Reg { reset: None, .. }
                 )
             {
                 return Err(unsupported(s.at));
@@ -344,10 +344,12 @@ fn storage(design: &Design, explicit_clocks: bool) -> impl Iterator<Item = &Sign
         .signals
         .iter()
         .filter(move |s| matches!(s.role, Role::Input) && (explicit_clocks || s.ty != Type::Clock));
-    let registers = design
-        .signals
-        .iter()
-        .filter(|s| matches!(s.role, Role::Reg { .. } | Role::SyncLevel { .. }));
+    let registers = design.signals.iter().filter(|s| {
+        matches!(
+            s.role,
+            Role::Reg { .. } | Role::SyncLevel { .. } | Role::Released
+        )
+    });
     inputs.chain(registers)
 }
 

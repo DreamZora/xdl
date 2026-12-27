@@ -92,7 +92,10 @@ impl Graph {
                     }
                 }
                 // Old state is a source, never follow next or reset.
-                Role::Reg { .. } | Role::SyncLevel { .. } | Role::InstanceOutput => (),
+                Role::Reg { .. }
+                | Role::SyncLevel { .. }
+                | Role::Released
+                | Role::InstanceOutput => (),
             }
             pins.push(Pin {
                 name: signal.name.clone(),

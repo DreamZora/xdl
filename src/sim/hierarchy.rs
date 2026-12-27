@@ -1,4 +1,4 @@
-//! Lower a checked single-clock project to the two interpreters' common graph.
+//! Lower a checked project to the two interpreters' common graph.
 //! Only the execution model expands. The project retains shared definitions.
 
 use super::SimulationPlan;
@@ -91,7 +91,8 @@ impl Build {
                 let child = &self.definitions[&call.definition].design;
                 let path = format!("{}{}.", frame.prefix, call.name);
                 inspect(child, &path);
-                stack.push(Frame::new(child, path, Some(call)));
+                let next = Frame::new(child, path, Some((call, frame)));
+                stack.push(next);
                 continue;
             }
             frame.emit(&mut model.nodes, frame.design.nodes.len());
@@ -136,11 +137,11 @@ impl Build {
             }
             forward |= self.definitions[key].forward;
             let d = &self.definitions[key].design;
-            if d.latch.is_some() || d.domains.len() > 1 {
+            if d.latch.is_some() {
                 return Err(Error::new(
                     d.at,
                     "E_TARGET",
-                    "hierarchy requires combinational or single-clock definitions",
+                    "hierarchy does not support latch definitions",
                 ));
             }
             let mut records = 1usize + d.nodes.len() + d.signals.len() + d.memories.len();
@@ -183,17 +184,43 @@ struct Frame<'a> {
     design: &'a Design,
     prefix: String,
     caller: Option<&'a Instance>,
+    // One clock history and release chain per root domain, no matter how
+    // many times local names change on the way through the instance tree.
+    roots: BTreeMap<&'a str, &'a str>,
+    inherited: Option<&'a str>,
     calls: std::slice::Iter<'a, Instance>,
     // Local node index to absolute index in the shared execution array.
     ids: Vec<Id>,
 }
 
 impl<'a> Frame<'a> {
-    fn new(design: &'a Design, prefix: String, caller: Option<&'a Instance>) -> Self {
+    fn new(design: &'a Design, prefix: String, caller: Option<(&'a Instance, &Frame<'a>)>) -> Self {
+        let (roots, inherited) = match caller {
+            None => (
+                design
+                    .domains
+                    .keys()
+                    .map(|name| (name.as_str(), name.as_str()))
+                    .collect(),
+                None,
+            ),
+            Some((call, parent)) => (
+                call.domains
+                    .iter()
+                    .map(|(name, bound)| (name.as_str(), parent.roots[bound.as_str()]))
+                    .collect(),
+                call.domain
+                    .as_deref()
+                    .map(|name| parent.roots[name])
+                    .or(parent.inherited),
+            ),
+        };
         Self {
             design,
             prefix,
-            caller,
+            caller: caller.map(|(c, _)| c),
+            roots,
+            inherited,
             calls: design.instances.iter(),
             ids: Vec::with_capacity(design.nodes.len()),
         }
@@ -227,16 +254,14 @@ impl<'a> Frame<'a> {
             let mut memory = source.clone();
             memory.name.insert_str(0, &self.prefix);
             memory.read.name.insert_str(0, &self.prefix);
-            if self.caller.is_some() {
-                memory.domain = model.domains.keys().next().expect("checked domain").clone();
-            }
+            memory.domain = self.roots[source.domain.as_str()].into();
             remap_ports(&mut memory, &self.ids);
             model.memories.push(memory);
         }
         for s in &self.design.signals {
             let role = match &s.role {
-                // Child data ports are wires. Control bindings use the single
-                // top domain and must never turn into extra vector inputs.
+                // Child data ports are wires. Control bindings refer to
+                // root domains and must never turn into extra vector inputs.
                 Role::Input => {
                     if let Some((call, parent)) = self.caller.zip(parent) {
                         if call.controls.contains_key(&s.name) {
@@ -257,6 +282,7 @@ impl<'a> Frame<'a> {
                 },
                 // The child's output binding already supplies "instance.port".
                 Role::InstanceOutput => continue,
+                Role::Released => Role::Released,
                 Role::Memory { index } => Role::Memory {
                     index: first + *index,
                 },
@@ -281,11 +307,12 @@ impl<'a> Frame<'a> {
                 name: format!("{}{}", self.prefix, s.name),
                 ty: s.ty,
                 at: s.at,
-                domain: if self.caller.is_some() {
-                    model.domains.keys().next().cloned()
-                } else {
-                    s.domain.clone()
-                },
+                domain: s
+                    .domain
+                    .as_deref()
+                    .map(|name| self.roots[name])
+                    .or(self.inherited)
+                    .map(str::to_owned),
                 role,
             });
         }

@@ -80,6 +80,7 @@ pub struct EventInterpreter<'a> {
     domains: Vec<&'a Domain>,
     clocks: Vec<Clock>,
     regs: Vec<Register>,
+    releases: Vec<(usize, Id)>,
     memory_domains: Vec<usize>,
     observed: bool,
     // The last observation is also the stored output of a closed latch.
@@ -106,8 +107,12 @@ impl<'a> EventInterpreter<'a> {
             .map(|(s, slot)| (&s.name, slot))
             .collect();
         let mut regs = Vec::new();
+        let mut releases = Vec::new();
         for signal in &design.signals {
-            if !matches!(signal.role, Role::Reg { .. } | Role::SyncLevel { .. }) {
+            if !matches!(
+                signal.role,
+                Role::Reg { .. } | Role::SyncLevel { .. } | Role::Released
+            ) {
                 continue;
             }
             let name = signal.domain.as_ref().expect("checked domain");
@@ -123,10 +128,12 @@ impl<'a> EventInterpreter<'a> {
                     reset: reset.map(|id| circuit.program.nodes[id]),
                     next: circuit.program.nodes[*next],
                 }),
+                Role::Released => releases.push((domain, slot)),
                 Role::SyncLevel { source, .. } => {
                     // Append a private first stage. Both stages read old slots,
                     // even if the source register is also changing this instant.
-                    let meta = with_bank!(&mut circuit.bank, state => state.add_stage());
+                    let meta =
+                        with_bank!(&mut circuit.bank, state => state.add_stage(signal.ty.width()));
                     for (slot, next) in [(meta, slots[source]), (slot, meta)] {
                         regs.push(Register {
                             domain,
@@ -154,6 +161,7 @@ impl<'a> EventInterpreter<'a> {
         Ok(Self {
             circuit,
             regs,
+            releases,
             memory_domains,
             observed: false,
             slots,
@@ -236,7 +244,19 @@ impl<'a> EventInterpreter<'a> {
                     Action::Capture => Some(false),
                 },
             )?;
-            state.commit_events(&self.regs, &actions) || memory_changed
+            // A synchronizer sampling the remote release on this same
+            // instant must see the old value, including on release edge #2.
+            let mut changed = state.commit_events(&self.regs, &actions) || memory_changed;
+            for &(domain, slot) in &self.releases {
+                if let Some(remaining) = clocks[domain].release {
+                    if clocks[domain].release != self.clocks[domain].release {
+                        state.values[slot] = (remaining == 0).into();
+                        state.unknown[slot] = false.into();
+                        changed = true;
+                    }
+                }
+            }
+            changed
         });
         self.clocks = clocks;
         self.observed = true;

@@ -50,6 +50,12 @@ fn reset_name(domain: &Domain) -> String {
     format!("{mode} {active}({pin})")
 }
 
+#[derive(Default)]
+struct Bindings {
+    domains: BTreeMap<String, String>,
+    controls: BTreeMap<String, String>,
+}
+
 impl Builder {
     pub(super) fn constraint(&mut self, e: &Expr) -> Result<()> {
         let fail =
@@ -110,16 +116,13 @@ impl Builder {
         Ok(values)
     }
 
-    fn controls(&self, child: &Design, call: &Call) -> Result<BTreeMap<String, String>> {
-        let mut pins = BTreeMap::new();
-        // Flattening shares one clock history. Direct async reset can use that
-        // same history, but a release synchronizer has its own state.
+    // Data ownership comes from the connected domain of each formal pin,
+    // never from the spelling of a domain or declaration order. A single
+    // clocked child still has to match the surrounding sync block.
+    fn controls(&self, child: &Design, call: &Call) -> Result<Bindings> {
         for d in [&self.design, child] {
             if d.latch.is_some()
-                || d.domains.len() > 1
-                || d.domains
-                    .values()
-                    .any(|domain| domain.edge == Edge::Both || domain.mode == ResetMode::AsyncSync)
+                || d.domains.values().any(|domain| domain.edge == Edge::Both)
                 || d.signals
                     .iter()
                     .any(|s| s.domain.as_deref() == Some("async"))
@@ -128,59 +131,166 @@ impl Builder {
                     call.name.at,
                     "E_DOMAIN",
                     format!(
-                        "{}: hierarchy requires combinational logic or one single-edge domain \
-                         without async_sync or @async inputs",
+                        "{}: hierarchy requires single-edge domains without @async inputs",
                         d.module
                     ),
                 ));
             }
         }
-        if let Some(domain) = child.domains.values().next() {
-            let name = &call.name.text;
+        let mut binding = Bindings::default();
+        let name = &call.name.text;
+        let explicit = child.domains.len() > 1;
+        let argument = |pin: &str| {
+            call.inputs
+                .iter()
+                .find(|(p, _)| p.text == pin)
+                .map(|(_, e)| e)
+        };
+        let direct = |pin: &str| {
+            argument(pin).and_then(|expr| match &expr.kind {
+                ExprKind::Ref(s) => Some(s.as_str()),
+                _ => None,
+            })
+        };
+        let mut claimed = BTreeMap::new();
+        for (local, domain) in &child.domains {
             let mismatch = |pin: &str, code, message| {
-                let at = call
-                    .inputs
-                    .iter()
-                    .find(|(p, _)| p.text == pin)
-                    .map_or(call.name.at, |(_, expr)| expr.at);
+                let at = argument(pin).map_or(call.name.at, |expr| expr.at);
                 Error::new(at, code, message).related(&child.source, domain.at)
             };
-            let parent = self.owner.as_ref().and_then(|k| self.design.domains.get(k));
-            let Some(parent) = parent.filter(|d| d.edge == domain.edge) else {
-                let actual = parent.map_or_else(
-                    || "no clock".into(),
-                    |d| format!("{:?}({})", d.edge, d.clock),
-                );
+            let clock = &domain.clock;
+            if explicit && argument(clock).is_none() {
                 return Err(mismatch(
-                    &domain.clock,
+                    clock,
+                    "E_PORT",
+                    format!("{name} missing input {clock}"),
+                ));
+            }
+            let mut candidates = self
+                .design
+                .domains
+                .iter()
+                .filter(|(key, parent)| {
+                    parent.edge == domain.edge
+                        && if explicit {
+                            direct(clock) == Some(&parent.clock)
+                        } else {
+                            self.owner.as_ref() == Some(*key)
+                        }
+                })
+                .peekable();
+            if candidates.peek().is_none() {
+                return Err(mismatch(
+                    clock,
                     "E_CLOCK",
                     format!(
-                        "{name}.{} requires a {:?} edge, enclosing domain has {actual}",
-                        domain.clock, domain.edge
+                        "{name}.{clock} requires a {:?} edge of a matching enclosing clock",
+                        domain.edge
                     ),
                 ));
-            };
-            if parent.reset.is_some() != domain.reset.is_some()
-                || parent.active_high != domain.active_high
-                || parent.mode != domain.mode
-            {
-                let pin = domain.reset.as_deref().unwrap_or(&domain.clock);
+            }
+            let pin = domain.reset.as_deref().unwrap_or(clock);
+            let mut compatible = candidates.filter(|(_, parent)| {
+                parent.reset.is_some() == domain.reset.is_some()
+                    && parent.active_high == domain.active_high
+                    && parent.mode == domain.mode
+                    && (!explicit
+                        || domain.reset.is_none()
+                        || direct(pin) == parent.reset.as_deref())
+            });
+            let Some((parent_name, parent)) = compatible.next() else {
                 return Err(mismatch(
                     pin,
                     "E_RESET",
                     format!(
-                        "{name}.{pin} requires reset {}, enclosing domain has reset {}",
-                        reset_name(domain),
-                        reset_name(parent)
+                        "{name}.{pin} requires reset {} on its enclosing domain",
+                        reset_name(domain)
                     ),
                 ));
+            };
+            if compatible.next().is_some()
+                || binding.domains.values().any(|mapped| mapped == parent_name)
+            {
+                return Err(mismatch(
+                    clock,
+                    "E_DOMAIN",
+                    format!("ambiguous or repeated domain for {name}.{local}"),
+                ));
             }
-            pins.insert(domain.clock.clone(), parent.clock.clone());
+            if claimed
+                .insert(&parent.clock, clock)
+                .is_some_and(|old| old != clock)
+            {
+                return Err(mismatch(
+                    clock,
+                    "E_CLOCK",
+                    format!("{name}: different clock inputs must remain distinct"),
+                ));
+            }
+            binding.domains.insert(local.clone(), parent_name.clone());
+            binding.controls.insert(clock.clone(), parent.clock.clone());
             if let (Some(formal), Some(actual)) = (&domain.reset, &parent.reset) {
-                pins.insert(formal.clone(), actual.clone());
+                binding.controls.insert(formal.clone(), actual.clone());
             }
         }
-        Ok(pins)
+        if explicit
+            && !binding
+                .domains
+                .values()
+                .any(|k| Some(k) == self.owner.as_ref())
+        {
+            return Err(Error::new(
+                call.name.at,
+                "E_DOMAIN",
+                format!("{name} must connect to its enclosing sync domain"),
+            ));
+        }
+        Ok(binding)
+    }
+
+    // All child outputs are visible before checking any call's arguments.
+    // This permits, e.g., ready flowing from a later consumer into a FIFO
+    // whose valid flows in the opposite direction. Pin-level cycle checks
+    // still run after all actual arguments and wires have been typed.
+    pub(super) fn prepare_instances(
+        &mut self,
+        module: &Module,
+        path: &str,
+        children: &BTreeMap<String, (&str, &Design)>,
+    ) -> Result<()> {
+        for block in &module.blocks {
+            let owner = block.domain.as_ref().map(|d| d.text.clone());
+            for item in &block.bindings {
+                let Binding::Instance(call) = item else {
+                    continue;
+                };
+                let Some((_, child)) = children.get(&call.name.text) else {
+                    continue;
+                };
+                self.owner = owner.clone();
+                self.declare(&call.name)?;
+                let multi = if child.domains.len() > 1 {
+                    Some(self.controls(child, call).map_err(|e| {
+                        e.in_instance(&format!("{path}.{}", call.name.text), &child.parameters)
+                    })?)
+                } else {
+                    None
+                };
+                for out in &child.signals {
+                    if matches!(out.role, Role::Output { .. }) {
+                        let name = Name {
+                            text: format!("{}.{}", call.name.text, out.name),
+                            at: call.name.at,
+                        };
+                        if let Some(binding) = &multi {
+                            self.owner = out.domain.as_ref().map(|k| binding.domains[k].clone());
+                        }
+                        self.signal(&name, out.ty, Role::InstanceOutput)?;
+                    }
+                }
+            }
+        }
+        Ok(())
     }
 
     pub(super) fn bind_instance(
@@ -191,7 +301,7 @@ impl Builder {
     ) -> Result<()> {
         let name = &call.name.text;
         let at = call.name.at;
-        let controls = self.controls(child, call)?;
+        let Bindings { controls, domains } = self.controls(child, call)?;
         let mut ports: BTreeMap<_, _> = child
             .signals
             .iter()
@@ -233,6 +343,10 @@ impl Builder {
                         format!("unbound control {name}.{p}"),
                     ));
                 }
+                let owner = self.owner.clone();
+                if let Some(domain) = &port.domain {
+                    self.owner = Some(domains[domain].clone());
+                }
                 let input = self
                     .expr(expr, Some(port.ty))
                     .and_then(|v| self.fit(v, port.ty, expr.at))
@@ -242,8 +356,9 @@ impl Builder {
                             child.source, port.at.line, port.at.column
                         ));
                         e.related(&child.source, port.at)
-                    })?;
-                inputs.insert(pin.text.clone(), input);
+                    });
+                self.owner = owner;
+                inputs.insert(pin.text.clone(), input?);
             }
         }
         if let Some(port) = ports.values().next() {
@@ -267,6 +382,7 @@ impl Builder {
             definition: symbol.to_owned(),
             domain: self.owner.clone(),
             controls,
+            domains,
             inputs,
             outputs,
             node_start: self.design.nodes.len(),

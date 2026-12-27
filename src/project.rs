@@ -123,7 +123,7 @@ impl Build {
             let text = match cache.entry(key.clone()) {
                 std::collections::btree_map::Entry::Occupied(old) => old.into_mut(),
                 std::collections::btree_map::Entry::Vacant(new) => {
-                    let d = &self.definitions[symbol].design;
+                    let d = &*self.output_design(symbol);
                     new.insert(
                         rtl::emit_definition(
                             d,
@@ -241,10 +241,11 @@ impl Build {
                 );
                 continue;
             }
-            // Moving between a top and an instance changes only the module
-            // header, not the checked graph or the symbols of its children.
+            // A non-root definition may take synchronized reset from its
+            // parent. The checked graph can be reused across this boundary,
+            // but its generated interface and release logic must be rendered again.
             let name = if symbol == key { exported } else { symbol };
-            let rtl = if name == symbol {
+            let rtl = if name == symbol && (symbol == old.top) == (name == self.top) {
                 old.rendered[symbol].clone()
             } else {
                 Renders::default()

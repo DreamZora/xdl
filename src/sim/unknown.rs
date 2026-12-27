@@ -20,10 +20,10 @@ impl<T: Word> State<T> {
         self.unknown[slot] = T::mask(width);
     }
 
-    pub(super) fn add_stage(&mut self) -> Id {
+    pub(super) fn add_stage(&mut self, width: usize) -> Id {
         let meta = self.values.len();
         self.values.push(T::zero());
-        self.unknown.push(T::one());
+        self.unknown.push(T::mask(width));
         meta
     }
 

@@ -146,7 +146,7 @@ fn reset_domains_cannot_be_mixed_or_synthesized_from_data() {
         (
             TOP.into(),
             STAGE.replace("async low", "async_sync low"),
-            "E_DOMAIN",
+            "E_RESET",
         ),
         (
             TOP.into(),

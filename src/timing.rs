@@ -142,6 +142,7 @@ impl<'a> PrimaryClock<'a> {
                 Role::Let { .. } => "combinational binding",
                 Role::Memory { .. } => "memory read port",
                 Role::InstanceOutput => "instance output",
+                Role::Released => "reset release",
                 Role::Reg { .. } => "register",
                 Role::SyncLevel { .. } => "synchronizer",
             };

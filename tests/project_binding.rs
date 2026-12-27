@@ -149,7 +149,7 @@ fn caller_scope_defaults_and_formal_order_determine_the_specialization() {
 }
 
 #[test]
-fn multiple_domains_and_synchronized_release_remain_outside_project_scope() {
+fn combinational_children_use_the_enclosing_domain_even_with_release_chains() {
     let comb = "module Gate(in x:bit,out y:bit){drive y=!x}";
     let phases = include_str!("../examples/clocks/phases.xdl");
     let async_reset = "module T(in c:clock, in r:reset, in x:bit @d, out q:bit @d){
@@ -163,8 +163,10 @@ fn multiple_domains_and_synchronized_release_remain_outside_project_scope() {
         let top = source
             .replace("next first = a", "inst u=Gate(x=a) next first=u.y")
             .replace("next v=x", "inst u=Gate(x=x) next v=u.y");
-        let e = build(&top, &[("gate", comb)], &[]).unwrap_err();
-        assert_eq!(e.code, "E_DOMAIN", "{e:?}");
+        let graph = build(&top, &[("gate", comb)], &[]).unwrap();
+        let caller = &graph.root().design;
+        let pin = caller.signals.iter().find(|s| s.name == "u.y").unwrap();
+        assert_eq!(pin.domain, caller.instances[0].domain);
     }
     let top = "module T(in c:clock,in x:bit @d,out q:bit @d){
         domain d=rising(c) reset none
@@ -172,7 +174,7 @@ fn multiple_domains_and_synchronized_release_remain_outside_project_scope() {
     }";
     assert_eq!(
         build(top, &[("child", phases)], &[]).unwrap_err().code,
-        "E_DOMAIN"
+        "E_CLOCK"
     );
 }
 
