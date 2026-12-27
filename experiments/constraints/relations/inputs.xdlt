@@ -1,0 +1,4 @@
+timing for EventBridge {
+    clock clk_src = 100MHz
+    clock clk_dst = 100MHz
+}

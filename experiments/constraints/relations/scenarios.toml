@@ -1,0 +1,25 @@
+[unknown]
+board = "inputs"
+timing = "inputs.xdlt"
+source = "clk_src"
+target = "clk_dst"
+
+[asynchronous]
+board = "inputs"
+timing = "inputs.xdlt"
+source = "clk_src"
+target = "clk_dst"
+reason = "Independent oscillators. Waive only the reviewed event handshake inputs."
+
+[asynchronous.waive]
+request = "EventBridge.link$req -> EventBridge.xdl$link$req_sync$meta"
+acknowledge = "EventBridge.link$ack -> EventBridge.xdl$link$ack_sync$meta"
+
+[generated]
+board = "divided"
+timing = "divided.xdlt"
+source = "clk_src"
+target = "clk_dst"
+source_pin = "divider/CLK"
+output_pin = "divider/Q"
+divide_by = 2
