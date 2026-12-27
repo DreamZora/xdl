@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from ...stage7d.measure import digest
 from . import TARGETS
 from .bench import branch, freeze
 from .build import build, gate_replay
@@ -17,6 +18,7 @@ def verify(root, compiler, prepare, inspect, jobs, targets):
     top = ports.name
     graph, source = provenance(stage, compiler, args, expected)
     trace = freeze(root, ports, top=top)
+    trace["vectors_sha256"] = digest(stage/"vectors.jsonl")
     del ports.vectors
 
     def target_run(name):
@@ -84,6 +86,8 @@ def run(profiles, setup, archive):
         with TemporaryDirectory(prefix=f"xdl-{profile}-") as tmp:
             record, costs[profile] = verify(Path(tmp), compiler, prepare, inspect, options.jobs, targets)
             data["profiles"][profile] = record
+    if versions(compiler) != data["tools"]:
+        raise ValueError("tool changed during a replay")
     if options.json:
         save(options.json, data)
     if options.cost:

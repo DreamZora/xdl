@@ -6,7 +6,7 @@ import subprocess
 
 from ...stage7d.measure import digest
 from . import TARGETS
-from .structure import instances
+from .structure import instances, storage
 
 
 def versions(compiler):
@@ -46,6 +46,13 @@ def validate(record, targets=TARGETS):
             or trace["observed_bits"] != sum(trace["signals"].values()) or trace["omitted"]):
         raise ValueError("incorrect execution, scan or phase coverage")
     paths = source["paths"]
+    if paths.get(source["top"]) != source["top"] or set(source["outputs"]) != set(TARGETS):
+        raise ValueError("wrong top or output set")
+    memories = storage("SharedRam" if "SharedRam" in paths.values() else "ScratchRam")
+    state_bits = sum(size*width for kind, arrays in memories.items() if kind != "BootRom"
+                     for size, width in arrays.values())
+    state = set()
+    images = set()
     copies = Counter(paths.values())
     if copies["Pe"] != 16 or copies["TileQueue"] != 1 or results.keys() != set(targets):
         raise ValueError("unexpected array or output selection")
@@ -60,6 +67,20 @@ def validate(record, targets=TARGETS):
                 or mapped["cells"] != mapped["flops"]+mapped["combinational"]
                 or mapped["depth"] != sum(mapped["path"]["gates"].values())):
             raise ValueError(f"{name}: inconsistent resource attribution")
+        images.add((raw["rom_sha256"], raw["ram_sha256"]))
+        state.add(raw["flops"]+(0 if name == "gates" else state_bits))
+        if raw["memories"].keys() != memories.keys():
+            raise ValueError(f"{name}: incorrect storage modules")
+        for unit, banks in memories.items():
+            expected = {}
+            for bank, (size, width) in banks.items():
+                if name == "gates":
+                    ports = dict(data_flops=0 if unit == "BootRom" else size*width)
+                else:
+                    ports = dict(reads=1, writes=int(unit != "BootRom"))
+                expected[bank] = dict(depth=size, width=width, **ports)
+            if raw["memories"][unit] != expected:
+                raise ValueError(f"{name}: unexpected {unit} banks or ports")
         if result["replayed"] != dict(raw=n, mapped=n):
             raise ValueError(f"{name}: incomplete replay")
         required = {"mapped": mapped["cells"]}
@@ -72,3 +93,5 @@ def validate(record, targets=TARGETS):
             if (checked["primitives"] != count or not 0 < checked["groups"] <= count
                     or checked["initialized_bits"] != 32768):
                 raise ValueError(f"{name} {stage}: inconsistent restored graph")
+    if len(state) != 1 or len(images) != 1:
+        raise ValueError("inconsistent physical state or storage images between outputs")

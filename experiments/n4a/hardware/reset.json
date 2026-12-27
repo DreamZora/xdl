@@ -1,0 +1,27 @@
+{
+  "baseline_sha256": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "candidate_sha256": "689c2b9407713b763f5f4afa42015790eb3a85eb5f642586f13328cb351b141b",
+  "profiles": {
+    "poll": {
+      "outputs": {
+        "gates": {
+          "bytes": 46958715,
+          "sha256": "22632f2ee54495032ae71e4cc11301d19de585b73df01e8d663609c99db754c4"
+        },
+        "rtlil": {
+          "bytes": 867514,
+          "sha256": "36ab241f1bcf00b20888150a9f4406d6f5db82d558aaa9a1d297b10db46fe78b"
+        },
+        "sv": {
+          "bytes": 209540,
+          "sha256": "1aeb3589b46f4b1045cbfecfcd0e173f40b524bd5b9a94c202e73fedc5bb95d7"
+        },
+        "v": {
+          "bytes": 244533,
+          "sha256": "e04b683e259c399efce2dc191678d20aa225c7d36fa29bfa6d5a719e7567edf2"
+        }
+      },
+      "project_sha256": "ba09bd546925444e110beace3e885996883f28a5794e33b9f7c150276558aa57"
+    }
+  }
+}
