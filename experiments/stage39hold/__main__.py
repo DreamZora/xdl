@@ -15,7 +15,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, default=Path("target/release/xdl"))
     parser.add_argument("--rtl", type=Path, default=Path("target/forward/release/xdl"))
-    parser.add_argument("--word", type=Path, default=Path("target/p40/word/release/xdl"))
+    parser.add_argument("--word", type=Path, default=Path("target/word/release/xdl"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
