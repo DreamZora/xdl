@@ -5,7 +5,7 @@ use super::SimulationPlan;
 use crate::ir::{Design, Id, Instance, Memory, Node, Op, ReadMode, Role, Signal};
 use crate::project::Build;
 use crate::{Error, Result};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 impl Build {
     /// Prepare one immutable model. Interpreter instances created from it each
@@ -82,7 +82,9 @@ impl Build {
             memories: vec![],
         };
         let mut registers = vec![];
-        let mut stack = vec![Frame::new(top, String::new(), None)];
+        let mut literals = BTreeMap::new();
+        let root_literals = emit_literals(top, &mut model.nodes);
+        let mut stack = vec![Frame::new(top, String::new(), None, root_literals)];
         while let Some(frame) = stack.last_mut() {
             if let Some(call) = frame.calls.next() {
                 // The parent IDs must exist when wiring the child's inputs.
@@ -91,7 +93,10 @@ impl Build {
                 let child = &self.definitions[&call.definition].design;
                 let path = format!("{}{}.", frame.prefix, call.name);
                 inspect(child, &path);
-                let next = Frame::new(child, path, Some((call, frame)));
+                let first = *literals
+                    .entry(call.definition.as_str())
+                    .or_insert_with(|| emit_literals(child, &mut model.nodes));
+                let next = Frame::new(child, path, Some((call, frame)), first);
                 stack.push(next);
                 continue;
             }
@@ -180,6 +185,21 @@ impl Build {
     }
 }
 
+// A literal has no incoming edges and its value, type and position are
+// properties of the specialization. Keep one contiguous copy in source
+// order for all instances. The guard still charges the unshared expansion.
+fn emit_literals(design: &Design, nodes: &mut Vec<Node>) -> Id {
+    let first = nodes.len();
+    nodes.extend(
+        design
+            .nodes
+            .iter()
+            .filter(|n| matches!(n.op, Op::Const(_)))
+            .cloned(),
+    );
+    first
+}
+
 struct Frame<'a> {
     design: &'a Design,
     prefix: String,
@@ -191,10 +211,16 @@ struct Frame<'a> {
     calls: std::slice::Iter<'a, Instance>,
     // Local node index to absolute index in the shared execution array.
     ids: Vec<Id>,
+    next_literal: Id,
 }
 
 impl<'a> Frame<'a> {
-    fn new(design: &'a Design, prefix: String, caller: Option<(&'a Instance, &Frame<'a>)>) -> Self {
+    fn new(
+        design: &'a Design,
+        prefix: String,
+        caller: Option<(&'a Instance, &Frame<'a>)>,
+        next_literal: Id,
+    ) -> Self {
         let (roots, inherited) = match caller {
             None => (
                 design
@@ -223,6 +249,7 @@ impl<'a> Frame<'a> {
             inherited,
             calls: design.instances.iter(),
             ids: Vec::with_capacity(design.nodes.len()),
+            next_literal,
         }
     }
 
@@ -230,7 +257,11 @@ impl<'a> Frame<'a> {
         for n in &self.design.nodes[self.ids.len()..end] {
             let op = match &n.op {
                 Op::Ref(name) => Op::Ref(format!("{}{name}", self.prefix)),
-                Op::Const(n) => Op::Const(n.clone()),
+                Op::Const(_) => {
+                    self.ids.push(self.next_literal);
+                    self.next_literal += 1;
+                    continue;
+                }
                 Op::Not(a) => Op::Not(self.ids[*a]),
                 Op::Mux(c, a, b) => Op::Mux(self.ids[*c], self.ids[*a], self.ids[*b]),
                 Op::Binary(op, a, b) => Op::Binary(*op, self.ids[*a], self.ids[*b]),
@@ -340,7 +371,7 @@ fn remap_ports(memory: &mut Memory, ids: &[Id]) {
 /// The original design, instance names and per-instance register order are
 /// unchanged. Both clock modes use the resulting dependency-first model.
 fn schedule(model: &mut Design) -> Result<()> {
-    let wires: BTreeMap<_, _> = model
+    let wires: HashMap<_, _> = model
         .signals
         .iter()
         .filter_map(|s| match s.role {

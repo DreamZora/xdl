@@ -4,7 +4,7 @@
 use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Signal, Type};
 use crate::{Error, Result};
 use num_bigint::BigUint;
-use num_traits::One;
+use num_traits::{One, ToPrimitive};
 use std::{borrow::Cow, collections::BTreeMap, sync::OnceLock};
 
 mod events;
@@ -99,6 +99,8 @@ pub struct Interpreter<'a> {
     circuit: Circuit<'a>,
     registers: Vec<(Id, Id, Id)>,
     initialized: bool,
+    // Only a successful post-edge settle may supply the next pre-edge slots.
+    settled: bool,
 }
 
 struct Circuit<'a> {
@@ -172,6 +174,7 @@ impl<'a> Interpreter<'a> {
             circuit,
             registers,
             initialized: false,
+            settled: false,
         })
     }
 
@@ -262,7 +265,12 @@ impl<'a> Interpreter<'a> {
         let circuit = &mut self.circuit;
         #[cfg(feature = "profile-replay")]
         let checked = std::time::Instant::now();
-        circuit.drive(inputs);
+        // Input validation is unconditional. Invalidate before any fallible
+        // work so a retry after an unknown output or write cannot reuse it.
+        let reuse = std::mem::take(&mut self.settled) && circuit.same_inputs(inputs);
+        if !reuse {
+            circuit.drive(inputs);
+        }
         #[cfg(feature = "profile-replay")]
         {
             circuit.profile.drive += checked.elapsed();
@@ -273,7 +281,9 @@ impl<'a> Interpreter<'a> {
             let pin = d.reset.as_ref().expect("validated synchronous reset");
             let reset = inputs[pin].is_one() == d.active_high;
             if self.initialized {
-                circuit.settle_implicit()?;
+                if !reuse {
+                    circuit.settle_implicit()?;
+                }
                 before = Some(circuit.observe(|c| capture(c, true)));
             } else {
                 first_reset(d, reset)?;
@@ -304,6 +314,7 @@ impl<'a> Interpreter<'a> {
             }
         }
         circuit.settle_implicit()?;
+        self.settled = self.initialized;
         Ok((before, circuit.observe(|c| capture(c, false))))
     }
 
@@ -399,6 +410,19 @@ impl<'a> Circuit<'a> {
             track_bits,
             #[cfg(feature = "profile-replay")]
             profile: ReplayProfile::default(),
+        })
+    }
+
+    // The input slots remain untouched by both commit and evaluation.
+    // Compare the exact values, including the reset pin, without a second bank.
+    fn same_inputs(&self, inputs: &Values) -> bool {
+        self.inputs.iter().all(|(signal, id)| {
+            let value = &inputs[&signal.name];
+            match &self.bank {
+                Bank::U64(state) => value.to_u64() == Some(state.values[*id]),
+                Bank::U128(state) => value.to_u128() == Some(state.values[*id]),
+                Bank::Big(state) => value == &state.values[*id],
+            }
         })
     }
 
