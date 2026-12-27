@@ -12,3 +12,21 @@
 | 8c.3 异步 FIFO | 原有 W=1/8/17、D=2/4/8 组合，另查多位格雷码同步和同时沿。解释器保留未知位，跨层 CDC 数据仅在协议允许时暴露。四种输出分别查字级单一存储或门级展开 | 零深度、非二次幂深度、满时覆盖、空时读取、复位前残留有效、跨域直接读槽位 |
 
 `--events` 以显式输入事件推进。无时钟历史的第一行只允许异步断言，不推断有效沿。隐式沿和 ORC 遇多时钟或异步释放须明确拒绝，不回退。L0 主钟匹配需按实例的实际时钟脚逐个解析。逻辑回放不提供亚稳态、布线偏斜、恢复移除时间或器件 STA 结论。
+
+## Rust 实测结果
+
+- [实例绑定与仿真](../tests/multiclock_hierarchy.rs)通过 7 项检查。`1cd5a0f` 在每个实例记录子域到父域的映射，层次展开把每份状态连到对应根域。`4d26651` 逐个追踪物理时钟脚及约束，两个不同周期经过三层改名后仍可区分。两沿共用一个物理时钟脚也只生成一个绑定。`ef67bde` 区分寄存反馈和跨两层组合环，另核对双沿、锁存接口拒绝。
+- [通道前端](../src/elab/channels.rs)在 `8bc1f07` 展开为寄存器、同步链、组合表达式和单写端口数组。源码 `sync_level` 仍只接受稳定的独立电平。同步多位格雷指针只用于受检通道内部，普通数据总线不能借用该路径。见[前端反例](../tests/channel_front.rs)。
+- [双向协议](../tests/channel_sim.rs)在 `636dcdc` 以高有效复位、两钟同时上升、257 位深度 2 队列和反向单槽事件桥实测。第 4 沿后首次可发，第 5、6 沿连续写入，满时拒绝覆盖。读端等回执桥重新就绪才消费第二个字。停钟复位取消第二次回执，重新启动后无残留。隐式沿和实际启用的 ORC 均返回 `E_TARGET`，显式事件仍可执行。
+- [四种输出](../tests/channel_output.rs)在 `1a3bff1` 由子定义向上传递需要释放的域。顶层与子实例切换时复用受检定义，按角色重新生成接口。纯组合层次不分配释放链。协议统计、外部硬件重放及其故障范围另见[8c 主验收](stage-8c.md)。
+
+在 `ef67bde` 后运行下列命令。默认构建通过 282 项，启用 LLVM 21.1.8 ORC 通过 301 项，各跳过 5 项。用 [8b 的导出数据](stage-8b.md) 和 release 构建单独执行这 5 项，容量边界 3 项、归档 MCU 和存储向量各 1 项均通过。Rustfmt 和启用 ORC 的 Clippy 通过。两种构建共享大量相同用例，计数不能相加为独立覆盖量。
+
+```sh
+cargo fmt --all -- --check
+cargo test --locked --all-targets
+cargo test --locked --all-targets --features llvm-orc
+cargo clippy --locked --all-targets --features llvm-orc -- -D warnings
+XDL_STORAGE_DIR="$PWD/target/stage8b/storage" XDL_STORAGE_MCU="$PWD/target/stage8b/mcu.json" \
+  cargo test --locked --release --test expansion_limits --test storage_vectors --test storage_mcu -- --ignored --test-threads=1
+```
