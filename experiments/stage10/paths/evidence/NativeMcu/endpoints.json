@@ -1,0 +1,150 @@
+{
+  "board.soc.core.bridge.payload[0]": {
+    "cell": "g82643",
+    "file": "AxiBridge.xdl",
+    "instance": "NativeMcu.board.soc.core.bridge",
+    "line": 24,
+    "next": 55,
+    "role": "reg"
+  },
+  "board.soc.core.bridge.payload[31]": {
+    "cell": "g82674",
+    "file": "AxiBridge.xdl",
+    "instance": "NativeMcu.board.soc.core.bridge",
+    "line": 24,
+    "next": 55,
+    "role": "reg"
+  },
+  "board.soc.core.cpu.result[0]": {
+    "cell": "g82701",
+    "file": "IrqCore32.xdl",
+    "instance": "NativeMcu.board.soc.core.cpu",
+    "line": 33,
+    "next": 149,
+    "role": "reg"
+  },
+  "board.soc.core.cpu.result[31]": {
+    "cell": "g82732",
+    "file": "IrqCore32.xdl",
+    "instance": "NativeMcu.board.soc.core.cpu",
+    "line": 33,
+    "next": 149,
+    "role": "reg"
+  },
+  "board.soc.core.cpu.rhs[0]": {
+    "cell": "g82733",
+    "file": "IrqCore32.xdl",
+    "instance": "NativeMcu.board.soc.core.cpu",
+    "line": 32,
+    "next": 128,
+    "role": "reg"
+  },
+  "board.soc.core.cpu.rhs[31]": {
+    "cell": "g82764",
+    "file": "IrqCore32.xdl",
+    "instance": "NativeMcu.board.soc.core.cpu",
+    "line": 32,
+    "next": 128,
+    "role": "reg"
+  },
+  "board.soc.fabric.box0.write_data[0]": {
+    "cell": "g82314",
+    "file": "AxiInbox.xdl",
+    "instance": "NativeMcu.board.soc.fabric.box0",
+    "line": 20,
+    "next": 42,
+    "role": "reg"
+  },
+  "board.soc.fabric.box0.write_data[31]": {
+    "cell": "g82345",
+    "file": "AxiInbox.xdl",
+    "instance": "NativeMcu.board.soc.fabric.box0",
+    "line": 20,
+    "next": 42,
+    "role": "reg"
+  },
+  "board.soc.fabric.value[0]": {
+    "cell": "g82574",
+    "file": "Fabric.xdl",
+    "instance": "NativeMcu.board.soc.fabric",
+    "line": 113,
+    "next": 219,
+    "role": "reg"
+  },
+  "board.soc.fabric.value[31]": {
+    "cell": "g82605",
+    "file": "Fabric.xdl",
+    "instance": "NativeMcu.board.soc.fabric",
+    "line": 113,
+    "next": 219,
+    "role": "reg"
+  },
+  "board.soc.fabric.word[0]": {
+    "cell": "g82534",
+    "file": "Fabric.xdl",
+    "instance": "NativeMcu.board.soc.fabric",
+    "line": 106,
+    "next": 212,
+    "role": "reg"
+  },
+  "board.soc.fabric.word[31]": {
+    "cell": "g82565",
+    "file": "Fabric.xdl",
+    "instance": "NativeMcu.board.soc.fabric",
+    "line": 106,
+    "next": 212,
+    "role": "reg"
+  },
+  "scratch.cells[0][0]": {
+    "cell": "g82635",
+    "file": "ScratchRam.xdl",
+    "instance": "NativeMcu.scratch",
+    "line": 19,
+    "read": 22,
+    "role": "ram",
+    "write": 32
+  },
+  "scratch.cells[0][31]": {
+    "cell": "g78562",
+    "file": "ScratchRam.xdl",
+    "instance": "NativeMcu.scratch",
+    "line": 19,
+    "read": 22,
+    "role": "ram",
+    "write": 32
+  },
+  "scratch.cells[255][0]": {
+    "cell": "g84666",
+    "file": "ScratchRam.xdl",
+    "instance": "NativeMcu.scratch",
+    "line": 19,
+    "read": 22,
+    "role": "ram",
+    "write": 32
+  },
+  "scratch.cells[255][31]": {
+    "cell": "g79762",
+    "file": "ScratchRam.xdl",
+    "instance": "NativeMcu.scratch",
+    "line": 19,
+    "read": 22,
+    "role": "ram",
+    "write": 32
+  },
+  "scratch.value[0]": {
+    "cell": "g77087",
+    "file": "ScratchRam.xdl",
+    "instance": "NativeMcu.scratch",
+    "line": 16,
+    "next": 36,
+    "role": "reg"
+  },
+  "scratch.value[31]": {
+    "cell": "g77118",
+    "file": "ScratchRam.xdl",
+    "instance": "NativeMcu.scratch",
+    "line": 16,
+    "next": 36,
+    "role": "reg"
+  }
+}

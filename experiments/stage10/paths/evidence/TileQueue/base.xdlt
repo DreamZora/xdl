@@ -1,0 +1,7 @@
+timing for TileQueue {
+    clock clk = period(10ns)
+    input a_in relative rising(clk) min 0.1ns max 0.2ns
+    input b_in relative rising(clk) min 0.1ns max 0.2ns
+    output a_tile relative rising(clk) min -0.05ns max 0.15ns
+    output b_tile relative rising(clk) min -0.05ns max 0.15ns
+}

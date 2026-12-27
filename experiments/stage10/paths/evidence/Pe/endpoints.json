@@ -1,0 +1,34 @@
+{
+  "result[15]": {
+    "cell": "g1063",
+    "file": "Pe.xdl",
+    "instance": "Pe",
+    "line": 13,
+    "next": 22,
+    "role": "reg"
+  },
+  "result[31]": {
+    "cell": "g1079",
+    "file": "Pe.xdl",
+    "instance": "Pe",
+    "line": 13,
+    "next": 22,
+    "role": "reg"
+  },
+  "weight[0]": {
+    "cell": "g1080",
+    "file": "Pe.xdl",
+    "instance": "Pe",
+    "line": 11,
+    "next": 20,
+    "role": "reg"
+  },
+  "weight[7]": {
+    "cell": "g1087",
+    "file": "Pe.xdl",
+    "instance": "Pe",
+    "line": 11,
+    "next": 20,
+    "role": "reg"
+  }
+}

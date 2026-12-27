@@ -1,0 +1,426 @@
+{
+  "a_in[0]": {
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 5,
+    "role": "input"
+  },
+  "a_in[31]": {
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 5,
+    "role": "input"
+  },
+  "a_tile[0]": {
+    "drive": 74,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "a_tile[103]": {
+    "drive": 74,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "a_tile[111]": {
+    "drive": 74,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "a_tile[119]": {
+    "drive": 74,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "a_tile[127]": {
+    "drive": 74,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "a_tile[16]": {
+    "drive": 74,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "a_tile[24]": {
+    "drive": 74,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "a_tile[8]": {
+    "drive": 74,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "act0[0][0]": {
+    "cell": "g3486",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 16,
+    "read": 41,
+    "role": "ram",
+    "write": 58
+  },
+  "act0[0][31]": {
+    "cell": "g3517",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 16,
+    "read": 41,
+    "role": "ram",
+    "write": 58
+  },
+  "act0[1][0]": {
+    "cell": "g3068",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 16,
+    "read": 41,
+    "role": "ram",
+    "write": 58
+  },
+  "act0[1][31]": {
+    "cell": "g3099",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 16,
+    "read": 41,
+    "role": "ram",
+    "write": 58
+  },
+  "act1[0][0]": {
+    "cell": "g3454",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 17,
+    "read": 42,
+    "role": "ram",
+    "write": 59
+  },
+  "act1[0][31]": {
+    "cell": "g3485",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 17,
+    "read": 42,
+    "role": "ram",
+    "write": 59
+  },
+  "act1[1][0]": {
+    "cell": "g3102",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 17,
+    "read": 42,
+    "role": "ram",
+    "write": 59
+  },
+  "act1[1][31]": {
+    "cell": "g3133",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 17,
+    "read": 42,
+    "role": "ram",
+    "write": 59
+  },
+  "act2[0][0]": {
+    "cell": "g3024",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 18,
+    "read": 43,
+    "role": "ram",
+    "write": 60
+  },
+  "act2[0][31]": {
+    "cell": "g3055",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 18,
+    "read": 43,
+    "role": "ram",
+    "write": 60
+  },
+  "act2[1][0]": {
+    "cell": "g3134",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 18,
+    "read": 43,
+    "role": "ram",
+    "write": 60
+  },
+  "act2[1][31]": {
+    "cell": "g3165",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 18,
+    "read": 43,
+    "role": "ram",
+    "write": 60
+  },
+  "act3[0][0]": {
+    "cell": "g3422",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 19,
+    "read": 44,
+    "role": "ram",
+    "write": 61
+  },
+  "act3[0][31]": {
+    "cell": "g3453",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 19,
+    "read": 44,
+    "role": "ram",
+    "write": 61
+  },
+  "act3[1][0]": {
+    "cell": "g3166",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 19,
+    "read": 44,
+    "role": "ram",
+    "write": 61
+  },
+  "act3[1][31]": {
+    "cell": "g3197",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 19,
+    "read": 44,
+    "role": "ram",
+    "write": 61
+  },
+  "b_in[0]": {
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 5,
+    "role": "input"
+  },
+  "b_in[31]": {
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 5,
+    "role": "input"
+  },
+  "b_tile[0]": {
+    "drive": 75,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "b_tile[127]": {
+    "drive": 75,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "b_tile[31]": {
+    "drive": 75,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "b_tile[32]": {
+    "drive": 75,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "b_tile[63]": {
+    "drive": 75,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "b_tile[64]": {
+    "drive": 75,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "b_tile[95]": {
+    "drive": 75,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "b_tile[96]": {
+    "drive": 75,
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 6,
+    "role": "output"
+  },
+  "wt0[0][0]": {
+    "cell": "g3294",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 20,
+    "read": 45,
+    "role": "ram",
+    "write": 62
+  },
+  "wt0[0][31]": {
+    "cell": "g3325",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 20,
+    "read": 45,
+    "role": "ram",
+    "write": 62
+  },
+  "wt0[1][0]": {
+    "cell": "g3198",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 20,
+    "read": 45,
+    "role": "ram",
+    "write": 62
+  },
+  "wt0[1][31]": {
+    "cell": "g3229",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 20,
+    "read": 45,
+    "role": "ram",
+    "write": 62
+  },
+  "wt1[0][0]": {
+    "cell": "g3326",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 21,
+    "read": 46,
+    "role": "ram",
+    "write": 63
+  },
+  "wt1[0][31]": {
+    "cell": "g3357",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 21,
+    "read": 46,
+    "role": "ram",
+    "write": 63
+  },
+  "wt1[1][0]": {
+    "cell": "g3230",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 21,
+    "read": 46,
+    "role": "ram",
+    "write": 63
+  },
+  "wt1[1][31]": {
+    "cell": "g3261",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 21,
+    "read": 46,
+    "role": "ram",
+    "write": 63
+  },
+  "wt2[0][0]": {
+    "cell": "g3358",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 22,
+    "read": 47,
+    "role": "ram",
+    "write": 64
+  },
+  "wt2[0][31]": {
+    "cell": "g3389",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 22,
+    "read": 47,
+    "role": "ram",
+    "write": 64
+  },
+  "wt2[1][0]": {
+    "cell": "g3262",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 22,
+    "read": 47,
+    "role": "ram",
+    "write": 64
+  },
+  "wt2[1][31]": {
+    "cell": "g3293",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 22,
+    "read": 47,
+    "role": "ram",
+    "write": 64
+  },
+  "wt3[0][0]": {
+    "cell": "g3390",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 23,
+    "read": 48,
+    "role": "ram",
+    "write": 65
+  },
+  "wt3[0][31]": {
+    "cell": "g3421",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 23,
+    "read": 48,
+    "role": "ram",
+    "write": 65
+  },
+  "wt3[1][0]": {
+    "cell": "g3518",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 23,
+    "read": 48,
+    "role": "ram",
+    "write": 65
+  },
+  "wt3[1][31]": {
+    "cell": "g3549",
+    "file": "TileQueue.xdl",
+    "instance": "TileQueue",
+    "line": 23,
+    "read": 48,
+    "role": "ram",
+    "write": 65
+  }
+}

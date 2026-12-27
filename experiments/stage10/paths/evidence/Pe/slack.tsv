@@ -1,0 +1,5 @@
+launch	capture	launch_pin	capture_pin	min_ns	max_ns
+weight[0]	result[15]	g1080/Q	g1063/D	1.701560	4.232233
+weight[0]	result[31]	g1080/Q	g1079/D	1.907087	2.099477
+weight[7]	result[15]	g1087/Q	g1063/D	1.119209	5.307111
+weight[7]	result[31]	g1087/Q	g1079/D	1.394609	3.174356

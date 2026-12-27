@@ -1,0 +1,3 @@
+timing for Pe {
+    clock clk = period(10ns)
+}

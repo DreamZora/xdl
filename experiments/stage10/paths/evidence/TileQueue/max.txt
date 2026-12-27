@@ -1,0 +1,29 @@
+CHECK g3453/Q a_tile[127] max
+OBSERVED g3453/Q a_tile[127]
+Startpoint: g3453 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: a_tile[127] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g3453/CLK (sg13g2_dfrbpq_1)
+   0.173997    0.173997 ^ g3453/Q (sg13g2_dfrbpq_1)
+   0.113414    0.287411 ^ g2687/Y (sg13g2_nor2b_1)
+   0.132378    0.419789 v g2688/Y (sg13g2_a21oi_1)
+   0.664658    1.084448 ^ g2689/Y (sg13g2_nor2_1)
+   0.000104    1.084552 ^ a_tile[127] (out)
+               1.084552   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.150000    9.850000   output external delay
+               9.850000   data required time
+-----------------------------------------------------------------
+               9.850000   data required time
+              -1.084552   data arrival time
+-----------------------------------------------------------------
+               8.765449   slack (MET)

@@ -1,0 +1,3 @@
+timing for NativeMcu {
+    clock clk = period(10ns)
+}

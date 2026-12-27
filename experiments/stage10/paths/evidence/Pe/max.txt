@@ -1,0 +1,59 @@
+CHECK g1080/Q g1079/D max
+OBSERVED g1080/Q g1079/D
+Startpoint: g1080 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g1079 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g1080/CLK (sg13g2_dfrbpq_1)
+   0.483848    0.483848 ^ g1080/Q (sg13g2_dfrbpq_1)
+   0.242239    0.726087 v g714/Y (sg13g2_a22oi_1)
+   0.254469    0.980555 ^ g755/Y (sg13g2_o21ai_1)
+   0.189681    1.170236 v g764/Y (sg13g2_a21oi_1)
+   0.178409    1.348645 ^ g766/Y (sg13g2_o21ai_1)
+   0.203492    1.552136 ^ g768/X (sg13g2_and3_1)
+   0.166407    1.718544 ^ g774/X (sg13g2_or3_1)
+   0.182423    1.900967 ^ g775/Y (sg13g2_nor2b_1)
+   0.176161    2.077128 ^ g778/Y (sg13g2_xnor2_1)
+   0.178753    2.255881 ^ g812/Y (sg13g2_xnor2_1)
+   0.203321    2.459201 ^ g814/X (sg13g2_xor2_1)
+   0.158939    2.618141 v g849/Y (sg13g2_a21oi_1)
+   0.199689    2.817830 ^ g852/Y (sg13g2_o21ai_1)
+   0.167347    2.985177 v g853/Y (sg13g2_a21oi_1)
+   0.201651    3.186828 ^ g855/Y (sg13g2_o21ai_1)
+   0.165914    3.352742 v g856/Y (sg13g2_a21oi_1)
+   0.201955    3.554697 ^ g859/Y (sg13g2_o21ai_1)
+   0.168365    3.723063 v g861/Y (sg13g2_a21oi_1)
+   0.231783    3.954845 ^ g865/Y (sg13g2_o21ai_1)
+   1.067715    5.022560 ^ g871/Y (sg13g2_xnor2_1)
+   0.346790    5.369350 v g889/Y (sg13g2_xnor2_1)
+   0.248448    5.617798 ^ g960/Y (sg13g2_o21ai_1)
+   0.170730    5.788528 v g961/Y (sg13g2_a21oi_1)
+   0.209953    5.998481 ^ g962/Y (sg13g2_a21oi_1)
+   0.194796    6.193277 v g964/Y (sg13g2_a221oi_1)
+   0.283257    6.476534 ^ g966/Y (sg13g2_nor4_1)
+   0.230844    6.707378 v g970/Y (sg13g2_a21oi_1)
+   0.216402    6.923779 ^ g979/Y (sg13g2_nor3_1)
+   0.178878    7.102658 v g991/Y (sg13g2_a21oi_1)
+   0.213502    7.316160 ^ g996/Y (sg13g2_o21ai_1)
+   0.161235    7.477395 v g1003/Y (sg13g2_o21ai_1)
+   0.154498    7.631893 ^ g1005/Y (sg13g2_o21ai_1)
+   0.127709    7.759601 ^ g1007/Y (sg13g2_xnor2_1)
+   0.000190    7.759791 ^ g1079/D (sg13g2_dfrbpq_1)
+               7.759791   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g1079/CLK (sg13g2_dfrbpq_1)
+  -0.140732    9.859268   library setup time
+               9.859268   data required time
+-----------------------------------------------------------------
+               9.859268   data required time
+              -7.759791   data arrival time
+-----------------------------------------------------------------
+               2.099477   slack (MET)
