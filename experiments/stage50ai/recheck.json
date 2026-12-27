@@ -1,0 +1,399 @@
+{
+  "candidate": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+  "control": "041eee6d8068fef83b2b9200278dde82ec929f5fe34f99b5c28dee9d308ff293",
+  "mappings": {
+    "a-native": {
+      "1x1": {
+        "hardware": {
+          "bytes": 3033,
+          "combinational": 6,
+          "ff": 2,
+          "mapped": "37b1101deb93fd521e8559583e2c2f2b40c329a4f1704b0bfa47724287aca0d4",
+          "mul": 0,
+          "source": "461e7583dbff2d993c6074afd6822ca6f764feb7a79064469b16f95258889339",
+          "trace": "a9d25d529844a6f81a903289acfdf6a96a557440a81fad9b2fa74972ed4894bd"
+        },
+        "topology": {
+          "first": {
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 3,
+              "$_SDFFE_PP0P_": 2,
+              "$_XOR_": 1
+            },
+            "depth": 4
+          }
+        }
+      },
+      "1x8": {
+        "hardware": {
+          "bytes": 10021,
+          "combinational": 41,
+          "ff": 9,
+          "mapped": "ca390ff2c1fb4295d3fb89fa7a61999126b3965c222fd4316571f0287101dab3",
+          "mul": 0,
+          "source": "3333c6b0dbdfa118f2ef701f6b7a284fa04a13fd2118a39df25d9cc23b59999d",
+          "trace": "d1e8caf875821abb3c35dff880514eddf042a726d5a64e5904f634d6bad5697c"
+        },
+        "topology": {
+          "first": {
+            "cells": {
+              "$_AND_": 16,
+              "$_MUX_": 10,
+              "$_SDFFE_PP0P_": 9,
+              "$_XOR_": 15
+            },
+            "depth": 11
+          }
+        }
+      },
+      "4x5": {
+        "hardware": {
+          "bytes": 25644,
+          "combinational": 156,
+          "ff": 10,
+          "mapped": "c930b01e7049be63c68a0bd7887646a024a2220dc201b7f707eb2881deb5572c",
+          "mul": 0,
+          "source": "9440c6af799c92214cce29393bb126fb82b121dd0af3313d293c3c6cb3340cdc",
+          "trace": "c49199febf487297879011a1b465733bbf9aa4b44181cea801f4b6979a710bda"
+        },
+        "topology": {
+          "first": {
+            "cells": {
+              "$_AND_": 48,
+              "$_MUX_": 39,
+              "$_SDFFE_PP0P_": 10,
+              "$_XOR_": 69
+            },
+            "depth": 14
+          }
+        }
+      },
+      "5x4": {
+        "hardware": {
+          "bytes": 25965,
+          "combinational": 158,
+          "ff": 10,
+          "mapped": "949510e198cf280e77b8a012b2de05730443ea11eabf9045cc007fd53455640a",
+          "mul": 0,
+          "source": "f23da2c49f820b47b97166cc7dc7db7f04d3c1acabcb5da5ea59b4c046d9390b",
+          "trace": "542d0ad44adb01aa5e692a9c987edd89ec8d37a53169276862e30c4c4d0c63df"
+        },
+        "topology": {
+          "first": {
+            "cells": {
+              "$_AND_": 48,
+              "$_MUX_": 41,
+              "$_SDFFE_PP0P_": 10,
+              "$_XOR_": 69
+            },
+            "depth": 14
+          }
+        }
+      },
+      "8x1": {
+        "hardware": {
+          "bytes": 12207,
+          "combinational": 55,
+          "ff": 9,
+          "mapped": "129997b1dbcb1b45db3072b173b48565c5029c5d9495b36961b5928aebb858e0",
+          "mul": 0,
+          "source": "ccf6c7e99fa2419266ae5cdf11dacc848f358c40ceef5ed25fb11330e01bf013",
+          "trace": "876191f177b0d1667e4b3516d01712dd8dc84ce55cc292d90cbdda19d82a20ec"
+        },
+        "topology": {
+          "first": {
+            "cells": {
+              "$_AND_": 16,
+              "$_MUX_": 24,
+              "$_SDFFE_PP0P_": 9,
+              "$_XOR_": 15
+            },
+            "depth": 11
+          }
+        }
+      },
+      "8x8": {
+        "hardware": {
+          "bytes": 77257,
+          "combinational": 511,
+          "ff": 17,
+          "mapped": "fd14afe89b2ddc24aa144fa9134811289a9234fe6fd8106daef529cf697dae88",
+          "mul": 0,
+          "source": "b9ad164e5234a8d6266c3a8bf6e157403b1abfe67501a58068dd93770f7fd1bb",
+          "trace": "8f867e7dcb1b3b779003e75dccdcdfe4e4dbec618a1b17f9b8412be3c129f667"
+        },
+        "topology": {
+          "first": {
+            "cells": {
+              "$_AND_": 144,
+              "$_MUX_": 128,
+              "$_SDFFE_PP0P_": 17,
+              "$_XOR_": 239
+            },
+            "depth": 22
+          }
+        }
+      }
+    },
+    "b-native": {
+      "1x1": {
+        "hardware": {
+          "bytes": 6950,
+          "combinational": 21,
+          "ff": 13,
+          "mapped": "2cd959c951990e53c7e738e888608ba8edeec9ed2b2dc918895d09845e6c315b",
+          "mul": 0,
+          "source": "68c5a3bc3cbb6abc5aa1c3d347558e3150ef8c84ecfe60bfb6fa48c394fd4f5e",
+          "trace": "75b193caa2d5f351de4c80ad345c3ebcdff050b49dd69550bc39863f0786dafc"
+        },
+        "topology": {
+          "control": {
+            "bytes": 6480,
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 3,
+              "$_NOT_": 6,
+              "$_OR_": 2,
+              "$_SDFF_PP0_": 13,
+              "$_XOR_": 3
+            },
+            "combinational": 16,
+            "depth": 8,
+            "ff": 13,
+            "mapped": "69ee1f1055462926ccf066be0ea2ce8c7f6e7c0fc7b33c3007800772d87d779b",
+            "mul": 0,
+            "source": "dafd4d6e791610429c57ee70922e5e967c2a26e0813282980b683f66092a2974",
+            "trace": "75b193caa2d5f351de4c80ad345c3ebcdff050b49dd69550bc39863f0786dafc"
+          },
+          "first": {
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 3,
+              "$_NOT_": 8,
+              "$_OR_": 3,
+              "$_SDFF_PP0_": 13,
+              "$_XOR_": 5
+            },
+            "depth": 8
+          }
+        }
+      },
+      "1x8": {
+        "hardware": {
+          "bytes": 16758,
+          "combinational": 76,
+          "ff": 27,
+          "mapped": "e7df02d94f2ee2e17f0b6eafe8dbcebfe7eaa83a1931ff36b4d152b038e33016",
+          "mul": 0,
+          "source": "9eeeccf517b1a4d7b0490329f34a00682c596f3459508e9c2c09f751af8b6f67",
+          "trace": "768bc3f5729c5471a59cf0d1fd3aba9a6cc23103752c44e78c26a82b1bb14953"
+        },
+        "topology": {
+          "control": {
+            "bytes": 16283,
+            "cells": {
+              "$_AND_": 22,
+              "$_MUX_": 9,
+              "$_NOT_": 14,
+              "$_OR_": 3,
+              "$_SDFF_PP0_": 27,
+              "$_XOR_": 23
+            },
+            "combinational": 71,
+            "depth": 17,
+            "ff": 27,
+            "mapped": "095e08bbbb87595bd844cec72d3476e25cfdf55888812e9d47e34d2f1740f92e",
+            "mul": 0,
+            "source": "88f8658a97798e5e7c8db5f0f6f9f7c9882fb3ef3cfd05bc6b253d0a149f81e1",
+            "trace": "768bc3f5729c5471a59cf0d1fd3aba9a6cc23103752c44e78c26a82b1bb14953"
+          },
+          "first": {
+            "cells": {
+              "$_AND_": 22,
+              "$_MUX_": 9,
+              "$_NOT_": 16,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 27,
+              "$_XOR_": 25
+            },
+            "depth": 17
+          }
+        }
+      },
+      "4x5": {
+        "hardware": {
+          "bytes": 24630,
+          "combinational": 130,
+          "ff": 30,
+          "mapped": "8b07733422c0cb7a6a6c0e7f9ec2771d2273fd3fea2850549ebafdb7bbf7f29b",
+          "mul": 0,
+          "source": "cad611f36c22a0bb0d8981c88a971dd3860ba7e901beef4ffc62dedcf6a165d3",
+          "trace": "adbdb244bd5d0e2092123d19f365c56b8e41d2c69e5562c046dc05bea5caa0e7"
+        },
+        "topology": {
+          "control": {
+            "bytes": 23016,
+            "cells": {
+              "$_AND_": 29,
+              "$_MUX_": 27,
+              "$_NOT_": 15,
+              "$_OR_": 2,
+              "$_SDFF_PP0_": 30,
+              "$_XOR_": 43
+            },
+            "combinational": 116,
+            "depth": 20,
+            "ff": 30,
+            "mapped": "203deb5532d7b46d889a2906881285a3ec409fbe42e4b9840a658c7264ce5586",
+            "mul": 0,
+            "source": "e5e674dca947f61df26e87a1095cef719f90f97a243fa3ee937c8dff835c7eb9",
+            "trace": "adbdb244bd5d0e2092123d19f365c56b8e41d2c69e5562c046dc05bea5caa0e7"
+          },
+          "first": {
+            "cells": {
+              "$_AND_": 29,
+              "$_MUX_": 27,
+              "$_NOT_": 20,
+              "$_OR_": 3,
+              "$_SDFF_PP0_": 30,
+              "$_XOR_": 51
+            },
+            "depth": 20
+          }
+        }
+      },
+      "5x4": {
+        "hardware": {
+          "bytes": 26124,
+          "combinational": 140,
+          "ff": 31,
+          "mapped": "1ae95194b9710847d8f91172f1283ddcdc11e0c731bca367a2ea2b55cb6edac4",
+          "mul": 0,
+          "source": "0f0a5542902a0366c6c07cb14fecb95169f6c2ad8c9091d4a17b051f4fd1ca75",
+          "trace": "c34b487ae80c61089e05d5fc957ff56f8bd92f6bc2eff57552155d34da8756b0"
+        },
+        "topology": {
+          "control": {
+            "bytes": 24136,
+            "cells": {
+              "$_AND_": 29,
+              "$_MUX_": 29,
+              "$_NOT_": 17,
+              "$_OR_": 3,
+              "$_SDFF_PP0_": 31,
+              "$_XOR_": 45
+            },
+            "combinational": 123,
+            "depth": 20,
+            "ff": 31,
+            "mapped": "398da657cec6ca862110beb0c03e69a969c3ccf6c75e838b6eb83057d6ddb139",
+            "mul": 0,
+            "source": "e0e8d6a62b368efaca5505cf65785e12d29f09005d9a5bf20833c94f416f002d",
+            "trace": "c34b487ae80c61089e05d5fc957ff56f8bd92f6bc2eff57552155d34da8756b0"
+          },
+          "first": {
+            "cells": {
+              "$_AND_": 29,
+              "$_MUX_": 29,
+              "$_NOT_": 23,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 31,
+              "$_XOR_": 55
+            },
+            "depth": 20
+          }
+        }
+      },
+      "8x1": {
+        "hardware": {
+          "bytes": 22920,
+          "combinational": 112,
+          "ff": 34,
+          "mapped": "e9f1739521dc4a47670b9e7c466d985f94da6003b168f691aac92e611ae1d438",
+          "mul": 0,
+          "source": "fb314e2bdde37aa034f6bf9eda2538a825614b2c4d545ae43a910c2fd9e927e3",
+          "trace": "c2d56586b15bb63be3564efe8fdd26b5863888174f227d6bdfa5aa085b25b5be"
+        },
+        "topology": {
+          "control": {
+            "bytes": 19817,
+            "cells": {
+              "$_AND_": 9,
+              "$_MUX_": 31,
+              "$_NOT_": 20,
+              "$_OR_": 2,
+              "$_SDFF_PP0_": 34,
+              "$_XOR_": 24
+            },
+            "combinational": 86,
+            "depth": 15,
+            "ff": 34,
+            "mapped": "fce9957e4717c8606e11591ecb45164ab3a94b7e3d0d62d5aa77ff51beed5a14",
+            "mul": 0,
+            "source": "f6d5218938271d5cb553be3635cb0abdf792132d17b4706ffa724f07a61dd23b",
+            "trace": "c2d56586b15bb63be3564efe8fdd26b5863888174f227d6bdfa5aa085b25b5be"
+          },
+          "first": {
+            "cells": {
+              "$_AND_": 9,
+              "$_MUX_": 31,
+              "$_NOT_": 29,
+              "$_OR_": 3,
+              "$_SDFF_PP0_": 34,
+              "$_XOR_": 40
+            },
+            "depth": 15
+          }
+        }
+      },
+      "8x8": {
+        "hardware": {
+          "bytes": 57940,
+          "combinational": 350,
+          "ff": 48,
+          "mapped": "801ad990ba8bdf0856304d1b6545e540177eb1f6ae0b94f94a1b057e9130a9ac",
+          "mul": 0,
+          "source": "b2a78baa1ef2683789c1705d8962b7d7731d2cf663f1092bb7e7ba4811d3d52d",
+          "trace": "0ddbb85034bcc23e8b4a3d06c1a24a8abaf0b919cc5f06e0f5355b270f20ab77"
+        },
+        "topology": {
+          "control": {
+            "bytes": 54822,
+            "cells": {
+              "$_AND_": 79,
+              "$_MUX_": 78,
+              "$_NOT_": 28,
+              "$_OR_": 4,
+              "$_SDFF_PP0_": 48,
+              "$_XOR_": 135
+            },
+            "combinational": 324,
+            "depth": 31,
+            "ff": 48,
+            "mapped": "152598c5ecc73316ade3d017a0d696f8b3a7c274e083760b13ea9ffda42caa2c",
+            "mul": 0,
+            "source": "11452fa44ccdf57b9afe3d62e64abd5f950061f1051b4b040afcdea308985b51",
+            "trace": "0ddbb85034bcc23e8b4a3d06c1a24a8abaf0b919cc5f06e0f5355b270f20ab77"
+          },
+          "first": {
+            "cells": {
+              "$_AND_": 79,
+              "$_MUX_": 78,
+              "$_NOT_": 37,
+              "$_OR_": 5,
+              "$_SDFF_PP0_": 48,
+              "$_XOR_": 151
+            },
+            "depth": 31
+          }
+        }
+      }
+    }
+  },
+  "originals": {
+    "control.json": "b3fbdb0e267eb3d0351e03f52bb5a79f9aa7bcee891a75dab004b282e6a0e4b6",
+    "results.json": "fd00126c1677d878658b51e775ef3bc474e050f42d75e82d2064e29273186c94"
+  },
+  "results": "dc59cba630812ee69c15f7de7dbb090b1bddae095cd987bc883a274962055943"
+}

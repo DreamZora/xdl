@@ -40,24 +40,11 @@ def measure(work, task, width, candidate, fmt, first):
     return case
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", type=Path)
-    parser.add_argument("--candidate", type=Path, required=True)
-    parser.add_argument("--jobs", type=int, default=3)
-    parser.add_argument("--compare", action="store_true")
-    args = parser.parse_args()
-    work = args.run.resolve()
-    candidate = args.candidate.resolve(strict=True)
-    data = json.loads((work/"results.json").read_bytes())
-    frozen = json.loads((HERE/"results.json").read_bytes())
-    require(digest(candidate) == data["compilers"]["candidate"], "different build in current run")
-    print("different builds", frozen.pop("compilers") != data.pop("compilers"))
-    require(data == frozen, "wrong first drafts or tools")
+def collect(work, candidate, workers, data):
     for tool, checksum in data["tools"].items():
         require(digest(Path(which(tool))) == checksum, tool)
     jobs, report = {}, {}
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         for task in TASKS:
             if task.startswith("b-"):
                 path = work/(task+"-other")
@@ -73,6 +60,24 @@ def main():
         for (task, key, fmt), job in jobs.items():
             report[task][key][fmt] = job.result()
     (work/"control.json").write_text(json.dumps(report, sort_keys=True, indent=2)+"\n")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("--candidate", type=Path, required=True)
+    parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--compare", action="store_true")
+    args = parser.parse_args()
+    work = args.run.resolve()
+    candidate = args.candidate.resolve(strict=True)
+    data = json.loads((work/"results.json").read_bytes())
+    frozen = json.loads((HERE/"results.json").read_bytes())
+    require(digest(candidate) == data["compilers"]["candidate"], "different build in current run")
+    print("different builds", frozen.pop("compilers") != data.pop("compilers"))
+    require(data == frozen, "wrong first drafts or tools")
+    report = collect(work, candidate, args.jobs, data)
     if args.compare:
         require(report == json.loads((HERE/"control.json").read_bytes()), "changed hardware or depth")
     print("96 first-draft mappings and 48 additional mappings compared")
