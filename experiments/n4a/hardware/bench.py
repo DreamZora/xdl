@@ -17,7 +17,7 @@ def packed(widths, values):
     return number
 
 
-def bench(inputs, outputs, count):
+def bench(inputs, outputs, count, *, top=TOP):
     iwidth, owidth = sum(inputs.values()), sum(outputs.values())
     declarations = []
     for kind, signals in (("reg", inputs), ("wire", outputs)):
@@ -26,7 +26,7 @@ def bench(inputs, outputs, count):
     return f"""module tb;
   reg clk;
   {' '.join(declarations)}
-  {TOP} dut(.clk(clk), {bindings});
+  {top} dut(.clk(clk), {bindings});
   reg [{iwidth+owidth*2-1}:0] samples [0:{count-1}];
   wire [{owidth-1}:0] observed = {{{', '.join(outputs)}}};
   reg [{owidth-1}:0] old_value, new_value;
@@ -54,13 +54,13 @@ endmodule
 """
 
 
-def freeze(work: Path, ports):
+def freeze(work: Path, ports, *, top=TOP):
     inputs = {name: w for name, w in ports.inputs.items() if name != "clk"}
     # The second master is tied off. Check all other controls even in idle cycles.
     outputs = {name: w for name, w in ports.outputs.items() if not name.startswith("m1_")}
     count = len(ports.vectors)
-    if not count or ports.name != TOP or ports.vectors[0][0]["rst"] != 1:
-        raise ValueError("expected PollSoc starting in reset")
+    if not count or ports.name != top or ports.vectors[0][0]["rst"] != 1:
+        raise ValueError(f"expected {top} starting in reset")
     outbits = sum(outputs.values())
     digits = (sum(inputs.values()) + 2*outbits + 3)//4
     scan = 0
@@ -83,7 +83,7 @@ def freeze(work: Path, ports):
             packet |= packed(outputs, post)
             stream.write(f"{packet:0{digits}x}\n")
     tb = work / "tb.v"
-    tb.write_text(bench(inputs, outputs, count))
+    tb.write_text(bench(inputs, outputs, count, top=top))
     result = dict(samples=count, execution=count-scan, scan=scan, phases=2*count-1,
                   observed_bits=outbits, signals=outputs, omitted=sorted(ports.outputs.keys()-outputs.keys()),
                   trace_sha256=digest(trace), bench_sha256=digest(tb))
@@ -114,3 +114,15 @@ def replay(folder, file, trace):
     end = perf_counter_ns()
     check_log(actual, trace["signals"], trace["samples"])
     return dict(compile_ns=built-start, run_ns=end-built)
+
+
+def branch(root, target, stage, trace):
+    """Isolate executables while sharing the read-only trace between paths."""
+    from .build import source
+    folder = root / target / stage
+    folder.mkdir()
+    file = source(target) if stage == "raw" else "netlist.v"
+    for name, path in (("trace.hex", root/"trace.hex"), ("tb.v", root/"tb.v"),
+                       (file, root/target/file)):
+        (folder/name).hardlink_to(path)
+    return replay(folder, file, trace)
