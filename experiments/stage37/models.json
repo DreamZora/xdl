@@ -1,0 +1,26 @@
+{
+  "v0.52": {
+    "commit": "fee39a3284c90249e1d9684cf6944ffbbcbb8f90",
+    "sha256": {
+      "COPYING": "916aa7a48576ccbfe4142fddd7e4bf3c5d6ece4b1f24f3d2ec70198c99da3a92",
+      "techlibs/ecp5/cells_bb.v": "ad0dc37be5e46afabba8d69915708b536919527a1f69399fb6ed6cb2f03d137c",
+      "techlibs/ecp5/cells_ff.vh": "9d3c49d7a470d87a8888ffef5312334f5a4b9567d71bffb33782f88a59c296f4",
+      "techlibs/ecp5/cells_io.vh": "bbc7bb1406ed0d249ac588f1216c3c3964eb98a802816a4a21b14703d8dae62b",
+      "techlibs/ecp5/cells_sim.v": "23c1d1d35b5bd9ba5a07e17cf7d5c07fe7b6840e1deb6c2f746c3f430b4cec54",
+      "techlibs/ice40/cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+    }
+  },
+  "v0.72": {
+    "commit": "fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026",
+    "sha256": {
+      "COPYING": "6998b5724d4cb3f459d1c12b6bd0cdbfa9c949ef14d0fb6d7d97d97404e5b5f3",
+      "techlibs/ice40/cells_sim.v": "7ad132685c7055fa57f624a8c727eb4b8ec04ce58364bcb679d0aef62723e34b",
+      "techlibs/lattice/ccu2c_sim.vh": "178b1310b2e70768114e1c795118529055799df1ad650a09d0613b3856a81ccc",
+      "techlibs/lattice/cells_bb_ecp5.v": "7bae1bac3c17da25d2a17eff7747ed924bf1ffd8787871eddc145e52319207e2",
+      "techlibs/lattice/cells_ff.vh": "9d3c49d7a470d87a8888ffef5312334f5a4b9567d71bffb33782f88a59c296f4",
+      "techlibs/lattice/cells_io.vh": "bbc7bb1406ed0d249ac588f1216c3c3964eb98a802816a4a21b14703d8dae62b",
+      "techlibs/lattice/cells_sim_ecp5.v": "26a9e84042ec9f5ecbbe1dcacc34e610c0cadfe9a83d52193a6d2be83191f11d",
+      "techlibs/lattice/common_sim.vh": "3d55fcb1b659f9a99e081d0e8cd3e0a74fb8d659644103db9ad10b04a64ce75d"
+    }
+  }
+}
