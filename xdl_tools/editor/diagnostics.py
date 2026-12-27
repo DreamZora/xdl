@@ -14,9 +14,11 @@ from .text import Document, line_range
 class Workspace:
     """One edit snapshot. Python tracks when to refresh, Rust resolves names."""
 
-    def __init__(self, project, docs: dict[Path, Document]):
+    def __init__(self, project, docs: dict[Path, Document], libraries=None):
         self.project = project
         self.docs = docs
+        self.libraries = libraries or {}
+        self.project_libraries = project.libraries | self.libraries if project else {}
         self.texts = {path: doc.text for path, doc in docs.items()}
         self.headers = {}
         self.references = {}
@@ -28,7 +30,7 @@ class Workspace:
             self.texts[path] = path.read_bytes().decode("utf-8")
         return self.texts[path]
 
-    def _closure(self, roots):
+    def _closure(self, roots, libraries):
         pending = list(roots)
         seen = set()
         while pending:
@@ -41,9 +43,14 @@ class Workspace:
             try:
                 if path not in self.headers:
                     self.headers[path] = header(self.text(path))
-                for name, row, start in self.headers[path].paths:
-                    member = (path.parent / name).resolve()
-                    self.references[path, member] = row, start, start + len(name) + 2
+                for ref in self.headers[path].references:
+                    if ref.logical:
+                        member = libraries.get(ref.target)
+                        if member is None:
+                            continue  # Rust reports undeclared keys at the import.
+                    else:
+                        member = (path.parent / ref.target).resolve()
+                    self.references[path, member] = ref.position
                     pending.append(member)
             except (OSError, ValueError, RuntimeError):
                 # Keep the path in the group. The compiler must still report
@@ -56,8 +63,9 @@ class Workspace:
         project = self.project
         members = set()
         if project:
-            members = self._closure((project.source, *project.libs, *project.timing))
-        groups = {p: self._closure([p]) for p in sorted(self.docs.keys() - members)}
+            members = self._closure((project.source, *project.libs, *project.timing),
+                                    self.project_libraries)
+        groups = {p: self._closure([p], self.libraries) for p in sorted(self.docs.keys() - members)}
         # Closures already include indirect dependencies. A cycle still gets
         # one root so the compiler can diagnose it.
         for root in list(groups):
@@ -94,12 +102,40 @@ class Workspace:
                                    timing=[names[p] for p in project.timing], params=project.params)
                 elif self.headers[root].kind == "library":
                     _probe_library(request, root, self.headers[root].name)
-                proc = subprocess.run([compiler, "--session-v1"], cwd=scratch, timeout=10,
-                                      input=(json.dumps(request) + "\n").encode(), capture_output=True)
+                bindings = self.project_libraries if project else self.libraries
+                if imports and bindings:
+                    if project:
+                        for probe in self._package_headers(scratch, names, request):
+                            result = _run(compiler, scratch, probe)
+                            error = self._diagnostic(result, None, root, names, probe["top"])
+                            if error:
+                                return error
+                    request["libraries"] = {key: str(path) for key, path in bindings.items()}
+                proc = _run(compiler, scratch, request)
             return self._diagnostic(proc, project, root, names, request["top"])
         except (OSError, subprocess.TimeoutExpired, KeyError, TypeError, IndexError, ValueError) as exc:
             return root, {"source": "xdl-editor", "severity": 1, "code": "E_EDITOR_CHECK",
                           "message": str(exc), "range": line_range(0, "", 0, 0)}, None
+
+    def _package_headers(self, scratch, names, request):
+        """Check each narrower package scope before passing the union to V1.
+
+        A synthetic top has no instances. Rust indexes the unit and follows
+        imports without elaborating a body that needs another package.
+        """
+        for unit in self.project.units().values():
+            local = unit.local_libraries
+            if unit is self.project:
+                local = local | self.libraries
+            if local == self.project_libraries:
+                continue
+            module = f"EditorScope{uuid4().hex}"
+            top = str(Path(scratch) / f"{module}.xdl")
+            source = f"module {module}(in d: bit, out q: bit) {{ drive q = d }}"
+            yield {"version": 1, "top": top,
+                   "libs": [names[p] for p in (unit.source, *unit.local_libs)],
+                   "overlays": {**request.get("overlays", {}), top: source},
+                   "libraries": {k: str(v) for k, v in local.items()}}
 
     def _diagnostic(self, proc, project, root, names, top):
         if proc.returncode not in (0, 1):
@@ -137,8 +173,8 @@ class Workspace:
         item = {"source": "xdl", "severity": 1, "code": diag["code"], "message": message,
                 "range": span, "data": {"instance": diag["instance"], "params": diag["params"]}}
         related = locate(diag["secondary"]) if diag["secondary"] else None
-        # A nonexistent file has no editable location. Point at its quoted
-        # spelling in a referring document belonging to this caller.
+        # A nonexistent file has no editable location. Point at its import
+        # in a referring document belonging to this caller.
         if diag["code"] == "E_IO" and path not in self.texts:
             for source in sorted(names):
                 if (source, path) in self.references:
@@ -147,6 +183,11 @@ class Workspace:
                     item["range"] = line_range(row, line, start, end)
                     return source, item, (path, span)
         return path, item, related
+
+
+def _run(compiler, scratch, request):
+    return subprocess.run([compiler, "--session-v1"], cwd=scratch, timeout=10,
+                          input=(json.dumps(request) + "\n").encode(), capture_output=True)
 
 
 def _probe_library(request, root, name):

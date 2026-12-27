@@ -57,9 +57,10 @@ def error(code, message, request_id=None):
 
 
 class Server:
-    def __init__(self, compiler: Path, project=None):
+    def __init__(self, compiler: Path, project=None, libraries=None):
         self.compiler = compiler
         self.project = project
+        self.libraries = libraries or {}
         self.members = {project.source, *project.libs, *project.timing} if project else set()
         self.docs: dict[Path, Document] = {}
         self.groups = {}
@@ -76,7 +77,7 @@ class Server:
         send(method="textDocument/publishDiagnostics", params=params)
 
     def refresh(self, path):
-        workspace = Workspace(self.project, self.docs)
+        workspace = Workspace(self.project, self.docs, self.libraries)
         groups = workspace.groups()
         affected = set()
         for root in self.groups.keys() | groups.keys():
@@ -179,8 +180,8 @@ class Server:
                 send(method="window/logMessage", params={"type": 1, "message": str(exc)})
 
 
-def serve(compiler, project):
-    server = Server(compiler, project)
+def serve(compiler, project, libraries=None):
+    server = Server(compiler, project, libraries)
     while (payload := read_frame(sys.stdin.buffer)) is not None:
         try:
             packet = json.loads(payload.decode("utf-8"))

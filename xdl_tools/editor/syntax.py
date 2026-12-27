@@ -19,28 +19,65 @@ def _tokens(lines):
             yield match[0], row, match.start()
 
 
+class Reference(NamedTuple):
+    target: str
+    logical: bool
+    position: tuple[int, int, int]  # row, start, end in Unicode scalars
+    local: tuple[str, int, int] | None  # local binding token, not the full logical key
+
+
 class Header(NamedTuple):
     kind: str
     name: str
-    paths: list[tuple[str, int, int]]  # relative spelling, row, opening quote column
+    references: list[Reference]
 
 
 def header(text: str) -> Header:
     """Collect dependency hints, leaving declaration checks to the compiler."""
     tokens = _tokens(text.split("\n"))
-    first = next(tokens, ("",))[0]
-    if first not in {"import", "library"}:
-        return Header(first, "", [])
-    name = next(tokens, ("",))[0] if first == "library" else ""
-    paths = []
-    previous = ""
-    for word, row, start in tokens:
-        if word == "module":
+    end = ("", 0, 0)
+    first = next(tokens, end)[0]
+    refs = []
+
+    def file(token, local=None):
+        word, row, start = token
+        if re.fullmatch(r'"(?!/)[^":\\\x00-\x1f]+\.xdl"', word):
+            refs.append(Reference(word[1:-1], False, (row, start, start + len(word)), local))
+
+    if first == "library":
+        name = next(tokens, end)[0]
+        for word, *_ in tokens:
+            if word == "from":
+                file(next(tokens, end))
+        return Header(first, name if re.fullmatch(IDENT, name) else "", refs)
+
+    keyword = first
+    while keyword == "import":
+        local = next(tokens, end)
+        key, row, start = local
+        if not re.fullmatch(IDENT, key):
             break
-        if previous == "from" and re.fullmatch(r'"(?!/)[^":\\\x00-\x1f]+\.xdl"', word):
-            paths.append((word[1:-1], row, start))
-        previous = word
-    return Header(first, name if re.fullmatch(IDENT, name) else "", paths)
+        keyword = next(tokens, end)[0]
+        if keyword == "from":
+            file(next(tokens, end), local)
+            keyword = next(tokens, end)[0]
+            continue
+        segments = [key]
+        stop = start + len(key)
+        while keyword == ".":
+            local = next(tokens, end)
+            part, line, column = local
+            if not re.fullmatch(IDENT, part):
+                return Header(first, "", refs)
+            segments.append(part)
+            if line == row:
+                stop = column + len(part)
+            keyword = next(tokens, end)[0]
+        if keyword == "as":
+            local = next(tokens, end)
+            keyword = next(tokens, end)[0]
+        refs.append(Reference(".".join(segments), True, (row, start, stop), local))
+    return Header(first, "", refs)
 
 
 def _space(left: str, right: str, ternary: bool) -> bool:
@@ -109,6 +146,7 @@ def symbols(uri: str, text: str) -> list[dict]:
     lines = text.split("\n")
     tokens = list(_tokens(lines))
     names = [word for word, *_ in tokens] + ["", ""]
+    imports = {ref.local for ref in header(text).references if ref.local} if names[0] == "import" else set()
     result = []
     module = block = ""
     depth = 0
@@ -131,12 +169,12 @@ def symbols(uri: str, text: str) -> list[dict]:
         # 'rom' is also a legal identifier, e.g. 'let a = rom drive q = a'.
         if kind == "rom" and names[i + 1] != ":":
             continue
-        if kind not in KINDS:
+        if tokens[i] in imports:
+            kind = "import"
+        elif kind == "import" or kind not in KINDS:
             continue
         # Library words are still legal signal names inside a module.
         if kind == "library" and i != 1:
-            continue
-        if kind == "import" and (depth or module or names[i + 1] != "from"):
             continue
         if kind in {"export", "private"} and (names[0] != "library" or depth != 1):
             continue
