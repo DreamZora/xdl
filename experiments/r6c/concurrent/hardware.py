@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from ...baselines import runner
 from ...r5.hardware.paths import longest
 from ...round2.enable.check import logic
+from ...stage5.runner import edit
 from ...stage6a.oracle import vectors_text
 from ...stage7a.runner import invoke, success
 from .. import INPUTS, OUTPUTS
@@ -87,6 +88,40 @@ def summarize(top, ids, stats):
     return dict(**stats, **gates, path=path, buffer_bits=buffer_bits(top, state), input_output_paths=0)
 
 
+# The turnaround job makes each collision happen exactly once. The first edit
+# loses the R handshake immediately, the second loses the accepted AW in state.
+FAULTS = {
+    "rlast_during_ar": ("drive rready = ready_r",
+                        "drive rready = ready_r & !(take_ar & rvalid & rlast)",
+                        (109, "before", "rready", 1, 0)),
+    "aw_during_b": ("aw1 | (aw0 & take_aw)", "aw1 | (aw0 & take_aw & !accept0)",
+                    (119, "after", "awvalid", 0, 1)),
+}
+
+
+def mutations(work, command, case, ids):
+    path = work / "DmaPair.xdl"
+    original = path.read_text()
+    result = {}
+    try:
+        for name, (old, new, difference) in FAULTS.items():
+            path.write_text(edit(original, old, new))
+            hashes = {}
+            for fmt in runner.FORMATS:
+                try:
+                    text = success(invoke(work, command, "--emit", fmt))
+                    # The shared replay checks both the original and the synthesized
+                    # hardware against the same phase, pin, values and input word.
+                    stats = runner.hardware(work, SPEC, case, fmt, text, difference, None)
+                    hashes[fmt] = stats["sha256"]
+                except Exception as exc:
+                    raise RuntimeError(f"DmaPair IDS={ids} {name} {fmt}: {exc}") from exc
+            result[name] = dict(first_difference=list(difference), sha256=hashes)
+    finally:
+        path.write_text(original)
+    return result
+
+
 def replay(compiler: Path, ids: int, rows: list[tuple[dict, dict, dict]]) -> dict:
     """Use one isolated source snapshot. Skip only the sample before the first reset."""
     if type(ids) is not int or ids not in (1, 2):
@@ -108,4 +143,6 @@ def replay(compiler: Path, ids: int, rows: list[tuple[dict, dict, dict]]) -> dic
                 targets[fmt] = summarize(top, ids, stats)
             except Exception as exc:
                 raise RuntimeError(f"DmaPair IDS={ids} {fmt}: {exc}") from exc
-    return dict(mapping=mapping, targets=targets, samples=len(rows), vectors_sha256=vectors)
+        faults = mutations(work, command, case, ids)
+    return dict(mapping=mapping, targets=targets, samples=len(rows), vectors_sha256=vectors,
+                faults=faults)

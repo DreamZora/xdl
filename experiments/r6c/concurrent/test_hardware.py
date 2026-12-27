@@ -1,10 +1,13 @@
 """Check the structural cases that an ordinary DmaPair pin trace can miss."""
 from copy import deepcopy
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from .. import INPUTS, OUTPUTS
-from .hardware import buffer_bits, output_cones, replay
+from . import hardware, suite
+from .hardware import FAULTS, buffer_bits, output_cones, replay
 
 
 def port(direction, bit):
@@ -67,6 +70,25 @@ class PairHardware(unittest.TestCase):
             broken["b3"]["bits"][-1] = replacement
             with self.assertRaisesRegex(ValueError, "b3"):
                 buffer_bits(dict(netnames=broken), state)
+
+    def test_fault_inputs_and_rejection(self):
+        for ids in (1, 2):
+            rows = suite(ids)
+            for _, _, (sample, phase, pin, expected, actual) in FAULTS.values():
+                _, after, before = rows[sample-1]
+                self.assertEqual((before if phase == "before" else after)[pin], expected)
+                self.assertNotEqual(expected, actual)
+
+        # A tool failure must stop the run and leave the original source intact.
+        with TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            source = work / "DmaPair.xdl"
+            original = "\n".join(old for old, _, _ in FAULTS.values())
+            source.write_text(original)
+            with patch.object(hardware, "invoke", side_effect=TimeoutError("aborted")):
+                with self.assertRaisesRegex(RuntimeError, "rlast_during_ar sv: aborted"):
+                    hardware.mutations(work, [], None, 2)
+            self.assertEqual(source.read_text(), original)
 
     def test_bad_requests_stop_before_export(self):
         zero = dict.fromkeys(OUTPUTS, 0)
