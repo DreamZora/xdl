@@ -1,0 +1,66 @@
+{
+  "runs": {
+    "extended": {
+      "compile_ns": 43885257461,
+      "executable_bytes": 4734384,
+      "generation_ns": 53259476610,
+      "log": "53fc3da494f0fcc2e9c49ce04ea73cdb9c480c0aa274d9929e4340ae37b17bf7",
+      "matched": true,
+      "simulation_ns": 15231519032
+    },
+    "fetched": {
+      "compile_ns": 53981209344,
+      "executable_bytes": 4738136,
+      "generation_ns": 80852155784,
+      "log": "53fc3da494f0fcc2e9c49ce04ea73cdb9c480c0aa274d9929e4340ae37b17bf7",
+      "matched": true,
+      "simulation_ns": 32269259861
+    },
+    "fpga_joined": {
+      "compile_ns": 44087068026,
+      "executable_bytes": 5831832,
+      "generation_ns": 67190795237,
+      "log": "53fc3da494f0fcc2e9c49ce04ea73cdb9c480c0aa274d9929e4340ae37b17bf7",
+      "matched": true,
+      "simulation_ns": 17912365360
+    },
+    "fpga_plain": {
+      "compile_ns": 38293250339,
+      "executable_bytes": 8681040,
+      "generation_ns": 67434462043,
+      "log": "61a51061bd52769933836333ef8e797405a01433c0dcfbc3e1ebefd3f91e729b",
+      "matched": true,
+      "simulation_ns": 62923375428
+    }
+  },
+  "units_ns": {
+    "bank": {
+      "interpreter": 269858193,
+      "orc": 544574803
+    },
+    "dc": {
+      "interpreter": 9453720,
+      "orc": 95380670
+    },
+    "dl": {
+      "interpreter": 8243890,
+      "orc": 83696505
+    },
+    "dot": {
+      "interpreter": 2325812938,
+      "orc": 3135253266
+    },
+    "mask": {
+      "interpreter": 59804612,
+      "orc": 147643640
+    },
+    "sum": {
+      "interpreter": 809939565,
+      "orc": 1466771736
+    },
+    "wt": {
+      "interpreter": 8132681,
+      "orc": 160153484
+    }
+  }
+}
