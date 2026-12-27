@@ -67,7 +67,7 @@ def gate_replay(root, target, stage, trace, *, top=TOP):
         source_graph = folder/"flat.json"
     else:
         raise ValueError("expected a single-bit design")
-    verified = compact(folder, top, source_graph)
+    verified = compact(folder, top, source_graph, banked=stage == "raw")
     written = perf_counter_ns()
     run(folder, "iverilog", "-g2001", "-tnull", "-s", top, "compact.v", timeout=900)
     parsed = perf_counter_ns()

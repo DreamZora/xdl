@@ -1,7 +1,8 @@
 """Reduce Icarus elaboration work by packing parallel one-bit Yosys cells.
 
-Only equal-kind lanes sharing every scalar control are packed. Require
-simplemap to recover every primitive, connection, output and initial bit
+Pack equal-kind lanes sharing scalar controls. Independent enabled flops
+may instead use a submodule with an enable vector. Require simplemap and
+flatten to recover every primitive, connection, output and initial bit
 before replaying Yosys' Verilog writer output. No Python HDL simulation.
 """
 from collections import defaultdict
@@ -71,7 +72,24 @@ def describe(kind, size):
     return "$"+(base+en).lower(), params
 
 
-def pack(unit):
+def lane_module(width, value):
+    """Preserve every independent write enable inside a small vector port."""
+    ports = dict(C=dict(direction="input", bits=[2]))
+    for i, name in enumerate(("D", "E", "Q")):
+        start = 3+width*i
+        ports[name] = dict(direction="output" if name == "Q" else "input",
+                           bits=list(range(start, start+width)))
+    init = {} if value == "x" else dict(init=value*width)
+    names = {k: dict(hide_name=0, bits=p["bits"], attributes=init if k == "Q" else {})
+             for k, p in ports.items()}
+    cells = {}
+    for i in range(width):
+        pins = {k: [v["bits"][0 if k == "C" else i]] for k, v in ports.items()}
+        cells[f"u{i}"] = dict(type="$_DFFE_PP_", hide_name=0, connections=pins, parameters={}, attributes={})
+    return dict(ports=ports, cells=cells, netnames=names, attributes={})
+
+
+def pack(unit, modules=None):
     prim = primitives(unit)
     init = initial(unit)
 
@@ -84,6 +102,8 @@ def pack(unit):
     groups = defaultdict(list)
     for bit, (kind, pins) in prim.items():
         ctrl = tuple(sorted((k, v) for k, v in pins.items() if k in CONTROL))
+        if modules is not None and kind == "$_DFFE_PP_":
+            ctrl = init.get(bit, "x")
         groups[kind, ctrl, level(bit)].append(bit)
     cells, names = {}, {}
     for (kind, ctrl, _), bits in groups.items():
@@ -92,6 +112,17 @@ def pack(unit):
             outputs = bits[start:start+256]
             width = len(outputs)
             tag = f"g{len(cells)}"
+            if isinstance(ctrl, str):
+                cell = f"XdlDffe{width}_{ctrl}"
+                if cell not in modules:
+                    modules[cell] = lane_module(width, ctrl)
+                conns = {pin: [prim[b][1][pin] for b in outputs] for pin in ("E", "D")}
+                clock, = {prim[b][1]["C"] for b in outputs}
+                conns.update(Q=outputs, C=[clock])
+                cells["u"+tag] = dict(type=cell, hide_name=0, attributes={}, connections=conns,
+                                      parameters={})
+                names[tag] = dict(hide_name=0, bits=outputs, attributes={})
+                continue
             cell, params = describe(kind, width)
             conns = {CONTROL[p]: [b] for p, b in ctrl}
             for p in prim[outputs[0]][1]:
@@ -135,13 +166,15 @@ def verify(unit, grouped, restored):
     return dict(primitives=len(old), groups=len(grouped["cells"]), initialized_bits=len(initial(unit)))
 
 
-def compact(folder, top, source):
+def compact(folder, top, source, *, banked=False):
     unit = json.loads(source.read_bytes())["modules"][top]
-    grouped = pack(unit)
-    (folder/"grouped.json").write_text(json.dumps(dict(modules={top: grouped})))
+    modules = {}
+    grouped = pack(unit, modules if banked else None)
+    modules[top] = grouped
+    (folder/"grouped.json").write_text(json.dumps(dict(modules=modules)))
     run(folder, "yosys", "-q", "-p",
         f"read_json grouped.json; hierarchy -check -top {top}; check -assert; "
-        "write_verilog -noattr compact.v; simplemap; check -assert; write_json restored.json",
+        "write_verilog -noattr compact.v; simplemap; flatten; check -assert; write_json restored.json",
         timeout=600)
     restored = json.loads((folder/"restored.json").read_bytes())["modules"][top]
     stats = verify(unit, grouped, restored)

@@ -21,6 +21,18 @@ class Repack(unittest.TestCase):
         self.unit["cells"]["u4"]["connections"]["E"] = ["0"]
         self.assertEqual(len(pack(self.unit)["cells"]), 2)
 
+    def test_independent_enables(self):
+        self.unit["netnames"]["g0"]["attributes"]["init"] = "00"
+        self.unit["cells"]["u4"]["connections"]["E"] = ["0"]
+        modules = {}
+        grouped = pack(self.unit, modules)
+        cell, = grouped["cells"].values()
+        self.assertEqual(cell["connections"]["E"], ["1", "0"])
+        model = modules[cell["type"]]
+        self.assertEqual(model["netnames"]["Q"]["attributes"]["init"], "00")
+        self.assertEqual([v["connections"]["E"][0] for v in model["cells"].values()],
+                         model["ports"]["E"]["bits"])
+
     def test_changed_graph(self):
         for path, replacement in (
             (("cells", "u3", "connections", "D"), [3]),
