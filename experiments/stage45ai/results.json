@@ -1,0 +1,1733 @@
+{
+  "answers": {
+    "a-plain": {
+      "baseline": {
+        "diagnostic": "",
+        "exit": 0
+      },
+      "cases": {
+        "14": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 2,
+            "b00": 1,
+            "b01": 1,
+            "b10": 1,
+            "b11": 2,
+            "late_switch": 2,
+            "pause": 251,
+            "reset": 4
+          },
+          "cycles": 599,
+          "hardware": {
+            "gates": {
+              "combinational": 67,
+              "ff": 13,
+              "mapped": "1b7e1f53d248e912a21a9cc9a75a5ce1e868b92907ebbc6cc60b7acc6406302d",
+              "source": "134d1ac64c56a3b67b0e4fcf58e34b433489b5a6b25ca8dd83e1af1ea56853c5",
+              "trace": "3f5914711ccbfc1e3ec39d5a129632ff09fbe1e23dff98f49967a53c8706b56c"
+            },
+            "rtlil": {
+              "combinational": 97,
+              "ff": 13,
+              "mapped": "000121ea592186a9a13fbf7600ac6bf332d023dca8240d5c897152743e918ca2",
+              "source": "ad6d89a8e6d369fb2c9d8e8f3e4a88f769afca41007c7b0261770504843297d2",
+              "trace": "3f5914711ccbfc1e3ec39d5a129632ff09fbe1e23dff98f49967a53c8706b56c"
+            },
+            "sv": {
+              "combinational": 97,
+              "ff": 13,
+              "mapped": "974e94cfe84e5fe225527dc2447af62923b47d45abe322d52fb6dcea05347e50",
+              "source": "a70ee9bb26ec2f49337bdec997e9a1852f8443d36146c9adebf938d0d74c540e",
+              "trace": "3f5914711ccbfc1e3ec39d5a129632ff09fbe1e23dff98f49967a53c8706b56c"
+            },
+            "v": {
+              "combinational": 97,
+              "ff": 13,
+              "mapped": "0f3bd3a796495dfc622020461ed506ad32ff01235cd37c347efa8cb6059ee3d5",
+              "source": "252c59c438c1da1412a676fd9705874695b76f3051bfeac87b0f53a2c834df23",
+              "trace": "3f5914711ccbfc1e3ec39d5a129632ff09fbe1e23dff98f49967a53c8706b56c"
+            }
+          },
+          "nodes": 116,
+          "passed": true,
+          "trace": "40d72d445fd40a2ab8bb2b4a244f3dc14e534b48f9ab03d7508c035f5b597ee8",
+          "vectors": "b31abf53fa9cda77858f847af74d60a9f1198ac9bd8ae101b560abb24bdc0c4b"
+        },
+        "15": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 2,
+            "b00": 1,
+            "b01": 1,
+            "b10": 1,
+            "b11": 2,
+            "late_switch": 2,
+            "pause": 285,
+            "reset": 4
+          },
+          "cycles": 604,
+          "hardware": {
+            "gates": {
+              "combinational": 74,
+              "ff": 14,
+              "mapped": "e94e12e52cb2d9d72fb2704b2034c5fe5ea174a4af76e462882ec8da44e1bac4",
+              "source": "420aa35e01131cd73d72884f3c3d76ea8a65d18d0b946617e6181cf06a10063f",
+              "trace": "5df8603156198e1cd641a824f084458b6d2979c3235b4eda8c3e04c4844c7549"
+            },
+            "rtlil": {
+              "combinational": 105,
+              "ff": 14,
+              "mapped": "025e5010681b6081bbf836afb54a08367be40e1438f02d1c30229bed038264eb",
+              "source": "484669f664ff6278ef3e35fb7f437c33661e135dcf857896fc6cb60f75224589",
+              "trace": "5df8603156198e1cd641a824f084458b6d2979c3235b4eda8c3e04c4844c7549"
+            },
+            "sv": {
+              "combinational": 105,
+              "ff": 14,
+              "mapped": "2a402e85175e18ca5abfd3e94b258ba1b686762ba9d212babec1c2a4b862af17",
+              "source": "a0c80247ac81743b9607204b8bc18ab88e67c827deeb93412220e34b19266066",
+              "trace": "5df8603156198e1cd641a824f084458b6d2979c3235b4eda8c3e04c4844c7549"
+            },
+            "v": {
+              "combinational": 105,
+              "ff": 14,
+              "mapped": "9d725831bf7d51d58eeeec99429b152d16affce67821cebd067e38a78c1b0c8a",
+              "source": "4a583afe6cac9d32e30e665f303344ee33b8d93b19bc4f80a90a281a3054d611",
+              "trace": "5df8603156198e1cd641a824f084458b6d2979c3235b4eda8c3e04c4844c7549"
+            }
+          },
+          "nodes": 116,
+          "passed": true,
+          "trace": "fbd1fcc514d33f607b175b190759f16646095aa398ae58e75d4924cb6972979b",
+          "vectors": "878097d41e14a08a2b3e5b7ada686a254c5e5ce7d18b0043f2443c0c00a17c6d"
+        },
+        "254": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 2,
+            "b00": 1,
+            "b01": 1,
+            "b10": 1,
+            "b11": 2,
+            "late_switch": 2,
+            "pause": 263,
+            "reset": 5
+          },
+          "cycles": 1799,
+          "hardware": {
+            "gates": {
+              "combinational": 110,
+              "ff": 21,
+              "mapped": "62730fe74e2644cfa9375aab8a35a65fd3f62734dc9c2d8398bede17695b3b7d",
+              "source": "3c27f9025dbc5f35e8ad3a78beaf3d8dacd660a665595ee0aaefb53c31adb4a7",
+              "trace": "202b938d57344d276031cdd10b6d9c41e33d54829c156956a850c4f5b518cd57"
+            },
+            "rtlil": {
+              "combinational": 166,
+              "ff": 21,
+              "mapped": "9310936d8d5d3f197e347b2b567624eba9bbb9c1f090aee7057588e7f490b328",
+              "source": "e7b53789269ae3e849c2ba18a1b52f1ccdb3365fa136d453a7ca008943e51118",
+              "trace": "202b938d57344d276031cdd10b6d9c41e33d54829c156956a850c4f5b518cd57"
+            },
+            "sv": {
+              "combinational": 166,
+              "ff": 21,
+              "mapped": "b3cba6fbf0d868e9449395ace63a119403cfce3ef4cb29c0d94016c55bfa13c7",
+              "source": "6ec879822566199cd625316d5dcbc54eee8e884a84aacda4fb03a73e3c2a4ee0",
+              "trace": "202b938d57344d276031cdd10b6d9c41e33d54829c156956a850c4f5b518cd57"
+            },
+            "v": {
+              "combinational": 166,
+              "ff": 21,
+              "mapped": "778cde50624d01a2ea25d94f4c4df3d07911204bc78222eb3fd4d7e5a8f934e9",
+              "source": "21f5f82d7ebba58b2216bbf8e751b33f0916ea2b7ee1baa03315bb4e057faac6",
+              "trace": "202b938d57344d276031cdd10b6d9c41e33d54829c156956a850c4f5b518cd57"
+            }
+          },
+          "nodes": 116,
+          "passed": true,
+          "trace": "c2d50f6efb1aba4d37ba4dc773ae43e17871ff173806d6ab85191a4afa4883ac",
+          "vectors": "900be0132a78afdd072fde8c6f76f6a3af8ca87c8617b921a044e7b066adb161"
+        },
+        "255": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 2,
+            "b00": 1,
+            "b01": 1,
+            "b10": 1,
+            "b11": 2,
+            "late_switch": 2,
+            "pause": 261,
+            "reset": 2
+          },
+          "cycles": 1804,
+          "hardware": {
+            "gates": {
+              "combinational": 118,
+              "ff": 22,
+              "mapped": "a46cc8381bdb80f8e4cc1de67cf2dadf1d264b0110156d95e0e06947da3c7ee3",
+              "source": "860ca3c84e363f5e0ac487303d1f5841380117caf93fc9b75536af43a001f604",
+              "trace": "f91905d9543d3b391771888ebd4a270275469be6a881e5e63eae1a574aef4792"
+            },
+            "rtlil": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "bf1fde1a62ad1f2d45949191176d13308bede2df8e220ecebb0223c58e6c8143",
+              "source": "32fc82712d5279857b44472b6741e1f7b7967295b4ad58bcc61cbde88905b6b9",
+              "trace": "f91905d9543d3b391771888ebd4a270275469be6a881e5e63eae1a574aef4792"
+            },
+            "sv": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "5609d13dd0954934c0bf9b9a50c0964f9431099562c3618830dd127bc868d54e",
+              "source": "f97c629a740b4bf23e215f4b2611e9546fa3c3e9a63ad2e161e412b43eb59435",
+              "trace": "f91905d9543d3b391771888ebd4a270275469be6a881e5e63eae1a574aef4792"
+            },
+            "v": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "2cf99aa5c84dcf5dded3bb55ca1eb91732871a91e9152cd3bf618e05b0c32dc0",
+              "source": "9890e2595204b985b5968f29cd383bde31d229b30b44eb3e5177a66741a9ff73",
+              "trace": "f91905d9543d3b391771888ebd4a270275469be6a881e5e63eae1a574aef4792"
+            }
+          },
+          "nodes": 116,
+          "passed": true,
+          "trace": "287b9369dfb98ce398ab61c71f7ec5da62d549b26b46e2b3f7c5d0812ea611a0",
+          "vectors": "db80184cc7b5717e0c7e9ed397644b3ff81153f56fe9d96243dfaaf33afa7949"
+        },
+        "256": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 2,
+            "b00": 1,
+            "b01": 1,
+            "b10": 1,
+            "b11": 2,
+            "late_switch": 2,
+            "pause": 289,
+            "reset": 6
+          },
+          "cycles": 1809,
+          "hardware": {
+            "gates": {
+              "combinational": 119,
+              "ff": 22,
+              "mapped": "33705f558105045718240b5247d0fcb63a36157ddd96c7380db59b30eefaa629",
+              "source": "49c693630727ec8cacaa2d716c98c69b74218bb90e749ee1467872ab4868f4ac",
+              "trace": "c8d44319dfe197cefb39783b81b886b96a5c8606801b89c15bede1b255c68356"
+            },
+            "rtlil": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "ce005857e7d71e8eb9b2dc767ba76d637755dcdfb20d1220d4f18590735a512b",
+              "source": "20a4be5a51d7bd3e982153963c0858c1b46d092d0a4ca0c8ce37c5549cd7aac9",
+              "trace": "c8d44319dfe197cefb39783b81b886b96a5c8606801b89c15bede1b255c68356"
+            },
+            "sv": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "882b9ee828ea1322721daad066165c43c7380a90acd523335d088385245d1204",
+              "source": "230870eb9a46b2ec0c1a1a7719a1711514945f3083cf5b3c58a90e30193d5cae",
+              "trace": "c8d44319dfe197cefb39783b81b886b96a5c8606801b89c15bede1b255c68356"
+            },
+            "v": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "f6d593f5d443da5b8a478c97d94bc3a071b400e5ec4f4056c6a17df3e2418c55",
+              "source": "214b4787837f9c5359422da2b26138d9b47e2166063e736d355a95545ad811b8",
+              "trace": "c8d44319dfe197cefb39783b81b886b96a5c8606801b89c15bede1b255c68356"
+            }
+          },
+          "nodes": 116,
+          "passed": true,
+          "trace": "1601817878723f4c2d6203d650528de8e4cec74a938ec0a0ad811137a2904a09",
+          "vectors": "3014d313806fb4122861813350d97a691fcccf5969918117cf03a7fdb67c65ad"
+        },
+        "4": {
+          "coverage": {
+            "a00": 4,
+            "a01": 1,
+            "a10": 5,
+            "a11": 12,
+            "b00": 1,
+            "b01": 1,
+            "b10": 7,
+            "b11": 10,
+            "late_switch": 5,
+            "pause": 229,
+            "reset": 5
+          },
+          "cycles": 549,
+          "hardware": {
+            "gates": {
+              "combinational": 49,
+              "ff": 10,
+              "mapped": "944c41df90ccfea9e1337fe28f90bfa2b4cab90fb3f2084ce1815728a3566664",
+              "source": "211e6be2fb68282042fb0c93edc95b5bffee08029b6fbc69e8ddf69ab1263420",
+              "trace": "77b606b8624c3a7399f5e868653e46b2e75d3dd510611b1e40e549ffc791ed1e"
+            },
+            "rtlil": {
+              "combinational": 67,
+              "ff": 10,
+              "mapped": "4fd1dc0855cf98d57de47fb3da18aef43b2288c29f522653b6c1ea89c42091a8",
+              "source": "87b1d95c35d40e498d56580049f9c3b2318cffbd070da41415099b4b00140902",
+              "trace": "77b606b8624c3a7399f5e868653e46b2e75d3dd510611b1e40e549ffc791ed1e"
+            },
+            "sv": {
+              "combinational": 67,
+              "ff": 10,
+              "mapped": "95290c012938e7838f296523c4dfc81bf4105b3cebcad3717d996e1ee295e9d9",
+              "source": "b514a5661342daaf891002085adbfbb74e3f927de1cd67e21386a7c8ca728275",
+              "trace": "77b606b8624c3a7399f5e868653e46b2e75d3dd510611b1e40e549ffc791ed1e"
+            },
+            "v": {
+              "combinational": 67,
+              "ff": 10,
+              "mapped": "46cc5051beb3a00892572f29ba3369793fe82f5c0c38f5335a92525b4837fcf7",
+              "source": "dc1e767d6e3305b2586e9f4fd50939072178d47323603c292b37af16e65b33da",
+              "trace": "77b606b8624c3a7399f5e868653e46b2e75d3dd510611b1e40e549ffc791ed1e"
+            }
+          },
+          "nodes": 116,
+          "passed": true,
+          "trace": "d8a66359056ec2c384522becf53a78c80e5b890d38ee57de14dffc33614e0209",
+          "vectors": "d4b2aa8da05e09ce9d281d6dfd9b0bad606004a12cbf1531e5794b487de8f334"
+        },
+        "6": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 3,
+            "a11": 5,
+            "b00": 1,
+            "b01": 1,
+            "b10": 2,
+            "b11": 5,
+            "late_switch": 4,
+            "pause": 242,
+            "reset": 6
+          },
+          "cycles": 559,
+          "hardware": {
+            "gates": {
+              "combinational": 56,
+              "ff": 11,
+              "mapped": "691d293251b166e04b55938dc1b391ee1c23ef7b93eee8d0e875b024f94712f9",
+              "source": "ddb9ede9a5ac4e1a14074000bee5c8abc2c6c622871b80462637ddc088c620aa",
+              "trace": "3f45301b2d762398c97eeeadbcdefd88db1d83568a375cd90245cca7d5798380"
+            },
+            "rtlil": {
+              "combinational": 80,
+              "ff": 11,
+              "mapped": "b91ee458fc737ca24b83c1090d4b428e37f86294605f6ffc535740c8cba91900",
+              "source": "f8f4cc3c66263426dda4331de3b9759cb58d7b20ba7898384cd560bdb8c106f5",
+              "trace": "3f45301b2d762398c97eeeadbcdefd88db1d83568a375cd90245cca7d5798380"
+            },
+            "sv": {
+              "combinational": 80,
+              "ff": 11,
+              "mapped": "453a3ac863a6acb6681f5dcfa748109079cf56b4119de39cd3a84992b35cfea7",
+              "source": "348b24a185ceb2f9eadeef70930c1daec7f6c66b0b926b9359df34429ad75007",
+              "trace": "3f45301b2d762398c97eeeadbcdefd88db1d83568a375cd90245cca7d5798380"
+            },
+            "v": {
+              "combinational": 80,
+              "ff": 11,
+              "mapped": "7eb6594458577d7f50dafbee9f1e338aa8f323f087207484a8effd7233946284",
+              "source": "c1888a3eea9efe5119fee6afd6087bb2be7e7561f61575c6269d74aece382f3e",
+              "trace": "3f45301b2d762398c97eeeadbcdefd88db1d83568a375cd90245cca7d5798380"
+            }
+          },
+          "nodes": 116,
+          "passed": true,
+          "trace": "e8d2a7b6802421572770bc674aede1277044ab060603b8ec5602fbf82c21995c",
+          "vectors": "032c6cb009893a7968e11651e4dddebd45548db9721f2c21c0608b2d4c34eda0"
+        },
+        "7": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 3,
+            "b00": 1,
+            "b01": 1,
+            "b10": 3,
+            "b11": 4,
+            "late_switch": 3,
+            "pause": 215,
+            "reset": 5
+          },
+          "cycles": 564,
+          "hardware": {
+            "gates": {
+              "combinational": 62,
+              "ff": 12,
+              "mapped": "43a526db98b0576a5efad36f2b4b1657d1ca744296aeb7bb02f9fc0d349f916a",
+              "source": "d3978114f080bfe70a4977f0fdcf8418875432b5ba52d4c175803383ecd8d940",
+              "trace": "474d546bdd76cc57e9207c8cea76911d5d05b8e16226aafe7fb08d147d071fef"
+            },
+            "rtlil": {
+              "combinational": 87,
+              "ff": 12,
+              "mapped": "0ac796b4a8bcd0f0562decc02378664f0cc4548530c32c53b1ed4230819a4da9",
+              "source": "aad505eb3b373457e6071b939a22998d11b20b7176b348fafee69e8e24221ed2",
+              "trace": "474d546bdd76cc57e9207c8cea76911d5d05b8e16226aafe7fb08d147d071fef"
+            },
+            "sv": {
+              "combinational": 87,
+              "ff": 12,
+              "mapped": "03f2ad92159780b1352f37e8d41800d3d24e9fbadeb2130b872539c59d75c73d",
+              "source": "03d84cafe462c42533ea054b218ece93d0c55aa077bf0fd28bffc7ca679ca734",
+              "trace": "474d546bdd76cc57e9207c8cea76911d5d05b8e16226aafe7fb08d147d071fef"
+            },
+            "v": {
+              "combinational": 87,
+              "ff": 12,
+              "mapped": "97958d861114a3511aa98b55ec32b5f636d9b6f89fb4fe9e1fd56c642487a684",
+              "source": "10edc64078e86aa90dc3a45072086a7c436bdf8d38c5f2fc32ca57548ef591ee",
+              "trace": "474d546bdd76cc57e9207c8cea76911d5d05b8e16226aafe7fb08d147d071fef"
+            }
+          },
+          "nodes": 116,
+          "passed": true,
+          "trace": "d9a93d5c6ab7bd1dfd5ceabb816198e04f17e4e2b46bf11a5a6ebac0aa716f43",
+          "vectors": "d48328bb016819936b9d9360444885cfe51cd6b4c993749098d987e998c999d6"
+        }
+      },
+      "elapsed_ns": 7614462150,
+      "extra": [],
+      "faults": {
+        "timing": {
+          "error": "DualFilter.xdl:11:24: E_MISMATCH: sample 8 phase=after signal=a expected=1 actual=0 inputs={\"en_a\":1,\"en_b\":1,\"fast_a\":0,\"fast_b\":0,\"raw_a\":1,\"raw_b\":1,\"rst\":0} in DualFilter {\"HOLD\": 6} (end column 30)",
+          "parameter": 6
+        },
+        "width": {
+          "error": "DualFilter.xdl:16:33: E_TYPE: expected Uint(3), got Uint(4) in DualFilter {\"HOLD\": 6} (end column 40)",
+          "parameter": 6
+        }
+      },
+      "files": {
+        "DualFilter.xdl": {
+          "added": 2,
+          "bytes": 804,
+          "removed": 2,
+          "sha256": "bdd816d3d22e08230ab76c2d31601913b02016f452d49af43857452c1b881cb7"
+        },
+        "Qualifier.xdl": {
+          "added": 5,
+          "bytes": 913,
+          "removed": 4,
+          "sha256": "8717d0e861efc9fc221adee99931498f7634ce94ad3f01b5d267209d68d362e4"
+        }
+      },
+      "passed": true,
+      "public": {
+        "diagnostic": "",
+        "exit": 0
+      },
+      "style": true,
+      "within_budget": true
+    },
+    "a-typed": {
+      "baseline": {
+        "diagnostic": "Qualifier.xdl:12:18: E_SYNTAX: expected =, got : at DualFilter.left (DualFilter.xdl:9:14) (end column 19)",
+        "exit": 1
+      },
+      "cases": {
+        "14": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 2,
+            "b00": 1,
+            "b01": 1,
+            "b10": 1,
+            "b11": 2,
+            "late_switch": 2,
+            "pause": 251,
+            "reset": 4
+          },
+          "cycles": 599,
+          "hardware": {
+            "gates": {
+              "combinational": 67,
+              "ff": 13,
+              "mapped": "28ecc947ea7120155f4d8956b0179fefbe3658e539844c1f97dc65e4bbd02dac",
+              "source": "2285f3b4a1198ed855e397d32f78aaf6c04fc2e6c6600d98412c8b3e5b55049b",
+              "trace": "3f5914711ccbfc1e3ec39d5a129632ff09fbe1e23dff98f49967a53c8706b56c"
+            },
+            "rtlil": {
+              "combinational": 97,
+              "ff": 13,
+              "mapped": "f8871dea535f49f3d0de0515d1af2b17669e7291bd7324b0179ff4fef5286a08",
+              "source": "7c13b5d43add7ef96f81c6e54fc942d1d919bbe3bf1562e6a3bab72749b141a0",
+              "trace": "3f5914711ccbfc1e3ec39d5a129632ff09fbe1e23dff98f49967a53c8706b56c"
+            },
+            "sv": {
+              "combinational": 97,
+              "ff": 13,
+              "mapped": "e0c8d18c4a2f73c253f2892bf5b0a2ca1f5e7aafa83df466c2c1d04b03b74860",
+              "source": "e9031067bfc006e44d2df42571cfa2a6c6ef756c60735c07fe9297b7b4cf8252",
+              "trace": "3f5914711ccbfc1e3ec39d5a129632ff09fbe1e23dff98f49967a53c8706b56c"
+            },
+            "v": {
+              "combinational": 97,
+              "ff": 13,
+              "mapped": "e2840eff758c683895f0569c927395d8e09ca54d551cf1329384cb28f25d1be3",
+              "source": "0a6ade3eb2a18c54da153bde536d15b821143afcab11b2590702e95e626d92e4",
+              "trace": "3f5914711ccbfc1e3ec39d5a129632ff09fbe1e23dff98f49967a53c8706b56c"
+            }
+          },
+          "nodes": 102,
+          "passed": true,
+          "trace": "40d72d445fd40a2ab8bb2b4a244f3dc14e534b48f9ab03d7508c035f5b597ee8",
+          "vectors": "b31abf53fa9cda77858f847af74d60a9f1198ac9bd8ae101b560abb24bdc0c4b"
+        },
+        "15": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 2,
+            "b00": 1,
+            "b01": 1,
+            "b10": 1,
+            "b11": 2,
+            "late_switch": 2,
+            "pause": 285,
+            "reset": 4
+          },
+          "cycles": 604,
+          "hardware": {
+            "gates": {
+              "combinational": 74,
+              "ff": 14,
+              "mapped": "448b655941edc32cf69b3d264da5f1d4f898f394da2dff088dc1889494571c28",
+              "source": "ed2dbe7519c0f9c48b6d35c97286723da451252791ef53e4344695a690a82bd0",
+              "trace": "5df8603156198e1cd641a824f084458b6d2979c3235b4eda8c3e04c4844c7549"
+            },
+            "rtlil": {
+              "combinational": 105,
+              "ff": 14,
+              "mapped": "b108d5b4103a3de3c325a0ce536b549dae65cd903bb916b9421ac0b4d38d1c2f",
+              "source": "4fb7ad62d9a94b45510a1e5bd7dd82b5898a0d495462db21a174ce6ae409ef83",
+              "trace": "5df8603156198e1cd641a824f084458b6d2979c3235b4eda8c3e04c4844c7549"
+            },
+            "sv": {
+              "combinational": 105,
+              "ff": 14,
+              "mapped": "53ee19de5098718e5f97d992e36c630dc7cd8aab5347431bdb745d96cb245c2d",
+              "source": "0a644d9cb3d294b20b9741d931cd84e07344eb3a3bab28f9e578d4bbed18ab6e",
+              "trace": "5df8603156198e1cd641a824f084458b6d2979c3235b4eda8c3e04c4844c7549"
+            },
+            "v": {
+              "combinational": 105,
+              "ff": 14,
+              "mapped": "74d0a3f0ee5718dde1801a5a6117f7bd6032a052167f37e3ba598a02c64db637",
+              "source": "7adb8a92ec7e47f15e7504e4d6ee776a361cd4dfe172594408a7f4072a5da67b",
+              "trace": "5df8603156198e1cd641a824f084458b6d2979c3235b4eda8c3e04c4844c7549"
+            }
+          },
+          "nodes": 102,
+          "passed": true,
+          "trace": "fbd1fcc514d33f607b175b190759f16646095aa398ae58e75d4924cb6972979b",
+          "vectors": "878097d41e14a08a2b3e5b7ada686a254c5e5ce7d18b0043f2443c0c00a17c6d"
+        },
+        "254": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 2,
+            "b00": 1,
+            "b01": 1,
+            "b10": 1,
+            "b11": 2,
+            "late_switch": 2,
+            "pause": 263,
+            "reset": 5
+          },
+          "cycles": 1799,
+          "hardware": {
+            "gates": {
+              "combinational": 110,
+              "ff": 21,
+              "mapped": "b4dd87dd6eb237b8c8946512f8faf179a3a0721513f75607aaae15f13fed3069",
+              "source": "ea57da888a687f37e88a5ba2b60280cde99ded1e030fcdcf6bd67a5abb964d58",
+              "trace": "202b938d57344d276031cdd10b6d9c41e33d54829c156956a850c4f5b518cd57"
+            },
+            "rtlil": {
+              "combinational": 166,
+              "ff": 21,
+              "mapped": "f45555909d4282278d4ad6e6d5b8665955456c0528953ae55bc4195b009c7b2f",
+              "source": "ae9012ff513f9f0564bfadb734a2372573b5a942367d224913fbc7596a945ad9",
+              "trace": "202b938d57344d276031cdd10b6d9c41e33d54829c156956a850c4f5b518cd57"
+            },
+            "sv": {
+              "combinational": 166,
+              "ff": 21,
+              "mapped": "a1361de2e1524a4f8b3a73b1909ca266cca145cc5407189eff7cf37178ca2512",
+              "source": "c0eb02729dbf49f1e708419ec6215c3f9b4ed95bf3de04975278c75f37d43d76",
+              "trace": "202b938d57344d276031cdd10b6d9c41e33d54829c156956a850c4f5b518cd57"
+            },
+            "v": {
+              "combinational": 166,
+              "ff": 21,
+              "mapped": "11bfa46adc63c7b34b98db9693c419521f95b93b79b36bacdfc02c6b5e8e2dd9",
+              "source": "d16e3eb7b831f25d383a0cb2377b4d0554623de016cf7d496574c257d1a3f5e9",
+              "trace": "202b938d57344d276031cdd10b6d9c41e33d54829c156956a850c4f5b518cd57"
+            }
+          },
+          "nodes": 102,
+          "passed": true,
+          "trace": "c2d50f6efb1aba4d37ba4dc773ae43e17871ff173806d6ab85191a4afa4883ac",
+          "vectors": "900be0132a78afdd072fde8c6f76f6a3af8ca87c8617b921a044e7b066adb161"
+        },
+        "255": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 2,
+            "b00": 1,
+            "b01": 1,
+            "b10": 1,
+            "b11": 2,
+            "late_switch": 2,
+            "pause": 261,
+            "reset": 2
+          },
+          "cycles": 1804,
+          "hardware": {
+            "gates": {
+              "combinational": 118,
+              "ff": 22,
+              "mapped": "af3ce1c3bd591ad245bf7d56567274f3ee8d2f1f6099dbf94d86cbffbdd2f987",
+              "source": "9a2ff1a4f1d0dd5962794bb597a54befed7a15ff7f0fe2f61c2ea206d9fb34d0",
+              "trace": "f91905d9543d3b391771888ebd4a270275469be6a881e5e63eae1a574aef4792"
+            },
+            "rtlil": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "98178d10ba71506ac87f58654ba52b4f180a7458406f60c25d331224d6e4f518",
+              "source": "da99dd37df3a91bf8a5de11800260e2a57c9da6965218b9da0890a0401947dfb",
+              "trace": "f91905d9543d3b391771888ebd4a270275469be6a881e5e63eae1a574aef4792"
+            },
+            "sv": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "b8743c66f078d032f6343f37950a4e27501de5cfcaf846c9371846a526f86a3b",
+              "source": "ee427379b699cc4d2d0b1fa970c1c5f53d86feb03a6d3f8956b24f9ddb24de77",
+              "trace": "f91905d9543d3b391771888ebd4a270275469be6a881e5e63eae1a574aef4792"
+            },
+            "v": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "c0aa71c567ccbb3b94e04d916d5523c65bb45738de1ada9ab66773369874ba64",
+              "source": "c0c544aae4fa4577855d28a5ac87099637b473a1f7e3100d4e9aa7455b320bd0",
+              "trace": "f91905d9543d3b391771888ebd4a270275469be6a881e5e63eae1a574aef4792"
+            }
+          },
+          "nodes": 102,
+          "passed": true,
+          "trace": "287b9369dfb98ce398ab61c71f7ec5da62d549b26b46e2b3f7c5d0812ea611a0",
+          "vectors": "db80184cc7b5717e0c7e9ed397644b3ff81153f56fe9d96243dfaaf33afa7949"
+        },
+        "256": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 2,
+            "b00": 1,
+            "b01": 1,
+            "b10": 1,
+            "b11": 2,
+            "late_switch": 2,
+            "pause": 289,
+            "reset": 6
+          },
+          "cycles": 1809,
+          "hardware": {
+            "gates": {
+              "combinational": 119,
+              "ff": 22,
+              "mapped": "e20e0cddc6d35c88773f428f81e0bcfd2e1564807dded40e3eda3b7139ae87a1",
+              "source": "380ae6c2e0fe5ca382b7970a2b82afc85c6804d6403f2f62e3c57ed4967db366",
+              "trace": "c8d44319dfe197cefb39783b81b886b96a5c8606801b89c15bede1b255c68356"
+            },
+            "rtlil": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "27663f3bf2817c2921185c12a6f93bee4d6ad16865cf6ad6bc10d56b35270f18",
+              "source": "d90d79201116e0bc1aac702eaa32b87fc26468fd4298f0966a13ba2fc0d5ea98",
+              "trace": "c8d44319dfe197cefb39783b81b886b96a5c8606801b89c15bede1b255c68356"
+            },
+            "sv": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "edcc72d68502c3889038bc0f4b91e1568592a98bdc9582b1eead42ae666de581",
+              "source": "7050a5f693c7aaaa97d28e38d8b257f5b4fcbe12126112033217ffefce326c52",
+              "trace": "c8d44319dfe197cefb39783b81b886b96a5c8606801b89c15bede1b255c68356"
+            },
+            "v": {
+              "combinational": 175,
+              "ff": 22,
+              "mapped": "ff4ad219c6b1c223f1834c3070ba40c3333af245d78c12194d9bfefa7ce5438d",
+              "source": "f364e221d259cdd4e946c05baa9370dc46f87efe2d8c4552f7804b934310cebe",
+              "trace": "c8d44319dfe197cefb39783b81b886b96a5c8606801b89c15bede1b255c68356"
+            }
+          },
+          "nodes": 102,
+          "passed": true,
+          "trace": "1601817878723f4c2d6203d650528de8e4cec74a938ec0a0ad811137a2904a09",
+          "vectors": "3014d313806fb4122861813350d97a691fcccf5969918117cf03a7fdb67c65ad"
+        },
+        "4": {
+          "coverage": {
+            "a00": 4,
+            "a01": 1,
+            "a10": 5,
+            "a11": 12,
+            "b00": 1,
+            "b01": 1,
+            "b10": 7,
+            "b11": 10,
+            "late_switch": 5,
+            "pause": 229,
+            "reset": 5
+          },
+          "cycles": 549,
+          "hardware": {
+            "gates": {
+              "combinational": 49,
+              "ff": 10,
+              "mapped": "00e7eabb9e633668f70d89f68405a36e89a21c388fbb373f19bdd1b061f59a23",
+              "source": "7f11788c3b5171d1e3ca8d24fbeed5fa9dcd5f3afe820fc852c3a4ccd5b6921a",
+              "trace": "77b606b8624c3a7399f5e868653e46b2e75d3dd510611b1e40e549ffc791ed1e"
+            },
+            "rtlil": {
+              "combinational": 67,
+              "ff": 10,
+              "mapped": "992476edc08bd84f98cb230b6405a0c1ff35ccb3f1c7dbea77fa835d187b6c00",
+              "source": "b66804e81649b92dd8d74a8c21593908a1bbfa07f2d8721c3fdb6797f12b2f2d",
+              "trace": "77b606b8624c3a7399f5e868653e46b2e75d3dd510611b1e40e549ffc791ed1e"
+            },
+            "sv": {
+              "combinational": 67,
+              "ff": 10,
+              "mapped": "c85a8ab027316a9fbb65bed7fa256e1c83fb05f9283bc7f27e11734f98cfd571",
+              "source": "cf3ae9130a38924c1a268ba0f6163ee58f4570c7f619bb9974eb4ed6c8db33a3",
+              "trace": "77b606b8624c3a7399f5e868653e46b2e75d3dd510611b1e40e549ffc791ed1e"
+            },
+            "v": {
+              "combinational": 67,
+              "ff": 10,
+              "mapped": "2c06c909352bd3cbb08e4a8417c9cb2abca31efd5ad999fd0b1fbd83833260fd",
+              "source": "f317af7e43c79b06c3d3dcaf917db235e2cfd433d9e82acc6eee0780bfcbed26",
+              "trace": "77b606b8624c3a7399f5e868653e46b2e75d3dd510611b1e40e549ffc791ed1e"
+            }
+          },
+          "nodes": 102,
+          "passed": true,
+          "trace": "d8a66359056ec2c384522becf53a78c80e5b890d38ee57de14dffc33614e0209",
+          "vectors": "d4b2aa8da05e09ce9d281d6dfd9b0bad606004a12cbf1531e5794b487de8f334"
+        },
+        "6": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 3,
+            "a11": 5,
+            "b00": 1,
+            "b01": 1,
+            "b10": 2,
+            "b11": 5,
+            "late_switch": 4,
+            "pause": 242,
+            "reset": 6
+          },
+          "cycles": 559,
+          "hardware": {
+            "gates": {
+              "combinational": 56,
+              "ff": 11,
+              "mapped": "5147e889131f382d58e5d0cdf845452920a483cecd027f161eff451bc17401e5",
+              "source": "4688224945055d34252426e0da3749d1538f63d460b16d16d9e3230018332dd2",
+              "trace": "3f45301b2d762398c97eeeadbcdefd88db1d83568a375cd90245cca7d5798380"
+            },
+            "rtlil": {
+              "combinational": 80,
+              "ff": 11,
+              "mapped": "08725945a1ff1e79da88d31460232973748c99f13e9f967436c874ab61962305",
+              "source": "0c48880478068f3cebdcf02ca502b89f69f9a673d2b9e07b5bdb9481ceb13fe5",
+              "trace": "3f45301b2d762398c97eeeadbcdefd88db1d83568a375cd90245cca7d5798380"
+            },
+            "sv": {
+              "combinational": 80,
+              "ff": 11,
+              "mapped": "748587b485a458060e365c2fbe8c6e32983fce71d45fc0041611fbb6dabdec28",
+              "source": "304fa309f4ef001c89a2a98c3a8c6482b83bb3063ec047c887e9eaa1aaf0aebd",
+              "trace": "3f45301b2d762398c97eeeadbcdefd88db1d83568a375cd90245cca7d5798380"
+            },
+            "v": {
+              "combinational": 80,
+              "ff": 11,
+              "mapped": "39acfa9d7ea6fc9949c19b8cb44a7506c4dd62769b7805c84c1d7d1839ce178f",
+              "source": "461cbc7004d57798552fd1019ee0e24710709ff670cde03f7457a254258d0f30",
+              "trace": "3f45301b2d762398c97eeeadbcdefd88db1d83568a375cd90245cca7d5798380"
+            }
+          },
+          "nodes": 102,
+          "passed": true,
+          "trace": "e8d2a7b6802421572770bc674aede1277044ab060603b8ec5602fbf82c21995c",
+          "vectors": "032c6cb009893a7968e11651e4dddebd45548db9721f2c21c0608b2d4c34eda0"
+        },
+        "7": {
+          "coverage": {
+            "a00": 1,
+            "a01": 1,
+            "a10": 1,
+            "a11": 3,
+            "b00": 1,
+            "b01": 1,
+            "b10": 3,
+            "b11": 4,
+            "late_switch": 3,
+            "pause": 215,
+            "reset": 5
+          },
+          "cycles": 564,
+          "hardware": {
+            "gates": {
+              "combinational": 62,
+              "ff": 12,
+              "mapped": "20d30bc9b52d358c626289d89f1ab1d25ebfe3a6597dc8282d0fe714fda2c8a0",
+              "source": "a20a4fa47f34f5e040d9e31324e651c24426f4c00cbed368297a903bcf35fd67",
+              "trace": "474d546bdd76cc57e9207c8cea76911d5d05b8e16226aafe7fb08d147d071fef"
+            },
+            "rtlil": {
+              "combinational": 87,
+              "ff": 12,
+              "mapped": "fe7167eefea86f9eedad36b980ab0f6c865da6fe0168408d8c29cef606d1ab1d",
+              "source": "073c1a507b27bfc0fc08138e4b6309504140c1557f2b87f61e654f2e9d9c2837",
+              "trace": "474d546bdd76cc57e9207c8cea76911d5d05b8e16226aafe7fb08d147d071fef"
+            },
+            "sv": {
+              "combinational": 87,
+              "ff": 12,
+              "mapped": "6da73fc4776abe738f52293f3afe5f829ff71afbdf4018bbbc0adf2b6df40ddb",
+              "source": "b30a45e0b207cf6f576e9a7c4897ca1e700e131b3e5289a7c976d79789835227",
+              "trace": "474d546bdd76cc57e9207c8cea76911d5d05b8e16226aafe7fb08d147d071fef"
+            },
+            "v": {
+              "combinational": 87,
+              "ff": 12,
+              "mapped": "56270824d2cb4aeeb816d4d3ace45bda864f2560c3dd3461af84a9c45ef3a189",
+              "source": "97bc2e2e85c80ce59f94bfe5c176138240a8037bb39b9db0a258f303e7e2119f",
+              "trace": "474d546bdd76cc57e9207c8cea76911d5d05b8e16226aafe7fb08d147d071fef"
+            }
+          },
+          "nodes": 102,
+          "passed": true,
+          "trace": "d9a93d5c6ab7bd1dfd5ceabb816198e04f17e4e2b46bf11a5a6ebac0aa716f43",
+          "vectors": "d48328bb016819936b9d9360444885cfe51cd6b4c993749098d987e998c999d6"
+        }
+      },
+      "elapsed_ns": 6059667984,
+      "extra": [],
+      "faults": {
+        "timing": {
+          "error": "DualFilter.xdl:11:24: E_MISMATCH: sample 8 phase=after signal=a expected=1 actual=0 inputs={\"en_a\":1,\"en_b\":1,\"fast_a\":0,\"fast_b\":0,\"raw_a\":1,\"raw_b\":1,\"rst\":0} in DualFilter {\"HOLD\": 6} (end column 30)",
+          "parameter": 6
+        },
+        "width": {
+          "error": "DualFilter.xdl:16:33: E_TYPE: expected Uint(3), got Uint(4) in DualFilter {\"HOLD\": 6} (end column 40)",
+          "parameter": 6
+        }
+      },
+      "files": {
+        "DualFilter.xdl": {
+          "added": 2,
+          "bytes": 804,
+          "removed": 2,
+          "sha256": "bdd816d3d22e08230ab76c2d31601913b02016f452d49af43857452c1b881cb7"
+        },
+        "Qualifier.xdl": {
+          "added": 5,
+          "bytes": 892,
+          "removed": 4,
+          "sha256": "73477467193bcf16273353b3a7931db16079e302aac4d56269286765041acf54"
+        }
+      },
+      "passed": true,
+      "public": {
+        "diagnostic": "",
+        "exit": 0
+      },
+      "style": true,
+      "within_budget": true
+    },
+    "b-plain": {
+      "baseline": {
+        "diagnostic": "",
+        "exit": 0
+      },
+      "cases": {
+        "14": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 323,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 19,
+              "ff": 24,
+              "mapped": "393775b3ef155b033e246a2ecad44425418abf9c488467dbd5df60f9add8ff50",
+              "source": "62acafb7c98dd0ab44d7f53ef76041a1054c0350006ce0ffb0cb2aee6cb87744",
+              "trace": "22ca4062b884b112e5b0f6108d7645a3754e7151ba4c69c23fd258feda08314e"
+            },
+            "rtlil": {
+              "combinational": 28,
+              "ff": 24,
+              "mapped": "2c0b21a6e9c061598003325564cb3f929619e58a0ce8daaeeba1d57c8b168172",
+              "source": "6158385b8350dcf2cb38ab817b96f760d6417aff0de98c1bfdf00c9bcd0b0b1d",
+              "trace": "22ca4062b884b112e5b0f6108d7645a3754e7151ba4c69c23fd258feda08314e"
+            },
+            "sv": {
+              "combinational": 28,
+              "ff": 24,
+              "mapped": "37458df2b24484dac06ac0f196b3be1e8bc32083a46d2608bd5ad138b00ab11e",
+              "source": "b1ad92d3035a729a44def472c09eff64b992f72fbd2425513b781d544347b888",
+              "trace": "22ca4062b884b112e5b0f6108d7645a3754e7151ba4c69c23fd258feda08314e"
+            },
+            "v": {
+              "combinational": 28,
+              "ff": 24,
+              "mapped": "39e483da57ff149b7e2c6bc9a5222ea1a259a36213c27d0bc34a77e131a53165",
+              "source": "e57f04cbf4ab6e7a2197277e8cf6abd932deb9a1fa2b09402350f2f69b2055ba",
+              "trace": "22ca4062b884b112e5b0f6108d7645a3754e7151ba4c69c23fd258feda08314e"
+            }
+          },
+          "nodes": 56,
+          "passed": true,
+          "trace": "e24a1b57057ad735b9a4091f09414260eabb5582219aaabf9c0c6d3e823cb0df",
+          "vectors": "5deaf8cbead5b35fd290f8d08ef7dde95281daff1e74d905e62e9d0356e43852"
+        },
+        "15": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 224,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 23,
+              "ff": 26,
+              "mapped": "489a2b6440d4d67aadfff1dfea808733bf384899afb3d134fc1c59f375c19234",
+              "source": "b2d0c8ec74a63286d7672865a573c6f260057ced148c9fdc31636115932ebe8d",
+              "trace": "e6de5574624125a7977f5646e6377285339821f0fb1c9e6583d565a042267231"
+            },
+            "rtlil": {
+              "combinational": 34,
+              "ff": 26,
+              "mapped": "623cb90db9d52387de017e443e3393ce3bf5959da9b4687db34cc7224fcff4ca",
+              "source": "2f8a3b983ad9d1dbf7c2a224dcf2d4f2debeb054ecf3a6223de64f3be8d018fe",
+              "trace": "e6de5574624125a7977f5646e6377285339821f0fb1c9e6583d565a042267231"
+            },
+            "sv": {
+              "combinational": 34,
+              "ff": 26,
+              "mapped": "dd041cb87e054285ad0019110b9e58befaeb063eb96d5b6f867cafd996b7f50a",
+              "source": "54f5fac08f36e24b25359d9dc79711907602f395109965804c55c3267ca4bb1c",
+              "trace": "e6de5574624125a7977f5646e6377285339821f0fb1c9e6583d565a042267231"
+            },
+            "v": {
+              "combinational": 34,
+              "ff": 26,
+              "mapped": "5e72cbcf4949f9f0517ca288f0f88579362c6e4bdfce08edbd6e7fea199d885e",
+              "source": "10b401af02782b554e684f5e0775fba5dff801950b580d59aec833321b2e0993",
+              "trace": "e6de5574624125a7977f5646e6377285339821f0fb1c9e6583d565a042267231"
+            }
+          },
+          "nodes": 56,
+          "passed": true,
+          "trace": "58cde4171430cceeacf9f38821cf8e9b8b6af49529612258ab1a251ccc71e4e1",
+          "vectors": "b70fc70c64b4ac32759ef0292c881a79dc703952b223af603d880dfeb9a09051"
+        },
+        "254": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 336,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 31,
+              "ff": 32,
+              "mapped": "f4bf7437d267cc3cea7e0978f26bfba3e282cb65450e6fb90e84a9d6a7a34dff",
+              "source": "0537a65def0387314476980934feb4ac861886bdd3a80024fd04415851ad3263",
+              "trace": "cf0f64ba69d4ec3a91842d7af83f6f05a8820a17fbd07d1a37fbbdb70593c7b1"
+            },
+            "rtlil": {
+              "combinational": 57,
+              "ff": 32,
+              "mapped": "707f745b7668014c06a4ad91d1e8ce5f9041a460f8386960a1fc2706a52ca488",
+              "source": "833c8c272aae51dca19500496a6e0d9e45eb1deadc752ddace95359fed6a3518",
+              "trace": "cf0f64ba69d4ec3a91842d7af83f6f05a8820a17fbd07d1a37fbbdb70593c7b1"
+            },
+            "sv": {
+              "combinational": 57,
+              "ff": 32,
+              "mapped": "fca010ec2ac2267ffa92dec6f8eeae913b69a869db0cee6f66d1686319d4711b",
+              "source": "d4c1cb7220fe9fd515a6b8c2e0c794889becc13caf9f4718e64c4f39d0f8345e",
+              "trace": "cf0f64ba69d4ec3a91842d7af83f6f05a8820a17fbd07d1a37fbbdb70593c7b1"
+            },
+            "v": {
+              "combinational": 57,
+              "ff": 32,
+              "mapped": "d6a55865acb22ca6cee5f418393b0232d2ba958568c96f22dc144e42ad987602",
+              "source": "fbe986bd64a7615f48da3b64c247245ef776bf5f33fc9609e461b4ceaa14087c",
+              "trace": "cf0f64ba69d4ec3a91842d7af83f6f05a8820a17fbd07d1a37fbbdb70593c7b1"
+            }
+          },
+          "nodes": 56,
+          "passed": true,
+          "trace": "d8beacd14622751bada60f4c72e6200b5705e1f0029f53033d29bad81ffcfe03",
+          "vectors": "12bd26c9939d403fdc4fd12fc1cecccb18bb6347aca066c1819587eddce8d039"
+        },
+        "255": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 254,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 35,
+              "ff": 34,
+              "mapped": "d8d3ff9519a05fc325872ac8ddebe9f6aeabdab0dae10d40067806764665c5fa",
+              "source": "6701f066773c7e4bf567b18067457758ce56a6dd092ee07c234a2bd894b5fc38",
+              "trace": "675c154040474ed3b43c085767f768d86c41648cfd395ae23df452a5cb2b8542"
+            },
+            "rtlil": {
+              "combinational": 63,
+              "ff": 34,
+              "mapped": "32cd3e8c74a8b37a31c7be30ed5f42ebb01b344d86feb21bb3d061f18e3bc814",
+              "source": "3e3a5b94c5822a79ab1d7c9909411754a17d4ac27b93ffa4b9e75bd96bfb4fac",
+              "trace": "675c154040474ed3b43c085767f768d86c41648cfd395ae23df452a5cb2b8542"
+            },
+            "sv": {
+              "combinational": 63,
+              "ff": 34,
+              "mapped": "e53a1f96f2b1c7cc68a07ce3e108dfb72cde0e70363d8fff2040269d34469a49",
+              "source": "1dd635a0bbec437640822b530025ecebff819a54e64898fa87b6a261ada5f9cf",
+              "trace": "675c154040474ed3b43c085767f768d86c41648cfd395ae23df452a5cb2b8542"
+            },
+            "v": {
+              "combinational": 63,
+              "ff": 34,
+              "mapped": "d4b1b625773837fd96a57609076e6e827c3b1a19c3e930bd05bc3e8f55c0b753",
+              "source": "c2f66b7ac687489ac512b17d68730a7107a27dff1a6c7faafc062843e4c4b877",
+              "trace": "675c154040474ed3b43c085767f768d86c41648cfd395ae23df452a5cb2b8542"
+            }
+          },
+          "nodes": 56,
+          "passed": true,
+          "trace": "00ed71b3be606e3356e56e9ce71f47ab9829ec41c631e635ac48188af9ab956c",
+          "vectors": "f59c2fb1bd4ae77d802cbded841ac038e73db61e7571a0f6e9b4c657d9cab5e1"
+        },
+        "256": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 235,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 34,
+              "ff": 34,
+              "mapped": "d570467a3cac173740e0e89ddadba6f6732f5be6dd3f15549f5d195a73b999c5",
+              "source": "c780928d9c96670bd3ef9d4c6e3156b9dbc8acaf0f73eecf1f77a05ce4c8ff31",
+              "trace": "c12e6353b81f7f205bb316af6d3293cb837362747c4f15496d7525115de3891b"
+            },
+            "rtlil": {
+              "combinational": 62,
+              "ff": 34,
+              "mapped": "4588a998be99634b5dc9682fbf53674ab2ea78fc67f450ff41d69da66d948db2",
+              "source": "8543863f78fc1ba20035ae6b75a5478c766a8ca976a2d1e8c650fd30fd67e3c8",
+              "trace": "c12e6353b81f7f205bb316af6d3293cb837362747c4f15496d7525115de3891b"
+            },
+            "sv": {
+              "combinational": 62,
+              "ff": 34,
+              "mapped": "ec281b8f6c9b979be1e1e132a9e1f1ab7a61d49559d420df97a994e7d022392b",
+              "source": "5079d33dc2a530f8d88c51024450ac605a95bb4933a338974ec2fd0da362dea6",
+              "trace": "c12e6353b81f7f205bb316af6d3293cb837362747c4f15496d7525115de3891b"
+            },
+            "v": {
+              "combinational": 62,
+              "ff": 34,
+              "mapped": "c25fca1a48d433fafa00cf70648e98a3c04488b8efd0a2e48898ee9d39a170b5",
+              "source": "ae7c2405ed22e6e4e5679ad8ac33bbd7f8276ee63e87d77a4a38cfd1cbdef94c",
+              "trace": "c12e6353b81f7f205bb316af6d3293cb837362747c4f15496d7525115de3891b"
+            }
+          },
+          "nodes": 56,
+          "passed": true,
+          "trace": "5b76e5635ab4f871fed0378b5ea6210532a988a322dd75333b5cc1bce3d16b9a",
+          "vectors": "702433ba524d7c1db4d0e0f86708981f175127df101ba0be2e92e5647ef4c900"
+        },
+        "4": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 245,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 16,
+              "ff": 22,
+              "mapped": "9ebd732372b480ba4e05712f45341c335639c414f4b845fe5330a0a51ce9e9d9",
+              "source": "cf5f5b913a6fa9833659491286a2e05fee4ac82e5662266a32823e2bbe25d6a7",
+              "trace": "3fe5528f56b5bb312e3883810ab7938d5df0333dfa9b8ae28ae211693e034584"
+            },
+            "rtlil": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "82eb10a40cf3458e01af2cb8da1be43289e522e0f26ebe7fbe09c126cf4ae006",
+              "source": "7f04984a8f5429de0eeebb22ebce7e0dde1dc1146edc3807e02069fa2d77753a",
+              "trace": "3fe5528f56b5bb312e3883810ab7938d5df0333dfa9b8ae28ae211693e034584"
+            },
+            "sv": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "31153601f6f852bce94490b62003dbacde5fbfb67131bc8710a801a7fa932d73",
+              "source": "0caa17f21dc46089acf46e3041cfcb834f0f8b7b7c317b60caa8069ad6403127",
+              "trace": "3fe5528f56b5bb312e3883810ab7938d5df0333dfa9b8ae28ae211693e034584"
+            },
+            "v": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "e2ca968fbfacca87c98e57de2c07c897b508a1e70a36b91a7a988e7c91ac31f2",
+              "source": "e22b0c4875d76cb0101ad875f1452051b87d7e9474ba2798e1868df7fb308be5",
+              "trace": "3fe5528f56b5bb312e3883810ab7938d5df0333dfa9b8ae28ae211693e034584"
+            }
+          },
+          "nodes": 56,
+          "passed": true,
+          "trace": "7a283ac4241987071da739f6f5a505141536d4a66a6191d2673c8802a18db218",
+          "vectors": "033b383ca6817b027bc5e6afe3c6f4fdd9c6a5e70151a3d4f3446646cc7dce6f"
+        },
+        "6": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 298,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 16,
+              "ff": 22,
+              "mapped": "5275d6bbcda06403fdeb6a3d8b71b580abde9d1b4dd6bea0434e6efcf783e022",
+              "source": "a9296943bc1f8fa8b8d5edeb7ef2eadaef7eb725c7d6df6093e7b59a2e1e05c4",
+              "trace": "014c50856ccbb497829929a35f7c39105f440848c382e60819e01c6f5291d1c7"
+            },
+            "rtlil": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "c4415f37ce1711cd7801039dfbb055130b957b8dbac0c5baeda6bad307cf28cf",
+              "source": "0b6d69cf6a222877a32610920cb17439e6e02671594f90b4a4a36a80fe4b851c",
+              "trace": "014c50856ccbb497829929a35f7c39105f440848c382e60819e01c6f5291d1c7"
+            },
+            "sv": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "b446f5e258149fddd87383c3279b483707c891a80dd5641e54a7b8ae5c0b7d2b",
+              "source": "273689d3e04e0e89ea796c4083c636789c86c4e367a36cad582a278e946f5a4b",
+              "trace": "014c50856ccbb497829929a35f7c39105f440848c382e60819e01c6f5291d1c7"
+            },
+            "v": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "e313220b97ec6c077018c09660814909a713e03048deb04ab5cb2bd4dfcea7ba",
+              "source": "c654a8b421e6aefede0a86d6190cd32abec77b21361f02101fe629837b0b2261",
+              "trace": "014c50856ccbb497829929a35f7c39105f440848c382e60819e01c6f5291d1c7"
+            }
+          },
+          "nodes": 56,
+          "passed": true,
+          "trace": "6cef6250aea994b0ca02397dea2c1a9f3a3aaffa919025f3324a8bd2e6fb9e8c",
+          "vectors": "a0d7b8c53fcdfd806bbc6f2ff7ecba1bf6553225d3ef368d274428bb519dc74e"
+        },
+        "7": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 215,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 20,
+              "ff": 24,
+              "mapped": "977a7baae6501fe0f02eea40e2bbbcc3a3f19504006962193a10bd6521c8e438",
+              "source": "55e897c0c4387be9fc705f7cd9617b0f8c78fd92bdcb7f50da22e102875e2b5b",
+              "trace": "ba51fe517f4a2be425bf15be60ca3485801976e60681a0e8f115f42de9f1a524"
+            },
+            "rtlil": {
+              "combinational": 29,
+              "ff": 24,
+              "mapped": "03893bf3066824c83c17327e8380181ebc3a5ea321d00da5f81c14b8d86ebd28",
+              "source": "388bc122ea2dee7f2a22beb81b5a40ccef78e6ff4409ea66ed0944d5f3333dbf",
+              "trace": "ba51fe517f4a2be425bf15be60ca3485801976e60681a0e8f115f42de9f1a524"
+            },
+            "sv": {
+              "combinational": 29,
+              "ff": 24,
+              "mapped": "9b740731b686942f4754fbefcf120d38165c5f4ead1e8a6d25f05182de3b2c64",
+              "source": "46a8a5ab99ab9a0a9ac3b33a2e83b9c010bdc302310a754f9a4463e734f06b4e",
+              "trace": "ba51fe517f4a2be425bf15be60ca3485801976e60681a0e8f115f42de9f1a524"
+            },
+            "v": {
+              "combinational": 29,
+              "ff": 24,
+              "mapped": "55202ba055896af731be978e423e5d242c8c53d58aadb6d14c721167ab104391",
+              "source": "9ad6e1f9031f43a1abc0b2db4f2a74418a9b8b5fe387df08a9a33eb2e5555b42",
+              "trace": "ba51fe517f4a2be425bf15be60ca3485801976e60681a0e8f115f42de9f1a524"
+            }
+          },
+          "nodes": 56,
+          "passed": true,
+          "trace": "a3a2d948b355c15f35c99aee43881a7ee830658868d146101b760b371ccb6fd0",
+          "vectors": "d0b0ec13cb8fbe2baa29741baf0a02a2c952cce6dc9d42a68fc4af8e7d1f26f6"
+        }
+      },
+      "elapsed_ns": 6754813789,
+      "extra": [],
+      "faults": {
+        "timing": {
+          "error": "Charge.xdl:34:24: E_MISMATCH: sample 3 phase=after signal=billed expected=15 actual=9 inputs={\"amount\":9,\"flush\":0,\"rst\":0,\"rush\":0,\"special\":1,\"ticket\":2,\"valid\":1} in Charge {\"BASE\": 7} (end column 31)",
+          "parameter": 7
+        },
+        "width": {
+          "error": "Charge.xdl:30:31: E_TYPE: expected Uint(4), got Uint(5) in Charge {\"BASE\": 7} (end column 32)",
+          "parameter": 7
+        }
+      },
+      "files": {
+        "Charge.xdl": {
+          "added": 4,
+          "bytes": 1364,
+          "removed": 1,
+          "sha256": "d878fec9648935a31e9dcd09a1b19b1dca99e646a52a739e3a018dcfd0172c3a"
+        }
+      },
+      "passed": true,
+      "public": {
+        "diagnostic": "",
+        "exit": 0
+      },
+      "style": true,
+      "within_budget": true
+    },
+    "b-typed": {
+      "baseline": {
+        "diagnostic": "Charge.xdl:20:16: E_SYNTAX: expected =, got : (end column 17)",
+        "exit": 1
+      },
+      "cases": {
+        "14": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 323,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 19,
+              "ff": 24,
+              "mapped": "e78aa1e086449e701a7e1f113c264bf211fcd1622aaffe9c118aad07ebbc1f07",
+              "source": "e91faf60c3c727243cb03aeb788990541218d11616d3bc55a09a5987ea2f9a5f",
+              "trace": "22ca4062b884b112e5b0f6108d7645a3754e7151ba4c69c23fd258feda08314e"
+            },
+            "rtlil": {
+              "combinational": 28,
+              "ff": 24,
+              "mapped": "a55773b218d79532400c2c6906059e2440fc52f6c610df64cf6be7ca87cfd17e",
+              "source": "603e9a8cc01e71a38688b8a675a71c514d3f64ffb0f8e9f172bcee7bfff4e7c3",
+              "trace": "22ca4062b884b112e5b0f6108d7645a3754e7151ba4c69c23fd258feda08314e"
+            },
+            "sv": {
+              "combinational": 28,
+              "ff": 24,
+              "mapped": "8a508a6bfe7815fb4c19126523e63b60972aa9185a6e458dbf700596d36d7dff",
+              "source": "d0d93d479d7de74b772f1c9f00fe5690705d9aa23c92167b43404ff0f6268971",
+              "trace": "22ca4062b884b112e5b0f6108d7645a3754e7151ba4c69c23fd258feda08314e"
+            },
+            "v": {
+              "combinational": 28,
+              "ff": 24,
+              "mapped": "567805556fb1558cd01e0c64c4a8818d2d8d169e1877cb430f351dd517e05782",
+              "source": "632a39aab31a8669bb956600ef8d7d14f899903b7df9ada7b152d92660b61e43",
+              "trace": "22ca4062b884b112e5b0f6108d7645a3754e7151ba4c69c23fd258feda08314e"
+            }
+          },
+          "nodes": 49,
+          "passed": true,
+          "trace": "e24a1b57057ad735b9a4091f09414260eabb5582219aaabf9c0c6d3e823cb0df",
+          "vectors": "5deaf8cbead5b35fd290f8d08ef7dde95281daff1e74d905e62e9d0356e43852"
+        },
+        "15": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 224,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 23,
+              "ff": 26,
+              "mapped": "ec098b9f0f552fface5d8727708460597f85dc34bbc00aac5e896957ee9aa051",
+              "source": "e605c0433e8bf0a9e888b61a20a0f958fb316050e15d044924ae875565686fc7",
+              "trace": "e6de5574624125a7977f5646e6377285339821f0fb1c9e6583d565a042267231"
+            },
+            "rtlil": {
+              "combinational": 34,
+              "ff": 26,
+              "mapped": "3b8e6150428d47f8f4384f75a7fa8868e0a96ed41caa475985ccff14ead7ef57",
+              "source": "cde5dba9ac1afafccb5ca4a757467f418a0124ddcff1ab2379185c7666741de2",
+              "trace": "e6de5574624125a7977f5646e6377285339821f0fb1c9e6583d565a042267231"
+            },
+            "sv": {
+              "combinational": 34,
+              "ff": 26,
+              "mapped": "27536128c61115f4769e8bbbaede96d8e55eb74cda4379890c9f21ab01bd3f58",
+              "source": "36e1d9c5f2a08d765091ff42bb8eed921eddcfe7ee8ba7861e4ec82799aad38a",
+              "trace": "e6de5574624125a7977f5646e6377285339821f0fb1c9e6583d565a042267231"
+            },
+            "v": {
+              "combinational": 34,
+              "ff": 26,
+              "mapped": "1b26eaf04af7fba9d53b889f5e0146b493f2a3de6ec8e534a36999db14d01a1b",
+              "source": "14eab717e65b3ff8b93eba79a030d1fde5e7efe470b7344183dc6118c8e9ec15",
+              "trace": "e6de5574624125a7977f5646e6377285339821f0fb1c9e6583d565a042267231"
+            }
+          },
+          "nodes": 49,
+          "passed": true,
+          "trace": "58cde4171430cceeacf9f38821cf8e9b8b6af49529612258ab1a251ccc71e4e1",
+          "vectors": "b70fc70c64b4ac32759ef0292c881a79dc703952b223af603d880dfeb9a09051"
+        },
+        "254": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 336,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 31,
+              "ff": 32,
+              "mapped": "0e947fea47cc56b3e3620d7e75e305511d24abd7180ddfa4607dba56b2a089f7",
+              "source": "6d7c1b23e2f104d573861968523215c76f4064ed534896044e6b832a31ae9678",
+              "trace": "cf0f64ba69d4ec3a91842d7af83f6f05a8820a17fbd07d1a37fbbdb70593c7b1"
+            },
+            "rtlil": {
+              "combinational": 57,
+              "ff": 32,
+              "mapped": "eba042bd8dae095c09c61cc97174f48945fa82f5c28de322c1f9fc9a99a850ea",
+              "source": "9eeedc4642f6250eb57250d3753cd5c129cdf2d3cab9fa150b23295d4075aad3",
+              "trace": "cf0f64ba69d4ec3a91842d7af83f6f05a8820a17fbd07d1a37fbbdb70593c7b1"
+            },
+            "sv": {
+              "combinational": 57,
+              "ff": 32,
+              "mapped": "7c3c54da27db8ae6e2a34e3e6acbd26bba26c367090a8920dabd6a8a68371481",
+              "source": "74b844ccd334446e99e6907fa529e548a6964ce1e95ae14b35b68b01866746a6",
+              "trace": "cf0f64ba69d4ec3a91842d7af83f6f05a8820a17fbd07d1a37fbbdb70593c7b1"
+            },
+            "v": {
+              "combinational": 57,
+              "ff": 32,
+              "mapped": "690c360eb57632b17895b57c1bd751ef9fb7325e00ef5cace911e60edf0120b9",
+              "source": "b10f488301789cb200ce92aa94e818a64abb6c5cc29d7a9caa96f1196f582b9b",
+              "trace": "cf0f64ba69d4ec3a91842d7af83f6f05a8820a17fbd07d1a37fbbdb70593c7b1"
+            }
+          },
+          "nodes": 49,
+          "passed": true,
+          "trace": "d8beacd14622751bada60f4c72e6200b5705e1f0029f53033d29bad81ffcfe03",
+          "vectors": "12bd26c9939d403fdc4fd12fc1cecccb18bb6347aca066c1819587eddce8d039"
+        },
+        "255": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 254,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 35,
+              "ff": 34,
+              "mapped": "cd3587973941b346063a5da716597a4a2780914320a0a6960de0518b39e50dc4",
+              "source": "7fde346cc351360620fe923cf0e2e169104d2f2c201dcb81813ce27c8efd73ac",
+              "trace": "675c154040474ed3b43c085767f768d86c41648cfd395ae23df452a5cb2b8542"
+            },
+            "rtlil": {
+              "combinational": 63,
+              "ff": 34,
+              "mapped": "bede5c9f2824a4c1650f96f591a827111d3183e5756bd08fec51f1fd769c522f",
+              "source": "d3e1ef1de0bc47a3037043abcfd429ee35fd0541e00218f95d66a01aa37ea084",
+              "trace": "675c154040474ed3b43c085767f768d86c41648cfd395ae23df452a5cb2b8542"
+            },
+            "sv": {
+              "combinational": 63,
+              "ff": 34,
+              "mapped": "0376f86eb1b0fcdd80225993ffdeb5adcbd2396eb769e3cf91e6a161238a9c49",
+              "source": "5bac7165c894cd63c5ff72ad349f425b1dd64d6751ad503cfca258c533916b94",
+              "trace": "675c154040474ed3b43c085767f768d86c41648cfd395ae23df452a5cb2b8542"
+            },
+            "v": {
+              "combinational": 63,
+              "ff": 34,
+              "mapped": "5f6ab005ea4f199529e44680d7d3b1decb573adc0d9abd01d8be896d1c8e448c",
+              "source": "5333107345c46e2bc3508258d1d970d6f18b0e10e142a51a59cb2798847632e9",
+              "trace": "675c154040474ed3b43c085767f768d86c41648cfd395ae23df452a5cb2b8542"
+            }
+          },
+          "nodes": 49,
+          "passed": true,
+          "trace": "00ed71b3be606e3356e56e9ce71f47ab9829ec41c631e635ac48188af9ab956c",
+          "vectors": "f59c2fb1bd4ae77d802cbded841ac038e73db61e7571a0f6e9b4c657d9cab5e1"
+        },
+        "256": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 235,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 34,
+              "ff": 34,
+              "mapped": "7e03155bc51ff8beaf672d1010568c9d1ae40c30af03cc3ba5d8d03788620c4e",
+              "source": "aa2dc362e3350526d282aa9d071b3863ad2523ac3afda4b4fee0a08cdfdb0ca1",
+              "trace": "c12e6353b81f7f205bb316af6d3293cb837362747c4f15496d7525115de3891b"
+            },
+            "rtlil": {
+              "combinational": 62,
+              "ff": 34,
+              "mapped": "0f3328de42747a8a26442494dd9552635577c5506944215206565cd6ff57c192",
+              "source": "fd5bab4edb82ab5f61c7650db9c6de15f6668c15e4b2c6fab6789f3437961044",
+              "trace": "c12e6353b81f7f205bb316af6d3293cb837362747c4f15496d7525115de3891b"
+            },
+            "sv": {
+              "combinational": 62,
+              "ff": 34,
+              "mapped": "48f73057a20f6cf1498f4efb71940fd0da5cfe4a51a71e6f57120b43069b345b",
+              "source": "db0b63003597ee0699353188a7d8d87ef2aa4c76364192ee7ce34f016a17b6d8",
+              "trace": "c12e6353b81f7f205bb316af6d3293cb837362747c4f15496d7525115de3891b"
+            },
+            "v": {
+              "combinational": 62,
+              "ff": 34,
+              "mapped": "76a82809589ac28563efc5e5f561723340ca47ef909e94c56ca599b49568e387",
+              "source": "4798a7ec3b14107fdf51568cfe70d23cd6ecc72037ae88d76e2e5dad06bebf1a",
+              "trace": "c12e6353b81f7f205bb316af6d3293cb837362747c4f15496d7525115de3891b"
+            }
+          },
+          "nodes": 49,
+          "passed": true,
+          "trace": "5b76e5635ab4f871fed0378b5ea6210532a988a322dd75333b5cc1bce3d16b9a",
+          "vectors": "702433ba524d7c1db4d0e0f86708981f175127df101ba0be2e92e5647ef4c900"
+        },
+        "4": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 245,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 16,
+              "ff": 22,
+              "mapped": "ee5b4df36a130862802f97dc95be0d17e0a5210c11fc4d36540f95841a6a7f78",
+              "source": "16ad3cfd23e0dc852902fbbb591cbb1668c088a51b56c86cc2c7a20a9a811029",
+              "trace": "3fe5528f56b5bb312e3883810ab7938d5df0333dfa9b8ae28ae211693e034584"
+            },
+            "rtlil": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "1adc61513b8b6fadacc07c65b0a124d985e8d4e156d6f0dedfeee9f4b3f9326f",
+              "source": "8176c9e777dd545661ba1be151dc9277c467ba6c43933476788e3dcc05ec7f1d",
+              "trace": "3fe5528f56b5bb312e3883810ab7938d5df0333dfa9b8ae28ae211693e034584"
+            },
+            "sv": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "993fb98d01c01b4f1e30ee1f3ec398f03e6f1275acfe30926257444ddbf75294",
+              "source": "86d9a038a5ebc8b23ea12a2f64afda7e9b2876ecac324ce3a21be00cb9867398",
+              "trace": "3fe5528f56b5bb312e3883810ab7938d5df0333dfa9b8ae28ae211693e034584"
+            },
+            "v": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "81c7abd34426516c55bbcf6202e69da0ca0aebcab54f35404c7ca4aef5dd0802",
+              "source": "6c0b98800726b36684d41b6512319763be93326be0e84ebc01c2b74d496ede17",
+              "trace": "3fe5528f56b5bb312e3883810ab7938d5df0333dfa9b8ae28ae211693e034584"
+            }
+          },
+          "nodes": 49,
+          "passed": true,
+          "trace": "7a283ac4241987071da739f6f5a505141536d4a66a6191d2673c8802a18db218",
+          "vectors": "033b383ca6817b027bc5e6afe3c6f4fdd9c6a5e70151a3d4f3446646cc7dce6f"
+        },
+        "6": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 298,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 16,
+              "ff": 22,
+              "mapped": "fc5b7b509695868ecc5bff2c09170dca61623842ea90c910242003537e303c6c",
+              "source": "b251889df2c74c2f564b4eb4f781305fbe2b61f4cd763746933006026d82777b",
+              "trace": "014c50856ccbb497829929a35f7c39105f440848c382e60819e01c6f5291d1c7"
+            },
+            "rtlil": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "d3e2ca387a062a4926baa4515398b45cad45da5e09f30cdfb1ff37c1c12ea198",
+              "source": "fb54ecceb7c0787c94d84b49c2ef9bc89e9a01cf9a7abf35098cf30edbd42cef",
+              "trace": "014c50856ccbb497829929a35f7c39105f440848c382e60819e01c6f5291d1c7"
+            },
+            "sv": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "9f55a0dd62296411728dfacef8faa2893924c7c634c866164a8267162e6a0dec",
+              "source": "f0d58294acd8b37c62ebeae195428051fe0c3492be1725cb72673e4ecc93c2eb",
+              "trace": "014c50856ccbb497829929a35f7c39105f440848c382e60819e01c6f5291d1c7"
+            },
+            "v": {
+              "combinational": 20,
+              "ff": 22,
+              "mapped": "ed316d8f11c984a859d24925a5256696b421fad24b0c91eba649f070c15cf47a",
+              "source": "170a15a80732927cd17b410ec3841cff010f699b227680dbf1e1f37e90e6ebaa",
+              "trace": "014c50856ccbb497829929a35f7c39105f440848c382e60819e01c6f5291d1c7"
+            }
+          },
+          "nodes": 49,
+          "passed": true,
+          "trace": "6cef6250aea994b0ca02397dea2c1a9f3a3aaffa919025f3324a8bd2e6fb9e8c",
+          "vectors": "a0d7b8c53fcdfd806bbc6f2ff7ecba1bf6553225d3ef368d274428bb519dc74e"
+        },
+        "7": {
+          "coverage": {
+            "cancel": 11,
+            "carry": 215,
+            "class00": 102,
+            "class01": 102,
+            "class10": 101,
+            "class11": 104,
+            "empty": 103,
+            "opposite": 409,
+            "reset": 2
+          },
+          "cycles": 512,
+          "hardware": {
+            "gates": {
+              "combinational": 20,
+              "ff": 24,
+              "mapped": "96b10cf540c956e55d258a43a269d497c2c46e06275e48987fe1644885aacd8c",
+              "source": "d7099d9057810e415aa86aea09f9b1727343195b8ec62654729ffc3ea10cecad",
+              "trace": "ba51fe517f4a2be425bf15be60ca3485801976e60681a0e8f115f42de9f1a524"
+            },
+            "rtlil": {
+              "combinational": 29,
+              "ff": 24,
+              "mapped": "d93657e24786a7858b4d9145780aef580da186a60c0d563b8f1e13b795b58409",
+              "source": "81504dccfe5a3d193e3d5d9e3eb23f6c27e50f317a918bd63db5307b886d9f86",
+              "trace": "ba51fe517f4a2be425bf15be60ca3485801976e60681a0e8f115f42de9f1a524"
+            },
+            "sv": {
+              "combinational": 29,
+              "ff": 24,
+              "mapped": "c0a3fbc056e58efff73b5b56f546435b55af289ddb65dab202571fa226bfd9a0",
+              "source": "b050c476237429d0e1d92e47db8a6f88dc7fc01ad9df51dffd2bf372ef8bf9c7",
+              "trace": "ba51fe517f4a2be425bf15be60ca3485801976e60681a0e8f115f42de9f1a524"
+            },
+            "v": {
+              "combinational": 29,
+              "ff": 24,
+              "mapped": "1b51f094dcdeecd655e2443c78b641cf66d4e08988315e84e4c65525ac153583",
+              "source": "58279513a0b32b21b544ab3b44eaac13965867f19048b8877ba000cd22d431bb",
+              "trace": "ba51fe517f4a2be425bf15be60ca3485801976e60681a0e8f115f42de9f1a524"
+            }
+          },
+          "nodes": 49,
+          "passed": true,
+          "trace": "a3a2d948b355c15f35c99aee43881a7ee830658868d146101b760b371ccb6fd0",
+          "vectors": "d0b0ec13cb8fbe2baa29741baf0a02a2c952cce6dc9d42a68fc4af8e7d1f26f6"
+        }
+      },
+      "elapsed_ns": 5088417548,
+      "extra": [],
+      "faults": {
+        "timing": {
+          "error": "Charge.xdl:33:24: E_MISMATCH: sample 3 phase=after signal=billed expected=15 actual=9 inputs={\"amount\":9,\"flush\":0,\"rst\":0,\"rush\":0,\"special\":1,\"ticket\":2,\"valid\":1} in Charge {\"BASE\": 7} (end column 31)",
+          "parameter": 7
+        },
+        "width": {
+          "error": "Charge.xdl:29:31: E_TYPE: expected Uint(4), got Uint(5) in Charge {\"BASE\": 7} (end column 32)",
+          "parameter": 7
+        }
+      },
+      "files": {
+        "Charge.xdl": {
+          "added": 4,
+          "bytes": 1342,
+          "removed": 1,
+          "sha256": "582a58fc10ed09bce04da7ca68fa6c9137e2fbd0a070da527e5988900cc6297f"
+        }
+      },
+      "passed": true,
+      "public": {
+        "diagnostic": "",
+        "exit": 0
+      },
+      "style": true,
+      "within_budget": true
+    }
+  },
+  "compilers": {
+    "candidate": "b932ec335bf3a851a5368f0d165abaf86267951bc645b145b648e7f6729e3d56",
+    "plain": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947"
+  },
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
