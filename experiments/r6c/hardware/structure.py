@@ -37,6 +37,10 @@ def links(top, cpu):
     same(wires["cpu"], "wdata", wires["bridge"], "req_data")
     same(wires["cpu"], "rdata", wires["bridge"], "rsp_data")
     same(wires["dma"], "irq", wires["cpu"], "meip")
+    same(wires["cpu"], "rd_data", ports, "rd_data")
+    same(wires["shared"], "rd_data", ports, "mem_rd_data")
+    if ports["rd_data"] == ports["mem_rd_data"]:
+        raise ValueError("architectural and physical reads cannot share a probe")
     # Yosys identifiers are local to each module. Start again inside the CPU.
     same(cpu["cells"]["csr"]["connections"], "meip", {"meip": cpu["ports"]["meip"]["bits"]}, "meip")
 
@@ -53,7 +57,7 @@ def size(graph):
 def inventory(modules, case, core, profile, target):
     check_hierarchy(modules, case.graph, netlist=True)
     check_ports(modules[TOP], case.ports.inputs, case.ports.outputs)
-    roots = dict(cpu=CORES[core], bridge="AxiBridge", dma="DmaCopy", control="DmaControl",
+    roots = dict(cpu=CORES[core], bridge="AxiBridge$CLEAR_WORD$1025", dma="DmaCopy", control="DmaControl",
                  boot="BootRom", shared="SharedRam")
     if not roots.items() <= case.graph[TOP].items():
         raise ValueError(f"wrong top-level instance graph: {case.graph[TOP]}")

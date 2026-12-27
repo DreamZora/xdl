@@ -54,7 +54,8 @@ def inputs(work, case, core, profile):
     if (checked["scratch"] != transfers["scratch"] or checked["scratch"] != program["scratch"]
             or bool(program["overlap"]) != (core == "pipe")):
         raise ValueError("inconsistent scratch count or core type")
-    return dict(samples=case.samples, scan=DEPTH, output_bits=sum(case.ports.outputs.values()),
+    return dict(samples=case.samples, scan=DEPTH, outputs=len(case.ports.outputs),
+                output_bits=sum(case.ports.outputs.values()),
                 vectors_sha256=digest(work/"vectors.jsonl"), cpu=program,
                 collisions=transfers["collisions"], commands=transfers["commands"], **checked)
 
@@ -98,7 +99,7 @@ def differences(projects):
 
 
 def review(report, compiler=None):
-    from ..system import prepare
+    from ..system import DEFAULT, prepare
     if set(report["projects"]) != set(NAMES) or set(report["inputs"]) != set(NAMES):
         raise ValueError("need both cores and all three profiles")
     tools = report["tools"]
@@ -112,7 +113,7 @@ def review(report, compiler=None):
             raise ValueError(f"{name}: incomplete hardware paths")
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            case = prepare(work, core, profile)
+            case = prepare(work, core, profile, compiler=compiler or DEFAULT)
             if report["inputs"][name] != inputs(work, case, core, profile):
                 raise ValueError(f"{name}: changed stimulus or final scan")
             for t, record in results.items():

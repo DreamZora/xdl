@@ -22,6 +22,9 @@ def project():
     nodes["cpu"].update(wdata=[90], rdata=[91], meip=[92])
     nodes["bridge"].update(req_data=[90], rsp_data=[91])
     nodes["dma"]["irq"] = [92]
+    ports.update(rd_data=dict(bits=[93]), mem_rd_data=dict(bits=[94]))
+    nodes["cpu"]["rd_data"] = [93]
+    nodes["shared"]["rd_data"] = [94]
     return (dict(ports=ports, cells={k: dict(connections=v) for k, v in nodes.items()}),
             dict(ports=dict(meip=dict(bits=[19])), cells=dict(csr=dict(connections=dict(meip=[19])))))
 
@@ -45,6 +48,13 @@ class Connections(unittest.TestCase):
         pins = top["cells"]["shared"]["connections"]
         pins["d_wdata"] = pins["d_wdata"][::-1]
         with self.assertRaisesRegex(ValueError, "wdata"):
+            links(top, cpu)
+
+    def test_cpu_and_shared_ram_must_not_share_an_observer(self):
+        top, cpu = project()
+        top["cells"]["cpu"]["connections"]["rd_data"] = [94]
+        top["ports"]["rd_data"]["bits"] = [94]
+        with self.assertRaisesRegex(ValueError, "share a probe"):
             links(top, cpu)
 
     def test_expanded_instance_count(self):
