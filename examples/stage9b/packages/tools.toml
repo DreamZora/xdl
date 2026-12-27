@@ -7,3 +7,4 @@ version = "1.0.0"
 iverilog = "12.0"
 yosys = "0.52"
 defines = ["NO_ICE40_DEFAULT_ASSIGNMENTS"]
+lut_cell = "SB_LUT4"
