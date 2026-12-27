@@ -1,0 +1,55 @@
+from hashlib import sha256
+import unittest
+
+from ...baselines.runner import interface, vectors_text
+from .. import targets
+from . import A, B, Access, FIRST, VECTORS, rows, schedule
+
+
+class Timeline(unittest.TestCase):
+    def test_frozen(self):
+        trace = list(rows())
+        vectors = vectors_text(interface(targets, trace))
+        self.assertEqual(sha256(vectors.encode()).hexdigest(), VECTORS)
+        for n, phase, pin, want, got in FIRST.values():
+            self.assertEqual(trace[n-1][1 if phase == "after" else 2][pin], want)
+            self.assertNotEqual(want, got)
+
+    def test_overlap(self):
+        trace = list(rows())
+        self.assertEqual([row[0]["haddr"] for row in trace[3:6]], [A, B, A])
+        self.assertEqual([row[0]["hprot"] for row in trace[3:6]], [2, 2, 2])
+        self.assertEqual([row[2]["hrdata"] for row in trace[4:7]],
+                         [0x11223344, 0x55667788, 0x11223344])
+        self.assertEqual(trace[7][0], trace[8][0])
+        self.assertEqual(trace[8][0], trace[9][0])
+        self.assertEqual([row[2]["hready"] for row in trace[7:10]], [0, 0, 1])
+        self.assertEqual([row[1]["writes1"] for row in trace[7:10]], [1, 1, 2])
+        self.assertEqual([row[2]["hresp"] for row in trace[17:21]], [0, 0, 1, 1])
+        self.assertEqual([row[0]["htrans"] for row in trace[19:22]], [2, 0, 2])
+
+    def test_address_acceptance_and_hold(self):
+        previous = None
+        held = None
+        for slot, (pins, after, before) in zip(schedule(), rows(), strict=True):
+            self.assertIs(slot.owner, previous)
+            if slot.reset:
+                previous = held = None
+                self.assertEqual(after, dict.fromkeys(after, 0) | {"hready": 1})
+                continue
+            if held is not None:
+                self.assertEqual(pins, held)
+            held = pins if not (before["hready"] or before["hresp"]) else None
+            if before["hready"]:
+                previous = slot.request
+        self.assertIsNone(previous)
+
+    def test_complete_lanes(self):
+        seen = {(s.owner.route[0], s.owner.size, s.owner.address % 4, s.owner.data is not None)
+                for s in schedule() if s.response == "okay" and not s.reset}
+        self.assertEqual(seen, {(target, size, lane, write) for target in (0, 1)
+                                for size in range(3) for lane in range(0, 4, 1 << size)
+                                for write in (False, True)})
+        for args in [(A+1,), (B+1, 1), (A, 3), (B, 0, None, True), (A, 2, 0, True)]:
+            with self.assertRaises(ValueError):
+                Access(*args)
