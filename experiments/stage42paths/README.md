@@ -8,3 +8,20 @@
 - HX1K 与 ECP5 各用同一份导出文件，沿用 39b 的固定器件、种子及 25 MHz 时钟。分别统计硬 RAM 或分布式存储、触发器、逻辑单元与全部 16 个下游寄存器的数据路径。HX1K 使用布线 SDF 与解码位流。ECP5 使用映射网表仿真和布线后详细时序。原始镜像必须与上轮输出、资源、延迟及可执行模型轨迹相符。
 - 超容量必须保留真实放置失败且不能附加成功路径。若 ECP5 使用 Yosys 模型中的黑盒块，标记缺模型，另行运行 `-nobram` 的独立配置。不可用后者替代原始结果。
 - 单独去除一次运行的显式时钟目标，工具能给出频率也不得通过。对两器件各破坏一个下游数据端点的时序证据，保持全局频率，要求覆盖检查报错。不能混淆未约束、端点缺失与真实违例。
+
+## 复跑
+
+见[结果与使用边界](../../docs/stage-42paths.md)。从仓库根使用 Python 3.11+，离线测试无需外部硬件工具。硬件重建按 [39b](../../docs/stage-39b.md#从仓库根复测) 与 [ECP5](../stage39ecp/README.md#从仓库根复测) 准备同版工具、原语和芯片数据库。非系统安装分别设置 XDL_ICE_ROOT 和 XDL_ECP_ROOT，确保两个 nextpnr 程序及运行时依赖可用。固定的 25 MHz 只覆盖本实验同步路径。
+
+```sh
+set -eu
+python3 -m unittest discover -s experiments/stage42paths -t .
+cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xdl --features experimental-ram-forwarding --target-dir target/forward
+cargo build --release --locked --bin xdl --features experimental-rtlil-forwarding --target-dir target/word
+base=$(mktemp -d target/targets42.XXXXXXXX)
+python3 -m experiments.stage42paths --jobs 3 --out "$base/build" --compare-rebuild
+python3 -m experiments.stage42paths.placement "$base/build" --compare
+```
+
+默认读取上述三份 release，也可用 `--compiler`、`--rtl`、`--word` 明确指定三个程序的路径。每次输出使用新目录，按 `深度-写法-镜像` 保留文件及诊断。原版二进制可用 `--compare` 逐项核对。更换程序时，`--compare-rebuild` 仅允许更换三个真实程序的摘要及相应引用。实际导出、硬件工具、模型、布线、引脚、逐位时间、轨迹和反例仍应完全一致。未给比较选项时仍核对源例、两种镜像、独立预期、旧器件结果和覆盖完整性。
