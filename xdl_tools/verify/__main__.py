@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from .formal import READ, verify
+from .formal import READ, Unknown, verify
 
 
 def main():
@@ -34,6 +34,8 @@ def main():
         code = {"proved": 0, "bounded": 0, "counterexample": 1, "uncovered": 3}[report["status"]]
     except (TimeoutError, subprocess.TimeoutExpired) as error:
         code, report = 4, dict(status="timeout", error=str(error))
+    except Unknown as error:
+        code, report = 5, dict(status="unknown", error=str(error))
     except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
         code, report = 2, dict(status="error", error=str(error))
     print(json.dumps(report, ensure_ascii=False, sort_keys=True))

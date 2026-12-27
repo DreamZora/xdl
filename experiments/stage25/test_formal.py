@@ -6,7 +6,7 @@ import subprocess
 import sys
 import unittest
 
-from xdl_tools.verify.formal import Interface, model, program
+from xdl_tools.verify.formal import Interface, Unknown, model, program
 
 COMPILER = os.getenv("XDL_COMPILER", "target/release/xdl")
 TOP = Interface("X", {"a": 1}, {"out": 1})
@@ -26,7 +26,9 @@ class ParserTests(unittest.TestCase):
             with self.subTest(log=log), self.assertRaises(RuntimeError):
                 model(log, TOP, 1, "xdl_failed")
         with self.assertRaises(TimeoutError):
-            model("TIMEOUT\n", TOP, 1, "xdl_failed")
+            model("SAT solving finished - timeout!\n", TOP, 1, "xdl_failed")
+        with self.assertRaises(Unknown):
+            model("SAT proof finished - UNKNOWN\n", TOP, 1, "xdl_failed")
 
     def test_reset_only_at_start(self):
         sequential = Interface("X", {"rst": 1, "clk": 1}, {"out": 1}, "clk", "rst")

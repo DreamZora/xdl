@@ -19,6 +19,10 @@ CHECKS = {
 }
 
 
+class Unknown(RuntimeError):
+    """The solver did not establish either SAT or UNSAT."""
+
+
 def run(command, *, cwd=None, stdin="", timeout=60):
     result = subprocess.run(command, input=stdin, cwd=cwd, capture_output=True,
                             text=True, timeout=timeout)
@@ -108,7 +112,7 @@ def validate(top, design, flat):
         if "ff" in kind.lower():
             if kind in {"$dff", "$sdff", "$dffe", "$sdffe"}:
                 pin = "CLK" if int(cell["parameters"]["CLK_POLARITY"], 2) else None
-            elif re.fullmatch(r"\$_(S?DFF)_P([PN][01])?_", kind):
+            elif kind == "$_DFF_P_" or re.fullmatch(r"\$_SDFF_P[PN][01]_", kind):
                 pin = "C"
             else:
                 pin = None
@@ -138,13 +142,13 @@ def program(top, target, steps):
 
 def model(log, top, step, marker):
     """Read the Yosys 0.52 SAT table. An unknown answer is never a proof."""
-    if "timeout" in log.lower():
+    if re.search(r"^SAT .*timeout", log, re.I | re.M):
         raise TimeoutError("Yosys SAT timed out")
     verdicts = re.findall(r"^SAT proof finished - (.*)$", log, flags=re.M)
     if verdicts == ["no model found: SUCCESS!"]:
         return None
     if verdicts != ["model found: FAIL!"]:
-        raise RuntimeError(f"missing or ambiguous SAT verdict: {verdicts}")
+        raise Unknown(f"missing or ambiguous SAT verdict: {verdicts}")
     frames = [{} for _ in range(step)]
     widths = top.inputs | {marker: 1}
     for line in log.splitlines():
@@ -158,9 +162,12 @@ def model(log, top, step, marker):
             raise RuntimeError(f"invalid witness row: {line}")
         frames[index][name] = int(bits, 2)
     if (any(frame.keys() != widths.keys() for frame in frames)
-            or frames[-1][marker] != 1 or (top.clock and frames[0][top.reset] != 1)):
+            or (top.clock and frames[0][top.reset] != 1)):
         raise RuntimeError("incomplete or inconsistent SAT witness")
-    return [{k: frame[k] for k in top.data} for frame in frames]
+    for end, frame in enumerate(frames, 1):
+        if frame[marker] and (end > 1 or not top.clock):
+            return [{k: row[k] for k in top.data} for row in frames[:end]]
+    raise RuntimeError("no observed violation in SAT witness")
 
 
 def verify(command, spec, *, target="sv", depth=8, yosys="yosys"):
@@ -183,12 +190,19 @@ def verify(command, spec, *, target="sv", depth=8, yosys="yosys"):
         checks = {}
         for check, (_, marker) in CHECKS.items():
             for step in steps:
-                trace = model((work / f"{check}.{step}").read_text(), top, step, marker)
-                if trace is not None:
+                log = (work / f"{check}.{step}").read_text()
+                trace = model(log, top, step, marker)
+                if check in checks:
+                    # Extending the bound imposes no extra assumptions. A shorter
+                    # refutation must remain possible, though the model may differ.
+                    if trace is None or len(trace) < checks[check]["step"]:
+                        raise RuntimeError(f"inconsistent verdicts for {check} at step {step}")
+                elif trace is not None:
+                    if len(trace) != step:
+                        raise RuntimeError(f"missed earlier witness for {check}")
                     status = "reached" if check == "activation" else "counterexample"
                     checks[check] = dict(status=status, step=step, inputs=trace)
-                    break
-            else:
+            if check not in checks:
                 if check == "activation":
                     status = "not_reached" if top.clock else "unreachable"
                 else:
