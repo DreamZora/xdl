@@ -1,0 +1,56 @@
+{
+  "top": "VideoEdge",
+  "instances": {
+    "VideoEdge.window": "Window$W$7$H$5$P$8",
+    "VideoEdge.stage": "Elastic$W$15"
+  },
+  "complete": ["VideoEdge.window", "VideoEdge.stage"],
+  "layouts": {
+    "Pixel": {
+      "width": 15,
+      "fields": [["strength", 0, 8], ["x", 8, 3], ["y", 11, 3], ["last", 14, 1]]
+    },
+    "Patch": {
+      "width": 72,
+      "fields": [
+        ["nw", 0, 8], ["n", 8, 8], ["ne", 16, 8],
+        ["w", 24, 8], ["center", 32, 8], ["e", 40, 8],
+        ["sw", 48, 8], ["s", 56, 8], ["se", 64, 8]
+      ]
+    }
+  },
+  "checks": {
+    "VideoEdge.window.clk": ["input", 1, "clk"],
+    "VideoEdge.window.rst": ["input", 1, "rst"],
+    "VideoEdge.window.valid_in": ["input", 1, "valid_in"],
+    "VideoEdge.window.pixel": ["input", 8, "pixel"],
+    "VideoEdge.window.ready_out": ["input", 1, "stage.ready_in"],
+    "VideoEdge.window.ready_in": ["output", 1],
+    "VideoEdge.window.valid_out": ["output", 1],
+    "VideoEdge.window.left": ["output", 3],
+    "VideoEdge.window.top_y": ["output", 3],
+    "VideoEdge.window.last_out": ["output", 1],
+    "VideoEdge.window.pixels": ["output", 72],
+    "VideoEdge.stage.clk": ["input", 1, "clk"],
+    "VideoEdge.stage.rst": ["input", 1, "rst"],
+    "VideoEdge.stage.valid_in": ["input", 1, "window.valid_out"],
+    "VideoEdge.stage.data_in": ["input", 15, ["cat", "tag", "limited"]],
+    "VideoEdge.stage.ready_out": ["input", 1, "ready_out"],
+    "VideoEdge.stage.ready_in": ["output", 1],
+    "VideoEdge.stage.valid_out": ["output", 1],
+    "VideoEdge.stage.data_out": ["output", 15],
+    "VideoEdge.tag": ["bind", 7, ["cat", "window.last_out", ["cat", "window.top_y", "window.left"]]],
+    "VideoEdge.strength": ["drive", 8, ["field", "Pixel.strength", "stage.data_out"]],
+    "VideoEdge.x": ["drive", 3, ["field", "Pixel.x", "stage.data_out"]],
+    "VideoEdge.y": ["drive", 3, ["field", "Pixel.y", "stage.data_out"]],
+    "VideoEdge.last_out": ["drive", 1, ["field", "Pixel.last", "stage.data_out"]],
+    "VideoEdge.nw": ["bind", 11, ["cat", "zero", ["field", "Patch.nw", "window.pixels"]]],
+    "VideoEdge.n": ["bind", 11, ["cat", "zero", ["field", "Patch.n", "window.pixels"]]],
+    "VideoEdge.ne": ["bind", 11, ["cat", "zero", ["field", "Patch.ne", "window.pixels"]]],
+    "VideoEdge.w": ["bind", 11, ["cat", "zero", ["field", "Patch.w", "window.pixels"]]],
+    "VideoEdge.e": ["bind", 11, ["cat", "zero", ["field", "Patch.e", "window.pixels"]]],
+    "VideoEdge.sw": ["bind", 11, ["cat", "zero", ["field", "Patch.sw", "window.pixels"]]],
+    "VideoEdge.s": ["bind", 11, ["cat", "zero", ["field", "Patch.s", "window.pixels"]]],
+    "VideoEdge.se": ["bind", 11, ["cat", "zero", ["field", "Patch.se", "window.pixels"]]]
+  }
+}

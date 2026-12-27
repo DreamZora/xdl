@@ -1,0 +1,48 @@
+{
+  "top": "Mcu",
+  "instances": {
+    "Mcu.bridge": "AxiApb",
+    "Mcu.watchdog": "ApbWatchdog",
+    "Mcu.gpio": "ApbGpio"
+  },
+  "complete": ["Mcu.watchdog"],
+  "layouts": {
+    "Address": {
+      "width": 32,
+      "fields": [["offset", 0, 4], ["slot", 4, 28]]
+    },
+    "Data": {
+      "width": 32,
+      "fields": [["lane0", 0, 8], ["lane1", 8, 8], ["lane2", 16, 8], ["lane3", 24, 8]]
+    }
+  },
+  "checks": {
+    "Mcu.bridge.paddr": ["output", 32],
+    "Mcu.bridge.psel": ["output", 1],
+    "Mcu.local_addr": ["bind", 32, ["&", "bridge.paddr", ["mask", "Address.offset"]]],
+    "Mcu.select_watchdog": ["bind", 1, ["&", "bridge.psel", ["==", ["field", "Address.slot", "bridge.paddr"], 262]]],
+    "Mcu.select_gpio": ["bind", 1, ["&", "bridge.psel", ["==", ["field", "Address.slot", "bridge.paddr"], 257]]],
+    "Mcu.gpio.psel": ["input", 1, "select_gpio"],
+    "Mcu.gpio.paddr": ["input", 32, "local_addr"],
+    "Mcu.gpio.d1": ["bind", 8, ["mux", ["bit_at", 1, "pstrb"], ["field", "Data.lane1", "pwdata"], ["field", "Data.lane1", "pins"]]],
+    "Mcu.watchdog.clk": ["input", 1, "clk"],
+    "Mcu.watchdog.rst": ["input", 1, "rst"],
+    "Mcu.watchdog.psel": ["input", 1, "select_watchdog"],
+    "Mcu.watchdog.penable": ["input", 1, "bridge.penable"],
+    "Mcu.watchdog.pwrite": ["input", 1, "bridge.pwrite"],
+    "Mcu.watchdog.paddr": ["input", 32, "local_addr"],
+    "Mcu.watchdog.pwdata": ["input", 32, "bridge.pwdata"],
+    "Mcu.watchdog.pstrb": ["input", 4, "bridge.pstrb"],
+    "Mcu.watchdog.pprot": ["input", 3, "bridge.pprot"],
+    "Mcu.watchdog.pready": ["output", 1],
+    "Mcu.watchdog.pslverr": ["output", 1],
+    "Mcu.watchdog.prdata": ["output", 32],
+    "Mcu.watchdog.wd_reset": ["output", 1],
+    "Mcu.watchdog.wd_cause": ["output", 1],
+    "Mcu.watchdog.feed": ["bind", 1, ["==", "paddr", 4]],
+    "Mcu.watchdog.status": ["bind", 1, ["==", "paddr", 12]],
+    "Mcu.watchdog.cause": ["next", 1, ["|", "expire", ["&", "cause", ["!", "clear"]]]],
+    "Mcu.wd_cause": ["drive", 1, "watchdog.wd_cause"],
+    "Mcu.wd_reset": ["drive", 1, "watchdog.wd_reset"]
+  }
+}
