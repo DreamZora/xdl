@@ -1,0 +1,635 @@
+{
+  "bench": "df75cf003417c006874c15f613fe0da5bc58d78f16ecd83ab47dfb86d72240f3",
+  "cases": {
+    "falling-mask-1x1": {
+      "carried": 14897,
+      "cycles": 327687,
+      "different_post": 29794,
+      "first": {
+        "ignore_x": {
+          "actual": "1",
+          "cycle": 4,
+          "expected": "x"
+        },
+        "no_hold": {
+          "actual": "1",
+          "cycle": 2,
+          "expected": "x"
+        },
+        "opt_dff": {
+          "actual": "1",
+          "cycle": 163847,
+          "expected": "x"
+        }
+      },
+      "sha256": {
+        "Base.il": "1356c6c51def764e337a6bc25113d5604f322873a4bbd3064206bff1bc32dfc5",
+        "Base.v": "78b1b2297ec3d26df27e2259cfd78dd83b77d73aa7c6b1960d38a2246313f648",
+        "BaseFF.v": "90905a44ceff2c2ec4a63bd7b07a66fe3931e113674b41636f4475e9a525c4aa",
+        "Ram.xdl": "ba05c8777c9bfa8ee8f50a16f33fbd9499a1d32e9e88c9e11947f2de1a5fe1cc",
+        "Trial.il": "bac870ec22e0c786e7edaf3f119f3eea99a10215353896ea7dc08f15161a1847",
+        "Trial.v": "a55be607b421bce910358dfb9700449355d45d4ff1a8c8f040873f75343da221",
+        "TrialFF.v": "aecc7b86eaef47366343ab545e23381383580a8b6c6e258022300385a26fb546",
+        "rows.bin": "327c28478897da47fddafe1430a6efd282c29978625361ea38e75ce219187c4e",
+        "trace.log": "1082eb837707493637d668cb45d46fcdb38bbbc74d0d021036bcb82a02f6fb58"
+      },
+      "unknown_re": 32769
+    },
+    "falling-mask-4x3": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "e87faeeb858bde5cb70924ef08b7695f14feb1bd4288d5f112a7b2dfbcfd08e5",
+        "Base.v": "fab7b54f4fbbc6954c6448c370f76e46f6b50c56c7b320d739b1323dea82d7d5",
+        "BaseFF.v": "bc6b815b169a23bc76a37dcb4833f423ca6c76b63d2ec1049cdd0ea6b77dbc2b",
+        "Ram.xdl": "ba05c8777c9bfa8ee8f50a16f33fbd9499a1d32e9e88c9e11947f2de1a5fe1cc",
+        "Trial.il": "a4ac4ee563174ad8939a4b800c290bcddc4f81b3291b3f71a107193c060f0c3a",
+        "Trial.v": "0edfe9fc2dd603e8368cec2f2acda4442b716ae5f91da073c6332f239404c601",
+        "TrialFF.v": "579c3f0977563dab081365e039fc5c983edb34adb0f28c0b7794548d2be19566",
+        "rows.bin": "5932be92f445c9655d9783484947e6feacecf177cc18e8f59a536962399ff788",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "falling-mask-4x4": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "163eefee4de753297cb5b7c3b0e09330db96d9f349888ef4e2b221f808469eb4",
+        "Base.v": "353a5d837ec073a923bf16a57731f148ce46b46f885cd4cb5dce93cfc93cb1ab",
+        "BaseFF.v": "6683975b59e696edf72e40a10d12e52072e1aef267c63089861b03d2b8eee49d",
+        "Ram.xdl": "ba05c8777c9bfa8ee8f50a16f33fbd9499a1d32e9e88c9e11947f2de1a5fe1cc",
+        "Trial.il": "3c98370cae61063b1fb6a374107bb03d9cb3ca8f647aaf4db5da2443a16dc1e0",
+        "Trial.v": "d276a01bc39e548ec66318a3575a71a908cab5d162a1da7df2e8ab87c81fb071",
+        "TrialFF.v": "7d386787396c9b2386f25d3da084c668f3dd52c45d3c50cc71c4a19487f69be9",
+        "rows.bin": "92535962524acd1e5d6d2dcce902b01c294642566cf3c71135e7eee04115fb17",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "falling-whole-1x1": {
+      "carried": 3845,
+      "cycles": 81927,
+      "different_post": 7690,
+      "first": {
+        "ignore_x": {
+          "actual": "1",
+          "cycle": 4,
+          "expected": "x"
+        },
+        "no_hold": {
+          "actual": "1",
+          "cycle": 2,
+          "expected": "x"
+        },
+        "opt_dff": {
+          "actual": "1",
+          "cycle": 40967,
+          "expected": "x"
+        }
+      },
+      "sha256": {
+        "Base.il": "45f4ab945db9d97937e4324918e0ed2067eddce8c3c3882bd156d3f17499bd17",
+        "Base.v": "8c05ee5117eaa942717bba1dba28f8e70ad64891ef504c60c9053a16e2b728e4",
+        "BaseFF.v": "1fa9de20a938dbb2b191e7b6565b523e102f57bda3061d786e27ab4a6467cff8",
+        "Ram.xdl": "a226127845521461d097c935937204896e1bfb46d149b17c23858645d7312a34",
+        "Trial.il": "d285fbcda9b2e548ea537c8af08324dfc2c6a7fe77cbde891fdc9cba4dc46237",
+        "Trial.v": "acc514682524d50b7ac3094c5542244fcace74dc4b951f30b0eee2bdde1026ef",
+        "TrialFF.v": "b75f479d0c0162e794c1a8718d3fc0f2e0a755df276a09d70d3ce2efc0dc6669",
+        "rows.bin": "c8d11c5c1a3c5ecf5e95510830f56e8737490b02e341b0f3a8f0f22e1164a720",
+        "trace.log": "02b33795246637c083303120d45a4e8bb8ba908fbd7e63b27116e91bf87c43a9"
+      },
+      "unknown_re": 8193
+    },
+    "falling-whole-4x3": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "4db3d2dc340c1695fe8285e09f7c44db97c4a632c6056c43a46c1c15927e8196",
+        "Base.v": "c4b84d77eb02642a331af95c76633256088e6a1a7005315077154d5d2adc3df6",
+        "BaseFF.v": "d86aaf7238300ad59fbb7ec023c2709552aa7a20dfa5882aafad2411cec09833",
+        "Ram.xdl": "a226127845521461d097c935937204896e1bfb46d149b17c23858645d7312a34",
+        "Trial.il": "a978d5471f30124367c2dec48d488d3a99c8a8ef4bade88fa44cd753af70af3c",
+        "Trial.v": "0cdc026e88b8da0532c042e77430136834b589a61d5c3aa4d5db4c5f3d1045ec",
+        "TrialFF.v": "26229225baa0197633e0fa883b2db4faecce8771248c7756247bf398bbbe420a",
+        "rows.bin": "57e7adbe9c3c588ec0d88540af119f2d6799a7edd73c7c9ec419a483a6d8ef7e",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "falling-whole-4x4": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "87b06d30ad0f68b62c8046dd747f3db86b6b6d7fab842c947785d0d1a09a6bca",
+        "Base.v": "8552d4c96768e1e0640ce37e7fd1008ddd0d8b4679171914cc532eb1585d352b",
+        "BaseFF.v": "2c9f3399ef40021bb0e377bf82469693099279300c690ab6ca5346b01a1112b1",
+        "Ram.xdl": "a226127845521461d097c935937204896e1bfb46d149b17c23858645d7312a34",
+        "Trial.il": "f57e386898167036b272781b6f361008168627f2c2acaafe0fa21ebab284d212",
+        "Trial.v": "4df1bab5a0a19e9d0256903aa5edeeac19b048b14dde40b7582ca10279ff858e",
+        "TrialFF.v": "6b07622278ad5a088abd96983e7faa89baef285e386955aaac45c0241ababf10",
+        "rows.bin": "6841760f554e296168708ad1d880388188a0b96787b0d4e3ddd28e9c90c04c04",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "none-mask-1x1": {
+      "carried": 4965,
+      "cycles": 81927,
+      "different_post": 9930,
+      "first": {
+        "ignore_x": {
+          "actual": "1",
+          "cycle": 4,
+          "expected": "x"
+        },
+        "no_hold": {
+          "actual": "1",
+          "cycle": 2,
+          "expected": "x"
+        },
+        "opt_dff": {
+          "actual": "1",
+          "cycle": 40967,
+          "expected": "x"
+        }
+      },
+      "sha256": {
+        "Base.il": "4ead74f4bff527c6ae2046856dbdacf853ef5a5e4aff109fdfe2d1fa6ebe2648",
+        "Base.v": "9c4e9837ef8814706a2145cbef8494403b2da6a6231e93825d989d360224b572",
+        "BaseFF.v": "ef63b94875ef589980119bdbc7fd39637aba6c6dd2518e357bc8afe22ef57de6",
+        "Ram.xdl": "a4803ca7cd165274c1f06ade2d7722345ebcddeaf5c715f9896a213d52c752bb",
+        "Trial.il": "a9cc8bf24a09b82826d07f523f71e6e6a873990de00c2172e1d5dff75a2f984c",
+        "Trial.v": "7c3c772fee839854999dfd42e2784edcc8cd30e04388521697e5273359045013",
+        "TrialFF.v": "6b24bd7743503654f655800af349400c9c3c939bf94d327248d8b6134390fcee",
+        "rows.bin": "ccd31443fd74179d91e9850724980a01f80d2bc864daaae4e9e7f03106560ff9",
+        "trace.log": "cfd85fd89326bf5b3e45c62cc269cddd7f01bbaf40ceeb0f83ef03cc13ccd4da"
+      },
+      "unknown_re": 8193
+    },
+    "none-mask-4x3": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "861ad0dad4bda1e85cf81ce46bcf6d3b2c7a19e0b49dce38f77dc2c670476b0c",
+        "Base.v": "6f883bacde6a19be646f7dbafe588541b68ab813ec654cfdf5941ce1bb00d07e",
+        "BaseFF.v": "8c277df9fc1ea5ed19ed34e5c2d1909a2e5de66c56426576724da6fb00727521",
+        "Ram.xdl": "a4803ca7cd165274c1f06ade2d7722345ebcddeaf5c715f9896a213d52c752bb",
+        "Trial.il": "6df7cf63f65954d5b3e1d705390ccfaebaa98492f20ae7e1975422e2cbd8d003",
+        "Trial.v": "452b52ef185c22de83a6d6b0911eb78f0a085e8704184b763bcfa41cbe945336",
+        "TrialFF.v": "bab081a1147beea9f83d273b0a80b2c9f9e621fb9b1dd2e5a6f45982613caad5",
+        "rows.bin": "85d81b63ed8feb144f86045d4c408adc2f5284982c91e605efbc9a01de103c6a",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "none-mask-4x4": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "239de0ff69cc928c28e21053cc6b2ce729a77f53f58692860bf492e5104f549e",
+        "Base.v": "bd4f949c2ada13e9ab15c2fdc788f5f841689bc76f631288e87a93750f68d65e",
+        "BaseFF.v": "177f9cfbe53e831fe8935b7c004d26273261d324bcf0008f61f462d0f8fd522f",
+        "Ram.xdl": "a4803ca7cd165274c1f06ade2d7722345ebcddeaf5c715f9896a213d52c752bb",
+        "Trial.il": "4006d053b47f21345a7d3e7a6fa2fcf9c36dab340b31c9048b882db3a0684d33",
+        "Trial.v": "4868f79bd6299ea7ac1d26ff5269cb9f338e1f30f530b96b788fa7a6d76ee1a5",
+        "TrialFF.v": "707dd2f6860d7c07414de4d766bf04ca51b8ff721b87d363d8f8d2c92517f374",
+        "rows.bin": "973287d26a790942290bffa79f00acdbfeec2919244d16853778bcecb7035d8e",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "none-whole-1x1": {
+      "carried": 1281,
+      "cycles": 20487,
+      "different_post": 2562,
+      "first": {
+        "ignore_x": {
+          "actual": "1",
+          "cycle": 4,
+          "expected": "x"
+        },
+        "no_hold": {
+          "actual": "1",
+          "cycle": 2,
+          "expected": "x"
+        },
+        "opt_dff": {
+          "actual": "1",
+          "cycle": 10247,
+          "expected": "x"
+        }
+      },
+      "sha256": {
+        "Base.il": "59064d162d329910acd284ebf28a2f940f4559baa314a28f7ef64ec2351c197c",
+        "Base.v": "93a026c693aebdb741596dc8ff1f65c32a093a1d8977e3dd4351a22ce57371b2",
+        "BaseFF.v": "06b4f98cefbeb2e43f7aa9d54e95b76f0a6f1a7be5c35fa036d7df79e19fad5a",
+        "Ram.xdl": "193825ca386907ec24839d8c8750822eb1103a7a899a22cb065127fded79377e",
+        "Trial.il": "7baa5ab9d97267b774ac7b084e7fa280354076b2c4b0a5e11c19e9d49cc0bffd",
+        "Trial.v": "0ab3bd8ee608079fdb74aafaa7e5bc5c067496d22a28a03d33b04508f2ef193d",
+        "TrialFF.v": "7f7aa3459f0359500e8889909eb7bd4631c00d90a3f751bba9600cffab1f4171",
+        "rows.bin": "9a991cfee1575b3957015f387a4db5db24fd978224c62f5a057e349b64bcd52d",
+        "trace.log": "bfa3da4d1e96ce0c1c81e31e6fe54362a4539251e23007f3b8bcf4f33eb34d4d"
+      },
+      "unknown_re": 2049
+    },
+    "none-whole-4x3": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "cd580efad2ad049e294db7e9216c00fafb9e3ff9c4f8f3158824ef57f8df4be6",
+        "Base.v": "fe2aec19fc9c6df9176aaaeb3f292b467a199f360c91a6dd7bfc2e21d448f9a1",
+        "BaseFF.v": "c0a8a600a320778fe83e74d66850318de9ef809c86cf8fa70f373b97caefd80b",
+        "Ram.xdl": "193825ca386907ec24839d8c8750822eb1103a7a899a22cb065127fded79377e",
+        "Trial.il": "d43f2121daa0d287d17ced50bbfb761cee5800053187d7940e0fc439bf30f7f5",
+        "Trial.v": "ac200031e1e5ac6fbb9ffdbb0862eddfba2c551566f1d5dd73650fbe37962707",
+        "TrialFF.v": "262c50266a9fca9b126d3940677f6c38b3671bcc5e90acecfaed73521acc2941",
+        "rows.bin": "b6d6e43d1fafc719002b3fb076d16044ee6702d280233002e9bf834d88c5f06c",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "none-whole-4x4": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "430e3619004c847fec55f89aaababc59dd956d74e96068aff3eb71b6f633730e",
+        "Base.v": "9d55f64e13d757e2f3f0b2b281e7e8cd8be791d127db251f676ffc00734d68ce",
+        "BaseFF.v": "08d5fe07faaaf74eebb35c2b16f004991b5cce5efe7d2ef7450e2705c4e5959c",
+        "Ram.xdl": "193825ca386907ec24839d8c8750822eb1103a7a899a22cb065127fded79377e",
+        "Trial.il": "c45cac33b6b5d55cba6b51eecfb3fa3b7e46cda407e6e03ff986317bc3c91fbb",
+        "Trial.v": "7d1a604d44e1c1e422da91767ef70c09b32d103f190aa209d348e7c14544430b",
+        "TrialFF.v": "4efb9c7e1c45cf602de74efec963180eb9b4386b23c674687fbd2978baa18b07",
+        "rows.bin": "20543581df8e23ee72066e4fd4a8c769e8d5af22209a3ef35755f1ebd26fe196",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "rising-mask-1x1": {
+      "carried": 14897,
+      "cycles": 327687,
+      "different_post": 29794,
+      "first": {
+        "ignore_x": {
+          "actual": "1",
+          "cycle": 4,
+          "expected": "x"
+        },
+        "no_hold": {
+          "actual": "1",
+          "cycle": 2,
+          "expected": "x"
+        },
+        "opt_dff": {
+          "actual": "1",
+          "cycle": 163847,
+          "expected": "x"
+        }
+      },
+      "sha256": {
+        "Base.il": "738eea8b1eaf770e6bba0a3c00ccef958f26c85082ac5fe0a0d12cb6d1234ab4",
+        "Base.v": "57bf6841bee3791562f15f72ff23d74d2adf8daf5bde34c84023e707ca26b0c8",
+        "BaseFF.v": "9e64990629cd69672a607ca5ec2fdaf6de9ad0171f369cfaacbfae2a7f333fe2",
+        "Ram.xdl": "d811a1ffb0621578f92274cfe0b72957f1b76e18d9b2d4d176f53bccecda7179",
+        "Trial.il": "d491371ed79801571436b29a7074dfaf48355d42914bdd12613673f1abde988d",
+        "Trial.v": "090b0236783288c9786d7847294d2e1edd2c119db8a89c03b6796918e579da51",
+        "TrialFF.v": "cfc7bf620093a03a982e628ed0a1a7fde3f49fb122bb725d19b83908e5f4a139",
+        "rows.bin": "518b0f96b9fd17562af1afb2fd401d97af9832bd09259ef6505d06f006dd943b",
+        "trace.log": "1082eb837707493637d668cb45d46fcdb38bbbc74d0d021036bcb82a02f6fb58"
+      },
+      "unknown_re": 32769
+    },
+    "rising-mask-4x3": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "87ef9fddcfd20b536cfad87fd4874f37cb872e74643074aecf15ecc15a3dec95",
+        "Base.v": "9b14e73229469713338536f5f63b78c35efaf90d3b261613da050a881adac574",
+        "BaseFF.v": "10c85c4ae81f421ee385364831f00470e2c7e753acb182b6bee75f7bcd878144",
+        "Ram.xdl": "d811a1ffb0621578f92274cfe0b72957f1b76e18d9b2d4d176f53bccecda7179",
+        "Trial.il": "d49142b5157879d02529eb406db218d50181ee3296ae580160ac847cd50bc326",
+        "Trial.v": "c37bd0182f3a6d8aecbdd58e7ff79378954166c10a9921c51914df6d6991063f",
+        "TrialFF.v": "4d82daccbdaba9ac7d60f3c58d694eb804a15c0eced2a5165f0232d6ef545210",
+        "rows.bin": "ba2ac984bc89bd9a6e16bf688aa0a7e8210110d966218d0b791f91edafd851b3",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "rising-mask-4x4": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "0754bb19eabe071a54a16974ec5471da070140b9fe1ca5cb2e0a3ed93ce18357",
+        "Base.v": "79607c4ed16ef4733e491000c167d54ed1590ea15a473930ac9fa6dedc1198cf",
+        "BaseFF.v": "cdda1691b09016592d373921e3f8208e8af9e9cf773fe76796fcd74b035b77db",
+        "Ram.xdl": "d811a1ffb0621578f92274cfe0b72957f1b76e18d9b2d4d176f53bccecda7179",
+        "Trial.il": "9905e3462432c754d77384ba9c4eb0e685047885cc3d60de71df0adaa1fec192",
+        "Trial.v": "1c5abeedce49128ed1b78c7930b4711ef2e37adf76558efed177e0b964ade4fb",
+        "TrialFF.v": "4a6688629a2fe4d210eeb4732a544c71f71f2fa4bf6fe4c1cb56e3e7f2bfb3d0",
+        "rows.bin": "e115c85aa50beb2a29e48ad8e004f31d242cddb08015b90774b8472e5949ae74",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "rising-whole-1x1": {
+      "carried": 3845,
+      "cycles": 81927,
+      "different_post": 7690,
+      "first": {
+        "ignore_x": {
+          "actual": "1",
+          "cycle": 4,
+          "expected": "x"
+        },
+        "no_hold": {
+          "actual": "1",
+          "cycle": 2,
+          "expected": "x"
+        },
+        "opt_dff": {
+          "actual": "1",
+          "cycle": 40967,
+          "expected": "x"
+        }
+      },
+      "sha256": {
+        "Base.il": "54a80610ee9b58a0ac5381c428a92d9e539c8998103028d479a405d9eb5ef5d1",
+        "Base.v": "43cd0fc7fe177a768fc0fd0e808da969ad5a0cdcfa91f848cbf3ce7537cd05be",
+        "BaseFF.v": "10afdd79ae3fdbb9f794269da8a8a29d2578e157054678863f860f106c4164af",
+        "Ram.xdl": "804ba806b33a7dcc7c96edde425e42df8f242d9809a00642a4dd5372445df960",
+        "Trial.il": "0a5d2fbd0f4d932ac5ff5f7273f8dd79aead99d83f00ed9a18bb220866ed64bc",
+        "Trial.v": "af6a7f54f68cd362a1410b102733a3d07074bc5b8e85353e503b0b43d2593191",
+        "TrialFF.v": "9f1678455151c51b9a3ff06521ccb1dc042b87b715968400fc8a81134e700fed",
+        "rows.bin": "8c65e56b93fce0f13783d87f38d9eb6bb2b622d6c08116495b44310ff2664df2",
+        "trace.log": "02b33795246637c083303120d45a4e8bb8ba908fbd7e63b27116e91bf87c43a9"
+      },
+      "unknown_re": 8193
+    },
+    "rising-whole-4x3": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "efd1ac25fe9e469213000af467799b505ff71374bc8c77256d1248efe9585bab",
+        "Base.v": "836cc9806b197dd68784d39091c4635369cecf6a70d0b6dc6d1cb9380526388d",
+        "BaseFF.v": "d2fc402b4b3be9079f87cc53a3dff7be00c50965bbd6955617ed52826adddb94",
+        "Ram.xdl": "804ba806b33a7dcc7c96edde425e42df8f242d9809a00642a4dd5372445df960",
+        "Trial.il": "f6c210dcf194bc593dfbd34bf193be9e1c7a47d66918fda37d511372ed6a6cd8",
+        "Trial.v": "9c11e8abb939ec3016ec924baed4950a2bf52a179a601da9e58f6819627b6b37",
+        "TrialFF.v": "fcd52e729f93ca26a6f769a19f8d19993fcfe5c34f9099b0dba863cf53ef39b2",
+        "rows.bin": "05f806d4843e035a047b3498bdaf6172dab74d70f6313de4890e6d82fa953af5",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    },
+    "rising-whole-4x4": {
+      "carried": 1,
+      "cycles": 800,
+      "different_post": 3,
+      "first": {
+        "ignore_x": {
+          "actual": "1111",
+          "cycle": 4,
+          "expected": "xxxx"
+        },
+        "no_hold": {
+          "actual": "1111",
+          "cycle": 2,
+          "expected": "xxxx"
+        },
+        "opt_dff": {
+          "actual": "1111",
+          "cycle": 797,
+          "expected": "xxxx"
+        }
+      },
+      "sha256": {
+        "Base.il": "95aaaae6964b175bb4348ebc73ab3b0573ccb15962e3b4e7cbcaf2ffd85872dc",
+        "Base.v": "e5532affaac99dc2a4165a6895a2a123fd2659de85ded114384807d92e18c630",
+        "BaseFF.v": "f7857a4e4b81b12c7d81f9e0604bf56c149b86ae966871ac31f3eed402fa2807",
+        "Ram.xdl": "804ba806b33a7dcc7c96edde425e42df8f242d9809a00642a4dd5372445df960",
+        "Trial.il": "4279c9f11d371b996fa7361188349936f99349794e2e0bb2e35d89e05fb25748",
+        "Trial.v": "5ff52ffbf94d7d55a3d049836acb36c0dcc9d14f26461f4c1d1cad67ef4bc85e",
+        "TrialFF.v": "fbb8a260b04220afb004dfe3082d0c8e98c85efdcb14086b8aebe1af9df02ee8",
+        "rows.bin": "2d1c66e53c0abc93cfc81c5f3a872326e6e78f0c19945462e8e16a10eccf5999",
+        "trace.log": "754f7f616fd9ab062a31710c21fa824e9e3c757bb897cbae09e94a615bcbb0d4"
+      },
+      "unknown_re": 2
+    }
+  },
+  "compilers": {
+    "baseline": "0ddc223bdd33ef48a31f8ee3bf79d8a133bf5ac86eda3f3eae67b80b4b2a597d",
+    "candidate": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3"
+  },
+  "tools": {
+    "iverilog": {
+      "sha256": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "version": "Icarus Verilog version 12.0 (stable) ()"
+    },
+    "vvp": {
+      "sha256": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()"
+    },
+    "yosys": {
+      "sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  }
+}
