@@ -1,0 +1,724 @@
+{
+  "binding_cache_hits": [
+    false,
+    false,
+    true
+  ],
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "model_edit": {
+    "cache_hit": false,
+    "lock": "94332f65d1d7b44c0efc1183fac85f56168dd1940fa33a720511835b58307fb5",
+    "model": "a867a3068305e27421274ff5873ce3eaf1a104b59161fb2572ed837569675763"
+  },
+  "pll": {
+    "clock_check": {
+      "path_analysis": "not_run",
+      "readback": [
+        "create_clock -name main -period 20.0000 -waveform {0.0000 10.0000} [get_ports {clk}]",
+        "create_generated_clock -name derived -source [get_ports {clk}] -multiply_by 4 [get_pins {pll/FAST}]"
+      ],
+      "report": [
+        [
+          "main",
+          "20.00",
+          "0.00",
+          "10.00"
+        ],
+        [
+          "derived",
+          "5.00",
+          "0.00",
+          "2.50",
+          "(generated)"
+        ]
+      ],
+      "version": "2.0.17",
+      "view": "pin_only"
+    },
+    "events": {
+      "END": [
+        [
+          330000
+        ]
+      ],
+      "FALL": [
+        [
+          52500
+        ],
+        [
+          57500
+        ],
+        [
+          62500
+        ],
+        [
+          67500
+        ],
+        [
+          72500
+        ],
+        [
+          77500
+        ],
+        [
+          82500
+        ],
+        [
+          87500
+        ],
+        [
+          92500
+        ],
+        [
+          97500
+        ],
+        [
+          102500
+        ],
+        [
+          107500
+        ],
+        [
+          112500
+        ],
+        [
+          117500
+        ],
+        [
+          122500
+        ],
+        [
+          127500
+        ],
+        [
+          232500
+        ],
+        [
+          237500
+        ],
+        [
+          242500
+        ],
+        [
+          247500
+        ],
+        [
+          252500
+        ],
+        [
+          257500
+        ],
+        [
+          262500
+        ],
+        [
+          267500
+        ],
+        [
+          272500
+        ],
+        [
+          277500
+        ],
+        [
+          282500
+        ],
+        [
+          287500
+        ]
+      ],
+      "LOCK": [
+        [
+          50000,
+          1
+        ],
+        [
+          130001,
+          0
+        ],
+        [
+          230000,
+          1
+        ],
+        [
+          290001,
+          0
+        ]
+      ],
+      "REF": [
+        [
+          10000
+        ],
+        [
+          30000
+        ],
+        [
+          50000
+        ],
+        [
+          70000
+        ],
+        [
+          90000
+        ],
+        [
+          110000
+        ],
+        [
+          190000
+        ],
+        [
+          210000
+        ],
+        [
+          230000
+        ],
+        [
+          250000
+        ],
+        [
+          270000
+        ]
+      ],
+      "RISE": [
+        [
+          50000,
+          1
+        ],
+        [
+          55000,
+          1
+        ],
+        [
+          60000,
+          1
+        ],
+        [
+          65000,
+          1
+        ],
+        [
+          70000,
+          1
+        ],
+        [
+          75000,
+          1
+        ],
+        [
+          80000,
+          1
+        ],
+        [
+          85000,
+          1
+        ],
+        [
+          90000,
+          1
+        ],
+        [
+          95000,
+          1
+        ],
+        [
+          100000,
+          1
+        ],
+        [
+          105000,
+          1
+        ],
+        [
+          110000,
+          1
+        ],
+        [
+          115000,
+          1
+        ],
+        [
+          120000,
+          1
+        ],
+        [
+          125000,
+          1
+        ],
+        [
+          230000,
+          1
+        ],
+        [
+          235000,
+          1
+        ],
+        [
+          240000,
+          1
+        ],
+        [
+          245000,
+          1
+        ],
+        [
+          250000,
+          1
+        ],
+        [
+          255000,
+          1
+        ],
+        [
+          260000,
+          1
+        ],
+        [
+          265000,
+          1
+        ],
+        [
+          270000,
+          1
+        ],
+        [
+          275000,
+          1
+        ],
+        [
+          280000,
+          1
+        ],
+        [
+          285000,
+          1
+        ]
+      ],
+      "SINK": [
+        [
+          50001,
+          0
+        ],
+        [
+          55001,
+          1
+        ],
+        [
+          60001,
+          0
+        ],
+        [
+          65001,
+          1
+        ],
+        [
+          70001,
+          0
+        ],
+        [
+          75001,
+          1
+        ],
+        [
+          80001,
+          0
+        ],
+        [
+          85001,
+          1
+        ],
+        [
+          90001,
+          0
+        ],
+        [
+          95001,
+          1
+        ],
+        [
+          100001,
+          0
+        ],
+        [
+          105001,
+          1
+        ],
+        [
+          110001,
+          0
+        ],
+        [
+          115001,
+          1
+        ],
+        [
+          120001,
+          0
+        ],
+        [
+          125001,
+          1
+        ],
+        [
+          230001,
+          0
+        ],
+        [
+          235001,
+          1
+        ],
+        [
+          240001,
+          0
+        ],
+        [
+          245001,
+          1
+        ],
+        [
+          250001,
+          0
+        ],
+        [
+          255001,
+          1
+        ],
+        [
+          260001,
+          0
+        ],
+        [
+          265001,
+          1
+        ],
+        [
+          270001,
+          0
+        ],
+        [
+          275001,
+          1
+        ],
+        [
+          280001,
+          0
+        ],
+        [
+          285001,
+          1
+        ]
+      ]
+    },
+    "generated": {
+      "FastToggle.v": "eba3d1400b0205698772524f04ceb3c91a9f2e2c062d014f41e659d5e84b1096",
+      "SampleTop.v": "ac6585f05ac0050945bc17cab4e548368e6fcabbc6076830e3f74cddc25705bc",
+      "clocks.sdc": "526561f7c637205084a9ef75975b5aa8a433bf54f7fb6596ee9001549fc38ec4",
+      "clocks.tcl": "2cec24818d11a1719d79e13a3ccbca909b47172332b65a5a2316063e59bfc538",
+      "pins.lib": "6f9c73be826070387ed9aa063be30c34b2f771d1d818af8482bdcc61900a0917",
+      "pins.v": "e7c957715dccac0c5e669be7f2a5454e726a250da8c55713b076684cb2d23cfa",
+      "wrapper.v": "04fab780abfa61a09be493f52312343a4caeca075e1aa49bac9f3ca614e26978"
+    },
+    "model": "c005745996dd4c6bfa2ec5aeaeaf3e236bd01e3172a81d50f3ada3fa5fbef29b",
+    "pair": {
+      "generated": {
+        "master": "clk",
+        "multiply": 4,
+        "period_ps": 5000,
+        "phase_deg": 0,
+        "pin": "pll/FAST",
+        "requirement": [
+          {
+            "column": 33,
+            "end_column": 34,
+            "file": "FastToggle.xdl",
+            "kind": "attribute",
+            "line": 2
+          }
+        ],
+        "sink": "sink/clk"
+      },
+      "primary": {
+        "period_ps": 20000,
+        "port": "clk",
+        "source": [
+          {
+            "column": 19,
+            "end_column": 20,
+            "file": "SampleTop.xdl",
+            "kind": "attribute",
+            "line": 2
+          }
+        ]
+      }
+    },
+    "sdc": [
+      "create_clock -name main -period 20 [get_ports clk]",
+      "create_generated_clock -name derived -source [get_ports clk] -multiply_by 4 [get_pins pll/FAST]"
+    ],
+    "timing": [
+      "05dbdcf1d528df7545aed19d461b31dd7265e6bde2db7fecc6129b851492e781",
+      "8a7021fa0561c00a4c80c569d70158a4a67899999a3527bb28b7ac4b7324740f"
+    ]
+  },
+  "registers": {
+    "A": {
+      "binding": {
+        "call": {
+          "column": 14,
+          "end_column": 20,
+          "line": 5
+        },
+        "cell": "LabReg",
+        "inputs": {
+          "CK": [
+            "clk"
+          ],
+          "CLR": [
+            "rst"
+          ],
+          "D": [
+            "data"
+          ],
+          "EN": [
+            "enable"
+          ]
+        },
+        "logical": "SampleReg",
+        "outputs": {
+          "Q": "q"
+        },
+        "path": "SampleTop.sample.physical",
+        "rtl_line": 2,
+        "source": "SampleTop.xdl"
+      },
+      "bound": "e7b7ebe71aa502eff7d332ce5235d5757a985d9349c8211c55d6250501784240",
+      "estimate": {
+        "arcs_ps": {
+          "clk_q": 150,
+          "setup_data": 90,
+          "setup_enable": 160
+        },
+        "cell_only_subtotal_ps": {
+          "setup_data": 240,
+          "setup_enable": 310
+        },
+        "level": "L1",
+        "missing": [
+          "setup_reset",
+          "hold_data",
+          "hold_enable",
+          "hold_reset",
+          "interconnect"
+        ],
+        "sta": "not_run",
+        "status": "incomplete"
+      },
+      "key": "7a4f29e77e88326565147b3029accd66a8706d2f938825ea62d952ac05c2ebc5",
+      "lock": "e3bb6719862851e1bdc07e2765074e387e516a150bfcecf24a35f3f398d6f209",
+      "mapping": "ed6984a80919439988c33064bbc9fd358a5039712eb86119a2699f8b76b452bf",
+      "model": "1c6af5cfd602168191258784e2e4262e638f83c0cbfa59254e8806f3d5f31ca8",
+      "rtl": "ac6585f05ac0050945bc17cab4e548368e6fcabbc6076830e3f74cddc25705bc",
+      "target": {
+        "device": "lab.synthetic",
+        "primitive": "lab.cells",
+        "toolchain": "lab.iverilog"
+      },
+      "tests": {
+        "bound": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "original": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "traces": {
+        "controls": {
+          "samples": 48,
+          "sha256": "e748bccff6904e5584b67db156bf7df7c3fcf42e747d849eb93765a5a832828e"
+        }
+      }
+    },
+    "B": {
+      "binding": {
+        "call": {
+          "column": 14,
+          "end_column": 20,
+          "line": 5
+        },
+        "cell": "SB_DFFESR",
+        "inputs": {
+          "C": [
+            "clk"
+          ],
+          "D": [
+            "data"
+          ],
+          "E": [
+            "enable",
+            "rst"
+          ],
+          "R": [
+            "rst"
+          ]
+        },
+        "logical": "SampleReg",
+        "outputs": {
+          "Q": "q"
+        },
+        "path": "SampleTop.sample.physical",
+        "rtl_line": 2,
+        "source": "SampleTop.xdl"
+      },
+      "bound": "324990a19c4f36d5e4165130ddec44a183c7964554af9408d4dc4ea44cd8c7a5",
+      "estimate": {
+        "arcs_ps": {},
+        "cell_only_subtotal_ps": {},
+        "level": "L1",
+        "missing": [
+          "clk_q",
+          "setup_data",
+          "setup_enable",
+          "setup_reset",
+          "hold_data",
+          "hold_enable",
+          "hold_reset",
+          "interconnect"
+        ],
+        "sta": "not_run",
+        "status": "incomplete"
+      },
+      "key": "b42d94304fc63ca3caf1065cbc215578c73c365135632187b2c4a912745a01d6",
+      "lock": "8bfbd75659e60afe5960f13d14da35a36600b8bec5678f8970958e2fca4ce635",
+      "mapped": {
+        "command": "read_verilog bound.v; synth_ice40 -top SampleTop -noabc -noabc9 -json cells.json; write_verilog -noattr mapped.v",
+        "compensation": "enable_SB_LUT4_I0",
+        "init": 14,
+        "lut": {
+          "I0": [
+            4
+          ],
+          "I1": [
+            3
+          ],
+          "I2": [
+            "0"
+          ],
+          "I3": [
+            "0"
+          ],
+          "O": [
+            7
+          ]
+        },
+        "pins": {
+          "C": [
+            2
+          ],
+          "D": [
+            5
+          ],
+          "E": [
+            7
+          ],
+          "Q": [
+            6
+          ],
+          "R": [
+            3
+          ]
+        },
+        "ports": {
+          "clk": [
+            2
+          ],
+          "data": [
+            5
+          ],
+          "enable": [
+            4
+          ],
+          "q": [
+            6
+          ],
+          "rst": [
+            3
+          ]
+        },
+        "register": "sample.physical",
+        "rtl": "27d3b09febc853bc926fc261a26ba04e3eb573281a6ed182a302fa4dff7ed9d2",
+        "truth": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "mapping": "ed6984a80919439988c33064bbc9fd358a5039712eb86119a2699f8b76b452bf",
+      "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+      "rtl": "ac6585f05ac0050945bc17cab4e548368e6fcabbc6076830e3f74cddc25705bc",
+      "target": {
+        "device": "lab.ice40",
+        "primitive": "lab.cells",
+        "toolchain": "lab.iverilog"
+      },
+      "tests": {
+        "bound": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "direct": {
+          "matched": 14,
+          "mismatches": [
+            12,
+            13
+          ]
+        },
+        "mapped": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "original": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "traces": {
+        "controls": {
+          "samples": 48,
+          "sha256": "e748bccff6904e5584b67db156bf7df7c3fcf42e747d849eb93765a5a832828e"
+        }
+      }
+    }
+  },
+  "rejections": {
+    "board_clock": "E_INPUT_CLOCK: SampleTop.xdl.clk -> pll/FAST -> FastToggle.xdl.clk, source 10000 ps, sink 5000 ps, input 50000000 Hz, x4",
+    "changed_external": "E_STALE_MODEL: register.sv",
+    "clock_owner": "E_CLOCK_OWNER: SampleTop.xdl.clk -> pll/FAST -> FastToggle.xdl.clk",
+    "duplicate": "E_AMBIGUOUS: SampleTop.sample lab.cells registers.ice40-reg",
+    "edge_late": "E_EVENT: RISE 2 actual [55001, 1] expected [55000, 1]",
+    "missing_external": "E_MODEL: lab.cells.external",
+    "missing_pin": "E_PIN: ice40-reg",
+    "missing_pll": "E_MODEL: lab.cells.missing",
+    "multiply": "E_PARAMETER: SampleTop.xdl.clk -> pll/FAST -> FastToggle.xdl.clk",
+    "output_hz": "E_RATE: SampleTop.xdl.clk -> pll/FAST -> FastToggle.xdl.clk, source 20000 ps, sink 5000 ps, input 50000000 Hz, x4",
+    "regressed_binding": "E_SIM: bound.v mismatches [12, 13]",
+    "relation": "E_RELATION: SampleTop.xdl.clk -> pll/FAST -> FastToggle.xdl.clk",
+    "stale_rtl": "E_STALE_RTL: SampleTop.sample",
+    "wrong_device": "E_DEVICE: SampleTop.sample lab.cells registers.ice40-reg",
+    "wrong_duty": "E_WAVEFORM: SampleTop.xdl.clk -> pll/FAST -> FastToggle.xdl.clk"
+  },
+  "sources": {
+    "FastToggle.xdl": "4481cf1d2e61a96eaf18bf59dff809505db7ae82133ba51fa462eda2569010e0",
+    "SampleReg.xdl": "b44605f806283731c90648faa52f87a4b9f12b3fcfeb0c3f368b52a6bb088259",
+    "SampleTop.xdl": "9f53b74f8622be5fee7754019578eea05f3023f6e0d6f441017ece9ff202ea68",
+    "controls.jsonl": "bd3d68ebe99a848d96e554c8eee5bfb6bc6cfd95805ebb6957149a982e09d681"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "version": "xdl 0.6.0"
+}

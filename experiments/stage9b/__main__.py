@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
@@ -137,7 +138,9 @@ def main():
     cli.add_argument("--ice40", required=True, type=Path, help="Yosys 0.52 ice40/cells_sim.v")
     cli.add_argument("--sta", help="OpenSTA 2.0.17 executable for pin-only clock readback")
     cli.add_argument("--keep", type=Path, help="new directory for bindings and generated constraints")
-    cli.add_argument("--json", type=Path)
+    output = cli.add_mutually_exclusive_group()
+    output.add_argument("--json", type=Path)
+    output.add_argument("--check", type=Path, help="require agreement with a complete archive")
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     external = args.ice40.resolve(strict=True)
@@ -153,9 +156,19 @@ def main():
         print(label, row["target"]["device"], {k: v["matched"] for k, v in row["tests"].items()})
     print("PLL", len(data["pll"]["events"]["SINK"]), "sink samples,",
           len(data["rejections"]), "negative checks, elapsed seconds", durations)
+    if args.check:
+        expected = json.loads(args.check.read_text())
+        for key in sorted(set(expected) | set(data)):
+            require(key in expected and key in data and digest(expected[key]) == digest(data[key]),
+                    "E_ARCHIVE", key)
+        print("Archive verified")
     if args.json:
         args.json.write_text(json.dumps(data, sort_keys=True, indent=2)+"\n")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        print(exc, file=sys.stderr)
+        raise SystemExit(1)
