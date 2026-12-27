@@ -17,7 +17,10 @@ from .runner import trial
 def inventory():
     files = {module(name) for group in GROUPS.values() for name in group}
     files.update([LIB.parent / "trial.xdl", Path("examples/clocks/level.jsonl")])
-    for folder in (LIB, EXAMPLES, REF):
+    # Archive only the logical manifests used in this cohort. Later libraries
+    # have separate regressions and cannot change these original six inputs.
+    files.update(LIB / (key + ".xdl") for key in GROUPS)
+    for folder in (EXAMPLES, REF):
         files.update(p.relative_to(ROOT) for p in (ROOT / folder).iterdir() if p.suffix in (".xdl", ".jsonl"))
     return {str(p): digest(ROOT / p) for p in files}
 
@@ -52,7 +55,8 @@ def main():
     args = parser.parse_args()
     binary = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
-    if args.json and args.json.resolve() in {binary, orc, *(ROOT / p for p in inventory())}:
+    if args.json and (args.json.resolve() in {binary, orc, *(ROOT / p for p in inventory())}
+                      or args.json.resolve().is_relative_to(ROOT / LIB)):
         parser.error("use a separate output file")
     report = run(binary, orc, args.quick)
     if args.json:
