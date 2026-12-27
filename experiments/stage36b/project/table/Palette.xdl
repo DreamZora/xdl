@@ -1,0 +1,18 @@
+module Palette(
+    in clk: clock, in rst: bit, in index: uint[4],
+    in edit: bit, in entry: uint[4], in color: uint[12], in channels: uint[3],
+    out value: uint[12]
+) {
+    sync rising(clk) reset high(rst) {
+        ram colors: uint[12] depth 16 init PALETTE
+        port shade = read_now(colors, index)
+        let r = bit_at(channels, 2)
+        let g = bit_at(channels, 1)
+        let b = bit_at(channels, 0)
+        let red = cat(cat(r, r), cat(r, r))
+        let green = cat(cat(g, g), cat(g, g))
+        let blue = cat(cat(b, b), cat(b, b))
+        write colors(entry, color, edit, cat(red, cat(green, blue)))
+        drive value = shade
+    }
+}

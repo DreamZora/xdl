@@ -1,0 +1,17 @@
+module Pixel(
+    in clk: clock, in rst: bit, in show: bit, in index: uint[4],
+    in edit: bit, in entry: uint[4], in color: uint[12], in channels: uint[3],
+    out preview: uint[12], out valid: bit, out rgb: uint[12]
+) {
+    sync rising(clk) reset high(rst) {
+        reg visible: bit = 0
+        reg pixel: uint[12] = 0
+        inst lookup = Palette(clk = clk, rst = rst, index = index,
+            edit = edit, entry = entry, color = color, channels = channels)
+        next visible = show
+        next pixel = show ? lookup.value : pixel
+        drive preview = lookup.value
+        drive valid = visible
+        drive rgb = pixel
+    }
+}
