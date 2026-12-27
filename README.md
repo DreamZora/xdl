@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持单时钟层次与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。单模块另支持多时钟事件重放。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
+[正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
 本仓库使用 Git SHA-256。早期记录中的 SHA-1 提交可按前缀查[迁移对照表](docs/commit-map.tsv)。表中 382 个提交依历史顺序排列，文档和复测命令已采用新编号。
 
@@ -64,7 +64,9 @@ EOF
 
 [R5 同核换总线](docs/stage-r5.md)已完成。原 AXI4-Lite 与 AHB-Lite 寄存返回版的 789 个有序事件一致。直通版提前读取外设，保留了额外轮询与首差。[R6b 两级流水](docs/stage-r6b.md)已通过六组整机与 48 次硬件回放。可[导出独立工程](experiments/r6b/README.md)复测。五份本地固件在长等待下出现吞吐反转。
 
-[R6c 的 DMA 与共享 RAM](docs/stage-r6c.md)已通过两款核的三份固件，覆盖争用、错误落地后重试和中断返回。可[导出 14 文件工程](experiments/r6c/README.md)复测。并发引擎另验收同 ID 与跨 ID 两笔在途。下一项是 [N4a.1 加速器固件容量与布局](docs/npu-plan.md#n4a-容量与轮询验收)。
+[R6c 的 DMA 与共享 RAM](docs/stage-r6c.md)已通过两款核的三份固件，覆盖争用、错误落地后重试和中断返回。可[导出 14 文件工程](experiments/r6c/README.md)复测。并发引擎另验收同 ID 与跨 ID 两笔在途。[N4a 轮询加速器](docs/stage-n4a.md)运行两个连续卷积任务，[R7](docs/stage-r7.md)验证缓存和 DMA 所有权。
+
+[目标包](docs/stage-9a.md)、[可换原语](docs/stage-9b.md)、[三工艺角 STA](docs/stage-10.md)和 [iCE40 UART 布线](docs/stage-11.md)提供独立的工程入口。各例标明已核实时钟、覆盖缺项和物理验证范围。
 
 [语言反馈清单](docs/language-feedback.md)跟踪 F01～F20。[新增六项](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。按[九类电路与两轮试验](docs/circuit-validation.md)检验普适性，[N3 复核](docs/language-feedback.md#n3-的复核结果)记录数值边界、银行复制、停顿和跨帧漏检。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
 

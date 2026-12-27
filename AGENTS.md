@@ -30,7 +30,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-Rust 支持单时钟层次设计和[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 在进程内编译隐式沿二态重放。单模块另支持多时钟事件重放。Rust 支持[同域 RAM、ROM 与同步 FIFO](docs/storage.md#rust-存储与镜像)。Python 原型保留独立对照、跨域通道和二态本机仿真实验。按任务选读相关文档。
+Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 在进程内编译隐式沿二态重放。多时钟仿真使用显式事件。Rust 支持[同域 RAM、ROM 与同步 FIFO](docs/storage.md#rust-存储与镜像)。Python 原型保留独立对照、跨域通道和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -73,6 +73,11 @@ Rust 支持单时钟层次设计和[同钟父子直接异步复位](docs/stage-n
 - [R6a.2 机器中断](docs/stage-r6a2.md)短测用 `python3 -m experiments.interrupts --compiler target/release/xdl --quick --only local`。整机去掉 `--only local`，需 LLVM 工具。改中断或 CSR 时复查在途访问、同拍再触发、窄读副作用和恢复 PC。见[配对固件与配置切换](experiments/interrupts/README.md#从仓库根复测)和[M 档集中器](experiments/irq_scale/README.md#从仓库根复测)，两组分开计数。
 - [R5 同核换总线](docs/stage-r5.md)构建 release 后用 `python3 -m experiments.r5.paired --quick` 交互重放六组固件。单测用 `python3 -m unittest discover -s experiments/r5 -t .`。改主机或目标时另跑[独立激励、硬件和切回](docs/stage-r5.md#从仓库根复测)。区分地址接受、设备副作用、应答和指令提交。跨延迟对照保留轮询和读清结果。
 - [R6b 两级核](docs/stage-r6b.md)用 `python3 -m unittest discover -s experiments/r6b -t .` 复核离线证据。构建 release 后用 `python3 -m experiments.r6b.traps --quick` 查中断与迟到应答同沿，`python3 -m experiments.r6b --quick` 交互重放六组整机。改停顿、取消和预取时按[复测入口](docs/stage-r6b.md#从仓库根复测)补长等待与四路硬件。分开统计真实接受、作废排空和有效交付，记录前提未触发的检查。
+- [N4a 轮询加速器](docs/stage-n4a.md)用 `python3 -m experiments.n4a --quick` 校验双任务、UART 和全量扫描。去掉 `--quick` 后另验三个故障。单测用 `python3 -m unittest discover -s experiments/n4a -t .`。先构建默认 release，LLVM 固件与硬件回放见[复测说明](experiments/n4a/README.md)。
+- [8c 多时钟](docs/stage-8c.md)用 `python3 -m experiments.stage8c --compiler target/release/xdl --quick`。四路回放需 Icarus 与 Yosys，另测 `cargo test --locked --test multiclock_hierarchy --test channel_sim --test channel_output`。保留停钟、同时沿和两域分别释放。
+- [9a 目标包](docs/stage-9a.md)用 `python3 -m experiments.stage9a --compiler target/release/xdl`，需 Python 3.11+ 与 OpenSTA 2.0.17。仅对可信包运行 Tcl。[9b 原语](docs/stage-9b.md)用 `python3 -m experiments.stage9b --ice40 /usr/share/yosys/ice40/cells_sim.v`，需 Icarus、Yosys、OpenSTA。参照实物引脚模型复测控制优先级。
+- [10 时序](docs/stage-10.md)用 `python3 -m experiments.stage10 --libs "$libs" --compare`，需指定三角 Liberty、Yosys、ABC、Icarus 和 OpenSTA。XDC 另跑 `python3 -m experiments.stage10.xdc --compare`。核对覆盖缺失、工具诊断和实际裕量。[11 FPGA 布线](docs/stage-11.md)用 `python3 -m experiments.stage11 --check` 离线检查，实跑另需 nextpnr-ice40 与 IceStorm。
+- [R7 缓存](docs/stage-r7.md)用 `python3 -m experiments.r7.run --quick`，单测用 `python3 -m unittest discover -s experiments/r7 -t .`。另测 `python3 -m experiments.r7.hardware.system --jobs 4`，需 Icarus、Yosys、GNU time。核对写回、失效、MMIO 旁路、错误和 DMA 交接。
 - [R6c 的 DMA 与共享 RAM](experiments/r6c/README.md)用 `python3 -m unittest discover -s experiments/r6c -t .` 复核，构建 release 后用 `python3 -m experiments.r6c --quick` 跑六组固件。改并发或仲裁时另跑 `python3 -m experiments.r6c.concurrent --quick` 与 `python3 -m experiments.r6c.shared --quick`。核对实际落地和响应归属，按每个主机分别统计竞争获准与受阻，保留整机未触发的定向反例。
 - [第二轮候选](docs/stage-round2.md)用 `python3 -m unittest discover -s experiments/round2 -t .` 离线检查。先建默认 release，再运行 `python3 -m experiments.round2.widths.build` 和 `python3 -m experiments.round2 --quick`。F15 补丁仅在临时副本构建，[完整对照](experiments/round2/README.md)要区分正式和试验版 ORC，保留已知差异和漏检。
 - [N3 分块卷积](docs/stage-n3.md)构建 release 后，用 `python3 -m experiments.tiny_tpu.sync --quick` 对照复位，`python3 -m experiments.conv --quick` 重放一层，另用 `python3 -m experiments.window --quick` 和 `python3 -m experiments.rle_fifo --quick` 检查流控。全量与[故障矩阵](experiments/conv/README.md#完整验证)需 Icarus 和 Yosys。区分完成脉冲、末项落入寄存器和握手交付。
