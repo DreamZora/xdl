@@ -1,0 +1,15 @@
+module Slot(
+    in clk: clock, in rst: bit, in offer: bit, in data: uint[12], in ready: bit,
+    out space: bit, out active: bit, out packet: uint[12]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg stored: uint[12] = 0
+        let room = !full | ready
+        next full = room ? offer : full
+        next stored = room & offer ? data : stored
+        drive space = room
+        drive active = full
+        drive packet = full ? stored : 0
+    }
+}

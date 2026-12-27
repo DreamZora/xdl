@@ -1,0 +1,33 @@
+// Packet[11:10] is the destination. Sources must hold the entire packet until taken.
+module Fabric(
+    in clk: clock, in rst: bit, in offers: uint[3],
+    in a: uint[12], in b: uint[12], in c: uint[12], in ready: uint[3],
+    out present: uint[3], out item0: uint[12], out item1: uint[12],
+    out item2: uint[12], out taken: uint[3]
+) {
+    sync rising(clk) reset high(rst) {
+        inst pair = Merge(clk = clk, rst = rst,
+            left_valid = bit_at(offers, 0), left_data = a,
+            right_valid = bit_at(offers, 1), right_data = b,
+            ready = core.take_left)
+        let local = slice(core.packet, 11, 10) == 0
+        inst core = Merge(clk = clk, rst = rst,
+            left_valid = pair.active, left_data = pair.packet,
+            right_valid = bit_at(offers, 2), right_data = c,
+            ready = local ? zero.space : transit.space)
+        inst zero = Slot(clk = clk, rst = rst, offer = core.active & local,
+            data = core.packet, ready = bit_at(ready, 0))
+        let east = bit_at(transit.packet, 11)
+        inst transit = Slot(clk = clk, rst = rst, offer = core.active & !local,
+            data = core.packet, ready = east ? two.space : one.space)
+        inst one = Slot(clk = clk, rst = rst, offer = transit.active & !east,
+            data = transit.packet, ready = bit_at(ready, 1))
+        inst two = Slot(clk = clk, rst = rst, offer = transit.active & east,
+            data = transit.packet, ready = bit_at(ready, 2))
+        drive present = cat(two.active, cat(one.active, zero.active))
+        drive item0 = zero.packet
+        drive item1 = one.packet
+        drive item2 = two.packet
+        drive taken = cat(core.take_right, cat(pair.take_right, pair.take_left))
+    }
+}
