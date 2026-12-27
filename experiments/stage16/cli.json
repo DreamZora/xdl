@@ -1,0 +1,317 @@
+{
+  "binaries": {
+    "base": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+    "new": "729cebc5ed5587c66a41bb8b084f0caf7f17603cfbe03e5c50e729fc468b4224"
+  },
+  "cases": {
+    "16": {
+      "checks": {
+        "base": {
+          "bytes": 5842823,
+          "samples": 7976,
+          "sha256": "964dab70d28abf5c5734525db94ead93fe5862d86ff6ed81b63480c278a69bc9"
+        },
+        "new": {
+          "bytes": 5842823,
+          "samples": 7976,
+          "sha256": "964dab70d28abf5c5734525db94ead93fe5862d86ff6ed81b63480c278a69bc9"
+        }
+      },
+      "input_sha256": "aa634f08cbd69cfb3070ded962d1ba577d6f8ccc151b106fa94299aafd73538e",
+      "samples": {
+        "base": [
+          {
+            "ns": 17021820844,
+            "peak_kib": 39420
+          },
+          {
+            "ns": 29173831048,
+            "peak_kib": 39336
+          },
+          {
+            "ns": 43509662858,
+            "peak_kib": 39244
+          },
+          {
+            "ns": 40072467435,
+            "peak_kib": 39220
+          },
+          {
+            "ns": 29023776937,
+            "peak_kib": 39228
+          },
+          {
+            "ns": 32146946183,
+            "peak_kib": 39352
+          },
+          {
+            "ns": 27750790608,
+            "peak_kib": 39248
+          }
+        ],
+        "new": [
+          {
+            "ns": 9617793034,
+            "peak_kib": 36692
+          },
+          {
+            "ns": 12531234373,
+            "peak_kib": 36616
+          },
+          {
+            "ns": 25154282912,
+            "peak_kib": 36568
+          },
+          {
+            "ns": 23712491377,
+            "peak_kib": 36524
+          },
+          {
+            "ns": 15081927750,
+            "peak_kib": 36624
+          },
+          {
+            "ns": 14855415088,
+            "peak_kib": 36508
+          },
+          {
+            "ns": 16193372012,
+            "peak_kib": 36576
+          }
+        ]
+      }
+    },
+    "88": {
+      "checks": {
+        "base": {
+          "bytes": 374793,
+          "samples": 94,
+          "sha256": "594a262274304f7fca321c2b40b73fd20052d48b525f94b6c11dc8362e1566a2"
+        },
+        "new": {
+          "bytes": 374793,
+          "samples": 94,
+          "sha256": "594a262274304f7fca321c2b40b73fd20052d48b525f94b6c11dc8362e1566a2"
+        }
+      },
+      "input_sha256": "bb984900b7931d9ab699c1cdc2b34a0cae916886f89d20ae2b160cd40ce1c4dc",
+      "samples": {
+        "base": [
+          {
+            "ns": 2795806722,
+            "peak_kib": 175104
+          },
+          {
+            "ns": 2853138072,
+            "peak_kib": 175096
+          },
+          {
+            "ns": 2777773093,
+            "peak_kib": 175104
+          },
+          {
+            "ns": 2494761793,
+            "peak_kib": 174920
+          },
+          {
+            "ns": 2604233242,
+            "peak_kib": 175108
+          },
+          {
+            "ns": 2683816327,
+            "peak_kib": 175088
+          },
+          {
+            "ns": 2504462347,
+            "peak_kib": 174968
+          }
+        ],
+        "new": [
+          {
+            "ns": 1734891256,
+            "peak_kib": 159224
+          },
+          {
+            "ns": 1836953271,
+            "peak_kib": 159400
+          },
+          {
+            "ns": 1682117097,
+            "peak_kib": 159208
+          },
+          {
+            "ns": 1484230611,
+            "peak_kib": 159104
+          },
+          {
+            "ns": 1607929597,
+            "peak_kib": 159140
+          },
+          {
+            "ns": 1643038518,
+            "peak_kib": 159228
+          },
+          {
+            "ns": 1799004252,
+            "peak_kib": 159344
+          }
+        ]
+      }
+    },
+    "89": {
+      "checks": {
+        "base": {
+          "diagnostic": "Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)"
+        },
+        "new": {
+          "diagnostic": "Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)"
+        }
+      },
+      "input_sha256": "cd2d9697ef5f35dad76f370e3d8214c694958f1797602dc09a5fa345b0f2f1a4",
+      "samples": {
+        "base": [
+          {
+            "ns": 31226375,
+            "peak_kib": 10584
+          },
+          {
+            "ns": 26268682,
+            "peak_kib": 10584
+          },
+          {
+            "ns": 29246490,
+            "peak_kib": 10604
+          },
+          {
+            "ns": 25968399,
+            "peak_kib": 10552
+          },
+          {
+            "ns": 27861050,
+            "peak_kib": 10708
+          },
+          {
+            "ns": 31172915,
+            "peak_kib": 10732
+          },
+          {
+            "ns": 33153942,
+            "peak_kib": 10548
+          }
+        ],
+        "new": [
+          {
+            "ns": 29478606,
+            "peak_kib": 10532
+          },
+          {
+            "ns": 28022684,
+            "peak_kib": 10620
+          },
+          {
+            "ns": 24757797,
+            "peak_kib": 10684
+          },
+          {
+            "ns": 24040902,
+            "peak_kib": 10748
+          },
+          {
+            "ns": 30562168,
+            "peak_kib": 10588
+          },
+          {
+            "ns": 31002926,
+            "peak_kib": 10776
+          },
+          {
+            "ns": 35310338,
+            "peak_kib": 10532
+          }
+        ]
+      }
+    },
+    "tree": {
+      "checks": {
+        "base": {
+          "bytes": 7301,
+          "samples": 128,
+          "sha256": "738d6abc872e2a091790ed04628281ca220aeb48b9d3fd8e3b2e149520196183"
+        },
+        "new": {
+          "bytes": 7301,
+          "samples": 128,
+          "sha256": "738d6abc872e2a091790ed04628281ca220aeb48b9d3fd8e3b2e149520196183"
+        }
+      },
+      "input_sha256": "8a9417ad665414438a1eb24a603b289896b9625bfbd20739e2393bce84f8a661",
+      "samples": {
+        "base": [
+          {
+            "ns": 64262836,
+            "peak_kib": 15464
+          },
+          {
+            "ns": 62377239,
+            "peak_kib": 15376
+          },
+          {
+            "ns": 54872416,
+            "peak_kib": 15288
+          },
+          {
+            "ns": 52142674,
+            "peak_kib": 15240
+          },
+          {
+            "ns": 53910822,
+            "peak_kib": 15232
+          },
+          {
+            "ns": 54557435,
+            "peak_kib": 15156
+          },
+          {
+            "ns": 48602390,
+            "peak_kib": 15124
+          }
+        ],
+        "new": [
+          {
+            "ns": 49307254,
+            "peak_kib": 14672
+          },
+          {
+            "ns": 53811416,
+            "peak_kib": 14840
+          },
+          {
+            "ns": 50725535,
+            "peak_kib": 14904
+          },
+          {
+            "ns": 50807188,
+            "peak_kib": 14880
+          },
+          {
+            "ns": 50719763,
+            "peak_kib": 14880
+          },
+          {
+            "ns": 41707793,
+            "peak_kib": 14852
+          },
+          {
+            "ns": 39150395,
+            "peak_kib": 14804
+          }
+        ]
+      }
+    }
+  },
+  "cpus": [
+    9
+  ],
+  "mode": "cli",
+  "rounds": 7
+}

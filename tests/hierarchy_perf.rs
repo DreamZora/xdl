@@ -108,7 +108,7 @@ mod common;
 #[test]
 #[ignore = "run inside the generated project via experiments.stage16"]
 fn probe() {
-    let sources: BTreeMap<_, _> = fs::read_dir(".")
+    let mut sources: BTreeMap<_, _> = fs::read_dir(".")
         .unwrap()
         .map(|entry| entry.unwrap().file_name().into_string().unwrap())
         .filter(|name| name.ends_with(".xdl"))
@@ -118,7 +118,20 @@ fn probe() {
         .into_iter()
         .filter_map(|(key, name)| fs::read_to_string(name).ok().map(|s| (key.into(), s)))
         .collect();
-    let rows = common::decode(&fs::read_to_string("vectors.jsonl").unwrap()).unwrap();
+    // Let cargo test --include-ignored exercise the probe itself in the
+    // repository root. The measurement driver supplies a separate directory.
+    let input = if std::path::Path::new("tests/hierarchy_perf.rs").is_file() {
+        sources.insert(
+            "Fabric.xdl".into(),
+            include_str!("../examples/counter/next.xdl").into(),
+        );
+        r#"{"inputs":{"rst":1,"clear":0,"enable":1},"expect":{"value":0}}
+{"inputs":{"rst":0,"clear":0,"enable":1},"before":{"value":0},"expect":{"value":1}}"#
+            .into()
+    } else {
+        fs::read_to_string("vectors.jsonl").unwrap()
+    };
+    let rows = common::decode(&input).unwrap();
     let mut project = Project::default();
     let start = Instant::now();
     let build = project

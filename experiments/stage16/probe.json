@@ -1,0 +1,352 @@
+{
+  "binaries": {
+    "base": "9429ca4d7fee40417827391f20332e98f3120bb1c2e2c3a419204f0bc125a53c",
+    "new": "658d91a3d7fa2671bf7cde7661da633e1d40b0e4774f54bca3f641ab0fb300c5"
+  },
+  "cases": {
+    "16": {
+      "checks": {
+        "base": {
+          "instructions": 53007,
+          "instrumented": false,
+          "nodes": 146433,
+          "samples": 7976,
+          "signals": 32008,
+          "slots": 78722,
+          "track_bits": true
+        },
+        "new": {
+          "instructions": 53007,
+          "instrumented": false,
+          "nodes": 125997,
+          "samples": 7976,
+          "signals": 32008,
+          "slots": 58286,
+          "track_bits": true
+        }
+      },
+      "input_sha256": "aa634f08cbd69cfb3070ded962d1ba577d6f8ccc151b106fa94299aafd73538e",
+      "samples": {
+        "base": [
+          {
+            "build_ns": 8289294,
+            "expand_ns": 36287713,
+            "kernel_ns": 14274767625,
+            "program_ns": 17387737
+          },
+          {
+            "build_ns": 15238986,
+            "expand_ns": 77636321,
+            "kernel_ns": 25509869167,
+            "program_ns": 37488115
+          },
+          {
+            "build_ns": 16743238,
+            "expand_ns": 74321872,
+            "kernel_ns": 34667227803,
+            "program_ns": 32042196
+          },
+          {
+            "build_ns": 16089942,
+            "expand_ns": 108456865,
+            "kernel_ns": 30281514452,
+            "program_ns": 42180741
+          },
+          {
+            "build_ns": 18140230,
+            "expand_ns": 82724138,
+            "kernel_ns": 33271407020,
+            "program_ns": 34843262
+          },
+          {
+            "build_ns": 16846381,
+            "expand_ns": 73235063,
+            "kernel_ns": 22588668547,
+            "program_ns": 31183565
+          },
+          {
+            "build_ns": 18533407,
+            "expand_ns": 75446232,
+            "kernel_ns": 26682858004,
+            "program_ns": 33123515
+          }
+        ],
+        "new": [
+          {
+            "build_ns": 9604282,
+            "expand_ns": 32392553,
+            "kernel_ns": 9423318170,
+            "program_ns": 10986035
+          },
+          {
+            "build_ns": 12944490,
+            "expand_ns": 43961762,
+            "kernel_ns": 12216583793,
+            "program_ns": 13746695
+          },
+          {
+            "build_ns": 21770692,
+            "expand_ns": 77328433,
+            "kernel_ns": 19977272363,
+            "program_ns": 24651047
+          },
+          {
+            "build_ns": 13847514,
+            "expand_ns": 67330413,
+            "kernel_ns": 16402168330,
+            "program_ns": 21132354
+          },
+          {
+            "build_ns": 22264228,
+            "expand_ns": 73515549,
+            "kernel_ns": 13479920806,
+            "program_ns": 25024347
+          },
+          {
+            "build_ns": 15412882,
+            "expand_ns": 70514127,
+            "kernel_ns": 11985588690,
+            "program_ns": 21568522
+          },
+          {
+            "build_ns": 15225169,
+            "expand_ns": 74930474,
+            "kernel_ns": 13651605195,
+            "program_ns": 22215697
+          }
+        ]
+      }
+    },
+    "88": {
+      "checks": {
+        "base": {
+          "instructions": 291543,
+          "instrumented": false,
+          "nodes": 805392,
+          "samples": 94,
+          "signals": 176023,
+          "slots": 432962,
+          "track_bits": true
+        },
+        "new": {
+          "instructions": 291543,
+          "instrumented": false,
+          "nodes": 688064,
+          "samples": 94,
+          "signals": 176023,
+          "slots": 315634,
+          "track_bits": true
+        }
+      },
+      "input_sha256": "bb984900b7931d9ab699c1cdc2b34a0cae916886f89d20ae2b160cd40ce1c4dc",
+      "samples": {
+        "base": [
+          {
+            "build_ns": 19091314,
+            "expand_ns": 479265423,
+            "kernel_ns": 2301631502,
+            "program_ns": 226785093
+          },
+          {
+            "build_ns": 25683243,
+            "expand_ns": 564050469,
+            "kernel_ns": 2269396674,
+            "program_ns": 227992770
+          },
+          {
+            "build_ns": 17768733,
+            "expand_ns": 471066969,
+            "kernel_ns": 2292635321,
+            "program_ns": 226344306
+          },
+          {
+            "build_ns": 17318287,
+            "expand_ns": 485115691,
+            "kernel_ns": 2066931125,
+            "program_ns": 226568136
+          },
+          {
+            "build_ns": 16835391,
+            "expand_ns": 385581629,
+            "kernel_ns": 2101095784,
+            "program_ns": 228903388
+          },
+          {
+            "build_ns": 20454692,
+            "expand_ns": 486214062,
+            "kernel_ns": 2338905886,
+            "program_ns": 205411226
+          },
+          {
+            "build_ns": 42848794,
+            "expand_ns": 578736216,
+            "kernel_ns": 2669086157,
+            "program_ns": 266613861
+          }
+        ],
+        "new": [
+          {
+            "build_ns": 18248663,
+            "expand_ns": 471177386,
+            "kernel_ns": 1179671829,
+            "program_ns": 168034781
+          },
+          {
+            "build_ns": 22583437,
+            "expand_ns": 462167900,
+            "kernel_ns": 1242809915,
+            "program_ns": 156870642
+          },
+          {
+            "build_ns": 21734304,
+            "expand_ns": 531034305,
+            "kernel_ns": 1247799668,
+            "program_ns": 188550618
+          },
+          {
+            "build_ns": 24374117,
+            "expand_ns": 410921759,
+            "kernel_ns": 1111951634,
+            "program_ns": 167257011
+          },
+          {
+            "build_ns": 32002652,
+            "expand_ns": 444301895,
+            "kernel_ns": 1358941881,
+            "program_ns": 152754308
+          },
+          {
+            "build_ns": 17049142,
+            "expand_ns": 457784054,
+            "kernel_ns": 1255139189,
+            "program_ns": 164435266
+          },
+          {
+            "build_ns": 42522162,
+            "expand_ns": 435267071,
+            "kernel_ns": 1136490260,
+            "program_ns": 147622027
+          }
+        ]
+      }
+    },
+    "tree": {
+      "checks": {
+        "base": {
+          "instructions": 8192,
+          "instrumented": false,
+          "nodes": 40957,
+          "samples": 128,
+          "signals": 20480,
+          "slots": 20482,
+          "track_bits": false
+        },
+        "new": {
+          "instructions": 8192,
+          "instrumented": false,
+          "nodes": 32767,
+          "samples": 128,
+          "signals": 20480,
+          "slots": 12292,
+          "track_bits": false
+        }
+      },
+      "input_sha256": "8a9417ad665414438a1eb24a603b289896b9625bfbd20739e2393bce84f8a661",
+      "samples": {
+        "base": [
+          {
+            "build_ns": 677842,
+            "expand_ns": 20823054,
+            "kernel_ns": 6001271,
+            "program_ns": 15713365
+          },
+          {
+            "build_ns": 682060,
+            "expand_ns": 20105347,
+            "kernel_ns": 6357730,
+            "program_ns": 16015773
+          },
+          {
+            "build_ns": 669536,
+            "expand_ns": 18625320,
+            "kernel_ns": 6017060,
+            "program_ns": 14267031
+          },
+          {
+            "build_ns": 729639,
+            "expand_ns": 23051045,
+            "kernel_ns": 14405211,
+            "program_ns": 19352784
+          },
+          {
+            "build_ns": 626917,
+            "expand_ns": 21218295,
+            "kernel_ns": 5914428,
+            "program_ns": 16727158
+          },
+          {
+            "build_ns": 642506,
+            "expand_ns": 18373938,
+            "kernel_ns": 6153938,
+            "program_ns": 15759091
+          },
+          {
+            "build_ns": 907232,
+            "expand_ns": 21755173,
+            "kernel_ns": 7815696,
+            "program_ns": 17652714
+          }
+        ],
+        "new": [
+          {
+            "build_ns": 607741,
+            "expand_ns": 17728717,
+            "kernel_ns": 5957779,
+            "program_ns": 9970659
+          },
+          {
+            "build_ns": 630112,
+            "expand_ns": 17346581,
+            "kernel_ns": 6451105,
+            "program_ns": 10654282
+          },
+          {
+            "build_ns": 681278,
+            "expand_ns": 22991323,
+            "kernel_ns": 6575999,
+            "program_ns": 17009097
+          },
+          {
+            "build_ns": 626876,
+            "expand_ns": 27085195,
+            "kernel_ns": 6393047,
+            "program_ns": 8590579
+          },
+          {
+            "build_ns": 640572,
+            "expand_ns": 18238544,
+            "kernel_ns": 6288169,
+            "program_ns": 9037749
+          },
+          {
+            "build_ns": 2189208,
+            "expand_ns": 24340434,
+            "kernel_ns": 6501860,
+            "program_ns": 7590834
+          },
+          {
+            "build_ns": 705243,
+            "expand_ns": 20509245,
+            "kernel_ns": 6711604,
+            "program_ns": 7594811
+          }
+        ]
+      }
+    }
+  },
+  "cpus": [
+    5
+  ],
+  "mode": "probe",
+  "rounds": 7
+}
