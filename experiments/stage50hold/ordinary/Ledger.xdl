@@ -1,0 +1,44 @@
+import std.product as P
+
+// Products stay attached to the receipt until checkout.
+module Ledger[A: pos = 5, B: pos = 7](
+    in clk: clock, in rst: bit, in cancel: bit,
+    in count: uint[A], in rate: uint[B], in diff: uint[A], in pnl: uint[B],
+    in receipt: uint[3], in offer: bit, in take: bit,
+    out available: bit, out present: bit,
+    out gross: uint[A + B], out adjust: uint[A + B], out tag: uint[3],
+    out balance: uint[A + B + 1]
+) {
+    const W = A + B
+    sync rising(clk) reset high(rst) {
+        reg occupied: bit = 0
+        reg sale: uint[W] = 0
+        reg delta: uint[W] = 0
+        reg label: uint[3] = 0
+        reg settled: uint[W + 1] = 0
+
+        inst u = P.XUnsignedProduct[A = A, B = B](a = count, b = rate)
+        inst s = P.XSignedProduct[A = A, B = B](a = diff, b = pnl)
+        let amount = u.product
+        let change = s.product
+        let free = !occupied | take
+        let store = free & offer & !cancel
+        let zero = occupied & 0
+        let charge = cat(zero, sale)
+        let correction = cat(bit_at(delta, W - 1), delta)
+        let pay = occupied & take & !cancel
+
+        next occupied = cancel ? 0 : free ? offer : occupied
+        next sale = store ? amount : sale
+        next delta = store ? change : delta
+        next label = store ? receipt : label
+        next settled = pay ? settled +% charge +% correction : settled
+
+        drive available = free
+        drive present = occupied
+        drive gross = occupied ? sale : 0
+        drive adjust = occupied ? delta : 0
+        drive tag = occupied ? label : 0
+        drive balance = settled
+    }
+}
