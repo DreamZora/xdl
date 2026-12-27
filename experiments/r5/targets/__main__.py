@@ -24,7 +24,7 @@ def faults():
     early += "next captured = take ? hwdata : captured\n        "
     changes = {
         "early_data": (region, early),
-        "new_target": ("let selected = target ?", "let selected = bit_at(haddr, 2) ?"),
+        "new_target": ("let selected = target ?", "let selected = bit_at(haddr, 10) ?"),
         "advance_wait": ("let advance = ready", "let advance = ready | stalled"),
         "short_error": ("let ready = !stalled & !first", "let ready = !stalled"),
         "commit_error": ("let commit = finish & writing & !denied", "let commit = finish & writing"),

@@ -6,7 +6,7 @@ INPUTS = dict(rst=1, htrans=2, hsize=3, haddr=32, hwrite=1, hwdata=32, hprot=4,
 OUTPUTS = dict(hready=1, hresp=1, hrdata=32, image0=32, image1=32, writes0=8, writes1=8)
 SOURCES = ("examples/ahb/AhbPair.xdl", "examples/ahb/AhbWord.xdl")
 GRAPH = {"AhbPair": {"left": "AhbWord", "right": "AhbWord"}, "AhbWord": {}}
-A, B = 0x1000, 0x1004
+A, B = 0x1000, 0x1400
 # Window -> (target, number of ordinary wait cycles, permission).
 MAP = {A: (0, 0, True), B: (1, 0, True),
        A+8: (0, 0, False), B+8: (1, 0, False),
@@ -74,7 +74,7 @@ def schedule():
         Access(B+16, data=0x99aabbcc), Access(A), Access(B),
         Access(A+8, data=0x12345678), Access(B, data=0xa5a5a5a5), Access(A),
         Access(B+24), Access(A+16), Access(B),
-        Access(0x80001000), Access(0x80001004, data=0xdeadbeef), Access(B),
+        Access(0x80001000), Access(0x80001400, data=0xdeadbeef), Access(B),
     )
     for size in (0, 1, 2):
         for lane in range(0, 4, 1 << size):
@@ -125,7 +125,7 @@ def rows():
         yield slot.pins(), observe(following), before
 
 
-VECTORS = "c7a3629aec12aeb276666c1134c4930ef2245441740ae5a50c651ef8e584695e"
+VECTORS = "f5203e52a4ee609af234ce8b95f8182a063db5fdbd4a78d7abbab10a8e27445d"
 # One-based first visible differences, frozen with the stimulus before the design.
 FIRST = {
     "early_data": (3, "after", "image0", 0x11223344, 0),

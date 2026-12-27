@@ -5,7 +5,7 @@ import unittest
 
 from ...baselines.runner import FORMATS, ROOT, interface, vectors_text
 from .. import targets
-from . import A, B, Access, FIRST, SOURCES, VECTORS, rows, schedule
+from . import A, B, Access, FIRST, MAP, SOURCES, VECTORS, rows, schedule
 from .__main__ import coverage, faults
 
 
@@ -46,6 +46,13 @@ class Timeline(unittest.TestCase):
             if before["hready"]:
                 previous = slot.request
         self.assertIsNone(previous)
+
+    def test_target_windows(self):
+        self.assertEqual((A, B), (0x1000, 0x1400))
+        for address, (target, _, _) in MAP.items():
+            self.assertEqual(address & ~0x3ff, (A, B)[target])
+        self.assertEqual(Access(A+4).route, (None, 0, False))
+        self.assertEqual(Access(B+1020).route, (None, 0, False))
 
     def test_complete_lanes(self):
         seen = {(s.owner.route[0], s.owner.size, s.owner.address % 4, s.owner.data is not None)

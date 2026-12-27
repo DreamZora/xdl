@@ -16,8 +16,8 @@ module AhbPair(
         reg remaining: uint[2] = 0
         reg last_error: bit = 0
 
-        // The 32-byte window has two words, plus delayed and denied aliases.
-        let mapped = slice(haddr, 31, 5) == 128
+        // Two 1 KiB targets each decode one word and its delayed and denied aliases.
+        let mapped = (slice(haddr, 31, 11) == 2) & (slice(haddr, 9, 5) == 0) & !bit_at(haddr, 2)
         let lane = slice(haddr, 1, 0)
         let byte_access = hsize == 0
         let half = hsize == 1
@@ -51,7 +51,7 @@ module AhbPair(
         let selected = target ? right.image : left.image
 
         next active = advance ? take : active
-        next target = take ? bit_at(haddr, 2) : target
+        next target = take ? bit_at(haddr, 10) : target
         next writing = take ? hwrite : writing
         next mask = take ? cat(cat(lane3, lane2), cat(lane1, lane0)) : mask
         next denied = take ? (!mapped | bit_at(haddr, 3) | !normal) : denied
