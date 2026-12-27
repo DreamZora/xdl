@@ -157,6 +157,7 @@ impl Request {
     fn import_check(&self) -> impl FnMut(&Input<'_>, &str) -> Result<(), String> + '_ {
         // Avoid an extra metadata read per file on legacy no-import requests.
         let mut aliases = None;
+        let mut check = crate::import_guard(self.sources());
         move |kind, path| {
             if !matches!(kind, Input::Import(..)) {
                 return Ok(());
@@ -177,7 +178,7 @@ impl Request {
             {
                 return Err(format!("source aliases another input {path:?}"));
             }
-            Ok(())
+            check(path)
         }
     }
 
@@ -423,7 +424,9 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
             }
             std::fs::read_to_string(name).map_err(io_error)
         })?;
-        crate::check_source_aliases(&snapshot.sources).map_err(|e| failure("E_REQUEST", &e))?;
+        if snapshot.sources.len() == 1 + req.libs.len() {
+            crate::check_source_aliases(&snapshot.sources).map_err(|e| failure("E_REQUEST", &e))?;
+        }
         let result = if req.stream_trace {
             snapshot.execute(project, &req, || {
                 live.insert(stream::Array::new(

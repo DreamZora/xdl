@@ -75,6 +75,8 @@ pub fn load_imports_at<E>(
 
 /// Load the reachable library graph. Missing bindings are semantic errors in
 /// the index, so a failing request remains replayable without a filesystem.
+/// Paths are compared lexically. Filesystem callbacks must reject aliases
+/// (e.g. a directory symlink back into the same graph) before returning text.
 pub fn load_mapped_imports_at<E>(
     sources: &mut Texts,
     roots: &Texts,
@@ -88,19 +90,11 @@ pub fn load_mapped_imports_at<E>(
         .rev()
         .map(|path| (path.clone(), None))
         .collect();
-    // Distinct logical keys may point to same-named libraries. Keep the
-    // path-only guard for repeated directory aliases in invalid legacy graphs.
-    let mut mapped = BTreeSet::new();
-    let mut libraries = BTreeMap::<String, String>::new();
-    // A later import may give either of two same-named legacy indices its
-    // own key. Revisit only those collisions, never an unused CLI binding.
-    let mut deferred = Vec::<(String, String)>::new();
-    while let Some((path, expected)) = todo.pop().or_else(|| {
-        let index = deferred
-            .iter()
-            .position(|(file, other)| mapped.contains(file) || mapped.contains(other))?;
-        Some((deferred.swap_remove(index).0, Some(true)))
-    }) {
+    // Only a path identifies a file during discovery. A member of the
+    // second same-named index may itself supply the first index's logical
+    // key. Catalog::index checks names after all reachable headers are in.
+    // Filesystem readers reject physical aliases before expanding them.
+    while let Some((path, expected)) = todo.pop() {
         let Ok(header) = syntax::header(&sources[&path]) else {
             continue;
         };
@@ -115,23 +109,11 @@ pub fn load_mapped_imports_at<E>(
             Header::Module { imports, .. } if expected != Some(true) => {
                 for item in imports {
                     if let Some(file) = entry(&path, &item, roots) {
-                        if item.logical {
-                            mapped.insert(file.clone());
-                        }
                         add(file, item.path, true)?;
                     }
                 }
             }
-            Header::Library { name, members } if expected != Some(false) => {
-                if !mapped.contains(&path) {
-                    if let Some(other) = libraries.get(&name.text) {
-                        if !mapped.contains(other) {
-                            deferred.push((path.clone(), other.clone()));
-                            continue;
-                        }
-                    }
-                    libraries.insert(name.text, path.clone());
-                }
+            Header::Library { members, .. } if expected != Some(false) => {
                 for item in members {
                     add(relative(&path, &item.path.text), item.path, false)?;
                 }

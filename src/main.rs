@@ -91,22 +91,34 @@ fn source_id(path: &Path) -> impl Ord {
     })
 }
 
-// A member cannot acquire another owner (or a global name) through an
-// alternate spelling, a symlink or a hard link. Check without rewriting any
-// logical names: source maps and standalone bundles depend on those names.
+// The first import seeds the guard with the explicit sources. Stop physical
+// aliases before recursively reading through a directory symlink. Preserve
+// logical names for source maps and standalone bundles.
+fn import_guard<'a>(
+    mut explicit: impl Iterator<Item = &'a String> + 'a,
+) -> impl FnMut(&str) -> Result<(), String> + 'a {
+    let mut seen = BTreeMap::new();
+    move |path| {
+        let mut insert = |path: &str| {
+            if let Some(first) = seen.insert(source_id(Path::new(path)), path.to_owned()) {
+                return Err(format!(
+                    "source {path:?} aliases {first:?} in library graph"
+                ));
+            }
+            Ok(())
+        };
+        explicit.by_ref().try_for_each(|p| insert(p))?;
+        insert(path)
+    }
+}
+
+// A graph can also be supplied entirely by explicit inputs or a bundle.
 fn check_source_aliases(sources: &BTreeMap<String, String>) -> Result<(), String> {
     if sources.len() < 2 || !xdl::project::has_imports(sources) {
         return Ok(());
     }
-    let mut seen = BTreeMap::new();
-    for path in sources.keys() {
-        if let Some(first) = seen.insert(source_id(Path::new(path)), path) {
-            return Err(format!(
-                "source {path:?} aliases {first:?} in library graph"
-            ));
-        }
-    }
-    Ok(())
+    let mut check = import_guard(std::iter::empty());
+    sources.keys().try_for_each(|path| check(path))
 }
 
 struct Files {
@@ -141,10 +153,14 @@ impl Files {
                 return Err(format!("{path}: E_MODULE: duplicate source"));
             }
         }
+        let mut check = import_guard(self.sources());
         xdl::project::load_mapped_imports_at(&mut sources, &self.libraries, |path, caller, at| {
+            check(path).map_err(|e| format!("E_LIBRARY: {e}"))?;
             read_source(path).map_err(|e| format!("{caller}:{}:{}: {e}", at.line, at.column))
         })?;
-        check_source_aliases(&sources).map_err(|e| format!("E_LIBRARY: {e}"))?;
+        if sources.len() == 1 + self.libs.len() {
+            check_source_aliases(&sources).map_err(|e| format!("E_LIBRARY: {e}"))?;
+        }
         Ok(sources)
     }
 
