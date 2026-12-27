@@ -1,0 +1,32 @@
+// Prefix OR of strictly lower bits. Limit intermediate vectors to 128 bits.
+module XFirstOne[W: pos = 8](
+    in req: uint[W], out selected: uint[W], out valid: bit, out multiple: bit
+) where W <= 128 {
+    // Strip N high bits before adding N low zeros if W > N.
+    // For W <= N, keep the whole word and the output slice is all zeros.
+    const S2 = 2 * (bits(W + 125) - 7)
+    const S4 = 4 * (bits(W + 123) - 7)
+    const S8 = 8 * (bits(W + 119) - 7)
+    const S16 = 16 * (bits(W + 111) - 7)
+    const S32 = 32 * (bits(W + 95) - 7)
+    const S64 = 64 * (bits(W + 63) - 7)
+    let z = bit_at(req, 0) & 0
+    let z2 = cat(z, z)
+    let z4 = cat(z2, z2)
+    let z8 = cat(z4, z4)
+    let z16 = cat(z8, z8)
+    let z32 = cat(z16, z16)
+    let z64 = cat(z32, z32)
+    let p1 = req +% req
+    let p2 = p1 | (p1 +% p1)
+    let p4 = p2 | slice(cat(slice(p2, W - 1 - S2, 0), z2), W - 1, 0)
+    let p8 = p4 | slice(cat(slice(p4, W - 1 - S4, 0), z4), W - 1, 0)
+    let p16 = p8 | slice(cat(slice(p8, W - 1 - S8, 0), z8), W - 1, 0)
+    let p32 = p16 | slice(cat(slice(p16, W - 1 - S16, 0), z16), W - 1, 0)
+    let p64 = p32 | slice(cat(slice(p32, W - 1 - S32, 0), z32), W - 1, 0)
+    let earlier = p64 | slice(cat(slice(p64, W - 1 - S64, 0), z64), W - 1, 0)
+    let rest = req & earlier
+    drive selected = req ^ rest
+    drive valid = req != 0
+    drive multiple = rest != 0
+}
