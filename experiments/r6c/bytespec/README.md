@@ -57,3 +57,15 @@ check(initial, src, dst, 7, writes[:1], copy(initial, src, dst, 4),
 | [故障首差](cases.py) | 17 项全部检出，含两端跨界、过早拆分、漏写、重复、掩码错误、错误数据、源与两侧保护区破坏、读错未排空、越过失败段写入和复位回滚 |
 
 这些样本不穷举全部地址和长度的笛卡尔积。共享目标只有窗口前 1 KiB 时，任务通过本层命令检查仍可能收到目标错误，具体边界由[共享存储配置](../contract.md#r6c3-与-r6c4)验证。
+
+## DmaPlan 实际解释器回放
+
+另用[独立入口](planner.py)把组合模块 [DmaPlan](../../../examples/dma/DmaPlan.xdl) 单独交给默认 release。输入文件只有 `inputs`。组合回包须有完整字段、正确拍号和空的沿前值，末行须确认实际解释器、样本总数和成功状态。末行 `checked=0` 表示未向编译器提供预期，所有判值均在 Python 收到输出后完成。合法命令逐项核对 `legal`、首段有效字节数 `count`、拍数减一 `beats_m1` 与末拍低位 `mask`。非法命令只对 `legal` 判值。
+
+```sh
+cargo build --locked --release --bin xdl
+python3 -m experiments.r6c.bytespec.planner --json target/r6c-planner.json
+diff -u experiments/r6c/bytespec/planner.json target/r6c-planner.json
+```
+
+[解释器归档](planner.json)包含 21,766 个不同输入。全部 4,096 种长度各测一次紧邻范围和一次高地址贴窗反向复制。双端在不同页界前后各取 11 个对齐位置，交叉两个方向、长度 1～33 及 4,095、4,096，共 8,470 项。再补 5,104 项去重后的边缘输入，包括未对齐、重叠、出窗、零长、超长和 32 位加法回绕。16,800 个合法样本与 4,966 个拒绝样本均符合预期。换构建后分别核对编译器摘要与实测内容。这里验证单次组合求值，完整任务的各次递推与四路硬件重放由引擎验收。
