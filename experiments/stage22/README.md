@@ -11,3 +11,23 @@
 | LevelMonitor | 电平采样仅用于单个稳态信号，复用 6b 的手写停钟、同时沿、释放和短脉冲预期 | 反接源电平，第 6 个事件的保持位错误 |
 
 逐项核对逻辑导入、API 位宽、时钟与复位、可达图、定义来源、解释器及适用 ORC、四类硬件输出和通用综合前后轨迹。分别记录寄存器、组合单元、组合深度、存储口及反向就绪路径。无效参数、不可共存的库、旧映射和不支持的 ORC 请求分开验收。工具运行在测试侧，导入硬件不添加监视器。稳定发布及物理目标验收另计。
+
+## 从仓库根重放
+
+登记提交为 `7ddbd01`。离线检查使用 Python 3.10+ 标准库，核对输入与激励摘要、边界、三种版本的对应关系、监视器反例和[已存报告](results.json)。快速重放另需提供 XDL 编译器，仍逐项检查接口、映射、来源、独立预期、五个源码变异与九次拒绝。
+
+```sh
+python3 -m unittest discover -s experiments/stage22 -t .
+cargo build --locked --release
+python3 -m experiments.stage22 --compiler target/release/xdl --quick
+```
+
+完整重放去掉 `--quick`，需要 Icarus Verilog、vvp 和 Yosys。显式指定 `--orc` 才执行 JIT 路径。可按[LLVM 21 构建说明](../../docs/stage-7d3.md)准备共享库，再运行以下命令。
+
+```sh
+cargo build --locked --release --features llvm-orc --target-dir target/stdlib-jit
+python3 -m experiments.stage22 --compiler target/release/xdl \
+  --orc target/stdlib-jit/release/xdl --json target/stdlib-replay.json
+```
+
+[生成器](cases.py)的种子为 2201 至 2204，事件另取 6b 的手写预期。[工程检查](project.py)把被测声明、实现及调用点复制到独立临时目录，每个变异只改一处。[执行器](runner.py)用相同参数的预期核对解释器和指定的 ORC。[硬件检查](hardware.py)对四种输出逐一比较映射摘要、综合前后轨迹和映射结构。默认参数的[直写对照](ref/)只用同名顶层，不能与被测例同时编译。目录下的 `results.json` 是固定版本的记录，请把新结果另存到 `target/`。编译器或综合工具更换后须分开复核摘要、首差和综合代价。
