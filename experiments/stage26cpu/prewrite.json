@@ -1,0 +1,132 @@
+{
+  "hardware": {
+    "gates": {
+      "mapped": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "new": {
+        "cells": 34341,
+        "flops": 11327
+      },
+      "old": {
+        "cells": 34339,
+        "flops": 11327
+      },
+      "raw": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "short": {
+        "cells": 34339,
+        "flops": 11327
+      }
+    },
+    "rtlil": {
+      "mapped": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "new": {
+        "cells": 36017,
+        "flops": 11335
+      },
+      "old": {
+        "cells": 36004,
+        "flops": 11335
+      },
+      "raw": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "short": {
+        "cells": 36004,
+        "flops": 11335
+      }
+    },
+    "sv": {
+      "mapped": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "new": {
+        "cells": 36004,
+        "flops": 11335
+      },
+      "old": {
+        "cells": 36004,
+        "flops": 11335
+      },
+      "raw": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      }
+    },
+    "v": {
+      "mapped": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "new": {
+        "cells": 36004,
+        "flops": 11335
+      },
+      "old": {
+        "cells": 36004,
+        "flops": 11335
+      },
+      "raw": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      }
+    }
+  },
+  "tools": {
+    "baseline_sha256": "f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb",
+    "compiler_sha256": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "xdl": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

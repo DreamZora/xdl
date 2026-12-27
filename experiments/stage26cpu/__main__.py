@@ -107,8 +107,8 @@ def run(base, old, new, jobs, quick):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/p20/default/release/xdl"))
-    cli.add_argument("--baseline", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--baseline", type=Path, required=True)
     cli.add_argument("--quick", action="store_true", help="skip Yosys and Icarus")
     cli.add_argument("--jobs", type=int, default=4)
     cli.add_argument("--rebuild", action="store_true", help="reassemble dirty.hex using LLVM")

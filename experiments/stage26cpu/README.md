@@ -35,3 +35,9 @@ python3 -m experiments.stage26cpu.workspace --compiler "$exe" --archive "$work/f
 第二条运行命令检查三层工程包，并重新执行原程序和脏行测试。保留工程时 `--out` 要指向一个尚不存在的目录。结果分别在 `layouts/original` 和 `layouts/dirty`，每个目录有 `off.toml`、`handoff.toml` 和相应的锁。运行命令参数见[工程包记录](workspace.json)中的 `args`，工作目录为对应的固件目录。仅在逻辑库布局的脏行缓存组做了四路硬件回放。
 
 [阶段说明](../../docs/stage-26-cpu.md)给出写入、复位和读回边界。[完整档案](results.json)保留每组输入输出摘要、实际写与 B 的沿号、故障首差及综合结果。沿号和故障事件下标从零开始。
+
+## 统一综合起点
+
+首次回放只在新布局的 RTLIL 上先执行了 `write_verilog -noattr raw.v`。Yosys 0.52 在同一进程内继续综合时，优化结果会变化。[旧记录](prewrite.json)保存当时的工具、计数与每组事件数，完整旧记录见提交 `108b4a0`。不能用这组数值衡量库名成本。
+
+[新入口](hardware.py)用独立进程转换综合前的回放文件。两种布局都用全新进程加载输入和检查层次，直接执行同一条综合及网表核查命令。只在统计结束后导出供 Icarus 使用的网表。每次重测都要求实际运行两阶段回放。

@@ -5,6 +5,7 @@ from pathlib import Path
 from struct import pack_into
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
 from ..r8 import firmware
 from ..stage7d.measure import digest
@@ -14,6 +15,25 @@ from .stimulus import CASES, CUTS, Stimulus, pack, trace_digest
 
 
 class Migration(TestCase):
+    def test_raw_conversion_cannot_change_synthesis(self):
+        for target in ("gates", "rtlil"):
+            with self.subTest(target=target), TemporaryDirectory() as name:
+                root = Path(name)
+                with patch.object(hardware, "run") as yosys:
+                    # Stop just after the two calls. The mock produces no mapped netlist.
+                    with self.assertRaises(FileNotFoundError):
+                        hardware.synth(root, "dut.il", target, True)
+                    convert, synth = [call.args[-1] for call in yosys.call_args_list]
+                    self.assertIn("write_verilog -noattr raw.v", convert)
+                    self.assertNotIn("synth -flatten", convert)
+                    self.assertNotIn("raw.v", synth)
+                    yosys.reset_mock()
+                    with self.assertRaises(FileNotFoundError):
+                        hardware.synth(root, "dut.il", target, False)
+                    yosys.assert_called_once()
+                    control = yosys.call_args.args[-1]
+                    self.assertEqual(synth.split("write_json")[0], control.split("write_json")[0])
+
     def test_shared_inputs(self):
         with TemporaryDirectory() as temp:
             work = Path(temp)

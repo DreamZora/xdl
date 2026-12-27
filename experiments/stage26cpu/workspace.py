@@ -179,7 +179,7 @@ def review(base, compiler, archive):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/p20/default/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--archive", type=Path, default=HERE/"results.json")
     cli.add_argument("--out", type=Path, help="keep generated projects in a new directory")
     cli.add_argument("--save", type=Path)

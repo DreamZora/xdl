@@ -58,9 +58,13 @@ def compare(label, reference, text):
 def synth(work, file, target, replay):
     load = {"sv": "read_verilog -sv", "v": "read_verilog"}.get(target, "read_rtlil")
     direct = target not in ("sv", "v")
-    convert = "write_verilog -noattr raw.v;" if direct and replay else ""
+    start = f"{load} {file}; hierarchy -check -top {TOP};"
+    # The Verilog writer changes the cell count of a later synth in Yosys 0.52.
+    # Use a separate process so both layouts enter synthesis in the same state.
+    if direct and replay:
+        run(work, "yosys", "-q", "-p", start + " write_verilog -noattr raw.v", timeout=600)
     save = "write_verilog -noattr mapped.v;" if replay else ""
-    script = (f"{load} {file}; hierarchy -check -top {TOP}; {convert} "
+    script = (f"{start} "
               f"synth -flatten -top {TOP} -noabc; check -assert; scc -expect 0; "
               f"select -assert-none t:$mem*; write_json cells.json; {save}")
     run(work, "yosys", "-q", "-p", script, timeout=600)
