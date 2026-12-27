@@ -1,0 +1,103 @@
+{
+  "coverage": {
+    "competition": 44,
+    "dma": 57,
+    "grants": 103,
+    "reads": 46,
+    "refused": 10,
+    "samples": 456,
+    "scan": 256,
+    "stalled": {
+      "c_b": 79,
+      "c_r": 32,
+      "d_b": 25,
+      "d_r": 25
+    },
+    "writes": 45
+  },
+  "hardware": {
+    "gates": {
+      "isolation": {
+        "input_bits": 245,
+        "output_bits": 87,
+        "paths": 0
+      },
+      "mapped": {
+        "cells": 18936,
+        "flops": 8495
+      },
+      "raw": {
+        "data_flops": 8192,
+        "initial_sha256": "e7daf4218407766e730d1ab1c1f2d86ce1665086014c91929c075ecbf5744b32"
+      },
+      "sha256": "c28ffd9e467762c017f3d813ac5382fc702c3398ce5e695baaad6805a58dd303"
+    },
+    "rtlil": {
+      "isolation": {
+        "input_bits": 245,
+        "output_bits": 87,
+        "paths": 0
+      },
+      "mapped": {
+        "cells": 19004,
+        "flops": 8495
+      },
+      "raw": {
+        "depth": 256,
+        "initial_sha256": "e7daf4218407766e730d1ab1c1f2d86ce1665086014c91929c075ecbf5744b32",
+        "reads": 1,
+        "width": 32,
+        "writes": 1
+      },
+      "sha256": "c829d1cd9c8ac89b73404f80b340668ace2157ce13daa158ad46138fe5025f12"
+    },
+    "sv": {
+      "isolation": {
+        "input_bits": 245,
+        "output_bits": 87,
+        "paths": 0
+      },
+      "mapped": {
+        "cells": 19004,
+        "flops": 8495
+      },
+      "raw": {
+        "depth": 256,
+        "initial_sha256": "e7daf4218407766e730d1ab1c1f2d86ce1665086014c91929c075ecbf5744b32",
+        "reads": 1,
+        "width": 32,
+        "writes": 1
+      },
+      "sha256": "0897102d09b2343f1cf7072b1cf82de8528cd1473c1173c1d8c5200c13ff1438"
+    },
+    "v": {
+      "isolation": {
+        "input_bits": 245,
+        "output_bits": 87,
+        "paths": 0
+      },
+      "mapped": {
+        "cells": 19004,
+        "flops": 8495
+      },
+      "raw": {
+        "depth": 256,
+        "initial_sha256": "e7daf4218407766e730d1ab1c1f2d86ce1665086014c91929c075ecbf5744b32",
+        "reads": 1,
+        "width": 32,
+        "writes": 1
+      },
+      "sha256": "c0d8463fa19d9c9b26a5a5d832bdc36bf279959aebff7d8b9f747be3ac8897d7"
+    }
+  },
+  "image_sha256": "e7daf4218407766e730d1ab1c1f2d86ce1665086014c91929c075ecbf5744b32",
+  "orc": "E_TARGET",
+  "source_sha256": "68d4b901abda0398bcb6fa7627971b1ead5a9782801800e2e07483fcf96aec8d",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "xdl": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "vectors_sha256": "a3ba08eb85221e4b37b998706e27fb687d0ad1f5eb7346d61e5331672d733f1f"
+}
