@@ -1,0 +1,4 @@
+{"inputs":{"words":3351057,"index":0},"expect":{"data_out":17,"valid":1}}
+{"inputs":{"words":3351057,"index":1},"expect":{"data_out":34,"valid":1}}
+{"inputs":{"words":3351057,"index":2},"expect":{"data_out":51,"valid":1}}
+{"inputs":{"words":3351057,"index":3},"expect":{"data_out":0,"valid":0}}
