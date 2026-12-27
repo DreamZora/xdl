@@ -1,0 +1,18 @@
+module DualFilter[HOLD: pos = 255](
+    in clk: clock, in rst: reset,
+    in en_a: bit, in raw_a: bit, in fast_a: bit,
+    in en_b: bit, in raw_b: bit, in fast_b: bit,
+    out a: bit, out event_a: bit, out pending_a: uint[bits(HOLD)],
+    out b: bit, out event_b: bit, out pending_b: uint[bits(HOLD + 1)]
+) where HOLD >= 4 {
+    sync rising(clk) reset high(rst) {
+        inst left = Qualifier[HOLD = HOLD](clk = clk, rst = rst, en = en_a, raw = raw_a, fast = fast_a)
+        inst right = Qualifier[HOLD = HOLD + 1](clk = clk, rst = rst, en = en_b, raw = raw_b, fast = fast_b)
+        drive a = left.stable
+        drive event_a = left.changed
+        drive pending_a = left.pending
+        drive b = right.stable
+        drive event_b = right.changed
+        drive pending_b = right.pending
+    }
+}
