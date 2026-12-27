@@ -5,6 +5,7 @@ import json
 from ..stage33b.__main__ import run, digest
 from . import require
 from .paths import paths
+from .oracle import sensitivity
 
 READ = dict(sv="read_verilog -sv source", v="read_verilog source", rtlil="read_rtlil source")
 
@@ -63,15 +64,19 @@ def check(design, rows, text):
     return sha256(text.encode()).hexdigest()
 
 
-def simulate(work, design, rows, model, file):
+def simulate(work, design, rows, probes, model, file):
     label = "mapped" if model else "raw"
     library = ["-DNO_ICE40_DEFAULT_ASSIGNMENTS", model] if model else []
     run(work, "iverilog", "-g2012", "-s", "tb", "-o", label, *library, file, "tb.sv",
         log=label+".warnings")
     require(not (work/(label+".warnings")).read_bytes(), "unexpected Icarus warning")
-    text = run(work, "vvp", label)
-    (work/(label+".log")).write_text(text)
-    return check(design, rows, text)
+    hashes = {}
+    for case, samples in (("probe", probes), ("trace", rows)):
+        (work/"pins.txt").write_text("".join(pack(design.inputs, r["inputs"])+"\n" for r in samples))
+        text = run(work, "vvp", label)
+        (work/f"{label}-{case}.log").write_text(text)
+        hashes[case] = check(design, samples, text)
+    return hashes
 
 
 def evaluate(work, design, key, text, traces, model):
@@ -80,22 +85,22 @@ def evaluate(work, design, key, text, traces, model):
     (work/"source").write_text(text)
     require(digest(work/"source") == sha, "wrong input snapshot")
     rows = traces[old]
-    (work/"pins.txt").write_text("".join(pack(design.inputs, r["inputs"])+"\n" for r in rows))
+    probes = sensitivity(design, old)
     (work/"tb.sv").write_text(bench(design))
     raw = "source"
     if fmt == "rtlil":
         run(work, "yosys", "-qp", "read_rtlil source; write_verilog -noattr raw.v")
         raw = "raw.v"
     run(work, "iverilog", "-g2012" if fmt == "sv" else "-g2001", "-tnull", raw)
-    original = simulate(work, design, rows, None, raw)
+    original = simulate(work, design, rows, probes, None, raw)
     script = (READ[fmt] + f"; synth_ice40 -device hx -top {design.top} -json mapped.json; "
               "check -assert; write_verilog -noattr mapped.v")
     (work/"map.ys").write_text(script+"\n")
     (work/"map.log").write_text(run(work, "yosys", "-s", "map.ys", log="map.warnings"))
     module = json.loads((work/"mapped.json").read_bytes())["modules"][design.top]
     resources = paths(module, design, old)
-    mapped = simulate(work, design, rows, model, "mapped.v")
+    mapped = simulate(work, design, rows, probes, model, "mapped.v")
     require(mapped == original, "mapped trace differs")
     return dict(mode="old" if old else "new", fmt=fmt, source=sha,
                 mapped=digest(work/"mapped.v"), script=digest(work/"map.ys"),
-                trace=mapped, observations=2*len(rows)-1, **resources)
+                observations=2*len(rows)-1, probe_cycles=len(probes), **mapped, **resources)

@@ -155,3 +155,35 @@ def trace(design, old=False):
         last = result
     require(counts["accepted"] == counts["delivered"] + counts["cancelled"], "unaccounted responses")
     return rows, dict(counts)
+
+
+def sensitivity(design, old):
+    """Write zero then collide with a single changed data bit, observing the consuming FF."""
+    idle = dict.fromkeys(design.inputs, 0)
+    if design == QUERY:
+        clear = idle | dict(update=1, lanes=3)
+        read = clear | dict(query=1)
+        deliver = idle | dict(take=1)
+        model = query_outputs
+    else:
+        clear = idle | dict(patch=1)
+        read = clear | dict(tick=1)
+        deliver = idle
+        model = voice_outputs
+    inputs = []
+    for i in range(design.inputs[design.data]):
+        for x in (0, 1 << i):
+            inputs.extend([idle | dict(rst=1), clear, read | {design.data: x}, deliver])
+    outputs = list(model(inputs, old, Counter()))
+    rows = []
+    for i, (pins, result) in enumerate(zip(inputs, outputs, strict=True)):
+        row = dict(inputs=pins, expect=result)
+        if i:
+            row["before"] = outputs[i-1]
+            if design == QUERY and pins["take"]:
+                row["before"] = row["before"] | {"ready": 1}
+        rows.append(row)
+    for i in range(design.inputs[design.data]):
+        a, b = (outputs[8*i+n][design.sink] for n in (3, 7))
+        require(a == 0 and b == (0 if old else 1 << i), "insensitive data lane")
+    return rows
