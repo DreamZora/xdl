@@ -1,0 +1,1661 @@
+{
+  "compiler": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+  "platform": "Linux-x86_64",
+  "python": "3.14.4",
+  "rounds": 20,
+  "steps": {
+    "alternate": {
+      "artifacts_sha256": "fc31d6fa2690b2dac78d8626490470b3536d1e11cc31f1bdab5c9b00c0153181",
+      "cold_us": {
+        "p50": 46919,
+        "p95": 58219
+      },
+      "hits": [],
+      "hot_us": {
+        "p50": 49738,
+        "p95": 60050
+      },
+      "rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "samples": [
+        {
+          "cold_us": 35283,
+          "first": "hot",
+          "hot_us": 53950
+        },
+        {
+          "cold_us": 57243,
+          "first": "cold",
+          "hot_us": 51299
+        },
+        {
+          "cold_us": 51909,
+          "first": "hot",
+          "hot_us": 47658
+        },
+        {
+          "cold_us": 54248,
+          "first": "cold",
+          "hot_us": 60050
+        },
+        {
+          "cold_us": 43696,
+          "first": "hot",
+          "hot_us": 36902
+        },
+        {
+          "cold_us": 46590,
+          "first": "cold",
+          "hot_us": 49738
+        },
+        {
+          "cold_us": 49263,
+          "first": "hot",
+          "hot_us": 57470
+        },
+        {
+          "cold_us": 49509,
+          "first": "cold",
+          "hot_us": 59219
+        },
+        {
+          "cold_us": 41926,
+          "first": "hot",
+          "hot_us": 51629
+        },
+        {
+          "cold_us": 69098,
+          "first": "cold",
+          "hot_us": 59017
+        },
+        {
+          "cold_us": 37366,
+          "first": "hot",
+          "hot_us": 44854
+        },
+        {
+          "cold_us": 47737,
+          "first": "cold",
+          "hot_us": 47350
+        },
+        {
+          "cold_us": 45804,
+          "first": "hot",
+          "hot_us": 49629
+        },
+        {
+          "cold_us": 40068,
+          "first": "cold",
+          "hot_us": 43144
+        },
+        {
+          "cold_us": 46213,
+          "first": "hot",
+          "hot_us": 47733
+        },
+        {
+          "cold_us": 40286,
+          "first": "cold",
+          "hot_us": 43700
+        },
+        {
+          "cold_us": 58219,
+          "first": "hot",
+          "hot_us": 60217
+        },
+        {
+          "cold_us": 46919,
+          "first": "cold",
+          "hot_us": 49997
+        },
+        {
+          "cold_us": 51790,
+          "first": "hot",
+          "hot_us": 44597
+        },
+        {
+          "cold_us": 54640,
+          "first": "cold",
+          "hot_us": 57609
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "trace_sha256": "e7dd1aa1171014b1aae357034c4a9aa247e6b877fe925be51eebdd4451517231",
+      "unit_keys": {
+        "@root": "d8bc07b4ded8987c3ded81c59b7d571440020bd9f837354ffa2fc7e6f135dcea",
+        "high": "586051958d29dcfac7d75d4d43e5aa42820777fa642ce4be0ed6f0501e99ec08",
+        "low": "b81a01d7b4542b408eb45e1009bfb2bdc6ff33097d1f50574b14beb18d707a06"
+      }
+    },
+    "conflict": {
+      "code": "E_LIBRARY",
+      "cold_us": {
+        "p50": 846,
+        "p95": 1129
+      },
+      "hot_us": {
+        "p50": 863,
+        "p95": 1151
+      },
+      "samples": [
+        {
+          "cold_us": 939,
+          "first": "hot",
+          "hot_us": 1003
+        },
+        {
+          "cold_us": 846,
+          "first": "cold",
+          "hot_us": 603
+        },
+        {
+          "cold_us": 834,
+          "first": "hot",
+          "hot_us": 1122
+        },
+        {
+          "cold_us": 1129,
+          "first": "cold",
+          "hot_us": 1040
+        },
+        {
+          "cold_us": 628,
+          "first": "hot",
+          "hot_us": 809
+        },
+        {
+          "cold_us": 847,
+          "first": "cold",
+          "hot_us": 694
+        },
+        {
+          "cold_us": 713,
+          "first": "hot",
+          "hot_us": 863
+        },
+        {
+          "cold_us": 1049,
+          "first": "cold",
+          "hot_us": 956
+        },
+        {
+          "cold_us": 881,
+          "first": "hot",
+          "hot_us": 914
+        },
+        {
+          "cold_us": 1047,
+          "first": "cold",
+          "hot_us": 865
+        },
+        {
+          "cold_us": 894,
+          "first": "hot",
+          "hot_us": 1226
+        },
+        {
+          "cold_us": 734,
+          "first": "cold",
+          "hot_us": 659
+        },
+        {
+          "cold_us": 720,
+          "first": "hot",
+          "hot_us": 999
+        },
+        {
+          "cold_us": 1117,
+          "first": "cold",
+          "hot_us": 727
+        },
+        {
+          "cold_us": 757,
+          "first": "hot",
+          "hot_us": 734
+        },
+        {
+          "cold_us": 879,
+          "first": "cold",
+          "hot_us": 814
+        },
+        {
+          "cold_us": 702,
+          "first": "hot",
+          "hot_us": 827
+        },
+        {
+          "cold_us": 707,
+          "first": "cold",
+          "hot_us": 609
+        },
+        {
+          "cold_us": 816,
+          "first": "hot",
+          "hot_us": 1069
+        },
+        {
+          "cold_us": 1309,
+          "first": "cold",
+          "hot_us": 1151
+        }
+      ]
+    },
+    "implementation": {
+      "artifacts_sha256": "5eb6e3fa6226bc1422ec4efd5bc6494a7fa95cdf7314a4fc49f2b3ac755a0cb9",
+      "cold_us": {
+        "p50": 40606,
+        "p95": 69092
+      },
+      "hits": [],
+      "hot_us": {
+        "p50": 41692,
+        "p95": 82534
+      },
+      "rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "samples": [
+        {
+          "cold_us": 69092,
+          "first": "cold",
+          "hot_us": 83923
+        },
+        {
+          "cold_us": 69530,
+          "first": "hot",
+          "hot_us": 82534
+        },
+        {
+          "cold_us": 32353,
+          "first": "cold",
+          "hot_us": 38450
+        },
+        {
+          "cold_us": 34161,
+          "first": "hot",
+          "hot_us": 35622
+        },
+        {
+          "cold_us": 30642,
+          "first": "cold",
+          "hot_us": 35177
+        },
+        {
+          "cold_us": 34729,
+          "first": "hot",
+          "hot_us": 40435
+        },
+        {
+          "cold_us": 39393,
+          "first": "cold",
+          "hot_us": 43034
+        },
+        {
+          "cold_us": 38992,
+          "first": "hot",
+          "hot_us": 67159
+        },
+        {
+          "cold_us": 41284,
+          "first": "cold",
+          "hot_us": 37583
+        },
+        {
+          "cold_us": 37034,
+          "first": "hot",
+          "hot_us": 45637
+        },
+        {
+          "cold_us": 49015,
+          "first": "cold",
+          "hot_us": 53076
+        },
+        {
+          "cold_us": 38601,
+          "first": "hot",
+          "hot_us": 40993
+        },
+        {
+          "cold_us": 63253,
+          "first": "cold",
+          "hot_us": 55592
+        },
+        {
+          "cold_us": 56545,
+          "first": "hot",
+          "hot_us": 64870
+        },
+        {
+          "cold_us": 51647,
+          "first": "cold",
+          "hot_us": 45442
+        },
+        {
+          "cold_us": 37378,
+          "first": "hot",
+          "hot_us": 36301
+        },
+        {
+          "cold_us": 40606,
+          "first": "cold",
+          "hot_us": 34757
+        },
+        {
+          "cold_us": 45284,
+          "first": "hot",
+          "hot_us": 40402
+        },
+        {
+          "cold_us": 45681,
+          "first": "cold",
+          "hot_us": 45415
+        },
+        {
+          "cold_us": 44537,
+          "first": "hot",
+          "hot_us": 41692
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "unit_keys": {
+        "@root": "2c72d0bc73b707d84bb89f9fdad8252d60b74fcbc133e1b656eb8eba5e9b0155",
+        "high": "a598eb2fa9ddb1fbd77a7ec0f83df079dc1c5888f624acd13d1db7268d53745b",
+        "low": "f4bcfa33097208a7c84907f51c21386800fe1280e75c175b8de8cb6c06141257"
+      }
+    },
+    "initial": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "cold_us": {
+        "p50": 53581,
+        "p95": 75381
+      },
+      "hits": [],
+      "hot_us": {
+        "p50": 48192,
+        "p95": 67542
+      },
+      "rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "samples": [
+        {
+          "cold_us": 49057,
+          "first": "cold",
+          "hot_us": 47691
+        },
+        {
+          "cold_us": 84559,
+          "first": "hot",
+          "hot_us": 86835
+        },
+        {
+          "cold_us": 56563,
+          "first": "cold",
+          "hot_us": 45711
+        },
+        {
+          "cold_us": 52891,
+          "first": "hot",
+          "hot_us": 57790
+        },
+        {
+          "cold_us": 40975,
+          "first": "cold",
+          "hot_us": 48192
+        },
+        {
+          "cold_us": 75381,
+          "first": "hot",
+          "hot_us": 42163
+        },
+        {
+          "cold_us": 48498,
+          "first": "cold",
+          "hot_us": 39456
+        },
+        {
+          "cold_us": 44212,
+          "first": "hot",
+          "hot_us": 48280
+        },
+        {
+          "cold_us": 50865,
+          "first": "cold",
+          "hot_us": 45110
+        },
+        {
+          "cold_us": 53581,
+          "first": "hot",
+          "hot_us": 45691
+        },
+        {
+          "cold_us": 63454,
+          "first": "cold",
+          "hot_us": 51110
+        },
+        {
+          "cold_us": 53373,
+          "first": "hot",
+          "hot_us": 58184
+        },
+        {
+          "cold_us": 58224,
+          "first": "cold",
+          "hot_us": 67542
+        },
+        {
+          "cold_us": 62501,
+          "first": "hot",
+          "hot_us": 51901
+        },
+        {
+          "cold_us": 56901,
+          "first": "cold",
+          "hot_us": 43620
+        },
+        {
+          "cold_us": 44259,
+          "first": "hot",
+          "hot_us": 44343
+        },
+        {
+          "cold_us": 44545,
+          "first": "cold",
+          "hot_us": 45294
+        },
+        {
+          "cold_us": 53795,
+          "first": "hot",
+          "hot_us": 56554
+        },
+        {
+          "cold_us": 60136,
+          "first": "cold",
+          "hot_us": 52667
+        },
+        {
+          "cold_us": 57817,
+          "first": "hot",
+          "hot_us": 55731
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "unit_keys": {
+        "@root": "f81d4ffdc5084fd2325b4492fb6256f4f0a26d890e400ab7b01e1f18e2457855",
+        "high": "e305a11481c5f29c3105fa2bb7129f7a35f3e5cb36d42d3f742f1e450cb51107",
+        "low": "92e6310a9b814d43ddeff4c4ec3947a4961bd3783e3f6f4aec2ac13728450e4f"
+      }
+    },
+    "interface": {
+      "artifacts_sha256": "346abed308f3f76e105de72efec1029ed46d59b467a8bbc64da24975dd5b8ad0",
+      "cold_us": {
+        "p50": 50812,
+        "p95": 75187
+      },
+      "hits": [
+        "high"
+      ],
+      "hot_us": {
+        "p50": 45223,
+        "p95": 65780
+      },
+      "rebuilt": [
+        "@root",
+        "low"
+      ],
+      "samples": [
+        {
+          "cold_us": 78776,
+          "first": "cold",
+          "hot_us": 61723
+        },
+        {
+          "cold_us": 60800,
+          "first": "hot",
+          "hot_us": 66350
+        },
+        {
+          "cold_us": 35676,
+          "first": "cold",
+          "hot_us": 33922
+        },
+        {
+          "cold_us": 50812,
+          "first": "hot",
+          "hot_us": 46503
+        },
+        {
+          "cold_us": 45684,
+          "first": "cold",
+          "hot_us": 44012
+        },
+        {
+          "cold_us": 53401,
+          "first": "hot",
+          "hot_us": 65780
+        },
+        {
+          "cold_us": 43471,
+          "first": "cold",
+          "hot_us": 40052
+        },
+        {
+          "cold_us": 54425,
+          "first": "hot",
+          "hot_us": 44018
+        },
+        {
+          "cold_us": 59723,
+          "first": "cold",
+          "hot_us": 51130
+        },
+        {
+          "cold_us": 47276,
+          "first": "hot",
+          "hot_us": 47503
+        },
+        {
+          "cold_us": 41507,
+          "first": "cold",
+          "hot_us": 45223
+        },
+        {
+          "cold_us": 59897,
+          "first": "hot",
+          "hot_us": 54948
+        },
+        {
+          "cold_us": 50845,
+          "first": "cold",
+          "hot_us": 51570
+        },
+        {
+          "cold_us": 43072,
+          "first": "hot",
+          "hot_us": 43835
+        },
+        {
+          "cold_us": 75187,
+          "first": "cold",
+          "hot_us": 49625
+        },
+        {
+          "cold_us": 34291,
+          "first": "hot",
+          "hot_us": 32901
+        },
+        {
+          "cold_us": 51281,
+          "first": "cold",
+          "hot_us": 42828
+        },
+        {
+          "cold_us": 39056,
+          "first": "hot",
+          "hot_us": 39338
+        },
+        {
+          "cold_us": 44039,
+          "first": "cold",
+          "hot_us": 38723
+        },
+        {
+          "cold_us": 52668,
+          "first": "hot",
+          "hot_us": 48038
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "38e9b7d355a05e2deedcd1fb1540348c7cf62418af96170d5f6836121b33c14a"
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "unit_keys": {
+        "@root": "220e7186448d64dbbf6fdf83ac675b663128f938d3a8293c6b43070da76742d5",
+        "high": "e305a11481c5f29c3105fa2bb7129f7a35f3e5cb36d42d3f742f1e450cb51107",
+        "low": "d3622596ae5e7eca0cebeca4209c4e9ecfa176db9657638be030a006c40725da"
+      }
+    },
+    "missing": {
+      "code": "E_IMPORT",
+      "cold_us": {
+        "p50": 5786,
+        "p95": 8200
+      },
+      "hot_us": {
+        "p50": 5476,
+        "p95": 8036
+      },
+      "samples": [
+        {
+          "cold_us": 6125,
+          "first": "cold",
+          "hot_us": 5167
+        },
+        {
+          "cold_us": 4885,
+          "first": "hot",
+          "hot_us": 5256
+        },
+        {
+          "cold_us": 4806,
+          "first": "cold",
+          "hot_us": 5907
+        },
+        {
+          "cold_us": 9241,
+          "first": "hot",
+          "hot_us": 7732
+        },
+        {
+          "cold_us": 5087,
+          "first": "cold",
+          "hot_us": 5015
+        },
+        {
+          "cold_us": 6141,
+          "first": "hot",
+          "hot_us": 5300
+        },
+        {
+          "cold_us": 6434,
+          "first": "cold",
+          "hot_us": 7102
+        },
+        {
+          "cold_us": 5654,
+          "first": "hot",
+          "hot_us": 5387
+        },
+        {
+          "cold_us": 5932,
+          "first": "cold",
+          "hot_us": 5380
+        },
+        {
+          "cold_us": 6508,
+          "first": "hot",
+          "hot_us": 12538
+        },
+        {
+          "cold_us": 5605,
+          "first": "cold",
+          "hot_us": 6280
+        },
+        {
+          "cold_us": 5786,
+          "first": "hot",
+          "hot_us": 5392
+        },
+        {
+          "cold_us": 5910,
+          "first": "cold",
+          "hot_us": 7441
+        },
+        {
+          "cold_us": 5110,
+          "first": "hot",
+          "hot_us": 5302
+        },
+        {
+          "cold_us": 5719,
+          "first": "cold",
+          "hot_us": 5367
+        },
+        {
+          "cold_us": 6095,
+          "first": "hot",
+          "hot_us": 6613
+        },
+        {
+          "cold_us": 6980,
+          "first": "cold",
+          "hot_us": 8036
+        },
+        {
+          "cold_us": 4937,
+          "first": "hot",
+          "hot_us": 5476
+        },
+        {
+          "cold_us": 5032,
+          "first": "cold",
+          "hot_us": 5621
+        },
+        {
+          "cold_us": 8200,
+          "first": "hot",
+          "hot_us": 5874
+        }
+      ]
+    },
+    "restore": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "cold_us": {
+        "p50": 47938,
+        "p95": 60422
+      },
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "hot_us": {
+        "p50": 37377,
+        "p95": 43533
+      },
+      "rebuilt": [],
+      "samples": [
+        {
+          "cold_us": 61838,
+          "first": "cold",
+          "hot_us": 53599
+        },
+        {
+          "cold_us": 46357,
+          "first": "hot",
+          "hot_us": 36914
+        },
+        {
+          "cold_us": 51051,
+          "first": "cold",
+          "hot_us": 38422
+        },
+        {
+          "cold_us": 60422,
+          "first": "hot",
+          "hot_us": 41141
+        },
+        {
+          "cold_us": 41818,
+          "first": "cold",
+          "hot_us": 30753
+        },
+        {
+          "cold_us": 41889,
+          "first": "hot",
+          "hot_us": 36861
+        },
+        {
+          "cold_us": 51825,
+          "first": "cold",
+          "hot_us": 37572
+        },
+        {
+          "cold_us": 47938,
+          "first": "hot",
+          "hot_us": 38304
+        },
+        {
+          "cold_us": 41731,
+          "first": "cold",
+          "hot_us": 28331
+        },
+        {
+          "cold_us": 55769,
+          "first": "hot",
+          "hot_us": 41869
+        },
+        {
+          "cold_us": 39835,
+          "first": "cold",
+          "hot_us": 35243
+        },
+        {
+          "cold_us": 50650,
+          "first": "hot",
+          "hot_us": 41726
+        },
+        {
+          "cold_us": 42874,
+          "first": "cold",
+          "hot_us": 37377
+        },
+        {
+          "cold_us": 48611,
+          "first": "hot",
+          "hot_us": 30230
+        },
+        {
+          "cold_us": 46646,
+          "first": "cold",
+          "hot_us": 34571
+        },
+        {
+          "cold_us": 43614,
+          "first": "hot",
+          "hot_us": 34841
+        },
+        {
+          "cold_us": 50620,
+          "first": "cold",
+          "hot_us": 39574
+        },
+        {
+          "cold_us": 46893,
+          "first": "hot",
+          "hot_us": 31727
+        },
+        {
+          "cold_us": 52843,
+          "first": "cold",
+          "hot_us": 43533
+        },
+        {
+          "cold_us": 56929,
+          "first": "hot",
+          "hot_us": 38364
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "unit_keys": {
+        "@root": "f81d4ffdc5084fd2325b4492fb6256f4f0a26d890e400ab7b01e1f18e2457855",
+        "high": "e305a11481c5f29c3105fa2bb7129f7a35f3e5cb36d42d3f742f1e450cb51107",
+        "low": "92e6310a9b814d43ddeff4c4ec3947a4961bd3783e3f6f4aec2ac13728450e4f"
+      }
+    },
+    "unchanged": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "cold_us": {
+        "p50": 53520,
+        "p95": 72057
+      },
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "hot_us": {
+        "p50": 37318,
+        "p95": 58277
+      },
+      "rebuilt": [],
+      "samples": [
+        {
+          "cold_us": 59517,
+          "first": "hot",
+          "hot_us": 38205
+        },
+        {
+          "cold_us": 89995,
+          "first": "cold",
+          "hot_us": 71347
+        },
+        {
+          "cold_us": 36007,
+          "first": "hot",
+          "hot_us": 30222
+        },
+        {
+          "cold_us": 51201,
+          "first": "cold",
+          "hot_us": 40034
+        },
+        {
+          "cold_us": 44710,
+          "first": "hot",
+          "hot_us": 34955
+        },
+        {
+          "cold_us": 72057,
+          "first": "cold",
+          "hot_us": 58277
+        },
+        {
+          "cold_us": 37795,
+          "first": "hot",
+          "hot_us": 28880
+        },
+        {
+          "cold_us": 54590,
+          "first": "cold",
+          "hot_us": 40985
+        },
+        {
+          "cold_us": 53520,
+          "first": "hot",
+          "hot_us": 33457
+        },
+        {
+          "cold_us": 56940,
+          "first": "cold",
+          "hot_us": 35710
+        },
+        {
+          "cold_us": 56061,
+          "first": "hot",
+          "hot_us": 42391
+        },
+        {
+          "cold_us": 59922,
+          "first": "cold",
+          "hot_us": 42651
+        },
+        {
+          "cold_us": 48280,
+          "first": "hot",
+          "hot_us": 44547
+        },
+        {
+          "cold_us": 69517,
+          "first": "cold",
+          "hot_us": 44859
+        },
+        {
+          "cold_us": 66146,
+          "first": "hot",
+          "hot_us": 31862
+        },
+        {
+          "cold_us": 34376,
+          "first": "cold",
+          "hot_us": 27162
+        },
+        {
+          "cold_us": 50718,
+          "first": "hot",
+          "hot_us": 37318
+        },
+        {
+          "cold_us": 46358,
+          "first": "cold",
+          "hot_us": 35701
+        },
+        {
+          "cold_us": 42116,
+          "first": "hot",
+          "hot_us": 32814
+        },
+        {
+          "cold_us": 64699,
+          "first": "cold",
+          "hot_us": 50712
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "unit_keys": {
+        "@root": "f81d4ffdc5084fd2325b4492fb6256f4f0a26d890e400ab7b01e1f18e2457855",
+        "high": "e305a11481c5f29c3105fa2bb7129f7a35f3e5cb36d42d3f742f1e450cb51107",
+        "low": "92e6310a9b814d43ddeff4c4ec3947a4961bd3783e3f6f4aec2ac13728450e4f"
+      }
+    },
+    "undo_implementation": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "cold_us": {
+        "p50": 43129,
+        "p95": 60231
+      },
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "hot_us": {
+        "p50": 32918,
+        "p95": 48395
+      },
+      "rebuilt": [],
+      "samples": [
+        {
+          "cold_us": 81253,
+          "first": "hot",
+          "hot_us": 65231
+        },
+        {
+          "cold_us": 59285,
+          "first": "cold",
+          "hot_us": 40841
+        },
+        {
+          "cold_us": 43909,
+          "first": "hot",
+          "hot_us": 34521
+        },
+        {
+          "cold_us": 36248,
+          "first": "cold",
+          "hot_us": 31169
+        },
+        {
+          "cold_us": 40308,
+          "first": "hot",
+          "hot_us": 28892
+        },
+        {
+          "cold_us": 37635,
+          "first": "cold",
+          "hot_us": 27686
+        },
+        {
+          "cold_us": 40603,
+          "first": "hot",
+          "hot_us": 32420
+        },
+        {
+          "cold_us": 37841,
+          "first": "cold",
+          "hot_us": 27469
+        },
+        {
+          "cold_us": 37593,
+          "first": "hot",
+          "hot_us": 29133
+        },
+        {
+          "cold_us": 36150,
+          "first": "cold",
+          "hot_us": 28070
+        },
+        {
+          "cold_us": 53026,
+          "first": "hot",
+          "hot_us": 42596
+        },
+        {
+          "cold_us": 44817,
+          "first": "cold",
+          "hot_us": 36903
+        },
+        {
+          "cold_us": 60231,
+          "first": "hot",
+          "hot_us": 46509
+        },
+        {
+          "cold_us": 54441,
+          "first": "cold",
+          "hot_us": 48395
+        },
+        {
+          "cold_us": 43129,
+          "first": "hot",
+          "hot_us": 32918
+        },
+        {
+          "cold_us": 42081,
+          "first": "cold",
+          "hot_us": 30618
+        },
+        {
+          "cold_us": 44565,
+          "first": "hot",
+          "hot_us": 28162
+        },
+        {
+          "cold_us": 50179,
+          "first": "cold",
+          "hot_us": 42702
+        },
+        {
+          "cold_us": 43401,
+          "first": "hot",
+          "hot_us": 33351
+        },
+        {
+          "cold_us": 41545,
+          "first": "cold",
+          "hot_us": 33312
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "unit_keys": {
+        "@root": "f81d4ffdc5084fd2325b4492fb6256f4f0a26d890e400ab7b01e1f18e2457855",
+        "high": "e305a11481c5f29c3105fa2bb7129f7a35f3e5cb36d42d3f742f1e450cb51107",
+        "low": "92e6310a9b814d43ddeff4c4ec3947a4961bd3783e3f6f4aec2ac13728450e4f"
+      }
+    },
+    "undo_interface": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "cold_us": {
+        "p50": 44963,
+        "p95": 66963
+      },
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "hot_us": {
+        "p50": 34265,
+        "p95": 51188
+      },
+      "rebuilt": [],
+      "samples": [
+        {
+          "cold_us": 58432,
+          "first": "hot",
+          "hot_us": 51103
+        },
+        {
+          "cold_us": 68803,
+          "first": "cold",
+          "hot_us": 71192
+        },
+        {
+          "cold_us": 36539,
+          "first": "hot",
+          "hot_us": 25659
+        },
+        {
+          "cold_us": 41075,
+          "first": "cold",
+          "hot_us": 27547
+        },
+        {
+          "cold_us": 34419,
+          "first": "hot",
+          "hot_us": 29585
+        },
+        {
+          "cold_us": 44963,
+          "first": "cold",
+          "hot_us": 32942
+        },
+        {
+          "cold_us": 44410,
+          "first": "hot",
+          "hot_us": 33018
+        },
+        {
+          "cold_us": 59663,
+          "first": "cold",
+          "hot_us": 47919
+        },
+        {
+          "cold_us": 42891,
+          "first": "hot",
+          "hot_us": 32819
+        },
+        {
+          "cold_us": 49206,
+          "first": "cold",
+          "hot_us": 37588
+        },
+        {
+          "cold_us": 45915,
+          "first": "hot",
+          "hot_us": 44904
+        },
+        {
+          "cold_us": 47080,
+          "first": "cold",
+          "hot_us": 35028
+        },
+        {
+          "cold_us": 66963,
+          "first": "hot",
+          "hot_us": 51188
+        },
+        {
+          "cold_us": 57315,
+          "first": "cold",
+          "hot_us": 43328
+        },
+        {
+          "cold_us": 44436,
+          "first": "hot",
+          "hot_us": 39154
+        },
+        {
+          "cold_us": 33374,
+          "first": "cold",
+          "hot_us": 25255
+        },
+        {
+          "cold_us": 45748,
+          "first": "hot",
+          "hot_us": 34265
+        },
+        {
+          "cold_us": 39723,
+          "first": "cold",
+          "hot_us": 28945
+        },
+        {
+          "cold_us": 46539,
+          "first": "hot",
+          "hot_us": 26518
+        },
+        {
+          "cold_us": 43950,
+          "first": "cold",
+          "hot_us": 35454
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "unit_keys": {
+        "@root": "f81d4ffdc5084fd2325b4492fb6256f4f0a26d890e400ab7b01e1f18e2457855",
+        "high": "e305a11481c5f29c3105fa2bb7129f7a35f3e5cb36d42d3f742f1e450cb51107",
+        "low": "92e6310a9b814d43ddeff4c4ec3947a4961bd3783e3f6f4aec2ac13728450e4f"
+      }
+    },
+    "undo_unused": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "cold_us": {
+        "p50": 47564,
+        "p95": 55668
+      },
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "hot_us": {
+        "p50": 36029,
+        "p95": 44552
+      },
+      "rebuilt": [],
+      "samples": [
+        {
+          "cold_us": 40960,
+          "first": "hot",
+          "hot_us": 30415
+        },
+        {
+          "cold_us": 51261,
+          "first": "cold",
+          "hot_us": 39294
+        },
+        {
+          "cold_us": 44639,
+          "first": "hot",
+          "hot_us": 44552
+        },
+        {
+          "cold_us": 51303,
+          "first": "cold",
+          "hot_us": 44138
+        },
+        {
+          "cold_us": 43783,
+          "first": "hot",
+          "hot_us": 29739
+        },
+        {
+          "cold_us": 38471,
+          "first": "cold",
+          "hot_us": 30410
+        },
+        {
+          "cold_us": 46694,
+          "first": "hot",
+          "hot_us": 36029
+        },
+        {
+          "cold_us": 40067,
+          "first": "cold",
+          "hot_us": 32888
+        },
+        {
+          "cold_us": 49224,
+          "first": "hot",
+          "hot_us": 32336
+        },
+        {
+          "cold_us": 58979,
+          "first": "cold",
+          "hot_us": 54082
+        },
+        {
+          "cold_us": 47564,
+          "first": "hot",
+          "hot_us": 42967
+        },
+        {
+          "cold_us": 44031,
+          "first": "cold",
+          "hot_us": 35191
+        },
+        {
+          "cold_us": 54151,
+          "first": "hot",
+          "hot_us": 42914
+        },
+        {
+          "cold_us": 55668,
+          "first": "cold",
+          "hot_us": 39242
+        },
+        {
+          "cold_us": 51341,
+          "first": "hot",
+          "hot_us": 34103
+        },
+        {
+          "cold_us": 48945,
+          "first": "cold",
+          "hot_us": 40848
+        },
+        {
+          "cold_us": 54334,
+          "first": "hot",
+          "hot_us": 37816
+        },
+        {
+          "cold_us": 38130,
+          "first": "cold",
+          "hot_us": 28284
+        },
+        {
+          "cold_us": 40621,
+          "first": "hot",
+          "hot_us": 29060
+        },
+        {
+          "cold_us": 53769,
+          "first": "cold",
+          "hot_us": 40248
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "unit_keys": {
+        "@root": "f81d4ffdc5084fd2325b4492fb6256f4f0a26d890e400ab7b01e1f18e2457855",
+        "high": "e305a11481c5f29c3105fa2bb7129f7a35f3e5cb36d42d3f742f1e450cb51107",
+        "low": "92e6310a9b814d43ddeff4c4ec3947a4961bd3783e3f6f4aec2ac13728450e4f"
+      }
+    },
+    "unused": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "cold_us": {
+        "p50": 47021,
+        "p95": 60536
+      },
+      "hits": [],
+      "hot_us": {
+        "p50": 47220,
+        "p95": 65147
+      },
+      "rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "samples": [
+        {
+          "cold_us": 71360,
+          "first": "cold",
+          "hot_us": 66222
+        },
+        {
+          "cold_us": 56023,
+          "first": "hot",
+          "hot_us": 55443
+        },
+        {
+          "cold_us": 41795,
+          "first": "cold",
+          "hot_us": 51400
+        },
+        {
+          "cold_us": 47021,
+          "first": "hot",
+          "hot_us": 50963
+        },
+        {
+          "cold_us": 41178,
+          "first": "cold",
+          "hot_us": 39208
+        },
+        {
+          "cold_us": 35979,
+          "first": "hot",
+          "hot_us": 33762
+        },
+        {
+          "cold_us": 45590,
+          "first": "cold",
+          "hot_us": 52021
+        },
+        {
+          "cold_us": 35997,
+          "first": "hot",
+          "hot_us": 37251
+        },
+        {
+          "cold_us": 40745,
+          "first": "cold",
+          "hot_us": 43528
+        },
+        {
+          "cold_us": 60536,
+          "first": "hot",
+          "hot_us": 65147
+        },
+        {
+          "cold_us": 54319,
+          "first": "cold",
+          "hot_us": 54356
+        },
+        {
+          "cold_us": 42983,
+          "first": "hot",
+          "hot_us": 45300
+        },
+        {
+          "cold_us": 56184,
+          "first": "cold",
+          "hot_us": 62140
+        },
+        {
+          "cold_us": 48656,
+          "first": "hot",
+          "hot_us": 53260
+        },
+        {
+          "cold_us": 49487,
+          "first": "cold",
+          "hot_us": 47220
+        },
+        {
+          "cold_us": 44409,
+          "first": "hot",
+          "hot_us": 46823
+        },
+        {
+          "cold_us": 55421,
+          "first": "cold",
+          "hot_us": 53448
+        },
+        {
+          "cold_us": 47389,
+          "first": "hot",
+          "hot_us": 46563
+        },
+        {
+          "cold_us": 38546,
+          "first": "cold",
+          "hot_us": 41199
+        },
+        {
+          "cold_us": 47508,
+          "first": "hot",
+          "hot_us": 45361
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "unit_keys": {
+        "@root": "d8118fd5f516b85ce084f6531fd36e119e995a8da8f967328d8b4e4517092f2d",
+        "high": "1f53bcb4721dbcfa76397fc8ea0288afca1ab5477e731e7a47fc52033244877a",
+        "low": "73ca3f9b446426a1dfab6c6cb654cb2d2b0d48a9f3523e1c40e2a175617fc37e"
+      }
+    },
+    "wrong_vectors": {
+      "code": "E_MISMATCH",
+      "cold_us": {
+        "p50": 39992,
+        "p95": 56461
+      },
+      "event": {
+        "actual": 30,
+        "expected": 29,
+        "index": 4,
+        "inputs": {
+          "clk": 1,
+          "lhs": 2,
+          "rhs": 3
+        },
+        "kind": "event",
+        "phase": "after",
+        "signal": "sum"
+      },
+      "hot_us": {
+        "p50": 37210,
+        "p95": 60352
+      },
+      "samples": [
+        {
+          "cold_us": 40188,
+          "first": "cold",
+          "hot_us": 38805
+        },
+        {
+          "cold_us": 61429,
+          "first": "hot",
+          "hot_us": 60371
+        },
+        {
+          "cold_us": 37868,
+          "first": "cold",
+          "hot_us": 33514
+        },
+        {
+          "cold_us": 48814,
+          "first": "hot",
+          "hot_us": 57633
+        },
+        {
+          "cold_us": 34387,
+          "first": "cold",
+          "hot_us": 31222
+        },
+        {
+          "cold_us": 33519,
+          "first": "hot",
+          "hot_us": 32539
+        },
+        {
+          "cold_us": 48396,
+          "first": "cold",
+          "hot_us": 49213
+        },
+        {
+          "cold_us": 38147,
+          "first": "hot",
+          "hot_us": 37210
+        },
+        {
+          "cold_us": 47393,
+          "first": "cold",
+          "hot_us": 36744
+        },
+        {
+          "cold_us": 54218,
+          "first": "hot",
+          "hot_us": 60352
+        },
+        {
+          "cold_us": 39992,
+          "first": "cold",
+          "hot_us": 35034
+        },
+        {
+          "cold_us": 39801,
+          "first": "hot",
+          "hot_us": 45190
+        },
+        {
+          "cold_us": 49734,
+          "first": "cold",
+          "hot_us": 41868
+        },
+        {
+          "cold_us": 34755,
+          "first": "hot",
+          "hot_us": 33916
+        },
+        {
+          "cold_us": 32925,
+          "first": "cold",
+          "hot_us": 35523
+        },
+        {
+          "cold_us": 35422,
+          "first": "hot",
+          "hot_us": 34235
+        },
+        {
+          "cold_us": 56461,
+          "first": "cold",
+          "hot_us": 45319
+        },
+        {
+          "cold_us": 32954,
+          "first": "hot",
+          "hot_us": 33398
+        },
+        {
+          "cold_us": 43696,
+          "first": "cold",
+          "hot_us": 44362
+        },
+        {
+          "cold_us": 51657,
+          "first": "hot",
+          "hot_us": 46328
+        }
+      ]
+    }
+  }
+}
