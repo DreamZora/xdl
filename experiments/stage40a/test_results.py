@@ -120,3 +120,26 @@ class Results(unittest.TestCase):
         new[a] = new[b]
         with self.assertRaisesRegex(ValueError, "E_IO"):
             delta(old, new, "min")
+
+    def test_shared_load_on_largest_losses(self):
+        for fmt in FORMATS:
+            point = self.data["loads"][fmt]
+            groups = self.data["paths"][fmt+"-size"][SLOW]["max"]
+            losses = [groups[stage]["largest_loss"] for stage in ("first", "second") if groups[stage]["regressed"]]
+            worst = min(losses, key=lambda p: Decimal(p["delta_ns"]))
+            for k in ("start", "end", "delta_ns"):
+                self.assertEqual(point[k], worst[k])
+            self.assertEqual(point["base"]["fanout"], point["size"]["fanout"])
+            for profile, key in (("base", "base_ns"), ("size", "candidate_ns")):
+                path = point[profile]
+                self.assertEqual(path["slack_ns"], worst[key])
+                self.assertLessEqual(abs(path["required_fs"] - path["arrival_fs"] -
+                                         Decimal(path["slack_ns"])*10**6), 2)
+                sink, = path["changed"]
+                trace = self.cases[fmt, profile]["slow_setup"]["base_pair"]["hops"]
+                self.assertEqual(sink["on_base_pair"], fmt == "gates")
+                self.assertEqual(sink["on_base_pair"], any(
+                    hop["pin"].partition("/")[0] == sink["instance"] and hop["cell"] == sink["cell"]
+                    for hop in trace))
+            self.assertLess(Decimal(point["base"]["changed"][0]["capacitance_ff"]),
+                            Decimal(point["size"]["changed"][0]["capacitance_ff"]))

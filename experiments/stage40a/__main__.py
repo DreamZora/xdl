@@ -15,7 +15,8 @@ from ..stage35a import PROFILES
 from ..stage35b import HERE as STAGE35B
 from . import WIDTH, RADIX, HERE
 from .measure import measure
-from .paths import MODES, compare
+from .loads import collect
+from .paths import MODES, SLOW, compare
 
 BASE = STAGE35B/"report.json"
 
@@ -70,7 +71,8 @@ def main():
     changes = {f"{fmt}-{profile}": compare(root, rows[fmt, "base"], row)
                for (fmt, profile), row in rows.items() if profile != "base"}
     report = dict(baseline=digest(BASE), tools=tools, libraries=LIBRARIES, rows=list(rows.values()),
-                  paths=changes, selected=decide(rows.values()))
+                  paths=changes, selected=decide(rows.values()),
+                  loads=collect(root, rows, changes, models[SLOW]))
     (root/"report.json").write_bytes(encoded(report))
     if args.compare:
         archive = load(HERE/"report.json")

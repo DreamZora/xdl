@@ -5,6 +5,78 @@
     "slow_1p08V_125C": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
     "typ_1p20V_25C": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396"
   },
+  "loads": {
+    "gates": {
+      "base": {
+        "arrival_fs": 393269,
+        "changed": [
+          {
+            "capacitance_ff": "2.67719000",
+            "cell": "sg13g2_nor4_1",
+            "instance": "g283",
+            "on_base_pair": true,
+            "pin": "D"
+          }
+        ],
+        "fanout": 7,
+        "required_fs": 1700703,
+        "slack_ns": "1.307434"
+      },
+      "delta_ns": "-0.022328",
+      "end": "picked[0]",
+      "size": {
+        "arrival_fs": 406581,
+        "changed": [
+          {
+            "capacitance_ff": "5.22295000",
+            "cell": "sg13g2_nor4_2",
+            "instance": "g578",
+            "on_base_pair": true,
+            "pin": "D"
+          }
+        ],
+        "fanout": 7,
+        "required_fs": 1691687,
+        "slack_ns": "1.285106"
+      },
+      "start": "p1_0[0]"
+    },
+    "rtlil": {
+      "base": {
+        "arrival_fs": 474499,
+        "changed": [
+          {
+            "capacitance_ff": "2.67719000",
+            "cell": "sg13g2_nor4_1",
+            "instance": "g308",
+            "on_base_pair": false,
+            "pin": "D"
+          }
+        ],
+        "fanout": 2,
+        "required_fs": 1788251,
+        "slack_ns": "1.313752"
+      },
+      "delta_ns": "-0.020878",
+      "end": "picked[25]",
+      "size": {
+        "arrival_fs": 497447,
+        "changed": [
+          {
+            "capacitance_ff": "5.22295000",
+            "cell": "sg13g2_nor4_2",
+            "instance": "g300",
+            "on_base_pair": false,
+            "pin": "D"
+          }
+        ],
+        "fanout": 2,
+        "required_fs": 1790321,
+        "slack_ns": "1.292874"
+      },
+      "start": "p1_25[0]"
+    }
+  },
   "paths": {
     "gates-size": {
       "fast_1p32V_m40C": {
