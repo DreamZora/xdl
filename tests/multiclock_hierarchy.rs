@@ -227,3 +227,44 @@ fn two_independent_child_clocks_cannot_collapse_onto_opposite_parent_phases() {
     assert_eq!(err.code, "E_CLOCK");
     assert!(err.message.contains("distinct"));
 }
+
+#[test]
+fn registered_feedback_is_legal_but_nested_combinational_feedback_is_not() {
+    let top = TOP.replace("x=data", "x=layer.h");
+    let mut p = Project::default();
+    build(&mut p, &top, &[]).unwrap().simulation_plan().unwrap();
+    let mut files = BTreeMap::from([
+        ("t".into(), top),
+        ("m".into(), LAYER.into()),
+        ("l".into(), LEAF.replace("drive a=src", "drive a=d")),
+    ]);
+    let err = p.build(&files, "t", &Default::default()).unwrap_err();
+    assert_eq!(err.code, "E_COMB_LOOP");
+    for pin in ["layer.h", "leaf.a", "leaf.d"] {
+        assert!(err.message.contains(pin), "{err:?}");
+    }
+    files.insert("l".into(), LEAF.into());
+    let restored = p.build(&files, "t", &Default::default()).unwrap();
+    assert!(restored.rebuilt.is_empty());
+}
+
+#[test]
+fn a_single_state_with_two_active_edges_or_a_latch_is_not_a_clocked_child() {
+    let top = "module Parent(in c:clock,in d:bit @local,out v:bit @local) {
+        domain local=rising(c) reset none
+        sync local { inst child=Cell(clk=c,d=d) drive v=child.q }
+    }";
+    for child in [
+        "module Cell(in clk:clock,in d:bit @dom,out q:bit @dom) {
+             domain dom=both(clk) reset none
+             sync dom { reg value:bit next value=d drive q=value }
+        }",
+        "module Cell(in clk:clock,in d:bit,out q:bit) { latch high(clk) { follow q=d } }",
+    ] {
+        let files = BTreeMap::from([("t".into(), top.into()), ("c".into(), child.into())]);
+        let err = Project::default()
+            .build(&files, "t", &Default::default())
+            .unwrap_err();
+        assert_eq!(err.code, "E_DOMAIN", "{err:?}");
+    }
+}
