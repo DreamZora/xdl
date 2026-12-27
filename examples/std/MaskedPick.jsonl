@@ -1,0 +1,4 @@
+{"inputs":{"prior":0,"replacement":255,"mask":3},"expect":{"selected":1,"valid":1,"multiple":1,"changed":1}}
+{"inputs":{"prior":1,"replacement":255,"mask":0},"expect":{"selected":1,"valid":1,"multiple":0,"changed":0}}
+{"inputs":{"prior":255,"replacement":0,"mask":255},"expect":{"selected":0,"valid":0,"multiple":0,"changed":1}}
+{"inputs":{"prior":0,"replacement":255,"mask":128},"expect":{"selected":128,"valid":1,"multiple":0,"changed":1}}

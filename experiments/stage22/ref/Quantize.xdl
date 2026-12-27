@@ -1,0 +1,18 @@
+// Fixed W=10, F=3, N=5. Keep the sign extension on the quotient before rounding.
+module Quantize(
+    in data_in: uint[10], out rounded: uint[8], out data_out: uint[5],
+    out residue: uint[8], out inexact: bit, out clipped: bit
+) {
+    let whole = cat(bit_at(data_in, 9), slice(data_in, 9, 3))
+    let fraction = slice(data_in, 2, 0)
+    let up = (fraction > 4) | ((fraction == 4) & bit_at(whole, 0))
+    let q = up ? whole +% 1 : whole
+    let over = (q > 15) & (q < 128)
+    let under = (q >= 128) & (q < 240)
+    let bounded = over ? 15 : under ? 240 : q
+    drive rounded = q
+    drive data_out = slice(bounded, 4, 0)
+    drive residue = q -% bounded
+    drive inexact = fraction != 0
+    drive clipped = over | under
+}

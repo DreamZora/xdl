@@ -1,0 +1,15 @@
+// Fixed eight-bit priority selection without a subtractor.
+module MaskedPick(
+    in prior: uint[8], in replacement: uint[8], in mask: uint[8],
+    out selected: uint[8], out valid: bit, out multiple: bit, out changed: bit
+) {
+    let req = (prior & (mask ^ 255)) | (replacement & mask)
+    let first = bit_at(req, 0) ? 1 : bit_at(req, 1) ? 2 :
+                bit_at(req, 2) ? 4 : bit_at(req, 3) ? 8 :
+                bit_at(req, 4) ? 16 : bit_at(req, 5) ? 32 :
+                bit_at(req, 6) ? 64 : req & 128
+    drive selected = first
+    drive valid = req != 0
+    drive multiple = req != first
+    drive changed = req != prior
+}

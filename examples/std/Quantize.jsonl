@@ -1,0 +1,6 @@
+{"inputs":{"data_in":4},"expect":{"rounded":0,"data_out":0,"residue":0,"inexact":1,"clipped":0}}
+{"inputs":{"data_in":1020},"expect":{"rounded":0,"data_out":0,"residue":0,"inexact":1,"clipped":0}}
+{"inputs":{"data_in":12},"expect":{"rounded":2,"data_out":2,"residue":0,"inexact":1,"clipped":0}}
+{"inputs":{"data_in":1012},"expect":{"rounded":254,"data_out":30,"residue":0,"inexact":1,"clipped":0}}
+{"inputs":{"data_in":511},"expect":{"rounded":64,"data_out":15,"residue":49,"inexact":1,"clipped":1}}
+{"inputs":{"data_in":512},"expect":{"rounded":192,"data_out":16,"residue":208,"inexact":0,"clipped":1}}

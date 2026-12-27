@@ -1,0 +1,35 @@
+// Hand-written alternative. Two stationary words with a toggling head index.
+module GrantPair(
+    in clk: clock, in rst: bit, in valid_a: bit, in data_a: uint[8],
+    in valid_b: bit, in data_b: uint[8], in ready_out: bit,
+    out ready_in: bit, out take_a: bit, out take_b: bit,
+    out valid_out: bit, out source_b: bit, out data_out: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg prefer_b: bit = 0
+        reg count: uint[2] = 0
+        reg head: bit = 0
+        reg left: uint[9] = 0
+        reg right: uint[9] = 0
+        let space = count != 2
+        let available = count != 0
+        let choose_b = valid_b & (!valid_a | prefer_b)
+        let request = valid_a | valid_b
+        let word = cat(choose_b, choose_b ? data_b : data_a)
+        let push = space & request
+        let pop = available & ready_out
+        let tail = head ^ bit_at(count, 0)
+        let current = head ? right : left
+        next prefer_b = request ? (space ? !choose_b : choose_b) : prefer_b
+        next count = push & !pop ? count +% 1 : pop & !push ? count -% 1 : count
+        next head = pop ? !head : head
+        next left = push & !tail ? word : left
+        next right = push & tail ? word : right
+        drive ready_in = space
+        drive take_a = space & !choose_b
+        drive take_b = space & choose_b
+        drive valid_out = available
+        drive source_b = available & bit_at(current, 8)
+        drive data_out = available ? slice(current, 7, 0) : 0
+    }
+}
