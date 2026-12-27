@@ -1,0 +1,402 @@
+{
+  "cases": {
+    "BlockAddress": {
+      "cost": {
+        "gates": {
+          "combinational": 490,
+          "depth": 31,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "rtlil": {
+          "combinational": 713,
+          "depth": 48,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "sv": {
+          "combinational": 701,
+          "depth": 46,
+          "flops": 26,
+          "ready_depth": 1
+        },
+        "v": {
+          "combinational": 713,
+          "depth": 47,
+          "flops": 26,
+          "ready_depth": 1
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "outputs": {
+        "gates": "9d017f7ae74b0337abf9872ee1ee5910f86553f01a6f9a3c6617ceaa4176b6e7",
+        "rtlil": "dd7618e4be79cdf66670585ecc64b58ca9d3e609528e6166ed47185d2c10d456",
+        "sv": "b1ac5782195f518824648e0d51879f5a95ed8ee4fd43fcd205caaa28550223c1",
+        "v": "ae90231dd6929efd05a37b452690314f4740691a47fae262837088d1985e3935"
+      },
+      "samples": 1747,
+      "vectors": "c4a18fb848e7fca55d66322342f3997082e790f44626ad9a0a86be3ab4910b40"
+    },
+    "Fir5": {
+      "cost": {
+        "gates": {
+          "combinational": 1141,
+          "depth": 32,
+          "flops": 52
+        },
+        "rtlil": {
+          "combinational": 1697,
+          "depth": 42,
+          "flops": 52
+        },
+        "sv": {
+          "combinational": 1697,
+          "depth": 42,
+          "flops": 52
+        },
+        "v": {
+          "combinational": 1697,
+          "depth": 42,
+          "flops": 52
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "outputs": {
+        "gates": "a7c07f2ab095ed5e309ba83680d6eea160068614f516a2c63d0e90bdf84462c4",
+        "rtlil": "39b013c79d143d3c0c53533a14f648e13d3ac1fac3ed55e669a9d8821745f54d",
+        "sv": "3590cc964f18c76426f6e314444a016e31bf7a0f30beb8cd8d9dc733546c2286",
+        "v": "9e3e8092e84f58d0cfaf3a93fe8491793a4a0b79c80bc3bc2ac50804c6576be2"
+      },
+      "samples": 795,
+      "vectors": "21cd5727865b22bad0ad22936bb2b51cd6e9994515863524b7d15f4a5adf314e"
+    },
+    "Products_A17_B8": {
+      "cost": {
+        "gates": {
+          "combinational": 667,
+          "depth": 33,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1099,
+          "depth": 47,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1099,
+          "depth": 47,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1098,
+          "depth": 47,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "outputs": {
+        "gates": "b8b87d428aad500cd8186b97862ca0f404ea9c22998edc8085b630547c55d6a3",
+        "rtlil": "b88ed78b14fde6e5c5d29f39526995adbea41da4ce525168cca0157050cda252",
+        "sv": "c099f648951739fc123aaf689c8257f921671f2f21a660364c0ec49cf9fa60b4",
+        "v": "bdcdbec8cf9ce1b46caa43e12d88e6bce5b339b18883301d83b6b748a18656fe"
+      },
+      "samples": 61,
+      "vectors": "67044b94015656d35f2ca414d90f43c29debae9fb2559d9a45d51e6c98e18d6a"
+    },
+    "Products_A1_B65": {
+      "cost": {
+        "gates": {
+          "combinational": 1146,
+          "depth": 78,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 920,
+          "depth": 26,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 881,
+          "depth": 25,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 939,
+          "depth": 25,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "outputs": {
+        "gates": "633d9ebc1ecff89807c320352ee233af4b44427873564f111ee83ab937b7dfad",
+        "rtlil": "cfa5c91bf14f76a5ddd59044a43e6676acd33647032b458f0ef543dc5fe09e3c",
+        "sv": "3311f63093d2754a7ea628f09923785d209e8337e175341bb55509e7506327a8",
+        "v": "9968fc4e0a1e0bdd138db434f9a3ca165acab9ff7b4dd209a9a18b7494ee940c"
+      },
+      "samples": 26,
+      "vectors": "87619184a24994c0fbcf502d20ff04ca11a1cb8ac125331146ae02ea7e642db0"
+    },
+    "Products_A3_B4": {
+      "cost": {
+        "gates": {
+          "combinational": 88,
+          "depth": 13,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 95,
+          "depth": 17,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 95,
+          "depth": 17,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 95,
+          "depth": 17,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "outputs": {
+        "gates": "fe2f5110df6fc8e4ef58fb71385267b0ce10d0a26f0895c127850d00749881f1",
+        "rtlil": "15ca04c2f2bed1ac3155dfac8878a086bd6543910cd91d68070a0b62da76828b",
+        "sv": "96ee1a0eb392ca8e66be63253483af7c3b6ff8e06d6af9b87fb84761aea90943",
+        "v": "04664ced70db2e90d4d569464566296249f1207f7dbcdedec69973b7e71b6de6"
+      },
+      "samples": 128,
+      "vectors": "add65f46a2a8846ac5a4060a4b3770093bce2e0a3d14fe6ad62698d6e5de61b3"
+    },
+    "Products_A64_B64": {
+      "cost": {
+        "gates": {
+          "combinational": 17443,
+          "depth": 142,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 28584,
+          "depth": 123,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 28584,
+          "depth": 123,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 28584,
+          "depth": 123,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "outputs": {
+        "gates": "f62772a238b13b689bce2d4775d7ced383bac6a0a14c889c73a859e9fbd0b5bf",
+        "rtlil": "6e9d6fb7bae647ae346d7f8bcb088b35ac9d6834fb8fb54f605316f8d198e28b",
+        "sv": "bc7859e757154402537de97e966796775f80d60fbce36e2c32141234e4449454",
+        "v": "21aaddb1eca2c11ad13973c5aefabe29874ac7ba84b22419d6b2cb5514d27f67"
+      },
+      "samples": 61,
+      "vectors": "922d0ba31e408220bc8d3760ffe906a33375c5b717899b45c0ac7340a367bf4c"
+    },
+    "Products_A65_B1": {
+      "cost": {
+        "gates": {
+          "combinational": 323,
+          "depth": 68,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 874,
+          "depth": 25,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 874,
+          "depth": 25,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 874,
+          "depth": 25,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "stdlib/std/XUnsignedProduct.xdl:30:10: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 14)"
+      },
+      "outputs": {
+        "gates": "fd9417183a8a9e9deeb9470686147cd54593ae1439ca2282b34f505677adda2e",
+        "rtlil": "785cac81eac7f095a0e10d91a19f13c1d27c826658008bbde7e51363e54af152",
+        "sv": "beac6ecdffd28a06d88f8b9e84f4943c9c90ef1ffb5efa5b20318cb17a178706",
+        "v": "7214719f0eea7da586aeef13a828b3797cba4cbf54cc8f22c8cefa3759fa74c4"
+      },
+      "samples": 26,
+      "vectors": "3ebcbb4ee0f184ee587370a517559a0d7ec799803a3ea04fd77666429be37fa2"
+    },
+    "Products_A65_B65": {
+      "cost": {
+        "gates": {
+          "combinational": 17850,
+          "depth": 144,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 28981,
+          "depth": 123,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 28981,
+          "depth": 123,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 28981,
+          "depth": 123,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "stdlib/std/XUnsignedProduct.xdl:4:39: E_TARGET: LLVM ORC supports values up to 128 bits, got 130 bits (end column 46)"
+      },
+      "outputs": {
+        "gates": "6df0412a4a1867f5b3a1c5b2e5e0f01b6f19ca7955fe0957f93ecb5721eb223c",
+        "rtlil": "36bf195f2721f3c595625cb841cfc120ac6b990bb199df9c89aad4b2c37b0ed2",
+        "sv": "f4f4d713183a436c1c862809d536a3e5f1522bdc53866bb0ce446a5d9b2903fb",
+        "v": "0150bb7eebf89a5f030305319eddae6ea44b9fdd6dd98629b22538e29542f947"
+      },
+      "samples": 61,
+      "vectors": "99102ffe208c0582d6387c1a593e5ea91923fa71101b0875de4601d8966d259d"
+    },
+    "Products_A8_B17": {
+      "cost": {
+        "gates": {
+          "combinational": 739,
+          "depth": 34,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1116,
+          "depth": 57,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1117,
+          "depth": 57,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1116,
+          "depth": 57,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "outputs": {
+        "gates": "9104736803bb7cabf415bd156f068fb9ffa31983ebf4447955270c0b4545c2ed",
+        "rtlil": "5bee189fadea1ead2efc6c0457d8d569d285c6c0fb649361a32892bab7d294d0",
+        "sv": "d51f8e5190295a460fb792b07acc3d793f56cfb1bc52b95f1f51b8a764d20971",
+        "v": "66b84f99e1410973a9ad36fd02542177221f9a6c320e69b3231a85bb3e9d85b9"
+      },
+      "samples": 61,
+      "vectors": "dc5d190faa7fded74689c8b958c133865aceb16b937ce2695354fe504244726f"
+    },
+    "Products_A8_B8": {
+      "cost": {
+        "gates": {
+          "combinational": 352,
+          "depth": 24,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 529,
+          "depth": 34,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 529,
+          "depth": 34,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 529,
+          "depth": 34,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "outputs": {
+        "gates": "a80ec002eabfa6f41e483a7537e7112e01353ba66b59e87ef53c45101372adf9",
+        "rtlil": "b8e6a8106ca37cac6dae4dc68c0fa0918c1358fdf00fd191e7aa8374fb334763",
+        "sv": "964b80e2c5f1901bbccd8f7e4e2b5c481e5cb3addbedd0e0ca7cc56ba44cd51d",
+        "v": "8723be911ecca0b03992fe5875cfd8fc9aec9ac377cfa8450d5c35fa4327d04d"
+      },
+      "samples": 61,
+      "vectors": "417bda8bf28116a77142e1f733f557248f5c23fb09002dc8b2c03a3e36118bb6"
+    }
+  },
+  "files": {
+    "examples/stage46h/Fir5.xdl": "f70f71e50a2939476099a1d54bbc4465c6b3760f70bcff7b6883504ee8a49ec8",
+    "examples/stage46h/Products.xdl": "655d4f97613db4eb482b77ac031c94517fe9031eb5bb2e075d79e60d8a5eaf97",
+    "experiments/stage50hw/BlockAddress.xdl": "69f3fd19214e37dbfc495a542c54b6f8f5c6790a998c9bab2419c5eac1d6d825",
+    "experiments/stage50hw/Fir5.xdl": "e2ce2e7a9aa3514ea3464c4a75181e587867816a88d85f187bdc9905e03287a1",
+    "experiments/stage50hw/Nested.xdl": "62406a03f8584e8931b2768de5959c8c55e45d5a673c69ad590211a96b5d1a3c",
+    "experiments/stage50hw/Products.xdl": "da312ec17a593ad2ccf686ba76bb5e6664107596c544854904322e1ae4f36d45",
+    "experiments/stage50hw/library/BlockAddress.xdl": "e9621252a4e5766ec4e07e495d3542f52f8d88bb29173c6059cb2b5f4def54b9",
+    "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+    "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+    "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+    "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+    "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+  },
+  "fir_samples": 795,
+  "rejected": {
+    "BlockAddress": "experiments/stage50hw/BlockAddress.xdl:13:24: E_CALL: unknown function or wrong arity: umul/2 in BlockAddress {} (end column 28)",
+    "Fir5": "experiments/stage50hw/Fir5.xdl:16:18: E_CALL: unknown function or wrong arity: smul/2 in Fir5 {} (end column 22)",
+    "Nested": "experiments/stage50hw/Nested.xdl:6:24: E_CALL: unknown function or wrong arity: smul/2 in Nested {} (end column 28)",
+    "Products": "experiments/stage50hw/Products.xdl:5:27: E_CALL: unknown function or wrong arity: umul/2 in Products {\"A\": 8, \"B\": 8} (end column 31)",
+    "library-b66": "stdlib/std/XUnsignedProduct.xdl:5:3: E_CONSTRAINT: B <= 65 failed (66 <= 65) in std$product$$XUnsignedProduct {\"A\": 8, \"B\": 66} at Products.u (examples/stage46h/Products.xdl:7:10) (end column 8)"
+  },
+  "tools": {
+    "compiler": "ddbbd09c7f1a27ebdd547a9c32876f79f0e2b164fbd78fa74083dddc5476c252",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "orc": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "traffic": {
+    "cancelled": 3,
+    "delivered": 1024,
+    "replaced": 809,
+    "stalled": 444
+  }
+}
