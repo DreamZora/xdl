@@ -98,3 +98,43 @@ class Words(TestCase):
         self.assertEqual([(m["count"], m["names"], m["status"]) for m in probe["measurements"]],
                          [(8, "packed", "passed"), (8, "split", "passed"),
                           (771, "packed", "timeout"), (771, "split", "passed")])
+
+    def test_distance_optimizations_need_independent_validity(self):
+        comparisons = json.loads((HERE/"narrow.json").read_bytes())["cases"]
+        proofs = json.loads((HERE/"proof.json").read_bytes())["cases"]
+        self.assertEqual(len(comparisons), 28)
+        self.assertEqual(len(proofs), 25)
+        for case in cases():
+            if case.name not in ("XRotate", "XWindow"):
+                continue
+            proof = proofs[case.key]
+            self.assertEqual(proof["base"]["source"], digest(LIB.parent/(case.name+".xdl")))
+            for mode in ("upper", "narrow"):
+                self.assertEqual(proof[mode]["status"], "equivalent")
+                if case.params["W"] in (1, 17, 64):
+                    row = comparisons[case.key+"/"+mode]
+                    self.assertEqual(row["outputs"]["sv"], proof[mode]["sv"])
+                    self.assertEqual(set(row["cost"]), set(FORMATS))
+                    self.assertEqual(row["samples"], len(case.vectors))
+            if case.params["K"] == 129:
+                fault = proof["fault"]
+                self.assertEqual(fault["status"], "counterexample")
+                self.assertEqual(list(fault["inputs"].values()), [2**128])
+                self.assertEqual((fault["gold_valid"], fault["gate_valid"]), (0, 1))
+
+    def test_unknown_and_binary_behaviors_are_not_interchangeable(self):
+        from .four import consensus, reference
+        self.assertEqual(reference("001001", 3, 3, 0), "1010100")
+        self.assertEqual(reference("01001011", 3, 3, 2), "000010")
+        self.assertEqual(consensus(["010", "011", "01x"], 1, 2, 0)["01x"], "000")
+        rows = json.loads((HERE/"four.json").read_bytes())["cases"]
+        self.assertEqual(sum(r["count"] for r in rows.values()), 7398)
+        for row in rows.values():
+            for mode in ("baseline", "upper", "narrow"):
+                self.assertEqual(set(row["modes"][mode]["traces"]),
+                                 {f"{fmt}/{p}" for fmt in FORMATS for p in ("raw", "mapped")})
+        simple = rows["W1_K2_N0"]["modes"]
+        self.assertEqual(simple["narrow"]["traces"]["sv/raw"]["first"],
+                         dict(sample=16, inputs="1x0", baseline="xxx", candidate="x11"))
+        self.assertEqual(simple["upper"]["traces"]["sv/raw"]["first"],
+                         dict(sample=6, inputs="01x", baseline="x00", candidate="000"))
