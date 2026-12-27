@@ -27,7 +27,7 @@ def boundaries(log):
             break
         if name in ("ABC", "TECHMAP"):
             skip = number
-    require(steps[0] == ("2", "SYNTH") and steps[-1] == ("3", "Verilog") and
+    require(steps and steps[0] == ("2", "SYNTH") and steps[-1] == ("3", "Verilog") and
             len(set(n for n, _ in steps)) == len(steps), "unexpected or repeated synth boundaries")
     for name in ("OPT_DFF", "MEMORY_DFF", "MEMORY_MAP", "TECHMAP", "ABC"):
         require(name in dict(steps).values(), f"missing {name} stage")

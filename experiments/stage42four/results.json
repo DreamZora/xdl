@@ -1,0 +1,4728 @@
+{
+  "cases": {
+    "falling-mask-4x3": {
+      "cycles": 207,
+      "default": {
+        "bench": "c8cdc9fc33b32030b266c242b12f249b8d67702de118a2f1fab1f1f9c773f422",
+        "boundaries": 144,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            6,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "2df9914b25b3d656e5d530e3c98aecb454bdee838aa06288e31f9929a029c0a2",
+        "history": "051fd688c26f14c529127a234f29065f735468258f4a8194bfb169c004d62f53",
+        "input": "e87faeeb858bde5cb70924ef08b7695f14feb1bd4288d5f112a7b2dfbcfd08e5",
+        "observations": "5b9bb668b5a4ae2482ccdbf1bcc9ac8fc53745c6126b0d9d1e7901677885e69d",
+        "snapshots": 23,
+        "transitions": [
+          {
+            "entry": "2.8.6",
+            "exit": "2.8.7",
+            "index": 46,
+            "state": 1,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 97,
+            "state": 2,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 113,
+            "state": 1,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.20",
+            "exit": "2.21",
+            "index": 125,
+            "state": 3,
+            "step": "TECHMAP"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 132,
+            "state": 4,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 4,
+        "variants": "33d8e52778f6b7830bb83c2835fd8854b95dfce562f29495506586f14443b6d1"
+      },
+      "oracle": "388991b40b214e2e139e347ffc8db15937519b14aeedd30b250670258455b500",
+      "source": "ba05c8777c9bfa8ee8f50a16f33fbd9499a1d32e9e88c9e11947f2de1a5fe1cc",
+      "vectors": "13a060bb51e57330ffac7a9e43b5f333db60480d50ac72f889e018e4346dfd22",
+      "word": {
+        "bench": "9b1f545a986662ca0bfef03acb65a2bcc485906d795bdae50c3d00293776eb48",
+        "boundaries": 144,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "same",
+            "keepdc": "same",
+            "nodffe": "same"
+          }
+        },
+        "faults": {
+          "hold": [
+            6,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "7b6429495a7291b6ac4a3b059e6c131b418cff0b2f5cde56420bdc05d0e00898",
+        "history": "13b63260d3fefb2a458ca78c5d367f41da84abe58f3a405bb945b4af990d67a7",
+        "input": "a4ac4ee563174ad8939a4b800c290bcddc4f81b3291b3f71a107193c060f0c3a",
+        "observations": "a0d0b88068a6b1931254967828dfc8517fa97da9157152f965d19a083da4b769",
+        "snapshots": 25,
+        "transitions": [
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 97,
+            "state": 5,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 113,
+            "state": 6,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 132,
+            "state": 7,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 8,
+        "variants": "160f08256c750bb3b62af7aff776d4e64ab2d05134fb47a2efdb01ccad70c370"
+      }
+    },
+    "falling-mask-4x4": {
+      "cycles": 243,
+      "default": {
+        "bench": "27b638893e556118bc55ce62cb068b23fa763afebadc720c07a8fb8310b4670a",
+        "boundaries": 137,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            7,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "3d0a872778c6b42da2e8f3560ad342de0e729bc64688554546d8da08a4993bea",
+        "history": "f12f11916098f668eb608eae457f3cd4d4fbc2ba3d7023c5e156cf8997bf0e49",
+        "input": "163eefee4de753297cb5b7c3b0e09330db96d9f349888ef4e2b221f808469eb4",
+        "observations": "068b27dfd29be92b210379c63c294b218d5c2397d9af1517a47060dfa73ae4b4",
+        "snapshots": 19,
+        "transitions": [
+          {
+            "entry": "2.8.6",
+            "exit": "2.8.7",
+            "index": 46,
+            "state": 8,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 90,
+            "state": 9,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 106,
+            "state": 10,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 125,
+            "state": 11,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 0,
+        "variants": "51a7c10a4c708e4867ec475ebf8ee7e3bcff547c5024ebb519a49a51940e0ea8"
+      },
+      "oracle": "ab5e12d006a89c7c91f480bebf2df688f1acf1a529b651a91911717a193c4310",
+      "source": "ba05c8777c9bfa8ee8f50a16f33fbd9499a1d32e9e88c9e11947f2de1a5fe1cc",
+      "vectors": "3faa7b04c70690aa8460b05980f5355260f1537dd12e4533e669326454e1406f",
+      "word": {
+        "bench": "86306c82a0f29839093cbd6a7cf0981e4f50ce040654db0909ac3f52ea1cc4b8",
+        "boundaries": 130,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            7,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "388f2a818cfb67feb9ea51a19f07f777e722d8a8cf067cd097c17063e7f2b3fc",
+        "history": "f5e5f8acca825fc39cec43a51e0ef4df52b7097ea40bf5389660ed366a46eddb",
+        "input": "3c98370cae61063b1fb6a374107bb03d9cb3ca8f647aaf4db5da2443a16dc1e0",
+        "observations": "263c38d4d7bc6101650984a51411fe6fb59ef38d037d5ec8a59400e43fa4c86b",
+        "snapshots": 17,
+        "transitions": [
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 83,
+            "state": 12,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 99,
+            "state": 13,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 118,
+            "state": 14,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 4,
+        "variants": "cec49e97a02fd3a4703f843e34ee3ca5918fef5294a791115268d7cad4cb9a8b"
+      }
+    },
+    "falling-whole-4x3": {
+      "cycles": 185,
+      "default": {
+        "bench": "2d6441b574b6457e1aefd82ac0e90077072da6a87b2abae6188d449066ca86c6",
+        "boundaries": 151,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            6,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "2a2cb27c5fb68f5aee4fdb44a7021d5c070bd31fb46976f6da7e2fa36b11c8f4",
+        "history": "c0b9a7558a7c609bf4b605087a73f18814101cf29969dcc8190cee47a085bcaf",
+        "input": "4db3d2dc340c1695fe8285e09f7c44db97c4a632c6056c43a46c1c15927e8196",
+        "observations": "96ef7dde76cf83fa4337918fb5c497356422722d4c59530cc65f48418c9a6b45",
+        "snapshots": 27,
+        "transitions": [
+          {
+            "entry": "2.8.6",
+            "exit": "2.8.7",
+            "index": 53,
+            "state": 1,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 104,
+            "state": 2,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 120,
+            "state": 1,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.20",
+            "exit": "2.21",
+            "index": 132,
+            "state": 3,
+            "step": "TECHMAP"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 139,
+            "state": 15,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 4,
+        "variants": "18cf221fae559de60fd13418cbd2a1d8ad4c875c4b1d3d40ab4e7543246a02c2"
+      },
+      "oracle": "960241487447033dcd4bce783e9d3be7ccb155662b18fc75d4f252e25246e4d6",
+      "source": "a226127845521461d097c935937204896e1bfb46d149b17c23858645d7312a34",
+      "vectors": "d2708bed173208a9444e432ae2d6f267c988d74a2014ba5d12d7563add2e3a88",
+      "word": {
+        "bench": "0bae5daf7239c139b54783dffedf2bdc4f31071cbe62581deb0d34027f9f6754",
+        "boundaries": 151,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "same",
+            "keepdc": "same",
+            "nodffe": "same"
+          }
+        },
+        "faults": {
+          "hold": [
+            6,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "1c27d8c6c593a3170e33871ac3e68ed602416505665744d5ee2658d8c96decb9",
+        "history": "c303c47b8c3b83d1ed26d728c0368a39060458c7777fa545460aaa6146ac6687",
+        "input": "a978d5471f30124367c2dec48d488d3a99c8a8ef4bade88fa44cd753af70af3c",
+        "observations": "dd70d2c1e7162cd7c4bc7256131f455ee1ff9c3dc77e8a5b835bffa43a815dd7",
+        "snapshots": 31,
+        "transitions": [
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 104,
+            "state": 5,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 120,
+            "state": 6,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 139,
+            "state": 16,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 8,
+        "variants": "5a470be8976d29bd8cdc141e20df7a2ad6692680744a44814107e0d2ae2d7ea3"
+      }
+    },
+    "falling-whole-4x4": {
+      "cycles": 217,
+      "default": {
+        "bench": "c8cdc9fc33b32030b266c242b12f249b8d67702de118a2f1fab1f1f9c773f422",
+        "boundaries": 144,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            7,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "9675f7e9121868a67e5f2065013164f362c2b34d287eb5dc9fe98c5b1ba36021",
+        "history": "f710930d16c1dc032229b1f4239a2adc8178e74ae18dd3792ab841a42c7fe702",
+        "input": "87b06d30ad0f68b62c8046dd747f3db86b6b6d7fab842c947785d0d1a09a6bca",
+        "observations": "25b6e7ddb3e62686c60c757e5f854c5557d7333af90b52d9c3c6615e14e91924",
+        "snapshots": 23,
+        "transitions": [
+          {
+            "entry": "2.8.6",
+            "exit": "2.8.7",
+            "index": 53,
+            "state": 8,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 97,
+            "state": 9,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 113,
+            "state": 10,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 132,
+            "state": 17,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 0,
+        "variants": "e9160e5843a31292d782c1e5c53f6e249e9ddb651e8c1d3fceed0bad7e10f4b0"
+      },
+      "oracle": "48cd24d988c451c34e96e25eafd0cb0281d5657d5b2538ca6f893050e335c110",
+      "source": "a226127845521461d097c935937204896e1bfb46d149b17c23858645d7312a34",
+      "vectors": "79431f99fc9e8418ab7c7c7f5f29097c8bab6390881b23e7963ff2e9d58d93a2",
+      "word": {
+        "bench": "edef4a19532d6674059046ae39a58c86a191b7b8b218415a6020308b057ff443",
+        "boundaries": 137,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            7,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "83bfcbf5c58255500e2976d81902a859ca9e52817a6f0593d5cb1b95011a9858",
+        "history": "57c0aaba7d732d66f2cf586c2400155369f5961fbf770c410a09ca0482503412",
+        "input": "f57e386898167036b272781b6f361008168627f2c2acaafe0fa21ebab284d212",
+        "observations": "2e6070aa56b16041306c90f4c30ee2f7b8524037c893b6e43edb04bbfc78a563",
+        "snapshots": 23,
+        "transitions": [
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 90,
+            "state": 12,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 106,
+            "state": 13,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 125,
+            "state": 18,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 4,
+        "variants": "d0957ca2c4b3a9d1a4904709baef18e106cdfa498634a560cb67cbb0e45cdd59"
+      }
+    },
+    "rising-mask-4x3": {
+      "cycles": 207,
+      "default": {
+        "bench": "61f8662a85a3030d68612158ebbaa16e9641fff6371a936a2827528e0981f380",
+        "boundaries": 144,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            6,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "a693b2d53363542d3b01f387bd1fd866d8d802a87ddc3e96b28e76d281b67704",
+        "history": "d89df85b541de393df2f9c1fec6410ad94d1c8b53074d99a20a2238e9755b228",
+        "input": "87ef9fddcfd20b536cfad87fd4874f37cb872e74643074aecf15ecc15a3dec95",
+        "observations": "5b9bb668b5a4ae2482ccdbf1bcc9ac8fc53745c6126b0d9d1e7901677885e69d",
+        "snapshots": 23,
+        "transitions": [
+          {
+            "entry": "2.8.6",
+            "exit": "2.8.7",
+            "index": 46,
+            "state": 1,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 97,
+            "state": 2,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 113,
+            "state": 1,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.20",
+            "exit": "2.21",
+            "index": 125,
+            "state": 3,
+            "step": "TECHMAP"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 132,
+            "state": 4,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 4,
+        "variants": "8cf43914c06d34e3bafdf08cfbb4ddfc67b3f0cf61c7a0a262ae09e9c09b5dee"
+      },
+      "oracle": "388991b40b214e2e139e347ffc8db15937519b14aeedd30b250670258455b500",
+      "source": "d811a1ffb0621578f92274cfe0b72957f1b76e18d9b2d4d176f53bccecda7179",
+      "vectors": "981bca948255dd41c54aed64b51c4af19ca582f9807df058748e188c66fa3e18",
+      "word": {
+        "bench": "b286144b39ef0e1f7cdee6167b89fb7f1762f7da7bd72e5eb648164713c6cef2",
+        "boundaries": 144,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "same",
+            "keepdc": "same",
+            "nodffe": "same"
+          }
+        },
+        "faults": {
+          "hold": [
+            6,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "183a7dac453056f7c55b5bd698130f0fc24c1843b26a31268e76566665f3600c",
+        "history": "529e8369d498cfac785b67a255f6869239b9d1662da23a1529e11349af43b675",
+        "input": "d49142b5157879d02529eb406db218d50181ee3296ae580160ac847cd50bc326",
+        "observations": "a0d0b88068a6b1931254967828dfc8517fa97da9157152f965d19a083da4b769",
+        "snapshots": 26,
+        "transitions": [
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 97,
+            "state": 5,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 113,
+            "state": 6,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 132,
+            "state": 7,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 8,
+        "variants": "4ba085fff3554cd9eacf53b45a773b303cb46b5f76f49c715d06b423cce9ba3c"
+      }
+    },
+    "rising-mask-4x4": {
+      "cycles": 243,
+      "default": {
+        "bench": "aac10f918d071a641288d7a634d9d6eef8c34c39e731c51256b7bbde306901a5",
+        "boundaries": 137,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            7,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "5a870eec1402cc4e22e7a42e5c29c53de245aee0d3a9ba1c4bdc105bf48d408a",
+        "history": "331cf6f67be295e8c46fe04c3fba68b2029e96b45b6516e8ddb22538875d0c17",
+        "input": "0754bb19eabe071a54a16974ec5471da070140b9fe1ca5cb2e0a3ed93ce18357",
+        "observations": "068b27dfd29be92b210379c63c294b218d5c2397d9af1517a47060dfa73ae4b4",
+        "snapshots": 19,
+        "transitions": [
+          {
+            "entry": "2.8.6",
+            "exit": "2.8.7",
+            "index": 46,
+            "state": 8,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 90,
+            "state": 9,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 106,
+            "state": 10,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 125,
+            "state": 11,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 0,
+        "variants": "48a8417424337c61869b5bdfe9dba265ee8d0dc9cf16fba1098cc674d2003b32"
+      },
+      "oracle": "ab5e12d006a89c7c91f480bebf2df688f1acf1a529b651a91911717a193c4310",
+      "source": "d811a1ffb0621578f92274cfe0b72957f1b76e18d9b2d4d176f53bccecda7179",
+      "vectors": "37f2516c08d0790cc6b4965a5a5faec9cbc7167c32b5a2fe449c18093837468c",
+      "word": {
+        "bench": "7ddb534cea5a7d1bf8ff5bbabe75060a6b4310f622759c5608781c5586568821",
+        "boundaries": 130,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            7,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "772d4327df9a70fa3b0ff0df48c880971d944776febe2e59d4acff0e9ebc4837",
+        "history": "8dbc39910b2b2c53a059712c4b1322e3e4b5c5522d7a21aa13be76545f212f0a",
+        "input": "9905e3462432c754d77384ba9c4eb0e685047885cc3d60de71df0adaa1fec192",
+        "observations": "263c38d4d7bc6101650984a51411fe6fb59ef38d037d5ec8a59400e43fa4c86b",
+        "snapshots": 17,
+        "transitions": [
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 83,
+            "state": 12,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 99,
+            "state": 13,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 118,
+            "state": 14,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 4,
+        "variants": "ed787f32c2df638e1dd4704a349781974f417824203b922bb0dc453be294b8e0"
+      }
+    },
+    "rising-whole-4x3": {
+      "cycles": 185,
+      "default": {
+        "bench": "45211114910aae1f5743b112452445e02e0a853d2af95b983d031ac4ef221ef4",
+        "boundaries": 151,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            6,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "7618e43b00ab23ed6f80727dd3ae493a398288ef8cba744e48e7b69bd0de5b83",
+        "history": "c3826b5d8fee48e83b611c2edc96a3b3125c2195c89d87276e913de040b41601",
+        "input": "efd1ac25fe9e469213000af467799b505ff71374bc8c77256d1248efe9585bab",
+        "observations": "96ef7dde76cf83fa4337918fb5c497356422722d4c59530cc65f48418c9a6b45",
+        "snapshots": 27,
+        "transitions": [
+          {
+            "entry": "2.8.6",
+            "exit": "2.8.7",
+            "index": 53,
+            "state": 1,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 104,
+            "state": 2,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 120,
+            "state": 1,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.20",
+            "exit": "2.21",
+            "index": 132,
+            "state": 3,
+            "step": "TECHMAP"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 139,
+            "state": 15,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 4,
+        "variants": "5c248a026333aef3f9e06c86b0ddd01942e2a1c585f4cb7f3efe3de347baaebe"
+      },
+      "oracle": "960241487447033dcd4bce783e9d3be7ccb155662b18fc75d4f252e25246e4d6",
+      "source": "804ba806b33a7dcc7c96edde425e42df8f242d9809a00642a4dd5372445df960",
+      "vectors": "437d3eaa50a2346235a5c5baab626480cb4292810905483e0426c11e4bdd4d87",
+      "word": {
+        "bench": "b0223afb03b9eba976e028dac56bf7fe83a2f9a31f7fc64cbf034cf23c0a1306",
+        "boundaries": 151,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "same",
+            "keepdc": "same",
+            "nodffe": "same"
+          }
+        },
+        "faults": {
+          "hold": [
+            6,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "3a079b07feec4500e35f575097a843b587053d9974e00c8e3b216bb814df36cd",
+        "history": "fba2559382eaed7b5a246e072cfe74b17538cf6fb2e1039f46c5692f5ea84047",
+        "input": "f6c210dcf194bc593dfbd34bf193be9e1c7a47d66918fda37d511372ed6a6cd8",
+        "observations": "dd70d2c1e7162cd7c4bc7256131f455ee1ff9c3dc77e8a5b835bffa43a815dd7",
+        "snapshots": 32,
+        "transitions": [
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 104,
+            "state": 5,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 120,
+            "state": 6,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 139,
+            "state": 16,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 8,
+        "variants": "d1eeaff6b0fad1622e6dca64bd2804e4ee9ab18637c4acde9d8bc6e812e6b16d"
+      }
+    },
+    "rising-whole-4x4": {
+      "cycles": 217,
+      "default": {
+        "bench": "61f8662a85a3030d68612158ebbaa16e9641fff6371a936a2827528e0981f380",
+        "boundaries": 144,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          },
+          "2.8.6": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            7,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "50b595dd5b2c119330f3d8ca37989225519acde8e066fc1add1ef90e35545a43",
+        "history": "92a17eca7bfe89dc05c9e793902f10eae7856673838d6ff2b7a6f6dfdb751e78",
+        "input": "95aaaae6964b175bb4348ebc73ab3b0573ccb15962e3b4e7cbcaf2ffd85872dc",
+        "observations": "25b6e7ddb3e62686c60c757e5f854c5557d7333af90b52d9c3c6615e14e91924",
+        "snapshots": 23,
+        "transitions": [
+          {
+            "entry": "2.8.6",
+            "exit": "2.8.7",
+            "index": 53,
+            "state": 8,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 97,
+            "state": 9,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 113,
+            "state": 10,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 132,
+            "state": 17,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 0,
+        "variants": "fcc7b0040cfb025335c65c4185b4e7bebab813e711faeb35085853a1e8f9827d"
+      },
+      "oracle": "48cd24d988c451c34e96e25eafd0cb0281d5657d5b2538ca6f893050e335c110",
+      "source": "804ba806b33a7dcc7c96edde425e42df8f242d9809a00642a4dd5372445df960",
+      "vectors": "10b5a63126d3803555de2fc4790cef3b6d96c30c98de15a72d020f4f5131da89",
+      "word": {
+        "bench": "0d635a13b047005e576f3421e30a38fb10c01dd39e10aa9658dcfd1060846008",
+        "boundaries": 137,
+        "controls": {
+          "2.19.15": {
+            "direct": "exit",
+            "keepdc": "exit",
+            "nodffe": "entry"
+          },
+          "2.22": {
+            "noabc": "entry"
+          }
+        },
+        "faults": {
+          "hold": [
+            7,
+            "after",
+            "1111",
+            "0101"
+          ],
+          "startup": [
+            1,
+            "before",
+            "xxxx",
+            "0000"
+          ]
+        },
+        "final": "1ad46919eecede3ef1536b2400a7ddbf47559bbffa45d82c45f8a343528da6ea",
+        "history": "6cab35cc8ebe3821649232fa413d16d3e02b7a6eac1f04742ad2a2be60c2cbd4",
+        "input": "4279c9f11d371b996fa7361188349936f99349794e2e0bb2e35d89e05fb25748",
+        "observations": "2e6070aa56b16041306c90f4c30ee2f7b8524037c893b6e43edb04bbfc78a563",
+        "snapshots": 23,
+        "transitions": [
+          {
+            "entry": "2.18",
+            "exit": "2.19",
+            "index": 90,
+            "state": 12,
+            "step": "MEMORY_MAP"
+          },
+          {
+            "entry": "2.19.15",
+            "exit": "2.19.16",
+            "index": 106,
+            "state": 13,
+            "step": "OPT_DFF"
+          },
+          {
+            "entry": "2.22",
+            "exit": "2.23",
+            "index": 125,
+            "state": 18,
+            "step": "ABC"
+          }
+        ],
+        "undriven": 4,
+        "variants": "6c58c464ff650ff7ff88888c810cfc496fd98b005ea171843b3f44ad956e1ee7"
+      }
+    }
+  },
+  "compilers": {
+    "default": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+    "word": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3"
+  },
+  "patterns": [
+    {},
+    {
+      "re-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "re-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ]
+    },
+    {
+      "re-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "re-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "rst_write-x": [
+        [
+          9,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "xxxx"
+        ]
+      ],
+      "rst_write-z": [
+        [
+          9,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "xxxx"
+        ]
+      ],
+      "wa-x": [
+        [
+          9,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "after",
+          "1010",
+          "x0x0"
+        ]
+      ],
+      "wa-z": [
+        [
+          9,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "after",
+          "1010",
+          "x0x0"
+        ]
+      ],
+      "we-x": [
+        [
+          9,
+          "after",
+          "1111",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          9,
+          "after",
+          "1111",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "ra-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "re-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "re-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ]
+    },
+    {
+      "data-z": [
+        [
+          6,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          7,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          7,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "after",
+          "z0z1",
+          "x0x1"
+        ],
+        [
+          10,
+          "before",
+          "z0z1",
+          "x0x1"
+        ]
+      ],
+      "mask-x": [
+        [
+          6,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          7,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          7,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "before",
+          "x10x",
+          "1101"
+        ]
+      ],
+      "mask-z": [
+        [
+          6,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          7,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          7,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "before",
+          "x10x",
+          "1101"
+        ]
+      ],
+      "ra-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "re-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "re-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "we-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "ra-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "rst_write-x": [
+        [
+          9,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "xxxx"
+        ]
+      ],
+      "rst_write-z": [
+        [
+          9,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "xxxx"
+        ]
+      ],
+      "wa-x": [
+        [
+          9,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "after",
+          "1010",
+          "x0x0"
+        ]
+      ],
+      "wa-z": [
+        [
+          9,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "after",
+          "1010",
+          "x0x0"
+        ]
+      ],
+      "we-x": [
+        [
+          9,
+          "after",
+          "1111",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          9,
+          "after",
+          "1111",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "1111",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "ra-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "data-z": [
+        [
+          6,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          7,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          7,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "before",
+          "x0x1",
+          "z0z1"
+        ]
+      ],
+      "mask-x": [
+        [
+          6,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          7,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          7,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "before",
+          "x10x",
+          "1101"
+        ]
+      ],
+      "mask-z": [
+        [
+          6,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          7,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          7,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "before",
+          "x10x",
+          "1101"
+        ]
+      ],
+      "ra-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "re-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "re-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ]
+    },
+    {
+      "ra-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "re-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "re-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "rst_write-x": [
+        [
+          10,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "xxxx"
+        ]
+      ],
+      "rst_write-z": [
+        [
+          10,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "xxxx"
+        ]
+      ],
+      "wa-x": [
+        [
+          10,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "xxxx"
+        ],
+        [
+          12,
+          "after",
+          "1010",
+          "x0x0"
+        ],
+        [
+          13,
+          "before",
+          "1010",
+          "x0x0"
+        ]
+      ],
+      "wa-z": [
+        [
+          10,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "xxxx"
+        ],
+        [
+          12,
+          "after",
+          "1010",
+          "x0x0"
+        ],
+        [
+          13,
+          "before",
+          "1010",
+          "x0x0"
+        ]
+      ],
+      "we-x": [
+        [
+          10,
+          "after",
+          "1111",
+          "1x1x"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          10,
+          "after",
+          "1111",
+          "1x1x"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "ra-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "re-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "re-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ]
+    },
+    {
+      "data-z": [
+        [
+          7,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          10,
+          "before",
+          "x0x1",
+          "z0z1"
+        ]
+      ],
+      "mask-x": [
+        [
+          7,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          10,
+          "before",
+          "x10x",
+          "1101"
+        ]
+      ],
+      "mask-z": [
+        [
+          7,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          10,
+          "before",
+          "x10x",
+          "1101"
+        ]
+      ],
+      "ra-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "re-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "re-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "we-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "ra-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "rst_write-x": [
+        [
+          10,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "xxxx"
+        ]
+      ],
+      "rst_write-z": [
+        [
+          10,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "xxxx"
+        ]
+      ],
+      "wa-x": [
+        [
+          10,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "xxxx"
+        ],
+        [
+          12,
+          "after",
+          "1010",
+          "x0x0"
+        ],
+        [
+          13,
+          "before",
+          "1010",
+          "x0x0"
+        ]
+      ],
+      "wa-z": [
+        [
+          10,
+          "after",
+          "1111",
+          "xxxx"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "xxxx"
+        ],
+        [
+          12,
+          "after",
+          "1010",
+          "x0x0"
+        ],
+        [
+          13,
+          "before",
+          "1010",
+          "x0x0"
+        ]
+      ],
+      "we-x": [
+        [
+          10,
+          "after",
+          "1111",
+          "1x1x"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          10,
+          "after",
+          "1111",
+          "1x1x"
+        ],
+        [
+          11,
+          "before",
+          "1111",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "ra-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "data-z": [
+        [
+          7,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          10,
+          "before",
+          "x0x1",
+          "z0z1"
+        ]
+      ],
+      "mask-x": [
+        [
+          7,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          10,
+          "before",
+          "x10x",
+          "1101"
+        ]
+      ],
+      "mask-z": [
+        [
+          7,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          8,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "before",
+          "x10x",
+          "1101"
+        ],
+        [
+          9,
+          "after",
+          "x10x",
+          "1101"
+        ],
+        [
+          10,
+          "before",
+          "x10x",
+          "1101"
+        ]
+      ],
+      "ra-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "data-z": [
+        [
+          6,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          7,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          7,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "after",
+          "z0z1",
+          "x0x1"
+        ],
+        [
+          10,
+          "before",
+          "z0z1",
+          "x0x1"
+        ]
+      ],
+      "ra-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "re-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "re-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "we-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "data-z": [
+        [
+          6,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          7,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          7,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "before",
+          "x0x1",
+          "z0z1"
+        ]
+      ],
+      "ra-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-x": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          6,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "data-z": [
+        [
+          7,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          10,
+          "before",
+          "x0x1",
+          "z0z1"
+        ]
+      ],
+      "ra-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "re-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "re-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1111"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1111"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1111"
+        ]
+      ],
+      "we-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ]
+    },
+    {
+      "data-z": [
+        [
+          7,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          8,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "before",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          9,
+          "after",
+          "x0x1",
+          "z0z1"
+        ],
+        [
+          10,
+          "before",
+          "x0x1",
+          "z0z1"
+        ]
+      ],
+      "ra-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "ra-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-x": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ],
+      "we-z": [
+        [
+          7,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          8,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "before",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          9,
+          "after",
+          "xxxx",
+          "1x1x"
+        ],
+        [
+          10,
+          "before",
+          "xxxx",
+          "1x1x"
+        ]
+      ]
+    }
+  ],
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "simlib.v": "10a598f1562ae48a429834d0022e13b449a7ffaa14da8af1dfe8e7e5607cd794",
+    "techmap.v": "602bccdd02ece81b94a3c7ce750cc7c88e0e526f7fb5e4196ef9a40e9defac54",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  },
+  "versions": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
