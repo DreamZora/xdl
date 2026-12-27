@@ -162,3 +162,17 @@ class Catalog(unittest.TestCase):
         self.assertIn("E_IMAGE", self.cli(*command, failure=True)["message"])
         data = json.loads(self.cli(*command, "--image", "CODE=examples/storage/rom.hex"))
         self.assertEqual(data["signature"]["outputs"]["q"]["type"], "uint[8]")
+
+    @unittest.skipUnless(XDL.is_file(), "build the release compiler")
+    def test_external_caller_cannot_import_private_helper(self):
+        source = self.root/"Caller.xdl"
+        source.write_text("""import std.bits as B
+           module Caller(in d:uint[4], out q:uint[4]){
+               inst u=B.Helper(d=d)
+               drive q=u.q
+           }""")
+        flags = json.loads(self.cli("select", "std.bits", "--catalog", self.map, "--json"))
+        result = subprocess.run([XDL, source, *flags, "--emit", "signature"],
+                                capture_output=True, timeout=20)
+        self.assertEqual((result.returncode, result.stdout), (1, b""))
+        self.assertIn(b"E_VISIBILITY", result.stderr)

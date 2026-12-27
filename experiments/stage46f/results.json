@@ -1,0 +1,3851 @@
+{
+  "callers": {
+    "examples/std/GrantPair": {
+      "input": "331b876c03961908a4236f01fdadd8ccd22460e95fd6fbbbad988601b635390b",
+      "keys": [
+        "std.arb",
+        "std.flow"
+      ],
+      "modules": [
+        "std.arb.XRoundRobin",
+        "std.flow.XCutReady"
+      ],
+      "output": "e5a51ce911c1a47ee5f2fd6d9e9275cb2fc62597f89a2c454fde1da16c29d305",
+      "source": "b8bcdbe928ab0c4e5db52be889d543db529e6bde460a19af6c57f8a8ef385dca",
+      "summary": {
+        "checked": 10,
+        "engine": "interpreter",
+        "samples": 10,
+        "status": "ok"
+      }
+    },
+    "examples/std/LevelMonitor": {
+      "input": "1e6555346542f0c961d4401e262329580025675caf495198eb2a4da1f12cfe75",
+      "keys": [
+        "std.cdc"
+      ],
+      "modules": [
+        "std.cdc.XLevelSync"
+      ],
+      "output": "71f4d67113fa7de675f3af0fa0183162053ff7625d9d8f10d9bb5b9bdd333b46",
+      "source": "3865680f65d33743f58f2637340ff89ff2f16d867a06efbbee9f800e0314e02e",
+      "summary": {
+        "checked": 59,
+        "engine": "interpreter",
+        "events": 59,
+        "status": "ok"
+      }
+    },
+    "examples/std/MaskedPick": {
+      "input": "2c18f0e1a4138e73eaac28ebccc610d5782af55badf5b0fe738d335a824f3a66",
+      "keys": [
+        "std.bits"
+      ],
+      "modules": [
+        "std.bits.XFirstOne",
+        "std.bits.XMaskMerge"
+      ],
+      "output": "7c7ad08d9ab625552033594b53efb61d7fb21568e753cac41bf0bd72fbd8576a",
+      "source": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+      "summary": {
+        "checked": 4,
+        "engine": "interpreter",
+        "samples": 4,
+        "status": "ok"
+      }
+    },
+    "examples/std/Quantize": {
+      "input": "c7f3dfa1cd567fd17926de6f344475d06cc781d9456cfd44e4598d0c16422047",
+      "keys": [
+        "std.numeric"
+      ],
+      "modules": [
+        "std.numeric.XExtend",
+        "std.numeric.XNarrow",
+        "std.numeric.XRoundEven"
+      ],
+      "output": "fec88ffe9114e8ee107ccb2a2847647a96e5405c580076526b08875544dc0f90",
+      "source": "dfa726882bc383a4abb860f1487ef8dac0fa58b44341dde3133a9fcb868c2023",
+      "summary": {
+        "checked": 6,
+        "engine": "interpreter",
+        "samples": 6,
+        "status": "ok"
+      }
+    },
+    "examples/std/StoredFifo": {
+      "input": "2a800740b904b9a5a955593b9f09a1c3b6ccaf295b338dd57c6d881a88c610bf",
+      "keys": [
+        "std.flow",
+        "std.storage"
+      ],
+      "modules": [
+        "std.flow.XStored",
+        "std.storage.XFifo"
+      ],
+      "output": "8af44a6039275f51a460eab76dd850fa4a30c586b0c4db5d2319a03e999776c1",
+      "source": "e960f986b797953a220025041a80a2688f4ca59d693c8ad5688e829cac5aeb07",
+      "summary": {
+        "checked": 10,
+        "engine": "interpreter",
+        "samples": 10,
+        "status": "ok"
+      }
+    },
+    "experiments/stage46a/SampleTap": {
+      "keys": [
+        "std.queues"
+      ],
+      "modules": [
+        "std.queues.XDelay",
+        "std.queues.XFork2",
+        "std.queues.XJoin2",
+        "std.queues.XSkid",
+        "std.queues.XSyncFifo"
+      ],
+      "source": "414f228790d75890edffe57de7c23dfeeb086a8c41844575aa09ad536936861f"
+    },
+    "experiments/stage46b/Select": {
+      "keys": [
+        "std.coding"
+      ],
+      "modules": [
+        "std.coding.XMux"
+      ],
+      "source": "87fd289dc56040e7664f04b74762d46d6185744430a7bff9d230c8f3e0907350"
+    },
+    "experiments/stage46c/BurstMonitor": {
+      "keys": [
+        "std.control"
+      ],
+      "modules": [
+        "std.control.XBoundedCounter",
+        "std.control.XEdges",
+        "std.control.XModulo",
+        "std.control.XPulseStretch",
+        "std.control.XStickyBits"
+      ],
+      "source": "82f0b4868886343faf051b972eb9ae2374713f2644bb1160e67767661988c10d"
+    },
+    "experiments/stage46d/Butterfly8": {
+      "keys": [
+        "std.math",
+        "std.numeric"
+      ],
+      "modules": [
+        "std.math.XAddCarry",
+        "std.math.XSubBorrow",
+        "std.numeric.XNarrow",
+        "std.numeric.XRoundEven"
+      ],
+      "source": "bb805b24c6d7357e4616b9893ebffa4f1de45aaa841a9da2df5142d632716791"
+    },
+    "experiments/stage46e/SensorHub": {
+      "keys": [
+        "std.crossing"
+      ],
+      "modules": [
+        "std.crossing.XAsyncFifo",
+        "std.crossing.XEventBridge",
+        "std.crossing.XResetReady"
+      ],
+      "source": "7c55c63b66440e92337a66b90581b876b3b368dd4361d9daa0bed757d038118b"
+    }
+  },
+  "compiler": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+  "files": {
+    "stdlib/std/XAddCarry.xdl": {
+      "key": "std.math",
+      "kind": "module",
+      "library": "Math",
+      "name": "XAddCarry",
+      "public": true,
+      "sha256": "abdc8eba951d08a2f20a184a9b4ec50bd684575a529a4cbe8e2468f6f402b3a3"
+    },
+    "stdlib/std/XAsyncFifo.xdl": {
+      "key": "std.crossing",
+      "kind": "module",
+      "library": "HandshakeDomains",
+      "name": "XAsyncFifo",
+      "public": true,
+      "sha256": "f283030def17b00359d2bde2fbcffe0e4e0d790309a147f8cb78db9bdb1df80d"
+    },
+    "stdlib/std/XBinaryToGray.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XBinaryToGray",
+      "public": true,
+      "sha256": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4"
+    },
+    "stdlib/std/XBoundedCounter.xdl": {
+      "key": "std.control",
+      "kind": "module",
+      "library": "Control",
+      "name": "XBoundedCounter",
+      "public": true,
+      "sha256": "9361653235d6acdfb2ba357c33ff701bdad35237dc1a71c377aa8aabdaf8365b"
+    },
+    "stdlib/std/XCount8.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XCount8",
+      "public": false,
+      "sha256": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7"
+    },
+    "stdlib/std/XCutReady.xdl": {
+      "key": "std.flow",
+      "kind": "module",
+      "library": "Flow",
+      "name": "XCutReady",
+      "public": true,
+      "sha256": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6"
+    },
+    "stdlib/std/XDelay.xdl": {
+      "key": "std.queues",
+      "kind": "module",
+      "library": "Queues",
+      "name": "XDelay",
+      "public": true,
+      "sha256": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6"
+    },
+    "stdlib/std/XEdges.xdl": {
+      "key": "std.control",
+      "kind": "module",
+      "library": "Control",
+      "name": "XEdges",
+      "public": true,
+      "sha256": "9762f107dabd457c80082950bd0db454f54d16103bdc0fdf29364ffaf70dbe24"
+    },
+    "stdlib/std/XEventBridge.xdl": {
+      "key": "std.crossing",
+      "kind": "module",
+      "library": "HandshakeDomains",
+      "name": "XEventBridge",
+      "public": true,
+      "sha256": "4e1bc0f71d7dbccfeba010001cf642de7a3fa6284854a34df92bae00102237dc"
+    },
+    "stdlib/std/XFirstOne.xdl": {
+      "key": "std.bits",
+      "kind": "module",
+      "library": "Bits",
+      "name": "XFirstOne",
+      "public": true,
+      "sha256": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be"
+    },
+    "stdlib/std/XFork2.xdl": {
+      "key": "std.queues",
+      "kind": "module",
+      "library": "Queues",
+      "name": "XFork2",
+      "public": true,
+      "sha256": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39"
+    },
+    "stdlib/std/XGrayToBinary.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XGrayToBinary",
+      "public": true,
+      "sha256": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5"
+    },
+    "stdlib/std/XJoin2.xdl": {
+      "key": "std.queues",
+      "kind": "module",
+      "library": "Queues",
+      "name": "XJoin2",
+      "public": true,
+      "sha256": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d"
+    },
+    "stdlib/std/XMagnitude.xdl": {
+      "key": "std.math",
+      "kind": "module",
+      "library": "Math",
+      "name": "XMagnitude",
+      "public": true,
+      "sha256": "e19ebe27b240b8e878c61a5c5e9453c7792ddfb8bc6cee4c6b825a4f5bd62e4d"
+    },
+    "stdlib/std/XModulo.xdl": {
+      "key": "std.control",
+      "kind": "module",
+      "library": "Control",
+      "name": "XModulo",
+      "public": true,
+      "sha256": "325cff9761058d4aae762fc5a8b8bb026e9a8587904b63772100c48c2f6ff27c"
+    },
+    "stdlib/std/XMux.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XMux",
+      "public": true,
+      "sha256": "9eb28e64a523a2e19eacdbd91c8cc89d1121997768decbb9b55f5e1a4efcf872"
+    },
+    "stdlib/std/XOneHotDecode.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XOneHotDecode",
+      "public": true,
+      "sha256": "801790730ff6321b091eb0cfdeb1b3bf5d27bc473f2c7d534b42585aa3b1fc4c"
+    },
+    "stdlib/std/XOneHotEncode.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XOneHotEncode",
+      "public": true,
+      "sha256": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e"
+    },
+    "stdlib/std/XPad64.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XPad64",
+      "public": false,
+      "sha256": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1"
+    },
+    "stdlib/std/XPopCount.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XPopCount",
+      "public": true,
+      "sha256": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb"
+    },
+    "stdlib/std/XPulseStretch.xdl": {
+      "key": "std.control",
+      "kind": "module",
+      "library": "Control",
+      "name": "XPulseStretch",
+      "public": true,
+      "sha256": "7ae7324b4f325635c31586b9519333b172b373f9fa2934eff2bab413ddf41ee2"
+    },
+    "stdlib/std/XReduce.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XReduce",
+      "public": true,
+      "sha256": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430"
+    },
+    "stdlib/std/XResetReady.xdl": {
+      "key": "std.crossing",
+      "kind": "module",
+      "library": "HandshakeDomains",
+      "name": "XResetReady",
+      "public": true,
+      "sha256": "220609e8e7859537c1ecc97b066f90f9e5a9fc26faaf005e1f1ce2da09005def"
+    },
+    "stdlib/std/XRoundEven.xdl": {
+      "key": "std.numeric",
+      "kind": "module",
+      "library": "Numeric",
+      "name": "XRoundEven",
+      "public": true,
+      "sha256": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e"
+    },
+    "stdlib/std/XShift.xdl": {
+      "key": "std.math",
+      "kind": "module",
+      "library": "Math",
+      "name": "XShift",
+      "public": true,
+      "sha256": "15c234cfe8b327a855498343d7d9760bcc1df3bd8c5e5e0e2a397bda0851620e"
+    },
+    "stdlib/std/XShiftBy.xdl": {
+      "key": "std.math",
+      "kind": "module",
+      "library": "Math",
+      "name": "XShiftBy",
+      "public": true,
+      "sha256": "ade1c168e3df35f48e98bcc1a915cf5878affcc80d754f87cc8716dcdc0c8887"
+    },
+    "stdlib/std/XSignedOrder.xdl": {
+      "key": "std.math",
+      "kind": "module",
+      "library": "Math",
+      "name": "XSignedOrder",
+      "public": true,
+      "sha256": "6e3c703a3564deb05ba38c72218069a22cba9b2e7da5ba3413d055ab46d874e7"
+    },
+    "stdlib/std/XSkid.xdl": {
+      "key": "std.queues",
+      "kind": "module",
+      "library": "Queues",
+      "name": "XSkid",
+      "public": true,
+      "sha256": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d"
+    },
+    "stdlib/std/XStickyBits.xdl": {
+      "key": "std.control",
+      "kind": "module",
+      "library": "Control",
+      "name": "XStickyBits",
+      "public": true,
+      "sha256": "f66b239630369ebe576fbfa8578d188b4d31c77d9c4952e471e1d36cd4fb1189"
+    },
+    "stdlib/std/XSubBorrow.xdl": {
+      "key": "std.math",
+      "kind": "module",
+      "library": "Math",
+      "name": "XSubBorrow",
+      "public": true,
+      "sha256": "52349762a12ea500c400e2a8dd995f6f46154c5b77173f9a5d4b199cfe6ac327"
+    },
+    "stdlib/std/XSyncFifo.xdl": {
+      "key": "std.queues",
+      "kind": "module",
+      "library": "Queues",
+      "name": "XSyncFifo",
+      "public": true,
+      "sha256": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9"
+    },
+    "stdlib/std/XZeroCount.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XZeroCount",
+      "public": true,
+      "sha256": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a"
+    },
+    "stdlib/std/arb.xdl": {
+      "key": "std.arb",
+      "kind": "library",
+      "library": "Arbitration",
+      "name": "Arbitration",
+      "public": true,
+      "sha256": "5ae77ab02a495063a4d9c5e959c3b9732d9713c91945442a029450a01b00e2fb"
+    },
+    "stdlib/std/bits.xdl": {
+      "key": "std.bits",
+      "kind": "library",
+      "library": "Bits",
+      "name": "Bits",
+      "public": true,
+      "sha256": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77"
+    },
+    "stdlib/std/cdc.xdl": {
+      "key": "std.cdc",
+      "kind": "library",
+      "library": "Crossing",
+      "name": "Crossing",
+      "public": true,
+      "sha256": "9492a60ace1beb52e146ef66fa903944071ada4207e3fffb459baa8b14002388"
+    },
+    "stdlib/std/coding.xdl": {
+      "key": "std.coding",
+      "kind": "library",
+      "library": "Coding",
+      "name": "Coding",
+      "public": true,
+      "sha256": "be25baeb572e61a322665bc4d03d74f7920c3acd3459cc96435ab35610d3733d"
+    },
+    "stdlib/std/control.xdl": {
+      "key": "std.control",
+      "kind": "library",
+      "library": "Control",
+      "name": "Control",
+      "public": true,
+      "sha256": "74af5fe70594f359ae376b2ab394d7d919444164ee95df1a1fb47c8fcc24437a"
+    },
+    "stdlib/std/crossing.xdl": {
+      "key": "std.crossing",
+      "kind": "library",
+      "library": "HandshakeDomains",
+      "name": "HandshakeDomains",
+      "public": true,
+      "sha256": "fc270b477cc09df600976fc59c654d75213a96d506c54ece11201b2fe80ddedd"
+    },
+    "stdlib/std/flow.xdl": {
+      "key": "std.flow",
+      "kind": "library",
+      "library": "Flow",
+      "name": "Flow",
+      "public": true,
+      "sha256": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b"
+    },
+    "stdlib/std/math.xdl": {
+      "key": "std.math",
+      "kind": "library",
+      "library": "Math",
+      "name": "Math",
+      "public": true,
+      "sha256": "9cc8c88140bd5f8f5e3848cdb658d46237d400899f531cb26683bbcf4425f541"
+    },
+    "stdlib/std/numeric.xdl": {
+      "key": "std.numeric",
+      "kind": "library",
+      "library": "Numeric",
+      "name": "Numeric",
+      "public": true,
+      "sha256": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897"
+    },
+    "stdlib/std/queues.xdl": {
+      "key": "std.queues",
+      "kind": "library",
+      "library": "Queues",
+      "name": "Queues",
+      "public": true,
+      "sha256": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716"
+    },
+    "stdlib/std/storage.xdl": {
+      "key": "std.storage",
+      "kind": "library",
+      "library": "Storage",
+      "name": "Storage",
+      "public": true,
+      "sha256": "b18fb88e5eddc960748a5d98f73d5e94182cbdeeebff604f2967dd06e521bba3"
+    },
+    "stdlib/trial/XExtend.xdl": {
+      "key": "std.numeric",
+      "kind": "module",
+      "library": "Numeric",
+      "name": "XExtend",
+      "public": true,
+      "sha256": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf"
+    },
+    "stdlib/trial/XFifo.xdl": {
+      "key": "std.storage",
+      "kind": "module",
+      "library": "Storage",
+      "name": "XFifo",
+      "public": true,
+      "sha256": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1"
+    },
+    "stdlib/trial/XLevelSync.xdl": {
+      "key": "std.cdc",
+      "kind": "module",
+      "library": "Crossing",
+      "name": "XLevelSync",
+      "public": true,
+      "sha256": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67"
+    },
+    "stdlib/trial/XMaskMerge.xdl": {
+      "key": "std.bits",
+      "kind": "module",
+      "library": "Bits",
+      "name": "XMaskMerge",
+      "public": true,
+      "sha256": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+    },
+    "stdlib/trial/XNarrow.xdl": {
+      "key": "std.numeric",
+      "kind": "module",
+      "library": "Numeric",
+      "name": "XNarrow",
+      "public": true,
+      "sha256": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+    },
+    "stdlib/trial/XRoundRobin.xdl": {
+      "key": "std.arb",
+      "kind": "module",
+      "library": "Arbitration",
+      "name": "XRoundRobin",
+      "public": true,
+      "sha256": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd"
+    },
+    "stdlib/trial/XStored.xdl": {
+      "key": "std.flow",
+      "kind": "module",
+      "library": "Flow",
+      "name": "XStored",
+      "public": true,
+      "sha256": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+    }
+  },
+  "map": "d41ff229294b3a48aa1124f7ec2bbfe40df8880668b8e4058873fd7d16ac412a",
+  "signatures": {
+    "std.arb.XRoundRobin": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 7
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 2
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_a": {
+            "at": {
+              "column": 25,
+              "end_column": 31,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "data_b": {
+            "at": {
+              "column": 62,
+              "end_column": 68,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 2
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "sink_ready": {
+            "at": {
+              "column": 8,
+              "end_column": 18,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_a": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_b": {
+            "at": {
+              "column": 45,
+              "end_column": 52,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$arb$$XRoundRobin",
+        "outputs": {
+          "offer": {
+            "at": {
+              "column": 9,
+              "end_column": 14,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "payload": {
+            "at": {
+              "column": 44,
+              "end_column": 51,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "source_b": {
+            "at": {
+              "column": 25,
+              "end_column": 33,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "take_a": {
+            "at": {
+              "column": 29,
+              "end_column": 35,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "take_b": {
+            "at": {
+              "column": 46,
+              "end_column": 52,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/trial/XRoundRobin.xdl"
+      },
+      "sha256": "8b07b27503f63090d8f2d96d3c7f6dd2a2279ee0521a908dab1586f2fdfbe827"
+    },
+    "std.bits.XFirstOne": {
+      "interface": {
+        "constraints": [],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "req": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$bits$$XFirstOne",
+        "outputs": {
+          "multiple": {
+            "at": {
+              "column": 65,
+              "end_column": 73,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "selected": {
+            "at": {
+              "column": 26,
+              "end_column": 34,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid": {
+            "at": {
+              "column": 49,
+              "end_column": 54,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XFirstOne.xdl"
+      },
+      "sha256": "7f357b6e425a09bae8ec770636625c39d4909c4890aa0b7f37fd6ba2c554b452"
+    },
+    "std.bits.XMaskMerge": {
+      "interface": {
+        "constraints": [],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "mask": {
+            "at": {
+              "column": 52,
+              "end_column": 56,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "prior": {
+            "at": {
+              "column": 8,
+              "end_column": 13,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "replacement": {
+            "at": {
+              "column": 27,
+              "end_column": 38,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$bits$$XMaskMerge",
+        "outputs": {
+          "changed": {
+            "at": {
+              "column": 30,
+              "end_column": 37,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "merged": {
+            "at": {
+              "column": 9,
+              "end_column": 15,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/trial/XMaskMerge.xdl"
+      },
+      "sha256": "97302c7b86fb7da91b656f23457fd264d7f58c0110d7ef14d64e756879348cba"
+    },
+    "std.cdc.XLevelSync": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "dst": {
+            "at": {
+              "column": 18,
+              "end_column": 25,
+              "line": 7
+            },
+            "clock": "clk_dst",
+            "edge": "falling",
+            "reset": {
+              "active_high": false,
+              "mode": "async_sync",
+              "priority": "before_update",
+              "release_stages": 2,
+              "signal": "rst_dst_n"
+            }
+          },
+          "src": {
+            "at": {
+              "column": 18,
+              "end_column": 24,
+              "line": 6
+            },
+            "clock": "clk_src",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst_src"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk_dst": {
+            "at": {
+              "column": 27,
+              "end_column": 34,
+              "line": 2
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "clk_src": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 2
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 4
+            },
+            "domain": "src",
+            "type": "bit",
+            "width": 1
+          },
+          "rst_dst_n": {
+            "at": {
+              "column": 27,
+              "end_column": 36,
+              "line": 3
+            },
+            "domain": null,
+            "type": "reset",
+            "width": 1
+          },
+          "rst_src": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 3
+            },
+            "domain": null,
+            "type": "reset",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$cdc$$XLevelSync",
+        "outputs": {
+          "held_out": {
+            "at": {
+              "column": 31,
+              "end_column": 39,
+              "line": 4
+            },
+            "domain": "src",
+            "type": "bit",
+            "width": 1
+          },
+          "seen_out": {
+            "at": {
+              "column": 55,
+              "end_column": 63,
+              "line": 4
+            },
+            "domain": "dst",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {},
+        "source": "stdlib/trial/XLevelSync.xdl"
+      },
+      "sha256": "d857648b973f155abe6dd3120149967ed58470aad8235babea2730623a49c9c5"
+    },
+    "std.coding.XBinaryToGray": {
+      "interface": {
+        "constraints": [],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "binary": {
+            "at": {
+              "column": 37,
+              "end_column": 43,
+              "line": 2
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$coding$$XBinaryToGray",
+        "outputs": {
+          "gray": {
+            "at": {
+              "column": 58,
+              "end_column": 62,
+              "line": 2
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XBinaryToGray.xdl"
+      },
+      "sha256": "7c0d5e47491292b6bf78c4b271b647506d60c3a26e82c1808b723c52854033ff"
+    },
+    "std.coding.XGrayToBinary": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 73,
+              "end_column": 78,
+              "line": 2
+            },
+            "text": "W <= 64"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "gray": {
+            "at": {
+              "column": 37,
+              "end_column": 41,
+              "line": 2
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$coding$$XGrayToBinary",
+        "outputs": {
+          "binary": {
+            "at": {
+              "column": 56,
+              "end_column": 62,
+              "line": 2
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XGrayToBinary.xdl"
+      },
+      "sha256": "0b1fec8a0fd496e6922c7871b1e28aa2dd98e3668fde381a2fd83dca72191633"
+    },
+    "std.coding.XMux": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 6
+            },
+            "text": "N <= 16"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "index": {
+            "at": {
+              "column": 31,
+              "end_column": 36,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[2]",
+            "width": 2
+          },
+          "words": {
+            "at": {
+              "column": 8,
+              "end_column": 13,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[32]",
+            "width": 32
+          }
+        },
+        "latch": null,
+        "module": "std$coding$$XMux",
+        "outputs": {
+          "data_out": {
+            "at": {
+              "column": 9,
+              "end_column": 17,
+              "line": 5
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid": {
+            "at": {
+              "column": 32,
+              "end_column": 37,
+              "line": 5
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "N": 4,
+          "W": 8
+        },
+        "source": "stdlib/std/XMux.xdl"
+      },
+      "sha256": "7917636cc080d390216cec0f54fa27b90985da34316ec65dcdca6bf934444106"
+    },
+    "std.coding.XOneHotDecode": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 4
+            },
+            "text": "N <= 64"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "index": {
+            "at": {
+              "column": 8,
+              "end_column": 13,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[3]",
+            "width": 3
+          }
+        },
+        "latch": null,
+        "module": "std$coding$$XOneHotDecode",
+        "outputs": {
+          "one_hot": {
+            "at": {
+              "column": 38,
+              "end_column": 45,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid": {
+            "at": {
+              "column": 60,
+              "end_column": 65,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "N": 8
+        },
+        "source": "stdlib/std/XOneHotDecode.xdl"
+      },
+      "sha256": "90a1bf9fc31f1fe1801703489c569e82f0077d6c6d0a8d26441aa3afb24929be"
+    },
+    "std.coding.XOneHotEncode": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 5
+            },
+            "text": "N <= 64"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "one_hot": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$coding$$XOneHotEncode",
+        "outputs": {
+          "index": {
+            "at": {
+              "column": 30,
+              "end_column": 35,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[3]",
+            "width": 3
+          },
+          "multiple": {
+            "at": {
+              "column": 76,
+              "end_column": 84,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid": {
+            "at": {
+              "column": 60,
+              "end_column": 65,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "N": 8
+        },
+        "source": "stdlib/std/XOneHotEncode.xdl"
+      },
+      "sha256": "11c0fedc52be9e872a1745df8fe1d896dba95b462d886e7c0388fc92fd7296da"
+    },
+    "std.coding.XPopCount": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 77,
+              "end_column": 82,
+              "line": 2
+            },
+            "text": "W <= 64"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "data_in": {
+            "at": {
+              "column": 33,
+              "end_column": 40,
+              "line": 2
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$coding$$XPopCount",
+        "outputs": {
+          "count": {
+            "at": {
+              "column": 55,
+              "end_column": 60,
+              "line": 2
+            },
+            "domain": null,
+            "type": "uint[4]",
+            "width": 4
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XPopCount.xdl"
+      },
+      "sha256": "063f91011ee4a67bec33986a564953ccc12146fce7c42eb51dd106568adcca07"
+    },
+    "std.coding.XReduce": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 4
+            },
+            "text": "W <= 64"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$coding$$XReduce",
+        "outputs": {
+          "all_set": {
+            "at": {
+              "column": 48,
+              "end_column": 55,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "any_set": {
+            "at": {
+              "column": 30,
+              "end_column": 37,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "parity": {
+            "at": {
+              "column": 66,
+              "end_column": 72,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XReduce.xdl"
+      },
+      "sha256": "6519dd3acec476d540e5cabb7d8544c4bd248e19c2e4781ffd6eb09d6c026a36"
+    },
+    "std.coding.XZeroCount": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 4
+            },
+            "text": "W <= 64"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$coding$$XZeroCount",
+        "outputs": {
+          "leading": {
+            "at": {
+              "column": 30,
+              "end_column": 37,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[4]",
+            "width": 4
+          },
+          "trailing": {
+            "at": {
+              "column": 58,
+              "end_column": 66,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[4]",
+            "width": 4
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XZeroCount.xdl"
+      },
+      "sha256": "671db583eb4fbe866406564dac6b38225962d57e496948888eb4321b381a85fe"
+    },
+    "std.control.XBoundedCounter": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 6
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clear": {
+            "at": {
+              "column": 36,
+              "end_column": 41,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 3
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "down": {
+            "at": {
+              "column": 63,
+              "end_column": 67,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "up": {
+            "at": {
+              "column": 51,
+              "end_column": 53,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$control$$XBoundedCounter",
+        "outputs": {
+          "empty": {
+            "at": {
+              "column": 39,
+              "end_column": 44,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "full": {
+            "at": {
+              "column": 55,
+              "end_column": 59,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "value": {
+            "at": {
+              "column": 9,
+              "end_column": 14,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "uint[4]",
+            "width": 4
+          }
+        },
+        "parameters": {
+          "LIMIT": 15
+        },
+        "source": "stdlib/std/XBoundedCounter.xdl"
+      },
+      "sha256": "05192b1ea3b14c934ef647147f8dd0bf3ce9b58dd5c9a6013f6de294cd19dc67"
+    },
+    "std.control.XEdges": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 7
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "enable": {
+            "at": {
+              "column": 36,
+              "end_column": 42,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "level": {
+            "at": {
+              "column": 52,
+              "end_column": 57,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$control$$XEdges",
+        "outputs": {
+          "fall": {
+            "at": {
+              "column": 24,
+              "end_column": 28,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rise": {
+            "at": {
+              "column": 9,
+              "end_column": 13,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {},
+        "source": "stdlib/std/XEdges.xdl"
+      },
+      "sha256": "bbb6a58f6466bd367b81e717d371cbabd0f2a87df8b690de7f02d93a08b90fed"
+    },
+    "std.control.XModulo": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 8
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clear": {
+            "at": {
+              "column": 52,
+              "end_column": 57,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 5
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "enable": {
+            "at": {
+              "column": 36,
+              "end_column": 42,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 5
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$control$$XModulo",
+        "outputs": {
+          "index": {
+            "at": {
+              "column": 9,
+              "end_column": 14,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          },
+          "wrap": {
+            "at": {
+              "column": 39,
+              "end_column": 43,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "N": 8
+        },
+        "source": "stdlib/std/XModulo.xdl"
+      },
+      "sha256": "c4835f981f536c9e8db35ec6902ea61f670cf50e79fe7227fa15797ce56e6064"
+    },
+    "std.control.XPulseStretch": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 7
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "cancel": {
+            "at": {
+              "column": 53,
+              "end_column": 59,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "trigger": {
+            "at": {
+              "column": 36,
+              "end_column": 43,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$control$$XPulseStretch",
+        "outputs": {
+          "active": {
+            "at": {
+              "column": 9,
+              "end_column": 15,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "LENGTH": 3
+        },
+        "source": "stdlib/std/XPulseStretch.xdl"
+      },
+      "sha256": "b1a9e16f51cad9ef78b3e590dcab67a8f77ff20a5f1030cf190d284bc4d7a7e5"
+    },
+    "std.control.XStickyBits": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 7
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clear_bits": {
+            "at": {
+              "column": 58,
+              "end_column": 68,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "set_bits": {
+            "at": {
+              "column": 36,
+              "end_column": 44,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$control$$XStickyBits",
+        "outputs": {
+          "pending": {
+            "at": {
+              "column": 9,
+              "end_column": 16,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XStickyBits.xdl"
+      },
+      "sha256": "fff3a4e146c65925d1b4ed3bae099996696d79f84d9b349433587b4848e006fc"
+    },
+    "std.crossing.XAsyncFifo": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "dst": {
+            "at": {
+              "column": 18,
+              "end_column": 24,
+              "line": 10
+            },
+            "clock": "clk_dst",
+            "edge": "rising",
+            "reset": {
+              "active_high": false,
+              "mode": "async_sync",
+              "priority": "before_update",
+              "release_stages": 2,
+              "signal": "rst_n"
+            }
+          },
+          "src": {
+            "at": {
+              "column": 18,
+              "end_column": 24,
+              "line": 9
+            },
+            "clock": "clk_src",
+            "edge": "rising",
+            "reset": {
+              "active_high": false,
+              "mode": "async_sync",
+              "priority": "before_update",
+              "release_stages": 2,
+              "signal": "rst_n"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk_dst": {
+            "at": {
+              "column": 27,
+              "end_column": 34,
+              "line": 5
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "clk_src": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 5
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 31,
+              "end_column": 38,
+              "line": 6
+            },
+            "domain": "src",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "at": {
+              "column": 8,
+              "end_column": 17,
+              "line": 7
+            },
+            "domain": "dst",
+            "type": "bit",
+            "width": 1
+          },
+          "rst_n": {
+            "at": {
+              "column": 46,
+              "end_column": 51,
+              "line": 5
+            },
+            "domain": null,
+            "type": "reset",
+            "width": 1
+          },
+          "valid_in": {
+            "at": {
+              "column": 8,
+              "end_column": 16,
+              "line": 6
+            },
+            "domain": "src",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$crossing$$XAsyncFifo",
+        "outputs": {
+          "data_out": {
+            "at": {
+              "column": 58,
+              "end_column": 66,
+              "line": 7
+            },
+            "domain": "dst",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_in": {
+            "at": {
+              "column": 58,
+              "end_column": 66,
+              "line": 6
+            },
+            "domain": "src",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_out": {
+            "at": {
+              "column": 33,
+              "end_column": 42,
+              "line": 7
+            },
+            "domain": "dst",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "D": 4,
+          "W": 8
+        },
+        "source": "stdlib/std/XAsyncFifo.xdl"
+      },
+      "sha256": "002ee42d90dcd40a71f96bd3078110e9aa33baf9f5f2933c8f9a0d413698091e"
+    },
+    "std.crossing.XEventBridge": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "dst": {
+            "at": {
+              "column": 18,
+              "end_column": 24,
+              "line": 9
+            },
+            "clock": "clk_dst",
+            "edge": "rising",
+            "reset": {
+              "active_high": false,
+              "mode": "async_sync",
+              "priority": "before_update",
+              "release_stages": 2,
+              "signal": "rst_n"
+            }
+          },
+          "src": {
+            "at": {
+              "column": 18,
+              "end_column": 24,
+              "line": 8
+            },
+            "clock": "clk_src",
+            "edge": "rising",
+            "reset": {
+              "active_high": false,
+              "mode": "async_sync",
+              "priority": "before_update",
+              "release_stages": 2,
+              "signal": "rst_n"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk_dst": {
+            "at": {
+              "column": 27,
+              "end_column": 34,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "clk_src": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "ready_out": {
+            "at": {
+              "column": 8,
+              "end_column": 17,
+              "line": 6
+            },
+            "domain": "dst",
+            "type": "bit",
+            "width": 1
+          },
+          "rst_n": {
+            "at": {
+              "column": 46,
+              "end_column": 51,
+              "line": 4
+            },
+            "domain": null,
+            "type": "reset",
+            "width": 1
+          },
+          "valid_in": {
+            "at": {
+              "column": 8,
+              "end_column": 16,
+              "line": 5
+            },
+            "domain": "src",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$crossing$$XEventBridge",
+        "outputs": {
+          "ready_in": {
+            "at": {
+              "column": 32,
+              "end_column": 40,
+              "line": 5
+            },
+            "domain": "src",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_out": {
+            "at": {
+              "column": 33,
+              "end_column": 42,
+              "line": 6
+            },
+            "domain": "dst",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {},
+        "source": "stdlib/std/XEventBridge.xdl"
+      },
+      "sha256": "9b337cd3f3bd2f069cb5f3c58407053913e2ab36fa29987b2c54bfc7eaa06ee0"
+    },
+    "std.crossing.XResetReady": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "local": {
+            "at": {
+              "column": 20,
+              "end_column": 26,
+              "line": 6
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": false,
+              "mode": "async_sync",
+              "priority": "before_update",
+              "release_stages": 2,
+              "signal": "rst_n"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "rst_n": {
+            "at": {
+              "column": 23,
+              "end_column": 28,
+              "line": 4
+            },
+            "domain": null,
+            "type": "reset",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$crossing$$XResetReady",
+        "outputs": {
+          "ready": {
+            "at": {
+              "column": 41,
+              "end_column": 46,
+              "line": 4
+            },
+            "domain": "local",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "N": 1
+        },
+        "source": "stdlib/std/XResetReady.xdl"
+      },
+      "sha256": "acd5733fd220901041034092b209aaca3636ba0758d9a721afe10ae19dd91c22"
+    },
+    "std.flow.XCutReady": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 7
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 54,
+              "end_column": 61,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "at": {
+              "column": 75,
+              "end_column": 84,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "at": {
+              "column": 36,
+              "end_column": 44,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$flow$$XCutReady",
+        "outputs": {
+          "data_out": {
+            "at": {
+              "column": 48,
+              "end_column": 56,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_in": {
+            "at": {
+              "column": 9,
+              "end_column": 17,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_out": {
+            "at": {
+              "column": 28,
+              "end_column": 37,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XCutReady.xdl"
+      },
+      "sha256": "f8b4ccaf432eee9cbdafd2a194d629408d6db2a33dcafbc77b34463bb6659a4e"
+    },
+    "std.flow.XStored": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 6
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 3
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 54,
+              "end_column": 61,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "at": {
+              "column": 75,
+              "end_column": 84,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "at": {
+              "column": 36,
+              "end_column": 44,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$flow$$XStored",
+        "outputs": {
+          "data_out": {
+            "at": {
+              "column": 48,
+              "end_column": 56,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_in": {
+            "at": {
+              "column": 9,
+              "end_column": 17,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_out": {
+            "at": {
+              "column": 28,
+              "end_column": 37,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/trial/XStored.xdl"
+      },
+      "sha256": "e2e072f3108bf8a4f1a829aacd4b71cc861438ca488160723dd635c7eaa980ab"
+    },
+    "std.math.XAddCarry": {
+      "interface": {
+        "constraints": [],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "a": {
+            "at": {
+              "column": 8,
+              "end_column": 9,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "b": {
+            "at": {
+              "column": 23,
+              "end_column": 24,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "carry_in": {
+            "at": {
+              "column": 38,
+              "end_column": 46,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$math$$XAddCarry",
+        "outputs": {
+          "carry_out": {
+            "at": {
+              "column": 27,
+              "end_column": 36,
+              "line": 5
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "overflow": {
+            "at": {
+              "column": 47,
+              "end_column": 55,
+              "line": 5
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "signed_sat": {
+            "at": {
+              "column": 36,
+              "end_column": 46,
+              "line": 6
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "sum": {
+            "at": {
+              "column": 9,
+              "end_column": 12,
+              "line": 5
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "unsigned_sat": {
+            "at": {
+              "column": 9,
+              "end_column": 21,
+              "line": 6
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XAddCarry.xdl"
+      },
+      "sha256": "2c36aca803acdb73893b4bf54652da6532db73a3c86256b6b32cca8e19ed8970"
+    },
+    "std.math.XMagnitude": {
+      "interface": {
+        "constraints": [],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$math$$XMagnitude",
+        "outputs": {
+          "magnitude": {
+            "at": {
+              "column": 49,
+              "end_column": 58,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "negative": {
+            "at": {
+              "column": 30,
+              "end_column": 38,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XMagnitude.xdl"
+      },
+      "sha256": "f017c2b8e133131a7931262914e13c60ed4d1a6b3cdb266f1f3408e65d303470"
+    },
+    "std.math.XShift": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 6
+            },
+            "text": "W <= 64"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "amount": {
+            "at": {
+              "column": 29,
+              "end_column": 35,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[4]",
+            "width": 4
+          },
+          "arithmetic": {
+            "at": {
+              "column": 55,
+              "end_column": 65,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$math$$XShift",
+        "outputs": {
+          "left": {
+            "at": {
+              "column": 9,
+              "end_column": 13,
+              "line": 5
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "right": {
+            "at": {
+              "column": 28,
+              "end_column": 33,
+              "line": 5
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XShift.xdl"
+      },
+      "sha256": "8443375ce6d0a7a4c415f5b7296668da23c843c1429310c5353bf06b652c6d39"
+    },
+    "std.math.XShiftBy": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 5
+            },
+            "text": "N <= W"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "arithmetic": {
+            "at": {
+              "column": 29,
+              "end_column": 39,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$math$$XShiftBy",
+        "outputs": {
+          "left": {
+            "at": {
+              "column": 9,
+              "end_column": 13,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "right": {
+            "at": {
+              "column": 28,
+              "end_column": 33,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "N": 1,
+          "W": 8
+        },
+        "source": "stdlib/std/XShiftBy.xdl"
+      },
+      "sha256": "5634c6c78c8dea64cf2c2adc30ba26a82c87d1d120eafa3ead2244855ce427bb"
+    },
+    "std.math.XSignedOrder": {
+      "interface": {
+        "constraints": [],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "a": {
+            "at": {
+              "column": 8,
+              "end_column": 9,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "b": {
+            "at": {
+              "column": 23,
+              "end_column": 24,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$math$$XSignedOrder",
+        "outputs": {
+          "less": {
+            "at": {
+              "column": 9,
+              "end_column": 13,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "maximum": {
+            "at": {
+              "column": 46,
+              "end_column": 53,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "minimum": {
+            "at": {
+              "column": 24,
+              "end_column": 31,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XSignedOrder.xdl"
+      },
+      "sha256": "79cdb72c794ee50d0c8b0cd40e73b7f5f7fb248e158e9a74286c260e5f98d924"
+    },
+    "std.math.XSubBorrow": {
+      "interface": {
+        "constraints": [],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "a": {
+            "at": {
+              "column": 8,
+              "end_column": 9,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "b": {
+            "at": {
+              "column": 23,
+              "end_column": 24,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "borrow_in": {
+            "at": {
+              "column": 38,
+              "end_column": 47,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$math$$XSubBorrow",
+        "outputs": {
+          "borrow_out": {
+            "at": {
+              "column": 34,
+              "end_column": 44,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "difference": {
+            "at": {
+              "column": 9,
+              "end_column": 19,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "overflow": {
+            "at": {
+              "column": 55,
+              "end_column": 63,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "signed_sat": {
+            "at": {
+              "column": 36,
+              "end_column": 46,
+              "line": 5
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "unsigned_sat": {
+            "at": {
+              "column": 9,
+              "end_column": 21,
+              "line": 5
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XSubBorrow.xdl"
+      },
+      "sha256": "7f6f5743db38394a9a1bffbe251773a637b75cd2af930c38922c3241804b3d59"
+    },
+    "std.numeric.XExtend": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 4
+            },
+            "text": "E <= W"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$numeric$$XExtend",
+        "outputs": {
+          "sign_ext": {
+            "at": {
+              "column": 57,
+              "end_column": 65,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[16]",
+            "width": 16
+          },
+          "zero_ext": {
+            "at": {
+              "column": 30,
+              "end_column": 38,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[16]",
+            "width": 16
+          }
+        },
+        "parameters": {
+          "E": 8,
+          "W": 8
+        },
+        "source": "stdlib/trial/XExtend.xdl"
+      },
+      "sha256": "f665837b4e12df03a2ec34ca0bc11a6c4a7f7fcd2b8a3c1b6168cb9ce9c55ebe"
+    },
+    "std.numeric.XNarrow": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 5
+            },
+            "text": "N >= 2"
+          },
+          {
+            "at": {
+              "column": 16,
+              "end_column": 21,
+              "line": 5
+            },
+            "text": "N < W"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[10]",
+            "width": 10
+          }
+        },
+        "latch": null,
+        "module": "std$numeric$$XNarrow",
+        "outputs": {
+          "clipped": {
+            "at": {
+              "column": 77,
+              "end_column": 84,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "low_bits": {
+            "at": {
+              "column": 30,
+              "end_column": 38,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "saturated": {
+            "at": {
+              "column": 53,
+              "end_column": 62,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "N": 8,
+          "W": 10
+        },
+        "source": "stdlib/trial/XNarrow.xdl"
+      },
+      "sha256": "209712c55b0e80a94c5f51fdcba49fd4218dd462f6f7ae885092f574e7a50613"
+    },
+    "std.numeric.XRoundEven": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 5
+            },
+            "text": "F < W"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[10]",
+            "width": 10
+          }
+        },
+        "latch": null,
+        "module": "std$numeric$$XRoundEven",
+        "outputs": {
+          "inexact": {
+            "at": {
+              "column": 60,
+              "end_column": 67,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "rounded": {
+            "at": {
+              "column": 30,
+              "end_column": 37,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "F": 3,
+          "W": 10
+        },
+        "source": "stdlib/std/XRoundEven.xdl"
+      },
+      "sha256": "b59458bf96289ebe8c30f8854715878fba4e39ec6216160d4c5bf8b5fad2746a"
+    },
+    "std.queues.XDelay": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 10
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "advance": {
+            "at": {
+              "column": 36,
+              "end_column": 43,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 26,
+              "end_column": 33,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "at": {
+              "column": 8,
+              "end_column": 16,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$queues$$XDelay",
+        "outputs": {
+          "data_out": {
+            "at": {
+              "column": 29,
+              "end_column": 37,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid_out": {
+            "at": {
+              "column": 9,
+              "end_column": 18,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "N": 2,
+          "W": 8
+        },
+        "source": "stdlib/std/XDelay.xdl"
+      },
+      "sha256": "3187a1d426a32f2f7c39e522f23516a7cf0023af82dd36e0dcfc3009a1048bcd"
+    },
+    "std.queues.XFork2": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 9
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 54,
+              "end_column": 61,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_a": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "ready_b": {
+            "at": {
+              "column": 25,
+              "end_column": 32,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "at": {
+              "column": 36,
+              "end_column": 44,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$queues$$XFork2",
+        "outputs": {
+          "data_a": {
+            "at": {
+              "column": 46,
+              "end_column": 52,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "data_b": {
+            "at": {
+              "column": 27,
+              "end_column": 33,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_in": {
+            "at": {
+              "column": 9,
+              "end_column": 17,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_a": {
+            "at": {
+              "column": 28,
+              "end_column": 35,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_b": {
+            "at": {
+              "column": 9,
+              "end_column": 16,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XFork2.xdl"
+      },
+      "sha256": "3472ab2600fc21a3a6383f6d676f4461bd2a7a86225d6504ea7362b6b4381b96"
+    },
+    "std.queues.XJoin2": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 9
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_a": {
+            "at": {
+              "column": 25,
+              "end_column": 31,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "data_b": {
+            "at": {
+              "column": 62,
+              "end_column": 68,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "at": {
+              "column": 8,
+              "end_column": 17,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_a": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_b": {
+            "at": {
+              "column": 45,
+              "end_column": 52,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$queues$$XJoin2",
+        "outputs": {
+          "data_out": {
+            "at": {
+              "column": 29,
+              "end_column": 37,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "uint[16]",
+            "width": 16
+          },
+          "ready_a": {
+            "at": {
+              "column": 28,
+              "end_column": 35,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "ready_b": {
+            "at": {
+              "column": 46,
+              "end_column": 53,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_out": {
+            "at": {
+              "column": 9,
+              "end_column": 18,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "A": 8,
+          "B": 8
+        },
+        "source": "stdlib/std/XJoin2.xdl"
+      },
+      "sha256": "daa0516d717d8a5389c67713c33bc8519b9fa718bb97ce6d7b9921b7b53447ef"
+    },
+    "std.queues.XSkid": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 8
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 26,
+              "end_column": 33,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "at": {
+              "column": 47,
+              "end_column": 56,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "at": {
+              "column": 8,
+              "end_column": 16,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$queues$$XSkid",
+        "outputs": {
+          "data_out": {
+            "at": {
+              "column": 48,
+              "end_column": 56,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_in": {
+            "at": {
+              "column": 9,
+              "end_column": 17,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_out": {
+            "at": {
+              "column": 28,
+              "end_column": 37,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "W": 8
+        },
+        "source": "stdlib/std/XSkid.xdl"
+      },
+      "sha256": "a1668b36549bbe146361adbfd4b796af0b6a517ad5586ccea1f955c6f046adf8"
+    },
+    "std.queues.XSyncFifo": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 9
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 26,
+              "end_column": 33,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "at": {
+              "column": 47,
+              "end_column": 56,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "at": {
+              "column": 8,
+              "end_column": 16,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$queues$$XSyncFifo",
+        "outputs": {
+          "data_out": {
+            "at": {
+              "column": 48,
+              "end_column": 56,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_in": {
+            "at": {
+              "column": 9,
+              "end_column": 17,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "used": {
+            "at": {
+              "column": 9,
+              "end_column": 13,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "uint[2]",
+            "width": 2
+          },
+          "valid_out": {
+            "at": {
+              "column": 28,
+              "end_column": 37,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "D": 3,
+          "W": 8
+        },
+        "source": "stdlib/std/XSyncFifo.xdl"
+      },
+      "sha256": "67d24c471bb7ff1c6ff7c41ede87c74331a715d794e5bf32133646daf2098a04"
+    },
+    "std.storage.XFifo": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 7
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 2
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 26,
+              "end_column": 33,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "at": {
+              "column": 47,
+              "end_column": 56,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 2
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "at": {
+              "column": 8,
+              "end_column": 16,
+              "line": 3
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$storage$$XFifo",
+        "outputs": {
+          "data_out": {
+            "at": {
+              "column": 48,
+              "end_column": 56,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_in": {
+            "at": {
+              "column": 9,
+              "end_column": 17,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "used": {
+            "at": {
+              "column": 9,
+              "end_column": 13,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[2]",
+            "width": 2
+          },
+          "valid_out": {
+            "at": {
+              "column": 28,
+              "end_column": 37,
+              "line": 4
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "D": 3,
+          "W": 8
+        },
+        "source": "stdlib/trial/XFifo.xdl"
+      },
+      "sha256": "a5fe045cc4a87e647d57dc5288d3fee69ebe1d061f39731fc32707b4859f7f4c"
+    }
+  }
+}
