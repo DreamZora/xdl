@@ -60,7 +60,10 @@ def verify_wrapper(module, board):
     ports = {key: item["bits"] for key, item in module["ports"].items()}
     require(cells["bridge"]["type"] == "EventBridge", "BOARD", board)
     pins = cells["bridge"]["connections"]
-    require(all(pins.get(k) == value for k, value in ports.items()), "PORTS", board)
+    required = {"clk_src", "rst_n", "valid_in", "ready_in", "ready_out", "valid_out"}
+    require(pins.keys() == required | {"clk_dst"} and ports.keys() ==
+            (required if board == "divided" else pins.keys()) and
+            all(pins[k] == value for k, value in ports.items()), "PORTS", board)
     if board == "inputs":
         require(set(cells) == {"bridge"} and "clk_dst" in ports, "BOARD", board)
         return
