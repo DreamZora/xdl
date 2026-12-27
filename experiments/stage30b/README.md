@@ -6,3 +6,31 @@
 - 逐位参考从低到高扫描，穷举前三个宽度的所有输入，另用单置位、越组相邻、两端、中间空组、全置位和固定种子。复核四个输出、无时钟、零状态和组合延迟。故障保留多个候选，在合并结果为 3 时应选择 1 而实际 3。另用独立 Verilog 扫描规则和 Yosys SAT 检查所有二态引脚，故障必须有反例。
 - 对每个版本单独核对解释器和四格式综合前后轨迹。按 [F27](../../docs/language-feedback.md#f27-综合流程的可比性) 将调试导出放在独立进程。四种输出在正式流程中从新进程读入后执行相同的 `synth -flatten -noabc`。报告映射后的组合单元数、最长门级及状态。只在同一宽度、格式和流程下比较。
 - 优先检查 W=65 门级直出 75 级及双 RTL 的 33 级能否重现。再比较 W≥32 全集的深度和单元数，保留小宽度反例。无状态、逐输出等价且没有功能性收缩是替换前提。深度和面积信号相反时列为可选取舍，不能据此承诺频率、器件面积或普遍提速。
+
+## 复现
+
+原登记 `1a98016`。从仓库根使用 Python 3.10+ 和已构建的 Rust 程序。离线单测核对[固定报告](results.json)与重新生成的源码、激励和对照。快速路径调用编译器，跳过硬件重放和 SAT。
+
+```sh
+python3 -m unittest discover -s experiments/stage30b -t .
+cargo build --locked --release
+python3 -m experiments.stage30b --compiler target/release/xdl --quick
+```
+
+完整执行另需 Yosys 与 Icarus Verilog。每项工作使用独立临时目录，默认串行。`--jobs` 只改变并发宽度。报告写入新文件，若工具版本不同请逐格式核查成本变化。
+
+```sh
+python3 -m experiments.stage30b --compiler target/release/xdl \
+  --jobs 4 --json target/priority.json
+```
+
+单独检查同名候选时，使用不同目录。树形版本改宽须重新生成。也可在工程副本中保持 [bits.xdl](../../stdlib/std/bits.xdl) 的相对目录，让它只加载一份 XFirstOne。
+
+```sh
+target/release/xdl experiments/stage30b/prefix/XFirstOne.xdl -P W=65 --emit sv
+mkdir -p target/priority-tree
+python3 -m experiments.stage30b.tree 65 > target/priority-tree/XFirstOne.xdl
+target/release/xdl target/priority-tree/XFirstOne.xdl -P W=65 --emit sv
+```
+
+[参数与激励](cases.py)沿用 22 阶段的种子 2201，再逐位加入唯一候选、相邻对和跨越到最高位的对。[树生成器](tree.py)只负责输出普通 XDL。[检查程序](hardware.py)对每种格式在全新进程里综合、预导出和执行两次 SAT。预导出用来检查原始模块结构，并给两种 RTLIL 提供 Icarus 可读的仿真输入。[扫描参照](reference.v)独立检查所有输出。正常版本求无约束输入下的反例，故障版本限定为登记的故障输入。超时、工具报错或缺少明确结论会中止报告。见[逐宽度结果和选择建议](../../docs/stage-30b.md)。
