@@ -1,5 +1,7 @@
 use super::*;
 
+mod headers;
+
 #[test]
 fn stage5_examples_keep_locations_and_domains() {
     let adder = parse(include_str!("../../examples/adder/next.xdl")).unwrap();

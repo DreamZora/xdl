@@ -23,6 +23,16 @@ pub fn module_name(source: &str) -> Result<Name> {
 
 impl Parser<'_> {
     pub(super) fn module_header(&mut self) -> Result<(Name, Vec<Import>)> {
+        let imports = if self.here().text == "import" {
+            self.imports()?
+        } else {
+            Vec::new()
+        };
+        self.need("module")?;
+        Ok((self.name()?, imports))
+    }
+
+    fn imports(&mut self) -> Result<Vec<Import>> {
         let mut imports = Vec::new();
         let mut names = HashSet::new();
         let mut paths = HashSet::new();
@@ -33,8 +43,7 @@ impl Parser<'_> {
             unique(&mut paths, &path, "E_IMPORT")?;
             imports.push(Import { name, path });
         }
-        self.need("module")?;
-        Ok((self.name()?, imports))
+        Ok(imports)
     }
 
     fn library(&mut self) -> Result<Header> {

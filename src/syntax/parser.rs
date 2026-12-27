@@ -1,8 +1,8 @@
 mod channels;
 mod header;
-pub use header::{header, module_name};
 mod memory;
 mod timing;
+pub use header::{header, module_name};
 pub use timing::parse_timing;
 
 use super::lexer::{lex, Token};
@@ -411,7 +411,16 @@ impl<'a> Parser<'a> {
             } else if keyword.text == "port" {
                 bindings.push(Binding::Read(self.read_port(name)?));
             } else {
-                let module = self.name()?;
+                let mut module = self.name()?;
+                if self.eat(".") {
+                    let member = self.name()?;
+                    // Spans cannot cross lines. Point at the qualifier for a split name.
+                    if module.at.line == member.at.line {
+                        module.at.end_column = member.at.end_column;
+                    }
+                    module.text.push('.');
+                    module.text.push_str(&member.text);
+                }
                 let params = if self.eat("[") {
                     self.arguments("]")?
                 } else {
