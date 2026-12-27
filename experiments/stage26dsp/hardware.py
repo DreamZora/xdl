@@ -12,7 +12,8 @@ from ..syntax.verify_rtl import check_language, run, write_dut, yosys_read
 from ..window.hardware import audit_banks, audit_gates, placement
 
 
-def hardware(work, command, data, graph, target, mapping, expected):
+def hardware(work, command, data, graph, target, mapping, fault):
+    expected = data.faults[fault][3] if fault else None
     case = data.case
     top = case.top
     text = success(invoke(work, command, "--emit", target))
@@ -21,7 +22,7 @@ def hardware(work, command, data, graph, target, mapping, expected):
         read, inspect, artifact = "read_rtlil dut.il", "write_verilog -noattr raw.v", "raw.v"
     else:
         write_dut(work, text, target)
-        read, inspect = yosys_read(target), "proc; opt; memory_share; memory_collect; opt_clean"
+        read, inspect = yosys_read(target), "proc; write_json ports.json; opt; memory_share; memory_collect; opt_clean"
         artifact = f"dut.{target}"
     source = work / ("dut.il" if target in ALLOWED else artifact)
     if digest(source) != mapping["outputs"][target]["sha256"]:
@@ -32,6 +33,14 @@ def hardware(work, command, data, graph, target, mapping, expected):
         f"synth -top {top} -flatten -noabc; check -assert; scc -expect 0; "
         "select -assert-none t:$mem*; write_json mapped.json; write_verilog -noattr mapped.v")
     raw = json.loads((work / "raw.json").read_bytes())["modules"]
+    # The doubled-horizontal fault leaves the north/south centers unused.
+    # Check every original binding before opt and the precise removal after.
+    optimized_out = []
+    if target in ("sv", "v"):
+        check_hierarchy(json.loads((work / "ports.json").read_bytes())["modules"], graph, netlist=True)
+        if fault == "gradient":
+            optimized_out = ["n", "s"]
+            graph = graph | {top: {k: v for k, v in graph[top].items() if k not in optimized_out}}
     check_hierarchy(raw, graph, netlist=True)
     check_ports(raw[top], dict(clk=1, **case.ports[0]), case.ports[1])
     if data.name == "video":
@@ -53,4 +62,6 @@ def hardware(work, command, data, graph, target, mapping, expected):
     # Reproduce the entire prefix through the first divergent edge on faults.
     rows = data.rows[:expected[0]] if expected else data.rows
     replay(work, case, rows, artifact, expected)
+    if optimized_out:
+        circuit["optimized_out"] = optimized_out
     return dict(samples=len(rows), bytes=source.stat().st_size, sha256=digest(source), **circuit)

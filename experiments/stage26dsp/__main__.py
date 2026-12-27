@@ -90,7 +90,7 @@ def replay(work, cmd, data, migrated, fault=None):
                    if s["role"] == "register")
         equal(bits, 52 if data.name == "fir" else 150, "register bits")
         result.update(sources=sources, paths=paths, register_bits=bits)
-    result["hardware"] = {t: hardware(work, cmd, data, hierarchy, t, meta, expected) for t in TARGETS}
+    result["hardware"] = {t: hardware(work, cmd, data, hierarchy, t, meta, fault) for t in TARGETS}
     return result
 
 
