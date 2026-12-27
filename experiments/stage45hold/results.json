@@ -1,0 +1,417 @@
+{
+  "arms": {
+    "legacy": {
+      "bytes": 1574,
+      "faults": {
+        "blank": {
+          "bytes": 1584,
+          "first_difference": [
+            3,
+            "after",
+            "select_digit",
+            0,
+            1
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "source": "b248e959f55f08e19b1aec937b05bfae8b6f98f10d8bbf74d8d19fce0073ca1a"
+        },
+        "bypass": {
+          "bytes": 1590,
+          "first_difference": [
+            3,
+            "after",
+            "segments",
+            125,
+            239
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "source": "f10b41e22c61b83df83fea0ead3e936aab1592cf38cd0424fdf201dec3bcf9db"
+        },
+        "select": {
+          "bytes": 1580,
+          "first_difference": [
+            5,
+            "after",
+            "select_digit",
+            1,
+            2
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "source": "6c3649c76f268ae5a12b3369f180dd98690159fed199b7d9afc7e160f6a237f2"
+        },
+        "stroke": {
+          "bytes": 1573,
+          "first_difference": [
+            3,
+            "after",
+            "segments",
+            125,
+            61
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "source": "21a697edc8d30ea94c590118ba4b845e083ba6dadb3463f5475b6047d919a35e"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        },
+        "rtlil": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        },
+        "sv": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        },
+        "v": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        }
+      },
+      "interpreter": "324d6d2a3e63c8983afcbc716b626c8c13b561e762f462e633222f26517263a2",
+      "nodes": 156,
+      "outputs": {
+        "gates": {
+          "bytes": 83846,
+          "sha256": "9ff44a890a912481b002f8b470838aebcec3681b6699fd49b7717ae7c668b31e"
+        },
+        "ir": {
+          "bytes": 42772,
+          "sha256": "60ce1c4ee8aa29e9b9c9ffd53be2038d62c21da3c6e4498400d5c445fcb1c57d"
+        },
+        "netmap": {
+          "bytes": 248548,
+          "sha256": "93ed304651f8bb7f0af71972dd9dc5a32b815355e9f37f1cb3b7b7adc51405cc"
+        },
+        "rtlil": {
+          "bytes": 19087,
+          "sha256": "4b28b278c89cce200886b88dcb570beff4b8f83f235c0aea9bf375e21dcf29b6"
+        },
+        "sv": {
+          "bytes": 2061,
+          "sha256": "a6e04450c0e4b4cff2cc1a08512a09713a792e7c2963215140341e3a80681940"
+        },
+        "v": {
+          "bytes": 2758,
+          "sha256": "150446aba003d59e599e618a5df06d938227ae7e3cf9316f9c6e17993cfd7a1c"
+        }
+      },
+      "source": "c2d6fad17e9122c46af30d91f01a7fe658018da168d6c790ae8b73b0a9a0f1f5",
+      "state_bits": 26
+    },
+    "ordinary": {
+      "bytes": 1574,
+      "faults": {
+        "blank": {
+          "bytes": 1584,
+          "first_difference": [
+            3,
+            "after",
+            "select_digit",
+            0,
+            1
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "orc": "detected",
+          "source": "b248e959f55f08e19b1aec937b05bfae8b6f98f10d8bbf74d8d19fce0073ca1a"
+        },
+        "bypass": {
+          "bytes": 1590,
+          "first_difference": [
+            3,
+            "after",
+            "segments",
+            125,
+            239
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "orc": "detected",
+          "source": "f10b41e22c61b83df83fea0ead3e936aab1592cf38cd0424fdf201dec3bcf9db"
+        },
+        "select": {
+          "bytes": 1580,
+          "first_difference": [
+            5,
+            "after",
+            "select_digit",
+            1,
+            2
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "orc": "detected",
+          "source": "6c3649c76f268ae5a12b3369f180dd98690159fed199b7d9afc7e160f6a237f2"
+        },
+        "stroke": {
+          "bytes": 1573,
+          "first_difference": [
+            3,
+            "after",
+            "segments",
+            125,
+            61
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "orc": "detected",
+          "source": "21a697edc8d30ea94c590118ba4b845e083ba6dadb3463f5475b6047d919a35e"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        },
+        "rtlil": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        },
+        "sv": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        },
+        "v": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        }
+      },
+      "interpreter": "324d6d2a3e63c8983afcbc716b626c8c13b561e762f462e633222f26517263a2",
+      "nodes": 156,
+      "orc": "0e170d07630eb5810ed2053e90c8864a53afa33257e30bcb35a98dfd1a5980a5",
+      "outputs": {
+        "gates": {
+          "bytes": 83846,
+          "sha256": "9ff44a890a912481b002f8b470838aebcec3681b6699fd49b7717ae7c668b31e"
+        },
+        "ir": {
+          "bytes": 42772,
+          "sha256": "60ce1c4ee8aa29e9b9c9ffd53be2038d62c21da3c6e4498400d5c445fcb1c57d"
+        },
+        "netmap": {
+          "bytes": 248548,
+          "sha256": "93ed304651f8bb7f0af71972dd9dc5a32b815355e9f37f1cb3b7b7adc51405cc"
+        },
+        "rtlil": {
+          "bytes": 19087,
+          "sha256": "4b28b278c89cce200886b88dcb570beff4b8f83f235c0aea9bf375e21dcf29b6"
+        },
+        "sv": {
+          "bytes": 2061,
+          "sha256": "a6e04450c0e4b4cff2cc1a08512a09713a792e7c2963215140341e3a80681940"
+        },
+        "v": {
+          "bytes": 2758,
+          "sha256": "150446aba003d59e599e618a5df06d938227ae7e3cf9316f9c6e17993cfd7a1c"
+        }
+      },
+      "source": "c2d6fad17e9122c46af30d91f01a7fe658018da168d6c790ae8b73b0a9a0f1f5",
+      "state_bits": 26
+    },
+    "typed": {
+      "bytes": 1504,
+      "faults": {
+        "blank": {
+          "bytes": 1514,
+          "first_difference": [
+            3,
+            "after",
+            "select_digit",
+            0,
+            1
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "orc": "detected",
+          "source": "c037e6b52c0ba8e1349cf0db8bcecf5739704ff0984ff027650beb29f01d12d1"
+        },
+        "bypass": {
+          "bytes": 1520,
+          "first_difference": [
+            3,
+            "after",
+            "segments",
+            125,
+            239
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "orc": "detected",
+          "source": "810728d4015758c7f3f80612c36d2c5438c00886ded18c21ff697e83182a12df"
+        },
+        "select": {
+          "bytes": 1510,
+          "first_difference": [
+            5,
+            "after",
+            "select_digit",
+            1,
+            2
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "orc": "detected",
+          "source": "ba5dba3e403b7eec3364256721b536dea4738c92db2215a79daf7686e3efe363"
+        },
+        "stroke": {
+          "bytes": 1503,
+          "first_difference": [
+            3,
+            "after",
+            "segments",
+            125,
+            61
+          ],
+          "hardware": {
+            "gates": "detected",
+            "rtlil": "detected",
+            "sv": "detected",
+            "v": "detected"
+          },
+          "interpreter": "detected",
+          "orc": "detected",
+          "source": "b8110937f26b498bf2ee4440941b3ca6572619582c54b7df34ae6f3911ff19ef"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        },
+        "rtlil": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        },
+        "sv": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        },
+        "v": {
+          "combinational": 144,
+          "depth": 24,
+          "flops": 26
+        }
+      },
+      "interpreter": "324d6d2a3e63c8983afcbc716b626c8c13b561e762f462e633222f26517263a2",
+      "nodes": 145,
+      "orc": "0e170d07630eb5810ed2053e90c8864a53afa33257e30bcb35a98dfd1a5980a5",
+      "outputs": {
+        "gates": {
+          "bytes": 79103,
+          "sha256": "ad2c5c994242b0f83402f4c47ac78f8218b763f744147f0f336854608817efe3"
+        },
+        "ir": {
+          "bytes": 39547,
+          "sha256": "367373362d6e1d4cc6efee31b006646cbf405ebd94cac7b028186f3f65899176"
+        },
+        "netmap": {
+          "bytes": 232374,
+          "sha256": "573977e6e13ea00d96056ddfad9f2fc3369dcbc7e2344982a1add3ee6a3c38f8"
+        },
+        "rtlil": {
+          "bytes": 17459,
+          "sha256": "b9f1b3f55aca26942165a9e4f10c2145242cf0fa57cc2d706a43f08105f825b5"
+        },
+        "sv": {
+          "bytes": 1927,
+          "sha256": "0cb78ec08eb96cc5e133cc27c98b8a6fd4749ad5fedb7498df97407be37c3828"
+        },
+        "v": {
+          "bytes": 2506,
+          "sha256": "15fd0312ca43d304c9eb65eb0505b7b3f096ab318311791bd0c645b8c6283c50"
+        }
+      },
+      "source": "4d235bc508fbea5c8f0141e4884d3b9e35da0872b7d332811fb447a265fbb285",
+      "state_bits": 26
+    }
+  },
+  "builds": {
+    "default": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+    "jit": "3b82c9bf5a9ad16a0fd0ec769eb174aee2987915fbf584c2c7447bbeb91cc51a",
+    "legacy": "947184e71bde132c08d941311013d92c38e4b9dbab2dc44cd7286086a46a88b5"
+  },
+  "refusals": {
+    "legacy": "HexScan.xdl:18:18: E_SYNTAX: expected =, got : (end column 19)",
+    "overflow": "HexScan.xdl:22:26: E_RANGE: 128 does not fit Uint(7) in HexScan {} (end column 29)",
+    "untyped": "HexScan.xdl:25:25: E_TYPE: cannot infer width of two untyped operands of '?'. Use a typed branch or assign the selection to a typed destination in HexScan {} (end column 26)"
+  },
+  "samples": 1812,
+  "seal": "cb483ddac6e10d8de0ccc4eb8656523b2275749676a5778d4f65d16611f7785e",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
