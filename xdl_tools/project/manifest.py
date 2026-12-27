@@ -21,8 +21,19 @@ def encoded(value):
 
 
 def digest(path):
-    with path.open("rb") as stream:
+    with Path(path).open("rb") as stream:
         return file_digest(stream, "sha256").hexdigest()
+
+
+def _difference(expected, actual):
+    """Locate the changed input in a stale lock; never trust stored hashes."""
+    if isinstance(expected, dict) and isinstance(actual, dict):
+        for key in sorted(expected.keys() | actual.keys()):
+            if key not in expected or key not in actual:
+                return [key]
+            if actual[key] != expected[key]:
+                return [key, *_difference(expected[key], actual[key])]
+    return []
 
 
 @dataclass(frozen=True)
@@ -91,10 +102,17 @@ class Project:
             actual = self.lockfile.read_bytes()
         except OSError as error:
             raise ProjectError("E_LOCK", f"{self.lockfile}: {error}") from error
-        expected = encoded(self.lock())
+        lock = self.lock()
+        expected = encoded(lock)
         if actual != expected:
-            raise ProjectError("E_LOCK", f"{self.lockfile}: stale or invalid dependency lock",
-                               expected=sha256(expected).hexdigest(), actual=sha256(actual).hexdigest())
+            try:
+                changed = _difference(lock, json.loads(actual))
+            except (ValueError, RecursionError):
+                changed = []
+            where = " / ".join(changed) if changed else "invalid lock encoding"
+            raise ProjectError("E_LOCK", f"{self.lockfile}: stale or invalid dependency lock ({where})",
+                               changed=changed, expected=sha256(expected).hexdigest(),
+                               actual=sha256(actual).hexdigest())
 
 
 def _table(data, key, path):
@@ -122,7 +140,10 @@ def resolve(path: str | Path) -> Project:
             return loaded[path]
         if not path.is_file():
             raise ProjectError("E_INPUT", f"{path}: expected a manifest file")
-        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        try:
+            data = tomllib.loads(path.read_text(encoding="utf-8"))
+        except ValueError as error:
+            raise ProjectError("E_MANIFEST", f"{path}: {error}") from error
         fields = {"version", "top", "source", "libs", "params", "tests", "timing",
                   "dependencies", "package", "target"}
         extra = data.keys() - fields

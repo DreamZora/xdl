@@ -3,25 +3,26 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import ProjectError, resolve
-from xdl_tools.project.manifest import encoded
+from xdl_tools.project import ProjectError, encoded, resolve
 
 FIXTURE = Path(__file__).parent.resolve()
 REPO = FIXTURE.parents[1]
 
 
 class ProjectCase(unittest.TestCase):
+    fixture = FIXTURE / "xdl.toml"
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.work = Path(temp.name)
-        project = resolve(FIXTURE / "xdl.toml")
+        project = resolve(self.fixture)
         for unit in project.units().values():
             for path in unit.files():
                 dest = self.work / path.relative_to(REPO)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, dest)
-        self.path = self.work / "experiments/stage14/xdl.toml"
+        self.path = self.work / self.fixture.relative_to(REPO)
         self.queue = self.work / "examples/fifo2/next.xdl"
 
     def rejects(self, code, function, *args, **kwargs):
@@ -44,11 +45,17 @@ class ManifestTests(ProjectCase):
         project.source.write_text("broken edit")
         resolve(self.path).verify_lock()
         self.queue.write_text("pending edit")
+        error = self.rejects("E_LOCK", resolve(self.path).verify_lock)
+        self.assertEqual(error.context["changed"],
+                         ["packages", "queue", "sha256", "../../examples/fifo2/next.xdl"])
+        project.lockfile.write_bytes(b"invalid")
         self.rejects("E_LOCK", resolve(self.path).verify_lock)
 
     def test_bad_pin_cycle_and_absent_dependency(self):
         serial = self.path.with_name("serial.toml")
         source = serial.read_text()
+        serial.write_text("[broken")
+        self.assertIn("serial.toml", str(self.rejects("E_MANIFEST", resolve, self.path)))
         serial.write_text(source.replace('queue = {', 'other = {'))
         self.rejects("E_PACKAGE", resolve, self.path)
         serial.write_text(source.replace('queue.toml', 'serial.toml'))
