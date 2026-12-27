@@ -1,0 +1,219 @@
+{
+  "bench_sha256": "4f9ef9433e995e2616ce312e9a13b5e76ce26c8d4debcf076f6d290bc8e991eb",
+  "observed": {
+    "bytes_hex": "52380a",
+    "done": 9577,
+    "gpio": [
+      429,
+      461
+    ],
+    "idle_half_cycles": 11616,
+    "observations": 24001,
+    "starts": [
+      9385,
+      10385,
+      11385
+    ],
+    "trace_sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+    "watchdog": [
+      257,
+      259
+    ]
+  },
+  "project": {
+    "exports": {
+      "gates": {
+        "bytes": 16175361,
+        "export_ns": 163819251,
+        "sha256": "d26842a4b1d06e59dfef1bbd164b8b12d6f4b336a5825d4a4c59c2aeda270d18"
+      },
+      "rtlil": {
+        "bytes": 815147,
+        "export_ns": 57010578,
+        "sha256": "0915d15b85b0b2d85c8e810ca04be51cb32bd1f4bded1c47ffaa2398af8ca844"
+      },
+      "sv": {
+        "bytes": 162452,
+        "export_ns": 20548414,
+        "sha256": "fad2063fcb641ccf1e9872a26d0b6ed99c143c56abe9bff8657b4b27a03bc980"
+      },
+      "v": {
+        "bytes": 187181,
+        "export_ns": 16253937,
+        "sha256": "b089d5fffb64d39cbeda68906e699730652c0cc85d3d09f5c219376760cd84f5"
+      }
+    },
+    "graph": {
+      "Alu32": {},
+      "AxiBridge$CLEAR_WORD$1025": {},
+      "BoardIo": {},
+      "BootRom": {},
+      "CacheLine": {},
+      "Decode32": {},
+      "DmaControl": {
+        "peripheral": "BoardIo"
+      },
+      "DmaCopy": {
+        "plan": "DmaPlan"
+      },
+      "DmaPlan": {},
+      "DmaSoc": {
+        "boot": "BootRom",
+        "bridge": "AxiBridge$CLEAR_WORD$1025",
+        "cache": "WordCache",
+        "control": "DmaControl",
+        "cpu": "PipeCore32",
+        "dma": "DmaCopy",
+        "shared": "SharedRam"
+      },
+      "Fifo2$W$8": {},
+      "Imm32": {},
+      "IrqCsr": {},
+      "Lane32": {},
+      "PipeCore32": {
+        "alu": "Alu32",
+        "csr": "IrqCsr",
+        "dec": "Decode32",
+        "imm": "Imm32",
+        "lane": "Lane32",
+        "regs": "RegFile"
+      },
+      "R8Top": {
+        "machine": "DmaSoc",
+        "transmitter": "UartTx$DIV$25"
+      },
+      "RegFile": {},
+      "SharedRam": {},
+      "UartTx$DIV$25": {
+        "queue": "Fifo2$W$8"
+      },
+      "WordCache": {
+        "d0": "CacheLine",
+        "d1": "CacheLine",
+        "i0": "CacheLine",
+        "i1": "CacheLine"
+      }
+    },
+    "images": {
+      "code.hex": "13c795638c06f5c97da7590f86a3b1a9b0c7f622d60253511840219ab9fac2b9",
+      "data.hex": "b0b5cd8d3fc6d45834a3adcfc3edf9389aee65891c49b90da23d7b14fbb8ea50"
+    },
+    "instances": 22,
+    "netmap": "0a5949a47293bf89b006bc268be7f8b9079bbc472bfdd90abdb1efebe43243a0",
+    "sources": {
+      "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+      "AxiBridge.xdl": "14587668a5b242257de907e14c9918a324f4ffe2d6c2eaf2daa070a708af9ab5",
+      "BoardIo.xdl": "313d9942f3b1639379e91a042da065dcc6c40aba142a99bf8a5f00a320c46d98",
+      "BootRom.xdl": "c0ebb237d118dee2b00c111f993f8c768510d55a034e4331bb144b63710a3bac",
+      "CacheLine.xdl": "53ce1e6571e9af4cd7fddd5cc707e1b5ca9588a8476adabc366435be8355de7c",
+      "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+      "DmaControl.xdl": "96ffbf01259bbbe4332609f33164117a5710db5fa4dff9aa49137ad6e61273b1",
+      "DmaCopy.xdl": "6b4160037db5fd8a7a56542cc1ef50d2cc28235a12caa1569b41066f8fe91da7",
+      "DmaPlan.xdl": "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa",
+      "DmaSoc.xdl": "20b821495908f096682886f36f11539901f61427e36778be7971e3b732cabd80",
+      "Fifo2.xdl": "dafeb41f885ec6a387318d7bf14640c36a51f83739eae9854dcfa3d7d17d4638",
+      "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+      "IrqCsr.xdl": "47caa6642f07c6d5ec5bd2643b93d6201fb42b1cfa3d0a23f5aba8aef2b64d2b",
+      "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+      "PipeCore32.xdl": "6358051d58cf554f11137fd8b51a35ac4e4f29645ac6ff13ccb964f39444ea60",
+      "R8Top.xdl": "316a1b1be19e11b0558dac1242feb763fd8c1edcd083d4bb466386e448f21375",
+      "RegFile.xdl": "ec184a124bc2b0088c62e8bbbceaef67e129ac293bfd289d140bc7f7d6c3f765",
+      "SharedRam.xdl": "f5ce797840803b796919bc2a270c53153357b5c9519164633c789a2db59ee818",
+      "UartTx.xdl": "dfabb6b2126681432898f6a453894c05f51890a94c3ee35f50c472bfb8bd441f",
+      "WordCache.xdl": "068962e0f7fe3f8030e24fc1d44f0c2d56ef174ec19c05463e937f2501d56443"
+    }
+  },
+  "targets": {
+    "gates": {
+      "cells": 34249,
+      "clocks": {
+        "io_clk": 51,
+        "sys_clk": 11275
+      },
+      "combinational": 22923,
+      "flops": 11326,
+      "mapped": {
+        "compile_ns": 52108422482,
+        "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+        "simulation_check_ns": 205245097090
+      },
+      "raw": {
+        "compile_ns": 45724245547,
+        "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+        "simulation_check_ns": 213890298280
+      },
+      "yosys_ns": 84957967934,
+      "yosys_peak_kib": 429984
+    },
+    "rtlil": {
+      "cells": 35866,
+      "clocks": {
+        "io_clk": 51,
+        "sys_clk": 11283
+      },
+      "combinational": 24532,
+      "flops": 11334,
+      "mapped": {
+        "compile_ns": 62996528163,
+        "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+        "simulation_check_ns": 182115081765
+      },
+      "raw": {
+        "compile_ns": 364231240,
+        "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+        "simulation_check_ns": 993688346
+      },
+      "yosys_ns": 29310347730,
+      "yosys_peak_kib": 144080
+    },
+    "sv": {
+      "cells": 35866,
+      "clocks": {
+        "io_clk": 51,
+        "sys_clk": 11283
+      },
+      "combinational": 24532,
+      "flops": 11334,
+      "mapped": {
+        "compile_ns": 66057351942,
+        "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+        "simulation_check_ns": 193236566187
+      },
+      "raw": {
+        "compile_ns": 157607916,
+        "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+        "simulation_check_ns": 1476241480
+      },
+      "yosys_ns": 33684378241,
+      "yosys_peak_kib": 155396
+    },
+    "v": {
+      "cells": 35866,
+      "clocks": {
+        "io_clk": 51,
+        "sys_clk": 11283
+      },
+      "combinational": 24532,
+      "flops": 11334,
+      "mapped": {
+        "compile_ns": 49261366031,
+        "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+        "simulation_check_ns": 196939404664
+      },
+      "raw": {
+        "compile_ns": 282835868,
+        "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+        "simulation_check_ns": 2998076778
+      },
+      "yosys_ns": 33266906066,
+      "yosys_peak_kib": 156764
+    }
+  },
+  "tools": {
+    "compiler_sha256": "f2d7b7610a292481ce298ca21efb0b816a9177f5449e1ff3d573a0d231c98b6e",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "xdl": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
