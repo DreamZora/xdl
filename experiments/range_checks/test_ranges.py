@@ -64,6 +64,16 @@ class Ranges(TestCase):
         self.assertEqual(limited["witness"]["reason"], "outside allowed interval")
         self.assertEqual(limited["witness"]["exact"], 4)
 
+    def test_half_tie_contract_before_and_after_narrowing(self):
+        # (x - 1) at x=3 is exactly round_even(3/2); 1-bit storage wraps to zero.
+        result = check(graph("-%"), "out", bits=1, assume={"x": (3, 3)}, round_even=("x", 1))
+        info = result["round_even"]
+        self.assertEqual((info["mismatches"], info["ties"]), (0, 1))
+        self.assertEqual(info["max_abs_error"], [1, 2])
+        self.assertEqual(info["max_actual_abs_error"], [1, 2])
+        self.assertEqual(info["max_encoded_abs_error"], [3, 2])
+        self.assertEqual(result["witness"]["reason"], "overflow")
+
     def test_unknown_is_not_a_sampled_bound(self):
         for g, options, reason in (
             (graph(intermediate=True), {}, "intermediate wrap"),
@@ -85,6 +95,7 @@ class Ranges(TestCase):
             dict(assume={"out": (0, 1)}), dict(unsigned=["typo"]),
             dict(limit=0), dict(bits=0), dict(allowed=(0, 8)),
             dict(round_even=("typo", 2)), dict(round_even=("x", 0)),
+            dict(round_even=("x", 1), signed=True, unsigned=["x"]),
             dict(intentional_wrap=True, bits=1), dict(intentional_wrap=True, allowed=(0, 1)),
         ):
             with self.subTest(options=options), self.assertRaises(ValueError):

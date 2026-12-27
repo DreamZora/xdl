@@ -143,7 +143,7 @@ class _Cone:
             elif op == "+&" and not signed:
                 value = raw(args[0]) + raw(args[1])
             elif op in _BINARY:
-                # Even with signed magnitude bounds, XDL orders raw bit strings.
+                # XDL compares raw bit strings even in two's-complement reports.
                 value = _BINARY[op](raw(args[0]), raw(args[1]))
             elif op == "!":
                 value = int(not raw(args[0]))
@@ -190,13 +190,15 @@ def check(graph, signal, *, bits=None, signed=False, unsigned=(), assume=None,
         numerator, shift = round_even
         if numerator not in cone.references or type(shift) is not int or not 1 <= shift <= 65536:
             raise ValueError("expected a referenced numerator and 1..65536 fractional bits")
+        if cone.signals[numerator]["type"] == "bit" or (signed and numerator in unsigned):
+            raise ValueError("numerator must be a uint with the result's interpretation")
         scale = 1 << shift
         result["round_even"] = dict(numerator=numerator, fractional_bits=shift)
     if count > limit:
         return dict(result, status="unknown", reason="enumeration limit exceeded")
 
     failure = None
-    ties = max_error = mismatches = losses = 0
+    ties = max_error = max_actual = max_encoded = mismatches = losses = 0
     for values in product(*(range(lo, hi + 1) for lo, hi in spans)):
         point = dict(zip(domains, values))
         try:
@@ -221,6 +223,8 @@ def check(graph, signal, *, bits=None, signed=False, unsigned=(), assume=None,
             expected = quotient + int(2 * rem > scale or (half and quotient % 2))
             ties += half
             max_error = max(max_error, abs(num - exact * scale))
+            max_actual = max(max_actual, abs(num - actual * scale))
+            max_encoded = max(max_encoded, abs(num - encoded * scale))
             if expected != exact:
                 reason = reason or "rounding mismatch"
                 mismatches += 1
@@ -233,7 +237,9 @@ def check(graph, signal, *, bits=None, signed=False, unsigned=(), assume=None,
     result.update(bound=[low, high], overflows=losses)
     if numerator is not None:
         result["round_even"].update(ties=ties, mismatches=mismatches,
-                                    max_abs_error=[max_error, scale])
+                                    max_abs_error=[max_error, scale],
+                                    max_actual_abs_error=[max_actual, scale],
+                                    max_encoded_abs_error=[max_encoded, scale])
     if failure is None:
         return dict(result, status="safe")
     status = "intentional_wrap" if intentional_wrap else "counterexample"

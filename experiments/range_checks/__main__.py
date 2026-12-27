@@ -81,9 +81,10 @@ def design(compiler, results, name, path, *, lib=None, params=(), trace=None, mu
         graph = json.loads(products["ir"])
         saved = deepcopy(graph)
         reports = {}
-        results[name] = record = dict(path=path, sha256=digest(products), reports=reports)
+        results[name] = record = dict(path=path, sha256=digest(products), reports=reports,
+                                      inputs=digest({path: source}))
         if lib:
-            record["library"] = lib
+            record["inputs"].update(digest({lib: (ROOT / lib).read_text()}))
         if trace:
             io, rows = trace
             fault = mutation[2] if mutation else None
@@ -128,6 +129,9 @@ def scaling(compiler, results):
             common["assume"] = {"phase_q": (9, 9)}
             tail = probe("rounded", "counterexample", spans[1], bits=8,
                          key="tail", round_even=("n", 2), **common)
+            precision = tail["round_even"]
+            equal((precision["max_actual_abs_error"], precision["max_encoded_abs_error"]),
+                  ([2, 4], [1022, 4]), "precision after narrowing")
             w = tail["witness"]
             equal((w["inputs"], w["numerator"], w["exact"], w["encoded"], w["at"]["line"]),
                   ({"phase_q": 9, "sample": 127}, 510, 128, -128, 26), "tail carry")
@@ -199,6 +203,7 @@ def precision(compiler, results):
         kw = dict(signed=True, round_even=("wide", 7))
         r = probe("nearest", "counterexample", (-512, 512), **kw)
         w = r["witness"]
+        equal(r["round_even"]["max_actual_abs_error"], [131071, 128], "stored ten-bit error")
         equal((r["checked"], r["overflows"], w["inputs"], w["actual"]),
               (131072, 64, {"wide": 65472}, -512), "register carry")
         for x in (65471, 65472):
