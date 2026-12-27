@@ -1,0 +1,15 @@
+// One rising-edge read and one per-bit masked write. Same address returns
+// the merged word. Reset clears q, preserves the array and blocks writes.
+module XMaskedReadNew[W: pos = 8, D: pos = 8](
+    in clk: clock, in rst: bit,
+    in re: bit, in raddr: uint[bits(D - 1)],
+    in we: bit, in waddr: uint[bits(D - 1)],
+    in wdata: uint[W], in mask: uint[W], out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        ram cells: uint[W] depth D
+        port result = read_new(cells, raddr, re)
+        write cells(waddr, wdata, we, mask)
+        drive q = result
+    }
+}

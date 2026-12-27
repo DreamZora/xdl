@@ -1,0 +1,13 @@
+// Two contiguous banks of L and H words. Disabled and out-of-range
+// accesses select neither bank. Only the selected row is meaningful.
+module XBankSplit[L: pos = 4, H: pos = 4](
+    in enable: bit, in addr: uint[bits(L + H - 1)],
+    out lo: bit, out hi: bit,
+    out lo_row: uint[bits(L - 1)], out hi_row: uint[bits(H - 1)]
+) {
+    let offset = addr -% L
+    drive lo = enable & (addr < L)
+    drive hi = enable & (addr >= L) & (addr <= L + H - 1)
+    drive lo_row = slice(addr, bits(L - 1) - 1, 0)
+    drive hi_row = slice(offset, bits(H - 1) - 1, 0)
+}
