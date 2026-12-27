@@ -112,7 +112,7 @@ class Port:
         if not access.write or access.last:
             self.replies["b" if access.write else "r"] = access
 
-    def observe(self, n, pins):
+    def observe(self, n, pins, *, size=SIZE):
         for ch in self.channels:
             stem = self.prefix+ch
             valid, ready = pins[stem+"valid"], pins[stem+"ready"]
@@ -146,7 +146,7 @@ class Port:
                 if self.owner == "dma":
                     check(payload, dict(size=2, burst=1, id=0), n, stem)
                 addr, count = payload["addr"], payload.get("len", 0)+1
-                if count > 4 or addr % 4 or not BASE <= addr <= BASE+SIZE-4*count:
+                if count > 4 or addr % 4 or not BASE <= addr <= BASE+size-4*count:
                     raise ValueError(f"sample {n} {stem}addr: invalid {count} beats at {addr:#x}")
             self.channels[ch][n-since] += 1
             self.requests[ch] = Ticket(since, n, payload)
@@ -159,9 +159,9 @@ class Port:
 
 
 class Bus:
-    def __init__(self, image, inject):
-        if len(image) != SIZE:
-            raise ValueError("expected one KiB of shared data")
+    def __init__(self, image, inject, *, size=SIZE):
+        if size <= 0 or size % 4 or len(image) != size:
+            raise ValueError(f"expected {size} bytes of word-aligned shared data")
         self.memory = bytearray(image)
         self.ports = [Port("cpu"), Port("dma")]
         self.priority = self.ports.copy()
@@ -194,7 +194,7 @@ class Bus:
     def step(self, n, pre, post):
         candidates, item = self.view(n, pre, "before")
         for p in self.ports:
-            p.observe(n, pre)
+            p.observe(n, pre, size=len(self.memory))
             for _, held in p.held.values():
                 check(post, held, n, "after")
         if item:
