@@ -10,7 +10,7 @@ from ..stage6a.oracle import _check
 from ..stage7a.runner import check_ports, invoke, success
 from ..stage7d.measure import digest, version
 from ..syntax.verify_rtl import run, write_dut, yosys_read
-from . import behavioral, classify, consensus, fingerprint, pairs
+from . import behavioral, boundary_pairs, classify, consensus, fingerprint, pairs
 
 HERE = Path(__file__).resolve().parent
 PRODUCTS = HERE.parent / "stage50hw" / "Products.xdl"
@@ -84,9 +84,9 @@ def hardware(work, a, b, fmt, text, inputs, exact):
     return results
 
 
-def experiment(exe, a, b):
+def experiment(exe, a, b, *, prefix):
     params = ["-P", f"A={a}", "-P", f"B={b}"]
-    inputs = list(pairs(a, b))
+    inputs = boundary_pairs(a, b) if prefix else list(pairs(a, b))
     exact = [consensus(*row) for row in inputs]
     reference = [behavioral(row, full) for row, full in zip(inputs, exact, strict=True)]
     with TemporaryDirectory(prefix="xdl-full-product-") as folder:
@@ -109,18 +109,23 @@ def main():
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     parser.add_argument("--json", type=Path)
     parser.add_argument("--compare", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--original", action="store_true", help="compare with the first gate network")
+    group.add_argument("--prefix", action="store_true", help="exercise the 16/17 carry boundary")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)
     data = dict(compiler=digest(exe), tools=dict(iverilog=version("iverilog", "-V"),
                 yosys=version("yosys", "-V"), vvp=version("vvp", "-V")),
                 sources={path.name: digest(path) for path in SOURCES}, cases={})
-    for a, b in ((3, 3), (3, 5)):
-        case = experiment(exe, a, b)
+    sizes = ((9, 9), (9, 10)) if args.prefix else ((3, 3), (3, 5))
+    for a, b in sizes:
+        case = experiment(exe, a, b, prefix=args.prefix)
         data["cases"][f"{a}x{b}"] = case
         print(f"{a}x{b}", case["rows"], "patterns verified")
     require(data["compiler"] == digest(exe), "compiler changed during replay")
     if args.compare:
-        saved = json.loads((HERE/"results.json").read_bytes())
+        archive = "prefix.json" if args.prefix else "results.json" if args.original else "optimized.json"
+        saved = json.loads((HERE/archive).read_bytes())
         require(dict(saved, compiler=data["compiler"]) == data, "changed four-state evidence")
         print("Same compiler:", saved["compiler"] == data["compiler"])
     if args.json:

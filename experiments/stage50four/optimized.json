@@ -1,0 +1,1069 @@
+{
+  "cases": {
+    "3x3": {
+      "consensus": {
+        "outputs": "3d0731182c40689c765ae3a475de3e4736e680ee0501887474efcaf44e483e1d",
+        "signed": {
+          "all_x_rows": 126,
+          "behavior_differences": 539,
+          "extra_x_bits": 0,
+          "extra_x_rows": 0,
+          "first_behavior": {
+            "a": "000",
+            "b": "00x",
+            "behavior": "xxxxxx",
+            "exact": "000000",
+            "got": "000000",
+            "row": 3
+          },
+          "first_extra": null,
+          "unknown_bits": 2519
+        },
+        "unsigned": {
+          "all_x_rows": 85,
+          "behavior_differences": 580,
+          "extra_x_bits": 0,
+          "extra_x_rows": 0,
+          "first_behavior": {
+            "a": "000",
+            "b": "00x",
+            "behavior": "xxxxxx",
+            "exact": "000000",
+            "got": "000000",
+            "row": 3
+          },
+          "first_extra": null,
+          "unknown_bits": 2153
+        },
+        "x_times_zero": [
+          "000000",
+          "000000"
+        ]
+      },
+      "events": "0a6a141e0bca83309116df90307670e3d93900c8d907cca9db06d6fac2a0e841",
+      "hardware": {
+        "gates": {
+          "mapped": {
+            "cells": {
+              "$_AND_": 13,
+              "$_MUX_": 6,
+              "$_NOT_": 6,
+              "$_OR_": 1,
+              "$_XOR_": 17
+            },
+            "outputs": "61c03ae9a34e2068309a3a3b59f0afbf2fe30b3547def91b3ea45f73a6ba589c",
+            "signed": {
+              "all_x_rows": 166,
+              "behavior_differences": 499,
+              "extra_x_bits": 320,
+              "extra_x_rows": 148,
+              "first_behavior": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "010",
+                "b": "0x0",
+                "behavior": "xxxxxx",
+                "exact": "000x00",
+                "got": "xxxx00",
+                "row": 88
+              },
+              "unknown_bits": 2839
+            },
+            "simulated": "1061907261e3bb4849e84fa907d420e0186cba3a8d547279386fb6bb9ae37bc7",
+            "unsigned": {
+              "all_x_rows": 85,
+              "behavior_differences": 580,
+              "extra_x_bits": 304,
+              "extra_x_rows": 267,
+              "first_behavior": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "010",
+                "b": "x00",
+                "behavior": "xxxxxx",
+                "exact": "00x000",
+                "got": "0xx000",
+                "row": 100
+              },
+              "unknown_bits": 2457
+            },
+            "x_times_zero": [
+              "000000",
+              "000000"
+            ]
+          },
+          "raw": {
+            "cells": {
+              "$_AND_": 23,
+              "$_MUX_": 7,
+              "$_NOT_": 4,
+              "$_XOR_": 21
+            },
+            "outputs": "61c03ae9a34e2068309a3a3b59f0afbf2fe30b3547def91b3ea45f73a6ba589c",
+            "signed": {
+              "all_x_rows": 166,
+              "behavior_differences": 499,
+              "extra_x_bits": 320,
+              "extra_x_rows": 148,
+              "first_behavior": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "010",
+                "b": "0x0",
+                "behavior": "xxxxxx",
+                "exact": "000x00",
+                "got": "xxxx00",
+                "row": 88
+              },
+              "unknown_bits": 2839
+            },
+            "simulated": "a9b4018e23b3f34b61b2dcec172d8ebf6af0f028ffbd767f62af8af10a5a188b",
+            "unsigned": {
+              "all_x_rows": 85,
+              "behavior_differences": 580,
+              "extra_x_bits": 304,
+              "extra_x_rows": 267,
+              "first_behavior": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "010",
+                "b": "x00",
+                "behavior": "xxxxxx",
+                "exact": "00x000",
+                "got": "0xx000",
+                "row": 100
+              },
+              "unknown_bits": 2457
+            },
+            "x_times_zero": [
+              "000000",
+              "000000"
+            ]
+          },
+          "source": "1d07a0f9c57d71847e1ce81101ca70a2163e29199d34207a45d8879041c847cc"
+        },
+        "rtlil": {
+          "mapped": {
+            "cells": {
+              "$_AND_": 33,
+              "$_NOT_": 3,
+              "$_OR_": 8,
+              "$_XOR_": 24
+            },
+            "outputs": "4e6c3a5b13a0ac57775c34ff837ad6e0a4ed09ba8e1f028ad09c93590e962ad1",
+            "signed": {
+              "all_x_rows": 165,
+              "behavior_differences": 500,
+              "extra_x_bits": 315,
+              "extra_x_rows": 153,
+              "first_behavior": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "000",
+                "b": "x00",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "xxxx00",
+                "row": 19
+              },
+              "unknown_bits": 2834
+            },
+            "simulated": "4ae18847d904a9111901dfe227856c4e3321e8192ccb3d36c1cbe5753e4ef221",
+            "unsigned": {
+              "all_x_rows": 85,
+              "behavior_differences": 580,
+              "extra_x_bits": 59,
+              "extra_x_rows": 47,
+              "first_behavior": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "011",
+                "b": "0x1",
+                "behavior": "xxxxxx",
+                "exact": "00x0x1",
+                "got": "00xxx1",
+                "row": 116
+              },
+              "unknown_bits": 2212
+            },
+            "x_times_zero": [
+              "000000",
+              "000000"
+            ]
+          },
+          "raw": {
+            "cells": {
+              "$mul": 2
+            },
+            "outputs": "f7ab806142d5128a4cf4df27e9a22428a0cdb01ffe8b404dbd3dac2acd83fc6d",
+            "signed": {
+              "all_x_rows": 665,
+              "behavior_differences": 0,
+              "extra_x_bits": 1471,
+              "extra_x_rows": 539,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "xxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 3990
+            },
+            "simulated": "273f1efd950b698b6cdc7879c3f73fb1006a7ecd432accb4e096689fc6bccc97",
+            "unsigned": {
+              "all_x_rows": 665,
+              "behavior_differences": 0,
+              "extra_x_bits": 1837,
+              "extra_x_rows": 580,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "xxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 3990
+            },
+            "x_times_zero": [
+              "xxxxxx",
+              "xxxxxx"
+            ]
+          },
+          "source": "1888acb76f13c7d0abe83fe71bf0cd2ff663609ac9156c88b859a21e671cd305"
+        },
+        "sv": {
+          "mapped": {
+            "cells": {
+              "$_AND_": 33,
+              "$_NOT_": 3,
+              "$_OR_": 8,
+              "$_XOR_": 24
+            },
+            "outputs": "4e6c3a5b13a0ac57775c34ff837ad6e0a4ed09ba8e1f028ad09c93590e962ad1",
+            "signed": {
+              "all_x_rows": 165,
+              "behavior_differences": 500,
+              "extra_x_bits": 315,
+              "extra_x_rows": 153,
+              "first_behavior": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "000",
+                "b": "x00",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "xxxx00",
+                "row": 19
+              },
+              "unknown_bits": 2834
+            },
+            "simulated": "4ae18847d904a9111901dfe227856c4e3321e8192ccb3d36c1cbe5753e4ef221",
+            "unsigned": {
+              "all_x_rows": 85,
+              "behavior_differences": 580,
+              "extra_x_bits": 59,
+              "extra_x_rows": 47,
+              "first_behavior": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "011",
+                "b": "0x1",
+                "behavior": "xxxxxx",
+                "exact": "00x0x1",
+                "got": "00xxx1",
+                "row": 116
+              },
+              "unknown_bits": 2212
+            },
+            "x_times_zero": [
+              "000000",
+              "000000"
+            ]
+          },
+          "raw": {
+            "cells": {
+              "$mul": 2
+            },
+            "outputs": "f7ab806142d5128a4cf4df27e9a22428a0cdb01ffe8b404dbd3dac2acd83fc6d",
+            "signed": {
+              "all_x_rows": 665,
+              "behavior_differences": 0,
+              "extra_x_bits": 1471,
+              "extra_x_rows": 539,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "xxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 3990
+            },
+            "simulated": "9781337d3a2daa7f0f4f484d23cb3477923155a0dde645dbf876c23f54c3b5fd",
+            "unsigned": {
+              "all_x_rows": 665,
+              "behavior_differences": 0,
+              "extra_x_bits": 1837,
+              "extra_x_rows": 580,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "xxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 3990
+            },
+            "x_times_zero": [
+              "xxxxxx",
+              "xxxxxx"
+            ]
+          },
+          "source": "9781337d3a2daa7f0f4f484d23cb3477923155a0dde645dbf876c23f54c3b5fd"
+        },
+        "v": {
+          "mapped": {
+            "cells": {
+              "$_AND_": 33,
+              "$_NOT_": 3,
+              "$_OR_": 8,
+              "$_XOR_": 24
+            },
+            "outputs": "4e6c3a5b13a0ac57775c34ff837ad6e0a4ed09ba8e1f028ad09c93590e962ad1",
+            "signed": {
+              "all_x_rows": 165,
+              "behavior_differences": 500,
+              "extra_x_bits": 315,
+              "extra_x_rows": 153,
+              "first_behavior": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "000",
+                "b": "x00",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "xxxx00",
+                "row": 19
+              },
+              "unknown_bits": 2834
+            },
+            "simulated": "df84a3fa4f2435abbc8023df58b6522da793ab9dcadc211adfe96b1c436fa49a",
+            "unsigned": {
+              "all_x_rows": 85,
+              "behavior_differences": 580,
+              "extra_x_bits": 59,
+              "extra_x_rows": 47,
+              "first_behavior": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "011",
+                "b": "0x1",
+                "behavior": "xxxxxx",
+                "exact": "00x0x1",
+                "got": "00xxx1",
+                "row": 116
+              },
+              "unknown_bits": 2212
+            },
+            "x_times_zero": [
+              "000000",
+              "000000"
+            ]
+          },
+          "raw": {
+            "cells": {
+              "$mul": 2
+            },
+            "outputs": "f7ab806142d5128a4cf4df27e9a22428a0cdb01ffe8b404dbd3dac2acd83fc6d",
+            "signed": {
+              "all_x_rows": 665,
+              "behavior_differences": 0,
+              "extra_x_bits": 1471,
+              "extra_x_rows": 539,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "xxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 3990
+            },
+            "simulated": "2672fe49ff63beff724658fce4daebbf0fbab1784090a6db2e5573a6ea285555",
+            "unsigned": {
+              "all_x_rows": 665,
+              "behavior_differences": 0,
+              "extra_x_bits": 1837,
+              "extra_x_rows": 580,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "00x",
+                "behavior": "xxxxxx",
+                "exact": "000000",
+                "got": "xxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 3990
+            },
+            "x_times_zero": [
+              "xxxxxx",
+              "xxxxxx"
+            ]
+          },
+          "source": "2672fe49ff63beff724658fce4daebbf0fbab1784090a6db2e5573a6ea285555"
+        }
+      },
+      "inputs": "cf8a6ddc365e0545286836881140df5969bd30d2c2247fe84647e647dbca1ef8",
+      "interpreter": {
+        "outputs": "f7ab806142d5128a4cf4df27e9a22428a0cdb01ffe8b404dbd3dac2acd83fc6d",
+        "signed": {
+          "all_x_rows": 665,
+          "behavior_differences": 0,
+          "extra_x_bits": 1471,
+          "extra_x_rows": 539,
+          "first_behavior": null,
+          "first_extra": {
+            "a": "000",
+            "b": "00x",
+            "behavior": "xxxxxx",
+            "exact": "000000",
+            "got": "xxxxxx",
+            "row": 3
+          },
+          "unknown_bits": 3990
+        },
+        "unsigned": {
+          "all_x_rows": 665,
+          "behavior_differences": 0,
+          "extra_x_bits": 1837,
+          "extra_x_rows": 580,
+          "first_behavior": null,
+          "first_extra": {
+            "a": "000",
+            "b": "00x",
+            "behavior": "xxxxxx",
+            "exact": "000000",
+            "got": "xxxxxx",
+            "row": 3
+          },
+          "unknown_bits": 3990
+        },
+        "x_times_zero": [
+          "xxxxxx",
+          "xxxxxx"
+        ]
+      },
+      "rows": 729
+    },
+    "3x5": {
+      "consensus": {
+        "outputs": "e6119cb7faf639fbdded5bd14fd9ab248dfbf5b981c8e3e8b10accfd108031f5",
+        "signed": {
+          "all_x_rows": 963,
+          "behavior_differences": 5342,
+          "extra_x_bits": 0,
+          "extra_x_rows": 0,
+          "first_behavior": {
+            "a": "000",
+            "b": "0000x",
+            "behavior": "xxxxxxxx",
+            "exact": "00000000",
+            "got": "00000000",
+            "row": 3
+          },
+          "first_extra": null,
+          "unknown_bits": 32516
+        },
+        "unsigned": {
+          "all_x_rows": 608,
+          "behavior_differences": 5697,
+          "extra_x_bits": 0,
+          "extra_x_rows": 0,
+          "first_behavior": {
+            "a": "000",
+            "b": "0000x",
+            "behavior": "xxxxxxxx",
+            "exact": "00000000",
+            "got": "00000000",
+            "row": 3
+          },
+          "first_extra": null,
+          "unknown_bits": 29952
+        },
+        "x_times_zero": [
+          "00000000",
+          "00000000"
+        ]
+      },
+      "events": "cb060a01f91117690d229733aa2ce9eb6da8b4a2d5a5d3d49f408c6a5932cad4",
+      "hardware": {
+        "gates": {
+          "mapped": {
+            "cells": {
+              "$_AND_": 19,
+              "$_MUX_": 15,
+              "$_NOT_": 8,
+              "$_OR_": 1,
+              "$_XOR_": 32
+            },
+            "outputs": "a835e8fc41e8fd4f49b1036bd8ee08915cf1da93833cca10339376577a2fb0dd",
+            "signed": {
+              "all_x_rows": 1529,
+              "behavior_differences": 4776,
+              "extra_x_bits": 6262,
+              "extra_x_rows": 2596,
+              "first_behavior": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "00000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "001",
+                "b": "00x00",
+                "behavior": "xxxxxxxx",
+                "exact": "00000x00",
+                "got": "0000xx00",
+                "row": 262
+              },
+              "unknown_bits": 38778
+            },
+            "simulated": "fd7988946f1a297f75299644e0f6c3c7a24e1463de8e51c6e5595f435afec62c",
+            "unsigned": {
+              "all_x_rows": 738,
+              "behavior_differences": 5567,
+              "extra_x_bits": 4410,
+              "extra_x_rows": 2858,
+              "first_behavior": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "00000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "001",
+                "b": "0x000",
+                "behavior": "xxxxxxxx",
+                "exact": "0000x000",
+                "got": "00xxx000",
+                "row": 298
+              },
+              "unknown_bits": 34362
+            },
+            "x_times_zero": [
+              "00000000",
+              "00000000"
+            ]
+          },
+          "raw": {
+            "cells": {
+              "$_AND_": 37,
+              "$_MUX_": 16,
+              "$_NOT_": 6,
+              "$_XOR_": 41
+            },
+            "outputs": "a835e8fc41e8fd4f49b1036bd8ee08915cf1da93833cca10339376577a2fb0dd",
+            "signed": {
+              "all_x_rows": 1529,
+              "behavior_differences": 4776,
+              "extra_x_bits": 6262,
+              "extra_x_rows": 2596,
+              "first_behavior": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "00000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "001",
+                "b": "00x00",
+                "behavior": "xxxxxxxx",
+                "exact": "00000x00",
+                "got": "0000xx00",
+                "row": 262
+              },
+              "unknown_bits": 38778
+            },
+            "simulated": "d64f8ebef42d58387f71322f8aef58a32bb1d5b45c6f43eb3d9d51b79977f698",
+            "unsigned": {
+              "all_x_rows": 738,
+              "behavior_differences": 5567,
+              "extra_x_bits": 4410,
+              "extra_x_rows": 2858,
+              "first_behavior": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "00000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "001",
+                "b": "0x000",
+                "behavior": "xxxxxxxx",
+                "exact": "0000x000",
+                "got": "00xxx000",
+                "row": 298
+              },
+              "unknown_bits": 34362
+            },
+            "x_times_zero": [
+              "00000000",
+              "00000000"
+            ]
+          },
+          "source": "625eb8e73b993502d70d89886645e5da8929bbb9dbda415937843880e60f3bf2"
+        },
+        "rtlil": {
+          "mapped": {
+            "cells": {
+              "$_AND_": 61,
+              "$_NOT_": 5,
+              "$_OR_": 18,
+              "$_XOR_": 40
+            },
+            "outputs": "c04543fd514c4edab7bcde81292c35194d193c1278a070c124b58fe1fcdf7c9e",
+            "signed": {
+              "all_x_rows": 1394,
+              "behavior_differences": 4911,
+              "extra_x_bits": 4344,
+              "extra_x_rows": 1953,
+              "first_behavior": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "00000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "011",
+                "b": "000x1",
+                "behavior": "xxxxxxxx",
+                "exact": "0000x0x1",
+                "got": "0000xxx1",
+                "row": 980
+              },
+              "unknown_bits": 36860
+            },
+            "simulated": "60571053d0d0d6c270d1aa9d95ff64a266032fd0909833b6e425a1613ecd2f1e",
+            "unsigned": {
+              "all_x_rows": 702,
+              "behavior_differences": 5603,
+              "extra_x_bits": 1096,
+              "extra_x_rows": 770,
+              "first_behavior": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "00000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "011",
+                "b": "000x1",
+                "behavior": "xxxxxxxx",
+                "exact": "0000x0x1",
+                "got": "0000xxx1",
+                "row": 980
+              },
+              "unknown_bits": 31048
+            },
+            "x_times_zero": [
+              "00000000",
+              "xxxxxx00"
+            ]
+          },
+          "raw": {
+            "cells": {
+              "$mul": 2
+            },
+            "outputs": "9661f66e8a1e24ff04fb670c77b8b6e25fd8d746089dabc3e0d0976e3b5ee4f5",
+            "signed": {
+              "all_x_rows": 6305,
+              "behavior_differences": 0,
+              "extra_x_bits": 17924,
+              "extra_x_rows": 5342,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "xxxxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 50440
+            },
+            "simulated": "7b0b07c513c980652f51fbc976e8bdff9b373e3aab273974e7c608bfa6ebafed",
+            "unsigned": {
+              "all_x_rows": 6305,
+              "behavior_differences": 0,
+              "extra_x_bits": 20488,
+              "extra_x_rows": 5697,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "xxxxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 50440
+            },
+            "x_times_zero": [
+              "xxxxxxxx",
+              "xxxxxxxx"
+            ]
+          },
+          "source": "ff1fcd5ae18156d07ce3396fb98683489d6c2957c261c4357f22812e2277ed14"
+        },
+        "sv": {
+          "mapped": {
+            "cells": {
+              "$_AND_": 61,
+              "$_NOT_": 5,
+              "$_OR_": 18,
+              "$_XOR_": 40
+            },
+            "outputs": "c04543fd514c4edab7bcde81292c35194d193c1278a070c124b58fe1fcdf7c9e",
+            "signed": {
+              "all_x_rows": 1394,
+              "behavior_differences": 4911,
+              "extra_x_bits": 4344,
+              "extra_x_rows": 1953,
+              "first_behavior": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "00000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "011",
+                "b": "000x1",
+                "behavior": "xxxxxxxx",
+                "exact": "0000x0x1",
+                "got": "0000xxx1",
+                "row": 980
+              },
+              "unknown_bits": 36860
+            },
+            "simulated": "60571053d0d0d6c270d1aa9d95ff64a266032fd0909833b6e425a1613ecd2f1e",
+            "unsigned": {
+              "all_x_rows": 702,
+              "behavior_differences": 5603,
+              "extra_x_bits": 1096,
+              "extra_x_rows": 770,
+              "first_behavior": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "00000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "011",
+                "b": "000x1",
+                "behavior": "xxxxxxxx",
+                "exact": "0000x0x1",
+                "got": "0000xxx1",
+                "row": 980
+              },
+              "unknown_bits": 31048
+            },
+            "x_times_zero": [
+              "00000000",
+              "xxxxxx00"
+            ]
+          },
+          "raw": {
+            "cells": {
+              "$mul": 2
+            },
+            "outputs": "9661f66e8a1e24ff04fb670c77b8b6e25fd8d746089dabc3e0d0976e3b5ee4f5",
+            "signed": {
+              "all_x_rows": 6305,
+              "behavior_differences": 0,
+              "extra_x_bits": 17924,
+              "extra_x_rows": 5342,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "xxxxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 50440
+            },
+            "simulated": "6d4d11326f86e8fd4e650e2831e498c2b8bed26e45a5b5e7e793b2ea7bafbb37",
+            "unsigned": {
+              "all_x_rows": 6305,
+              "behavior_differences": 0,
+              "extra_x_bits": 20488,
+              "extra_x_rows": 5697,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "xxxxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 50440
+            },
+            "x_times_zero": [
+              "xxxxxxxx",
+              "xxxxxxxx"
+            ]
+          },
+          "source": "6d4d11326f86e8fd4e650e2831e498c2b8bed26e45a5b5e7e793b2ea7bafbb37"
+        },
+        "v": {
+          "mapped": {
+            "cells": {
+              "$_AND_": 61,
+              "$_NOT_": 5,
+              "$_OR_": 18,
+              "$_XOR_": 40
+            },
+            "outputs": "c04543fd514c4edab7bcde81292c35194d193c1278a070c124b58fe1fcdf7c9e",
+            "signed": {
+              "all_x_rows": 1394,
+              "behavior_differences": 4911,
+              "extra_x_bits": 4344,
+              "extra_x_rows": 1953,
+              "first_behavior": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "00000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "011",
+                "b": "000x1",
+                "behavior": "xxxxxxxx",
+                "exact": "0000x0x1",
+                "got": "0000xxx1",
+                "row": 980
+              },
+              "unknown_bits": 36860
+            },
+            "simulated": "14caf1e03eaed6ea10a161f47d4a859c80a74ecd085a278d5bc01340e252e079",
+            "unsigned": {
+              "all_x_rows": 702,
+              "behavior_differences": 5603,
+              "extra_x_bits": 1096,
+              "extra_x_rows": 770,
+              "first_behavior": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "00000000",
+                "row": 3
+              },
+              "first_extra": {
+                "a": "011",
+                "b": "000x1",
+                "behavior": "xxxxxxxx",
+                "exact": "0000x0x1",
+                "got": "0000xxx1",
+                "row": 980
+              },
+              "unknown_bits": 31048
+            },
+            "x_times_zero": [
+              "00000000",
+              "xxxxxx00"
+            ]
+          },
+          "raw": {
+            "cells": {
+              "$mul": 2
+            },
+            "outputs": "9661f66e8a1e24ff04fb670c77b8b6e25fd8d746089dabc3e0d0976e3b5ee4f5",
+            "signed": {
+              "all_x_rows": 6305,
+              "behavior_differences": 0,
+              "extra_x_bits": 17924,
+              "extra_x_rows": 5342,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "xxxxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 50440
+            },
+            "simulated": "baf673f2473c69adf50f3bfc13f7e11746164c6fd21ce576e89a2078d9a2dd01",
+            "unsigned": {
+              "all_x_rows": 6305,
+              "behavior_differences": 0,
+              "extra_x_bits": 20488,
+              "extra_x_rows": 5697,
+              "first_behavior": null,
+              "first_extra": {
+                "a": "000",
+                "b": "0000x",
+                "behavior": "xxxxxxxx",
+                "exact": "00000000",
+                "got": "xxxxxxxx",
+                "row": 3
+              },
+              "unknown_bits": 50440
+            },
+            "x_times_zero": [
+              "xxxxxxxx",
+              "xxxxxxxx"
+            ]
+          },
+          "source": "baf673f2473c69adf50f3bfc13f7e11746164c6fd21ce576e89a2078d9a2dd01"
+        }
+      },
+      "inputs": "af014133f7f390e319f5ae3e8c928cb18834ab1ea163989b1c53d80258a5efe5",
+      "interpreter": {
+        "outputs": "9661f66e8a1e24ff04fb670c77b8b6e25fd8d746089dabc3e0d0976e3b5ee4f5",
+        "signed": {
+          "all_x_rows": 6305,
+          "behavior_differences": 0,
+          "extra_x_bits": 17924,
+          "extra_x_rows": 5342,
+          "first_behavior": null,
+          "first_extra": {
+            "a": "000",
+            "b": "0000x",
+            "behavior": "xxxxxxxx",
+            "exact": "00000000",
+            "got": "xxxxxxxx",
+            "row": 3
+          },
+          "unknown_bits": 50440
+        },
+        "unsigned": {
+          "all_x_rows": 6305,
+          "behavior_differences": 0,
+          "extra_x_bits": 20488,
+          "extra_x_rows": 5697,
+          "first_behavior": null,
+          "first_extra": {
+            "a": "000",
+            "b": "0000x",
+            "behavior": "xxxxxxxx",
+            "exact": "00000000",
+            "got": "xxxxxxxx",
+            "row": 3
+          },
+          "unknown_bits": 50440
+        },
+        "x_times_zero": [
+          "xxxxxxxx",
+          "xxxxxxxx"
+        ]
+      },
+      "rows": 6561
+    }
+  },
+  "compiler": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+  "sources": {
+    "Inject.xdl": "2f1b0be6aeb9687b642089a43ddff2e3e46c06d6598fab875395a80e6a9012bf",
+    "Products.xdl": "da312ec17a593ad2ccf686ba76bb5e6664107596c544854904322e1ae4f36d45",
+    "bench.sv": "ca0299ba566c6b0ea564d1cc42915396752c8811a3f5100a02c9549d16d58972"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

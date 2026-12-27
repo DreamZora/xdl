@@ -65,3 +65,22 @@ def classify(pairs, exact, observed):
                 report["behavior_differences"] += 1
                 report["first_behavior"] = report["first_behavior"] or diff
     return stats
+
+
+def boundary_pairs(a, b):
+    """Probe all positions separately and in dispersed triples near the carry cutoff."""
+    def edges(width):
+        return ("0"*width, "0"*(width-1)+"1", "1"*width, "1"+"0"*(width-1),
+                "0"+"1"*(width-1), ("01"*width)[:width], ("10"*width)[:width])
+
+    seen = dict.fromkeys(product(edges(a), edges(b)))
+    seen["x"*a, "0"*b] = None
+    seen["0"*a, "x"*b] = None
+    for left, right in product(edges(a)[2:], edges(b)[2:]):
+        for i in range(a+b):
+            for changes in ((i,), (i, (i+2) % (a+b), (i+a) % (a+b))):
+                bits = list(left+right)
+                for position in changes:
+                    bits[position] = "x"
+                seen["".join(bits[:a]), "".join(bits[a:])] = None
+    return list(seen)

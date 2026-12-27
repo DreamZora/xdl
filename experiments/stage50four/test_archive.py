@@ -3,14 +3,16 @@ import json
 import unittest
 
 from ..stage7d.measure import digest
-from . import behavioral, consensus, fingerprint, pairs
+from . import behavioral, boundary_pairs, consensus, fingerprint, pairs
 from .__main__ import FORMATS, HERE, SOURCES, observation
 
 
 class Archive(unittest.TestCase):
+    filename = "results.json"
+
     @classmethod
     def setUpClass(cls):
-        cls.evidence = json.loads((HERE/"results.json").read_bytes())
+        cls.evidence = json.loads((HERE/cls.filename).read_bytes())
         cls.cases = cls.evidence["cases"]
 
     def test_complete_inputs_and_interpreter(self):
@@ -60,3 +62,50 @@ class Archive(unittest.TestCase):
             self.assertEqual(hw[target]["mapped"]["x_times_zero"], ["00000000", "xxxxxx00"])
         for stage in ("raw", "mapped"):
             self.assertEqual(hw["gates"][stage]["x_times_zero"], ["00000000"]*2)
+
+
+class Optimized(Archive):
+    filename = "optimized.json"
+
+    def test_only_gate_network_changes(self):
+        first = json.loads((HERE/"results.json").read_bytes())
+        self.assertNotEqual(self.evidence["compiler"], first["compiler"])
+        self.assertEqual(self.evidence["tools"], first["tools"])
+        for key, report in self.cases.items():
+            old = first["cases"][key]
+            new = dict(report, hardware=dict(report["hardware"]))
+            previous = old["hardware"].pop("gates")
+            current = new["hardware"].pop("gates")
+            self.assertEqual(old, new)
+            self.assertNotEqual(previous["source"], current["source"])
+            self.assertNotEqual(previous["raw"]["outputs"], current["raw"]["outputs"])
+
+    def test_carry_cutoff(self):
+        extra = json.loads((HERE/"prefix.json").read_bytes())
+        for name in ("compiler", "tools", "sources"):
+            self.assertEqual(self.evidence[name], extra[name])
+        self.assertEqual(set(extra["cases"]), {"9x9", "9x10"})
+        for b, count in [(9, 913), (10, 962)]:
+            case = extra["cases"][f"9x{b}"]
+            rows = boundary_pairs(9, b)
+            self.assertEqual(len(rows), len(set(rows)))
+            self.assertEqual(len(rows), count)
+            self.assertEqual(case["rows"], count)
+            self.assertEqual(case["inputs"], fingerprint(rows))
+            exact = [consensus(*pair) for pair in rows]
+            raw = [behavioral(pair, word) for pair, word in zip(rows, exact, strict=True)]
+            self.assertEqual(case["consensus"], observation(rows, exact, exact))
+            self.assertEqual(case["interpreter"], observation(rows, exact, raw))
+            hw = case["hardware"]
+            self.assertEqual(set(hw), set(FORMATS))
+            for fmt in ("v", "sv", "rtlil"):
+                self.assertEqual(hw[fmt]["raw"]["outputs"], case["interpreter"]["outputs"])
+                self.assertEqual(hw[fmt]["mapped"]["outputs"], hw["rtlil"]["mapped"]["outputs"])
+            self.assertEqual(hw["gates"]["raw"]["outputs"], hw["gates"]["mapped"]["outputs"])
+            for section in ("raw", "mapped"):
+                stage = hw["gates"][section]
+                self.assertEqual(stage["x_times_zero"], ["0"*(9+b)]*2)
+                for pin in ("signed", "unsigned"):
+                    ref = case["consensus"][pin]
+                    self.assertEqual(stage[pin]["extra_x_bits"],
+                                     stage[pin]["unknown_bits"] - ref["unknown_bits"])
