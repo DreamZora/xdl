@@ -82,3 +82,49 @@ class Decode(unittest.TestCase):
         for count in (2, 3, 4, 7, 8, 13, 14, 15):
             with self.subTest(count=count), self.assertRaisesRegex(ValueError, f"sample {count}: unfinished"):
                 decode(sequence()[:count])
+
+    def test_no_mixed_return_path(self):
+        rows = sequence()
+        rows[7][2]["hready"] = 1  # Retiming only the store would hide an early reply.
+        with self.assertRaisesRegex(ValueError, "sample 8 hready"):
+            decode(rows)
+
+
+class Devices(unittest.TestCase):
+    @staticmethod
+    def run_rows(fast=False):
+        # Only assemble observed pins here. No bus schedule from the system
+        # generator is consulted by either decoder.
+        from ..interrupts import firmware
+        from .model import trace
+
+        original = trace(firmware.expected(polling=True), fast=fast)
+        rows = []
+        for n, (inputs, post, pre) in enumerate(original):
+            response = original[n+1][0] if n+1 < len(original) else original[0][0]
+            reply = {k: v for k, v in response.items() if k.startswith(("s0_", "s1_"))}
+            external = {k: v for k, v in inputs.items() if k not in reply}
+            before = pre | {k: inputs[k] for k in reply}
+            rows.append((external, post | reply, before if n else None))
+        return rows, firmware.ram()
+
+    def test_fast_path_keeps_the_additional_poll(self):
+        from .ahb import device_audit
+
+        for fast in (False, True):
+            rows, ram = self.run_rows(fast)
+            report = device_audit(rows, ram)
+            self.assertEqual(report["devices"]["polls"], 3 if fast else 2)
+            self.assertEqual(report["ports"]["s2"], 22 if fast else 21)
+            self.assertEqual(report["ports"]["s1"], 12)
+
+    def test_read_clear_and_local_timer_first_difference(self):
+        from .ahb import device_audit
+
+        rows, ram = self.run_rows()
+        for n, field in ((230, "mtip"), (454, "irq_active"), (502, "uart_irq"), (555, "irq_active")):
+            broken = rows.copy()
+            inputs, post, pre = broken[n-1]
+            broken[n-1] = inputs, post | {field: post[field] ^ 1}, pre
+            with self.subTest(n=n, field=field), self.assertRaisesRegex(ValueError, f"sample {n} {field}"):
+                device_audit(broken, ram)

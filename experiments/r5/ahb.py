@@ -125,6 +125,7 @@ def decode(rows):
     """Return CPU completions and actual RAM writes, indexed from reset sample 1."""
     completed, stores = {}, {}
     current = None
+    direct = None
     if not rows:
         raise ValueError("empty AHB trace")
     for n, (inputs, post, pins) in enumerate(rows, 1):
@@ -154,10 +155,12 @@ def decode(rows):
         if not req.reply:
             _expect(n, pins, hready=0)
             continue
-        # Registered return adds one cycle. The direct return is also legal.
-        if req.reply < n:
-            _expect(n, pins, hready=1)
-        if _value(n, pins, "hready"):
+        # Infer the selected build once. A later beat cannot silently
+        # switch between the direct and registered return paths.
+        if direct is None:
+            direct = _value(n, pins, "hready")
+        _expect(n, pins, hready=direct if req.reply == n else 1)
+        if pins["hready"]:
             if not req.write:
                 _expect(n, pins, hrdata=req.data)
             completed[n] = (req.op, req.addr, req.mask, req.data, 0)
@@ -178,6 +181,9 @@ def device_audit(rows, ram):
             events.append((n, ("W" if write else "R", pins["paddr"], pins["pstrb"],
                                pins["pwdata" if write else "prdata"], 0)))
     transactions = list(completed.values())
+    for n, (op, addr, *_) in completed.items():
+        if RAM <= addr < RAM+1024 and op != "W":
+            raise ValueError(f"sample {n}: unexpected RAM read in logging program")
     writes = [("W", *item, 0) for item in stores.values()]
     devices = bus._devices(rows, events, IO)
     return dict(apb=apb, devices=devices, ram_sha256=bus._ram(writes, ram, transactions),
