@@ -33,11 +33,12 @@ def classify(transfers, discarded):
     """A discarded core request must enclose exactly one distinct ROM transaction."""
     lost, reasons = set(), Counter()
     for event in discarded:
-        matches = [start for start, end, address, _ in transfers
-                   if address == event["address"] and event["issue"] <= start < end <= event["response"]]
-        if len(matches) != 1 or matches[0] in lost or event["reason"] not in ("redirect", "interrupt"):
+        matches = [(start, address) for start, end, address, _ in transfers
+                   if event["issue"] <= start < end <= event["response"]]
+        if (len(matches) != 1 or matches[0][0] in lost or matches[0][1] != event["address"]
+                or event["reason"] not in ("redirect", "interrupt")):
             raise ValueError(f"unmatched or duplicate discarded fetch {event}")
-        lost.add(matches[0])
+        lost.add(matches[0][0])
         reasons[event["reason"]] += 1
     kept = [(addr, word) for start, _, addr, word in transfers if start not in lost]
     return kept, dict(reasons)
