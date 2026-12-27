@@ -15,6 +15,7 @@ TARGET = "x86_64-unknown-linux-gnu"
 BLINK = "examples/blink/next.xdl"
 ROWS = "examples/blink/short.jsonl"
 IMPORTS = "examples/imports"
+STD = "examples/std"
 DOC = "experiments/stage18/QUICKSTART.md"
 
 
@@ -54,6 +55,23 @@ def check_default(root):
     require(len(sources["files"]) == 15, "incomplete transitive library graph")
     for item in sources["files"]:
         require(digest((root / item["path"]).read_bytes()) == item["sha256"], item["path"])
+    for name, groups, count in [
+        ("GrantPair", ["arb", "flow"], 10), ("MaskedPick", ["bits"], 4),
+        ("StoredFifo", ["flow", "storage"], 10), ("Quantize", ["numeric"], 6),
+        ("LevelMonitor", ["cdc"], None),
+    ]:
+        top = f"{STD}/{name}.xdl"
+        flags = [arg for group in groups for arg in ("--library", f"std.{group}=stdlib/std/{group}.xdl")]
+        run(top, error=b"E_IMPORT")
+        inventory = json.loads(run(top, *flags, "--emit", "sources"))
+        require({edge["key"] for edge in inventory["bindings"]} ==
+                {f"std.{group}" for group in groups}, name)
+        if count is None:
+            signature = json.loads(run(top, *flags, "--emit", "signature"))
+            require(set(signature["domains"]) == {"src", "dst"}, name)
+        else:
+            trace = run(top, *flags, "--sim", f"{STD}/{name}.jsonl")
+            require(json.loads(trace.splitlines()[-1])["checked"] == count, name)
     trial = root / "Local.xdl"
     trial.write_text("module T(in a:bit, out q:bit) { let v: bit = a drive q = v }")
     run(trial.name, error=b"E_SYNTAX")
@@ -86,7 +104,7 @@ def build(root, rev):
     # Read only committed sources, including the lockfile. Do not package a
     # pre-existing local executable or pick up untracked example modifications.
     source = subprocess.check_output(["git", "archive", rev, "Cargo.toml", "Cargo.lock",
-                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, IMPORTS, DOC])
+                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, IMPORTS, STD, DOC])
     with tarfile.open(fileobj=io.BytesIO(source)) as tar:
         tar.extractall(root, filter="data")
     env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"),
@@ -100,6 +118,8 @@ def build(root, rev):
     paths = [root / BLINK, root / ROWS, root / "stdlib/examples/LimitStage.xdl",
              root / "stdlib/examples/short.jsonl", root / "stdlib/trial.xdl",
              *(root / "stdlib/trial").glob("*.xdl"),
+             *(root / "stdlib/std").glob("*.xdl"),
+             *(root / STD).glob("*.xdl"), *(root / STD).glob("*.jsonl"),
              *(root / IMPORTS).rglob("*.xdl"), *(root / IMPORTS).glob("*.jsonl")]
     files = {str(path.relative_to(root)): path.read_bytes() for path in paths}
     files.update({"xdl": binary.read_bytes(), "README.md": (root / DOC).read_bytes()})
