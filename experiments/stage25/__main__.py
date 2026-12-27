@@ -154,6 +154,7 @@ def verify_project(work, compiler, name, logical, mutant, saved):
 
 def check(args):
     compiler = args.compiler.resolve()
+    baseline = args.baseline.resolve() if args.baseline else None
     saved = json.loads(args.replay.read_text()) if args.replay else None
     projects = {}
     report = dict(format=FORMAT, projects=projects, model_sha256=digest(HERE / "models.py"),
@@ -162,6 +163,10 @@ def check(args):
     if args.replay:
         require(isinstance(saved, dict) and saved["format"] == FORMAT
                 and saved["model_sha256"] == report["model_sha256"], "incompatible report")
+    if baseline:
+        require(not baseline.samefile(compiler), "expected distinct compiler paths")
+        report["baseline"] = dict(version=run([baseline, "--version"]).strip(),
+                                  sha256=digest(baseline), matches=[])
     with tempfile.TemporaryDirectory(prefix="stage25-") as tmp:
         work = Path(tmp).resolve()
         for folder in ("examples/imports", "stdlib"):
@@ -175,10 +180,16 @@ def check(args):
                 key = name + (".logical" if logical else "")
                 projects[key] = {}
                 for variant in ("original", "mutant"):
+                    mutant = variant == "mutant"
                     old = None if saved is None else saved["projects"][key][variant]
                     if args.replay:
                         require(isinstance(old, dict), key)
-                    result = verify_project(work, compiler, name, logical, variant == "mutant", old)
+                    if baseline and not logical:
+                        original = verify_project(work, baseline, name, False, mutant, None)
+                    result = verify_project(work, compiler, name, logical, mutant, old)
+                    if baseline and not logical:
+                        require(original == result, f"changed baseline evidence for {key}/{variant}")
+                        report["baseline"]["matches"].append([key, variant])
                     projects[key][variant] = result
                     if logical:
                         path = projects[name][variant]
@@ -190,16 +201,22 @@ def check(args):
                                 "transitive library inputs changed")
     if args.replay:
         require(projects == saved["projects"], "project inventory changed")
+    for key, executable in [("compiler", compiler), ("baseline", baseline)]:
+        if executable:
+            require(digest(executable) == report[key]["sha256"], f"{key} changed during the test")
     return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--baseline", type=Path, help="also check all original path-based cases")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--json", type=Path, help="save formal witnesses and random seeds")
     mode.add_argument("--replay", type=Path, help="interpreter replay only, no new SAT checks")
     args = parser.parse_args()
+    if args.replay and args.baseline:
+        parser.error("--replay cannot run new baseline proofs")
     result = check(args)
     if args.json:
         args.json.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
@@ -209,6 +226,7 @@ def main():
     trials = [trial for case in cases for trial in case["random"]]
     print(json.dumps(dict(mode="replay" if args.replay else "sat_and_replay",
                           projects=len(cases), sat_builds=0 if args.replay else len(builds),
+                          baseline_builds=len(result.get("baseline", {}).get("matches", [])) * len(READ),
                           witnesses=len(witnesses), trials=len(trials),
                           samples=sum(trial["samples"] for trial in trials))))
 

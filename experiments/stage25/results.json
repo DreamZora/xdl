@@ -1,0 +1,6389 @@
+{
+  "baseline": {
+    "matches": [
+      [
+        "Adder",
+        "original"
+      ],
+      [
+        "Adder",
+        "mutant"
+      ],
+      [
+        "Elastic",
+        "original"
+      ],
+      [
+        "Elastic",
+        "mutant"
+      ],
+      [
+        "AlarmPanel",
+        "original"
+      ],
+      [
+        "AlarmPanel",
+        "mutant"
+      ]
+    ],
+    "sha256": "f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb",
+    "version": "xdl 0.6.0"
+  },
+  "compiler": {
+    "sha256": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+    "version": "xdl 0.6.0"
+  },
+  "format": "xdl-stage25-v1",
+  "inactive": {
+    "checks": {
+      "activation": {
+        "status": "unreachable"
+      },
+      "assertion": {
+        "status": "uncovered"
+      },
+      "equivalence": {
+        "status": "proved"
+      }
+    },
+    "first": 1,
+    "last": 1,
+    "module": "Adder",
+    "reset": null,
+    "status": "uncovered",
+    "target": "sv"
+  },
+  "model_sha256": "8f74c07ed2b2e04c1651cead52b798e23ffb8eee9f5b5c10291be003d23ca8c7",
+  "projects": {
+    "Adder": {
+      "mutant": {
+        "files": {
+          "examples/adder/next.xdl": "d593840bd61a20d9e08b71140cf7ab21adfe0f0be5ad549b738653d377996f7b"
+        },
+        "formal": {
+          "gates": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "a": 118,
+                    "b": 9,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "reached",
+                "step": 1
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "a": 118,
+                    "b": 9,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "counterexample",
+                "step": 1
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "a": 222,
+                    "b": 161,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 1,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 1,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "counterexample",
+                "step": 1
+              }
+            },
+            "first": 1,
+            "last": 1,
+            "module": "Adder",
+            "reset": null,
+            "status": "counterexample",
+            "target": "gates"
+          },
+          "rtlil": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "a": 58,
+                    "b": 69,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "reached",
+                "step": 1
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "a": 52,
+                    "b": 11,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 63
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 63
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 64
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 63
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 64
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "counterexample",
+                "step": 1
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "a": 224,
+                    "b": 159,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 1,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 1,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "counterexample",
+                "step": 1
+              }
+            },
+            "first": 1,
+            "last": 1,
+            "module": "Adder",
+            "reset": null,
+            "status": "counterexample",
+            "target": "rtlil"
+          },
+          "sv": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "a": 242,
+                    "b": 141,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 1,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 1,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "reached",
+                "step": 1
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "a": 58,
+                    "b": 69,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "counterexample",
+                "step": 1
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "a": 58,
+                    "b": 69,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "counterexample",
+                "step": 1
+              }
+            },
+            "first": 1,
+            "last": 1,
+            "module": "Adder",
+            "reset": null,
+            "status": "counterexample",
+            "target": "sv"
+          },
+          "v": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "a": 242,
+                    "b": 141,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 1,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 1,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 1,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "reached",
+                "step": 1
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "a": 58,
+                    "b": 69,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "counterexample",
+                "step": 1
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "a": 58,
+                    "b": 69,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  },
+                  "assertion": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "difference": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "carry": 0,
+                      "sum_out": 127
+                    },
+                    "expected": {
+                      "carry": 0,
+                      "sum_out": 128
+                    },
+                    "phase": "after",
+                    "step": 1
+                  }
+                },
+                "status": "counterexample",
+                "step": 1
+              }
+            },
+            "first": 1,
+            "last": 1,
+            "module": "Adder",
+            "reset": null,
+            "status": "counterexample",
+            "target": "v"
+          }
+        },
+        "random": [
+          {
+            "counts": {
+              "activation": 2061,
+              "after": 4096,
+              "assertion_failures": 2061,
+              "before": 0
+            },
+            "coverage": {
+              "carry": {
+                "first": 4,
+                "hits": 2048
+              },
+              "cin_causes_carry": {
+                "first": null,
+                "hits": 0
+              },
+              "cin_one": {
+                "first": 2,
+                "hits": 2061
+              },
+              "cin_zero": {
+                "first": 1,
+                "hits": 2035
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 2
+              },
+              "assertion": {
+                "actual": {
+                  "carry": 0,
+                  "sum_out": 166
+                },
+                "phase": "after",
+                "step": 2
+              },
+              "difference": {
+                "actual": {
+                  "carry": 0,
+                  "sum_out": 166
+                },
+                "expected": {
+                  "carry": 0,
+                  "sum_out": 167
+                },
+                "phase": "after",
+                "step": 2
+              },
+              "equivalence": {
+                "actual": {
+                  "carry": 0,
+                  "sum_out": 166
+                },
+                "expected": {
+                  "carry": 0,
+                  "sum_out": 167
+                },
+                "phase": "after",
+                "step": 2
+              }
+            },
+            "initial_512": {
+              "counts": {
+                "activation": 255,
+                "after": 512,
+                "assertion_failures": 255,
+                "before": 0
+              },
+              "coverage": {
+                "carry": {
+                  "first": 4,
+                  "hits": 263
+                },
+                "cin_causes_carry": {
+                  "first": null,
+                  "hits": 0
+                },
+                "cin_one": {
+                  "first": 2,
+                  "hits": 255
+                },
+                "cin_zero": {
+                  "first": 1,
+                  "hits": 257
+                }
+              },
+              "first": {
+                "activation": {
+                  "step": 2
+                },
+                "assertion": {
+                  "actual": {
+                    "carry": 0,
+                    "sum_out": 166
+                  },
+                  "phase": "after",
+                  "step": 2
+                },
+                "difference": {
+                  "actual": {
+                    "carry": 0,
+                    "sum_out": 166
+                  },
+                  "expected": {
+                    "carry": 0,
+                    "sum_out": 167
+                  },
+                  "phase": "after",
+                  "step": 2
+                },
+                "equivalence": {
+                  "actual": {
+                    "carry": 0,
+                    "sum_out": 166
+                  },
+                  "expected": {
+                    "carry": 0,
+                    "sum_out": 167
+                  },
+                  "phase": "after",
+                  "step": 2
+                }
+              },
+              "missing": [
+                "cin_causes_carry"
+              ],
+              "status": "failed"
+            },
+            "inputs_sha256": "abce225b040c29c633641e840192bb1ea016a1a0614f13d5b8e016f659866741",
+            "missing": [
+              "cin_causes_carry"
+            ],
+            "prefix": [
+              {
+                "a": 45,
+                "b": 80,
+                "cin": 0
+              },
+              {
+                "a": 161,
+                "b": 5,
+                "cin": 1
+              }
+            ],
+            "samples": 4096,
+            "seed": 2501,
+            "status": "failed"
+          },
+          {
+            "counts": {
+              "activation": 2045,
+              "after": 4096,
+              "assertion_failures": 2045,
+              "before": 0
+            },
+            "coverage": {
+              "carry": {
+                "first": 5,
+                "hits": 2070
+              },
+              "cin_causes_carry": {
+                "first": null,
+                "hits": 0
+              },
+              "cin_one": {
+                "first": 1,
+                "hits": 2045
+              },
+              "cin_zero": {
+                "first": 5,
+                "hits": 2051
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 1
+              },
+              "assertion": {
+                "actual": {
+                  "carry": 0,
+                  "sum_out": 209
+                },
+                "phase": "after",
+                "step": 1
+              },
+              "difference": {
+                "actual": {
+                  "carry": 0,
+                  "sum_out": 209
+                },
+                "expected": {
+                  "carry": 0,
+                  "sum_out": 210
+                },
+                "phase": "after",
+                "step": 1
+              },
+              "equivalence": {
+                "actual": {
+                  "carry": 0,
+                  "sum_out": 209
+                },
+                "expected": {
+                  "carry": 0,
+                  "sum_out": 210
+                },
+                "phase": "after",
+                "step": 1
+              }
+            },
+            "initial_512": {
+              "counts": {
+                "activation": 255,
+                "after": 512,
+                "assertion_failures": 255,
+                "before": 0
+              },
+              "coverage": {
+                "carry": {
+                  "first": 5,
+                  "hits": 258
+                },
+                "cin_causes_carry": {
+                  "first": null,
+                  "hits": 0
+                },
+                "cin_one": {
+                  "first": 1,
+                  "hits": 255
+                },
+                "cin_zero": {
+                  "first": 5,
+                  "hits": 257
+                }
+              },
+              "first": {
+                "activation": {
+                  "step": 1
+                },
+                "assertion": {
+                  "actual": {
+                    "carry": 0,
+                    "sum_out": 209
+                  },
+                  "phase": "after",
+                  "step": 1
+                },
+                "difference": {
+                  "actual": {
+                    "carry": 0,
+                    "sum_out": 209
+                  },
+                  "expected": {
+                    "carry": 0,
+                    "sum_out": 210
+                  },
+                  "phase": "after",
+                  "step": 1
+                },
+                "equivalence": {
+                  "actual": {
+                    "carry": 0,
+                    "sum_out": 209
+                  },
+                  "expected": {
+                    "carry": 0,
+                    "sum_out": 210
+                  },
+                  "phase": "after",
+                  "step": 1
+                }
+              },
+              "missing": [
+                "cin_causes_carry"
+              ],
+              "status": "failed"
+            },
+            "inputs_sha256": "702281a844be0b5813276bc67b347459bf31d4b7b4d22dccb232579c4ddc0de4",
+            "missing": [
+              "cin_causes_carry"
+            ],
+            "prefix": [
+              {
+                "a": 36,
+                "b": 173,
+                "cin": 1
+              }
+            ],
+            "samples": 4096,
+            "seed": 2502,
+            "status": "failed"
+          },
+          {
+            "counts": {
+              "activation": 2022,
+              "after": 4096,
+              "assertion_failures": 2022,
+              "before": 0
+            },
+            "coverage": {
+              "carry": {
+                "first": 6,
+                "hits": 2021
+              },
+              "cin_causes_carry": {
+                "first": null,
+                "hits": 0
+              },
+              "cin_one": {
+                "first": 1,
+                "hits": 2022
+              },
+              "cin_zero": {
+                "first": 2,
+                "hits": 2074
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 1
+              },
+              "assertion": {
+                "actual": {
+                  "carry": 0,
+                  "sum_out": 212
+                },
+                "phase": "after",
+                "step": 1
+              },
+              "difference": {
+                "actual": {
+                  "carry": 0,
+                  "sum_out": 212
+                },
+                "expected": {
+                  "carry": 0,
+                  "sum_out": 213
+                },
+                "phase": "after",
+                "step": 1
+              },
+              "equivalence": {
+                "actual": {
+                  "carry": 0,
+                  "sum_out": 212
+                },
+                "expected": {
+                  "carry": 0,
+                  "sum_out": 213
+                },
+                "phase": "after",
+                "step": 1
+              }
+            },
+            "initial_512": {
+              "counts": {
+                "activation": 266,
+                "after": 512,
+                "assertion_failures": 266,
+                "before": 0
+              },
+              "coverage": {
+                "carry": {
+                  "first": 6,
+                  "hits": 249
+                },
+                "cin_causes_carry": {
+                  "first": null,
+                  "hits": 0
+                },
+                "cin_one": {
+                  "first": 1,
+                  "hits": 266
+                },
+                "cin_zero": {
+                  "first": 2,
+                  "hits": 246
+                }
+              },
+              "first": {
+                "activation": {
+                  "step": 1
+                },
+                "assertion": {
+                  "actual": {
+                    "carry": 0,
+                    "sum_out": 212
+                  },
+                  "phase": "after",
+                  "step": 1
+                },
+                "difference": {
+                  "actual": {
+                    "carry": 0,
+                    "sum_out": 212
+                  },
+                  "expected": {
+                    "carry": 0,
+                    "sum_out": 213
+                  },
+                  "phase": "after",
+                  "step": 1
+                },
+                "equivalence": {
+                  "actual": {
+                    "carry": 0,
+                    "sum_out": 212
+                  },
+                  "expected": {
+                    "carry": 0,
+                    "sum_out": 213
+                  },
+                  "phase": "after",
+                  "step": 1
+                }
+              },
+              "missing": [
+                "cin_causes_carry"
+              ],
+              "status": "failed"
+            },
+            "inputs_sha256": "d92eb09134189417be17903db6e41565cc63837318c90b1c2bf65a81d2d7a339",
+            "missing": [
+              "cin_causes_carry"
+            ],
+            "prefix": [
+              {
+                "a": 80,
+                "b": 132,
+                "cin": 1
+              }
+            ],
+            "samples": 4096,
+            "seed": 2503,
+            "status": "failed"
+          }
+        ],
+        "spec_sha256": "24b1035241ddc9174d751aa12cba40137a5477ccec4afd294449d3d926da7d66"
+      },
+      "original": {
+        "files": {
+          "examples/adder/next.xdl": "e0081f86cd6778ea3ecfea6641762213d3104fc43494f956deaeddfe3260919d"
+        },
+        "formal": {
+          "gates": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "a": 78,
+                    "b": 10,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  }
+                },
+                "status": "reached",
+                "step": 1
+              },
+              "assertion": {
+                "status": "proved"
+              },
+              "equivalence": {
+                "status": "proved"
+              }
+            },
+            "first": 1,
+            "last": 1,
+            "module": "Adder",
+            "reset": null,
+            "status": "proved",
+            "target": "gates"
+          },
+          "rtlil": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "a": 12,
+                    "b": 17,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  }
+                },
+                "status": "reached",
+                "step": 1
+              },
+              "assertion": {
+                "status": "proved"
+              },
+              "equivalence": {
+                "status": "proved"
+              }
+            },
+            "first": 1,
+            "last": 1,
+            "module": "Adder",
+            "reset": null,
+            "status": "proved",
+            "target": "rtlil"
+          },
+          "sv": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "a": 12,
+                    "b": 17,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  }
+                },
+                "status": "reached",
+                "step": 1
+              },
+              "assertion": {
+                "status": "proved"
+              },
+              "equivalence": {
+                "status": "proved"
+              }
+            },
+            "first": 1,
+            "last": 1,
+            "module": "Adder",
+            "reset": null,
+            "status": "proved",
+            "target": "sv"
+          },
+          "v": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "a": 12,
+                    "b": 17,
+                    "cin": 1
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 1
+                  }
+                },
+                "status": "reached",
+                "step": 1
+              },
+              "assertion": {
+                "status": "proved"
+              },
+              "equivalence": {
+                "status": "proved"
+              }
+            },
+            "first": 1,
+            "last": 1,
+            "module": "Adder",
+            "reset": null,
+            "status": "proved",
+            "target": "v"
+          }
+        },
+        "random": [
+          {
+            "counts": {
+              "activation": 2061,
+              "after": 4096,
+              "assertion_failures": 0,
+              "before": 0
+            },
+            "coverage": {
+              "carry": {
+                "first": 4,
+                "hits": 2051
+              },
+              "cin_causes_carry": {
+                "first": 2311,
+                "hits": 3
+              },
+              "cin_one": {
+                "first": 2,
+                "hits": 2061
+              },
+              "cin_zero": {
+                "first": 1,
+                "hits": 2035
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 2
+              }
+            },
+            "initial_512": {
+              "counts": {
+                "activation": 255,
+                "after": 512,
+                "assertion_failures": 0,
+                "before": 0
+              },
+              "coverage": {
+                "carry": {
+                  "first": 4,
+                  "hits": 263
+                },
+                "cin_causes_carry": {
+                  "first": null,
+                  "hits": 0
+                },
+                "cin_one": {
+                  "first": 2,
+                  "hits": 255
+                },
+                "cin_zero": {
+                  "first": 1,
+                  "hits": 257
+                }
+              },
+              "first": {
+                "activation": {
+                  "step": 2
+                }
+              },
+              "missing": [
+                "cin_causes_carry"
+              ],
+              "status": "uncovered"
+            },
+            "inputs_sha256": "abce225b040c29c633641e840192bb1ea016a1a0614f13d5b8e016f659866741",
+            "missing": [],
+            "samples": 4096,
+            "seed": 2501,
+            "status": "sampled"
+          },
+          {
+            "counts": {
+              "activation": 2045,
+              "after": 4096,
+              "assertion_failures": 0,
+              "before": 0
+            },
+            "coverage": {
+              "carry": {
+                "first": 5,
+                "hits": 2075
+              },
+              "cin_causes_carry": {
+                "first": 803,
+                "hits": 5
+              },
+              "cin_one": {
+                "first": 1,
+                "hits": 2045
+              },
+              "cin_zero": {
+                "first": 5,
+                "hits": 2051
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 1
+              }
+            },
+            "initial_512": {
+              "counts": {
+                "activation": 255,
+                "after": 512,
+                "assertion_failures": 0,
+                "before": 0
+              },
+              "coverage": {
+                "carry": {
+                  "first": 5,
+                  "hits": 258
+                },
+                "cin_causes_carry": {
+                  "first": null,
+                  "hits": 0
+                },
+                "cin_one": {
+                  "first": 1,
+                  "hits": 255
+                },
+                "cin_zero": {
+                  "first": 5,
+                  "hits": 257
+                }
+              },
+              "first": {
+                "activation": {
+                  "step": 1
+                }
+              },
+              "missing": [
+                "cin_causes_carry"
+              ],
+              "status": "uncovered"
+            },
+            "inputs_sha256": "702281a844be0b5813276bc67b347459bf31d4b7b4d22dccb232579c4ddc0de4",
+            "missing": [],
+            "samples": 4096,
+            "seed": 2502,
+            "status": "sampled"
+          },
+          {
+            "counts": {
+              "activation": 2022,
+              "after": 4096,
+              "assertion_failures": 0,
+              "before": 0
+            },
+            "coverage": {
+              "carry": {
+                "first": 6,
+                "hits": 2026
+              },
+              "cin_causes_carry": {
+                "first": 831,
+                "hits": 5
+              },
+              "cin_one": {
+                "first": 1,
+                "hits": 2022
+              },
+              "cin_zero": {
+                "first": 2,
+                "hits": 2074
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 1
+              }
+            },
+            "initial_512": {
+              "counts": {
+                "activation": 266,
+                "after": 512,
+                "assertion_failures": 0,
+                "before": 0
+              },
+              "coverage": {
+                "carry": {
+                  "first": 6,
+                  "hits": 249
+                },
+                "cin_causes_carry": {
+                  "first": null,
+                  "hits": 0
+                },
+                "cin_one": {
+                  "first": 1,
+                  "hits": 266
+                },
+                "cin_zero": {
+                  "first": 2,
+                  "hits": 246
+                }
+              },
+              "first": {
+                "activation": {
+                  "step": 1
+                }
+              },
+              "missing": [
+                "cin_causes_carry"
+              ],
+              "status": "uncovered"
+            },
+            "inputs_sha256": "d92eb09134189417be17903db6e41565cc63837318c90b1c2bf65a81d2d7a339",
+            "missing": [],
+            "samples": 4096,
+            "seed": 2503,
+            "status": "sampled"
+          }
+        ],
+        "spec_sha256": "24b1035241ddc9174d751aa12cba40137a5477ccec4afd294449d3d926da7d66"
+      }
+    },
+    "AlarmPanel": {
+      "mutant": {
+        "files": {
+          "examples/imports/AlarmPanel.xdl": "bea3f5e5a36085a94961289728a79c5d5a4a9b15adeee24688bab586951d52ee",
+          "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+          "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+          "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+          "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+          "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+          "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+          "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+          "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+          "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+          "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+          "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+        },
+        "formal": {
+          "gates": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 3,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 5,
+                    "rst": 0,
+                    "thermal": 6
+                  },
+                  {
+                    "ack_power": 5,
+                    "ack_thermal": 14,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 1,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 1,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 1,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "ack_power": 11,
+                    "ack_thermal": 6,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 8,
+                    "power": 2,
+                    "rst": 0,
+                    "thermal": 9
+                  },
+                  {
+                    "ack_power": 6,
+                    "ack_thermal": 13,
+                    "power": 4,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 6,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 6,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 4,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 6,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 4,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "ack_power": 10,
+                    "ack_thermal": 1,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 6,
+                    "power": 8,
+                    "rst": 0,
+                    "thermal": 6
+                  },
+                  {
+                    "ack_power": 14,
+                    "ack_thermal": 7,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 8,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "gates"
+          },
+          "rtlil": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 8,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 4,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 12,
+                    "ack_thermal": 1,
+                    "power": 8,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 9,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 12,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 12,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 12,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "ack_power": 9,
+                    "ack_thermal": 6,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 10,
+                    "power": 7,
+                    "rst": 0,
+                    "thermal": 3
+                  },
+                  {
+                    "ack_power": 5,
+                    "ack_thermal": 3,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 10,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 4,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 4,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 4,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "ack_power": 5,
+                    "ack_thermal": 10,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 11,
+                    "power": 4,
+                    "rst": 0,
+                    "thermal": 11
+                  },
+                  {
+                    "ack_power": 3,
+                    "ack_thermal": 15,
+                    "power": 11,
+                    "rst": 0,
+                    "thermal": 4
+                  },
+                  {
+                    "ack_power": 13,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "difference": {
+                    "actual": {
+                      "power_pending": 11,
+                      "thermal_pending": 4
+                    },
+                    "expected": {
+                      "power_pending": 15,
+                      "thermal_pending": 4
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 11,
+                      "thermal_pending": 4
+                    },
+                    "expected": {
+                      "power_pending": 15,
+                      "thermal_pending": 4
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "rtlil"
+          },
+          "sv": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 1,
+                    "ack_thermal": 10,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 15,
+                    "rst": 0,
+                    "thermal": 12
+                  },
+                  {
+                    "ack_power": 3,
+                    "ack_thermal": 12,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 4
+                  },
+                  {
+                    "ack_power": 12,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 3,
+                      "thermal_pending": 4
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 3,
+                      "thermal_pending": 4
+                    },
+                    "expected": {
+                      "power_pending": 12,
+                      "thermal_pending": 4
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 3,
+                      "thermal_pending": 4
+                    },
+                    "expected": {
+                      "power_pending": 12,
+                      "thermal_pending": 4
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 3,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 15,
+                    "rst": 0,
+                    "thermal": 4
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 13,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 5
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "ack_power": 3,
+                    "ack_thermal": 1,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 1,
+                    "ack_thermal": 15,
+                    "power": 6,
+                    "rst": 0,
+                    "thermal": 14
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 10,
+                    "power": 3,
+                    "rst": 0,
+                    "thermal": 11
+                  },
+                  {
+                    "ack_power": 2,
+                    "ack_thermal": 13,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 10
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 7,
+                      "thermal_pending": 15
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 7,
+                      "thermal_pending": 15
+                    },
+                    "expected": {
+                      "power_pending": 3,
+                      "thermal_pending": 15
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 7,
+                      "thermal_pending": 15
+                    },
+                    "expected": {
+                      "power_pending": 3,
+                      "thermal_pending": 15
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "sv"
+          },
+          "v": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 4,
+                    "ack_thermal": 9,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 8,
+                    "rst": 0,
+                    "thermal": 2
+                  },
+                  {
+                    "ack_power": 13,
+                    "ack_thermal": 3,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "ack_power": 8,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 2,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 14,
+                    "ack_thermal": 1,
+                    "power": 8,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 1,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 10,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 10,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 10,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "ack_power": 1,
+                    "ack_thermal": 9,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 6,
+                    "rst": 0,
+                    "thermal": 14
+                  },
+                  {
+                    "ack_power": 13,
+                    "ack_thermal": 14,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 6,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "v"
+          }
+        },
+        "random": [
+          {
+            "counts": {
+              "activation": 352,
+              "after": 512,
+              "assertion_failures": 132,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 3,
+                "hits": 420
+              },
+              "clear": {
+                "first": 4,
+                "hits": 226
+              },
+              "raise_and_ack": {
+                "first": 3,
+                "hits": 334
+              },
+              "separate": {
+                "first": 2,
+                "hits": 450
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              },
+              "assertion": {
+                "actual": {
+                  "power_pending": 7,
+                  "thermal_pending": 7
+                },
+                "phase": "before",
+                "step": 5
+              },
+              "difference": {
+                "actual": {
+                  "power_pending": 7,
+                  "thermal_pending": 7
+                },
+                "expected": {
+                  "power_pending": 6,
+                  "thermal_pending": 7
+                },
+                "phase": "after",
+                "step": 4
+              },
+              "equivalence": {
+                "actual": {
+                  "power_pending": 7,
+                  "thermal_pending": 7
+                },
+                "expected": {
+                  "power_pending": 6,
+                  "thermal_pending": 7
+                },
+                "phase": "before",
+                "step": 5
+              }
+            },
+            "inputs_sha256": "2ffd5b28171f1df1e999c7225f5c5df727c6b1706d3ebc9bd2bbb43ad9aa0815",
+            "missing": [],
+            "prefix": [
+              {
+                "ack_power": 2,
+                "ack_thermal": 5,
+                "power": 1,
+                "rst": 1,
+                "thermal": 10
+              },
+              {
+                "ack_power": 0,
+                "ack_thermal": 11,
+                "power": 0,
+                "rst": 0,
+                "thermal": 3
+              },
+              {
+                "ack_power": 15,
+                "ack_thermal": 3,
+                "power": 3,
+                "rst": 0,
+                "thermal": 8
+              },
+              {
+                "ack_power": 7,
+                "ack_thermal": 8,
+                "power": 6,
+                "rst": 0,
+                "thermal": 7
+              },
+              {
+                "ack_power": 3,
+                "ack_thermal": 3,
+                "power": 5,
+                "rst": 0,
+                "thermal": 6
+              }
+            ],
+            "samples": 512,
+            "seed": 2501,
+            "status": "failed"
+          },
+          {
+            "counts": {
+              "activation": 340,
+              "after": 512,
+              "assertion_failures": 114,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 2,
+                "hits": 426
+              },
+              "clear": {
+                "first": 5,
+                "hits": 213
+              },
+              "raise_and_ack": {
+                "first": 2,
+                "hits": 333
+              },
+              "separate": {
+                "first": 2,
+                "hits": 441
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              },
+              "assertion": {
+                "actual": {
+                  "power_pending": 15,
+                  "thermal_pending": 9
+                },
+                "phase": "before",
+                "step": 6
+              },
+              "difference": {
+                "actual": {
+                  "power_pending": 15,
+                  "thermal_pending": 9
+                },
+                "expected": {
+                  "power_pending": 14,
+                  "thermal_pending": 9
+                },
+                "phase": "after",
+                "step": 5
+              },
+              "equivalence": {
+                "actual": {
+                  "power_pending": 15,
+                  "thermal_pending": 9
+                },
+                "expected": {
+                  "power_pending": 14,
+                  "thermal_pending": 9
+                },
+                "phase": "before",
+                "step": 6
+              }
+            },
+            "inputs_sha256": "38122d7fec09166b547c07886bcfb219971c5df8d9dac30cf287ce56103af361",
+            "missing": [],
+            "prefix": [
+              {
+                "ack_power": 2,
+                "ack_thermal": 10,
+                "power": 9,
+                "rst": 1,
+                "thermal": 1
+              },
+              {
+                "ack_power": 12,
+                "ack_thermal": 11,
+                "power": 4,
+                "rst": 0,
+                "thermal": 8
+              },
+              {
+                "ack_power": 1,
+                "ack_thermal": 14,
+                "power": 14,
+                "rst": 0,
+                "thermal": 8
+              },
+              {
+                "ack_power": 3,
+                "ack_thermal": 4,
+                "power": 15,
+                "rst": 0,
+                "thermal": 12
+              },
+              {
+                "ack_power": 13,
+                "ack_thermal": 4,
+                "power": 14,
+                "rst": 0,
+                "thermal": 1
+              },
+              {
+                "ack_power": 5,
+                "ack_thermal": 14,
+                "power": 13,
+                "rst": 0,
+                "thermal": 9
+              }
+            ],
+            "samples": 512,
+            "seed": 2502,
+            "status": "failed"
+          },
+          {
+            "counts": {
+              "activation": 362,
+              "after": 512,
+              "assertion_failures": 133,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 2,
+                "hits": 417
+              },
+              "clear": {
+                "first": 4,
+                "hits": 234
+              },
+              "raise_and_ack": {
+                "first": 2,
+                "hits": 333
+              },
+              "separate": {
+                "first": 2,
+                "hits": 458
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              },
+              "assertion": {
+                "actual": {
+                  "power_pending": 13,
+                  "thermal_pending": 15
+                },
+                "phase": "before",
+                "step": 6
+              },
+              "difference": {
+                "actual": {
+                  "power_pending": 13,
+                  "thermal_pending": 15
+                },
+                "expected": {
+                  "power_pending": 8,
+                  "thermal_pending": 15
+                },
+                "phase": "after",
+                "step": 5
+              },
+              "equivalence": {
+                "actual": {
+                  "power_pending": 13,
+                  "thermal_pending": 15
+                },
+                "expected": {
+                  "power_pending": 8,
+                  "thermal_pending": 15
+                },
+                "phase": "before",
+                "step": 6
+              }
+            },
+            "inputs_sha256": "9054f72c5481ce5515dcddec851f12734c445a4eb8ddf91f214c458e03abf076",
+            "missing": [],
+            "prefix": [
+              {
+                "ack_power": 5,
+                "ack_thermal": 8,
+                "power": 15,
+                "rst": 1,
+                "thermal": 6
+              },
+              {
+                "ack_power": 2,
+                "ack_thermal": 3,
+                "power": 3,
+                "rst": 0,
+                "thermal": 10
+              },
+              {
+                "ack_power": 12,
+                "ack_thermal": 0,
+                "power": 7,
+                "rst": 0,
+                "thermal": 10
+              },
+              {
+                "ack_power": 14,
+                "ack_thermal": 14,
+                "power": 13,
+                "rst": 0,
+                "thermal": 15
+              },
+              {
+                "ack_power": 7,
+                "ack_thermal": 0,
+                "power": 0,
+                "rst": 0,
+                "thermal": 1
+              },
+              {
+                "ack_power": 11,
+                "ack_thermal": 1,
+                "power": 15,
+                "rst": 0,
+                "thermal": 0
+              }
+            ],
+            "samples": 512,
+            "seed": 2503,
+            "status": "failed"
+          }
+        ],
+        "spec_sha256": "d2e4866fd006bcadabd863d9e56db2d63b15910bd16fce9f6e61115ae0bc9497"
+      },
+      "original": {
+        "files": {
+          "examples/imports/AlarmPanel.xdl": "e3c80b2c988c9f909d4638e2cf0608c3de7dfc8b00ca3da236ac3dbddbbaf2b9",
+          "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+          "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+          "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+          "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+          "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+          "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+          "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+          "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+          "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+          "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+          "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+        },
+        "formal": {
+          "gates": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 8,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 5,
+                    "power": 6,
+                    "rst": 0,
+                    "thermal": 3
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 15,
+                    "power": 4,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 9,
+                    "ack_thermal": 15,
+                    "power": 4,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "gates"
+          },
+          "rtlil": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 4,
+                    "ack_thermal": 12,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 5,
+                    "power": 9,
+                    "rst": 0,
+                    "thermal": 10
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 15,
+                    "power": 9,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 6,
+                    "ack_thermal": 15,
+                    "power": 9,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "rtlil"
+          },
+          "sv": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 1,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 13,
+                    "ack_thermal": 8,
+                    "power": 15,
+                    "rst": 0,
+                    "thermal": 14
+                  },
+                  {
+                    "ack_power": 11,
+                    "ack_thermal": 15,
+                    "power": 4,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 5,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "sv"
+          },
+          "v": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 1,
+                    "ack_thermal": 1,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 1
+                  },
+                  {
+                    "ack_power": 13,
+                    "ack_thermal": 11,
+                    "power": 15,
+                    "rst": 0,
+                    "thermal": 14
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 12,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "v"
+          }
+        },
+        "random": [
+          {
+            "counts": {
+              "activation": 344,
+              "after": 512,
+              "assertion_failures": 0,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 3,
+                "hits": 420
+              },
+              "clear": {
+                "first": 4,
+                "hits": 226
+              },
+              "raise_and_ack": {
+                "first": 3,
+                "hits": 334
+              },
+              "separate": {
+                "first": 2,
+                "hits": 450
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              }
+            },
+            "inputs_sha256": "2ffd5b28171f1df1e999c7225f5c5df727c6b1706d3ebc9bd2bbb43ad9aa0815",
+            "missing": [],
+            "samples": 512,
+            "seed": 2501,
+            "status": "sampled"
+          },
+          {
+            "counts": {
+              "activation": 338,
+              "after": 512,
+              "assertion_failures": 0,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 2,
+                "hits": 426
+              },
+              "clear": {
+                "first": 5,
+                "hits": 209
+              },
+              "raise_and_ack": {
+                "first": 2,
+                "hits": 333
+              },
+              "separate": {
+                "first": 2,
+                "hits": 441
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              }
+            },
+            "inputs_sha256": "38122d7fec09166b547c07886bcfb219971c5df8d9dac30cf287ce56103af361",
+            "missing": [],
+            "samples": 512,
+            "seed": 2502,
+            "status": "sampled"
+          },
+          {
+            "counts": {
+              "activation": 351,
+              "after": 512,
+              "assertion_failures": 0,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 2,
+                "hits": 417
+              },
+              "clear": {
+                "first": 4,
+                "hits": 233
+              },
+              "raise_and_ack": {
+                "first": 2,
+                "hits": 333
+              },
+              "separate": {
+                "first": 2,
+                "hits": 458
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              }
+            },
+            "inputs_sha256": "9054f72c5481ce5515dcddec851f12734c445a4eb8ddf91f214c458e03abf076",
+            "missing": [],
+            "samples": 512,
+            "seed": 2503,
+            "status": "sampled"
+          }
+        ],
+        "spec_sha256": "d2e4866fd006bcadabd863d9e56db2d63b15910bd16fce9f6e61115ae0bc9497"
+      }
+    },
+    "AlarmPanel.logical": {
+      "mutant": {
+        "files": {
+          "examples/imports/AlarmPanel.xdl": "973dd3ea6a2d3aa17e36fc67e3e82c799b0b79113766f50ff60c7ec6073145f8",
+          "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+          "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+          "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+          "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+          "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+          "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+          "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+          "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+          "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+          "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+          "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+        },
+        "formal": {
+          "gates": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 3,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 5,
+                    "rst": 0,
+                    "thermal": 6
+                  },
+                  {
+                    "ack_power": 5,
+                    "ack_thermal": 14,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 1,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 1,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 1,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "ack_power": 11,
+                    "ack_thermal": 6,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 8,
+                    "power": 2,
+                    "rst": 0,
+                    "thermal": 9
+                  },
+                  {
+                    "ack_power": 6,
+                    "ack_thermal": 13,
+                    "power": 4,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 6,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 6,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 4,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 6,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 4,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "ack_power": 10,
+                    "ack_thermal": 1,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 6,
+                    "power": 8,
+                    "rst": 0,
+                    "thermal": 6
+                  },
+                  {
+                    "ack_power": 14,
+                    "ack_thermal": 7,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 8,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "gates"
+          },
+          "rtlil": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 8,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 4,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 12,
+                    "ack_thermal": 1,
+                    "power": 8,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 9,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 12,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 12,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 12,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "ack_power": 9,
+                    "ack_thermal": 6,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 10,
+                    "power": 7,
+                    "rst": 0,
+                    "thermal": 3
+                  },
+                  {
+                    "ack_power": 5,
+                    "ack_thermal": 3,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 10,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 4,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 4,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 4,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "ack_power": 5,
+                    "ack_thermal": 10,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 11,
+                    "power": 4,
+                    "rst": 0,
+                    "thermal": 11
+                  },
+                  {
+                    "ack_power": 3,
+                    "ack_thermal": 15,
+                    "power": 11,
+                    "rst": 0,
+                    "thermal": 4
+                  },
+                  {
+                    "ack_power": 13,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "difference": {
+                    "actual": {
+                      "power_pending": 11,
+                      "thermal_pending": 4
+                    },
+                    "expected": {
+                      "power_pending": 15,
+                      "thermal_pending": 4
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 11,
+                      "thermal_pending": 4
+                    },
+                    "expected": {
+                      "power_pending": 15,
+                      "thermal_pending": 4
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "rtlil"
+          },
+          "sv": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 1,
+                    "ack_thermal": 10,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 15,
+                    "rst": 0,
+                    "thermal": 12
+                  },
+                  {
+                    "ack_power": 3,
+                    "ack_thermal": 12,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 4
+                  },
+                  {
+                    "ack_power": 12,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 3,
+                      "thermal_pending": 4
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 3,
+                      "thermal_pending": 4
+                    },
+                    "expected": {
+                      "power_pending": 12,
+                      "thermal_pending": 4
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 3,
+                      "thermal_pending": 4
+                    },
+                    "expected": {
+                      "power_pending": 12,
+                      "thermal_pending": 4
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 3,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 15,
+                    "rst": 0,
+                    "thermal": 4
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 13,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 5
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "ack_power": 3,
+                    "ack_thermal": 1,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 1,
+                    "ack_thermal": 15,
+                    "power": 6,
+                    "rst": 0,
+                    "thermal": 14
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 10,
+                    "power": 3,
+                    "rst": 0,
+                    "thermal": 11
+                  },
+                  {
+                    "ack_power": 2,
+                    "ack_thermal": 13,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 10
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 7,
+                      "thermal_pending": 15
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 7,
+                      "thermal_pending": 15
+                    },
+                    "expected": {
+                      "power_pending": 3,
+                      "thermal_pending": 15
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 7,
+                      "thermal_pending": 15
+                    },
+                    "expected": {
+                      "power_pending": 3,
+                      "thermal_pending": 15
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "sv"
+          },
+          "v": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 4,
+                    "ack_thermal": 9,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 8,
+                    "rst": 0,
+                    "thermal": 2
+                  },
+                  {
+                    "ack_power": 13,
+                    "ack_thermal": 3,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "ack_power": 8,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 2,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 14,
+                    "ack_thermal": 1,
+                    "power": 8,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 1,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "power_pending": 10,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 10,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 10,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 8,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "ack_power": 1,
+                    "ack_thermal": 9,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 15,
+                    "power": 6,
+                    "rst": 0,
+                    "thermal": 14
+                  },
+                  {
+                    "ack_power": 13,
+                    "ack_thermal": 14,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 6,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "power_pending": 0,
+                      "thermal_pending": 0
+                    },
+                    "expected": {
+                      "power_pending": 2,
+                      "thermal_pending": 0
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "v"
+          }
+        },
+        "key": "platform.alerts",
+        "random": [
+          {
+            "counts": {
+              "activation": 352,
+              "after": 512,
+              "assertion_failures": 132,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 3,
+                "hits": 420
+              },
+              "clear": {
+                "first": 4,
+                "hits": 226
+              },
+              "raise_and_ack": {
+                "first": 3,
+                "hits": 334
+              },
+              "separate": {
+                "first": 2,
+                "hits": 450
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              },
+              "assertion": {
+                "actual": {
+                  "power_pending": 7,
+                  "thermal_pending": 7
+                },
+                "phase": "before",
+                "step": 5
+              },
+              "difference": {
+                "actual": {
+                  "power_pending": 7,
+                  "thermal_pending": 7
+                },
+                "expected": {
+                  "power_pending": 6,
+                  "thermal_pending": 7
+                },
+                "phase": "after",
+                "step": 4
+              },
+              "equivalence": {
+                "actual": {
+                  "power_pending": 7,
+                  "thermal_pending": 7
+                },
+                "expected": {
+                  "power_pending": 6,
+                  "thermal_pending": 7
+                },
+                "phase": "before",
+                "step": 5
+              }
+            },
+            "inputs_sha256": "2ffd5b28171f1df1e999c7225f5c5df727c6b1706d3ebc9bd2bbb43ad9aa0815",
+            "missing": [],
+            "prefix": [
+              {
+                "ack_power": 2,
+                "ack_thermal": 5,
+                "power": 1,
+                "rst": 1,
+                "thermal": 10
+              },
+              {
+                "ack_power": 0,
+                "ack_thermal": 11,
+                "power": 0,
+                "rst": 0,
+                "thermal": 3
+              },
+              {
+                "ack_power": 15,
+                "ack_thermal": 3,
+                "power": 3,
+                "rst": 0,
+                "thermal": 8
+              },
+              {
+                "ack_power": 7,
+                "ack_thermal": 8,
+                "power": 6,
+                "rst": 0,
+                "thermal": 7
+              },
+              {
+                "ack_power": 3,
+                "ack_thermal": 3,
+                "power": 5,
+                "rst": 0,
+                "thermal": 6
+              }
+            ],
+            "samples": 512,
+            "seed": 2501,
+            "status": "failed"
+          },
+          {
+            "counts": {
+              "activation": 340,
+              "after": 512,
+              "assertion_failures": 114,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 2,
+                "hits": 426
+              },
+              "clear": {
+                "first": 5,
+                "hits": 213
+              },
+              "raise_and_ack": {
+                "first": 2,
+                "hits": 333
+              },
+              "separate": {
+                "first": 2,
+                "hits": 441
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              },
+              "assertion": {
+                "actual": {
+                  "power_pending": 15,
+                  "thermal_pending": 9
+                },
+                "phase": "before",
+                "step": 6
+              },
+              "difference": {
+                "actual": {
+                  "power_pending": 15,
+                  "thermal_pending": 9
+                },
+                "expected": {
+                  "power_pending": 14,
+                  "thermal_pending": 9
+                },
+                "phase": "after",
+                "step": 5
+              },
+              "equivalence": {
+                "actual": {
+                  "power_pending": 15,
+                  "thermal_pending": 9
+                },
+                "expected": {
+                  "power_pending": 14,
+                  "thermal_pending": 9
+                },
+                "phase": "before",
+                "step": 6
+              }
+            },
+            "inputs_sha256": "38122d7fec09166b547c07886bcfb219971c5df8d9dac30cf287ce56103af361",
+            "missing": [],
+            "prefix": [
+              {
+                "ack_power": 2,
+                "ack_thermal": 10,
+                "power": 9,
+                "rst": 1,
+                "thermal": 1
+              },
+              {
+                "ack_power": 12,
+                "ack_thermal": 11,
+                "power": 4,
+                "rst": 0,
+                "thermal": 8
+              },
+              {
+                "ack_power": 1,
+                "ack_thermal": 14,
+                "power": 14,
+                "rst": 0,
+                "thermal": 8
+              },
+              {
+                "ack_power": 3,
+                "ack_thermal": 4,
+                "power": 15,
+                "rst": 0,
+                "thermal": 12
+              },
+              {
+                "ack_power": 13,
+                "ack_thermal": 4,
+                "power": 14,
+                "rst": 0,
+                "thermal": 1
+              },
+              {
+                "ack_power": 5,
+                "ack_thermal": 14,
+                "power": 13,
+                "rst": 0,
+                "thermal": 9
+              }
+            ],
+            "samples": 512,
+            "seed": 2502,
+            "status": "failed"
+          },
+          {
+            "counts": {
+              "activation": 362,
+              "after": 512,
+              "assertion_failures": 133,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 2,
+                "hits": 417
+              },
+              "clear": {
+                "first": 4,
+                "hits": 234
+              },
+              "raise_and_ack": {
+                "first": 2,
+                "hits": 333
+              },
+              "separate": {
+                "first": 2,
+                "hits": 458
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              },
+              "assertion": {
+                "actual": {
+                  "power_pending": 13,
+                  "thermal_pending": 15
+                },
+                "phase": "before",
+                "step": 6
+              },
+              "difference": {
+                "actual": {
+                  "power_pending": 13,
+                  "thermal_pending": 15
+                },
+                "expected": {
+                  "power_pending": 8,
+                  "thermal_pending": 15
+                },
+                "phase": "after",
+                "step": 5
+              },
+              "equivalence": {
+                "actual": {
+                  "power_pending": 13,
+                  "thermal_pending": 15
+                },
+                "expected": {
+                  "power_pending": 8,
+                  "thermal_pending": 15
+                },
+                "phase": "before",
+                "step": 6
+              }
+            },
+            "inputs_sha256": "9054f72c5481ce5515dcddec851f12734c445a4eb8ddf91f214c458e03abf076",
+            "missing": [],
+            "prefix": [
+              {
+                "ack_power": 5,
+                "ack_thermal": 8,
+                "power": 15,
+                "rst": 1,
+                "thermal": 6
+              },
+              {
+                "ack_power": 2,
+                "ack_thermal": 3,
+                "power": 3,
+                "rst": 0,
+                "thermal": 10
+              },
+              {
+                "ack_power": 12,
+                "ack_thermal": 0,
+                "power": 7,
+                "rst": 0,
+                "thermal": 10
+              },
+              {
+                "ack_power": 14,
+                "ack_thermal": 14,
+                "power": 13,
+                "rst": 0,
+                "thermal": 15
+              },
+              {
+                "ack_power": 7,
+                "ack_thermal": 0,
+                "power": 0,
+                "rst": 0,
+                "thermal": 1
+              },
+              {
+                "ack_power": 11,
+                "ack_thermal": 1,
+                "power": 15,
+                "rst": 0,
+                "thermal": 0
+              }
+            ],
+            "samples": 512,
+            "seed": 2503,
+            "status": "failed"
+          }
+        ],
+        "spec_sha256": "d2e4866fd006bcadabd863d9e56db2d63b15910bd16fce9f6e61115ae0bc9497",
+        "unbound": "E_IMPORT"
+      },
+      "original": {
+        "files": {
+          "examples/imports/AlarmPanel.xdl": "87915535d749fd00f2e6d3f1cbfbbf3596242790ef645d0e2fa06488638b2b5c",
+          "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+          "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+          "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+          "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+          "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+          "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+          "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+          "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+          "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+          "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+          "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+        },
+        "formal": {
+          "gates": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 8,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 5,
+                    "power": 6,
+                    "rst": 0,
+                    "thermal": 3
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 15,
+                    "power": 4,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 9,
+                    "ack_thermal": 15,
+                    "power": 4,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "gates"
+          },
+          "rtlil": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 4,
+                    "ack_thermal": 12,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 5,
+                    "power": 9,
+                    "rst": 0,
+                    "thermal": 10
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 15,
+                    "power": 9,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 6,
+                    "ack_thermal": 15,
+                    "power": 9,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "rtlil"
+          },
+          "sv": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 0,
+                    "ack_thermal": 1,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 13,
+                    "ack_thermal": 8,
+                    "power": 15,
+                    "rst": 0,
+                    "thermal": 14
+                  },
+                  {
+                    "ack_power": 11,
+                    "ack_thermal": 15,
+                    "power": 4,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 5,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "sv"
+          },
+          "v": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "ack_power": 1,
+                    "ack_thermal": 1,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 1
+                  },
+                  {
+                    "ack_power": 13,
+                    "ack_thermal": 11,
+                    "power": 15,
+                    "rst": 0,
+                    "thermal": 14
+                  },
+                  {
+                    "ack_power": 15,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 0,
+                    "thermal": 0
+                  },
+                  {
+                    "ack_power": 12,
+                    "ack_thermal": 15,
+                    "power": 0,
+                    "rst": 1,
+                    "thermal": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "AlarmPanel",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "v"
+          }
+        },
+        "key": "platform.alerts",
+        "random": [
+          {
+            "counts": {
+              "activation": 344,
+              "after": 512,
+              "assertion_failures": 0,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 3,
+                "hits": 420
+              },
+              "clear": {
+                "first": 4,
+                "hits": 226
+              },
+              "raise_and_ack": {
+                "first": 3,
+                "hits": 334
+              },
+              "separate": {
+                "first": 2,
+                "hits": 450
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              }
+            },
+            "inputs_sha256": "2ffd5b28171f1df1e999c7225f5c5df727c6b1706d3ebc9bd2bbb43ad9aa0815",
+            "missing": [],
+            "samples": 512,
+            "seed": 2501,
+            "status": "sampled"
+          },
+          {
+            "counts": {
+              "activation": 338,
+              "after": 512,
+              "assertion_failures": 0,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 2,
+                "hits": 426
+              },
+              "clear": {
+                "first": 5,
+                "hits": 209
+              },
+              "raise_and_ack": {
+                "first": 2,
+                "hits": 333
+              },
+              "separate": {
+                "first": 2,
+                "hits": 441
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              }
+            },
+            "inputs_sha256": "38122d7fec09166b547c07886bcfb219971c5df8d9dac30cf287ce56103af361",
+            "missing": [],
+            "samples": 512,
+            "seed": 2502,
+            "status": "sampled"
+          },
+          {
+            "counts": {
+              "activation": 351,
+              "after": 512,
+              "assertion_failures": 0,
+              "before": 511
+            },
+            "coverage": {
+              "both": {
+                "first": 2,
+                "hits": 417
+              },
+              "clear": {
+                "first": 4,
+                "hits": 233
+              },
+              "raise_and_ack": {
+                "first": 2,
+                "hits": 333
+              },
+              "separate": {
+                "first": 2,
+                "hits": 458
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              }
+            },
+            "inputs_sha256": "9054f72c5481ce5515dcddec851f12734c445a4eb8ddf91f214c458e03abf076",
+            "missing": [],
+            "samples": 512,
+            "seed": 2503,
+            "status": "sampled"
+          }
+        ],
+        "spec_sha256": "d2e4866fd006bcadabd863d9e56db2d63b15910bd16fce9f6e61115ae0bc9497",
+        "unbound": "E_IMPORT"
+      }
+    },
+    "Elastic": {
+      "mutant": {
+        "files": {
+          "examples/elastic/next.xdl": "7afa4b9dbb9633246a9b67744d414028138e9a1f6f8f1f360d84e720eb1c7a68"
+        },
+        "formal": {
+          "gates": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 255,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 255,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 255,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 255,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 251,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 251,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 251,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 251,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 127,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 127,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 127,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 127,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "Elastic",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "gates"
+          },
+          "rtlil": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 127,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 127,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 127,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 127,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 223,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 223,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 223,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 223,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 255,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 255,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 255,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 255,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "Elastic",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "rtlil"
+          },
+          "sv": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 247,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 191,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 191,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 191,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 191,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 247,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "Elastic",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "sv"
+          },
+          "v": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 247,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 191,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 191,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 191,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 191,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              },
+              "equivalence": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 247,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  },
+                  "assertion": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  },
+                  "difference": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 0,
+                      "valid_out": 1
+                    },
+                    "phase": "after",
+                    "step": 3
+                  },
+                  "equivalence": {
+                    "actual": {
+                      "data_out": 247,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "expected": {
+                      "data_out": 0,
+                      "ready_in": 1,
+                      "valid_out": 1
+                    },
+                    "phase": "before",
+                    "step": 4
+                  }
+                },
+                "status": "counterexample",
+                "step": 4
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "Elastic",
+            "reset": "rst",
+            "status": "counterexample",
+            "target": "v"
+          }
+        },
+        "random": [
+          {
+            "counts": {
+              "activation": 115,
+              "after": 512,
+              "assertion_failures": 54,
+              "before": 511
+            },
+            "coverage": {
+              "drain": {
+                "first": 7,
+                "hits": 79
+              },
+              "fill": {
+                "first": 4,
+                "hits": 94
+              },
+              "replace": {
+                "first": 5,
+                "hits": 66
+              },
+              "reset_occupied": {
+                "first": 43,
+                "hits": 14
+              },
+              "stall": {
+                "first": 6,
+                "hits": 115
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 7
+              },
+              "assertion": {
+                "actual": {
+                  "data_out": 16,
+                  "ready_in": 1,
+                  "valid_out": 1
+                },
+                "phase": "before",
+                "step": 32
+              },
+              "difference": {
+                "actual": {
+                  "data_out": 16,
+                  "ready_in": 0,
+                  "valid_out": 1
+                },
+                "expected": {
+                  "data_out": 72,
+                  "ready_in": 0,
+                  "valid_out": 1
+                },
+                "phase": "after",
+                "step": 31
+              },
+              "equivalence": {
+                "actual": {
+                  "data_out": 16,
+                  "ready_in": 1,
+                  "valid_out": 1
+                },
+                "expected": {
+                  "data_out": 72,
+                  "ready_in": 1,
+                  "valid_out": 1
+                },
+                "phase": "before",
+                "step": 32
+              }
+            },
+            "inputs_sha256": "61505adf876d4ddbe26d192632a456984e70d3bbb6b1899f48cb81996bca0db5",
+            "missing": [],
+            "prefix": [
+              {
+                "data_in": 45,
+                "ready_out": 0,
+                "rst": 1,
+                "valid_in": 0
+              },
+              {
+                "data_in": 161,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 56,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 193,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 121,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 112,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 93,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 21,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 73,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 246,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 125,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 229,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 6,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 213,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 51,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 11,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 8,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 118,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 47,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 96,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 193,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 237,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 211,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 31,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 122,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 66,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 196,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 29,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 183,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 72,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 16,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 200,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              }
+            ],
+            "samples": 512,
+            "seed": 2501,
+            "status": "failed"
+          },
+          {
+            "counts": {
+              "activation": 131,
+              "after": 512,
+              "assertion_failures": 61,
+              "before": 511
+            },
+            "coverage": {
+              "drain": {
+                "first": 9,
+                "hits": 84
+              },
+              "fill": {
+                "first": 3,
+                "hits": 97
+              },
+              "replace": {
+                "first": 6,
+                "hits": 69
+              },
+              "reset_occupied": {
+                "first": 36,
+                "hits": 13
+              },
+              "stall": {
+                "first": 4,
+                "hits": 131
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              },
+              "assertion": {
+                "actual": {
+                  "data_out": 57,
+                  "ready_in": 0,
+                  "valid_out": 1
+                },
+                "phase": "before",
+                "step": 5
+              },
+              "difference": {
+                "actual": {
+                  "data_out": 57,
+                  "ready_in": 0,
+                  "valid_out": 1
+                },
+                "expected": {
+                  "data_out": 142,
+                  "ready_in": 0,
+                  "valid_out": 1
+                },
+                "phase": "after",
+                "step": 4
+              },
+              "equivalence": {
+                "actual": {
+                  "data_out": 57,
+                  "ready_in": 0,
+                  "valid_out": 1
+                },
+                "expected": {
+                  "data_out": 142,
+                  "ready_in": 0,
+                  "valid_out": 1
+                },
+                "phase": "before",
+                "step": 5
+              }
+            },
+            "inputs_sha256": "d32ba93f7ac4c6d38aa95fdbf73c6e5899d2653549e1f0e878a4d64b473d7b7c",
+            "missing": [],
+            "prefix": [
+              {
+                "data_in": 36,
+                "ready_out": 1,
+                "rst": 1,
+                "valid_in": 1
+              },
+              {
+                "data_in": 23,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 142,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 57,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 213,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              }
+            ],
+            "samples": 512,
+            "seed": 2502,
+            "status": "failed"
+          },
+          {
+            "counts": {
+              "activation": 138,
+              "after": 512,
+              "assertion_failures": 56,
+              "before": 511
+            },
+            "coverage": {
+              "drain": {
+                "first": 8,
+                "hits": 79
+              },
+              "fill": {
+                "first": 4,
+                "hits": 89
+              },
+              "replace": {
+                "first": 13,
+                "hits": 77
+              },
+              "reset_occupied": {
+                "first": 5,
+                "hits": 9
+              },
+              "stall": {
+                "first": 7,
+                "hits": 139
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 8
+              },
+              "assertion": {
+                "actual": {
+                  "data_out": 130,
+                  "ready_in": 1,
+                  "valid_out": 1
+                },
+                "phase": "before",
+                "step": 8
+              },
+              "difference": {
+                "actual": {
+                  "data_out": 130,
+                  "ready_in": 0,
+                  "valid_out": 1
+                },
+                "expected": {
+                  "data_out": 22,
+                  "ready_in": 0,
+                  "valid_out": 1
+                },
+                "phase": "after",
+                "step": 7
+              },
+              "equivalence": {
+                "actual": {
+                  "data_out": 130,
+                  "ready_in": 1,
+                  "valid_out": 1
+                },
+                "expected": {
+                  "data_out": 22,
+                  "ready_in": 1,
+                  "valid_out": 1
+                },
+                "phase": "before",
+                "step": 8
+              }
+            },
+            "inputs_sha256": "274b8340835a93bdc584f258cef97f348ad51e35d59f4f0ed506dc3315056b25",
+            "missing": [],
+            "prefix": [
+              {
+                "data_in": 80,
+                "ready_out": 1,
+                "rst": 1,
+                "valid_in": 1
+              },
+              {
+                "data_in": 100,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 0
+              },
+              {
+                "data_in": 125,
+                "ready_out": 1,
+                "rst": 1,
+                "valid_in": 0
+              },
+              {
+                "data_in": 19,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 119,
+                "ready_out": 0,
+                "rst": 1,
+                "valid_in": 0
+              },
+              {
+                "data_in": 22,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 130,
+                "ready_out": 0,
+                "rst": 0,
+                "valid_in": 1
+              },
+              {
+                "data_in": 209,
+                "ready_out": 1,
+                "rst": 0,
+                "valid_in": 0
+              }
+            ],
+            "samples": 512,
+            "seed": 2503,
+            "status": "failed"
+          }
+        ],
+        "spec_sha256": "f1ded94b64ca27d1447fd6ae0b8161809949b81f0d496ecf33596b8552bcc7b8"
+      },
+      "original": {
+        "files": {
+          "examples/elastic/next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+        },
+        "formal": {
+          "gates": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 165,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "Elastic",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "gates"
+          },
+          "rtlil": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 233,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "Elastic",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "rtlil"
+          },
+          "sv": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 64,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "Elastic",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "sv"
+          },
+          "v": {
+            "checks": {
+              "activation": {
+                "inputs": [
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 64,
+                    "ready_out": 1,
+                    "rst": 0,
+                    "valid_in": 1
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 0,
+                    "rst": 0,
+                    "valid_in": 0
+                  },
+                  {
+                    "data_in": 0,
+                    "ready_out": 1,
+                    "rst": 1,
+                    "valid_in": 0
+                  }
+                ],
+                "replay": {
+                  "activation": {
+                    "step": 4
+                  }
+                },
+                "status": "reached",
+                "step": 4
+              },
+              "assertion": {
+                "status": "bounded"
+              },
+              "equivalence": {
+                "status": "bounded"
+              }
+            },
+            "first": 2,
+            "last": 8,
+            "module": "Elastic",
+            "reset": "rst",
+            "status": "bounded",
+            "target": "v"
+          }
+        },
+        "random": [
+          {
+            "counts": {
+              "activation": 115,
+              "after": 512,
+              "assertion_failures": 0,
+              "before": 511
+            },
+            "coverage": {
+              "drain": {
+                "first": 7,
+                "hits": 79
+              },
+              "fill": {
+                "first": 4,
+                "hits": 94
+              },
+              "replace": {
+                "first": 5,
+                "hits": 66
+              },
+              "reset_occupied": {
+                "first": 43,
+                "hits": 14
+              },
+              "stall": {
+                "first": 6,
+                "hits": 115
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 7
+              }
+            },
+            "inputs_sha256": "61505adf876d4ddbe26d192632a456984e70d3bbb6b1899f48cb81996bca0db5",
+            "missing": [],
+            "samples": 512,
+            "seed": 2501,
+            "status": "sampled"
+          },
+          {
+            "counts": {
+              "activation": 131,
+              "after": 512,
+              "assertion_failures": 0,
+              "before": 511
+            },
+            "coverage": {
+              "drain": {
+                "first": 9,
+                "hits": 84
+              },
+              "fill": {
+                "first": 3,
+                "hits": 97
+              },
+              "replace": {
+                "first": 6,
+                "hits": 69
+              },
+              "reset_occupied": {
+                "first": 36,
+                "hits": 13
+              },
+              "stall": {
+                "first": 4,
+                "hits": 131
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 5
+              }
+            },
+            "inputs_sha256": "d32ba93f7ac4c6d38aa95fdbf73c6e5899d2653549e1f0e878a4d64b473d7b7c",
+            "missing": [],
+            "samples": 512,
+            "seed": 2502,
+            "status": "sampled"
+          },
+          {
+            "counts": {
+              "activation": 138,
+              "after": 512,
+              "assertion_failures": 0,
+              "before": 511
+            },
+            "coverage": {
+              "drain": {
+                "first": 8,
+                "hits": 79
+              },
+              "fill": {
+                "first": 4,
+                "hits": 89
+              },
+              "replace": {
+                "first": 13,
+                "hits": 77
+              },
+              "reset_occupied": {
+                "first": 5,
+                "hits": 9
+              },
+              "stall": {
+                "first": 7,
+                "hits": 139
+              }
+            },
+            "first": {
+              "activation": {
+                "step": 8
+              }
+            },
+            "inputs_sha256": "274b8340835a93bdc584f258cef97f348ad51e35d59f4f0ed506dc3315056b25",
+            "missing": [],
+            "samples": 512,
+            "seed": 2503,
+            "status": "sampled"
+          }
+        ],
+        "spec_sha256": "f1ded94b64ca27d1447fd6ae0b8161809949b81f0d496ecf33596b8552bcc7b8"
+      }
+    }
+  },
+  "python": "3.14.4",
+  "yosys": {
+    "sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
