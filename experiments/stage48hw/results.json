@@ -1,0 +1,1456 @@
+{
+  "cases": {
+    "Distance_W129_K8/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 2432,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 2432,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 2432,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 2432,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "experiments/stage48hw/Distance.xdl:2:8: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 15)"
+      },
+      "first": null,
+      "nodes": 166,
+      "outputs": {
+        "gates": "d512a81d5fd296acae914f5cf624c684106a235079cd6eeadf12decf2d94b569",
+        "rtlil": "120df1a035076837abe7c80360e096f68f98dbbe3a88d47b5784154f101a4fac",
+        "sv": "2bac11995f1a80b125aa8f58c1c92b03893efba1af6dea398e2f9ec59efd8e50",
+        "v": "367f326057727a575556c627e1d47d4176be130f6b4fba0fa368b0b6b1d78760"
+      },
+      "samples": 72,
+      "vectors": "b555e5e18c11ca6fe7831cb028279d97edadc2747d79d4ae7dfeb5b6f6fbf733"
+    },
+    "Distance_W17_K1/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 34,
+          "depth": 1,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 34,
+          "depth": 1,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 34,
+          "depth": 1,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 34,
+          "depth": 1,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 34,
+      "outputs": {
+        "gates": "acf83ea2bb0cd69cc6ad53bd84ecf23d64108e8bb098d4a19cfedc5a2bfc950d",
+        "rtlil": "075aa7a2a10d359a51c1d07c20a5b738febb62fb8cbbd5e02443a2886c4ba8b1",
+        "sv": "bfcf1d3783924692c60d0690ba764385281c42406d861e49fd3b70d4df8a1253",
+        "v": "5429a5ca97903e4252bda7ef4dc301fb1437c8538e27e2ca94e8106dd296a495"
+      },
+      "samples": 24,
+      "vectors": "d17b83f62ea2e39d091f8d4a71bb137118868e262346ce2fd8aec87aca4bd6aa"
+    },
+    "Distance_W17_K129/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 381,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 381,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 381,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 381,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "experiments/stage48hw/Distance.xdl:2:29: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 35)"
+      },
+      "first": null,
+      "nodes": 118,
+      "outputs": {
+        "gates": "3617bb0880eec240d294d19c5099b31ab2337c2848ff2cadccd1cd6aedfe6e13",
+        "rtlil": "7ff2d006bf5bc1ea3827cb221f2758bf7f0840cc6f5df114575897c93b977863",
+        "sv": "be0cf92983f6d79056f3b66ff84ac28081722e26d57c5b03ca8a87ce591d3dcd",
+        "v": "64286ba90480b83e48a3f995ab12aba9e255dbd6ad13097123ebe02622302d66"
+      },
+      "samples": 96,
+      "vectors": "b8ec6c1a0b800379b561229ef7db5eb61f6d7a01fe862b635f0dd26a1af80ed3"
+    },
+    "Distance_W17_K257/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 509,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 509,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 509,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 509,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "experiments/stage48hw/Distance.xdl:2:29: E_TARGET: LLVM ORC supports values up to 128 bits, got 257 bits (end column 35)"
+      },
+      "first": null,
+      "nodes": 118,
+      "outputs": {
+        "gates": "45f5ed608701fe4f6abf004e1273720a02d3732483043b7ef40db8850296f4a2",
+        "rtlil": "52e66591a6cf677362b075dfbc461a5b2d5a2cdd9f9ceaf46c837bae49bb9d06",
+        "sv": "ce4b923bc63d0ee5868f4d62ea122198086882d71b83443270fac920ddfe6c23",
+        "v": "f6f2e18a954e71d48a2c2777662f2cbddb441cade3ae81c9c6477652239f3bef"
+      },
+      "samples": 96,
+      "vectors": "2bfce62c2d1ec8a31c4ef0007559948c82baa477a91bdb368a7a6d2b510a6094"
+    },
+    "Distance_W17_K5/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 106,
+      "outputs": {
+        "gates": "c2b64d3ffa70a059e82696f226189fa08941acb651fe7e812f70bae8f29c47cb",
+        "rtlil": "0867d9f9ff8a0088a00d99c3dfb22baadfd3925bfff8e08d9358308b27cb952d",
+        "sv": "3de2055b53285e906ca12e730734854528b35640c7be3c973f09c15898012d70",
+        "v": "a7c12b41b0dab3ae6307a34134838df557fe50bc42c8380529cab7d715a179d9"
+      },
+      "samples": 72,
+      "vectors": "fcb80fde3ee47186fbaf68576a801d91ff6abfaae9f5ef657deae508c5764af5"
+    },
+    "Distance_W17_K5/library": {
+      "cost": {
+        "gates": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "baseline": "passed",
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 157,
+      "outputs": {
+        "gates": "9f2d792d76fd4577cafd127e82e471941029d74b7d6ab827c7badf8653f03b9e",
+        "rtlil": "9ec490b1a95184d41eb18bcec7a5e09d8bc307f57237d564ec648c1cd6c4a846",
+        "sv": "17277ba2aadb7afbec2e0115a251137964fc9a1232f1dd4c22dfc018f59c7237",
+        "v": "a219b083102fd36ec2796b283b7c82a4549442528f48633b2a124c8da3f0e764"
+      },
+      "samples": 72,
+      "vectors": "fcb80fde3ee47186fbaf68576a801d91ff6abfaae9f5ef657deae508c5764af5"
+    },
+    "Distance_W17_K65/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 317,
+          "depth": 7,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 317,
+          "depth": 7,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 317,
+          "depth": 7,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 317,
+          "depth": 7,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 118,
+      "outputs": {
+        "gates": "a7ed101aa7af8cadc84460630ba8be31f4babe6baf91608623f20862f6aadd13",
+        "rtlil": "689bccbf3b9c64e31a496c9d3707b7987d4fb0e806aa2507a2ce0fee5705bc08",
+        "sv": "d10aee9191db56f8af75b1cb4bdf710caf057740c0d45486193a5e286c877fc8",
+        "v": "2604d077fdadf918fd1940f90fbefcee418c785de2bef877f48a19f6cda760e4"
+      },
+      "samples": 96,
+      "vectors": "7cec1eb13a15f32e82e39e749fd240f7ea5a08eebdc33aa2845a062a08cd105b"
+    },
+    "Distance_W17_K65/mask": {
+      "cost": {
+        "gates": {
+          "combinational": 300,
+          "depth": 7,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 300,
+          "depth": 7,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 300,
+          "depth": 7,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 300,
+          "depth": 7,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        14,
+        "after",
+        "left",
+        0,
+        1
+      ],
+      "nodes": 116,
+      "outputs": {
+        "gates": "9ef4b56031d0ad4810af6cbbfeb31b2a38b01bfc2e7f73164bc3fb412a22fb3f",
+        "rtlil": "9eab99281e5e73be4f8a68669078667181f5a100fe9c266bdbe11c994774739f",
+        "sv": "6c6babea65f57ce583ea36e8e792d6c7b8bb2e15c7638d464c996172fbd5e557",
+        "v": "138746ee0672aaee5fb62263865d0f537328fb7ffcd94553c24d1e02a8e92e53"
+      },
+      "samples": 96,
+      "vectors": "7cec1eb13a15f32e82e39e749fd240f7ea5a08eebdc33aa2845a062a08cd105b"
+    },
+    "Distance_W1_K1/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 23,
+      "outputs": {
+        "gates": "97c08e4a3bd6646a03bf08ea2bcf897c4ed0351f03fc0d1ae32f1289c2663f12",
+        "rtlil": "39da7d3c4c798a07fb9f0a1c0aa62912c2ed643ae53f62bf9d4a99e8e96143a1",
+        "sv": "1e9c7f19ce0ddb30b2cdbd88f07b78255ec65baa077ce83cb9951c20c33069f2",
+        "v": "3b48d44bbb0b9014301357defc925426a792e4d6d3dd0ebc928c3825573b493d"
+      },
+      "samples": 4,
+      "vectors": "4f327469480a9b8b5ca47463e84440dd2066ece894ee4992d4412cad4d0cec5b"
+    },
+    "Distance_W1_K1/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "baseline": "passed",
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 157,
+      "outputs": {
+        "gates": "dae4e6303cc513add3d41e84e9a0fab7a5effa5130e8ad277480b0dc794fd3b4",
+        "rtlil": "6a8e79540f90bd5ec579b98ab4cf95d765d541e977d791240f77afaa4e956c38",
+        "sv": "6d6b7d8afe5b961815a4646dd6bd0b6c753710ba22d970c3c3d98a134697e43e",
+        "v": "7d779d861789f254692e8961e335b67a50c74485e568cddf37156af95c6cb2ee"
+      },
+      "samples": 4,
+      "vectors": "4f327469480a9b8b5ca47463e84440dd2066ece894ee4992d4412cad4d0cec5b"
+    },
+    "Distance_W1_K2/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 2,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 2,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 2,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 2,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 23,
+      "outputs": {
+        "gates": "033937809a5a22f45bc574e6e168089f66eb5855dcb4590202f94f486f2a87f4",
+        "rtlil": "dbf7ba19aae3c420a6cc99bb148e6d66d13c10e925f1020cdc28dd7f08326071",
+        "sv": "c8332169b8144832832da7b336cb92d645f37a8b6059c2e86f41c9553a1d2198",
+        "v": "a73ffde49e7ba9a59603dae8de1052a684e64c878f546f20e85723168c1d696d"
+      },
+      "samples": 8,
+      "vectors": "3b2ce9b1cbdf4e1b45aee81df83c455569dfd9105c25e77991283538f8d910a4"
+    },
+    "Distance_W2_K2/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 9,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 9,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 9,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 9,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 39,
+      "outputs": {
+        "gates": "4c8e949a1c2fd4c582301ea5464fa72e56ba93828fb948e68f66829b8800c898",
+        "rtlil": "36e0c21d34b6195280974c2a2d1629d76ab720d7d04e9e8eaaf37f328ed68e3d",
+        "sv": "bc7bdd1f480473549609cc2ad4c30e3f30a88a85339d8d92c061b5b24282d038",
+        "v": "aad109f2888c6813f9d66f7d95a3cf6ced286368fe330781476a6911e2ed16d4"
+      },
+      "samples": 16,
+      "vectors": "5620418655cc78cbf4d635b094d4338c4b4e76a616c28979358701124a8ba117"
+    },
+    "Distance_W2_K2/library": {
+      "cost": {
+        "gates": {
+          "combinational": 9,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 9,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 9,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 9,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "baseline": "passed",
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 157,
+      "outputs": {
+        "gates": "f96daf6d176b164b7906f026bfc6749b5a627ad961af9c86c4cd5d64fa3a2632",
+        "rtlil": "77b95defafea1bbb87663b348d1f1aeedb9e4be9c7df643dff6852a5fb376f02",
+        "sv": "02f70e642055ba894c5a15ab852ea0b24f5b3c8f3d6922b260598f69c7b4a583",
+        "v": "c05de3dd23168bab78f88f024abe6be5a88e2da0a1ad5a8abe2d723f1bffc269"
+      },
+      "samples": 16,
+      "vectors": "5620418655cc78cbf4d635b094d4338c4b4e76a616c28979358701124a8ba117"
+    },
+    "Distance_W32_K6/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 467,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 467,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 467,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 467,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 119,
+      "outputs": {
+        "gates": "a0194c7c968bfc20acd457c5f38c2f3a0dc2cedc9d4f9bd6b24cef13a8ed842b",
+        "rtlil": "5bb51261a340b07510c67e330ffe7acfda129cf3c4cb18a5ec4b1a589f8400a5",
+        "sv": "6c56dac1959d519b2519cb1cb07020cd0f909d8f15a16af0c87d756d869aad6b",
+        "v": "461bbdb0c3a09d18dc20e810dd943b5cf93bdb6eb647ba0c00a03c21fdcdc80d"
+      },
+      "samples": 72,
+      "vectors": "f6791e8c5300ac08d36a55365f590a44bf391040e2216943f618754c06bed50b"
+    },
+    "Distance_W32_K6/library": {
+      "cost": {
+        "gates": {
+          "combinational": 467,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 467,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 467,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 467,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "baseline": "passed",
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 157,
+      "outputs": {
+        "gates": "32aa10e2fa640babdac198801fbf256afb491bc39693386885844e4ffafb39d7",
+        "rtlil": "23414d1682f876ff72653d1f320c36bec05021bbdfb610930c5facddf13fd722",
+        "sv": "62b55619dcf1ec1410be199ed296a2fd8a938dbc9fad7a6f1cc1166943d8336b",
+        "v": "79405b401db78b29843ec853ffd840c7a796daa8c8c0ffe5c8149d4d1c064aa5"
+      },
+      "samples": 72,
+      "vectors": "f6791e8c5300ac08d36a55365f590a44bf391040e2216943f618754c06bed50b"
+    },
+    "Distance_W3_K2/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 14,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 14,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 14,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 14,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 46,
+      "outputs": {
+        "gates": "8da80bd05a997bf8c67eae3436fe9bdbf98ed0e89f839e8145f6ce8e8f262ad0",
+        "rtlil": "504c5c5b9e8e46c3d6b36bca6b989415379062f69b500bdaa4b5e75f7b11d011",
+        "sv": "2bb044f0caf4d1c184a93f53020cd43d29a0793280375c7c1c39aca68b425f4f",
+        "v": "79f0e563815af5ce7e062f5f95f8bb782f0256a8474709bd637e961c1519f736"
+      },
+      "samples": 32,
+      "vectors": "dbcd36db626b1d06d21ecad26028148cfac10dcb6de9f69ba7924253bc637daa"
+    },
+    "Distance_W3_K2/library": {
+      "cost": {
+        "gates": {
+          "combinational": 14,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 14,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 14,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 14,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "baseline": "passed",
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 157,
+      "outputs": {
+        "gates": "d8a10569b151e72de6606f23a54c8855e9609a49948e1db9224b1708db17ddee",
+        "rtlil": "b28333082a66bd130b5385799a5db82dce3757fb4de171ac28e1a2737c2045d4",
+        "sv": "4750ddda0fcfdfda7df213e5477b0f5bd599f9b990b70decd25d8e972ca6d293",
+        "v": "492713f585a69172d485b0dc573ffa950ea9fbe6a6252dd6de8752bff2ca3e7b"
+      },
+      "samples": 32,
+      "vectors": "dbcd36db626b1d06d21ecad26028148cfac10dcb6de9f69ba7924253bc637daa"
+    },
+    "Distance_W3_K2/sign": {
+      "cost": {
+        "gates": {
+          "combinational": 12,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 12,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 12,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 12,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        18,
+        "after",
+        "signed_right",
+        6,
+        2
+      ],
+      "nodes": 42,
+      "outputs": {
+        "gates": "e1b4a56f2be7f88937c9ae869b9e9241701febed1bc4cbfc631375dcbcf70961",
+        "rtlil": "84e3c5cc8f492916addb24d733c3533faa5b9b2f0b45ae7f653433e992c414f7",
+        "sv": "b71c3617448e7962a3268f7c19b0fad467e06b8022e23854905296a94452345a",
+        "v": "6550ba63d86cc950dbd141802ac630eab9dd4479607d81a0f9074099a8bd07a9"
+      },
+      "samples": 32,
+      "vectors": "dbcd36db626b1d06d21ecad26028148cfac10dcb6de9f69ba7924253bc637daa"
+    },
+    "Distance_W3_K3/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 22,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 22,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 22,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 22,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 58,
+      "outputs": {
+        "gates": "04ef52cbd5402377d9c6bc806e59322914113940400e757a14e1d423a8092ccc",
+        "rtlil": "f4e7c741610b4647c51dfe26ac1b2f80e3f90e1056ae066cf69a5d49c1d35318",
+        "sv": "1c5829d5f2b240545627680a146d9060402943829f1a9805c12e3f8aa9fd062d",
+        "v": "5da0fda8af181e8ba78b1b0a5afff2df8a33b8b2fdfd2141921850c55377f7e2"
+      },
+      "samples": 64,
+      "vectors": "f21b7a374dec243567bb01f0d49f1b9c1f91412dcfc41517cdb449b517b99bfd"
+    },
+    "Distance_W4_K3/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 59,
+      "outputs": {
+        "gates": "e465d34145504a514bd02d092d2ec2f7d552be8c3cd24148997f7bcd33bd05a5",
+        "rtlil": "d9cd123dcb5ee5bb332d823af17f3077e2048fcb1479cf7659baa514ca1ffa42",
+        "sv": "9f783fae314f26d4392196f335fa6cd29198b1db88993394a33ff92068b2396c",
+        "v": "68a9f1f4ad2f5a2f7cb8108f1ef0880f386b4a3d60766131f46aee65afdce0fe"
+      },
+      "samples": 128,
+      "vectors": "8b0bd3ff7a678305de7a7894994ccd0b7f0e1a272b649e481317e37a8c755e8b"
+    },
+    "Distance_W4_K3/library": {
+      "cost": {
+        "gates": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "baseline": "passed",
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 157,
+      "outputs": {
+        "gates": "433e99a3f664fcf188b1bc497065a76e1d4b5708a4dba7b7869b2268f4425549",
+        "rtlil": "abead40a6872542aa198052d84b53e2fe8943a675cc91cc92fc7ccabcdeba910",
+        "sv": "5428a5a1b35df8d3f354ac23219c5ece28675be6006c8f1d307402221bfbc952",
+        "v": "585b752d4b03f50d3da01fe8087321e3638e725565f42ee4d04544e3de3cad08"
+      },
+      "samples": 128,
+      "vectors": "8b0bd3ff7a678305de7a7894994ccd0b7f0e1a272b649e481317e37a8c755e8b"
+    },
+    "Distance_W5_K3/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 36,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 36,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 36,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 36,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 66,
+      "outputs": {
+        "gates": "eff1547e1b0906fb14e3ee6bfa1664fb0eccdd7834106cf9901948da1ff7bc3b",
+        "rtlil": "34fce286f3629e86aea336b1b68d9f93f2446a26d6663778715d976b67f48ac0",
+        "sv": "3f6e1d033c622d9b9e11dddda8943e7561980bfa9b18df35dc60bed7a9d64bbd",
+        "v": "0eb8b379c86a8579dc447cf7068df70ab53fb92dd03da80791639cc517de2929"
+      },
+      "samples": 256,
+      "vectors": "f1f8e1c42b7b8d4e688745026e2d5fe6cf20f008e3c538acc318911e84fa0e84"
+    },
+    "Distance_W5_K3/library": {
+      "cost": {
+        "gates": {
+          "combinational": 36,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 36,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 36,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 36,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "baseline": "passed",
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 157,
+      "outputs": {
+        "gates": "56783f17babdcc016d390971b41fb73bce90036aac90f967544c98267f449492",
+        "rtlil": "1ded514b40045cdcb9e23466a532c25a7a407af696c1d3b6e24bd91b1f0f72b8",
+        "sv": "e52433d5320acd361595ab91790b958b4aae59a769453e05d200b4780a7d1831",
+        "v": "b29ee485ce9529c4265d922d096ef855a40cff66a1d6640d145e07aff76e336a"
+      },
+      "samples": 256,
+      "vectors": "f1f8e1c42b7b8d4e688745026e2d5fe6cf20f008e3c538acc318911e84fa0e84"
+    },
+    "Distance_W64_K7/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 1073,
+          "depth": 7,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1073,
+          "depth": 7,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1073,
+          "depth": 7,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1073,
+          "depth": 7,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 139,
+      "outputs": {
+        "gates": "28e27b26649489ef3cad725c2d626593b99fa568c8e828f5540fdfbfe74eb4e6",
+        "rtlil": "94da7919ba0f36c5cf2182a9074303f2a0c6151b4632e4a9330352ce44251746",
+        "sv": "eaf14628b96ffa31d777811cb845abf3aaa324bfea9f5296f726f10e5b17a1c8",
+        "v": "136132ecc71c18109aa44de3ff9d1f099afe202aeeb3c34bc14e0f476243f5f4"
+      },
+      "samples": 72,
+      "vectors": "28b599ff48531ef44c8f2af559b9e9ddc59bfc0256884c9713340b78b81281d8"
+    },
+    "Distance_W64_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1073,
+          "depth": 7,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1073,
+          "depth": 7,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1073,
+          "depth": 7,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1073,
+          "depth": 7,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "baseline": "passed",
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 157,
+      "outputs": {
+        "gates": "17b408b038a861ecc6095cae2ec4fce02b3b8c661f77ff6532dc6066083137e1",
+        "rtlil": "9874955e8525d189d544337c32906f03493c88068411d2e17d2a8c3b38a01d1a",
+        "sv": "b0038aba0b59cf25c1d7b7e34116ee366b1c976a547b40f6fabdc74926e37017",
+        "v": "090e26e52e97c61581bf0aa0a45ab7a3d7669716f04c1a2d75bb33d3df72e864"
+      },
+      "samples": 72,
+      "vectors": "28b599ff48531ef44c8f2af559b9e9ddc59bfc0256884c9713340b78b81281d8"
+    },
+    "Distance_W65_K7/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 1088,
+          "depth": 7,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1088,
+          "depth": 7,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1088,
+          "depth": 7,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1088,
+          "depth": 7,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 146,
+      "outputs": {
+        "gates": "245697788f74b800a762b5de2e72a7fd0cc746726f8f145ea121a8276f922428",
+        "rtlil": "852b235a19fe3b3a8027913ae366a11fd0b7e0e59f0a1087702b2c2e94b51b58",
+        "sv": "dcda17fbb387c722cdcbdfa18243b00942e8da0eca594578de6c0ae5e4b65225",
+        "v": "650a5f9cdc9f6347bd0b45a1b265ed26237ccd531572f936af6806477773641e"
+      },
+      "samples": 72,
+      "vectors": "29ba24362dc8487cdb2a1041e4d195569a0929324f7746a314a3959bbfb83a51"
+    },
+    "Fixed_W1/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 46,
+      "outputs": {
+        "gates": "dfef8e388d508dee8276ca49e78cfe9843f51d559540afaf4bd06ede6bc61849",
+        "rtlil": "dfef8e388d508dee8276ca49e78cfe9843f51d559540afaf4bd06ede6bc61849",
+        "sv": "27321e323865558ba9128e454036ae0c11c0bd5e4d323950a4a59ac334ab09af",
+        "v": "436cb837ebd35cec9b91d843ac31667996d9c13ebb93b5aa70f4f9abde87ee5d"
+      },
+      "samples": 2,
+      "vectors": "142a75b18cdcbdc3fc6767e25eeeba5b592c3326c3483b77487313d0f96c0bce"
+    },
+    "Fixed_W129/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "experiments/stage48hw/Fixed.xdl:2:8: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 15)"
+      },
+      "first": null,
+      "nodes": 153,
+      "outputs": {
+        "gates": "fffdd09690b14e68eeeb7cd242766290f2c08a9a57f1515c9263657f6dd5fb24",
+        "rtlil": "fffdd09690b14e68eeeb7cd242766290f2c08a9a57f1515c9263657f6dd5fb24",
+        "sv": "e272f1eb11c5eb78393d502ef8aebe2f75d46536ef0597c786661cba0968220d",
+        "v": "809524d4111c7d169fd94ca8e9264c92169d60c3b5f345e830d8277ee413d02e"
+      },
+      "samples": 12,
+      "vectors": "bf92a182d53b53525fde7d3398491990fb14be11190ca97d41c3480d57520a75"
+    },
+    "Fixed_W17/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 117,
+      "outputs": {
+        "gates": "7bf1ba5ed996d3b86fcfb905a83dec689e6f2eadb407d7f9aa20405cca7cd12f",
+        "rtlil": "7bf1ba5ed996d3b86fcfb905a83dec689e6f2eadb407d7f9aa20405cca7cd12f",
+        "sv": "5b269a691f0bd3849badd67e52b60a46a2f279e5983d6aa4d6893aa1ba75007e",
+        "v": "5b558cb1f298bf0dd7820cfbb5511af8392e248ce96f7745cab0400908bbb20d"
+      },
+      "samples": 12,
+      "vectors": "e619f3d233ef0b419f65f9ea7ff2b2e89416a500223f3d705b591e6af1f7e44e"
+    },
+    "Fixed_W2/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 75,
+      "outputs": {
+        "gates": "413d01a00df6273559c3fc68b6e04d84581d3ad6dc329a34ba9780c6d0ca97f3",
+        "rtlil": "413d01a00df6273559c3fc68b6e04d84581d3ad6dc329a34ba9780c6d0ca97f3",
+        "sv": "8acb8d7777e74475e3ceaa07a2fc5bc40fc9b739404aa4d2da1604d568cc9e3f",
+        "v": "9de7859ca35e80e06f38696afabb8a3b9118ba781834657fbf945ddd3585fe45"
+      },
+      "samples": 4,
+      "vectors": "c1daded323b5f5349b043632cdf37789055025dadd6dbfd87fed89cc75c7253f"
+    },
+    "Fixed_W3/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 81,
+      "outputs": {
+        "gates": "0c79312db5ff29a999a85f549d4b2a8f051a4663ccbcd22a796d5f0778e135dd",
+        "rtlil": "0c79312db5ff29a999a85f549d4b2a8f051a4663ccbcd22a796d5f0778e135dd",
+        "sv": "885f02a585b83fed22265002100542353694da7b47e23fd609ed779e44ea38e9",
+        "v": "e3c2eceac8d9604a9319d93ff6d9d57ee3cb51b9c0589c3e84cd9a4c01a046a1"
+      },
+      "samples": 8,
+      "vectors": "385fbf90f93be17e3389d7211e3fb49bbcea9b825c41561e0e881b73ff683b78"
+    },
+    "Fixed_W3/source": {
+      "cost": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        1,
+        "after",
+        "doubled",
+        0,
+        9
+      ],
+      "nodes": 84,
+      "outputs": {
+        "gates": "b153723b5d88f73eb2b7abc9b93eec51948c1d56c60b6257a726fd46ea4ba02f",
+        "rtlil": "fefcebff112cc775d6978860aaac74cefe14012c2b4bafce77e630937279ef6b",
+        "sv": "60c7e0a3dd5f35ba3b17c0ba69d2d06dc27f98b1fb0be119cabc1b32036e49b6",
+        "v": "7296ff16dc14397d148af780f0f7fe9916fe82d980f950af72b8abec0557be7e"
+      },
+      "samples": 8,
+      "vectors": "385fbf90f93be17e3389d7211e3fb49bbcea9b825c41561e0e881b73ff683b78"
+    },
+    "Fixed_W32/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 123,
+      "outputs": {
+        "gates": "0a5ef6bf9392b5514a846a6bc1097977f90c109f10dd40695ee688492b8f55bb",
+        "rtlil": "0a5ef6bf9392b5514a846a6bc1097977f90c109f10dd40695ee688492b8f55bb",
+        "sv": "69656afbea5e92aa0a15e4f4280c5a9b09536285cab6026273049da230a6c556",
+        "v": "f6abc5af70822c4d83e41cae76cbf9e913fdc56ff40afc1ad676397a8b3cea6a"
+      },
+      "samples": 12,
+      "vectors": "468715af7ca7ae2362fe281530f5bf01575e7a27016678eeefdb2ade53627ecf"
+    },
+    "Fixed_W4/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 87,
+      "outputs": {
+        "gates": "3120b937731df75ab054c320fd44dae9719e6a2fdc18796fa09dd7f5cc13b233",
+        "rtlil": "3120b937731df75ab054c320fd44dae9719e6a2fdc18796fa09dd7f5cc13b233",
+        "sv": "e7de96903050ed896576bb8c9cba681c7cd4c7dabcd711b5201cbdb0985ea1f8",
+        "v": "0c476ed743f1553cd78e6aaef748a878fde8ff685014b65455119ba0d3a55900"
+      },
+      "samples": 16,
+      "vectors": "fd9d81f0d678b349968beb9d83ea0c409b68e8ad891be0094813846a44a2811c"
+    },
+    "Fixed_W5/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 93,
+      "outputs": {
+        "gates": "9d4a6089f08a5f6f680a564a776a429474b77da90ce49626b1acb5a179c4ee78",
+        "rtlil": "9d4a6089f08a5f6f680a564a776a429474b77da90ce49626b1acb5a179c4ee78",
+        "sv": "400eeec34dd9719ee742421e1bac0e57735950b0c7f0abfa466a2a46c3efb1e7",
+        "v": "3c2cad068b080cefa2d22432cd687144fe8cc9a0d5b4ca3c2bb4f4de0cc9c710"
+      },
+      "samples": 32,
+      "vectors": "c33c3d9e4f9d2ad5bbc08ed33a91e6969624311068d77f95dfec1a6dba50289a"
+    },
+    "Fixed_W64/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 135,
+      "outputs": {
+        "gates": "3b96d34dfad583a9705bf100382b65f7ad10938d761aed0d35c0a4ae89baabdc",
+        "rtlil": "3b96d34dfad583a9705bf100382b65f7ad10938d761aed0d35c0a4ae89baabdc",
+        "sv": "b3a0649014e20405fe5bba7fa6dfd08621fe344b6f91616b5666dcb57717f4b7",
+        "v": "d54206ca21f96a24288710ecfb8f8cb0bb27c8b77974b3900accb5253c927bb8"
+      },
+      "samples": 12,
+      "vectors": "3b17cdee222464d14d86f505107280b0e616a896534a42b8a87d5f7beaffd706"
+    },
+    "Fixed_W65/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "experiments/stage48hw/Fixed.xdl:9:33: E_TARGET: LLVM ORC supports values up to 128 bits, got 130 bits (end column 40)"
+      },
+      "first": null,
+      "nodes": 141,
+      "outputs": {
+        "gates": "b11387ae5dbb8c7b96d8eb75c396e25f0fc205d46accc92cd7e2b87fbff20835",
+        "rtlil": "b11387ae5dbb8c7b96d8eb75c396e25f0fc205d46accc92cd7e2b87fbff20835",
+        "sv": "899675c0b1cb3fdaee07c845660b6afc709613b851048254a5c88ec4323e729a",
+        "v": "3e5febe1f4c024145f26c00fcafc1c2ad50e9046ebf73dfb24c2e3ccfeaaa349"
+      },
+      "samples": 12,
+      "vectors": "778bc0cbca2a6fe52dde10d328c9ac8b9dc45f70a69c811820c8e834038e0fa6"
+    }
+  },
+  "errors": {
+    "disabled": "experiments/stage48hw/Distance.xdl:5:18: E_CALL: unknown function or wrong arity: shl/2 in Distance {\"K\": 4, \"W\": 8} (end column 21)",
+    "gates": "Wide.xdl:1:77: E_TARGET: RTLIL bit expansion exceeds 1048576 bits per definition (end column 78)",
+    "library": "stdlib/std/XShift.xdl:6:3: E_CONSTRAINT: W <= 64 failed (65 <= 64) in std$math$$XShift {\"W\": 65} at Distance.clear (experiments/stage48hw/library/Distance.xdl:7:10) (end column 8)",
+    "repeat(b,1)": "Neg.xdl:2:15: E_TYPE: expected Uint(2), got Uint(1) in Neg {} (end column 21)",
+    "repeat(x,0)": "Neg.xdl:2:24: E_RANGE: repeat needs a positive count and representable result width in Neg {} (end column 25)",
+    "repeat(x,340282366920938463463374607431768211457)": "Neg.xdl:2:24: E_RANGE: repeat needs a positive count and representable result width in Neg {} (end column 63)",
+    "repeat(x,9223372036854775808)": "Neg.xdl:2:24: E_RANGE: repeat needs a positive count and representable result width in Neg {} (end column 43)",
+    "repeat(x,x)": "Neg.xdl:2:24: E_CONST: expected a compile-time natural number, got signal x in Neg {} (end column 25)",
+    "sar(x,0-1)": "Neg.xdl:2:22: E_CONST: negative elaboration value in Neg {} (end column 23)",
+    "shl(x,b)": "Neg.xdl:2:21: E_TYPE: shift distance must be a natural or uint in Neg {} (end column 22)",
+    "shr(b,x)": "Neg.xdl:2:19: E_TYPE: shift data must be uint in Neg {} (end column 20)",
+    "sim": "Wide.xdl:1:70: E_TARGET: interpreter values are limited to 1048576 bits (end column 76)",
+    "zero": "experiments/stage48hw/Distance.xdl:1:29: E_PARAM: expected positive K, got 0 (default 1) in Distance {\"W\": 1} (end column 30)"
+  },
+  "tools": {
+    "baseline": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+    "compiler": "a385123bc86a7e56efa8045a7105b8eb898cd3746271d74be6eba70ebc1110d4",
+    "orc": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449"
+  }
+}
