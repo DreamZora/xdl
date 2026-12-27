@@ -38,7 +38,7 @@ def products(a, b):
 
 def applications():
     # No before assertion for the first edge of synchronous reset.
-    rows = [(pins, after, before) if before is not None else (pins, after)
+    rows = [(pins, after, before if before is not None else dict.fromkeys(mac.OUTPUTS, 0))
             for pins, before, after in mac.chain()]
     yield Case("Mac2", {}, dict(clk=1, **mac.INPUTS), mac.OUTPUTS, rows, 96)
     rows, _ = fir.suite()
