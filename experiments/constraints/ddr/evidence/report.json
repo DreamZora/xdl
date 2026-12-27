@@ -1,0 +1,913 @@
+{
+  "board": "2c371ea2184e24e8023a05bc6fddab77b4d4d80ee8be020c32ed295e2d254432",
+  "corner": "typ_1p20V_25C",
+  "inputs": {
+    "digests": {
+      "device": "b51a21a29af127882ccbba967dcd0c188a2a5d455e06fa12a0135d4b0abcced9",
+      "hardware": "c654e71451d9d0740078df1ac5f200453a45732a8bb86f2ff53a4c970b2b8500",
+      "primitive": "482614d043dff241b67fe84f3564d18f9de8224ae1b7f458a005a8e27372aad8",
+      "tests": "164c49965c137433ef91debafb3f5294ca549bd50236cf7f80ebca23179828fc",
+      "timing": "2e1b706ad41aae15218b81b32f224501c69f32044e11a492098a9e5393dd7f5f",
+      "toolchain": "97123ed16341b990887baa0d8f1573efc8a5c797366588daab54fb5b7b97fe26"
+    },
+    "libs": [],
+    "params": {},
+    "sha256": {
+      "PipeAdd.xdl": "6912fe9ca568472c3ea2655ebf74f0a08895cfc286287d12c882651a1f3f1723",
+      "cells.toml": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
+      "events.jsonl": "2440fe97589ffafb837a065b84036feb1a162391a3d011796f9f1c45d4157155",
+      "opensta.toml": "194ab341aba8330e9494fe8e1c768e1dab8eed8fe36ed796606016c2ad75502d",
+      "p1.xdlt": "5eee664b17b340946272d7c5983133ee6f46e228b00ae9f542246b7892f61f36",
+      "p10.xdlt": "1a760d3f91df20e07da87f2d196714df975b05a115e84d82caeb584055546126",
+      "ports.xdlt": "4f4d07734bd979fc211b2d4f09c8a63b72691cd4e6b6ba7e04494e5b38f45ce4",
+      "sg13g2.toml": "f85a5c83a9bd729c4d5b78ec7a5452bfbdaa19afe3463ca4dede64164f6516fb"
+    },
+    "source": "PipeAdd.xdl",
+    "target": {
+      "packages": {
+        "ihp-sg13g2": {
+          "config": {
+            "capacitance_unit": "pF",
+            "corners": [
+              "fast_1p32V_m40C",
+              "typ_1p20V_25C",
+              "slow_1p08V_125C"
+            ],
+            "map_corner": "typ_1p20V_25C",
+            "revision": "e73adb4045731ddec21634146d536380057f6a26",
+            "time_unit": "ns"
+          },
+          "files": {},
+          "kind": "device",
+          "libs": [],
+          "path": "sg13g2.toml",
+          "requires": {},
+          "sha256": "f85a5c83a9bd729c4d5b78ec7a5452bfbdaa19afe3463ca4dede64164f6516fb",
+          "version": "1.0.0"
+        },
+        "opensta": {
+          "config": {
+            "input_transition_ns": "0.1",
+            "output_load_pf": "0.05",
+            "source_edges": [
+              "rising"
+            ],
+            "sta_version": "2.0.17"
+          },
+          "files": {
+            "tight": {
+              "path": "p1.xdlt",
+              "sha256": "5eee664b17b340946272d7c5983133ee6f46e228b00ae9f542246b7892f61f36"
+            }
+          },
+          "kind": "toolchain",
+          "libs": [],
+          "path": "opensta.toml",
+          "requires": {},
+          "sha256": "194ab341aba8330e9494fe8e1c768e1dab8eed8fe36ed796606016c2ad75502d",
+          "version": "1.0.0"
+        },
+        "sg13g2-register": {
+          "config": {
+            "cell": "sg13g2_dfrbpq_1",
+            "clock": "CLK",
+            "data": "D",
+            "inactive": {
+              "RESET_B": "1"
+            },
+            "output": "Q"
+          },
+          "files": {},
+          "kind": "primitive",
+          "libs": [],
+          "path": "cells.toml",
+          "requires": {},
+          "sha256": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
+          "version": "1.0.0"
+        }
+      },
+      "schema": 1,
+      "selected": {
+        "device": "ihp-sg13g2",
+        "primitive": "sg13g2-register",
+        "toolchain": "opensta"
+      }
+    },
+    "tests": {
+      "events": "events.jsonl"
+    },
+    "timing": [
+      "p10.xdlt",
+      "ports.xdlt"
+    ],
+    "top": "PipeAdd"
+  },
+  "liberty": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+  "probe": "e44e35b247da2a5b1ce037c879ffaa6947244c7a8778ada31de73a7fa2253140",
+  "rtlil": {
+    "artifacts": {
+      "both": {
+        "effective": "96e1b137adfca4dc459ef759f243736759367eaf3685aa3ef734f98da23070c1",
+        "log": "dd8ee07d7ea1f34fcda32cbc1773d3258dc894599e08322343d13ee512cdf451",
+        "sdc": "88a6a1304af7db79f013d95c61389828016d3a505c7d9f62995ec0165b3c247a",
+        "tcl": "e3adb2a57f21a0f76ca6e0914cd53ef755175c5d9cdb86d49c42e267a417ae65"
+      },
+      "missing": {
+        "effective": "d563d441482b750f7b9f73c8eebf31d82b524de0de1728d7865f159717382836",
+        "log": "fcbdb322fbbc4c4574575a397bf7105fe38eba9cae92b47820bec750bdbce06b",
+        "sdc": "ea06e75cfa57bb687a98a2acabe6b8772900d79d713e8c1b50b27beeb10d588c",
+        "tcl": "50cd364f25431637ca624aa3774b65f727115b0a26380db85ecec486a0944660"
+      },
+      "overwrite": {
+        "effective": "89c71dd132abd32dbb241e5691e3aeda8ef9d281b530e9551115d01700b7258e",
+        "log": "cc5d458e939a4fc1aa7386f8c3d7d9d42b951fd2c65066f1d5ef7c1fe14d7d10",
+        "sdc": "a8d0b1e1760fd7ff589f7a0b2098594c33028285d31611b596bc77837ab5866b",
+        "tcl": "1dde4127f8b276d297e58317dff78d991e34cd50a915eea4a70d64dfd9d4131d"
+      },
+      "tight": {
+        "effective": "ee171a6e19569663a84a8b962dbaa5bb623d094186b5d0a7797889572cc2375d",
+        "log": "19a81beff271e1a288808c0a8f73044a05ffdda498377783db59e83ed4a36560",
+        "sdc": "8e916af3986c15aecbebf90ba2da75bb5727f4094448e6a7e54919ed08dd3cf8",
+        "tcl": "a930d5612e435481343bb093fcd662b6fd7e9d85cbd720dbe4f28173d70017b5"
+      },
+      "wrong_budget": {
+        "effective": "d7797cafb9a158c403e1b6fe94dd3a77c8ef8d48688193524e2342acc6d27957",
+        "log": "6547c3e675ffaa0dc1a1d3c5fd1a65d04dbc656f23d16987ea35027cf56915f4",
+        "sdc": "530631e75cb2d13cfaab3df03f632e85e9aeffa40d11ff14db31d2d5d57c42aa",
+        "tcl": "b1b312e7cb5edc50ed0a935a21007ada23662bc68663fc34c192905db1012975"
+      },
+      "wrong_edge": {
+        "effective": "7509ec678728d366a092c36e9fd0086bde44d9032cb75e54d556d5c5480f3d8a",
+        "log": "c247579b874d414c557472fed54d28e8e45e436794bf968d70f4fd12ed97d733",
+        "sdc": "f2d07269e5084f566328e7bb74c8bbf5829c424b6721f0dc8659ae58ba7ab776",
+        "tcl": "7c9aaba5efb8867962928117ba2079f7ceecaba35e98e7d88e7f9672da55dc82"
+      }
+    },
+    "external_skew": {
+      "early": [
+        "sum[0]",
+        "fall",
+        "min"
+      ],
+      "early_fs": 171957,
+      "interval_fs": 119065,
+      "late": [
+        "sum[4]",
+        "rise",
+        "max"
+      ],
+      "late_fs": 291022,
+      "ordered_checks": 80,
+      "within_ps": {
+        "1": false,
+        "1000": true
+      }
+    },
+    "mapping": {
+      "aliases": {
+        "left[0]": {
+          "capture": "g32/D",
+          "cell": "g32",
+          "declaration": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "driver": {
+            "column": 21,
+            "end_column": 24,
+            "line": 11
+          },
+          "launch": "g32/Q"
+        },
+        "left[1]": {
+          "capture": "g33/D",
+          "cell": "g33",
+          "declaration": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "driver": {
+            "column": 21,
+            "end_column": 24,
+            "line": 11
+          },
+          "launch": "g33/Q"
+        },
+        "left[2]": {
+          "capture": "g34/D",
+          "cell": "g34",
+          "declaration": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "driver": {
+            "column": 21,
+            "end_column": 24,
+            "line": 11
+          },
+          "launch": "g34/Q"
+        },
+        "left[3]": {
+          "capture": "g35/D",
+          "cell": "g35",
+          "declaration": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "driver": {
+            "column": 21,
+            "end_column": 24,
+            "line": 11
+          },
+          "launch": "g35/Q"
+        },
+        "right[0]": {
+          "capture": "g36/D",
+          "cell": "g36",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          },
+          "driver": {
+            "column": 22,
+            "end_column": 25,
+            "line": 12
+          },
+          "launch": "g36/Q"
+        },
+        "right[1]": {
+          "capture": "g37/D",
+          "cell": "g37",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          },
+          "driver": {
+            "column": 22,
+            "end_column": 25,
+            "line": 12
+          },
+          "launch": "g37/Q"
+        },
+        "right[2]": {
+          "capture": "g38/D",
+          "cell": "g38",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          },
+          "driver": {
+            "column": 22,
+            "end_column": 25,
+            "line": 12
+          },
+          "launch": "g38/Q"
+        },
+        "right[3]": {
+          "capture": "g39/D",
+          "cell": "g39",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          },
+          "driver": {
+            "column": 22,
+            "end_column": 25,
+            "line": 12
+          },
+          "launch": "g39/Q"
+        },
+        "total[0]": {
+          "capture": "g40/D",
+          "cell": "g40",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 10
+          },
+          "driver": {
+            "column": 27,
+            "end_column": 29,
+            "line": 13
+          },
+          "launch": "g40/Q"
+        },
+        "total[1]": {
+          "capture": "g41/D",
+          "cell": "g41",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 10
+          },
+          "driver": {
+            "column": 27,
+            "end_column": 29,
+            "line": 13
+          },
+          "launch": "g41/Q"
+        },
+        "total[2]": {
+          "capture": "g42/D",
+          "cell": "g42",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 10
+          },
+          "driver": {
+            "column": 27,
+            "end_column": 29,
+            "line": 13
+          },
+          "launch": "g42/Q"
+        },
+        "total[3]": {
+          "capture": "g43/D",
+          "cell": "g43",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 10
+          },
+          "driver": {
+            "column": 27,
+            "end_column": 29,
+            "line": 13
+          },
+          "launch": "g43/Q"
+        },
+        "total[4]": {
+          "capture": "g44/D",
+          "cell": "g44",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 10
+          },
+          "driver": {
+            "column": 27,
+            "end_column": 29,
+            "line": 13
+          },
+          "launch": "g44/Q"
+        }
+      },
+      "cells": {
+        "sg13g2_a21oi_1": 1,
+        "sg13g2_and2_1": 1,
+        "sg13g2_dfrbpq_1": 13,
+        "sg13g2_nand2_1": 3,
+        "sg13g2_nand2b_1": 1,
+        "sg13g2_nor2_1": 2,
+        "sg13g2_o21ai_1": 2,
+        "sg13g2_or2_1": 1,
+        "sg13g2_xnor2_1": 3,
+        "sg13g2_xor2_1": 3
+      },
+      "netlist": "4abd1a25070717d8df90f58b7377e40d182abb95c81e11700386fdbdb86a65d0",
+      "source": "85cf6cfa4b9ef1c8f166838d2353621b78cb32a5b5d09d3275454840353a0c2c",
+      "sums": 256
+    },
+    "native": {
+      "exit": 0,
+      "log": "NATIVE 0\nError: skew.tcl, 6 invalid command name \"set_bus_skew\"",
+      "status": "unsupported"
+    },
+    "scenarios": {
+      "both": {
+        "incorrect_ps": {},
+        "matched": 104,
+        "missing": [],
+        "observed": 104,
+        "retained": 104,
+        "violated_fs": {},
+        "worst_fs": 123957
+      },
+      "missing": {
+        "incorrect_ps": {},
+        "matched": 102,
+        "missing": [
+          "sum[4] fall fall max",
+          "sum[4] fall fall min"
+        ],
+        "observed": 102,
+        "retained": 102,
+        "violated_fs": {},
+        "worst_fs": 123957
+      },
+      "overwrite": {
+        "incorrect_ps": {},
+        "matched": 52,
+        "missing": [
+          "lhs[0] rise fall max",
+          "lhs[0] rise fall min",
+          "lhs[0] rise rise max",
+          "lhs[0] rise rise min",
+          "lhs[1] rise fall max",
+          "lhs[1] rise fall min",
+          "lhs[1] rise rise max",
+          "lhs[1] rise rise min",
+          "lhs[2] rise fall max",
+          "lhs[2] rise fall min",
+          "lhs[2] rise rise max",
+          "lhs[2] rise rise min",
+          "lhs[3] rise fall max",
+          "lhs[3] rise fall min",
+          "lhs[3] rise rise max",
+          "lhs[3] rise rise min",
+          "rhs[0] rise fall max",
+          "rhs[0] rise fall min",
+          "rhs[0] rise rise max",
+          "rhs[0] rise rise min",
+          "rhs[1] rise fall max",
+          "rhs[1] rise fall min",
+          "rhs[1] rise rise max",
+          "rhs[1] rise rise min",
+          "rhs[2] rise fall max",
+          "rhs[2] rise fall min",
+          "rhs[2] rise rise max",
+          "rhs[2] rise rise min",
+          "rhs[3] rise fall max",
+          "rhs[3] rise fall min",
+          "rhs[3] rise rise max",
+          "rhs[3] rise rise min",
+          "sum[0] rise fall max",
+          "sum[0] rise fall min",
+          "sum[0] rise rise max",
+          "sum[0] rise rise min",
+          "sum[1] rise fall max",
+          "sum[1] rise fall min",
+          "sum[1] rise rise max",
+          "sum[1] rise rise min",
+          "sum[2] rise fall max",
+          "sum[2] rise fall min",
+          "sum[2] rise rise max",
+          "sum[2] rise rise min",
+          "sum[3] rise fall max",
+          "sum[3] rise fall min",
+          "sum[3] rise rise max",
+          "sum[3] rise rise min",
+          "sum[4] rise fall max",
+          "sum[4] rise fall min",
+          "sum[4] rise rise max",
+          "sum[4] rise rise min"
+        ],
+        "observed": 52,
+        "retained": 52,
+        "violated_fs": {},
+        "worst_fs": 4542978
+      },
+      "tight": {
+        "incorrect_ps": {},
+        "matched": 104,
+        "missing": [],
+        "observed": 104,
+        "retained": 104,
+        "violated_fs": {
+          "sum[4] rise rise min": -608978
+        },
+        "worst_fs": -608978
+      },
+      "wrong_budget": {
+        "incorrect_ps": {
+          "sum[1] rise fall min": 48
+        },
+        "matched": 103,
+        "missing": [],
+        "observed": 104,
+        "retained": 104,
+        "violated_fs": {},
+        "worst_fs": 123957
+      },
+      "wrong_edge": {
+        "incorrect_ps": {
+          "rhs[2] rise rise max": 221
+        },
+        "matched": 102,
+        "missing": [
+          "rhs[2] fall rise max"
+        ],
+        "observed": 103,
+        "retained": 103,
+        "violated_fs": {},
+        "worst_fs": 123957
+      }
+    }
+  },
+  "timing_ir": "ports.xdlt:2:5: E_TIMING_CONFLICT: PipeAdd.lhs: falling(clk) min 121/1000ns max 221/1000ns (direct) at duplicate.xdlt:2:5 conflicts with rising(clk) min 1/10ns max 1/5ns (direct) at ports.xdlt:2:5 (end column 10)",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "sta": "2.0.17",
+    "version": "xdl 0.6.0",
+    "xdl": "cce72bd5286352fd3922ad46910e91ba504b914b16751c460dfbcd4bfd4ce1dc",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "v": {
+    "artifacts": {
+      "both": {
+        "effective": "96e1b137adfca4dc459ef759f243736759367eaf3685aa3ef734f98da23070c1",
+        "log": "b60527b9f954cb05e8b7a74e9c42e128e7bb2955039136d7760999964dae9340",
+        "sdc": "88a6a1304af7db79f013d95c61389828016d3a505c7d9f62995ec0165b3c247a",
+        "tcl": "2ab2078768a3d81fe59540a8f3d1b85207712dbbc0d1bc6fa6c4ac5ce44695f3"
+      },
+      "missing": {
+        "effective": "d563d441482b750f7b9f73c8eebf31d82b524de0de1728d7865f159717382836",
+        "log": "bc772837374fddda923a0620bc2f12eb3c45a1179b2ac5f21dfa54b481730f89",
+        "sdc": "ea06e75cfa57bb687a98a2acabe6b8772900d79d713e8c1b50b27beeb10d588c",
+        "tcl": "3add6d112c6d1db3107ba1278b531c036083878fdedccce8fe2ce484685fb067"
+      },
+      "overwrite": {
+        "effective": "89c71dd132abd32dbb241e5691e3aeda8ef9d281b530e9551115d01700b7258e",
+        "log": "fe8441ddb16d8462c6a6d7a8dcb662d4332cf1ba45794b0b683631f3c4c76083",
+        "sdc": "a8d0b1e1760fd7ff589f7a0b2098594c33028285d31611b596bc77837ab5866b",
+        "tcl": "6b1392998fce59d86056dc39f418cf02956ed6aeb1be525d7b265461f8598fe4"
+      },
+      "tight": {
+        "effective": "ee171a6e19569663a84a8b962dbaa5bb623d094186b5d0a7797889572cc2375d",
+        "log": "2fcee78c1cacb3b16051ce018531c418fb28c3139a345e26061df79359f8b932",
+        "sdc": "8e916af3986c15aecbebf90ba2da75bb5727f4094448e6a7e54919ed08dd3cf8",
+        "tcl": "683e07d4baa5172f6d468f5b04c0d4178122c579fba0807ecd4c8cff5c9a231f"
+      },
+      "wrong_budget": {
+        "effective": "d7797cafb9a158c403e1b6fe94dd3a77c8ef8d48688193524e2342acc6d27957",
+        "log": "abc1a711380cd5aab9ea11bd712a83e33bbc9b3cb61623fb6a8f6e7a7ef43c1b",
+        "sdc": "530631e75cb2d13cfaab3df03f632e85e9aeffa40d11ff14db31d2d5d57c42aa",
+        "tcl": "2b912b41e3a1e9a09d0dbc917212f70a870f4d65b06edefe39f92edfa48e3556"
+      },
+      "wrong_edge": {
+        "effective": "7509ec678728d366a092c36e9fd0086bde44d9032cb75e54d556d5c5480f3d8a",
+        "log": "d453a45314dad4d485c42c7f7d2fb4861c26fa68c5ec3bf194fa18a839c6e8d5",
+        "sdc": "f2d07269e5084f566328e7bb74c8bbf5829c424b6721f0dc8659ae58ba7ab776",
+        "tcl": "e6352a4e8336b5e3b2508cb702ddcaf1650e6ca346d5ad35e395dd70346b3328"
+      }
+    },
+    "external_skew": {
+      "early": [
+        "sum[0]",
+        "fall",
+        "min"
+      ],
+      "early_fs": 171957,
+      "interval_fs": 119065,
+      "late": [
+        "sum[4]",
+        "rise",
+        "max"
+      ],
+      "late_fs": 291022,
+      "ordered_checks": 80,
+      "within_ps": {
+        "1": false,
+        "1000": true
+      }
+    },
+    "mapping": {
+      "aliases": {
+        "left[0]": {
+          "capture": "g33/D",
+          "cell": "g33",
+          "declaration": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "driver": {
+            "column": 21,
+            "end_column": 24,
+            "line": 11
+          },
+          "launch": "g33/Q"
+        },
+        "left[1]": {
+          "capture": "g34/D",
+          "cell": "g34",
+          "declaration": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "driver": {
+            "column": 21,
+            "end_column": 24,
+            "line": 11
+          },
+          "launch": "g34/Q"
+        },
+        "left[2]": {
+          "capture": "g35/D",
+          "cell": "g35",
+          "declaration": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "driver": {
+            "column": 21,
+            "end_column": 24,
+            "line": 11
+          },
+          "launch": "g35/Q"
+        },
+        "left[3]": {
+          "capture": "g36/D",
+          "cell": "g36",
+          "declaration": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "driver": {
+            "column": 21,
+            "end_column": 24,
+            "line": 11
+          },
+          "launch": "g36/Q"
+        },
+        "right[0]": {
+          "capture": "g37/D",
+          "cell": "g37",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          },
+          "driver": {
+            "column": 22,
+            "end_column": 25,
+            "line": 12
+          },
+          "launch": "g37/Q"
+        },
+        "right[1]": {
+          "capture": "g38/D",
+          "cell": "g38",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          },
+          "driver": {
+            "column": 22,
+            "end_column": 25,
+            "line": 12
+          },
+          "launch": "g38/Q"
+        },
+        "right[2]": {
+          "capture": "g39/D",
+          "cell": "g39",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          },
+          "driver": {
+            "column": 22,
+            "end_column": 25,
+            "line": 12
+          },
+          "launch": "g39/Q"
+        },
+        "right[3]": {
+          "capture": "g40/D",
+          "cell": "g40",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          },
+          "driver": {
+            "column": 22,
+            "end_column": 25,
+            "line": 12
+          },
+          "launch": "g40/Q"
+        },
+        "total[0]": {
+          "capture": "g41/D",
+          "cell": "g41",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 10
+          },
+          "driver": {
+            "column": 27,
+            "end_column": 29,
+            "line": 13
+          },
+          "launch": "g41/Q"
+        },
+        "total[1]": {
+          "capture": "g29/D",
+          "cell": "g29",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 10
+          },
+          "driver": {
+            "column": 27,
+            "end_column": 29,
+            "line": 13
+          },
+          "launch": "g29/Q"
+        },
+        "total[2]": {
+          "capture": "g30/D",
+          "cell": "g30",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 10
+          },
+          "driver": {
+            "column": 27,
+            "end_column": 29,
+            "line": 13
+          },
+          "launch": "g30/Q"
+        },
+        "total[3]": {
+          "capture": "g31/D",
+          "cell": "g31",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 10
+          },
+          "driver": {
+            "column": 27,
+            "end_column": 29,
+            "line": 13
+          },
+          "launch": "g31/Q"
+        },
+        "total[4]": {
+          "capture": "g32/D",
+          "cell": "g32",
+          "declaration": {
+            "column": 13,
+            "end_column": 18,
+            "line": 10
+          },
+          "driver": {
+            "column": 27,
+            "end_column": 29,
+            "line": 13
+          },
+          "launch": "g32/Q"
+        }
+      },
+      "cells": {
+        "sg13g2_a21oi_1": 1,
+        "sg13g2_and2_1": 1,
+        "sg13g2_dfrbpq_1": 13,
+        "sg13g2_nand2_1": 3,
+        "sg13g2_nand2b_1": 1,
+        "sg13g2_nor2_1": 2,
+        "sg13g2_o21ai_1": 2,
+        "sg13g2_or2_1": 1,
+        "sg13g2_xnor2_1": 3,
+        "sg13g2_xor2_1": 3
+      },
+      "netlist": "b1d81ad8bb9ad82e23170011a87f7c16fa0a56624da2a3c442453beaabbf7e56",
+      "source": "e3067b74366ec553c5a877938ff3ca37f44ad100f7373ee0b85d49567ae8c12e",
+      "sums": 256
+    },
+    "native": {
+      "exit": 0,
+      "log": "NATIVE 0\nError: skew.tcl, 6 invalid command name \"set_bus_skew\"",
+      "status": "unsupported"
+    },
+    "scenarios": {
+      "both": {
+        "incorrect_ps": {},
+        "matched": 104,
+        "missing": [],
+        "observed": 104,
+        "retained": 104,
+        "violated_fs": {},
+        "worst_fs": 123957
+      },
+      "missing": {
+        "incorrect_ps": {},
+        "matched": 102,
+        "missing": [
+          "sum[4] fall fall max",
+          "sum[4] fall fall min"
+        ],
+        "observed": 102,
+        "retained": 102,
+        "violated_fs": {},
+        "worst_fs": 123957
+      },
+      "overwrite": {
+        "incorrect_ps": {},
+        "matched": 52,
+        "missing": [
+          "lhs[0] rise fall max",
+          "lhs[0] rise fall min",
+          "lhs[0] rise rise max",
+          "lhs[0] rise rise min",
+          "lhs[1] rise fall max",
+          "lhs[1] rise fall min",
+          "lhs[1] rise rise max",
+          "lhs[1] rise rise min",
+          "lhs[2] rise fall max",
+          "lhs[2] rise fall min",
+          "lhs[2] rise rise max",
+          "lhs[2] rise rise min",
+          "lhs[3] rise fall max",
+          "lhs[3] rise fall min",
+          "lhs[3] rise rise max",
+          "lhs[3] rise rise min",
+          "rhs[0] rise fall max",
+          "rhs[0] rise fall min",
+          "rhs[0] rise rise max",
+          "rhs[0] rise rise min",
+          "rhs[1] rise fall max",
+          "rhs[1] rise fall min",
+          "rhs[1] rise rise max",
+          "rhs[1] rise rise min",
+          "rhs[2] rise fall max",
+          "rhs[2] rise fall min",
+          "rhs[2] rise rise max",
+          "rhs[2] rise rise min",
+          "rhs[3] rise fall max",
+          "rhs[3] rise fall min",
+          "rhs[3] rise rise max",
+          "rhs[3] rise rise min",
+          "sum[0] rise fall max",
+          "sum[0] rise fall min",
+          "sum[0] rise rise max",
+          "sum[0] rise rise min",
+          "sum[1] rise fall max",
+          "sum[1] rise fall min",
+          "sum[1] rise rise max",
+          "sum[1] rise rise min",
+          "sum[2] rise fall max",
+          "sum[2] rise fall min",
+          "sum[2] rise rise max",
+          "sum[2] rise rise min",
+          "sum[3] rise fall max",
+          "sum[3] rise fall min",
+          "sum[3] rise rise max",
+          "sum[3] rise rise min",
+          "sum[4] rise fall max",
+          "sum[4] rise fall min",
+          "sum[4] rise rise max",
+          "sum[4] rise rise min"
+        ],
+        "observed": 52,
+        "retained": 52,
+        "violated_fs": {},
+        "worst_fs": 4542978
+      },
+      "tight": {
+        "incorrect_ps": {},
+        "matched": 104,
+        "missing": [],
+        "observed": 104,
+        "retained": 104,
+        "violated_fs": {
+          "sum[4] rise rise min": -608978
+        },
+        "worst_fs": -608978
+      },
+      "wrong_budget": {
+        "incorrect_ps": {
+          "sum[1] rise fall min": 48
+        },
+        "matched": 103,
+        "missing": [],
+        "observed": 104,
+        "retained": 104,
+        "violated_fs": {},
+        "worst_fs": 123957
+      },
+      "wrong_edge": {
+        "incorrect_ps": {
+          "rhs[2] rise rise max": 221
+        },
+        "matched": 102,
+        "missing": [
+          "rhs[2] fall rise max"
+        ],
+        "observed": 103,
+        "retained": 103,
+        "violated_fs": {},
+        "worst_fs": 123957
+      }
+    }
+  }
+}

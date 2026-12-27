@@ -1,0 +1,2786 @@
+INPUT c66f16da8b6a00ece1e07c9ad880bb01339a02cf0e1af2c120c1139c2fe1274e
+Clock                   Period          Waveform
+----------------------------------------------------
+clk                      10.00        0.00      5.00
+BIT lhs[0] g33/D
+Startpoint: lhs[0] (input port clocked by clk)
+Endpoint: g33 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.103000    0.103000 v input external delay
+   0.000000    0.103000 v lhs[0] (in)
+   0.000180    0.103180 v g33/D (sg13g2_dfrbpq_1)
+               0.103180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g33/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -0.103180   data arrival time
+-----------------------------------------------------------------
+               0.167045   slack (MET)
+
+
+Startpoint: lhs[0] (input port clocked by clk)
+Endpoint: g33 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.100000    0.100000 ^ input external delay
+   0.000000    0.100000 ^ lhs[0] (in)
+   0.000175    0.100175 ^ g33/D (sg13g2_dfrbpq_1)
+               0.100175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g33/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -0.100175   data arrival time
+-----------------------------------------------------------------
+               0.183061   slack (MET)
+
+
+Startpoint: lhs[0] (input port clocked by clk)
+Endpoint: g33 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.124000    5.124000 v input external delay
+   0.000000    5.124000 v lhs[0] (in)
+   0.000180    5.124180 v g33/D (sg13g2_dfrbpq_1)
+               5.124180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g33/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -5.124180   data arrival time
+-----------------------------------------------------------------
+               5.188045   slack (MET)
+
+
+Startpoint: lhs[0] (input port clocked by clk)
+Endpoint: g33 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.121000    5.121000 ^ input external delay
+   0.000000    5.121000 ^ lhs[0] (in)
+   0.000175    5.121175 ^ g33/D (sg13g2_dfrbpq_1)
+               5.121175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g33/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -5.121175   data arrival time
+-----------------------------------------------------------------
+               5.204061   slack (MET)
+
+
+Startpoint: lhs[0] (input port clocked by clk)
+Endpoint: g33 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.224000    5.224000 v input external delay
+   0.000000    5.224000 v lhs[0] (in)
+   0.000198    5.224198 v g33/D (sg13g2_dfrbpq_1)
+               5.224198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g33/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -5.224198   data arrival time
+-----------------------------------------------------------------
+               4.629272   slack (MET)
+
+
+Startpoint: lhs[0] (input port clocked by clk)
+Endpoint: g33 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.221000    5.221000 ^ input external delay
+   0.000000    5.221000 ^ lhs[0] (in)
+   0.000189    5.221189 ^ g33/D (sg13g2_dfrbpq_1)
+               5.221189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g33/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -5.221189   data arrival time
+-----------------------------------------------------------------
+               4.637070   slack (MET)
+
+
+Startpoint: lhs[0] (input port clocked by clk)
+Endpoint: g33 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.203000    0.203000 v input external delay
+   0.000000    0.203000 v lhs[0] (in)
+   0.000198    0.203198 v g33/D (sg13g2_dfrbpq_1)
+               0.203198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g33/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -0.203198   data arrival time
+-----------------------------------------------------------------
+               9.650272   slack (MET)
+
+
+Startpoint: lhs[0] (input port clocked by clk)
+Endpoint: g33 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.200000    0.200000 ^ input external delay
+   0.000000    0.200000 ^ lhs[0] (in)
+   0.000189    0.200189 ^ g33/D (sg13g2_dfrbpq_1)
+               0.200189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g33/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -0.200189   data arrival time
+-----------------------------------------------------------------
+               9.658071   slack (MET)
+
+
+BIT lhs[1] g34/D
+Startpoint: lhs[1] (input port clocked by clk)
+Endpoint: g34 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.103000    0.103000 v input external delay
+   0.000000    0.103000 v lhs[1] (in)
+   0.000180    0.103180 v g34/D (sg13g2_dfrbpq_1)
+               0.103180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g34/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -0.103180   data arrival time
+-----------------------------------------------------------------
+               0.167045   slack (MET)
+
+
+Startpoint: lhs[1] (input port clocked by clk)
+Endpoint: g34 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.100000    0.100000 ^ input external delay
+   0.000000    0.100000 ^ lhs[1] (in)
+   0.000175    0.100175 ^ g34/D (sg13g2_dfrbpq_1)
+               0.100175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g34/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -0.100175   data arrival time
+-----------------------------------------------------------------
+               0.183061   slack (MET)
+
+
+Startpoint: lhs[1] (input port clocked by clk)
+Endpoint: g34 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.124000    5.124000 v input external delay
+   0.000000    5.124000 v lhs[1] (in)
+   0.000180    5.124180 v g34/D (sg13g2_dfrbpq_1)
+               5.124180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g34/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -5.124180   data arrival time
+-----------------------------------------------------------------
+               5.188045   slack (MET)
+
+
+Startpoint: lhs[1] (input port clocked by clk)
+Endpoint: g34 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.121000    5.121000 ^ input external delay
+   0.000000    5.121000 ^ lhs[1] (in)
+   0.000175    5.121175 ^ g34/D (sg13g2_dfrbpq_1)
+               5.121175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g34/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -5.121175   data arrival time
+-----------------------------------------------------------------
+               5.204061   slack (MET)
+
+
+Startpoint: lhs[1] (input port clocked by clk)
+Endpoint: g34 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.224000    5.224000 v input external delay
+   0.000000    5.224000 v lhs[1] (in)
+   0.000198    5.224198 v g34/D (sg13g2_dfrbpq_1)
+               5.224198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g34/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -5.224198   data arrival time
+-----------------------------------------------------------------
+               4.629272   slack (MET)
+
+
+Startpoint: lhs[1] (input port clocked by clk)
+Endpoint: g34 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.221000    5.221000 ^ input external delay
+   0.000000    5.221000 ^ lhs[1] (in)
+   0.000189    5.221189 ^ g34/D (sg13g2_dfrbpq_1)
+               5.221189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g34/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -5.221189   data arrival time
+-----------------------------------------------------------------
+               4.637070   slack (MET)
+
+
+Startpoint: lhs[1] (input port clocked by clk)
+Endpoint: g34 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.203000    0.203000 v input external delay
+   0.000000    0.203000 v lhs[1] (in)
+   0.000198    0.203198 v g34/D (sg13g2_dfrbpq_1)
+               0.203198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g34/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -0.203198   data arrival time
+-----------------------------------------------------------------
+               9.650272   slack (MET)
+
+
+Startpoint: lhs[1] (input port clocked by clk)
+Endpoint: g34 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.200000    0.200000 ^ input external delay
+   0.000000    0.200000 ^ lhs[1] (in)
+   0.000189    0.200189 ^ g34/D (sg13g2_dfrbpq_1)
+               0.200189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g34/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -0.200189   data arrival time
+-----------------------------------------------------------------
+               9.658071   slack (MET)
+
+
+BIT lhs[2] g35/D
+Startpoint: lhs[2] (input port clocked by clk)
+Endpoint: g35 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.103000    0.103000 v input external delay
+   0.000000    0.103000 v lhs[2] (in)
+   0.000180    0.103180 v g35/D (sg13g2_dfrbpq_1)
+               0.103180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g35/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -0.103180   data arrival time
+-----------------------------------------------------------------
+               0.167045   slack (MET)
+
+
+Startpoint: lhs[2] (input port clocked by clk)
+Endpoint: g35 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.100000    0.100000 ^ input external delay
+   0.000000    0.100000 ^ lhs[2] (in)
+   0.000175    0.100175 ^ g35/D (sg13g2_dfrbpq_1)
+               0.100175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g35/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -0.100175   data arrival time
+-----------------------------------------------------------------
+               0.183061   slack (MET)
+
+
+Startpoint: lhs[2] (input port clocked by clk)
+Endpoint: g35 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.124000    5.124000 v input external delay
+   0.000000    5.124000 v lhs[2] (in)
+   0.000180    5.124180 v g35/D (sg13g2_dfrbpq_1)
+               5.124180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g35/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -5.124180   data arrival time
+-----------------------------------------------------------------
+               5.188045   slack (MET)
+
+
+Startpoint: lhs[2] (input port clocked by clk)
+Endpoint: g35 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.121000    5.121000 ^ input external delay
+   0.000000    5.121000 ^ lhs[2] (in)
+   0.000175    5.121175 ^ g35/D (sg13g2_dfrbpq_1)
+               5.121175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g35/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -5.121175   data arrival time
+-----------------------------------------------------------------
+               5.204061   slack (MET)
+
+
+Startpoint: lhs[2] (input port clocked by clk)
+Endpoint: g35 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.224000    5.224000 v input external delay
+   0.000000    5.224000 v lhs[2] (in)
+   0.000198    5.224198 v g35/D (sg13g2_dfrbpq_1)
+               5.224198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g35/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -5.224198   data arrival time
+-----------------------------------------------------------------
+               4.629272   slack (MET)
+
+
+Startpoint: lhs[2] (input port clocked by clk)
+Endpoint: g35 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.221000    5.221000 ^ input external delay
+   0.000000    5.221000 ^ lhs[2] (in)
+   0.000189    5.221189 ^ g35/D (sg13g2_dfrbpq_1)
+               5.221189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g35/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -5.221189   data arrival time
+-----------------------------------------------------------------
+               4.637070   slack (MET)
+
+
+Startpoint: lhs[2] (input port clocked by clk)
+Endpoint: g35 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.203000    0.203000 v input external delay
+   0.000000    0.203000 v lhs[2] (in)
+   0.000198    0.203198 v g35/D (sg13g2_dfrbpq_1)
+               0.203198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g35/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -0.203198   data arrival time
+-----------------------------------------------------------------
+               9.650272   slack (MET)
+
+
+Startpoint: lhs[2] (input port clocked by clk)
+Endpoint: g35 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.200000    0.200000 ^ input external delay
+   0.000000    0.200000 ^ lhs[2] (in)
+   0.000189    0.200189 ^ g35/D (sg13g2_dfrbpq_1)
+               0.200189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g35/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -0.200189   data arrival time
+-----------------------------------------------------------------
+               9.658071   slack (MET)
+
+
+BIT lhs[3] g36/D
+Startpoint: lhs[3] (input port clocked by clk)
+Endpoint: g36 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.103000    0.103000 v input external delay
+   0.000000    0.103000 v lhs[3] (in)
+   0.000180    0.103180 v g36/D (sg13g2_dfrbpq_1)
+               0.103180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g36/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -0.103180   data arrival time
+-----------------------------------------------------------------
+               0.167045   slack (MET)
+
+
+Startpoint: lhs[3] (input port clocked by clk)
+Endpoint: g36 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.100000    0.100000 ^ input external delay
+   0.000000    0.100000 ^ lhs[3] (in)
+   0.000175    0.100175 ^ g36/D (sg13g2_dfrbpq_1)
+               0.100175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g36/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -0.100175   data arrival time
+-----------------------------------------------------------------
+               0.183061   slack (MET)
+
+
+Startpoint: lhs[3] (input port clocked by clk)
+Endpoint: g36 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.124000    5.124000 v input external delay
+   0.000000    5.124000 v lhs[3] (in)
+   0.000180    5.124180 v g36/D (sg13g2_dfrbpq_1)
+               5.124180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g36/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -5.124180   data arrival time
+-----------------------------------------------------------------
+               5.188045   slack (MET)
+
+
+Startpoint: lhs[3] (input port clocked by clk)
+Endpoint: g36 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.121000    5.121000 ^ input external delay
+   0.000000    5.121000 ^ lhs[3] (in)
+   0.000175    5.121175 ^ g36/D (sg13g2_dfrbpq_1)
+               5.121175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g36/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -5.121175   data arrival time
+-----------------------------------------------------------------
+               5.204061   slack (MET)
+
+
+Startpoint: lhs[3] (input port clocked by clk)
+Endpoint: g36 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.224000    5.224000 v input external delay
+   0.000000    5.224000 v lhs[3] (in)
+   0.000198    5.224198 v g36/D (sg13g2_dfrbpq_1)
+               5.224198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g36/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -5.224198   data arrival time
+-----------------------------------------------------------------
+               4.629272   slack (MET)
+
+
+Startpoint: lhs[3] (input port clocked by clk)
+Endpoint: g36 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.221000    5.221000 ^ input external delay
+   0.000000    5.221000 ^ lhs[3] (in)
+   0.000189    5.221189 ^ g36/D (sg13g2_dfrbpq_1)
+               5.221189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g36/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -5.221189   data arrival time
+-----------------------------------------------------------------
+               4.637070   slack (MET)
+
+
+Startpoint: lhs[3] (input port clocked by clk)
+Endpoint: g36 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.203000    0.203000 v input external delay
+   0.000000    0.203000 v lhs[3] (in)
+   0.000198    0.203198 v g36/D (sg13g2_dfrbpq_1)
+               0.203198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g36/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -0.203198   data arrival time
+-----------------------------------------------------------------
+               9.650272   slack (MET)
+
+
+Startpoint: lhs[3] (input port clocked by clk)
+Endpoint: g36 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.200000    0.200000 ^ input external delay
+   0.000000    0.200000 ^ lhs[3] (in)
+   0.000189    0.200189 ^ g36/D (sg13g2_dfrbpq_1)
+               0.200189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g36/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -0.200189   data arrival time
+-----------------------------------------------------------------
+               9.658071   slack (MET)
+
+
+BIT rhs[0] g37/D
+Startpoint: rhs[0] (input port clocked by clk)
+Endpoint: g37 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.103000    0.103000 v input external delay
+   0.000000    0.103000 v rhs[0] (in)
+   0.000180    0.103180 v g37/D (sg13g2_dfrbpq_1)
+               0.103180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g37/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -0.103180   data arrival time
+-----------------------------------------------------------------
+               0.167045   slack (MET)
+
+
+Startpoint: rhs[0] (input port clocked by clk)
+Endpoint: g37 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.100000    0.100000 ^ input external delay
+   0.000000    0.100000 ^ rhs[0] (in)
+   0.000175    0.100175 ^ g37/D (sg13g2_dfrbpq_1)
+               0.100175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g37/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -0.100175   data arrival time
+-----------------------------------------------------------------
+               0.183061   slack (MET)
+
+
+Startpoint: rhs[0] (input port clocked by clk)
+Endpoint: g37 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.124000    5.124000 v input external delay
+   0.000000    5.124000 v rhs[0] (in)
+   0.000180    5.124180 v g37/D (sg13g2_dfrbpq_1)
+               5.124180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g37/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -5.124180   data arrival time
+-----------------------------------------------------------------
+               5.188045   slack (MET)
+
+
+Startpoint: rhs[0] (input port clocked by clk)
+Endpoint: g37 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.121000    5.121000 ^ input external delay
+   0.000000    5.121000 ^ rhs[0] (in)
+   0.000175    5.121175 ^ g37/D (sg13g2_dfrbpq_1)
+               5.121175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g37/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -5.121175   data arrival time
+-----------------------------------------------------------------
+               5.204061   slack (MET)
+
+
+Startpoint: rhs[0] (input port clocked by clk)
+Endpoint: g37 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.224000    5.224000 v input external delay
+   0.000000    5.224000 v rhs[0] (in)
+   0.000198    5.224198 v g37/D (sg13g2_dfrbpq_1)
+               5.224198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g37/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -5.224198   data arrival time
+-----------------------------------------------------------------
+               4.629272   slack (MET)
+
+
+Startpoint: rhs[0] (input port clocked by clk)
+Endpoint: g37 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.221000    5.221000 ^ input external delay
+   0.000000    5.221000 ^ rhs[0] (in)
+   0.000189    5.221189 ^ g37/D (sg13g2_dfrbpq_1)
+               5.221189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g37/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -5.221189   data arrival time
+-----------------------------------------------------------------
+               4.637070   slack (MET)
+
+
+Startpoint: rhs[0] (input port clocked by clk)
+Endpoint: g37 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.203000    0.203000 v input external delay
+   0.000000    0.203000 v rhs[0] (in)
+   0.000198    0.203198 v g37/D (sg13g2_dfrbpq_1)
+               0.203198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g37/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -0.203198   data arrival time
+-----------------------------------------------------------------
+               9.650272   slack (MET)
+
+
+Startpoint: rhs[0] (input port clocked by clk)
+Endpoint: g37 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.200000    0.200000 ^ input external delay
+   0.000000    0.200000 ^ rhs[0] (in)
+   0.000189    0.200189 ^ g37/D (sg13g2_dfrbpq_1)
+               0.200189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g37/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -0.200189   data arrival time
+-----------------------------------------------------------------
+               9.658071   slack (MET)
+
+
+BIT rhs[1] g38/D
+Startpoint: rhs[1] (input port clocked by clk)
+Endpoint: g38 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.103000    0.103000 v input external delay
+   0.000000    0.103000 v rhs[1] (in)
+   0.000180    0.103180 v g38/D (sg13g2_dfrbpq_1)
+               0.103180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g38/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -0.103180   data arrival time
+-----------------------------------------------------------------
+               0.167045   slack (MET)
+
+
+Startpoint: rhs[1] (input port clocked by clk)
+Endpoint: g38 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.100000    0.100000 ^ input external delay
+   0.000000    0.100000 ^ rhs[1] (in)
+   0.000175    0.100175 ^ g38/D (sg13g2_dfrbpq_1)
+               0.100175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g38/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -0.100175   data arrival time
+-----------------------------------------------------------------
+               0.183061   slack (MET)
+
+
+Startpoint: rhs[1] (input port clocked by clk)
+Endpoint: g38 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.124000    5.124000 v input external delay
+   0.000000    5.124000 v rhs[1] (in)
+   0.000180    5.124180 v g38/D (sg13g2_dfrbpq_1)
+               5.124180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g38/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -5.124180   data arrival time
+-----------------------------------------------------------------
+               5.188045   slack (MET)
+
+
+Startpoint: rhs[1] (input port clocked by clk)
+Endpoint: g38 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.121000    5.121000 ^ input external delay
+   0.000000    5.121000 ^ rhs[1] (in)
+   0.000175    5.121175 ^ g38/D (sg13g2_dfrbpq_1)
+               5.121175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g38/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -5.121175   data arrival time
+-----------------------------------------------------------------
+               5.204061   slack (MET)
+
+
+Startpoint: rhs[1] (input port clocked by clk)
+Endpoint: g38 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.224000    5.224000 v input external delay
+   0.000000    5.224000 v rhs[1] (in)
+   0.000198    5.224198 v g38/D (sg13g2_dfrbpq_1)
+               5.224198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g38/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -5.224198   data arrival time
+-----------------------------------------------------------------
+               4.629272   slack (MET)
+
+
+Startpoint: rhs[1] (input port clocked by clk)
+Endpoint: g38 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.221000    5.221000 ^ input external delay
+   0.000000    5.221000 ^ rhs[1] (in)
+   0.000189    5.221189 ^ g38/D (sg13g2_dfrbpq_1)
+               5.221189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g38/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -5.221189   data arrival time
+-----------------------------------------------------------------
+               4.637070   slack (MET)
+
+
+Startpoint: rhs[1] (input port clocked by clk)
+Endpoint: g38 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.203000    0.203000 v input external delay
+   0.000000    0.203000 v rhs[1] (in)
+   0.000198    0.203198 v g38/D (sg13g2_dfrbpq_1)
+               0.203198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g38/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -0.203198   data arrival time
+-----------------------------------------------------------------
+               9.650272   slack (MET)
+
+
+Startpoint: rhs[1] (input port clocked by clk)
+Endpoint: g38 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.200000    0.200000 ^ input external delay
+   0.000000    0.200000 ^ rhs[1] (in)
+   0.000189    0.200189 ^ g38/D (sg13g2_dfrbpq_1)
+               0.200189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g38/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -0.200189   data arrival time
+-----------------------------------------------------------------
+               9.658071   slack (MET)
+
+
+BIT rhs[2] g39/D
+Startpoint: rhs[2] (input port clocked by clk)
+Endpoint: g39 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.103000    0.103000 v input external delay
+   0.000000    0.103000 v rhs[2] (in)
+   0.000180    0.103180 v g39/D (sg13g2_dfrbpq_1)
+               0.103180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g39/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -0.103180   data arrival time
+-----------------------------------------------------------------
+               0.167045   slack (MET)
+
+
+Startpoint: rhs[2] (input port clocked by clk)
+Endpoint: g39 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.100000    0.100000 ^ input external delay
+   0.000000    0.100000 ^ rhs[2] (in)
+   0.000175    0.100175 ^ g39/D (sg13g2_dfrbpq_1)
+               0.100175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g39/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -0.100175   data arrival time
+-----------------------------------------------------------------
+               0.183061   slack (MET)
+
+
+Startpoint: rhs[2] (input port clocked by clk)
+Endpoint: g39 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.124000    5.124000 v input external delay
+   0.000000    5.124000 v rhs[2] (in)
+   0.000180    5.124180 v g39/D (sg13g2_dfrbpq_1)
+               5.124180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g39/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -5.124180   data arrival time
+-----------------------------------------------------------------
+               5.188045   slack (MET)
+
+
+Startpoint: rhs[2] (input port clocked by clk)
+Endpoint: g39 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.121000    5.121000 ^ input external delay
+   0.000000    5.121000 ^ rhs[2] (in)
+   0.000175    5.121175 ^ g39/D (sg13g2_dfrbpq_1)
+               5.121175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g39/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -5.121175   data arrival time
+-----------------------------------------------------------------
+               5.204061   slack (MET)
+
+
+Startpoint: rhs[2] (input port clocked by clk)
+Endpoint: g39 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.224000    5.224000 v input external delay
+   0.000000    5.224000 v rhs[2] (in)
+   0.000198    5.224198 v g39/D (sg13g2_dfrbpq_1)
+               5.224198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g39/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -5.224198   data arrival time
+-----------------------------------------------------------------
+               4.629272   slack (MET)
+
+
+Startpoint: rhs[2] (input port clocked by clk)
+Endpoint: g39 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.221000    5.221000 ^ input external delay
+   0.000000    5.221000 ^ rhs[2] (in)
+   0.000189    5.221189 ^ g39/D (sg13g2_dfrbpq_1)
+               5.221189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g39/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -5.221189   data arrival time
+-----------------------------------------------------------------
+               4.637070   slack (MET)
+
+
+Startpoint: rhs[2] (input port clocked by clk)
+Endpoint: g39 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.203000    0.203000 v input external delay
+   0.000000    0.203000 v rhs[2] (in)
+   0.000198    0.203198 v g39/D (sg13g2_dfrbpq_1)
+               0.203198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g39/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -0.203198   data arrival time
+-----------------------------------------------------------------
+               9.650272   slack (MET)
+
+
+Startpoint: rhs[2] (input port clocked by clk)
+Endpoint: g39 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.200000    0.200000 ^ input external delay
+   0.000000    0.200000 ^ rhs[2] (in)
+   0.000189    0.200189 ^ g39/D (sg13g2_dfrbpq_1)
+               0.200189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g39/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -0.200189   data arrival time
+-----------------------------------------------------------------
+               9.658071   slack (MET)
+
+
+BIT rhs[3] g40/D
+Startpoint: rhs[3] (input port clocked by clk)
+Endpoint: g40 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.103000    0.103000 v input external delay
+   0.000000    0.103000 v rhs[3] (in)
+   0.000180    0.103180 v g40/D (sg13g2_dfrbpq_1)
+               0.103180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g40/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -0.103180   data arrival time
+-----------------------------------------------------------------
+               0.167045   slack (MET)
+
+
+Startpoint: rhs[3] (input port clocked by clk)
+Endpoint: g40 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.100000    0.100000 ^ input external delay
+   0.000000    0.100000 ^ rhs[3] (in)
+   0.000175    0.100175 ^ g40/D (sg13g2_dfrbpq_1)
+               0.100175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g40/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -0.100175   data arrival time
+-----------------------------------------------------------------
+               0.183061   slack (MET)
+
+
+Startpoint: rhs[3] (input port clocked by clk)
+Endpoint: g40 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.124000    5.124000 v input external delay
+   0.000000    5.124000 v rhs[3] (in)
+   0.000180    5.124180 v g40/D (sg13g2_dfrbpq_1)
+               5.124180   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g40/CLK (sg13g2_dfrbpq_1)
+  -0.063865   -0.063865   library hold time
+              -0.063865   data required time
+-----------------------------------------------------------------
+              -0.063865   data required time
+              -5.124180   data arrival time
+-----------------------------------------------------------------
+               5.188045   slack (MET)
+
+
+Startpoint: rhs[3] (input port clocked by clk)
+Endpoint: g40 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.121000    5.121000 ^ input external delay
+   0.000000    5.121000 ^ rhs[3] (in)
+   0.000175    5.121175 ^ g40/D (sg13g2_dfrbpq_1)
+               5.121175   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+               0.000000 ^ g40/CLK (sg13g2_dfrbpq_1)
+  -0.082886   -0.082886   library hold time
+              -0.082886   data required time
+-----------------------------------------------------------------
+              -0.082886   data required time
+              -5.121175   data arrival time
+-----------------------------------------------------------------
+               5.204061   slack (MET)
+
+
+Startpoint: rhs[3] (input port clocked by clk)
+Endpoint: g40 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.224000    5.224000 v input external delay
+   0.000000    5.224000 v rhs[3] (in)
+   0.000198    5.224198 v g40/D (sg13g2_dfrbpq_1)
+               5.224198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g40/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -5.224198   data arrival time
+-----------------------------------------------------------------
+               4.629272   slack (MET)
+
+
+Startpoint: rhs[3] (input port clocked by clk)
+Endpoint: g40 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.221000    5.221000 ^ input external delay
+   0.000000    5.221000 ^ rhs[3] (in)
+   0.000189    5.221189 ^ g40/D (sg13g2_dfrbpq_1)
+               5.221189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g40/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -5.221189   data arrival time
+-----------------------------------------------------------------
+               4.637070   slack (MET)
+
+
+Startpoint: rhs[3] (input port clocked by clk)
+Endpoint: g40 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.203000    0.203000 v input external delay
+   0.000000    0.203000 v rhs[3] (in)
+   0.000198    0.203198 v g40/D (sg13g2_dfrbpq_1)
+               0.203198   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g40/CLK (sg13g2_dfrbpq_1)
+  -0.146530    9.853470   library setup time
+               9.853470   data required time
+-----------------------------------------------------------------
+               9.853470   data required time
+              -0.203198   data arrival time
+-----------------------------------------------------------------
+               9.650272   slack (MET)
+
+
+Startpoint: rhs[3] (input port clocked by clk)
+Endpoint: g40 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.200000    0.200000 ^ input external delay
+   0.000000    0.200000 ^ rhs[3] (in)
+   0.000189    0.200189 ^ g40/D (sg13g2_dfrbpq_1)
+               0.200189   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+              10.000000 ^ g40/CLK (sg13g2_dfrbpq_1)
+  -0.141741    9.858259   library setup time
+               9.858259   data required time
+-----------------------------------------------------------------
+               9.858259   data required time
+              -0.200189   data arrival time
+-----------------------------------------------------------------
+               9.658071   slack (MET)
+
+
+BIT sum[0] g41/Q
+Startpoint: g41 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[0] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g41/CLK (sg13g2_dfrbpq_1)
+   0.171852    0.171852 v g41/Q (sg13g2_dfrbpq_1)
+   0.000104    0.171957 v sum[0] (out)
+               0.171957   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.048000    0.048000   output external delay
+               0.048000   data required time
+-----------------------------------------------------------------
+               0.048000   data required time
+              -0.171957   data arrival time
+-----------------------------------------------------------------
+               0.123957   slack (MET)
+
+
+Startpoint: g41 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[0] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g41/CLK (sg13g2_dfrbpq_1)
+   0.179130    0.179130 ^ g41/Q (sg13g2_dfrbpq_1)
+   0.000104    0.179235 ^ sum[0] (out)
+               0.179235   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.050000    0.050000   output external delay
+               0.050000   data required time
+-----------------------------------------------------------------
+               0.050000   data required time
+              -0.179235   data arrival time
+-----------------------------------------------------------------
+               0.129235   slack (MET)
+
+
+Startpoint: g41 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[0] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000 ^ g41/CLK (sg13g2_dfrbpq_1)
+   0.171852   10.171852 v g41/Q (sg13g2_dfrbpq_1)
+   0.000105   10.171957 v sum[0] (out)
+              10.171957   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+   0.032000    5.032000   output external delay
+               5.032000   data required time
+-----------------------------------------------------------------
+               5.032000   data required time
+             -10.171957   data arrival time
+-----------------------------------------------------------------
+               5.139956   slack (MET)
+
+
+Startpoint: g41 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[0] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000 ^ g41/CLK (sg13g2_dfrbpq_1)
+   0.179130   10.179131 ^ g41/Q (sg13g2_dfrbpq_1)
+   0.000104   10.179235 ^ sum[0] (out)
+              10.179235   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+   0.034000    5.034000   output external delay
+               5.034000   data required time
+-----------------------------------------------------------------
+               5.034000   data required time
+             -10.179235   data arrival time
+-----------------------------------------------------------------
+               5.145235   slack (MET)
+
+
+Startpoint: g41 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[0] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g41/CLK (sg13g2_dfrbpq_1)
+   0.179130    0.179130 ^ g41/Q (sg13g2_dfrbpq_1)
+   0.000104    0.179235 ^ sum[0] (out)
+               0.179235   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+  -0.166000    4.834000   output external delay
+               4.834000   data required time
+-----------------------------------------------------------------
+               4.834000   data required time
+              -0.179235   data arrival time
+-----------------------------------------------------------------
+               4.654765   slack (MET)
+
+
+Startpoint: g41 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[0] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g41/CLK (sg13g2_dfrbpq_1)
+   0.171852    0.171852 v g41/Q (sg13g2_dfrbpq_1)
+   0.000104    0.171957 v sum[0] (out)
+               0.171957   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+  -0.168000    4.832000   output external delay
+               4.832000   data required time
+-----------------------------------------------------------------
+               4.832000   data required time
+              -0.171957   data arrival time
+-----------------------------------------------------------------
+               4.660044   slack (MET)
+
+
+Startpoint: g41 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[0] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g41/CLK (sg13g2_dfrbpq_1)
+   0.179130    0.179130 ^ g41/Q (sg13g2_dfrbpq_1)
+   0.000104    0.179235 ^ sum[0] (out)
+               0.179235   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.150000    9.850000   output external delay
+               9.850000   data required time
+-----------------------------------------------------------------
+               9.850000   data required time
+              -0.179235   data arrival time
+-----------------------------------------------------------------
+               9.670766   slack (MET)
+
+
+Startpoint: g41 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[0] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g41/CLK (sg13g2_dfrbpq_1)
+   0.171852    0.171852 v g41/Q (sg13g2_dfrbpq_1)
+   0.000104    0.171957 v sum[0] (out)
+               0.171957   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.152000    9.848000   output external delay
+               9.848000   data required time
+-----------------------------------------------------------------
+               9.848000   data required time
+              -0.171957   data arrival time
+-----------------------------------------------------------------
+               9.676044   slack (MET)
+
+
+BIT sum[1] g29/Q
+Startpoint: g29 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[1] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g29/CLK (sg13g2_dfrbpq_1)
+   0.195996    0.195996 v g29/Q (sg13g2_dfrbpq_1)
+   0.000104    0.196100 v sum[1] (out)
+               0.196100   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.048000    0.048000   output external delay
+               0.048000   data required time
+-----------------------------------------------------------------
+               0.048000   data required time
+              -0.196100   data arrival time
+-----------------------------------------------------------------
+               0.148100   slack (MET)
+
+
+Startpoint: g29 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[1] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g29/CLK (sg13g2_dfrbpq_1)
+   0.208021    0.208021 ^ g29/Q (sg13g2_dfrbpq_1)
+   0.000105    0.208126 ^ sum[1] (out)
+               0.208126   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.050000    0.050000   output external delay
+               0.050000   data required time
+-----------------------------------------------------------------
+               0.050000   data required time
+              -0.208126   data arrival time
+-----------------------------------------------------------------
+               0.158126   slack (MET)
+
+
+Startpoint: g29 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[1] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000 ^ g29/CLK (sg13g2_dfrbpq_1)
+   0.195996   10.195996 v g29/Q (sg13g2_dfrbpq_1)
+   0.000104   10.196100 v sum[1] (out)
+              10.196100   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+   0.032000    5.032000   output external delay
+               5.032000   data required time
+-----------------------------------------------------------------
+               5.032000   data required time
+             -10.196100   data arrival time
+-----------------------------------------------------------------
+               5.164100   slack (MET)
+
+
+Startpoint: g29 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[1] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000 ^ g29/CLK (sg13g2_dfrbpq_1)
+   0.208021   10.208021 ^ g29/Q (sg13g2_dfrbpq_1)
+   0.000105   10.208126 ^ sum[1] (out)
+              10.208126   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+   0.034000    5.034000   output external delay
+               5.034000   data required time
+-----------------------------------------------------------------
+               5.034000   data required time
+             -10.208126   data arrival time
+-----------------------------------------------------------------
+               5.174126   slack (MET)
+
+
+Startpoint: g29 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[1] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g29/CLK (sg13g2_dfrbpq_1)
+   0.208021    0.208021 ^ g29/Q (sg13g2_dfrbpq_1)
+   0.000105    0.208126 ^ sum[1] (out)
+               0.208126   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+  -0.166000    4.834000   output external delay
+               4.834000   data required time
+-----------------------------------------------------------------
+               4.834000   data required time
+              -0.208126   data arrival time
+-----------------------------------------------------------------
+               4.625874   slack (MET)
+
+
+Startpoint: g29 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[1] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g29/CLK (sg13g2_dfrbpq_1)
+   0.195996    0.195996 v g29/Q (sg13g2_dfrbpq_1)
+   0.000104    0.196100 v sum[1] (out)
+               0.196100   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+  -0.168000    4.832000   output external delay
+               4.832000   data required time
+-----------------------------------------------------------------
+               4.832000   data required time
+              -0.196100   data arrival time
+-----------------------------------------------------------------
+               4.635900   slack (MET)
+
+
+Startpoint: g29 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[1] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g29/CLK (sg13g2_dfrbpq_1)
+   0.208021    0.208021 ^ g29/Q (sg13g2_dfrbpq_1)
+   0.000105    0.208126 ^ sum[1] (out)
+               0.208126   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.150000    9.850000   output external delay
+               9.850000   data required time
+-----------------------------------------------------------------
+               9.850000   data required time
+              -0.208126   data arrival time
+-----------------------------------------------------------------
+               9.641874   slack (MET)
+
+
+Startpoint: g29 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[1] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g29/CLK (sg13g2_dfrbpq_1)
+   0.195996    0.195996 v g29/Q (sg13g2_dfrbpq_1)
+   0.000104    0.196100 v sum[1] (out)
+               0.196100   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.152000    9.848000   output external delay
+               9.848000   data required time
+-----------------------------------------------------------------
+               9.848000   data required time
+              -0.196100   data arrival time
+-----------------------------------------------------------------
+               9.651900   slack (MET)
+
+
+BIT sum[2] g30/Q
+Startpoint: g30 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[2] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g30/CLK (sg13g2_dfrbpq_1)
+   0.218545    0.218545 v g30/Q (sg13g2_dfrbpq_1)
+   0.000105    0.218650 v sum[2] (out)
+               0.218650   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.048000    0.048000   output external delay
+               0.048000   data required time
+-----------------------------------------------------------------
+               0.048000   data required time
+              -0.218650   data arrival time
+-----------------------------------------------------------------
+               0.170650   slack (MET)
+
+
+Startpoint: g30 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[2] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g30/CLK (sg13g2_dfrbpq_1)
+   0.235736    0.235736 ^ g30/Q (sg13g2_dfrbpq_1)
+   0.000105    0.235841 ^ sum[2] (out)
+               0.235841   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.050000    0.050000   output external delay
+               0.050000   data required time
+-----------------------------------------------------------------
+               0.050000   data required time
+              -0.235841   data arrival time
+-----------------------------------------------------------------
+               0.185841   slack (MET)
+
+
+Startpoint: g30 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[2] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000 ^ g30/CLK (sg13g2_dfrbpq_1)
+   0.218545   10.218545 v g30/Q (sg13g2_dfrbpq_1)
+   0.000105   10.218650 v sum[2] (out)
+              10.218650   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+   0.032000    5.032000   output external delay
+               5.032000   data required time
+-----------------------------------------------------------------
+               5.032000   data required time
+             -10.218650   data arrival time
+-----------------------------------------------------------------
+               5.186649   slack (MET)
+
+
+Startpoint: g30 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[2] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000 ^ g30/CLK (sg13g2_dfrbpq_1)
+   0.235737   10.235737 ^ g30/Q (sg13g2_dfrbpq_1)
+   0.000104   10.235841 ^ sum[2] (out)
+              10.235841   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+   0.034000    5.034000   output external delay
+               5.034000   data required time
+-----------------------------------------------------------------
+               5.034000   data required time
+             -10.235841   data arrival time
+-----------------------------------------------------------------
+               5.201841   slack (MET)
+
+
+Startpoint: g30 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[2] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g30/CLK (sg13g2_dfrbpq_1)
+   0.235736    0.235736 ^ g30/Q (sg13g2_dfrbpq_1)
+   0.000105    0.235841 ^ sum[2] (out)
+               0.235841   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+  -0.166000    4.834000   output external delay
+               4.834000   data required time
+-----------------------------------------------------------------
+               4.834000   data required time
+              -0.235841   data arrival time
+-----------------------------------------------------------------
+               4.598159   slack (MET)
+
+
+Startpoint: g30 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[2] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g30/CLK (sg13g2_dfrbpq_1)
+   0.218545    0.218545 v g30/Q (sg13g2_dfrbpq_1)
+   0.000105    0.218650 v sum[2] (out)
+               0.218650   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+  -0.168000    4.832000   output external delay
+               4.832000   data required time
+-----------------------------------------------------------------
+               4.832000   data required time
+              -0.218650   data arrival time
+-----------------------------------------------------------------
+               4.613351   slack (MET)
+
+
+Startpoint: g30 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[2] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g30/CLK (sg13g2_dfrbpq_1)
+   0.235736    0.235736 ^ g30/Q (sg13g2_dfrbpq_1)
+   0.000105    0.235841 ^ sum[2] (out)
+               0.235841   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.150000    9.850000   output external delay
+               9.850000   data required time
+-----------------------------------------------------------------
+               9.850000   data required time
+              -0.235841   data arrival time
+-----------------------------------------------------------------
+               9.614160   slack (MET)
+
+
+Startpoint: g30 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[2] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g30/CLK (sg13g2_dfrbpq_1)
+   0.218545    0.218545 v g30/Q (sg13g2_dfrbpq_1)
+   0.000105    0.218650 v sum[2] (out)
+               0.218650   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.152000    9.848000   output external delay
+               9.848000   data required time
+-----------------------------------------------------------------
+               9.848000   data required time
+              -0.218650   data arrival time
+-----------------------------------------------------------------
+               9.629350   slack (MET)
+
+
+BIT sum[3] g31/Q
+Startpoint: g31 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[3] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g31/CLK (sg13g2_dfrbpq_1)
+   0.240689    0.240689 v g31/Q (sg13g2_dfrbpq_1)
+   0.000105    0.240794 v sum[3] (out)
+               0.240794   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.048000    0.048000   output external delay
+               0.048000   data required time
+-----------------------------------------------------------------
+               0.048000   data required time
+              -0.240794   data arrival time
+-----------------------------------------------------------------
+               0.192794   slack (MET)
+
+
+Startpoint: g31 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[3] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g31/CLK (sg13g2_dfrbpq_1)
+   0.263281    0.263281 ^ g31/Q (sg13g2_dfrbpq_1)
+   0.000105    0.263386 ^ sum[3] (out)
+               0.263386   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.050000    0.050000   output external delay
+               0.050000   data required time
+-----------------------------------------------------------------
+               0.050000   data required time
+              -0.263386   data arrival time
+-----------------------------------------------------------------
+               0.213386   slack (MET)
+
+
+Startpoint: g31 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[3] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000 ^ g31/CLK (sg13g2_dfrbpq_1)
+   0.240689   10.240689 v g31/Q (sg13g2_dfrbpq_1)
+   0.000105   10.240794 v sum[3] (out)
+              10.240794   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+   0.032000    5.032000   output external delay
+               5.032000   data required time
+-----------------------------------------------------------------
+               5.032000   data required time
+             -10.240794   data arrival time
+-----------------------------------------------------------------
+               5.208794   slack (MET)
+
+
+Startpoint: g31 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[3] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000 ^ g31/CLK (sg13g2_dfrbpq_1)
+   0.263281   10.263281 ^ g31/Q (sg13g2_dfrbpq_1)
+   0.000105   10.263386 ^ sum[3] (out)
+              10.263386   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+   0.034000    5.034000   output external delay
+               5.034000   data required time
+-----------------------------------------------------------------
+               5.034000   data required time
+             -10.263386   data arrival time
+-----------------------------------------------------------------
+               5.229386   slack (MET)
+
+
+Startpoint: g31 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[3] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g31/CLK (sg13g2_dfrbpq_1)
+   0.263281    0.263281 ^ g31/Q (sg13g2_dfrbpq_1)
+   0.000105    0.263386 ^ sum[3] (out)
+               0.263386   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+  -0.166000    4.834000   output external delay
+               4.834000   data required time
+-----------------------------------------------------------------
+               4.834000   data required time
+              -0.263386   data arrival time
+-----------------------------------------------------------------
+               4.570614   slack (MET)
+
+
+Startpoint: g31 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[3] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g31/CLK (sg13g2_dfrbpq_1)
+   0.240689    0.240689 v g31/Q (sg13g2_dfrbpq_1)
+   0.000105    0.240794 v sum[3] (out)
+               0.240794   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+  -0.168000    4.832000   output external delay
+               4.832000   data required time
+-----------------------------------------------------------------
+               4.832000   data required time
+              -0.240794   data arrival time
+-----------------------------------------------------------------
+               4.591207   slack (MET)
+
+
+Startpoint: g31 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[3] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g31/CLK (sg13g2_dfrbpq_1)
+   0.263281    0.263281 ^ g31/Q (sg13g2_dfrbpq_1)
+   0.000105    0.263386 ^ sum[3] (out)
+               0.263386   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.150000    9.850000   output external delay
+               9.850000   data required time
+-----------------------------------------------------------------
+               9.850000   data required time
+              -0.263386   data arrival time
+-----------------------------------------------------------------
+               9.586615   slack (MET)
+
+
+Startpoint: g31 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[3] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g31/CLK (sg13g2_dfrbpq_1)
+   0.240689    0.240689 v g31/Q (sg13g2_dfrbpq_1)
+   0.000105    0.240794 v sum[3] (out)
+               0.240794   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.152000    9.848000   output external delay
+               9.848000   data required time
+-----------------------------------------------------------------
+               9.848000   data required time
+              -0.240794   data arrival time
+-----------------------------------------------------------------
+               9.607206   slack (MET)
+
+
+BIT sum[4] g32/Q
+Startpoint: g32 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[4] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g32/CLK (sg13g2_dfrbpq_1)
+   0.262598    0.262598 v g32/Q (sg13g2_dfrbpq_1)
+   0.000105    0.262703 v sum[4] (out)
+               0.262703   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.048000    0.048000   output external delay
+               0.048000   data required time
+-----------------------------------------------------------------
+               0.048000   data required time
+              -0.262703   data arrival time
+-----------------------------------------------------------------
+               0.214703   slack (MET)
+
+
+Startpoint: g32 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[4] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g32/CLK (sg13g2_dfrbpq_1)
+   0.290918    0.290918 ^ g32/Q (sg13g2_dfrbpq_1)
+   0.000105    0.291022 ^ sum[4] (out)
+               0.291022   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.050000    0.050000   output external delay
+               0.050000   data required time
+-----------------------------------------------------------------
+               0.050000   data required time
+              -0.291022   data arrival time
+-----------------------------------------------------------------
+               0.241022   slack (MET)
+
+
+Startpoint: g32 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[4] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000 ^ g32/CLK (sg13g2_dfrbpq_1)
+   0.262598   10.262598 v g32/Q (sg13g2_dfrbpq_1)
+   0.000105   10.262703 v sum[4] (out)
+              10.262703   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+   0.032000    5.032000   output external delay
+               5.032000   data required time
+-----------------------------------------------------------------
+               5.032000   data required time
+             -10.262703   data arrival time
+-----------------------------------------------------------------
+               5.230703   slack (MET)
+
+
+Startpoint: g32 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[4] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000 ^ g32/CLK (sg13g2_dfrbpq_1)
+   0.290918   10.290917 ^ g32/Q (sg13g2_dfrbpq_1)
+   0.000105   10.291022 ^ sum[4] (out)
+              10.291022   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+   0.034000    5.034000   output external delay
+               5.034000   data required time
+-----------------------------------------------------------------
+               5.034000   data required time
+             -10.291022   data arrival time
+-----------------------------------------------------------------
+               5.257022   slack (MET)
+
+
+Startpoint: g32 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[4] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g32/CLK (sg13g2_dfrbpq_1)
+   0.290918    0.290918 ^ g32/Q (sg13g2_dfrbpq_1)
+   0.000105    0.291022 ^ sum[4] (out)
+               0.291022   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+  -0.166000    4.834000   output external delay
+               4.834000   data required time
+-----------------------------------------------------------------
+               4.834000   data required time
+              -0.291022   data arrival time
+-----------------------------------------------------------------
+               4.542978   slack (MET)
+
+
+Startpoint: g32 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[4] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g32/CLK (sg13g2_dfrbpq_1)
+   0.262598    0.262598 v g32/Q (sg13g2_dfrbpq_1)
+   0.000105    0.262703 v sum[4] (out)
+               0.262703   data arrival time
+
+   5.000000    5.000000   clock clk (fall edge)
+   0.000000    5.000000   clock network delay (ideal)
+   0.000000    5.000000   clock reconvergence pessimism
+  -0.168000    4.832000   output external delay
+               4.832000   data required time
+-----------------------------------------------------------------
+               4.832000   data required time
+              -0.262703   data arrival time
+-----------------------------------------------------------------
+               4.569297   slack (MET)
+
+
+Startpoint: g32 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[4] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g32/CLK (sg13g2_dfrbpq_1)
+   0.290918    0.290918 ^ g32/Q (sg13g2_dfrbpq_1)
+   0.000105    0.291022 ^ sum[4] (out)
+               0.291022   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.150000    9.850000   output external delay
+               9.850000   data required time
+-----------------------------------------------------------------
+               9.850000   data required time
+              -0.291022   data arrival time
+-----------------------------------------------------------------
+               9.558978   slack (MET)
+
+
+Startpoint: g32 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[4] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g32/CLK (sg13g2_dfrbpq_1)
+   0.262598    0.262598 v g32/Q (sg13g2_dfrbpq_1)
+   0.000105    0.262703 v sum[4] (out)
+               0.262703   data arrival time
+
+  10.000000   10.000000   clock clk (rise edge)
+   0.000000   10.000000   clock network delay (ideal)
+   0.000000   10.000000   clock reconvergence pessimism
+  -0.152000    9.848000   output external delay
+               9.848000   data required time
+-----------------------------------------------------------------
+               9.848000   data required time
+              -0.262703   data arrival time
+-----------------------------------------------------------------
+               9.585298   slack (MET)
+
+
+END 13
