@@ -191,7 +191,7 @@ impl<'a> Parser<'a> {
                 regs: vec![],
                 levels: vec![],
                 memories: vec![],
-                bindings: self.bindings()?,
+                bindings: self.bindings(false)?,
                 writes: vec![],
                 endpoints: vec![],
                 next: vec![],
@@ -347,14 +347,12 @@ impl<'a> Parser<'a> {
     }
 
     fn block(&mut self, domain: Option<Name>, named: bool) -> Result<Block> {
-        if domain.is_some() {
+        let clocked = domain.is_some();
+        if clocked {
             self.need("{")?;
         }
         let mut regs = vec![];
-        while self.eat("reg") {
-            if domain.is_none() {
-                return Err(self.expected("E_CLOCK", "a sync block around a register"));
-            }
+        while clocked && self.eat("reg") {
             let name = self.binding_name(false)?;
             self.need(":")?;
             let ty = self.ty(false)?;
@@ -365,26 +363,51 @@ impl<'a> Parser<'a> {
             };
             regs.push(Reg { name, ty, init });
         }
+        let first_after_regs = self.here();
         let mut levels = vec![];
         while named && self.eat("sync_level") {
             let name = self.name()?;
             self.need("=")?;
             levels.push((name, self.name()?));
         }
-        let memories = self.memories(domain.is_some())?;
-        let bindings = self.bindings()?;
+        let first_after_levels = self.here();
+        let memories = if clocked { self.memories()? } else { vec![] };
+        let first_binding = self.here();
+        let bindings = self.bindings(clocked)?;
         let first_statement = self.here();
-        let writes = self.writes()?;
+        let writes = if clocked { self.writes()? } else { vec![] };
+        let first_after_writes = self.here();
         let mut endpoints = vec![];
         while named && matches!(self.here().text, "send" | "accept") {
             endpoints.push(self.endpoint()?);
         }
-        let next = self.equations("next")?;
+        let first_after_endpoints = self.here();
+        let next = if clocked {
+            self.equations("next")?
+        } else {
+            vec![]
+        };
         let first_drive = self.here();
         let drives = self.equations("drive")?;
         let late = self.here();
+        // Check scope before suggesting reordering. Moving a state equation
+        // ahead of a drive cannot make it legal in a combinational module.
+        if !clocked {
+            match late.text {
+                "reg" | "next" => return Err(self.expected("E_CLOCK", "a sync block for state")),
+                "ram" | "rom" | "port" | "write" => {
+                    return Err(self.expected("E_RAM", "a sync block for memory access"));
+                }
+                _ => (),
+            }
+        }
         let boundary = match late.text {
+            "reg" => Some(first_after_regs),
+            "sync_level" if named => Some(first_after_levels),
+            "ram" | "rom" => Some(first_binding),
             "let" | "inst" | "port" => Some(first_statement),
+            "write" => Some(first_after_writes),
+            "send" | "accept" if named => Some(first_after_endpoints),
             "next" if !drives.is_empty() => Some(first_drive),
             _ => None,
         };
@@ -397,7 +420,7 @@ impl<'a> Parser<'a> {
             return Err(e);
         }
         let end = self.here().at;
-        if domain.is_some() {
+        if clocked {
             self.need("}")?;
         }
         Ok(Block {
@@ -414,9 +437,10 @@ impl<'a> Parser<'a> {
         })
     }
 
-    fn bindings(&mut self) -> Result<Vec<Binding>> {
+    fn bindings(&mut self, clocked: bool) -> Result<Vec<Binding>> {
         let mut bindings = vec![];
-        while matches!(self.here().text, "let" | "inst" | "port") {
+        while matches!(self.here().text, "let" | "inst") || (clocked && self.here().text == "port")
+        {
             let keyword = self.take();
             let name = self.binding_name(false)?;
             #[cfg(feature = "experimental-local-types")]

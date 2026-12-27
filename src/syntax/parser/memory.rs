@@ -4,12 +4,9 @@ use crate::ir::ReadMode;
 use crate::syntax::{Memory, ReadPort, WritePort};
 
 impl Parser<'_> {
-    pub(super) fn memories(&mut self, clocked: bool) -> Result<Vec<Memory>> {
+    pub(super) fn memories(&mut self) -> Result<Vec<Memory>> {
         let mut memories = Vec::new();
         while matches!(self.here().text, "ram" | "rom") {
-            if !clocked {
-                return Err(self.expected("E_RAM", "a sync block around a memory"));
-            }
             let read_only = self.take().text == "rom";
             let name = self.name()?;
             self.need(":")?;

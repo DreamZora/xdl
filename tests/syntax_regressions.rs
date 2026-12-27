@@ -109,3 +109,48 @@ fn control_and_data_types_remain_distinct() {
         );
     }
 }
+
+#[test]
+fn unclocked_state_errors_point_to_the_statement_and_require_a_clock() {
+    for (stmt, keyword, code) in [
+        ("reg r:bit=0", "reg", "E_CLOCK"),
+        ("next q = x", "next", "E_CLOCK"),
+        ("port y = read_now(bank, x)", "port", "E_RAM"),
+        ("write bank(x, x, x)", "write", "E_RAM"),
+    ] {
+        for prior in ["", "let prior = x", "drive q=x"] {
+            let text = format!("module T(in x:bit,out q:bit){{{prior}\n{stmt}}}");
+            let err = reject(&text, code, keyword);
+            assert!(err.message.contains("sync block"), "{err:?}");
+            assert!(!err.message.contains("Move"), "{err:?}");
+        }
+    }
+}
+
+#[test]
+fn late_declarations_identify_the_first_missed_boundary() {
+    for (prior, stmt, boundary) in [
+        ("let y=x", "reg r:bit", "let"),
+        ("ram m:uint[1] depth 2", "reg r:bit", "ram"),
+        ("sync_level s=x", "reg r:bit", "sync_level"),
+        ("ram m:uint[1] depth 2", "sync_level s=x", "ram"),
+        ("let y=x", "ram m:uint[1] depth 2", "let"),
+        ("next r=x", "rom m:uint[1] depth 2", "next"),
+        ("next r=x", "send link(x)", "next"),
+        ("drive q=x", "accept link(x)", "drive"),
+        ("send link(x)", "write m(0, x, x)", "send"),
+        ("drive q=x", "write m(0, x, x)", "drive"),
+    ] {
+        let text = format!(
+            "module T(in c:clock,in x:bit @d,out q:bit @d){{domain d=rising(c) reset none\n\
+             sync d {{ {prior}\n{stmt} }} }}"
+        );
+        let word = stmt.split_whitespace().next().unwrap();
+        let err = reject(&text, "E_SYNTAX", word);
+        assert!(
+            err.message
+                .contains(&format!("Move {word} before {boundary} at 2:10")),
+            "{err:?}"
+        );
+    }
+}
