@@ -1,0 +1,21 @@
+module Inject[A: pos = 3, B: pos = 5](
+    in clk: clock, in rst: bit, in enable: bit,
+    in left: uint[A], in right: uint[B], in mask_a: uint[A], in mask_b: uint[B],
+    out seen_a: uint[A], out seen_b: uint[B],
+    out unsigned_full: uint[A + B], out signed_full: uint[A + B]
+) {
+    sync rising(clk) reset high(rst) {
+        // A distinct uninitialized bit for every operand bit. Inject X only
+        // where the mask is high and the corresponding data bit is zero.
+        ram holes: uint[A + B] depth 1
+        port raw = read_now(holes, 0)
+        let a = left | (mask_a & slice(raw, A - 1, 0))
+        let b = right | (mask_b & slice(raw, A + B - 1, A))
+        inst p = Products[A = A, B = B](a = a, b = b)
+        write holes(0, 0, enable)
+        drive seen_a = a
+        drive seen_b = b
+        drive unsigned_full = p.unsigned_full
+        drive signed_full = p.signed_full
+    }
+}
