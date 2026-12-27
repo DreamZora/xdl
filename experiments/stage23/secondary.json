@@ -1,0 +1,148 @@
+{
+  "base": {
+    "24407": {
+      "charged": 1048535,
+      "mismatch": "DmaMatrix.xdl:6839:25: E_MISMATCH: sample 14 phase=before signal=dma0 expected=8421248 actual=8355967",
+      "samples": 61,
+      "vectors": "8c5c42bdcb19f3a4716923be5b3341641a3b05d03498b3e793ca4d5baab22c52"
+    },
+    "24408": {
+      "charged": 1048579,
+      "mismatch": null,
+      "samples": 0,
+      "vectors": "1fbaca0dea6c4d1c529157dd5267044b85b06e49f6fb785959c1eed991cdc9d8"
+    },
+    "arbitration": [
+      {
+        "children": 24407,
+        "rebuilt": [
+          "DmaMatrix",
+          "GrantBank",
+          "GrantTail",
+          "Turn"
+        ],
+        "sv_sha256": "07c60872b3ec52094b46a5ad7350dfd817f342db0761f12e19685444dddd215c"
+      },
+      {
+        "children": 24408,
+        "code": "E_TARGET",
+        "primary": {
+          "column": 8,
+          "end_column": 17,
+          "file": "DmaMatrix.xdl",
+          "line": 1
+        }
+      },
+      {
+        "children": 24407,
+        "rebuilt": [
+          "DmaMatrix",
+          "GrantTail"
+        ],
+        "sv_sha256": "07c60872b3ec52094b46a5ad7350dfd817f342db0761f12e19685444dddd215c"
+      }
+    ],
+    "compiler": "f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb",
+    "tree": {
+      "cases": [
+        {
+          "charged": 1048571,
+          "children": 102292,
+          "raw": 1048571
+        },
+        {
+          "charged": 1048585,
+          "children": 102293,
+          "raw": 1048585
+        }
+      ],
+      "error": {
+        "code": "E_TARGET",
+        "event": null,
+        "instance": "Tree",
+        "message": "Tree: simulation expansion exceeds 1048576 records or 64 MiB of name storage",
+        "params": {},
+        "primary": {
+          "column": 8,
+          "end_column": 12,
+          "file": "Tree.xdl",
+          "line": 1
+        },
+        "secondary": null
+      }
+    }
+  },
+  "new": {
+    "24965": {
+      "charged": 1048549,
+      "mismatch": "DmaMatrix.xdl:6993:25: E_MISMATCH: sample 14 phase=before signal=dma0 expected=8421248 actual=8355967",
+      "samples": 61,
+      "vectors": "97b815ea6d3e9fea7a4213c6511ee448117b5b8b8bb2f4de488bcfed760722dc"
+    },
+    "24966": {
+      "charged": 1048592,
+      "mismatch": null,
+      "samples": 0,
+      "vectors": "d0462b8678f30bb77d794b631be51e7a039cf8ab5b58d5d71778b6f3ef3c2240"
+    },
+    "arbitration": [
+      {
+        "children": 24965,
+        "rebuilt": [
+          "DmaMatrix",
+          "GrantBank",
+          "GrantTail",
+          "Turn"
+        ],
+        "sv_sha256": "e02d2a34e1b6986e3cc58867ff226d233458fd484df8a836a7b17694c7042d34"
+      },
+      {
+        "children": 24966,
+        "code": "E_TARGET",
+        "primary": {
+          "column": 8,
+          "end_column": 17,
+          "file": "DmaMatrix.xdl",
+          "line": 1
+        }
+      },
+      {
+        "children": 24965,
+        "rebuilt": [
+          "DmaMatrix",
+          "GrantTail"
+        ],
+        "sv_sha256": "e02d2a34e1b6986e3cc58867ff226d233458fd484df8a836a7b17694c7042d34"
+      }
+    ],
+    "compiler": "3631078cfe0ec381d5b198d7a4baab2042e6f0bc3f31a71f0c39466e8abd3ec8",
+    "tree": {
+      "cases": [
+        {
+          "charged": 1048567,
+          "children": 110365,
+          "raw": 1131323
+        },
+        {
+          "charged": 1048580,
+          "children": 110366,
+          "raw": 1131337
+        }
+      ],
+      "error": {
+        "code": "E_TARGET",
+        "event": null,
+        "instance": "Tree",
+        "message": "Tree: simulation expansion exceeds 1048576 records or 64 MiB of name storage",
+        "params": {},
+        "primary": {
+          "column": 8,
+          "end_column": 12,
+          "file": "Tree.xdl",
+          "line": 1
+        },
+        "secondary": null
+      }
+    }
+  }
+}
