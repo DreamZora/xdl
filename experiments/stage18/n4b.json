@@ -1,0 +1,605 @@
+{
+  "profiles": {
+    "irq_retry": {
+      "results": {
+        "sv": {
+          "export": {
+            "bytes": 216267,
+            "mapped_sha256": "e11bddedabec0086208c71b2ca6e715bad72765e328f93b5d1aab0fad5971b0c",
+            "original_sha256": "a5bce442378d5b838e54bcc36c17a71baecf43aa8cf9c3758f0d96f25e8afe87",
+            "sha256": "a5bce442378d5b838e54bcc36c17a71baecf43aa8cf9c3758f0d96f25e8afe87"
+          },
+          "mapped": {
+            "cells": 123827,
+            "combinational": 76176,
+            "depth": 73,
+            "flops": 47651,
+            "kinds": {
+              "$_AND_": 13435,
+              "$_DFFE_PP_": 42904,
+              "$_DFF_P_": 28,
+              "$_MUX_": 52234,
+              "$_NOT_": 1041,
+              "$_OR_": 4374,
+              "$_SDFFE_PP0N_": 2,
+              "$_SDFFE_PP0P_": 4081,
+              "$_SDFFE_PP1P_": 6,
+              "$_SDFF_PP0_": 630,
+              "$_XOR_": 5092,
+              "$scopeinfo": 64
+            },
+            "metadata": 64,
+            "path": {
+              "end": "bridge.rejected.D",
+              "gates": {
+                "$_AND_": 16,
+                "$_MUX_": 30,
+                "$_NOT_": 7,
+                "$_OR_": 18,
+                "$_XOR_": 2
+              },
+              "start": "cpu.size[1].Q"
+            }
+          },
+          "raw": {
+            "definitions": 32,
+            "flops": 5079,
+            "instances": 65,
+            "memories": {
+              "BootRom": {
+                "cells": {
+                  "depth": 256,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 0
+                }
+              },
+              "ConvEngine": {
+                "pixels": {
+                  "depth": 48,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                },
+                "results": {
+                  "depth": 175,
+                  "reads": 1,
+                  "width": 40,
+                  "writes": 1
+                },
+                "weights": {
+                  "depth": 34,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                }
+              },
+              "SharedRam": {
+                "cells": {
+                  "depth": 1024,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                }
+              },
+              "TileQueue": {
+                "act0": {
+                  "depth": 2,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                },
+                "act1": {
+                  "depth": 2,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                },
+                "act2": {
+                  "depth": 2,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                },
+                "act3": {
+                  "depth": 2,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                },
+                "wt0": {
+                  "depth": 2,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                },
+                "wt1": {
+                  "depth": 2,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                },
+                "wt2": {
+                  "depth": 2,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                },
+                "wt3": {
+                  "depth": 2,
+                  "reads": 1,
+                  "width": 32,
+                  "writes": 1
+                }
+              }
+            },
+            "primitives": 5105,
+            "ram_sha256": "bacafbb65de7e5f25e45180a101114f3fb9a4f4e9157c47542a2f7427745b235",
+            "rom_sha256": "b0e055c8fe5a20210c1f3c253e7a6606da4db9961a3902e525fcee047ba63260",
+            "units": {
+              "Accumulate": {
+                "cells": 9,
+                "copies": 4,
+                "flops": 128
+              },
+              "Alu32": {
+                "cells": 42,
+                "copies": 1,
+                "flops": 0
+              },
+              "ApbUart": {
+                "cells": 96,
+                "copies": 1,
+                "flops": 29
+              },
+              "Array4": {
+                "cells": 8,
+                "copies": 1,
+                "flops": 4
+              },
+              "AxiApb": {
+                "cells": 48,
+                "copies": 1,
+                "flops": 108
+              },
+              "AxiBridge$CLEAR_WORD$1025": {
+                "cells": 129,
+                "copies": 1,
+                "flops": 75
+              },
+              "AxiInbox": {
+                "cells": 58,
+                "copies": 1,
+                "flops": 110
+              },
+              "BootRom": {
+                "cells": 21,
+                "copies": 1,
+                "flops": 35
+              },
+              "Controller4": {
+                "cells": 104,
+                "copies": 1,
+                "flops": 11
+              },
+              "ConvControl": {
+                "cells": 104,
+                "copies": 1,
+                "flops": 137
+              },
+              "ConvDma": {
+                "cells": 186,
+                "copies": 1,
+                "flops": 153
+              },
+              "ConvDmaSoc": {
+                "cells": 77,
+                "copies": 1,
+                "flops": 2
+              },
+              "ConvEngine": {
+                "cells": 150,
+                "copies": 1,
+                "flops": 64
+              },
+              "Decode32": {
+                "cells": 109,
+                "copies": 1,
+                "flops": 0
+              },
+              "DmaPlan": {
+                "cells": 36,
+                "copies": 1,
+                "flops": 0
+              },
+              "Fifo2$W$8": {
+                "cells": 28,
+                "copies": 1,
+                "flops": 18
+              },
+              "Imm32": {
+                "cells": 17,
+                "copies": 1,
+                "flops": 0
+              },
+              "Input4": {
+                "cells": 8,
+                "copies": 1,
+                "flops": 256
+              },
+              "IrqCore32": {
+                "cells": 198,
+                "copies": 1,
+                "flops": 228
+              },
+              "IrqCsr": {
+                "cells": 111,
+                "copies": 1,
+                "flops": 194
+              },
+              "Lane32": {
+                "cells": 38,
+                "copies": 1,
+                "flops": 0
+              },
+              "Mul8": {
+                "cells": 23,
+                "copies": 16,
+                "flops": 0
+              },
+              "Pe": {
+                "cells": 12,
+                "copies": 16,
+                "flops": 48
+              },
+              "Quant": {
+                "cells": 23,
+                "copies": 1,
+                "flops": 0
+              },
+              "ReConv": {
+                "cells": 28,
+                "copies": 1,
+                "flops": 12
+              },
+              "RegFile": {
+                "cells": 217,
+                "copies": 1,
+                "flops": 992
+              },
+              "Result4": {
+                "cells": 81,
+                "copies": 1,
+                "flops": 512
+              },
+              "SharedRam": {
+                "cells": 2358,
+                "copies": 1,
+                "flops": 303
+              },
+              "TileQueue": {
+                "cells": 125,
+                "copies": 1,
+                "flops": 14
+              },
+              "TinyTpu": {
+                "cells": 0,
+                "copies": 1,
+                "flops": 0
+              },
+              "UartTx$DIV$4": {
+                "cells": 28,
+                "copies": 1,
+                "flops": 15
+              },
+              "Writeback": {
+                "cells": 81,
+                "copies": 1,
+                "flops": 527
+              }
+            }
+          },
+          "replayed": {
+            "mapped": 10746,
+            "raw": 10746
+          },
+          "roundtrip": {
+            "mapped": {
+              "groups": 5789,
+              "initialized_bits": 32768,
+              "primitives": 123827,
+              "sha256": "08cdc66497149b9f6b4ff40ffea19c6f8a3376e74cac5fd58b428439edc89cae"
+            }
+          }
+        }
+      },
+      "source": {
+        "images": {
+          "CODE": "47e6841e9de8a43d18e2b01de7fbbf3e1a578c22f0a9402290d014b22c97216e",
+          "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+        },
+        "netmap_sha256": "2eb0fea9e226b59ef4e9f4b2419dec45f58d55a0a7ce9b745d536cd5b1cb3f6f",
+        "outputs": {
+          "gates": {
+            "lines": 1645394,
+            "sha256": "7a650dc1ed2f222e3069034b02cc3c6365318d82dcdd84265fa92473b9470c2d"
+          },
+          "rtlil": {
+            "lines": 33839,
+            "sha256": "9a41e8c102a4328613a9c10a2fde201f1413c2e1be21601d5d6c223d4d51a6a5"
+          },
+          "sv": {
+            "lines": 4366,
+            "sha256": "a5bce442378d5b838e54bcc36c17a71baecf43aa8cf9c3758f0d96f25e8afe87"
+          },
+          "v": {
+            "lines": 5335,
+            "sha256": "0b24ef1301779aa17bedf3ffffc9049ecb35403ea56a7c76057d5fe9ff337e99"
+          }
+        },
+        "paths": {
+          "ConvDmaSoc": "ConvDmaSoc",
+          "ConvDmaSoc.apb": "AxiApb",
+          "ConvDmaSoc.apb.box": "AxiInbox",
+          "ConvDmaSoc.boot": "BootRom",
+          "ConvDmaSoc.bridge": "AxiBridge$CLEAR_WORD$1025",
+          "ConvDmaSoc.control": "ConvControl",
+          "ConvDmaSoc.cpu": "IrqCore32",
+          "ConvDmaSoc.cpu.alu": "Alu32",
+          "ConvDmaSoc.cpu.csr": "IrqCsr",
+          "ConvDmaSoc.cpu.dec": "Decode32",
+          "ConvDmaSoc.cpu.imm": "Imm32",
+          "ConvDmaSoc.cpu.lane": "Lane32",
+          "ConvDmaSoc.cpu.regs": "RegFile",
+          "ConvDmaSoc.dma": "ConvDma",
+          "ConvDmaSoc.dma.engine": "ConvEngine",
+          "ConvDmaSoc.dma.engine.layer": "ReConv",
+          "ConvDmaSoc.dma.engine.layer.back": "Writeback",
+          "ConvDmaSoc.dma.engine.layer.back.convert": "Quant",
+          "ConvDmaSoc.dma.engine.layer.core": "TinyTpu",
+          "ConvDmaSoc.dma.engine.layer.core.array4": "Array4",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe00": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe00.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe01": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe01.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe02": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe02.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe03": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe03.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe10": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe10.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe11": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe11.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe12": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe12.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe13": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe13.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe20": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe20.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe21": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe21.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe22": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe22.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe23": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe23.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe30": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe30.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe31": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe31.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe32": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe32.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe33": "Pe",
+          "ConvDmaSoc.dma.engine.layer.core.array4.pe33.mul": "Mul8",
+          "ConvDmaSoc.dma.engine.layer.core.ctrl": "Controller4",
+          "ConvDmaSoc.dma.engine.layer.core.inputs4": "Input4",
+          "ConvDmaSoc.dma.engine.layer.core.results": "Result4",
+          "ConvDmaSoc.dma.engine.layer.queue": "TileQueue",
+          "ConvDmaSoc.dma.engine.layer.r0": "Accumulate",
+          "ConvDmaSoc.dma.engine.layer.r1": "Accumulate",
+          "ConvDmaSoc.dma.engine.layer.r2": "Accumulate",
+          "ConvDmaSoc.dma.engine.layer.r3": "Accumulate",
+          "ConvDmaSoc.dma.plan": "DmaPlan",
+          "ConvDmaSoc.shared": "SharedRam",
+          "ConvDmaSoc.uart": "ApbUart",
+          "ConvDmaSoc.uart.sender": "UartTx$DIV$4",
+          "ConvDmaSoc.uart.sender.queue": "Fifo2$W$8"
+        },
+        "project_sha256": "da1fd79c1cf8abe123029fd999de106df33817a944e5cec3e41da6d0012d15ab",
+        "top": "ConvDmaSoc"
+      },
+      "trace": {
+        "bench_sha256": "49eba60c5319d3c271fa950ecb98caa017dbe674dade46aa619ba17a0afcb92e",
+        "execution": 9722,
+        "observed_bits": 1694,
+        "omitted": [],
+        "phases": 21491,
+        "samples": 10746,
+        "scan": 1024,
+        "signals": {
+          "a_word": 32,
+          "ack": 1,
+          "b_word": 32,
+          "base": 32,
+          "beat_ready": 1,
+          "beat_valid": 1,
+          "busy": 1,
+          "c_araddr": 32,
+          "c_arprot": 3,
+          "c_arready": 1,
+          "c_arvalid": 1,
+          "c_awaddr": 32,
+          "c_awprot": 3,
+          "c_awready": 1,
+          "c_awvalid": 1,
+          "c_bready": 1,
+          "c_bresp": 2,
+          "c_bvalid": 1,
+          "c_rdata": 32,
+          "c_req": 1,
+          "c_rready": 1,
+          "c_rresp": 2,
+          "c_rvalid": 1,
+          "c_wdata": 32,
+          "c_wready": 1,
+          "c_wstrb": 4,
+          "c_wvalid": 1,
+          "cfg_araddr": 32,
+          "cfg_arprot": 3,
+          "cfg_arready": 1,
+          "cfg_arvalid": 1,
+          "cfg_awaddr": 32,
+          "cfg_awprot": 3,
+          "cfg_awready": 1,
+          "cfg_awvalid": 1,
+          "cfg_bready": 1,
+          "cfg_bresp": 2,
+          "cfg_bvalid": 1,
+          "cfg_rdata": 32,
+          "cfg_rready": 1,
+          "cfg_rresp": 2,
+          "cfg_rvalid": 1,
+          "cfg_wdata": 32,
+          "cfg_wready": 1,
+          "cfg_wstrb": 4,
+          "cfg_wvalid": 1,
+          "clear": 1,
+          "csr_read": 1,
+          "csr_write": 1,
+          "d_araddr": 32,
+          "d_arburst": 2,
+          "d_arid": 1,
+          "d_arlen": 8,
+          "d_arready": 1,
+          "d_arsize": 3,
+          "d_arvalid": 1,
+          "d_awaddr": 32,
+          "d_awburst": 2,
+          "d_awid": 1,
+          "d_awlen": 8,
+          "d_awready": 1,
+          "d_awsize": 3,
+          "d_awvalid": 1,
+          "d_bid": 1,
+          "d_bready": 1,
+          "d_bresp": 2,
+          "d_bvalid": 1,
+          "d_rdata": 32,
+          "d_req": 1,
+          "d_rid": 1,
+          "d_rlast": 1,
+          "d_rready": 1,
+          "d_rresp": 2,
+          "d_rvalid": 1,
+          "d_wdata": 32,
+          "d_wlast": 1,
+          "d_wready": 1,
+          "d_wstrb": 4,
+          "d_wvalid": 1,
+          "done": 1,
+          "error": 1,
+          "fault": 3,
+          "grant": 1,
+          "grant_addr": 32,
+          "grant_dma": 1,
+          "grant_error": 1,
+          "grant_last": 1,
+          "grant_write": 1,
+          "insn": 32,
+          "interrupt": 1,
+          "irq": 1,
+          "local_addr": 32,
+          "local_fetch": 1,
+          "local_req_data": 32,
+          "local_req_ready": 1,
+          "local_req_valid": 1,
+          "local_rsp_data": 32,
+          "local_rsp_error": 1,
+          "local_rsp_ready": 1,
+          "local_rsp_valid": 1,
+          "local_size_code": 2,
+          "local_strb": 4,
+          "local_write_en": 1,
+          "m0_araddr": 32,
+          "m0_arprot": 3,
+          "m0_arready": 1,
+          "m0_arvalid": 1,
+          "m0_awaddr": 32,
+          "m0_awprot": 3,
+          "m0_awready": 1,
+          "m0_awvalid": 1,
+          "m0_bready": 1,
+          "m0_bresp": 2,
+          "m0_bvalid": 1,
+          "m0_rdata": 32,
+          "m0_rready": 1,
+          "m0_rresp": 2,
+          "m0_rvalid": 1,
+          "m0_wdata": 32,
+          "m0_wready": 1,
+          "m0_wstrb": 4,
+          "m0_wvalid": 1,
+          "mcause": 32,
+          "meip": 1,
+          "mem_addr": 32,
+          "mem_data": 32,
+          "mem_rd_data": 32,
+          "mepc": 32,
+          "mie": 32,
+          "mip": 32,
+          "mscratch": 32,
+          "mstatus": 32,
+          "mtval": 32,
+          "mtvec": 32,
+          "next_pc": 32,
+          "pc": 32,
+          "probe_ram": 32,
+          "probe_rom": 32,
+          "rd": 5,
+          "rd_data": 32,
+          "rd_fire": 1,
+          "rd_we": 1,
+          "retire": 1,
+          "rmask": 4,
+          "start": 1,
+          "store": 1,
+          "store_index": 8,
+          "store_sum": 32,
+          "store_value": 8,
+          "trap": 1,
+          "tx": 1,
+          "uart_araddr": 32,
+          "uart_arprot": 3,
+          "uart_arready": 1,
+          "uart_arvalid": 1,
+          "uart_awaddr": 32,
+          "uart_awprot": 3,
+          "uart_awready": 1,
+          "uart_awvalid": 1,
+          "uart_bready": 1,
+          "uart_bresp": 2,
+          "uart_bvalid": 1,
+          "uart_rdata": 32,
+          "uart_rready": 1,
+          "uart_rresp": 2,
+          "uart_rvalid": 1,
+          "uart_wdata": 32,
+          "uart_wready": 1,
+          "uart_wstrb": 4,
+          "uart_wvalid": 1,
+          "wmask": 4,
+          "wr_data": 32,
+          "wr_fire": 1,
+          "wr_strb": 4
+        },
+        "trace_sha256": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413",
+        "vectors_sha256": "ffc4b9cb31c5fea798fd3ebf590eec08ac9b40037bd4e7f1350aac7c7f8ccbbd"
+      }
+    }
+  },
+  "tools": {
+    "compiler_sha256": "e35db8f04960c0ca832c385a8aaf99c1ac75fd022a65008aa45ea4e27f2fa93a",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

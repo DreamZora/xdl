@@ -1,0 +1,82 @@
+{
+  "baseline": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+  "compiler": "e35db8f04960c0ca832c385a8aaf99c1ac75fd022a65008aa45ea4e27f2fa93a",
+  "engine": "interpreter",
+  "input_bytes": 8070144,
+  "input_sha256": "644ddbe838e5d423649754518a9fe1ccdb99c3a3eb6e6765cb47ef125c12f4da",
+  "output_bytes": 15900317,
+  "output_sha256": "1b76de99d67d6ca08895378208b90ec690f4fd7f20eb4be8bec8d46a13d80021",
+  "pairs": [
+    {
+      "buffered": {
+        "rss_kib": 27916,
+        "wall_ns": 264289872
+      },
+      "stream": {
+        "rss_kib": 12736,
+        "wall_ns": 214248220
+      }
+    },
+    {
+      "buffered": {
+        "rss_kib": 28100,
+        "wall_ns": 214097226
+      },
+      "stream": {
+        "rss_kib": 13000,
+        "wall_ns": 164086031
+      }
+    },
+    {
+      "buffered": {
+        "rss_kib": 28136,
+        "wall_ns": 214127543
+      },
+      "stream": {
+        "rss_kib": 12848,
+        "wall_ns": 164063108
+      }
+    },
+    {
+      "buffered": {
+        "rss_kib": 28084,
+        "wall_ns": 214113136
+      },
+      "stream": {
+        "rss_kib": 12980,
+        "wall_ns": 164293090
+      }
+    },
+    {
+      "buffered": {
+        "rss_kib": 27616,
+        "wall_ns": 214149223
+      },
+      "stream": {
+        "rss_kib": 12756,
+        "wall_ns": 164073487
+      }
+    },
+    {
+      "buffered": {
+        "rss_kib": 28120,
+        "wall_ns": 213907941
+      },
+      "stream": {
+        "rss_kib": 13100,
+        "wall_ns": 164051216
+      }
+    },
+    {
+      "buffered": {
+        "rss_kib": 28096,
+        "wall_ns": 214251636
+      },
+      "stream": {
+        "rss_kib": 12736,
+        "wall_ns": 164011512
+      }
+    }
+  ],
+  "samples": 131072
+}

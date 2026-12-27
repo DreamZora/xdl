@@ -1,0 +1,23 @@
+{
+  "irq_retry": {
+    "sv": {
+      "build": {
+        "emit_kib": 9036,
+        "emit_ns": 13725262,
+        "parse_ns": 96486635,
+        "yosys_kib": 434044,
+        "yosys_ns": 39163978909
+      },
+      "mapped": {
+        "compile_ns": 5921692208,
+        "pack_ns": 3777741047,
+        "parse_ns": 6050627787,
+        "run_ns": 150723057686
+      },
+      "raw": {
+        "compile_ns": 95922918,
+        "run_ns": 2314803408
+      }
+    }
+  }
+}
