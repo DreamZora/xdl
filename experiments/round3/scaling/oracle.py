@@ -84,5 +84,8 @@ FAULTS = {
 }
 LOG_FAULTS = {
     "lost": ("pipe.sent, mask)", "pipe.sent, mask & 247)", ("xxxx1111", "xxxxx111")),
+    # Follow-up control: keep the lane writable outside the failing condition.
+    "conditional_lost": ("pipe.sent, mask)", "pipe.sent, peek == 0 ? mask & 247 : mask)",
+                         ("xxxx1111", "xxxxx111")),
     "changed": ("pipe.code, pipe.sent", "pipe.code ^ 1, pipe.sent", ("xxxx1111", "xxxx1110")),
 }
