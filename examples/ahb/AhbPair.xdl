@@ -1,0 +1,69 @@
+// AHB-Lite SINGLE. The address phase may already name another target.
+module AhbPair(
+    in clk: clock, in rst: bit,
+    in htrans: uint[2], in hsize: uint[3], in haddr: uint[32],
+    in hwrite: bit, in hwdata: uint[32], in hprot: uint[4],
+    in hburst: uint[3], in hmastlock: bit,
+    out hready: bit, out hresp: bit, out hrdata: uint[32],
+    out image0: uint[32], out image1: uint[32], out writes0: uint[8], out writes1: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg active: bit = 0
+        reg target: bit = 0
+        reg writing: bit = 0
+        reg mask: uint[4] = 0
+        reg denied: bit = 0
+        reg remaining: uint[2] = 0
+        reg last_error: bit = 0
+
+        // The 32-byte window has two words, plus delayed and denied aliases.
+        let mapped = slice(haddr, 31, 5) == 128
+        let lane = slice(haddr, 1, 0)
+        let byte_access = hsize == 0
+        let half = hsize == 1
+        let word = hsize == 2
+        let aligned = byte_access | (half & !bit_at(haddr, 0)) | (word & (lane == 0))
+        let permitted = (hprot == 3) | ((hprot == 2) & word & !hwrite)
+        let normal = (hburst == 0) & !hmastlock & aligned & permitted
+        let lower = half & (lane == 0)
+        let upper = half & (lane == 2)
+        let lane0 = word | lower | (byte_access & (lane == 0))
+        let lane1 = word | lower | (byte_access & (lane == 1))
+        let lane2 = word | upper | (byte_access & (lane == 2))
+        let lane3 = word | upper | (byte_access & (lane == 3))
+
+        // Present ERROR twice, low READY then high. Ordinary waits precede it.
+        let stalled = remaining != 0
+        let error = active & !stalled & denied
+        let first = error & !last_error
+        let ready = !stalled & !first
+        let advance = ready
+        let take = advance & (htrans == 2)
+        let delay = take & mapped & bit_at(haddr, 4)
+        let finish = active & ready
+        let commit = finish & writing & !denied
+        let payload = hwdata
+
+        inst left = AhbWord(clk = clk, rst = rst, commit = commit & !target,
+                            lanes = mask, payload = payload)
+        inst right = AhbWord(clk = clk, rst = rst, commit = commit & target,
+                             lanes = mask, payload = payload)
+        let selected = target ? right.image : left.image
+
+        next active = advance ? take : active
+        next target = take ? bit_at(haddr, 2) : target
+        next writing = take ? hwrite : writing
+        next mask = take ? cat(cat(lane3, lane2), cat(lane1, lane0)) : mask
+        next denied = take ? (!mapped | bit_at(haddr, 3) | !normal) : denied
+        next remaining = advance ? (delay ? 2 : 0) : stalled ? remaining -% 1 : 0
+        next last_error = first
+
+        drive hready = ready
+        drive hresp = error
+        drive hrdata = (finish & !writing & !denied) ? selected : 0
+        drive image0 = left.image
+        drive image1 = right.image
+        drive writes0 = left.writes
+        drive writes1 = right.writes
+    }
+}

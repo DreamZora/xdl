@@ -1,0 +1,22 @@
+// Independent state and an observable count, including idempotent writes.
+module AhbWord(
+    in clk: clock, in rst: bit, in commit: bit,
+    in lanes: uint[4], in payload: uint[32],
+    out image: uint[32], out writes: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg value: uint[32] = 0
+        reg count: uint[8] = 0
+
+        let b0 = bit_at(lanes, 0) ? slice(payload, 7, 0) : slice(value, 7, 0)
+        let b1 = bit_at(lanes, 1) ? slice(payload, 15, 8) : slice(value, 15, 8)
+        let b2 = bit_at(lanes, 2) ? slice(payload, 23, 16) : slice(value, 23, 16)
+        let b3 = bit_at(lanes, 3) ? slice(payload, 31, 24) : slice(value, 31, 24)
+
+        next value = commit ? cat(cat(b3, b2), cat(b1, b0)) : value
+        next count = commit ? count +% 1 : count
+
+        drive image = value
+        drive writes = count
+    }
+}
