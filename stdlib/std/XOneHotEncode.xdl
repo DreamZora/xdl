@@ -1,11 +1,31 @@
-// A singleton has exactly N-1 surrounding zeros. Keep the carry for the empty word.
+// For each index bit, test whether an active input has that bit set or clear.
+// Two distinct active indices disagree in at least one such partition.
 module XOneHotEncode[N: pos = 8](
     in one_hot: uint[N], out index: uint[bits(N - 1)], out valid: bit, out multiple: bit
 ) where N <= 64 {
-    const LAST = N - 1
-    inst edges = XZeroCount[W = N](data_in = one_hot)
-    let single = (edges.leading +& edges.trailing) == LAST
-    drive index = single ? slice(edges.trailing, bits(LAST) - 1, 0) : 0
-    drive valid = single
-    drive multiple = (one_hot != 0) & !single
+    inst word = XPad64[W = N](data_in = one_hot)
+    let v = word.padded
+    let i5 = slice(v, 63, 32) != 0
+    let both5 = i5 & (slice(v, 31, 0) != 0)
+    let a = slice(v, 63, 32) | slice(v, 31, 0)
+    let i4 = slice(a, 31, 16) != 0
+    let both4 = i4 & (slice(a, 15, 0) != 0)
+    let b = slice(a, 31, 16) | slice(a, 15, 0)
+    let i3 = slice(b, 15, 8) != 0
+    let both3 = i3 & (slice(b, 7, 0) != 0)
+    let c = slice(b, 15, 8) | slice(b, 7, 0)
+    let i2 = slice(c, 7, 4) != 0
+    let both2 = i2 & (slice(c, 3, 0) != 0)
+    let d = slice(c, 7, 4) | slice(c, 3, 0)
+    let i1 = slice(d, 3, 2) != 0
+    let both1 = i1 & (slice(d, 1, 0) != 0)
+    let e = slice(d, 3, 2) | slice(d, 1, 0)
+    let i0 = bit_at(e, 1)
+    let both0 = i0 & bit_at(e, 0)
+
+    let clash = (both5 | both4) | (both3 | both2) | (both1 | both0)
+    let encoded = cat(cat(i5, i4), cat(cat(i3, i2), cat(i1, i0)))
+    drive index = clash ? 0 : slice(encoded, bits(N - 1) - 1, 0)
+    drive valid = (one_hot != 0) & !clash
+    drive multiple = clash
 }
