@@ -1,0 +1,27 @@
+module Align[W: pos = 13](
+    in clk: clock, in rst: reset, in take: bit, in right: bit,
+    in data_in: uint[W], in distance: uint[5],
+    out value: uint[W]
+) where W >= 9 where W <= 16 {
+    sync rising(clk) reset high(rst) {
+        reg value_q: uint[W] = 0
+
+        let zeros = data_in & 0
+        let z1 = bit_at(zeros, 0)
+        let z2 = slice(zeros, 1, 0)
+        let z4 = slice(zeros, 3, 0)
+        let z8 = slice(zeros, 7, 0)
+        let move1 = right ? cat(z1, slice(data_in, W - 1, 1)) : cat(slice(data_in, W - 2, 0), z1)
+        let a = bit_at(distance, 0) ? move1 : data_in
+        let move2 = right ? cat(z2, slice(a, W - 1, 2)) : cat(slice(a, W - 3, 0), z2)
+        let b = bit_at(distance, 1) ? move2 : a
+        let move4 = right ? cat(z4, slice(b, W - 1, 4)) : cat(slice(b, W - 5, 0), z4)
+        let c = bit_at(distance, 2) ? move4 : b
+        let move8 = right ? cat(z8, slice(c, W - 1, 8)) : cat(slice(c, W - 9, 0), z8)
+        let d = bit_at(distance, 3) ? move8 : c
+        let shifted = bit_at(distance, 4) ? zeros : d
+
+        next value_q = take ? shifted : value_q
+        drive value = value_q
+    }
+}

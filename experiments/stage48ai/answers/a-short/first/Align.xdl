@@ -1,0 +1,14 @@
+module Align[W: pos = 13](
+    in clk: clock, in rst: reset, in take: bit, in right: bit,
+    in data_in: uint[W], in distance: uint[5],
+    out value: uint[W]
+) where W >= 9 where W <= 16 {
+    sync rising(clk) reset high(rst) {
+        reg value_q: uint[W] = 0
+
+        let shifted = right ? shr(data_in, distance) : shl(data_in, distance)
+
+        next value_q = take ? shifted : value_q
+        drive value = value_q
+    }
+}
