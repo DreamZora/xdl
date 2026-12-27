@@ -30,11 +30,14 @@ def validate(source, generated, compiler, libs, libraries):
                           text=True, timeout=120)
     if proc.returncode:
         message = proc.stderr.strip()
-        match = re.match(rf"(?:{re.escape(str(source))}|{re.escape(source.name)}):(\d+):", message)
-        if match and 0 < int(match[1]) <= len(generated.spans):
-            span = generated.spans[int(match[1])-1]
-            coords = dict(zip(span["axes"], span["coordinate"]))
-            message = f"{generated.template}:{span['line']} {coords}\n{message}"
+        pattern = rf"(?:^|[ (])(?:{re.escape(str(source))}|{re.escape(str(source.resolve()))}):(\d+):"
+        sites = []
+        for n in dict.fromkeys(map(int, re.findall(pattern, message))):
+            if 0 < n <= len(generated.spans):
+                span = generated.spans[n-1]
+                coords = dict(zip(span["axes"], span["coordinate"]))
+                sites.append(f"{generated.template}:{span['line']} {coords} (generated line {n})")
+        message = "\n".join([*sites, message])
         raise ValueError(f"E_COMPILER: exit {proc.returncode} {message}")
 
 
