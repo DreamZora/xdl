@@ -1,0 +1,168 @@
+{
+  "compiler": "ddbbd09c7f1a27ebdd547a9c32876f79f0e2b164fbd78fa74083dddc5476c252",
+  "cpu": {
+    "direct": {
+      "isolated": {
+        "Alu32": {
+          "comb_cells": 1258,
+          "comb_levels": 29
+        },
+        "Imm32": {
+          "comb_cells": 185,
+          "comb_levels": 10
+        },
+        "Lane32": {
+          "comb_cells": 340,
+          "comb_levels": 9
+        }
+      },
+      "relation": "equivalent",
+      "sv": "b2fcc5f2f3a69149f0a73a57c8ed5c10d8b789c8366a3253cf2d0b451065c516"
+    },
+    "direct-bad": {
+      "relation": "counterexample",
+      "sv": "560835bf118187175151b7cf61b2296305ff05e806920940c86b8e0c4e6fb9d8"
+    },
+    "explicit": {
+      "isolated": {
+        "Alu32": {
+          "comb_cells": 1175,
+          "comb_levels": 29
+        },
+        "Imm32": {
+          "comb_cells": 185,
+          "comb_levels": 10
+        },
+        "Lane32": {
+          "comb_cells": 316,
+          "comb_levels": 9
+        }
+      },
+      "registers": {
+        "cause": 3,
+        "instruction": 32,
+        "ip": 32,
+        "lhs": 32,
+        "phase": 3,
+        "regs.x1": 32,
+        "regs.x10": 32,
+        "regs.x11": 32,
+        "regs.x12": 32,
+        "regs.x13": 32,
+        "regs.x14": 32,
+        "regs.x15": 32,
+        "regs.x16": 32,
+        "regs.x17": 32,
+        "regs.x18": 32,
+        "regs.x19": 32,
+        "regs.x2": 32,
+        "regs.x20": 32,
+        "regs.x21": 32,
+        "regs.x22": 32,
+        "regs.x23": 32,
+        "regs.x24": 32,
+        "regs.x25": 32,
+        "regs.x26": 32,
+        "regs.x27": 32,
+        "regs.x28": 32,
+        "regs.x29": 32,
+        "regs.x3": 32,
+        "regs.x30": 32,
+        "regs.x31": 32,
+        "regs.x4": 32,
+        "regs.x5": 32,
+        "regs.x6": 32,
+        "regs.x7": 32,
+        "regs.x8": 32,
+        "regs.x9": 32,
+        "result": 32,
+        "rhs": 32
+      },
+      "sv": "40b648055f7e96f9f218769b240856a8af6b423a7a1b42b57662e715c4660d1f"
+    },
+    "explicit-bad": {
+      "relation": "counterexample",
+      "sv": "874f442618d481dd08e02d52a3a08a166935649fe1ecb2f3f17fcee835097fc8"
+    },
+    "factored": {
+      "isolated": {
+        "Alu32": {
+          "comb_cells": 1175,
+          "comb_levels": 29
+        },
+        "Imm32": {
+          "comb_cells": 185,
+          "comb_levels": 10
+        },
+        "Lane32": {
+          "comb_cells": 316,
+          "comb_levels": 9
+        }
+      },
+      "relation": "equivalent",
+      "sv": "1edb3dd363a45dde986917970b42e523fe82f4923be950ea27187abdc0d47729"
+    },
+    "factored-bad": {
+      "relation": "counterexample",
+      "sv": "25ab71443b8383418e25e3b0c2ee826d058bc75a4308dc79c25eda3f910c35df"
+    },
+    "shared": {
+      "isolated": {
+        "Alu32": {
+          "comb_cells": 1175,
+          "comb_levels": 29
+        },
+        "Imm32": {
+          "comb_cells": 185,
+          "comb_levels": 10
+        },
+        "Lane32": {
+          "comb_cells": 340,
+          "comb_levels": 9
+        }
+      },
+      "relation": "equivalent",
+      "sv": "08f5eff843a95fbc0247e69e9171c9df30dd191243a0024e5ae7ff02486c5eba"
+    },
+    "shared-bad": {
+      "relation": "counterexample",
+      "sv": "9a5801eaa35e107f2b6a549ce5e956269e4f4c4ddf748e1689bd076b3c5f6fa3"
+    }
+  },
+  "dsp": {
+    "direct": {
+      "isolated": {
+        "CordicShift": {
+          "comb_cells": 84,
+          "comb_levels": 4
+        }
+      },
+      "relation": "equivalent",
+      "sv": "3894d035ed6e6a86d44b857ea47d08991de42cbca1f99ce9d93d552de5582c45"
+    },
+    "direct-bad": {
+      "relation": "counterexample",
+      "sv": "49cb6904174d1b00530a5c3964b447884baa444c6d6b2b74b85e62923a0bc804"
+    },
+    "explicit": {
+      "isolated": {
+        "CordicShift": {
+          "comb_cells": 84,
+          "comb_levels": 4
+        }
+      },
+      "registers": {
+        "done": 1,
+        "index": 5,
+        "x": 22,
+        "y": 22,
+        "z": 24
+      },
+      "sv": "70ae0298a585fb38712c99172b17f66717ba2e9fc051e7907f42ee9b0958c76b"
+    },
+    "explicit-bad": {
+      "relation": "counterexample",
+      "sv": "4c5cc9105ebd9f97c2d616049e20602533a8cdbe36d6a2a17e855558cbaedefa"
+    }
+  }
+}
