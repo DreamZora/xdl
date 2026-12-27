@@ -1,0 +1,1072 @@
+{
+  "clean": {
+    "hardware": {
+      "gates": {
+        "bytes": 712162,
+        "cells": 1984,
+        "flops": 272,
+        "sha256": "42e147dfeefc6979d7e045628e69865f9e787761acd7e061f395ccd80f3a2d81"
+      },
+      "rtlil": {
+        "bytes": 65100,
+        "cells": 3013,
+        "flops": 272,
+        "sha256": "c4c00d30aab7cdaa6d3d8d5884a6c263eff46b68720e2dc46d95d09315d60762"
+      },
+      "sv": {
+        "bytes": 9266,
+        "cells": 3013,
+        "flops": 272,
+        "sha256": "f48d5232440435f2574a694ce9cab4c1c08ef1b628e5865ce20e8c62ed8eeeed"
+      },
+      "v": {
+        "bytes": 11288,
+        "cells": 3013,
+        "flops": 272,
+        "sha256": "4d84730452c38fbc723b7483d2f5330e551027da4512ca312c3b0b38ee58b701"
+      }
+    },
+    "mapping": {
+      "children": 1,
+      "locations": {
+        "gates": 6176,
+        "rtlil": 553,
+        "sv": 210,
+        "v": 226
+      },
+      "registers": 19,
+      "sources": {
+        "DmaCopy.xdl": "230c8b8e5eaa8ebcd478b6fc6cdb37c6bccc09f1b165182e02837843d38382d2",
+        "DmaPlan.xdl": "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa"
+      },
+      "state_bits": 272
+    },
+    "plan_call": {
+      "column": 14,
+      "end_column": 18,
+      "line": 43
+    },
+    "vectors_sha256": "06107aa650ab594405e75d8ef1a58cc48185071f9d3548c2c7e510e2cce2d464"
+  },
+  "engines": {
+    "interpreter": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+    "orc": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd"
+  },
+  "missed_reset": {
+    "changed_input": "rst",
+    "diagnostic": [
+      83,
+      22
+    ],
+    "first_difference": [
+      1933,
+      "after",
+      "done",
+      0,
+      1
+    ],
+    "group": "resets",
+    "hardware": {
+      "gates": {
+        "bytes": 712162,
+        "cells": 1984,
+        "flops": 272,
+        "sha256": "42e147dfeefc6979d7e045628e69865f9e787761acd7e061f395ccd80f3a2d81"
+      },
+      "rtlil": {
+        "bytes": 65100,
+        "cells": 3013,
+        "flops": 272,
+        "sha256": "c4c00d30aab7cdaa6d3d8d5884a6c263eff46b68720e2dc46d95d09315d60762"
+      },
+      "sv": {
+        "bytes": 9266,
+        "cells": 3013,
+        "flops": 272,
+        "sha256": "f48d5232440435f2574a694ce9cab4c1c08ef1b628e5865ce20e8c62ed8eeeed"
+      },
+      "v": {
+        "bytes": 11288,
+        "cells": 3013,
+        "flops": 272,
+        "sha256": "4d84730452c38fbc723b7483d2f5330e551027da4512ca312c3b0b38ee58b701"
+      }
+    },
+    "local_sample": 893,
+    "vectors_sha256": "9c5d9d58b0fd6396da9ae5f7818f9c2a31c50d71bb3c040a37d385e88f040b68"
+  },
+  "mutations": {
+    "aw_advances_data": {
+      "diagnostic": [
+        100,
+        33
+      ],
+      "first_difference": [
+        101,
+        "after",
+        "wdata",
+        4088029464,
+        399410492
+      ],
+      "group": "split_dst",
+      "hardware": {
+        "gates": {
+          "bytes": 712482,
+          "cells": 1985,
+          "flops": 272,
+          "sha256": "e38a2eef3631ba5db851dfe411f7b5786335fb4ea932cea681e77ce293df9cd6"
+        },
+        "rtlil": {
+          "bytes": 65439,
+          "cells": 3014,
+          "flops": 272,
+          "sha256": "fc51415100f248d989f5132752adaf28dc75f84d1c56f0c9da0133d67bcb4587"
+        },
+        "sv": {
+          "bytes": 9278,
+          "cells": 3014,
+          "flops": 272,
+          "sha256": "42ab7fc08c0bc77a6e9717d155cd23091ab6ec4814fffb2b04dd7217b8bf1b8d"
+        },
+        "v": {
+          "bytes": 11300,
+          "cells": 3014,
+          "flops": 272,
+          "sha256": "ef85d3f3d5b36baa9e11cf02bb00d3d2094ea4e7968b8ba25a2ad3e771139de3"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 55,
+      "local_sample": 6,
+      "mutated_sha256": "d513e9cfc1c5e0ef44abfa4ec6e7057a1f3e49b8a5e82ab4c636f4d4dbc79ef4",
+      "source": "DmaCopy.xdl"
+    },
+    "busy_restart": {
+      "diagnostic": [
+        84,
+        23
+      ],
+      "first_difference": [
+        4,
+        "after",
+        "error",
+        0,
+        1
+      ],
+      "group": "basic",
+      "hardware": {
+        "gates": {
+          "bytes": 711543,
+          "cells": 1982,
+          "flops": 272,
+          "sha256": "09e12ad1b2dd7abd7e765f67b3706a0cd7e74356033918e6c3c62449bba9d3d7"
+        },
+        "rtlil": {
+          "bytes": 64496,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "b264ce7e58e568d90ff66e716cd326e36f422fcdf33e42529b7e443c31c95277"
+        },
+        "sv": {
+          "bytes": 9252,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "e26aff19dec8ef9c0b85daad45ef39f0c44cf194004d391ec7f5e93576ca30e3"
+        },
+        "v": {
+          "bytes": 11274,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "09a5922684f4ed4c4de1f2a078ca66050ced3a3c201c596cadf4f23ea29f6e17"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 39,
+      "local_sample": 4,
+      "mutated_sha256": "2e9453eb516fcf1bd667474feddd5583b1fc153f462ce8cdf8f6dca20050683e",
+      "source": "DmaCopy.xdl"
+    },
+    "data_releases_aw": {
+      "diagnostic": [
+        93,
+        25
+      ],
+      "first_difference": [
+        51,
+        "after",
+        "awvalid",
+        1,
+        0
+      ],
+      "group": "split_src",
+      "hardware": {
+        "gates": {
+          "bytes": 712161,
+          "cells": 1984,
+          "flops": 272,
+          "sha256": "be1aefc58d35632022cc5746617a3c4313ce93604f5e5f43f1adbbc0a10e9dab"
+        },
+        "rtlil": {
+          "bytes": 65099,
+          "cells": 3013,
+          "flops": 272,
+          "sha256": "eeecfdb499e167d92ca8743f6fbeab4309e5833261a14900614a0c6367c1dde2"
+        },
+        "sv": {
+          "bytes": 9265,
+          "cells": 3013,
+          "flops": 272,
+          "sha256": "e443bdd5a37774151c134db0055103f0a64633fc0843d337b0f114060e1fc7be"
+        },
+        "v": {
+          "bytes": 11287,
+          "cells": 3013,
+          "flops": 272,
+          "sha256": "c129eaefe547501ca7f764ac505b0fcab648a5a66db40992bc2f65ccd8a05536"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 57,
+      "local_sample": 5,
+      "mutated_sha256": "ac31e171f515f28215fd29d594a53844be614a008abd3c91fb7d4ad61e48336f",
+      "source": "DmaCopy.xdl"
+    },
+    "dest_page": {
+      "diagnostic": [
+        89,
+        29
+      ],
+      "first_difference": [
+        97,
+        "after",
+        "arlen",
+        1,
+        3
+      ],
+      "group": "split_dst",
+      "hardware": {
+        "gates": {
+          "bytes": 681125,
+          "cells": 1898,
+          "flops": 272,
+          "sha256": "77c075134ff19b04ecebca99671389c2e54b04900278cbf1ec7e5d4b689ce50b"
+        },
+        "rtlil": {
+          "bytes": 64491,
+          "cells": 2899,
+          "flops": 272,
+          "sha256": "84aa597493607745203aea45ded453bf62de2a224fc339cd7fe7ab7fe5e0adbb"
+        },
+        "sv": {
+          "bytes": 9224,
+          "cells": 2899,
+          "flops": 272,
+          "sha256": "c415c19f710f74a2cf7303f0aa91d1a7a4fa86bd21dbe57d294b7e9ab2d86d32"
+        },
+        "v": {
+          "bytes": 11246,
+          "cells": 2899,
+          "flops": 272,
+          "sha256": "66cf1569f8775ef6ff3aca00d61ba434113e2f67c77027012311455c541f7566"
+        }
+      },
+      "instance": "DmaCopy.plan",
+      "line": 17,
+      "local_sample": 2,
+      "mutated_sha256": "1a4aab31ae1a2bde274807f2b30fb2a7fea85951153123c18e4c5504c6d08cf7",
+      "source": "DmaPlan.xdl"
+    },
+    "early_irq": {
+      "diagnostic": [
+        85,
+        38
+      ],
+      "first_difference": [
+        11,
+        "after",
+        "irq",
+        0,
+        1
+      ],
+      "group": "basic",
+      "hardware": {
+        "gates": {
+          "bytes": 712482,
+          "cells": 1985,
+          "flops": 272,
+          "sha256": "56edcea28ea5c3c035c16169d209ff953367bd0bd38d017fd553ed44db691155"
+        },
+        "rtlil": {
+          "bytes": 65439,
+          "cells": 3014,
+          "flops": 272,
+          "sha256": "e73466ac80d04f85e81d90c313279823df4a1f327d7f092dc9572bbb7e30ba08"
+        },
+        "sv": {
+          "bytes": 9278,
+          "cells": 3014,
+          "flops": 272,
+          "sha256": "338dd48d499bd4e1e6deb87bee186fff251ab4b1528a6f6428f69f9f7d0e53c4"
+        },
+        "v": {
+          "bytes": 11300,
+          "cells": 3014,
+          "flops": 272,
+          "sha256": "5b3fb0126709d654f6ee1e39138b3d141eb477a1a4ab7b9d048f8ce762e5329f"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 85,
+      "local_sample": 11,
+      "mutated_sha256": "b7d5d99db13ebac9ffc3d78e87e612f0f516b25fd9907d1a9bca57517d9554c8",
+      "source": "DmaCopy.xdl"
+    },
+    "forget_poison": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        873,
+        "after",
+        "busy",
+        0,
+        1
+      ],
+      "group": "read_error",
+      "hardware": {
+        "gates": {
+          "bytes": 711841,
+          "cells": 1978,
+          "flops": 271,
+          "sha256": "406ca0708b0aba1d34310f6cedd67ef6d5e3a221a38289fd52a771fbe6395d6b"
+        },
+        "rtlil": {
+          "bytes": 64760,
+          "cells": 3007,
+          "flops": 271,
+          "sha256": "21df6eaa8eb95d1262cbdf304975f28e0e818866405d114e35da63be51f5b5d9"
+        },
+        "sv": {
+          "bytes": 9253,
+          "cells": 3007,
+          "flops": 271,
+          "sha256": "b2c16aada2912195e17057c06db123e67d31c57b761e6520983acc64a51229e4"
+        },
+        "v": {
+          "bytes": 11275,
+          "cells": 3007,
+          "flops": 271,
+          "sha256": "49375d74754f318bc9265008a167d177326b9f462b3e8f78bfe65d4207b4bb84"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 53,
+      "local_sample": 17,
+      "mutated_sha256": "e2b05d0875718ac5a61bbd87fa960fee7a15a0b29a9b512723de7e9c8cd6b93a",
+      "source": "DmaCopy.xdl"
+    },
+    "four_beats": {
+      "diagnostic": [
+        89,
+        29
+      ],
+      "first_difference": [
+        26,
+        "after",
+        "arlen",
+        3,
+        1
+      ],
+      "group": "basic",
+      "hardware": {
+        "gates": {
+          "bytes": 682379,
+          "cells": 1888,
+          "flops": 272,
+          "sha256": "e35a71692b2c3c090ebde02182198bbff37d35d2d4d55a8fecf4e4d125b584a5"
+        },
+        "rtlil": {
+          "bytes": 64447,
+          "cells": 2862,
+          "flops": 272,
+          "sha256": "715b596f7e0c71f093322a9d283c2f42749d056518163434f8ddf4fc7323a86b"
+        },
+        "sv": {
+          "bytes": 9236,
+          "cells": 2862,
+          "flops": 272,
+          "sha256": "ebb9336393ed4220ff61ed3050afcbad61935460d81ff525e339bd3dbef26238"
+        },
+        "v": {
+          "bytes": 11258,
+          "cells": 2862,
+          "flops": 272,
+          "sha256": "1ce3c56986fab86e6b570bd2f986327985643495e6811f7d8b32ac47587713ba"
+        }
+      },
+      "instance": "DmaCopy.plan",
+      "line": 19,
+      "local_sample": 26,
+      "mutated_sha256": "12179506d529f000b958211299dc3f222524a4973cdf6506bd6842e07a96cbf0",
+      "source": "DmaPlan.xdl"
+    },
+    "ignore_bid": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        4758,
+        "after",
+        "busy",
+        0,
+        1
+      ],
+      "group": "bid",
+      "hardware": {
+        "gates": {
+          "bytes": 711846,
+          "cells": 1983,
+          "flops": 272,
+          "sha256": "9a8a045ee335c63bf68e04f276773da0f92ba26336aeb62063120017cbf90e85"
+        },
+        "rtlil": {
+          "bytes": 64765,
+          "cells": 3012,
+          "flops": 272,
+          "sha256": "c7b74f19f760d2c15ab5ef077e53a8f6df1d61755f60f9d116144bc397dc8880"
+        },
+        "sv": {
+          "bytes": 9258,
+          "cells": 3012,
+          "flops": 272,
+          "sha256": "43d999a393d4a52117c4bb2ba5c88f117082c913297fb192e80ae644f65ca840"
+        },
+        "v": {
+          "bytes": 11280,
+          "cells": 3012,
+          "flops": 272,
+          "sha256": "65af291acc747b0db15437d470b044d83a9e6ebfaa0fb73b1cc386f61aa0b067"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 45,
+      "local_sample": 12,
+      "mutated_sha256": "e0d353d9de83327ed44e8043d43f95cd1cd97b1c89271bb86b8ab78d18a88fbb",
+      "source": "DmaCopy.xdl"
+    },
+    "ignore_rid": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        4733,
+        "after",
+        "busy",
+        0,
+        1
+      ],
+      "group": "rid",
+      "hardware": {
+        "gates": {
+          "bytes": 711846,
+          "cells": 1983,
+          "flops": 272,
+          "sha256": "9fc0e093de88c07934d8aa68f5d5a2844059de7d2aba05e7116a8d6c70ecf3c8"
+        },
+        "rtlil": {
+          "bytes": 64765,
+          "cells": 3012,
+          "flops": 272,
+          "sha256": "5699f43bcfa1f0b6b0e61a81ed93732d0428946324ea42b10818b6f5c7924ee8"
+        },
+        "sv": {
+          "bytes": 9258,
+          "cells": 3012,
+          "flops": 272,
+          "sha256": "5e3b17d6d7d55ef7db690afa4f4c33cb440da4cd0978919c607788aa784b7ff0"
+        },
+        "v": {
+          "bytes": 11280,
+          "cells": 3012,
+          "flops": 272,
+          "sha256": "a69780bfc04592bc815c973f96b729e8608516b97cc1942c0f7e6517f6bafcfa"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 51,
+      "local_sample": 7,
+      "mutated_sha256": "1e96da03832627937fbbd041e7a53e76522e7dcece0c73ae1bb9fefad00c9834",
+      "source": "DmaCopy.xdl"
+    },
+    "ignore_rlast": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        4778,
+        "after",
+        "busy",
+        0,
+        1
+      ],
+      "group": "early",
+      "hardware": {
+        "gates": {
+          "bytes": 711524,
+          "cells": 1982,
+          "flops": 272,
+          "sha256": "51a9e645e0cf051a4b3eadbb4e98823b579afeab38ad4dee252992cfd3a1919b"
+        },
+        "rtlil": {
+          "bytes": 64425,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "40176cda862f8eabaf4e9c88aa65f38930be576929bc5c018d041819d6038f4f"
+        },
+        "sv": {
+          "bytes": 9244,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "57f325c5d536aa8b35b59a6193070e8d62f75dc9cd9ff1996fadf03dea8e06b5"
+        },
+        "v": {
+          "bytes": 11266,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "93aec98d7d399d1bd0c9b5449897c46707b48af5ffcec06495ba6c8f0917f3ef"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 51,
+      "local_sample": 7,
+      "mutated_sha256": "63b27bb9bcfe3b313067e9417cdb26f065be184be53ad24f3c164c787dc33081",
+      "source": "DmaCopy.xdl"
+    },
+    "lose_bready": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        638,
+        "after",
+        "busy",
+        1,
+        0
+      ],
+      "group": "delayed_b",
+      "hardware": {
+        "gates": {
+          "bytes": 711225,
+          "cells": 1981,
+          "flops": 272,
+          "sha256": "68f6e0f9327a62dbd4ff9801bdf81278c30725ed81abbfba355c138f92f16f6d"
+        },
+        "rtlil": {
+          "bytes": 64157,
+          "cells": 3010,
+          "flops": 272,
+          "sha256": "e5f64cfff19c0d5031857e24787921b18813c21defe38d9049f808ee01e7a5c5"
+        },
+        "sv": {
+          "bytes": 9240,
+          "cells": 3010,
+          "flops": 272,
+          "sha256": "0eb81bd9ff0c4e34631c212fb9f63231ec4a2aeea8acb8f33e006207a3fb4306"
+        },
+        "v": {
+          "bytes": 11262,
+          "cells": 3010,
+          "flops": 272,
+          "sha256": "22d9526fdce7565c8266f2950321ae365aae7d816315ec68b98a76dec4d33394"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 78,
+      "local_sample": 58,
+      "mutated_sha256": "12fa285e2b2e5fee87079a5690f35510173eda2ed4dd38291eeeb0f4de937a02",
+      "source": "DmaCopy.xdl"
+    },
+    "miss_last_bad": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        933,
+        "after",
+        "busy",
+        0,
+        1
+      ],
+      "group": "read_error",
+      "hardware": {
+        "gates": {
+          "bytes": 711841,
+          "cells": 1983,
+          "flops": 272,
+          "sha256": "b0c082069cf9dda53d47036959c08270b225c86b4726828c5b9679923bb24f47"
+        },
+        "rtlil": {
+          "bytes": 64760,
+          "cells": 3012,
+          "flops": 272,
+          "sha256": "c0f5b7d6e72460d43c844ee94fb4fcf57628e4b940e0ae92ec8429d13fd2a0a4"
+        },
+        "sv": {
+          "bytes": 9253,
+          "cells": 3012,
+          "flops": 272,
+          "sha256": "8d830e15f7c1c852200ccc6f1727e3665bc2717ec95387b93cd44acb0f166780"
+        },
+        "v": {
+          "bytes": 11275,
+          "cells": 3012,
+          "flops": 272,
+          "sha256": "c0a456e2f730636da7ef360dfeb1d38114d6b2bec4a4efde37b4d5e4a5019d08"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 53,
+      "local_sample": 77,
+      "mutated_sha256": "85476b3bde12f88365482f3c962cd987f14975179cffdc0a9045b2c516cacf89",
+      "source": "DmaCopy.xdl"
+    },
+    "overlap": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        288,
+        "after",
+        "busy",
+        0,
+        1
+      ],
+      "group": "invalid",
+      "hardware": {
+        "gates": {
+          "bytes": 711837,
+          "cells": 1790,
+          "flops": 272,
+          "sha256": "db153b6a4c5d76761e8a15b7391967988bb47eaa2a7d1383d531b34957a14a65"
+        },
+        "rtlil": {
+          "bytes": 64760,
+          "cells": 2655,
+          "flops": 272,
+          "sha256": "2ee66a4edb33868c0cfc265e02394d699f1f8eaa4d23435070657b7a045ea797"
+        },
+        "sv": {
+          "bytes": 9253,
+          "cells": 2655,
+          "flops": 272,
+          "sha256": "a61aa7c75fc6b4150abf63225c24ce3986647ccfc4a2bc1729eddfbb8cb5c6e3"
+        },
+        "v": {
+          "bytes": 11275,
+          "cells": 2655,
+          "flops": 272,
+          "sha256": "c5518236d72cfbc7b1fdaefdaa6da6a01fc6ebc2b2a23092e16caf46d9e776a7"
+        }
+      },
+      "instance": "DmaCopy.plan",
+      "line": 23,
+      "local_sample": 92,
+      "mutated_sha256": "1b0337a5dc9763102159a3879bd8ad6259ddffd4196c1b5c79c5dbf5f7ad4208",
+      "source": "DmaPlan.xdl"
+    },
+    "pending_at_reset": {
+      "diagnostic": [
+        83,
+        22
+      ],
+      "first_difference": [
+        1,
+        "after",
+        "done",
+        0,
+        1
+      ],
+      "group": "basic",
+      "hardware": {
+        "gates": {
+          "bytes": 712162,
+          "cells": 1984,
+          "flops": 272,
+          "sha256": "476e7a575043972b6eed70333c9d058edcddb867652ff14f1f106731390430eb"
+        },
+        "rtlil": {
+          "bytes": 65100,
+          "cells": 3013,
+          "flops": 272,
+          "sha256": "3a18ea554c5c8178b9ae718d4d2d9278d4c3713e550509a148d1b869171d8e74"
+        },
+        "sv": {
+          "bytes": 9266,
+          "cells": 3013,
+          "flops": 272,
+          "sha256": "45b560b9560e555ade5484a56cbbe9941f68d08e83fc6bc14dca1db08a4d91ea"
+        },
+        "v": {
+          "bytes": 11288,
+          "cells": 3013,
+          "flops": 272,
+          "sha256": "0c47252e1a1d32cfbcb8a252686aa3f2b97df2ac0a99d156144e371a7b8f2147"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 21,
+      "local_sample": 1,
+      "mutated_sha256": "683b46af68dffb898caa7c3c2939d11e5027b7ac868d4aa66cdd7b9ae0776d5d",
+      "source": "DmaCopy.xdl"
+    },
+    "reject_max": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        2153,
+        "after",
+        "busy",
+        1,
+        0
+      ],
+      "group": "stress",
+      "hardware": {
+        "gates": {
+          "bytes": 711689,
+          "cells": 1957,
+          "flops": 272,
+          "sha256": "86048275a90af5ec5b766d5c739c97980fc4d66439f2c6e3e9f9b2676480b79d"
+        },
+        "rtlil": {
+          "bytes": 65100,
+          "cells": 2986,
+          "flops": 272,
+          "sha256": "f9ae409151c2021af5c51eea101f332cf48c1fa2ed5567d93ffe13aa5cf570e6"
+        },
+        "sv": {
+          "bytes": 9265,
+          "cells": 2986,
+          "flops": 272,
+          "sha256": "c9ae4b0302434049e5da5a61a8c72a6092f2989785025a2157ebada7651d4b75"
+        },
+        "v": {
+          "bytes": 11287,
+          "cells": 2986,
+          "flops": 272,
+          "sha256": "e240b66475341a5e06b309609f079da23984a734cd49c04807b6a41425c3009f"
+        }
+      },
+      "instance": "DmaCopy.plan",
+      "line": 22,
+      "local_sample": 2,
+      "mutated_sha256": "38facb3a169d0c35562e44b619e715566e76d924280715f9bc8f38941ebd4012",
+      "source": "DmaPlan.xdl"
+    },
+    "source_page": {
+      "diagnostic": [
+        89,
+        29
+      ],
+      "first_difference": [
+        48,
+        "after",
+        "arlen",
+        0,
+        3
+      ],
+      "group": "split_src",
+      "hardware": {
+        "gates": {
+          "bytes": 681123,
+          "cells": 1898,
+          "flops": 272,
+          "sha256": "67b16f9a197521d7e31f985104fc1f0c8b04527be13f284b5ee187d4f1d91c77"
+        },
+        "rtlil": {
+          "bytes": 64489,
+          "cells": 2899,
+          "flops": 272,
+          "sha256": "806630469f4782dc5bebf24e6456c3dd445b8f3076666a60d7bc0e5f3c94d59f"
+        },
+        "sv": {
+          "bytes": 9222,
+          "cells": 2899,
+          "flops": 272,
+          "sha256": "211da2b8c66b4ce0f75d36c939a8f32343822a02108b8528b415c62799e0cf3d"
+        },
+        "v": {
+          "bytes": 11244,
+          "cells": 2899,
+          "flops": 272,
+          "sha256": "0c3abd5942f35cba7b6a61ede5fdbe6a980c35d15ed84e987c051ed4e0a39ed9"
+        }
+      },
+      "instance": "DmaCopy.plan",
+      "line": 17,
+      "local_sample": 2,
+      "mutated_sha256": "e0fe7c2500db65611705755f04f3a1c3d2a0283e3621e3631ad3016b2ce4ec58",
+      "source": "DmaPlan.xdl"
+    },
+    "stop_on_first_bad": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        870,
+        "after",
+        "busy",
+        1,
+        0
+      ],
+      "group": "read_error",
+      "hardware": {
+        "gates": {
+          "bytes": 712480,
+          "cells": 1985,
+          "flops": 272,
+          "sha256": "9f958789427b6c8ba0715c62d07afe2e00577b3d0dd5836e5569471bf5021afc"
+        },
+        "rtlil": {
+          "bytes": 65437,
+          "cells": 3014,
+          "flops": 272,
+          "sha256": "a7109a3b13145528172ecd17b3a13de38f48651f29cccff89189b8c265b37a12"
+        },
+        "sv": {
+          "bytes": 9279,
+          "cells": 3014,
+          "flops": 272,
+          "sha256": "c1add7bb8ef451540f2df8597e4f349d9e4cfefa3eb48847b7ab6eaeecff6451"
+        },
+        "v": {
+          "bytes": 11301,
+          "cells": 3014,
+          "flops": 272,
+          "sha256": "b3e255bb586928a1915fc8ce9af85434cea1277e8d3bf13d1b396f5297be60a7"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 52,
+      "local_sample": 14,
+      "mutated_sha256": "50af102771082d5ed6c234180779a1f31bd62f557da185981908831178b8d1a1",
+      "source": "DmaCopy.xdl"
+    },
+    "swallow_bresp": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        992,
+        "after",
+        "busy",
+        0,
+        1
+      ],
+      "group": "write_error",
+      "hardware": {
+        "gates": {
+          "bytes": 711090,
+          "cells": 1982,
+          "flops": 272,
+          "sha256": "89c1cb802c3c9b75a06de3bafc2144b253d81c499b67b01bb3cbc322a242bf40"
+        },
+        "rtlil": {
+          "bytes": 64428,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "a0e847800dac8d77cbc2ef572d39026a9597ce19ff370a9883e929cd3f9a21ab"
+        },
+        "sv": {
+          "bytes": 9246,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "b0d5135d04698c94c373dbde96c597aeb18b92720ce79e779bd181de8f5158a2"
+        },
+        "v": {
+          "bytes": 11268,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "4d7108b4cdd7b37d5e721f9e6e4f9d9dd5c56579b0ff9446256ca7f5a87b5d6c"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 45,
+      "local_sample": 22,
+      "mutated_sha256": "e1427f7ae6b258d0daa30cc54839d86ed9ddc072b6cc28e811826a5282a8f7b9",
+      "source": "DmaCopy.xdl"
+    },
+    "tail_overwrite": {
+      "diagnostic": [
+        101,
+        33
+      ],
+      "first_difference": [
+        40,
+        "after",
+        "wstrb",
+        7,
+        15
+      ],
+      "group": "basic",
+      "hardware": {
+        "gates": {
+          "bytes": 710117,
+          "cells": 1977,
+          "flops": 271,
+          "sha256": "cc9611c1f3d558ccff6a843cded79398321d130a0127157ec1fa6efb453a6309"
+        },
+        "rtlil": {
+          "bytes": 64512,
+          "cells": 3006,
+          "flops": 271,
+          "sha256": "f639b76e9677e51b30c89273a5d8d7ef4d4e770e41867a8bf8a66ffe1aba4874"
+        },
+        "sv": {
+          "bytes": 9240,
+          "cells": 3006,
+          "flops": 271,
+          "sha256": "eb58996467bcb0329157895f996b3df703506fa088e0346202ef86b00e92c740"
+        },
+        "v": {
+          "bytes": 11262,
+          "cells": 3006,
+          "flops": 271,
+          "sha256": "365e894f08fb9bb1608fb8b1ccf3c432b6963c939c6b2b807f66b507fb17a7fa"
+        }
+      },
+      "instance": "DmaCopy.plan",
+      "line": 27,
+      "local_sample": 40,
+      "mutated_sha256": "e25804e3b8ed1418067d1700dbc28a8b58aec475dba09b37277285f208b89971",
+      "source": "DmaPlan.xdl"
+    },
+    "unacked_restart": {
+      "diagnostic": [
+        82,
+        22
+      ],
+      "first_difference": [
+        14,
+        "after",
+        "busy",
+        0,
+        1
+      ],
+      "group": "basic",
+      "hardware": {
+        "gates": {
+          "bytes": 711542,
+          "cells": 1982,
+          "flops": 272,
+          "sha256": "1415e5e1b3c1b4516b6b1b4f760b00ddad71f932ebd33b23c113e9927584c736"
+        },
+        "rtlil": {
+          "bytes": 64495,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "ca1ee7adaac2ae852d357c4e50d69270c1a99a58ef628f0760b2702e6cfaa928"
+        },
+        "sv": {
+          "bytes": 9251,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "56214e1e6c890bb433bf7363e6aeedcf634aeaff8c9ec3059b462ae3c4f3ddb0"
+        },
+        "v": {
+          "bytes": 11273,
+          "cells": 3011,
+          "flops": 272,
+          "sha256": "65ff78982d9d7dbb804ad5ba458a3c3070d89f231928fdc5e4e8c77dd601b3c6"
+        }
+      },
+      "instance": "DmaCopy",
+      "line": 39,
+      "local_sample": 14,
+      "mutated_sha256": "3a6e87e72060acbaf70c80210a4c137c7a0b263d32e9b30ad9def7758c17c942",
+      "source": "DmaCopy.xdl"
+    }
+  },
+  "ranges": {
+    "basic": [
+      1,
+      46
+    ],
+    "bid": [
+      4747,
+      4771
+    ],
+    "delayed_b": [
+      581,
+      856
+    ],
+    "early": [
+      4772,
+      4791
+    ],
+    "invalid": [
+      197,
+      311
+    ],
+    "missing": [
+      4792,
+      4811
+    ],
+    "read_error": [
+      857,
+      970
+    ],
+    "resets": [
+      1041,
+      2151
+    ],
+    "rid": [
+      4727,
+      4746
+    ],
+    "split_both": [
+      145,
+      196
+    ],
+    "split_dst": [
+      96,
+      144
+    ],
+    "split_src": [
+      47,
+      95
+    ],
+    "stress": [
+      2152,
+      4726
+    ],
+    "tails": [
+      312,
+      580
+    ],
+    "write_error": [
+      971,
+      1040
+    ]
+  },
+  "sources": {
+    "DmaCopy.xdl": "230c8b8e5eaa8ebcd478b6fc6cdb37c6bccc09f1b165182e02837843d38382d2",
+    "DmaPlan.xdl": "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa"
+  },
+  "tools": [
+    "xdl 0.6.0",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Icarus Verilog runtime version 12.0 (stable) ()"
+  ]
+}
