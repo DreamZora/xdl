@@ -2,7 +2,7 @@
 import json
 from unittest import TestCase
 
-from ..stage39b.shared import check, samples
+from ..stage39b.shared import DEPTHS, VARIANTS, check, samples
 from . import CASES, HERE
 
 
@@ -49,6 +49,17 @@ class EcpCosts(TestCase):
             self.assertEqual(result["packed"]["TRELLIS_RAMW"], max(d, 16))
             self.assertEqual(result["init_bits"], 16*d)
             self.assertEqual(result["trace"], refs[d])
+
+    def test_same_outputs_and_samples_on_hx1k(self):
+        other = json.loads((HERE.parent/"stage39b/results.json").read_bytes())
+        self.assertEqual(other["compilers"], self.saved["tools"]["compilers"])
+        for depth in DEPTHS:
+            for variant in VARIANTS:
+                ice = other["cases"][f"{depth}_{variant}"]
+                ecp = self.rows[depth, variant]
+                fmt = variant.split("_")[1]
+                self.assertEqual(ecp["output_sha256"], ice["sha256"]["ram."+fmt])
+                self.assertEqual(ecp.get("distributed", ecp["native"])["trace"], ice["trace"])
 
     def test_routed_endpoints(self):
         for row in self.rows.values():
