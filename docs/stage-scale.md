@@ -42,4 +42,4 @@ python3 -m experiments.n4a.edits.scale --json target/scale.json
 (ulimit -v 2097152 && python3 -m experiments.n4a.edits.scale.cycles --json target/scale-cycles.json)
 ```
 
-本组只给出规则树与多特化层次的可达证据。未在 XL、XXL 尺寸接入实际多主或加速系统，未跑 ORC、大型展开综合、物理布线和器件频率测试。真实系统另见 [R6c](../experiments/r6c/edits/README.md) 与 [N4a](../experiments/n4a/README.md)。
+本组只给出规则树与多特化层次的可达证据。未在 XL、XXL 尺寸接入实际多主或加速系统，未跑 ORC、大型展开综合、物理布线和器件频率测试。真实系统另见 [R6c](../experiments/r6c/edits/README.md) 、[N4a](../experiments/n4a/README.md)和后来单独验收的 [N4b 多系统](stage-n4b-scale.md)。
