@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 from ..conv import faults, oracle, project
+from ..round1.monitor.__main__ import IRQ_FAULTS
 from ..round3.batches import oracle as batch
 from ..round3.batches.__main__ import monitor_test
 from ..stage8b.storage.oracle import Case
@@ -40,6 +41,14 @@ def conv_mutations():
     for name, expected in WRITEBACK.items():
         module, old, new = faults.MUTATIONS[name]
         yield name, (f"{module}.xdl", old, new, expected)
+
+
+def irq_mutations():
+    for name, (file, old, new, key) in IRQ_FAULTS.items():
+        # The old assertion checks mutual exclusion only on pre-edge traps.
+        if name == "overlap":
+            key = (36, "after", "retire", 0, 1)
+        yield name, (file, old, new, key)
 
 
 def legacy(compiler):

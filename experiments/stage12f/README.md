@@ -15,3 +15,7 @@ python3 -m experiments.stage12f.cases --compiler target/release/xdl
 python3 -m unittest discover -s experiments/stage12f -t .
 python3 -m experiments.stage12f --compiler target/release/xdl --json target/12f.json
 ```
+
+## 补充 F04 异常字段
+
+完成前三组绑定后，再用第一轮 [IrqCore32 的 767 拍](../interrupts/local.py)复核。初查 [四个故障](../round1/monitor/__main__.py)发现，旧互斥断言对 `overlap` 的最早报告是第 37 拍沿前，逐引脚在第 36 拍沿后已看到 `retire` 从 0 变 1。沿前和沿后均需检查电平互斥，沿前事件才计一次异常或中断。其余三项沿用旧键。保留 24 次请求停顿、12 个中断、3 个同步异常与 1 次复位取消入口。复位沿后允许立即提出首次取指，不能要求所有协议都清空有效位。
