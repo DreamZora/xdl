@@ -24,3 +24,12 @@ F01、F02、F08 先做独立工具。合同手写且独立维护，禁止从设�
 `python3 -m experiments.stage12d --compiler target/release/xdl`。
 复查 `python3 -m experiments.video --quick --compiler target/release/xdl` 与
 `python3 -m unittest discover -s experiments/mcu -t .`。单独注明未执行路径。
+
+## 追加应用与硬件对照
+
+`c16aa3c` 后，已试编译一次将视频拼接和拆分换成组合子模块的 IR。正式回放前
+追加应用检查。在临时目录用生成的 `Layout_Pixel` 替换 `VideoEdge` 的 tag 拼接、
+强度、横纵坐标和帧尾四个输出切片。保留原始对齐、停顿及帧判断。按原视频参考
+的 508 拍逐一核对沿前与沿后。四份布局各自用 `--hardware` 生成 SV、Verilog、
+字级和门级 RTLIL，Yosys 综合后要求无状态、无逻辑单元、逐位直连及掩码常量
+与独立字段表一致。该项只评价布局，不推算视频整机的时序、面积或功耗。
