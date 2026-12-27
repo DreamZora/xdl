@@ -1,0 +1,16 @@
+module PipeAdd[W: pos = 4](
+    in clk: clock,
+    in lhs: uint[W] @pipe, in rhs: uint[W] @pipe,
+    out sum: uint[W + 1] @pipe
+) {
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg left: uint[W]
+        reg right: uint[W]
+        reg total: uint[W + 1]
+        next left = lhs
+        next right = rhs
+        next total = left +& right
+        drive sum = total
+    }
+}

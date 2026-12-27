@@ -1,0 +1,15 @@
+schema = 1
+kind = "device"
+name = "ice40-up5k"
+version = "1.0.0"
+
+[config]
+part = "up5k"
+package = "sg48"
+speed = "UP"
+synth = "u"
+chipdb = "ice40/chipdb-5k.bin"
+chipdb_sha256 = "ef3d16940fad12cb3eb5104adf2fde4d2a3e43039b954e300689dfad9c2146f2"
+
+[files]
+pcf = "sg48.pcf"

@@ -1,0 +1,12 @@
+version = 1
+top = "PipeAdd"
+source = "PipeAdd.xdl"
+timing = ["../../examples/stage10/p10.xdlt", "../../examples/stage10/ports.xdlt"]
+
+[params]
+W = 4
+
+[target]
+device = "hx1k.toml"
+primitive = "cells.toml"
+toolchain = "tools.toml"

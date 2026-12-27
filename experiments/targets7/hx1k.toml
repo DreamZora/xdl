@@ -1,0 +1,15 @@
+schema = 1
+kind = "device"
+name = "ice40-hx1k"
+version = "1.0.0"
+
+[config]
+part = "hx1k"
+package = "tq144"
+speed = "HX"
+synth = "hx"
+chipdb = "ice40/chipdb-1k.bin"
+chipdb_sha256 = "aa02964924bf24738564c50f56b1aaa2aaf68c29cd04cb7328eaf911f1a981d1"
+
+[files]
+pcf = "tq144.pcf"

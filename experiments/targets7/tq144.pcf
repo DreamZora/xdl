@@ -1,0 +1,14 @@
+set_io clk 21
+set_io lhs[0] 112
+set_io lhs[1] 113
+set_io lhs[2] 114
+set_io lhs[3] 115
+set_io rhs[0] 116
+set_io rhs[1] 117
+set_io rhs[2] 118
+set_io rhs[3] 119
+set_io sum[0] 120
+set_io sum[1] 121
+set_io sum[2] 122
+set_io sum[3] 128
+set_io sum[4] 129
