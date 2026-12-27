@@ -18,6 +18,7 @@ from .cases import FIRST, case, intent, noc, tx
 from .emit import HERE, LINKS, template
 from .groups import End, expand, render, verify_shape
 
+
 def signature(work, command, spec, bits, wires):
     ir = emit(work, command, "ir")
     mapping = emit(work, command, "map")

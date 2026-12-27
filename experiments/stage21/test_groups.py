@@ -67,6 +67,18 @@ class Compiled(unittest.TestCase):
             ir, mapping = exports(COMPILER, top, [child])
             self.assertIn("b.d", verify_shape(wires, ir, mapping))
 
+    def test_compiler_rejects_omitted_and_reversed_fields(self):
+        source = render(template("Mac2"), expand(LINKS["Mac2"]))
+        original = "act = first.act_out,"
+        self.assertEqual(source.count(original), 1)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "Mac2.xdl"
+            libs = ["examples/mac/Mac1.xdl", "examples/mac/Mul8.xdl"]
+            for text, reason in (("", "missing inputs"), ("act_out = first.act_out,", "no input")):
+                path.write_text(source.replace(original, text))
+                with self.assertRaisesRegex(ValueError, f"E_PORT:.*{reason}.*Mac2.second"):
+                    exports(COMPILER, path, libs)
+
     def test_real_formals_and_same_width_alias(self):
         ir, mapping = exports(COMPILER, Path("examples/noc/Fabric.xdl"),
                               [Path("examples/noc/Merge.xdl"), Path("examples/noc/Slot.xdl")])
