@@ -102,3 +102,24 @@ def check(text):
             if want != got:
                 return dict(step=step, phase=phase, pin=pin, signal=name, expected=want, actual=got)
     return None
+
+
+def receive(trace):
+    """Find start edges after reset, then sample 8N1 frames at bit centers."""
+    levels = [line.split()[2][3] for line in trace.splitlines() if " I " in line]
+    payload = bytearray()
+    starts = []
+    cursor = 50
+    while cursor < len(levels):
+        if levels[cursor] == "1":
+            cursor += 1
+            continue
+        starts.append(cursor)
+        bits = levels[cursor+25:cursor+500:50]
+        if len(bits) != 10 or bits[0] != "0" or bits[-1] != "1":
+            raise ValueError(f"8N1 framing at step {cursor}")
+        payload.append(int("".join(reversed(bits[1:9])), 2))
+        cursor += 500
+    if payload != MESSAGE:
+        raise ValueError(f"wrong payload {payload!r}")
+    return dict(starts=starts, payload_hex=payload.hex())
