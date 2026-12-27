@@ -1,5 +1,6 @@
 //! One complete manifest per line. Only checked definitions survive a request.
 mod bundle;
+mod stream;
 use super::{images, parameters};
 use crate::{vectors, Files};
 pub use bundle::replay;
@@ -20,6 +21,8 @@ struct Request {
     version: u32,
     #[serde(default)]
     capture: bool,
+    #[serde(default)]
+    stream_trace: bool,
     // Metadata for deterministic generators. Replay uses the actual recorded rows.
     #[serde(default, rename = "seed")]
     _seed: u64,
@@ -60,6 +63,9 @@ impl Request {
         }
         if req.sim.is_some() && req.events.is_some() {
             return Err("sim and events are mutually exclusive".into());
+        }
+        if req.stream_trace && req.stimulus().is_none() {
+            return Err("stream_trace requires sim or events".into());
         }
         vectors::select_engine(req.engine.as_deref(), req.stimulus().is_some())?;
         for name in req.params.keys() {
@@ -136,11 +142,11 @@ impl Snapshot {
         })
     }
 
-    fn execute(
+    fn execute<W: Write>(
         &self,
         project: &mut Project,
         req: &Request,
-        trace: &mut Option<Vec<u8>>,
+        begin: impl FnOnce() -> W,
     ) -> xdl::Result<Value> {
         let timing: Vec<_> = self
             .timing
@@ -170,14 +176,14 @@ impl Snapshot {
             if let Some(text) = &self.stimulus {
                 let plan = build.simulation_plan()?;
                 let events = req.events.is_some();
-                let bytes = trace.insert(Vec::new());
+                let bytes = begin();
                 if req.engine.as_deref() == Some("orc") {
                     plan_reused = vectors::has_orc(plan);
                     let mut out = vectors::Trace::new(bytes, std::num::NonZeroUsize::MIN);
                     vectors::orc::<true>(plan, events, text.as_bytes(), &mut out, false)?;
                 } else {
                     plan_reused = plan.has_program(events);
-                    vectors::planned(plan, events, text, bytes)?;
+                    vectors::planned_to(plan, events, text, bytes)?;
                 }
             }
             Ok(())
@@ -275,7 +281,9 @@ fn trace_array(mut bytes: Vec<u8>) -> Box<RawValue> {
     RawValue::from_string(String::from_utf8(bytes).expect("encoded UTF-8")).expect("encoded JSON")
 }
 
-fn request(project: &mut Project, line: &[u8]) -> Reply {
+fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Result<bool> {
+    let mut writer = Some(out);
+    let mut live = None;
     let mut trace = None;
     let fields = (|| {
         let req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
@@ -301,20 +309,41 @@ fn request(project: &mut Project, line: &[u8]) -> Reply {
             }
             std::fs::read_to_string(name).map_err(io_error)
         })?;
-        snapshot.execute(project, &req, &mut trace).map_err(|e| {
+        let result = if req.stream_trace {
+            snapshot.execute(project, &req, || {
+                live.insert(stream::Array::new(
+                    writer.take().expect("first trace"),
+                    req.capture,
+                ))
+            })
+        } else {
+            snapshot.execute(project, &req, || trace.insert(Vec::new()))
+        };
+        result.map_err(|e| {
             let mut reply = diagnostic(&req, e);
             if req.capture {
+                let prefix = match &live {
+                    Some(array) => array.prefix.as_ref().map(stream::Prefix::hex),
+                    None => trace.as_deref().map(bundle::digest),
+                };
                 reply["bundle"] =
-                    bundle::capture(&req, line, snapshot, &reply["diagnostic"], trace.as_deref());
+                    bundle::capture(&req, line, snapshot, &reply["diagnostic"], prefix);
             }
             reply
         })
     })()
     .unwrap_or_else(|reply| reply);
-    Reply {
-        fields,
-        trace: trace.map(trace_array),
+    let success = fields["ok"] == true;
+    if let Some(array) = live {
+        array.finish(&fields)?;
+    } else {
+        let reply = Reply {
+            fields,
+            trace: trace.map(trace_array),
+        };
+        serde_json::to_writer(writer.expect("buffered response"), &reply)?;
     }
+    Ok(success)
 }
 
 pub fn run() -> io::Result<ExitCode> {
@@ -322,11 +351,9 @@ pub fn run() -> io::Result<ExitCode> {
     let mut out = io::stdout().lock();
     let mut status = ExitCode::SUCCESS;
     for line in io::stdin().lock().split(b'\n') {
-        let reply = request(&mut project, &line?);
-        if reply.fields["ok"] == false {
+        if !request(&mut project, &line?, &mut out)? {
             status = ExitCode::FAILURE;
         }
-        serde_json::to_writer(&mut out, &reply)?;
         writeln!(out)?;
         out.flush()?;
     }

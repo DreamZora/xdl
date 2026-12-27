@@ -12,10 +12,14 @@ use xdl::project::Project;
 const COMPILER: &str = concat!("xdl ", env!("CARGO_PKG_VERSION"));
 const COMMAND: [&str; 2] = ["xdl", "--session-v1"];
 
-fn digest(bytes: impl AsRef<[u8]>) -> String {
+pub(super) fn digest(bytes: impl AsRef<[u8]>) -> String {
+    hex(&Sha256::digest(bytes))
+}
+
+pub(super) fn hex(bytes: &[u8]) -> String {
     use std::fmt::Write;
     let mut hex = String::with_capacity(64);
-    for byte in Sha256::digest(bytes) {
+    for byte in bytes {
         write!(hex, "{byte:02x}").unwrap();
     }
     hex
@@ -54,7 +58,7 @@ pub(super) fn capture(
     line: &[u8],
     snapshot: Snapshot,
     diagnostic: &Value,
-    trace: Option<&[u8]>,
+    prefix_sha256: Option<String>,
 ) -> Value {
     let request: Value = serde_json::from_slice(line).expect("validated request");
     let stimulus = req.stimulus().cloned().zip(snapshot.stimulus);
@@ -77,7 +81,7 @@ pub(super) fn capture(
         .collect();
     json!({"version":VERSION,"compiler":COMPILER,"command":COMMAND,
         "request":request,"files":files,"manifest_sha256":manifest(&request,&files),
-        "diagnostic":diagnostic,"prefix_sha256":trace.map(digest)})
+        "diagnostic":diagnostic,"prefix_sha256":prefix_sha256})
 }
 
 fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
@@ -133,12 +137,14 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
     }
     let mut trace = None;
     let error = snapshot
-        .execute(&mut Project::default(), &req, &mut trace)
+        .execute(&mut Project::default(), &req, || {
+            trace.insert(super::stream::Prefix::default())
+        })
         .err()
         .ok_or_else(|| invalid("expected an error, got success"))?;
     let actual = diagnostic(&req, error);
     if actual["diagnostic"] != bundle.diagnostic
-        || trace.as_deref().map(digest) != bundle.prefix_sha256
+        || trace.as_ref().map(super::stream::Prefix::hex) != bundle.prefix_sha256
     {
         return Err(invalid("first diagnostic or successful prefix differs"));
     }

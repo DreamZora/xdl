@@ -407,8 +407,18 @@ fn replay<const STRUCTURED: bool, R: DeserializeOwned>(
 
 /// Start a new replay, sharing only the immutable model. On failure the
 /// caller receives the same complete JSONL prefix as the streaming CLI.
-pub fn planned(plan: &SimulationPlan, events: bool, text: &str, trace: &mut Vec<u8>) -> Result<()> {
+#[cfg(test)]
+fn planned(plan: &SimulationPlan, events: bool, text: &str, trace: &mut Vec<u8>) -> Result<()> {
     trace.clear();
+    planned_to(plan, events, text, trace)
+}
+
+pub fn planned_to(
+    plan: &SimulationPlan,
+    events: bool,
+    text: &str,
+    trace: impl Write,
+) -> Result<()> {
     let mut out = Trace::new(trace, NonZeroUsize::MIN);
     if events {
         replay_events::<true>(
