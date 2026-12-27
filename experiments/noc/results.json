@@ -1,0 +1,290 @@
+{
+  "cases": {
+    "advance": {
+      "file": "Fabric.xdl",
+      "first": [
+        5,
+        "after",
+        "present",
+        7,
+        3
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 36887,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "7de6b5dcbb269aeb472cf942b7cfdb0b8053c076d9a0d37883a4d33aa6cb4f94"
+        },
+        "rtlil": {
+          "bytes": 19604,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "fea8c782ec8078da252a96061f98e9e3b92145ee6adc4eb7888a286d334b1dcc"
+        },
+        "sv": {
+          "bytes": 5497,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "b2cfb1027ee396730f2427bc20de0db3d2d72e862380f7db09c6b6a07024ea54"
+        },
+        "v": {
+          "bytes": 6168,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "ea8baa2f8ad410c856575147aebc51fd97e55dc98ff724f5706e3e626de7457a"
+        }
+      },
+      "line": 26,
+      "sources": {
+        "Fabric.xdl": "1e80c3c2ac7ecb25f14fe7ebc3c745a5fddd154a441512a1436769935dca7d7a",
+        "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
+        "Slot.xdl": "9d18fda56811884b939af9300b98b0687cee70f1cbad98d4892a43156823dd33"
+      }
+    },
+    "alias": {
+      "file": "Fabric.xdl",
+      "first": [
+        4,
+        "after",
+        "item2",
+        2611,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 36887,
+          "cells": 207,
+          "flops": 68,
+          "sha256": "a7b0a69b1e08342bf2c0c748f48c9ce3cdb7f9ccbb5ea4230012cda8d03d67c4"
+        },
+        "rtlil": {
+          "bytes": 19604,
+          "cells": 207,
+          "flops": 68,
+          "sha256": "6757ce4335aa1d763cbba917093ed7fca2f7d2d9b200f0982baf978a71c77509"
+        },
+        "sv": {
+          "bytes": 5497,
+          "cells": 207,
+          "flops": 68,
+          "sha256": "486aec8775360521ca1e0fed56352d281ce295c9d8819dddfc3bb3c56325310d"
+        },
+        "v": {
+          "bytes": 6168,
+          "cells": 207,
+          "flops": 68,
+          "sha256": "b9e06d0311eb8f52285b31650ab09b67132901755ae34e4f8a7a1d46964fd1d3"
+        }
+      },
+      "line": 30,
+      "sources": {
+        "Fabric.xdl": "bfdd9aad7dacd4e72ecc9ffcd7c95b5acc1700c2167d95d5ef41f483e8d95c41",
+        "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
+        "Slot.xdl": "9d18fda56811884b939af9300b98b0687cee70f1cbad98d4892a43156823dd33"
+      }
+    },
+    "base": {
+      "hardware": {
+        "gates": {
+          "bytes": 36887,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "7001eccc1f6e30eab57710f1298bb8a20f2fab15eda060a90ff886676cec8723"
+        },
+        "rtlil": {
+          "bytes": 19604,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "74b0ebb4821369e83c62eb5556653dcf4db23671f6a80a903911bbb4ed56a905"
+        },
+        "sv": {
+          "bytes": 5497,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "6ca5954f4f343b9830f37685b4faa6c16a330f4f90061e5ada050288d975a22e"
+        },
+        "v": {
+          "bytes": 6168,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "9a4e58db901580072ce339f8a713ee0652f3c52e028df720ad71d392e0c40790"
+        }
+      },
+      "mapping": {
+        "children": 6,
+        "locations": {
+          "gates": 412,
+          "rtlil": 240,
+          "sv": 155,
+          "v": 163
+        },
+        "registers": 14,
+        "sources": {
+          "Fabric.xdl": "0ebfdb8a7f797f10dcb32207b26c014d8f5c1e383357e722abaf187e22ffb85f",
+          "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
+          "Slot.xdl": "9d18fda56811884b939af9300b98b0687cee70f1cbad98d4892a43156823dd33"
+        },
+        "state_bits": 80
+      },
+      "sources": {
+        "Fabric.xdl": "0ebfdb8a7f797f10dcb32207b26c014d8f5c1e383357e722abaf187e22ffb85f",
+        "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
+        "Slot.xdl": "9d18fda56811884b939af9300b98b0687cee70f1cbad98d4892a43156823dd33"
+      }
+    },
+    "fixed": {
+      "file": "Merge.xdl",
+      "first": [
+        2,
+        "after",
+        "taken",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 36555,
+          "cells": 220,
+          "flops": 78,
+          "sha256": "bfc7c358f3b2c86c8e63580f42928b47e6c84e3ca42acdd929626b2895e799a2"
+        },
+        "rtlil": {
+          "bytes": 19348,
+          "cells": 220,
+          "flops": 78,
+          "sha256": "58f4f14870d837a196ce54ce83c1974962e5b0e36a109b2ba37852e1f0c5b8f4"
+        },
+        "sv": {
+          "bytes": 5473,
+          "cells": 220,
+          "flops": 78,
+          "sha256": "ea54dfe83a064801b20a7bdaf02c867d6f5607b00641c6914c62536fa5b9bcaf"
+        },
+        "v": {
+          "bytes": 6144,
+          "cells": 220,
+          "flops": 78,
+          "sha256": "10124851bcadf6d2d46bc560e74445ab524d8ecb4eecd1b6caeada004fa6f1ef"
+        }
+      },
+      "line": 19,
+      "sources": {
+        "Fabric.xdl": "0ebfdb8a7f797f10dcb32207b26c014d8f5c1e383357e722abaf187e22ffb85f",
+        "Merge.xdl": "8bd09040def10c8d8cb37da3a651a747d364d530dfbd309aab5d8ab2280b5266",
+        "Slot.xdl": "9d18fda56811884b939af9300b98b0687cee70f1cbad98d4892a43156823dd33"
+      }
+    },
+    "neighbor": {
+      "file": "Fabric.xdl",
+      "first": [
+        4,
+        "after",
+        "present",
+        4,
+        2
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 37170,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "46e42d4b72c47d2ce8f508525787fb7ace742e134a7588ff75dc7ffb75964ba5"
+        },
+        "rtlil": {
+          "bytes": 19862,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "1faa321e5eddece37fbed2653362b5a957846e121b5467f72c9c4a89ecc0c4f6"
+        },
+        "sv": {
+          "bytes": 5502,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "87193681c78fb818119f82e24938b5dd9d8574b852817120099212bc9e6759d3"
+        },
+        "v": {
+          "bytes": 6171,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "16b1cb4c450e5d504a8d68b165789e5f32d432f3c5617073b57c1a064f5a15ea"
+        }
+      },
+      "line": 20,
+      "sources": {
+        "Fabric.xdl": "95916ef934569b8d2ef19cbc123d22aafaf334d2aabf17cb96f3d8ea6951ba48",
+        "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
+        "Slot.xdl": "9d18fda56811884b939af9300b98b0687cee70f1cbad98d4892a43156823dd33"
+      }
+    },
+    "tail": {
+      "file": "Fabric.xdl",
+      "first": [
+        4,
+        "after",
+        "present",
+        4,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 36571,
+          "cells": 203,
+          "flops": 67,
+          "sha256": "95da3d9a464c42c3d44fd942d46e4db970d21e4940b44f06246ccaa7d6055101"
+        },
+        "rtlil": {
+          "bytes": 19262,
+          "cells": 203,
+          "flops": 67,
+          "sha256": "62f79106b3c6b2501c2d1c1ec10efd935a3b17f073f928aaca40acdcab35c43c"
+        },
+        "sv": {
+          "bytes": 5478,
+          "cells": 203,
+          "flops": 67,
+          "sha256": "c99e765c8929e83701ce93d4c677d6d7b8bad71ec06c2bc33a08174b28c72608"
+        },
+        "v": {
+          "bytes": 6149,
+          "cells": 203,
+          "flops": 67,
+          "sha256": "70a4586b0748a551f05476bdc38df85f8993db53c38418533648b9a0faa0c8ee"
+        }
+      },
+      "line": 25,
+      "sources": {
+        "Fabric.xdl": "c02253554c94f1ececbb0b40a7adc2d6638287f776f5cce10dc0e5a802017d89",
+        "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
+        "Slot.xdl": "9d18fda56811884b939af9300b98b0687cee70f1cbad98d4892a43156823dd33"
+      }
+    }
+  },
+  "compiler": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+  "coverage": {
+    "accepted": 229,
+    "canceled": 6,
+    "delivered": 223,
+    "peak": 6,
+    "routes": {
+      "0->0": 28,
+      "0->1": 27,
+      "0->2": 27,
+      "1->0": 24,
+      "1->1": 22,
+      "1->2": 21,
+      "2->0": 24,
+      "2->1": 25,
+      "2->2": 25
+    },
+    "samples": 296,
+    "stalled_output_cycles": 261
+  },
+  "orc": "c9cdfa41f0df76487c98db48e78c0f7457457b5f55fe9b1133734b72343c3a82",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "trace": "b484e308b8a2a4e41159c426cd551e77ad2a3f3e5560b3dcd9660b87438a4d88"
+}
