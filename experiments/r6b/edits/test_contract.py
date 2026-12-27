@@ -43,3 +43,23 @@ class TestSwitch(unittest.TestCase):
                 binding_error(answer | bad, files, "ahb", NEW, "missing")
         with self.assertRaises(ValueError):
             binding_error(answer, files | {OLD+".xdl": "still here"}, "ahb", NEW, "missing")
+
+
+class TestFlush(unittest.TestCase):
+    def test_requires_matching_prefix_and_failure_edge(self):
+        from .faults import mismatch
+
+        rows = [({"rst": 1}, {"retire": 0}, None), ({"rst": 0}, {"retire": 0}, {"retire": 0})]
+        prefix = [dict(sample=1, before=None, after=rows[0][1])]
+        event = dict(kind="sample", index=2, phase="after", inputs=rows[1][0], signal="retire",
+                     expected=0, actual=1)
+        diag = dict(code="E_MISMATCH", instance="NativeMcu", event=event, primary={})
+        reply = dict(ok=False, diagnostic=diag, trace=prefix)
+        mismatch(reply, rows, "NativeMcu", "retire", 1, 2)
+        for bad in (dict(trace=[]), dict(artifacts={}), dict(ok=True)):
+            with self.assertRaises(ValueError):
+                mismatch(reply | bad, rows, "NativeMcu", "retire", 1, 2)
+        for bad in (dict(index=1), dict(phase="before"), dict(actual=0), dict(signal="pc")):
+            diag["event"] = event | bad
+            with self.assertRaises(ValueError):
+                mismatch(reply, rows, "NativeMcu", "retire", 1, 2)
