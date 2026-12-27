@@ -118,3 +118,31 @@ def corrupt(kind, rows):
     for name, mutate in faults.items():
         yield name, [r | dict(inputs=r["inputs"] | mutate(r["inputs"], nxt["inputs"]))
                      for r, nxt in zip(rows, rows[1:]+[rows[-1]], strict=True)]
+
+
+def original(kind, rows, width):
+    """Expected observations before the requested edit, shared by both forms."""
+    held = 0
+    prev = None
+    template = []
+    for row in rows:
+        ins = row["inputs"]
+        if kind == "a":
+            if ins["rst"]:
+                held = 0
+            elif ins["take"]:
+                held = aligned(ins["data_in"], ins["distance"] % 8, 0, width)
+            out = dict(value=held)
+        else:
+            out = dict(done=0, packet=0)
+            if ins["rst"]:
+                prev = None
+            else:
+                if prev:
+                    out = dict(done=1, packet=packet(prev | dict(half=1, invert=0), width))
+                prev = ins if ins["valid"] else None
+        step = dict(inputs=ins, expect=out)
+        if template:
+            step["before"] = template[-1]["expect"]
+        template.append(step)
+    return template
