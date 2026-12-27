@@ -1,5 +1,6 @@
 """Independent holdout 1. Preserve all first differences and direct rejections."""
 import argparse
+from copy import deepcopy
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -24,7 +25,8 @@ def refuse(work, binary, source):
     errors = []
     for target in ("ir", *TARGETS):
         p = invoke(work, [binary, SOURCE.name], "--emit", target)
-        if p.returncode != 1 or p.stdout or "E_RAM: duplicate read port for notes_b" not in p.stderr:
+        if (p.returncode != 1 or p.stdout
+                or not p.stderr.startswith("Allocator.xdl:26:23: E_RAM: duplicate read port for notes_b")):
             raise ValueError(f"extra read {target}: {p.stderr}")
         errors.append(p.stderr.strip())
     if len(set(errors)) != 1:
@@ -66,7 +68,7 @@ def snapshot(work, binary, warm, text, previous):
         diff = changes(previous, report)
         if lineage(diff, report)["rebuilt"] != [Case.top] or any(diff["delta"].values()):
             raise ValueError("incorrect dependency or storage delta")
-        for target in TARGETS:
+        for target in (*TARGETS, "netmap"):
             try:
                 collect(art | {target: previous["artifacts"][target]}, files, {}, {})
             except ValueError as exc:
@@ -74,6 +76,16 @@ def snapshot(work, binary, warm, text, previous):
                     raise
             else:
                 raise ValueError(f"accepted stale {target}")
+    else:
+        forged = deepcopy(art)
+        forged["netmap"]["definitions"][Case.top]["memories"]["notes_b"]["source"]["line"] -= 1
+        try:
+            collect(forged, files, {}, {})
+        except ValueError as exc:
+            if "wrong source attribution: Allocator.notes_b" not in str(exc):
+                raise
+        else:
+            raise ValueError("accepted another bank's source location")
     return art, report
 
 
@@ -136,19 +148,37 @@ def run(binary, quick, orc):
     return report
 
 
+def check(report, quick, orc):
+    """Keep archived diagnostics and costs strict. Executable IDs vary by build."""
+    expected = json.loads((ROOT / "results.json").read_text())
+    expected["compiler"] = report["compiler"]
+    if not orc:
+        expected["orc"] = "unchecked"
+    if quick:
+        expected.pop("tools")
+        expected["hardware"] = False
+        for item in expected["cases"].values():
+            item.pop("synthesis")
+    if report != expected:
+        raise ValueError("different holdout result, inspect --json against results.json")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--json", type=Path)
+    cli.add_argument("--check", action="store_true", help="compare to the original archive")
     args = cli.parse_args()
     report = run(args.compiler.resolve(strict=True), args.quick,
                  args.orc.resolve(strict=True) if args.orc else None)
     if args.json:
         args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    if args.check:
+        check(report, args.quick, args.orc)
     print(f"Allocator: {report['samples']} cycles, 6 masked hits, 1 plain miss, "
-          f"{0 if args.quick else 56} hardware replays, ORC {report['orc'].split(':')[0]}")
+          f"{0 if args.quick else 56} hardware replays, ORC {'E_TARGET' if args.orc else 'unchecked'}")
 
 
 if __name__ == "__main__":
