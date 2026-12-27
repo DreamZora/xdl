@@ -1,0 +1,159 @@
+{
+  "compiler_sha256": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+  "faults": {
+    "dirty": {
+      "borrowed": "E_IMPORT",
+      "private_cache": "E_LOCK",
+      "shared_alu": {
+        "handoff": "E_LOCK",
+        "off": "E_LOCK"
+      },
+      "version": "E_PACKAGE"
+    },
+    "original": {
+      "borrowed": "E_IMPORT",
+      "private_cache": "E_LOCK",
+      "shared_alu": {
+        "handoff": "E_LOCK",
+        "off": "E_LOCK"
+      },
+      "version": "E_PACKAGE"
+    }
+  },
+  "layouts": {
+    "dirty/handoff": {
+      "args": [
+        "tops/handoff/Top.xdl",
+        "--lib",
+        "boards/handoff/System.xdl",
+        "--lib",
+        "lib/soc/cpu/core/IrqCsr.xdl",
+        "--lib",
+        "lib/soc/cpu/core/PipeCore32.xdl",
+        "--lib",
+        "lib/soc/cpu/core/RegFile.xdl",
+        "--library",
+        "io.serial=lib/io/serial/entry.xdl",
+        "--library",
+        "soc.bus.lite=lib/soc/bus/lite/entry.xdl",
+        "--library",
+        "soc.cpu.ops=lib/soc/cpu/ops/entry.xdl",
+        "--library",
+        "soc.dma=lib/soc/dma/entry.xdl",
+        "--library",
+        "soc.mem.cache=lib/soc/mem/cache/entry.xdl",
+        "--library",
+        "soc.mem.store=lib/soc/mem/store/entry.xdl",
+        "--image",
+        "CODE=code.hex",
+        "--image",
+        "DATA=data.hex"
+      ],
+      "events": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "lock": "e7344b4a15a9f9d1748af2ad5a202c2da6c4a51886179abb73cdc41671decf94"
+    },
+    "dirty/off": {
+      "args": [
+        "tops/off/Top.xdl",
+        "--lib",
+        "boards/off/System.xdl",
+        "--lib",
+        "lib/soc/cpu/core/IrqCsr.xdl",
+        "--lib",
+        "lib/soc/cpu/core/PipeCore32.xdl",
+        "--lib",
+        "lib/soc/cpu/core/RegFile.xdl",
+        "--library",
+        "io.serial=lib/io/serial/entry.xdl",
+        "--library",
+        "soc.bus.lite=lib/soc/bus/lite/entry.xdl",
+        "--library",
+        "soc.cpu.ops=lib/soc/cpu/ops/entry.xdl",
+        "--library",
+        "soc.dma=lib/soc/dma/entry.xdl",
+        "--library",
+        "soc.mem.store=lib/soc/mem/store/entry.xdl",
+        "--image",
+        "CODE=code.hex",
+        "--image",
+        "DATA=data.hex"
+      ],
+      "events": {
+        "uncached": 1856
+      },
+      "lock": "cb6734625797df49fdfc1a22c6c2a73516994747d55fc302e256048449708ae1"
+    },
+    "original/handoff": {
+      "args": [
+        "tops/handoff/Top.xdl",
+        "--lib",
+        "boards/handoff/System.xdl",
+        "--lib",
+        "lib/soc/cpu/core/IrqCsr.xdl",
+        "--lib",
+        "lib/soc/cpu/core/PipeCore32.xdl",
+        "--lib",
+        "lib/soc/cpu/core/RegFile.xdl",
+        "--library",
+        "io.serial=lib/io/serial/entry.xdl",
+        "--library",
+        "soc.bus.lite=lib/soc/bus/lite/entry.xdl",
+        "--library",
+        "soc.cpu.ops=lib/soc/cpu/ops/entry.xdl",
+        "--library",
+        "soc.dma=lib/soc/dma/entry.xdl",
+        "--library",
+        "soc.mem.cache=lib/soc/mem/cache/entry.xdl",
+        "--library",
+        "soc.mem.store=lib/soc/mem/store/entry.xdl",
+        "--image",
+        "CODE=code.hex",
+        "--image",
+        "DATA=data.hex"
+      ],
+      "events": {
+        "boot": 24257
+      },
+      "lock": "e7344b4a15a9f9d1748af2ad5a202c2da6c4a51886179abb73cdc41671decf94"
+    },
+    "original/off": {
+      "args": [
+        "tops/off/Top.xdl",
+        "--lib",
+        "boards/off/System.xdl",
+        "--lib",
+        "lib/soc/cpu/core/IrqCsr.xdl",
+        "--lib",
+        "lib/soc/cpu/core/PipeCore32.xdl",
+        "--lib",
+        "lib/soc/cpu/core/RegFile.xdl",
+        "--library",
+        "io.serial=lib/io/serial/entry.xdl",
+        "--library",
+        "soc.bus.lite=lib/soc/bus/lite/entry.xdl",
+        "--library",
+        "soc.cpu.ops=lib/soc/cpu/ops/entry.xdl",
+        "--library",
+        "soc.dma=lib/soc/dma/entry.xdl",
+        "--library",
+        "soc.mem.store=lib/soc/mem/store/entry.xdl",
+        "--image",
+        "CODE=code.hex",
+        "--image",
+        "DATA=data.hex"
+      ],
+      "events": {
+        "boot": 24257
+      },
+      "lock": "cb6734625797df49fdfc1a22c6c2a73516994747d55fc302e256048449708ae1"
+    }
+  }
+}
