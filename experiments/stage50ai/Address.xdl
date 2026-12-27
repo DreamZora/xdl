@@ -1,0 +1,16 @@
+import std.product as P
+module Address[W: pos = 4, S: pos = 5](
+    in clk: clock, in rst: reset, in take: bit, in swap: bit,
+    in row: uint[W], in col: uint[W], in row_step: uint[S], in col_step: uint[S],
+    out offset: uint[W + S + 1]
+) where W <= 8 where S <= 8 {
+    sync rising(clk) reset high(rst) {
+        reg offset_q: uint[W + S + 1] = 0
+
+        inst axis = P.XUnsignedProduct[A = W, B = S](a = row, b = row_step)
+        let result = axis.product +& 0
+
+        next offset_q = take ? result : offset_q
+        drive offset = offset_q
+    }
+}
