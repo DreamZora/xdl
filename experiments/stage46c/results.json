@@ -1,0 +1,895 @@
+{
+  "cases": {
+    "BurstMonitor_N17_LIMIT8_LENGTH16": {
+      "explicit": {
+        "hardware": {
+          "gates": {
+            "combinational": 89,
+            "depth": 10,
+            "flops": 19
+          },
+          "rtlil": {
+            "combinational": 95,
+            "depth": 14,
+            "flops": 19
+          },
+          "sv": {
+            "combinational": 95,
+            "depth": 14,
+            "flops": 19
+          },
+          "v": {
+            "combinational": 95,
+            "depth": 14,
+            "flops": 19
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "library": {
+        "hardware": {
+          "gates": {
+            "combinational": 89,
+            "depth": 10,
+            "flops": 19
+          },
+          "rtlil": {
+            "combinational": 95,
+            "depth": 14,
+            "flops": 19
+          },
+          "sv": {
+            "combinational": 95,
+            "depth": 14,
+            "flops": 19
+          },
+          "v": {
+            "combinational": 95,
+            "depth": 14,
+            "flops": 19
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "samples": 678,
+      "state_bits": 19,
+      "vectors": "0674b0caa42feae03be091e478cfacc369d51fdc6bbd9a2c255914ee247e1011"
+    },
+    "BurstMonitor_N1_LIMIT1_LENGTH1": {
+      "explicit": {
+        "hardware": {
+          "gates": {
+            "combinational": 25,
+            "depth": 6,
+            "flops": 7
+          },
+          "rtlil": {
+            "combinational": 25,
+            "depth": 6,
+            "flops": 7
+          },
+          "sv": {
+            "combinational": 25,
+            "depth": 6,
+            "flops": 7
+          },
+          "v": {
+            "combinational": 25,
+            "depth": 6,
+            "flops": 7
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "library": {
+        "hardware": {
+          "gates": {
+            "combinational": 25,
+            "depth": 6,
+            "flops": 7
+          },
+          "rtlil": {
+            "combinational": 25,
+            "depth": 6,
+            "flops": 7
+          },
+          "sv": {
+            "combinational": 25,
+            "depth": 6,
+            "flops": 7
+          },
+          "v": {
+            "combinational": 25,
+            "depth": 6,
+            "flops": 7
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "samples": 274,
+      "state_bits": 8,
+      "vectors": "67177b322d543828fae6859d17c64d0bee65d4566d89ff8bdd5ad8aeb410e918"
+    },
+    "BurstMonitor_N4_LIMIT3_LENGTH5": {
+      "explicit": {
+        "hardware": {
+          "gates": {
+            "combinational": 56,
+            "depth": 8,
+            "flops": 12
+          },
+          "rtlil": {
+            "combinational": 58,
+            "depth": 9,
+            "flops": 12
+          },
+          "sv": {
+            "combinational": 58,
+            "depth": 9,
+            "flops": 12
+          },
+          "v": {
+            "combinational": 58,
+            "depth": 9,
+            "flops": 12
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "library": {
+        "hardware": {
+          "gates": {
+            "combinational": 56,
+            "depth": 8,
+            "flops": 12
+          },
+          "rtlil": {
+            "combinational": 58,
+            "depth": 9,
+            "flops": 12
+          },
+          "sv": {
+            "combinational": 58,
+            "depth": 9,
+            "flops": 12
+          },
+          "v": {
+            "combinational": 58,
+            "depth": 9,
+            "flops": 12
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "samples": 323,
+      "state_bits": 12,
+      "vectors": "47e6576654d194f7de5bc3066638fa3a71903790b16b85017919b00c0fbad36d"
+    },
+    "SampleMeter_N17_LIMIT8_LENGTH16": {
+      "explicit": {
+        "hardware": {
+          "gates": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 19
+          },
+          "rtlil": {
+            "combinational": 93,
+            "depth": 11,
+            "flops": 19
+          },
+          "sv": {
+            "combinational": 93,
+            "depth": 11,
+            "flops": 19
+          },
+          "v": {
+            "combinational": 93,
+            "depth": 11,
+            "flops": 19
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "library": {
+        "hardware": {
+          "gates": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 19
+          },
+          "rtlil": {
+            "combinational": 93,
+            "depth": 11,
+            "flops": 19
+          },
+          "sv": {
+            "combinational": 93,
+            "depth": 11,
+            "flops": 19
+          },
+          "v": {
+            "combinational": 93,
+            "depth": 11,
+            "flops": 19
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "samples": 678,
+      "state_bits": 19,
+      "vectors": "bb861aeef4994646f8c490e0dc2de21a843a2580a31642afe8a755ded34b8edd"
+    },
+    "SampleMeter_N1_LIMIT1_LENGTH1": {
+      "explicit": {
+        "hardware": {
+          "gates": {
+            "combinational": 24,
+            "depth": 4,
+            "flops": 7
+          },
+          "rtlil": {
+            "combinational": 24,
+            "depth": 4,
+            "flops": 7
+          },
+          "sv": {
+            "combinational": 24,
+            "depth": 4,
+            "flops": 7
+          },
+          "v": {
+            "combinational": 24,
+            "depth": 4,
+            "flops": 7
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "library": {
+        "hardware": {
+          "gates": {
+            "combinational": 24,
+            "depth": 4,
+            "flops": 7
+          },
+          "rtlil": {
+            "combinational": 24,
+            "depth": 4,
+            "flops": 7
+          },
+          "sv": {
+            "combinational": 24,
+            "depth": 4,
+            "flops": 7
+          },
+          "v": {
+            "combinational": 24,
+            "depth": 4,
+            "flops": 7
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "samples": 274,
+      "state_bits": 8,
+      "vectors": "a9972e25fcf27727df4ff912973ae85e2e20c1b9e9888e8eca6820bfc6ab077e"
+    },
+    "SampleMeter_N3_LIMIT4_LENGTH7": {
+      "explicit": {
+        "hardware": {
+          "gates": {
+            "combinational": 61,
+            "depth": 6,
+            "flops": 13
+          },
+          "rtlil": {
+            "combinational": 61,
+            "depth": 8,
+            "flops": 13
+          },
+          "sv": {
+            "combinational": 61,
+            "depth": 8,
+            "flops": 13
+          },
+          "v": {
+            "combinational": 61,
+            "depth": 8,
+            "flops": 13
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "library": {
+        "hardware": {
+          "gates": {
+            "combinational": 61,
+            "depth": 6,
+            "flops": 13
+          },
+          "rtlil": {
+            "combinational": 61,
+            "depth": 8,
+            "flops": 13
+          },
+          "sv": {
+            "combinational": 61,
+            "depth": 8,
+            "flops": 13
+          },
+          "v": {
+            "combinational": 61,
+            "depth": 8,
+            "flops": 13
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "samples": 319,
+      "state_bits": 13,
+      "vectors": "2d7e5adaad1a226ae1019c53b3fdbcd2f3964decb0d4ff4d7e67b7fa612adac9"
+    },
+    "XBoundedCounter_LIMIT1": {
+      "samples": 40,
+      "state_bits": 1,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 1
+          },
+          "rtlil": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 1
+          },
+          "sv": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 1
+          },
+          "v": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 1
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "d8323b91710b9c20616a934f742b8b6340303652aa0c9b5b0e0b21b86fc97fe4"
+    },
+    "XBoundedCounter_LIMIT16": {
+      "samples": 1360,
+      "state_bits": 5,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 39,
+            "depth": 7,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 38,
+            "depth": 11,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 38,
+            "depth": 11,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 38,
+            "depth": 11,
+            "flops": 5
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "a08f1c2cd146b37b3f9113307ed3869b97d3197b9d4879bf4a427f8da1a74e8c"
+    },
+    "XBoundedCounter_LIMIT5": {
+      "fault": {
+        "first_difference": [
+          52,
+          "after",
+          "value",
+          3,
+          2
+        ],
+        "hardware": {
+          "gates": "detected",
+          "rtlil": "detected",
+          "sv": "detected",
+          "v": "detected"
+        },
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "samples": 216,
+      "state_bits": 3,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 24,
+            "depth": 6,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 24,
+            "depth": 9,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 24,
+            "depth": 9,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 24,
+            "depth": 9,
+            "flops": 3
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "7f2221d73d8c4819e43e1a50559b9148d9d5dd99c8d5de9c9087056e462b24b9"
+    },
+    "XEdges": {
+      "fault": {
+        "first_difference": [
+          8,
+          "after",
+          "rise",
+          0,
+          1
+        ],
+        "hardware": {
+          "gates": "detected",
+          "rtlil": "detected",
+          "sv": "detected",
+          "v": "detected"
+        },
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "samples": 256,
+      "state_bits": 3,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 6,
+            "depth": 3,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 6,
+            "depth": 3,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 6,
+            "depth": 3,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 6,
+            "depth": 3,
+            "flops": 3
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "6de770a7355aaa8f4bbfa033ab211f6aab9ff37e9e1aad884785ee284fe8928a"
+    },
+    "XModulo_N1": {
+      "samples": 8,
+      "state_bits": 1,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 2,
+            "depth": 2,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 2,
+            "depth": 2,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 2,
+            "depth": 2,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 2,
+            "depth": 2,
+            "flops": 0
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "1c0f923c316c259f06ccb9c807ac8a39a239df0d230b921d0783248696553a6a"
+    },
+    "XModulo_N17": {
+      "samples": 680,
+      "state_bits": 5,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 23,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 24,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 24,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 24,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "d2658f5ae456fc4ab01115906d62034482d42b7873e21c2872ffa6303a8442a0"
+    },
+    "XModulo_N3": {
+      "fault": {
+        "first_difference": [
+          36,
+          "before",
+          "wrap",
+          0,
+          1
+        ],
+        "hardware": {
+          "gates": "detected",
+          "rtlil": "detected",
+          "sv": "detected",
+          "v": "detected"
+        },
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "samples": 36,
+      "state_bits": 2,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 11,
+            "depth": 4,
+            "flops": 2
+          },
+          "rtlil": {
+            "combinational": 11,
+            "depth": 4,
+            "flops": 2
+          },
+          "sv": {
+            "combinational": 11,
+            "depth": 4,
+            "flops": 2
+          },
+          "v": {
+            "combinational": 11,
+            "depth": 4,
+            "flops": 2
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "4088f829cece38ba2e543fde6fab39cfc383df646b062526a8d974aeb13c0e70"
+    },
+    "XModulo_N8": {
+      "samples": 176,
+      "state_bits": 3,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 16,
+            "depth": 5,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 16,
+            "depth": 5,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 16,
+            "depth": 5,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 16,
+            "depth": 5,
+            "flops": 3
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "0b3fd90385ad013e02b5fac8b3b5ab6a684c8e5014e7161a5e7e8bd1ff9fa5dd"
+    },
+    "XPulseStretch_LENGTH1": {
+      "samples": 36,
+      "state_bits": 1,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 1
+          },
+          "rtlil": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 1
+          },
+          "sv": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 1
+          },
+          "v": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 1
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "e918bd18614e332d2cc33b136b6b78066f2f55d0c77e89b36c7af6b67bafbf78"
+    },
+    "XPulseStretch_LENGTH3": {
+      "fault": {
+        "first_difference": [
+          21,
+          "after",
+          "active",
+          0,
+          1
+        ],
+        "hardware": {
+          "gates": "detected",
+          "rtlil": "detected",
+          "sv": "detected",
+          "v": "detected"
+        },
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "samples": 120,
+      "state_bits": 2,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 2
+          },
+          "rtlil": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 2
+          },
+          "sv": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 2
+          },
+          "v": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 2
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "539edc9d5619b7fa69ca3546fe68b856efa9aee94ff003ccf85fbd40a3f61fd5"
+    },
+    "XPulseStretch_LENGTH8": {
+      "samples": 540,
+      "state_bits": 4,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 19,
+            "depth": 5,
+            "flops": 4
+          },
+          "rtlil": {
+            "combinational": 21,
+            "depth": 8,
+            "flops": 4
+          },
+          "sv": {
+            "combinational": 21,
+            "depth": 8,
+            "flops": 4
+          },
+          "v": {
+            "combinational": 21,
+            "depth": 8,
+            "flops": 4
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "129e6e7ce4e9ef83740ad1e8dd5113b238ef0766c6e4225c779666b2fad0467c"
+    },
+    "XStickyBits_W1": {
+      "samples": 24,
+      "state_bits": 1,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 3,
+            "depth": 3,
+            "flops": 1
+          },
+          "rtlil": {
+            "combinational": 3,
+            "depth": 3,
+            "flops": 1
+          },
+          "sv": {
+            "combinational": 3,
+            "depth": 3,
+            "flops": 1
+          },
+          "v": {
+            "combinational": 3,
+            "depth": 3,
+            "flops": 1
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "1176b90318f639f666f6aa96f58cd6510637b0cdc421d063ddb245544a4e8389"
+    },
+    "XStickyBits_W3": {
+      "fault": {
+        "first_difference": [
+          30,
+          "after",
+          "pending",
+          1,
+          0
+        ],
+        "hardware": {
+          "gates": "detected",
+          "rtlil": "detected",
+          "sv": "detected",
+          "v": "detected"
+        },
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "samples": 1536,
+      "state_bits": 3,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 9,
+            "depth": 3,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 9,
+            "depth": 3,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 9,
+            "depth": 3,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 9,
+            "depth": 3,
+            "flops": 3
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "070af58d228039a2585f270aefce24d7f11ab1be8db5ae0266885a7ec2e018cf"
+    },
+    "XStickyBits_W8": {
+      "samples": 768,
+      "state_bits": 8,
+      "unit": {
+        "hardware": {
+          "gates": {
+            "combinational": 24,
+            "depth": 3,
+            "flops": 8
+          },
+          "rtlil": {
+            "combinational": 24,
+            "depth": 3,
+            "flops": 8
+          },
+          "sv": {
+            "combinational": 24,
+            "depth": 3,
+            "flops": 8
+          },
+          "v": {
+            "combinational": 24,
+            "depth": 3,
+            "flops": 8
+          }
+        },
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "vectors": "59468123dbc9916654dcdaec052d31dc39b15891e32ecb2f23df02641932c54f"
+    }
+  },
+  "compiler": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+  "orc": "c523ca096f5f892090aee74bc0e72e716f1396c3a6b872a76f28a2282296c78f",
+  "refusals": {
+    "BurstMonitor": "experiments/stage46c/BurstMonitor.xdl:1:8: E_IMPORT: unbound library std.control. Supply --library std.control=FILE (end column 19)",
+    "BurstMonitor_stale": "experiments/stage46c/BurstMonitor.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for BurstMonitor (changed input \"stdlib/std/XEdges.xdl\") (end column 20)",
+    "BurstMonitor_visibility": "experiments/stage46c/BurstMonitor.xdl:13:23: E_VISIBILITY: control does not export XModulo (end column 38)",
+    "SampleMeter": "experiments/stage46c/SampleMeter.xdl:1:8: E_IMPORT: unbound library std.control. Supply --library std.control=FILE (end column 19)",
+    "SampleMeter_stale": "experiments/stage46c/SampleMeter.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for SampleMeter (changed input \"stdlib/std/XEdges.xdl\") (end column 19)",
+    "SampleMeter_visibility": "experiments/stage46c/SampleMeter.xdl:13:22: E_VISIBILITY: control does not export XModulo (end column 37)",
+    "XBoundedCounter": "stdlib/std/XBoundedCounter.xdl:2:24: E_PARAM: expected positive LIMIT, got 0 (default 15) in XBoundedCounter {} (end column 29)",
+    "XModulo": "stdlib/std/XModulo.xdl:4:16: E_PARAM: expected positive N, got 0 (default 8) in XModulo {} (end column 17)",
+    "XPulseStretch": "stdlib/std/XPulseStretch.xdl:3:22: E_PARAM: expected positive LENGTH, got 0 (default 3) in XPulseStretch {} (end column 28)",
+    "XStickyBits": "stdlib/std/XStickyBits.xdl:3:20: E_PARAM: expected positive W, got 0 (default 8) in XStickyBits {} (end column 21)"
+  },
+  "sources": {
+    "experiments/stage46c/BurstMonitor.xdl": "82f0b4868886343faf051b972eb9ae2374713f2644bb1160e67767661988c10d",
+    "experiments/stage46c/SampleMeter.xdl": "431c84db5d3996e4c4e09f58a2481c958c463eb8166707d81fe34dc113e719e5",
+    "experiments/stage46c/ref/BurstMonitor.xdl": "7cbb549107d5292d6a9cef61c30a6728e8518e8217d6575da2742480ba5d0a5f",
+    "experiments/stage46c/ref/SampleMeter.xdl": "49b0879d9238e3b80c5d7611277ef2a249219ab4a576329c24d5cba020e430de",
+    "stdlib/std/XBoundedCounter.xdl": "9361653235d6acdfb2ba357c33ff701bdad35237dc1a71c377aa8aabdaf8365b",
+    "stdlib/std/XEdges.xdl": "9762f107dabd457c80082950bd0db454f54d16103bdc0fdf29364ffaf70dbe24",
+    "stdlib/std/XModulo.xdl": "325cff9761058d4aae762fc5a8b8bb026e9a8587904b63772100c48c2f6ff27c",
+    "stdlib/std/XPulseStretch.xdl": "7ae7324b4f325635c31586b9519333b172b373f9fa2934eff2bab413ddf41ee2",
+    "stdlib/std/XStickyBits.xdl": "f66b239630369ebe576fbfa8578d188b4d31c77d9c4952e471e1d36cd4fb1189",
+    "stdlib/std/control.xdl": "74af5fe70594f359ae376b2ab394d7d919444164ee95df1a1fb47c8fcc24437a"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
