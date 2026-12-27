@@ -1,0 +1,268 @@
+{
+  "cases": {
+    "pipe3": {
+      "delivered_after": {
+        "10": 3,
+        "3": 1340,
+        "4": 408,
+        "5": 237,
+        "6": 265,
+        "7": 229,
+        "8": 239,
+        "9": 46
+      },
+      "faults": {
+        "hold": {
+          "actual": 11,
+          "expected": 4,
+          "index": 462,
+          "inputs": {
+            "a": 0,
+            "addend": 0,
+            "b": 0,
+            "clk": 1,
+            "ready_out": 1,
+            "rst": 0,
+            "seq_in": 0,
+            "valid_in": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "y"
+        },
+        "repin": {
+          "actual": 0,
+          "expected": 32,
+          "index": 8,
+          "inputs": {
+            "a": 1,
+            "addend": 65407,
+            "b": 1,
+            "clk": 1,
+            "ready_out": 1,
+            "rst": 0,
+            "seq_in": 3,
+            "valid_in": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "y"
+        },
+        "repin_locked": "E_LOCK",
+        "reset": {
+          "actual": 1,
+          "expected": 0,
+          "index": 506,
+          "inputs": {
+            "a": 128,
+            "addend": 0,
+            "b": 128,
+            "clk": 1,
+            "ready_out": 0,
+            "rst": 1,
+            "seq_in": 227,
+            "valid_in": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "valid_out"
+        },
+        "tag": {
+          "actual": 2,
+          "expected": 1,
+          "index": 8,
+          "inputs": {
+            "a": 1,
+            "addend": 65407,
+            "b": 1,
+            "clk": 1,
+            "ready_out": 1,
+            "rst": 0,
+            "seq_in": 3,
+            "valid_in": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "seq_out"
+        },
+        "wrong_param": "E_CONSTRAINT"
+      },
+      "files": {
+        "FixedPipe.xdl": "f0e31e0e01e9a7e2660640e6262ec838a276cd8bdea9a2d44e3070040400da85",
+        "events.jsonl": "5c64b9f14e380a6197da6e443ce1395a0a5b346ff1038d42235aa3a2abedc493",
+        "mul/Mul8.xdl": "153b3503ac5d9c8ecfe426c179ac5f5ee7bc224e277039171d6e500aac58a907",
+        "mul/xdl.toml": "3eb38650169f6539f4b701ee15b775af68551b832ead73da80a4df4afe2f4a7f",
+        "xdl.lock": "b12259fd3e5ba7d2a1125ec3ac24bbe9b2ee92d6d338fd3bca2ba7996f5e6db1",
+        "xdl.toml": "da1232ef34af3511c543f9ad4e3cc215a111974c095c8a8d6042ac91ec60acce"
+      },
+      "inputs": "b58f8fa995f85941c388aacc82a841393e7cf5eb22acbcd18f0ff30bc7edc415",
+      "stages": 3,
+      "statistics": {
+        "accepted": 2806,
+        "cancelled": 39,
+        "delivered": 2767,
+        "exchange": 2618,
+        "input_blocked": 1252,
+        "max_burst": 213,
+        "output_blocked": 1375,
+        "peak": 3,
+        "reset_at_capacity": 11,
+        "reset_while_ready": 5,
+        "reset_while_stalled": 6
+      },
+      "trace": {
+        "checked": 8754,
+        "engine": "interpreter",
+        "events": 8754,
+        "sha256": "a445228454b1fc73ba8552111673f3935d48852468d335ebe19c33bcdf1fccb1",
+        "status": "ok"
+      },
+      "transactions": "6dc1d1452c32471cb194fe4e51f1707fd1c9335510da704d715ff9de035e2a69",
+      "visible_after": {
+        "2": 1790,
+        "3": 316,
+        "4": 156,
+        "5": 176,
+        "6": 153,
+        "7": 162,
+        "8": 23,
+        "9": 2
+      }
+    },
+    "pipe4": {
+      "delivered_after": {
+        "10": 69,
+        "11": 4,
+        "4": 892,
+        "5": 500,
+        "6": 318,
+        "7": 354,
+        "8": 305,
+        "9": 316
+      },
+      "faults": {
+        "hold": {
+          "actual": 11,
+          "expected": 4,
+          "index": 464,
+          "inputs": {
+            "a": 0,
+            "addend": 0,
+            "b": 0,
+            "clk": 1,
+            "ready_out": 1,
+            "rst": 0,
+            "seq_in": 0,
+            "valid_in": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "y"
+        },
+        "hold_locked": "E_LOCK",
+        "repin": {
+          "actual": 224,
+          "expected": 32,
+          "index": 10,
+          "inputs": {
+            "a": 252,
+            "addend": 128,
+            "b": 1,
+            "clk": 1,
+            "ready_out": 1,
+            "rst": 0,
+            "seq_in": 4,
+            "valid_in": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "y"
+        },
+        "repin_locked": "E_LOCK",
+        "reset": {
+          "actual": 1,
+          "expected": 0,
+          "index": 526,
+          "inputs": {
+            "a": 128,
+            "addend": 0,
+            "b": 128,
+            "clk": 1,
+            "ready_out": 0,
+            "rst": 1,
+            "seq_in": 232,
+            "valid_in": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "valid_out"
+        },
+        "tag": {
+          "actual": 2,
+          "expected": 1,
+          "index": 10,
+          "inputs": {
+            "a": 252,
+            "addend": 128,
+            "b": 1,
+            "clk": 1,
+            "ready_out": 1,
+            "rst": 0,
+            "seq_in": 4,
+            "valid_in": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "seq_out"
+        },
+        "wrong_param": "E_CONSTRAINT"
+      },
+      "files": {
+        "FixedPipe.xdl": "d884401cb0a85c13a0886702e9a6bf60426e03c71f954f7cdbe73e2d15c03866",
+        "events.jsonl": "0bbb641087f5dc0dceb4477fc8b3799c2740e0e1db7034c53fb8319f3f575f61",
+        "mul/Mul8.xdl": "6038fc0621f1437140895c15900ec22fc1e7ac82a7d32647861591c4f8003b30",
+        "mul/xdl.toml": "3eb38650169f6539f4b701ee15b775af68551b832ead73da80a4df4afe2f4a7f",
+        "xdl.lock": "e247e9c6286e4f6ddbd88c9bab7dfdc4c28bac9b55f04cddb71c23011889858b",
+        "xdl.toml": "aaba375b329fa282d26f0aa20fcfdd750bb19bbb4cb9115defdc91dc764f91a3"
+      },
+      "inputs": "b58f8fa995f85941c388aacc82a841393e7cf5eb22acbcd18f0ff30bc7edc415",
+      "stages": 4,
+      "statistics": {
+        "accepted": 2806,
+        "cancelled": 48,
+        "delivered": 2758,
+        "exchange": 2606,
+        "input_blocked": 1252,
+        "max_burst": 213,
+        "output_blocked": 1375,
+        "peak": 4,
+        "reset_at_capacity": 9,
+        "reset_while_ready": 4,
+        "reset_while_stalled": 5
+      },
+      "trace": {
+        "checked": 8754,
+        "engine": "interpreter",
+        "events": 8754,
+        "sha256": "1a43a772ca77de4f8e8876b3a960aa7da34a740f739bf1beb82f103f43cc9535",
+        "status": "ok"
+      },
+      "transactions": "2f19ccfce2a2e45e4e875848a23d7ef0f288719f51609a80b25e4188bd4f2062",
+      "visible_after": {
+        "10": 3,
+        "3": 1340,
+        "4": 408,
+        "5": 237,
+        "6": 265,
+        "7": 229,
+        "8": 239,
+        "9": 46
+      }
+    }
+  },
+  "compiler": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+  "sources": {
+    "FixedPipe.xdl": "d467a0d3ef489d853ce5d1750975701f79e3538a6088c391812190d35d1d49d4",
+    "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+  }
+}
