@@ -1,0 +1,650 @@
+{
+  "counts": {
+    "accepted": 3092,
+    "address": 48,
+    "address_wait": 6,
+    "backpressure": 25,
+    "bus_cancelled": 4,
+    "cancelled": 8,
+    "completed": 44,
+    "data_wait": 35,
+    "delivered": 3084,
+    "error_first": 5,
+    "errors": 4,
+    "fetch": 5,
+    "local_errors": 3045,
+    "read": 16,
+    "size_0": 22,
+    "size_1": 13,
+    "size_2": 13,
+    "write": 27
+  },
+  "engines": {
+    "interpreter": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+    "orc": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd"
+  },
+  "faults": {
+    "consume_claim": {
+      "diagnostic": [
+        63,
+        32
+      ],
+      "first_difference": [
+        33,
+        "after",
+        "rsp_valid",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 153348,
+          "cells": 440,
+          "flops": 71,
+          "sha256": "9bb7c2b13e3f0eed6ee2463ca9122753b1275b095ab9cca638d25341344183cb"
+        },
+        "rtlil": {
+          "bytes": 34835,
+          "cells": 436,
+          "flops": 71,
+          "sha256": "61fbe0a2b28c33a2a7c6e3a475c5bd524672eb2bd82939241497c4b6719fb847"
+        },
+        "sv": {
+          "bytes": 4298,
+          "cells": 461,
+          "flops": 73,
+          "sha256": "9b81442842632daf4c1b71bcfc947a0b52c1bab27949a93fd0ea8b1b50a484b5"
+        },
+        "v": {
+          "bytes": 5022,
+          "cells": 461,
+          "flops": 73,
+          "sha256": "8d87667a2792008abf3094cdfbaf55f7f4d8c5bf7a513001cc40de11e232afdc"
+        }
+      },
+      "line": 36,
+      "source": "AhbBridge.xdl"
+    },
+    "consume_on_stall": {
+      "diagnostic": [
+        62,
+        27
+      ],
+      "first_difference": [
+        8,
+        "after",
+        "req_ready",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 166189,
+          "cells": 450,
+          "flops": 71,
+          "sha256": "127d0c0e7f80f259741590bc358f19f321b403c57c0ececd2c286fce7439e9a9"
+        },
+        "rtlil": {
+          "bytes": 35283,
+          "cells": 447,
+          "flops": 71,
+          "sha256": "eb310c6a8d70a62e7fbd13a7982cccac325b90280ef61728b44ccbd6ae3fd826"
+        },
+        "sv": {
+          "bytes": 4301,
+          "cells": 469,
+          "flops": 73,
+          "sha256": "967990ea04a318bc5a856d0653d0e78935f19a2d6abe6fe5726c8f5f1e4be28e"
+        },
+        "v": {
+          "bytes": 5025,
+          "cells": 469,
+          "flops": 73,
+          "sha256": "e857abc904d6759f470874fa0f33e9d29c4132a53527267ea666a134e0baef76"
+        }
+      },
+      "line": 52,
+      "source": "AhbBridge.xdl"
+    },
+    "consume_rx": {
+      "diagnostic": [
+        63,
+        32
+      ],
+      "first_difference": [
+        30,
+        "after",
+        "rsp_valid",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 153348,
+          "cells": 443,
+          "flops": 71,
+          "sha256": "958238283406e9dedbb8af3bd283efa7b90ae625b3f38d20885c5faba21cc77c"
+        },
+        "rtlil": {
+          "bytes": 34835,
+          "cells": 439,
+          "flops": 71,
+          "sha256": "cf527eaa95df92a00e8f8675c124ca1d5f894ccea956058c3b5e27283b9e44b9"
+        },
+        "sv": {
+          "bytes": 4298,
+          "cells": 464,
+          "flops": 73,
+          "sha256": "fca8171ca594a714bbc3ac3c0fa5a1da0d7e6bc6a042936df158a3cdb49ffc8b"
+        },
+        "v": {
+          "bytes": 5022,
+          "cells": 464,
+          "flops": 73,
+          "sha256": "5cf65cc790ab8172a5834f0a13330add63f2eb01e46d0bb8df11315a11bb5bf6"
+        }
+      },
+      "line": 36,
+      "source": "AhbBridge.xdl"
+    },
+    "error_early": {
+      "diagnostic": [
+        63,
+        32
+      ],
+      "first_difference": [
+        22,
+        "before",
+        "rsp_valid",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 167111,
+          "cells": 454,
+          "flops": 71,
+          "sha256": "f861143c9125073dcc60944a91e1523c9fa916659ad82057fbe56b0b78b45677"
+        },
+        "rtlil": {
+          "bytes": 35884,
+          "cells": 451,
+          "flops": 71,
+          "sha256": "be89ef30bbcc26e7083e3dfc5b706a92622bc6a888b1b6f389872a9efab29ae0"
+        },
+        "sv": {
+          "bytes": 4332,
+          "cells": 476,
+          "flops": 73,
+          "sha256": "ce25ca16fa8bed18443894dfc86997234014b84badf94baa44895ba5f7642d83"
+        },
+        "v": {
+          "bytes": 5056,
+          "cells": 476,
+          "flops": 73,
+          "sha256": "d8110abcb908709cb89a26119b9596b257ea5d6dcbfa5d9631c5e980b015c873"
+        }
+      },
+      "line": 46,
+      "source": "AhbBridge.xdl"
+    },
+    "fetch_as_data": {
+      "diagnostic": [
+        72,
+        23
+      ],
+      "first_difference": [
+        10,
+        "after",
+        "hprot",
+        2,
+        3
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 165401,
+          "cells": 450,
+          "flops": 70,
+          "sha256": "bc251404d300efee15f480c7239fa14f352bc6ed64a8cdfa6ffe261d03f1181e"
+        },
+        "rtlil": {
+          "bytes": 34941,
+          "cells": 447,
+          "flops": 70,
+          "sha256": "94624f5c043b9be8d0110780777497805e3629f97a1ee36a9aca193cfc78156f"
+        },
+        "sv": {
+          "bytes": 4292,
+          "cells": 472,
+          "flops": 72,
+          "sha256": "cca7b2755573e6ef6d9cd01b0b8779ba5db6d7c445a877a2826d40e0de9c1696"
+        },
+        "v": {
+          "bytes": 5016,
+          "cells": 472,
+          "flops": 72,
+          "sha256": "71dcefed14908d4b9ca0bb04c0776a5c31f51273db0fa110f8f4bd6ae92dc3b4"
+        }
+      },
+      "line": 72,
+      "source": "AhbBridge.xdl"
+    },
+    "force_word": {
+      "diagnostic": [
+        68,
+        31
+      ],
+      "first_difference": [
+        2,
+        "after",
+        "hsize",
+        0,
+        2
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 165287,
+          "cells": 445,
+          "flops": 69,
+          "sha256": "c8ed50d9c6d798151d272f898fe6badb247246e6c61761bbff7741e298a4b49f"
+        },
+        "rtlil": {
+          "bytes": 35204,
+          "cells": 446,
+          "flops": 69,
+          "sha256": "13d061b75cea6422ab9157b8f8a6107247b17512ec6b8e5409c31700fd6e4b65"
+        },
+        "sv": {
+          "bytes": 4310,
+          "cells": 471,
+          "flops": 71,
+          "sha256": "a4fda55bf15d469295b2273b1d447d1edcdc016c3e95f4321e65ccf5694618e9"
+        },
+        "v": {
+          "bytes": 4974,
+          "cells": 471,
+          "flops": 71,
+          "sha256": "5d99a28bccac16ca0d81c28a09e3e65e8bce3c851178fa0d3d5661ab1afaf68b"
+        }
+      },
+      "line": 68,
+      "source": "AhbBridge.xdl"
+    },
+    "ignore_error": {
+      "diagnostic": [
+        64,
+        42
+      ],
+      "first_difference": [
+        23,
+        "before",
+        "rsp_error",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 166788,
+          "cells": 451,
+          "flops": 71,
+          "sha256": "22f72cff5cefe483636fe6215c5588383e945be56a3a15a2ac095515845b1cf7"
+        },
+        "rtlil": {
+          "bytes": 35541,
+          "cells": 448,
+          "flops": 71,
+          "sha256": "821f9343e8cd725d5dc1be3f3516aabf5afc7aca27889eed2507ce2f0ec85973"
+        },
+        "sv": {
+          "bytes": 4321,
+          "cells": 473,
+          "flops": 73,
+          "sha256": "4574784ae7331cc78fb13253aa8df6df3c5270fbb705e7fc6ac4602589c8961a"
+        },
+        "v": {
+          "bytes": 5045,
+          "cells": 473,
+          "flops": 73,
+          "sha256": "0016451cd1e91a3dd86fb64b4268d7b0a98a436cec6143634febd22de37388a1"
+        }
+      },
+      "line": 64,
+      "source": "AhbBridge.xdl"
+    },
+    "ignore_grant": {
+      "diagnostic": [
+        67,
+        32
+      ],
+      "first_difference": [
+        3,
+        "after",
+        "htrans",
+        2,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 166468,
+          "cells": 452,
+          "flops": 71,
+          "sha256": "f2c76dbbae375fdb27a3c8eeccf3dfe167db1f766fbf3983ffaf8332a6b3791a"
+        },
+        "rtlil": {
+          "bytes": 35202,
+          "cells": 449,
+          "flops": 71,
+          "sha256": "5ad6926236056dc6118d34d203501e90ad705748318c6bfad174793dd307cce9"
+        },
+        "sv": {
+          "bytes": 4311,
+          "cells": 476,
+          "flops": 73,
+          "sha256": "288b58fcba0cf8af13f0acb5f98165046aebfd2f46a4391861beb15431da0f40"
+        },
+        "v": {
+          "bytes": 5035,
+          "cells": 476,
+          "flops": 73,
+          "sha256": "27ad5fb52d1a3c2c8a11cc63a697e950ac095bd5a6f2d3aacb6776ecfc9334d8"
+        }
+      },
+      "line": 51,
+      "source": "AhbBridge.xdl"
+    },
+    "ignore_wait": {
+      "diagnostic": [
+        63,
+        32
+      ],
+      "first_difference": [
+        6,
+        "before",
+        "rsp_valid",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 166469,
+          "cells": 453,
+          "flops": 71,
+          "sha256": "9777922008308e409359d4a3e68961e58e430321d3780f15197cf1ebac06d8f8"
+        },
+        "rtlil": {
+          "bytes": 35202,
+          "cells": 449,
+          "flops": 71,
+          "sha256": "1f555d72936de74da011027c2f8b1ecfa3ee04e6b4ad9b6b887d7803f46c996a"
+        },
+        "sv": {
+          "bytes": 4311,
+          "cells": 474,
+          "flops": 73,
+          "sha256": "9de43f98bc01bff9ed99f7c6be9b2f7e06b263e73ff7c345cb624aa16e708621"
+        },
+        "v": {
+          "bytes": 5035,
+          "cells": 474,
+          "flops": 73,
+          "sha256": "cc98d07d783b3aad14f628e6a4b64144cb36ef0bf9987a5ebfc4e2870c94c3f1"
+        }
+      },
+      "line": 46,
+      "source": "AhbBridge.xdl"
+    },
+    "leak_read": {
+      "diagnostic": [
+        65,
+        31
+      ],
+      "first_difference": [
+        29,
+        "before",
+        "rsp_data",
+        0,
+        2684355587
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 166171,
+          "cells": 450,
+          "flops": 71,
+          "sha256": "7583a195ff91feb37abd70ad2344832207abfb9e27fe10a532287e6d556823ab"
+        },
+        "rtlil": {
+          "bytes": 34935,
+          "cells": 447,
+          "flops": 71,
+          "sha256": "e91e67c84802b5bc7652fb56852e8b57a8ed3c199194a8e83d26b667f4d7df78"
+        },
+        "sv": {
+          "bytes": 4309,
+          "cells": 472,
+          "flops": 73,
+          "sha256": "b8ac3ff8185efa377d644deeeeb44381b103b12cdcf6e9bf0e22bec82d79cb36"
+        },
+        "v": {
+          "bytes": 5033,
+          "cells": 472,
+          "flops": 73,
+          "sha256": "c1d148bd0f8c3507af571d65a5306a4d9dbde3b93211d2ae5b6574e13ad7204a"
+        }
+      },
+      "line": 47,
+      "source": "AhbBridge.xdl"
+    },
+    "lose_error": {
+      "diagnostic": [
+        64,
+        42
+      ],
+      "first_difference": [
+        23,
+        "after",
+        "rsp_error",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 166788,
+          "cells": 453,
+          "flops": 71,
+          "sha256": "e8eb89c9c8a297104516ef5f38869f8d1544b2423a53130d6a7c7d1f90cd01b7"
+        },
+        "rtlil": {
+          "bytes": 35541,
+          "cells": 450,
+          "flops": 71,
+          "sha256": "da06fff4a319d2295938a411197807a99373c147346f4dfcf7f6cc1c0d16827a"
+        },
+        "sv": {
+          "bytes": 4321,
+          "cells": 475,
+          "flops": 73,
+          "sha256": "55e21b2b87ac5ba1919080252b1f29e69c4b0517a6ba42d8f4b8b56a87193ce6"
+        },
+        "v": {
+          "bytes": 5045,
+          "cells": 475,
+          "flops": 73,
+          "sha256": "be16c7821e7016c44e7af11e5714cccadf4470b3abd43d332091229dd8fe8935"
+        }
+      },
+      "line": 60,
+      "source": "AhbBridge.xdl"
+    },
+    "round_address": {
+      "diagnostic": [
+        69,
+        31
+      ],
+      "first_difference": [
+        2,
+        "after",
+        "haddr",
+        2147484675,
+        2147484672
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 174204,
+          "cells": 449,
+          "flops": 69,
+          "sha256": "23dc3b77bf3d2998572ff2e7d93bff7aaf732099798421b4275988c1b461d0d9"
+        },
+        "rtlil": {
+          "bytes": 35918,
+          "cells": 446,
+          "flops": 69,
+          "sha256": "b6fcac28eff8c1865e2e403b36af565648f6ac37c5ec46cfa544ed30288ddb27"
+        },
+        "sv": {
+          "bytes": 4341,
+          "cells": 471,
+          "flops": 71,
+          "sha256": "9fd9c5022b41b13e768f62217c60c70a951dbcde0a200a0a2151242ba763bfd5"
+        },
+        "v": {
+          "bytes": 5065,
+          "cells": 471,
+          "flops": 71,
+          "sha256": "2840ae564893b0a9450e3129d9447e04634eb8efc211c4c1368b071034a26d67"
+        }
+      },
+      "line": 54,
+      "source": "AhbBridge.xdl"
+    },
+    "unbuffered": {
+      "diagnostic": [
+        65,
+        31
+      ],
+      "first_difference": [
+        16,
+        "before",
+        "rsp_data",
+        2684355074,
+        2684355075
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 174940,
+          "cells": 485,
+          "flops": 71,
+          "sha256": "9dd5ad568f4a2d92dd07eac2db13994942a49af895628d77e7da14a283774858"
+        },
+        "rtlil": {
+          "bytes": 35835,
+          "cells": 482,
+          "flops": 71,
+          "sha256": "a93a870a17088f7f6f67c671bf0ff429f5575ebc8b196ecc835be78db9deeb75"
+        },
+        "sv": {
+          "bytes": 4341,
+          "cells": 507,
+          "flops": 73,
+          "sha256": "db0aff99471ce678614d593b45a1cf1301bf87aef1a0c3938d2bfcf308eef193"
+        },
+        "v": {
+          "bytes": 5065,
+          "cells": 507,
+          "flops": 73,
+          "sha256": "0ae2940bfc6dfbab690036d46d3420399dc5bf0092a012d0027004888502c6fd"
+        }
+      },
+      "line": 65,
+      "source": "AhbBridge.xdl"
+    },
+    "write_next": {
+      "diagnostic": [
+        71,
+        43
+      ],
+      "first_difference": [
+        5,
+        "after",
+        "hwdata",
+        1140850688,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 166823,
+          "cells": 453,
+          "flops": 71,
+          "sha256": "6390cbadc78609117e7b098276a7deb1bb7ebab61778f1b92ed3fdb99afe014b"
+        },
+        "rtlil": {
+          "bytes": 35545,
+          "cells": 450,
+          "flops": 71,
+          "sha256": "f232d153ca4a4b816d1f30ed96232c8109e4c91b884286164ea20b1b5d1d001e"
+        },
+        "sv": {
+          "bytes": 4323,
+          "cells": 475,
+          "flops": 73,
+          "sha256": "f84b5276278e2d5455246786155b263e80eed83f2d6fc7ba1da76bd2ef3f8b0a"
+        },
+        "v": {
+          "bytes": 5047,
+          "cells": 475,
+          "flops": 73,
+          "sha256": "13f9af6ccf113e52ce3288498e741e6e6cb15497cf5319d8aa8bc03ba2ba442c"
+        }
+      },
+      "line": 71,
+      "source": "AhbBridge.xdl"
+    }
+  },
+  "hardware": {
+    "gates": {
+      "bytes": 166791,
+      "cells": 453,
+      "flops": 71,
+      "sha256": "dd70960fe83ab1c81ab827f81af7d30336aa0ddb9ea798fc634c87c2fb48d633"
+    },
+    "rtlil": {
+      "bytes": 35544,
+      "cells": 450,
+      "flops": 71,
+      "sha256": "d364dda69d18b519a0b720bb9b7f6d53fd7eccd1cca37611cd040c312a7f66ed"
+    },
+    "sv": {
+      "bytes": 4322,
+      "cells": 475,
+      "flops": 73,
+      "sha256": "dc8532d29c9ba2719f8b9d6874848116041eec171b4ace17b6dde8dba5bcb0ca"
+    },
+    "v": {
+      "bytes": 5046,
+      "cells": 475,
+      "flops": 73,
+      "sha256": "cfe43ea16fcf6ea5143c7c0a3836cb9c8ba0899fc113f5ee3f82c3e9a6425664"
+    }
+  },
+  "mapping": {
+    "children": 0,
+    "locations": {
+      "gates": 1454,
+      "rtlil": 286,
+      "sv": 93,
+      "v": 96
+    },
+    "registers": 7,
+    "sources": {
+      "AhbBridge.xdl": "49525893a7088e24db2bb8d660690346fb94395206796f7d6bc08c0a803273ac"
+    },
+    "state_bits": 71
+  },
+  "samples": 6305,
+  "tools": [
+    "xdl 0.6.0",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Icarus Verilog runtime version 12.0 (stable) ()"
+  ],
+  "vectors_sha256": "cfb7318b9018b6200a941359905028808d8d8a255052cf139c7bc5f2f9d39966"
+}
