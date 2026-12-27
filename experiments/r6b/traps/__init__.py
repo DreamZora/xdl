@@ -166,9 +166,13 @@ class Plan:
 
 
 def plan():
+    from .scenarios import delayed, exceptions, resets
     script = Plan()
     script.simultaneous()
     script.redirected()
     script.memory()
     script.live()
+    delayed(script)
+    exceptions(script)
+    resets(script)
     return script
