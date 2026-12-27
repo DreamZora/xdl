@@ -1,0 +1,158 @@
+{
+  "compiler": "689c2b9407713b763f5f4afa42015790eb3a85eb5f642586f13328cb351b141b",
+  "design": {
+    "hardware": {
+      "gates": {
+        "bytes": 150566,
+        "cells": 1420,
+        "flops": 264,
+        "sha256": "f231efab87dac663f962f64f656c4025f1824c0c36b5d2aa8548699166a07603"
+      },
+      "rtlil": {
+        "bytes": 39081,
+        "cells": 1907,
+        "flops": 264,
+        "sha256": "c01fda3e242c7c8f861472f2d3154f6063d937019eb62f544c467287379d4956"
+      },
+      "sv": {
+        "bytes": 11626,
+        "cells": 1905,
+        "flops": 264,
+        "sha256": "3cea01437b9d8073f7752f0567be8f22c4e0a222196c6ec9929f9c295262ddb0"
+      },
+      "v": {
+        "bytes": 14045,
+        "cells": 1905,
+        "flops": 264,
+        "sha256": "97793a98e3f6c8817bb19bf0b261e4f3b8a63437eeaa7dc0d33b5f64447c388b"
+      }
+    },
+    "mapping": {
+      "children": 32,
+      "locations": {
+        "gates": 1429,
+        "rtlil": 514,
+        "sv": 361,
+        "v": 395
+      },
+      "registers": 30,
+      "sources": {
+        "Exchange.xdl": "13ac3bb0997b40424d0e33402e8419e552cf30d162decfcd782dcfb096d47971",
+        "Record.xdl": "c8b8a997dc418e1e156d61bff09cd8f2337ac110acb3eec02511e0db585e4cb0",
+        "Sort8.xdl": "d01be8addaa2880d92647a65d459f28064b7fa0f5e55a15048ab6f69a7fea666"
+      },
+      "state_bits": 303
+    },
+    "vectors_sha256": "853e78a78fb32f08ef6f115725ae30d396837092f307c865a7a6d71868a6207b"
+  },
+  "details": {
+    "accepted": 613,
+    "binary_patterns": 511,
+    "bubbles": 35,
+    "delivered": 611,
+    "flushed": 2,
+    "full_rate": 514,
+    "lengths": {
+      "0": 16,
+      "1": 10,
+      "2": 15,
+      "3": 17,
+      "4": 25,
+      "5": 41,
+      "6": 78,
+      "7": 143,
+      "8": 268
+    }
+  },
+  "edges": 650,
+  "faults": {
+    "pad_leak": {
+      "diagnostic": [
+        135,
+        26
+      ],
+      "first_difference": [
+        5,
+        "after",
+        "keys_out",
+        1047601,
+        1032976
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 150343,
+          "cells": 1421,
+          "flops": 264,
+          "sha256": "fd055fc46835079084a8b9e717262cf915b19f23e2233fcc7f5f093f2eb4603f"
+        },
+        "rtlil": {
+          "bytes": 39081,
+          "cells": 1904,
+          "flops": 264,
+          "sha256": "02cb920fb07c53179bded412ddbabf1cb0fe62060aaf251fcc883eaa530bdc88"
+        },
+        "sv": {
+          "bytes": 11625,
+          "cells": 1902,
+          "flops": 264,
+          "sha256": "efa98031c2dea5b2c22a4858467c1f9c3b86e172ad6181b7ff6df6b39e174c03"
+        },
+        "v": {
+          "bytes": 14044,
+          "cells": 1902,
+          "flops": 264,
+          "sha256": "f83528219d0280254a1ea75845b00e72c15627f9e14f638196c09cfc45a76ac1"
+        }
+      },
+      "line": 50,
+      "source": "Sort8.xdl"
+    },
+    "reverse_ties": {
+      "diagnostic": [
+        136,
+        26
+      ],
+      "first_difference": [
+        4,
+        "after",
+        "tags_out",
+        19088743,
+        1985229328
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 151271,
+          "cells": 1420,
+          "flops": 264,
+          "sha256": "9778d99a3339dda4f15187db554d0918440b2be86f48fdfae2749d1e8a2c6a9d"
+        },
+        "rtlil": {
+          "bytes": 39404,
+          "cells": 1931,
+          "flops": 264,
+          "sha256": "bceacca3c1a1c9a00cd34a8d9967f54fef832f4106a3ae663d475a8e939b5031"
+        },
+        "sv": {
+          "bytes": 11637,
+          "cells": 1929,
+          "flops": 264,
+          "sha256": "d8970bd024d349fd2efa893ff56ebc6b35dfbecc16e8af04da021b8018c1f66b"
+        },
+        "v": {
+          "bytes": 14054,
+          "cells": 1929,
+          "flops": 264,
+          "sha256": "63ac5cac5d9c46c76576b71c6627c22bda083179e960d4d512ed55b880eaea52"
+        }
+      },
+      "line": 3,
+      "source": "Record.xdl"
+    }
+  },
+  "paths": 9,
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "xdl": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
