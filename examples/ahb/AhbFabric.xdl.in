@@ -1,0 +1,74 @@
+// One AHB-Lite manager, three unchanged leaf interfaces. The HREADY edge
+// completes the old data phase and may take the next address on the same edge.
+module AhbFabric(
+    in clk: clock, in rst: bit,
+$ports
+) {
+    sync rising(clk) reset high(rst) {
+        reg busy: bit = 0
+        reg route0: bit = 0
+        reg route1: bit = 0
+        reg route2: bit = 0
+        reg address: uint[32] = 0
+        reg writing: bit = 0
+        reg protection: uint[3] = 0
+        reg strobe: uint[4] = 0
+        reg send_aw: bit = 0
+        reg send_w: bit = 0
+        reg send_ar: bit = 0
+        reg invalid: bit = 0
+        reg last_error: bit = 0
+        reg buffered: bit = 0
+        reg value: uint[32] = 0
+
+        let hit0 = slice(haddr, 31, 10) == 2097152
+        let hit1 = slice(haddr, 31, 10) == 2097153
+        let hit2 = slice(haddr, 31, 12) == 1
+        let lane = slice(haddr, 1, 0)
+        let full = (hsize == 2) & (lane == 0)
+        let aligned = full | (hsize == 0) | ((hsize == 1) & !bit_at(haddr, 0))
+        let consuming = (slice(haddr, 31, 2) == 1025) | (slice(haddr, 31, 2) == 1054)
+        let opcode = hprot == 2
+        let legal = (hit0 | hit1 | hit2) & aligned & (!consuming | hwrite | full)
+                  & ((hprot == 3) | (opcode & full & !hwrite))
+                  & (htrans == 2) & (hburst == 0) & !hmastlock
+
+        // The manager holds HWDATA throughout the entire extended data phase.
+        // The two leaf write channels may be accepted on different edges.
+        let word = hwdata
+        let waiting = busy & !send_aw & !send_w & !send_ar & !buffered & !invalid & !last_error
+        let get_b = waiting & writing
+        let get_r = waiting & !writing
+$mux
+        let received = (get_b & target_bvalid) | (get_r & target_rvalid)
+        let bad = received & (writing ? (target_bresp != 0) : (target_rresp != 0))
+        let success = received & !bad
+        let bypass = success & $fast
+        let ready = !busy | buffered | bypass | last_error
+        let take = ready & (htrans != 0)
+        let launch = take & legal
+
+        next busy = take | (busy & !ready)
+        next route0 = take ? hit0 : route0
+        next route1 = take ? hit1 : route1
+        next route2 = take ? hit2 : route2
+        next address = launch ? (haddr & 4294967292) : address
+        next writing = launch ? hwrite : writing
+        next protection = launch ? (opcode ? 4 : 0) : protection
+        next strobe = !launch ? strobe : full ? 15
+                    : (hsize == 1) ? ((lane == 0) ? 3 : 12)
+                    : (lane == 0) ? 1 : (lane == 1) ? 2 : (lane == 2) ? 4 : 8
+        next send_aw = (launch & hwrite) | (send_aw & !target_awready)
+        next send_w = (launch & hwrite) | (send_w & !target_wready)
+        next send_ar = (launch & !hwrite) | (send_ar & !target_arready)
+        next invalid = take & !legal
+        next last_error = invalid | bad
+        next buffered = success & !bypass
+        next value = (success & !writing & !bypass) ? target_rdata : 0
+
+        drive hready = ready
+        drive hresp = invalid | bad | last_error
+        drive hrdata = (bypass & !writing) ? target_rdata : value
+$drivers
+    }
+}
