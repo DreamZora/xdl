@@ -62,3 +62,15 @@ def pin_test_copy(top, compiler):
     if top.suffix == ".toml":
         p = resolve(top, compiler=compiler)
         p.lockfile.write_bytes(encoded(p.lock()))
+
+
+def hub(folder, calendar="directed"):
+    from experiments.stage31.reference import cases
+
+    dst = folder/"hub"
+    shutil.copytree(ROOT/"experiments/stage31/project", dst)
+    return dict(top=dst/"xdl.toml", events=events(folder, cases()[calendar])), [
+        (dst/"codec/Pack.xdl", "cat(lanes, reading)",
+         "cat(lanes, cat(slice(reading, 7, 0), slice(reading, 15, 8)))", "SampleHub.ingress.encoded.word"),
+        (dst/"storage/Latest.xdl", "next tag = request ? query_slot : tag",
+         "next tag = request ? (query_slot ^ 1) : tag", "SampleHub.bank.tag")]
