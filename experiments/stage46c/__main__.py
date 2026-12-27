@@ -12,6 +12,7 @@ from ..rtl_map.audit import require, token
 from ..stage5.runner import edit
 from ..stage6a.oracle import _check, _samples, vectors_text
 from ..stage7a.runner import check_hierarchy, invoke, success
+from ..stage7d.edits import finish, launch
 from ..stage7d.measure import digest, version
 from ..stage13.hardware import logic
 from ..stage22.project import definition, refusal
@@ -186,6 +187,57 @@ def variants(case):
     return ("unit", "fault") if case.key in FAULTS else ("unit",)
 
 
+def session(work, binary, case):
+    """Edit one imported definition and keep the other four child definitions warm."""
+    top = str(source(case, "library"))
+    request = dict(version=1, top=top, libraries={"std.control": str(DECL)},
+                   sim="vectors.jsonl", emit=[*FORMATS, "netmap"])
+    leaf = LIB / "XEdges.xdl"
+    original = (work / leaf).read_text()
+    swapped = edit(original, "enable & level & !previous", "enable & !previous & level")
+    broken = edit(swapped, "drive rise = rose", "drive rise = missing_event")
+    modules = graph(case, "library")
+    edge = definition("control", "XEdges")
+    site, = [k for k, v in modules[case.name].items() if v == edge]
+    changed = {case.name, edge}
+    steps = [(original, set(modules)), (original, set()), (swapped, changed),
+             (broken, None), (swapped, set()), (original, changed)]
+    history = []
+    warm = launch(work, [binary, "--session-v1"])
+    try:
+        for text, rebuilt in steps:
+            (work / leaf).write_text(text)
+            warm.stdin.write((json.dumps(request) + "\n").encode())
+            warm.stdin.flush()
+            reply = json.loads(warm.stdout.readline())
+            if rebuilt is None:
+                diag = reply["diagnostic"]
+                require(not reply["ok"] and diag["code"] == "E_NAME" and
+                        diag["instance"] == f"{case.name}.{site}" and diag["primary"]["file"] == str(leaf)
+                        and diag["secondary"]["file"] == top, f"{case.key} diagnostic {diag}")
+                history.append(dict(error=diag["code"], instance=diag["instance"]))
+                continue
+            require(reply["ok"] and set(reply["rebuilt"]) == rebuilt and
+                    set(reply["reused"]) == set(modules) - rebuilt and
+                    reply["plan_reused"] == (not rebuilt), f"{case.key} stale rebuild")
+            for fmt in request["emit"]:
+                cold = success(invoke(work, [binary, top, *IMPORT], "--emit", fmt))
+                expected = json.loads(cold) if fmt == "netmap" else cold
+                require(reply["artifacts"][fmt] == expected, f"{case.key} stale {fmt}")
+            lines = [json.dumps(row) for row in reply["trace"]]
+            count = len(case.vectors)
+            require(len(lines) == count + 1, "warm trace length")
+            _samples(case, lines[:-1])
+            _check(lines[-1], dict(engine="interpreter", samples=count,
+                                  checked=count, status="ok"), "warm summary")
+            history.append(dict(rebuilt=sorted(rebuilt), reused=len(reply["reused"]),
+                                plan_reused=reply["plan_reused"]))
+    finally:
+        (work / leaf).write_text(original)
+        finish(warm, 1)
+    return history
+
+
 def run(binary, orc, quick):
     report = dict(compiler=digest(binary), orc=digest(orc) if orc else None, sources={}, cases={})
     if not quick:
@@ -206,6 +258,8 @@ def run(binary, orc, quick):
                     record[variant] = trial(work, binary, orc, quick, case, variant)
                 except Exception as exc:
                     raise RuntimeError(f"{case.key} {variant}: {exc}") from exc
+            if tuple(case.params.values()) == DEFAULTS.get(case.name):
+                record["session"] = session(work, binary, case)
             report["cases"][case.key] = record
     require(report["compiler"] == digest(binary) and (not orc or report["orc"] == digest(orc))
             and report["sources"] == {str(p): digest(ROOT / p) for p in files()},

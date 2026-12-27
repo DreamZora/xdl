@@ -168,6 +168,50 @@
         "orc": "passed"
       },
       "samples": 323,
+      "session": [
+        {
+          "plan_reused": false,
+          "rebuilt": [
+            "BurstMonitor",
+            "std$control$$XBoundedCounter$LIMIT$3",
+            "std$control$$XEdges",
+            "std$control$$XModulo$N$4",
+            "std$control$$XPulseStretch$LENGTH$5",
+            "std$control$$XStickyBits$W$2"
+          ],
+          "reused": 0
+        },
+        {
+          "plan_reused": true,
+          "rebuilt": [],
+          "reused": 6
+        },
+        {
+          "plan_reused": false,
+          "rebuilt": [
+            "BurstMonitor",
+            "std$control$$XEdges"
+          ],
+          "reused": 4
+        },
+        {
+          "error": "E_NAME",
+          "instance": "BurstMonitor.stall"
+        },
+        {
+          "plan_reused": true,
+          "rebuilt": [],
+          "reused": 6
+        },
+        {
+          "plan_reused": false,
+          "rebuilt": [
+            "BurstMonitor",
+            "std$control$$XEdges"
+          ],
+          "reused": 4
+        }
+      ],
       "state_bits": 12,
       "vectors": "47e6576654d194f7de5bc3066638fa3a71903790b16b85017919b00c0fbad36d"
     },
@@ -339,6 +383,50 @@
         "orc": "passed"
       },
       "samples": 319,
+      "session": [
+        {
+          "plan_reused": false,
+          "rebuilt": [
+            "SampleMeter",
+            "std$control$$XBoundedCounter$LIMIT$4",
+            "std$control$$XEdges",
+            "std$control$$XModulo$N$3",
+            "std$control$$XPulseStretch$LENGTH$7",
+            "std$control$$XStickyBits$W$2"
+          ],
+          "reused": 0
+        },
+        {
+          "plan_reused": true,
+          "rebuilt": [],
+          "reused": 6
+        },
+        {
+          "plan_reused": false,
+          "rebuilt": [
+            "SampleMeter",
+            "std$control$$XEdges"
+          ],
+          "reused": 4
+        },
+        {
+          "error": "E_NAME",
+          "instance": "SampleMeter.detector"
+        },
+        {
+          "plan_reused": true,
+          "rebuilt": [],
+          "reused": 6
+        },
+        {
+          "plan_reused": false,
+          "rebuilt": [
+            "SampleMeter",
+            "std$control$$XEdges"
+          ],
+          "reused": 4
+        }
+      ],
       "state_bits": 13,
       "vectors": "2d7e5adaad1a226ae1019c53b3fdbcd2f3964decb0d4ff4d7e67b7fa612adac9"
     },

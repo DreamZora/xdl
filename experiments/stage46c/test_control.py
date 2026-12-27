@@ -106,3 +106,13 @@ class Archive(unittest.TestCase):
             if case.name in DEFAULTS:
                 self.assertEqual(row["explicit"]["hardware"], row["library"]["hardware"])
         self.assertEqual(totals, dict(unit=5796, explicit=2546, library=2546))
+
+    def test_warm_sessions(self):
+        for name, params in DEFAULTS.items():
+            rows = self.report["cases"][project(name, *params).key]["session"]
+            self.assertEqual([step.get("reused") for step in rows], [0, 6, 4, None, 6, 4])
+            self.assertEqual([step.get("plan_reused") for step in rows],
+                             [False, True, False, None, True, False])
+            self.assertEqual(rows[3]["error"], "E_NAME")
+            for index in (2, 5):
+                self.assertEqual(set(rows[index]["rebuilt"]), {name, "std$control$$XEdges"})
