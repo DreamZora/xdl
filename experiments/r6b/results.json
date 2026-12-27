@@ -1,0 +1,2438 @@
+{
+  "engine": "interpreter",
+  "projects": {
+    "irq": {
+      "ahb": {
+        "bindings": {
+          "children": 28,
+          "clock_bindings": 24,
+          "images": {
+            "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "AhbBridge.xdl": "49525893a7088e24db2bb8d660690346fb94395206796f7d6bc08c0a803273ac",
+            "AhbFabric.xdl": "259176748052bec6fc417314b555d405bc153b873289caf3f7c447e2804ef14c",
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "CoreAhb.xdl": "8f9cb63cffc825bebc2443eba642defcf89c500ffd9810c501b6144e5c37ae2c",
+            "NativeMcu.xdl": "b58ffdbf8d8f9ef1cd4296d839769aebefd5f96530020f4d4a1b7155b89714cc",
+            "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 8,
+            "setups": 21,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 166,
+          "devices": {
+            "claims": [
+              368,
+              573,
+              738
+            ],
+            "completions": [
+              447,
+              612,
+              777
+            ],
+            "gpio_rises": [
+              187,
+              575
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              114,
+              913
+            ],
+            "mtip": [
+              166,
+              1059
+            ],
+            "polls": 2,
+            "read_at": 402,
+            "ready_at": 242,
+            "rx_at": 202,
+            "tx_at": 185
+          },
+          "discarded": [
+            {
+              "address": 2147483764,
+              "issue": 213,
+              "reason": "redirect",
+              "response": 217
+            },
+            {
+              "address": 2147483780,
+              "issue": 228,
+              "reason": "redirect",
+              "response": 232
+            },
+            {
+              "address": 2147483772,
+              "issue": 263,
+              "reason": "redirect",
+              "response": 267
+            },
+            {
+              "address": 2147483792,
+              "issue": 278,
+              "reason": "redirect",
+              "response": 282
+            },
+            {
+              "address": 2147484252,
+              "issue": 432,
+              "reason": "redirect",
+              "response": 436
+            },
+            {
+              "address": 2147484268,
+              "issue": 456,
+              "reason": "redirect",
+              "response": 460
+            },
+            {
+              "address": 2147484224,
+              "issue": 587,
+              "reason": "redirect",
+              "response": 591
+            },
+            {
+              "address": 2147484268,
+              "issue": 621,
+              "reason": "redirect",
+              "response": 625
+            },
+            {
+              "address": 2147484224,
+              "issue": 752,
+              "reason": "redirect",
+              "response": 756
+            },
+            {
+              "address": 2147484268,
+              "issue": 786,
+              "reason": "redirect",
+              "response": 790
+            },
+            {
+              "address": 2147484204,
+              "issue": 883,
+              "reason": "redirect",
+              "response": 887
+            },
+            {
+              "address": 2147484288,
+              "issue": 922,
+              "reason": "redirect",
+              "response": 926
+            },
+            {
+              "address": 2147484204,
+              "issue": 1019,
+              "reason": "redirect",
+              "response": 1023
+            },
+            {
+              "address": 2147484272,
+              "issue": 1029,
+              "reason": "redirect",
+              "response": 1033
+            }
+          ],
+          "entries": [
+            289,
+            494,
+            659,
+            824,
+            960
+          ],
+          "handlers": [
+            295,
+            500,
+            665,
+            830,
+            966
+          ],
+          "overlap": 107,
+          "ports": {
+            "ahb": 213,
+            "s0": 180,
+            "s1": 12,
+            "s2": 21
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 1129,
+          "resume_pc": 2147483904,
+          "returns": [
+            493,
+            658,
+            823,
+            959,
+            1123
+          ]
+        },
+        "effective": {
+          "counts": {
+            "apb": 21,
+            "commit": 166,
+            "interrupt": 5,
+            "store": 12,
+            "transfer": 199
+          },
+          "ordered_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+          "tx": [
+            65
+          ]
+        },
+        "effective_vs_axi": {
+          "equal": true
+        },
+        "firmware_sha256": "c938e80f04da16a0599a74d0390b810433459540b7cf15290a5cf47c64685756",
+        "manifest_sha256": "0baf15e03ccbff273cf708955e06b626685e6223b107cb0751fe80ff3c4bfe7d",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "physical": {
+          "counts": {
+            "apb": 21,
+            "commit": 166,
+            "interrupt": 5,
+            "store": 12,
+            "transfer": 213
+          },
+          "ordered_sha256": "b69442b2212d978db0f41a7fe2c393d483fdccb846a28563f7d0b80b1ac6aac6",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+          "tx": [
+            65
+          ]
+        },
+        "physical_vs_axi": {
+          "equal": true
+        },
+        "r5_samples": 1562,
+        "samples": 1193,
+        "scan": 256,
+        "vectors_sha256": "f9350ec5d6aa1aef9444afad03a3de23c7aabaf66ffe29f2eeaf36923d9429e2"
+      },
+      "axi": {
+        "bindings": {
+          "children": 31,
+          "clock_bindings": 27,
+          "images": {
+            "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "NativeMcu.xdl": "de697315ce44403f6abb1e8b131122a3cf5a6844eaa75f32a2aec3636afda8c2",
+            "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 8,
+            "setups": 21,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 166,
+          "devices": {
+            "claims": [
+              433,
+              675,
+              870
+            ],
+            "completions": [
+              526,
+              721,
+              916
+            ],
+            "gpio_rises": [
+              219,
+              677
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              135,
+              1077
+            ],
+            "mtip": [
+              195,
+              1250
+            ],
+            "polls": 2,
+            "read_at": 473,
+            "ready_at": 274,
+            "rx_at": 234,
+            "tx_at": 217
+          },
+          "discarded": [
+            {
+              "address": 2147483764,
+              "issue": 249,
+              "reason": "redirect",
+              "response": 254
+            },
+            {
+              "address": 2147483780,
+              "issue": 267,
+              "reason": "redirect",
+              "response": 272
+            },
+            {
+              "address": 2147483772,
+              "issue": 308,
+              "reason": "redirect",
+              "response": 313
+            },
+            {
+              "address": 2147483792,
+              "issue": 326,
+              "reason": "redirect",
+              "response": 331
+            },
+            {
+              "address": 2147484252,
+              "issue": 508,
+              "reason": "redirect",
+              "response": 513
+            },
+            {
+              "address": 2147484268,
+              "issue": 536,
+              "reason": "redirect",
+              "response": 541
+            },
+            {
+              "address": 2147484224,
+              "issue": 691,
+              "reason": "redirect",
+              "response": 696
+            },
+            {
+              "address": 2147484268,
+              "issue": 731,
+              "reason": "redirect",
+              "response": 736
+            },
+            {
+              "address": 2147484224,
+              "issue": 886,
+              "reason": "redirect",
+              "response": 891
+            },
+            {
+              "address": 2147484268,
+              "issue": 926,
+              "reason": "redirect",
+              "response": 931
+            },
+            {
+              "address": 2147484204,
+              "issue": 1041,
+              "reason": "redirect",
+              "response": 1046
+            },
+            {
+              "address": 2147484288,
+              "issue": 1087,
+              "reason": "redirect",
+              "response": 1092
+            },
+            {
+              "address": 2147484204,
+              "issue": 1202,
+              "reason": "redirect",
+              "response": 1207
+            },
+            {
+              "address": 2147484272,
+              "issue": 1214,
+              "reason": "redirect",
+              "response": 1219
+            }
+          ],
+          "entries": [
+            339,
+            581,
+            776,
+            971,
+            1132
+          ],
+          "handlers": [
+            346,
+            588,
+            783,
+            978,
+            1139
+          ],
+          "overlap": 107,
+          "ports": {
+            "m0": 213,
+            "m1": 0,
+            "s0": 180,
+            "s1": 12,
+            "s2": 21
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 1331,
+          "resume_pc": 2147483904,
+          "returns": [
+            580,
+            775,
+            970,
+            1131,
+            1324
+          ]
+        },
+        "effective": {
+          "counts": {
+            "apb": 21,
+            "commit": 166,
+            "interrupt": 5,
+            "store": 12,
+            "transfer": 199
+          },
+          "ordered_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+          "tx": [
+            65
+          ]
+        },
+        "effective_vs_axi": {
+          "equal": true
+        },
+        "firmware_sha256": "c938e80f04da16a0599a74d0390b810433459540b7cf15290a5cf47c64685756",
+        "manifest_sha256": "4eb9caed41a469716c185e5cd63c4f92b960551623c1d36e4f6aef7dd1168111",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "physical": {
+          "counts": {
+            "apb": 21,
+            "commit": 166,
+            "interrupt": 5,
+            "store": 12,
+            "transfer": 213
+          },
+          "ordered_sha256": "b69442b2212d978db0f41a7fe2c393d483fdccb846a28563f7d0b80b1ac6aac6",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+          "tx": [
+            65
+          ]
+        },
+        "physical_vs_axi": {
+          "equal": true
+        },
+        "r5_samples": 1761,
+        "samples": 1406,
+        "scan": 256,
+        "vectors_sha256": "a1466998d0a36de537f5dfbe5e430385bee2c15abf334802b3e5f5adf6eba266"
+      },
+      "fast": {
+        "bindings": {
+          "children": 28,
+          "clock_bindings": 24,
+          "images": {
+            "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "AhbBridge.xdl": "49525893a7088e24db2bb8d660690346fb94395206796f7d6bc08c0a803273ac",
+            "AhbFabric.xdl": "a054d4b2050792b05d4809bf74c6b7710a326fc607973bf07a84cc2cf8e48ef7",
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "CoreAhb.xdl": "8f9cb63cffc825bebc2443eba642defcf89c500ffd9810c501b6144e5c37ae2c",
+            "NativeMcu.xdl": "b58ffdbf8d8f9ef1cd4296d839769aebefd5f96530020f4d4a1b7155b89714cc",
+            "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 9,
+            "setups": 22,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 170,
+          "devices": {
+            "claims": [
+              336,
+              504,
+              639
+            ],
+            "completions": [
+              401,
+              536,
+              671
+            ],
+            "gpio_rises": [
+              156,
+              506
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              94,
+              782
+            ],
+            "mtip": [
+              138,
+              901
+            ],
+            "polls": 3,
+            "read_at": 364,
+            "ready_at": 211,
+            "rx_at": 171,
+            "tx_at": 154
+          },
+          "discarded": [
+            {
+              "address": 2147483764,
+              "issue": 177,
+              "reason": "redirect",
+              "response": 180
+            },
+            {
+              "address": 2147483780,
+              "issue": 189,
+              "reason": "redirect",
+              "response": 192
+            },
+            {
+              "address": 2147483764,
+              "issue": 209,
+              "reason": "redirect",
+              "response": 212
+            },
+            {
+              "address": 2147483780,
+              "issue": 221,
+              "reason": "redirect",
+              "response": 224
+            },
+            {
+              "address": 2147483772,
+              "issue": 250,
+              "reason": "redirect",
+              "response": 253
+            },
+            {
+              "address": 2147483792,
+              "issue": 262,
+              "reason": "redirect",
+              "response": 265
+            },
+            {
+              "address": 2147484252,
+              "issue": 388,
+              "reason": "redirect",
+              "response": 391
+            },
+            {
+              "address": 2147484268,
+              "issue": 408,
+              "reason": "redirect",
+              "response": 411
+            },
+            {
+              "address": 2147484224,
+              "issue": 515,
+              "reason": "redirect",
+              "response": 518
+            },
+            {
+              "address": 2147484268,
+              "issue": 543,
+              "reason": "redirect",
+              "response": 546
+            },
+            {
+              "address": 2147484224,
+              "issue": 650,
+              "reason": "redirect",
+              "response": 653
+            },
+            {
+              "address": 2147484268,
+              "issue": 678,
+              "reason": "redirect",
+              "response": 681
+            },
+            {
+              "address": 2147484204,
+              "issue": 757,
+              "reason": "redirect",
+              "response": 760
+            },
+            {
+              "address": 2147484288,
+              "issue": 789,
+              "reason": "redirect",
+              "response": 792
+            },
+            {
+              "address": 2147484204,
+              "issue": 868,
+              "reason": "redirect",
+              "response": 871
+            },
+            {
+              "address": 2147484272,
+              "issue": 876,
+              "reason": "redirect",
+              "response": 879
+            }
+          ],
+          "entries": [
+            271,
+            439,
+            574,
+            709,
+            820
+          ],
+          "handlers": [
+            276,
+            444,
+            579,
+            714,
+            825
+          ],
+          "overlap": 110,
+          "ports": {
+            "ahb": 220,
+            "s0": 186,
+            "s1": 12,
+            "s2": 22
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 959,
+          "resume_pc": 2147483904,
+          "returns": [
+            438,
+            573,
+            708,
+            819,
+            954
+          ]
+        },
+        "effective": {
+          "counts": {
+            "apb": 22,
+            "commit": 170,
+            "interrupt": 5,
+            "store": 12,
+            "transfer": 204
+          },
+          "ordered_sha256": "4352ca34654f26da4141db9221b4303cc54243815ac12906f0a5d4d7becf0576",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+          "tx": [
+            65
+          ]
+        },
+        "effective_vs_axi": {
+          "actual": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              2,
+              0,
+              null
+            ],
+            "sample": 202
+          },
+          "equal": false,
+          "expected": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              3,
+              0,
+              null
+            ],
+            "sample": 285
+          },
+          "extra": [
+            {
+              "kind": "apb",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0,
+                null
+              ],
+              "sample": 202
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0
+              ],
+              "sample": 203
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483756,
+                121905795,
+                2147483760,
+                1,
+                5,
+                2,
+                4212,
+                15,
+                0,
+                2,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 204
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483760,
+                0,
+                25335395,
+                0
+              ],
+              "sample": 208
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483760,
+                25335395,
+                2147483772,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 209
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483772,
+                0,
+                4294149011,
+                0
+              ],
+              "sample": 216
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483772,
+                4294149011,
+                2147483776,
+                1,
+                7,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 217
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483776,
+                0,
+                4261648099,
+                0
+              ],
+              "sample": 220
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483776,
+                4261648099,
+                2147483756,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 221
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483756,
+                0,
+                121905795,
+                0
+              ],
+              "sample": 228
+            }
+          ],
+          "first": 78,
+          "retry": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              3,
+              0,
+              null
+            ],
+            "sample": 234
+          }
+        },
+        "firmware_sha256": "c938e80f04da16a0599a74d0390b810433459540b7cf15290a5cf47c64685756",
+        "manifest_sha256": "76e8b04e24e6f97835cb4d0185fe851c94e60f4715b7ef99ad85e2ebf1f3c766",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "physical": {
+          "counts": {
+            "apb": 22,
+            "commit": 170,
+            "interrupt": 5,
+            "store": 12,
+            "transfer": 220
+          },
+          "ordered_sha256": "1afbdfd05f4916b570cac180341a3b79fbe9ec099f8541a6dab2d3fe1aed12dc",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+          "tx": [
+            65
+          ]
+        },
+        "physical_vs_axi": {
+          "actual": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              2,
+              0,
+              null
+            ],
+            "sample": 202
+          },
+          "equal": false,
+          "expected": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              3,
+              0,
+              null
+            ],
+            "sample": 285
+          },
+          "extra": [
+            {
+              "kind": "apb",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0,
+                null
+              ],
+              "sample": 202
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0
+              ],
+              "sample": 203
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483756,
+                121905795,
+                2147483760,
+                1,
+                5,
+                2,
+                4212,
+                15,
+                0,
+                2,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 204
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483760,
+                0,
+                25335395,
+                0
+              ],
+              "sample": 208
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483760,
+                25335395,
+                2147483772,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 209
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483764,
+                0,
+                876618611,
+                0
+              ],
+              "sample": 212
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483772,
+                0,
+                4294149011,
+                0
+              ],
+              "sample": 216
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483772,
+                4294149011,
+                2147483776,
+                1,
+                7,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 217
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483776,
+                0,
+                4261648099,
+                0
+              ],
+              "sample": 220
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483776,
+                4261648099,
+                2147483756,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 221
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483780,
+                0,
+                163577967,
+                0
+              ],
+              "sample": 224
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483756,
+                0,
+                121905795,
+                0
+              ],
+              "sample": 228
+            }
+          ],
+          "first": 80,
+          "retry": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              3,
+              0,
+              null
+            ],
+            "sample": 234
+          }
+        },
+        "r5_samples": 1398,
+        "samples": 1012,
+        "scan": 256,
+        "vectors_sha256": "1a58f44ac3e26d09de14c9d4fd7ddd4d56ac1b0ef44a52ead921b1541b3837b3"
+      }
+    },
+    "poll": {
+      "ahb": {
+        "bindings": {
+          "children": 28,
+          "clock_bindings": 24,
+          "images": {
+            "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "AhbBridge.xdl": "49525893a7088e24db2bb8d660690346fb94395206796f7d6bc08c0a803273ac",
+            "AhbFabric.xdl": "259176748052bec6fc417314b555d405bc153b873289caf3f7c447e2804ef14c",
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "CoreAhb.xdl": "8f9cb63cffc825bebc2443eba642defcf89c500ffd9810c501b6144e5c37ae2c",
+            "NativeMcu.xdl": "b58ffdbf8d8f9ef1cd4296d839769aebefd5f96530020f4d4a1b7155b89714cc",
+            "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 8,
+            "setups": 21,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 160,
+          "devices": {
+            "claims": [
+              354,
+              550,
+              706
+            ],
+            "completions": [
+              433,
+              589,
+              745
+            ],
+            "gpio_rises": [
+              187,
+              552
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              114,
+              887
+            ],
+            "mtip": [
+              166,
+              1049
+            ],
+            "polls": 2,
+            "read_at": 388,
+            "ready_at": 242,
+            "rx_at": 202,
+            "tx_at": 185
+          },
+          "discarded": [
+            {
+              "address": 2147483764,
+              "issue": 213,
+              "reason": "redirect",
+              "response": 217
+            },
+            {
+              "address": 2147483780,
+              "issue": 228,
+              "reason": "redirect",
+              "response": 232
+            },
+            {
+              "address": 2147483772,
+              "issue": 263,
+              "reason": "redirect",
+              "response": 267
+            },
+            {
+              "address": 2147483792,
+              "issue": 278,
+              "reason": "redirect",
+              "response": 282
+            },
+            {
+              "address": 2147483904,
+              "issue": 288,
+              "reason": "redirect",
+              "response": 292
+            },
+            {
+              "address": 2147484176,
+              "issue": 314,
+              "reason": "redirect",
+              "response": 318
+            },
+            {
+              "address": 2147484260,
+              "issue": 418,
+              "reason": "redirect",
+              "response": 422
+            },
+            {
+              "address": 2147484276,
+              "issue": 442,
+              "reason": "redirect",
+              "response": 446
+            },
+            {
+              "address": 2147484340,
+              "issue": 484,
+              "reason": "redirect",
+              "response": 488
+            },
+            {
+              "address": 2147484176,
+              "issue": 510,
+              "reason": "redirect",
+              "response": 514
+            },
+            {
+              "address": 2147484232,
+              "issue": 564,
+              "reason": "redirect",
+              "response": 568
+            },
+            {
+              "address": 2147484276,
+              "issue": 598,
+              "reason": "redirect",
+              "response": 602
+            },
+            {
+              "address": 2147484340,
+              "issue": 640,
+              "reason": "redirect",
+              "response": 644
+            },
+            {
+              "address": 2147484176,
+              "issue": 666,
+              "reason": "redirect",
+              "response": 670
+            },
+            {
+              "address": 2147484232,
+              "issue": 720,
+              "reason": "redirect",
+              "response": 724
+            },
+            {
+              "address": 2147484276,
+              "issue": 754,
+              "reason": "redirect",
+              "response": 758
+            },
+            {
+              "address": 2147484340,
+              "issue": 796,
+              "reason": "redirect",
+              "response": 800
+            },
+            {
+              "address": 2147484188,
+              "issue": 837,
+              "reason": "redirect",
+              "response": 841
+            },
+            {
+              "address": 2147484212,
+              "issue": 857,
+              "reason": "redirect",
+              "response": 861
+            },
+            {
+              "address": 2147484296,
+              "issue": 896,
+              "reason": "redirect",
+              "response": 900
+            },
+            {
+              "address": 2147484340,
+              "issue": 938,
+              "reason": "redirect",
+              "response": 942
+            },
+            {
+              "address": 2147484212,
+              "issue": 1009,
+              "reason": "redirect",
+              "response": 1013
+            },
+            {
+              "address": 2147484280,
+              "issue": 1019,
+              "reason": "redirect",
+              "response": 1023
+            },
+            {
+              "address": 2147484336,
+              "issue": 1113,
+              "reason": "redirect",
+              "response": 1117
+            },
+            {
+              "address": 2147484344,
+              "issue": 1123,
+              "reason": "redirect",
+              "response": 1127
+            }
+          ],
+          "entries": [],
+          "handlers": [
+            298,
+            494,
+            650,
+            806,
+            948
+          ],
+          "overlap": 117,
+          "ports": {
+            "ahb": 218,
+            "s0": 185,
+            "s1": 12,
+            "s2": 21
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 1133,
+          "resume_pc": 2147483904,
+          "returns": []
+        },
+        "effective": {
+          "counts": {
+            "apb": 21,
+            "commit": 160,
+            "store": 12,
+            "transfer": 193
+          },
+          "ordered_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+          "tx": [
+            65
+          ]
+        },
+        "effective_vs_axi": {
+          "equal": true
+        },
+        "firmware_sha256": "f4ca49e8bf7d6d4915c03699931895eb96768529554a16c881e3c959ef0d2706",
+        "manifest_sha256": "08ade588299e3ba61994e41723ab4ae9516fe099bf7e67f50b628e53532a4ec7",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "physical": {
+          "counts": {
+            "apb": 21,
+            "commit": 160,
+            "store": 12,
+            "transfer": 218
+          },
+          "ordered_sha256": "5106d3dfe09c2a3f180eeb47794981dcdf89c9cdc84405ac34933c82d4f964d8",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+          "tx": [
+            65
+          ]
+        },
+        "physical_vs_axi": {
+          "equal": true
+        },
+        "r5_samples": 1509,
+        "samples": 1197,
+        "scan": 256,
+        "vectors_sha256": "315b393128641be173463d8b38bf27a9eaf5f13602cd59f0e14634aeccea2421"
+      },
+      "axi": {
+        "bindings": {
+          "children": 31,
+          "clock_bindings": 27,
+          "images": {
+            "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "NativeMcu.xdl": "de697315ce44403f6abb1e8b131122a3cf5a6844eaa75f32a2aec3636afda8c2",
+            "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 8,
+            "setups": 21,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 160,
+          "devices": {
+            "claims": [
+              417,
+              649,
+              834
+            ],
+            "completions": [
+              510,
+              695,
+              880
+            ],
+            "gpio_rises": [
+              219,
+              651
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              135,
+              1049
+            ],
+            "mtip": [
+              195,
+              1242
+            ],
+            "polls": 2,
+            "read_at": 457,
+            "ready_at": 274,
+            "rx_at": 234,
+            "tx_at": 217
+          },
+          "discarded": [
+            {
+              "address": 2147483764,
+              "issue": 249,
+              "reason": "redirect",
+              "response": 254
+            },
+            {
+              "address": 2147483780,
+              "issue": 267,
+              "reason": "redirect",
+              "response": 272
+            },
+            {
+              "address": 2147483772,
+              "issue": 308,
+              "reason": "redirect",
+              "response": 313
+            },
+            {
+              "address": 2147483792,
+              "issue": 326,
+              "reason": "redirect",
+              "response": 331
+            },
+            {
+              "address": 2147483904,
+              "issue": 338,
+              "reason": "redirect",
+              "response": 343
+            },
+            {
+              "address": 2147484176,
+              "issue": 369,
+              "reason": "redirect",
+              "response": 374
+            },
+            {
+              "address": 2147484260,
+              "issue": 492,
+              "reason": "redirect",
+              "response": 497
+            },
+            {
+              "address": 2147484276,
+              "issue": 520,
+              "reason": "redirect",
+              "response": 525
+            },
+            {
+              "address": 2147484340,
+              "issue": 570,
+              "reason": "redirect",
+              "response": 575
+            },
+            {
+              "address": 2147484176,
+              "issue": 601,
+              "reason": "redirect",
+              "response": 606
+            },
+            {
+              "address": 2147484232,
+              "issue": 665,
+              "reason": "redirect",
+              "response": 670
+            },
+            {
+              "address": 2147484276,
+              "issue": 705,
+              "reason": "redirect",
+              "response": 710
+            },
+            {
+              "address": 2147484340,
+              "issue": 755,
+              "reason": "redirect",
+              "response": 760
+            },
+            {
+              "address": 2147484176,
+              "issue": 786,
+              "reason": "redirect",
+              "response": 791
+            },
+            {
+              "address": 2147484232,
+              "issue": 850,
+              "reason": "redirect",
+              "response": 855
+            },
+            {
+              "address": 2147484276,
+              "issue": 890,
+              "reason": "redirect",
+              "response": 895
+            },
+            {
+              "address": 2147484340,
+              "issue": 940,
+              "reason": "redirect",
+              "response": 945
+            },
+            {
+              "address": 2147484188,
+              "issue": 989,
+              "reason": "redirect",
+              "response": 994
+            },
+            {
+              "address": 2147484212,
+              "issue": 1013,
+              "reason": "redirect",
+              "response": 1018
+            },
+            {
+              "address": 2147484296,
+              "issue": 1059,
+              "reason": "redirect",
+              "response": 1064
+            },
+            {
+              "address": 2147484340,
+              "issue": 1109,
+              "reason": "redirect",
+              "response": 1114
+            },
+            {
+              "address": 2147484212,
+              "issue": 1194,
+              "reason": "redirect",
+              "response": 1199
+            },
+            {
+              "address": 2147484280,
+              "issue": 1206,
+              "reason": "redirect",
+              "response": 1211
+            },
+            {
+              "address": 2147484336,
+              "issue": 1316,
+              "reason": "redirect",
+              "response": 1321
+            },
+            {
+              "address": 2147484344,
+              "issue": 1328,
+              "reason": "redirect",
+              "response": 1333
+            }
+          ],
+          "entries": [],
+          "handlers": [
+            350,
+            582,
+            767,
+            952,
+            1121
+          ],
+          "overlap": 117,
+          "ports": {
+            "m0": 218,
+            "m1": 0,
+            "s0": 185,
+            "s1": 12,
+            "s2": 21
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 1340,
+          "resume_pc": 2147483904,
+          "returns": []
+        },
+        "effective": {
+          "counts": {
+            "apb": 21,
+            "commit": 160,
+            "store": 12,
+            "transfer": 193
+          },
+          "ordered_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+          "tx": [
+            65
+          ]
+        },
+        "effective_vs_axi": {
+          "equal": true
+        },
+        "firmware_sha256": "f4ca49e8bf7d6d4915c03699931895eb96768529554a16c881e3c959ef0d2706",
+        "manifest_sha256": "bf6ee8a028dd7cb40fe4f8171a5821f11a76bd19b54a1c9d44a16ae246f94fac",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "physical": {
+          "counts": {
+            "apb": 21,
+            "commit": 160,
+            "store": 12,
+            "transfer": 218
+          },
+          "ordered_sha256": "5106d3dfe09c2a3f180eeb47794981dcdf89c9cdc84405ac34933c82d4f964d8",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+          "tx": [
+            65
+          ]
+        },
+        "physical_vs_axi": {
+          "equal": true
+        },
+        "r5_samples": 1702,
+        "samples": 1415,
+        "scan": 256,
+        "vectors_sha256": "d40a94f54c0de8cb69e174eac84a479637cd11f7612099593d8c4cd59744a222"
+      },
+      "fast": {
+        "bindings": {
+          "children": 28,
+          "clock_bindings": 24,
+          "images": {
+            "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "AhbBridge.xdl": "49525893a7088e24db2bb8d660690346fb94395206796f7d6bc08c0a803273ac",
+            "AhbFabric.xdl": "a054d4b2050792b05d4809bf74c6b7710a326fc607973bf07a84cc2cf8e48ef7",
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "CoreAhb.xdl": "8f9cb63cffc825bebc2443eba642defcf89c500ffd9810c501b6144e5c37ae2c",
+            "NativeMcu.xdl": "b58ffdbf8d8f9ef1cd4296d839769aebefd5f96530020f4d4a1b7155b89714cc",
+            "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 9,
+            "setups": 22,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 164,
+          "devices": {
+            "claims": [
+              324,
+              484,
+              611
+            ],
+            "completions": [
+              389,
+              516,
+              643
+            ],
+            "gpio_rises": [
+              156,
+              486
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              94,
+              758
+            ],
+            "mtip": [
+              138,
+              889
+            ],
+            "polls": 3,
+            "read_at": 352,
+            "ready_at": 211,
+            "rx_at": 171,
+            "tx_at": 154
+          },
+          "discarded": [
+            {
+              "address": 2147483764,
+              "issue": 177,
+              "reason": "redirect",
+              "response": 180
+            },
+            {
+              "address": 2147483780,
+              "issue": 189,
+              "reason": "redirect",
+              "response": 192
+            },
+            {
+              "address": 2147483764,
+              "issue": 209,
+              "reason": "redirect",
+              "response": 212
+            },
+            {
+              "address": 2147483780,
+              "issue": 221,
+              "reason": "redirect",
+              "response": 224
+            },
+            {
+              "address": 2147483772,
+              "issue": 250,
+              "reason": "redirect",
+              "response": 253
+            },
+            {
+              "address": 2147483792,
+              "issue": 262,
+              "reason": "redirect",
+              "response": 265
+            },
+            {
+              "address": 2147483904,
+              "issue": 270,
+              "reason": "redirect",
+              "response": 273
+            },
+            {
+              "address": 2147484176,
+              "issue": 291,
+              "reason": "redirect",
+              "response": 294
+            },
+            {
+              "address": 2147484260,
+              "issue": 376,
+              "reason": "redirect",
+              "response": 379
+            },
+            {
+              "address": 2147484276,
+              "issue": 396,
+              "reason": "redirect",
+              "response": 399
+            },
+            {
+              "address": 2147484340,
+              "issue": 430,
+              "reason": "redirect",
+              "response": 433
+            },
+            {
+              "address": 2147484176,
+              "issue": 451,
+              "reason": "redirect",
+              "response": 454
+            },
+            {
+              "address": 2147484232,
+              "issue": 495,
+              "reason": "redirect",
+              "response": 498
+            },
+            {
+              "address": 2147484276,
+              "issue": 523,
+              "reason": "redirect",
+              "response": 526
+            },
+            {
+              "address": 2147484340,
+              "issue": 557,
+              "reason": "redirect",
+              "response": 560
+            },
+            {
+              "address": 2147484176,
+              "issue": 578,
+              "reason": "redirect",
+              "response": 581
+            },
+            {
+              "address": 2147484232,
+              "issue": 622,
+              "reason": "redirect",
+              "response": 625
+            },
+            {
+              "address": 2147484276,
+              "issue": 650,
+              "reason": "redirect",
+              "response": 653
+            },
+            {
+              "address": 2147484340,
+              "issue": 684,
+              "reason": "redirect",
+              "response": 687
+            },
+            {
+              "address": 2147484188,
+              "issue": 717,
+              "reason": "redirect",
+              "response": 720
+            },
+            {
+              "address": 2147484212,
+              "issue": 733,
+              "reason": "redirect",
+              "response": 736
+            },
+            {
+              "address": 2147484296,
+              "issue": 765,
+              "reason": "redirect",
+              "response": 768
+            },
+            {
+              "address": 2147484340,
+              "issue": 799,
+              "reason": "redirect",
+              "response": 802
+            },
+            {
+              "address": 2147484212,
+              "issue": 856,
+              "reason": "redirect",
+              "response": 859
+            },
+            {
+              "address": 2147484280,
+              "issue": 864,
+              "reason": "redirect",
+              "response": 867
+            },
+            {
+              "address": 2147484336,
+              "issue": 942,
+              "reason": "redirect",
+              "response": 945
+            },
+            {
+              "address": 2147484344,
+              "issue": 950,
+              "reason": "redirect",
+              "response": 953
+            }
+          ],
+          "entries": [],
+          "handlers": [
+            278,
+            438,
+            565,
+            692,
+            807
+          ],
+          "overlap": 120,
+          "ports": {
+            "ahb": 225,
+            "s0": 191,
+            "s1": 12,
+            "s2": 22
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 958,
+          "resume_pc": 2147483904,
+          "returns": []
+        },
+        "effective": {
+          "counts": {
+            "apb": 22,
+            "commit": 164,
+            "store": 12,
+            "transfer": 198
+          },
+          "ordered_sha256": "2aa59852c96a29710fa88ea12290bbbfd4d1f3874f3f53640ab8839d4f6bf203",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+          "tx": [
+            65
+          ]
+        },
+        "effective_vs_axi": {
+          "actual": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              2,
+              0,
+              null
+            ],
+            "sample": 202
+          },
+          "equal": false,
+          "expected": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              3,
+              0,
+              null
+            ],
+            "sample": 285
+          },
+          "extra": [
+            {
+              "kind": "apb",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0,
+                null
+              ],
+              "sample": 202
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0
+              ],
+              "sample": 203
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483756,
+                121905795,
+                2147483760,
+                1,
+                5,
+                2,
+                4212,
+                15,
+                0,
+                2,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 204
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483760,
+                0,
+                25335395,
+                0
+              ],
+              "sample": 208
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483760,
+                25335395,
+                2147483772,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 209
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483772,
+                0,
+                4294149011,
+                0
+              ],
+              "sample": 216
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483772,
+                4294149011,
+                2147483776,
+                1,
+                7,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 217
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483776,
+                0,
+                4261648099,
+                0
+              ],
+              "sample": 220
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483776,
+                4261648099,
+                2147483756,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 221
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483756,
+                0,
+                121905795,
+                0
+              ],
+              "sample": 228
+            }
+          ],
+          "first": 78,
+          "retry": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              3,
+              0,
+              null
+            ],
+            "sample": 234
+          }
+        },
+        "firmware_sha256": "f4ca49e8bf7d6d4915c03699931895eb96768529554a16c881e3c959ef0d2706",
+        "manifest_sha256": "a67632475e6886ff5f884351ac5b5681c51397ecea9ae54838df523c64ed7945",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "physical": {
+          "counts": {
+            "apb": 22,
+            "commit": 164,
+            "store": 12,
+            "transfer": 225
+          },
+          "ordered_sha256": "abf39577a2c82b4e004f157974bcd62a64289ea070af21390cacd2fc879afc67",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+          "tx": [
+            65
+          ]
+        },
+        "physical_vs_axi": {
+          "actual": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              2,
+              0,
+              null
+            ],
+            "sample": 202
+          },
+          "equal": false,
+          "expected": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              3,
+              0,
+              null
+            ],
+            "sample": 285
+          },
+          "extra": [
+            {
+              "kind": "apb",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0,
+                null
+              ],
+              "sample": 202
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0
+              ],
+              "sample": 203
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483756,
+                121905795,
+                2147483760,
+                1,
+                5,
+                2,
+                4212,
+                15,
+                0,
+                2,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 204
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483760,
+                0,
+                25335395,
+                0
+              ],
+              "sample": 208
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483760,
+                25335395,
+                2147483772,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 209
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483764,
+                0,
+                876618611,
+                0
+              ],
+              "sample": 212
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483772,
+                0,
+                4294149011,
+                0
+              ],
+              "sample": 216
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483772,
+                4294149011,
+                2147483776,
+                1,
+                7,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 217
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483776,
+                0,
+                4261648099,
+                0
+              ],
+              "sample": 220
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483776,
+                4261648099,
+                2147483756,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 221
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483780,
+                0,
+                163577967,
+                0
+              ],
+              "sample": 224
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483756,
+                0,
+                121905795,
+                0
+              ],
+              "sample": 228
+            }
+          ],
+          "first": 80,
+          "retry": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              3,
+              0,
+              null
+            ],
+            "sample": 234
+          }
+        },
+        "r5_samples": 1351,
+        "samples": 1011,
+        "scan": 256,
+        "vectors_sha256": "5048813c9a438ff74d2977d6f0491ebdb47aa077cda6d4e2487c57d129fae0e5"
+      }
+    }
+  },
+  "r5_sha256": "1ac3e0452633d77bf4add81e89554ece380d27544326d6a982a651073a4a2ed9",
+  "rebuilt": true,
+  "tools": {
+    "orc_sha256": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd",
+    "xdl": "xdl 0.6.0",
+    "xdl_sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80"
+  }
+}
