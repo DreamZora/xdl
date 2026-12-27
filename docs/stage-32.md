@@ -60,3 +60,14 @@ for s in stage12b stage27 stage32; do
   python3 -m experiments.$s --compiler target/release/xdl --verify || exit 1
 done
 ```
+
+## 工程镜像与故障回放
+
+把 [31b 的 ROM](stage-31b.md) 交给事件查询时，旧入口能找出源码，却漏传清单中的 CODE，在 `rom.xdl` 第 3 行报 `E_IMAGE`。修复后用以下命令核对五次读数，在事件 2 查看 q 的来源。
+
+```sh
+python3 -m xdl_tools.assist examples/storage/xdl.toml --compiler target/release/xdl \
+  --events examples/storage/rom.jsonl --path q --event 2
+```
+
+报告的 `images` 按键给出路径与文件摘要，读端口的 `boundary` 指向声明初值的位置。这只能说明初值来源，无法证明 RAM 当前读数来自哪次写入。原版和草稿都要检查工程实际依赖及镜像作用域。只允许用 `--replace` 替换源码。镜像文件的编辑另见[编辑器](stage-31-editor.md)。[三项补充回归](../experiments/stage32/test_images.py)核对旧锁与旧快照、叶包借用父级镜像的草稿以及删除磁盘镜像后仍能重现原诊断的故障包。故障包会包含源文件和镜像内容。

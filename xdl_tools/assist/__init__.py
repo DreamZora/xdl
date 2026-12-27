@@ -243,8 +243,9 @@ def assess(compiler, top, *, libs=(), libraries=None, params=None, sim=None, eve
         raise ValueError("expected witnesses 1..32, limit 1..4096 and history 0..32")
     compiler = Path(compiler).resolve(strict=True)
     package_files = {}
+    project = None
     if Path(top).suffix == ".toml":
-        from xdl_tools.project import resolve
+        from xdl_tools.project import check_boundaries, resolve
         if libs or libraries or params:
             raise ValueError("use the manifest's own library and parameter bindings")
         project = resolve(Path(top), compiler=compiler)
@@ -257,8 +258,13 @@ def assess(compiler, top, *, libs=(), libraries=None, params=None, sim=None, eve
     request = dict(version=1, top=str(top), libs=list(map(str, libs)), params=params or {})
     if libraries:
         request["libraries"] = {key: str(file) for key, file in libraries.items()}
+    if project and project.images:
+        request["images"] = {key: str(file) for key, file in project.images.items()}
     inventory = source_graph(compiler, request)
     report = dict(format="xdl-assist-v1", compiler=digest(compiler), sources=inventory)
+    if project and project.images:
+        report["images"] = {key: dict(path=project.relative(file), sha256=package_files[file])
+                            for key, file in project.images.items()}
     files = {Path(f["path"]).resolve(): f["sha256"] for f in inventory["files"]}
     mode = "events" if events else "sim"
     context = dict(request=request, mode=mode, sources=inventory, compiler=report["compiler"],
@@ -303,6 +309,8 @@ def assess(compiler, top, *, libs=(), libraries=None, params=None, sim=None, eve
     if build["artifacts"]["sources"] != inventory:
         raise ValueError("CLI and session source inventories disagree")
     ir = build["artifacts"]["ir"]
+    if project:
+        check_boundaries(project, ir)
     graph = EventGraph(ir, rows) if events else Graph(ir)
     if path and events:
         report["query"] = graph.trace(path, sample, phase, bit=bit, limit=limit, history=history)
@@ -325,6 +333,8 @@ def assess(compiler, top, *, libs=(), libraries=None, params=None, sim=None, eve
             if actual != planned:
                 raise Diagnostic(dict(code="E_STALE", message="replacement changed the source inventory"))
             new_ir = replies[-1]["artifacts"]["ir"]
+            if project:
+                check_boundaries(project, new_ir)
             new_graph = EventGraph(new_ir, rows) if events else Graph(new_ir)
             report["candidate"] = summary | compare(old, new) | explain(
                 new_graph, new_ir, new, witnesses, history, limit)

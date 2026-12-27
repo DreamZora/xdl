@@ -145,6 +145,8 @@ class EventGraph:
                 write = memory["write"]
                 row["boundary"] = dict(memory=s["memory"], mode=memory["read"]["mode"],
                                        read=at(unit, memory["read"]["at"]))
+                if memory.get("image"):
+                    row["boundary"].update(image=memory["image"], init=at(unit, memory["init_at"]))
                 stops.add("memory")
                 if not write:
                     continue
