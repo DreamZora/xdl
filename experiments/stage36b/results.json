@@ -1,0 +1,298 @@
+{
+  "base": {
+    "events": 434,
+    "failures": [],
+    "formats": {
+      "gates": {
+        "cells": {
+          "L6MUX21": 48,
+          "LUT4": 310,
+          "PFUMX": 84,
+          "TRELLIS_FF": 205
+        },
+        "command": "read_rtlil design.gates; synth_ecp5 -top Pixel -json mapped_gates.json; check -assert",
+        "mapped": "09fc4abfec7462832c281e6a656df1ca5c9ca45fc1fa20e4e5d7b71365ce99a5",
+        "mapped_trace": "9340765ac953d267cd19100b3fcf0ceb60fe8c0db3019fdf5aa0f88552aa8268",
+        "recovered": [
+          "149",
+          "670",
+          "ba7",
+          "0de",
+          "505",
+          "a3c",
+          "f63",
+          "49a",
+          "9c1",
+          "ef8",
+          "32f",
+          "856",
+          "d8d",
+          "2b4",
+          "7eb",
+          "c12"
+        ],
+        "source": "440ddbe8b921dd84d395193c4e117e12e041c805cd81bb2699872aa4f522b40f",
+        "source_trace": "1266a00d42b62914f54046259e4cd2abc725ab1fb4ed3c245d1b3215970b14b1"
+      },
+      "rtlil": {
+        "cells": {
+          "LUT4": 3,
+          "TRELLIS_DPR16X4": 3,
+          "TRELLIS_FF": 13
+        },
+        "command": "read_rtlil design.rtlil; synth_ecp5 -top Pixel -json mapped_rtlil.json; check -assert",
+        "mapped": "ac03c2631979aca727f4a291a6cb42f897bccb205931d8d1caaebd41c66dc979",
+        "mapped_trace": "9340765ac953d267cd19100b3fcf0ceb60fe8c0db3019fdf5aa0f88552aa8268",
+        "recovered": [
+          "149",
+          "670",
+          "ba7",
+          "0de",
+          "505",
+          "a3c",
+          "f63",
+          "49a",
+          "9c1",
+          "ef8",
+          "32f",
+          "856",
+          "d8d",
+          "2b4",
+          "7eb",
+          "c12"
+        ],
+        "source": "576f8c8b838ba9648cfd2d5aa97386942cec5a1e98993f5e4f2b275ec1c004b6",
+        "source_trace": "1266a00d42b62914f54046259e4cd2abc725ab1fb4ed3c245d1b3215970b14b1"
+      },
+      "sv": {
+        "cells": {
+          "LUT4": 3,
+          "TRELLIS_DPR16X4": 3,
+          "TRELLIS_FF": 13
+        },
+        "command": "read_verilog -sv design.sv; synth_ecp5 -top Pixel -json mapped_sv.json; check -assert",
+        "fault": {
+          "count": 13,
+          "first": {
+            "event": 12,
+            "expected": "856 0 000",
+            "got": "816 0 000"
+          },
+          "reason": "initial word 11: expected 856, got 816",
+          "sha256": "a83c384b696d3e78394e55b26f4d0347150f0836544af548bc2c338c63bcdad1"
+        },
+        "mapped": "cdcb53ff7d073f9a8856db89217890c0d7505710b55f76caf31ff7243d51dd9d",
+        "mapped_trace": "9340765ac953d267cd19100b3fcf0ceb60fe8c0db3019fdf5aa0f88552aa8268",
+        "recovered": [
+          "149",
+          "670",
+          "ba7",
+          "0de",
+          "505",
+          "a3c",
+          "f63",
+          "49a",
+          "9c1",
+          "ef8",
+          "32f",
+          "856",
+          "d8d",
+          "2b4",
+          "7eb",
+          "c12"
+        ],
+        "source": "0a430419a7be637473c30f3665d9c195ea4e7083024e0dccb7386e6bbe0bf42c",
+        "source_trace": "1266a00d42b62914f54046259e4cd2abc725ab1fb4ed3c245d1b3215970b14b1"
+      },
+      "v": {
+        "cells": {
+          "LUT4": 3,
+          "TRELLIS_DPR16X4": 3,
+          "TRELLIS_FF": 13
+        },
+        "command": "read_verilog design.v; synth_ecp5 -top Pixel -json mapped_v.json; check -assert",
+        "mapped": "0dfe41a47029862a3ba141c3322c17857ac5e504cb56087f80a4f504336c6336",
+        "mapped_trace": "9340765ac953d267cd19100b3fcf0ceb60fe8c0db3019fdf5aa0f88552aa8268",
+        "recovered": [
+          "149",
+          "670",
+          "ba7",
+          "0de",
+          "505",
+          "a3c",
+          "f63",
+          "49a",
+          "9c1",
+          "ef8",
+          "32f",
+          "856",
+          "d8d",
+          "2b4",
+          "7eb",
+          "c12"
+        ],
+        "source": "441c22a16bbc900fb06c7997be2efa814945c00e1b31f409c67f2f3522e340ee",
+        "source_trace": "1266a00d42b62914f54046259e4cd2abc725ab1fb4ed3c245d1b3215970b14b1"
+      }
+    },
+    "image": "96e9c71c2c283885b37639e5b1c13fbc9a1a280e86d4dc13a496214f01dac88b",
+    "lock": "0957fd007997bedbf0d75f9a0415420aea63f5f74653af88264ab12aa409eab4",
+    "netmap": "ade8a4cf7a5eb8e07e317902dfd292f031f544a999389b8a6b8c8f8599001c0a",
+    "trace": "bb5d71236939e13959b98b2581681bba67fadd3b4650e26431a20122a4ac01cc"
+  },
+  "inverted": {
+    "events": 434,
+    "failures": [
+      "E_LOCK",
+      "E_MISMATCH"
+    ],
+    "formats": {
+      "gates": {
+        "cells": {
+          "L6MUX21": 48,
+          "LUT4": 310,
+          "PFUMX": 84,
+          "TRELLIS_FF": 205
+        },
+        "command": "read_rtlil design.gates; synth_ecp5 -top Pixel -json mapped_gates.json; check -assert",
+        "mapped": "2fa74e60300419c22af969e9dd4f196f1095f548de08075b3f0725144803efd8",
+        "mapped_trace": "168d67ae9face0e3af61f8d00166adec2fe9cf19f61d56547c9a7b0828b324b0",
+        "recovered": [
+          "eb6",
+          "98f",
+          "458",
+          "f21",
+          "afa",
+          "5c3",
+          "09c",
+          "b65",
+          "63e",
+          "107",
+          "cd0",
+          "7a9",
+          "272",
+          "d4b",
+          "814",
+          "3ed"
+        ],
+        "source": "cd7060ee0b345e60017b20bbf5baa44e04ca3236b69d7c16477a94694acf4d76",
+        "source_trace": "3ca49882bd5918fc6551359e1c4c39f4a312f4e5d9634f0489e36b0e3bf012eb"
+      },
+      "rtlil": {
+        "cells": {
+          "LUT4": 3,
+          "TRELLIS_DPR16X4": 3,
+          "TRELLIS_FF": 13
+        },
+        "command": "read_rtlil design.rtlil; synth_ecp5 -top Pixel -json mapped_rtlil.json; check -assert",
+        "mapped": "1122c71aa08559be134b5e0e267dd530a14b8c8f6ea375316c57ddc91ebc87d5",
+        "mapped_trace": "168d67ae9face0e3af61f8d00166adec2fe9cf19f61d56547c9a7b0828b324b0",
+        "recovered": [
+          "eb6",
+          "98f",
+          "458",
+          "f21",
+          "afa",
+          "5c3",
+          "09c",
+          "b65",
+          "63e",
+          "107",
+          "cd0",
+          "7a9",
+          "272",
+          "d4b",
+          "814",
+          "3ed"
+        ],
+        "source": "38045ca5f6c8a4f2ffe80ad17fc4d821dc3022c3f7d93f38ec52f6312c4d4b8f",
+        "source_trace": "3ca49882bd5918fc6551359e1c4c39f4a312f4e5d9634f0489e36b0e3bf012eb"
+      },
+      "sv": {
+        "cells": {
+          "LUT4": 3,
+          "TRELLIS_DPR16X4": 3,
+          "TRELLIS_FF": 13
+        },
+        "command": "read_verilog -sv design.sv; synth_ecp5 -top Pixel -json mapped_sv.json; check -assert",
+        "fault": {
+          "count": 13,
+          "first": {
+            "event": 12,
+            "expected": "7a9 0 000",
+            "got": "7e9 0 000"
+          },
+          "reason": "initial word 11: expected 7a9, got 7e9",
+          "sha256": "026f6766febdf397922f5a4301a980f75520b252729b3a5daa1f220f4d591c76"
+        },
+        "mapped": "ce93bbc9448257729784017773593e9be6789bbc3f1750b0997aefbae788d848",
+        "mapped_trace": "168d67ae9face0e3af61f8d00166adec2fe9cf19f61d56547c9a7b0828b324b0",
+        "recovered": [
+          "eb6",
+          "98f",
+          "458",
+          "f21",
+          "afa",
+          "5c3",
+          "09c",
+          "b65",
+          "63e",
+          "107",
+          "cd0",
+          "7a9",
+          "272",
+          "d4b",
+          "814",
+          "3ed"
+        ],
+        "source": "3b2c4292dbf3a6df5d0eecd7d291aef1a7aaaa756d36a2807005a01d8c132117",
+        "source_trace": "3ca49882bd5918fc6551359e1c4c39f4a312f4e5d9634f0489e36b0e3bf012eb"
+      },
+      "v": {
+        "cells": {
+          "LUT4": 3,
+          "TRELLIS_DPR16X4": 3,
+          "TRELLIS_FF": 13
+        },
+        "command": "read_verilog design.v; synth_ecp5 -top Pixel -json mapped_v.json; check -assert",
+        "mapped": "1a8d7ef57da214d02ca5d92aee4fdee7f3322d2fc6ae969bd514fc46bee48a64",
+        "mapped_trace": "168d67ae9face0e3af61f8d00166adec2fe9cf19f61d56547c9a7b0828b324b0",
+        "recovered": [
+          "eb6",
+          "98f",
+          "458",
+          "f21",
+          "afa",
+          "5c3",
+          "09c",
+          "b65",
+          "63e",
+          "107",
+          "cd0",
+          "7a9",
+          "272",
+          "d4b",
+          "814",
+          "3ed"
+        ],
+        "source": "9480c79b18b1fa2b86fb1073b77600439a2c456fdd3b8102caeccd44bc0584fc",
+        "source_trace": "3ca49882bd5918fc6551359e1c4c39f4a312f4e5d9634f0489e36b0e3bf012eb"
+      }
+    },
+    "image": "bf108998e45eb6385d52a73215f391e7caf5a65f2ee21e8e8993867b97a5f15a",
+    "lock": "2a6295f594e40d51090d1d0a21723414003154afe902ebc3409a1744e31bc359",
+    "netmap": "7c2eb72c36a39f2c2819be4a77532d2ef85e6f5ef66be79c2633da7cfecf1416",
+    "trace": "ae5303c633d847e800375a13f99dce664b085e3d5ead9e22446f9504b290b501"
+  },
+  "tools": {
+    "bench.sv": "dd4b62dffcd086d5261fc31372e29f850bed7dd77a3a3864f1e702c12170944b",
+    "cells_ff.vh": "9d3c49d7a470d87a8888ffef5312334f5a4b9567d71bffb33782f88a59c296f4",
+    "cells_io.vh": "bbc7bb1406ed0d249ac588f1216c3c3964eb98a802816a4a21b14703d8dae62b",
+    "cells_sim.v": "23c1d1d35b5bd9ba5a07e17cf7d5c07fe7b6840e1deb6c2f746c3f430b4cec54",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "xdl": "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  }
+}
