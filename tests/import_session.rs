@@ -304,3 +304,14 @@ fn verify_rechecks_hard_links_for_imported_sources() {
     assert_eq!(p.replay(bundle, false)["reproduced"], true);
     assert_eq!(p.send(&[request])[0]["diagnostic"]["code"], "E_REQUEST");
 }
+
+#[test]
+fn relative_inputs_above_the_working_directory_still_find_absolute_overlays() {
+    let p = Fixture::new("parent");
+    let top = format!("../{}/Top.xdl", p.0.file_name().unwrap().to_str().unwrap());
+    let edit = json!({"version":1,"top":top,"sim":"run.jsonl","overlays":{
+        (p.path("lib/Leaf.xdl")):LEAF.replace("= d", "= !d")
+    }});
+    let reply = p.send(&[edit]).pop().unwrap();
+    assert_eq!(reply["trace"][0]["after"]["y"], 0, "{reply}");
+}
