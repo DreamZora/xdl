@@ -1,6 +1,6 @@
 # R5.2　独立重叠激励与双目标
 
-按[换总线边界](../contract.md)验证一个能持续发地址的单主 32 位小端 AHB-Lite SINGLE 子集。[激励与参考](__init__.py)先排好地址和数据相位，再从两个独立字节数组计算结果，不读取被测响应来决定下一拍输入。[AhbPair](../../../examples/ahb/AhbPair.xdl) 译码并保持数据相位的目标和控制，[AhbWord](../../../examples/ahb/AhbWord.xdl) 的两份实例分别存储数据和写入次数。阻塞式[主机桥](../bridge/)另验。此处的最小目标与地址表仅用于独立试验，不接入 MCU。
+按[换总线边界](../contract.md)验证一个能持续发地址的单主 32 位小端 AHB-Lite SINGLE 子集。[激励与参考](__init__.py)先排好地址和数据相位，再从两个独立字节数组计算结果，不读取被测响应来决定下一拍输入。[AhbPair](../../../examples/ahb/AhbPair.xdl) 译码并保持数据相位的目标和控制，[AhbWord](../../../examples/ahb/AhbWord.xdl) 的两份实例分别存储数据和写入次数。阻塞式[主机桥](../bridge/README.md)另验。此处的最小目标与地址表仅用于独立试验，不接入 MCU。
 
 ## 解码与时序
 
