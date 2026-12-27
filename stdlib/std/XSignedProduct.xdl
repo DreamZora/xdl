@@ -1,0 +1,10 @@
+// Exact, combinational two's-complement product encoded as A+B bits.
+// Expand (a - sign_a * 2^A) * (b - sign_b * 2^B) modulo 2^(A+B).
+module XSignedProduct[A: pos = 8, B: pos = 8](
+    in a: uint[A], in b: uint[B], out product: uint[A + B]
+) where B <= 65 {
+    inst raw = XUnsignedProduct[A = A, B = B](a = a, b = b)
+    let fix_a = bit_at(a, A - 1) ? cat(b, a & 0) : 0
+    let fix_b = bit_at(b, B - 1) ? cat(a, b & 0) : 0
+    drive product = raw.product -% (fix_a +% fix_b)
+}

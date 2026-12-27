@@ -1,0 +1,10 @@
+// lo and hi are products of the same A-bit operand with adjacent S-bit digits.
+// Pass the low S bits through. Only the overlap and its carry need an adder.
+module XProductJoin[A: pos = 8, S: pos = 8](
+    in lo: uint[A + S], in hi: uint[A + S], out product: uint[A + 2 * S]
+) {
+    let lsb = slice(lo, S - 1, 0)
+    let carry = slice(lo, A + S - 1, S)
+    let upper = hi +% cat(lsb & 0, carry)
+    drive product = cat(upper, lsb)
+}

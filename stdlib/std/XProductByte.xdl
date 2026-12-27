@@ -1,0 +1,18 @@
+// A by 8 bits. Every partial sum fits A+8 bits, even with all bits set.
+module XProductByte[A: pos = 8](
+    in a: uint[A], in digit: uint[8], out product: uint[A + 8]
+) {
+    let zero = digit & 0
+    let base = cat(zero, a)
+    let p0 = bit_at(digit, 0) ? base : 0
+    let p1 = bit_at(digit, 1) ? cat(slice(base, A + 6, 0), slice(zero, 0, 0)) : 0
+    let p2 = bit_at(digit, 2) ? cat(slice(base, A + 5, 0), slice(zero, 1, 0)) : 0
+    let p3 = bit_at(digit, 3) ? cat(slice(base, A + 4, 0), slice(zero, 2, 0)) : 0
+    let p4 = bit_at(digit, 4) ? cat(slice(base, A + 3, 0), slice(zero, 3, 0)) : 0
+    let p5 = bit_at(digit, 5) ? cat(slice(base, A + 2, 0), slice(zero, 4, 0)) : 0
+    let p6 = bit_at(digit, 6) ? cat(slice(base, A + 1, 0), slice(zero, 5, 0)) : 0
+    let p7 = bit_at(digit, 7) ? cat(slice(base, A, 0), slice(zero, 6, 0)) : 0
+    let lo = (p0 +% p1) +% (p2 +% p3)
+    let hi = (p4 +% p5) +% (p6 +% p7)
+    drive product = lo +% hi
+}

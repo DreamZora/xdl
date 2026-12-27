@@ -1,0 +1,11 @@
+import std.product as P
+
+module Products[A: pos = 8, B: pos = 8](
+    in a: uint[A], in b: uint[B],
+    out unsigned_full: uint[A + B], out signed_full: uint[A + B]
+) {
+    inst u = P.XUnsignedProduct[A = A, B = B](a = a, b = b)
+    inst s = P.XSignedProduct[A = A, B = B](a = a, b = b)
+    drive unsigned_full = u.product
+    drive signed_full = s.product
+}
