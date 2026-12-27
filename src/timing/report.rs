@@ -73,13 +73,16 @@ fn report(d: &Design, timing: &TimingIr) -> Value {
             }
         }
     }
-    json!({
+    let mut result = json!({
         "format":"xdl-timing-v1", "level":"L0", "scenario":"default",
         "module":d.module, "instance":d.module, "source":d.source, "parameters":parameters,
         "clocks":clocks, "requirements":requirements,
         "io_budgets":timing.io.values().map(|b|b.json()).collect::<Vec<_>>(),
-        "clock_bindings":timing.bindings.iter().map(|b|b.json()).collect::<Vec<_>>(),
         "unconstrained_clocks":unclocked, "unconstrained_io":io,
         "clock_relations":"unverified", "exceptions":[], "sta":"not_run"
-    })
+    });
+    // Move the finished array. Passing a Vec<Value> through json! serializes
+    // every entry into another Value while retaining the original tree.
+    result["clock_bindings"] = Value::Array(timing.bindings.iter().map(|b| b.json()).collect());
+    result
 }

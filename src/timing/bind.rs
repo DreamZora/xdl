@@ -10,7 +10,7 @@ use num_traits::Zero;
 use std::collections::BTreeMap;
 use std::fmt;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Origin {
     pub file: String,
     pub at: Span,
@@ -23,7 +23,7 @@ impl fmt::Display for Origin {
     }
 }
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Waveform {
     pub period: Period,
     /// Offsets from the start of the cycle in seconds. Zero is a valid rise.
