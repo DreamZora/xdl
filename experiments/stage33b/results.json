@@ -1,0 +1,291 @@
+{
+  "cases": {
+    "fast": {
+      "decoded_first_mismatch": {
+        "actual": "1",
+        "expected": "0",
+        "phase": "I",
+        "pin": 91,
+        "signal": "uart_tx",
+        "step": 252
+      },
+      "driver_diagnostics": [
+        "n124",
+        "n125",
+        "n162",
+        "n163",
+        "n164",
+        "n198",
+        "n205",
+        "n223",
+        "n225",
+        "n226",
+        "n227",
+        "n228",
+        "n229",
+        "pin_87"
+      ],
+      "fmax_MHz": {
+        "io_clk$SB_IO_IN_$glb_clk": {
+          "achieved": 159.51507568359375,
+          "constraint": 25
+        },
+        "sys_clk$SB_IO_IN_$glb_clk": {
+          "achieved": 149.49917602539062,
+          "constraint": 25
+        }
+      },
+      "hops": 1808,
+      "mapped": {
+        "SB_CARRY": 18,
+        "SB_DFFE": 32,
+        "SB_DFFER": 36,
+        "SB_DFFES": 3,
+        "SB_DFFR": 38,
+        "SB_DFFS": 4,
+        "SB_IO": 1,
+        "SB_LUT4": 134
+      },
+      "readback": {
+        "CARRY": 25,
+        "FF": 113,
+        "LUT": 216,
+        "passthrough": [
+          "X5/Y7/lc2",
+          "X6/Y7/lc6",
+          "X6/Y8/lc2",
+          "X9/Y9/lc4"
+        ]
+      },
+      "routed": {
+        "ICESTORM_LC": 212,
+        "SB_GB": 4,
+        "SB_IO": 23
+      },
+      "sha256": {
+        "BoardIo.xdl": "313d9942f3b1639379e91a042da065dcc6c40aba142a99bf8a5f00a320c46d98",
+        "Fifo2.xdl": "dafeb41f885ec6a387318d7bf14640c36a51f83739eae9854dcfa3d7d17d4638",
+        "Peripheral.xdl": "6e679679e6d352707ec0750da68072cdffa7c4f44b13bc54280c504bab56273f",
+        "UartTx.xdl": "dfabb6b2126681432898f6a453894c05f51890a94c3ee35f50c472bfb8bd441f",
+        "bench.sv": "d869acc167e888cc53ee5fb768c98e60fbe92efb0be0edd332eb564bd0bc3315",
+        "board.pcf": "65efa2376ea11c3046f5d31bf53586b77c273df0f021e91886e4799669dbe252",
+        "decoded.log": "45279bdc83da9eff4dabcf0e8760cb027bf37fefb867bc4a6061223de87fe826",
+        "dut.sv": "6c3faa58b62ba11b08f4a313ef1065c0e3338eb94f75582b8e6309c6a8b75c2b",
+        "events.jsonl": "2ab486d2e5da1f8ca5bdd199523e26c3f19ae66d47970e8445a1a0692562af61",
+        "pins.bin": "8fe07c635362492290dae10cfc6444b9c10d616e3c69e1667683e8831e4477d2",
+        "pins.sv": "dd9ec2b31aa79c416a3bae79ab8b9c9cc32c14491a24d3ad09e8c4b0fe830b5f",
+        "socket.v": "4931cdca940d2ba8d94c0bfa9c008f5d1c1a63449e474ae9a7bb64cdd4d298b6",
+        "stimulus.txt": "287a5743ceeeee9768705b6c9d12a9176ec3077b0f7989c313126fdfd5a20859",
+        "unpack.asc": "7071a57518afd6363875a73007387d9fb67ba8f78fac8f629d5df0921f6c2266"
+      }
+    },
+    "nominal": {
+      "decoded_first_mismatch": null,
+      "driver_diagnostics": [
+        "n131",
+        "n132",
+        "n133",
+        "n137",
+        "n138",
+        "n171",
+        "n172",
+        "n173",
+        "n231",
+        "n232",
+        "n233",
+        "n234",
+        "n235",
+        "pin_87"
+      ],
+      "fmax_MHz": {
+        "io_clk$SB_IO_IN_$glb_clk": {
+          "achieved": 162.0482940673828,
+          "constraint": 25
+        },
+        "sys_clk$SB_IO_IN_$glb_clk": {
+          "achieved": 153.3507080078125,
+          "constraint": 25
+        }
+      },
+      "hops": 1804,
+      "io_model_sha256": "ec00821e45b1b0589c8593ab91bd8c2406419e8d0f4666aba2dbd442af03f94c",
+      "mapped": {
+        "SB_CARRY": 18,
+        "SB_DFFE": 32,
+        "SB_DFFER": 36,
+        "SB_DFFES": 3,
+        "SB_DFFR": 38,
+        "SB_DFFS": 4,
+        "SB_IO": 1,
+        "SB_LUT4": 134
+      },
+      "missing_SB_GB": "rejected by coverage and Icarus",
+      "raw_first_mismatch": {
+        "actual": "x",
+        "expected": "0",
+        "phase": "P",
+        "pin": 88,
+        "signal": "sampled",
+        "step": 0
+      },
+      "readback": {
+        "CARRY": 25,
+        "FF": 113,
+        "LUT": 217,
+        "passthrough": [
+          "X12/Y10/lc6",
+          "X12/Y8/lc2",
+          "X12/Y8/lc6",
+          "X6/Y7/lc2",
+          "X7/Y8/lc2"
+        ]
+      },
+      "reexport_first_mismatch": {
+        "actual": "z",
+        "expected": "0",
+        "phase": "S",
+        "pin": 88,
+        "signal": "sampled",
+        "step": 7
+      },
+      "routed": {
+        "ICESTORM_LC": 212,
+        "SB_GB": 4,
+        "SB_IO": 23
+      },
+      "sha256": {
+        "BoardIo.xdl": "313d9942f3b1639379e91a042da065dcc6c40aba142a99bf8a5f00a320c46d98",
+        "Fifo2.xdl": "dafeb41f885ec6a387318d7bf14640c36a51f83739eae9854dcfa3d7d17d4638",
+        "Peripheral.xdl": "6e679679e6d352707ec0750da68072cdffa7c4f44b13bc54280c504bab56273f",
+        "UartTx.xdl": "dfabb6b2126681432898f6a453894c05f51890a94c3ee35f50c472bfb8bd441f",
+        "bench.sv": "d869acc167e888cc53ee5fb768c98e60fbe92efb0be0edd332eb564bd0bc3315",
+        "board.pcf": "65efa2376ea11c3046f5d31bf53586b77c273df0f021e91886e4799669dbe252",
+        "decoded.log": "e1ff53fb511c775478740062b4f281ea586ae5b2af435e89799648226051f84e",
+        "dut.sv": "4adab2eeb84b57fb2836f5a60fbc413922ecc90eaed0bac15c35f9599f6b9afb",
+        "events.jsonl": "2ab486d2e5da1f8ca5bdd199523e26c3f19ae66d47970e8445a1a0692562af61",
+        "pins.bin": "bd542f4f7fa091a6441ccb6295e0873562ef8ea61c40e54c1f87d3a37f33a862",
+        "pins.sv": "dd9ec2b31aa79c416a3bae79ab8b9c9cc32c14491a24d3ad09e8c4b0fe830b5f",
+        "socket.v": "b065ea9ab10147009a89773d1e0738c593e1dc640e54fd57e4facf09aa60e615",
+        "stimulus.txt": "287a5743ceeeee9768705b6c9d12a9176ec3077b0f7989c313126fdfd5a20859",
+        "unpack.asc": "073666f4f6a5d465aced12301a6cf956fec0d2c337388d3f7a7a6fa6a6dc4eab"
+      },
+      "trace_sha256": {
+        "decoded": "e1ff53fb511c775478740062b4f281ea586ae5b2af435e89799648226051f84e",
+        "mapped": "e1ff53fb511c775478740062b4f281ea586ae5b2af435e89799648226051f84e",
+        "routed": "e1ff53fb511c775478740062b4f281ea586ae5b2af435e89799648226051f84e",
+        "rtl": "e1ff53fb511c775478740062b4f281ea586ae5b2af435e89799648226051f84e"
+      },
+      "uart": {
+        "payload_hex": "52380a",
+        "starts": [
+          156,
+          656,
+          1156
+        ]
+      }
+    },
+    "swap": {
+      "decoded_first_mismatch": {
+        "actual": "0",
+        "expected": "1",
+        "phase": "S",
+        "pin": 94,
+        "signal": "done",
+        "step": 17
+      },
+      "driver_diagnostics": [
+        "n131",
+        "n132",
+        "n133",
+        "n137",
+        "n138",
+        "n171",
+        "n172",
+        "n173",
+        "n231",
+        "n232",
+        "n233",
+        "n234",
+        "n235",
+        "pin_87"
+      ],
+      "fmax_MHz": {
+        "io_clk$SB_IO_IN_$glb_clk": {
+          "achieved": 162.0482940673828,
+          "constraint": 25
+        },
+        "sys_clk$SB_IO_IN_$glb_clk": {
+          "achieved": 153.3507080078125,
+          "constraint": 25
+        }
+      },
+      "hops": 1805,
+      "mapped": {
+        "SB_CARRY": 18,
+        "SB_DFFE": 32,
+        "SB_DFFER": 36,
+        "SB_DFFES": 3,
+        "SB_DFFR": 38,
+        "SB_DFFS": 4,
+        "SB_IO": 1,
+        "SB_LUT4": 134
+      },
+      "readback": {
+        "CARRY": 25,
+        "FF": 113,
+        "LUT": 217,
+        "passthrough": [
+          "X12/Y10/lc1",
+          "X12/Y8/lc2",
+          "X12/Y8/lc6",
+          "X6/Y7/lc2",
+          "X7/Y8/lc2"
+        ]
+      },
+      "routed": {
+        "ICESTORM_LC": 212,
+        "SB_GB": 4,
+        "SB_IO": 23
+      },
+      "sha256": {
+        "BoardIo.xdl": "313d9942f3b1639379e91a042da065dcc6c40aba142a99bf8a5f00a320c46d98",
+        "Fifo2.xdl": "dafeb41f885ec6a387318d7bf14640c36a51f83739eae9854dcfa3d7d17d4638",
+        "Peripheral.xdl": "6e679679e6d352707ec0750da68072cdffa7c4f44b13bc54280c504bab56273f",
+        "UartTx.xdl": "dfabb6b2126681432898f6a453894c05f51890a94c3ee35f50c472bfb8bd441f",
+        "bench.sv": "d869acc167e888cc53ee5fb768c98e60fbe92efb0be0edd332eb564bd0bc3315",
+        "board.pcf": "08fd40b0e9d68e43b691c1f7f67cd586579d23a82149392932018d4f5fa0c9cd",
+        "decoded.log": "66dfc6ce9226a35a74f55ce19d45804f2257f45fb9c29ab3150e1da426352523",
+        "dut.sv": "4adab2eeb84b57fb2836f5a60fbc413922ecc90eaed0bac15c35f9599f6b9afb",
+        "events.jsonl": "2ab486d2e5da1f8ca5bdd199523e26c3f19ae66d47970e8445a1a0692562af61",
+        "pins.bin": "0f24196f3903d7761bececd21362a5a16df883f34ef884020fe13fdd149009f4",
+        "pins.sv": "dd9ec2b31aa79c416a3bae79ab8b9c9cc32c14491a24d3ad09e8c4b0fe830b5f",
+        "socket.v": "7d83da2527765c7fd528f8c0292d86ff04475699c65eebf9c2e427a3a04caff6",
+        "stimulus.txt": "287a5743ceeeee9768705b6c9d12a9176ec3077b0f7989c313126fdfd5a20859",
+        "unpack.asc": "d38c3aad941fab9bab018c96b68bc2a3912c429f189c8b7da28bfc058ea9c811"
+      }
+    }
+  },
+  "events": 5520,
+  "observations_per_view": 5522,
+  "seed": 41,
+  "steps": 1840,
+  "tools": {
+    "sha256": {
+      "cells_sim": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+      "compiler": "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb",
+      "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+      "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "versions": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  }
+}
