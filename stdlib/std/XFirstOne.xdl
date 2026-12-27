@@ -1,0 +1,9 @@
+// Clear the least significant one, then isolate the single bit that changed.
+module XFirstOne[W: pos = 8](
+    in req: uint[W], out selected: uint[W], out valid: bit, out multiple: bit
+) {
+    let rest = req & (req -% 1)
+    drive selected = req ^ rest
+    drive valid = req != 0
+    drive multiple = rest != 0
+}

@@ -1,0 +1,13 @@
+import std.bits as B
+
+module MaskedPick[W: pos = 8](
+    in prior: uint[W], in replacement: uint[W], in mask: uint[W],
+    out selected: uint[W], out valid: bit, out multiple: bit, out changed: bit
+) {
+    inst merged = B.XMaskMerge[W = W](prior = prior, replacement = replacement, mask = mask)
+    inst pick = B.XFirstOne[W = W](req = merged.merged)
+    drive selected = pick.selected
+    drive valid = pick.valid
+    drive multiple = pick.multiple
+    drive changed = merged.changed
+}

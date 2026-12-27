@@ -1,0 +1,21 @@
+import std.flow
+import std.storage
+
+// One explicit stage in front of a D-word FIFO. Report both occupancies.
+module StoredFifo[W: pos = 8, D: pos = 3](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W],
+    out staged: bit, out fifo_used: uint[bits(D)]
+) {
+    sync rising(clk) reset high(rst) {
+        inst slot = flow.XStored[W = W](clk = clk, rst = rst, valid_in = valid_in,
+            data_in = data_in, ready_out = queue.ready_in)
+        inst queue = storage.XFifo[W = W, D = D](clk = clk, rst = rst,
+            valid_in = slot.valid_out, data_in = slot.data_out, ready_out = ready_out)
+        drive ready_in = slot.ready_in
+        drive valid_out = queue.valid_out
+        drive data_out = queue.data_out
+        drive staged = slot.valid_out
+        drive fifo_used = queue.used
+    }
+}

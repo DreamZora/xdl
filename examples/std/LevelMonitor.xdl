@@ -1,0 +1,18 @@
+import std.cdc
+
+module LevelMonitor(
+    in clk_src: clock, in clk_dst: clock,
+    in rst_src: reset, in rst_dst_n: reset,
+    in data_in: bit @src, out held_out: bit @src, out seen_out: bit @dst
+) {
+    domain src = rising(clk_src) reset sync high(rst_src)
+    domain dst = falling(clk_dst) reset async_sync low(rst_dst_n)
+    sync src {
+        inst bridge = cdc.XLevelSync(clk_src = clk_src, clk_dst = clk_dst,
+            rst_src = rst_src, rst_dst_n = rst_dst_n, data_in = data_in)
+        drive held_out = bridge.held_out
+    }
+    sync dst {
+        drive seen_out = bridge.seen_out
+    }
+}
