@@ -2,9 +2,14 @@
 from collections import Counter
 import json
 
+from ..round3.scaling import ports
+from ..round3.scaling.hardware import compare
+from ..stage5.runner import edit
 from ..stage7a.runner import check_ports
 from ..stage8b.hardware.audit import direct, mapped, shape
 from ..stage8b.storage.oracle import Case
+from ..stage8b.system_hw.bench import bench
+from ..syntax.check import packed
 from ..syntax.verify_rtl import check_language, run, write_dut, yosys_read
 
 
@@ -29,6 +34,10 @@ def check_raw(case, module, target, initial):
             expected = {f"xdl$entries${i}": "0" * 8 for i in range(16)}
             if words != expected | {net: "0"}:
                 raise ValueError("wrong log image")
+            lanes = [bit for name in words for bit in module["netnames"][name]["bits"]]
+            flops = [c["connections"]["Q"][0] for c in cells.values() if c["type"] == "$_DFFE_PP_"]
+            if len(set(lanes)) != 129 or Counter(lanes) != Counter(flops):
+                raise ValueError("log image does not cover all enabled storage")
             return
         module = module | {"netnames": {n: v for n, v in module["netnames"].items() if n != net}}
     else:
@@ -70,5 +79,32 @@ def synthesize(work, case, target, text, initial):
     final = json.loads((work / "mapped.json").read_text())["modules"][case.top]
     inputs, outputs = case.ports
     check_ports(final, dict(clk=1, **inputs), outputs)
+    # Flattening the one Strip child can leave scope metadata without pins.
+    if case.top == "ScaleLog":
+        meta = [k for k, c in final["cells"].items() if c["type"] == "$scopeinfo"]
+        if len(meta) > 1 or any(final["cells"][k]["connections"] for k in meta):
+            raise ValueError("unexpected scope metadata")
+        for k in meta:
+            del final["cells"][k]
     return raw, dict(raw_cells=Counter(c["type"] for c in modules[case.top]["cells"].values()),
                      mapped=mapped(final))
+
+
+def replay_log(work, rows, raw, reference=None):
+    """The hierarchy has a port named data. Use the packed multi-port bench."""
+    io = ports(4, True)
+    inputs, text = bench(io, len(rows))
+    # The powered-up log now specifies history even before the first reset edge.
+    (work / "tb.v").write_text(edit(text, "if (i > 0) $display", "$display"))
+    (work / "pins.bin").write_text("".join(packed(inputs, r["inputs"]) + "\n" for r in rows))
+    for path in (raw, "mapped.v"):
+        mode = "-g2012" if path.endswith(".sv") else "-g2001"
+        run(work, "iverilog", mode, "-s", "tb", "-o", "sim", path, "tb.v")
+        actual = run(work, "vvp", "sim")
+        diff = compare(io, rows, actual)
+        if diff:
+            raise ValueError(f"{path}: {diff}")
+        if reference is not None:
+            diff = compare(io, reference, actual)
+            if diff != (4, "after", "history", "00001111", "00000111"):
+                raise ValueError(f"{path}: wrong first lost-lane difference {diff}")

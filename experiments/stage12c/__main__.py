@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..conv.quant import __main__ as quant
-from ..ram_defined import hardware as defined_hardware, ram as defined_ram
+from ..ram_defined import hardware as defined_hardware, log as defined_log, ram as defined_ram
 from ..round2.names import runner as names
 from ..round2.widths.hardware import checksum, ram_source, ram_vectors, inspect_unwritten
 from ..round3.scaling import ports, oracle
@@ -104,10 +104,16 @@ def quantizer(work, args, typed):
 
 def scaling(work, args, typed, width, log):
     files = files_for("typed" if typed else "explicit", width, log)
+    guarded = log and not args.historical_unwritten
+    if guarded:
+        files["ScaleLog.xdl"] = defined_log.source()
     command = project(work, files, width)
+    if guarded:
+        command += defined_log.images(work)
     io = ports(width, log)
     output = artifacts(work, args, command, typed)
-    rows = list(oracle.logged(args.quick) if log else oracle.strip(width, args.quick))
+    logged = defined_log.rows if guarded else oracle.logged
+    rows = list(logged(args.quick) if log else oracle.strip(width, args.quick))
     info = dict(samples=len(rows), sources={f: checksum(s) for f, s in files.items()},
                 outputs={t: checksum(v) for t, v in output.items()})
     if log:
@@ -124,7 +130,13 @@ def scaling(work, args, typed, width, log):
             for i, (line, row) in enumerate(zip(lines, rows, strict=True), 1):
                 _check(line, dict(sample=i, before=row["before"], after=row["after"]), f"{engine} sample {i}")
             info[engine] = checksum(result)
-    if not args.quick:
+    if guarded and not args.quick:
+        info["hardware"] = {}
+        for target in quant.TARGETS:
+            raw, cost = defined_hardware.synthesize(work, defined_log.case(), target, output[target], [0] * 16)
+            defined_hardware.replay_log(work, rows, raw)
+            info["hardware"][target] = cost
+    elif not args.quick:
         info["hardware"] = replay(work, io, rows, output)
     return info
 

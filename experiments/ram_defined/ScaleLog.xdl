@@ -1,0 +1,20 @@
+// Empty log on power-up. Preserve all entries on later resets.
+module ScaleLog(
+    in clk: clock, in rst: bit, in advance_in: bit, in sample: uint[8],
+    in mask: uint[8], in peek: uint[4],
+    out pending: bit, out location: uint[4], out data: uint[8], out history: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        ram entries: uint[8] depth 16 init EMPTY
+        ram seen: uint[1] depth 1 init COLD
+        port has_read = read_now(seen, 0)
+        port old = read_old(entries, peek, 1)
+        inst pipe = Strip(clk = clk, rst = rst, advance_in = advance_in, sample = sample)
+        write seen(0, 1, 1)
+        write entries(pipe.slot, pipe.code, pipe.sent, mask)
+        drive pending = pipe.sent
+        drive location = pipe.slot
+        drive data = pipe.code
+        drive history = has_read == 1 ? old : 0
+    }
+}
