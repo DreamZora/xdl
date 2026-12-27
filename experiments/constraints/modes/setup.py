@@ -1,6 +1,7 @@
 """Select Timing IR per mode and map the common implementation exactly once."""
 import json
 import shutil
+from time import perf_counter_ns
 
 from ...stage7d.measure import digest
 from ...stage10 import FORMATS
@@ -46,5 +47,9 @@ def prepare_project(root, compiler, libs, output):
         shutil.copyfile(lib, work / lib.name)
     views = libraries(work, target.device.config)
     report["liberty"] = {name: digest(lib) for name, lib in views.items()}
-    mapped = {fmt: map_design(work, fmt, views[TYP], base, target.primitive.config) for fmt in FORMATS}
-    return work, views, report, mapped
+    mapped, costs = {}, {}
+    for fmt in FORMATS:
+        started = perf_counter_ns()
+        mapped[fmt] = map_design(work, fmt, views[TYP], base, target.primitive.config)
+        costs[fmt] = dict(mapping_and_icarus_ns=perf_counter_ns()-started, sta_ns={})
+    return work, views, report, mapped, costs

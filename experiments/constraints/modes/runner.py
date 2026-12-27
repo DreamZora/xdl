@@ -15,7 +15,7 @@ from .measure import measure
 from .setup import prepare_project
 
 
-def analyze(work, views, report, fmt, mapping, output):
+def analyze(work, views, report, fmt, mapping, output, cost):
     runs, tables, summary, cross = {}, {}, {}, {}
     folder = work / fmt
     output.mkdir()
@@ -24,7 +24,7 @@ def analyze(work, views, report, fmt, mapping, output):
 
     def collect(mode, label, bindings, **opts):
         require(label not in runs, "stale label")
-        result, runs[label] = measure(folder, mapping, report, views, mode, label, bindings, **opts)
+        result, runs[label], cost["sta_ns"][label] = measure(folder, mapping, report, views, mode, label, bindings, **opts)
         return result
 
     for mode in LIMITS:
@@ -85,12 +85,12 @@ def main():
     tools = dict(compiler=digest(compiler), sta=version("sta", "-version"),
                  iverilog=version("iverilog", "-V"), yosys=version("yosys", "-V"),
                  abc=digest(Path(shutil.which("yosys-abc"))))
-    work, views, report, mapped = prepare_project(root, compiler, args.libs.resolve(), output)
+    work, views, report, mapped, costs = prepare_project(root, compiler, args.libs.resolve(), output)
     require(tools["sta"] == report["driver"]["sta_version"], "wrong OpenSTA version")
     report.update(stage="L2", clock="ideal", parasitics="none extracted", tools=tools)
     full = {}
     for fmt in FORMATS:
-        report[fmt], full[fmt] = analyze(work, views, report, fmt, mapped[fmt], output / fmt)
+        report[fmt], full[fmt] = analyze(work, views, report, fmt, mapped[fmt], output / fmt, costs[fmt])
         totals = report[fmt]["totals"]
         print(fmt, totals["observed"], "checks. Violations", totals["max"]["violations"],
               "max,", totals["min"]["violations"], "min.", flush=True)
@@ -98,6 +98,7 @@ def main():
     report["foreign_map"] = reject(lambda: read_log(
         work / "rtlil/speed-forward.log", report["v"]["runs"]["speed-forward"], mapped["v"]), "identity")
     require(digest(compiler) == tools["compiler"], "compiler changed")
+    record(root / "times.json", costs)
     record(output / "report.json", report)
     if args.compare:
         verify(HERE / "evidence", output)

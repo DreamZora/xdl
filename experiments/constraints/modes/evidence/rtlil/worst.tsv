@@ -1,0 +1,83 @@
+launch	capture	check	slack_fs	all_worst_views
+lhs[0]	left[0]	min	143923	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+lhs[0]	left[0]	max	571601	speed/slow_1p08V_125C
+left[0]	total[0]	min	184503	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[0]	total[0]	max	311400	speed/slow_1p08V_125C
+left[0]	total[1]	min	242066	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[0]	total[1]	max	118896	speed/slow_1p08V_125C
+left[0]	total[2]	min	322581	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[0]	total[2]	max	-225146	speed/slow_1p08V_125C
+left[0]	total[3]	min	412324	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[0]	total[3]	max	-462308	speed/slow_1p08V_125C
+left[0]	total[4]	min	409630	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[0]	total[4]	max	-466097	speed/slow_1p08V_125C
+lhs[1]	left[1]	min	143923	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+lhs[1]	left[1]	max	571601	speed/slow_1p08V_125C
+left[1]	total[1]	min	248161	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[1]	total[1]	max	53897	speed/slow_1p08V_125C
+left[1]	total[2]	min	301703	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[1]	total[2]	max	-106598	speed/slow_1p08V_125C
+left[1]	total[3]	min	379614	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[1]	total[3]	max	-343760	speed/slow_1p08V_125C
+left[1]	total[4]	min	388751	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[1]	total[4]	max	-347549	speed/slow_1p08V_125C
+lhs[2]	left[2]	min	143923	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+lhs[2]	left[2]	max	571601	speed/slow_1p08V_125C
+left[2]	total[2]	min	290883	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[2]	total[2]	max	25267	speed/slow_1p08V_125C
+left[2]	total[3]	min	301055	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[2]	total[3]	max	-138748	speed/slow_1p08V_125C
+left[2]	total[4]	min	309937	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[2]	total[4]	max	-79832	speed/slow_1p08V_125C
+lhs[3]	left[3]	min	143923	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+lhs[3]	left[3]	max	571601	speed/slow_1p08V_125C
+left[3]	total[3]	min	248161	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[3]	total[3]	max	52868	speed/slow_1p08V_125C
+left[3]	total[4]	min	219444	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+left[3]	total[4]	max	225588	speed/slow_1p08V_125C
+rhs[0]	right[0]	min	143923	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+rhs[0]	right[0]	max	571601	speed/slow_1p08V_125C
+right[0]	total[0]	min	187826	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[0]	total[0]	max	305562	speed/slow_1p08V_125C
+right[0]	total[1]	min	239380	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[0]	total[1]	max	122855	speed/slow_1p08V_125C
+right[0]	total[2]	min	319896	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[0]	total[2]	max	-221188	speed/slow_1p08V_125C
+right[0]	total[3]	min	409638	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[0]	total[3]	max	-458350	speed/slow_1p08V_125C
+right[0]	total[4]	min	406945	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[0]	total[4]	max	-462139	speed/slow_1p08V_125C
+rhs[1]	right[1]	min	143923	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+rhs[1]	right[1]	max	571601	speed/slow_1p08V_125C
+right[1]	total[1]	min	250913	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[1]	total[1]	max	45658	speed/slow_1p08V_125C
+right[1]	total[2]	min	298043	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[1]	total[2]	max	-120418	speed/slow_1p08V_125C
+right[1]	total[3]	min	379476	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[1]	total[3]	max	-357580	speed/slow_1p08V_125C
+right[1]	total[4]	min	385092	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[1]	total[4]	max	-361369	speed/slow_1p08V_125C
+rhs[2]	right[2]	min	143923	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+rhs[2]	right[2]	max	571601	speed/slow_1p08V_125C
+right[2]	total[2]	min	295451	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[2]	total[2]	max	33056	speed/slow_1p08V_125C
+right[2]	total[3]	min	299603	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[2]	total[3]	max	-150998	speed/slow_1p08V_125C
+right[2]	total[4]	min	306243	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[2]	total[4]	max	-92081	speed/slow_1p08V_125C
+rhs[3]	right[3]	min	143923	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+rhs[3]	right[3]	max	571601	speed/slow_1p08V_125C
+right[3]	total[3]	min	250913	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[3]	total[3]	max	44628	speed/slow_1p08V_125C
+right[3]	total[4]	min	215785	speed/fast_1p32V_m40C peripheral/fast_1p32V_m40C
+right[3]	total[4]	max	211768	speed/slow_1p08V_125C
+total[0]	sum[0]	min	-22299	peripheral/fast_1p32V_m40C
+total[0]	sum[0]	max	393235	speed/slow_1p08V_125C
+total[1]	sum[1]	min	-22299	peripheral/fast_1p32V_m40C
+total[1]	sum[1]	max	393235	speed/slow_1p08V_125C
+total[2]	sum[2]	min	-22299	peripheral/fast_1p32V_m40C
+total[2]	sum[2]	max	393235	speed/slow_1p08V_125C
+total[3]	sum[3]	min	-22299	peripheral/fast_1p32V_m40C
+total[3]	sum[3]	max	393235	speed/slow_1p08V_125C
+total[4]	sum[4]	min	-22299	peripheral/fast_1p32V_m40C
+total[4]	sum[4]	max	393235	speed/slow_1p08V_125C

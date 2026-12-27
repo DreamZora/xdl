@@ -2,6 +2,7 @@
 from decimal import Decimal
 import re
 from typing import NamedTuple
+from time import perf_counter_ns
 
 from ...project_manifest.__main__ import digest as identity
 from ...stage7d.measure import digest
@@ -120,10 +121,12 @@ def measure(folder, mapping, report, views, mode, label, bindings, *, omit=False
     token = identity([mode, mapping, contract, report["liberty"], bindings, digest(sdc), body])
     script = folder / f"{label}.tcl"
     script.write_text(f"set identity {token}\nputs \"BEGIN $identity\"\n"+body)
+    started = perf_counter_ns()
     data = run(folder, "sta", "-no_init", "-no_splash", "-exit", script.name, timeout=60)
+    elapsed = perf_counter_ns()-started
     log = folder / f"{label}.log"
     log.write_text(data)
     evidence = dict(token=token, sdc=digest(sdc), tcl=digest(script), log=digest(log),
                     bindings=bindings, mode=mode, queries=queries)
     tables = parse(data, token, mapping["aliases"], mode, bindings, queries)
-    return tables, evidence
+    return tables, evidence, elapsed

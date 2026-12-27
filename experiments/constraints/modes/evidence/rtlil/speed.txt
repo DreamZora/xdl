@@ -1,0 +1,32 @@
+CHECK g32/Q g44/D max
+OBSERVED g32/Q g44/D
+Startpoint: g32 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g44 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: slow_1p08V_125C
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g32/CLK (sg13g2_dfrbpq_1)
+   0.286949    0.286949 ^ g32/Q (sg13g2_dfrbpq_1)
+   0.181868    0.468817 v g15/Y (sg13g2_nand2_1)
+   0.300401    0.769218 ^ g20/Y (sg13g2_o21ai_1)
+   0.263992    1.033210 v g25/Y (sg13g2_a21oi_1)
+   0.196538    1.229747 ^ g31/Y (sg13g2_o21ai_1)
+   0.000183    1.229930 ^ g44/D (sg13g2_dfrbpq_1)
+               1.229930   data arrival time
+
+   1.000000    1.000000   clock clk (rise edge)
+   0.000000    1.000000   clock network delay (ideal)
+   0.000000    1.000000   clock reconvergence pessimism
+               1.000000 ^ g44/CLK (sg13g2_dfrbpq_1)
+  -0.236167    0.763833   library setup time
+               0.763833   data required time
+-----------------------------------------------------------------
+               0.763833   data required time
+              -1.229930   data arrival time
+-----------------------------------------------------------------
+              -0.466097   slack (VIOLATED)

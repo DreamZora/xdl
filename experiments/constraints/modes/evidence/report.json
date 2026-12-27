@@ -1,0 +1,2088 @@
+{
+  "clock": "ideal",
+  "driver": {
+    "input_transition_ns": "0.1",
+    "output_load_pf": "0.05",
+    "source_edges": [
+      "rising"
+    ],
+    "sta_version": "2.0.17"
+  },
+  "foreign_map": "wrong report identity",
+  "liberty": {
+    "fast_1p32V_m40C": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+    "slow_1p08V_125C": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+    "typ_1p20V_25C": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396"
+  },
+  "modes": {
+    "control": {
+      "budgets_ns": {
+        "lhs": [
+          "0.1",
+          "0.2"
+        ],
+        "rhs": [
+          "0.1",
+          "0.2"
+        ],
+        "sum": [
+          "-0.05",
+          "0.15"
+        ]
+      },
+      "netmap": "a26b76ad620c3e4d92b410d9b3221b0e3774d55980c95720adb39c543b049942",
+      "period_ns": 10,
+      "sdc": "a140cfb56245c88f44216134dbd1126e649aef80c5dd4a485080fd30e05af778",
+      "timing_files": [
+        {
+          "file": "p10.xdlt",
+          "sha256": "1a760d3f91df20e07da87f2d196714df975b05a115e84d82caeb584055546126"
+        },
+        {
+          "file": "ports.xdlt",
+          "sha256": "4f4d07734bd979fc211b2d4f09c8a63b72691cd4e6b6ba7e04494e5b38f45ce4"
+        }
+      ]
+    },
+    "peripheral": {
+      "budgets_ns": {
+        "lhs": [
+          "0.1",
+          "0.2"
+        ],
+        "rhs": [
+          "0.1",
+          "0.2"
+        ],
+        "sum": [
+          "-0.2",
+          "0.15"
+        ]
+      },
+      "netmap": "90504b9e263e88ba8b5c20d44e562730d64ba43dd9d93832fc98e0d21f1ac846",
+      "period_ns": 10,
+      "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+      "timing_files": [
+        {
+          "file": "p10.xdlt",
+          "sha256": "1a760d3f91df20e07da87f2d196714df975b05a115e84d82caeb584055546126"
+        },
+        {
+          "file": "peripheral.xdlt",
+          "sha256": "df7f2ce4a2d6bd241d1f662a4c838058a45fe77d37bd68165bb089c8c253b27b"
+        }
+      ]
+    },
+    "speed": {
+      "budgets_ns": {
+        "lhs": [
+          "0.1",
+          "0.2"
+        ],
+        "rhs": [
+          "0.1",
+          "0.2"
+        ],
+        "sum": [
+          "-0.05",
+          "0.15"
+        ]
+      },
+      "netmap": "a9c714eff1c9d49854e4a76bdf5e3ba2861ac951014dca70098203d06182fbaa",
+      "period_ns": 1,
+      "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+      "timing_files": [
+        {
+          "file": "p1.xdlt",
+          "sha256": "5eee664b17b340946272d7c5983133ee6f46e228b00ae9f542246b7892f61f36"
+        },
+        {
+          "file": "ports.xdlt",
+          "sha256": "4f4d07734bd979fc211b2d4f09c8a63b72691cd4e6b6ba7e04494e5b38f45ce4"
+        }
+      ]
+    }
+  },
+  "parasitics": "none extracted",
+  "project": {
+    "digests": {
+      "device": "b51a21a29af127882ccbba967dcd0c188a2a5d455e06fa12a0135d4b0abcced9",
+      "hardware": "c654e71451d9d0740078df1ac5f200453a45732a8bb86f2ff53a4c970b2b8500",
+      "primitive": "482614d043dff241b67fe84f3564d18f9de8224ae1b7f458a005a8e27372aad8",
+      "tests": "164c49965c137433ef91debafb3f5294ca549bd50236cf7f80ebca23179828fc",
+      "timing": "2e1b706ad41aae15218b81b32f224501c69f32044e11a492098a9e5393dd7f5f",
+      "toolchain": "97123ed16341b990887baa0d8f1573efc8a5c797366588daab54fb5b7b97fe26"
+    },
+    "libs": [],
+    "params": {},
+    "sha256": {
+      "PipeAdd.xdl": "6912fe9ca568472c3ea2655ebf74f0a08895cfc286287d12c882651a1f3f1723",
+      "cells.toml": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
+      "events.jsonl": "2440fe97589ffafb837a065b84036feb1a162391a3d011796f9f1c45d4157155",
+      "opensta.toml": "194ab341aba8330e9494fe8e1c768e1dab8eed8fe36ed796606016c2ad75502d",
+      "p1.xdlt": "5eee664b17b340946272d7c5983133ee6f46e228b00ae9f542246b7892f61f36",
+      "p10.xdlt": "1a760d3f91df20e07da87f2d196714df975b05a115e84d82caeb584055546126",
+      "ports.xdlt": "4f4d07734bd979fc211b2d4f09c8a63b72691cd4e6b6ba7e04494e5b38f45ce4",
+      "sg13g2.toml": "f85a5c83a9bd729c4d5b78ec7a5452bfbdaa19afe3463ca4dede64164f6516fb"
+    },
+    "source": "PipeAdd.xdl",
+    "target": {
+      "packages": {
+        "ihp-sg13g2": {
+          "config": {
+            "capacitance_unit": "pF",
+            "corners": [
+              "fast_1p32V_m40C",
+              "typ_1p20V_25C",
+              "slow_1p08V_125C"
+            ],
+            "map_corner": "typ_1p20V_25C",
+            "revision": "e73adb4045731ddec21634146d536380057f6a26",
+            "time_unit": "ns"
+          },
+          "files": {},
+          "kind": "device",
+          "libs": [],
+          "path": "sg13g2.toml",
+          "requires": {},
+          "sha256": "f85a5c83a9bd729c4d5b78ec7a5452bfbdaa19afe3463ca4dede64164f6516fb",
+          "version": "1.0.0"
+        },
+        "opensta": {
+          "config": {
+            "input_transition_ns": "0.1",
+            "output_load_pf": "0.05",
+            "source_edges": [
+              "rising"
+            ],
+            "sta_version": "2.0.17"
+          },
+          "files": {
+            "tight": {
+              "path": "p1.xdlt",
+              "sha256": "5eee664b17b340946272d7c5983133ee6f46e228b00ae9f542246b7892f61f36"
+            }
+          },
+          "kind": "toolchain",
+          "libs": [],
+          "path": "opensta.toml",
+          "requires": {},
+          "sha256": "194ab341aba8330e9494fe8e1c768e1dab8eed8fe36ed796606016c2ad75502d",
+          "version": "1.0.0"
+        },
+        "sg13g2-register": {
+          "config": {
+            "cell": "sg13g2_dfrbpq_1",
+            "clock": "CLK",
+            "data": "D",
+            "inactive": {
+              "RESET_B": "1"
+            },
+            "output": "Q"
+          },
+          "files": {},
+          "kind": "primitive",
+          "libs": [],
+          "path": "cells.toml",
+          "requires": {},
+          "sha256": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
+          "version": "1.0.0"
+        }
+      },
+      "schema": 1,
+      "selected": {
+        "device": "ihp-sg13g2",
+        "primitive": "sg13g2-register",
+        "toolchain": "opensta"
+      }
+    },
+    "tests": {
+      "events": "events.jsonl"
+    },
+    "timing": [
+      "p10.xdlt",
+      "ports.xdlt"
+    ],
+    "top": "PipeAdd"
+  },
+  "rtlil": {
+    "faults": {
+      "dropped_views": {
+        "observed": 328,
+        "rejected": "missing 164, first ('peripheral', 'fast_1p32V_m40C', 'left[0]', 'total[0]', 'max')",
+        "remaining_pairs_with_kind": 82,
+        "worst_fs": 62703
+      },
+      "duplicate": {
+        "count": 492,
+        "rejected": "duplicate: ('speed', 'typ_1p20V_25C', 'lhs[0]', 'left[0]', 'min')"
+      },
+      "missing_hold": {
+        "missing": [
+          "total[4]",
+          "sum[4]",
+          "min"
+        ],
+        "rejected": "missing 1, first ('peripheral', 'fast_1p32V_m40C', 'total[4]', 'sum[4]', 'min')",
+        "result": {
+          "max": {
+            "slack_fs": 9386134,
+            "ties": [
+              [
+                "right[0]",
+                "total[4]",
+                "max"
+              ]
+            ],
+            "violations": 0
+          },
+          "min": {
+            "slack_fs": -22299,
+            "ties": [
+              [
+                "total[0]",
+                "sum[0]",
+                "min"
+              ],
+              [
+                "total[1]",
+                "sum[1]",
+                "min"
+              ],
+              [
+                "total[2]",
+                "sum[2]",
+                "min"
+              ],
+              [
+                "total[3]",
+                "sum[3]",
+                "min"
+              ]
+            ],
+            "violations": 4
+          },
+          "observed": 81
+        }
+      },
+      "peripheral_swapped": {
+        "rejected": "native/single disagreement: peripheral fast_1p32V_m40C ('lhs[0]', 'left[0]', 'min')",
+        "same_worst_slacks": 82,
+        "violations": {
+          "fast_1p32V_m40C": 0,
+          "slow_1p08V_125C": 5,
+          "typ_1p20V_25C": 0
+        }
+      },
+      "speed_swapped": {
+        "rejected": "native/single disagreement: speed fast_1p32V_m40C ('lhs[0]', 'left[0]', 'min')",
+        "same_worst_slacks": 82,
+        "violations": {
+          "fast_1p32V_m40C": 16,
+          "slow_1p08V_125C": 0,
+          "typ_1p20V_25C": 0
+        }
+      },
+      "stale_mode": "wrong report identity",
+      "truncated": "wrong report identity",
+      "wrong_budget": {
+        "hidden": [
+          [
+            "total[0]",
+            "sum[0]",
+            "min"
+          ],
+          [
+            "total[1]",
+            "sum[1]",
+            "min"
+          ],
+          [
+            "total[2]",
+            "sum[2]",
+            "min"
+          ],
+          [
+            "total[3]",
+            "sum[3]",
+            "min"
+          ],
+          [
+            "total[4]",
+            "sum[4]",
+            "min"
+          ]
+        ],
+        "observed": 82,
+        "rejected": "wrong output budget: sum[0]"
+      }
+    },
+    "joint": {
+      "peripheral-forward": {
+        "matched": 246,
+        "without_corner": {
+          "fast_1p32V_m40C": 41,
+          "slow_1p08V_125C": 41
+        }
+      },
+      "peripheral-reverse": {
+        "matched": 246,
+        "without_corner": {
+          "fast_1p32V_m40C": 41,
+          "slow_1p08V_125C": 41
+        }
+      },
+      "speed-forward": {
+        "matched": 246,
+        "without_corner": {
+          "fast_1p32V_m40C": 41,
+          "slow_1p08V_125C": 41
+        }
+      },
+      "speed-reverse": {
+        "matched": 246,
+        "without_corner": {
+          "fast_1p32V_m40C": 41,
+          "slow_1p08V_125C": 41
+        }
+      }
+    },
+    "runs": {
+      "control-fast": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C"
+        },
+        "log": "f32f121b30bffcfbc61d065f48a22b359ad517d72134a0fafaea8161aa06296a",
+        "mode": "control",
+        "queries": [
+          "fast_1p32V_m40C"
+        ],
+        "sdc": "a140cfb56245c88f44216134dbd1126e649aef80c5dd4a485080fd30e05af778",
+        "tcl": "0ac624bec64d805c73d67159f6419b48da44f619f82b6f0640b69cfafb31599e",
+        "token": "d289307ae1c4d320e7204581030588bc339abe9feb2c2f5f8b1892e350d50543"
+      },
+      "control-slow": {
+        "bindings": {
+          "slow_1p08V_125C": "slow_1p08V_125C"
+        },
+        "log": "ca8b336a86726459029a8c42d388e517b78d9e4a26489cdb4f2a67258fb00de8",
+        "mode": "control",
+        "queries": [
+          "slow_1p08V_125C"
+        ],
+        "sdc": "a140cfb56245c88f44216134dbd1126e649aef80c5dd4a485080fd30e05af778",
+        "tcl": "b43ca2acaf08202dc709318788028d4c60ffff7fd19238ea08427f22fc4230c6",
+        "token": "27074918b907a951b1f8f95d43bd73ea3cbf0b87f6d96aa0ea5e775712f145f7"
+      },
+      "control-typ": {
+        "bindings": {
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "7b6986419d181f4d080fd4d04ec8e492e9f806c0096dbdb344d7dad171476317",
+        "mode": "control",
+        "queries": [
+          "typ_1p20V_25C"
+        ],
+        "sdc": "a140cfb56245c88f44216134dbd1126e649aef80c5dd4a485080fd30e05af778",
+        "tcl": "81cfd7fa7174ea56785b11ae0f2c28d434080b8a0d7e000c6f80af01e35472ef",
+        "token": "19fec693d3e31bcc3af6a178088f5c8b96c34a77fc427132acb798ed7cb6ab3d"
+      },
+      "missing_hold": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C"
+        },
+        "log": "32430fed3832030d1d1b7a350a20b89e7999c0d86b78d06932c35edb2de5fdf9",
+        "mode": "peripheral",
+        "queries": [
+          "fast_1p32V_m40C"
+        ],
+        "sdc": "ced789ddecea27720d88ed12346837df45612f8cda4568f353ff2ab92403466a",
+        "tcl": "5675ea3d139ed676eee7e7bdff6abc08963edb7080dc24dab53336d0667f8141",
+        "token": "018da1882da86c9762579280409eedc5a4c6b03e80cf76814b170293f93a39ec"
+      },
+      "peripheral-fast": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C"
+        },
+        "log": "8c6a968702c80a4b0b4882dd3db3efc70102629ea7c74482f6775ab64cf50959",
+        "mode": "peripheral",
+        "queries": [
+          "fast_1p32V_m40C"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "b305743010c1884f2636552be1f90c646b271074a3750914f333a46d1faf9fbe",
+        "token": "16a5534edbfe7cba2f233d9549607e0202826c914e70f80c9359d47965a72e27"
+      },
+      "peripheral-forward": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C",
+          "slow_1p08V_125C": "slow_1p08V_125C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "adfc92c799b48cce5e435da3bb140e4fd04c26eb52f5b171ad355e9e76b28c6a",
+        "mode": "peripheral",
+        "queries": [
+          "fast_1p32V_m40C",
+          "typ_1p20V_25C",
+          "slow_1p08V_125C",
+          "worst"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "87e34e8692b8d3f6f314e1e62cd1dc9ca0372267e608bfa2a380d3451c9d5e50",
+        "token": "97694a3d33b3cf8978d23a8ed629dd01dbaae3c15ccd8c81977a32c0f40fa07b"
+      },
+      "peripheral-reverse": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C",
+          "slow_1p08V_125C": "slow_1p08V_125C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "904fc16418d60e73a2747b87ea63347eea7b62ba903eb215df5a680517800ab7",
+        "mode": "peripheral",
+        "queries": [
+          "slow_1p08V_125C",
+          "typ_1p20V_25C",
+          "fast_1p32V_m40C",
+          "worst"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "017b4b7c5421927899be814e4879a0b9736eed32f360d7c730aec1859390b714",
+        "token": "029a8f80a6818034afc2f54431f354520f3108ccdcc4700b25392f56e6bd14e4"
+      },
+      "peripheral-slow": {
+        "bindings": {
+          "slow_1p08V_125C": "slow_1p08V_125C"
+        },
+        "log": "a6db0d399ae2ee7d82e2132cc045466d6923b64c5af8bcf5899b2ed1bb68e7c1",
+        "mode": "peripheral",
+        "queries": [
+          "slow_1p08V_125C"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "cec2863e75b2b30022a4298d0b09cd7778dc2f7fbe28f51df0e027575617224f",
+        "token": "3bfb6f2720a0088464cc52e7099603ea6676d7699e01b64d9c63c73a930bcfe3"
+      },
+      "peripheral-swapped": {
+        "bindings": {
+          "fast_1p32V_m40C": "slow_1p08V_125C",
+          "slow_1p08V_125C": "fast_1p32V_m40C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "47e0c27791161751444cbd59f38ea6376a19080bbcc4bad5402318c8bd6841e7",
+        "mode": "peripheral",
+        "queries": [
+          "fast_1p32V_m40C",
+          "typ_1p20V_25C",
+          "slow_1p08V_125C",
+          "worst"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "284a924836fa3aa7d29655339b6f0c6aed34ed48569663922e72afdea77e3656",
+        "token": "3e5ab586ae9545f617b04e8d0b07e43090877720146d6e5078b9c46070a4506e"
+      },
+      "peripheral-typ": {
+        "bindings": {
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "313136cbcbef51e3fd79f94bcdc66cf53a849afd85343701ce5a15955993a8dd",
+        "mode": "peripheral",
+        "queries": [
+          "typ_1p20V_25C"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "4e442385bc7bb9a82e74002af99c4bffd8d17a7558d7b0d288d915417462513e",
+        "token": "b70ba6aa789ec18cf6a223f3c2e12fe752419425fb10150aa48176ac394e4c7c"
+      },
+      "speed-fast": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C"
+        },
+        "log": "f858730681a0fd4043723e965f316aa5aa6930df32b00643c8647a97b47b2b24",
+        "mode": "speed",
+        "queries": [
+          "fast_1p32V_m40C"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "7c0a1078adf5cb107149d5323161e57cb8742899bb1807d92591e047ad18449a",
+        "token": "5802f9a275dbccb4d7142badceb42ea109b20738d0fa3d617166a1ae5077ba7a"
+      },
+      "speed-forward": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C",
+          "slow_1p08V_125C": "slow_1p08V_125C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "54602b942817e3291ec1153c156adce275d83b64d5d31c0a69fe54e4e6454da8",
+        "mode": "speed",
+        "queries": [
+          "fast_1p32V_m40C",
+          "typ_1p20V_25C",
+          "slow_1p08V_125C",
+          "worst"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "0c9d9382e2cf1bfb0ec313e2595a47f36b36761ba3d94423cb716efd7a6b68a3",
+        "token": "44d306b6f163eeb8631b828cda2bdec70de349fc5866c62e6fc3e5e77e77234d"
+      },
+      "speed-reverse": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C",
+          "slow_1p08V_125C": "slow_1p08V_125C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "70e11f6376f4d4355402fba1174bbfde299f5f5f591747de16a4c4db5314e403",
+        "mode": "speed",
+        "queries": [
+          "slow_1p08V_125C",
+          "typ_1p20V_25C",
+          "fast_1p32V_m40C",
+          "worst"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "8e810f31e8b9929c00d2bbb305c6c8647e0aa45920a54d1f581edcf6276f2779",
+        "token": "9e12fb5e3c1d2464d5381cb744b8a10cff4e3c4ee26389daf22ef943f0bb260e"
+      },
+      "speed-slow": {
+        "bindings": {
+          "slow_1p08V_125C": "slow_1p08V_125C"
+        },
+        "log": "105b8aed13e2ffb301c5e210fa9be1cbf0dcc702128693517fb17fd9d55b6372",
+        "mode": "speed",
+        "queries": [
+          "slow_1p08V_125C"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "908a53de71d835539cbb2c6b5071630ccb372ffac99b5cffcf721125808a1ba2",
+        "token": "c2156972c597f6002d7873b8a95725a1001682865fd2a59793272ff94ddf763b"
+      },
+      "speed-swapped": {
+        "bindings": {
+          "fast_1p32V_m40C": "slow_1p08V_125C",
+          "slow_1p08V_125C": "fast_1p32V_m40C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "a50358d252eefe73ce8a21d60979bddae2bb0de14bda1cc0594863840302812f",
+        "mode": "speed",
+        "queries": [
+          "fast_1p32V_m40C",
+          "typ_1p20V_25C",
+          "slow_1p08V_125C",
+          "worst"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "2c4cf42f730fecfed3cf2737bb9eb65f570438302775f109ba3123458a2c878f",
+        "token": "8e0b7bb41a587a4e2c6f12eabbfd2c127698d018487c502dd6df2dda4f30bdc2"
+      },
+      "speed-typ": {
+        "bindings": {
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "aadb802f605c3b7b5276e26e11809377ffdde1e3b80408692d7020c92498f690",
+        "mode": "speed",
+        "queries": [
+          "typ_1p20V_25C"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "cc737fbe1e1294a2185bad09724df8ffac8bc696b73cc85fb25387d8271ab2ae",
+        "token": "d9ee60efa48baa89f7f3f3cb91557fea59cc75aca2f47300219a19cd3c9b4892"
+      },
+      "wrong_budget": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C"
+        },
+        "log": "c74ffcf7d7130dbdd710273c721aa39b063799f74df384a48f0ad1c8d7727b1f",
+        "mode": "control",
+        "queries": [
+          "fast_1p32V_m40C"
+        ],
+        "sdc": "a140cfb56245c88f44216134dbd1126e649aef80c5dd4a485080fd30e05af778",
+        "tcl": "087e6c47017529c33d87bf0b6df6be2808ee1eb3df1088d90cdb5b154c8ebdb9",
+        "token": "cf7d2a97f91aee2b846cc50d056037634d7ca41d6d18028baaf8b15674e918e6"
+      }
+    },
+    "summary": {
+      "control-fast": {
+        "max": {
+          "slack_fs": 9386134,
+          "ties": [
+            [
+              "right[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 127701,
+          "ties": [
+            [
+              "total[0]",
+              "sum[0]",
+              "min"
+            ],
+            [
+              "total[1]",
+              "sum[1]",
+              "min"
+            ],
+            [
+              "total[2]",
+              "sum[2]",
+              "min"
+            ],
+            [
+              "total[3]",
+              "sum[3]",
+              "min"
+            ],
+            [
+              "total[4]",
+              "sum[4]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "control-slow": {
+        "max": {
+          "slack_fs": 8533904,
+          "ties": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 187212,
+          "ties": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "control-typ": {
+        "max": {
+          "slack_fs": 9073384,
+          "ties": [
+            [
+              "left[0]",
+              "total[3]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 164045,
+          "ties": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "peripheral-fast": {
+        "max": {
+          "slack_fs": 9386134,
+          "ties": [
+            [
+              "right[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": -22299,
+          "ties": [
+            [
+              "total[0]",
+              "sum[0]",
+              "min"
+            ],
+            [
+              "total[1]",
+              "sum[1]",
+              "min"
+            ],
+            [
+              "total[2]",
+              "sum[2]",
+              "min"
+            ],
+            [
+              "total[3]",
+              "sum[3]",
+              "min"
+            ],
+            [
+              "total[4]",
+              "sum[4]",
+              "min"
+            ]
+          ],
+          "violations": 5
+        },
+        "observed": 82
+      },
+      "peripheral-slow": {
+        "max": {
+          "slack_fs": 8533904,
+          "ties": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 187212,
+          "ties": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "peripheral-typ": {
+        "max": {
+          "slack_fs": 9073384,
+          "ties": [
+            [
+              "left[0]",
+              "total[3]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 62703,
+          "ties": [
+            [
+              "total[0]",
+              "sum[0]",
+              "min"
+            ],
+            [
+              "total[1]",
+              "sum[1]",
+              "min"
+            ],
+            [
+              "total[2]",
+              "sum[2]",
+              "min"
+            ],
+            [
+              "total[3]",
+              "sum[3]",
+              "min"
+            ],
+            [
+              "total[4]",
+              "sum[4]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "speed-fast": {
+        "max": {
+          "slack_fs": 386134,
+          "ties": [
+            [
+              "right[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 127701,
+          "ties": [
+            [
+              "total[0]",
+              "sum[0]",
+              "min"
+            ],
+            [
+              "total[1]",
+              "sum[1]",
+              "min"
+            ],
+            [
+              "total[2]",
+              "sum[2]",
+              "min"
+            ],
+            [
+              "total[3]",
+              "sum[3]",
+              "min"
+            ],
+            [
+              "total[4]",
+              "sum[4]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "speed-slow": {
+        "max": {
+          "slack_fs": -466097,
+          "ties": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 16
+        },
+        "min": {
+          "slack_fs": 187212,
+          "ties": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "speed-typ": {
+        "max": {
+          "slack_fs": 73383,
+          "ties": [
+            [
+              "left[0]",
+              "total[3]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 164045,
+          "ties": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      }
+    },
+    "totals": {
+      "max": {
+        "slack_fs": -466097,
+        "ties": [
+          [
+            "speed",
+            "slow_1p08V_125C",
+            "left[0]",
+            "total[4]",
+            "max"
+          ]
+        ],
+        "violations": 16
+      },
+      "min": {
+        "slack_fs": -22299,
+        "ties": [
+          [
+            "peripheral",
+            "fast_1p32V_m40C",
+            "total[0]",
+            "sum[0]",
+            "min"
+          ],
+          [
+            "peripheral",
+            "fast_1p32V_m40C",
+            "total[1]",
+            "sum[1]",
+            "min"
+          ],
+          [
+            "peripheral",
+            "fast_1p32V_m40C",
+            "total[2]",
+            "sum[2]",
+            "min"
+          ],
+          [
+            "peripheral",
+            "fast_1p32V_m40C",
+            "total[3]",
+            "sum[3]",
+            "min"
+          ],
+          [
+            "peripheral",
+            "fast_1p32V_m40C",
+            "total[4]",
+            "sum[4]",
+            "min"
+          ]
+        ],
+        "violations": 5
+      },
+      "observed": 492,
+      "tied": 36
+    }
+  },
+  "stage": "L2",
+  "tools": {
+    "abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a",
+    "compiler": "f2d7b7610a292481ce298ca21efb0b816a9177f5449e1ff3d573a0d231c98b6e",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "sta": "2.0.17",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "v": {
+    "faults": {
+      "dropped_views": {
+        "observed": 328,
+        "rejected": "missing 164, first ('peripheral', 'fast_1p32V_m40C', 'left[0]', 'total[0]', 'max')",
+        "remaining_pairs_with_kind": 82,
+        "worst_fs": 62703
+      },
+      "duplicate": {
+        "count": 492,
+        "rejected": "duplicate: ('speed', 'typ_1p20V_25C', 'lhs[0]', 'left[0]', 'min')"
+      },
+      "missing_hold": {
+        "missing": [
+          "total[4]",
+          "sum[4]",
+          "min"
+        ],
+        "rejected": "missing 1, first ('peripheral', 'fast_1p32V_m40C', 'total[4]', 'sum[4]', 'min')",
+        "result": {
+          "max": {
+            "slack_fs": 9386134,
+            "ties": [
+              [
+                "right[0]",
+                "total[4]",
+                "max"
+              ]
+            ],
+            "violations": 0
+          },
+          "min": {
+            "slack_fs": -22299,
+            "ties": [
+              [
+                "total[0]",
+                "sum[0]",
+                "min"
+              ],
+              [
+                "total[1]",
+                "sum[1]",
+                "min"
+              ],
+              [
+                "total[2]",
+                "sum[2]",
+                "min"
+              ],
+              [
+                "total[3]",
+                "sum[3]",
+                "min"
+              ]
+            ],
+            "violations": 4
+          },
+          "observed": 81
+        }
+      },
+      "peripheral_swapped": {
+        "rejected": "native/single disagreement: peripheral fast_1p32V_m40C ('lhs[0]', 'left[0]', 'min')",
+        "same_worst_slacks": 82,
+        "violations": {
+          "fast_1p32V_m40C": 0,
+          "slow_1p08V_125C": 5,
+          "typ_1p20V_25C": 0
+        }
+      },
+      "speed_swapped": {
+        "rejected": "native/single disagreement: speed fast_1p32V_m40C ('lhs[0]', 'left[0]', 'min')",
+        "same_worst_slacks": 82,
+        "violations": {
+          "fast_1p32V_m40C": 16,
+          "slow_1p08V_125C": 0,
+          "typ_1p20V_25C": 0
+        }
+      },
+      "stale_mode": "wrong report identity",
+      "truncated": "wrong report identity",
+      "wrong_budget": {
+        "hidden": [
+          [
+            "total[0]",
+            "sum[0]",
+            "min"
+          ],
+          [
+            "total[1]",
+            "sum[1]",
+            "min"
+          ],
+          [
+            "total[2]",
+            "sum[2]",
+            "min"
+          ],
+          [
+            "total[3]",
+            "sum[3]",
+            "min"
+          ],
+          [
+            "total[4]",
+            "sum[4]",
+            "min"
+          ]
+        ],
+        "observed": 82,
+        "rejected": "wrong output budget: sum[0]"
+      }
+    },
+    "joint": {
+      "peripheral-forward": {
+        "matched": 246,
+        "without_corner": {
+          "fast_1p32V_m40C": 41,
+          "slow_1p08V_125C": 41
+        }
+      },
+      "peripheral-reverse": {
+        "matched": 246,
+        "without_corner": {
+          "fast_1p32V_m40C": 41,
+          "slow_1p08V_125C": 41
+        }
+      },
+      "speed-forward": {
+        "matched": 246,
+        "without_corner": {
+          "fast_1p32V_m40C": 41,
+          "slow_1p08V_125C": 41
+        }
+      },
+      "speed-reverse": {
+        "matched": 246,
+        "without_corner": {
+          "fast_1p32V_m40C": 41,
+          "slow_1p08V_125C": 41
+        }
+      }
+    },
+    "runs": {
+      "control-fast": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C"
+        },
+        "log": "b37e1e07840197bc190a7363c70ed6f4dd7055061884fd6b3ee445b54b2490b6",
+        "mode": "control",
+        "queries": [
+          "fast_1p32V_m40C"
+        ],
+        "sdc": "a140cfb56245c88f44216134dbd1126e649aef80c5dd4a485080fd30e05af778",
+        "tcl": "98ef52d2c103233b2b1fa9d6b6a37447edd3121c601e90f44f69a24d0e88cb02",
+        "token": "9e354b07dc6d4a1bfa625fb4d3d540584209beda2deca178b56f2105b57f8e0c"
+      },
+      "control-slow": {
+        "bindings": {
+          "slow_1p08V_125C": "slow_1p08V_125C"
+        },
+        "log": "8c7057e2b750a190ef81cdbd33fd0dd29b95f1e13215009db26d37608299c87a",
+        "mode": "control",
+        "queries": [
+          "slow_1p08V_125C"
+        ],
+        "sdc": "a140cfb56245c88f44216134dbd1126e649aef80c5dd4a485080fd30e05af778",
+        "tcl": "ea36cd330188832f0fe2886fdbe8dc430430836c5dfb8bfad26ad7792613e6ef",
+        "token": "7121c54db874315023f7d67518f7db4f23e20a3b87e157e2cfebc1d3094f57f6"
+      },
+      "control-typ": {
+        "bindings": {
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "6b14333a2544ba24e2465d5ef976aff47d2f0378998d26aab0383c32b1168ed7",
+        "mode": "control",
+        "queries": [
+          "typ_1p20V_25C"
+        ],
+        "sdc": "a140cfb56245c88f44216134dbd1126e649aef80c5dd4a485080fd30e05af778",
+        "tcl": "53e84f57014c5cc938553bf81a221b260ab3c19089e9ffe30f786338efc4236f",
+        "token": "42c517cc304a4b9b9ab444924674217d630e9aac571e742e022ff6ab190e7ae1"
+      },
+      "missing_hold": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C"
+        },
+        "log": "de154e14a1c83d3ff89f6d8d4a4875ce9f02f0f52c51bed7919438157431d12c",
+        "mode": "peripheral",
+        "queries": [
+          "fast_1p32V_m40C"
+        ],
+        "sdc": "ced789ddecea27720d88ed12346837df45612f8cda4568f353ff2ab92403466a",
+        "tcl": "fc1e87022d72b1e4eba998c7c18af5e2352203a9897a5a7acba46b7ac1963c26",
+        "token": "d2ed6954930d379271bfc765cfb7b03ab5859f35485abd5dc22fb6881a093a38"
+      },
+      "peripheral-fast": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C"
+        },
+        "log": "9f53ef22874179026f0d6a673bf423cd1f6dddc0a79fda892996854ea9b06bf3",
+        "mode": "peripheral",
+        "queries": [
+          "fast_1p32V_m40C"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "e8366d2d31f8e81821c61d42325ed5370b9868675da535b232e567616133a6f3",
+        "token": "cd3cb263db28b6306b0d4a8abebfe33c51a963791c33e4da264c024d49232403"
+      },
+      "peripheral-forward": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C",
+          "slow_1p08V_125C": "slow_1p08V_125C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "007cdbc1b3a8c8e662c062b86e0369223385cdd79744b4afcab6260bfae09b31",
+        "mode": "peripheral",
+        "queries": [
+          "fast_1p32V_m40C",
+          "typ_1p20V_25C",
+          "slow_1p08V_125C",
+          "worst"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "122be9fc44a2507aeb132c756cbe739e681bcfde1e9d4950199f507659229d14",
+        "token": "6877cd304146300506dc988d84d0e2925d3e25402e84a8201d47d1c4d8ff93f7"
+      },
+      "peripheral-reverse": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C",
+          "slow_1p08V_125C": "slow_1p08V_125C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "151787e3ac56b6cf83096b8140154512cc88d181099eeb91b9f26bc0e5937e2d",
+        "mode": "peripheral",
+        "queries": [
+          "slow_1p08V_125C",
+          "typ_1p20V_25C",
+          "fast_1p32V_m40C",
+          "worst"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "1b5feff82d316695534eb91b1419b3dacc65b5b1de84181655faa1bd59528a53",
+        "token": "d92b7c85ede15696406f955ccc16dae7c3d9bde84a32bf2227b9f00b666be087"
+      },
+      "peripheral-slow": {
+        "bindings": {
+          "slow_1p08V_125C": "slow_1p08V_125C"
+        },
+        "log": "853c3e7640d28f3f00d6ee3a7a61f0988881287b7cc940098a4897263317ffdf",
+        "mode": "peripheral",
+        "queries": [
+          "slow_1p08V_125C"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "66ddc7d8c1d59930e73edb431bfda1760edad4b826c827eb54033778becf5be2",
+        "token": "70373fe33ee0c83e9f5ad66fb9951af44d7d9cb1e5bbe0e165677984cf715035"
+      },
+      "peripheral-swapped": {
+        "bindings": {
+          "fast_1p32V_m40C": "slow_1p08V_125C",
+          "slow_1p08V_125C": "fast_1p32V_m40C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "2ca4a11bb91cc598881d3ac4ac1d873eb1ab95edf109b4a1fd86caf555a1185e",
+        "mode": "peripheral",
+        "queries": [
+          "fast_1p32V_m40C",
+          "typ_1p20V_25C",
+          "slow_1p08V_125C",
+          "worst"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "dd26fe0647e7be0f17cba27a0552ac70fcc00da683aac98414af0726ae2bec78",
+        "token": "df2ad6f443da125281aac50637313a52ffb489abc70d92973590f406e7e1f366"
+      },
+      "peripheral-typ": {
+        "bindings": {
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "65dd2d6a38214ec06c00e95749f30ae4f2db544c3883e2766a1e75a82632f69e",
+        "mode": "peripheral",
+        "queries": [
+          "typ_1p20V_25C"
+        ],
+        "sdc": "ccdb9a4f08b2b66a8ddbbc730b66d3d4b6f1cd1a14b467451346d6888d100f97",
+        "tcl": "bbd10c13cbb45b61951e495a2d651b2ec346fda111bfa6f8ef7d58efade41df9",
+        "token": "49a41fc98a24e37025aa2fcf1914a88bc4a57ffb2161ea8c6d2daa8d4d83f47d"
+      },
+      "speed-fast": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C"
+        },
+        "log": "4e5356473f317841560c0ef25688656ad7a0e5be2f47cd6309a70b2cb6c7d14c",
+        "mode": "speed",
+        "queries": [
+          "fast_1p32V_m40C"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "e3ac9bdeb57d4b79d4bb0473fbd93542f96c6ca77dbdce266a8a6ecb1d8e3dfa",
+        "token": "b11ac792b1e0e2fd4226615810dd32179c96a05e5e87671ea21cf9976bd7e58a"
+      },
+      "speed-forward": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C",
+          "slow_1p08V_125C": "slow_1p08V_125C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "7935158beffe141e4a324c385299ad101778c3cbd75e8a76563aef29d28c645b",
+        "mode": "speed",
+        "queries": [
+          "fast_1p32V_m40C",
+          "typ_1p20V_25C",
+          "slow_1p08V_125C",
+          "worst"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "843c942b9e455427c794f5d89943cb6adb6aefdaba5948c86cd9cf6369efe15a",
+        "token": "34f6ac7d8ba8ef6a0da82052a63aa8052f62b308dfc70a203168f3a74a7586fe"
+      },
+      "speed-reverse": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C",
+          "slow_1p08V_125C": "slow_1p08V_125C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "5359f5286b5908672f2c85f55cea740f7db0cf2481acdd1c11bd73260bc85e56",
+        "mode": "speed",
+        "queries": [
+          "slow_1p08V_125C",
+          "typ_1p20V_25C",
+          "fast_1p32V_m40C",
+          "worst"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "04cbf4052fcca8f605d48c44d926874f5951f19b7324f8ce82b79487e128a4fa",
+        "token": "38f52cf1e7d37fe675a428a51a6227d64f244830cf5910b0ecad9e83e996b95c"
+      },
+      "speed-slow": {
+        "bindings": {
+          "slow_1p08V_125C": "slow_1p08V_125C"
+        },
+        "log": "89bf1803225949bb42565b5da80afa68f7863b73ae43be0985391a2ef0be4b8d",
+        "mode": "speed",
+        "queries": [
+          "slow_1p08V_125C"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "b707c7246234f3b185bc0183cdfcb8bb5025002304b622fb1bb0dd7ff98cde1b",
+        "token": "c4dccfa47866463807fb69a148557d00065627ce619803a8acdf1f297ec7209d"
+      },
+      "speed-swapped": {
+        "bindings": {
+          "fast_1p32V_m40C": "slow_1p08V_125C",
+          "slow_1p08V_125C": "fast_1p32V_m40C",
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "08a4085e7f6719c8b17a094254734cb7fc7b6c2f0b8abe72d621eb7572315302",
+        "mode": "speed",
+        "queries": [
+          "fast_1p32V_m40C",
+          "typ_1p20V_25C",
+          "slow_1p08V_125C",
+          "worst"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "37a3f41f180b4e62ead872a551a1152f86d11bf77512d3361c24f1094c0acfd6",
+        "token": "0d85ab2a45dd563dc0839caab60cbf68a1ae41e24ddabbb7c47a64af591db2d8"
+      },
+      "speed-typ": {
+        "bindings": {
+          "typ_1p20V_25C": "typ_1p20V_25C"
+        },
+        "log": "566bc2b531e12e4a75d71c64e4eadd4d166a6bb8248ccc86a458dc1e005dcb4d",
+        "mode": "speed",
+        "queries": [
+          "typ_1p20V_25C"
+        ],
+        "sdc": "96f3208d7c25abad8814f462195dca9a55af7a67af567a02ceaf22d7c6bdd441",
+        "tcl": "8a796f85018ae3d0464a0252058d8db200b2b9ebcd1b10565ac7a3768f101022",
+        "token": "f35c44ad39b4e801ddf5134a4769dd562802dc685d838e6f46d6fc5f2c04a13c"
+      },
+      "wrong_budget": {
+        "bindings": {
+          "fast_1p32V_m40C": "fast_1p32V_m40C"
+        },
+        "log": "a97ddd34c2f040087a4bb104d7408bcff23e223d2524b4c755958e5577e60a59",
+        "mode": "control",
+        "queries": [
+          "fast_1p32V_m40C"
+        ],
+        "sdc": "a140cfb56245c88f44216134dbd1126e649aef80c5dd4a485080fd30e05af778",
+        "tcl": "a1ff6d8d966117068e277f9cbb528284a1ed513304a23d4a909ceb8c994417ed",
+        "token": "d6ce631677db9165eab0fe6a9f73d0f08a536f2de735a40d5a18eb0b93d34bf3"
+      }
+    },
+    "summary": {
+      "control-fast": {
+        "max": {
+          "slack_fs": 9386134,
+          "ties": [
+            [
+              "right[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 127701,
+          "ties": [
+            [
+              "total[0]",
+              "sum[0]",
+              "min"
+            ],
+            [
+              "total[1]",
+              "sum[1]",
+              "min"
+            ],
+            [
+              "total[2]",
+              "sum[2]",
+              "min"
+            ],
+            [
+              "total[3]",
+              "sum[3]",
+              "min"
+            ],
+            [
+              "total[4]",
+              "sum[4]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "control-slow": {
+        "max": {
+          "slack_fs": 8533904,
+          "ties": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 187212,
+          "ties": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "control-typ": {
+        "max": {
+          "slack_fs": 9073384,
+          "ties": [
+            [
+              "left[0]",
+              "total[3]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 164045,
+          "ties": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "peripheral-fast": {
+        "max": {
+          "slack_fs": 9386134,
+          "ties": [
+            [
+              "right[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": -22299,
+          "ties": [
+            [
+              "total[0]",
+              "sum[0]",
+              "min"
+            ],
+            [
+              "total[1]",
+              "sum[1]",
+              "min"
+            ],
+            [
+              "total[2]",
+              "sum[2]",
+              "min"
+            ],
+            [
+              "total[3]",
+              "sum[3]",
+              "min"
+            ],
+            [
+              "total[4]",
+              "sum[4]",
+              "min"
+            ]
+          ],
+          "violations": 5
+        },
+        "observed": 82
+      },
+      "peripheral-slow": {
+        "max": {
+          "slack_fs": 8533904,
+          "ties": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 187212,
+          "ties": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "peripheral-typ": {
+        "max": {
+          "slack_fs": 9073384,
+          "ties": [
+            [
+              "left[0]",
+              "total[3]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 62703,
+          "ties": [
+            [
+              "total[0]",
+              "sum[0]",
+              "min"
+            ],
+            [
+              "total[1]",
+              "sum[1]",
+              "min"
+            ],
+            [
+              "total[2]",
+              "sum[2]",
+              "min"
+            ],
+            [
+              "total[3]",
+              "sum[3]",
+              "min"
+            ],
+            [
+              "total[4]",
+              "sum[4]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "speed-fast": {
+        "max": {
+          "slack_fs": 386134,
+          "ties": [
+            [
+              "right[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 127701,
+          "ties": [
+            [
+              "total[0]",
+              "sum[0]",
+              "min"
+            ],
+            [
+              "total[1]",
+              "sum[1]",
+              "min"
+            ],
+            [
+              "total[2]",
+              "sum[2]",
+              "min"
+            ],
+            [
+              "total[3]",
+              "sum[3]",
+              "min"
+            ],
+            [
+              "total[4]",
+              "sum[4]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "speed-slow": {
+        "max": {
+          "slack_fs": -466097,
+          "ties": [
+            [
+              "left[0]",
+              "total[4]",
+              "max"
+            ]
+          ],
+          "violations": 16
+        },
+        "min": {
+          "slack_fs": 187212,
+          "ties": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      },
+      "speed-typ": {
+        "max": {
+          "slack_fs": 73383,
+          "ties": [
+            [
+              "left[0]",
+              "total[3]",
+              "max"
+            ]
+          ],
+          "violations": 0
+        },
+        "min": {
+          "slack_fs": 164045,
+          "ties": [
+            [
+              "lhs[0]",
+              "left[0]",
+              "min"
+            ],
+            [
+              "lhs[1]",
+              "left[1]",
+              "min"
+            ],
+            [
+              "lhs[2]",
+              "left[2]",
+              "min"
+            ],
+            [
+              "lhs[3]",
+              "left[3]",
+              "min"
+            ],
+            [
+              "rhs[0]",
+              "right[0]",
+              "min"
+            ],
+            [
+              "rhs[1]",
+              "right[1]",
+              "min"
+            ],
+            [
+              "rhs[2]",
+              "right[2]",
+              "min"
+            ],
+            [
+              "rhs[3]",
+              "right[3]",
+              "min"
+            ]
+          ],
+          "violations": 0
+        },
+        "observed": 82
+      }
+    },
+    "totals": {
+      "max": {
+        "slack_fs": -466097,
+        "ties": [
+          [
+            "speed",
+            "slow_1p08V_125C",
+            "left[0]",
+            "total[4]",
+            "max"
+          ]
+        ],
+        "violations": 16
+      },
+      "min": {
+        "slack_fs": -22299,
+        "ties": [
+          [
+            "peripheral",
+            "fast_1p32V_m40C",
+            "total[0]",
+            "sum[0]",
+            "min"
+          ],
+          [
+            "peripheral",
+            "fast_1p32V_m40C",
+            "total[1]",
+            "sum[1]",
+            "min"
+          ],
+          [
+            "peripheral",
+            "fast_1p32V_m40C",
+            "total[2]",
+            "sum[2]",
+            "min"
+          ],
+          [
+            "peripheral",
+            "fast_1p32V_m40C",
+            "total[3]",
+            "sum[3]",
+            "min"
+          ],
+          [
+            "peripheral",
+            "fast_1p32V_m40C",
+            "total[4]",
+            "sum[4]",
+            "min"
+          ]
+        ],
+        "violations": 5
+      },
+      "observed": 492,
+      "tied": 36
+    }
+  }
+}

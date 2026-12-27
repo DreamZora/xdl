@@ -1,0 +1,27 @@
+CHECK g41/Q sum[0] min
+OBSERVED g41/Q sum[0]
+Startpoint: g41 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: sum[0] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+Corner: fast_1p32V_m40C
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g41/CLK (sg13g2_dfrbpq_1)
+   0.177596    0.177596 v g41/Q (sg13g2_dfrbpq_1)
+   0.000105    0.177701 v sum[0] (out)
+               0.177701   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000   clock reconvergence pessimism
+   0.200000    0.200000   output external delay
+               0.200000   data required time
+-----------------------------------------------------------------
+               0.200000   data required time
+              -0.177701   data arrival time
+-----------------------------------------------------------------
+              -0.022299   slack (VIOLATED)

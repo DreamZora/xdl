@@ -1,0 +1,46 @@
+{
+  "rtlil": {
+    "mapping_and_icarus_ns": 695423848,
+    "sta_ns": {
+      "control-fast": 307222256,
+      "control-slow": 200768087,
+      "control-typ": 297483161,
+      "missing_hold": 325147372,
+      "peripheral-fast": 172416866,
+      "peripheral-forward": 828713834,
+      "peripheral-reverse": 836634947,
+      "peripheral-slow": 251670875,
+      "peripheral-swapped": 4224567621,
+      "peripheral-typ": 220872422,
+      "speed-fast": 226222451,
+      "speed-forward": 1004704988,
+      "speed-reverse": 685548116,
+      "speed-slow": 243535389,
+      "speed-swapped": 1139868879,
+      "speed-typ": 280325455,
+      "wrong_budget": 740309054
+    }
+  },
+  "v": {
+    "mapping_and_icarus_ns": 550800916,
+    "sta_ns": {
+      "control-fast": 490864587,
+      "control-slow": 153933624,
+      "control-typ": 258904329,
+      "missing_hold": 244407205,
+      "peripheral-fast": 174853469,
+      "peripheral-forward": 997043591,
+      "peripheral-reverse": 1010710216,
+      "peripheral-slow": 244456567,
+      "peripheral-swapped": 887762317,
+      "peripheral-typ": 176379182,
+      "speed-fast": 337545637,
+      "speed-forward": 1959297180,
+      "speed-reverse": 451039266,
+      "speed-slow": 343417085,
+      "speed-swapped": 783447252,
+      "speed-typ": 306168839,
+      "wrong_budget": 173518835
+    }
+  }
+}
