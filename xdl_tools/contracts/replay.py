@@ -118,6 +118,7 @@ def read_capture(path):
     raw = decode(path.read_text())
     saved = raw["prefix"]
     if (raw["format"] != FORMAT or raw["sha256"] != digest(saved)
+            or not isinstance(saved["revision"], dict)
             or saved["mode"] not in ("events", "sim")):
         raise ValueError("invalid prefix format or digest")
     return saved
@@ -135,7 +136,8 @@ def execute(command, params, *, mode=None, requests=None, spec=None, capture=Non
             raise ValueError("replay uses the stored contract and cannot capture")
         saved = read_capture(replay)
         if saved["revision"] != revision:
-            raise ValueError("stale compiler, checker, parameters or source snapshot")
+            changed = [k for k, v in revision.items() if saved["revision"].get(k) != v]
+            raise ValueError("stale snapshot: " + ", ".join(changed))
         if requests is not None and (mode != saved["mode"] or digest(requests) != saved["stimulus"]):
             raise ValueError("stale stimulus")
         mode, requests = saved["mode"], saved["requests"]

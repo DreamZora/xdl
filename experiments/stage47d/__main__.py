@@ -116,7 +116,7 @@ def pipeline(driver, depth):
         if name == "tag" and depth == 3:
             saved = mul.read_text()
             mul.write_text(saved+"\n")
-            driver.reject("changed_child", [*source, "--replay", key+".prefix"], "stale compiler")
+            driver.reject("changed_child", [*source, "--replay", key+".prefix"], "stale snapshot: sources")
             mul.write_text(saved)
         file.write_text(original)
 
@@ -148,7 +148,7 @@ def elastic(driver):
         src.write_text(edit(original, old, new))
         driver.check(key, source, FIELD+ORDER, timeline, "failed", fault)
     args = [*source, "--replay", "leak.prefix"]
-    driver.reject("params", [*args, "-P", "W=8"], "stale compiler")
+    driver.reject("params", [*args, "-P", "W=8"], "stale snapshot: arguments")
     driver.reject("overwrite", [*source, *FIELD, *timeline, "--capture", "leak.prefix"], "File exists")
     write(driver.work / timeline[-1], rows[:-1])
     driver.reject("stimulus", [*args, *timeline], "stale stimulus")
@@ -164,10 +164,10 @@ def elastic(driver):
         stale["prefix"]["revision"][key] = "0"*64
         stale["sha256"] = digest(stale["prefix"])
         path.write_text(json.dumps(stale))
-        driver.reject(key, args, "stale compiler")
+        driver.reject(key, args, f"stale snapshot: {key}")
         stale["prefix"]["revision"][key] = driver.cases["leak"]["revision"][key]
     src.write_text(original)
-    driver.reject("source", [*source, "--replay", "drop.prefix"], "stale compiler")
+    driver.reject("source", [*source, "--replay", "drop.prefix"], "stale snapshot: sources")
 
 
 def crossing(driver):

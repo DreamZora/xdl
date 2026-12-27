@@ -101,7 +101,7 @@ class Monitor:
                 self.stream = self.new_stream()
             known(spec.valid)
             for field in spec.fields:
-                if valid or (self.held and not (reset and not pre)):
+                if valid:
                     known(field)
                 elif out[field] is None:
                     self.count["unknown_inactive"] += 1
@@ -152,8 +152,9 @@ class Monitor:
             status = "uncovered"
         else:
             status = "sampled"
-        return dict(status=status, counts=self.count, missing=missing, first=self.first,
-                    open_hold=self.held, pending_ids=len(self.queue))
+        counts = self.count if self.spec.order else dict(self.count, accepted=None, cancelled_ids=None)
+        return dict(status=status, counts=counts, missing=missing, first=self.first,
+                    open_hold=self.held, pending_ids=len(self.queue) if self.spec.order else None)
 
 
 def inspect(signature, spec, mode, requests, trace):
