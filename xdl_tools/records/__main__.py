@@ -27,6 +27,7 @@ def main():
         cmd.add_argument("--intent", type=Path, required=True, help="independent wiring contract")
         cmd.add_argument("--compiler", default="target/release/xdl")
         cmd.add_argument("--lib", type=Path, action="append", default=[])
+        cmd.add_argument("--library", metavar="KEY=FILE", action="append", default=[])
         cmd.add_argument("-P", metavar="NAME=VALUE", action="append", default=[])
         cmd.add_argument("--image", metavar="NAME=FILE", action="append", default=[])
     args = parser.parse_args()
@@ -39,7 +40,8 @@ def main():
             print(json.dumps(catalog.public(), indent=2))
             return
         plan = Plan(catalog, args.plan)
-        project = dict(compiler=args.compiler, libs=args.lib, params=args.P, images=args.image)
+        project = dict(compiler=args.compiler, libs=args.lib, params=args.P, images=args.image,
+                       libraries=args.library)
         if args.action == "connect":
             print(plan.connect(args.template, args.intent, **project), end="")
         else:

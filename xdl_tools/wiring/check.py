@@ -7,10 +7,11 @@ import subprocess
 from . import require
 
 
-def exports(compiler, top, libs=(), params=(), images=()):
+def exports(compiler, top, libs=(), params=(), images=(), *, libraries=()):
     libs = list(libs)
     command = [compiler, top]
-    for option, values in (("--lib", libs), ("-P", params), ("--image", images)):
+    for option, values in (("--lib", libs), ("-P", params), ("--image", images),
+                           ("--library", libraries)):
         for value in values:
             command.extend([option, value])
 
@@ -24,6 +25,12 @@ def exports(compiler, top, libs=(), params=(), images=()):
         return json.loads(result.stdout)
 
     sources = [top, *libs]
+    if libraries:
+        # Include the resolved manifests and private dependencies in both snapshots.
+        declared = {entry["path"]: entry["sha256"] for entry in emit("sources")["files"]}
+        require(all(str(path) in declared for path in sources), top, "missing project input")
+        sources = list(declared)
+        require(declared == digest(), "sources", "changed while resolving libraries")
     before = digest()
     ir, mapping = emit("ir"), emit("map")
     require(before == mapping["sources"] == digest(), "sources", "changed while compiling")

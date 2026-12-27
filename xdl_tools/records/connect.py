@@ -91,12 +91,12 @@ class Plan:
         require("{{" not in text and "}}" not in text, self.path, "unused input slot")
         return text
 
-    def check(self, top, intent, *, compiler, libs=(), params=(), images=()):
+    def check(self, top, intent, *, compiler, libs=(), params=(), images=(), libraries=()):
         identity = sha256(intent.read_bytes()).hexdigest()
         contract, layouts = read_contract(intent)
         require(contract.get("top") == self.top and isinstance(contract.get("checks"), dict),
                 intent, f"expected independent checks for {self.top}")
-        ir, mapping = exports(compiler, top, libs, params, images)
+        ir, mapping = exports(compiler, top, libs, params, images, libraries=libraries)
         require(ir.get("top") == self.top, top, f"expected project {self.top}")
         checks, members = {}, {}
         for wire in self.wires.values():
