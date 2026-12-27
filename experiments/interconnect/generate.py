@@ -104,13 +104,31 @@ def fabric(cfg):
         rhs = (f"{cond} ? {src.format(1)} : " if cfg.masters == 2 else "") + src.format(0)
         selection.append(f"        let {lhs} = {rhs}")
 
-    routes, decode, updates, mux = [], [], [], []
+    routes, decode, updates = [], [], []
     for i, window in enumerate(cfg.targets):
         s = f"s{i}_"
         spec.extend([(s, "out", FORWARD), (s, "in", REVERSE)])
         routes.append(f"        reg route{i}: bit = 0")
         decode.append(f"        let hit{i} = {window.decode()}  // {window.name}")
         updates.append(f"        next route{i} = issue ? hit{i} : route{i}")
+    indices = range(len(cfg.targets))
+    decode.append("        let mapped = " + " | ".join(f"hit{i}" for i in indices))
+    mux, leaf = leaf_routes(indices)
+    drivers.extend(leaf)
+    template = Template((HERE / "Fabric.xdl.in").read_text())
+    return template.substitute(ports=ports(spec), routes="\n".join(routes),
+                               queues="\n".join(queues), mode=1 if cfg.policy == "rr" else 2,
+                               second="box1.pending" if cfg.masters == 2 else "0",
+                               selection="\n".join(selection), decode="\n".join(decode),
+                               mux="\n".join(mux), route_state="\n".join(updates),
+                               drivers="\n".join(drivers))
+
+
+def leaf_routes(indices):
+    """Drive each selected leaf and return only its own response."""
+    drivers, mux = [], []
+    for i in indices:
+        s = f"s{i}_"
         drivers.append("")
         for ch, fields in (("aw", dict(addr="address", prot="protection")),
                            ("w", dict(data="word", strb="strobe")),
@@ -121,18 +139,10 @@ def fabric(cfg):
                 drivers.append(f"        drive {s}{ch}{pin} = ({valid}) ? {source} : 0")
         for ch in ("b", "r"):
             drivers.append(f"        drive {s}{ch}ready = route{i} & get_{ch}")
-    indices = range(len(cfg.targets))
-    decode.append("        let mapped = " + " | ".join(f"hit{i}" for i in indices))
     for pin in REVERSE:
         terms = " :\n            ".join(f"route{i} ? s{i}_{pin}" for i in indices)
         mux.append(f"        let target_{pin} = {terms} : 0")
-    template = Template((HERE / "Fabric.xdl.in").read_text())
-    return template.substitute(ports=ports(spec), routes="\n".join(routes),
-                               queues="\n".join(queues), mode=1 if cfg.policy == "rr" else 2,
-                               second="box1.pending" if cfg.masters == 2 else "0",
-                               selection="\n".join(selection), decode="\n".join(decode),
-                               mux="\n".join(mux), route_state="\n".join(updates),
-                               drivers="\n".join(drivers))
+    return mux, drivers
 
 
 def harness(cfg, processor, *, trace=TRACE, core_inputs=None):

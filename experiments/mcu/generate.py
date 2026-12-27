@@ -39,6 +39,11 @@ def top_source(slots, base, *, trace=TRACE, core_links=None, slot_links=None):
             for p in fields:
                 ref = "bridge."+p if prefix == "s2_" and p in REVERSE else "soc."+prefix+p
                 drives.append(f"        drive {prefix}{p} = {ref}")
+    return board_source(slots, base, spec, soc, drives, slot_links)
+
+
+def board_source(slots, base, spec, soc, drives, slot_links):
+    """Finish the shared peripheral board from the selected CoreFabric boundary."""
     spec.append(("", "out", APB | REPLY))
     bindings = {p: "soc.s2_"+p for p in FORWARD} | {p: "bus_"+p for p in REPLY}
     body = [instance("soc", "CoreFabric", soc),
