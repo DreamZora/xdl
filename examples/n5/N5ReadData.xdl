@@ -1,0 +1,23 @@
+// CDMA offsets and strides use 8-byte words. Each counter has an independent
+// enable outside this block. At a boundary the next outer counter wins.
+module N5ReadData(
+    in start: bit, in batch_end: bit, in channel_end: bit,
+    in atom_end: bit, in selection_end: bit,
+    in origin: uint[61], in grain: uint[61], in batch: uint[61],
+    in surface: uint[61], in current: uint[61], in atom: uint[14],
+    in grain_step: uint[41], in batch_step: uint[29], in surface_step: uint[29],
+    out next_grain: uint[61], out next_batch: uint[61], out next_channel: uint[61],
+    out next_base: uint[61], out address: uint[61]
+) {
+    let zeros = origin & 0
+    let step = cat(slice(zeros, 31, 0), surface_step)
+    let g = start ? origin : (grain +% cat(slice(zeros, 19, 0), grain_step))
+    let b = (start | batch_end) ? g : (batch +% cat(slice(zeros, 31, 0), batch_step))
+    let c = (start | channel_end) ? b : (surface +% step)
+    let following = selection_end ? surface : (current +% step)
+    drive next_grain = g
+    drive next_batch = b
+    drive next_channel = c
+    drive next_base = (start | atom_end) ? c : following
+    drive address = current +% cat(slice(zeros, 46, 0), atom)
+}
