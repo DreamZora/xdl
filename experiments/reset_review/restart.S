@@ -29,6 +29,12 @@ _start:
     li      t1, 165
     li      t2, 1
     sw      t1, 24(s0)           /* Arm the real 64-cycle watchdog */
+    nop
+    nop
+#ifdef LAST_RESPONSE
+    nop
+    nop
+#endif
     sw      t2, 12(s0)
 spin:
     j       spin

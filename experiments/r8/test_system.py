@@ -94,10 +94,18 @@ class IntegrationTests(unittest.TestCase):
         rom = firmware.image()
         writes = []
         for offset in (64, *range(512, 768, 4), 1008, 1012, 1020):
-            writes.append(dict(wr_fire=1, wr_strb=1 if offset == 764 else 15,
+            writes.append(dict(wd_reset=0, wr_fire=1, wr_strb=1 if offset == 764 else 15,
                                wr_data=int.from_bytes(expected[offset:offset+4], "little"),
                                grant_addr=0x80004000+offset, grant_dma=int(512 <= offset < 768)))
         self.assertEqual(system.memory_check(writes, expected, rom), REPORT["cases"]["off"]["memory"])
+        # A grant before a watchdog edge is visible even when the RAM write
+        # is cancelled. The following write to this address must count once.
+        cancelled = dict(writes[11], wd_reset=1, wr_data=0xca8a4a0a)
+        collision = writes[:11] + [cancelled] + writes[11:]
+        self.assertEqual(system.memory_check(collision, expected, rom), REPORT["cases"]["off"]["memory"])
+        cancelled["wd_reset"] = 0
+        with self.assertRaisesRegex(ValueError, "257 enabled bytes"):
+            system.memory_check(collision, expected, rom)
         damaged = bytearray(expected)
         damaged[765] ^= 1
         with self.assertRaisesRegex(ValueError, "RAM scan"):
