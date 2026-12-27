@@ -1,0 +1,191 @@
+{
+  "cases": {
+    "gates": {
+      "files": {
+        "Dispatch.xdl": "c823d772985b2438bf636f143ca061ff9aaaec1d78ebffa62c5563b3e9e2a9a4",
+        "Probe.xdl": "d974da71d45ecdeea6940b019ae1fbe23ba46b8c39f0705e59ee8d1ee013cdb3",
+        "abc.constr": "8253ff3c38b8d8a54dc12c6d75c21c64efb1d73b6894981a833c18745e66c772",
+        "design.il": "f94534696d1daa23b938b737ca72dc5b2613f48a24733ba456f64f6ea3445de7",
+        "map.ys": "6dbb8be0942d3f35bac8649adfeedcc8602eefcd73ce31d6f86788e927340d9b"
+      },
+      "replay": {
+        "events": 8792,
+        "faults": {
+          "msb": {
+            "changed_pins": 1,
+            "events": 142,
+            "first": {
+              "cycle": 71,
+              "differences": {
+                "grant": [
+                  18446744073709551616,
+                  0
+                ],
+                "nonempty": [
+                  1,
+                  0
+                ]
+              },
+              "event": 142,
+              "phase": "after"
+            },
+            "netlist": "d37294b445812afecb26c1725ff348cc9ed0d5c27947baebf60d94c1cec91398",
+            "trace": "5181b6370ea6d02f6bf799759c0303f33c698514f6835b40c2417c08ac16e411"
+          },
+          "ready": {
+            "changed_pins": 7,
+            "events": 4454,
+            "first": {
+              "cycle": 2226,
+              "differences": {
+                "ready_in": [
+                  0,
+                  1
+                ]
+              },
+              "event": 4452,
+              "phase": "after"
+            },
+            "netlist": "6201e1c67678de3a67eba2fe3c564a1672033d7dd34fff93524c204ab6f5337d",
+            "trace": "8bf7bab9d0bef9f963763861e0232529257e52086d411b423fe01bb4889a473c"
+          }
+        },
+        "files": {
+          "bench.sv": "7d73ac5f9271eb5b66068341ab9816870c4445dccf77afbb2b0a3a3c7f15deb6",
+          "cells.v": "97c22826d8382a9e4d9be01dc7224acdbafa51e2f21c709b7b18a9d096642c54",
+          "map.lib": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+          "mapped.v": "cc30334bc51bdb6e0de7f8f23abe27ff42436605308ddd6246739704ee15ae3b",
+          "stim.txt": "5567e002ccde099f52b8b6faaf79445e79889db1e08b5a74b480f039edc921d8"
+        },
+        "lag": 3,
+        "stats": {
+          "accepted": 3279,
+          "blocked_input": 328,
+          "cancelled": 162,
+          "cancelled_while_ready": 15,
+          "continuous": 2211,
+          "first_accepted": 2,
+          "first_retired": 6,
+          "full_exchange": 2732,
+          "high_delivered": 3,
+          "max_latency": 20,
+          "max_visible": 18,
+          "min_latency": 4,
+          "min_visible": 3,
+          "reset": 41,
+          "reset_while_ready": 9,
+          "retired": 3076,
+          "stalled_output": 876,
+          "visible": 3123,
+          "zero_delivered": 1
+        },
+        "trace": "1080f7954b3995fa2480e09a913f9ea70f3357c2d136d346c9fa6500f45e787f"
+      }
+    },
+    "rtlil": {
+      "files": {
+        "Dispatch.xdl": "c823d772985b2438bf636f143ca061ff9aaaec1d78ebffa62c5563b3e9e2a9a4",
+        "Probe.xdl": "9998b34822b383169ee9ad0035b37800784a8500413eb61f0aa9bb0a15b76059",
+        "abc.constr": "8253ff3c38b8d8a54dc12c6d75c21c64efb1d73b6894981a833c18745e66c772",
+        "design.il": "a0300144855cce070538e0d73c5131c14a2b32681d42a3d9b68760407c0ee7e8",
+        "map.ys": "6dbb8be0942d3f35bac8649adfeedcc8602eefcd73ce31d6f86788e927340d9b"
+      },
+      "replay": {
+        "events": 8792,
+        "faults": {
+          "msb": {
+            "changed_pins": 1,
+            "events": 140,
+            "first": {
+              "cycle": 70,
+              "differences": {
+                "grant": [
+                  18446744073709551616,
+                  0
+                ],
+                "nonempty": [
+                  1,
+                  0
+                ]
+              },
+              "event": 140,
+              "phase": "after"
+            },
+            "netlist": "924fee8e06dc84edf24468ca6489d19cdcb14710a61d8faa81049c77dab718a1",
+            "trace": "927889e07e88debecac0c2cb136eb10c53225b66761571e2ed3d180731492d24"
+          },
+          "ready": {
+            "changed_pins": 1,
+            "events": 4452,
+            "first": {
+              "cycle": 2226,
+              "differences": {
+                "buffered": [
+                  1,
+                  0
+                ],
+                "grant": [
+                  18446744073709551616,
+                  9223372036854775808
+                ],
+                "inflight": [
+                  4,
+                  3
+                ],
+                "ready_in": [
+                  0,
+                  1
+                ],
+                "tag_out": [
+                  2213,
+                  2214
+                ]
+              },
+              "event": 4452,
+              "phase": "after"
+            },
+            "netlist": "8c80df2678efed96be54ef80ca151501da5fbd16eff387c62f445cef98f05fa4",
+            "trace": "84feee9ef5e4f2d6628fd9cf0749c63cc87b5912e5784d3db491a989dd82c807"
+          }
+        },
+        "files": {
+          "bench.sv": "7d73ac5f9271eb5b66068341ab9816870c4445dccf77afbb2b0a3a3c7f15deb6",
+          "cells.v": "97c22826d8382a9e4d9be01dc7224acdbafa51e2f21c709b7b18a9d096642c54",
+          "map.lib": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+          "mapped.v": "c7b17bdb92a607e9cc4fc3afc49937d18cd0ad025d738e4aab0206101f4e947e",
+          "stim.txt": "5567e002ccde099f52b8b6faaf79445e79889db1e08b5a74b480f039edc921d8"
+        },
+        "lag": 2,
+        "stats": {
+          "accepted": 3279,
+          "blocked_input": 328,
+          "cancelled": 149,
+          "cancelled_while_ready": 17,
+          "continuous": 2211,
+          "first_accepted": 2,
+          "first_retired": 5,
+          "full_exchange": 342,
+          "high_delivered": 3,
+          "max_latency": 20,
+          "max_visible": 18,
+          "min_latency": 3,
+          "min_visible": 2,
+          "reset": 37,
+          "reset_while_ready": 9,
+          "retired": 3093,
+          "stalled_output": 900,
+          "visible": 3143,
+          "zero_delivered": 1
+        },
+        "trace": "ee7643d6b1287013783e998a90430ed8be47a2a59511acbf22054cd162908f5a"
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "xdl": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  }
+}
