@@ -90,3 +90,85 @@ fn direct_async_connections_and_other_memory_modes_stay_outside_the_contract() {
         "E_RAM"
     );
 }
+
+#[test]
+fn async_assertion_at_the_write_edge_has_priority_before_release_flops_update() {
+    for high in [false, true] {
+        let polarity = if high { "high(" } else { "low(" };
+        let child = CHILD.replace("low(", polarity);
+        for top in [false, true] {
+            let d = if top {
+                build(&child, TOP).unwrap()
+            } else {
+                build(&TOP.replace("low(", polarity), &child).unwrap()
+            };
+            let mut sim = d.simulation_plan().unwrap().event_interpreter().unwrap();
+            let pins = if top {
+                ["c", "r", "x"]
+            } else {
+                ["clk", "rst_n", "pad"]
+            };
+            for (clk, reset, expected) in [
+                (0, true, 3),
+                (1, false, 3),
+                (0, false, 3),
+                (1, false, 3),
+                (0, false, 3),
+                (1, false, 4),
+                (0, false, 4),
+                (1, true, 4),
+            ] {
+                let row = pins
+                    .into_iter()
+                    .zip([clk, u32::from(reset == high), 1])
+                    .map(|(k, v)| (k.into(), v.into()))
+                    .collect();
+                let out = sim.event(&row).unwrap();
+                assert_eq!(
+                    out[if top { "q" } else { "data" }],
+                    Some((expected as u32).into())
+                );
+            }
+            let raw = if high { "!r" } else { "r" };
+            for target in ["v", "sv"] {
+                let rtl = d.rtl(target, false, false).unwrap();
+                assert!(
+                    rtl.contains(&format!("if ({raw} && xdl$mem$ram$write)")),
+                    "{rtl}"
+                );
+                assert!(rtl.contains("!xdl$local$reset && xdl$mem$ram$we"));
+            }
+            for target in ["rtlil", "gates"] {
+                let il = d.rtl(target, false, false).unwrap();
+                assert!(
+                    il.contains("connect \\A \\r\n") || il.contains("connect \\B \\r\n"),
+                    "{il}"
+                );
+                assert!(il.contains("connect \\A \\xdl$local$reset\n"));
+            }
+        }
+    }
+}
+
+#[test]
+fn combinational_rom_does_not_need_a_reset_event_or_a_release_pin() {
+    let rom = CHILD
+        .replace("ram mem", "rom mem")
+        .replace("write mem(0,word +% 1,1)", "");
+    let d = build(&rom, TOP).unwrap();
+    let mut sim = d.simulation_plan().unwrap().event_interpreter().unwrap();
+    for c in [0u32, 1] {
+        let row = [("c", c), ("r", 1), ("x", 1)]
+            .into_iter()
+            .map(|(k, v)| (k.into(), v.into()))
+            .collect();
+        assert_eq!(sim.event(&row).unwrap()["q"], Some(3u32.into()));
+    }
+    for d in [d, build(TOP, &rom).unwrap()] {
+        for target in ["sv", "v", "rtlil", "gates"] {
+            let text = d.rtl(target, false, false).unwrap();
+            assert!(!text.contains("xdl$local$release"));
+            assert!(!text.contains("xdl$local$reset"));
+        }
+    }
+}
