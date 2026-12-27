@@ -280,6 +280,37 @@ mod tests {
     }
 
     #[test]
+    fn odd_and_non_power_of_two_carry_spans() {
+        // Vary both inputs across the short-chain cutoff, then cross
+        // successive prefix-tree levels. Evaluate the two products in
+        // 128 bits without using the compressor or its correction rule.
+        let mut seed = 4937u64;
+        let mut word = |width: usize| {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+            let raw = seed >> (64 - width);
+            let sign = 1 << (width - 1);
+            let signed = (raw ^ sign) as i128 - sign as i128;
+            let bits: Vec<_> = (0..width).map(|i| raw >> i & 1 != 0).collect();
+            (bits, raw as u128, signed)
+        };
+        for aw in [1, 2, 3, 8, 9, 11, 16, 31, 32, 63, 64] {
+            for bw in [1, 3, 7, 8, 9, 10, 11, 16, 17, 33, 64] {
+                for _ in 0..8 {
+                    let (a, x, sx) = word(aw);
+                    let (b, y, sy) = word(bw);
+                    for (op, expected) in [(Bin::UMul, x * y), (Bin::SMul, (sx * sy) as u128)] {
+                        let result = binary(&mut Eval, op, &a, &b);
+                        assert_eq!(result.len(), aw + bw);
+                        for (i, bit) in result.into_iter().enumerate() {
+                            assert_eq!(bit, (expected >> i) & 1 != 0, "{op:?} {aw}x{bw} bit {i}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
     fn products_crossing_native_words() {
         // (-2^64) * (-2^127) has just bit 191 set. As unsigned values
         // both factors are powers of two with that same product.
