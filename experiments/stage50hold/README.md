@@ -9,3 +9,28 @@
 ## 追加的编辑测量
 
 在原合同、判据与首稿已经公开后追加一项工程测量。固定最大参数，使用同一解释器程序，分别用两份相同库写法估计进程与系统波动，再和迁移写法比较。每次交错顺序先保存错误文件，再原样修复。错误样本是已披露的第二拍符号故障。计时从写文件开始，分别至收到实际诊断、修复后读到第一对非空账单及核对完成、完整运行并核对结束。每次新进程，缓存不清空，未测常驻会话。各 101 组，归档原始时间，比较中位数和 P95。这项不改变语言判据，不单独推断仿真内核、所有工程或人类编辑的效率。
+
+## 复测
+
+[报告](../../docs/stage-50hold.md)记录首试、计数、硬件代价与编辑样本。解封后只作回归。需要完整 Git 历史、Python 3.11+、Rust 1.99、LLVM 21、Yosys 0.52 与 Icarus 12。初次测量的两套编译器用下列修订重新构建。从当前仓库根运行测试，不替换当前源码。
+
+```sh
+python3 -m unittest discover -s experiments/stage50hold -t .
+work=$(mktemp -d)
+for rev in edc4926 051bcaa; do
+    git clone -q --local . "$work/$rev"
+    git -C "$work/$rev" checkout -q --detach "$rev"
+done
+(cd "$work/edc4926" && cargo build --release --locked --bin xdl --target-dir "$work/old")
+(cd "$work/051bcaa" && cargo build --release --locked --bin xdl --target-dir "$work/product" --features experimental-product)
+(cd "$work/051bcaa" && cargo build --release --locked --bin xdl --target-dir "$work/orc" --features experimental-product,llvm-orc)
+exe="$work/product/release/xdl"
+jit="$work/orc/release/xdl"
+(cd experiments/stage50hold && sha256sum -c SHA256SUMS)
+python3 -m experiments.stage50hold.legacy --baseline "$work/old/release/xdl" --out "$work/legacy.json" --compare
+python3 -m experiments.stage50hold --compiler "$exe" --jit "$jit" --out "$work/quick.json" --quick
+python3 -m experiments.stage50hold --compiler "$exe" --jit "$jit" --out "$work/full.json" --jobs 4 --compare
+python3 -m experiments.stage50hold.measure --compiler "$exe" --out "$work/time.json"
+```
+
+`--out` 必须指向未占用的文件。`legacy --compare` 包括原程序的 SHA-256；换工具链需去掉此项并单独查验差异。候选的 `--compare` 单独列出编译器摘要差异，要求其余来源、首差、工具版本、产物和成本相同。对新改版的目标程序先去掉 `--compare` 独立生成报告。快速运行只做双引擎、完整输入和故障，不生成硬件报告。重测时间保留原始纳秒数，按各轮第一项所列顺序读取三组数据，每组依次为错误进程结束、修复后三拍通过、修复后完整核验。
