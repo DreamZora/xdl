@@ -1,0 +1,9 @@
+// Widen signed product bits before summing. An inactive lane contributes zero.
+module N5Product(
+    in a: uint[8], in b: uint[8], in enabled: bit, out value: uint[19]
+) {
+    inst mul = Mul8(a = a, b = b)
+    let sign = bit_at(mul.product, 15)
+    let upper = cat(sign, cat(sign, sign))
+    drive value = enabled ? cat(upper, mul.product) : 0
+}

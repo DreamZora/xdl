@@ -1,0 +1,10 @@
+// Signed 22-bit contribution plus an optional signed 34-bit partial.
+module N5Sum(
+    in contribution: uint[22], in partial: uint[34], in include_partial: bit,
+    out total: uint[35]
+) {
+    let fill = bit_at(contribution, 21) ? (contribution | 4194303) : (contribution & 0)
+    let a = cat(slice(fill, 12, 0), contribution)
+    let b = cat(bit_at(partial, 33), partial)
+    drive total = a +% (include_partial ? b : 0)
+}

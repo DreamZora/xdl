@@ -1,0 +1,6 @@
+// The mask saturates at eight lanes. A zero count enables no lanes.
+module N5Mask(in count: uint[7], out lanes: uint[8]) {
+    let lo = cat(cat(count > 3, count > 2), cat(count > 1, count > 0))
+    let hi = cat(cat(count > 7, count > 6), cat(count > 5, count > 4))
+    drive lanes = cat(hi, lo)
+}
