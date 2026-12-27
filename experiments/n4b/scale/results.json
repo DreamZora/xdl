@@ -1,0 +1,909 @@
+{
+  "cases": {
+    "1007": {
+      "costs": {
+        "gates": {
+          "bytes": 50211270,
+          "ns": 410880278,
+          "peak_kib": 111516,
+          "sha256": "f7124432ff046fe3331a9f1575547899b9207ae4b121b606421444d1b94fc476"
+        },
+        "interpreter": {
+          "diagnostic": "Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)",
+          "full": false,
+          "input": {
+            "samples": 4,
+            "sha256": "1c65ee499495a245908a2234ffc543fdd0344876629025ebedb52bd336589ed4"
+          },
+          "ns": 29408935,
+          "peak_kib": 12724,
+          "status": "guard"
+        },
+        "ir": {
+          "bytes": 7398081,
+          "ns": 229594870,
+          "peak_kib": 73868,
+          "sha256": "b2e83d7e19e678ed569d9d1fd877e8bd311873d7dfb4e30da835f80fefbdb6d6"
+        },
+        "map": {
+          "bytes": 15347968,
+          "ns": 498861353,
+          "peak_kib": 136816,
+          "sha256": "ca07bbb7ba9ba54286c6ce10f532f646e7b6f272847e510ef14dc899a7901b73"
+        },
+        "rtlil": {
+          "bytes": 1834680,
+          "ns": 46229198,
+          "peak_kib": 16268,
+          "sha256": "8db3d59d06d599208ebb5e15b640c6fd367b9a8ba92f468a679d3646f5de2ecf"
+        },
+        "sv": {
+          "bytes": 724992,
+          "ns": 37260128,
+          "peak_kib": 13736,
+          "sha256": "49974f0e3c5ae42a8ccbe32f7bd56f1699f10c72a9b7bc8f31019cfe4a026cb6"
+        },
+        "timing": {
+          "bytes": 19243053,
+          "ns": 726689458,
+          "peak_kib": 275912,
+          "sha256": "9ee1818fd3eba0137d0a57593d1d9c34918c309faa4cbc86c7919b8483110708"
+        },
+        "v": {
+          "bytes": 770900,
+          "ns": 37941997,
+          "peak_kib": 14248,
+          "sha256": "e543dc3ce38d4147d549641829f6caa2f92bc2c25fa4b67df60b7ab9b78aa96a"
+        }
+      },
+      "flattened": true,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "9e9ee4978feb1bb4971ce76b7bfa22214d97d4b743bcddb83407ea47d081e6d7",
+      "sources": 35,
+      "stats": {
+        "banks": 63,
+        "children": 65518,
+        "clock_bindings": 43364,
+        "clock_fanout": 63,
+        "depth": 9,
+        "memories": 13091,
+        "memory_bits": 51453672,
+        "names": 326344975,
+        "nodes": 9216251,
+        "path_bytes": 2490938,
+        "paths_sha256": "dcea4ea26fa6eae53b617b262254eff7c42e29cb46dbe29beef399cb0c89bdab",
+        "records": 11913381,
+        "registers": 5126637,
+        "signals": 2618520,
+        "slots": 1007,
+        "specializations": 35
+      }
+    },
+    "1008": {
+      "costs": {
+        "gates": {
+          "bytes": 49822172,
+          "ns": 420232477,
+          "peak_kib": 110144,
+          "sha256": "12afefc18bbbba77e4f9da0a0850006176d5da34f8f7ca33e45e048f25e8bf5f"
+        },
+        "interpreter": {
+          "diagnostic": "Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)",
+          "full": false,
+          "input": {
+            "samples": 4,
+            "sha256": "b29a76572c9c4f36f92f4f96d1799e11701b5044b0278d82b62b86d3019d48f0"
+          },
+          "ns": 25591001,
+          "peak_kib": 11632,
+          "status": "guard"
+        },
+        "ir": {
+          "bytes": 6077618,
+          "ns": 189681673,
+          "peak_kib": 62284,
+          "sha256": "2b0a1c7e756d8c877e51b481ab69359e60232d8cb086ca5c6aee77e1913c926e"
+        },
+        "map": {
+          "bytes": 8511392,
+          "ns": 321029515,
+          "peak_kib": 90076,
+          "sha256": "165c482a3647b494babdd99751376592ac90695ba0354cf8db759c7eb0e1e934"
+        },
+        "rtlil": {
+          "bytes": 1543729,
+          "ns": 36275029,
+          "peak_kib": 14856,
+          "sha256": "8af51c793d7fd32656cc1eee5fcda502adc70c1846a06eeab0681e82e04d006a"
+        },
+        "sv": {
+          "bytes": 551050,
+          "ns": 37531166,
+          "peak_kib": 12644,
+          "sha256": "23b578ee8177abbc53b19c323e103e5132d1c34ed819fb27bcabc0b681665bac"
+        },
+        "timing": {
+          "diagnostic": "ConvDma.xdl:64:14: E_LIMIT: timing expansion exceeds 65536 instance paths or 16 MiB of path names (end column 20)",
+          "ns": 74868549,
+          "peak_kib": 29832
+        },
+        "v": {
+          "bytes": 596178,
+          "ns": 31328988,
+          "peak_kib": 13484,
+          "sha256": "08eabb1c21a5d53336f1351e70f02a2f1268200914348f029ce5018067d47187"
+        }
+      },
+      "flattened": false,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "9c8181903099710a5fc86a45571a740859f50547a5f6edb92dfb2723a73461b4",
+      "sources": 34,
+      "stats": {
+        "banks": 63,
+        "children": 65583,
+        "clock_bindings": 43407,
+        "clock_fanout": 63,
+        "depth": 9,
+        "memories": 13104,
+        "memory_bits": 51504768,
+        "names": 326678325,
+        "nodes": 9225403,
+        "path_bytes": 2493462,
+        "paths_sha256": "ab672d1ad999ca3bbb4a2d2f148a32c76e98ca6563f8d888b80a52387c4ac80a",
+        "records": 11925211,
+        "registers": 5131728,
+        "signals": 2621120,
+        "slots": 1008,
+        "specializations": 34
+      }
+    },
+    "15": {
+      "costs": {
+        "gates": {
+          "bytes": 49110862,
+          "ns": 425101685,
+          "peak_kib": 106412,
+          "sha256": "6862188e450be8175ac126ae4d0f61eb1d8af7b4e50b5f5055818e67ce19faa9"
+        },
+        "interpreter": {
+          "bytes": 14438,
+          "full": false,
+          "input": {
+            "samples": 21,
+            "sha256": "c54c3be69ee16c237a87fa0fa211efc40de3af288be016b964623b9ecce58f22"
+          },
+          "ns": 164399963,
+          "peak_kib": 37364,
+          "sha256": "a5ef9281feb31300f1b4b89762a49938d0cd869da3a8c9bcc78d5f4032882055",
+          "status": "pass"
+        },
+        "ir": {
+          "bytes": 4438923,
+          "ns": 128732474,
+          "peak_kib": 46344,
+          "sha256": "c4f26d0a310d8680e567e1df676214228cfd33f04906c9889a550faa274358f7"
+        },
+        "map": {
+          "bytes": 5843646,
+          "ns": 250644780,
+          "peak_kib": 58740,
+          "sha256": "5ec8bf3b3bf7ebcb7b49c581064faa68fc6dcfaa9184dc2d730262a0001b91e4"
+        },
+        "rtlil": {
+          "bytes": 1295964,
+          "ns": 31888158,
+          "peak_kib": 12824,
+          "sha256": "71d2c1f531d9727366056fab4ff9dd37cdd67f3fc2f7c38025d092042db8c410"
+        },
+        "sv": {
+          "bytes": 393737,
+          "ns": 23772589,
+          "peak_kib": 10956,
+          "sha256": "0b84b4c16660f30aa6f695234fbc4838bc1b66732eb36a9fe01d1e0e5ffaada0"
+        },
+        "timing": {
+          "bytes": 286983,
+          "ns": 29996177,
+          "peak_kib": 13480,
+          "sha256": "14fad71c3980da17ec66050d53141e688f1ed4107ddcb0c25c89bc7af0cb539f"
+        },
+        "v": {
+          "bytes": 434920,
+          "ns": 26300202,
+          "peak_kib": 10952,
+          "sha256": "faf18253fb1f0118263c7c24483c7c40b9026dd23e4c9405208535fcbf728122"
+        }
+      },
+      "flattened": true,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "8232e824b90f568ec4bc7155248fec0d6e7c4d4e52396aff3c623f8c366ad7b9",
+      "sources": 34,
+      "stats": {
+        "banks": 1,
+        "children": 976,
+        "clock_bindings": 646,
+        "clock_fanout": 16,
+        "depth": 9,
+        "memories": 195,
+        "memory_bits": 766440,
+        "names": 4704626,
+        "nodes": 137281,
+        "path_bytes": 36244,
+        "paths_sha256": "aacb50a0c93b570b8f288283c451b11022ed464670271d15451af524dcfa6437",
+        "records": 177463,
+        "registers": 76365,
+        "signals": 39010,
+        "slots": 15,
+        "specializations": 34
+      }
+    },
+    "153": {
+      "costs": {
+        "gates": {
+          "bytes": 49459783,
+          "ns": 465598636,
+          "peak_kib": 107532,
+          "sha256": "de6f5d4fba40ec1499c689f3b16ae3c48f2aa7701b8938b1e6eab53a766d7f86"
+        },
+        "interpreter": {
+          "diagnostic": "Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)",
+          "full": false,
+          "input": {
+            "samples": 4,
+            "sha256": "f817affe351d099b55015729f4002b88dbac93a0a31f8f2d1230da3408b34c78"
+          },
+          "ns": 22441541,
+          "peak_kib": 10508,
+          "status": "guard"
+        },
+        "ir": {
+          "bytes": 5533565,
+          "ns": 166326358,
+          "peak_kib": 56344,
+          "sha256": "dabcc5e44c5264b7be54d3cc976efb162de912a1206da51d4d2a95a89aa791b4"
+        },
+        "map": {
+          "bytes": 8800898,
+          "ns": 318867598,
+          "peak_kib": 82820,
+          "sha256": "48289ea33de753fe29a5f1e1f1c75ad8e554f29a15725850e640c350afeec758"
+        },
+        "rtlil": {
+          "bytes": 1518487,
+          "ns": 42160634,
+          "peak_kib": 14112,
+          "sha256": "942d0b1d5ef00076b583b14bf06fe4adf4dce6553163305dbcab23f74a5d78a2"
+        },
+        "sv": {
+          "bytes": 528443,
+          "ns": 30216110,
+          "peak_kib": 11628,
+          "sha256": "50d7920d9bba1ef7c6436796040851facc9f20680719bfa2810d67763400115f"
+        },
+        "timing": {
+          "bytes": 2918888,
+          "ns": 156235483,
+          "peak_kib": 50140,
+          "sha256": "62cb27fe586c4fae8374f215721449610426b951ed527ff9fba019ed8bd2e027"
+        },
+        "v": {
+          "bytes": 570662,
+          "ns": 37322515,
+          "peak_kib": 11776,
+          "sha256": "a9794875c49179e920dc07258d28fc18e6fe5bed621f221e0de4f1fef5d2bedb"
+        }
+      },
+      "flattened": true,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "b9c121f577a6e0c478f4c41d2711c21a7db2da5c06c066f3a0db7c7c795b388c",
+      "sources": 35,
+      "stats": {
+        "banks": 10,
+        "children": 9955,
+        "clock_bindings": 6589,
+        "clock_fanout": 16,
+        "depth": 9,
+        "memories": 1989,
+        "memory_bits": 7817688,
+        "names": 48022558,
+        "nodes": 1400284,
+        "path_bytes": 369882,
+        "paths_sha256": "49cb75c6e22f78a955faa2e614535e80bf9dc38bf1224c867b65739ef9d9ece1",
+        "records": 1810084,
+        "registers": 778923,
+        "signals": 397855,
+        "slots": 153,
+        "specializations": 35
+      }
+    },
+    "1536": {
+      "costs": {
+        "gates": {
+          "bytes": 50192234,
+          "ns": 395873658,
+          "peak_kib": 111548,
+          "sha256": "7e8185112ac43c7f14e1cbcbca7c7f74dc6adb550ca85a1f3499af9c81473dee"
+        },
+        "interpreter": {
+          "diagnostic": "Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)",
+          "full": false,
+          "input": {
+            "samples": 4,
+            "sha256": "18579b15d3a714248a229ca72d82cabc638cd146ec8371792e6ad56886e53b98"
+          },
+          "ns": 27823020,
+          "peak_kib": 12760,
+          "status": "guard"
+        },
+        "ir": {
+          "bytes": 6906380,
+          "ns": 213322164,
+          "peak_kib": 70876,
+          "sha256": "6738a22d5143a6930114f157564cd5b3aeb8b221c80a32eec2fd275a99fb8fa5"
+        },
+        "map": {
+          "bytes": 9853472,
+          "ns": 378601507,
+          "peak_kib": 102496,
+          "sha256": "005f91ce84cf1298d0eb5892648640c4c81402d92bacdfda56ccadadfed76876"
+        },
+        "rtlil": {
+          "bytes": 1668106,
+          "ns": 41903481,
+          "peak_kib": 16112,
+          "sha256": "2f80a8a1466662f795e7c0fbdd900831e09e9ed64edf1b3493c87c33c6e42323"
+        },
+        "sv": {
+          "bytes": 630349,
+          "ns": 37060493,
+          "peak_kib": 13844,
+          "sha256": "22f9e0fae11e959415fd39fa9c20c10da8d6720076d8ede2b6a4c207f1eccf5b"
+        },
+        "timing": {
+          "diagnostic": "ConvDma.xdl:64:14: E_LIMIT: timing expansion exceeds 65536 instance paths or 16 MiB of path names (end column 20)",
+          "ns": 65081223,
+          "peak_kib": 30436
+        },
+        "v": {
+          "bytes": 677556,
+          "ns": 41628014,
+          "peak_kib": 14304,
+          "sha256": "5ffc61355ad5b7c1497e6c99e8d7d7d14b5098e76994d411a977fa83be566aa0"
+        }
+      },
+      "flattened": false,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "90c1491bc14bbe48fecbe86194c34555650291f48647c3eb3f2231e612c4d2e1",
+      "sources": 34,
+      "stats": {
+        "banks": 96,
+        "children": 99936,
+        "clock_bindings": 66144,
+        "clock_fanout": 96,
+        "depth": 9,
+        "memories": 19968,
+        "memory_bits": 78483456,
+        "names": 498787515,
+        "nodes": 14057758,
+        "path_bytes": 3805014,
+        "paths_sha256": "633a48b0310776bf33db835a9123f064555c681256aa20fda7935cdd69206328",
+        "records": 18171748,
+        "registers": 7819776,
+        "signals": 3994085,
+        "slots": 1536,
+        "specializations": 34
+      }
+    },
+    "1537": {
+      "costs": {
+        "gates": {
+          "bytes": 50219598,
+          "ns": 342060529,
+          "peak_kib": 111600,
+          "sha256": "09b0c492d64324e1f5a2320558de75323000c2a16b99b9fd8bb937e04b67baf9"
+        },
+        "interpreter": {
+          "diagnostic": "Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)",
+          "full": false,
+          "input": {
+            "samples": 4,
+            "sha256": "1ef1c376251f48d5581f713cfa9d85665d06c9a6528d1a70a6d170c87b31f581"
+          },
+          "ns": 23055112,
+          "peak_kib": 12580,
+          "status": "guard"
+        },
+        "ir": {
+          "bytes": 7001401,
+          "ns": 211362117,
+          "peak_kib": 71236,
+          "sha256": "3bad0560793be29e3fe1a0e2d3d6c39a0e4888dcc2cbd7e26eff37844fa002f2"
+        },
+        "map": {
+          "bytes": 10074747,
+          "ns": 337177677,
+          "peak_kib": 104268,
+          "sha256": "0b3200d5dc0c4042ac246d27ab59b7c5862a19d6302d0406b1cadc4714b35c46"
+        },
+        "rtlil": {
+          "bytes": 1688025,
+          "ns": 35243494,
+          "peak_kib": 16524,
+          "sha256": "db7aa5cdfa553e5f1b4e8cb487445d5d922afa466bfbecc12a70d277a69b750b"
+        },
+        "sv": {
+          "bytes": 642302,
+          "ns": 30583339,
+          "peak_kib": 13772,
+          "sha256": "f0e1ee773e05899aad3a8ca70f620bbd6f6f3eca3ab10d9f5522bd6b06e19eb1"
+        },
+        "timing": {
+          "diagnostic": "ConvDma.xdl:64:14: E_LIMIT: timing expansion exceeds 65536 instance paths or 16 MiB of path names (end column 20)",
+          "ns": 60681238,
+          "peak_kib": 30700
+        },
+        "v": {
+          "bytes": 689572,
+          "ns": 31855967,
+          "peak_kib": 14524,
+          "sha256": "f6a00be6e5bdc1f556c50821be17f0483b010560ce15e18eb7ac450d6b1236e3"
+        }
+      },
+      "flattened": false,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "e642a665148ae13c19f6e964394c0fe4c64ea5f343d4e9124d059824f8883215",
+      "sources": 35,
+      "stats": {
+        "banks": 97,
+        "children": 100002,
+        "clock_bindings": 66188,
+        "clock_fanout": 97,
+        "depth": 9,
+        "memories": 19981,
+        "memory_bits": 78534552,
+        "names": 499109102,
+        "nodes": 14066913,
+        "path_bytes": 3807483,
+        "paths_sha256": "ab0b0a38258215c06db354da3b62ff5bfb3c613f23e74fa4cf4c787e3e631261",
+        "records": 18183587,
+        "registers": 7824867,
+        "signals": 3996690,
+        "slots": 1537,
+        "specializations": 35
+      }
+    },
+    "154": {
+      "costs": {
+        "gates": {
+          "bytes": 49488494,
+          "ns": 388208725,
+          "peak_kib": 107768,
+          "sha256": "9f4c1446ef9896aee4790a4350ed8d5e8ee6e48f210247818ce5dfd8bffb3ace"
+        },
+        "interpreter": {
+          "diagnostic": "Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)",
+          "full": false,
+          "input": {
+            "samples": 4,
+            "sha256": "231a43533d8bc5f3199b075cbe99a3a440d477055e7a9d1497a171d99a719ede"
+          },
+          "ns": 22797419,
+          "peak_kib": 10744,
+          "status": "guard"
+        },
+        "ir": {
+          "bytes": 5624269,
+          "ns": 177628627,
+          "peak_kib": 57196,
+          "sha256": "351d86ed0461e67d5a48cf9835b7a3e80aa4d09070d94ae68c1bbc1a67188f62"
+        },
+        "map": {
+          "bytes": 9019793,
+          "ns": 333840335,
+          "peak_kib": 84684,
+          "sha256": "a34c54a59120ba9c0650507e91b11957b1798c3dd72c8159024dafcca471a21b"
+        },
+        "rtlil": {
+          "bytes": 1539584,
+          "ns": 40920326,
+          "peak_kib": 14020,
+          "sha256": "500dc2c1e7812a33800ad4f869511e4aace7c142f742f5720a70671cfa3e96e3"
+        },
+        "sv": {
+          "bytes": 540052,
+          "ns": 31246032,
+          "peak_kib": 11560,
+          "sha256": "95f2e248e87f3d849eb402751d395bd414ce344955716080ce106b65ca5bce0a"
+        },
+        "timing": {
+          "bytes": 2937929,
+          "ns": 144573519,
+          "peak_kib": 50384,
+          "sha256": "791761ca7e6b0ebc0b5b184eaf2d5a40a695d3dc26b6c8bd2d6e10b647afe23f"
+        },
+        "v": {
+          "bytes": 582327,
+          "ns": 29982581,
+          "peak_kib": 11856,
+          "sha256": "2f7917cf98073c6967e738eb2bacde6ad36c3a0efa4af55227a351502856ff96"
+        }
+      },
+      "flattened": true,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "897b838175f7b748bcb87afcabcd649065d208298582521c8400ed2521bb766d",
+      "sources": 35,
+      "stats": {
+        "banks": 10,
+        "children": 10020,
+        "clock_bindings": 6632,
+        "clock_fanout": 16,
+        "depth": 9,
+        "memories": 2002,
+        "memory_bits": 7868784,
+        "names": 48332255,
+        "nodes": 1409436,
+        "path_bytes": 372276,
+        "paths_sha256": "de6f8a0989ca3ab98ed2ce42ea0faaec3d25c51b9bf0d2cd521498fb2112b994",
+        "records": 1821914,
+        "registers": 784014,
+        "signals": 400455,
+        "slots": 154,
+        "specializations": 35
+      }
+    },
+    "16": {
+      "costs": {
+        "gates": {
+          "bytes": 49137738,
+          "ns": 465693924,
+          "peak_kib": 106040,
+          "sha256": "441b72f251e0a9b110368c6e9df8e257b55333cbbba11aa96aeb90e4915bda64"
+        },
+        "interpreter": {
+          "bytes": 5842823,
+          "full": true,
+          "input": {
+            "samples": 7976,
+            "sha256": "fe43af1978c0db60a608056cdf7f7b84d1164853530f8bd451a5a932ab4628f3"
+          },
+          "ns": 20301995543,
+          "peak_kib": 39416,
+          "sha256": "964dab70d28abf5c5734525db94ead93fe5862d86ff6ed81b63480c278a69bc9",
+          "status": "pass"
+        },
+        "ir": {
+          "bytes": 4528572,
+          "ns": 139528903,
+          "peak_kib": 47592,
+          "sha256": "47163f9e9d3b6932312db8a0e32761afc38af1ae6c3419a88c42dda7da906947"
+        },
+        "map": {
+          "bytes": 6061318,
+          "ns": 240996264,
+          "peak_kib": 60508,
+          "sha256": "3e8eb7af71d025b5c757883ea223659e2cad023592d4548f7d800d4599003b88"
+        },
+        "rtlil": {
+          "bytes": 1315794,
+          "ns": 34569960,
+          "peak_kib": 13064,
+          "sha256": "78d9207dbfdb28cdbda951ca4c450d5fc96f65611696c32b05bd1a5dbd8ffc59"
+        },
+        "sv": {
+          "bytes": 405697,
+          "ns": 28598675,
+          "peak_kib": 10792,
+          "sha256": "199885d4ec36d21f2e0257b40899bedd1390277b84427d0293cffea14478fa41"
+        },
+        "timing": {
+          "bytes": 306055,
+          "ns": 32011800,
+          "peak_kib": 13356,
+          "sha256": "e605fb8070a79b45b481209dd3aad57619b758f36918ac1b19c8f7f2906f0f43"
+        },
+        "v": {
+          "bytes": 446937,
+          "ns": 27827327,
+          "peak_kib": 11228,
+          "sha256": "319a023439b9f636bd1ea55161d5ad07757cbf0c50464545364940d4639e06ee"
+        }
+      },
+      "flattened": true,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "d1a19e7bda4be5bc4a41b3f4e68b17b3def0f97e05835edddee9cd7db8e0f8af",
+      "sources": 34,
+      "stats": {
+        "banks": 1,
+        "children": 1041,
+        "clock_bindings": 689,
+        "clock_fanout": 16,
+        "depth": 9,
+        "memories": 208,
+        "memory_bits": 817536,
+        "names": 5026145,
+        "nodes": 146433,
+        "path_bytes": 38703,
+        "paths_sha256": "5da99a6370e3a77cfe33ca887b7d7f113b396a0fa09f013c4756954eb22ccabf",
+        "records": 189293,
+        "registers": 81456,
+        "signals": 41610,
+        "slots": 16,
+        "specializations": 34
+      }
+    },
+    "2": {
+      "costs": {
+        "gates": {
+          "bytes": 48764248,
+          "ns": 368095784,
+          "peak_kib": 104148,
+          "sha256": "46e4759cb4d2b4c22450d9150726b4959c24b6cdc4668ef731b93836bb6d0732"
+        },
+        "interpreter": {
+          "bytes": 973901,
+          "full": true,
+          "input": {
+            "samples": 7962,
+            "sha256": "a24d796ef710278fd136e10b6d0f1c65f0d421c5ef664c3ecfa88a6cb8d2529f"
+          },
+          "ns": 2133214061,
+          "peak_kib": 12256,
+          "sha256": "7824ba6a09cf83997b4b9a930630a2334dc4b6a8b2aa6c73e0c0b184c4f7c283",
+          "status": "pass"
+        },
+        "ir": {
+          "bytes": 3277625,
+          "ns": 123146221,
+          "peak_kib": 36400,
+          "sha256": "a07a421e0ed29582932e24201dd82b69e82807340b8bf3d5a0790e4b05689da5"
+        },
+        "map": {
+          "bytes": 3020240,
+          "ns": 141752195,
+          "peak_kib": 34320,
+          "sha256": "ea01e0ef0c6ae01537e5a5f46208af94cd68a1bd96558eab66fdbbb5fb10d1d6"
+        },
+        "rtlil": {
+          "bytes": 1040707,
+          "ns": 29047066,
+          "peak_kib": 10792,
+          "sha256": "02dc0fa2930f715261732a32c8126db7d84d7e6615938d0f9da4bb2760824d95"
+        },
+        "sv": {
+          "bytes": 241144,
+          "ns": 20355566,
+          "peak_kib": 9164,
+          "sha256": "847891cf0f3f9ef2aa508def5876c9d236114fe0fa45ac6fd871692c5e4b5a9e"
+        },
+        "timing": {
+          "bytes": 39395,
+          "ns": 18288598,
+          "peak_kib": 9000,
+          "sha256": "4c3213699addbcd3db2e5a0983dc5db4c136753fcaeb83304a232dec7ed17244"
+        },
+        "v": {
+          "bytes": 281602,
+          "ns": 22053443,
+          "peak_kib": 9464,
+          "sha256": "8736563e001018755f4eaf4760060cbc28d5b592b9994c27429b489705396116"
+        }
+      },
+      "flattened": true,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "4344076c6caa23f3c08aacb399f09dcdede1061d8546b1fd16f0c309072ad6df",
+      "sources": 34,
+      "stats": {
+        "banks": 1,
+        "children": 131,
+        "clock_bindings": 87,
+        "clock_fanout": 16,
+        "depth": 9,
+        "memories": 26,
+        "memory_bits": 102192,
+        "names": 619471,
+        "nodes": 18305,
+        "path_bytes": 4797,
+        "paths_sha256": "5949cb1717cfbf176f4d9797b6e54363c657ff2b91f1720108997807a0c50085",
+        "records": 23673,
+        "registers": 10182,
+        "signals": 5210,
+        "slots": 2,
+        "specializations": 34
+      }
+    },
+    "88": {
+      "costs": {
+        "gates": {
+          "bytes": 49390094,
+          "ns": 368212794,
+          "peak_kib": 107232,
+          "sha256": "8057f4e6d1bc3738c0b0bde425a93ad52abb242ecc7aa98b52760b9759e9548b"
+        },
+        "interpreter": {
+          "bytes": 374793,
+          "full": false,
+          "input": {
+            "samples": 94,
+            "sha256": "ae2e87eacd525de7938bff50239a7485667353d7cab7d2738125a031f09ec3ce"
+          },
+          "ns": 2381675142,
+          "peak_kib": 175120,
+          "sha256": "594a262274304f7fca321c2b40b73fd20052d48b525f94b6c11dc8362e1566a2",
+          "status": "pass"
+        },
+        "ir": {
+          "bytes": 5345066,
+          "ns": 180349792,
+          "peak_kib": 54300,
+          "sha256": "8de28c969c2c21f5193a7f245a28be76a37d8ddc1b3913b060ddd1584226021f"
+        },
+        "map": {
+          "bytes": 8193481,
+          "ns": 324777718,
+          "peak_kib": 78400,
+          "sha256": "ea90d3fa93f789e2fee6a617c1e26f7b9bd64b9d1ee3e1e17ce93cbd5e7e0fd8"
+        },
+        "rtlil": {
+          "bytes": 1484726,
+          "ns": 31583937,
+          "peak_kib": 13516,
+          "sha256": "946069583744860b9dc37e32598e3e7146414a4cccbb8fb97a990216e515dcf9"
+        },
+        "sv": {
+          "bytes": 507728,
+          "ns": 27922386,
+          "peak_kib": 11280,
+          "sha256": "b0d5228dd5ec14eb460c3b7fb4b2162eccc54a00a449d8cffba4e598b2d84062"
+        },
+        "timing": {
+          "bytes": 1679248,
+          "ns": 97320801,
+          "peak_kib": 32756,
+          "sha256": "563d6f89ff37b816a6c9cf4e249ecebd7fb8be19434c030acbd3dc916199ce13"
+        },
+        "v": {
+          "bytes": 549650,
+          "ns": 23572514,
+          "peak_kib": 11308,
+          "sha256": "aede53267d0da3f44e7d3dbacea8f8065ed346ae17b4b3916bfe5d30b26feff0"
+        }
+      },
+      "flattened": true,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "aed62d072bd9290a0574195fc5dda65683090749374f971b1e3d7b7074620eb2",
+      "sources": 35,
+      "stats": {
+        "banks": 6,
+        "children": 5726,
+        "clock_bindings": 3790,
+        "clock_fanout": 16,
+        "depth": 9,
+        "memories": 1144,
+        "memory_bits": 4496448,
+        "names": 27608289,
+        "nodes": 805392,
+        "path_bytes": 212676,
+        "paths_sha256": "b3f7c4b70719bf679148824c353ed826d52147179378209b5efc2e7a87e1915b",
+        "records": 1041098,
+        "registers": 448008,
+        "signals": 228835,
+        "slots": 88,
+        "specializations": 35
+      }
+    },
+    "89": {
+      "costs": {
+        "gates": {
+          "bytes": 49416536,
+          "ns": 351131591,
+          "peak_kib": 107248,
+          "sha256": "2e169c774af429d67cd05d0302d94c3191bf93a103ea8cbaca452126ba3993da"
+        },
+        "interpreter": {
+          "diagnostic": "Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)",
+          "full": false,
+          "input": {
+            "samples": 4,
+            "sha256": "09a54c80313858ffc0109c66d4cc121d5b2b34ca34f0663bbf944264ce9ae104"
+          },
+          "ns": 18643895,
+          "peak_kib": 10504,
+          "status": "guard"
+        },
+        "ir": {
+          "bytes": 5434015,
+          "ns": 178046190,
+          "peak_kib": 55316,
+          "sha256": "90ca23172284a9498343ce4d6b54127ef84de138b16546cd8b14c7b26704239e"
+        },
+        "map": {
+          "bytes": 8410660,
+          "ns": 347695323,
+          "peak_kib": 80396,
+          "sha256": "3346220902faad9fb0d06871ae3cb79841a153f0bb607838a112858b97fd2ba8"
+        },
+        "rtlil": {
+          "bytes": 1504058,
+          "ns": 29067124,
+          "peak_kib": 13572,
+          "sha256": "2a7d4d073307b5384ab37a982cb0cd42a514d7a3d3ee37213ec708e9179d0593"
+        },
+        "sv": {
+          "bytes": 519348,
+          "ns": 24608388,
+          "peak_kib": 11256,
+          "sha256": "7031670cb78358bbb5489d5f72f51a69aae9da0ef12d03e913da1e506caf7f48"
+        },
+        "timing": {
+          "bytes": 1698277,
+          "ns": 92661317,
+          "peak_kib": 33068,
+          "sha256": "dacc957d6cf9c1f29a813fcaf5f2d49d233120379bbd219c5f34b90ee67a15f7"
+        },
+        "v": {
+          "bytes": 561326,
+          "ns": 24713624,
+          "peak_kib": 11524,
+          "sha256": "fd1aa505b6d4948900b446f5230299e0ca99d71e006347038b3dbfeeffb09b3b"
+        }
+      },
+      "flattened": true,
+      "images": {
+        "CODE": "6d62361d86746dfd465bcf232ccb07fd4347a8413eae8ce40cafffce5881b3d7",
+        "DATA": "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+      },
+      "source_sha256": "982a61d34b59f96e1333c18109bfe515d9fb2f710649b12cb2042a20063abdf1",
+      "sources": 35,
+      "stats": {
+        "banks": 6,
+        "children": 5791,
+        "clock_bindings": 3833,
+        "clock_fanout": 16,
+        "depth": 9,
+        "memories": 1157,
+        "memory_bits": 4547544,
+        "names": 27917985,
+        "nodes": 814544,
+        "path_bytes": 215070,
+        "paths_sha256": "d5806755f573ca90b8a50517dc2420079d24acdda1a4db433baf543b4e8682a4",
+        "records": 1052928,
+        "registers": 453099,
+        "signals": 231435,
+        "slots": 89,
+        "specializations": 35
+      }
+    }
+  },
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "version": "xdl 0.6.0"
+}
