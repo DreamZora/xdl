@@ -1,0 +1,19 @@
+// Occupancy saturates at five slots. Invalid events produce a registered error.
+module QueueMeter(
+    in clk: clock, in rst: bit, in enable: bit, in event_code: uint[3],
+    out slots: uint[3], out fault: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg used: uint[3] = 0
+        reg bad: bit = 0
+
+        inst decode = QueueOp(code = event_code)
+        let increase = (decode.value == 1) & (used < 5)
+        let decrease = (decode.value == 2) & (used != 0)
+        next used = !enable ? used : decode.value == 3 ? 0 :
+                    increase ? used +% 1 : decrease ? used -% 1 : used
+        next bad = enable & decode.invalid
+        drive slots = used
+        drive fault = bad
+    }
+}

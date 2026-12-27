@@ -1,0 +1,18 @@
+// One sample per enabled edge. Reversing -128 wraps to -128.
+module AudioGate(
+    in clk: clock, in rst: bit, in enable: bit, in mode: uint[2], in pcm: uint[8],
+    out sample_out: uint[8], out fault: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[8] = 0
+        reg sticky: bit = 0
+
+        inst decode = AudioMode(code = mode)
+        let flipped = (pcm ^ 255) +% 1
+        let sample = decode.value == 1 ? pcm : (decode.value == 2 ? flipped : 0)
+        next held = enable ? sample : held
+        next sticky = sticky | (enable & decode.invalid)
+        drive sample_out = held
+        drive fault = sticky
+    }
+}

@@ -1,0 +1,5 @@
+module AudioMode(in code: uint[2], out value: uint[2], out invalid: bit) {
+    let illegal = code == 3
+    drive value = illegal ? 0 : code
+    drive invalid = illegal
+}

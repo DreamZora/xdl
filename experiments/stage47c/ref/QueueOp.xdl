@@ -1,0 +1,4 @@
+module QueueOp(in code: uint[3], out value: uint[2], out invalid: bit) {
+    drive value = code == 7 ? 3 : code == 2 ? 2 : code == 1 ? 1 : 0
+    drive invalid = (code == 0) | (code == 3) | (code == 5)
+}
