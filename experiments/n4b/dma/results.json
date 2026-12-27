@@ -1,0 +1,256 @@
+{
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "effects": {
+    "cancel_compute": {
+      "memory_sha256": "4d8c98d6113d85ca58c2782826593a84117452f5eb9feb36aaa3cbd950a5b8c7",
+      "responses": 0,
+      "stores": 16,
+      "transfers": 41,
+      "written": 0
+    },
+    "cancel_read": {
+      "memory_sha256": "4d8c98d6113d85ca58c2782826593a84117452f5eb9feb36aaa3cbd950a5b8c7",
+      "responses": 0,
+      "stores": 0,
+      "transfers": 0,
+      "written": 0
+    },
+    "cancel_write": {
+      "memory_sha256": "4d8c98d6113d85ca58c2782826593a84117452f5eb9feb36aaa3cbd950a5b8c7",
+      "responses": 0,
+      "stores": 175,
+      "transfers": 486,
+      "written": 8
+    },
+    "final_b_error": {
+      "memory_sha256": "4d8c98d6113d85ca58c2782826593a84117452f5eb9feb36aaa3cbd950a5b8c7",
+      "responses": 55,
+      "stores": 175,
+      "transfers": 486,
+      "written": 875
+    },
+    "read_fault": {
+      "memory_sha256": "bacafbb65de7e5f25e45180a101114f3fb9a4f4e9157c47542a2f7427745b235",
+      "responses": 0,
+      "stores": 0,
+      "transfers": 0,
+      "written": 0
+    },
+    "recovery": {
+      "memory_sha256": "4d8c98d6113d85ca58c2782826593a84117452f5eb9feb36aaa3cbd950a5b8c7",
+      "responses": 55,
+      "stores": 175,
+      "transfers": 486,
+      "written": 875
+    },
+    "retry_after_read": {
+      "memory_sha256": "cbd784bef30592b372ec4caa68a7f519c2a8f115c60d3f4cd96a6f09fedce85e",
+      "responses": 55,
+      "stores": 175,
+      "transfers": 486,
+      "written": 875
+    },
+    "retry_after_write": {
+      "memory_sha256": "4d8c98d6113d85ca58c2782826593a84117452f5eb9feb36aaa3cbd950a5b8c7",
+      "responses": 55,
+      "stores": 175,
+      "transfers": 486,
+      "written": 875
+    },
+    "write_fault": {
+      "memory_sha256": "35b6da327a83c9d63f09018349eeaa06b99b5b6d515e41b8fb0f70766b0ca0d0",
+      "responses": 1,
+      "stores": 175,
+      "transfers": 486,
+      "written": 16
+    }
+  },
+  "hardware": {
+    "gates": {
+      "mapped": {
+        "cells": 35590,
+        "flops": 12861
+      },
+      "observations_per_run": 33949,
+      "raw": {
+        "definitions": 15,
+        "engine_bits": 9624,
+        "queue": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ]
+      },
+      "sha256": "5e8e561696e979e9881ce4d2e14118a6be6684b89bc7001f8e16224f923a737f"
+    },
+    "rtlil": {
+      "mapped": {
+        "cells": 41563,
+        "flops": 12870
+      },
+      "observations_per_run": 33949,
+      "raw": {
+        "definitions": 15,
+        "engine_bits": 9624,
+        "queue": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ]
+      },
+      "sha256": "3f633f1ee3a38befa1fa5d97961755036e484e84c9e2227bac606e600e73f1be"
+    },
+    "sv": {
+      "mapped": {
+        "cells": 41614,
+        "flops": 12878
+      },
+      "observations_per_run": 33949,
+      "raw": {
+        "definitions": 15,
+        "engine_bits": 9624,
+        "queue": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ]
+      },
+      "sha256": "a9c82a2fb382c40ee38b8fe31142999a95e3334459f82470b1f0ed22106d549a"
+    },
+    "v": {
+      "mapped": {
+        "cells": 41615,
+        "flops": 12878
+      },
+      "observations_per_run": 33949,
+      "raw": {
+        "definitions": 15,
+        "engine_bits": 9624,
+        "queue": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ]
+      },
+      "sha256": "98d462c99c6e51b47f9318fac51b226934508ca094a93fbc48a51c3224667899"
+    }
+  },
+  "protocol": {
+    "bypass_beats": {
+      "b": 0,
+      "r": 0
+    },
+    "cancelled": {
+      "read": 1,
+      "write": 1
+    },
+    "handshake_order": {
+      "aw_first": 66,
+      "together": 120,
+      "w_first": 36
+    },
+    "handshakes": {
+      "ar": 162,
+      "aw": 222,
+      "b": 221,
+      "r": 632,
+      "w": 882
+    },
+    "longest_stall": {
+      "ar": 3,
+      "aw": 20,
+      "b": 0,
+      "r": 0,
+      "w": 2
+    },
+    "peak": {
+      "read": 1,
+      "write": 1
+    },
+    "resets": 4,
+    "responses": {
+      "b": {
+        "00": 219,
+        "01": 0,
+        "10": 0,
+        "11": 2
+      },
+      "r": {
+        "00": 631,
+        "01": 0,
+        "10": 1,
+        "11": 0
+      }
+    },
+    "samples": 16975,
+    "stalls": {
+      "ar": 79,
+      "aw": 720,
+      "b": 0,
+      "r": 0,
+      "w": 430
+    }
+  },
+  "samples": 16975,
+  "sources": {
+    "Accumulate.xdl": "a37daef732958b2b438dca28215bab39ec839bff56c359ca150c888e51e50a6b",
+    "Array4.xdl": "b90282fbb56a0ec33c2250ed5216a2fe361ac2c86426d27620f68dd7cf4d0706",
+    "Controller4.xdl": "7fa3c590e27ce7fd4210508cdc9dc5079ca3b5ae47988e1141aa5bb39a91584d",
+    "ConvDma.xdl": "86078b81f5df7c4874d4dbd3f9f59ee20aa1deb9ede5fe4ebce4a962360ceaf4",
+    "ConvEngine.xdl": "98cb91394f72b76434732ad951ec6c08eb2b4073649a343b82b274b1fbf877e7",
+    "DmaPlan.xdl": "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa",
+    "Input4.xdl": "cf3ea256667be2de7759109f00f11ebeed2548d97f1a6811e661ce5be9cc86d4",
+    "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "Pe.xdl": "91cbd2ddbf028394098883cfc79f2a4d49ff34a89749fc6a2379f3f7185ffb5d",
+    "Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+    "ReConv.xdl": "f12a419e8b3e255a8ac19bb77271b7a5fb75152b8aa4d140faf03e1b239116ca",
+    "Result4.xdl": "42ee9f1c49f63796f1a370091074fe3ae609493d5b693e06b4683f994e1e330a",
+    "TileQueue.xdl": "bb4061becf5e3cd2b47f6583994ee943a0f27c88da825c5048679847088f2bca",
+    "TinyTpu.xdl": "bb7ccbd0213d0b40c83f275da4df9b4c56f513ac124dfcc7a1d6114e1d8ad782",
+    "Writeback.xdl": "ab1a91dd47b3262ddd5aaff68a0e4376643d32a403332176fe4dfb60ad150124"
+  },
+  "starts": {
+    "cancel_compute": 9082,
+    "cancel_read": 9077,
+    "cancel_write": 9354,
+    "final_b_error": 11624,
+    "illegal_0": 2,
+    "illegal_80003ffc": 7,
+    "illegal_80004001": 12,
+    "illegal_80004004": 17,
+    "illegal_80005000": 22,
+    "illegal_ffffffff": 27,
+    "read_fault": 32,
+    "recovery": 14300,
+    "retry_after_read": 181,
+    "retry_after_write": 5767,
+    "write_fault": 3491
+  },
+  "tools": [
+    "xdl 0.6.0",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Icarus Verilog runtime version 12.0 (stable) ()"
+  ],
+  "vectors_sha256": "b3ae6ed4c3025dabe171474f947ac0819a9c435409357a8b058d320b41c1a81c"
+}

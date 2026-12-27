@@ -35,6 +35,19 @@
 
 [解释器故障归档](faults.json)包含七个独立源码修改和三类协议违规。错误输入地址、丢失先前的读错误、使用即时任务地址、阻塞时推进、尾字破坏保护区、按最后一个 W 提前完成、漏报 B 错，首次偏差分别在第 32、176、2,558、2,564、3,455、3,456、5,762 拍沿后。另将有错误响应的拍替换为错误 RID、提前 RLAST 和错误 BID。引擎仍按错误任务退出，协议检查器分别在 170、170 和 5,762 拍拒绝对端。未覆盖实际丢失读拍、无限等待或所有输入组合。
 
+### 四种硬件输出
+
+[完整归档](results.json)在 16,975 拍上核对全部输入预期与独立结果，显式记录 Rust 编译器及 15 份源文件的摘要。使用 Yosys 保存原始层次、检查端口和两个计算槽，分别核对引擎 9,624 个输入及结果存储位。两种 RTL 先用各自语言模式解析，直接输出由 Yosys 读入 RTLIL。四路原始电路和 `synth -flatten -noabc` 后的网表分别用 Icarus 对照 33,949 个观察点。首轮 vvp 在并发环境触发 300 秒限时，延长单次限时到 1,800 秒后，所有路径都完整重放。没有缩减样本或观察信号。
+
+| 路径 | 通用单元合计 | 其中触发器 |
+| --- | ---: | ---: |
+| SystemVerilog | 41,614 | 12,878 |
+| Verilog-2001 | 41,615 | 12,878 |
+| 字级 RTLIL | 41,563 | 12,870 |
+| 门级直出 | 35,590 | 12,861 |
+
+不计层次元数据。各路综合结果分别保存，未做器件 STA 或形式证明。本模块单体验证没有固件、仲裁或总线竞争，见[整机](../README.md)。
+
 ## 从仓库根复测
 
 离线测试用 Python 3.10+。短测调用 Rust 解释器，完整运行另需 Yosys、Icarus 和 vvp。改变编译器版本时应分别比较源码、轨迹、输出和工具摘要。硬件长测可用 `--jobs 1` 限制峰值资源。
@@ -46,4 +59,5 @@ python3 -m experiments.n4b.dma --quick
 python3 -m experiments.n4b.dma.faults --json target/n4b-dma-faults.json
 diff -u experiments/n4b/dma/faults.json target/n4b-dma-faults.json
 python3 -m experiments.n4b.dma --jobs 4 --json target/n4b-dma.json
+diff -u experiments/n4b/dma/results.json target/n4b-dma.json
 ```
