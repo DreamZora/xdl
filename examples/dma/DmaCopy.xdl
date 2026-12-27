@@ -1,0 +1,105 @@
+// One burst at a time. Read the complete chunk before making any write visible.
+module DmaCopy(
+    in clk: clock, in rst: bit,
+    in start: bit, in ack: bit, in src: uint[32], in dst: uint[32], in length: uint[32],
+    out busy: bit, out done: bit, out error: bit, out irq: bit,
+
+    out awvalid: bit, out awid: bit, out awaddr: uint[32], out awlen: uint[8],
+    out awsize: uint[3], out awburst: uint[2], in awready: bit,
+    out wvalid: bit, out wdata: uint[32], out wstrb: uint[4], out wlast: bit, in wready: bit,
+    in bvalid: bit, in bid: bit, in bresp: uint[2], out bready: bit,
+    out arvalid: bit, out arid: bit, out araddr: uint[32], out arlen: uint[8],
+    out arsize: uint[3], out arburst: uint[2], in arready: bit,
+    in rvalid: bit, in rid: bit, in rdata: uint[32], in rresp: uint[2], in rlast: bit, out rready: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg offer: bit = 0
+        reg reading: bit = 0
+        reg send_addr: bit = 0
+        reg send_data: bit = 0
+        reg waiting: bit = 0
+        reg success: bit = 0
+        reg failed: bit = 0
+        reg poisoned: bit = 0
+        reg source: uint[32] = 0
+        reg target: uint[32] = 0
+        reg remaining: uint[32] = 0
+        reg amount: uint[32] = 0
+        reg last: uint[2] = 0
+        reg tail: uint[4] = 0
+        reg beat: uint[2] = 0
+        reg word0: uint[32] = 0
+        reg word1: uint[32] = 0
+        reg word2: uint[32] = 0
+        reg word3: uint[32] = 0
+
+        // Plan the next block on the preceding B edge. Pins are driven
+        // exclusively from registered state, including LEN and the tail mask.
+        let active = offer | reading | send_addr | send_data | waiting
+        let launch = start & !active & !success & !failed
+        let next_src = active ? source +% amount : src
+        let next_dst = active ? target +% amount : dst
+        let left = active ? remaining -% amount : length
+        inst plan = DmaPlan(src = next_src, dst = next_dst, length = left)
+        let response = waiting & bvalid
+        let bad_write = bid | (bresp != 0)
+        let more = response & !bad_write & (remaining != amount)
+        let begin_chunk = (launch & plan.legal) | more
+
+        let at_end = beat == last
+        let take_r = reading & rvalid
+        let bad_read = rid | (rresp != 0) | (rlast != at_end)
+        let finish_r = take_r & at_end
+        let discard = finish_r & (poisoned | bad_read)
+        let publish = finish_r & !discard
+        let take_w = send_data & wready
+        let data_left = send_data & !(take_w & at_end)
+        let addr_left = send_addr & !awready
+        let sent = (send_addr | send_data) & !addr_left & !data_left
+        let payload = beat == 0 ? word0 : beat == 1 ? word1 : beat == 2 ? word2 : word3
+        let encoded = cat(slice(source, 5, 0) & 0, last)
+
+        next source = begin_chunk ? next_src : source
+        next target = begin_chunk ? next_dst : target
+        next remaining = begin_chunk ? left : remaining
+        next amount = begin_chunk ? plan.count : amount
+        next last = begin_chunk ? plan.beats_m1 : last
+        next tail = begin_chunk ? plan.mask : tail
+        next offer = begin_chunk | (offer & !arready)
+        next reading = (offer & arready) | (reading & !finish_r)
+        next poisoned = !begin_chunk & (poisoned | (take_r & bad_read))
+        next word0 = (take_r & (beat == 0)) ? rdata : word0
+        next word1 = (take_r & (beat == 1)) ? rdata : word1
+        next word2 = (take_r & (beat == 2)) ? rdata : word2
+        next word3 = (take_r & (beat == 3)) ? rdata : word3
+        next beat = (take_r | take_w) ? (at_end ? 0 : beat +% 1) : beat
+        next send_addr = publish | addr_left
+        next send_data = publish | data_left
+        next waiting = sent | (waiting & !bvalid)
+        next success = (success & !ack) | (response & !bad_write & !more)
+        next failed = (failed & !ack) | (launch & !plan.legal) | discard | (response & bad_write)
+
+        drive busy = active
+        drive done = success
+        drive error = failed
+        drive irq = success | failed
+        drive arvalid = offer
+        drive arid = 0
+        drive araddr = offer ? source : 0
+        drive arlen = offer ? encoded : 0
+        drive arsize = offer ? 2 : 0
+        drive arburst = offer ? 1 : 0
+        drive rready = reading
+        drive awvalid = send_addr
+        drive awid = 0
+        drive awaddr = send_addr ? target : 0
+        drive awlen = send_addr ? encoded : 0
+        drive awsize = send_addr ? 2 : 0
+        drive awburst = send_addr ? 1 : 0
+        drive wvalid = send_data
+        drive wdata = send_data ? payload : 0
+        drive wstrb = send_data ? (at_end ? tail : 15) : 0
+        drive wlast = send_data & at_end
+        drive bready = waiting
+    }
+}
