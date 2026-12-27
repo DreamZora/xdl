@@ -8,6 +8,53 @@ from ..mcu.audit import EXIT, ROM, _accesses, _compare, _equal, _transactions
 MASK = 0xffffffff
 
 
+def retired_accesses(n, pre, image, regs):
+    """Check one boundary against the ELF and update the observed register file.
+
+    Only an ordinary retirement contributes a fetch and optional transfer.
+    The caller independently checks when its own bus completes each access.
+    """
+    label = f"sample {n}"
+    transfers = []
+    pc, word = pre["pc"], pre["insn"]
+    memory = pre["mem_addr"], pre["rmask"], pre["wmask"], pre["mem_data"]
+    if pre["trap"]:
+        # IRQ entry precedes instruction issue. Even an unretired fetch
+        # must be rejected if it crossed the interrupt boundary.
+        _equal(label + " interrupt", (pre["interrupt"], pre["retire"], pre["rd_we"],
+                                      word, *memory), (1,) + (0,)*7)
+    else:
+        if pc % 4 or not ROM <= pc <= ROM + len(image) - 4:
+            raise ValueError(f"{label} unexpected fetch {pc:#x}")
+        _equal(label + " instruction", word, unpack_from("<I", image, pc - ROM)[0])
+        transfers.append(("F", pc, 0, word, 0))
+        op, rd = word & 127, word >> 7 & 31
+        if op in (3, 0x23):
+            _equal(label + " word size", word >> 12 & 7, 2)
+            offset = word >> 20 if op == 3 else (word >> 25 << 5) | rd
+            addr = (regs[word >> 15 & 31] + (offset ^ 2048) - 2048) & MASK
+            _equal(label + " aligned access", addr % 4, 0)
+            if op == 3:
+                data = memory[3]
+                _equal(label + " load", memory, (addr, 15, 0, data))
+                _equal(label + " destination", (pre["rd_we"], pre["rd"], pre["rd_data"]),
+                       (int(rd != 0), rd, data if rd else 0))
+                transfers.append(("R", addr, 0, data, 0))
+            else:
+                data = regs[word >> 20 & 31]
+                _equal(label + " store", memory, (addr, 0, 15, data))
+                _equal(label + " store writeback", pre["rd_we"], 0)
+                transfers.append(("W", addr, 15, data, 0))
+        else:
+            _equal(label + " non-memory instruction", memory, (0,)*4)
+        if pre["rd_we"]:
+            _equal(label + " destination", pre["rd"], rd)
+            if rd == 0:
+                raise ValueError(f"{label} writeback to x0")
+            regs[rd] = pre["rd_data"]
+    return transfers
+
+
 def _cpu(rows, image):
     """Reconstruct aligned LW/SW accesses from retired operands and the ELF."""
     regs = [0]*32
@@ -27,42 +74,7 @@ def _cpu(rows, image):
         if any(pre[f"m0_{ch}valid"] for ch in ("ar", "aw", "w", "r", "b")):
             raise ValueError(f"{label} m0 active on trap or retirement")
         _equal(label + " outstanding accesses", (issued - responses, data_beats), (0, 0))
-        pc, word = pre["pc"], pre["insn"]
-        memory = pre["mem_addr"], pre["rmask"], pre["wmask"], pre["mem_data"]
-        if pre["trap"]:
-            # IRQ entry precedes instruction issue. Even an unretired fetch
-            # must be rejected if it crossed the interrupt boundary.
-            _equal(label + " interrupt", (pre["interrupt"], pre["retire"], pre["rd_we"],
-                                          word, *memory), (1,) + (0,)*7)
-        else:
-            if pc % 4 or not ROM <= pc <= ROM + len(image) - 4:
-                raise ValueError(f"{label} unexpected fetch {pc:#x}")
-            _equal(label + " instruction", word, unpack_from("<I", image, pc - ROM)[0])
-            transfers.append(("F", pc, 0, word, 0))
-            op, rd = word & 127, word >> 7 & 31
-            if op in (3, 0x23):
-                _equal(label + " word size", word >> 12 & 7, 2)
-                offset = word >> 20 if op == 3 else (word >> 25 << 5) | rd
-                addr = (regs[word >> 15 & 31] + (offset ^ 2048) - 2048) & MASK
-                _equal(label + " aligned access", addr % 4, 0)
-                if op == 3:
-                    data = memory[3]
-                    _equal(label + " load", memory, (addr, 15, 0, data))
-                    _equal(label + " destination", (pre["rd_we"], pre["rd"], pre["rd_data"]),
-                           (int(rd != 0), rd, data if rd else 0))
-                    transfers.append(("R", addr, 0, data, 0))
-                else:
-                    data = regs[word >> 20 & 31]
-                    _equal(label + " store", memory, (addr, 0, 15, data))
-                    _equal(label + " store writeback", pre["rd_we"], 0)
-                    transfers.append(("W", addr, 15, data, 0))
-            else:
-                _equal(label + " non-memory instruction", memory, (0,)*4)
-            if pre["rd_we"]:
-                _equal(label + " destination", pre["rd"], rd)
-                if rd == 0:
-                    raise ValueError(f"{label} writeback to x0")
-                regs[rd] = pre["rd_data"]
+        transfers.extend(retired_accesses(n, pre, image, regs))
         _equal(label + " responses through event", responses, len(transfers))
     _equal("committed exit", rows[-1][2]["retire"], 1)
     _equal("exit word", transfers[-1], ("W", EXIT, 15, 1, 0))
