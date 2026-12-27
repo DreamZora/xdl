@@ -37,8 +37,8 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def export(work, compiler, name, width, fmt):
-    (work/"XFirstOne.xdl").write_text(source(name, width))
+def export(work, compiler, name, width, fmt, *, design=None):
+    (work/"XFirstOne.xdl").write_text(source(name, width) if design is None else design)
     for file in ("Probe.xdl", "probe.xdlt", "bench.sv"):
         shutil.copyfile(HERE/file, work/file)
     cmd = [compiler, "Probe.xdl", "--lib", "XFirstOne.xdl", "-P", f"W={width}", "--timing", "probe.xdlt"]
@@ -53,10 +53,10 @@ def export(work, compiler, name, width, fmt):
     return meta, limits
 
 
-def synth(work, width, meta, limits, observe):
+def synth(work, width, meta, limits, observe, *, mapping_script=MAPPING):
     # Only the sensitivity control adds inspection in the mapping process.
     raw = READ+"write_json raw.json\n"
-    script = MAPPING.replace(READ, raw, 1) if observe else MAPPING
+    script = mapping_script.replace(READ, raw, 1) if observe else mapping_script
     for name, commands in (("raw", raw), ("generic", GENERIC), ("map", script)):
         (work/f"{name}.ys").write_text(commands)
         log = run(work, "yosys", "-s", name+".ys")
@@ -148,15 +148,21 @@ def analyze(work, corner, limits, physical, support, aliases, inputs, fault):
     return summarize(view, aliases) | dict(table_sha256=digest(file))
 
 
-def measure(work, compiler, models, name, width, fmt, observe):
+def measure(work, compiler, models, name, width, fmt, observe, *,
+            design=None, mapping_script=MAPPING, abc_constraints=None):
     work.mkdir()
-    meta, limits = export(work, compiler, name, width, fmt)
+    meta, limits = export(work, compiler, name, width, fmt, design=design)
     (work/"map.lib").write_bytes(models[TYPICAL])
-    generic, mapped, physical, support, aliases = synth(work, width, meta, limits, observe)
+    if abc_constraints is not None:
+        (work/"abc.constr").write_text(abc_constraints)
+    generic, mapped, physical, support, aliases = synth(work, width, meta, limits, observe,
+                                                       mapping_script=mapping_script)
     count = replay(work, width)
     inputs = dict(name=name, width=width, fmt=fmt, model=LIBRARIES,
                   sha256={k: digest(work/k) for k in ("XFirstOne.xdl", "Probe.xdl", "probe.xdlt",
                             "design.il", "design.sdc", "generic.ys", "map.ys", "mapped.v", "vectors.txt", "bench.sv")})
+    if abc_constraints is not None:
+        inputs["sha256"]["abc.constr"] = digest(work/"abc.constr")
     views = {}
     for corner in ((TYPICAL,) if observe else LIBRARIES):
         (work/"view.lib").write_bytes(models[corner])
