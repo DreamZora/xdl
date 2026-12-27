@@ -1,0 +1,173 @@
+{
+  "compiler": "3195f8131ab0ace307fd133d7fd89a75f30e14c7f4409e35208e18cb387950b3",
+  "cases": {
+    "lf": {
+      "source": "6e9cd465b0a5974f416e13ef4fb97a746695f1e0587faf5b59d54b56532ad08d",
+      "code": "E_DUP",
+      "message": "multiple definitions of q in T {}",
+      "row": 2,
+      "column": 8,
+      "end": 9
+    },
+    "crlf": {
+      "source": "d0a5f377d22efb5cacb78274c9d2d921bf3bf01c743fa29fbf95d0ff3785387a",
+      "code": "E_DUP",
+      "message": "multiple definitions of q in T {}",
+      "row": 2,
+      "column": 8,
+      "end": 9
+    },
+    "cr": {
+      "source": "1b3b1568e015a2044d8325b7d6da06e67a9d90f119a2c476a15f4f70541c1f14",
+      "code": "E_SYNTAX",
+      "message": "ambiguous line break U+000D. Use LF or CRLF",
+      "row": 1,
+      "column": 46,
+      "end": 47
+    },
+    "nel": {
+      "source": "1080e16dc3ec85765794eefa05b290adee5bd3fad5d5c477f8c6ad177e1ddd64",
+      "code": "E_SYNTAX",
+      "message": "ambiguous line break U+0085. Use LF or CRLF",
+      "row": 1,
+      "column": 46,
+      "end": 47
+    },
+    "ls": {
+      "source": "07c904d18b09c47f604d75ceef1d3a33075ee3b686979cee452c0da56c9974e9",
+      "code": "E_SYNTAX",
+      "message": "ambiguous line break U+2028. Use LF or CRLF",
+      "row": 1,
+      "column": 46,
+      "end": 47
+    },
+    "ps": {
+      "source": "00b87e09a6eb84b3719976305842e056b7a340459974448ab45041d27c17bf0f",
+      "code": "E_SYNTAX",
+      "message": "ambiguous line break U+2029. Use LF or CRLF",
+      "row": 1,
+      "column": 46,
+      "end": 47
+    },
+    "missing": {
+      "source": "b057476f50f63ca83d8df7732a59248221dbf371065a0b6a27d037081c76f74c",
+      "code": "E_SYNTAX",
+      "message": "expected an expression, got drive",
+      "row": 2,
+      "column": 2,
+      "end": 7
+    },
+    "bare": {
+      "source": "4e87a7bbe53d5d067f2a421ac6081a2beee10a0112db858bc7d25cc29eb51c5d",
+      "code": "E_SYNTAX",
+      "message": "expected an expression, got next",
+      "row": 1,
+      "column": 39,
+      "end": 43
+    },
+    "member": {
+      "source": "b0311ad51942b9b1a3f8e8a9e6ac1ba38eec47648360e35cb8baadf9cc43c368",
+      "code": "E_SYNTAX",
+      "message": "expected an expression, got let",
+      "row": 1,
+      "column": 39,
+      "end": 42
+    },
+    "call": {
+      "source": "4de255156299564580b1d91d5cdd7c35941d7b427f080a7ce646cddcf95bf3d4",
+      "code": "E_SYNTAX",
+      "message": "expected an expression, got if",
+      "row": 1,
+      "column": 39,
+      "end": 41
+    },
+    "nested": {
+      "source": "d44f97bbe834841dc9c5a56efd426f21b74ed1273949a4b5a768f71671cc333c",
+      "code": "E_SYNTAX",
+      "message": "expected an expression, got reg",
+      "row": 1,
+      "column": 52,
+      "end": 55
+    },
+    "width": {
+      "source": "7e74e46b629a45e3a8d6ba1a85b9af6bb8570667113bdacbb6899f486f9ccb11",
+      "code": "E_SYNTAX",
+      "message": "expected an expression, got clock",
+      "row": 1,
+      "column": 20,
+      "end": 25
+    },
+    "reg": {
+      "source": "3c27dedc60c62a06a20910a6a0503121417cdca157ed9c1f5d0a989e9ef8a3e4",
+      "code": "E_CLOCK",
+      "message": "expected a sync block for state, got reg",
+      "row": 1,
+      "column": 21,
+      "end": 24
+    },
+    "domain": {
+      "source": "8e870394336d5435bba8d40ecfca3d58e253028859d3538415cbec28148879d6",
+      "code": "E_TIMING_ATTRIBUTE",
+      "message": "x already has a domain annotation",
+      "row": 1,
+      "column": 23,
+      "end": 24
+    },
+    "output": {
+      "source": "2e01b6486cffe342a2aa9777c53a92e9b7ada67a3fec0a70849f3c39aaf1a43c",
+      "code": "E_SYNTAX",
+      "message": "expected bit or uint[width], got clock",
+      "row": 1,
+      "column": 16,
+      "end": 21
+    },
+    "input": {
+      "source": "f3d7b0656a77bf2d0970c83beb2c9491965164b81e8b8746cdb4b0f1db480d86",
+      "code": "E_SYNTAX",
+      "message": "expected clock, reset, bit or uint[width], got data",
+      "row": 1,
+      "column": 15,
+      "end": 19
+    },
+    "late": {
+      "source": "270196429bdf169749e68f47a482e77930ebf9bcdeb7dd9ad9d591628725be23",
+      "code": "E_SYNTAX",
+      "message": "expected }, got reg. Move reg before let at 2:10",
+      "row": 3,
+      "column": 1,
+      "end": 4
+    }
+  },
+  "outputs": {
+    "examples/adder/next.xdl/ir": "62e1e5c44ccac80da580d9f66794352b1cec0e4e06c163bf984ec1ee55d7dfbd",
+    "examples/adder/next.xdl/netmap": "6504f3f36582116ce97f050d5c048af4c9ab6f13259040ff89723ac257f432f9",
+    "examples/adder/next.xdl/sv": "415210b57f2d04dc9fbfef6298b67a9f51ae4fbfb0060284a5b1f1438e2270ac",
+    "examples/adder/next.xdl/v": "24e4dfba99908941e98c04c8161290c8aa44f39b3d90d356d42875faa3186793",
+    "examples/adder/next.xdl/rtlil": "06cc8ced2838cc88d11f27be6992a7c4b2d7f50eb5a757a12f463d9cdd2c4e2f",
+    "examples/adder/next.xdl/gates": "f9a32e43ecd540f79734ab7aa5bc779de9d0b8fb906d634769c8a59bafb64cb3",
+    "examples/blink/next.xdl/ir": "499113134bda8027aed2afa6d872fe797fc85767e036239daa6d36d228bee682",
+    "examples/blink/next.xdl/netmap": "c95404dec01859cbc1e08ca51b44a5ff72764046039b0993f34c1fbc02eb1384",
+    "examples/blink/next.xdl/sv": "7ed9eefebecd59e509eb73b423ef960555657989fd4f693de728c04027ac0592",
+    "examples/blink/next.xdl/v": "de6f8767dda0047ee2c950e07f7efd70f278b1c2e5abcdff2cf5c4c452d82cb6",
+    "examples/blink/next.xdl/rtlil": "daf58f8a63ed49f2c89cc629c40739c9c38d2b08ff2c96c3a22a3b1954d4a02f",
+    "examples/blink/next.xdl/gates": "e603b156631906c8dbd7c9657fbb557cfec3850446829985aabd532c7cd2b16a",
+    "examples/clocks/level.xdl/ir": "081c20126ea284a22bd5ff1b35b35bbd9d3dd4f0aa06bda80a1b72c6b8ca80f5",
+    "examples/clocks/level.xdl/netmap": "4101903c3b39bbc0336cbeba229e2cad6ca907095f569d7b42f64d35173f274c",
+    "examples/clocks/level.xdl/sv": "a84a61f66dd52b46dcf505dc10fd169b9627329740cb992584a8677619730ea3",
+    "examples/clocks/level.xdl/v": "a84a61f66dd52b46dcf505dc10fd169b9627329740cb992584a8677619730ea3",
+    "examples/clocks/level.xdl/rtlil": "1a7a0cfeae32f7d8c062225bc7f9cb9b0c7579969e0f9b890b857529b9109eb6",
+    "examples/clocks/level.xdl/gates": "ed0664819edd0dd5459958a85eea25f2e5bb96b69cc09f1ba70b47c4a31067b1",
+    "examples/storage/ram.xdl/ir": "c0778fa23e7c54c1402f61ec032f5d90260bc161985aaf45d0ec90e0dc9c8224",
+    "examples/storage/ram.xdl/netmap": "3abb34840e4b7b424427da3c08107a7e10763e0fc70de5f9e54cd12fd4fa67e9",
+    "examples/storage/ram.xdl/sv": "861c1db8d1ea2f850383783d4655c9ed627c037f867853303b41ee026828f823",
+    "examples/storage/ram.xdl/v": "861c1db8d1ea2f850383783d4655c9ed627c037f867853303b41ee026828f823",
+    "examples/storage/ram.xdl/rtlil": "5494c7849d7b898dc81cbabe0596f025c6fce1f0f377a164cf66b59968a02d67",
+    "examples/storage/ram.xdl/gates": "30feb10ea568bac16541d35e32c8beaabec72a1cb09bc50af2f1ad0266773240",
+    "examples/imports/Widen.xdl/ir": "e69e73ef366c79c7a26af57bf44dd4ee37007c3eea6b34a6bc481e6cd78cd299",
+    "examples/imports/Widen.xdl/netmap": "13a6ed21c43196a94fdc1c9bd9f1b12fb95e5eaf25a1136807e700185603b62b",
+    "examples/imports/Widen.xdl/sv": "84a168d1cce11e53776b1f6edfb76f57909df4c2004183fa0c43ecc19cd55a72",
+    "examples/imports/Widen.xdl/v": "b977eb12090f0a4e56aa008dd8368c7f04b55423b7be319be4bf3b780c3ceb9c",
+    "examples/imports/Widen.xdl/rtlil": "dfb4eb8f5535bb64a7859dce8634d2b6a0b4c2aec6622f7a3ff36cca5406cce2",
+    "examples/imports/Widen.xdl/gates": "88c1787e3ee9ca23963c720db657b108c2144e64b0e89efa8e78104224b9cb3f"
+  }
+}
