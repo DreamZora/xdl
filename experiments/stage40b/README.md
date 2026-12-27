@@ -31,7 +31,7 @@ python3 -m experiments.stage40b --compiler target/release/xdl --jobs 6 --compare
 python3 -m experiments.stage40b.proof "$(head -1 "$log")" --compare
 ```
 
-每次在 `target/stage40b/run-*` 新目录内保存临时文件。完整回放与形式检查分别生成 `results.json` 和 `proofs.json`。切换编译器仅允许其本身的摘要变化，网表、映射、输入、输出及硬件工具摘要仍须一致。短测用两拍核心，另验不合法的调用延迟和合法但错配的调用延迟。切到三拍时需同时将生成参数改为 `65 8 --fused`、调用参数改为 `-P L=3` 并重新计算输出预期，完整回放会自动匹配两种方案。
+每次在 `target/stage40b/run-*` 新目录内保存临时文件。完整回放与形式检查分别生成 `results.json` 和 `proofs.json`。切换编译器仅允许其本身的摘要变化，网表、映射、输入、输出及硬件工具摘要仍须一致。短测用两拍核心，另验不合法的调用延迟和合法但错配的调用延迟。完整回放会自动匹配两种方案。实际使用请从[绑定后的工程](../../docs/stage-40b.md#生成绑定后的工程)开始，避免独立设置两个参数。
 
 ## 错配后的工程约定
 
@@ -39,3 +39,5 @@ python3 -m experiments.stage40b.proof "$(head -1 "$log")" --compare
 
 - 改外层清单到另一个合法延迟，要求编译期拒绝。仅换核心文件，要求旧锁拒绝。若绕过旧锁重建，事件预期仍须检出错配，失败后不能发布错误的锁。
 - 两种延迟分别从原始状态重放、注错、恢复确认。保留直接绕过生成器的原始失败。此项不修改编译器、清单格式或内核端口。
+
+[绑定与反例实现](project.py)见 `aa87ea6`。运行 `python3 -m experiments.stage40b.project --radix 8x9 --out target/dispatch2`，三拍选择 `--radix 8` 并另用空缺路径。只对临时副本换错参数与文件。新目录包含可用 `python3 -m xdl_tools project target/dispatch2/xdl.toml --compiler target/release/xdl --events --locked` 再查的带锁工程。
