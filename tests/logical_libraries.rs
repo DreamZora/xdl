@@ -182,3 +182,61 @@ module Top(in d:bit,out q:bit) { drive q=d }"#
     let unused = Files::from([("extras".into(), "x.xdl".into())]);
     assert_eq!(read(&unused), read(&Files::new()));
 }
+
+#[test]
+fn a_late_logical_binding_disambiguates_legacy_names_in_any_order() {
+    let mut disk = Files::new();
+    for name in ["Left", "Right", "Extra"] {
+        disk.insert(
+            format!("{name}.xdl"),
+            format!("library {name} {{ export Mod from \"{name}Mod.xdl\" }}"),
+        );
+        let import = if name == "Extra" {
+            "import common.src as Math".to_string()
+        } else {
+            disk.insert(
+                format!("{name}Math.xdl"),
+                format!("library Math {{ export Cell from \"{name}Cell.xdl\" }}"),
+            );
+            disk.insert(
+                format!("{name}Cell.xdl"),
+                "module Cell(in d:bit,out q:bit) { drive q=d }".into(),
+            );
+            format!("import Math from \"{name}Math.xdl\"")
+        };
+        disk.insert(
+            format!("{name}Mod.xdl"),
+            format!(
+                "{import}\nmodule Mod(in d:bit,out q:bit) {{ inst m=Math.Cell(d=d) drive q=m.q }}"
+            ),
+        );
+    }
+    let roots = Files::from([("common.src".into(), "app/LeftMath.xdl".into())]);
+    for order in [
+        [0, 1, 2],
+        [0, 2, 1],
+        [1, 0, 2],
+        [1, 2, 0],
+        [2, 0, 1],
+        [2, 1, 0],
+    ] {
+        let mut top = String::new();
+        for i in order {
+            let name = ["Left", "Right", "Extra"][i];
+            top.push_str(&format!("import {name} from \"{name}.xdl\"\n"));
+        }
+        top.push_str("module Top(in d:bit,out q:bit) { inst l=Left.Mod(d=d) inst r=Right.Mod(d=d) inst a=Extra.Mod(d=d) drive q=l.q & r.q & a.q }");
+        let mut files = Files::from([("app/Top.xdl".into(), top)]);
+        let mut reads = 0;
+        load_mapped_imports_at(&mut files, &roots, |file, _, _| {
+            reads += 1;
+            disk.get(file.strip_prefix("app/").unwrap())
+                .cloned()
+                .ok_or(())
+        })
+        .unwrap();
+        assert_eq!(reads, disk.len(), "order {order:?}");
+        source_manifest_with_libraries(&files, &roots).unwrap();
+        build(&mut Project::default(), &files, &roots).unwrap();
+    }
+}
