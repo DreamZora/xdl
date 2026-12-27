@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 
 from xdl_tools.trace import Graph
 
+from .events import EventGraph, bit_changes
+
 
 class Diagnostic(ValueError):
     def __init__(self, diagnostic):
@@ -117,26 +119,30 @@ def expression_lines(ir, row):
     return sorted(lines)
 
 
-def differences(rows, reply, checked):
+def differences(rows, reply, checked, *, events=False):
     """Index mismatches by observed sample, phase and pin, including simultaneous ones."""
     trace = reply["trace"]
-    completion = dict(status="ok", engine="interpreter", samples=len(rows), checked=0)
+    index = "event" if events else "sample"
+    completion = {"status": "ok", "engine": "interpreter", index+"s": len(rows), "checked": 0}
     if len(trace) != len(rows)+1 or trace[-1] != completion:
         raise ValueError("invalid unchecked replay completion")
     errors = {}
-    checks = 0
+    checks = unknown = 0
+    fields = [("after", "expect")] if events else [("before", "before"), ("after", "expect")]
     for n, (row, sample) in enumerate(zip(rows, trace[:-1], strict=True), 1):
-        if sample["sample"] != n:
+        if sample[index] != n:
             raise ValueError("out-of-order sample")
-        for phase, field in [("before", "before"), ("after", "expect")]:
+        for phase, field in fields:
             for pin, expected in row.get(field, {}).items():
                 actual = sample[phase][pin]
-                if type(expected) is not int or type(actual) is not int:
-                    raise ValueError("only integer --sim observations are supported")
+                if any(type(v) is not int and not (events and v is None) for v in (actual, expected)):
+                    raise ValueError("expected an integer or an event null")
+                projected = None in (expected, actual)
                 checks += 1
+                unknown += projected
                 if actual != expected:
                     errors[n, phase, pin] = dict(sample=n, phase=phase, signal=pin,
-                                                expected=expected, actual=actual, bits=hex(expected ^ actual))
+                                                expected=expected, actual=actual, bits=None if projected else hex(expected ^ actual))
     if not checks:
         raise ValueError("no expected observations")
     if checked["ok"]:
@@ -149,14 +155,18 @@ def differences(rows, reply, checked):
             raise Diagnostic(diag)
         event = diag["event"]
         key = event["index"], event["phase"], event["signal"]
-        if (key not in errors or next(iter(errors))[:2] != key[:2]
+        if (event["kind"] != index or key not in errors or next(iter(errors))[:2] != key[:2]
                 or any(errors[key][k] != event[k] for k in ("expected", "actual"))
                 or checked["trace"] != trace[:event["index"]-1]):
             raise ValueError("V1 first difference or prefix does not match full replay")
         first = errors.pop(key)
         errors = {key: first, **errors}
-    return dict(samples=len(rows), observations=checks, differences=len(errors), first=first,
-                by_pin=dict(Counter(key[2] for key in errors))), errors
+    summary = dict(samples=len(rows), observations=checks, differences=len(errors), first=first,
+                   by_pin=dict(Counter(key[2] for key in errors)))
+    if events:
+        summary.update(mode="events", projected_unknown=unknown, first_event_differences=[
+            error for (number, _, _), error in errors.items() if first and number == first["sample"]])
+    return summary, errors
 
 
 def explain(graph, ir, errors, witnesses, history, limit):
@@ -174,6 +184,8 @@ def explain(graph, ir, errors, witnesses, history, limit):
         r = graph.trace(item["signal"], item["sample"], item["phase"], expected=item["expected"],
                         actual=item["actual"], limit=limit, history=history)
         examples.append(dict(**item, stops=r["stopped"], rows=len(r["rows"])))
+        if isinstance(graph, EventGraph):
+            examples[-1]["active"] = r["active"]
         for row in r["rows"]:
             d = row.get("driver")
             if not d:
@@ -182,6 +194,10 @@ def explain(graph, ir, errors, witnesses, history, limit):
             if path not in candidates:
                 candidates[path] = dict(driver=d, expression_lines=expression_lines(ir, row),
                                         witness_bits={})
+            if "driver_event" in row:
+                times = candidates[path].setdefault("driver_events", {}).setdefault(str(i), [])
+                if row["driver_event"] not in times:
+                    times.append(row["driver_event"])
             bits = candidates[path]["witness_bits"]
             bits[str(i)] = hex(int(bits.get(str(i), "0"), 16) | int(row["bits"], 16))
     return dict(witnesses=examples, omitted_groups=len(cases)-len(examples), possible_drivers=candidates)
@@ -213,37 +229,66 @@ def capture_bundle(compiler, reply, path):
     return True
 
 
-def assess(compiler, top, *, libs=(), libraries=None, params=None, sim=None, replace=None,
+def assess(compiler, top, *, libs=(), libraries=None, params=None, sim=None, events=None,
+           baseline=None, replace=None,
            capture=None, path=None, sample=1, phase="after", bit=None, limit=192, history=1, witnesses=12):
-    if not (path or sim) or ((replace or capture) and not sim):
-        raise ValueError("provide a path or simulation, replacements and capture need --sim")
+    if sim and events:
+        raise ValueError("choose --sim or --events")
+    stimulus = sim or events
+    if not (path or stimulus) or ((replace or capture) and not stimulus):
+        raise ValueError("provide a path or simulation, replacements and capture need a stimulus")
     if not path and (bit is not None or sample != 1 or phase != "after"):
         raise ValueError("bit, sample and phase specify a path query")
     if not (1 <= witnesses <= 32 and 1 <= limit <= 4096 and 0 <= history <= 32):
         raise ValueError("expected witnesses 1..32, limit 1..4096 and history 0..32")
     compiler = Path(compiler).resolve(strict=True)
+    package_files = {}
+    if Path(top).suffix == ".toml":
+        from xdl_tools.project import resolve
+        if libs or libraries or params:
+            raise ValueError("use the manifest's own library and parameter bindings")
+        project = resolve(Path(top), compiler=compiler)
+        if project.dependencies or project.lockfile.exists():
+            project.verify_lock()
+            package_files[project.lockfile] = digest(project.lockfile)
+        for unit in project.units().values():
+            package_files.update({p: digest(p) for p in unit.files()})
+        top, libs, libraries, params = project.source, project.libs, project.libraries, project.params
     request = dict(version=1, top=str(top), libs=list(map(str, libs)), params=params or {})
     if libraries:
         request["libraries"] = {key: str(file) for key, file in libraries.items()}
     inventory = source_graph(compiler, request)
     report = dict(format="xdl-assist-v1", compiler=digest(compiler), sources=inventory)
     files = {Path(f["path"]).resolve(): f["sha256"] for f in inventory["files"]}
+    mode = "events" if events else "sim"
+    context = dict(request=request, mode=mode, sources=inventory, compiler=report["compiler"],
+                   package={str(path): value for path, value in package_files.items()},
+                   stimulus=digest(stimulus) if stimulus else None, cwd=os.getcwd())
+    report["snapshot"] = sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()
+    if baseline:
+        previous = json.loads(Path(baseline).read_text(), object_pairs_hook=unique)
+        if not isinstance(previous, dict) or previous.get("snapshot") != report["snapshot"]:
+            raise Diagnostic(dict(code="E_STALE", message="previous report has different build or replay inputs"))
     overlays = {str(Path(k).resolve()): Path(v).read_text() for k, v in (replace or {}).items()}
     if len(overlays) != len(replace or {}) or any(Path(p) not in files for p in overlays):
         raise ValueError("each overlay must refer to a different project source")
+    for source, value in package_files.items():
+        if source in files and files[source] != value:
+            raise Diagnostic(dict(code="E_STALE", message=f"input changed during resolution: {source}"))
+    files.update(package_files)
     with TemporaryDirectory() as tmp:
-        emit = ["ir", "sources"] if libraries else ["ir"]
+        emit = ["ir", "sources"]
         build = request | dict(emit=emit)
         requests = []
-        if sim:
-            files[Path(sim).resolve()] = digest(sim)
-            rows = [json.loads(line, object_pairs_hook=unique) for line in Path(sim).read_text().splitlines()]
+        if stimulus:
+            files[Path(stimulus).resolve()] = context["stimulus"]
+            rows = [json.loads(line, object_pairs_hook=unique) for line in Path(stimulus).read_text().splitlines()]
             if not rows or len(rows) > 100000:
                 raise ValueError("expected 1..100000 samples")
             data = Path(tmp)/"inputs.jsonl"
             data.write_text("".join(json.dumps(dict(inputs=r["inputs"]))+"\n" for r in rows))
-            build["sim"] = str(data)
-            checked = request | dict(sim=str(sim))
+            build[mode] = str(data)
+            checked = request | {mode: str(stimulus)}
             requests.append(checked | dict(capture=bool(capture)))
         requests.append(build)
         if overlays:
@@ -254,29 +299,40 @@ def assess(compiler, top, *, libs=(), libraries=None, params=None, sim=None, rep
     for reply in replies:
         if not reply["ok"] and reply["diagnostic"]["code"] != "E_MISMATCH":
             raise Diagnostic(reply["diagnostic"])
-    build = replies[int(bool(sim))]
-    if libraries and build["artifacts"]["sources"] != inventory:
+    build = replies[int(bool(stimulus))]
+    if build["artifacts"]["sources"] != inventory:
         raise ValueError("CLI and session source inventories disagree")
     ir = build["artifacts"]["ir"]
-    graph = Graph(ir)
-    if path:
+    graph = EventGraph(ir, rows) if events else Graph(ir)
+    if path and events:
+        report["query"] = graph.trace(path, sample, phase, bit=bit, limit=limit, history=history)
+    elif path:
         report["query"] = lookup(graph, ir, inventory, path, sample=sample, phase=phase,
                                  bit=bit, limit=limit, history=history)
-    if sim:
-        summary, old = differences(rows, build, replies[0])
+    if stimulus:
+        summary, old = differences(rows, build, replies[0], events=bool(events))
         report["simulation"] = summary | explain(graph, ir, old, witnesses, history, limit)
-        report["stimulus"] = files[Path(sim).resolve()]
+        report["stimulus"] = context["stimulus"]
         if old:
             report["diagnostic"] = replies[0]["diagnostic"]
         if overlays:
-            summary, new = differences(rows, replies[-1], replies[-2])
+            summary, new = differences(rows, replies[-1], replies[-2], events=bool(events))
+            actual = {Path(f["path"]).resolve(): f["sha256"]
+                      for f in replies[-1]["artifacts"]["sources"]["files"]}
+            changes = {k: sha256(v.encode()).hexdigest() for k, v in overlays.items()}
+            planned = {Path(f["path"]).resolve(): f["sha256"] for f in inventory["files"]}
+            planned.update({Path(k): v for k, v in changes.items()})
+            if actual != planned:
+                raise Diagnostic(dict(code="E_STALE", message="replacement changed the source inventory"))
             new_ir = replies[-1]["artifacts"]["ir"]
+            new_graph = EventGraph(new_ir, rows) if events else Graph(new_ir)
             report["candidate"] = summary | compare(old, new) | explain(
-                Graph(new_ir), new_ir, new, witnesses, history, limit)
+                new_graph, new_ir, new, witnesses, history, limit)
+            report["candidate"]["bits"] = bit_changes(old, new)
             report["candidate"]["resolved_witnesses"] = [
                 i for i, item in enumerate(report["simulation"]["witnesses"])
                 if (item["sample"], item["phase"], item["signal"]) not in new]
-            report["candidate"]["overlays"] = {k: sha256(v.encode()).hexdigest() for k, v in overlays.items()}
+            report["candidate"]["overlays"] = changes
         if capture:
             report["reproduced"] = capture_bundle(compiler, replies[0], capture)
     return report

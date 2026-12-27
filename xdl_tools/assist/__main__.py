@@ -16,17 +16,20 @@ def assignment(text):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("top", type=Path)
+    cli.add_argument("top", type=Path, help="XDL top file or xdl.toml workspace")
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--lib", dest="libs", type=Path, action="append", default=[])
     cli.add_argument("--library", type=assignment, action="append", default=[], metavar="KEY=PATH")
     cli.add_argument("-P", dest="params", type=assignment, action="append", default=[], metavar="NAME=NUM")
-    cli.add_argument("--sim", type=Path, help="checked --sim JSONL for complete replay")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--sim", type=Path, help="checked --sim JSONL for complete replay")
+    mode.add_argument("--events", type=Path, help="explicit clock levels and after-event observations")
+    cli.add_argument("--baseline", type=Path, help="require unchanged inputs from this prior JSON report")
     cli.add_argument("--replace", type=assignment, action="append", default=[], metavar="SOURCE=DRAFT",
                      help="also replay with this in-memory replacement, repeatable")
     cli.add_argument("--capture", type=Path, help="verify and save a new original mismatch bundle, embeds sources")
     cli.add_argument("--path", help="signal name or fully qualified Top.instance.signal")
-    cli.add_argument("--sample", type=int, default=1)
+    cli.add_argument("--sample", "--event", type=int, default=1, help="1-based sample/event for --path")
     cli.add_argument("--phase", choices=("before", "after"), default="after")
     cli.add_argument("--bit", type=int)
     cli.add_argument("--witnesses", type=int, default=12, help="maximum groups to trace, 1..32")
@@ -39,7 +42,8 @@ def main():
         args["params"] = unique((key, int(v)) for key, v in args["params"])
         result = assess(**args)
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
-        detail = error.detail if isinstance(error, Diagnostic) else dict(code="E_ASSIST", message=str(error))
+        detail = error.detail if isinstance(error, Diagnostic) else dict(
+            code=getattr(error, "code", "E_ASSIST"), message=str(error))
         print(json.dumps(dict(format="xdl-assist-v1", diagnostic=detail), ensure_ascii=False))
         return 2
     print(json.dumps(result, ensure_ascii=False))
