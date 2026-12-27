@@ -32,3 +32,14 @@
 从根目录用 `python3 -m unittest discover -s experiments/stage21 -t .`，
 `python3 -m experiments.stage21 --compiler target/release/xdl --hardware --logical`。
 依赖默认 release、Python 3.10+。硬件回放另需 Yosys 和 Icarus。
+
+## 追加检查
+
+`b3a737b` 已试编译四个顶层。另把 Fabric 的入口、出口各三个位按 1+2
+静态分组，控制位在低端，目标号在包位 11:10。尝试反序切片，需被独立的目标和端口表拒绝。
+20c 若可用，另以同一 Mac2 逻辑导入经本地清单写锁、锁定复测，对照直接编译和 4,096 拍预期。
+
+在 `fe1fd44` 的显式工程分别试改四处，按原独立参考锁定故障首差。候选改实体映射后应重现。
+均为沿后，AXI 把 awaddr 和 wdata 互换，拍 3 rsp_error 从 0 到 1。串口交换两个队列的
+整组来回端口，拍 2 source_b 从 0 到 1。路由回接 take_right，拍 2 taken 从 2 到 0。
+乘加取 weight，拍 3 act1 从 3 到 255。另沿用串口原有忽略反压的组件内故障。
