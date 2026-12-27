@@ -113,3 +113,23 @@ class Evidence(unittest.TestCase):
                     self.assertEqual(hw["trace"], pins)
                     self.assertEqual(hw["ff"], w if kind == "a" else 2*w+15)
                     self.assertEqual(hw["combinational"], cost[name])
+
+    def test_mapped_topology(self):
+        depth = json.loads((HERE/"depth.json").read_bytes())
+        self.assertEqual(set(depth), set(TASKS))
+        for task in TASKS:
+            cases = self.report["answers"][task]["first"]["cases"]
+            self.assertEqual(set(depth[task]), set(cases))
+            for w, formats in depth[task].items():
+                self.assertEqual(set(formats), set(FORMATS))
+                for fmt, record in formats.items():
+                    hw = cases[w]["hardware"][fmt]
+                    expected = {"a-explicit": 9, "a-short": 6, "b-explicit": 7, "b-short": 7}
+                    self.assertEqual(record["depth"], expected[task])
+                    cells = record["cells"]
+                    self.assertEqual(sum(cells.values()), hw["combinational"]+hw["ff"])
+                    self.assertEqual(sum(v for k, v in cells.items() if "DFF" in k), hw["ff"])
+                    if task == "a-explicit":
+                        self.assertEqual(cells.get("$_AND_", 0), int(w)-1 if fmt == "gates" else 0)
+                    if task == "b-short":
+                        self.assertEqual(cells["$_OR_"], 2 if fmt == "gates" else 1)
