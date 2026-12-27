@@ -7,7 +7,7 @@ from . import bus, firmware, system
 from ..rv32.core.live import observe
 
 
-def boundaries(rows, polling):
+def boundaries(rows, polling, *, requests=("m0_arvalid", "m0_awvalid", "m0_wvalid")):
     entries, returns, handlers, resumes = [], [], [], []
     commits = 0
     expect_pc = firmware.BASE
@@ -21,7 +21,7 @@ def boundaries(rows, polling):
             if polling or inside or len(entries) >= len(firmware.EVENTS) or n != dispatch:
                 raise ValueError(f"{reason}: unexpected interrupt boundary")
             if any(pre[k] for k in ("retire", "rd_we", "csr_read", "csr_write", "wmask", "rmask",
-                                    "m0_arvalid", "m0_awvalid", "m0_wvalid", "psel")):
+                                    *requests, "psel")):
                 raise ValueError(f"{reason}: side effect on interrupt")
             code = firmware.EVENTS[len(entries)][0]
             pending = (0x888, 0x888, 0x888, 0x88, 0x80)[len(entries)]
