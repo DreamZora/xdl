@@ -22,7 +22,7 @@ def _standalone(compiler, path):
     # Some valid members require a library context or parameters. No speculative
     # diagnostic may escape: the regular unit build decides those cases.
     try:
-        reply = subprocess.run([compiler, path.name, "--emit", "ir"], cwd=path.parent,
+        reply = subprocess.run([compiler, path, "--emit", "ir"], cwd=path.parent,
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90)
         return reply.returncode == 0
     except (OSError, subprocess.TimeoutExpired):

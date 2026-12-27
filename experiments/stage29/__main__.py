@@ -21,6 +21,8 @@ BASE = "0c6e7f33b841ea8264e0d06bf66e3f2828c82f8cc64844d9ab3cdb298b3851e4"
 REPO = Path(__file__).resolve().parents[2]
 STEPS = [*ORIGINAL[:6], ("private", ALL, None), ("undo_private", [], None), *ORIGINAL[6:]]
 MODES = ["base_cold", "trial_hot", "trial_cold", "base_hot"]
+# Each pair occurs equally often in either order, each mode once per position.
+ORDERS = [[MODES[(i + j) % 4] for j in (0, 1, 3, 2)] for i in range(4)]
 
 
 def load_base(path):
@@ -72,7 +74,7 @@ def run_round(base, compiler, index):
             offset = (i + index) % len(MODES)
             sample = dict(first=MODES[offset])
             values, locks = {}, {}
-            for mode in MODES[offset:] + MODES[:offset]:
+            for mode in ORDERS[offset]:
                 version, temperature = mode.split("_")
                 cache = Path(temp) / version if temperature == "hot" else None
                 if code:
@@ -115,6 +117,7 @@ def totals(steps, rounds):
 def verify(report):
     rounds, steps = report["rounds"], report["steps"]
     require(report["base"] == BASE and rounds >= 4 and rounds % 4 == 0, "baseline or balance")
+    require(report["orders"] == ORDERS, "order design")
     require(set(steps) == {name for name, _, _ in STEPS}, "step set")
     initial = steps["initial"]
     for i, (name, misses, code) in enumerate(STEPS):
@@ -161,7 +164,8 @@ def run(compiler, rounds):
     for row in steps.values():
         row.update(row.pop("result"), stats=stats(row["samples"]))
     report = dict(base=BASE, compiler=identity, platform=platform.system() + "-" + platform.machine(),
-                  python=platform.python_version(), rounds=rounds, steps=steps, totals=totals(steps, rounds))
+                  python=platform.python_version(), rounds=rounds, orders=ORDERS, steps=steps,
+                  totals=totals(steps, rounds))
     verify(report)
     return report
 
