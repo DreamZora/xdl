@@ -1,0 +1,3079 @@
+{
+  "cases": {
+    "original/1": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "b2d2aab509133ad7a1fd8ebdb806372a08eb4b8428f4240871a7a3efa3264408"
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "e1116547c2a4ec4b853fef0fb89daba85f6316c003b9d3cb33c67e2035d615d0"
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "a156abbbe67cf929eddb57dc3c91a5b5e56a247142814b9e87738e303c6b212e"
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "cad951b451786e5655f5dbe681a7456389009e1d550d48c8e5fe5babd613ef87"
+        }
+      },
+      "samples": 15,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "8917f84356b92ae1fb95beca2675a8ef300b6f0c68e23363fbfa303f2191e63d"
+    },
+    "original/128": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 1398,
+          "depth": 138,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 255,
+            "$_MUX_": 126,
+            "$_NOT_": 127,
+            "$_OR_": 380,
+            "$_XOR_": 510
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 138,
+            "selected": 132,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "e9974ec9af6d61461b09471b0d885cd2673a6e97fd0168e6e31dc1db34063a4e"
+        },
+        "rtlil": {
+          "combinational": 1866,
+          "depth": 37,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 609,
+            "$_NOT_": 127,
+            "$_OR_": 620,
+            "$_XOR_": 510
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 37,
+            "selected": 31,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "696ad14736e45de702ff4effe016895212155ec6bde272a252d07caeebda0be7"
+        },
+        "sv": {
+          "combinational": 1866,
+          "depth": 37,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 609,
+            "$_NOT_": 127,
+            "$_OR_": 620,
+            "$_XOR_": 510
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 37,
+            "selected": 31,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "624fd410ab10eb9b32541a49779f08421bb8945adfdba1b4f44d6087fd49787e"
+        },
+        "v": {
+          "combinational": 1866,
+          "depth": 37,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 609,
+            "$_NOT_": 127,
+            "$_OR_": 620,
+            "$_XOR_": 510
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 37,
+            "selected": 31,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "442fc39b77c88f01492b8eb29958da3a3a604be53425949316bd6e04a9ca20c4"
+        }
+      },
+      "samples": 644,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "34c1a24488e9c827c88df49977112a5ab8180d1ebffaa83dfe356429beb859c7"
+    },
+    "original/17": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 177,
+          "depth": 25,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 33,
+            "$_MUX_": 15,
+            "$_NOT_": 16,
+            "$_OR_": 47,
+            "$_XOR_": 66
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 25,
+            "selected": 21,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "39d3d85625c86f36518f1f7ff538c6dd70a39d88daac779dfb0c2ea8c11713c0"
+        },
+        "rtlil": {
+          "combinational": 225,
+          "depth": 23,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 70,
+            "$_NOT_": 16,
+            "$_OR_": 73,
+            "$_XOR_": 66
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 23,
+            "selected": 19,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "7d3976f68a1308f802a0c4674f1941c4638de72f1c738b379391ac7930740fe0"
+        },
+        "sv": {
+          "combinational": 225,
+          "depth": 23,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 70,
+            "$_NOT_": 16,
+            "$_OR_": 73,
+            "$_XOR_": 66
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 23,
+            "selected": 19,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "1f0c86bcfcae70be2a416e1a7ff7c9bbfb299d9359add2634a536f4972351d87"
+        },
+        "v": {
+          "combinational": 225,
+          "depth": 23,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 70,
+            "$_NOT_": 16,
+            "$_OR_": 73,
+            "$_XOR_": 66
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 23,
+            "selected": 19,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "5ed8e49bd7ae3895e53bd0798fad5188ef8746aab319890b8125c2f507b5d131"
+        }
+      },
+      "samples": 311,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "3594e7c29bbb04e60db3045f79d31fb8b834901c540ce8e71ebd4875c4929089"
+    },
+    "original/2": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 12,
+          "depth": 7,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 3,
+            "$_NOT_": 1,
+            "$_OR_": 2,
+            "$_XOR_": 6
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 6,
+            "selected": 7,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "bab5504b40c5b6d79d4fb938097f1e9ce412b2412db41df189967e0eb7b99745"
+        },
+        "rtlil": {
+          "combinational": 12,
+          "depth": 7,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 3,
+            "$_NOT_": 1,
+            "$_OR_": 2,
+            "$_XOR_": 6
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 6,
+            "selected": 7,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "8a22c333d549b2c866bb5d2a1b46782d80884547b8d975abf1da0a3a68a6084f"
+        },
+        "sv": {
+          "combinational": 12,
+          "depth": 7,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 3,
+            "$_NOT_": 1,
+            "$_OR_": 2,
+            "$_XOR_": 6
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 6,
+            "selected": 7,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "04a3fcd6b3d8fa841f0222de01f3f09942629505216cc56fc51b1212fbd3a34a"
+        },
+        "v": {
+          "combinational": 12,
+          "depth": 7,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 3,
+            "$_NOT_": 1,
+            "$_OR_": 2,
+            "$_XOR_": 6
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 6,
+            "selected": 7,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "063997924bd66f231404fbd03909a42282b8d27cb8e346b0aeb64a305df389b8"
+        }
+      },
+      "samples": 74,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "fb98536295166f9dd2183dc90e8be254097f4b86617da8144711d6da84f7f0f5"
+    },
+    "original/3": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 23,
+          "depth": 7,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 5,
+            "$_MUX_": 1,
+            "$_NOT_": 2,
+            "$_OR_": 5,
+            "$_XOR_": 10
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 7,
+            "selected": 7,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "23f1bf24d2f991caa7d1a1aef4a17e0f5e1dc51316de8ae42d20a74c1aae4ee2"
+        },
+        "rtlil": {
+          "combinational": 24,
+          "depth": 9,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 6,
+            "$_NOT_": 2,
+            "$_OR_": 6,
+            "$_XOR_": 10
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 9,
+            "selected": 9,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "931b90a25a649968a96442bbdfa56a1577f774c2f3c3a108fe7c2624bb2f75ff"
+        },
+        "sv": {
+          "combinational": 24,
+          "depth": 9,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 6,
+            "$_NOT_": 2,
+            "$_OR_": 6,
+            "$_XOR_": 10
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 9,
+            "selected": 9,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "fd6576bcf55df078f6e0bd859d3ce5a96da4493a0d67d96184fbc8e86f36975c"
+        },
+        "v": {
+          "combinational": 24,
+          "depth": 9,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 6,
+            "$_NOT_": 2,
+            "$_OR_": 6,
+            "$_XOR_": 10
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 9,
+            "selected": 9,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "4045cc43007f6a6f756176fea49b80d0bb4175b9582ba5a8efcbb5bf2c3c4687"
+        }
+      },
+      "samples": 525,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "96fa8b4d19981f445d188897ee3d4031c1cae10d0b779170fbfacc96c956f3ba"
+    },
+    "original/32": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 342,
+          "depth": 40,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 63,
+            "$_MUX_": 30,
+            "$_NOT_": 31,
+            "$_OR_": 92,
+            "$_XOR_": 126
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 40,
+            "selected": 36,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "76f49651111ba454a4d1313239f8c9dc04aaeff606325092f4dd75d4837425ee"
+        },
+        "rtlil": {
+          "combinational": 438,
+          "depth": 27,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 137,
+            "$_NOT_": 31,
+            "$_OR_": 144,
+            "$_XOR_": 126
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 27,
+            "selected": 23,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "fe520dcc100e18c1760a4b9f9b6b8fee20f1f1c7bc7444a7618f68c694e51ce9"
+        },
+        "sv": {
+          "combinational": 438,
+          "depth": 27,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 137,
+            "$_NOT_": 31,
+            "$_OR_": 144,
+            "$_XOR_": 126
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 27,
+            "selected": 23,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "79e8060c752d20a8095634213bd3d31e099e2580fef3937e70cb1d38bdd9f1a3"
+        },
+        "v": {
+          "combinational": 438,
+          "depth": 27,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 137,
+            "$_NOT_": 31,
+            "$_OR_": 144,
+            "$_XOR_": 126
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 27,
+            "selected": 23,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "e7da773f84b14133b287b98fef8115b53e9351e1f00da1641aa3af5160d70df5"
+        }
+      },
+      "samples": 356,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "014f75963bc2a93a9ead9d843df71a7925a068ee9d7cb5cf24002411f5f2f507"
+    },
+    "original/64": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 694,
+          "depth": 73,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 127,
+            "$_MUX_": 62,
+            "$_NOT_": 63,
+            "$_OR_": 188,
+            "$_XOR_": 254
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 73,
+            "selected": 68,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "6603f29b1a249b7f50bbf123b2bd2e67a641f6aea062d184ea404df420662195"
+        },
+        "rtlil": {
+          "combinational": 912,
+          "depth": 32,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 293,
+            "$_NOT_": 63,
+            "$_OR_": 302,
+            "$_XOR_": 254
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 32,
+            "selected": 27,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "db45111d8bc37c7cd1e7140ec4aa8369b723a0e61eee680a9fef9ede9f6c200f"
+        },
+        "sv": {
+          "combinational": 912,
+          "depth": 32,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 293,
+            "$_NOT_": 63,
+            "$_OR_": 302,
+            "$_XOR_": 254
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 32,
+            "selected": 27,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "5adcd449470981f3a08f07b984510e118c34e8079f19dfad3c158ed953188182"
+        },
+        "v": {
+          "combinational": 912,
+          "depth": 32,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 293,
+            "$_NOT_": 63,
+            "$_OR_": 302,
+            "$_XOR_": 254
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 32,
+            "selected": 27,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "2a1f73d5cc9f80b6ecf38fafbc01cb67a4e410ea95cef97ec790d63aba8a88f9"
+        }
+      },
+      "samples": 452,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "85895143b8269f9f1d1bbb76fd81f8ef5d228918208a1f1ffadccb6801182476"
+    },
+    "original/65": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 705,
+          "depth": 75,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_MUX_": 63,
+            "$_NOT_": 64,
+            "$_OR_": 191,
+            "$_XOR_": 258
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 75,
+            "selected": 69,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "445ed44246eadd43cb364df694b2a82aa659f6bef5b371b749eeca02a8c7a0a6"
+        },
+        "rtlil": {
+          "combinational": 939,
+          "depth": 33,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 306,
+            "$_NOT_": 64,
+            "$_OR_": 311,
+            "$_XOR_": 258
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 33,
+            "selected": 27,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "4368739b4a6481e116b735ba768b99c6c46e875ab013f5ac098ed8d3f5d7786b"
+        },
+        "sv": {
+          "combinational": 939,
+          "depth": 33,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 306,
+            "$_NOT_": 64,
+            "$_OR_": 311,
+            "$_XOR_": 258
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 33,
+            "selected": 27,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "1a082c1c73dc9bec6226e6973ea62029d89c0ad60127a843e6cffcad192e8b10"
+        },
+        "v": {
+          "combinational": 939,
+          "depth": 33,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 306,
+            "$_NOT_": 64,
+            "$_OR_": 311,
+            "$_XOR_": 258
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 33,
+            "selected": 27,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "b8c097b81de1ed6932cfe30c34c04cf95f1b590cc24cec974cdf3efda0fb636c"
+        }
+      },
+      "samples": 455,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "b32712c883e9907a26287f0539910cbbd7a00dd26d029fded9ec6973f700a1bf"
+    },
+    "original/65/fault": {
+      "first_difference": [
+        1,
+        "after",
+        "selected",
+        1,
+        3
+      ],
+      "interpreter": "detected",
+      "outputs": {
+        "gates": {
+          "combinational": 641,
+          "depth": 75,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_MUX_": 63,
+            "$_NOT_": 64,
+            "$_OR_": 191,
+            "$_XOR_": 194
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 75,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "88a2a4bb284eeca0dbe5d318e760db8d9bd8e8390fa33698b5bfe24c96f01942"
+        },
+        "rtlil": {
+          "combinational": 875,
+          "depth": 33,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 306,
+            "$_NOT_": 64,
+            "$_OR_": 311,
+            "$_XOR_": 194
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 33,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "d89bdd92f3b9e3669eaff01b8d76f5da8d7c15195a17f3f590831b27cfae306d"
+        },
+        "sv": {
+          "combinational": 875,
+          "depth": 33,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 306,
+            "$_NOT_": 64,
+            "$_OR_": 311,
+            "$_XOR_": 194
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 33,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "0a6df494ab5981b1ce1d76274c9e93d7d1c307848ee2a316493801482eac1cb1"
+        },
+        "v": {
+          "combinational": 875,
+          "depth": 33,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 306,
+            "$_NOT_": 64,
+            "$_OR_": 311,
+            "$_XOR_": 194
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 33,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "02e5b6a7fd9b64e6eb46ec0c8410af942ab2276ba4794e03fe19c4e07bc3a891"
+        }
+      },
+      "samples": 455,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "03b34955177df48c1cc31910f87f50900848cfaa604f578a45463ed75666252f",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "b32712c883e9907a26287f0539910cbbd7a00dd26d029fded9ec6973f700a1bf"
+    },
+    "original/8": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 78,
+          "depth": 14,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 15,
+            "$_MUX_": 6,
+            "$_NOT_": 7,
+            "$_OR_": 20,
+            "$_XOR_": 30
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 14,
+            "selected": 12,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "6e8eb3773e57333b483a8ecd3a5c70fb6330a52b301c62b1f1d50c1e37779142"
+        },
+        "rtlil": {
+          "combinational": 90,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 25,
+            "$_NOT_": 7,
+            "$_OR_": 28,
+            "$_XOR_": 30
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 17,
+            "selected": 15,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "a2ef948da72e3c661f45e92464eda5502df85fae012db52885027c0960053c2d"
+        },
+        "sv": {
+          "combinational": 90,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 25,
+            "$_NOT_": 7,
+            "$_OR_": 28,
+            "$_XOR_": 30
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 17,
+            "selected": 15,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "d713cd0754701861247509c3b0b83f68d10acc6fd379d135bc407d173199abc4"
+        },
+        "v": {
+          "combinational": 90,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 25,
+            "$_NOT_": 7,
+            "$_OR_": 28,
+            "$_XOR_": 30
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 17,
+            "selected": 15,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "c481bd0c73abceb74718c53536f430b89f18f326f2d584e05f19e1774d07a34c"
+        }
+      },
+      "samples": 284,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "b6cf3e707614f6609a794ad8ecea57cb1aa7d48f755d3624f86f87b4447589ab"
+    },
+    "original/97": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 1057,
+          "depth": 107,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 193,
+            "$_MUX_": 95,
+            "$_NOT_": 96,
+            "$_OR_": 287,
+            "$_XOR_": 386
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 107,
+            "selected": 101,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "74ca05bc926b53293b869691bdf0c0517eed24edf1e07f877e578ea18d3d4bfd"
+        },
+        "rtlil": {
+          "combinational": 1416,
+          "depth": 35,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 464,
+            "$_NOT_": 96,
+            "$_OR_": 470,
+            "$_XOR_": 386
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 35,
+            "selected": 29,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "0292b5a5239b0fb0f800cb233841c8618e30662218464793bb4ac95832e615a3"
+        },
+        "sv": {
+          "combinational": 1416,
+          "depth": 35,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 464,
+            "$_NOT_": 96,
+            "$_OR_": 470,
+            "$_XOR_": 386
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 35,
+            "selected": 29,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "9cd1eb282dde04446687b9d3c38a42fe45c3ded77e933c8e7bf41d24faaa0bfb"
+        },
+        "v": {
+          "combinational": 1416,
+          "depth": 35,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 464,
+            "$_NOT_": 96,
+            "$_OR_": 470,
+            "$_XOR_": 386
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 35,
+            "selected": 29,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "d264a70e32a4aa98c518dd7c0e0fee2deccad64ff7e68c63a799b6403a5dc96f"
+        }
+      },
+      "samples": 551,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "8424cb52e33607e2c86ae0200c5fdc9317f44fc4618e10cc09d9ff3f44f12bb4"
+    },
+    "prefix/1": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "83099d6c1d54b6d4d33a504b187d06cf5b0df09b56731f7391461303b170518b"
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "590395f57075534655aad9d59004e8aafb14aedfbcc833d2a2162e5ad3d4334f"
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "d1565e25ebf1768003a31f49432ff977b1b47e52ba9994a5ed652555c1d27130"
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "b36bc57a145634c831ade9191082ee838c7887b67932a475a8cbac845b4d994b"
+        }
+      },
+      "samples": 15,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "245326ddce19d647cc53efbf6940dcdd18fa4cbc0952e13a050edd311b7f9fd9",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "8917f84356b92ae1fb95beca2675a8ef300b6f0c68e23363fbfa303f2191e63d"
+    },
+    "prefix/128": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 1660,
+          "depth": 18,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 255,
+            "$_OR_": 1022,
+            "$_XOR_": 383
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 18,
+            "selected": 12,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "c9148cc059551459e4e259b2b66de6f944c54dcea88ab2e406e9e856351f2d7a"
+        },
+        "rtlil": {
+          "combinational": 1660,
+          "depth": 18,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 255,
+            "$_OR_": 1022,
+            "$_XOR_": 383
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 18,
+            "selected": 12,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "c5ef447fd8655f472824188ca2bb7d655bc36c1c3042e98cccd48342acce0a7a"
+        },
+        "sv": {
+          "combinational": 1660,
+          "depth": 18,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 255,
+            "$_OR_": 1022,
+            "$_XOR_": 383
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 18,
+            "selected": 12,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "b8517c0ffb133ac3c87588d9a8a4572476006d916a10ea590a9591198c1d07e4"
+        },
+        "v": {
+          "combinational": 1660,
+          "depth": 18,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 255,
+            "$_OR_": 1022,
+            "$_XOR_": 383
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 18,
+            "selected": 12,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "015c248ebbf057bc5f59868fa15fc89b20eb505af2adf10d43eef33129a5c00e"
+        }
+      },
+      "samples": 644,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "245326ddce19d647cc53efbf6940dcdd18fa4cbc0952e13a050edd311b7f9fd9",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "34c1a24488e9c827c88df49977112a5ab8180d1ebffaa83dfe356429beb859c7"
+    },
+    "prefix/17": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 168,
+          "depth": 13,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 33,
+            "$_OR_": 85,
+            "$_XOR_": 50
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 13,
+            "selected": 9,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "90443423ee531d9dadc9aab5c39b0cce5b87e3a06aa21be90fa8f37370013c44"
+        },
+        "rtlil": {
+          "combinational": 164,
+          "depth": 13,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 33,
+            "$_OR_": 81,
+            "$_XOR_": 50
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 13,
+            "selected": 9,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "00fe100c14e47884e7934ee7a11f727b5e33ea669d1d4c00e854c69bb3b9ca68"
+        },
+        "sv": {
+          "combinational": 164,
+          "depth": 13,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 33,
+            "$_OR_": 81,
+            "$_XOR_": 50
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 13,
+            "selected": 9,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "3b7781df0487a5bd4b9f1eb7cb3d52e50470212dab908fd23c535cc4c72e005b"
+        },
+        "v": {
+          "combinational": 164,
+          "depth": 13,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 33,
+            "$_OR_": 81,
+            "$_XOR_": 50
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 13,
+            "selected": 9,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "90e6aa508e72195496424c6ebde3ee729da273b089850bbee53ac74927ef27e8"
+        }
+      },
+      "samples": 311,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "245326ddce19d647cc53efbf6940dcdd18fa4cbc0952e13a050edd311b7f9fd9",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "3594e7c29bbb04e60db3045f79d31fb8b834901c540ce8e71ebd4875c4929089"
+    },
+    "prefix/2": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 3,
+            "$_OR_": 2,
+            "$_XOR_": 5
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 4,
+            "selected": 5,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "635ba18d73f8905b73d118a2827ec4c0f1b63601d7a66b4d887cf78caf0a7996"
+        },
+        "rtlil": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 3,
+            "$_OR_": 2,
+            "$_XOR_": 5
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 4,
+            "selected": 5,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "582beed9e42922c2ce2bb297964cbc5202b1056ddb846556a8ca475d43ef4340"
+        },
+        "sv": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 3,
+            "$_OR_": 2,
+            "$_XOR_": 5
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 4,
+            "selected": 5,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "9f363654cfd3569587b48168b31bef484c162ce8fe41494ca9b37f538079dd7e"
+        },
+        "v": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 3,
+            "$_OR_": 2,
+            "$_XOR_": 5
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 4,
+            "selected": 5,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "33c788c6f8c5a4b4e338a83c6eedccc684640ef065547def70cd8321b420f4dc"
+        }
+      },
+      "samples": 74,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "245326ddce19d647cc53efbf6940dcdd18fa4cbc0952e13a050edd311b7f9fd9",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "fb98536295166f9dd2183dc90e8be254097f4b86617da8144711d6da84f7f0f5"
+    },
+    "prefix/3": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 19,
+          "depth": 6,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 5,
+            "$_OR_": 6,
+            "$_XOR_": 8
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 6,
+            "selected": 6,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "738a34d5b34af84c53e8061b58c5a8e4039f41e2273942fc3ff43026542b8c6f"
+        },
+        "rtlil": {
+          "combinational": 18,
+          "depth": 6,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 5,
+            "$_OR_": 5,
+            "$_XOR_": 8
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 6,
+            "selected": 6,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "bf263b891a1c45d2ea592b921289caeda4364674a42828ba29268140db53165a"
+        },
+        "sv": {
+          "combinational": 18,
+          "depth": 6,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 5,
+            "$_OR_": 5,
+            "$_XOR_": 8
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 6,
+            "selected": 6,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "efb4cc044c1b4fe3ca9ec4734418cc909adce66faeb100ee13f63383f054696b"
+        },
+        "v": {
+          "combinational": 18,
+          "depth": 6,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 5,
+            "$_OR_": 5,
+            "$_XOR_": 8
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 6,
+            "selected": 6,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "6e5141c70cdce87c8ad0204dd9a20d66a717aa6d6e8028667f222b55ab27d2e1"
+        }
+      },
+      "samples": 525,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "245326ddce19d647cc53efbf6940dcdd18fa4cbc0952e13a050edd311b7f9fd9",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "96fa8b4d19981f445d188897ee3d4031c1cae10d0b779170fbfacc96c956f3ba"
+    },
+    "prefix/32": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 348,
+          "depth": 14,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 63,
+            "$_OR_": 190,
+            "$_XOR_": 95
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 14,
+            "selected": 10,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "ea5e5388e953fde798b444633d3f6249b172f85fe9f51c983b7366509a5a806f"
+        },
+        "rtlil": {
+          "combinational": 348,
+          "depth": 14,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 63,
+            "$_OR_": 190,
+            "$_XOR_": 95
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 14,
+            "selected": 10,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "54039630ddac0eb2cdf46a46951ded620eb27680f9197c504f20a8ce9e968cc8"
+        },
+        "sv": {
+          "combinational": 348,
+          "depth": 14,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 63,
+            "$_OR_": 190,
+            "$_XOR_": 95
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 14,
+            "selected": 10,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "d087e02c4ab05149f9dae0deda08e4fe3782a9724a987573aca10a7fa3fd24dd"
+        },
+        "v": {
+          "combinational": 348,
+          "depth": 14,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 63,
+            "$_OR_": 190,
+            "$_XOR_": 95
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 14,
+            "selected": 10,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "8d05f2310a78123df140fda00fd52875d3fe8cc989c394cb1166620365cf9818"
+        }
+      },
+      "samples": 356,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "245326ddce19d647cc53efbf6940dcdd18fa4cbc0952e13a050edd311b7f9fd9",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "014f75963bc2a93a9ead9d843df71a7925a068ee9d7cb5cf24002411f5f2f507"
+    },
+    "prefix/64": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 764,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 127,
+            "$_OR_": 446,
+            "$_XOR_": 191
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 16,
+            "selected": 11,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "f94fb4442b77cf7daf9a55136a7b6e019f37d193f95d5b4fba290a8e9d4e73bc"
+        },
+        "rtlil": {
+          "combinational": 764,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 127,
+            "$_OR_": 446,
+            "$_XOR_": 191
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 16,
+            "selected": 11,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "ba33dc040f4e11ba080a213b13770b54e41307ac620eade1590f8fadd1e45752"
+        },
+        "sv": {
+          "combinational": 764,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 127,
+            "$_OR_": 446,
+            "$_XOR_": 191
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 16,
+            "selected": 11,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "c940fcdb91cddc31b0e503304e88edfbfd65f37ae1971b50cdc1a10cd16076f3"
+        },
+        "v": {
+          "combinational": 764,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 127,
+            "$_OR_": 446,
+            "$_XOR_": 191
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 16,
+            "selected": 11,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "1827d0a6c047d009cb063007b0b65fe393eaa45520748b1d4e1d52ddfc8c873e"
+        }
+      },
+      "samples": 452,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "245326ddce19d647cc53efbf6940dcdd18fa4cbc0952e13a050edd311b7f9fd9",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "85895143b8269f9f1d1bbb76fd81f8ef5d228918208a1f1ffadccb6801182476"
+    },
+    "prefix/65": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 778,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 455,
+            "$_XOR_": 194
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 17,
+            "selected": 11,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "988e1bb8c9bbc5af04bc50287c5fb549632319118e4de15ba0665a653e282362"
+        },
+        "rtlil": {
+          "combinational": 772,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 449,
+            "$_XOR_": 194
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 17,
+            "selected": 11,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "94bff7ab2863a88360b59b58bc57459129fc783f19dc64d90cfc7ef0b6c670f1"
+        },
+        "sv": {
+          "combinational": 772,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 449,
+            "$_XOR_": 194
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 17,
+            "selected": 11,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "ced6cbabdf25934010af0b1550242985d83ab01cc5385bbc90ac63615bbdce92"
+        },
+        "v": {
+          "combinational": 772,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 449,
+            "$_XOR_": 194
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 17,
+            "selected": 11,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "55cbff59cdb00604646f7fe02e1a076dd7dcdca024e151d10b12b0159b9b47ef"
+        }
+      },
+      "samples": 455,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "245326ddce19d647cc53efbf6940dcdd18fa4cbc0952e13a050edd311b7f9fd9",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "b32712c883e9907a26287f0539910cbbd7a00dd26d029fded9ec6973f700a1bf"
+    },
+    "prefix/65/fault": {
+      "first_difference": [
+        1,
+        "after",
+        "selected",
+        1,
+        3
+      ],
+      "interpreter": "detected",
+      "outputs": {
+        "gates": {
+          "combinational": 714,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 455,
+            "$_XOR_": 130
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 17,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "c22224fb046da1c8c9c5cda6ca6df467d47af4160ef984faddcb45bb9e2e459d"
+        },
+        "rtlil": {
+          "combinational": 708,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 449,
+            "$_XOR_": 130
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 17,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "657c82794837061ff6dd730ebf8ae366f783a76e86793f96dcfa75c17706542a"
+        },
+        "sv": {
+          "combinational": 708,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 449,
+            "$_XOR_": 130
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 17,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "c8810ddbb9547c8b4a7f4a7efdb8cb508c7f42b31fdcf8232a2ccfabf3409993"
+        },
+        "v": {
+          "combinational": 708,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 449,
+            "$_XOR_": 130
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 17,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "3bc38bb74cb4081e370f667ffc82343c06c1e73b9273bc1a32f5b1a8bba29c98"
+        }
+      },
+      "samples": 455,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "1883373ff164267ed3e745173789b13c38bc0c2814bee0539223bba6c00b3934",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "b32712c883e9907a26287f0539910cbbd7a00dd26d029fded9ec6973f700a1bf"
+    },
+    "prefix/8": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 68,
+          "depth": 10,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 15,
+            "$_OR_": 30,
+            "$_XOR_": 23
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 10,
+            "selected": 8,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "c4e7b136f4a28087fc26a5d95d32ee8dc6bc4eea77e65f589263d5eb74f19f71"
+        },
+        "rtlil": {
+          "combinational": 68,
+          "depth": 10,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 15,
+            "$_OR_": 30,
+            "$_XOR_": 23
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 10,
+            "selected": 8,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "729c034d8fa405e7e9ff781ece5439dbe1725dda36cd34a2648dd3d111606e95"
+        },
+        "sv": {
+          "combinational": 68,
+          "depth": 10,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 15,
+            "$_OR_": 30,
+            "$_XOR_": 23
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 10,
+            "selected": 8,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "6cc620e833616983acb81195925f08764e70e94cb5aee552cedd55be2abc0bfd"
+        },
+        "v": {
+          "combinational": 68,
+          "depth": 10,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 15,
+            "$_OR_": 30,
+            "$_XOR_": 23
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 10,
+            "selected": 8,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "c797f69c27a8c6beb7f59c3c9c54bc5d57e606bab4212bb45d00ada142d25ade"
+        }
+      },
+      "samples": 284,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "245326ddce19d647cc53efbf6940dcdd18fa4cbc0952e13a050edd311b7f9fd9",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "b6cf3e707614f6609a794ad8ecea57cb1aa7d48f755d3624f86f87b4447589ab"
+    },
+    "prefix/97": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 1282,
+          "depth": 18,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 193,
+            "$_OR_": 799,
+            "$_XOR_": 290
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 18,
+            "selected": 12,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "72ea32ad19eae9c9427345786e0a119d35314034ee3cd77f431777a2e3a8e374"
+        },
+        "rtlil": {
+          "combinational": 1221,
+          "depth": 18,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 193,
+            "$_OR_": 738,
+            "$_XOR_": 290
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 18,
+            "selected": 12,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "a159f35d3bf9260243d599058734fa28b66a7086381d372bc3aa35e501a86664"
+        },
+        "sv": {
+          "combinational": 1221,
+          "depth": 18,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 193,
+            "$_OR_": 738,
+            "$_XOR_": 290
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 18,
+            "selected": 12,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "01fc757169a7a3bb32fe23f0c93da4015324b8969adb26972df1121907a856e3"
+        },
+        "v": {
+          "combinational": 1221,
+          "depth": 18,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 193,
+            "$_OR_": 738,
+            "$_XOR_": 290
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 18,
+            "selected": 12,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "38bdb8ff300428d1ffe09dc42b4bbbd3dbc5a986c2e6a7545c0182697a8da244"
+        }
+      },
+      "samples": 551,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "245326ddce19d647cc53efbf6940dcdd18fa4cbc0952e13a050edd311b7f9fd9",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "8424cb52e33607e2c86ae0200c5fdc9317f44fc4618e10cc09d9ff3f44f12bb4"
+    },
+    "tree/1": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "5d795d59ee81e53cea681e7c4b937615c52c0b1771df2e4655576f0f1908fd1a"
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "9abb709b7e1c7e886e71a1fb137ae8808fd4b21cd0bf124ad6946a5144eddd19"
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "6604817e3a8823e33e8ccc49d39666f3cddd6c5b7c88731fd1cccc7d2f6cd3d8"
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 3,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1,
+            "$_XOR_": 2
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 2,
+            "multiple": 0,
+            "selected": 3,
+            "valid": 3
+          },
+          "raw": "proved",
+          "sha256": "232abc6c8f5e7f1fe0940292db010e3dd84d9dc2f6f70716d8741cca52a530dc"
+        }
+      },
+      "samples": 15,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "58efb7e68f7df76acd5d6cae31e4229ff35884b77d426b510cd6c89d4593f126",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "8917f84356b92ae1fb95beca2675a8ef300b6f0c68e23363fbfa303f2191e63d"
+    },
+    "tree/128": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 1265,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 382,
+            "$_NOT_": 127,
+            "$_OR_": 500,
+            "$_XOR_": 256
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 17,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "65e988310bb665a95edbb1d256d4b90943e73517ef6ae4f3668995af05539a21"
+        },
+        "rtlil": {
+          "combinational": 1265,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 382,
+            "$_NOT_": 127,
+            "$_OR_": 500,
+            "$_XOR_": 256
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 17,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "f2c3ad708eccabc7c739f30fae45a136a2ddd6a2ee72db212f29ea33a0f14221"
+        },
+        "sv": {
+          "combinational": 1265,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 382,
+            "$_NOT_": 127,
+            "$_OR_": 500,
+            "$_XOR_": 256
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 17,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "e4e8e692c5a20fcf7cb1835582454a5957d5c8d6c234872151150dc5aed2af1b"
+        },
+        "v": {
+          "combinational": 1265,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 382,
+            "$_NOT_": 127,
+            "$_OR_": 500,
+            "$_XOR_": 256
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 17,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "77bc56b326ec897c6ae092a2a118bea1df32972e9380c8b38d37e606166d85d8"
+        }
+      },
+      "samples": 644,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "5ff5078eb650e942e33147845a008fc4fa100e836ff0c92209e2fce6de1b7165",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "34c1a24488e9c827c88df49977112a5ab8180d1ebffaa83dfe356429beb859c7"
+    },
+    "tree/17": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 158,
+          "depth": 12,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 49,
+            "$_NOT_": 16,
+            "$_OR_": 59,
+            "$_XOR_": 34
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 12,
+            "selected": 12,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "adaf5fce8c2eb13523e156a502c4c5d905e71b54e0640e16962b72af3b0c5ec7"
+        },
+        "rtlil": {
+          "combinational": 158,
+          "depth": 12,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 49,
+            "$_NOT_": 16,
+            "$_OR_": 59,
+            "$_XOR_": 34
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 12,
+            "selected": 12,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "05b363188cdf3471b4b4f5d0897d573417146a2a69d74a672c56e7a1c0adb68b"
+        },
+        "sv": {
+          "combinational": 158,
+          "depth": 12,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 49,
+            "$_NOT_": 16,
+            "$_OR_": 59,
+            "$_XOR_": 34
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 12,
+            "selected": 12,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "ef5683f96c8dbeceb42807d5a8d6c264ffd0ac536a5197d8b2d15adddb361861"
+        },
+        "v": {
+          "combinational": 158,
+          "depth": 12,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 49,
+            "$_NOT_": 16,
+            "$_OR_": 59,
+            "$_XOR_": 34
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 12,
+            "selected": 12,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "f34d9b4e562ca125f1dd94cbdb1a9af224a13435136e35cc134b35eda1139dcd"
+        }
+      },
+      "samples": 311,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "edd0483d20600d4682b6c4ab60689f9a1b92c24b82d62db3cb46e66d870d9526",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "3594e7c29bbb04e60db3045f79d31fb8b834901c540ce8e71ebd4875c4929089"
+    },
+    "tree/2": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 4,
+            "$_NOT_": 1,
+            "$_OR_": 2,
+            "$_XOR_": 4
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 4,
+            "selected": 5,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "f7339c17a20f4761c7e6956306609343d5f5b4fb434f2829a52a2d2d52a8b442"
+        },
+        "rtlil": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 4,
+            "$_NOT_": 1,
+            "$_OR_": 2,
+            "$_XOR_": 4
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 4,
+            "selected": 5,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "ca6183be2ddfa583074e6e7fb6e9c6d3641def8b89b463d56fd3664119d10f46"
+        },
+        "sv": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 4,
+            "$_NOT_": 1,
+            "$_OR_": 2,
+            "$_XOR_": 4
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 4,
+            "selected": 5,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "dcc0a638b6a84270c731a2545ce600a834b1f9fac5365f0ee80d7c1ceb4c856d"
+        },
+        "v": {
+          "combinational": 11,
+          "depth": 5,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 4,
+            "$_NOT_": 1,
+            "$_OR_": 2,
+            "$_XOR_": 4
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 3,
+            "multiple": 4,
+            "selected": 5,
+            "valid": 4
+          },
+          "raw": "proved",
+          "sha256": "c6d87d6c811a5ed060d65035378cc71aeaa479abe9c197f37d5f617fcc49bd0f"
+        }
+      },
+      "samples": 74,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "c6ab30c82aa6f4cf8dc1af3eed88aad08c1fa9f1a97843c351908bb1069558e3",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "fb98536295166f9dd2183dc90e8be254097f4b86617da8144711d6da84f7f0f5"
+    },
+    "tree/3": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 21,
+          "depth": 6,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 7,
+            "$_NOT_": 2,
+            "$_OR_": 6,
+            "$_XOR_": 6
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 6,
+            "selected": 6,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "c8434af420e1dc4fc1941f36f73dd2fdab646b5c688ba901113f73a351caef95"
+        },
+        "rtlil": {
+          "combinational": 21,
+          "depth": 6,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 7,
+            "$_NOT_": 2,
+            "$_OR_": 6,
+            "$_XOR_": 6
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 6,
+            "selected": 6,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "4e0cbc87b1c02bc2dc2f72fede44ed7698bcd84cd00f534cfb9d052822a4bb99"
+        },
+        "sv": {
+          "combinational": 21,
+          "depth": 6,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 7,
+            "$_NOT_": 2,
+            "$_OR_": 6,
+            "$_XOR_": 6
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 6,
+            "selected": 6,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "4ffffa13a1d5c7b67141dcf80fa20e29ee6ff44ef32a77e5493e324a49eeb66f"
+        },
+        "v": {
+          "combinational": 21,
+          "depth": 6,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 7,
+            "$_NOT_": 2,
+            "$_OR_": 6,
+            "$_XOR_": 6
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 4,
+            "multiple": 6,
+            "selected": 6,
+            "valid": 5
+          },
+          "raw": "proved",
+          "sha256": "32bc2df3716fabf8ed02f2dced66c80d3fce4096ccc7f151edd64b1f4b238cab"
+        }
+      },
+      "samples": 525,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "37aee4e97b7beada39e9a27c06e41027b1c37f7881c5dfae0971fa05b76b2ac6",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "96fa8b4d19981f445d188897ee3d4031c1cae10d0b779170fbfacc96c956f3ba"
+    },
+    "tree/32": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 307,
+          "depth": 13,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 94,
+            "$_NOT_": 31,
+            "$_OR_": 118,
+            "$_XOR_": 64
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 12,
+            "selected": 13,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "4cfd478781a6417f0c4f39e2bde24ee51343985eacbc978b0a8985cf80655d79"
+        },
+        "rtlil": {
+          "combinational": 307,
+          "depth": 13,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 94,
+            "$_NOT_": 31,
+            "$_OR_": 118,
+            "$_XOR_": 64
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 12,
+            "selected": 13,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "c49905e85bb1bcdb7fa8bce449eb99d8d727b3c754d2b868131dea5f80eff8aa"
+        },
+        "sv": {
+          "combinational": 307,
+          "depth": 13,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 94,
+            "$_NOT_": 31,
+            "$_OR_": 118,
+            "$_XOR_": 64
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 12,
+            "selected": 13,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "8a3c05be65e9592ce107202ea7887c336ed8f4dccec0e3cc053672ddc6b41904"
+        },
+        "v": {
+          "combinational": 307,
+          "depth": 13,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 94,
+            "$_NOT_": 31,
+            "$_OR_": 118,
+            "$_XOR_": 64
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 7,
+            "multiple": 12,
+            "selected": 13,
+            "valid": 8
+          },
+          "raw": "proved",
+          "sha256": "826223172bed7662426930bb5dcba1c19041b0ab956ff3a1c3b064287b882750"
+        }
+      },
+      "samples": 356,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "e8b6cdb146235f0e98a651a3b0058544a8ae63c0a26ed8487e3195dc0798845b",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "014f75963bc2a93a9ead9d843df71a7925a068ee9d7cb5cf24002411f5f2f507"
+    },
+    "tree/64": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 626,
+          "depth": 15,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 190,
+            "$_NOT_": 63,
+            "$_OR_": 245,
+            "$_XOR_": 128
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 14,
+            "selected": 15,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "1ea00839e6e90a224d79833f3e6e086e8f3c41160977cae4ee693da508dc3b62"
+        },
+        "rtlil": {
+          "combinational": 626,
+          "depth": 15,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 190,
+            "$_NOT_": 63,
+            "$_OR_": 245,
+            "$_XOR_": 128
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 14,
+            "selected": 15,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "61cce6bd46982b040a535e49578cb8fa580ebea9296d5c9b2a71993733ba4212"
+        },
+        "sv": {
+          "combinational": 626,
+          "depth": 15,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 190,
+            "$_NOT_": 63,
+            "$_OR_": 245,
+            "$_XOR_": 128
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 14,
+            "selected": 15,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "d720088567ef3a76b52584026a55f65bf49be49ebd6b05a1704b465a771b0998"
+        },
+        "v": {
+          "combinational": 626,
+          "depth": 15,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 190,
+            "$_NOT_": 63,
+            "$_OR_": 245,
+            "$_XOR_": 128
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 8,
+            "multiple": 14,
+            "selected": 15,
+            "valid": 9
+          },
+          "raw": "proved",
+          "sha256": "a201a4beaa34f8294751650283c44ffa17cccb62ff95677bd5bfb6316a60d89a"
+        }
+      },
+      "samples": 452,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "9c528506990bc4713b4ae8bbf383d50eb032da8f5e962590fce3569789e2d7ab",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "85895143b8269f9f1d1bbb76fd81f8ef5d228918208a1f1ffadccb6801182476"
+    },
+    "tree/65": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 636,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 193,
+            "$_NOT_": 64,
+            "$_OR_": 249,
+            "$_XOR_": 130
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 16,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "409b7ffcd56b51e4122b471b59412cd714b8df06c7723d1b6183e4e3936ab082"
+        },
+        "rtlil": {
+          "combinational": 636,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 193,
+            "$_NOT_": 64,
+            "$_OR_": 249,
+            "$_XOR_": 130
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 16,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "113644d62b9c36f1f82013b516fea62f7b2513dd33f356d90e74b5f97a459ec2"
+        },
+        "sv": {
+          "combinational": 636,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 193,
+            "$_NOT_": 64,
+            "$_OR_": 249,
+            "$_XOR_": 130
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 16,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "b1816b5261a4ccadaef8f415e1efb355478e0d25c54912d3b1e8f8f6d1362ed4"
+        },
+        "v": {
+          "combinational": 636,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 193,
+            "$_NOT_": 64,
+            "$_OR_": 249,
+            "$_XOR_": 130
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 16,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "e1cee329cc0238e346f9d9b1d16c96fe8b764caec8cb0e5fdd8cb0ea59dd87b9"
+        }
+      },
+      "samples": 455,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "a220f390b7524fa615df64101862bec1d4cd95365bb9124323d42d4c86cbfbf7",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "b32712c883e9907a26287f0539910cbbd7a00dd26d029fded9ec6973f700a1bf"
+    },
+    "tree/65/fault": {
+      "first_difference": [
+        1,
+        "after",
+        "selected",
+        1,
+        3
+      ],
+      "interpreter": "detected",
+      "outputs": {
+        "gates": {
+          "combinational": 450,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 191,
+            "$_XOR_": 130
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "2a820fe8814388d9c21c3e7a8ecccbe7b334bb4d502fcc1706da024a021cbd7d"
+        },
+        "rtlil": {
+          "combinational": 450,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 191,
+            "$_XOR_": 130
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "8d08f48d6faad28841036cf6653372e515be7f1eb6942d49184b917cbdde6fd0"
+        },
+        "sv": {
+          "combinational": 450,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 191,
+            "$_XOR_": 130
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "910eed3f2d21e1a0c0ce5106b61daed8a146a07c5529f3b443b3210446ef56b3"
+        },
+        "v": {
+          "combinational": 450,
+          "depth": 16,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 129,
+            "$_OR_": 191,
+            "$_XOR_": 130
+          },
+          "mapped": "witness",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 3,
+            "valid": 10
+          },
+          "raw": "witness",
+          "sha256": "cf141b7c56e5a73e679cfa8f7bcbfdd1e02f65359648c14592086a4a000f66b7"
+        }
+      },
+      "samples": 455,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "46d141a68a7d671a508beb73831d6568f6c28b01c6774b6f737f567156b5f39c",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "b32712c883e9907a26287f0539910cbbd7a00dd26d029fded9ec6973f700a1bf"
+    },
+    "tree/8": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 69,
+          "depth": 9,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 22,
+            "$_NOT_": 7,
+            "$_OR_": 24,
+            "$_XOR_": 16
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 8,
+            "selected": 9,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "a929d292ffb6436955540e216f643fbb9295469976e796f36543f42594595f39"
+        },
+        "rtlil": {
+          "combinational": 69,
+          "depth": 9,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 22,
+            "$_NOT_": 7,
+            "$_OR_": 24,
+            "$_XOR_": 16
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 8,
+            "selected": 9,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "9c7a9ef5db44e14765903a6370e4f5cb200f1a1cb0a5e73794a69f639f038aff"
+        },
+        "sv": {
+          "combinational": 69,
+          "depth": 9,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 22,
+            "$_NOT_": 7,
+            "$_OR_": 24,
+            "$_XOR_": 16
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 8,
+            "selected": 9,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "7f9cab98d2d12df6741bf3e43b072ef85cd69e45d8f47968efaed4e2db2f5813"
+        },
+        "v": {
+          "combinational": 69,
+          "depth": 9,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 22,
+            "$_NOT_": 7,
+            "$_OR_": 24,
+            "$_XOR_": 16
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 5,
+            "multiple": 8,
+            "selected": 9,
+            "valid": 6
+          },
+          "raw": "proved",
+          "sha256": "db9cc5e5cfe4f47825c84343b813238df5709834e1f40ed52d35e1e8e8f95744"
+        }
+      },
+      "samples": 284,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "dd5ba5d8d2fca06e5c9cddc588838e465d6181ff5dc5f4bf9b4691e3483a7bbc",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "b6cf3e707614f6609a794ad8ecea57cb1aa7d48f755d3624f86f87b4447589ab"
+    },
+    "tree/97": {
+      "first_difference": null,
+      "interpreter": "passed",
+      "outputs": {
+        "gates": {
+          "combinational": 956,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 289,
+            "$_NOT_": 96,
+            "$_OR_": 377,
+            "$_XOR_": 194
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 17,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "86e9d3f9cde0fd7387baa54f20820c8087fbe93c8c630bf2ade11190159f5446"
+        },
+        "rtlil": {
+          "combinational": 956,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 289,
+            "$_NOT_": 96,
+            "$_OR_": 377,
+            "$_XOR_": 194
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 17,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "b39940235abcc66008306befacbc99eb4473c2638b87c2186e68bf5ae50d23c8"
+        },
+        "sv": {
+          "combinational": 956,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 289,
+            "$_NOT_": 96,
+            "$_OR_": 377,
+            "$_XOR_": 194
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 17,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "2e479723f11ac3c524a260251de89ddd92e52fc4822a43dcb413cf975ffcc737"
+        },
+        "v": {
+          "combinational": 956,
+          "depth": 17,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 289,
+            "$_NOT_": 96,
+            "$_OR_": 377,
+            "$_XOR_": 194
+          },
+          "mapped": "proved",
+          "pins": {
+            "changed": 9,
+            "multiple": 16,
+            "selected": 17,
+            "valid": 10
+          },
+          "raw": "proved",
+          "sha256": "3b1a307011794ec503ed80a064ea48a2098731a30d1f3da4e4c6aa50258971aa"
+        }
+      },
+      "samples": 551,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "2448175be189bb5b3dfca97ac8b5527348dc72dcd3a1c0e15c0308e53d4bd2e7",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+      },
+      "vectors": "8424cb52e33607e2c86ae0200c5fdc9317f44fc4618e10cc09d9ff3f44f12bb4"
+    }
+  },
+  "quick": false,
+  "reference": "2feb2bc97497cb1d78b206bc57f186d00b392dc15b1dba54f1a01d98f5cadb7b",
+  "refusals": {
+    "prefix": "stdlib/std/XFirstOne.xdl:4:3: E_CONSTRAINT: W <= 128 failed (129 <= 128) in std$bits$$XFirstOne {\"W\": 129} at MaskedPick.pick (examples/std/MaskedPick.xdl:8:10) (end column 8)",
+    "tree": "stdlib/std/XFirstOne.xdl:4:3: E_CONSTRAINT: W == 65 failed (64 == 65) in std$bits$$XFirstOne {\"W\": 64} at MaskedPick.pick (examples/std/MaskedPick.xdl:8:10) (end column 8)"
+  },
+  "synthesis": "synth -flatten -top MaskedPick -noabc; check -assert; scc -expect 0",
+  "tools": {
+    "compiler": "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "python": "3.14.4",
+    "version": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
