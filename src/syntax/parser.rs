@@ -1,3 +1,4 @@
+mod channels;
 mod memory;
 mod timing;
 pub use timing::parse_timing;
@@ -106,6 +107,7 @@ impl<'a> Parser<'a> {
 
         let named = self.here().text == "domain";
         let mut domains = vec![];
+        let mut channels = vec![];
         let mut latch = None;
         let mut blocks = vec![];
         if named {
@@ -113,6 +115,9 @@ impl<'a> Parser<'a> {
                 let id = self.name()?;
                 self.need("=")?;
                 domains.push(self.domain(id, true)?);
+            }
+            while self.eat("channel") {
+                channels.push(self.channel()?);
             }
             while self.eat("sync") {
                 let id = self.name()?;
@@ -139,6 +144,7 @@ impl<'a> Parser<'a> {
                 memories: vec![],
                 bindings: self.bindings()?,
                 writes: vec![],
+                endpoints: vec![],
                 next: vec![],
                 drives: self.equations("follow")?,
                 end: self.here().at,
@@ -161,6 +167,7 @@ impl<'a> Parser<'a> {
             timing,
             named,
             domains,
+            channels,
             latch,
             blocks,
             end,
@@ -311,6 +318,10 @@ impl<'a> Parser<'a> {
         let memories = self.memories(domain.is_some())?;
         let bindings = self.bindings()?;
         let writes = self.writes()?;
+        let mut endpoints = vec![];
+        while named && matches!(self.here().text, "send" | "accept") {
+            endpoints.push(self.endpoint()?);
+        }
         let next = self.equations("next")?;
         let drives = self.equations("drive")?;
         let end = self.here().at;
@@ -324,6 +335,7 @@ impl<'a> Parser<'a> {
             memories,
             bindings,
             writes,
+            endpoints,
             next,
             drives,
             end,

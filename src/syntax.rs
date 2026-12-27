@@ -119,6 +119,28 @@ pub enum Binding {
 }
 
 #[derive(Debug)]
+pub enum Protocol {
+    EventBridge,
+    AsyncFifo { width: Expr, depth: Expr },
+}
+
+#[derive(Debug)]
+pub struct Channel {
+    pub name: Name,
+    pub protocol: Protocol,
+    pub source: Name,
+    pub destination: Name,
+}
+
+#[derive(Debug)]
+pub struct Endpoint {
+    pub channel: Name,
+    pub sending: bool,
+    pub enable: Expr,
+    pub payload: Option<Expr>,
+}
+
+#[derive(Debug)]
 pub struct Block {
     pub domain: Option<Name>,
     pub regs: Vec<Reg>,
@@ -126,6 +148,7 @@ pub struct Block {
     pub memories: Vec<Memory>,
     pub bindings: Vec<Binding>,
     pub writes: Vec<WritePort>,
+    pub endpoints: Vec<Endpoint>,
     pub next: Vec<(Name, Expr)>,
     pub drives: Vec<(Name, Expr)>,
     pub end: Span,
@@ -206,6 +229,7 @@ pub struct Module {
     /// In the shorthand form, a single domain named "default" is synthesized.
     pub named: bool,
     pub domains: Vec<Domain>,
+    pub channels: Vec<Channel>,
     pub latch: Option<Latch>,
     pub blocks: Vec<Block>,
     pub end: Span,

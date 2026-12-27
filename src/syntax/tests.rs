@@ -523,3 +523,29 @@ fn parse_memory_ports_in_binding_order() {
         assert!(parse(&source.replace(old, new)).is_err(), "{new}");
     }
 }
+
+#[test]
+fn channel_order_and_endpoint_spans() {
+    let fifo = include_str!("../../examples/storage/async_fifo.xdl");
+    let m = parse(fifo).unwrap();
+    let ch = &m.channels[0];
+    assert!(matches!(ch.protocol, Protocol::AsyncFifo { .. }));
+    assert_eq!((&*ch.source.text, &*ch.destination.text), ("src", "dst"));
+    let send = &m.blocks[0].endpoints[0];
+    let accept = &m.blocks[1].endpoints[0];
+    assert!(send.sending && send.payload.is_some());
+    assert!(!accept.sending && accept.payload.is_none());
+    assert!(
+        ch.name.at.line < send.channel.at.line && send.channel.at.line < accept.channel.at.line
+    );
+    for misplaced in [
+        fifo.replace(
+            "send link",
+            "let ok = valid_in drive ready_in = ok send link",
+        ),
+        fifo.replace("accept link(ready_out)", "accept link(ready_out, 1)"),
+        fifo.replace("async_fifo[W, D]", "async_fifo[W]"),
+    ] {
+        assert_eq!(parse(&misplaced).unwrap_err().code, "E_SYNTAX");
+    }
+}
