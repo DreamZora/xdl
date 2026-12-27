@@ -13,8 +13,8 @@ class Inventory(unittest.TestCase):
 
     def test_sources_and_signatures(self):
         verify(self.saved)
-        self.assertEqual(len(self.saved["files"]), 50)
-        self.assertEqual(len(self.saved["signatures"]), 37)
+        self.assertEqual(len(self.saved["files"]), 59)
+        self.assertEqual(len(self.saved["signatures"]), 42)
         self.assertEqual(sum(row.get("summary", {}).get("checked", 0)
                              for row in self.saved["callers"].values()), 89)
 

@@ -1,5 +1,37 @@
 {
   "callers": {
+    "examples/stage46h/Products": {
+      "keys": [
+        "std.product"
+      ],
+      "modules": [
+        "std.product.XProductByte",
+        "std.product.XProductJoin",
+        "std.product.XSignedProduct",
+        "std.product.XUnsignedProduct"
+      ],
+      "source": "655d4f97613db4eb482b77ac031c94517fe9031eb5bb2e075d79e60d8a5eaf97"
+    },
+    "examples/stage46i/LineTap": {
+      "keys": [
+        "std.memory"
+      ],
+      "modules": [
+        "std.memory.XBankSplit",
+        "std.memory.XMaskedReadOld"
+      ],
+      "source": "2e96d8170d21a3420b90dce4217152ce18583ed0781bef158986d5e1b5e188c7"
+    },
+    "examples/stage46i/RouteLookup": {
+      "keys": [
+        "std.memory"
+      ],
+      "modules": [
+        "std.memory.XBankSplit",
+        "std.memory.XMaskedReadNew"
+      ],
+      "source": "42d496058f6eff15f1fd362a9d952baf571b57b1bf83f44b0d2725447768f952"
+    },
     "examples/std/GrantPair": {
       "input": "331b876c03961908a4236f01fdadd8ccd22460e95fd6fbbbad988601b635390b",
       "keys": [
@@ -152,7 +184,7 @@
       "source": "7c55c63b66440e92337a66b90581b876b3b368dd4361d9daa0bed757d038118b"
     }
   },
-  "compiler": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+  "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
   "files": {
     "stdlib/std/XAddCarry.xdl": {
       "key": "std.math",
@@ -169,6 +201,14 @@
       "name": "XAsyncFifo",
       "public": true,
       "sha256": "f283030def17b00359d2bde2fbcffe0e4e0d790309a147f8cb78db9bdb1df80d"
+    },
+    "stdlib/std/XBankSplit.xdl": {
+      "key": "std.memory",
+      "kind": "module",
+      "library": "MaskedMemory",
+      "name": "XBankSplit",
+      "public": true,
+      "sha256": "6ed6f567ac6aee805b4d4f78ab0a5b90fd9387800d625df46d8de74f6d5fc3c7"
     },
     "stdlib/std/XBinaryToGray.xdl": {
       "key": "std.coding",
@@ -266,6 +306,22 @@
       "public": true,
       "sha256": "e19ebe27b240b8e878c61a5c5e9453c7792ddfb8bc6cee4c6b825a4f5bd62e4d"
     },
+    "stdlib/std/XMaskedReadNew.xdl": {
+      "key": "std.memory",
+      "kind": "module",
+      "library": "MaskedMemory",
+      "name": "XMaskedReadNew",
+      "public": true,
+      "sha256": "3724652b0aab866ad387f92901e379421eda58c99c6195015b211bdd6fdebd8d"
+    },
+    "stdlib/std/XMaskedReadOld.xdl": {
+      "key": "std.memory",
+      "kind": "module",
+      "library": "MaskedMemory",
+      "name": "XMaskedReadOld",
+      "public": true,
+      "sha256": "956735ce7267da84faa6ecccdf1764889fe73dd538d1711d76b55ff27f4014f0"
+    },
     "stdlib/std/XModulo.xdl": {
       "key": "std.control",
       "kind": "module",
@@ -313,6 +369,22 @@
       "name": "XPopCount",
       "public": true,
       "sha256": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb"
+    },
+    "stdlib/std/XProductByte.xdl": {
+      "key": "std.product",
+      "kind": "module",
+      "library": "Product",
+      "name": "XProductByte",
+      "public": false,
+      "sha256": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6"
+    },
+    "stdlib/std/XProductJoin.xdl": {
+      "key": "std.product",
+      "kind": "module",
+      "library": "Product",
+      "name": "XProductJoin",
+      "public": false,
+      "sha256": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6"
     },
     "stdlib/std/XPulseStretch.xdl": {
       "key": "std.control",
@@ -370,6 +442,14 @@
       "public": true,
       "sha256": "6e3c703a3564deb05ba38c72218069a22cba9b2e7da5ba3413d055ab46d874e7"
     },
+    "stdlib/std/XSignedProduct.xdl": {
+      "key": "std.product",
+      "kind": "module",
+      "library": "Product",
+      "name": "XSignedProduct",
+      "public": true,
+      "sha256": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6"
+    },
     "stdlib/std/XSkid.xdl": {
       "key": "std.queues",
       "kind": "module",
@@ -401,6 +481,14 @@
       "name": "XSyncFifo",
       "public": true,
       "sha256": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9"
+    },
+    "stdlib/std/XUnsignedProduct.xdl": {
+      "key": "std.product",
+      "kind": "module",
+      "library": "Product",
+      "name": "XUnsignedProduct",
+      "public": true,
+      "sha256": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9"
     },
     "stdlib/std/XZeroCount.xdl": {
       "key": "std.coding",
@@ -474,6 +562,14 @@
       "public": true,
       "sha256": "9cc8c88140bd5f8f5e3848cdb658d46237d400899f531cb26683bbcf4425f541"
     },
+    "stdlib/std/memory.xdl": {
+      "key": "std.memory",
+      "kind": "library",
+      "library": "MaskedMemory",
+      "name": "MaskedMemory",
+      "public": true,
+      "sha256": "56bc2b5b42fcca9558fd296443b1c4775f51d9b60e4e1f1b7c6b2e7014587790"
+    },
     "stdlib/std/numeric.xdl": {
       "key": "std.numeric",
       "kind": "library",
@@ -481,6 +577,14 @@
       "name": "Numeric",
       "public": true,
       "sha256": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897"
+    },
+    "stdlib/std/product.xdl": {
+      "key": "std.product",
+      "kind": "library",
+      "library": "Product",
+      "name": "Product",
+      "public": true,
+      "sha256": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
     },
     "stdlib/std/queues.xdl": {
       "key": "std.queues",
@@ -555,7 +659,7 @@
       "sha256": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
     }
   },
-  "map": "d41ff229294b3a48aa1124f7ec2bbfe40df8880668b8e4058873fd7d16ac412a",
+  "map": "4e361e8e5e1844445a4e11d6b613a06da38bb0d8f105f2f55ee9140de59b89e6",
   "signatures": {
     "std.arb.XRoundRobin": {
       "interface": {
@@ -2891,6 +2995,337 @@
       },
       "sha256": "7f6f5743db38394a9a1bffbe251773a637b75cd2af930c38922c3241804b3d59"
     },
+    "std.memory.XBankSplit": {
+      "interface": {
+        "constraints": [],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "addr": {
+            "at": {
+              "column": 24,
+              "end_column": 28,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[3]",
+            "width": 3
+          },
+          "enable": {
+            "at": {
+              "column": 8,
+              "end_column": 14,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$memory$$XBankSplit",
+        "outputs": {
+          "hi": {
+            "at": {
+              "column": 22,
+              "end_column": 24,
+              "line": 5
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "hi_row": {
+            "at": {
+              "column": 40,
+              "end_column": 46,
+              "line": 6
+            },
+            "domain": null,
+            "type": "uint[2]",
+            "width": 2
+          },
+          "lo": {
+            "at": {
+              "column": 9,
+              "end_column": 11,
+              "line": 5
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "lo_row": {
+            "at": {
+              "column": 9,
+              "end_column": 15,
+              "line": 6
+            },
+            "domain": null,
+            "type": "uint[2]",
+            "width": 2
+          }
+        },
+        "parameters": {
+          "H": 4,
+          "L": 4
+        },
+        "source": "stdlib/std/XBankSplit.xdl"
+      },
+      "sha256": "c3dfe5cc154bf2a8701ee69152a60488dbca17baec4a1d644274d989aa109660"
+    },
+    "std.memory.XMaskedReadNew": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 9
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "mask": {
+            "at": {
+              "column": 27,
+              "end_column": 31,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "raddr": {
+            "at": {
+              "column": 20,
+              "end_column": 25,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          },
+          "re": {
+            "at": {
+              "column": 8,
+              "end_column": 10,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "waddr": {
+            "at": {
+              "column": 20,
+              "end_column": 25,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          },
+          "wdata": {
+            "at": {
+              "column": 8,
+              "end_column": 13,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "we": {
+            "at": {
+              "column": 8,
+              "end_column": 10,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$memory$$XMaskedReadNew",
+        "outputs": {
+          "q": {
+            "at": {
+              "column": 46,
+              "end_column": 47,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "D": 8,
+          "W": 8
+        },
+        "source": "stdlib/std/XMaskedReadNew.xdl"
+      },
+      "sha256": "4f39ac225d22a2b9df3179714062339e6188272ebb22d8ded03e3eac509ef7cb"
+    },
+    "std.memory.XMaskedReadOld": {
+      "interface": {
+        "constraints": [],
+        "domains": {
+          "default": {
+            "at": {
+              "column": 10,
+              "end_column": 16,
+              "line": 9
+            },
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "clk": {
+            "at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "mask": {
+            "at": {
+              "column": 27,
+              "end_column": 31,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "raddr": {
+            "at": {
+              "column": 20,
+              "end_column": 25,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          },
+          "re": {
+            "at": {
+              "column": 8,
+              "end_column": 10,
+              "line": 5
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "at": {
+              "column": 23,
+              "end_column": 26,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "waddr": {
+            "at": {
+              "column": 20,
+              "end_column": 25,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          },
+          "wdata": {
+            "at": {
+              "column": 8,
+              "end_column": 13,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "we": {
+            "at": {
+              "column": 8,
+              "end_column": 10,
+              "line": 6
+            },
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$memory$$XMaskedReadOld",
+        "outputs": {
+          "q": {
+            "at": {
+              "column": 46,
+              "end_column": 47,
+              "line": 7
+            },
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "D": 8,
+          "W": 8
+        },
+        "source": "stdlib/std/XMaskedReadOld.xdl"
+      },
+      "sha256": "5d687f3a3c91530a71a215c81f3d5648a3e2658617ba20aee7281a5592a88644"
+    },
     "std.numeric.XExtend": {
       "interface": {
         "constraints": [
@@ -3082,6 +3517,122 @@
         "source": "stdlib/std/XRoundEven.xdl"
       },
       "sha256": "b59458bf96289ebe8c30f8854715878fba4e39ec6216160d4c5bf8b5fad2746a"
+    },
+    "std.product.XSignedProduct": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 5
+            },
+            "text": "B <= 65"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "a": {
+            "at": {
+              "column": 8,
+              "end_column": 9,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "b": {
+            "at": {
+              "column": 23,
+              "end_column": 24,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$product$$XSignedProduct",
+        "outputs": {
+          "product": {
+            "at": {
+              "column": 39,
+              "end_column": 46,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[16]",
+            "width": 16
+          }
+        },
+        "parameters": {
+          "A": 8,
+          "B": 8
+        },
+        "source": "stdlib/std/XSignedProduct.xdl"
+      },
+      "sha256": "b8160cc89f5375eaa37bf9fc0fe48124c1a72e0a26f50face53e5439b470b30d"
+    },
+    "std.product.XUnsignedProduct": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 5
+            },
+            "text": "B <= 65"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "a": {
+            "at": {
+              "column": 8,
+              "end_column": 9,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "b": {
+            "at": {
+              "column": 23,
+              "end_column": 24,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$product$$XUnsignedProduct",
+        "outputs": {
+          "product": {
+            "at": {
+              "column": 39,
+              "end_column": 46,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[16]",
+            "width": 16
+          }
+        },
+        "parameters": {
+          "A": 8,
+          "B": 8
+        },
+        "source": "stdlib/std/XUnsignedProduct.xdl"
+      },
+      "sha256": "8fbaf47892913433297679f329b51b411555c4ff3592805376d758b6d7ab9e72"
     },
     "std.queues.XDelay": {
       "interface": {

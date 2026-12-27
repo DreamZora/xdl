@@ -7,8 +7,11 @@ from xdl_tools.project import digest
 
 HERE = Path(__file__).resolve().parent
 COUNTS = dict(arb=1, bits=2, cdc=1, coding=8, control=5, crossing=3, flow=2,
-              math=6, numeric=3, queues=5, storage=1)
+              math=6, memory=3, numeric=3, product=2, queues=5, storage=1)
 CALLERS = {
+    "examples/stage46h/Products": ["product"],
+    "examples/stage46i/LineTap": ["memory"],
+    "examples/stage46i/RouteLookup": ["memory"],
     "examples/std/MaskedPick": ["bits"],
     "examples/std/Quantize": ["numeric"],
     "examples/std/GrantPair": ["arb", "flow"],
@@ -58,7 +61,8 @@ def verify(report):
         modules[identity] = path
         if not row["public"]:
             hidden.add(identity)
-    require(hidden == {"std.coding.XPad64", "std.coding.XCount8"}, "private list changed")
+    require(hidden == {"std.coding.XPad64", "std.coding.XCount8",
+                       "std.product.XProductByte", "std.product.XProductJoin"}, "private list changed")
     require(set(public) == modules.keys()-hidden, "private or missing signatures")
     for k, count in COUNTS.items():
         require(sum(name.startswith("std."+k+".") for name in public) == count, k)
@@ -83,7 +87,7 @@ def verify(report):
         require(row["keys"] == sorted(wanted), f"{root}: wrong keys")
         require({m.rsplit(".", 1)[0] for m in row["modules"]} == wanted
                 and set(row["modules"]) <= modules.keys(), f"{root}: wrong instances")
-        if root.startswith("examples/"):
+        if root.startswith("examples/std/"):
             field, path = trace(root)
             rows = path.read_bytes().splitlines()
             require(row["input"] == digest(path) and all("expect" in json.loads(r) for r in rows),

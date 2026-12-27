@@ -51,7 +51,7 @@ def callers(compiler, files):
         ir = json.loads(run(*cmd, "--emit", "ir"))
         modules = {targets[d["source"]] for d in ir["definitions"].values() if d["source"] != path}
         row = dict(keys=keys, source=digest(path), modules=sorted(modules))
-        if root.startswith("examples/"):
+        if root.startswith("examples/std/"):
             field, vectors = trace(root)
             actual = run(*cmd, "--sim" if field == "samples" else "--events", vectors)
             row.update(input=digest(vectors), summary=json.loads(actual.splitlines()[-1]),
@@ -74,7 +74,7 @@ def main():
     if args.compare:
         saved = json.loads((HERE/"results.json").read_bytes())
         require(dict(saved, compiler=original) == report, "changed inventory, signatures or callers")
-        print("37 signatures and 10 callers matched. Same compiler:", saved["compiler"] == original)
+        print(f"{len(report['signatures'])} signatures and {len(CALLERS)} callers matched. Same compiler:", saved["compiler"] == original)
     else:
         print(json.dumps(report, sort_keys=True, indent=2))
 

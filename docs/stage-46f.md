@@ -1,6 +1,6 @@
 # 46f　从逻辑库找到可用组件
 
-**用 `python3 -m xdl_tools catalog` 选择库、查公开模块接口和生成工程绑定。** 仓库附带的[映射表](../xdl_tools/catalog/std.toml)包含 11 组库的 37 个公开模块。工具读取 Rust 编译器实际解析和展开的结果，默认不加载任何库。以下命令从仓库根运行，使用 Python 3.11+ 和可信的 `target/release/xdl`。其他构建可在子命令后加 `--compiler 路径`。
+**用 `python3 -m xdl_tools catalog` 选择库、查公开模块接口和生成工程绑定。** 仓库附带的[映射表](../xdl_tools/catalog/std.toml)包含 13 组库的 42 个公开模块。工具读取 Rust 编译器实际解析和展开的结果，默认不加载任何库。以下命令从仓库根运行，使用 Python 3.11+ 和可信的 `target/release/xdl`。其他构建可在子命令后加 `--compiler 路径`。
 
 ## 找到并使用组件
 
@@ -27,6 +27,8 @@ python3 -m xdl_tools catalog check --std
 | `std.control` | 5 | [计数、边沿、脉冲与粘滞状态](../experiments/stage46c/BurstMonitor.xdl) |
 | `std.math` | 6 | [进借位、补码与移位](../experiments/stage46d/README.md) |
 | `std.crossing` | 3 | [跨域事件、异步 FIFO 和启动等待](../experiments/stage46e/SensorHub.xdl) |
+| `std.product` | 2 | [无符号和补码全积](../examples/stage46h/Products.xdl) |
+| `std.memory` | 3 | [银行选择和同址掩码读写](../examples/stage46i/LineTap.xdl) |
 
 选中所需的逻辑键，生成可复制到命令行的参数，或相对于某个已有工程目录的 TOML 片段。两个命令都只写标准输出。
 
@@ -81,9 +83,9 @@ python3 -m xdl_tools catalog show --library mine.bits=stdlib/std/bits.xdl mine.b
 
 ## 验证
 
-[事前登记](../experiments/stage46f/README.md)在 `1702e7b`。[原始盘点](../experiments/stage46f/results.json)含 11 份库声明、37 份公开模块、2 份私有模块。37 份逻辑键签名均对照直接传入所属索引的编译结果。去除库身份差异后其余字段相同。用户命令只列公开成员，回归另外检查两个私有来源。
+[事前登记](../experiments/stage46f/README.md)在 `1702e7b`。原始盘点（`0e4b47c`）含 11 份库声明、37 份公开模块、2 份私有模块。37 份逻辑键签名均对照直接传入所属索引的编译结果。去除库身份差异后其余字段相同。用户命令只列公开成员，回归另外检查两个私有来源。
 
-[十个调用者](../experiments/stage46f/evidence.py)均用 `select` 返回的参数数组构建并从 IR 核对实际实例的来源，覆盖全部 11 个键。前五个既有工程另用原激励复测，含 30 个隐式样本和 59 个显式事件。新增五个调用者在这里仅查展开与来源，行为验证见各自工程。另在临时目录构建两个同名用户库，使用带引号、空格与非 ASCII 的目录。命令行和生成的工程清单各通过同一组 16 个输入，项目带锁重建的产物相同。试图跨库调用私有成员报 `E_VISIBILITY`。
+原先十个调用者均用 `select` 返回的参数数组构建并从 IR 核对实际实例的来源，覆盖全部 11 个键。前五个既有工程另用原激励复测，含 30 个隐式样本和 59 个显式事件。新增五个调用者在这里仅查展开与来源，行为验证见各自工程。另在临时目录构建两个同名用户库，使用带引号、空格与非 ASCII 的目录。命令行和生成的工程清单各通过同一组 16 个输入，项目带锁重建的产物相同。试图跨库调用私有成员报 `E_VISIBILITY`。
 
 ```sh
 python3 -m unittest discover -s experiments/stage46f -t .
@@ -91,5 +93,7 @@ python3 -m experiments.stage46f --compiler target/release/xdl --compare
 ```
 
 采集用的二进制 SHA-256 前缀为 `d7c506d0`。另用 `abea642` 的默认构建（`bee3e368`）重放，37 份签名、10 个调用者结果相同，两个构建各通过 10 项单测。
+
+加入全积和掩码存储后，[完整盘点](../experiments/stage46f/results.json)含 59 份源码，逐一核对 13 份声明、42 份公开签名、4 个私有成员和 [13 个调用者](../experiments/stage46f/evidence.py)。用 `bee3e368` 生成，再用 `ddbbd09c` 交叉检查。新增调用者在目录测试中只查绑定与特化。
 
 `--compare` 单列编译器摘要差异，其余来源、接口和调用结果须匹配。只读检查不测综合与时序，也不承诺版本兼容。
