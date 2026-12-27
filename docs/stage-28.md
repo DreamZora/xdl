@@ -50,6 +50,8 @@ sha256sum "$work/xdl.tar.gz"
 
 ## 合并复测
 
+**十四份报告均匹配。** [最终摘要](../experiments/stage28/results.json)使用修复混合导入后的四份候选程序和第 19 阶段的对照程序。R8 完整硬件重新回放，均从独立进程启动综合。另用最终程序核验 [16 次综合对照与逐步统计](../experiments/stage26cpu/synth-order.json)。更新最终摘要后单独重跑第 28 阶段四项离线回归，含删去硬件结果、改一个单元、重复 JSON 键与错误的引擎摘要。
+
 从仓库根按[复测入口](../experiments/stage28/README.md)准备五份程序和十四份报告。原六份沿用第 19 阶段的字节检查，另八份检查规范化后的 JSON。只在归档明确列出的字段替换实测的编译器摘要。包内程序另做独立试用，不与普通 release 混用摘要。固定 Linux x86-64、Rust 1.93.1、Python 3.14.4、LLVM 21.1.8、Icarus 12.0、Yosys 0.52、OpenSTA 2.0.17。
 
 - 普通 release SHA-256 为 `5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb`。单独和四配置并行构建的默认程序相同。构建输入为 `4dfb661` 的 Rust 源码、构建脚本和 Cargo 文件。
