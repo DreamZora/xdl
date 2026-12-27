@@ -1,0 +1,1821 @@
+{
+  "cases": [
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 52,
+      "depth": 8,
+      "image": "original",
+      "image_sha256": "0d842291c97847b8098abb208b70f151a2213751f916928467b40721c741c135",
+      "output_sha256": "1bf7660f07d3c568a12726c1f636197683786a1a66ec3540d666dad3f29f76d2",
+      "source_sha256": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+      "stimulus_sha256": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092",
+      "targets": {
+        "ecp5": {
+          "ff": 32,
+          "logic": {
+            "TRELLIS_COMB": 138
+          },
+          "model": "digital",
+          "period_ps": 1027,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 16
+          },
+          "sink_ps": [
+            945,
+            946,
+            945,
+            945,
+            952,
+            1027,
+            1025,
+            945,
+            949,
+            949,
+            945,
+            949,
+            1027,
+            945,
+            1025,
+            952
+          ],
+          "status": "passed",
+          "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        },
+        "hx1k": {
+          "bitstream_sha256": "af8cd268c9989c6eb0d3f6bdef6a2bef02993dea86e634b8e4964142582f6d57",
+          "ff": 160,
+          "logic": {
+            "ICESTORM_LC": 446,
+            "SB_LUT4": 300
+          },
+          "model": "digital",
+          "period_ps": 4767,
+          "pins_sha256": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+          "placement": "routed",
+          "ram": {},
+          "sink_ps": [
+            2653,
+            2226,
+            1911,
+            1911,
+            1911,
+            2597,
+            2541,
+            2541,
+            1911,
+            2282,
+            2338,
+            2597,
+            2653,
+            2499,
+            2653,
+            2282
+          ],
+          "status": "passed",
+          "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        }
+      },
+      "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018",
+      "variant": "default_sv"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 52,
+      "depth": 8,
+      "image": "edited",
+      "image_sha256": "9a187d47fe968f57d47b170ab5581131f93dd5c6f63a9057bfc7343ca1ec3b69",
+      "output_sha256": "b0d28c9132e68b79520356c9e2c2cc15661346d32054845359daebd4bf2763c9",
+      "source_sha256": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+      "stimulus_sha256": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092",
+      "targets": {
+        "ecp5": {
+          "ff": 32,
+          "logic": {
+            "TRELLIS_COMB": 138
+          },
+          "model": "digital",
+          "period_ps": 1027,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 16
+          },
+          "sink_ps": [
+            945,
+            946,
+            945,
+            945,
+            952,
+            1027,
+            1025,
+            945,
+            949,
+            949,
+            945,
+            949,
+            1027,
+            945,
+            1025,
+            952
+          ],
+          "status": "passed",
+          "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f"
+        },
+        "hx1k": {
+          "bitstream_sha256": "e687c576e1076956b130d457f42126271a3fe6e874c66af5a6df68e028504851",
+          "ff": 160,
+          "logic": {
+            "ICESTORM_LC": 446,
+            "SB_LUT4": 300
+          },
+          "model": "digital",
+          "period_ps": 5075,
+          "pins_sha256": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+          "placement": "routed",
+          "ram": {},
+          "sink_ps": [
+            1967,
+            1967,
+            1967,
+            1967,
+            2968,
+            2338,
+            2226,
+            2282,
+            1911,
+            1967,
+            1596,
+            2282,
+            2709,
+            2653,
+            2676,
+            2282
+          ],
+          "status": "passed",
+          "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f"
+        }
+      },
+      "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f",
+      "variant": "default_sv"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 52,
+      "depth": 8,
+      "image": "original",
+      "image_sha256": "0d842291c97847b8098abb208b70f151a2213751f916928467b40721c741c135",
+      "output_sha256": "c05ae03f9d0f94c216f03c560bce844d0f1b56a3607c98feecdbce5951be5c8f",
+      "source_sha256": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+      "stimulus_sha256": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092",
+      "targets": {
+        "ecp5": {
+          "ff": 32,
+          "logic": {
+            "TRELLIS_COMB": 243
+          },
+          "model": "digital",
+          "period_ps": 952,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 16
+          },
+          "sink_ps": [
+            946,
+            952,
+            949,
+            946,
+            952,
+            945,
+            945,
+            949,
+            949,
+            946,
+            952,
+            952,
+            949,
+            952,
+            949,
+            945
+          ],
+          "status": "passed",
+          "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        },
+        "hx1k": {
+          "bitstream_sha256": "5f0c09a1ba4ac8dbf730bbcecdd4296a43fa985fddf8d9f12e7f0cd3392854c0",
+          "ff": 160,
+          "logic": {
+            "ICESTORM_LC": 460,
+            "SB_LUT4": 314
+          },
+          "model": "digital",
+          "period_ps": 4823,
+          "pins_sha256": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+          "placement": "routed",
+          "ram": {},
+          "sink_ps": [
+            2282,
+            1911,
+            1967,
+            1967,
+            2282,
+            1596,
+            2975,
+            2282,
+            2282,
+            2282,
+            2282,
+            2282,
+            2282,
+            2282,
+            2282,
+            2136
+          ],
+          "status": "passed",
+          "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        }
+      },
+      "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018",
+      "variant": "default_il"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 52,
+      "depth": 8,
+      "image": "edited",
+      "image_sha256": "9a187d47fe968f57d47b170ab5581131f93dd5c6f63a9057bfc7343ca1ec3b69",
+      "output_sha256": "8c7b83959fb111d21a5589659f8cf2bf0d51fc3264be727c0c25f5e8b9e1575a",
+      "source_sha256": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+      "stimulus_sha256": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092",
+      "targets": {
+        "ecp5": {
+          "ff": 32,
+          "logic": {
+            "TRELLIS_COMB": 243
+          },
+          "model": "digital",
+          "period_ps": 952,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 16
+          },
+          "sink_ps": [
+            946,
+            952,
+            949,
+            946,
+            952,
+            945,
+            945,
+            949,
+            949,
+            946,
+            952,
+            952,
+            949,
+            952,
+            949,
+            945
+          ],
+          "status": "passed",
+          "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f"
+        },
+        "hx1k": {
+          "bitstream_sha256": "e9e087171d51f03d960063f8cfd5a5de017f29c999fdfc9b7813e29838fbf0be",
+          "ff": 160,
+          "logic": {
+            "ICESTORM_LC": 460,
+            "SB_LUT4": 314
+          },
+          "model": "digital",
+          "period_ps": 5068,
+          "pins_sha256": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+          "placement": "routed",
+          "ram": {},
+          "sink_ps": [
+            2282,
+            2282,
+            2282,
+            2282,
+            2282,
+            2226,
+            2653,
+            2282,
+            1967,
+            2653,
+            2282,
+            2282,
+            2338,
+            2653,
+            2282,
+            2653
+          ],
+          "status": "passed",
+          "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f"
+        }
+      },
+      "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f",
+      "variant": "default_il"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 52,
+      "depth": 8,
+      "image": "original",
+      "image_sha256": "0d842291c97847b8098abb208b70f151a2213751f916928467b40721c741c135",
+      "output_sha256": "1c9efad4e787c04599d7cdf603b6b800f797f440b6a78ddc0b561ffac0f6a265",
+      "source_sha256": "eeb7706bb9971e29a5c0b7c6777ccd22fbd53143bb05b415cdce3c9f3156b6de",
+      "stimulus_sha256": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092",
+      "targets": {
+        "ecp5": {
+          "ff": 64,
+          "logic": {
+            "TRELLIS_COMB": 258
+          },
+          "model": "digital",
+          "period_ps": 1727,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 16
+          },
+          "sink_ps": [
+            1725,
+            1712,
+            1727,
+            1714,
+            1714,
+            1712,
+            1714,
+            1725,
+            1712,
+            1714,
+            1714,
+            1714,
+            1725,
+            1714,
+            1725,
+            1714
+          ],
+          "status": "passed",
+          "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        },
+        "hx1k": {
+          "bitstream_sha256": "3f605e39d5fbab04a45cdf237d16f35485ba052384fcd54b18aabbb436c931ee",
+          "ff": 116,
+          "logic": {
+            "ICESTORM_LC": 193,
+            "SB_LUT4": 123
+          },
+          "model": "digital",
+          "period_ps": 5421,
+          "pins_sha256": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            4970,
+            4791,
+            4550,
+            4847,
+            4235,
+            5421,
+            4791,
+            4791,
+            4791,
+            4284,
+            4476,
+            4791,
+            4476,
+            4476,
+            4476,
+            4645
+          ],
+          "status": "passed",
+          "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        }
+      },
+      "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018",
+      "variant": "manual_sv"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 52,
+      "depth": 8,
+      "image": "edited",
+      "image_sha256": "9a187d47fe968f57d47b170ab5581131f93dd5c6f63a9057bfc7343ca1ec3b69",
+      "output_sha256": "db75a660189ea030254f06e459712917f965da7824022fd661cfa4bcf1bd9735",
+      "source_sha256": "eeb7706bb9971e29a5c0b7c6777ccd22fbd53143bb05b415cdce3c9f3156b6de",
+      "stimulus_sha256": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092",
+      "targets": {
+        "ecp5": {
+          "ff": 64,
+          "logic": {
+            "TRELLIS_COMB": 258
+          },
+          "model": "digital",
+          "period_ps": 1727,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 16
+          },
+          "sink_ps": [
+            1725,
+            1712,
+            1727,
+            1714,
+            1714,
+            1712,
+            1714,
+            1725,
+            1712,
+            1714,
+            1714,
+            1714,
+            1725,
+            1714,
+            1725,
+            1714
+          ],
+          "status": "passed",
+          "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f"
+        },
+        "hx1k": {
+          "bitstream_sha256": "8a76adff281784dc3eb336789ba24e061eba6154191b8bef64ef197c14d6977c",
+          "ff": 116,
+          "logic": {
+            "ICESTORM_LC": 193,
+            "SB_LUT4": 123
+          },
+          "model": "digital",
+          "period_ps": 5421,
+          "pins_sha256": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            4970,
+            4791,
+            4550,
+            4847,
+            4235,
+            5421,
+            4791,
+            4791,
+            4791,
+            4284,
+            4476,
+            4791,
+            4476,
+            4476,
+            4476,
+            4645
+          ],
+          "status": "passed",
+          "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f"
+        }
+      },
+      "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f",
+      "variant": "manual_sv"
+    },
+    {
+      "compiler_sha256": "03e4d25de7ab621702dcf4f69122746bc2786c30a2a24b32f9cc036d9727beb3",
+      "cycles": 52,
+      "depth": 8,
+      "image": "original",
+      "image_sha256": "0d842291c97847b8098abb208b70f151a2213751f916928467b40721c741c135",
+      "output_sha256": "e360679c942629ebd18b6e600b7a2a838e4c5a9e55feaf33beb1d84085e0338b",
+      "source_sha256": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+      "stimulus_sha256": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092",
+      "targets": {
+        "ecp5": {
+          "ff": 65,
+          "logic": {
+            "TRELLIS_COMB": 138
+          },
+          "model": "digital",
+          "period_ps": 1898,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 16
+          },
+          "sink_ps": [
+            1766,
+            1867,
+            1725,
+            1898,
+            1844,
+            1781,
+            1847,
+            1898,
+            1725,
+            1725,
+            1848,
+            1725,
+            1725,
+            1725,
+            1725,
+            1844
+          ],
+          "status": "passed",
+          "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        },
+        "hx1k": {
+          "bitstream_sha256": "29459dee5ef98f2b5544134b4677291309cb299dd86370e9aefaeccef646bbe7",
+          "ff": 117,
+          "logic": {
+            "ICESTORM_LC": 209,
+            "SB_LUT4": 123
+          },
+          "model": "digital",
+          "period_ps": 5488,
+          "pins_sha256": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            5138,
+            5432,
+            5138,
+            5425,
+            5117,
+            5453,
+            5138,
+            5138,
+            4791,
+            4476,
+            4476,
+            5488,
+            5194,
+            5117,
+            5117,
+            4823
+          ],
+          "status": "passed",
+          "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        }
+      },
+      "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018",
+      "variant": "forward_sv"
+    },
+    {
+      "compiler_sha256": "03e4d25de7ab621702dcf4f69122746bc2786c30a2a24b32f9cc036d9727beb3",
+      "cycles": 52,
+      "depth": 8,
+      "image": "edited",
+      "image_sha256": "9a187d47fe968f57d47b170ab5581131f93dd5c6f63a9057bfc7343ca1ec3b69",
+      "output_sha256": "815ed6c2dc420547569c5d5fb83d2ab1098a0c02524bf08dbc2e279f9e6addb7",
+      "source_sha256": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+      "stimulus_sha256": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092",
+      "targets": {
+        "ecp5": {
+          "ff": 65,
+          "logic": {
+            "TRELLIS_COMB": 138
+          },
+          "model": "digital",
+          "period_ps": 1898,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 16
+          },
+          "sink_ps": [
+            1766,
+            1867,
+            1725,
+            1898,
+            1844,
+            1781,
+            1847,
+            1898,
+            1725,
+            1725,
+            1848,
+            1725,
+            1725,
+            1725,
+            1725,
+            1844
+          ],
+          "status": "passed",
+          "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f"
+        },
+        "hx1k": {
+          "bitstream_sha256": "70e43fb2f5f5e806b12a429a9ff1e2dfb7ffce0eaaad9b5edb49d8ba31b0e400",
+          "ff": 117,
+          "logic": {
+            "ICESTORM_LC": 209,
+            "SB_LUT4": 123
+          },
+          "model": "digital",
+          "period_ps": 5488,
+          "pins_sha256": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            5138,
+            5432,
+            5138,
+            5425,
+            5117,
+            5453,
+            5138,
+            5138,
+            4791,
+            4476,
+            4476,
+            5488,
+            5194,
+            5117,
+            5117,
+            4823
+          ],
+          "status": "passed",
+          "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f"
+        }
+      },
+      "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f",
+      "variant": "forward_sv"
+    },
+    {
+      "compiler_sha256": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3",
+      "cycles": 52,
+      "depth": 8,
+      "image": "original",
+      "image_sha256": "0d842291c97847b8098abb208b70f151a2213751f916928467b40721c741c135",
+      "output_sha256": "899c009f4cd508d9f60d6ed8d7d79b2bce8821703eee3474138164d6b6192bb7",
+      "source_sha256": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+      "stimulus_sha256": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092",
+      "targets": {
+        "ecp5": {
+          "ff": 66,
+          "logic": {
+            "TRELLIS_COMB": 181
+          },
+          "model": "digital",
+          "period_ps": 2777,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 16
+          },
+          "sink_ps": [
+            2475,
+            2661,
+            2358,
+            2381,
+            2341,
+            2553,
+            2360,
+            2389,
+            2452,
+            2777,
+            2428,
+            2404,
+            2505,
+            2293,
+            2315,
+            2509
+          ],
+          "status": "passed",
+          "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        },
+        "hx1k": {
+          "bitstream_sha256": "93aebbf9463a073b92d216906a091e6fca97ebbe7f6bc21e1197a64c5f7f2fe9",
+          "ff": 118,
+          "logic": {
+            "ICESTORM_LC": 224,
+            "SB_LUT4": 121
+          },
+          "model": "digital",
+          "period_ps": 6065,
+          "pins_sha256": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            5694,
+            5750,
+            5379,
+            6065,
+            5379,
+            5379,
+            5008,
+            6065,
+            5117,
+            5008,
+            5008,
+            5117,
+            5008,
+            5117,
+            5117,
+            5117
+          ],
+          "status": "passed",
+          "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        }
+      },
+      "trace_sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018",
+      "variant": "forward_il"
+    },
+    {
+      "compiler_sha256": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3",
+      "cycles": 52,
+      "depth": 8,
+      "image": "edited",
+      "image_sha256": "9a187d47fe968f57d47b170ab5581131f93dd5c6f63a9057bfc7343ca1ec3b69",
+      "output_sha256": "16177f69568fa30858e825f4fa507ed932f9bff50be9638d74e8f1a92b1253dc",
+      "source_sha256": "81b2597c98157f83991d1dffddd36ced27cf013c872ec4d385ed5ae2e2a788ef",
+      "stimulus_sha256": "205694c05e1b7f8f0ee563d8b773507ed4144dc60d5bbc6e0ae3324f95873092",
+      "targets": {
+        "ecp5": {
+          "ff": 66,
+          "logic": {
+            "TRELLIS_COMB": 181
+          },
+          "model": "digital",
+          "period_ps": 2777,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 16
+          },
+          "sink_ps": [
+            2475,
+            2661,
+            2358,
+            2381,
+            2341,
+            2553,
+            2360,
+            2389,
+            2452,
+            2777,
+            2428,
+            2404,
+            2505,
+            2293,
+            2315,
+            2509
+          ],
+          "status": "passed",
+          "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f"
+        },
+        "hx1k": {
+          "bitstream_sha256": "426b2f5c0ad3f91b370c7942eeacc8146d6ab0fd3ada9cc9c5f5748e41792b46",
+          "ff": 118,
+          "logic": {
+            "ICESTORM_LC": 224,
+            "SB_LUT4": 121
+          },
+          "model": "digital",
+          "period_ps": 6065,
+          "pins_sha256": "e9a6ee8c727467b33791dbe777702f40afaa10e89ed3a0d5bc74dafdba478756",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            5694,
+            5750,
+            5379,
+            6065,
+            5379,
+            5379,
+            5008,
+            6065,
+            5117,
+            5008,
+            5008,
+            5117,
+            5008,
+            5117,
+            5117,
+            5117
+          ],
+          "status": "passed",
+          "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f"
+        }
+      },
+      "trace_sha256": "e44eda1ae3486246acc1fdde7179d60b06805f62c5dc611897a60079b290066f",
+      "variant": "forward_il"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 1540,
+      "depth": 256,
+      "image": "original",
+      "image_sha256": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+      "output_sha256": "ea3b4fcc81061b9e75bdb75fc7ebab49d94dc629b74027e29b4285d492596ff4",
+      "source_sha256": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+      "stimulus_sha256": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57",
+      "targets": {
+        "ecp5": {
+          "ff": 32,
+          "logic": {
+            "TRELLIS_COMB": 2299
+          },
+          "model": "digital",
+          "period_ps": 1027,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 256
+          },
+          "sink_ps": [
+            952,
+            952,
+            1025,
+            946,
+            1027,
+            949,
+            952,
+            945,
+            949,
+            949,
+            949,
+            949,
+            945,
+            949,
+            1025,
+            952
+          ],
+          "status": "passed",
+          "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        },
+        "hx1k": {
+          "error": "no BELs remaining to implement cell type 'ICESTORM_LC'",
+          "ff": 4128,
+          "logic": {
+            "ICESTORM_LC": 12147,
+            "SB_LUT4": 8033
+          },
+          "model": "digital",
+          "pins_sha256": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+          "placement": "over_capacity",
+          "ram": {},
+          "sink_ps": [],
+          "status": "over_capacity",
+          "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        }
+      },
+      "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702",
+      "variant": "default_sv"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 1540,
+      "depth": 256,
+      "image": "edited",
+      "image_sha256": "085b7bf02a1bc29f01fec0db7446ca2794d52a663aff1c99f24ad768cf4fbcd8",
+      "output_sha256": "18dc62bb7c2d1ca10bc115b943538fda1356daba2346f20c3f011e70baaa773c",
+      "source_sha256": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+      "stimulus_sha256": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57",
+      "targets": {
+        "ecp5": {
+          "ff": 32,
+          "logic": {
+            "TRELLIS_COMB": 2299
+          },
+          "model": "digital",
+          "period_ps": 1027,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 256
+          },
+          "sink_ps": [
+            952,
+            952,
+            1025,
+            946,
+            1027,
+            949,
+            952,
+            945,
+            949,
+            949,
+            949,
+            949,
+            945,
+            949,
+            1025,
+            952
+          ],
+          "status": "passed",
+          "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842"
+        },
+        "hx1k": {
+          "error": "no BELs remaining to implement cell type 'ICESTORM_LC'",
+          "ff": 4128,
+          "logic": {
+            "ICESTORM_LC": 12129,
+            "SB_LUT4": 8015
+          },
+          "model": "digital",
+          "pins_sha256": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+          "placement": "over_capacity",
+          "ram": {},
+          "sink_ps": [],
+          "status": "over_capacity",
+          "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842"
+        }
+      },
+      "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842",
+      "variant": "default_sv"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 1540,
+      "depth": 256,
+      "image": "original",
+      "image_sha256": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+      "output_sha256": "afd0e85f4ba6691f681aa62c72145d2ffd0e355dcef77ce6ba496606f3715b76",
+      "source_sha256": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+      "stimulus_sha256": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57",
+      "targets": {
+        "ecp5": {
+          "ff": 32,
+          "logic": {
+            "TRELLIS_COMB": 2284
+          },
+          "model": "digital",
+          "period_ps": 1027,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 256
+          },
+          "sink_ps": [
+            1027,
+            945,
+            952,
+            946,
+            1027,
+            952,
+            1027,
+            949,
+            946,
+            949,
+            952,
+            945,
+            1025,
+            949,
+            945,
+            949
+          ],
+          "status": "passed",
+          "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        },
+        "hx1k": {
+          "error": "no BELs remaining to implement cell type 'ICESTORM_LC'",
+          "ff": 4128,
+          "logic": {
+            "ICESTORM_LC": 12132,
+            "SB_LUT4": 8018
+          },
+          "model": "digital",
+          "pins_sha256": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+          "placement": "over_capacity",
+          "ram": {},
+          "sink_ps": [],
+          "status": "over_capacity",
+          "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        }
+      },
+      "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702",
+      "variant": "default_il"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 1540,
+      "depth": 256,
+      "image": "edited",
+      "image_sha256": "085b7bf02a1bc29f01fec0db7446ca2794d52a663aff1c99f24ad768cf4fbcd8",
+      "output_sha256": "54095d1824a75bc7917bea5c5c073076617713c482b833a9a9d6e4a59e5d9569",
+      "source_sha256": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+      "stimulus_sha256": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57",
+      "targets": {
+        "ecp5": {
+          "ff": 32,
+          "logic": {
+            "TRELLIS_COMB": 2284
+          },
+          "model": "digital",
+          "period_ps": 1027,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 256
+          },
+          "sink_ps": [
+            1027,
+            945,
+            952,
+            946,
+            1027,
+            952,
+            1027,
+            949,
+            946,
+            949,
+            952,
+            945,
+            1025,
+            949,
+            945,
+            949
+          ],
+          "status": "passed",
+          "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842"
+        },
+        "hx1k": {
+          "error": "no BELs remaining to implement cell type 'ICESTORM_LC'",
+          "ff": 4128,
+          "logic": {
+            "ICESTORM_LC": 12146,
+            "SB_LUT4": 8032
+          },
+          "model": "digital",
+          "pins_sha256": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+          "placement": "over_capacity",
+          "ram": {},
+          "sink_ps": [],
+          "status": "over_capacity",
+          "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842"
+        }
+      },
+      "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842",
+      "variant": "default_il"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 1540,
+      "depth": 256,
+      "image": "original",
+      "image_sha256": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+      "output_sha256": "729afdf8ad64441b4285477236c139e66b0888756e7806ff57863784ce199f2f",
+      "source_sha256": "5512c8cf81471e96085ed410467a829a89a2954de50ee9e185b4e0bb676d0648",
+      "stimulus_sha256": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57",
+      "targets": {
+        "ecp5": {
+          "ff": 120,
+          "logic": {
+            "TRELLIS_COMB": 108
+          },
+          "model": "blackbox",
+          "period_ps": 8792,
+          "placement": "routed",
+          "ram": {
+            "DP16KD": 4
+          },
+          "sink_ps": [
+            7775,
+            8088,
+            8144,
+            8336,
+            8468,
+            8115,
+            8035,
+            8303,
+            8363,
+            7746,
+            8063,
+            8792,
+            7870,
+            8034,
+            8533,
+            8568
+          ],
+          "status": "missing_model"
+        },
+        "ecp5_nobram": {
+          "ff": 64,
+          "logic": {
+            "TRELLIS_COMB": 2107
+          },
+          "model": "digital",
+          "period_ps": 1781,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 256
+          },
+          "sink_ps": [
+            1714,
+            1714,
+            1714,
+            1714,
+            1725,
+            1714,
+            1714,
+            1714,
+            1725,
+            1781,
+            1714,
+            1714,
+            1712,
+            1725,
+            1712,
+            1714
+          ],
+          "status": "passed",
+          "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        },
+        "hx1k": {
+          "bitstream_sha256": "b72fa051964cc51a880ab509b5755498ebd1f20dc68fb6d90d2a1869b4fe8f7d",
+          "ff": 121,
+          "logic": {
+            "ICESTORM_LC": 207,
+            "SB_LUT4": 132
+          },
+          "model": "digital",
+          "period_ps": 4847,
+          "pins_sha256": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            4476,
+            4791,
+            4476,
+            4105,
+            4606,
+            4847,
+            4837,
+            4837,
+            4837,
+            4522,
+            4791,
+            4116,
+            4172,
+            4105,
+            4179,
+            4476
+          ],
+          "status": "passed",
+          "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        }
+      },
+      "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702",
+      "variant": "manual_sv"
+    },
+    {
+      "compiler_sha256": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "cycles": 1540,
+      "depth": 256,
+      "image": "edited",
+      "image_sha256": "085b7bf02a1bc29f01fec0db7446ca2794d52a663aff1c99f24ad768cf4fbcd8",
+      "output_sha256": "53fac6098f11a86815a690dd2ac0118ab7df5d5f61ce3e7cf83e1233300b22fd",
+      "source_sha256": "5512c8cf81471e96085ed410467a829a89a2954de50ee9e185b4e0bb676d0648",
+      "stimulus_sha256": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57",
+      "targets": {
+        "ecp5": {
+          "ff": 120,
+          "logic": {
+            "TRELLIS_COMB": 108
+          },
+          "model": "blackbox",
+          "period_ps": 8792,
+          "placement": "routed",
+          "ram": {
+            "DP16KD": 4
+          },
+          "sink_ps": [
+            7775,
+            8088,
+            8144,
+            8336,
+            8468,
+            8115,
+            8035,
+            8303,
+            8363,
+            7746,
+            8063,
+            8792,
+            7870,
+            8034,
+            8533,
+            8568
+          ],
+          "status": "missing_model"
+        },
+        "ecp5_nobram": {
+          "ff": 64,
+          "logic": {
+            "TRELLIS_COMB": 2107
+          },
+          "model": "digital",
+          "period_ps": 1781,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 256
+          },
+          "sink_ps": [
+            1714,
+            1714,
+            1714,
+            1714,
+            1725,
+            1714,
+            1714,
+            1714,
+            1725,
+            1781,
+            1714,
+            1714,
+            1712,
+            1725,
+            1712,
+            1714
+          ],
+          "status": "passed",
+          "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842"
+        },
+        "hx1k": {
+          "bitstream_sha256": "5a164dc77bf24ce8092acd931596dee71734a070aab9c552f569d16508b394fd",
+          "ff": 121,
+          "logic": {
+            "ICESTORM_LC": 207,
+            "SB_LUT4": 132
+          },
+          "model": "digital",
+          "period_ps": 4847,
+          "pins_sha256": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            4476,
+            4791,
+            4476,
+            4105,
+            4606,
+            4847,
+            4837,
+            4837,
+            4837,
+            4522,
+            4791,
+            4116,
+            4172,
+            4105,
+            4179,
+            4476
+          ],
+          "status": "passed",
+          "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842"
+        }
+      },
+      "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842",
+      "variant": "manual_sv"
+    },
+    {
+      "compiler_sha256": "03e4d25de7ab621702dcf4f69122746bc2786c30a2a24b32f9cc036d9727beb3",
+      "cycles": 1540,
+      "depth": 256,
+      "image": "original",
+      "image_sha256": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+      "output_sha256": "8c3b8e14b74f62e2282449a0a957d8477d370d15c87634dc9ed2788136f81687",
+      "source_sha256": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+      "stimulus_sha256": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57",
+      "targets": {
+        "ecp5": {
+          "ff": 121,
+          "logic": {
+            "TRELLIS_COMB": 98
+          },
+          "model": "blackbox",
+          "period_ps": 8807,
+          "placement": "routed",
+          "ram": {
+            "DP16KD": 4
+          },
+          "sink_ps": [
+            8041,
+            8258,
+            8630,
+            8713,
+            8111,
+            8781,
+            8694,
+            8619,
+            8569,
+            8022,
+            8586,
+            8478,
+            8370,
+            8321,
+            8807,
+            8158
+          ],
+          "status": "missing_model"
+        },
+        "ecp5_nobram": {
+          "ff": 65,
+          "logic": {
+            "TRELLIS_COMB": 2172
+          },
+          "model": "digital",
+          "period_ps": 2024,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 256
+          },
+          "sink_ps": [
+            2024,
+            1848,
+            1727,
+            1725,
+            1725,
+            1848,
+            2023,
+            1766,
+            1846,
+            1802,
+            1958,
+            1727,
+            1725,
+            1765,
+            1725,
+            1727
+          ],
+          "status": "passed",
+          "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        },
+        "hx1k": {
+          "bitstream_sha256": "dcc1e236685217e6e3338397da29311fb06fb54812924f60668f15a50298c5c5",
+          "ff": 122,
+          "logic": {
+            "ICESTORM_LC": 223,
+            "SB_LUT4": 132
+          },
+          "model": "digital",
+          "period_ps": 6174,
+          "pins_sha256": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            5421,
+            5999,
+            5082,
+            5684,
+            5792,
+            5848,
+            6118,
+            5421,
+            6055,
+            6174,
+            6055,
+            5488,
+            4791,
+            5477,
+            5533,
+            4823
+          ],
+          "status": "passed",
+          "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        }
+      },
+      "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702",
+      "variant": "forward_sv"
+    },
+    {
+      "compiler_sha256": "03e4d25de7ab621702dcf4f69122746bc2786c30a2a24b32f9cc036d9727beb3",
+      "cycles": 1540,
+      "depth": 256,
+      "image": "edited",
+      "image_sha256": "085b7bf02a1bc29f01fec0db7446ca2794d52a663aff1c99f24ad768cf4fbcd8",
+      "output_sha256": "0f3f1146fa342e24de31a2b174ec11bf8509d855265444ac824cdc325dfcf13e",
+      "source_sha256": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+      "stimulus_sha256": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57",
+      "targets": {
+        "ecp5": {
+          "ff": 121,
+          "logic": {
+            "TRELLIS_COMB": 98
+          },
+          "model": "blackbox",
+          "period_ps": 8807,
+          "placement": "routed",
+          "ram": {
+            "DP16KD": 4
+          },
+          "sink_ps": [
+            8041,
+            8258,
+            8630,
+            8713,
+            8111,
+            8781,
+            8694,
+            8619,
+            8569,
+            8022,
+            8586,
+            8478,
+            8370,
+            8321,
+            8807,
+            8158
+          ],
+          "status": "missing_model"
+        },
+        "ecp5_nobram": {
+          "ff": 65,
+          "logic": {
+            "TRELLIS_COMB": 2172
+          },
+          "model": "digital",
+          "period_ps": 2024,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 256
+          },
+          "sink_ps": [
+            2024,
+            1848,
+            1727,
+            1725,
+            1725,
+            1848,
+            2023,
+            1766,
+            1846,
+            1802,
+            1958,
+            1727,
+            1725,
+            1765,
+            1725,
+            1727
+          ],
+          "status": "passed",
+          "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842"
+        },
+        "hx1k": {
+          "bitstream_sha256": "65812f3715b82bda66f331ddd59bd08af6d220bde23205ba336327212aa4494e",
+          "ff": 122,
+          "logic": {
+            "ICESTORM_LC": 223,
+            "SB_LUT4": 132
+          },
+          "model": "digital",
+          "period_ps": 6174,
+          "pins_sha256": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            5421,
+            5999,
+            5082,
+            5684,
+            5792,
+            5848,
+            6118,
+            5421,
+            6055,
+            6174,
+            6055,
+            5488,
+            4791,
+            5477,
+            5533,
+            4823
+          ],
+          "status": "passed",
+          "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842"
+        }
+      },
+      "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842",
+      "variant": "forward_sv"
+    },
+    {
+      "compiler_sha256": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3",
+      "cycles": 1540,
+      "depth": 256,
+      "image": "original",
+      "image_sha256": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+      "output_sha256": "85864d065c03691f82752dcc21c828b949678746d7e0e10a512703e15a7e0779",
+      "source_sha256": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+      "stimulus_sha256": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57",
+      "targets": {
+        "ecp5": {
+          "ff": 122,
+          "logic": {
+            "TRELLIS_COMB": 114
+          },
+          "model": "blackbox",
+          "period_ps": 9334,
+          "placement": "routed",
+          "ram": {
+            "DP16KD": 4
+          },
+          "sink_ps": [
+            8228,
+            8996,
+            8610,
+            9209,
+            8795,
+            8796,
+            8765,
+            9101,
+            9334,
+            8781,
+            8231,
+            9159,
+            8486,
+            8585,
+            8965,
+            9053
+          ],
+          "status": "missing_model"
+        },
+        "ecp5_nobram": {
+          "ff": 66,
+          "logic": {
+            "TRELLIS_COMB": 2214
+          },
+          "model": "digital",
+          "period_ps": 3350,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 256
+          },
+          "sink_ps": [
+            2952,
+            2656,
+            2633,
+            2821,
+            2592,
+            2606,
+            2930,
+            3187,
+            3350,
+            3270,
+            2884,
+            3045,
+            2960,
+            3073,
+            2990,
+            2929
+          ],
+          "status": "passed",
+          "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        },
+        "hx1k": {
+          "bitstream_sha256": "337fc2ab7712a3d10952350af63a4e0df4ee2f22d2a41eb677162016ce5eeb96",
+          "ff": 123,
+          "logic": {
+            "ICESTORM_LC": 237,
+            "SB_LUT4": 129
+          },
+          "model": "digital",
+          "period_ps": 6454,
+          "pins_sha256": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            5509,
+            5379,
+            5453,
+            5379,
+            5432,
+            5379,
+            6454,
+            5008,
+            5008,
+            5008,
+            5432,
+            5379,
+            5379,
+            5379,
+            5379,
+            5008
+          ],
+          "status": "passed",
+          "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        }
+      },
+      "trace_sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702",
+      "variant": "forward_il"
+    },
+    {
+      "compiler_sha256": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3",
+      "cycles": 1540,
+      "depth": 256,
+      "image": "edited",
+      "image_sha256": "085b7bf02a1bc29f01fec0db7446ca2794d52a663aff1c99f24ad768cf4fbcd8",
+      "output_sha256": "3c558128734f7de66753fa5af8320b94e212e63acd4a172ce257a051a3d723cc",
+      "source_sha256": "cff48576174e5f82745cb337e8d4e60b7de55bcf2763ae98f8e974e37635998d",
+      "stimulus_sha256": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57",
+      "targets": {
+        "ecp5": {
+          "ff": 122,
+          "logic": {
+            "TRELLIS_COMB": 114
+          },
+          "model": "blackbox",
+          "period_ps": 9334,
+          "placement": "routed",
+          "ram": {
+            "DP16KD": 4
+          },
+          "sink_ps": [
+            8228,
+            8996,
+            8610,
+            9209,
+            8795,
+            8796,
+            8765,
+            9101,
+            9334,
+            8781,
+            8231,
+            9159,
+            8486,
+            8585,
+            8965,
+            9053
+          ],
+          "status": "missing_model"
+        },
+        "ecp5_nobram": {
+          "ff": 66,
+          "logic": {
+            "TRELLIS_COMB": 2214
+          },
+          "model": "digital",
+          "period_ps": 3350,
+          "placement": "routed",
+          "ram": {
+            "TRELLIS_DPR16X4": 256
+          },
+          "sink_ps": [
+            2952,
+            2656,
+            2633,
+            2821,
+            2574,
+            2606,
+            2930,
+            3208,
+            3350,
+            3292,
+            2884,
+            3045,
+            2960,
+            3073,
+            2990,
+            2929
+          ],
+          "status": "passed",
+          "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842"
+        },
+        "hx1k": {
+          "bitstream_sha256": "e5aaf432e13254bbbf193992b686dbba819f6d69cd263cf26c40c6b4d6bb2f6f",
+          "ff": 123,
+          "logic": {
+            "ICESTORM_LC": 237,
+            "SB_LUT4": 129
+          },
+          "model": "digital",
+          "period_ps": 6454,
+          "pins_sha256": "148ff5c35eff234250aa5e0b19d3c419886a68f954a861cdbab474fbbdf697f6",
+          "placement": "routed",
+          "ram": {
+            "SB_RAM40_4K": 1
+          },
+          "sink_ps": [
+            5509,
+            5379,
+            5453,
+            5379,
+            5432,
+            5379,
+            6454,
+            5008,
+            5008,
+            5008,
+            5432,
+            5379,
+            5379,
+            5379,
+            5379,
+            5008
+          ],
+          "status": "passed",
+          "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842"
+        }
+      },
+      "trace_sha256": "2a45f4b75cb3813518c37b7f930949c74d7c00e0d3aa5877f23da326f9526842",
+      "variant": "forward_il"
+    }
+  ],
+  "negative": {
+    "ecp5": {
+      "clock": {
+        "implicit_mhz": 12,
+        "period_ps": 1027,
+        "status": "unconstrained"
+      },
+      "endpoint": {
+        "bit": 0,
+        "diagnostic": "missing downstream timing path",
+        "status": "incomplete"
+      }
+    },
+    "hx1k": {
+      "clock": {
+        "implicit_mhz": 12,
+        "period_ps": 5075,
+        "status": "unconstrained"
+      },
+      "endpoint": {
+        "bit": 0,
+        "diagnostic": "missing setup",
+        "status": "incomplete"
+      }
+    },
+    "stale_bitstream": "stale: expected 2 S 0000000000000000 0000000000000000, got 2 S 0101101010010001 0000000000000000"
+  },
+  "tools": {
+    "compilers": {
+      "default": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "forward_il": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3",
+      "forward_sv": "03e4d25de7ab621702dcf4f69122746bc2786c30a2a24b32f9cc036d9727beb3"
+    },
+    "ecp5": {
+      "chipdb": "0338131ac3694ce1a91d5ba52d1aac86a94c46c9e32a3525c20b0e8e2d6a36d4",
+      "command": [
+        "nextpnr-ecp5",
+        "--85k",
+        "--package",
+        "CABGA381",
+        "--speed",
+        "6",
+        "--seed",
+        "41",
+        "--router",
+        "router1",
+        "--placer",
+        "heap",
+        "--out-of-context",
+        "--detailed-timing-report",
+        "--freq",
+        "25"
+      ],
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "model": "23c1d1d35b5bd9ba5a07e17cf7d5c07fe7b6840e1deb6c2f746c3f430b4cec54",
+      "nextpnr": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.9-3)",
+      "programs": {
+        "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+        "nextpnr-ecp5": "e04cb2d706765056c177e624f3acf4ca55d987faef6e3b81ce00c0eb302b5aed",
+        "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+        "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+        "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+      },
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    },
+    "hx1k": {
+      "chipdb": "aa02964924bf24738564c50f56b1aaa2aaf68c29cd04cb7328eaf911f1a981d1",
+      "command": [
+        "nextpnr-ice40",
+        "--hx1k",
+        "--package",
+        "tq144",
+        "--seed",
+        "41",
+        "--placer",
+        "heap",
+        "--router",
+        "router1",
+        "--freq",
+        "25"
+      ],
+      "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+      "sha256": {
+        "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+        "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+        "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+        "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+        "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+        "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+        "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+        "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+      },
+      "versions": {
+        "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+        "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+        "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+      }
+    }
+  }
+}

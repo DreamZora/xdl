@@ -5,7 +5,9 @@ import json
 from pathlib import Path
 
 from . import CASES, HERE, compile_case, digest, require
+from .audit import validate
 from .flow import ecp5, hx1k, prepare_tools
+from .negative import faults
 
 
 def build(base, compilers, jobs):
@@ -24,10 +26,11 @@ def build(base, compilers, jobs):
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         rows = list(pool.map(worker, CASES))
+    negative = faults(base, hx[0], ecp[0])
     require(hashes == {key: digest(file) for key, file in compilers.items()}, "compiler changed")
     require(prepare_tools(base)[2] == tools, "tool changed")
     tools["compilers"] = hashes
-    return dict(cases=rows, tools=tools)
+    return dict(cases=rows, tools=tools, negative=negative)
 
 
 def main():
@@ -44,6 +47,7 @@ def main():
                      forward_sv=args.rtl.resolve(strict=True), forward_il=args.word.resolve(strict=True))
     result = build(base, compilers, args.jobs)
     (base/"results.json").write_text(json.dumps(result, sort_keys=True, indent=2)+"\n")
+    validate(result)
     if args.compare:
         require(result == json.loads((HERE/"results.json").read_text()), "different device report")
 
