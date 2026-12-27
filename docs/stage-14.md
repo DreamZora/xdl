@@ -30,3 +30,38 @@ python3 -m xdl_tools.project experiments/stage14/xdl.toml --compiler target/rele
 - 默认报告列出各单元的输入键、重建或复用、签名、产物摘要及所有用例的检查计数。用 `--emit ir|signature|sv|v|timing` 选取一个产物输出。Python 调用 `build(manifest, compiler, cache=..., locked=True)` 获得 `report` 和 `artifacts`。测试默认用隐式沿，`--events` 将整次构建的测试改用显式事件。每行都要给出完整 `expect`，另核对可选的 `before` 和末尾检查计数。
 - 默认冷构建。指定 `--cache` 后，单元键包含编译器字节、模式、包身份与传递输入记录。复用时核对键与产物校验和，损坏报 `E_CACHE`。只使用可信本地缓存。编译或重放失败时不写待发布缓存，修正后可在原目录再编。允许同一单元保留多个旧快照，清理由使用者决定。
 - 独立编译交付可复用的单元签名、IR、两种 RTL、L0 报告与测试结果。调用者发生失效时仍从源码编译其完整依赖闭包，未实现二进制链接。私有定义改变会连带重查调用者。检查的范围限于当前参数真实展开的实例，未使用的私有模块主体和其他参数取值没有由此得到验证。
+
+## 实测与反例
+
+清单解析 `73ef53a`、构建 `bddfe04`、锁差异定位 `51c20ed`。本轮使用 Python 3.14.4 和冻结的 XDL 0.6.0（SHA-256 为 `86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f`）。[清单测试](../experiments/stage14/test_manifest.py)与[编译测试](../experiments/stage14/test_build.py)共 16 项通过，原清单 11 项回归通过。复测时用待验编译器替换下列路径。
+
+```sh
+XDL_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/stage14 -t .
+XDL_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/project_manifest -t .
+```
+
+两份包化工程均与原清单的逐拍回放摘要一致。仲裁工程共四个单元，[Rig](../experiments/stage14/rig/xdl.toml) 共六个，均含顶层。从前者切到后者只复用 queue 和 serial。原有八份清单均能生成产物，其中仲裁、Rig、Pipe、目标演示、9b、10、11 分别检查 35、96、101、2、48、6、4 个样本或事件。10 使用 `--events`，targets7 未声明测试，只验证编译。编辑缓冲区与格式化另见[编辑验收](stage-14-editor.md)。
+
+| 修改 | 实际结果 |
+| --- | --- |
+| 仲裁顶层插入一行注释，随后撤回 | 修改仅重建顶层，撤回后四个单元全部复用。顶层语法损坏时可单独构建 serial 和 queue |
+| queue 的 `valid_in & ready` 交换操作数 | 原锁报 `E_LOCK`，指出变更的 FIFO 文件。主动重锁后重建 queue、serial 和顶层，grant 复用 |
+| [lanes](../experiments/stage14/rig/lanes.toml) 的私有 EdgeDetect 交换按位与的两个操作数，再引用不存在的名字 | 第一次只重建 lanes 和顶层，lanes 签名不变。错误在第 9 行报 `E_NAME`。修复回初始版本并显式重锁后六个单元全部复用 |
+| 把 Grant 的 `prefer_b` 取反 | 冷暖均在第 9 拍沿后发现 `source_b` 期望 0、实际 1。失败未发布新缓存或锁，恢复原文件后四个单元全部复用 |
+| 缺少直接声明、跨包调用私有模块、删掉 serial 对 queue 的声明、放入同名 Fifo2 | 前两项报 `E_VISIBILITY`。后两项由 Rust 报 `E_MODULE`，serial 独立检查时不能借用顶层的另一份依赖 |
+| 损坏缓存中的 SV，或修改目标包声明的脚本文件 | 分别报 `E_CACHE` 和 `E_LOCK`。目标脚本只作为输入字节参与校验 |
+
+上述编辑与切回对照独立冷构建的顶层 IR、签名、两种 RTL、时序报告，以及全部单元的签名、摘要和轨迹计数。私有叶与仲裁故障逐项比对诊断。缓存命中数不代表加速比例，未测吞吐或延迟。
+
+另用 Icarus 12.0 单独解析两工程的两种 RTL，Yosys 0.52 检查结构，四个产物均通过。此处未重跑 RTL 行为、综合后回放或器件时序。以下命令核对仲裁，检查 Rig 时将前两行分别改为 `manifest=experiments/stage14/rig/xdl.toml` 与 `top=Rig`。
+
+```sh
+manifest=experiments/stage14/xdl.toml
+top=RoundRobinTx
+python3 -m xdl_tools.project "$manifest" --compiler target/release/xdl --locked --emit sv > target/project.sv
+python3 -m xdl_tools.project "$manifest" --compiler target/release/xdl --locked --emit v > target/project.v
+iverilog -g2012 -t null -s "$top" target/project.sv
+iverilog -g2001 -t null -s "$top" target/project.v
+yosys -q -p "read_verilog -sv target/project.sv; hierarchy -check -top $top; proc; check -assert"
+yosys -q -p "read_verilog target/project.v; hierarchy -check -top $top; proc; check -assert"
+```
