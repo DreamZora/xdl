@@ -1,0 +1,686 @@
+{
+  "archive_sha256": "5445ae642257345ddb103880c0dda99ba0de265965f81b805b2b757a5d74ab6e",
+  "dependencies": {
+    "children": 6,
+    "engines": [
+      "interpreter",
+      "orc"
+    ],
+    "observations": {
+      "commits": [
+        [
+          6,
+          2147483648,
+          10,
+          4096
+        ],
+        [
+          8,
+          2147483652,
+          5,
+          5
+        ],
+        [
+          15,
+          2147483656,
+          6,
+          10
+        ],
+        [
+          17,
+          2147483660,
+          0,
+          0
+        ],
+        [
+          28,
+          2147483668,
+          7,
+          2147483672
+        ],
+        [
+          42,
+          2147483676,
+          8,
+          90
+        ],
+        [
+          45,
+          2147483680,
+          9,
+          100
+        ],
+        [
+          53,
+          2147483684,
+          0,
+          0
+        ]
+      ],
+      "discarded": [
+        [
+          25,
+          2147483664,
+          1
+        ],
+        [
+          33,
+          2147483672,
+          1
+        ]
+      ],
+      "effects": [
+        [
+          38,
+          "pop",
+          90
+        ],
+        [
+          49,
+          "send",
+          100
+        ]
+      ],
+      "interrupts": [],
+      "requests": [
+        [
+          4,
+          "F",
+          2147483648,
+          15,
+          0
+        ],
+        [
+          6,
+          "F",
+          2147483652,
+          15,
+          0
+        ],
+        [
+          11,
+          "F",
+          2147483656,
+          15,
+          0
+        ],
+        [
+          15,
+          "F",
+          2147483660,
+          15,
+          0
+        ],
+        [
+          19,
+          "F",
+          2147483664,
+          15,
+          0
+        ],
+        [
+          26,
+          "F",
+          2147483668,
+          15,
+          0
+        ],
+        [
+          28,
+          "F",
+          2147483672,
+          15,
+          0
+        ],
+        [
+          34,
+          "F",
+          2147483676,
+          15,
+          0
+        ],
+        [
+          38,
+          "R",
+          4100,
+          15,
+          0
+        ],
+        [
+          43,
+          "F",
+          2147483680,
+          15,
+          0
+        ],
+        [
+          45,
+          "F",
+          2147483684,
+          15,
+          0
+        ],
+        [
+          49,
+          "W",
+          4096,
+          15,
+          100
+        ]
+      ],
+      "responses": [
+        [
+          5,
+          4,
+          0,
+          5431
+        ],
+        [
+          7,
+          6,
+          0,
+          5243539
+        ],
+        [
+          14,
+          11,
+          0,
+          5407539
+        ],
+        [
+          16,
+          15,
+          0,
+          6489187
+        ],
+        [
+          25,
+          19,
+          1,
+          4530179
+        ],
+        [
+          27,
+          26,
+          0,
+          8389615
+        ],
+        [
+          33,
+          28,
+          1,
+          6627363
+        ],
+        [
+          35,
+          34,
+          0,
+          4531203
+        ],
+        [
+          41,
+          38,
+          0,
+          90
+        ],
+        [
+          44,
+          43,
+          0,
+          6554803
+        ],
+        [
+          46,
+          45,
+          0,
+          9773091
+        ],
+        [
+          52,
+          49,
+          0,
+          0
+        ]
+      ],
+      "speculative": [
+        [
+          6,
+          2147483652
+        ],
+        [
+          8,
+          2147483656
+        ],
+        [
+          15,
+          2147483660
+        ],
+        [
+          17,
+          2147483664
+        ],
+        [
+          28,
+          2147483672
+        ],
+        [
+          45,
+          2147483684
+        ]
+      ],
+      "stalled": [
+        2,
+        3,
+        8,
+        9,
+        10,
+        17,
+        18,
+        36,
+        37,
+        47,
+        48
+      ]
+    },
+    "samples": 53,
+    "sources": {
+      "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+      "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+      "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+      "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+      "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+      "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+      "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+    },
+    "vectors_sha256": "a7f3ac2970c0919ed576a3fe0698ce6d14fd73216566fdbd9e87b68763b798e2"
+  },
+  "instructions": {
+    "add": 20,
+    "addi": 79,
+    "and": 7,
+    "andi": 7,
+    "auipc": 9,
+    "beq": 8,
+    "bge": 9,
+    "bgeu": 9,
+    "blt": 9,
+    "bltu": 9,
+    "bne": 14,
+    "fence": 1,
+    "jal": 4,
+    "jalr": 15,
+    "lb": 17,
+    "lbu": 10,
+    "lh": 7,
+    "lhu": 7,
+    "lui": 11,
+    "lw": 10,
+    "or": 13,
+    "ori": 7,
+    "sb": 10,
+    "sh": 7,
+    "sll": 10,
+    "slli": 13,
+    "slt": 7,
+    "slti": 7,
+    "sltiu": 7,
+    "sltu": 7,
+    "sra": 10,
+    "srai": 10,
+    "srl": 10,
+    "srli": 16,
+    "sub": 10,
+    "sw": 16,
+    "xor": 22,
+    "xori": 7
+  },
+  "profiles": {
+    "fast": {
+      "IrqCore32": {
+        "children": 6,
+        "engines": [
+          "interpreter",
+          "orc"
+        ],
+        "observations": {
+          "cycles": {
+            "coverage": 335,
+            "kernel": 438,
+            "random_2026": 545,
+            "random_32": 550,
+            "random_65537": 555
+          },
+          "firmware": {
+            "commits": 451,
+            "cycles": 2423,
+            "data": 84,
+            "discarded": 0,
+            "discarded_errors": 0,
+            "fetches": 451,
+            "held_offers": 0,
+            "overlaps": 0,
+            "traps": 0
+          },
+          "stops": {
+            "commits": 25,
+            "cycles": 261,
+            "data": 4,
+            "discarded": 0,
+            "discarded_errors": 0,
+            "fetches": 51,
+            "held_offers": 0,
+            "overlaps": 0,
+            "traps": 26
+          }
+        },
+        "samples": 2715,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "vectors_sha256": "8389c101da3526f035a8ef8eceb3ce89a4fcd44f4935a163dc5e9feb17e3b28a"
+      },
+      "PipeCore32": {
+        "children": 6,
+        "engines": [
+          "interpreter",
+          "orc"
+        ],
+        "observations": {
+          "cycles": {
+            "coverage": 183,
+            "kernel": 244,
+            "random_2026": 278,
+            "random_32": 278,
+            "random_65537": 278
+          },
+          "firmware": {
+            "commits": 451,
+            "cycles": 1261,
+            "data": 84,
+            "discarded": 53,
+            "discarded_errors": 0,
+            "fetches": 504,
+            "held_offers": 0,
+            "overlaps": 366,
+            "traps": 0
+          },
+          "stops": {
+            "commits": 25,
+            "cycles": 161,
+            "data": 4,
+            "discarded": 1,
+            "discarded_errors": 0,
+            "fetches": 52,
+            "held_offers": 0,
+            "overlaps": 23,
+            "traps": 26
+          }
+        },
+        "samples": 1453,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "vectors_sha256": "6684fc9ba4ac521028f8add5a5758e04a2eb0c259dc3a347ceb79f8bfe7260d3"
+      },
+      "poison_discarded": false,
+      "request_wait": 0,
+      "response_wait": 0
+    },
+    "held": {
+      "IrqCore32": {
+        "children": 6,
+        "engines": [
+          "interpreter",
+          "orc"
+        ],
+        "observations": {
+          "cycles": {
+            "coverage": 700,
+            "kernel": 918,
+            "random_2026": 1150,
+            "random_32": 1160,
+            "random_65537": 1170
+          },
+          "firmware": {
+            "commits": 451,
+            "cycles": 5098,
+            "data": 84,
+            "discarded": 0,
+            "discarded_errors": 0,
+            "fetches": 451,
+            "held_offers": 0,
+            "overlaps": 0,
+            "traps": 0
+          },
+          "stops": {
+            "commits": 25,
+            "cycles": 536,
+            "data": 4,
+            "discarded": 0,
+            "discarded_errors": 0,
+            "fetches": 51,
+            "held_offers": 0,
+            "overlaps": 0,
+            "traps": 26
+          }
+        },
+        "samples": 5665,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "vectors_sha256": "590011514f2b05144a10b4683c81b74b9cb5c4498d16b2f4dd821ddf172551d5"
+      },
+      "PipeCore32": {
+        "children": 6,
+        "engines": [
+          "interpreter",
+          "orc"
+        ],
+        "observations": {
+          "cycles": {
+            "coverage": 613,
+            "kernel": 819,
+            "random_2026": 923,
+            "random_32": 923,
+            "random_65537": 923
+          },
+          "firmware": {
+            "commits": 451,
+            "cycles": 4201,
+            "data": 84,
+            "discarded": 53,
+            "discarded_errors": 53,
+            "fetches": 504,
+            "held_offers": 366,
+            "overlaps": 0,
+            "traps": 0
+          },
+          "stops": {
+            "commits": 25,
+            "cycles": 441,
+            "data": 4,
+            "discarded": 1,
+            "discarded_errors": 1,
+            "fetches": 52,
+            "held_offers": 23,
+            "overlaps": 0,
+            "traps": 26
+          }
+        },
+        "samples": 4673,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "vectors_sha256": "42c27a171bffbebf523dac704997057a2d814cb8681ea7e3a2ea26c9ae1f5e3a"
+      },
+      "poison_discarded": true,
+      "request_wait": 2,
+      "response_wait": 3
+    },
+    "late": {
+      "IrqCore32": {
+        "children": 6,
+        "engines": [
+          "interpreter",
+          "orc"
+        ],
+        "observations": {
+          "cycles": {
+            "coverage": 2671,
+            "kernel": 3510,
+            "random_2026": 4417,
+            "random_32": 4454,
+            "random_65537": 4491
+          },
+          "firmware": {
+            "commits": 451,
+            "cycles": 19543,
+            "data": 84,
+            "discarded": 0,
+            "discarded_errors": 0,
+            "fetches": 451,
+            "held_offers": 0,
+            "overlaps": 0,
+            "traps": 0
+          },
+          "stops": {
+            "commits": 25,
+            "cycles": 2021,
+            "data": 4,
+            "discarded": 0,
+            "discarded_errors": 0,
+            "fetches": 51,
+            "held_offers": 0,
+            "overlaps": 0,
+            "traps": 26
+          }
+        },
+        "samples": 21595,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "vectors_sha256": "912da6eebf1d1d93c2f6e8940fc924816ab22c10e3f0b15f537a0cdae15a38eb"
+      },
+      "PipeCore32": {
+        "children": 6,
+        "engines": [
+          "interpreter",
+          "orc"
+        ],
+        "observations": {
+          "cycles": {
+            "coverage": 2935,
+            "kernel": 3924,
+            "random_2026": 4406,
+            "random_32": 4406,
+            "random_65537": 4406
+          },
+          "firmware": {
+            "commits": 451,
+            "cycles": 20077,
+            "data": 84,
+            "discarded": 53,
+            "discarded_errors": 0,
+            "fetches": 504,
+            "held_offers": 0,
+            "overlaps": 366,
+            "traps": 0
+          },
+          "stops": {
+            "commits": 25,
+            "cycles": 1953,
+            "data": 4,
+            "discarded": 1,
+            "discarded_errors": 0,
+            "fetches": 52,
+            "held_offers": 0,
+            "overlaps": 23,
+            "traps": 26
+          }
+        },
+        "samples": 22061,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "vectors_sha256": "1ade32badd35cb38014612d9f33290ea589297b386f049e1c10e9b69933f8e22"
+      },
+      "poison_discarded": false,
+      "request_wait": 0,
+      "response_wait": 32
+    }
+  },
+  "stops": [
+    "ecall",
+    "ebreak",
+    "fence_fields",
+    "fence_i",
+    "csr",
+    "mul",
+    "compressed",
+    "bad_slli",
+    "bad_srli",
+    "bad_branch",
+    "bad_jalr",
+    "bad_store",
+    "bad_load",
+    "jal_align",
+    "jalr_align",
+    "taken_align",
+    "not_taken",
+    "lh_align",
+    "sh_align",
+    "lw_align",
+    "sw_align",
+    "fetch_end",
+    "lb_x0_error",
+    "sb_error",
+    "sh_error",
+    "sw_error"
+  ],
+  "tools": {
+    "interpreter": {
+      "sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+      "version": "xdl 0.6.0"
+    },
+    "orc": {
+      "sha256": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd",
+      "version": "xdl 0.6.0"
+    }
+  }
+}
