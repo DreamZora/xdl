@@ -90,7 +90,7 @@ def hardware(folder, cmd, case, ports, target):
     check_hierarchy(modules, case.graph, netlist=True)
     check_ports(modules[ports.name], ports.inputs, ports.outputs)
     if ports.name == "Conv":
-        queue = modules["TileQueue"]
+        queue = modules[case.graph[ports.name]["queue"]]
         names = (gate_banks if target == "gates" else banks)(queue)
         slots(queue, names, target == "gates")
     if ports.name == "BufferedRle":
@@ -112,7 +112,7 @@ def hardware(folder, cmd, case, ports, target):
     return dict(sha256=sha256(code).hexdigest(), bytes=len(code), **counts)
 
 
-def project(compiler, top, rewrite, workers=1, *, historical=False):
+def project(compiler, top, rewrite, workers=1, *, historical=False, package=None):
     with TemporaryDirectory(prefix="xdl-17-") as folder:
         work = Path(folder)
         case = original(work, top)
@@ -122,11 +122,14 @@ def project(compiler, top, rewrite, workers=1, *, historical=False):
         if rewrite:
             from .migrate import replace
             changes = replace(top, work, case, historical=historical)
+        if package:
+            changes = package(work, top, case)
         files = sources(work)
         main = top + ".xdl"
         cmd = [compiler, main]
-        for name in sorted(files.keys() - {main}):
-            cmd.extend(("--lib", name))
+        if not package:
+            for name in sorted(files.keys() - {main}):
+                cmd.extend(("--lib", name))
         ir = json.loads(success(invoke(work, cmd, "--emit", "ir")))
         check_hierarchy(ir["definitions"], case.graph)
         ports = SimpleNamespace(name=top, inputs=dict(clk=1, **case.inputs), outputs=case.outputs)
