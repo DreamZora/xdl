@@ -208,7 +208,7 @@
       "library": "MaskedMemory",
       "name": "XBankSplit",
       "public": true,
-      "sha256": "6ed6f567ac6aee805b4d4f78ab0a5b90fd9387800d625df46d8de74f6d5fc3c7"
+      "sha256": "97d4d9b693cebdb0841971cfb68b47e91e3b5882bc18191582ae6aab96e031d7"
     },
     "stdlib/std/XBinaryToGray.xdl": {
       "key": "std.coding",
