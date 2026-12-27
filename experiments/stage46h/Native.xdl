@@ -1,0 +1,3 @@
+module Native(in a: uint[3], in b: uint[3], out p: uint[6]) {
+    drive p = a * b
+}
