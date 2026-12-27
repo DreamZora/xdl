@@ -5,6 +5,7 @@ import sys
 
 COMMANDS = {
     "project": "resolve a manifest, check locks and build units",
+    "catalog": "list, inspect or select explicit XDL source libraries",
     "editor": "format XDL or run the stdio language server",
     "trace": "trace possible sources of an observed mismatch",
     "wiring": "check connections or generate named field layouts",

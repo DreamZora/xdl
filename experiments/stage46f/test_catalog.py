@@ -1,12 +1,17 @@
 """Exercise two same-named libraries, a private helper and a transitive logical edge."""
+import json
+import os
 from pathlib import Path
+import shlex
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
 from xdl_tools.catalog import bindings, select
-from xdl_tools.project import ProjectError
+from xdl_tools.project import ProjectError, build, digest
 
-XDL = Path("target/release/xdl")
+XDL = Path(os.getenv("XDL_COMPILER", "target/release/xdl"))
 
 
 class Catalog(unittest.TestCase):
@@ -88,3 +93,72 @@ class Catalog(unittest.TestCase):
             self.assertIn("std.bits.Cell", s.public)
             with self.assertRaisesRegex(ProjectError, "E_SYNTAX"):
                 s.signature("std.bits.Cell")
+
+    def cli(self, *args, failure=False):
+        result = subprocess.run([sys.executable, "-m", "xdl_tools", "catalog", *args, "--compiler", XDL],
+                                capture_output=True, text=True, timeout=20)
+        if failure:
+            self.assertEqual((result.returncode, result.stdout), (1, ""), result)
+            return json.loads(result.stderr)
+        self.assertEqual((result.returncode, result.stderr), (0, ""), result)
+        return result.stdout
+
+    @unittest.skipUnless(XDL.is_file(), "build the release compiler")
+    def test_selection_runs_both_the_compiler_and_project_on_user_sources(self):
+        command = ("select", "std.bits", "--catalog", self.map)
+        flags = json.loads(self.cli(*command, "--json"))
+        self.assertEqual(flags, shlex.split(self.cli(*command)))
+        self.assertEqual([item.partition("=")[0] for item in flags[1::2]], ["other.bits", "std.bits"])
+        base = self.root.parent/"application"
+        base.mkdir()
+        source = base/"User.xdl"
+        source.write_text('''import std.bits as B
+        module User(in x:uint[4], out y:uint[4]){
+          inst op=B.Cell(d=x)
+          drive y=op.q
+        }''')
+        trace = base/"vectors.jsonl"
+        trace.write_text("".join(json.dumps(dict(inputs=dict(x=x), expect=dict(y=(x+1)%16)))+"\n"
+                                 for x in range(16)))
+        actual = subprocess.check_output([XDL, source, *flags, "--sim", trace], timeout=20)
+        self.assertEqual(json.loads(actual.splitlines()[-1])["checked"], 16)
+        manifest = base/"xdl.toml"
+        manifest.write_text('version=1\ntop="User"\nsource="User.xdl"\n[tests]\nadd="vectors.jsonl"\n'
+                            +self.cli(*command, "--toml", base))
+        result = build(manifest, XDL, write_lock=True)
+        self.assertEqual(result.report["units"]["@root"]["traces"]["add"]["checked"], 16)
+        before = {p: digest(p) for p in self.root.parent.rglob("*") if p.is_file()}
+        checked = self.cli("check", "--catalog", self.map, "std.bits", "--json")
+        self.assertEqual(set(json.loads(checked)["checked"]), {"std.bits.Cell"})
+        self.assertEqual(result.artifacts, build(manifest, XDL, locked=True).artifacts)
+        self.assertEqual(before, {p: digest(p) for p in self.root.parent.rglob("*") if p.is_file()})
+
+    @unittest.skipUnless(XDL.is_file(), "build the release compiler")
+    def test_reserved_segment_visibility_and_negative_cli_cases(self):
+        out = self.cli("list", "std.bits", "--catalog", self.map)
+        self.assertIn("Cell", out)
+        self.assertNotIn("Helper", out)
+        self.assertNotIn("other.bits", out)
+        for command, code in [
+            (("list",), "E_CATALOG"),
+            (("select", "--std", "absent"), "E_LIBRARY"),
+            (("select", "--std", "std.bits", "std.bits"), "E_LIBRARY"),
+            (("list", "--std", "--catalog", self.map), "E_LIBRARY"),
+            (("show", "--catalog", self.map, "std.bits.Helper"), "E_VISIBILITY"),
+            (("show", "--std", "std.coding.XPad64"), "E_VISIBILITY"),
+            (("show", "--std", "std.coding.XPopCount", "-P", "W=65"), "E_SIGNATURE"),
+        ]:
+            failure = self.cli(*command, failure=True)
+            self.assertEqual(failure["code"], code, failure)
+        self.impl.write_text("module Cell(in x:bit){???}")
+        failure = self.cli("check", "std.bits", "--catalog", self.map, failure=True)
+        self.assertIn("E_SYNTAX", failure["message"])
+
+    @unittest.skipUnless(XDL.is_file(), "build the release compiler")
+    def test_direct_binding_and_explicit_image(self):
+        self.top.write_text('library Table { export Rom from "rom.xdl" }')
+        (self.root/"rom.xdl").write_bytes(Path("examples/storage/rom.xdl").read_bytes())
+        command = ("show", "vendor.table.Rom", "--library", f"vendor.table={self.top}", "--json")
+        self.assertIn("E_IMAGE", self.cli(*command, failure=True)["message"])
+        data = json.loads(self.cli(*command, "--image", "CODE=examples/storage/rom.hex"))
+        self.assertEqual(data["signature"]["outputs"]["q"]["type"], "uint[8]")
