@@ -87,8 +87,8 @@ impl Writer<'_> {
                 let at = domain.at;
                 let chain = Sig::named(&format!("xdl${key}$release"), 2);
                 let reset = Sig::named(&format!("xdl${key}$reset"), 1);
-                self.wire(&chain, at, "", true);
-                self.wire(&reset, at, "", false);
+                self.internal_wire(&chain, at, true);
+                self.internal_wire(&reset, at, false);
                 if self.gates {
                     for i in 0..2 {
                         let q = Sig {
@@ -194,7 +194,7 @@ impl Writer<'_> {
                 }
                 Role::SyncLevel { source, source_at } => {
                     let first = Sig::named(&format!("xdl${}$meta", s.name), q.width);
-                    self.wire(&first, s.at, "", true);
+                    self.internal_wire(&first, s.at, true);
                     self.flop(
                         *source_at,
                         clock(),

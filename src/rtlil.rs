@@ -92,7 +92,7 @@ impl Writer<'_> {
         }
     }
 
-    fn wire(&mut self, sig: &Sig, at: Span, port: &str, sync: bool) {
+    fn declare_wire(&mut self, sig: &Sig, at: Span, port: &str, sync: bool) {
         if sync {
             self.line(format_args!("  attribute \\ASYNC_REG \"TRUE\""));
         }
@@ -101,14 +101,17 @@ impl Writer<'_> {
             "  wire width {} {port}{}",
             sig.width, sig.text
         ));
+    }
+
+    // Signal declarations are tracked by module(). Only record wires
+    // introduced by the backend here, independent of their spelling.
+    fn internal_wire(&mut self, sig: &Sig, at: Span, sync: bool) {
+        self.declare_wire(sig, at, "", sync);
         let target = self.target();
         if let Some(def) = self.trace.as_deref_mut() {
-            // Instance returns and channel outputs contain one dollar.
-            if sig.text.starts_with('$') || sig.text.matches('$').count() >= 2 {
-                def["netlists"][target]["wires"][sig.text.trim_start_matches('\\')] = json!({
-                    "source":crate::dump::location(at),"line":self.line,"msb":sig.width-1,"lsb":0
-                });
-            }
+            def["netlists"][target]["wires"][sig.text.trim_start_matches('\\')] = json!({
+                "source":crate::dump::location(at),"line":self.line,"msb":sig.width-1,"lsb":0
+            });
         }
     }
 
@@ -187,7 +190,7 @@ impl Writer<'_> {
                 }
                 _ => String::new(),
             };
-            self.wire(
+            self.declare_wire(
                 &wire,
                 signal.at,
                 &port,

@@ -117,7 +117,7 @@ impl Writer<'_> {
                 // each operand separately can lose a known result bit.
                 let mut sample = |role: &str, input: &Sig, origin: Span| {
                     let reg = Sig::named(&format!("xdl${}$ram${role}", mem.name), input.width);
-                    self.wire(&reg, origin, "", false);
+                    self.internal_wire(&reg, origin, false);
                     self.flop(origin, clk, &reg, input, &BigUint::ZERO);
                     reg
                 };
@@ -157,7 +157,7 @@ impl Writer<'_> {
             text: format!("$xdl$mem{}", self.serial),
             width: mem.width,
         };
-        self.wire(&y, mem.read.at, "", false);
+        self.internal_wire(&y, mem.read.at, false);
         let width = mem.width;
         let mut init = format!("{}'", width * mem.depth);
         if let Some(words) = &mem.initial {
@@ -249,7 +249,7 @@ impl Writer<'_> {
                 // The array has a power-on image, not a reset assignment.
                 self.line(format_args!("  attribute \\init {}", v.text));
             }
-            self.wire(&word, mem.at, "", false);
+            self.internal_wire(&word, mem.at, false);
             if self.trace.is_some() {
                 sites.push(site(&name, self.line));
             }

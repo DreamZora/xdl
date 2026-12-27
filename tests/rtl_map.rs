@@ -101,3 +101,40 @@ fn constraint_snapshot_outlives_project_and_includes_nonsemantic_edits() {
     );
     a.verify_rtl_map(&map, false, false).unwrap();
 }
+#[cfg(feature = "experimental-word-ops")]
+#[test]
+fn direct_maps_record_each_word_wire_exactly_once() {
+    let build = unit(
+        "module Shift(in x:uint[7],in k:uint[4],out q:uint[14]) {
+        drive q=repeat(sar(x,k),2)
+    }",
+    );
+    for comments in [false, true] {
+        let map = build.netmap(comments).unwrap();
+        let def = &map["definitions"]["Shift"];
+        let signals = def["signals"].as_object().unwrap();
+        assert!(signals.keys().any(|n| n.starts_with("xdl$repeat$")));
+        for target in ["rtlil", "gates"] {
+            let rtl = build.rtl(target, comments, false).unwrap();
+            let extra = def["netlists"][target]["wires"].as_object().unwrap();
+            let mut seen = std::collections::BTreeSet::new();
+            for (name, datum) in signals {
+                let site = &datum[target];
+                let line = site["line"].as_u64().unwrap() as usize;
+                let source = rtl.lines().nth(line - 1).unwrap();
+                assert!(source.ends_with(&format!("\\{name}")));
+                assert!(!extra.contains_key(name), "{name} in both map sections");
+                assert!(seen.insert(line));
+            }
+            for wire in extra.values() {
+                assert!(seen.insert(wire["line"].as_u64().unwrap() as usize));
+            }
+            assert_eq!(
+                seen.len(),
+                rtl.lines()
+                    .filter(|l| l.trim_start().starts_with("wire "))
+                    .count()
+            );
+        }
+    }
+}

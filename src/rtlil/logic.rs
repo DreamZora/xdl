@@ -29,7 +29,7 @@ impl Writer<'_> {
         y: Sig,
     ) -> Sig {
         let width = y.width;
-        self.wire(&y, at, "", false);
+        self.internal_wire(&y, at, false);
         match *op {
             Op::Slice { value: id, low } => self.connect(&y, &value(id).select(low, width)),
             Op::Binary(Bin::Cat, a, b) => {
@@ -120,7 +120,7 @@ impl Gates<'_, '_> {
             text: format!("$xdl$w{}", self.0.serial),
             width: 1,
         };
-        self.0.wire(&sig, self.1, "", false);
+        self.0.internal_wire(&sig, self.1, false);
         sig.text
     }
 }
