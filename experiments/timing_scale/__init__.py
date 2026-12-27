@@ -1,7 +1,6 @@
 """Fixed L0 loads and independent path inventories for the timing expansion experiment."""
 from hashlib import sha256
 import json
-from pathlib import Path
 import re
 
 from ..n4b.scale import IMAGES, group, layout, project
@@ -57,8 +56,9 @@ def n4b(work):
     rejected = inventory(work, "Fabric")
     if (len(paths), sum(p[2] for p in paths), len(rejected)) != (65518, 43364, 65583):
         raise ValueError("wrong system replication")
-    if rejected[65536][0] != "Fabric.p62.p15.dma.engine":
-        raise ValueError("wrong first rejected site")
+    if (rejected[65536][0] != "Fabric.p62.p15.dma.engine"
+            or sum(len(p) for p, _, _ in rejected[:65537]) != 2491349):
+        raise ValueError("wrong first rejected site or path budget")
     return "Fabric", paths, rejected[65536][0]
 
 
