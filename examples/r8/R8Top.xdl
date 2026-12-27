@@ -1,0 +1,32 @@
+// Generated libraries bind these two domain names to board clock inputs.
+module R8Top[DIV: pos = 25](
+    in sys_clk: clock, in io_clk: clock, in rst_n: reset,
+    in gpio_i: bit @async, out uart_tx: bit @serial,
+    out gpio_o: bit @sys, out gpio_oe: bit @sys,
+    out done: bit @sys, out fault: bit @sys, out wd_reset: bit @sys
+) {
+    domain sys = rising(sys_clk) reset async_sync low(rst_n)
+    domain serial = rising(io_clk) reset async_sync low(rst_n)
+    channel bytes: async_fifo[8, 4] from sys to serial
+
+    sync sys {
+        sync_level pad = gpio_i
+        inst machine = DmaSoc(
+            clk = sys_clk, rst_n = rst_n, pin_sync = pad, tx_ready = bytes.ready,
+            inject = 0, scan = 0, scan_addr = 0
+        )
+        send bytes(machine.push, machine.payload)
+        drive gpio_o = machine.pad_data
+        drive gpio_oe = machine.pad_drive
+        drive done = machine.success
+        drive fault = machine.failure
+        drive wd_reset = machine.reboot
+    }
+    sync serial {
+        inst transmitter = UartTx[DIV = DIV](
+            clk = io_clk, rst_n = rst_n, valid_in = bytes.valid, data_in = bytes.data
+        )
+        accept bytes(transmitter.ready_in)
+        drive uart_tx = transmitter.tx
+    }
+}
