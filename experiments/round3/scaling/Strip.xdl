@@ -1,11 +1,11 @@
 // Ten accepted samples per frame. The write ring runs across frame boundaries.
 module Strip[W: pos = 4](
-    in clk: clock, in rst: bit, in step: bit, in sample: uint[8],
+    in clk: clock, in rst: bit, in advance_in: bit, in sample: uint[8],
     out sent: bit, out last: bit, out position: uint[4], out cursor: uint[W],
     out slot: uint[W], out numerator: uint[11], out nearest: uint[9], out code: uint[8]
 ) {
     sync rising(clk) reset high(rst) {
-        reg pos: uint[4] = 0
+        reg phase_q: uint[4] = 0
         reg addr: uint[W] = 0
         reg address: uint[W] = 0
         reg valid: bit = 0
@@ -17,9 +17,9 @@ module Strip[W: pos = 4](
         let sign = bit_at(sample, 7)
         let wide = cat(cat(sign, cat(sign, sign)), sample)
         let twice = wide +% wide
-        let scale = pos < 4 ? wide : pos < 8 ? twice +% wide : twice +% twice
+        let scale = phase_q < 4 ? wide : phase_q < 8 ? twice +% wide : twice +% twice
         let zero = wide & 0
-        let bias = pos < 4 ? 2045 : pos < 8 ? zero : 2
+        let bias = phase_q < 4 ? 2045 : phase_q < 8 ? zero : 2
         let n = scale +% bias
         let base = slice(n, 10, 2)
         let round_up = bit_at(n, 1) & (bit_at(n, 0) | bit_at(base, 0))
@@ -28,17 +28,17 @@ module Strip[W: pos = 4](
         let stride = (addr & 0) +% 5
         let advance = addr +% stride
 
-        next pos = step ? (pos == 9 ? 0 : pos +% 1) : pos
-        next addr = step ? advance : addr
-        next address = step ? addr : address
-        next valid = step
-        next tail = step & (pos == 9)
-        next raw = step ? n : raw
-        next whole = step ? rounded : whole
-        next octet = step ? clip : octet
+        next phase_q = advance_in ? (phase_q == 9 ? 0 : phase_q +% 1) : phase_q
+        next addr = advance_in ? advance : addr
+        next address = advance_in ? addr : address
+        next valid = advance_in
+        next tail = advance_in & (phase_q == 9)
+        next raw = advance_in ? n : raw
+        next whole = advance_in ? rounded : whole
+        next octet = advance_in ? clip : octet
         drive sent = valid
         drive last = tail
-        drive position = pos
+        drive position = phase_q
         drive cursor = addr
         drive slot = address
         drive numerator = raw

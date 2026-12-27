@@ -1,13 +1,13 @@
 // A registered sample is written one edge later. Readers see the previous word.
 module ScaleLog(
-    in clk: clock, in rst: bit, in step: bit, in sample: uint[8],
+    in clk: clock, in rst: bit, in advance_in: bit, in sample: uint[8],
     in mask: uint[8], in peek: uint[4],
     out pending: bit, out location: uint[4], out data: uint[8], out history: uint[8]
 ) {
     sync rising(clk) reset high(rst) {
         ram entries: uint[8] depth 16
         port old = read_old(entries, peek, 1)
-        inst pipe = Strip(clk = clk, rst = rst, step = step, sample = sample)
+        inst pipe = Strip(clk = clk, rst = rst, advance_in = advance_in, sample = sample)
         write entries(pipe.slot, pipe.code, pipe.sent, mask)
         drive pending = pipe.sent
         drive location = pipe.slot
