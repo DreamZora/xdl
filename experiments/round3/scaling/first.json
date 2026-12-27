@@ -1,0 +1,8 @@
+{
+  "revision": "fc9021bb3dd72d5da090e44d240026633a7d4941199449e01ab1fbe08afd6b85",
+  "status": 1,
+  "error": [
+    "error: patch failed: src/elab.rs:284",
+    "error: src/elab.rs: patch does not apply"
+  ]
+}
