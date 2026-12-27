@@ -1,0 +1,8 @@
+{"inputs":{"rst":1,"power":15,"ack_power":0,"thermal":15,"ack_thermal":0},"expect":{"power_pending":0,"thermal_pending":0}}
+{"inputs":{"rst":0,"power":1,"ack_power":0,"thermal":0,"ack_thermal":0},"expect":{"power_pending":1,"thermal_pending":0},"before":{"power_pending":0,"thermal_pending":0}}
+{"inputs":{"rst":0,"power":1,"ack_power":1,"thermal":15,"ack_thermal":0},"expect":{"power_pending":1,"thermal_pending":15},"before":{"power_pending":1,"thermal_pending":0}}
+{"inputs":{"rst":0,"power":0,"ack_power":1,"thermal":1,"ack_thermal":15},"expect":{"power_pending":0,"thermal_pending":1},"before":{"power_pending":1,"thermal_pending":15}}
+{"inputs":{"rst":0,"power":15,"ack_power":0,"thermal":0,"ack_thermal":0},"expect":{"power_pending":15,"thermal_pending":1},"before":{"power_pending":0,"thermal_pending":1}}
+{"inputs":{"rst":0,"power":0,"ack_power":0,"thermal":0,"ack_thermal":1},"expect":{"power_pending":15,"thermal_pending":0},"before":{"power_pending":15,"thermal_pending":1}}
+{"inputs":{"rst":1,"power":15,"ack_power":15,"thermal":15,"ack_thermal":15},"expect":{"power_pending":0,"thermal_pending":0},"before":{"power_pending":15,"thermal_pending":0}}
+{"inputs":{"rst":0,"power":0,"ack_power":0,"thermal":0,"ack_thermal":0},"expect":{"power_pending":0,"thermal_pending":0},"before":{"power_pending":0,"thermal_pending":0}}

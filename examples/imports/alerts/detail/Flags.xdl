@@ -1,0 +1,9 @@
+module Flags[W: pos = 4](
+    in clk: clock, in rst: bit, in updated: uint[W], out pending: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[W] = 0
+        next held = updated
+        drive pending = held
+    }
+}

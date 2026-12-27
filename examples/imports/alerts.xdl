@@ -1,0 +1,4 @@
+library Alerts {
+    export Channel from "alerts/Channel.xdl"
+    private Flags from "alerts/detail/Flags.xdl"
+}

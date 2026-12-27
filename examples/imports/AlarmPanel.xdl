@@ -1,0 +1,17 @@
+import Alerts from "alerts.xdl"
+
+module AlarmPanel[W: pos = 4](
+    in clk: clock, in rst: bit,
+    in power: uint[W], in ack_power: uint[W],
+    in thermal: uint[W], in ack_thermal: uint[W],
+    out power_pending: uint[W], out thermal_pending: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst supply = Alerts.Channel[W = W](clk = clk, rst = rst,
+            raised = power, ack = ack_power)
+        inst heat = Alerts.Channel[W = W](clk = clk, rst = rst,
+            raised = thermal, ack = ack_thermal)
+        drive power_pending = supply.pending
+        drive thermal_pending = heat.pending
+    }
+}
