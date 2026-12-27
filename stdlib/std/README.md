@@ -1,0 +1,52 @@
+# 按用途导入 XDL 试用组件
+
+在工程里显式绑定逻辑键，文件内写 `import`，实例按局部名选模块。以下从仓库根构建并运行[掩码选择例](../../examples/std/MaskedPick.xdl)。
+
+```sh
+cargo build --locked --release
+target/release/xdl examples/std/MaskedPick.xdl \
+  --library std.bits=stdlib/std/bits.xdl --sim examples/std/MaskedPick.jsonl
+```
+
+`import std.bits as B` 使本文件可写 `B.XFirstOne[W = W]`。`bits` 是保留字，末段作局部名时须另取简称。普通末段可直接用，如 `import std.flow` 后写 `flow.XStored`。绑定键决定库身份，声明名 `Bits`、局部名 `B` 和键 `std.bits` 各有用途。命令末尾改成 `--emit sources` 查看实际文件、摘要及绑定。
+
+## 硬件索引
+
+| 绑定键 | 声明文件 | 公开组件与选择条件 | 调用例 |
+| --- | --- | --- | --- |
+| `std.bits` | [bits.xdl](bits.xdl) | [XMaskMerge](../trial/XMaskMerge.xdl) 按位替换，[XFirstOne](XFirstOne.xdl) 取最低置位 | [MaskedPick](../../examples/std/MaskedPick.xdl) |
+| `std.numeric` | [numeric.xdl](numeric.xdl) | [XExtend](../trial/XExtend.xdl) 零扩与符号扩展，[XNarrow](../trial/XNarrow.xdl) 截低位与补码饱和，[XRoundEven](XRoundEven.xdl) 最近偶数舍入 | [Quantize](../../examples/std/Quantize.xdl) |
+| `std.flow` | [flow.xdl](flow.xdl) | [XStored](../trial/XStored.xdl) 单槽可替换，[XCutReady](XCutReady.xdl) 双槽切断就绪通路 | [StoredFifo](../../examples/std/StoredFifo.xdl)、[GrantPair](../../examples/std/GrantPair.xdl) |
+| `std.storage` | [storage.xdl](storage.xdl) | [XFifo](../trial/XFifo.xdl) 同域 D 项，异步读、同步写，满时可替换 | [StoredFifo](../../examples/std/StoredFifo.xdl) |
+| `std.arb` | [arb.xdl](arb.xdl) | [XRoundRobin](../trial/XRoundRobin.xdl) 双源轮转，停顿锁定来源，不存载荷 | [GrantPair](../../examples/std/GrantPair.xdl) |
+| `std.cdc` | [cdc.xdl](cdc.xdl) | [XLevelSync](../trial/XLevelSync.xdl) 单个稳态电平，独立时钟与复位，可能漏掉短脉冲 | [LevelMonitor](../../examples/std/LevelMonitor.xdl) |
+
+[验证工具另列](../verification/README.md)。每个声明只依赖表中同一行的普通 XDL 文件。保留相对目录时，旧七项直接共用 [trial 源文件及端口、时钟、资源合同](../README.md)。已用 `Trial` 的工程可保持原状。改用分组时须在整个工程内统一迁移同一份实现的所有者，例如去掉原 `Trial` 导入，将 `Trial.XStored` 改为 `flow.XStored` 并绑定 `std.flow`。同时加载包含相同源文件的两套声明会收到 `E_LIBRARY`。声明里未实例化的模块参与来源核对，不生成该模块的电路。
+
+## 三个新增接口
+
+参数均为正整数。组合接口按已知位值计算，外部引脚用 `uint` 承载位型。位宽受编译器展开和后端的容量限制。
+
+### XFirstOne
+
+`W=8`。输入 `req`、输出 `selected` 各 W 位，输出 `valid`、`multiple` 各一位。空请求时三者为零。有请求时 `valid=1`，`selected` 仅最低置位为 1，两个及以上置位时 `multiple=1`。例如 `req=12` 选中 4。一个 W 位模减、逐位逻辑和非零归约，无时钟和状态。宽输入需留意进位路径。不会编码为整数下标、轮转、锁住请求或清除请求源。
+
+### XRoundEven
+
+`W=10, F=3`，要求 `1 ≤ F < W`。输入 `data_in` 为 W 位补码整数 x。组合输出 `rounded` 为 W−F+1 位补码，取 x / 2^F 的最近整数，正负恰好居中均选偶数。`inexact` 在被丢弃的 F 位非零时为 1。默认输入 4、−4、12、−12 分别得到 0、0、2、−2，最大正数 511 得到 64。符号扩展在加一之前，保留正向进位。代价为低位归约、判定、选择与递增，无额外拍数和存储。无符号舍入、朝零截断、限幅须另选策略。需要补码饱和时再调用 `XNarrow`。
+
+### XCutReady
+
+`W=8`。与 `XStored` 同引脚。输入 `clk`、`rst`、`valid_in`、W 位 `data_in` 与 `ready_out`，输出 `ready_in`、`valid_out` 与 W 位 `data_out`。在 `clk` 上升沿以沿前有效且就绪交付。生产者受阻时必须保持有效及整字。首次同步高有效复位前状态无保证。复位沿清空两槽及载荷、取消所有交付，沿前引脚仍可能有效。空时输出零，无直通。第 k 沿接受的首项最早在 k+1 沿交付。两个 W 位字加两位占用状态及数据选择器，适用于同域能容忍额外容量和反压的链路。
+
+| 沿前占用 | `ready_in` | 下游就绪时 | 下游阻塞时 |
+| --- | --- | --- | --- |
+| 0 | 1 | 只可入 | 只可入 |
+| 1 | 1 | 出旧项，可同时入新项 | 可入第二项 |
+| 2 | 0 | 只出旧项，下沿恢复接收 | 保持两项 |
+
+无阻塞时可每拍一项。满槽释放沿有一次输入停顿，`ready_out` 到 `ready_in` 无组合依赖。要求满时同拍出入可用 `XStored` 或 `XFifo` 并预算反向组合路径。空槽 `XStored` 仍暴露最后接收值。替换时还须复核无效期数据。
+
+## 版本与证据
+
+分组与新增模块见 `18e3432`，均为仓库内实现，无额外第三方库。使用与再分发前请核对仓库授权。[调用命令](../../examples/std/README.md)、[输入摘要](../../experiments/stage22/results.json)和[综合对照](../../docs/stage-22.md)按修订固定。这些接口仍处于试用阶段，缺少独立保留工程、人工与 AI 修改对照和稳定迁移保证。
