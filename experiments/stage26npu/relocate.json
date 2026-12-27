@@ -1,0 +1,12 @@
+{
+  "compiler": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+  "sources": 5,
+  "paths": 17,
+  "hardware": {
+    "v": "20463ae28d6190c132bfc9e711de6792802943bda5574a643825e6b1b4d45788",
+    "sv": "c475069fb53d5227219d7cef2a8a92a3605095925d8ad51256738a43d8d0f7e1",
+    "rtlil": "6d5f535c85ec3907649169b370d95b1f7eb0d6d4886c69e1f0404e0f5818f473",
+    "gates": "42c849d9609ecb603b6f13fca524c3de0f311847e4be3afa01682c4252bc4dc2"
+  },
+  "old_map": "E_STALE_MAP"
+}
