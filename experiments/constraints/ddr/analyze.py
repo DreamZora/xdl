@@ -69,6 +69,8 @@ def path(text, port, pin):
     if any(value % 10_000_000 != (5_000_000 if edge == "fall" else 0)
            for value, (_, edge) in zip((launch, capture), clocks)):
         raise ValueError(f"edge phase changed {clocks}")
+    if capture-launch != (10_000_000 if mode == "max" else 0) - (5_000_000 if ref == "fall" else 0):
+        raise ValueError("wrong launch/capture cycle")
     start = one(r" ([v^]) " + re.escape(pin) + r" ", text)
     stop = one(r" ([v^]) " + re.escape(port) + r" ", text)
     if start != stop:
@@ -77,8 +79,17 @@ def path(text, port, pin):
     if out != (kind == "output"):
         raise ValueError("wrong delay direction")
     budget = ps(value) * (-1 if out else 1)
-    arrival = fs(re.search(r"([-\d.]+)\s+data arrival time", text)[1])
-    required = fs(re.search(r"([-\d.]+)\s+data required time", text)[1])
+    arrivals = re.findall(r"([-\d.]+)\s+data arrival time", text)
+    deadlines = re.findall(r"([-\d.]+)\s+data required time", text)
+    if len(arrivals) != 2 or len(deadlines) != 2:
+        raise ValueError("truncated timing arithmetic")
+    arrival, required = fs(arrivals[0]), fs(deadlines[0])
+    if arrival != -fs(arrivals[1]) or required != fs(deadlines[1]):
+        raise ValueError("inconsistent arrival or deadline")
+    if not out:
+        at_input = one(r"([-\d.]+) ([v^]) " + re.escape(port) + r" ", text)
+        if abs(fs(at_input[0]) - (launch + budget * 1000)) > 2:
+            raise ValueError("input delay did not set the port arrival")
     if out and abs(required - (capture - budget * 1000)) > 2:
         raise ValueError("output external delay did not set the required time")
     slack, status = one(r"([-\d.]+)\s+slack \((MET|VIOLATED)\)", text)
