@@ -1,0 +1,593 @@
+{
+  "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+  "cpu": {
+    "model": {
+      "instructions": {
+        "add": 20,
+        "addi": 79,
+        "and": 7,
+        "andi": 7,
+        "auipc": 9,
+        "beq": 8,
+        "bge": 9,
+        "bgeu": 9,
+        "blt": 9,
+        "bltu": 9,
+        "bne": 14,
+        "fence": 1,
+        "jal": 4,
+        "jalr": 15,
+        "lb": 17,
+        "lbu": 10,
+        "lh": 7,
+        "lhu": 7,
+        "lui": 11,
+        "lw": 10,
+        "or": 13,
+        "ori": 7,
+        "sb": 10,
+        "sh": 7,
+        "sll": 10,
+        "slli": 13,
+        "slt": 7,
+        "slti": 7,
+        "sltiu": 7,
+        "sltu": 7,
+        "sra": 10,
+        "srai": 10,
+        "srl": 10,
+        "srli": 16,
+        "sub": 10,
+        "sw": 16,
+        "xor": 22,
+        "xori": 7
+      },
+      "programs": {
+        "coverage": {
+          "final_sha256": "8dcd2904ad8438b1ecb64ebd7cae2d9e8113ec6cdbb4beb9cc7a79dc3e78c50d",
+          "image_sha256": "9d5cd73a0116757362f44ca017d3e925b4527f79161537d5863bebc9bf66ab6a",
+          "trace_sha256": "a4e1d41362263f396318f872ef08f0e91bb1317792468ce7ef2c712254fcf8a3"
+        },
+        "kernel": {
+          "final_sha256": "f5cfcecfe76f501e6a3f06a48d4ea8db5e89ba80594aa679abcce4028b77f8be",
+          "image_sha256": "f86f039cb4c2c3357648a273d9cd7e632be607eeb7b7457bf8fd34858adf9c83",
+          "trace_sha256": "05c475d4533142f7c77c08a82fcfccaaa4d9574695a054eb1dee09fa6c9152ee"
+        },
+        "random_2026": {
+          "final_sha256": "d23647572e7ad05701b891f3f815f795280939c143ff59a6984bf6bb9f9a47de",
+          "image_sha256": "8392286bc47177fff0082a6850d82ceb2504a20080f05ac256973384422ae37f",
+          "trace_sha256": "dc724c8ed85f314b822142a0be42fe58e47ed68e02868b9faec2471a77fda4a9"
+        },
+        "random_32": {
+          "final_sha256": "2c101f79d2d5312c14c3bdf1db61a51d2c49cdd04f0195d40319c3a5579259e3",
+          "image_sha256": "d4ed648d7777324e25fc56a192b7b8153953a63cb44c293a00b95516242180d4",
+          "trace_sha256": "5aa377f04c0a5db355c211ef11b190f26cade830be56e6b0f4727054f08255b5"
+        },
+        "random_65537": {
+          "final_sha256": "60d57cb1d445667f0dfe2ea8f31541b20719dfca22841f7ba42f34347c1415fb",
+          "image_sha256": "11ea8abafb23f584a91f9c0c5173750c6f2a6ee5e0429b7917aeb8e50a449c10",
+          "trace_sha256": "12c73c93770721acee46d40c16480f69b7958a993a5571cb3f1e86a2b3771848"
+        }
+      },
+      "runs": {
+        "bad_branch": {
+          "commits": 0,
+          "fault": 1,
+          "requests": 1,
+          "samples": 12,
+          "seed": 12992,
+          "stalls": [
+            1,
+            4
+          ]
+        },
+        "bad_jalr": {
+          "commits": 0,
+          "fault": 1,
+          "requests": 1,
+          "samples": 12,
+          "seed": 12992,
+          "stalls": [
+            1,
+            4
+          ]
+        },
+        "bad_load": {
+          "commits": 1,
+          "fault": 1,
+          "requests": 2,
+          "samples": 19,
+          "seed": 12992,
+          "stalls": [
+            3,
+            4
+          ]
+        },
+        "bad_slli": {
+          "commits": 1,
+          "fault": 1,
+          "requests": 2,
+          "samples": 19,
+          "seed": 12992,
+          "stalls": [
+            3,
+            4
+          ]
+        },
+        "bad_srli": {
+          "commits": 1,
+          "fault": 1,
+          "requests": 2,
+          "samples": 19,
+          "seed": 12992,
+          "stalls": [
+            3,
+            4
+          ]
+        },
+        "bad_store": {
+          "commits": 1,
+          "fault": 1,
+          "requests": 2,
+          "samples": 19,
+          "seed": 12992,
+          "stalls": [
+            3,
+            4
+          ]
+        },
+        "compressed": {
+          "commits": 0,
+          "fault": 1,
+          "requests": 1,
+          "samples": 12,
+          "seed": 12992,
+          "stalls": [
+            1,
+            4
+          ]
+        },
+        "coverage": {
+          "commits": 63,
+          "fault": 0,
+          "requests": 73,
+          "samples": 336,
+          "seed": 0,
+          "stalls": [
+            0,
+            0
+          ]
+        },
+        "coverage_wait": {
+          "commits": 63,
+          "fault": 0,
+          "requests": 73,
+          "samples": 683,
+          "seed": 12992,
+          "stalls": [
+            176,
+            171
+          ]
+        },
+        "csr": {
+          "commits": 0,
+          "fault": 1,
+          "requests": 1,
+          "samples": 12,
+          "seed": 12992,
+          "stalls": [
+            1,
+            4
+          ]
+        },
+        "ebreak": {
+          "commits": 1,
+          "fault": 7,
+          "requests": 2,
+          "samples": 19,
+          "seed": 12992,
+          "stalls": [
+            3,
+            4
+          ]
+        },
+        "ecall": {
+          "commits": 0,
+          "fault": 6,
+          "requests": 1,
+          "samples": 12,
+          "seed": 12992,
+          "stalls": [
+            1,
+            4
+          ]
+        },
+        "fence_fields": {
+          "commits": 2,
+          "fault": 7,
+          "requests": 3,
+          "samples": 25,
+          "seed": 12992,
+          "stalls": [
+            4,
+            4
+          ]
+        },
+        "fence_i": {
+          "commits": 0,
+          "fault": 1,
+          "requests": 1,
+          "samples": 12,
+          "seed": 12992,
+          "stalls": [
+            1,
+            4
+          ]
+        },
+        "fetch_end": {
+          "commits": 2,
+          "fault": 4,
+          "requests": 3,
+          "samples": 23,
+          "seed": 12992,
+          "stalls": [
+            4,
+            4
+          ]
+        },
+        "jal_align": {
+          "commits": 0,
+          "fault": 2,
+          "requests": 1,
+          "samples": 12,
+          "seed": 12992,
+          "stalls": [
+            1,
+            4
+          ]
+        },
+        "jalr_align": {
+          "commits": 1,
+          "fault": 2,
+          "requests": 2,
+          "samples": 19,
+          "seed": 12992,
+          "stalls": [
+            3,
+            4
+          ]
+        },
+        "kernel": {
+          "commits": 82,
+          "fault": 0,
+          "requests": 96,
+          "samples": 439,
+          "seed": 0,
+          "stalls": [
+            0,
+            0
+          ]
+        },
+        "kernel_wait": {
+          "commits": 82,
+          "fault": 0,
+          "requests": 96,
+          "samples": 915,
+          "seed": 12992,
+          "stalls": [
+            215,
+            261
+          ]
+        },
+        "lb_x0_error": {
+          "commits": 1,
+          "fault": 5,
+          "requests": 3,
+          "samples": 23,
+          "seed": 12992,
+          "stalls": [
+            4,
+            5
+          ]
+        },
+        "lh_align": {
+          "commits": 1,
+          "fault": 3,
+          "requests": 2,
+          "samples": 19,
+          "seed": 12992,
+          "stalls": [
+            3,
+            4
+          ]
+        },
+        "lw_align": {
+          "commits": 1,
+          "fault": 3,
+          "requests": 2,
+          "samples": 19,
+          "seed": 12992,
+          "stalls": [
+            3,
+            4
+          ]
+        },
+        "mul": {
+          "commits": 0,
+          "fault": 1,
+          "requests": 1,
+          "samples": 12,
+          "seed": 12992,
+          "stalls": [
+            1,
+            4
+          ]
+        },
+        "not_taken": {
+          "commits": 2,
+          "fault": 6,
+          "requests": 3,
+          "samples": 25,
+          "seed": 12992,
+          "stalls": [
+            4,
+            4
+          ]
+        },
+        "random_2026": {
+          "commits": 101,
+          "fault": 0,
+          "requests": 121,
+          "samples": 546,
+          "seed": 0,
+          "stalls": [
+            0,
+            0
+          ]
+        },
+        "random_2026_wait": {
+          "commits": 101,
+          "fault": 0,
+          "requests": 121,
+          "samples": 1146,
+          "seed": 12992,
+          "stalls": [
+            303,
+            297
+          ]
+        },
+        "random_32": {
+          "commits": 102,
+          "fault": 0,
+          "requests": 122,
+          "samples": 551,
+          "seed": 0,
+          "stalls": [
+            0,
+            0
+          ]
+        },
+        "random_32_wait": {
+          "commits": 102,
+          "fault": 0,
+          "requests": 122,
+          "samples": 1170,
+          "seed": 12992,
+          "stalls": [
+            304,
+            315
+          ]
+        },
+        "random_65537": {
+          "commits": 103,
+          "fault": 0,
+          "requests": 123,
+          "samples": 556,
+          "seed": 0,
+          "stalls": [
+            0,
+            0
+          ]
+        },
+        "random_65537_wait": {
+          "commits": 103,
+          "fault": 0,
+          "requests": 123,
+          "samples": 1197,
+          "seed": 12992,
+          "stalls": [
+            315,
+            326
+          ]
+        },
+        "sb_error": {
+          "commits": 2,
+          "fault": 5,
+          "requests": 4,
+          "samples": 33,
+          "seed": 12992,
+          "stalls": [
+            6,
+            8
+          ]
+        },
+        "sh_align": {
+          "commits": 2,
+          "fault": 3,
+          "requests": 3,
+          "samples": 25,
+          "seed": 12992,
+          "stalls": [
+            4,
+            4
+          ]
+        },
+        "sh_error": {
+          "commits": 2,
+          "fault": 5,
+          "requests": 4,
+          "samples": 33,
+          "seed": 12992,
+          "stalls": [
+            6,
+            8
+          ]
+        },
+        "sw_align": {
+          "commits": 2,
+          "fault": 3,
+          "requests": 3,
+          "samples": 25,
+          "seed": 12992,
+          "stalls": [
+            4,
+            4
+          ]
+        },
+        "sw_error": {
+          "commits": 2,
+          "fault": 5,
+          "requests": 4,
+          "samples": 33,
+          "seed": 12992,
+          "stalls": [
+            6,
+            8
+          ]
+        },
+        "taken_align": {
+          "commits": 0,
+          "fault": 2,
+          "requests": 1,
+          "samples": 12,
+          "seed": 12992,
+          "stalls": [
+            1,
+            4
+          ]
+        }
+      },
+      "samples": 8044,
+      "vectors_sha256": "f1d17138a18ce8722564eb5d49518dad31c04c37a92d6700b2713e2aabdd6b43"
+    },
+    "reference": {
+      "fault": {
+        "diagnostic": [
+          141,
+          38
+        ],
+        "first_difference": [
+          95,
+          "after",
+          "rd_data",
+          2147483648,
+          0
+        ]
+      },
+      "parts": {
+        "Alu32": {
+          "samples": 4160,
+          "vectors_sha256": "ab560182c12718fc3cb06f048e79a1083471c65797f83c2218dc027e7874a48c"
+        },
+        "Imm32": {
+          "samples": 117,
+          "vectors_sha256": "5b8d12dd1062fa8581c01c833a8d8e854f6f058d51c96993d228a8b1b1236803"
+        },
+        "Lane32": {
+          "samples": 320,
+          "vectors_sha256": "11966d5ed61cc662549df9c015fc028d6a73c11873c9f69a61712c33cedfb484"
+        }
+      },
+      "samples": 8044,
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+      },
+      "vectors_sha256": "f1d17138a18ce8722564eb5d49518dad31c04c37a92d6700b2713e2aabdd6b43"
+    }
+  },
+  "dsp": {
+    "model": {
+      "accepted": 301,
+      "angles": [
+        2097152,
+        1238021,
+        654136,
+        332050,
+        166669,
+        83416,
+        41718,
+        20860,
+        10430,
+        5215,
+        2608,
+        1304,
+        652,
+        326,
+        163,
+        81
+      ],
+      "completions": 298,
+      "distinct_phases": 297,
+      "iterations": 16,
+      "limit_lsb": 2,
+      "max_error": {
+        "cosine": {
+          "lsb": "1.323240812",
+          "phase": 9828
+        },
+        "sine": {
+          "lsb": "1.418501271",
+          "phase": 31656
+        }
+      },
+      "reciprocal_gain": 636751,
+      "resets": 5,
+      "samples": 5245,
+      "vectors_sha256": "370efa4ab7ef4eeb2e3f626acf8d51ef9bea45afd12001cd08856c77c303c571"
+    },
+    "reference": {
+      "fault": {
+        "diagnostic": [
+          55,
+          23
+        ],
+        "first_difference": [
+          7,
+          "after",
+          "dbg_x",
+          1047779,
+          785635
+        ]
+      },
+      "samples": 5245,
+      "sources": {
+        "Cordic.xdl": "a7670a109995864a4426b64a93697adf83becc1c1e43aec6afab6fe47610e12b",
+        "CordicShift.xdl": "1e9b9917ab1f8cffb3a0082bcf5e81d67531da7b8bc495c1125db6170c469bda"
+      },
+      "vectors_sha256": "370efa4ab7ef4eeb2e3f626acf8d51ef9bea45afd12001cd08856c77c303c571"
+    }
+  },
+  "rejects": {
+    "repeat": {
+      "error": "Probe.xdl:2:15: E_CALL: unknown function or wrong arity: repeat/2 in Probe {} (end column 21)",
+      "source": "module Probe(in a: uint[8], in k: uint[3], out y: uint[8]) {\n    drive y = repeat(bit_at(a, 7), 8)\n}\n"
+    },
+    "sar": {
+      "error": "Probe.xdl:2:15: E_CALL: unknown function or wrong arity: sar/2 in Probe {} (end column 18)",
+      "source": "module Probe(in a: uint[8], in k: uint[3], out y: uint[8]) {\n    drive y = sar(a, k)\n}\n"
+    },
+    "shl": {
+      "error": "Probe.xdl:2:15: E_CALL: unknown function or wrong arity: shl/2 in Probe {} (end column 18)",
+      "source": "module Probe(in a: uint[8], in k: uint[3], out y: uint[8]) {\n    drive y = shl(a, k)\n}\n"
+    },
+    "shr": {
+      "error": "Probe.xdl:2:15: E_CALL: unknown function or wrong arity: shr/2 in Probe {} (end column 18)",
+      "source": "module Probe(in a: uint[8], in k: uint[3], out y: uint[8]) {\n    drive y = shr(a, k)\n}\n"
+    }
+  }
+}
