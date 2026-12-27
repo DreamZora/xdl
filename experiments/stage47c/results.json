@@ -1,5 +1,166 @@
 {
   "AudioGate": {
+    "compact": {
+      "decoder": {
+        "samples": 4,
+        "vectors_sha256": "3008aacf619b4da8354a5dac5f0fdf39784c24ed271a08dae88114ace7f18422"
+      },
+      "hardware": {
+        "gates": {
+          "combinational": 50,
+          "depth": 11,
+          "flops": 9,
+          "sha256": "daec548e1f4322b79685fbb2f9f668e179643baca424d80fba7c97ec0e215500"
+        },
+        "rtlil": {
+          "combinational": 51,
+          "depth": 8,
+          "flops": 9,
+          "sha256": "35ff7b49ad45c02dbedee73141731f057659572afd1e690c6e1d20f374e40292"
+        },
+        "sv": {
+          "combinational": 51,
+          "depth": 8,
+          "flops": 9,
+          "sha256": "1b47d74f30c26c9d4d01f0f51e2384e3c7916f6c616185d3ea04a040c2af98f9"
+        },
+        "v": {
+          "combinational": 51,
+          "depth": 8,
+          "flops": 9,
+          "sha256": "8cee505f9cbe473bbc1248a892ea417e3c2bd7f307df4fe76c54dfe19ef935ff"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 203,
+          "rtlil": 58,
+          "sv": 32,
+          "v": 33
+        },
+        "registers": 2,
+        "sources": {
+          "AudioGate.xdl": "c09c0f526222a6ee9874229c2990d8e4bd8e6aff6fda8b61c619f52f3df17a2f",
+          "AudioMode.xdl": "78589bd97d96443df00063a8c20e197eab30b14dfb619a00a75bfae693f355b8"
+        },
+        "state_bits": 9
+      },
+      "samples": 2055,
+      "trace": {
+        "arms": {},
+        "folded": {
+          "/arms/0": 3,
+          "/arms/1": 3,
+          "/arms/2": 3,
+          "/members/Pass": 3,
+          "/members/Quiet": 3,
+          "/members/Reverse": 3
+        },
+        "map_sha256": "f956fedd0a1bfc28756b88aee964339ba822c4ceae6a6f2f7252a4e193b81654",
+        "members": {},
+        "spec_sha256": "84d70fed15ae2a71ecb442097b7a4a4e59278b45b1dd64b209acc5601fefa153"
+      },
+      "vectors_sha256": "d40ecef5d387ed570ba05c7c64106ad0076fd7133e7c0687e161779028d8fdd4"
+    },
+    "compact_fault": {
+      "first_difference": [
+        2,
+        "after",
+        "sample_out",
+        255,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 18,
+          "depth": 5,
+          "flops": 9,
+          "sha256": "cac2ad5c4bd7c8777f9ba16f52a7582f57b2ce255d83711e4dce794dbb60a867"
+        },
+        "rtlil": {
+          "combinational": 19,
+          "depth": 5,
+          "flops": 9,
+          "sha256": "e3f272c57d2f6c8e5a75090866c84305eda380573d7838043da5581a25d4aa40"
+        },
+        "sv": {
+          "combinational": 19,
+          "depth": 5,
+          "flops": 9,
+          "sha256": "52786a2ffd9ecf273f77700d045e01b6e872929c1954e5d0e7e7f11317d29d79"
+        },
+        "v": {
+          "combinational": 19,
+          "depth": 5,
+          "flops": 9,
+          "sha256": "4db53bedd7a4ca058a8b57e3dcc14415bf8236b620db5fbd987b380c1ec45d74"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 221,
+          "rtlil": 66,
+          "sv": 36,
+          "v": 37
+        },
+        "registers": 2,
+        "sources": {
+          "AudioGate.xdl": "c09c0f526222a6ee9874229c2990d8e4bd8e6aff6fda8b61c619f52f3df17a2f",
+          "AudioMode.xdl": "8f3f8f5c8452a626f18147b74f25275f1094fa8075d68ba5fbd292972332f364"
+        },
+        "state_bits": 9
+      },
+      "samples": 2,
+      "trace": {
+        "arms": {
+          "/arms/1": {
+            "gates": [
+              141,
+              150
+            ],
+            "rtlil": [
+              65
+            ],
+            "xdl": 6
+          },
+          "/arms/2": {
+            "gates": [
+              120,
+              129
+            ],
+            "rtlil": [
+              55
+            ],
+            "xdl": 7
+          }
+        },
+        "folded": {
+          "/arms/0": 8,
+          "/members/Quiet": 8
+        },
+        "map_sha256": "03f4633794ca1c7ba3658ffa3bd88aa8020e4f6082ba78aece8647255b02196a",
+        "members": {
+          "/members/Pass": {
+            "gates": 10,
+            "rtlil": 10,
+            "sv": 6,
+            "v": 6,
+            "xdl": 2
+          },
+          "/members/Reverse": {
+            "gates": 12,
+            "rtlil": 12,
+            "sv": 7,
+            "v": 7,
+            "xdl": 3
+          }
+        },
+        "spec_sha256": "8960c78f4aaffe3ab1980d3d99115795d2db7a9ee92c6574c2d2fcd3e34f262f"
+      },
+      "vectors_sha256": "d40ecef5d387ed570ba05c7c64106ad0076fd7133e7c0687e161779028d8fdd4"
+    },
     "explicit": {
       "decoder": {
         "samples": 4,
@@ -132,6 +293,7 @@
             "xdl": 9
           }
         },
+        "folded": {},
         "map_sha256": "8eaf5ec0d4a74047e08d6ab263b77cccc170ffd45ad8e96d0644358e618d0cf2",
         "members": {
           "/members/Pass": {
@@ -240,6 +402,7 @@
             "xdl": 9
           }
         },
+        "folded": {},
         "map_sha256": "dd9e9db8e2d2f94c7bac91981de937acce3e68578705e4526daa713352969c6f",
         "members": {
           "/members/Pass": {
@@ -270,6 +433,241 @@
     }
   },
   "QueueMeter": {
+    "compact": {
+      "decoder": {
+        "samples": 8,
+        "vectors_sha256": "ff6d2ad02be079a23c456dbc1eecdb40a8247e8790799019ac572b2baffef193"
+      },
+      "hardware": {
+        "gates": {
+          "combinational": 56,
+          "depth": 13,
+          "flops": 4,
+          "sha256": "82b68666f3b77009bb65fe1329e800e944ddf4be819aa2b42120ecea1815b767"
+        },
+        "rtlil": {
+          "combinational": 56,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "d434c997a5bf2a619ba90dede44ec119fea28ce1a6ddaed01568465ed598bea0"
+        },
+        "sv": {
+          "combinational": 56,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "7a03e29eb70c224932b12f235bb2bb494f8e8ac7c86bf9ed0ab49ac47713c5c5"
+        },
+        "v": {
+          "combinational": 56,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "41c01f0260e4d39b1d14f95486ad4357a43115b1e9b2bbb51c859c60b9989a09"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 275,
+          "rtlil": 91,
+          "sv": 37,
+          "v": 39
+        },
+        "registers": 2,
+        "sources": {
+          "QueueMeter.xdl": "49fcac665ef51b77b94ad6f16b69a0e8a3e6d07644bbe9b954e60f5e03b999e4",
+          "QueueOp.xdl": "4e40977cc71b25cc34129fe0540029fc4a90b5ff2601f8418b3dcca29cfdc834"
+        },
+        "state_bits": 4
+      },
+      "samples": 437,
+      "trace": {
+        "arms": {
+          "/arms/1": {
+            "gates": [
+              384,
+              393
+            ],
+            "rtlil": [
+              142
+            ],
+            "xdl": 7
+          },
+          "/arms/2": {
+            "gates": [
+              363,
+              372
+            ],
+            "rtlil": [
+              132
+            ],
+            "xdl": 8
+          },
+          "/arms/3": {
+            "gates": [
+              342,
+              351
+            ],
+            "rtlil": [
+              122
+            ],
+            "xdl": 9
+          }
+        },
+        "folded": {
+          "/arms/0": 10,
+          "/members/Hold": 10,
+          "/members/Peek": 10
+        },
+        "map_sha256": "498e4992d2bafb196b1ce185541d9f7968cdea4f5f99533bdf1158656ec659d5",
+        "members": {
+          "/members/Flush": {
+            "gates": 14,
+            "rtlil": 14,
+            "sv": 8,
+            "v": 8,
+            "xdl": 4
+          },
+          "/members/Pop": {
+            "gates": 12,
+            "rtlil": 12,
+            "sv": 7,
+            "v": 7,
+            "xdl": 3
+          },
+          "/members/Push": {
+            "gates": 10,
+            "rtlil": 10,
+            "sv": 6,
+            "v": 6,
+            "xdl": 2
+          }
+        },
+        "spec_sha256": "d41ef7b1a83f731ed68d2695db5a0c56e86078e35f0c9f6c254da865f8c3bacb"
+      },
+      "vectors_sha256": "2382081095c1c10adba3163dba732ae2b39b2e37541818e33a1a8afa3748e314"
+    },
+    "compact_fault": {
+      "first_difference": [
+        3,
+        "after",
+        "slots",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 58,
+          "depth": 13,
+          "flops": 4,
+          "sha256": "9ec6d26cfe0365eb721b97308cfcf119ed6df2f118f9094dc056f85cf891c934"
+        },
+        "rtlil": {
+          "combinational": 58,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "1ed179c3095efd83d62fee66e172db0a80b450ce96dadc6441f7da0c3c0b3631"
+        },
+        "sv": {
+          "combinational": 58,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "a7d0032c7804b582176c07248cb47bd4c283c0c1b32d028d532d6f15cf9a1634"
+        },
+        "v": {
+          "combinational": 58,
+          "depth": 16,
+          "flops": 4,
+          "sha256": "95cef4fb5067d13da382c33c64b03b4e3a61091a7871704451955a8a89f8f8d0"
+        }
+      },
+      "mapping": {
+        "children": 1,
+        "locations": {
+          "gates": 293,
+          "rtlil": 97,
+          "sv": 39,
+          "v": 41
+        },
+        "registers": 2,
+        "sources": {
+          "QueueMeter.xdl": "49fcac665ef51b77b94ad6f16b69a0e8a3e6d07644bbe9b954e60f5e03b999e4",
+          "QueueOp.xdl": "a0808b2718ab761d4e42ea51576e7e32940b86ff45928479e3d749ac0a5a9fe3"
+        },
+        "state_bits": 4
+      },
+      "samples": 3,
+      "trace": {
+        "arms": {
+          "/arms/0": {
+            "gates": [
+              447,
+              456
+            ],
+            "rtlil": [
+              170
+            ],
+            "xdl": 8
+          },
+          "/arms/1": {
+            "gates": [
+              426,
+              435
+            ],
+            "rtlil": [
+              160
+            ],
+            "xdl": 9
+          },
+          "/arms/2": {
+            "gates": [
+              405,
+              414
+            ],
+            "rtlil": [
+              150
+            ],
+            "xdl": 10
+          }
+        },
+        "folded": {
+          "/arms/3": 11,
+          "/members/Flush": 11
+        },
+        "map_sha256": "628083096d45a9ce11301d6d08baf933dc4d5cc4d295c3a5f3119c68bdaae9bf",
+        "members": {
+          "/members/Hold": {
+            "gates": 16,
+            "rtlil": 16,
+            "sv": 9,
+            "v": 9,
+            "xdl": 5
+          },
+          "/members/Peek": {
+            "gates": 14,
+            "rtlil": 14,
+            "sv": 8,
+            "v": 8,
+            "xdl": 4
+          },
+          "/members/Pop": {
+            "gates": 12,
+            "rtlil": 12,
+            "sv": 7,
+            "v": 7,
+            "xdl": 3
+          },
+          "/members/Push": {
+            "gates": 10,
+            "rtlil": 10,
+            "sv": 6,
+            "v": 6,
+            "xdl": 2
+          }
+        },
+        "spec_sha256": "63821db49d1929af6444bd7bf9924916a528997f643f5caf0b88f9d60cc59224"
+      },
+      "vectors_sha256": "2382081095c1c10adba3163dba732ae2b39b2e37541818e33a1a8afa3748e314"
+    },
     "explicit": {
       "decoder": {
         "samples": 8,
@@ -412,6 +810,7 @@
             "xdl": 12
           }
         },
+        "folded": {},
         "map_sha256": "0c95c5f64c584384ca526baf97b2ee83833fa49b2a1eb60f9fb31a2922a7b490",
         "members": {
           "/members/Flush": {
@@ -544,6 +943,7 @@
             "xdl": 12
           }
         },
+        "folded": {},
         "map_sha256": "be3fb87c60c20f149ab56596649adb34e9a6ea3c004063707b8c373eb4c57327",
         "members": {
           "/members/Flush": {
@@ -585,6 +985,32 @@
         "spec_sha256": "d41ef7b1a83f731ed68d2695db5a0c56e86078e35f0c9f6c254da865f8c3bacb"
       },
       "vectors_sha256": "2382081095c1c10adba3163dba732ae2b39b2e37541818e33a1a8afa3748e314"
+    }
+  },
+  "compact_cases": {
+    "constant": {
+      "samples": 8,
+      "vectors_sha256": "e03cc8f1cb10320c7d3527ca47b7a123ff725f888ba37f5c2ba4d1db5b80ad96"
+    },
+    "dense": {
+      "samples": 8,
+      "vectors_sha256": "0e5286975bc54a965593dfe3fc6639f365226b04192c9dfbf5a585e1d805fbc8"
+    },
+    "full": {
+      "samples": 8,
+      "vectors_sha256": "3fa8d3ee43a00c2422764d078b907f3847f49a5dffb31028f95cd9f0d566b099"
+    },
+    "full_match": {
+      "samples": 8,
+      "vectors_sha256": "8694b510c3b6b0890c789e938bf0f76a9c3f757d56d357739a877c3a15eee7a9"
+    },
+    "sparse": {
+      "samples": 8,
+      "vectors_sha256": "c0beea158f3e4d3276d2895aab422d008bf24287fef8085e921a54d86f9185a1"
+    },
+    "sparse_match": {
+      "samples": 8,
+      "vectors_sha256": "7e8b7269b452a1a4bf7c06f02b15d9e32e2f4d3cc1cc62befa17b91df11a9ee1"
     }
   },
   "compiler_sha256": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",

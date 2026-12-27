@@ -78,6 +78,22 @@ class EnumTest(unittest.TestCase):
         self.refusal("E_STALE_MAP", "", spec, source, trace.replace(b"/members/Pop", b"/members/Push"))
         self.refusal("E_STALE_SOURCE", "", spec, source.replace(b"== 2", b"== 0"), trace)
 
+    def test_compact_trace(self):
+        spec = raw("QueueOp")
+        source, trace = generate(spec, compact=True)
+        verify(spec, source, trace, compact=True)
+        self.refusal("E_STALE_SOURCE", "", spec, source, trace)
+        self.assertNotIn(b"hit_Hold", source)
+        self.assertIn(["/invalid/as", "/arms/0/value", "/arms/0", "/members/Peek", "/members/Hold"],
+                      json.loads(trace)["lines"].values())
+        # A large sparse code must never enumerate its entire domain.
+        wide = json.loads(spec)
+        wide["width"] = 64
+        wide["members"]["Peek"] = 2**64-1
+        sparse, _ = generate(encode(wide), compact=True)
+        self.assertIn(b"code == 18446744073709551615", sparse)
+        self.assertIn(b"drive invalid = !(", sparse)
+
     def test_cli(self):
         with TemporaryDirectory() as tmp:
             decl, xdl, trace = [Path(tmp)/name for name in ("test.json", "AudioMode.xdl", "map.json")]
@@ -86,6 +102,9 @@ class EnumTest(unittest.TestCase):
             xdl.write_bytes(run(cmd, capture_output=True, check=True).stdout)
             trace.write_bytes(run([*cmd, "--map"], capture_output=True, check=True).stdout)
             run([*cmd, "--check", xdl, trace], capture_output=True, check=True)
+            mismatch = run([*cmd, "--compact", "--check", xdl, trace], capture_output=True)
+            self.assertEqual(mismatch.returncode, 1)
+            self.assertIn(b"E_STALE_SOURCE", mismatch.stderr)
             decl.write_bytes(raw() + b"\n")
             result = run([*cmd, "--check", xdl, trace], capture_output=True)
             self.assertEqual((result.returncode, result.stdout), (1, b""))

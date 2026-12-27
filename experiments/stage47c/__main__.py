@@ -53,21 +53,62 @@ def extremes(work, compiler):
     return stats
 
 
-def trace_hits(work, cmd, raw, source, trace):
+def compact_checks(work, compiler):
+    """Independent truth tables, with both untouched and folded implementations."""
+    counts = {}
+    for label, entries, fallback in [
+        ("sparse", [(0, 7), (5, 7)], 1),
+        ("sparse_match", [(0, 0), (5, 5)], 3),
+        ("dense", [(i, (i+3) % 5) for i in range(6)], 4),
+        ("constant", [(i, 5) for i in range(7)], 5),
+        ("full", [(i, 7-i) for i in range(8)], 2),
+        ("full_match", [(i, i) for i in range(8)], 0),
+    ]:
+        members = {f"V{i}": i for i, _ in entries}
+        groups = {}
+        for i, v in entries:
+            groups.setdefault(v, []).append(f"V{i}")
+        spec = dict(version=1, module="Table", width=3, result_width=3, members=members,
+                    arms=[dict(when=keys, value=v) for v, keys in groups.items()],
+                    invalid=dict(value=fallback))
+        raw = json.dumps(spec).encode()
+        table = dict(entries)
+        rows = [(dict(code=i), dict(invalid=int(i not in table), value=table.get(i, fallback)))
+                for i in range(8)]
+        case = Case("Table", {}, dict(code=3), dict(value=3, invalid=1), rows)
+        for compact in (False, True):
+            source, trace = generate(raw, compact=compact)
+            verify(raw, source, trace, compact=compact)
+            (work / "Table.xdl").write_bytes(source)
+            counts[label] = run_sim(work, [compiler, "Table.xdl"], case)
+    return counts
+
+
+def trace_hits(work, cmd, raw, source, trace, compact):
     """Join the declaration map to four compiler maps using the actual source digest."""
-    verify(raw, source, trace)
+    verify(raw, source, trace, compact=compact)
     spec, metadata = json.loads(raw), json.loads(trace)
     name = spec["module"]
     data = json.loads(success(invoke(work, cmd, "--emit", "netmap")))
     unit = data["definitions"][name]
     require(data["sources"][unit["source"]] == metadata["xdl_sha256"], "wrong decoder")
     require(unit["source"] == name + ".xdl", "wrong filename")
-    members = {}
+    members, folded = {}, {}
+    pointers = metadata["lines"]
+    arm_ids = {f"/arms/{i}" for i in range(len(spec["arms"]))}
+    for line, origins in pointers.items():
+        if origins[0].startswith("/invalid/"):
+            for pointer in origins:
+                if pointer in arm_ids or pointer.startswith("/members/"):
+                    folded[pointer] = int(line)
     for label in spec["members"]:
+        pointer = "/members/" + label
+        if "hit_" + label not in unit["signals"]:
+            require(compact and pointer in folded, f"lost folded member {label}")
+            continue
         signal = unit["signals"]["hit_" + label]
         line = signal["source"]["line"]
-        pointer = "/members/" + label
-        require(metadata["lines"][str(line)] == [pointer], f"lost member {label}")
+        require(pointers[str(line)] == [pointer], f"lost member {label}")
         members[pointer] = dict(xdl=line, **{fmt: signal[fmt]["line"] for fmt in FORMATS})
     muxes = {}
     for fmt, kind in (("rtlil", "$mux"), ("gates", "$_MUX_")):
@@ -76,12 +117,15 @@ def trace_hits(work, cmd, raw, source, trace):
             if cell["type"] != kind:
                 continue
             line = cell["source"]["line"]
-            pointer = metadata["lines"][str(line)][0]
+            pointer = pointers[str(line)][0]
+            if pointer.startswith("/invalid/"):
+                require(compact and set(folded) >= arm_ids, "unexpected shared mux")
+                continue
             covered.add(pointer)
             muxes.setdefault(pointer, dict(xdl=line)).setdefault(fmt, []).append(cell["line"])
-        require(covered == {f"/arms/{i}" for i in range(len(spec["arms"]))}, "lost branch")
+        require(covered == arm_ids - folded.keys(), "lost branch")
     return dict(spec_sha256=metadata["spec_sha256"], map_sha256=sha256(trace).hexdigest(),
-                members=members, arms=muxes)
+                members=members, arms=muxes, folded=folded)
 
 
 def trial(work, compiler, case, name, variant, quick):
@@ -89,11 +133,12 @@ def trial(work, compiler, case, name, variant, quick):
     cmd = [compiler, top, "--lib", sub]
     (work / top).write_bytes((HERE / top).read_bytes())
     fault = None
+    compact = variant.startswith("compact")
     if variant == "explicit":
         source = (HERE / "ref" / sub).read_bytes()
     else:
         raw = (HERE / (name + ".json")).read_bytes()
-        if variant == "fault":
+        if variant.endswith("fault"):
             spec = json.loads(raw)
             if name == "AudioMode":
                 spec["arms"][2]["value"] = 1
@@ -102,7 +147,7 @@ def trial(work, compiler, case, name, variant, quick):
                 spec["invalid"]["as"] = "Flush"
                 fault = (3, "after", "slots", 1, 0)
             raw = json.dumps(spec).encode()
-        source, trace = generate(raw)
+        source, trace = generate(raw, compact=compact)
     (work / sub).write_bytes(source)
     result = run_sim(work, cmd, case, fault)
     if fault:
@@ -114,7 +159,7 @@ def trial(work, compiler, case, name, variant, quick):
     result["mapping"] = mapping(work, cmd, spec, outputs)
     require(result["mapping"]["state_bits"] == case.state_bits, "unexpected register count")
     if variant != "explicit":
-        result["trace"] = trace_hits(work, cmd, raw, source, trace)
+        result["trace"] = trace_hits(work, cmd, raw, source, trace, compact)
     if not quick:
         report = {}
         for fmt, text in outputs.items():
@@ -133,9 +178,10 @@ def measure(compiler, quick):
         report.update(yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
     with TemporaryDirectory() as tmp:
         report["limits"] = extremes(Path(tmp), compiler)
+        report["compact_cases"] = compact_checks(Path(tmp), compiler)
     for case, decoder_name in ((audio(), "AudioMode"), (queue(), "QueueOp")):
         callers = {}
-        for variant in ("explicit", "generated", "fault"):
+        for variant in ("explicit", "generated", "compact", "fault", "compact_fault"):
             with TemporaryDirectory() as tmp:
                 callers[variant] = trial(Path(tmp), compiler, case, decoder_name, variant, quick)
         report[case.name] = callers

@@ -89,7 +89,7 @@ def _validate(spec):
     return _integer(policy["value"], "/invalid/value", 0, maximum), ["/invalid/value"]
 
 
-def generate(raw: bytes) -> tuple[bytes, bytes]:
+def generate(raw: bytes, *, compact=False) -> tuple[bytes, bytes]:
     """Return ordinary XDL and a deterministic map keyed by one-based XDL line."""
     if len(raw) > 65536:
         raise EnumError("E_SIZE", "", "maximum declaration size is 65536 bytes")
@@ -109,27 +109,52 @@ def generate(raw: bytes) -> tuple[bytes, bytes]:
     module, w, rw = spec["module"], spec["width"], spec["result_width"]
     emit(f"module {module}(in code: uint[{w}], out value: uint[{rw}], out invalid: bit) {{",
          "/module", "/width", "/result_width")
+    members = spec["members"]
+    arms = list(enumerate(spec["arms"]))
+    dense = compact and (1 << w) - len(members) < len(members)
+    passthrough = compact and w == rw and all(
+        members[name] == arm["value"] for _, arm in arms for name in arm["when"])
+    active = [(i, arm) for i, arm in arms if not compact or arm["value"] != fallback]
+    needed = set() if passthrough else {name for _, arm in active for name in arm["when"]}
     tests = []
-    for name, code in sorted(spec["members"].items(), key=lambda item: item[1]):
+    for name, code in sorted(members.items(), key=lambda item: item[1]):
+        if dense and name not in needed:
+            continue
         tests.append(f"hit_{name}")
         emit(f"    let hit_{name} = code == {code}", f"/members/{name}")
-    emit(f"    drive invalid = !({' | '.join(tests)})", "/members")
-    emit("    drive value =", "/arms", "/invalid")
-    for index, arm in enumerate(spec["arms"]):
-        condition = " | ".join("hit_" + name for name in arm["when"])
-        emit(f"        ({condition}) ? {arm['value']} :", f"/arms/{index}",
-             *(f"/members/{name}" for name in arm["when"]))
-    emit(f"        {fallback}", *origins)
+    if dense:
+        # The guard implies fewer than 128 physical codes, even for a 64-bit schema.
+        used = set(members.values())
+        bad = " | ".join(f"(code == {v})" for v in range(1 << w) if v not in used)
+    else:
+        bad = f"!({' | '.join(tests)})"
+    emit(f"    drive invalid = {bad or '0'}", "/members")
+    if passthrough:
+        expression = f"({bad}) ? {fallback} : code" if bad else "code"
+        emit(f"    drive value = {expression}", *origins, *(f"/arms/{i}" for i, _ in arms),
+             *(f"/members/{label}" for label in members))
+    else:
+        emit("    drive value =", "/arms", "/invalid")
+        for index, arm in active:
+            condition = " | ".join("hit_" + name for name in arm["when"])
+            emit(f"        ({condition}) ? {arm['value']} :", f"/arms/{index}",
+                 *(f"/members/{name}" for name in arm["when"]))
+        for i, arm in arms:
+            if compact and arm["value"] == fallback:
+                origins.extend([f"/arms/{i}", *(f"/members/{n}" for n in arm["when"])])
+        emit(f"        {fallback}", *origins)
     emit("}", "/module")
     source = ("\n".join(lines) + "\n").encode()
     metadata = dict(format="xdl.enum.v1", module=module, spec_sha256=sha256(raw).hexdigest(),
                     xdl_sha256=sha256(source).hexdigest(), lines=pointers)
+    if compact:
+        metadata["compact"] = True
     return source, (json.dumps(metadata, indent=2) + "\n").encode()
 
 
-def verify(raw: bytes, source: bytes, metadata: bytes) -> None:
+def verify(raw: bytes, source: bytes, metadata: bytes, *, compact=False) -> None:
     """Rebuild from the declaration, checking both products byte-for-byte."""
-    expected, trace = generate(raw)
+    expected, trace = generate(raw, compact=compact)
     if expected != source:
         raise EnumError("E_STALE_SOURCE", "", "generated XDL differs")
     if trace != metadata:
