@@ -24,15 +24,13 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "lsp":
-            from xdl_tools.project import resolve
+            from xdl_tools.project import ProjectError, resolve
             from xdl_tools.project.manifest import library_options
             project = resolve(args.project) if args.project else None
             libraries = {}
             for key, value in library_options(args.library).items():
                 if project and key in project.libraries:
-                    raise ValueError(f"duplicate --library {key} in project")
-                if Path(value).suffix != ".xdl":
-                    raise ValueError(f"expected .xdl library for {key}")
+                    raise ProjectError("E_LIBRARY", f"duplicate --library {key} in project")
                 libraries[key] = Path(value).resolve()
             return serve(args.compiler.resolve(strict=True), project, libraries)
         raw = sys.stdin.buffer.read() if args.file == "-" else Path(args.file).read_bytes()
@@ -42,7 +40,8 @@ def main():
         sys.stdout.buffer.write(formatted)
         return 0
     except (OSError, ValueError) as exc:
-        print(f"xdl-editor: {exc}", file=sys.stderr)
+        code = f"{exc.code}: " if hasattr(exc, "code") else ""
+        print(f"xdl-editor: {code}{exc}", file=sys.stderr)
         return 2
 
 

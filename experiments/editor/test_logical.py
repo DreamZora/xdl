@@ -1,6 +1,7 @@
 """Exercise logical library bindings through the public editor commands."""
 
 import os
+from pathlib import Path
 import subprocess
 import unittest
 
@@ -108,6 +109,7 @@ class LogicalWorkspace(LspClient):
                 proc = subprocess.run([*EDITOR, "lsp", "--compiler", COMPILER, *args],
                                       input=b"", capture_output=True, timeout=8)
                 self.assertEqual((proc.returncode, proc.stdout), (2, b""))
+                self.assertIn(b"E_LIBRARY", proc.stderr)
                 self.assertNotIn(b"Traceback", proc.stderr)
 
     def test_manifest_new_member_in_memory_and_rollback(self):
@@ -153,7 +155,9 @@ class LogicalWorkspace(LspClient):
         self.open(uri, self.top.read_text())
         self.assertEqual(self.diagnostics(uri, 1), [])
         self.change(uri, 2, {"text": self.source})
-        self.assertEqual(self.diagnostics(uri, 2)[0]["code"], "E_IMPORT")
+        issue, = self.diagnostics(uri, 2)
+        self.assertEqual(issue["code"], "E_IMPORT")
+        self.assertIn(str(self.manifest), issue["message"])
         self.change(uri, 3, {"text": self.top.read_text()})
         self.assertEqual(self.diagnostics(uri, 3), [])
         self.shutdown()
@@ -163,7 +167,65 @@ class LogicalWorkspace(LspClient):
         self.start("--project", self.manifest)
         uri = child.as_uri()
         self.open(uri, self.source.replace("Top", "Child"))
-        self.assertEqual(self.diagnostics(uri, 1)[0]["code"], "E_IMPORT")
+        issue, = self.diagnostics(uri, 1)
+        self.assertEqual(issue["code"], "E_IMPORT")
+        self.assertIn(str(child.with_name("xdl.toml")), issue["message"])
         self.change(uri, 2, {"text": child.read_text()})
         self.assertEqual(self.diagnostics(uri, 2), [])
+        self.shutdown()
+
+    def test_pipeadd_shared_logical_dependency(self):
+        root = Path("experiments/logical_project/workspace").resolve()
+        self.start("--project", root / "xdl.toml")
+        leaf = root / "normal/Add.xdl"
+        uri = leaf.as_uri()
+        self.open(uri, leaf.read_text().replace("a +& b", "a +& missing"))
+        issue, = self.diagnostics(uri, 1)
+        self.assertEqual(issue["code"], "E_NAME")
+        self.assertEqual(issue["data"]["instance"], "PipeAdd.narrow.op.add.cell")
+        self.assertEqual(issue["range"], span(1, 22, 29))
+        self.assertEqual(issue["relatedInformation"][0]["location"]["uri"],
+                         (root / "lib/Leaf.xdl").as_uri())
+        self.change(uri, 2, {"text": leaf.read_text()})
+        self.assertEqual(self.diagnostics(uri, 2), [])
+        self.shutdown()
+
+    def test_reserved_segment_and_cycle_recovery(self):
+        self.start("--library", f"module={self.entry}", "--library", f"Trial={self.trial}")
+        top = self.source.replace("common.math", "module as M").replace("math.Buffer", "M.Buffer")
+        uri, leaf = self.top.as_uri(), self.leaf.as_uri()
+        self.open(uri, top)
+        self.assertEqual(self.diagnostics(uri, 1), [])
+        self.open(leaf, "import module as M\n" + self.leaf.read_text())
+        notices = [self.receive()["params"] for _ in range(3)]
+        errors = [(n["uri"], d["code"]) for n in notices for d in n["diagnostics"]]
+        buffer = self.entry.with_name("Buffer.xdl").as_uri()
+        self.assertEqual(errors, [(buffer, "E_CYCLE")])
+        self.change(leaf, 2, {"text": self.leaf.read_text()})
+        self.assertEqual((self.diagnostics(uri, 1), self.diagnostics(buffer), self.diagnostics(leaf, 2)),
+                         ([], [], []))
+        self.shutdown()
+
+    def test_distinct_keys_with_same_declared_names(self):
+        other = self.root / "other"
+        other.mkdir()
+        (other / "math.xdl").write_text(self.entry.read_text())
+        buf = other / "Buffer.xdl"
+        buf.write_text("module Buffer(in d:bit,out q:bit){drive q=d}")
+        self.start("--library", f"common.math={self.entry}",
+                   "--library", f"other.math={other / 'math.xdl'}",
+                   "--library", f"Trial={self.trial}")
+        uri = self.top.as_uri()
+        text = ("import common.math as A\nimport other.math as B\n"
+                "module Top(in d:bit,out q:bit){inst u=A.Buffer(d=d) inst v=B.Buffer(d=u.q) drive q=v.q}")
+        self.open(uri, text)
+        self.assertEqual(self.diagnostics(uri, 1), [])
+        self.open(buf.as_uri(), buf.read_text().replace("q=d", "q=missing"))
+        self.assertEqual(self.diagnostics(uri, 1), [])
+        issue, = self.diagnostics(buf.as_uri(), 1)
+        self.assertEqual((issue["code"], issue["data"]["instance"]), ("E_NAME", "Top.v"))
+        self.close(buf.as_uri())
+        self.assertEqual((self.diagnostics(buf.as_uri()), self.diagnostics(uri, 1)), ([], []))
+        self.change(uri, 2, {"text": text.replace(" as B", " as A")})
+        self.assertEqual(self.diagnostics(uri, 2)[0]["code"], "E_IMPORT")
         self.shutdown()

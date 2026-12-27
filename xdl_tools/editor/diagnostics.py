@@ -105,10 +105,16 @@ class Workspace:
                 bindings = self.project_libraries if project else self.libraries
                 if imports and bindings:
                     if project:
-                        for probe in self._package_headers(scratch, names, request):
+                        for unit, probe in self._package_headers(scratch, names, request):
                             result = _run(compiler, scratch, probe)
                             error = self._diagnostic(result, None, root, names, probe["top"])
                             if error:
+                                # A global --library would conflict with an
+                                # existing key instead of fixing this scope.
+                                item = error[1]
+                                if item["code"] == "E_IMPORT":
+                                    reason = item["message"].partition(". Supply --library")[0]
+                                    item["message"] = f"{unit.manifest} [libraries] — {reason}"
                                 return error
                     request["libraries"] = {key: str(path) for key, path in bindings.items()}
                 proc = _run(compiler, scratch, request)
@@ -132,10 +138,12 @@ class Workspace:
             module = f"EditorScope{uuid4().hex}"
             top = str(Path(scratch) / f"{module}.xdl")
             source = f"module {module}(in d: bit, out q: bit) {{ drive q = d }}"
-            yield {"version": 1, "top": top,
-                   "libs": [names[p] for p in (unit.source, *unit.local_libs)],
-                   "overlays": {**request.get("overlays", {}), top: source},
-                   "libraries": {k: str(v) for k, v in local.items()}}
+            yield unit, {
+                "version": 1, "top": top,
+                "libs": [names[p] for p in (unit.source, *unit.local_libs)],
+                "overlays": {**request.get("overlays", {}), top: source},
+                "libraries": {k: str(v) for k, v in local.items()},
+            }
 
     def _diagnostic(self, proc, project, root, names, top):
         if proc.returncode not in (0, 1):
