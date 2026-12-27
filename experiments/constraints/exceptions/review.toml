@@ -1,0 +1,32 @@
+# Test-mode approvals for PipeAdd, not declarations in XDL or general waivers.
+[uncertainty]
+mode = "stream"
+reason = "Reserve setup and hold margin on the one ideal clock."
+clock = "clk"
+setup_ps = 200
+hold_ps = 40
+
+[budget]
+mode = "stream"
+reason = "Bound the low-bit to carry path independently of the 10 ns period."
+launch = "left[0]"
+capture = "total[4]"
+min_ps = 200
+max_ps = 550
+
+[static]
+mode = "fixed_lsb"
+reason = "After fill, lhs bit zero is held at zero throughout the static test."
+launch = "left[0]"
+capture = "total[4]"
+check = "setup"
+
+[multi]
+mode = "stable_three"
+reason = "Hold each input for three rising edges and consume only the third capture."
+launch = "left[0]"
+capture = "total[4]"
+setup_ref = "end"
+setup_cycles = 3
+hold_ref = "start"
+hold_cycles = 2
