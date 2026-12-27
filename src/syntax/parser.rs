@@ -13,22 +13,31 @@ use crate::{Error, Result, Span};
 /// Only index the declaration name. Unreachable library bodies may be incomplete.
 pub fn module_name(source: &str) -> Result<Name> {
     let tokens = lex_prefix::<2>(source);
-    let mut p = Parser { tokens: &tokens };
+    let mut p = Parser::new(&tokens);
     p.need("module")?;
     p.name()
 }
 
 pub fn parse(source: &str) -> Result<Module> {
     let tokens = lex(source);
-    Parser { tokens: &tokens }.module()
+    Parser::new(&tokens).module()
 }
 
 struct Parser<'a> {
     // The last token is an end marker and is never consumed.
     tokens: &'a [Token<'a>],
+    // Retain the start of the input for rename suggestions on the error path.
+    all: &'a [Token<'a>],
 }
 
 impl<'a> Parser<'a> {
+    fn new(tokens: &'a [Token<'a>]) -> Self {
+        Self {
+            tokens,
+            all: tokens,
+        }
+    }
+
     fn here(&self) -> Token<'a> {
         self.tokens[0]
     }
@@ -67,10 +76,43 @@ impl<'a> Parser<'a> {
     }
 
     fn name(&mut self) -> Result<Name> {
-        if !self.here().identifier() || self.here().reserved() {
+        if self.here().reserved() {
+            let mut e = self.expected("E_NAME", "an identifier");
+            e.message.push_str(" (reserved word)");
+            return Err(e);
+        }
+        if !self.here().identifier() {
             return Err(self.expected("E_NAME", "an identifier"));
         }
         Ok(self.take().name())
+    }
+
+    fn binding_name(&mut self, public_port: bool) -> Result<Name> {
+        self.name().map_err(|mut error| {
+            let word = self.here();
+            if word.reserved() {
+                // Include later declarations and references to avoid capturing a
+                // currently unresolved name. A suggestion never rewrites uses.
+                let base = format!("{}_data", word.text);
+                let used: std::collections::HashSet<_> = self
+                    .all
+                    .iter()
+                    .map(|t| t.text)
+                    .filter(|s| s.starts_with(&base))
+                    .collect();
+                let mut name = base.clone();
+                let mut n = 0usize;
+                while used.contains(name.as_str()) {
+                    n += 1;
+                    name = format!("{base}_{n}");
+                }
+                error.message.push_str(&format!(". Try '{name}'"));
+                if public_port {
+                    error.message.push_str(" and check callers of this port");
+                }
+            }
+            error
+        })
     }
 
     fn module(&mut self) -> Result<Module> {
@@ -210,7 +252,7 @@ impl<'a> Parser<'a> {
         if !input {
             self.need("out")?;
         }
-        let name = self.name()?;
+        let name = self.binding_name(true)?;
         self.need(":")?;
         let ty = if input && self.eat("clock") {
             Type::Clock
@@ -317,13 +359,29 @@ impl<'a> Parser<'a> {
         }
         let memories = self.memories(domain.is_some())?;
         let bindings = self.bindings()?;
+        let first_statement = self.here();
         let writes = self.writes()?;
         let mut endpoints = vec![];
         while named && matches!(self.here().text, "send" | "accept") {
             endpoints.push(self.endpoint()?);
         }
         let next = self.equations("next")?;
+        let first_drive = self.here();
         let drives = self.equations("drive")?;
+        let late = self.here();
+        let boundary = match late.text {
+            "let" | "inst" | "port" => Some(first_statement),
+            "next" if !drives.is_empty() => Some(first_drive),
+            _ => None,
+        };
+        if let Some(first) = boundary {
+            let mut e = self.expected("E_SYNTAX", "}");
+            e.message.push_str(&format!(
+                ". Move {} before {} at {}:{}",
+                late.text, first.text, first.at.line, first.at.column
+            ));
+            return Err(e);
+        }
         let end = self.here().at;
         if domain.is_some() {
             self.need("}")?;
@@ -346,7 +404,7 @@ impl<'a> Parser<'a> {
         let mut bindings = vec![];
         while matches!(self.here().text, "let" | "inst" | "port") {
             let keyword = self.take();
-            let name = self.name()?;
+            let name = self.binding_name(false)?;
             self.need("=")?;
             if keyword.text == "let" {
                 bindings.push(Binding::Let(name, self.expr()?));

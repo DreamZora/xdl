@@ -15,7 +15,8 @@ impl Value {
             _ => Err(Error::new(
                 at,
                 "E_TYPE",
-                "expected hardware data, got a constant",
+                "expected hardware data, got a constant without a target width. \
+                 Use a typed signal or assign the constant to a typed destination",
             )),
         }
     }
@@ -60,11 +61,27 @@ impl Builder {
         }
     }
 
-    fn pair(&mut self, a: Value, b: Value, hint: Option<Type>, at: Span) -> Result<(Id, Id, Type)> {
+    fn pair(
+        &mut self,
+        a: Value,
+        b: Value,
+        hint: Option<Type>,
+        op: &str,
+        at: Span,
+    ) -> Result<(Id, Id, Type)> {
         let ty = match (&a, &b) {
             (Value::Hardware(id), _) | (_, Value::Hardware(id)) => self.design.nodes[*id].ty,
             _ => hint.ok_or_else(|| {
-                Error::new(at, "E_TYPE", "cannot infer width of two untyped operands")
+                let help = if op == "?" {
+                    "Use a typed branch or assign the selection to a typed destination"
+                } else {
+                    "Give one operand a hardware type. The result type cannot determine operand widths"
+                };
+                Error::new(
+                    at,
+                    "E_TYPE",
+                    format!("cannot infer width of two untyped operands of '{op}'. {help}"),
+                )
             })?,
         };
         Ok((self.fit(a, ty, at)?, self.fit(b, ty, at)?, ty))
@@ -96,7 +113,7 @@ impl Builder {
                 let cond = self.fit(cond, Type::Bit, at)?;
                 let yes = self.expr(a, hint)?;
                 let no = self.expr(b, hint)?;
-                let (yes, no, ty) = self.pair(yes, no, hint, at)?;
+                let (yes, no, ty) = self.pair(yes, no, hint, "?", at)?;
                 self.node(at, ty, Op::Mux(cond, yes, no))
             }
             ExprKind::Call(f, args) => return self.call(f, args, at),
@@ -113,7 +130,7 @@ impl Builder {
                     };
                     return Ok(Value::Natural(n, at));
                 }
-                let (a, b, ty) = self.pair(lhs, rhs, None, at)?;
+                let (a, b, ty) = self.pair(lhs, rhs, None, op, at)?;
                 let (kind, result) = match op.as_str() {
                     "+%" | "+&" | "-%" if ty == Type::Bit => {
                         return Err(Error::new(
