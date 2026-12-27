@@ -1,0 +1,725 @@
+{
+  "compiler": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+  "errors": {
+    "XDelay.N": "stdlib/std/XDelay.xdl:3:27: E_PARAM: expected positive N, got 0 (default 2) in XDelay {\"W\": 8} (end column 28)",
+    "XDelay.W": "stdlib/std/XDelay.xdl:3:15: E_PARAM: expected positive W, got 0 (default 8) in XDelay {} (end column 16)",
+    "XDelay.stale": "SampleTap.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for SampleTap (changed input \"stdlib/std/XDelay.xdl\") (end column 17)",
+    "XFork2.W": "stdlib/std/XFork2.xdl:3:15: E_PARAM: expected positive W, got 0 (default 8) in XFork2 {} (end column 16)",
+    "XFork2.stale": "SampleTap.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for SampleTap (changed input \"stdlib/std/XFork2.xdl\") (end column 17)",
+    "XJoin2.A": "stdlib/std/XJoin2.xdl:3:15: E_PARAM: expected positive A, got 0 (default 8) in XJoin2 {} (end column 16)",
+    "XJoin2.B": "stdlib/std/XJoin2.xdl:3:27: E_PARAM: expected positive B, got 0 (default 8) in XJoin2 {\"A\": 8} (end column 28)",
+    "XJoin2.stale": "SampleTap.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for SampleTap (changed input \"stdlib/std/XJoin2.xdl\") (end column 17)",
+    "XSkid.W": "stdlib/std/XSkid.xdl:3:14: E_PARAM: expected positive W, got 0 (default 8) in XSkid {} (end column 15)",
+    "XSkid.stale": "SampleTap.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for SampleTap (changed input \"stdlib/std/XSkid.xdl\") (end column 17)",
+    "XSyncFifo.D": "stdlib/std/XSyncFifo.xdl:3:30: E_PARAM: expected positive D, got 0 (default 3) in XSyncFifo {\"W\": 8} (end column 31)",
+    "XSyncFifo.W": "stdlib/std/XSyncFifo.xdl:3:18: E_PARAM: expected positive W, got 0 (default 8) in XSyncFifo {} (end column 19)",
+    "XSyncFifo.stale": "SampleTap.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for SampleTap (changed input \"stdlib/std/XSyncFifo.xdl\") (end column 17)",
+    "unbound": "SampleTap.xdl:1:8: E_IMPORT: unbound library std.queues. Supply --library std.queues=FILE (end column 18)"
+  },
+  "library": {
+    "stdlib/std/XDelay.xdl": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6",
+    "stdlib/std/XFork2.xdl": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
+    "stdlib/std/XJoin2.xdl": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
+    "stdlib/std/XSkid.xdl": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+    "stdlib/std/XSyncFifo.xdl": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
+    "stdlib/std/queues.xdl": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716"
+  },
+  "orc": "89af5fc97a15fba6db75641692efc9f91b3bbea85c38d2e54e01dd32b6be569f",
+  "runs": {
+    "BufferedRle.base": {
+      "edges": 4103,
+      "hardware": {
+        "gates": {
+          "combinational": 310,
+          "depth": 20,
+          "flops": 91,
+          "ready_depth": 3
+        },
+        "rtlil": {
+          "combinational": 320,
+          "depth": 20,
+          "flops": 93,
+          "ready_depth": 3
+        },
+        "sv": {
+          "combinational": 320,
+          "depth": 20,
+          "flops": 93,
+          "ready_depth": 3
+        },
+        "v": {
+          "combinational": 320,
+          "depth": 20,
+          "flops": 93,
+          "ready_depth": 3
+        }
+      },
+      "orc": "memory_rejected",
+      "project": "e10da8c332af21dcf4358a9d0a19d55cf642bec9763b685845b27e2590220a05",
+      "vectors": "1c505f9049b818657eec4b9fc90cfd4d4ac54b4070412620f33df75cac80ec00"
+    },
+    "BufferedRle.library": {
+      "edges": 4103,
+      "hardware": {
+        "gates": {
+          "combinational": 384,
+          "depth": 20,
+          "flops": 108,
+          "ready_depth": 3
+        },
+        "rtlil": {
+          "combinational": 392,
+          "depth": 20,
+          "flops": 108,
+          "ready_depth": 3
+        },
+        "sv": {
+          "combinational": 342,
+          "depth": 20,
+          "flops": 108,
+          "ready_depth": 3
+        },
+        "v": {
+          "combinational": 342,
+          "depth": 20,
+          "flops": 108,
+          "ready_depth": 3
+        }
+      },
+      "orc": "memory_rejected",
+      "project": "c474f8dd9dc22a5542abb18070f9aa99179c00727b8d8d22e35b6b4721b14ff8",
+      "vectors": "1c505f9049b818657eec4b9fc90cfd4d4ac54b4070412620f33df75cac80ec00"
+    },
+    "SampleTap.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 287,
+          "depth": 14,
+          "flops": 133
+        },
+        "rtlil": {
+          "combinational": 309,
+          "depth": 14,
+          "flops": 133
+        },
+        "sv": {
+          "combinational": 262,
+          "depth": 13,
+          "flops": 133
+        },
+        "v": {
+          "combinational": 262,
+          "depth": 13,
+          "flops": 133
+        }
+      },
+      "orc": "memory_rejected",
+      "project": "d89a53001e41e9d09df0843494e441a1a3a203f5a6da35e25dfeb80a3099daf7",
+      "vectors": "936c8aa09e22f657a4756b19037f3248d8446f9bb853743941a72d8ac7524a3f"
+    },
+    "UartTx.base": {
+      "edges": 7765,
+      "hardware": {
+        "gates": {
+          "combinational": 81,
+          "depth": 14,
+          "flops": 33
+        },
+        "rtlil": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        },
+        "sv": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        },
+        "v": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        }
+      },
+      "orc": "passed",
+      "project": "4995fe6a29d31f1be9b6ef00f8a37e3f0e497aba19776d77576c6ba45360a493",
+      "vectors": "01404506e12e1fe6277824f4787578c3723512c3646ca416ce8d8831431cb7b1"
+    },
+    "UartTx.library": {
+      "edges": 7765,
+      "hardware": {
+        "gates": {
+          "combinational": 122,
+          "depth": 13,
+          "flops": 43
+        },
+        "rtlil": {
+          "combinational": 121,
+          "depth": 13,
+          "flops": 43
+        },
+        "sv": {
+          "combinational": 98,
+          "depth": 12,
+          "flops": 43
+        },
+        "v": {
+          "combinational": 98,
+          "depth": 12,
+          "flops": 43
+        }
+      },
+      "orc": "memory_rejected",
+      "project": "05d9d256eee37454794d66b7768400e5b0525755a2b7068576dbe5ded5f9a922",
+      "vectors": "01404506e12e1fe6277824f4787578c3723512c3646ca416ce8d8831431cb7b1"
+    },
+    "XDelay_W13_N3.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 13,
+          "depth": 1,
+          "flops": 42
+        },
+        "rtlil": {
+          "combinational": 13,
+          "depth": 1,
+          "flops": 42
+        },
+        "sv": {
+          "combinational": 13,
+          "depth": 1,
+          "flops": 42
+        },
+        "v": {
+          "combinational": 13,
+          "depth": 1,
+          "flops": 42
+        }
+      },
+      "orc": "passed",
+      "project": "e9f843de04336433f3c5762d4374951227a1e2480bfe3558d22842e0086ff4aa",
+      "vectors": "c1f0cf148ec62b40a12dd438b868a7ae1b7674d70353de5407d3ee27beabdef6"
+    },
+    "XDelay_W1_N1.fault": {
+      "edges": 400,
+      "first_difference": [
+        3,
+        "after",
+        "data_out",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": [
+          3,
+          "after",
+          "data_out",
+          1,
+          0
+        ],
+        "rtlil": [
+          3,
+          "after",
+          "data_out",
+          1,
+          0
+        ],
+        "sv": [
+          3,
+          "after",
+          "data_out",
+          1,
+          0
+        ],
+        "v": [
+          3,
+          "after",
+          "data_out",
+          1,
+          0
+        ]
+      },
+      "orc": "detected",
+      "project": "5f779ae9f704540dc619f5c3f621ec690882037d5af7bab2c5d7b829d2a4003a",
+      "vectors": "caeaa787e94f3f0ce9a0f7154e027d44d0c08c587aea2f3c082c8cdc0437356c"
+    },
+    "XDelay_W1_N1.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2
+        }
+      },
+      "orc": "passed",
+      "project": "733c406c193875d18fda2f2335277aa6e716083b420449d12f3929504f59ce07",
+      "vectors": "caeaa787e94f3f0ce9a0f7154e027d44d0c08c587aea2f3c082c8cdc0437356c"
+    },
+    "XFork2_W1.fault": {
+      "edges": 400,
+      "first_difference": [
+        3,
+        "after",
+        "valid_a",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          3,
+          "after",
+          "valid_a",
+          0,
+          1
+        ],
+        "rtlil": [
+          3,
+          "after",
+          "valid_a",
+          0,
+          1
+        ],
+        "sv": [
+          3,
+          "after",
+          "valid_a",
+          0,
+          1
+        ],
+        "v": [
+          3,
+          "after",
+          "valid_a",
+          0,
+          1
+        ]
+      },
+      "orc": "detected",
+      "project": "7061f7e4460ba0bf453a781a5ce2ca8ec020d6ce4629682c460e9a485becaaf8",
+      "vectors": "d9a9d1d3d4b02f7136f75b72a9ecb902e8da2220aae97b13198e7af231e2f48b"
+    },
+    "XFork2_W1.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 12,
+          "depth": 6,
+          "flops": 3
+        },
+        "rtlil": {
+          "combinational": 12,
+          "depth": 6,
+          "flops": 3
+        },
+        "sv": {
+          "combinational": 12,
+          "depth": 6,
+          "flops": 3
+        },
+        "v": {
+          "combinational": 12,
+          "depth": 6,
+          "flops": 3
+        }
+      },
+      "orc": "passed",
+      "project": "e120b2043027e1b4ec437d1c45876c04433c792c561370f7ef3132552fe2916e",
+      "vectors": "d9a9d1d3d4b02f7136f75b72a9ecb902e8da2220aae97b13198e7af231e2f48b"
+    },
+    "XFork2_W11.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 32,
+          "depth": 6,
+          "flops": 13
+        },
+        "rtlil": {
+          "combinational": 32,
+          "depth": 6,
+          "flops": 13
+        },
+        "sv": {
+          "combinational": 32,
+          "depth": 6,
+          "flops": 13
+        },
+        "v": {
+          "combinational": 32,
+          "depth": 6,
+          "flops": 13
+        }
+      },
+      "orc": "passed",
+      "project": "6eb0a79f3e6f79d22dbcab115fb64b358fde53bc02217c177490dc8709617819",
+      "vectors": "e33e740d3a8f8df9535fd5f87560c86d47e8f1f5eae69f653e472e519071505e"
+    },
+    "XJoin2_A1_B1.fault": {
+      "edges": 400,
+      "first_difference": [
+        3,
+        "after",
+        "ready_a",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          3,
+          "after",
+          "ready_a",
+          0,
+          1
+        ],
+        "rtlil": [
+          3,
+          "after",
+          "ready_a",
+          0,
+          1
+        ],
+        "sv": [
+          3,
+          "after",
+          "ready_a",
+          0,
+          1
+        ],
+        "v": [
+          3,
+          "after",
+          "ready_a",
+          0,
+          1
+        ]
+      },
+      "orc": "detected",
+      "project": "a1b72af075e5a81c5c238c7f990aebf8648ab2f98cc86724baba69c4db10cacd",
+      "vectors": "3e0827aa854df3ef3a167fde421e402faad25776b9f1fd99ead9753de6e0a8f8"
+    },
+    "XJoin2_A1_B1.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 10,
+          "depth": 4,
+          "flops": 4
+        },
+        "rtlil": {
+          "combinational": 10,
+          "depth": 4,
+          "flops": 4
+        },
+        "sv": {
+          "combinational": 10,
+          "depth": 4,
+          "flops": 4
+        },
+        "v": {
+          "combinational": 10,
+          "depth": 4,
+          "flops": 4
+        }
+      },
+      "orc": "passed",
+      "project": "ba9d5d4af33f84df18c5d0a75ae4df328afbef6d71c257184f0ef7b35471d626",
+      "vectors": "3e0827aa854df3ef3a167fde421e402faad25776b9f1fd99ead9753de6e0a8f8"
+    },
+    "XJoin2_A5_B12.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 25,
+          "depth": 4,
+          "flops": 19
+        },
+        "rtlil": {
+          "combinational": 25,
+          "depth": 4,
+          "flops": 19
+        },
+        "sv": {
+          "combinational": 25,
+          "depth": 4,
+          "flops": 19
+        },
+        "v": {
+          "combinational": 25,
+          "depth": 4,
+          "flops": 19
+        }
+      },
+      "orc": "passed",
+      "project": "eb9c364c92479107425c007568be33d0a6c610452518c7ae4dae61103c7cd96a",
+      "vectors": "0cb64cafe9931562a68124dacedbb6fd8ec47e0abf2ae7e55684950490796952"
+    },
+    "XSkid_W1.fault": {
+      "edges": 400,
+      "first_difference": [
+        2,
+        "after",
+        "data_out",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": [
+          2,
+          "after",
+          "data_out",
+          1,
+          0
+        ],
+        "rtlil": [
+          2,
+          "after",
+          "data_out",
+          1,
+          0
+        ],
+        "sv": [
+          2,
+          "after",
+          "data_out",
+          1,
+          0
+        ],
+        "v": [
+          2,
+          "after",
+          "data_out",
+          1,
+          0
+        ]
+      },
+      "orc": "detected",
+      "project": "9996fd5a67a97354028d1b2e501c5bb543c7e33409d2362b51fcf4af25365d14",
+      "vectors": "f3b7bc1d4386c86ee652875bd79bfd0bc14eb9c0f42604f4bed4834590eed35a"
+    },
+    "XSkid_W1.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 2,
+          "ready_depth": null
+        },
+        "rtlil": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 2,
+          "ready_depth": null
+        },
+        "sv": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 2,
+          "ready_depth": null
+        },
+        "v": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 2,
+          "ready_depth": null
+        }
+      },
+      "orc": "passed",
+      "project": "3d31de0ce268fc47f272352a8a49e8fd27ab8fc54ec9dc3a2725ef360b8d384f",
+      "vectors": "f3b7bc1d4386c86ee652875bd79bfd0bc14eb9c0f42604f4bed4834590eed35a"
+    },
+    "XSkid_W13.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 32,
+          "depth": 3,
+          "flops": 14,
+          "ready_depth": null
+        },
+        "rtlil": {
+          "combinational": 32,
+          "depth": 3,
+          "flops": 14,
+          "ready_depth": null
+        },
+        "sv": {
+          "combinational": 32,
+          "depth": 3,
+          "flops": 14,
+          "ready_depth": null
+        },
+        "v": {
+          "combinational": 32,
+          "depth": 3,
+          "flops": 14,
+          "ready_depth": null
+        }
+      },
+      "orc": "passed",
+      "project": "9285782abe4377ed86e59752ef49218fea57007b87b9aa6b7aa7f769b4459dab",
+      "vectors": "15c3d63e9497bd0e09a9a54dcf4421a6cb8528723824b7c1d966bce63701eefe"
+    },
+    "XSyncFifo_W17_D5.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 256,
+          "depth": 11,
+          "flops": 111,
+          "ready_depth": 1
+        },
+        "rtlil": {
+          "combinational": 246,
+          "depth": 12,
+          "flops": 111,
+          "ready_depth": 1
+        },
+        "sv": {
+          "combinational": 196,
+          "depth": 11,
+          "flops": 111,
+          "ready_depth": 1
+        },
+        "v": {
+          "combinational": 196,
+          "depth": 11,
+          "flops": 111,
+          "ready_depth": 1
+        }
+      },
+      "orc": "memory_rejected",
+      "project": "fd173c3309a11ce1786e763af722d1d3c08b93b0365ee45fe3a341aacc408f69",
+      "vectors": "1a6acf1c0ca664a3032c8a78670a4f7257b5ce8d3d4c2afb08d0e9663fe28e3d"
+    },
+    "XSyncFifo_W1_D1.fault": {
+      "edges": 400,
+      "first_difference": [
+        2,
+        "after",
+        "data_out",
+        1,
+        null
+      ],
+      "hardware": {
+        "gates": [
+          2,
+          "after",
+          "data_out",
+          1,
+          null
+        ],
+        "rtlil": [
+          2,
+          "after",
+          "data_out",
+          1,
+          null
+        ],
+        "sv": [
+          2,
+          "after",
+          "data_out",
+          1,
+          null
+        ],
+        "v": [
+          2,
+          "after",
+          "data_out",
+          1,
+          null
+        ]
+      },
+      "orc": "memory_rejected",
+      "project": "a2a310733c6ebb148ecea732c51b91ff645b2f05d68daf685684df9d79f5e71e",
+      "vectors": "cbd7ea9479ea11a2b930127f9f310eccfb21663da478e536fbd8cf458527fec0"
+    },
+    "XSyncFifo_W1_D1.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 19,
+          "depth": 8,
+          "flops": 4,
+          "ready_depth": 1
+        },
+        "rtlil": {
+          "combinational": 19,
+          "depth": 8,
+          "flops": 4,
+          "ready_depth": 1
+        },
+        "sv": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 4,
+          "ready_depth": 1
+        },
+        "v": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 4,
+          "ready_depth": 1
+        }
+      },
+      "orc": "memory_rejected",
+      "project": "495d74b72f5d4355c79359d380bf322a48116ef466e841d39a87283dd18110a6",
+      "vectors": "cbd7ea9479ea11a2b930127f9f310eccfb21663da478e536fbd8cf458527fec0"
+    },
+    "XSyncFifo_W8_D2.library": {
+      "edges": 400,
+      "hardware": {
+        "gates": {
+          "combinational": 73,
+          "depth": 9,
+          "flops": 28,
+          "ready_depth": 1
+        },
+        "rtlil": {
+          "combinational": 74,
+          "depth": 9,
+          "flops": 28,
+          "ready_depth": 1
+        },
+        "sv": {
+          "combinational": 51,
+          "depth": 8,
+          "flops": 28,
+          "ready_depth": 1
+        },
+        "v": {
+          "combinational": 51,
+          "depth": 8,
+          "flops": 28,
+          "ready_depth": 1
+        }
+      },
+      "orc": "memory_rejected",
+      "project": "e7a72c92831da5e76536cec33aab5d8f05ad0b7df953e4e0ecd43a8358bd885c",
+      "vectors": "f8cb15159be8c0e49ffaba71f777a1654eb5d679a9f615dcad61f14f8027d371"
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
