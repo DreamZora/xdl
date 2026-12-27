@@ -73,3 +73,15 @@ class EarlyMcu(unittest.TestCase):
         self.d["generators"]["half"]["wires"]["CLKI"] = [0]
         with self.assertRaisesRegex(ValueError, "clock parent"):
             summarize(self.d, "mcu")
+
+    def test_only_seed_changes_between_runs(self):
+        original = verify(HERE/"before-reset/seed41", "mcu")
+        second = verify(HERE/"before-reset/seed67", "mcu", 67)
+        expected = original["tools"]
+        args = expected["pnr"]
+        args[args.index("--seed")+1] = "67"
+        self.assertEqual(expected, second["tools"])
+        self.assertEqual(original["hashes"]["mapped.json"], second["hashes"]["mapped.json"])
+        self.assertEqual(original["images"], second["images"])
+        self.assertEqual(original["simulation"], second["simulation"])
+        self.assertNotEqual(original["hashes"]["physical.json"], second["hashes"]["physical.json"])

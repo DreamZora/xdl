@@ -1,0 +1,55 @@
+# R8 两种器件的实证与 MCU 布线
+
+本轮用 ECP5 实现 [R8Top](../examples/r8/R8Top.xdl) 的完整 handoff 配置。**实板验收本轮跳过**。当前没有板卡，后续还要核对板卡版本、供电、复位与管脚接线，并在指定设备上测串口、GPIO、电气状态和重启。以下证据只覆盖工具处理的设计和数字模型。
+
+## 板级边界
+
+[预登记](../experiments/r8/board/protocol.md)采用 [ULX3S v2.x 和 v3.0.x 管脚表](https://github.com/emard/ulx3s/blob/master/doc/constraints/ulx3s_v20.lpf)，目标模型为 LFE5U-85F-6CABGA381。9a [目标选择](../examples/r8/board/target.toml)锁住器件数据库、[原语包](../examples/r8/board/cells.toml)和工具。20 个 XDL 定义、23 个实例含顶层。CODE 和 DATA 各 1 KiB，无调试扫描。生成器、固件和板级测试的输入摘要一起核对。
+
+- [封装层](../examples/r8/board/board.sv)把 G2 的 25 MHz 接到 sys_clk。CLKDIVF 二分频得到 io_clk，两个域同源。nextpnr 从[引脚约束](../examples/r8/board/board.lpf)推导 12.5 MHz。逐位检查 DCCA 与 CLKDIVF 连接，核对两个域均符合 [XDL 周期](../examples/r8/board/board.xdlt)，按每个触发器的时钟连接统计覆盖。
+- 复位 D6 低有效，向 L4 发送 500 kbit/s 8N1。B11 双向引脚由 TRELLIS_IO 接收、驱动和三态控制，本工程选择弱下拉。B2、C2、C1 分别输出完成、故障和看门狗状态。引脚仿真用 tri0 表示无外部驱动时的数据。另在无下拉的独立模型验证高阻、外部输入、内部驱动、争用及恢复，共 7 项。
+- [测试台](../experiments/r8/board/pins.sv)在系统时钟运行中释放复位，直接按发送位中心解码 52 38 0a，检查无额外发送、无未知位、看门狗单拍、GPIO 先高后释放及完成标志。分频器使用本测试的理想二分频行为模型，I/O 用 Yosys ECP5 单元模型。SV 和映射 JSON 重新导出的网表分别运行。另有[四路外部引脚验证](../experiments/r8/hardware/README.md)。
+- 同域裕量按实际要求周期减去路径各段之和，并与工具上限频率和日志交叉核对。另存两个域互通和四组输入输出的最大延迟，不对其推算裕量。未做保持、多角、恢复移除、亚稳态和板级 I/O 预算签核。Trellis 文本配置记录了器件及布线，未生成可烧录位流。
+
+## 换器件对照
+
+将[阶段 11](stage-11.md)的名义 UART 切换到 ECP5。保持 XDL 与 40 ns 约束相同，包含源码注释的 SV 也逐字节相同。ECP5 使用独立 13 脚封装约束，结果与整机的 7 脚配置分开。见[原始对照](../experiments/r8/board/uart.json)。
+
+| 目标 | 时序单元 | 物理资源 | 寄存器最长时间 | 裕量 | 来源 |
+| --- | ---: | --- | ---: | ---: | --- |
+| iCE40 HX1K | 36 FF | 57 LC | 6,423 ps | +33,577 ps | phase[1] 到 queue.front[3] |
+| ECP5 85F | 36 FF | 67 COMB | 4,682 ps | +35,318 ps | phase[4] 到 queue.front[2] |
+
+两组起点均在 [UartTx 第 12 行](../examples/uart/UartTx.xdl#L12)，终点在 [Fifo2 第 8 行](../examples/fifo2/next.xdl#L8)。各自按映射后的实际单元和同一源对象回查。不同架构的 LC、COMB 打包口径不同。这组数据只说明单个设计在固定器件、速度模型和种子下的差异。
+
+## 同一网表的布局敏感性
+
+下面两项是**复位修复前的历史数据**。旧输出在异步复位断言和上升沿重合时可能额外写入 RAM。此处的固件同时通过封装层与器件网表仿真，每条 6,715 拍，GPIO 驱高 16 拍，看门狗只触发一拍。这条正向轨迹未覆盖复位与写入同沿的反例。
+
+| 历史种子 | 系统布局预估 MHz | 布线后 MHz | 系统延迟与裕量 ps | 外设延迟与裕量 ps |
+| --- | ---: | ---: | ---: | ---: |
+| [41](../experiments/r8/board/before-reset/seed41/mcu.json) | 24.57 | 33.750 | 29,630 / +10,370 | 5,309 / +74,691 |
+| [67](../experiments/r8/board/before-reset/seed67/mcu.json) | 20.66 | 29.712 | 33,656 / +6,344 | 5,400 / +74,600 |
+
+仅更换布线种子，两次均沿用同一 mapped.json。系统最大路径延迟相差 4,026 ps，其中互连从 23,023 变为 27,311 ps，单元部分略降。布局估算都低于 25 MHz，实际布线达到要求。预估不能替代布线。两次均使用 14,435 COMB、3,062 FF、514 RAMW、1 CLKDIVF、2 DCCA、7 I/O。
+
+## 离线复核与重跑
+
+从仓库根运行，下列离线命令需要 Python 3.11+。压缩证据包含完整关键路径报告、SV、源映射、实际引脚、时钟连线与资源投影。大型映射网表、物理网表和配置文件保留 SHA-256，需重跑工具才能复查完整网络。
+
+```sh
+python3 -m unittest discover -s experiments/r8/board -t .
+python3 -m experiments.r8.board --case uart --check
+python3 -m experiments.r8.board --case mcu --check experiments/r8/board/before-reset/seed41
+python3 -m experiments.r8.board --case mcu --seed 67 --check experiments/r8/board/before-reset/seed67
+```
+
+工具需要 Yosys 和 yosys-abc 0.52、Icarus 12.0、nextpnr-ecp5 与 chipdb 0.9-3。Yosys 模型及 ECP5 数据库摘要由包固定。系统装在 /usr 时无需额外配置。若沿用[阶段 11](stage-11.md)的本地解包环境，另把 nextpnr-ecp5 及 nextpnr-ecp5-chipdb 解包到 target/r8-tools，并设置下列环境。bwrap 只在该子进程的视图中提供固定路径的数据库。
+
+```sh
+export XDL_ECP_ROOT="$PWD/target/r8-tools/usr"
+export PATH="$XDL_ECP_ROOT/bin:$PATH"
+cargo build --release --locked --bin xdl --target-dir target/r8
+python3 -m experiments.r8.board --compiler target/r8/release/xdl --out target/r8/board
+python3 -m experiments.r8.board --check target/r8/board
+```
