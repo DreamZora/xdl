@@ -1,0 +1,7 @@
+version = 1
+top = "Join"
+source = "Join.xdl"
+libs = ["Crc8Byte.xdl"]
+
+[images]
+OLD = "old.hex"

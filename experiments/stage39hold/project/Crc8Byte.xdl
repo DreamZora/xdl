@@ -1,0 +1,14 @@
+module Crc8Byte(in prior: uint[8], in octet: uint[8], out result: uint[8]) {
+    const POLY = 7
+    let zeros = prior & 0
+    let zero = bit_at(zeros, 0)
+    let a = prior ^ octet
+    let b = cat(slice(a, 6, 0), zero) ^ (bit_at(a, 7) ? POLY : zeros)
+    let c = cat(slice(b, 6, 0), zero) ^ (bit_at(b, 7) ? POLY : zeros)
+    let d = cat(slice(c, 6, 0), zero) ^ (bit_at(c, 7) ? POLY : zeros)
+    let e = cat(slice(d, 6, 0), zero) ^ (bit_at(d, 7) ? POLY : zeros)
+    let f = cat(slice(e, 6, 0), zero) ^ (bit_at(e, 7) ? POLY : zeros)
+    let g = cat(slice(f, 6, 0), zero) ^ (bit_at(f, 7) ? POLY : zeros)
+    let h = cat(slice(g, 6, 0), zero) ^ (bit_at(g, 7) ? POLY : zeros)
+    drive result = cat(slice(h, 6, 0), zero) ^ (bit_at(h, 7) ? POLY : zeros)
+}

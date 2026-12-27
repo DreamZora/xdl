@@ -1,0 +1,47 @@
+module Join(
+    in clk: clock, in rst: bit, in valid: bit, in cancel: bit,
+    in slot: uint[4], in upper: bit, in octet: uint[8],
+    out emit_valid: bit, out label: uint[4], out payload: uint[16], out check: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg low_seen: uint[16] = 0
+        reg high_seen: uint[16] = 0
+        reg assembled: bit = 0
+        reg tag: uint[4] = 0
+        reg finished: bit = 0
+        reg channel_id: uint[4] = 0
+        reg word_out: uint[16] = 0
+        reg checksum: uint[8] = 0
+        ram fragments: uint[16] depth 16 init OLD
+
+        let a = cat(cat(slot == 3, slot == 2), cat(slot == 1, slot == 0))
+        let b = cat(cat(slot == 7, slot == 6), cat(slot == 5, slot == 4))
+        let c = cat(cat(slot == 11, slot == 10), cat(slot == 9, slot == 8))
+        let d = cat(cat(slot == 15, slot == 14), cat(slot == 13, slot == 12))
+        let here = cat(cat(d, c), cat(b, a))
+        let take = valid & !cancel
+        let complete = take & (((upper ? low_seen : high_seen) & here) != 0)
+        let clear = complete | cancel
+        let other = here ^ 65535
+
+        port joined = read_new(fragments, slot, complete)
+
+        // The byte received on the completion edge participates in the word and checksum.
+        inst first = Crc8Byte(prior = 0, octet = slice(joined, 15, 8))
+        inst second = Crc8Byte(prior = first.result, octet = slice(joined, 7, 0))
+
+        write fragments(slot, cat(octet, octet), take, upper ? 65280 : 255)
+        next low_seen = clear ? low_seen & other : (take & !upper ? low_seen | here : low_seen)
+        next high_seen = clear ? high_seen & other : (take & upper ? high_seen | here : high_seen)
+        next assembled = complete
+        next tag = slot
+        next finished = assembled
+        next channel_id = assembled ? tag : 0
+        next word_out = assembled ? joined : 0
+        next checksum = assembled ? second.result : 0
+        drive emit_valid = finished
+        drive label = channel_id
+        drive payload = word_out
+        drive check = checksum
+    }
+}
