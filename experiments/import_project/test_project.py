@@ -70,6 +70,27 @@ class ImportBuilds(DesignCase):
         top.write_text("// Caller edits are not dependencies\n" + top.read_text())
         self.compare({"@root"}, locked=True)
 
+    def test_sibling_library_switch_and_implicit_samples(self):
+        directory = shutil.copytree(REFERENCE.parent / "imports", self.work / "examples/imports")
+        stdlib = REFERENCE.parents[1] / "stdlib"
+        shutil.copytree(stdlib / "trial", self.work / "stdlib/trial")
+        shutil.copyfile(stdlib / "trial.xdl", self.work / "stdlib/trial.xdl")
+        self.path = directory / "xdl.toml"
+        for name, count in [("Widen", 4), ("AlarmPanel", 8), ("AudioMeter", 10), ("Widen", 4)]:
+            with self.subTest(name=name):
+                self.path.write_text(f'version=1\ntop="{name}"\nsource="{name}.xdl"\n'
+                                     f'[tests]\nshort="{name}.jsonl"\n')
+                revisiting = name == "Widen" and (directory / "xdl.lock").exists()
+                result = self.compare(set() if revisiting else {"@root"}, write_lock=True)
+                self.assertEqual(result.report["units"]["@root"]["traces"]["short"]["samples"], count)
+                lock = json.loads((directory / "xdl.lock").read_bytes())
+                self.assertIn("../../stdlib/trial.xdl", lock["imports"])
+                if name == "AudioMeter":
+                    definitions = result.artifacts["ir"]["definitions"]
+                    modules = {v["module"] for v in definitions.values()}
+                    self.assertIn("Samples$$Channel", modules)
+                    self.assertIn("Alerts$$Channel", modules)
+
     def test_implicit_and_explicit_invalidation(self):
         self.lock.unlink()
         original = self.compare({"@root"})
