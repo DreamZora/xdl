@@ -442,7 +442,7 @@ impl<'a> Parser<'a> {
         while matches!(self.here().text, "let" | "inst" | "port") {
             let keyword = self.take();
             let name = self.binding_name(false)?;
-            #[cfg(feature = "experimental-local-types")]
+            #[cfg(feature = "local-types")]
             if keyword.text == "let" && self.eat(":") {
                 let ty = self.ty(false)?;
                 self.need("=")?;

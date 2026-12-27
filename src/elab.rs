@@ -255,7 +255,7 @@ impl Builder {
                     for binding in &block.bindings {
                         let name = match binding {
                             Binding::Let(name, _) => name,
-                            #[cfg(feature = "experimental-local-types")]
+                            #[cfg(feature = "local-types")]
                             Binding::TypedLet(name, ..) => name,
                             Binding::Read(read) => &read.name,
                             Binding::Instance(_) => continue,
@@ -275,7 +275,7 @@ impl Builder {
                         let bind = self.expr(expr, None)?.node(expr.at)?;
                         self.signal(name, self.design.nodes[bind].ty, Role::Let { bind })?;
                     }
-                    #[cfg(feature = "experimental-local-types")]
+                    #[cfg(feature = "local-types")]
                     Binding::TypedLet(name, annotation, expr) => {
                         let ty = self.ty(annotation)?;
                         let bind = self.operand(expr, ty)?;

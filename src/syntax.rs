@@ -138,7 +138,7 @@ pub struct WritePort {
 #[derive(Debug)]
 pub enum Binding {
     Let(Name, Expr),
-    #[cfg(feature = "experimental-local-types")]
+    #[cfg(feature = "local-types")]
     TypedLet(Name, Type, Expr),
     Instance(Instance),
     Read(ReadPort),

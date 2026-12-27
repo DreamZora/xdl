@@ -5,9 +5,12 @@ edition = "2021"
 publish = false
 
 [features]
+default = ["local-types"]
+local-types = []
 profile-replay = []
 llvm-orc = []
-experimental-local-types = []
+# Compatibility with the isolated pre-adoption builds.
+experimental-local-types = ["local-types"]
 experimental-ram-forwarding = []
 experimental-rtlil-forwarding = []
 

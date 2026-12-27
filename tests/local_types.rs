@@ -116,16 +116,16 @@ fn suffixes_are_not_part_of_local_types() {
     }
 }
 
-#[cfg(not(feature = "experimental-local-types"))]
+#[cfg(not(feature = "local-types"))]
 #[test]
-fn default_front_end_still_stops_at_the_colon() {
+fn legacy_front_end_still_stops_at_the_colon() {
     for annotation in ["uint[W]", "bit"] {
         rejected(&module(&format!("v: {annotation} = 0")), "E_SYNTAX", ":");
     }
 }
 
-#[cfg(feature = "experimental-local-types")]
-mod experimental {
+#[cfg(feature = "local-types")]
+mod annotations {
     use super::*;
     use std::collections::BTreeMap;
     use xdl::{
