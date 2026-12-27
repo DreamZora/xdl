@@ -78,7 +78,7 @@ def origin(name, data, work):
     endpoint = data["endpoints"][name]
     rtl = data["sv"].splitlines()
     matches = []
-    for net, alias in endpoint["aliases"].items():
+    for net, alias in (endpoint.get("prior", {}) | endpoint["aliases"]).items():
         local = net.removeprefix("mcu.") if top == "R8Top" else net
         parent, _, sig = (top+"."+local).rpartition(".")
         if parent not in mapping["paths"]:
@@ -98,7 +98,7 @@ def origin(name, data, work):
         matches.append(dict(instance=parent, signal=sig, bit=bit, file=unit["source"],
                             line=at["line"], sv_line=sv["line"]))
     if matches:
-        return dict(bel=endpoint["bel"], registers=matches)
+        return dict(bel=endpoint["bel"], registers=sorted(matches, key=lambda r: (r["instance"], r["signal"])))
     # Yosys can drop all names attached to Q. Retain the generating process.
     match = re.fullmatch(r"(?:design|uart)\.sv:(\d+)\.\d+-\d+\.\d+", endpoint["source"])
     if not match:
@@ -225,6 +225,9 @@ def summarize(data, case, seed=41):
             raise ValueError("source, timing or SV mismatch")
         if mcu:
             project = data["project"]
+            if (data["trace"]["debug.json"] != data["hashes"]["mapped.json"]
+                    or any(not item["raw"] for item in data["endpoints"].values())):
+                raise ValueError("diagnostic mapping does not match routed design")
             if (mapping["sources"] != project["sources"] or project["cache"] != "handoff" or project["debug"]
                     or project["clocks_hz"] != RATE[case] or project["uart_div"] != 25
                     or mapping["images"] != {k: v["sha256"] for k, v in project["images"].items()}

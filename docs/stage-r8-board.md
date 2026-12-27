@@ -22,6 +22,12 @@
 
 两组起点均在 [UartTx 第 12 行](../examples/uart/UartTx.xdl#L12)，终点在 [Fifo2 第 8 行](../examples/fifo2/next.xdl#L8)。各自按映射后的实际单元和同一源对象回查。不同架构的 LC、COMB 打包口径不同。这组数据只说明单个设计在固定器件、速度模型和种子下的差异。
 
+## 从物理单元找回寄存器
+
+本例中 ABC9 会消掉关键寄存器 Q 的原始别名，物理单元名可能长达数百字符。一个 always 块又可能对应多个寄存器，CacheLine 还有四个实例。仅靠最后的名称或整段代码位置会产生歧义。
+
+[复核代码](../experiments/r8/board/trace.py)先在 FF 映射后、查找表映射前记录 Q 位与网名。第二次诊断综合启用 [Yosys autoname 调试日志](https://github.com/YosysHQ/yosys/blob/v0.52/passes/cmds/autoname.cc)，恢复内部 FF 号到最终单元名的映射。诊断综合必须与实际布线用的 mapped.json 逐字节相同，再核对 FF 类型、源区间、Q 位、SV 声明、XDL 角色和实例。归档只保留被查询端点和两份中间产物的摘要。无法恢复位号时单列进程和候选实例。
+
 ## 同一网表的布局敏感性
 
 下面两项是**复位修复前的历史数据**。旧输出在异步复位断言和上升沿重合时可能额外写入 RAM。此处的固件同时通过封装层与器件网表仿真，每条 6,715 拍，GPIO 驱高 16 拍，看门狗只触发一拍。这条正向轨迹未覆盖复位与写入同沿的反例。
@@ -32,6 +38,8 @@
 | [67](../experiments/r8/board/before-reset/seed67/mcu.json) | 20.66 | 29.712 | 33,656 / +6,344 | 5,400 / +74,600 |
 
 仅更换布线种子，两次均沿用同一 mapped.json。系统最大路径延迟相差 4,026 ps，其中互连从 23,023 变为 27,311 ps，单元部分略降。布局估算都低于 25 MHz，实际布线达到要求。预估不能替代布线。两次均使用 14,435 COMB、3,062 FF、514 RAMW、1 CLKDIVF、2 DCCA、7 I/O。
+
+种子 41 的系统路径从 R8Top.machine.cpu.instruction[23] 到 R8Top.machine.cache.d0.word1[17]，对应生成工程 PipeCore32.xdl 第 30 行和 CacheLine.xdl 第 14 行。种子 67 由 instruction[21] 到同一个 d0 的 word2[10]，终点改为第 15 行。
 
 ## 离线复核与重跑
 

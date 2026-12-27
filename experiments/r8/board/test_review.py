@@ -85,3 +85,12 @@ class EarlyMcu(unittest.TestCase):
         self.assertEqual(original["images"], second["images"])
         self.assertEqual(original["simulation"], second["simulation"])
         self.assertNotEqual(original["hashes"]["physical.json"], second["hashes"]["physical.json"])
+
+    def test_precise_pre_abc_register(self):
+        clock = summarize(self.d, "mcu")["clocks"]["sys_clk"]
+        reg, = clock["end"]["registers"]
+        self.assertEqual((reg["instance"], reg["signal"], reg["bit"]),
+                         ("R8Top.machine.cache.d0", "word1", 17))
+        self.d["trace"]["debug.json"] = "0"*64
+        with self.assertRaisesRegex(ValueError, "diagnostic mapping"):
+            summarize(self.d, "mcu")

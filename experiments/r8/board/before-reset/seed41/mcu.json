@@ -6,14 +6,16 @@
       "delay_ps": 5309,
       "end": {
         "bel": "X6/Y23/SLICEA.FF0",
-        "process": {
-          "file": "Fifo2.xdl",
-          "line": 5,
-          "possible_instances": [
-            "R8Top.transmitter.queue"
-          ],
-          "sv_line": 2661
-        }
+        "registers": [
+          {
+            "bit": 0,
+            "file": "Fifo2.xdl",
+            "instance": "R8Top.transmitter.queue",
+            "line": 9,
+            "signal": "front",
+            "sv_line": 2650
+          }
+        ]
       },
       "fmax_mhz": 188.359,
       "placed_mhz": 165.29,
@@ -23,14 +25,16 @@
       "slack_ps": 74691,
       "start": {
         "bel": "X3/Y23/SLICEB.FF1",
-        "process": {
-          "file": "UartTx.xdl",
-          "line": 9,
-          "possible_instances": [
-            "R8Top.transmitter"
-          ],
-          "sv_line": 2700
-        }
+        "registers": [
+          {
+            "bit": 3,
+            "file": "UartTx.xdl",
+            "instance": "R8Top.transmitter",
+            "line": 13,
+            "signal": "phase",
+            "sv_line": 2685
+          }
+        ]
       },
       "wire_ps": 3419
     },
@@ -39,17 +43,16 @@
       "delay_ps": 29630,
       "end": {
         "bel": "X57/Y27/SLICED.FF1",
-        "process": {
-          "file": "CacheLine.xdl",
-          "line": 8,
-          "possible_instances": [
-            "R8Top.machine.cache.d0",
-            "R8Top.machine.cache.d1",
-            "R8Top.machine.cache.i0",
-            "R8Top.machine.cache.i1"
-          ],
-          "sv_line": 607
-        }
+        "registers": [
+          {
+            "bit": 17,
+            "file": "CacheLine.xdl",
+            "instance": "R8Top.machine.cache.d0",
+            "line": 14,
+            "signal": "word1",
+            "sv_line": 600
+          }
+        ]
       },
       "fmax_mhz": 33.75,
       "placed_mhz": 24.57,
@@ -59,20 +62,22 @@
       "slack_ps": 10370,
       "start": {
         "bel": "X11/Y31/SLICEA.FF0",
-        "process": {
-          "file": "PipeCore32.xdl",
-          "line": 26,
-          "possible_instances": [
-            "R8Top.machine.cpu"
-          ],
-          "sv_line": 551
-        }
+        "registers": [
+          {
+            "bit": 23,
+            "file": "PipeCore32.xdl",
+            "instance": "R8Top.machine.cpu",
+            "line": 30,
+            "signal": "instruction",
+            "sv_line": 418
+          }
+        ]
       },
       "wire_ps": 23023
     }
   },
   "definitions": 20,
-  "evidence_sha256": "c4e6e3aafe725a7597a8bcdecf213b0704a1a0549fad18f1ca113c1ddbc47871",
+  "evidence_sha256": "625a2a9b9548af6c53f286986a80ba5df2cdca294f659ed32faaaa93eecaf643",
   "hashes": {
     "device.cfg": "b8280cee5c9ac79af355b8ef51cc906da28b7a6f8451865f7a8f1139afcbf34f",
     "mapped.json": "2348cd448e008880c6162e3e1a39fb9033ba49faf9178cd2f91d4f997b0ad689",

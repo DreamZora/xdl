@@ -113,6 +113,7 @@ def run_tool(work, log, command):
 
 def flow(base, case, compiler, seed=41):
     from .review import collect
+    from .trace import attach, trace_synthesis
     work, args, data = inputs(base, case)
     model, runner, pnr, ids = setup(work, data["target"])
     data["tools"] = ids
@@ -133,13 +134,17 @@ def flow(base, case, compiler, seed=41):
     elif seed != 41:
         raise ValueError("only the registered MCU seed comparison is allowed")
     ids["pnr"] = pnr
-    with ThreadPoolExecutor(max_workers=1) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         if case == "mcu":
             sim = pool.submit(simulate_mapped, work, model)
+            trace = pool.submit(trace_synthesis, work)
         data["route"] = run_tool(work, "run.log", runner + pnr)
         if case == "mcu":
             data["simulation"]["mapped"] = sim.result()
         evidence = collect(data, work, mapping)
+        if case == "mcu":
+            trace.result()
+            attach(work, evidence)
     if file_hash(compiler) != ids["compiler"]:
         raise ValueError("compiler changed while building")
     return evidence
