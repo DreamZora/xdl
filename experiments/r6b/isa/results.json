@@ -643,6 +643,212 @@
       "poison_discarded": false,
       "request_wait": 0,
       "response_wait": 32
+    },
+    "wait21": {
+      "IrqCore32": {
+        "children": 6,
+        "engines": [
+          "interpreter",
+          "orc"
+        ],
+        "observations": {
+          "cycles": {
+            "coverage": 1868,
+            "kernel": 2454,
+            "random_2026": 3086,
+            "random_32": 3112,
+            "random_65537": 3138
+          },
+          "firmware": {
+            "commits": 451,
+            "cycles": 13658,
+            "data": 84,
+            "discarded": 0,
+            "discarded_errors": 0,
+            "fetches": 451,
+            "held_offers": 0,
+            "overlaps": 0,
+            "traps": 0
+          },
+          "stops": {
+            "commits": 25,
+            "cycles": 1416,
+            "data": 4,
+            "discarded": 0,
+            "discarded_errors": 0,
+            "fetches": 51,
+            "held_offers": 0,
+            "overlaps": 0,
+            "traps": 26
+          }
+        },
+        "samples": 15105,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "vectors_sha256": "f61420faa9cb9037a682de5899a5a4b2b6df9c27ecd96779a9ec8e39030ca06a"
+      },
+      "PipeCore32": {
+        "children": 6,
+        "engines": [
+          "interpreter",
+          "orc"
+        ],
+        "observations": {
+          "cycles": {
+            "coverage": 1989,
+            "kernel": 2659,
+            "random_2026": 2987,
+            "random_32": 2987,
+            "random_65537": 2987
+          },
+          "firmware": {
+            "commits": 451,
+            "cycles": 13609,
+            "data": 84,
+            "discarded": 53,
+            "discarded_errors": 0,
+            "fetches": 504,
+            "held_offers": 0,
+            "overlaps": 366,
+            "traps": 0
+          },
+          "stops": {
+            "commits": 25,
+            "cycles": 1337,
+            "data": 4,
+            "discarded": 1,
+            "discarded_errors": 0,
+            "fetches": 52,
+            "held_offers": 0,
+            "overlaps": 23,
+            "traps": 26
+          }
+        },
+        "samples": 14977,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "vectors_sha256": "58c2542c2ebe9af7997b8d31da8b2380d54a225bd04ac57ed1cca8af6d8185a1"
+      },
+      "poison_discarded": false,
+      "request_wait": 0,
+      "response_wait": 21
+    },
+    "wait22": {
+      "IrqCore32": {
+        "children": 6,
+        "engines": [
+          "interpreter",
+          "orc"
+        ],
+        "observations": {
+          "cycles": {
+            "coverage": 1941,
+            "kernel": 2550,
+            "random_2026": 3207,
+            "random_32": 3234,
+            "random_65537": 3261
+          },
+          "firmware": {
+            "commits": 451,
+            "cycles": 14193,
+            "data": 84,
+            "discarded": 0,
+            "discarded_errors": 0,
+            "fetches": 451,
+            "held_offers": 0,
+            "overlaps": 0,
+            "traps": 0
+          },
+          "stops": {
+            "commits": 25,
+            "cycles": 1471,
+            "data": 4,
+            "discarded": 0,
+            "discarded_errors": 0,
+            "fetches": 51,
+            "held_offers": 0,
+            "overlaps": 0,
+            "traps": 26
+          }
+        },
+        "samples": 15695,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "vectors_sha256": "e71c2b3f7aa1f8c91a46d44d66c17844ecb43bdb8bbc0359693701adfa619014"
+      },
+      "PipeCore32": {
+        "children": 6,
+        "engines": [
+          "interpreter",
+          "orc"
+        ],
+        "observations": {
+          "cycles": {
+            "coverage": 2075,
+            "kernel": 2774,
+            "random_2026": 3116,
+            "random_32": 3116,
+            "random_65537": 3116
+          },
+          "firmware": {
+            "commits": 451,
+            "cycles": 14197,
+            "data": 84,
+            "discarded": 53,
+            "discarded_errors": 0,
+            "fetches": 504,
+            "held_offers": 0,
+            "overlaps": 366,
+            "traps": 0
+          },
+          "stops": {
+            "commits": 25,
+            "cycles": 1393,
+            "data": 4,
+            "discarded": 1,
+            "discarded_errors": 0,
+            "fetches": 52,
+            "held_offers": 0,
+            "overlaps": 23,
+            "traps": 26
+          }
+        },
+        "samples": 15621,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "vectors_sha256": "c6cd7ed9bfd9b84af0ea4a59e4daf3f0fcf7ba08521510781a430f4828a1cb34"
+      },
+      "poison_discarded": false,
+      "request_wait": 0,
+      "response_wait": 22
     }
   },
   "stops": [
