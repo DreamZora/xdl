@@ -405,6 +405,13 @@ impl<'a> Parser<'a> {
         while matches!(self.here().text, "let" | "inst" | "port") {
             let keyword = self.take();
             let name = self.binding_name(false)?;
+            #[cfg(feature = "experimental-local-types")]
+            if keyword.text == "let" && self.eat(":") {
+                let ty = self.data_type()?;
+                self.need("=")?;
+                bindings.push(Binding::TypedLet(name, ty, self.expr()?));
+                continue;
+            }
             self.need("=")?;
             if keyword.text == "let" {
                 bindings.push(Binding::Let(name, self.expr()?));

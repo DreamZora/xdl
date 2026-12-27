@@ -205,11 +205,6 @@ impl<'a> Ports<'a> {
 }
 
 impl Builder {
-    fn operand(&mut self, expr: &Expr, ty: Type) -> Result<Id> {
-        let value = self.expr(expr, Some(ty))?;
-        self.fit(value, ty, expr.at)
-    }
-
     fn load_image(&self, name: &Name, width: usize, depth: usize) -> Result<Arc<[BigUint]>> {
         // Bound both the canonical byte stream (including zero padding)
         // and the per-word headers, even for a file made entirely of zeros.

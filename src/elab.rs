@@ -255,6 +255,8 @@ impl Builder {
                     for binding in &block.bindings {
                         let name = match binding {
                             Binding::Let(name, _) => name,
+                            #[cfg(feature = "experimental-local-types")]
+                            Binding::TypedLet(name, ..) => name,
                             Binding::Read(read) => &read.name,
                             Binding::Instance(_) => continue,
                         };
@@ -272,6 +274,12 @@ impl Builder {
                     Binding::Let(name, expr) => {
                         let bind = self.expr(expr, None)?.node(expr.at)?;
                         self.signal(name, self.design.nodes[bind].ty, Role::Let { bind })?;
+                    }
+                    #[cfg(feature = "experimental-local-types")]
+                    Binding::TypedLet(name, annotation, expr) => {
+                        let ty = self.ty(annotation)?;
+                        let bind = self.operand(expr, ty)?;
+                        self.signal(name, ty, Role::Let { bind })?;
                     }
                     Binding::Read(read) => memories.read(self, read)?,
                     Binding::Instance(call) => {
@@ -332,6 +340,13 @@ impl Builder {
         Ok(())
     }
 
+    // An explicit destination types unsized constants and mux branches. The
+    // result of a hardware expression must still match that type exactly.
+    fn operand(&mut self, expr: &Expr, ty: Type) -> Result<Id> {
+        let value = self.expr(expr, Some(ty))?;
+        self.fit(value, ty, expr.at)
+    }
+
     fn assign(&mut self, name: &Name, expr: &Expr, register: bool) -> Result<()> {
         let expected = if register { "register" } else { "output" };
         let wrong = || {
@@ -362,9 +377,7 @@ impl Builder {
             )
             .related(&self.design.source, previous));
         }
-        let ty = s.ty;
-        let value = self.expr(expr, Some(ty))?;
-        let id = self.fit(value, ty, expr.at)?;
+        let id = self.operand(expr, s.ty)?;
         match &mut self.design.signals[i].role {
             Role::Reg { next, .. } => *next = id,
             Role::Output { drive } => *drive = id,
