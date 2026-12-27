@@ -1,0 +1,363 @@
+{
+  "compiler": "f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb",
+  "projects": {
+    "AudioMeter": {
+      "entry": "examples/imports/AudioMeter.xdl",
+      "expected": {
+        "hardware": {
+          "gates": "4254a15e9bf12fd9f715c4fedfb6f4648c46716c0524ad83d99347c0e75ca3af",
+          "rtlil": "25d86d6a23fada96c0d090951e74d6600d5cf6c5447fd1691e3cccf1aa38a128",
+          "sv": "15ad81abc0b9880aaf2bf8f41fa4001ba05045020780a2fd57712a4a11a944ac",
+          "v": "88ab20c259707ebfcaeedc562d84ef4e6959347b2bb22f26e48ec2b5ad101a6c"
+        },
+        "pins": "51018b712049231ba991434632a79d035c12a42151bd424bed35841ec47c12fe",
+        "samples": 268
+      },
+      "files": 15,
+      "styles": {
+        "direct": {
+          "calls": 5,
+          "diagnostics": {
+            "missing": [
+              "adapter",
+              "examples/imports/alerts/Channel.xdl:8"
+            ],
+            "private": [
+              "E_VISIBILITY",
+              "examples/imports/AudioMeter.xdl:11:22"
+            ],
+            "stale": [
+              "E_IO",
+              "examples/imports/samples.xdl:3:23"
+            ]
+          },
+          "headers": 0,
+          "key_rename": 5,
+          "mapping_bytes": 113,
+          "repairs": 1,
+          "syntax_bytes": 73,
+          "touched": 10
+        },
+        "file": {
+          "calls": 5,
+          "diagnostics": {
+            "duplicate": [
+              "E_IMPORT",
+              "examples/imports/AudioMeter.xdl:2:8"
+            ],
+            "internal": [
+              "E_IO",
+              "examples/imports/samples/detail/deeper/Clip.xdl:1:19"
+            ],
+            "missing": [
+              "E_IO",
+              "examples/imports/alerts/Channel.xdl:1:19"
+            ],
+            "private": [
+              "E_VISIBILITY",
+              "examples/imports/AudioMeter.xdl:11:22"
+            ],
+            "stale": [
+              "E_IO",
+              "examples/imports/samples.xdl:3:23"
+            ]
+          },
+          "headers": 5,
+          "mapping_bytes": 0,
+          "repairs": 2,
+          "syntax_bytes": 240,
+          "touched": 0
+        },
+        "rust": {
+          "calls": 5,
+          "diagnostics": {
+            "duplicate": [
+              "adapter",
+              "examples/imports/AudioMeter.xdl:2"
+            ],
+            "missing": [
+              "adapter",
+              "examples/imports/alerts/Channel.xdl:1"
+            ],
+            "private": [
+              "E_VISIBILITY",
+              "examples/imports/AudioMeter.xdl:11:22"
+            ],
+            "stale": [
+              "E_IO",
+              "examples/imports/samples.xdl:3:23"
+            ]
+          },
+          "headers": 5,
+          "key_rename": 5,
+          "mapping_bytes": 113,
+          "repairs": 1,
+          "syntax_bytes": 148,
+          "touched": 5
+        },
+        "zig": {
+          "calls": 5,
+          "diagnostics": {
+            "duplicate": [
+              "adapter",
+              "examples/imports/AudioMeter.xdl:2"
+            ],
+            "missing": [
+              "adapter",
+              "examples/imports/alerts/Channel.xdl:1"
+            ],
+            "private": [
+              "E_VISIBILITY",
+              "examples/imports/AudioMeter.xdl:11:22"
+            ],
+            "stale": [
+              "E_IO",
+              "examples/imports/samples.xdl:3:23"
+            ]
+          },
+          "headers": 5,
+          "key_rename": 5,
+          "mapping_bytes": 113,
+          "repairs": 1,
+          "syntax_bytes": 224,
+          "touched": 5
+        }
+      }
+    },
+    "BufferedRle": {
+      "entry": "BufferedRle.xdl",
+      "expected": {
+        "hardware": {
+          "gates": "e22dc1a9b16629c47448dd081cfbf4968569b2b62fba2b3154b9fd71865fcebc",
+          "rtlil": "9398cc5d1a496a4c5df770d881e62d100236bf20b413c68682a3b58057a8f06e",
+          "sv": "e18e55cb6d9e1757d6bc05267eba2f99a2ee16f5ba508332039d966df7c7b0cd",
+          "v": "19ffd44705f2ed8bdbd7d6bcce26f23c1385c4b5592dbab3255b393847c8b0bc"
+        },
+        "pins": "55049a9ed338cd121f6b2a025ff2ac7becf658a2234ae2ed919aed19941e21d8",
+        "samples": 4103
+      },
+      "files": 4,
+      "styles": {
+        "direct": {
+          "calls": 2,
+          "headers": 0,
+          "key_rename": 2,
+          "mapping_bytes": 24,
+          "syntax_bytes": 30,
+          "touched": 3
+        },
+        "file": {
+          "calls": 2,
+          "headers": 1,
+          "mapping_bytes": 0,
+          "syntax_bytes": 46,
+          "touched": 0
+        },
+        "rust": {
+          "calls": 2,
+          "headers": 1,
+          "key_rename": 1,
+          "mapping_bytes": 24,
+          "syntax_bytes": 32,
+          "touched": 1
+        },
+        "zig": {
+          "calls": 2,
+          "headers": 1,
+          "key_rename": 1,
+          "mapping_bytes": 24,
+          "syntax_bytes": 53,
+          "touched": 1
+        }
+      }
+    },
+    "Conv": {
+      "entry": "Conv.xdl",
+      "expected": {
+        "hardware": {
+          "gates": "8d4ac98a387164e5e06947438cd424b7ae982eb362c476915f5a3282c8f3e99f",
+          "rtlil": "e6ee83db698a1f8d4632bc4c8c133861ce50c378802569a64fc20561776fc053",
+          "sv": "1e3e42b6174e3d76a9db4d91152fe72ae7a81a126d3f8c571da2e72c21e95a9d",
+          "v": "05baa82dada32e8a0d9783946d4ea5f266cd202066b0a02dc12213d94ebdc153"
+        },
+        "pins": "894cfb3e5e83d2adf4d83336a67d5ab319ebf4b81ef5e1b410903749eacf8f52",
+        "samples": 6770
+      },
+      "files": 15,
+      "styles": {
+        "direct": {
+          "calls": 7,
+          "headers": 0,
+          "key_rename": 7,
+          "mapping_bytes": 24,
+          "syntax_bytes": 105,
+          "touched": 8
+        },
+        "file": {
+          "calls": 7,
+          "headers": 1,
+          "mapping_bytes": 0,
+          "syntax_bytes": 81,
+          "touched": 0
+        },
+        "rust": {
+          "calls": 7,
+          "headers": 1,
+          "key_rename": 1,
+          "mapping_bytes": 24,
+          "syntax_bytes": 67,
+          "touched": 1
+        },
+        "zig": {
+          "calls": 7,
+          "headers": 1,
+          "key_rename": 1,
+          "mapping_bytes": 24,
+          "syntax_bytes": 88,
+          "touched": 1
+        }
+      }
+    },
+    "Fabric": {
+      "entry": "Fabric.xdl",
+      "expected": {
+        "hardware": {
+          "gates": "089708bd0b7d70124463f3d480279266c9225e445839c6e251e392660493727c",
+          "rtlil": "8778355ac964dfc4f4466747713d31bc2ba63825be8246271c88e4146aa60982",
+          "sv": "55f7813320b6d3b025002608c393664ed1d5d3fff25c625322324692769e1056",
+          "v": "6923fb6d9ce5c2995a3dba6903ad5561bbaae42ae8c0c322f259daf9627bf61a"
+        },
+        "pins": "b100cc5b72c2a5d15901febb4bc3ca1e2822d59ef0578c0aa1d498e19203d130",
+        "samples": 296
+      },
+      "files": 4,
+      "styles": {
+        "direct": {
+          "calls": 6,
+          "headers": 0,
+          "key_rename": 6,
+          "mapping_bytes": 24,
+          "syntax_bytes": 90,
+          "touched": 7
+        },
+        "file": {
+          "calls": 6,
+          "headers": 1,
+          "mapping_bytes": 0,
+          "syntax_bytes": 74,
+          "touched": 0
+        },
+        "rust": {
+          "calls": 6,
+          "headers": 1,
+          "key_rename": 1,
+          "mapping_bytes": 24,
+          "syntax_bytes": 60,
+          "touched": 1
+        },
+        "zig": {
+          "calls": 6,
+          "headers": 1,
+          "key_rename": 1,
+          "mapping_bytes": 24,
+          "syntax_bytes": 81,
+          "touched": 1
+        }
+      }
+    },
+    "Fft4": {
+      "entry": "Fft4.xdl",
+      "expected": {
+        "hardware": {
+          "gates": "7790d974e668d4a69928d8910e0f7f7c3c4b8dd3cbce329eaad671e44aad9c03",
+          "rtlil": "1ba2e22cca82e72c1e690843ab6b07621cb652ae9c8db357491af328f12b1434",
+          "sv": "77bbed53848c5b51797e94afb9e0b1fb93851edd27a133c5f55f2d8c3af48159",
+          "v": "90698f3d8a75e41429504bcb5d4b779b316b8e8ac7eb7eebc5a1af40917259cf"
+        },
+        "pins": "4a9617b622e09d0e642f8a6ede24c81dc053837c1e3ab5c0e34ca72eb3b0d6d6",
+        "samples": 1610
+      },
+      "files": 6,
+      "styles": {
+        "direct": {
+          "calls": 8,
+          "headers": 0,
+          "key_rename": 8,
+          "mapping_bytes": 24,
+          "syntax_bytes": 120,
+          "touched": 9
+        },
+        "file": {
+          "calls": 8,
+          "headers": 1,
+          "mapping_bytes": 0,
+          "syntax_bytes": 88,
+          "touched": 0
+        },
+        "rust": {
+          "calls": 8,
+          "headers": 1,
+          "key_rename": 1,
+          "mapping_bytes": 24,
+          "syntax_bytes": 74,
+          "touched": 1
+        },
+        "zig": {
+          "calls": 8,
+          "headers": 1,
+          "key_rename": 1,
+          "mapping_bytes": 24,
+          "syntax_bytes": 95,
+          "touched": 1
+        }
+      }
+    },
+    "RoundRobinTx": {
+      "entry": "RoundRobinTx.xdl",
+      "expected": {
+        "hardware": {
+          "gates": "cdde1d03ccf978ac36362ce2c60275d677edef4ca6b598d622dbbfda88689e72",
+          "rtlil": "45ec3bc62ca161a977f1bca412af216ac44098e0ba9356569d80e9f9cb5d773d",
+          "sv": "434c6fb80390416cebb2af55b8a9ac7edc05a01e9b93749a0c53732806e000f3",
+          "v": "99cde0540c8f97be8987bddab55bb8d6f14bc5a4aed5a576cbe537393c49ce88"
+        },
+        "pins": "5fed0207a266d432bebd1046fc50f0b8db087e06d4315e0b2bd9fdf15fa96a64",
+        "samples": 4104
+      },
+      "files": 5,
+      "styles": {
+        "direct": {
+          "calls": 4,
+          "headers": 0,
+          "key_rename": 4,
+          "mapping_bytes": 24,
+          "syntax_bytes": 60,
+          "touched": 5
+        },
+        "file": {
+          "calls": 4,
+          "headers": 1,
+          "mapping_bytes": 0,
+          "syntax_bytes": 60,
+          "touched": 0
+        },
+        "rust": {
+          "calls": 4,
+          "headers": 1,
+          "key_rename": 1,
+          "mapping_bytes": 24,
+          "syntax_bytes": 46,
+          "touched": 1
+        },
+        "zig": {
+          "calls": 4,
+          "headers": 1,
+          "key_rename": 1,
+          "mapping_bytes": 24,
+          "syntax_bytes": 67,
+          "touched": 1
+        }
+      }
+    }
+  }
+}
