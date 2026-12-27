@@ -1,6 +1,6 @@
 """Read explicit local dependencies. Nothing in a manifest is executable."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import sha256
 import json
 import os
@@ -42,6 +42,28 @@ def _difference(expected, actual):
     return []
 
 
+def validate_library_key(key):
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*(?:\.[A-Za-z_][A-Za-z_0-9]*)*", key):
+        raise ProjectError("E_LIBRARY", f"expected dotted ASCII identifiers, got {key!r}")
+
+
+def library_options(values):
+    """Parse repeated --library arguments without silently shadowing a binding."""
+    result = {}
+    for pair in values:
+        key, sep, value = pair.partition("=")
+        validate_library_key(key)
+        if not sep or not value or key in result:
+            raise ProjectError("E_LIBRARY", f"invalid or duplicate --library {pair!r}")
+        result[key] = value
+    return result
+
+
+def library_flags(libraries):
+    return [item for key, path in sorted(libraries.items())
+            for item in ("--library", f"{key}={path}")]
+
+
 @dataclass(frozen=True)
 class Project:
     manifest: Path
@@ -57,6 +79,17 @@ class Project:
     target: dict | None
     target_files: tuple[Path, ...]
     local_imports: tuple["Source", ...] = ()
+    local_libraries: dict[str, Path] = field(default_factory=dict)
+
+    @property
+    def libraries(self):
+        """Union for linking. Declaration conflicts were checked by resolve."""
+        return {key: path for unit in self.units().values()
+                for key, path in unit.local_libraries.items()}
+
+    def library_paths(self, *, local=False):
+        paths = self.local_libraries if local else self.libraries
+        return {key: self.relative(path) for key, path in sorted(paths.items())}
 
     @property
     def imports(self):
@@ -86,8 +119,9 @@ class Project:
                              if path != self.source), key=self.relative))
 
     def files(self):
-        return (self.manifest, self.source, *self.local_libs, *self.timing,
-                *self.tests.values(), *self.target_files, *(src.path for src in self.local_imports))
+        paths = (self.manifest, self.source, *self.local_libs, *self.timing, *self.tests.values(),
+                 *self.target_files, *self.local_libraries.values(), *(s.path for s in self.local_imports))
+        return tuple(dict.fromkeys(paths))
 
     def records(self):
         """All declared inputs, relative to this root, including private files."""
@@ -98,6 +132,11 @@ class Project:
             record = dict(version=unit.version, top=unit.top, path=self.relative(unit.manifest),
                           dependencies=sorted(unit.dependencies),
                           sha256={self.relative(p): digest(p) for p in unit.files()})
+            if unit.local_libraries:
+                record["libraries"] = {
+                    key: dict(path=self.relative(path), sha256=record["sha256"][self.relative(path)])
+                    for key, path in unit.local_libraries.items()
+                }
             if unit.local_imports:
                 record["imports"] = {self.relative(src.path): src.metadata() for src in unit.local_imports}
             elif any(has_import(p) for p in (unit.source, *unit.local_libs)):
@@ -111,6 +150,8 @@ class Project:
         root = packages.pop(self.name)
         result = dict(format="xdl-lock-v1", dependencies=sorted(self.dependencies),
                       packages=packages, target=self.target)
+        if "libraries" in root:
+            result["libraries"] = root["libraries"]
         if "imports" in root:
             result["imports"] = {p: dict(meta, sha256=root["sha256"][p])
                                  for p, meta in root["imports"].items()}
@@ -156,7 +197,7 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
     """Read a project without building it or enforcing its lock (suitable for editors)."""
     import tomllib
 
-    loaded, owners, names = {}, {}, {}
+    loaded, owners, names, indices = {}, {}, {}, {}
 
     def load(path, chain):
         if path in chain:
@@ -170,7 +211,7 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
         except ValueError as error:
             raise ProjectError("E_MANIFEST", f"{path}: {error}") from error
         fields = {"version", "top", "source", "libs", "params", "tests", "timing",
-                  "dependencies", "package", "target"}
+                  "dependencies", "package", "target", "libraries"}
         extra = data.keys() - fields
         if extra:
             raise ProjectError("E_MANIFEST", f"{path}: unknown fields {sorted(extra)}")
@@ -188,14 +229,14 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
             raise ProjectError("E_PACKAGE", f"duplicate package {name}: {names[name]} and {path}")
         names[name] = path
 
-        def select(raw, suffix):
+        def select(raw, suffix, *, shared=False):
             if (not isinstance(raw, str) or Path(raw).is_absolute()
                     or Path(raw).suffix != suffix or "\0" in raw):
                 raise ProjectError("E_INPUT", f"{path}: expected relative {suffix} path, got {raw!r}")
             file = (path.parent / raw).resolve(strict=True)
             if not file.is_file():
                 raise ProjectError("E_INPUT", f"{path}: not a file: {raw}")
-            if suffix != ".toml":
+            if suffix != ".toml" and not shared:
                 if file in owners:
                     raise ProjectError("E_DUPLICATE", f"duplicate file {file}: {owners[file]} and {path}")
                 owners[file] = path
@@ -230,6 +271,19 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
                 target_files += (pkg.path, *pkg.files.values())
                 libs += tuple(select(os.path.relpath(p, path.parent), ".xdl") for p in pkg.libs)
 
+        libraries = {}
+        for key, value in sorted(_table(data, "libraries", path).items()):
+            validate_library_key(key)
+            if not isinstance(value, str):
+                raise ProjectError("E_LIBRARY", f'{path}: expected "group.name" = "relative.xdl" '
+                                   f'in [libraries], got {key} = {value!r}')
+            index = select(value, ".xdl", shared=True)
+            original, declared = indices.setdefault(key, (index, path))
+            if original != index:
+                raise ProjectError("E_LIBRARY", f"conflicting library {key}: {declared} selects "
+                                   f"{original}, {path} selects {index}", key=key)
+            libraries[key] = index
+
         deps = {}
         for dep, pin in sorted(_table(data, "dependencies", path).items()):
             if not isinstance(pin, dict) or set(pin) != {"path", "version"}:
@@ -241,7 +295,7 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
                                    f"got {unit.name}@{unit.version} at {unit.manifest}")
             deps[dep] = unit
         loaded[path] = Project(path, name, version, top, source, libs, timing, params,
-                               tests, deps, target, target_files)
+                               tests, deps, target, target_files, local_libraries=libraries)
         return loaded[path]
 
     try:
