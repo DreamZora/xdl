@@ -154,3 +154,61 @@ fn late_declarations_identify_the_first_missed_boundary() {
         );
     }
 }
+
+#[test]
+fn ambiguous_newlines_cannot_hide_hardware_or_constraints() {
+    for separator in ["\r", "\u{85}", "\u{2028}", "\u{2029}"] {
+        let comment = format!("// 注🙂{separator}");
+        let preamble = format!("{comment}import math as M\nmodule T(in x:bit){{}}");
+        let err = reject(&preamble, "E_SYNTAX", separator);
+        assert!(err.message.contains("LF or CRLF"));
+        assert_eq!(syntax::header(&preamble).unwrap_err().at, err.at);
+        assert_eq!(syntax::module_name(&preamble).unwrap_err().at, err.at);
+        let body =
+            format!("module T(in x:bit,out q:bit){{\r\n    drive q=x {comment}drive q=!x\n}}");
+        // Unused module bodies are deliberately not lexed by the index.
+        assert_eq!(syntax::module_name(&body).unwrap().text, "T");
+        let err = reject(&body, "E_SYNTAX", separator);
+        assert_eq!(
+            compile("t", &body, &Default::default()).unwrap_err().at,
+            err.at
+        );
+        let timing = format!("timing for T {{clock clk=1ns {comment}clock clk=2ns\n}}");
+        let e = syntax::parse_timing(&timing).unwrap_err();
+        assert_eq!(e.code, "E_SYNTAX");
+        assert_eq!(
+            e.at.column,
+            timing
+                .find(separator)
+                .map(|p| timing[..p].chars().count() + 1)
+                .unwrap()
+        );
+        let path = format!("import K from \"foo{separator}bar.xdl\" module T(in x:bit){{}}");
+        let err = reject(&path, "E_SYNTAX", separator);
+        assert_eq!(syntax::header(&path).unwrap_err().at, err.at);
+        reject(
+            &format!("module{separator}T(in x:bit){{}}"),
+            "E_SYNTAX",
+            separator,
+        );
+    }
+    reject("module T(in x:bit){}\r", "E_SYNTAX", "\r");
+}
+
+#[test]
+fn accepted_newlines_and_eof_positions_are_unchanged() {
+    for separator in ["\n", "\r\n"] {
+        let text = [
+            "// 注🙂",
+            "　module T(in x:bit,out q:bit){",
+            "drive q=x // 🙂",
+            "}",
+        ]
+        .join(separator);
+        let parsed = syntax::parse(&text).unwrap();
+        assert_eq!((parsed.name.at.line, parsed.name.at.column), (2, 9));
+        compile("t", &text, &Default::default()).unwrap();
+        let e = syntax::parse(&format!("module T(in x:bit){{{separator}")).unwrap_err();
+        assert_eq!((e.at.line, e.at.column, e.at.end_column), (2, 1, 1));
+    }
+}

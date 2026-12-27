@@ -5,7 +5,7 @@ use crate::{Error, Result};
 use std::collections::HashSet;
 
 pub fn header(source: &str) -> Result<Header> {
-    let tokens = lex_header(source);
+    let tokens = lex_header(source)?;
     let mut parser = Parser::new(&tokens);
     if parser.eat("library") {
         parser.library()
@@ -17,7 +17,7 @@ pub fn header(source: &str) -> Result<Header> {
 
 /// Index a module without parsing the body of an unreachable source.
 pub fn module_name(source: &str) -> Result<Name> {
-    let tokens = lex_header(source);
+    let tokens = lex_header(source)?;
     Parser::new(&tokens).module_header().map(|(name, _)| name)
 }
 

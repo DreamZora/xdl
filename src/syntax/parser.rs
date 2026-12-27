@@ -13,13 +13,13 @@ use super::{
 use crate::{Error, Result, Span};
 
 pub fn parse(source: &str) -> Result<Module> {
-    let tokens = lex(source);
+    let tokens = lex(source)?;
     Parser::new(&tokens).module()
 }
 
 // A single-source compile cannot validate even an unused dependency.
 pub(crate) fn parse_standalone(source: &str) -> Result<Module> {
-    let tokens = lex(source);
+    let tokens = lex(source)?;
     let mut parser = Parser::new(&tokens);
     if parser.here().text == "import" {
         return Err(Error::new(

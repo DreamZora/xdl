@@ -1,4 +1,4 @@
-use crate::Span;
+use crate::{Error, Result, Span};
 
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Token<'s> {
@@ -73,13 +73,13 @@ impl Token<'_> {
     }
 }
 
-pub(super) fn lex(source: &str) -> Vec<Token<'_>> {
+pub(super) fn lex(source: &str) -> Result<Vec<Token<'_>>> {
     lex_until(source, |_| false)
 }
 
 /// Stop at the module name, even with comments between header tokens.
 /// A library has no separate body, so its whole declaration must be checked.
-pub(super) fn lex_header(source: &str) -> Vec<Token<'_>> {
+pub(super) fn lex_header(source: &str) -> Result<Vec<Token<'_>>> {
     enum Next {
         Directive,
         Segment,
@@ -106,23 +106,51 @@ pub(super) fn lex_header(source: &str) -> Vec<Token<'_>> {
     })
 }
 
-fn lex_until(source: &str, mut stop_after: impl FnMut(&[Token<'_>]) -> bool) -> Vec<Token<'_>> {
+// A visually separate statement must never disappear into a line comment.
+// Check only characters we consume, so indexing still skips unreachable bodies.
+fn check_break(c: char, line: usize, column: usize) -> Result<()> {
+    if matches!(c, '\r' | '\u{85}' | '\u{2028}' | '\u{2029}') {
+        return Err(Error::new(
+            Span {
+                line,
+                column,
+                end_column: column + 1,
+            },
+            "E_SYNTAX",
+            format!("ambiguous line break U+{:04X}. Use LF or CRLF", c as u32),
+        ));
+    }
+    Ok(())
+}
+
+fn lex_until(
+    source: &str,
+    mut stop_after: impl FnMut(&[Token<'_>]) -> bool,
+) -> Result<Vec<Token<'_>>> {
     let mut tokens = vec![];
     let mut end = Span {
         line: 1,
         column: 1,
         end_column: 1,
     };
-    'lines: for (row, line) in source.split('\n').enumerate() {
+    'lines: for (row, raw) in source.split_inclusive('\n').enumerate() {
+        let line = match raw.strip_suffix('\n') {
+            Some(s) => s.strip_suffix('\r').unwrap_or(s),
+            None => raw,
+        };
         let mut chars = line.char_indices().peekable();
         let mut column = 1;
         while let Some((start, ch)) = chars.next() {
             let rest = &line[start..];
             if rest.starts_with("//") {
-                column += rest.chars().count();
+                for c in rest.chars() {
+                    check_break(c, row + 1, column)?;
+                    column += 1;
+                }
                 break;
             }
             if ch.is_whitespace() {
+                check_break(ch, row + 1, column)?;
                 column += 1;
                 continue;
             }
@@ -131,10 +159,11 @@ fn lex_until(source: &str, mut stop_after: impl FnMut(&[Token<'_>]) -> bool) -> 
             let number = ch.is_ascii_digit();
             if ch == '"' {
                 // Paths admit spaces and Unicode, but never escapes or newlines.
-                for (_, c) in chars.by_ref() {
+                for (offset, (_, c)) in chars.by_ref().enumerate() {
                     if c == '"' {
                         break;
                     }
+                    check_break(c, row + 1, column + 1 + offset)?;
                 }
             } else if number || ch.is_ascii_alphabetic() || ch == '_' {
                 while chars
@@ -164,12 +193,20 @@ fn lex_until(source: &str, mut stop_after: impl FnMut(&[Token<'_>]) -> bool) -> 
                 break 'lines;
             }
         }
-        end = Span {
-            line: row + 1,
-            column,
-            end_column: column,
+        end = if raw.ends_with('\n') {
+            Span {
+                line: row + 2,
+                column: 1,
+                end_column: 1,
+            }
+        } else {
+            Span {
+                line: row + 1,
+                column,
+                end_column: column,
+            }
         };
     }
     tokens.push(Token { text: "", at: end });
-    tokens
+    Ok(tokens)
 }

@@ -7,7 +7,7 @@ use crate::{Error, Result};
 
 /// Parse an explicitly selected constraint file for a top or an instance path.
 pub fn parse_timing(source: &str) -> Result<(Name, Vec<Timing>)> {
-    let tokens = lex(source);
+    let tokens = lex(source)?;
     let mut p = Parser::new(&tokens);
     p.timing_need("timing")?;
     p.timing_need("for")?;

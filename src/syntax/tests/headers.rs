@@ -68,7 +68,7 @@ fn index_never_lexes_module_bodies_and_full_parse_consumes_one_module() {
             "{prefix}module // split\n Unused(??? \"missing quote\n{}",
             "let ".repeat(8192)
         );
-        assert_eq!(lexer::lex_header(&src).len(), expected_tokens + 1);
+        assert_eq!(lexer::lex_header(&src).unwrap().len(), expected_tokens + 1);
         assert_eq!(module_name(&src).unwrap().text, "Unused");
         let Header::Module { name, imports } = header(&src).unwrap() else {
             panic!("expected module header")
@@ -332,7 +332,7 @@ fn reserved_segments_are_valid_keys_but_require_usable_local_names() {
     assert_eq!(name.text, "as");
     assert_eq!(module_name(src).unwrap().at, name.at);
     assert_eq!(parse(src).unwrap().name.at, name.at);
-    let tokens = lexer::lex_header(src);
+    let tokens = lexer::lex_header(src).unwrap();
     assert_eq!(tokens[tokens.len() - 2].at, name.at);
     let expected = [
         ("std.bits", "B"),
