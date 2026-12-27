@@ -37,6 +37,18 @@ class CompleteHardware(unittest.TestCase):
             self.assertEqual(a["ram_sha256"] != b["ram_sha256"], profile == "race")
             self.assertNotEqual(a["vectors_sha256"], b["vectors_sha256"])
 
+    def test_interpreter_and_hardware_observe_the_same_program(self):
+        software = json.loads((ARCHIVE.parents[1] / "results.json").read_bytes())
+        self.assertEqual(software["tools"]["xdl_sha256"], self.report["tools"]["compiler_sha256"])
+        for name, hardware in self.report["inputs"].items():
+            original = software["projects"][name]
+            for field in ("vectors_sha256", "samples", "scan", "cpu"):
+                self.assertEqual(original[field], hardware[field])
+            for field in ("scratch", "collisions", "commands"):
+                self.assertEqual(original["memory"][field], hardware[field])
+            self.assertEqual(original["firmware_sha256"], hardware["rom_sha256"])
+            self.assertEqual(original["memory"]["memory_sha256"], hardware["ram_sha256"])
+
     def test_missing_profile_rejected_before_replay(self):
         with self.assertRaisesRegex(ValueError, "all three profiles"):
             review(self.report | {"inputs": {}})
