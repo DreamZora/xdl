@@ -88,19 +88,26 @@ def _packed(names):
     return f"cat({_packed(names[mid:])}, {_packed(names[:mid])})"
 
 
-def generate(name, fields):
+def generate(name, fields, *, types=None):
     """Emit independent pack and unpack paths. No implicit register updates."""
     def kind(width):
         return "bit" if width == 1 else f"uint[{width}]"
 
+    if types is None:
+        types = {pin: kind(field.width) for pin, field in fields.items()}
+    require(types.keys() == fields.keys(), name, "expected one type per field")
     word = kind(next(iter(fields.values())).word_width)
+    if word == "bit":
+        word = next(iter(types.values()))
     ports = [f"in raw_word: {word}", f"out packed_word: {word}"]
     body = [f"    drive packed_word = {_packed(list(fields))}"]
     for field in fields.values():
         pin, size, low = field.name, field.width, field.low
-        ports += [f"in value_{pin}: {kind(size)}", f"out read_{pin}: {kind(size)}",
+        typ = types[pin]
+        require(typ in (kind(size), f"uint[{size}]"), field.origin, "field type and width differ")
+        ports += [f"in value_{pin}: {typ}", f"out read_{pin}: {typ}",
                   f"out mask_{pin}: {word}"]
-        extract = (f"bit_at(raw_word, {low})" if size == 1
+        extract = (f"bit_at(raw_word, {low})" if typ == "bit"
                    else f"slice(raw_word, {field.high}, {low})")
         body += [f"    // {json.dumps(field.origin)} [{field.high}:{low}]",
                  f"    drive read_{pin} = {extract}", f"    drive mask_{pin} = {field.mask}"]

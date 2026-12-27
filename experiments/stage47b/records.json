@@ -1,0 +1,29 @@
+{
+  "records": {
+    "Position": {"width": 3, "fields": [["pos", 0, "uint[3]"]]},
+    "Pixel": {"width": 15, "fields": [
+      ["strength", 0, "uint[8]"], ["axis", 8, "Position", 2], ["last", 14, "bit"]
+    ]},
+    "Flags": {"width": 2, "fields": [["valid", 0, "bit"], ["code", 1, "uint[1]"]]},
+    "One": {"width": 1, "fields": [["code", 0, "uint[1]"]]},
+    "Address": {"width": 36, "fields": [
+      ["valid", 0, "bit"], ["addr", 1, "uint[32]"], ["prot", 33, "uint[3]"]
+    ]},
+    "Request": {"width": 111, "fields": [
+      ["aw", 0, "Address"], ["wvalid", 36, "bit"], ["wdata", 37, "uint[32]"],
+      ["wstrb", 69, "uint[4]"], ["bready", 73, "bit"], ["ar", 74, "Address"], ["rready", 110, "bit"]
+    ]},
+    "Response": {"width": 41, "fields": [
+      ["awready", 0, "bit"], ["wready", 1, "bit"], ["bvalid", 2, "bit"], ["bresp", 3, "uint[2]"],
+      ["arready", 5, "bit"], ["rvalid", 6, "bit"], ["rresp", 7, "uint[2]"], ["rdata", 9, "uint[32]"]
+    ]},
+    "Offer": {"width": 9, "fields": [["valid", 0, "bit"], ["data", 1, "uint[8]"]]},
+    "Accept": {"width": 1, "fields": [["ready", 0, "bit"]]},
+    "Partial": {"width": 40, "fields": [["activation", 0, "uint[8]"], ["partial", 8, "uint[32]"]]}
+  },
+  "interfaces": {
+    "Lite": {"forward": "Request", "reverse": "Response"},
+    "Stream8": {"forward": "Offer", "reverse": "Accept"},
+    "Pair": {"forward": "Partial"}
+  }
+}
