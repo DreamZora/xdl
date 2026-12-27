@@ -1,0 +1,1646 @@
+{
+  "cases": [
+    {
+      "depth": 512,
+      "native": {
+        "init_bits": 8192,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 164,
+          "LUT4": 1348,
+          "PFUMX": 278,
+          "TRELLIS_DPR16X4": 512,
+          "TRELLIS_FF": 32
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 4421,
+          "TRELLIS_FF": 32,
+          "TRELLIS_RAMW": 512
+        },
+        "sink_ps": [
+          949,
+          949,
+          1025,
+          945,
+          945,
+          945,
+          1027,
+          949,
+          949,
+          949,
+          945,
+          949,
+          945,
+          1027,
+          1027,
+          949
+        ],
+        "trace": {
+          "cycles": 3076,
+          "observations": 6151,
+          "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+        },
+        "worst_arcs_ps": [
+          525,
+          502,
+          0
+        ],
+        "worst_bit": 6
+      },
+      "output_sha256": "ae8582d83fb88c089b500cfd805b28443c082744349356de69d40c0657b09d02",
+      "variant": "default_sv"
+    },
+    {
+      "depth": 512,
+      "native": {
+        "init_bits": 8192,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 141,
+          "LUT4": 1320,
+          "PFUMX": 262,
+          "TRELLIS_DPR16X4": 512,
+          "TRELLIS_FF": 32
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 4393,
+          "TRELLIS_FF": 32,
+          "TRELLIS_RAMW": 512
+        },
+        "sink_ps": [
+          949,
+          946,
+          1027,
+          952,
+          946,
+          945,
+          952,
+          945,
+          949,
+          945,
+          1027,
+          946,
+          945,
+          946,
+          952,
+          945
+        ],
+        "trace": {
+          "cycles": 3076,
+          "observations": 6151,
+          "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+        },
+        "worst_arcs_ps": [
+          525,
+          502,
+          0
+        ],
+        "worst_bit": 10
+      },
+      "output_sha256": "5e8329adc4552ae2fe19b8a4e911cc061dd05d61d437aada8c7ec4ba587c65aa",
+      "variant": "default_il"
+    },
+    {
+      "depth": 512,
+      "distributed": {
+        "init_bits": 8192,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 48,
+          "LUT4": 1114,
+          "PFUMX": 124,
+          "TRELLIS_DPR16X4": 512,
+          "TRELLIS_FF": 64
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 4187,
+          "TRELLIS_FF": 64,
+          "TRELLIS_RAMW": 512
+        },
+        "sink_ps": [
+          1714,
+          1714,
+          1712,
+          1714,
+          1714,
+          1712,
+          1714,
+          1714,
+          1714,
+          1714,
+          1712,
+          1714,
+          1714,
+          1714,
+          1714,
+          1714
+        ],
+        "trace": {
+          "cycles": 3076,
+          "observations": 6151,
+          "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+        },
+        "worst_arcs_ps": [
+          525,
+          823,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 6
+      },
+      "native": {
+        "launch": "DP16KD",
+        "launch_pin": "DOB9",
+        "mapped": {
+          "DP16KD": 4,
+          "L6MUX21": 1,
+          "LUT4": 102,
+          "PFUMX": 22,
+          "TRELLIS_FF": 121
+        },
+        "model": "blackbox",
+        "packed": {
+          "DP16KD": 4,
+          "TRELLIS_COMB": 104,
+          "TRELLIS_FF": 121
+        },
+        "sink_ps": [
+          7940,
+          8056,
+          8151,
+          8329,
+          8159,
+          7844,
+          8050,
+          8642,
+          8268,
+          8145,
+          8358,
+          8361,
+          8040,
+          8036,
+          8397,
+          8848
+        ],
+        "worst_arcs_ps": [
+          5830,
+          2238,
+          401,
+          379,
+          0
+        ],
+        "worst_bit": 15
+      },
+      "output_sha256": "c65ba518655a1b3450b5579309935a45b31695a8ebf74f0540a6a9651935ac79",
+      "variant": "manual_sv"
+    },
+    {
+      "depth": 512,
+      "distributed": {
+        "init_bits": 8192,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 48,
+          "LUT4": 1100,
+          "PFUMX": 122,
+          "TRELLIS_DPR16X4": 512,
+          "TRELLIS_FF": 65
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 4173,
+          "TRELLIS_FF": 65,
+          "TRELLIS_RAMW": 512
+        },
+        "sink_ps": [
+          1766,
+          1980,
+          1727,
+          1956,
+          1727,
+          1778,
+          1781,
+          1727,
+          1725,
+          1824,
+          1725,
+          1824,
+          1782,
+          1772,
+          1797,
+          1725
+        ],
+        "trace": {
+          "cycles": 3076,
+          "observations": 6151,
+          "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+        },
+        "worst_arcs_ps": [
+          525,
+          1089,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 1
+      },
+      "native": {
+        "launch": "DP16KD",
+        "launch_pin": "DOB9",
+        "mapped": {
+          "DP16KD": 4,
+          "L6MUX21": 17,
+          "LUT4": 139,
+          "PFUMX": 38,
+          "TRELLIS_FF": 122
+        },
+        "model": "blackbox",
+        "packed": {
+          "DP16KD": 4,
+          "TRELLIS_COMB": 141,
+          "TRELLIS_FF": 122
+        },
+        "sink_ps": [
+          8400,
+          8673,
+          8438,
+          7958,
+          8382,
+          7840,
+          8406,
+          8760,
+          8192,
+          8422,
+          8324,
+          8588,
+          8759,
+          8160,
+          8190,
+          8817
+        ],
+        "worst_arcs_ps": [
+          5830,
+          1968,
+          236,
+          417,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 15
+      },
+      "output_sha256": "d1816612ff4823f567dce7d4425e1eccd718e9081bd032285dc6989c40a4f9d7",
+      "variant": "forward_sv"
+    },
+    {
+      "depth": 512,
+      "distributed": {
+        "init_bits": 8192,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 48,
+          "LUT4": 1142,
+          "PFUMX": 135,
+          "TRELLIS_DPR16X4": 512,
+          "TRELLIS_FF": 66
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 4215,
+          "TRELLIS_FF": 66,
+          "TRELLIS_RAMW": 512
+        },
+        "sink_ps": [
+          2562,
+          2658,
+          2770,
+          2616,
+          2689,
+          3023,
+          2679,
+          2598,
+          2576,
+          2899,
+          2722,
+          2832,
+          2823,
+          2838,
+          2931,
+          2597
+        ],
+        "trace": {
+          "cycles": 3076,
+          "observations": 6151,
+          "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+        },
+        "worst_arcs_ps": [
+          525,
+          878,
+          236,
+          668,
+          256,
+          460,
+          0
+        ],
+        "worst_bit": 5
+      },
+      "native": {
+        "launch": "DP16KD",
+        "launch_pin": "DOA0",
+        "mapped": {
+          "DP16KD": 4,
+          "L6MUX21": 20,
+          "LUT4": 164,
+          "PFUMX": 54,
+          "TRELLIS_FF": 123
+        },
+        "model": "blackbox",
+        "packed": {
+          "DP16KD": 4,
+          "TRELLIS_COMB": 166,
+          "TRELLIS_FF": 123
+        },
+        "sink_ps": [
+          8549,
+          8782,
+          8800,
+          8717,
+          8445,
+          8566,
+          8652,
+          8416,
+          9119,
+          8602,
+          8964,
+          8622,
+          9015,
+          8819,
+          8924,
+          8913
+        ],
+        "worst_arcs_ps": [
+          5609,
+          1923,
+          236,
+          716,
+          256,
+          379,
+          0
+        ],
+        "worst_bit": 8
+      },
+      "output_sha256": "0aa161db1bf54a7f822dc6d89b10fbc724673e8aa02af31dad956b294bdaca01",
+      "variant": "forward_il"
+    },
+    {
+      "depth": 256,
+      "native": {
+        "init_bits": 4096,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 112,
+          "LUT4": 762,
+          "PFUMX": 162,
+          "TRELLIS_DPR16X4": 256,
+          "TRELLIS_FF": 32
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 2299,
+          "TRELLIS_FF": 32,
+          "TRELLIS_RAMW": 256
+        },
+        "sink_ps": [
+          952,
+          952,
+          1025,
+          946,
+          1027,
+          949,
+          952,
+          945,
+          949,
+          949,
+          949,
+          949,
+          945,
+          949,
+          1025,
+          952
+        ],
+        "trace": {
+          "cycles": 1540,
+          "observations": 3079,
+          "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        },
+        "worst_arcs_ps": [
+          525,
+          502,
+          0
+        ],
+        "worst_bit": 4
+      },
+      "output_sha256": "ea3b4fcc81061b9e75bdb75fc7ebab49d94dc629b74027e29b4285d492596ff4",
+      "variant": "default_sv"
+    },
+    {
+      "depth": 256,
+      "native": {
+        "init_bits": 4096,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 115,
+          "LUT4": 747,
+          "PFUMX": 164,
+          "TRELLIS_DPR16X4": 256,
+          "TRELLIS_FF": 32
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 2284,
+          "TRELLIS_FF": 32,
+          "TRELLIS_RAMW": 256
+        },
+        "sink_ps": [
+          1027,
+          945,
+          952,
+          946,
+          1027,
+          952,
+          1027,
+          949,
+          946,
+          949,
+          952,
+          945,
+          1025,
+          949,
+          945,
+          949
+        ],
+        "trace": {
+          "cycles": 1540,
+          "observations": 3079,
+          "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        },
+        "worst_arcs_ps": [
+          525,
+          502,
+          0
+        ],
+        "worst_bit": 6
+      },
+      "output_sha256": "afd0e85f4ba6691f681aa62c72145d2ffd0e355dcef77ce6ba496606f3715b76",
+      "variant": "default_il"
+    },
+    {
+      "depth": 256,
+      "distributed": {
+        "init_bits": 4096,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 16,
+          "LUT4": 570,
+          "PFUMX": 71,
+          "TRELLIS_DPR16X4": 256,
+          "TRELLIS_FF": 64
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 2107,
+          "TRELLIS_FF": 64,
+          "TRELLIS_RAMW": 256
+        },
+        "sink_ps": [
+          1714,
+          1714,
+          1714,
+          1714,
+          1725,
+          1714,
+          1714,
+          1714,
+          1725,
+          1781,
+          1714,
+          1714,
+          1712,
+          1725,
+          1712,
+          1714
+        ],
+        "trace": {
+          "cycles": 1540,
+          "observations": 3079,
+          "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        },
+        "worst_arcs_ps": [
+          525,
+          890,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 9
+      },
+      "native": {
+        "launch": "DP16KD",
+        "launch_pin": "DOB9",
+        "mapped": {
+          "DP16KD": 4,
+          "L6MUX21": 3,
+          "LUT4": 106,
+          "PFUMX": 24,
+          "TRELLIS_FF": 120
+        },
+        "model": "blackbox",
+        "packed": {
+          "DP16KD": 4,
+          "TRELLIS_COMB": 108,
+          "TRELLIS_FF": 120
+        },
+        "sink_ps": [
+          7775,
+          8088,
+          8144,
+          8336,
+          8468,
+          8115,
+          8035,
+          8303,
+          8363,
+          7746,
+          8063,
+          8792,
+          7870,
+          8034,
+          8533,
+          8568
+        ],
+        "worst_arcs_ps": [
+          5830,
+          2098,
+          401,
+          463,
+          0
+        ],
+        "worst_bit": 11
+      },
+      "output_sha256": "729afdf8ad64441b4285477236c139e66b0888756e7806ff57863784ce199f2f",
+      "variant": "manual_sv"
+    },
+    {
+      "depth": 256,
+      "distributed": {
+        "init_bits": 4096,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 64,
+          "LUT4": 635,
+          "PFUMX": 113,
+          "TRELLIS_DPR16X4": 256,
+          "TRELLIS_FF": 65
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 2172,
+          "TRELLIS_FF": 65,
+          "TRELLIS_RAMW": 256
+        },
+        "sink_ps": [
+          2024,
+          1848,
+          1727,
+          1725,
+          1725,
+          1848,
+          2023,
+          1766,
+          1846,
+          1802,
+          1958,
+          1727,
+          1725,
+          1765,
+          1725,
+          1727
+        ],
+        "trace": {
+          "cycles": 1540,
+          "observations": 3079,
+          "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        },
+        "worst_arcs_ps": [
+          525,
+          1133,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 0
+      },
+      "native": {
+        "launch": "DP16KD",
+        "launch_pin": "DOB0",
+        "mapped": {
+          "DP16KD": 4,
+          "L6MUX21": 8,
+          "LUT4": 96,
+          "PFUMX": 12,
+          "TRELLIS_FF": 121
+        },
+        "model": "blackbox",
+        "packed": {
+          "DP16KD": 4,
+          "TRELLIS_COMB": 98,
+          "TRELLIS_FF": 121
+        },
+        "sink_ps": [
+          8041,
+          8258,
+          8630,
+          8713,
+          8111,
+          8781,
+          8694,
+          8619,
+          8569,
+          8022,
+          8586,
+          8478,
+          8370,
+          8321,
+          8807,
+          8158
+        ],
+        "worst_arcs_ps": [
+          5830,
+          1879,
+          236,
+          496,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 14
+      },
+      "output_sha256": "8c3b8e14b74f62e2282449a0a957d8477d370d15c87634dc9ed2788136f81687",
+      "variant": "forward_sv"
+    },
+    {
+      "depth": 256,
+      "distributed": {
+        "init_bits": 4096,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 64,
+          "LUT4": 677,
+          "PFUMX": 128,
+          "TRELLIS_DPR16X4": 256,
+          "TRELLIS_FF": 66
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 2214,
+          "TRELLIS_FF": 66,
+          "TRELLIS_RAMW": 256
+        },
+        "sink_ps": [
+          2952,
+          2656,
+          2633,
+          2821,
+          2592,
+          2606,
+          2930,
+          3187,
+          3350,
+          3270,
+          2884,
+          3045,
+          2960,
+          3073,
+          2990,
+          2929
+        ],
+        "trace": {
+          "cycles": 1540,
+          "observations": 3079,
+          "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+        },
+        "worst_arcs_ps": [
+          525,
+          1591,
+          236,
+          416,
+          256,
+          326,
+          0
+        ],
+        "worst_bit": 8
+      },
+      "native": {
+        "launch": "DP16KD",
+        "launch_pin": "DOA0",
+        "mapped": {
+          "DP16KD": 4,
+          "L6MUX21": 3,
+          "LUT4": 112,
+          "PFUMX": 20,
+          "TRELLIS_FF": 122
+        },
+        "model": "blackbox",
+        "packed": {
+          "DP16KD": 4,
+          "TRELLIS_COMB": 114,
+          "TRELLIS_FF": 122
+        },
+        "sink_ps": [
+          8228,
+          8996,
+          8610,
+          9209,
+          8795,
+          8796,
+          8765,
+          9101,
+          9334,
+          8781,
+          8231,
+          9159,
+          8486,
+          8585,
+          8965,
+          9053
+        ],
+        "worst_arcs_ps": [
+          5609,
+          1882,
+          236,
+          718,
+          256,
+          633,
+          0
+        ],
+        "worst_bit": 8
+      },
+      "output_sha256": "85864d065c03691f82752dcc21c828b949678746d7e0e10a512703e15a7e0779",
+      "variant": "forward_il"
+    },
+    {
+      "depth": 32,
+      "native": {
+        "init_bits": 512,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 4,
+          "LUT4": 78,
+          "PFUMX": 6,
+          "TRELLIS_DPR16X4": 32,
+          "TRELLIS_FF": 32
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 271,
+          "TRELLIS_FF": 32,
+          "TRELLIS_RAMW": 32
+        },
+        "sink_ps": [
+          952,
+          1027,
+          945,
+          1025,
+          952,
+          945,
+          945,
+          1025,
+          945,
+          945,
+          945,
+          949,
+          1025,
+          945,
+          949,
+          945
+        ],
+        "trace": {
+          "cycles": 196,
+          "observations": 391,
+          "sha256": "2382faca2cca905a09e01c8ff8270d8814a9af6894e7413d90608f38e89504d6"
+        },
+        "worst_arcs_ps": [
+          525,
+          502,
+          0
+        ],
+        "worst_bit": 1
+      },
+      "output_sha256": "ab1e71da0ac9b94b21197d20dd4c67a33b5033b4c9c17cd068865ef088a683d9",
+      "variant": "default_sv"
+    },
+    {
+      "depth": 32,
+      "native": {
+        "init_bits": 512,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "LUT4": 83,
+          "TRELLIS_DPR16X4": 32,
+          "TRELLIS_FF": 32
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 276,
+          "TRELLIS_FF": 32,
+          "TRELLIS_RAMW": 32
+        },
+        "sink_ps": [
+          952,
+          945,
+          952,
+          952,
+          1027,
+          945,
+          949,
+          945,
+          945,
+          952,
+          946,
+          945,
+          1025,
+          952,
+          952,
+          945
+        ],
+        "trace": {
+          "cycles": 196,
+          "observations": 391,
+          "sha256": "2382faca2cca905a09e01c8ff8270d8814a9af6894e7413d90608f38e89504d6"
+        },
+        "worst_arcs_ps": [
+          525,
+          502,
+          0
+        ],
+        "worst_bit": 4
+      },
+      "output_sha256": "c783fc1e0221071e28837b0fb3a943408c8cf3e558bbf2f30c03f81b3ee1fb0d",
+      "variant": "default_il"
+    },
+    {
+      "depth": 32,
+      "native": {
+        "init_bits": 512,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "LUT4": 101,
+          "PFUMX": 17,
+          "TRELLIS_DPR16X4": 32,
+          "TRELLIS_FF": 64
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 294,
+          "TRELLIS_FF": 64,
+          "TRELLIS_RAMW": 32
+        },
+        "sink_ps": [
+          1714,
+          1714,
+          1712,
+          1712,
+          1714,
+          1725,
+          1714,
+          1714,
+          1714,
+          1712,
+          1725,
+          1714,
+          1725,
+          1725,
+          1725,
+          1712
+        ],
+        "trace": {
+          "cycles": 196,
+          "observations": 391,
+          "sha256": "2382faca2cca905a09e01c8ff8270d8814a9af6894e7413d90608f38e89504d6"
+        },
+        "worst_arcs_ps": [
+          525,
+          834,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 10
+      },
+      "output_sha256": "38e05c17fe50e12bf2dfe5a5971870813f0f5b9813040e832e03620309b59b2a",
+      "variant": "manual_sv"
+    },
+    {
+      "depth": 32,
+      "native": {
+        "init_bits": 512,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 1,
+          "LUT4": 72,
+          "PFUMX": 2,
+          "TRELLIS_DPR16X4": 32,
+          "TRELLIS_FF": 65
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 265,
+          "TRELLIS_FF": 65,
+          "TRELLIS_RAMW": 32
+        },
+        "sink_ps": [
+          1778,
+          1727,
+          1828,
+          1797,
+          1882,
+          1778,
+          1725,
+          1908,
+          1727,
+          1863,
+          1725,
+          1835,
+          1727,
+          1773,
+          1897,
+          1952
+        ],
+        "trace": {
+          "cycles": 196,
+          "observations": 391,
+          "sha256": "2382faca2cca905a09e01c8ff8270d8814a9af6894e7413d90608f38e89504d6"
+        },
+        "worst_arcs_ps": [
+          525,
+          1061,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 15
+      },
+      "output_sha256": "994409837dd3312402d6c5b5ef2cf5e081b51a436862446482c36ffe8ec47a3a",
+      "variant": "forward_sv"
+    },
+    {
+      "depth": 32,
+      "native": {
+        "init_bits": 512,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 3,
+          "LUT4": 121,
+          "PFUMX": 20,
+          "TRELLIS_DPR16X4": 32,
+          "TRELLIS_FF": 66
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 314,
+          "TRELLIS_FF": 66,
+          "TRELLIS_RAMW": 32
+        },
+        "sink_ps": [
+          2847,
+          2856,
+          2605,
+          3023,
+          2535,
+          2485,
+          2800,
+          2845,
+          2634,
+          2770,
+          2573,
+          2553,
+          2626,
+          2813,
+          2451,
+          2629
+        ],
+        "trace": {
+          "cycles": 196,
+          "observations": 391,
+          "sha256": "2382faca2cca905a09e01c8ff8270d8814a9af6894e7413d90608f38e89504d6"
+        },
+        "worst_arcs_ps": [
+          525,
+          962,
+          236,
+          673,
+          256,
+          371,
+          0
+        ],
+        "worst_bit": 3
+      },
+      "output_sha256": "84f429833deafdbc4c6e771bb5f57cb1cd8e098be37cb8f138c63d2cdd9b9f0f",
+      "variant": "forward_il"
+    },
+    {
+      "depth": 16,
+      "native": {
+        "init_bits": 256,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 3,
+          "LUT4": 41,
+          "PFUMX": 4,
+          "TRELLIS_DPR16X4": 16,
+          "TRELLIS_FF": 32
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 138,
+          "TRELLIS_FF": 32,
+          "TRELLIS_RAMW": 16
+        },
+        "sink_ps": [
+          952,
+          952,
+          949,
+          1027,
+          952,
+          952,
+          1025,
+          945,
+          949,
+          949,
+          1025,
+          949,
+          945,
+          952,
+          945,
+          949
+        ],
+        "trace": {
+          "cycles": 100,
+          "observations": 199,
+          "sha256": "92619459f0d2b5c8f9f8ac6cb91c3a0b7e7cadbdbe60a34605792eee68e83577"
+        },
+        "worst_arcs_ps": [
+          525,
+          502,
+          0
+        ],
+        "worst_bit": 3
+      },
+      "output_sha256": "75c469b7dc8289a7565865ce0ed74ebb150026ad5566f8e3e0e9d28c856f219f",
+      "variant": "default_sv"
+    },
+    {
+      "depth": 16,
+      "native": {
+        "init_bits": 256,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "LUT4": 35,
+          "PFUMX": 1,
+          "TRELLIS_DPR16X4": 16,
+          "TRELLIS_FF": 32
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 132,
+          "TRELLIS_FF": 32,
+          "TRELLIS_RAMW": 16
+        },
+        "sink_ps": [
+          952,
+          946,
+          1027,
+          1025,
+          952,
+          949,
+          945,
+          945,
+          952,
+          946,
+          952,
+          952,
+          949,
+          949,
+          945,
+          945
+        ],
+        "trace": {
+          "cycles": 100,
+          "observations": 199,
+          "sha256": "92619459f0d2b5c8f9f8ac6cb91c3a0b7e7cadbdbe60a34605792eee68e83577"
+        },
+        "worst_arcs_ps": [
+          525,
+          502,
+          0
+        ],
+        "worst_bit": 2
+      },
+      "output_sha256": "15f6aafb3dbb6dc9119d1c4fd9bb70bfd9eb1fed5d2d45f86c403a390faa24c6",
+      "variant": "default_il"
+    },
+    {
+      "depth": 16,
+      "native": {
+        "init_bits": 256,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 3,
+          "LUT4": 58,
+          "PFUMX": 4,
+          "TRELLIS_DPR16X4": 16,
+          "TRELLIS_FF": 64
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 155,
+          "TRELLIS_FF": 64,
+          "TRELLIS_RAMW": 16
+        },
+        "sink_ps": [
+          1714,
+          1712,
+          1725,
+          1712,
+          1725,
+          1714,
+          1714,
+          1725,
+          1714,
+          1714,
+          1714,
+          1714,
+          1714,
+          1714,
+          1712,
+          1714
+        ],
+        "trace": {
+          "cycles": 100,
+          "observations": 199,
+          "sha256": "92619459f0d2b5c8f9f8ac6cb91c3a0b7e7cadbdbe60a34605792eee68e83577"
+        },
+        "worst_arcs_ps": [
+          525,
+          834,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 2
+      },
+      "output_sha256": "9e34058fa282931d523e47ca41bd96e9a14075a8d50fdbb14e367aa3cb89516e",
+      "variant": "manual_sv"
+    },
+    {
+      "depth": 16,
+      "native": {
+        "init_bits": 256,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 3,
+          "LUT4": 41,
+          "PFUMX": 4,
+          "TRELLIS_DPR16X4": 16,
+          "TRELLIS_FF": 65
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 138,
+          "TRELLIS_FF": 65,
+          "TRELLIS_RAMW": 16
+        },
+        "sink_ps": [
+          1727,
+          1725,
+          1780,
+          1763,
+          1727,
+          1778,
+          1850,
+          1939,
+          1725,
+          1725,
+          1781,
+          1861,
+          1727,
+          1895,
+          1835,
+          1725
+        ],
+        "trace": {
+          "cycles": 100,
+          "observations": 199,
+          "sha256": "92619459f0d2b5c8f9f8ac6cb91c3a0b7e7cadbdbe60a34605792eee68e83577"
+        },
+        "worst_arcs_ps": [
+          525,
+          1048,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 7
+      },
+      "output_sha256": "1c3a4b8dcfcf7954531ec2893865571116591f668836a6eceb18664a59ed91b2",
+      "variant": "forward_sv"
+    },
+    {
+      "depth": 16,
+      "native": {
+        "init_bits": 256,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 3,
+          "LUT4": 73,
+          "PFUMX": 20,
+          "TRELLIS_DPR16X4": 16,
+          "TRELLIS_FF": 66
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 170,
+          "TRELLIS_FF": 66,
+          "TRELLIS_RAMW": 16
+        },
+        "sink_ps": [
+          2701,
+          3061,
+          2544,
+          2612,
+          3134,
+          3190,
+          2746,
+          3204,
+          2800,
+          2833,
+          2984,
+          2376,
+          2896,
+          2681,
+          2625,
+          2552
+        ],
+        "trace": {
+          "cycles": 100,
+          "observations": 199,
+          "sha256": "92619459f0d2b5c8f9f8ac6cb91c3a0b7e7cadbdbe60a34605792eee68e83577"
+        },
+        "worst_arcs_ps": [
+          525,
+          1150,
+          236,
+          668,
+          256,
+          369,
+          0
+        ],
+        "worst_bit": 7
+      },
+      "output_sha256": "b0ca692a5384dbeef67d0528521d787027a38877c1ea6a65bd75f4bee4b10f54",
+      "variant": "forward_il"
+    },
+    {
+      "depth": 8,
+      "native": {
+        "init_bits": 128,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 3,
+          "LUT4": 41,
+          "PFUMX": 4,
+          "TRELLIS_DPR16X4": 16,
+          "TRELLIS_FF": 32
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 138,
+          "TRELLIS_FF": 32,
+          "TRELLIS_RAMW": 16
+        },
+        "sink_ps": [
+          945,
+          946,
+          945,
+          945,
+          952,
+          1027,
+          1025,
+          945,
+          949,
+          949,
+          945,
+          949,
+          1027,
+          945,
+          1025,
+          952
+        ],
+        "trace": {
+          "cycles": 52,
+          "observations": 103,
+          "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        },
+        "worst_arcs_ps": [
+          525,
+          502,
+          0
+        ],
+        "worst_bit": 12
+      },
+      "output_sha256": "1bf7660f07d3c568a12726c1f636197683786a1a66ec3540d666dad3f29f76d2",
+      "variant": "default_sv"
+    },
+    {
+      "depth": 8,
+      "native": {
+        "init_bits": 128,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 48,
+          "LUT4": 146,
+          "PFUMX": 64,
+          "TRELLIS_DPR16X4": 16,
+          "TRELLIS_FF": 32
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 243,
+          "TRELLIS_FF": 32,
+          "TRELLIS_RAMW": 16
+        },
+        "sink_ps": [
+          946,
+          952,
+          949,
+          946,
+          952,
+          945,
+          945,
+          949,
+          949,
+          946,
+          952,
+          952,
+          949,
+          952,
+          949,
+          945
+        ],
+        "trace": {
+          "cycles": 52,
+          "observations": 103,
+          "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        },
+        "worst_arcs_ps": [
+          525,
+          427,
+          0
+        ],
+        "worst_bit": 10
+      },
+      "output_sha256": "c05ae03f9d0f94c216f03c560bce844d0f1b56a3607c98feecdbce5951be5c8f",
+      "variant": "default_il"
+    },
+    {
+      "depth": 8,
+      "native": {
+        "init_bits": 128,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 48,
+          "LUT4": 161,
+          "PFUMX": 64,
+          "TRELLIS_DPR16X4": 16,
+          "TRELLIS_FF": 64
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 258,
+          "TRELLIS_FF": 64,
+          "TRELLIS_RAMW": 16
+        },
+        "sink_ps": [
+          1725,
+          1712,
+          1727,
+          1714,
+          1714,
+          1712,
+          1714,
+          1725,
+          1712,
+          1714,
+          1714,
+          1714,
+          1725,
+          1714,
+          1725,
+          1714
+        ],
+        "trace": {
+          "cycles": 52,
+          "observations": 103,
+          "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        },
+        "worst_arcs_ps": [
+          525,
+          836,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 2
+      },
+      "output_sha256": "1c9efad4e787c04599d7cdf603b6b800f797f440b6a78ddc0b561ffac0f6a265",
+      "variant": "manual_sv"
+    },
+    {
+      "depth": 8,
+      "native": {
+        "init_bits": 128,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 3,
+          "LUT4": 41,
+          "PFUMX": 4,
+          "TRELLIS_DPR16X4": 16,
+          "TRELLIS_FF": 65
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 138,
+          "TRELLIS_FF": 65,
+          "TRELLIS_RAMW": 16
+        },
+        "sink_ps": [
+          1766,
+          1867,
+          1725,
+          1898,
+          1844,
+          1781,
+          1847,
+          1898,
+          1725,
+          1725,
+          1848,
+          1725,
+          1725,
+          1725,
+          1725,
+          1844
+        ],
+        "trace": {
+          "cycles": 52,
+          "observations": 103,
+          "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        },
+        "worst_arcs_ps": [
+          525,
+          1007,
+          236,
+          130,
+          0
+        ],
+        "worst_bit": 7
+      },
+      "output_sha256": "e360679c942629ebd18b6e600b7a2a838e4c5a9e55feaf33beb1d84085e0338b",
+      "variant": "forward_sv"
+    },
+    {
+      "depth": 8,
+      "native": {
+        "init_bits": 128,
+        "launch": "TRELLIS_FF",
+        "launch_pin": "Q",
+        "mapped": {
+          "L6MUX21": 17,
+          "LUT4": 84,
+          "PFUMX": 34,
+          "TRELLIS_DPR16X4": 16,
+          "TRELLIS_FF": 66
+        },
+        "model": "digital",
+        "packed": {
+          "TRELLIS_COMB": 181,
+          "TRELLIS_FF": 66,
+          "TRELLIS_RAMW": 16
+        },
+        "sink_ps": [
+          2475,
+          2661,
+          2358,
+          2381,
+          2341,
+          2553,
+          2360,
+          2389,
+          2452,
+          2777,
+          2428,
+          2404,
+          2505,
+          2293,
+          2315,
+          2509
+        ],
+        "trace": {
+          "cycles": 52,
+          "observations": 103,
+          "sha256": "5eb4ae133bcfba6301de25d465a1d9a54ca91cbf3b75fede853417ed104d1018"
+        },
+        "worst_arcs_ps": [
+          525,
+          944,
+          236,
+          0,
+          165,
+          0,
+          242,
+          665,
+          0
+        ],
+        "worst_bit": 9
+      },
+      "output_sha256": "899c009f4cd508d9f60d6ed8d7d79b2bce8821703eee3474138164d6b6192bb7",
+      "variant": "forward_il"
+    }
+  ],
+  "fault": "initial: expected 15 S 0110001101011100 1100010100100101, got '15 S 0110101101011100 1100010100100101'",
+  "tools": {
+    "chipdb": "0338131ac3694ce1a91d5ba52d1aac86a94c46c9e32a3525c20b0e8e2d6a36d4",
+    "command": [
+      "nextpnr-ecp5",
+      "--85k",
+      "--package",
+      "CABGA381",
+      "--speed",
+      "6",
+      "--seed",
+      "41",
+      "--router",
+      "router1",
+      "--placer",
+      "heap",
+      "--out-of-context",
+      "--detailed-timing-report",
+      "--freq",
+      "25"
+    ],
+    "compilers": {
+      "default": "0ddc223bdd33ef48a31f8ee3bf79d8a133bf5ac86eda3f3eae67b80b4b2a597d",
+      "forward_il": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3",
+      "forward_sv": "66e453e5add6832be3f4ed92f3cfbd5686219260d93138eecb3fc30ce97cf15e"
+    },
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "model": "23c1d1d35b5bd9ba5a07e17cf7d5c07fe7b6840e1deb6c2f746c3f430b4cec54",
+    "nextpnr": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.9-3)",
+    "programs": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ecp5": "e04cb2d706765056c177e624f3acf4ca55d987faef6e3b81ce00c0eb302b5aed",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

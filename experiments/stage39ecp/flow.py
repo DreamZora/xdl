@@ -72,4 +72,6 @@ def generate(base: Path, compilers, jobs):
         tasks = [pool.submit(build, base, compilers, model, runner+command, d, v) for d, v in CASES]
         for task in tasks:
             task.result()
+    require(tools["compilers"] == {key: digest(file) for key, file in compilers.items()},
+            "compiler changed during build")
     return model
