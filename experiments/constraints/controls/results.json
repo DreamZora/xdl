@@ -1,0 +1,396 @@
+{
+  "boards": {
+    "base": "904aa1eba6f4292b95fec738363dadc87f90dfdd705cf4d4986e7408f021c7b3",
+    "gate": "cf80f341265fd627d7c5574580baa74b57842f5f0124c9c94538254250ed2236",
+    "short_high": "f14dc5dbf9a411115e32b920b78be7e0a61e50431ae79866e17fe0cfa4d4a22e",
+    "short_low": "bda86f2956cbcd1d34fb4b3bbfdf987dca65e7537d88e775af05433ca7971c6b"
+  },
+  "checks": {
+    "base": {
+      "observed": 14,
+      "violations": []
+    },
+    "cut": {
+      "E_CTRL_COVERAGE": [
+        "held[0]:recovery",
+        "held[0]:removal"
+      ],
+      "observed": 12,
+      "violations": [
+        "held[1]:recovery",
+        "held[1]:removal"
+      ]
+    },
+    "default": {
+      "E_CTRL_COVERAGE": [
+        "enable:high",
+        "enable:low"
+      ],
+      "observed": 12,
+      "violations": []
+    },
+    "gate": {
+      "observed": 14,
+      "violations": [
+        "enable:fall:hold",
+        "enable:fall:setup",
+        "enable:rise:hold",
+        "enable:rise:setup"
+      ]
+    },
+    "native": {
+      "E_CTRL_UNVERIFIED": [
+        "enable:high",
+        "enable:low",
+        "held[0]:high",
+        "held[0]:low",
+        "held[1]:high",
+        "held[1]:low"
+      ],
+      "observed": 8,
+      "violations": []
+    },
+    "override": {
+      "E_CTRL_INEFFECTIVE": [
+        "enable:fall:hold",
+        "enable:fall:setup",
+        "enable:rise:hold",
+        "enable:rise:setup"
+      ],
+      "observed": 14,
+      "violations": []
+    },
+    "release": {
+      "observed": 14,
+      "violations": [
+        "held[0]:recovery",
+        "held[0]:removal",
+        "held[1]:recovery",
+        "held[1]:removal"
+      ]
+    },
+    "short_high": {
+      "observed": 14,
+      "violations": [
+        "enable:high",
+        "held[0]:high",
+        "held[1]:high"
+      ]
+    },
+    "short_low": {
+      "observed": 14,
+      "violations": [
+        "enable:low",
+        "held[0]:low",
+        "held[1]:low"
+      ]
+    }
+  },
+  "corners": {
+    "fast_1p32V_m40C": {
+      "liberty": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+      "reports": {
+        "base": "7d5d7d8946571b28f2da7457f6b91b13968b942813a2a1b8c6b0e8b1e0c24aa1",
+        "cut": "21bf38dfd4f61e3c8fe5a749900b2f146a8ebdfc43afd586b4675d2b31737039",
+        "default": "1a7e768602336d123e6237dc2d2286d76a4ff6938f78f3f440b067c631763ae4",
+        "gate": "740279314f85c2b739095c29887b65a16f02cc93917315976b129389a69af057",
+        "native": "7082112f5f3077737cea290870b7cc78a66c4fe642a302d52ab28a5d41d925b2",
+        "override": "7d5d7d8946571b28f2da7457f6b91b13968b942813a2a1b8c6b0e8b1e0c24aa1",
+        "release": "033a9a9f63610f5495f962872ab8859091d82aef04f2d520781a75689499d3bb",
+        "short_high": "ada789c7815233d0cf1efbecdc2c24a5d588abd11add39aaeeaee420c955babd",
+        "short_low": "3c93090d1059a7667063d5521a302059b7b4a0aeaba32f63f234c8df45d1c60f"
+      },
+      "slack_ns": {
+        "base": {
+          "enable:fall:hold": 2.009402,
+          "enable:fall:setup": 6.96629,
+          "enable:high": 4.249924,
+          "enable:low": 3.749949,
+          "enable:rise:hold": 2.035803,
+          "enable:rise:setup": 6.934912,
+          "held[0]:high": 4.235182,
+          "held[0]:low": 3.764622,
+          "held[0]:recovery": 6.909104,
+          "held[0]:removal": 2.077251,
+          "held[1]:high": 4.235182,
+          "held[1]:low": 3.764622,
+          "held[1]:recovery": 6.909104,
+          "held[1]:removal": 2.077251
+        },
+        "cut": {
+          "held[1]:recovery": -1.090897,
+          "held[1]:removal": -0.922749
+        },
+        "default": {},
+        "gate": {
+          "enable:fall:hold": -0.990598,
+          "enable:fall:setup": -1.03371,
+          "enable:rise:hold": -0.964196,
+          "enable:rise:setup": -1.065088
+        },
+        "native": {},
+        "override": {},
+        "release": {
+          "held[0]:recovery": -1.090897,
+          "held[0]:removal": -0.922749,
+          "held[1]:recovery": -1.090897,
+          "held[1]:removal": -0.922749
+        },
+        "short_high": {
+          "enable:high": -0.500076,
+          "enable:low": 8.499949,
+          "held[0]:high": -0.514818,
+          "held[0]:low": 8.514622,
+          "held[1]:high": -0.514818,
+          "held[1]:low": 8.514622
+        },
+        "short_low": {
+          "enable:high": 8.999924,
+          "enable:low": -1.000051,
+          "held[0]:high": 8.985183,
+          "held[0]:low": -0.985378,
+          "held[1]:high": 8.985183,
+          "held[1]:low": -0.985378
+        }
+      }
+    },
+    "slow_1p08V_125C": {
+      "liberty": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+      "reports": {
+        "base": "46e6c827030a96ff1803c276688471df88eec9c60974ba310888247f707ca372",
+        "cut": "064ab33d3529ae673c2487da994a28eb5f18620e1be48f93047de142be0b696b",
+        "default": "781e77ab9a322ea334e16ee01d4ead3372ed9b20406b5349f5eef4defa50a4ec",
+        "gate": "bd13ad3ed031a91da2f38198a450a28df2efe52f7edfd1e79691d6e75fa62cd1",
+        "native": "8b79917ffcefa49ed8023758a5de685cb2ed090f572e4bb751c6ad753b051ff0",
+        "override": "46e6c827030a96ff1803c276688471df88eec9c60974ba310888247f707ca372",
+        "release": "ce0756766148e3abfc416ffa8b5a435b817e5d09bebb0dcc5b4507ece9994fd6",
+        "short_high": "dc9adb459a6a9f0dbf5934b77cc7d63b770f4611b03de5218bfc27eee48e0544",
+        "short_low": "a596de1b320fb6d5cc0a6618673331195077c02602fcac5b4fc10a50d12c9471"
+      },
+      "slack_ns": {
+        "base": {
+          "enable:fall:hold": 2.030973,
+          "enable:fall:setup": 6.911888,
+          "enable:high": 4.249953,
+          "enable:low": 3.749965,
+          "enable:rise:hold": 2.079955,
+          "enable:rise:setup": 6.86208,
+          "held[0]:high": 4.218378,
+          "held[0]:low": 3.781245,
+          "held[0]:recovery": 6.780757,
+          "held[0]:removal": 2.184236,
+          "held[1]:high": 4.218378,
+          "held[1]:low": 3.781245,
+          "held[1]:recovery": 6.780757,
+          "held[1]:removal": 2.184236
+        },
+        "cut": {
+          "held[1]:recovery": -1.219243,
+          "held[1]:removal": -0.815765
+        },
+        "default": {},
+        "gate": {
+          "enable:fall:hold": -0.969027,
+          "enable:fall:setup": -1.088113,
+          "enable:rise:hold": -0.920045,
+          "enable:rise:setup": -1.137921
+        },
+        "native": {},
+        "override": {},
+        "release": {
+          "held[0]:recovery": -1.219243,
+          "held[0]:removal": -0.815765,
+          "held[1]:recovery": -1.219243,
+          "held[1]:removal": -0.815765
+        },
+        "short_high": {
+          "enable:high": -0.500046,
+          "enable:low": 8.499965,
+          "held[0]:high": -0.531623,
+          "held[0]:low": 8.531244,
+          "held[1]:high": -0.531623,
+          "held[1]:low": 8.531244
+        },
+        "short_low": {
+          "enable:high": 8.999954,
+          "enable:low": -1.000036,
+          "held[0]:high": 8.968377,
+          "held[0]:low": -0.968756,
+          "held[1]:high": 8.968377,
+          "held[1]:low": -0.968756
+        }
+      }
+    },
+    "typ_1p20V_25C": {
+      "liberty": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+      "reports": {
+        "base": "27a83a6350f195b910087ba9458f78a8b857057e0dcb6ee05906a2c4845fba68",
+        "cut": "2d13dd26b9d14095568cc58da021a6efd5c13e92e0fbc7ad34edf8b8f0a4d522",
+        "default": "7dd385258e2ddafa520ace55d9e25adeb75b9436c166add218939c84f69f1afa",
+        "gate": "7b950fae018200a3ab600d7ea362c433c7eca871a5574e0cce289051aab73a0b",
+        "native": "fe71a2dc772b6b1b610ff3211a106d4b67ab2745c79f9314fe41871d5a743cd7",
+        "override": "27a83a6350f195b910087ba9458f78a8b857057e0dcb6ee05906a2c4845fba68",
+        "release": "aa702a0b5233506836e7ebdbae2079b1cd8747da6bb6997eaabf0ffe7afde2fb",
+        "short_high": "ac3ccc63358a9cc72e26f083398a95c544c84905c58ff5956a4c6c1a7b2e4966",
+        "short_low": "e05b2743cb2699ce491adb2d3d3e3feebf3f7ca7acad510e9d7061be93b77a26"
+      },
+      "slack_ns": {
+        "base": {
+          "enable:fall:hold": 2.020296,
+          "enable:fall:setup": 6.944023,
+          "enable:high": 4.249935,
+          "enable:low": 3.749958,
+          "enable:rise:hold": 2.051094,
+          "enable:rise:setup": 6.908951,
+          "held[0]:high": 4.228448,
+          "held[0]:low": 3.771405,
+          "held[0]:recovery": 6.866191,
+          "held[0]:removal": 2.114571,
+          "held[1]:high": 4.228448,
+          "held[1]:low": 3.771405,
+          "held[1]:recovery": 6.866191,
+          "held[1]:removal": 2.114571
+        },
+        "cut": {
+          "held[1]:recovery": -1.133809,
+          "held[1]:removal": -0.885429
+        },
+        "default": {},
+        "gate": {
+          "enable:fall:hold": -0.979704,
+          "enable:fall:setup": -1.055978,
+          "enable:rise:hold": -0.948906,
+          "enable:rise:setup": -1.091049
+        },
+        "native": {},
+        "override": {},
+        "release": {
+          "held[0]:recovery": -1.133809,
+          "held[0]:removal": -0.885429,
+          "held[1]:recovery": -1.133809,
+          "held[1]:removal": -0.885429
+        },
+        "short_high": {
+          "enable:high": -0.500065,
+          "enable:low": 8.499958,
+          "held[0]:high": -0.521552,
+          "held[0]:low": 8.521405,
+          "held[1]:high": -0.521552,
+          "held[1]:low": 8.521405
+        },
+        "short_low": {
+          "enable:high": 8.999935,
+          "enable:low": -1.000042,
+          "held[0]:high": 8.978449,
+          "held[0]:low": -0.978596,
+          "held[1]:high": 8.978449,
+          "held[1]:low": -0.978596
+        }
+      }
+    }
+  },
+  "inputs": {
+    "base": {
+      "sdc": "db7305b691288c61a37fc7cdd3d1f7d70c1208936d68a89097f3dc71df2a0df3",
+      "tcl": "487af6c084e616b4e2f408323ac6eed13f5b9d41c5e8ff927992193da479e71d"
+    },
+    "cut": {
+      "sdc": "49349abaef861b8c82a5cd99e9ddc48168dc45b7714639681b4613513f6cceb3",
+      "tcl": "625e364056cc68b21e74222acb3b1855c2cf255eb11ea0639b97d371340e7b18"
+    },
+    "default": {
+      "sdc": "db7305b691288c61a37fc7cdd3d1f7d70c1208936d68a89097f3dc71df2a0df3",
+      "tcl": "ef0eaa06e47a366ef193ae95a0d0f7d26e8972e4ae86b763bedffcc89839c3b2"
+    },
+    "gate": {
+      "sdc": "482d6472c4e635343d2cfb0e05a89fbcae6c30ff972f4d876efaad17c909e18e",
+      "tcl": "0c70145f82dec6258af7b8261773fa5aa3b72a68f1d6e457cafa16a5e8a00ce5"
+    },
+    "native": {
+      "sdc": "8a7cb5f05458e6dd4b1c10c27a445d369b0fa5add8d306a4b0a5e4be2ffb4ff3",
+      "tcl": "09fc638c21cb14f449ed1723c5089720e442a5f37c916daf9e65a64f0b418f2e"
+    },
+    "override": {
+      "sdc": "42f25308ca2685de3fd7fac46dbacf57c7406ab732677ddb53f6f92be2c3d8dc",
+      "tcl": "7aea1c4aacc375505ce7e433eeedc6e933d345f6a6f30992ac148dab45e9c99e"
+    },
+    "release": {
+      "sdc": "460be5d4403afb98512914f13c683183c678af4f5eae8256d02c3e0febc9e00f",
+      "tcl": "8222d93a99f5c70b0ccd7608faa73031ac76d564009c9dc61853a9d79aeb0bc3"
+    },
+    "short_high": {
+      "sdc": "29b89a52665b79740fa10c1cb227f8a95abd642fafc44071753982560879ea32",
+      "tcl": "c24edf93512b0a4999c5c7d4c4afe118d7cbb5cd088e126b692585c7c7316d52"
+    },
+    "short_low": {
+      "sdc": "7738f4730c9fc32cbf9ea8c1f2de832301c155e2e6205093a5fddf666095c0e8",
+      "tcl": "7466ea7457da0b0258d16606bae16a69dc76ba70946b9a193f957b195d116528"
+    }
+  },
+  "paths": {
+    "rtlil": {
+      "mapped": "596198ea2a38901528908eaedfac05bf3f1272909eabdf588f2cf9f39416bbe0",
+      "mapping": {
+        "enable": "g1",
+        "held[0]": "g2",
+        "held[1]": "g3"
+      },
+      "source": "dcf66af0f658851b2d82875ca01a73f70321036f8aa8fe2a8870b6ece090b8ae",
+      "ungated": "8bf89e057bcfe150702122fbef780a6ccf6fbde159a1de61e6b3a53e6c906eec"
+    },
+    "v": {
+      "mapped": "596198ea2a38901528908eaedfac05bf3f1272909eabdf588f2cf9f39416bbe0",
+      "mapping": {
+        "enable": "g1",
+        "held[0]": "g2",
+        "held[1]": "g3"
+      },
+      "source": "eb613007e350074c254a566f280d13882cdca8f74c68708edd0c6776cfbf40de",
+      "ungated": "8bf89e057bcfe150702122fbef780a6ccf6fbde159a1de61e6b3a53e6c906eec"
+    }
+  },
+  "rejected": {
+    "missing_removal": "E_CTRL_MODEL",
+    "reset_io_budget": "E_TIMING_TARGET",
+    "ungated": "E_CTRL_BIND"
+  },
+  "source": "637b7cced714c85af6124b1b13f948f7a8635154719b68acab065fe4ebbd76ae",
+  "sources": {
+    "c": {
+      "column": 8,
+      "end_column": 9,
+      "line": 2
+    },
+    "clear_n": {
+      "column": 21,
+      "end_column": 28,
+      "line": 2
+    },
+    "clock": {
+      "column": 19,
+      "end_column": 25,
+      "line": 5
+    },
+    "driver": {
+      "column": 28,
+      "end_column": 29,
+      "line": 8
+    },
+    "enable": {
+      "column": 40,
+      "end_column": 46,
+      "line": 2
+    },
+    "held": {
+      "column": 13,
+      "end_column": 17,
+      "line": 7
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "sta": "2.0.17",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "xdl": "examples/async_hierarchy/Stage.xdl"
+}
