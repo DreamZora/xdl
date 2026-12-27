@@ -1,0 +1,515 @@
+{
+  "builds": {
+    "interpreter": "38b858a25f8e9233539a24e8fa89e12c7e3fa0ea56a50832b64e8678d2bb11e0",
+    "orc": "1d307440b765639fa41ab2eb4f388d0b4a14160b8553780020880b8bb1fb2e4b"
+  },
+  "cases": {
+    "Ledger_A10_B6/native/clean": {
+      "engines": {
+        "interpreter": {
+          "argv": [
+            "Ledger.xdl",
+            "-P",
+            "A=10",
+            "-P",
+            "B=6",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "interpreter",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "b8b0236562fec8a6e58bf85b4729df4f093463c4999ad556089cc47199ccea5f"
+        },
+        "orc": {
+          "argv": [
+            "Ledger.xdl",
+            "-P",
+            "A=10",
+            "-P",
+            "B=6",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "orc",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "a34114482eaba9b97b8de18472232aad19ca7ccf8eeb2cbb3cf1ee25f06ee070"
+        }
+      },
+      "fault": null,
+      "files": {
+        "Ledger.xdl": "c1e3a9149395b1785d8a4298d1665f1706a95ddcd2ceb5904ca715514c0d5bdf"
+      },
+      "samples": 299,
+      "vectors": "ea3195d73e42110deff6d11260aaeaf1b502122032342116ec55960d511ead00"
+    },
+    "Ledger_A10_B6/ordinary/clean": {
+      "engines": {
+        "interpreter": {
+          "argv": [
+            "Ledger.xdl",
+            "--library",
+            "std.product=stdlib/std/product.xdl",
+            "-P",
+            "A=10",
+            "-P",
+            "B=6",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "interpreter",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "b8b0236562fec8a6e58bf85b4729df4f093463c4999ad556089cc47199ccea5f"
+        },
+        "orc": {
+          "argv": [
+            "Ledger.xdl",
+            "--library",
+            "std.product=stdlib/std/product.xdl",
+            "-P",
+            "A=10",
+            "-P",
+            "B=6",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "orc",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "a34114482eaba9b97b8de18472232aad19ca7ccf8eeb2cbb3cf1ee25f06ee070"
+        }
+      },
+      "fault": null,
+      "files": {
+        "Ledger.xdl": "53acce372692559c3bd1c585565cdbd8424a85402745153ea41b60f80b1e19eb",
+        "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+      },
+      "samples": 299,
+      "vectors": "ea3195d73e42110deff6d11260aaeaf1b502122032342116ec55960d511ead00"
+    },
+    "Ledger_A13_B9/native/clean": {
+      "engines": {
+        "interpreter": {
+          "argv": [
+            "Ledger.xdl",
+            "-P",
+            "A=13",
+            "-P",
+            "B=9",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "interpreter",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "dbfd4736872f441c8affe69d5c05367afff437f399e310159443eaedf6a62c34"
+        },
+        "orc": {
+          "argv": [
+            "Ledger.xdl",
+            "-P",
+            "A=13",
+            "-P",
+            "B=9",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "orc",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "89810ccbbb8c1025cca2aebe5cabfd7aad5a0bb647fe8f676930114ef422cdaf"
+        }
+      },
+      "fault": null,
+      "files": {
+        "Ledger.xdl": "c1e3a9149395b1785d8a4298d1665f1706a95ddcd2ceb5904ca715514c0d5bdf"
+      },
+      "samples": 299,
+      "vectors": "08f4e1b4bed0d251042dbbc8327a99259089c47f3c4932b325866e5816c20cd4"
+    },
+    "Ledger_A13_B9/ordinary/clean": {
+      "engines": {
+        "interpreter": {
+          "argv": [
+            "Ledger.xdl",
+            "--library",
+            "std.product=stdlib/std/product.xdl",
+            "-P",
+            "A=13",
+            "-P",
+            "B=9",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "interpreter",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "dbfd4736872f441c8affe69d5c05367afff437f399e310159443eaedf6a62c34"
+        },
+        "orc": {
+          "argv": [
+            "Ledger.xdl",
+            "--library",
+            "std.product=stdlib/std/product.xdl",
+            "-P",
+            "A=13",
+            "-P",
+            "B=9",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "orc",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "89810ccbbb8c1025cca2aebe5cabfd7aad5a0bb647fe8f676930114ef422cdaf"
+        }
+      },
+      "fault": null,
+      "files": {
+        "Ledger.xdl": "53acce372692559c3bd1c585565cdbd8424a85402745153ea41b60f80b1e19eb",
+        "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+      },
+      "samples": 299,
+      "vectors": "08f4e1b4bed0d251042dbbc8327a99259089c47f3c4932b325866e5816c20cd4"
+    },
+    "Ledger_A1_B4/native/clean": {
+      "engines": {
+        "interpreter": {
+          "argv": [
+            "Ledger.xdl",
+            "-P",
+            "A=1",
+            "-P",
+            "B=4",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "interpreter",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "711ec423dfa42b6406fb76e5edcbded114c210d19ede574657f6360c28c18c32"
+        },
+        "orc": {
+          "argv": [
+            "Ledger.xdl",
+            "-P",
+            "A=1",
+            "-P",
+            "B=4",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "orc",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "c279011a40ceadbde1ca36e45879dfcf9364f6eed11826f88d6011295536d4ed"
+        }
+      },
+      "fault": null,
+      "files": {
+        "Ledger.xdl": "c1e3a9149395b1785d8a4298d1665f1706a95ddcd2ceb5904ca715514c0d5bdf"
+      },
+      "samples": 316,
+      "vectors": "510bbd725968c740e24b594bd49d62295d8e0b24292f60879d3fd26457a11953"
+    },
+    "Ledger_A1_B4/ordinary/clean": {
+      "engines": {
+        "interpreter": {
+          "argv": [
+            "Ledger.xdl",
+            "--library",
+            "std.product=stdlib/std/product.xdl",
+            "-P",
+            "A=1",
+            "-P",
+            "B=4",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "interpreter",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "711ec423dfa42b6406fb76e5edcbded114c210d19ede574657f6360c28c18c32"
+        },
+        "orc": {
+          "argv": [
+            "Ledger.xdl",
+            "--library",
+            "std.product=stdlib/std/product.xdl",
+            "-P",
+            "A=1",
+            "-P",
+            "B=4",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "orc",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "c279011a40ceadbde1ca36e45879dfcf9364f6eed11826f88d6011295536d4ed"
+        }
+      },
+      "fault": null,
+      "files": {
+        "Ledger.xdl": "53acce372692559c3bd1c585565cdbd8424a85402745153ea41b60f80b1e19eb",
+        "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+      },
+      "samples": 316,
+      "vectors": "510bbd725968c740e24b594bd49d62295d8e0b24292f60879d3fd26457a11953"
+    },
+    "Ledger_A3_B2/native/clean": {
+      "engines": {
+        "interpreter": {
+          "argv": [
+            "Ledger.xdl",
+            "-P",
+            "A=3",
+            "-P",
+            "B=2",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "interpreter",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "1ea8987f26f35b98066ed0d6bfe192fbba459260a2aed7c6661219cb294a3d39"
+        },
+        "orc": {
+          "argv": [
+            "Ledger.xdl",
+            "-P",
+            "A=3",
+            "-P",
+            "B=2",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "orc",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "48c7be4d290e73e7edd4aeeb339dc0305262eef4561b7180f7750ce3e2a8c573"
+        }
+      },
+      "fault": null,
+      "files": {
+        "Ledger.xdl": "c1e3a9149395b1785d8a4298d1665f1706a95ddcd2ceb5904ca715514c0d5bdf"
+      },
+      "samples": 326,
+      "vectors": "5781d679c353ff9180a494f41663a40da5d7ed5bd3651f9e3c108560ce381837"
+    },
+    "Ledger_A3_B2/ordinary/clean": {
+      "engines": {
+        "interpreter": {
+          "argv": [
+            "Ledger.xdl",
+            "--library",
+            "std.product=stdlib/std/product.xdl",
+            "-P",
+            "A=3",
+            "-P",
+            "B=2",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "interpreter",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "1ea8987f26f35b98066ed0d6bfe192fbba459260a2aed7c6661219cb294a3d39"
+        },
+        "orc": {
+          "argv": [
+            "Ledger.xdl",
+            "--library",
+            "std.product=stdlib/std/product.xdl",
+            "-P",
+            "A=3",
+            "-P",
+            "B=2",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "orc",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "48c7be4d290e73e7edd4aeeb339dc0305262eef4561b7180f7750ce3e2a8c573"
+        }
+      },
+      "fault": null,
+      "files": {
+        "Ledger.xdl": "53acce372692559c3bd1c585565cdbd8424a85402745153ea41b60f80b1e19eb",
+        "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+      },
+      "samples": 326,
+      "vectors": "5781d679c353ff9180a494f41663a40da5d7ed5bd3651f9e3c108560ce381837"
+    },
+    "Ledger_A5_B7/native/clean": {
+      "engines": {
+        "interpreter": {
+          "argv": [
+            "Ledger.xdl",
+            "-P",
+            "A=5",
+            "-P",
+            "B=7",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "interpreter",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "37d315761aa3ca0dd376a41a130b5bebc0bd8737a971c523a42472897861aa57"
+        },
+        "orc": {
+          "argv": [
+            "Ledger.xdl",
+            "-P",
+            "A=5",
+            "-P",
+            "B=7",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "orc",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "a12daa21794d07609d6d2501dcce228094b2e70b1274016439a500d8d81ffd8f"
+        }
+      },
+      "fault": null,
+      "files": {
+        "Ledger.xdl": "c1e3a9149395b1785d8a4298d1665f1706a95ddcd2ceb5904ca715514c0d5bdf"
+      },
+      "samples": 4395,
+      "vectors": "23252d71021bbd41cd8a7b46dd43b69a8115e269af50e9a5bea178a1ecbdd4c9"
+    },
+    "Ledger_A5_B7/ordinary/clean": {
+      "engines": {
+        "interpreter": {
+          "argv": [
+            "Ledger.xdl",
+            "--library",
+            "std.product=stdlib/std/product.xdl",
+            "-P",
+            "A=5",
+            "-P",
+            "B=7",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "interpreter",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "37d315761aa3ca0dd376a41a130b5bebc0bd8737a971c523a42472897861aa57"
+        },
+        "orc": {
+          "argv": [
+            "Ledger.xdl",
+            "--library",
+            "std.product=stdlib/std/product.xdl",
+            "-P",
+            "A=5",
+            "-P",
+            "B=7",
+            "--sim",
+            "vectors.jsonl",
+            "--engine",
+            "orc",
+            "--batch-size",
+            "67"
+          ],
+          "code": 0,
+          "error": "",
+          "trace": "a12daa21794d07609d6d2501dcce228094b2e70b1274016439a500d8d81ffd8f"
+        }
+      },
+      "fault": null,
+      "files": {
+        "Ledger.xdl": "53acce372692559c3bd1c585565cdbd8424a85402745153ea41b60f80b1e19eb",
+        "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+      },
+      "samples": 4395,
+      "vectors": "23252d71021bbd41cd8a7b46dd43b69a8115e269af50e9a5bea178a1ecbdd4c9"
+    }
+  },
+  "freeze": "051bcaa548b1b2e7f5131b4d42169ddc3c97611fd5d3452ecf442439105aa23e",
+  "seal": "444bff68d0171240749f4c953ab2a7acf1585cf260657d10b138a51e18700d91"
+}
