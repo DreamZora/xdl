@@ -17,6 +17,20 @@ pub fn parse(source: &str) -> Result<Module> {
     Parser::new(&tokens).module()
 }
 
+// A single-source compile cannot validate even an unused dependency.
+pub(crate) fn parse_standalone(source: &str) -> Result<Module> {
+    let tokens = lex(source);
+    let mut parser = Parser::new(&tokens);
+    if parser.here().text == "import" {
+        return Err(Error::new(
+            parser.here().at,
+            "E_IMPORT",
+            "imports require a complete source snapshot with Project::build",
+        ));
+    }
+    parser.module()
+}
+
 struct Parser<'a> {
     // The last token is an end marker and is never consumed.
     tokens: &'a [Token<'a>],

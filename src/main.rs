@@ -34,6 +34,7 @@ Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
   {\"version\":1,\"top\":\"Top.xdl\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
 Only version and top are required. Use events instead of sim for explicit clock levels.
 stream_trace=true writes the trace array first with sim or events. Wait for the complete line.
+overlays maps source paths to unsaved XDL text and cannot be used with capture.
 capture=true embeds source, timing, image and stimulus files on failure. seed records a u64.
 --replay-bundle reads a saved bundle object without the project. --verify-files also
 checks the current inputs against the snapshot. Exit 0 means the failure reproduced.
@@ -145,7 +146,7 @@ impl Files {
     ) -> xdl::Result<Value> {
         let root = build.root();
         Ok(match target {
-            "ir" if single_file && build.definitions.len() == 1 => xdl::dump(&root.design),
+            "ir" if single_file && build.source_files().nth(1).is_none() => xdl::dump(&root.design),
             "ir" => build.dump(),
             "signature" => build.signature(),
             "timing" => build.timing_json(),

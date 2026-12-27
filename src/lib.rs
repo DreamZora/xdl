@@ -87,7 +87,7 @@ pub fn compile_with_timing(
     params: &BTreeMap<String, BigUint>,
     files: &[(&str, &str)],
 ) -> Result<Compilation> {
-    let module = syntax::parse(text)?;
+    let module = syntax::parse_standalone(text)?;
     let (design, constants) = elab::build(source, &module, params)?;
     let timing = timing::check(&design, &module, &constants, files)
         .map_err(|error| error.in_instance(&design.module, &design.parameters))?;

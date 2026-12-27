@@ -326,3 +326,22 @@ fn verification_applies_the_same_path_checks_as_capture_to_a_legacy_request() {
     assert_eq!(reply["diagnostic"]["code"], "E_VECTOR", "{reply}");
     assert_eq!(p.replay(&reply["bundle"], true)["reproduced"], true);
 }
+
+#[test]
+fn unused_import_still_needs_a_graph_and_has_one_ir_shape() {
+    let p = Fixture::new("unused");
+    let text = "// module documentation\nimport Blocks from \"lib/blocks.xdl\"\nmodule Top(in d:bit, out y:bit) { drive y=d }";
+    fs::write(p.0.join("Top.xdl"), text).unwrap();
+    let cli = p
+        .command()
+        .args(["Top.xdl", "--emit", "ir"])
+        .output()
+        .unwrap();
+    assert!(cli.status.success());
+    let replies = p.send(&[json!({"version":1,"top":"Top.xdl","emit":["ir"]})]);
+    let ir: Value = serde_json::from_slice(&cli.stdout).unwrap();
+    assert_eq!(ir, replies[0]["artifacts"]["ir"]);
+    assert_eq!(ir["definitions"].as_object().unwrap().len(), 1);
+    let err = xdl::compile("Top.xdl", text, &Default::default()).unwrap_err();
+    assert_eq!((err.code, err.at.line), ("E_IMPORT", 2));
+}
