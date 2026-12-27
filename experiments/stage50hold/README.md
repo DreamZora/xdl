@@ -38,3 +38,18 @@ python3 -m experiments.stage50hold.measure --compiler "$exe" --out "$work/time.j
 ## 51 直接门级复查
 
 保留 `051bcaa` 首试和原始全部数据。用 `26dc4db` 重新执行相同 70 组完整测试，逐项比较激励、状态、故障位置、解释器、ORC、四种输出和映射。在此前已公开的保留工程上只做回归。预期普通库全部结果不变，原生写法只允许直接门级和相应来源映射发生变化。记录各档位宽下的组合单元、级数、状态位与文件大小差异，单列退化。另对照 iCE40 的映射资源和可执行数字模型。
+
+接上面的 `work` 和 `exe` 运行。保留 `051bcaa` 的 `experimental-product` 作为旧原生编译器。新版使用默认构建和单独启用的 `llvm-orc`。新版输出用 [gates](gates.py) 对比，原来的顶层 `--compare` 仍以第一次实现为准。
+
+```sh
+git clone -q --local . "$work/51"
+git -C "$work/51" checkout -q --detach 26dc4db
+(cd "$work/51" && cargo build --release --locked --bin xdl --target-dir "$work/new")
+(cd "$work/51" && cargo build --release --locked --bin xdl --target-dir "$work/new-orc" --features llvm-orc)
+new="$work/new/release/xdl"
+python3 -m experiments.stage50hold --compiler "$new" --jit "$work/new-orc/release/xdl" --jobs 6 --out "$work/51.json"
+python3 -m experiments.stage50hold.gates "$work/51.json" --compare
+python3 -m experiments.stage50hold.chip --old "$exe" --compiler "$new" --jobs 5 --out "$work/chip.json" --compare
+```
+
+映射回放默认从 Yosys 所在前缀下的 `share/yosys/ice40/cells_sim.v` 查找模型，也可用 `--model` 指定同版文件。复测时两程序的摘要可单列差异，激励、工具、模型和所有实际映射须一致。[阶段 51 结果](../../docs/stage-50hold.md#51-新门级复核)列出各档变化。
