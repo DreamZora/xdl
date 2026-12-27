@@ -6,7 +6,9 @@ from ..syntax.verify_rtl import ROOT
 
 HERE = Path(__file__).resolve().parent
 OLD = (ROOT / "examples/dsp/Fir5.xdl").read_text()
-NEW = (ROOT / "experiments/stage26dsp/fir/Fir5.xdl").read_text()
+PRIOR = ROOT / "experiments/stage26dsp/fir"
+NEW = (PRIOR / "Fir5.xdl").read_text()
+ENTRY = (PRIOR / "multiply.xdl").read_text()
 MUL = (ROOT / "examples/mac/Mul8.xdl").read_text()
 WIRED = (HERE / "Mul8.xdl").read_text()
 DOUBLE = WIRED[:WIRED.index("    let x1")] + MUL[MUL.index("    let x1"):]
@@ -47,15 +49,21 @@ def source(tag):
 
 def prepare(work, compiler, tag):
     (work / "Fir5.xdl").write_text(source(tag))
-    (work / "Mul8.xdl").write_text({"wired": WIRED, "double": DOUBLE}.get(tag, MUL))
     command = [compiler, "Fir5.xdl"]
     if tag == "old":
+        (work / "Mul8.xdl").write_text(MUL)
         return [*command, "--lib", "Mul8.xdl"]
-    (work / "multiply.xdl").write_text('library Multiply { export Mul8 from "Mul8.xdl" }\n')
+    # Match historical source comments and paths, down to the output bytes.
+    root = work.parents[2]
+    multiplier = root / "examples/mac/Mul8.xdl"
+    multiplier.parent.mkdir(parents=True)
+    multiplier.write_text({"wired": WIRED, "double": DOUBLE}.get(tag, MUL))
+    (work / "multiply.xdl").write_text(ENTRY)
     command += ["--library", "dsp.multiply=multiply.xdl"]
     if tag != "M":
-        for sub, name in (("trial", "XExtend"), ("trial", "XNarrow"), ("std", "XRoundEven")):
-            (work / f"{name}.xdl").write_bytes((LIB / sub / f"{name}.xdl").read_bytes())
-        (work / "numeric.xdl").write_text((LIB / "std/numeric.xdl").read_text().replace("../trial/", ""))
-        command += ["--library", "std.numeric=numeric.xdl"]
+        for path in ("std/XRoundEven.xdl", "trial/XExtend.xdl", "trial/XNarrow.xdl", "std/numeric.xdl"):
+            dest = root / "stdlib" / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes((LIB / path).read_bytes())
+        command += ["--library", "std.numeric=../../../stdlib/std/numeric.xdl"]
     return command

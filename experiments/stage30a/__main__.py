@@ -10,14 +10,14 @@ from tempfile import TemporaryDirectory
 
 from ..stage7a.runner import invoke, success
 from ..stage7d.measure import digest, version
-from .circuits import CASES, DOUBLE, LIB, MUL, WIRED, source
+from .circuits import CASES, DOUBLE, ENTRY, LIB, MUL, WIRED, source
 from .fir import compare
 from .units import compare_units
 
 
 def inputs():
     sources = {tag: source(tag) for tag in CASES}
-    sources.update(original_multiplier=MUL, parameterized=DOUBLE, candidate=WIRED)
+    sources.update(entry=ENTRY, original_multiplier=MUL, parameterized=DOUBLE, candidate=WIRED)
     for path in ("std/XRoundEven.xdl", "trial/XExtend.xdl", "trial/XNarrow.xdl", "std/numeric.xdl"):
         sources[path] = (LIB / path).read_text()
     return {k: sha256(text.encode()).hexdigest() for k, text in sources.items()}

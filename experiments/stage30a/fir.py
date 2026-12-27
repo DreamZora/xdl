@@ -17,7 +17,8 @@ from .net import TARGETS, checkpoints, start, summary, synth
 
 def measure(compiler, data, tag, t):
     with TemporaryDirectory(prefix="fir-") as tmp:
-        work = Path(tmp)
+        work = Path(tmp) / "experiments/stage26dsp/fir"
+        work.mkdir(parents=True)
         cmd = prepare(work, compiler, tag)
         if t == "sv":
             (work / "pins.jsonl").write_text(samples(data.rows))
