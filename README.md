@@ -33,7 +33,7 @@ python3 -m xdl_tools editor fmt examples/blink/next.xdl
 
 | 工程 | 已验证的内容 |
 | --- | --- |
-| [双时钟 RISC-V MCU](docs/stage-r8.md) | 启动、看门狗恢复、缓存、DMA、中断和 UART。[ECP5 布线](docs/stage-r8-board.md)已复核，实板待设备就绪 |
+| [双时钟 RISC-V MCU](docs/stage-r8.md) | 启动、看门狗恢复、缓存、DMA、中断和 UART。[ECP5 布线](docs/stage-r8-board.md)已复核，收发、复位和 GPIO 改用[器件数字仿真](docs/roadmap.md#第-29-至-34-阶段执行顺序) |
 | [卷积加速器 SoC](docs/stage-n4b.md) | 裸机固件连续执行两个任务，覆盖轮询、中断、错误重试与全量扫描。[规模测试](docs/stage-n4b-scale.md)区分原生整机与分拆回放 |
 | [NVDLA 直接卷积](docs/stage-n5.md) | 十处 XDL 实现接回原始 nv_small 工程，核对一个真实负载的地址、部分和、输出与完成。其余逻辑继续使用上游实现 |
 
