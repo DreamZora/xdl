@@ -130,7 +130,7 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 
 ## 第 12 至 18 阶段的入口
 
-从仓库根运行。先用 `cargo build --locked --release` 构建默认 Rust 程序。配套工具用 Python 3.11+，`python3 -m xdl_tools --help` 列出九个命令。硬件对照需 Icarus、vvp 和 Yosys。只有明确要执行的本地记录才能用于进程重放。按[处理表](docs/stage-12a.md)和[结果](docs/feedback-results.md)区分工具、试用库、工程缺陷和候选语义。
+从仓库根运行。先用 `cargo build --locked --release` 构建默认 Rust 程序。配套工具用 Python 3.11+，`python3 -m xdl_tools --help` 列出可用命令。硬件对照需 Icarus、vvp 和 Yosys。只有明确要执行的本地记录才能用于进程重放。按[处理表](docs/stage-12a.md)和[结果](docs/feedback-results.md)区分工具、试用库、工程缺陷和候选语义。
 
 | 变更范围 | 最小复测和依赖 |
 | --- | --- |
@@ -155,6 +155,20 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 | [RAM](docs/ram-defined.md)与[饱和](docs/narrow-fix.md) | `python3 -m experiments.ram_defined --compiler target/release/xdl` 和 `python3 -m experiments.narrow_fix --compiler target/release/xdl --orc "$jit" --json target/narrow.json`。保留首沿前、未知掩码、旧回归与新工程约定 |
 | [外部仿真](docs/vvp-fault.md) | `python3 -m unittest discover -s experiments/vvp_review -t .`，`python3 -m unittest discover -s experiments/vvp_allocator -t .`。按[现场重放](docs/vvp-review.md)或[本地四态构建](docs/vvp-allocator.md)的命令另建目录。核对工具、输入、观测与故障状态，二态结果不得冲销四态失败 |
 | [合并回归](experiments/stage19/README.md) | 按复测说明分别生成当前与历史报告。用 `python3 -m experiments.stage19.projects --compiler "$exe" --json "$now/projects.json"` 另查五组用户库。用 `python3 -m experiments.stage19 "$now" --default "$exe" --types "$typed" --orc "$jit" --both "$both"` 核对当前六份文件，离线检查用 `python3 -m unittest discover -s experiments/stage19 -t .` |
+
+## 第 20 至 28 阶段的入口
+
+默认构建后可设 `export XDL_COMPILER=target/release/xdl XDL=target/release/xdl XDL_EDITOR_COMPILER=target/release/xdl`。可选工程与验证命令用 Python 3.11+。以下的 `SUITE` 替换成对应目录名后，用 `python3 -m unittest discover -s experiments/SUITE -t .` 复查各组。完整硬件回放需 Icarus、vvp、Yosys，时序另需 OpenSTA 和模型。
+
+| 修改范围 | 最小验证与复测范围 |
+| --- | --- |
+| [导入](docs/logical-libraries.md)与[选型](docs/stage-20a.md) | `cargo test --locked --lib --test logical_libraries --test logical_session --test source_libraries --test import_session`，`$XDL examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --emit sources`。另验同名库、混合导入顺序、重绑、私有性、过期锁与来源。源码只依赖显式映射，不能用未使用的键改变实际读集 |
+| [清单与增量](docs/logical-project.md)、[编辑器](docs/logical-editor.md)、[Git 源码](docs/stage-20e.md) | `python3 -m xdl_tools project experiments/logical_project/workspace/xdl.toml --compiler "$XDL" --locked`，另测 `logical_project`、`editor`、`stage20e`。Git 获取用 `python3 -m xdl_tools vendor --help` 查入口，需 Git、OpenSSL。自动测试使用隔离源，默认离线 |
+| [组合](docs/stage-21.md)和[组件](docs/stage-22.md) | `python3 -m experiments.stage21 --compiler "$XDL" --hardware --logical`，`python3 -m experiments.stage22 --compiler "$XDL" --quick`。完整运行去掉 `--quick` 并给 `--orc "$jit"`。端点意图和行为预期须独立于生成器 |
+| [仿真](docs/stage-23.md)与[时序容量](docs/stage-23-timing.md) | `cargo test --locked --release --test sim_expansion --test expansion_limits --test timing_preflight -- --include-ignored --test-threads=1`，`python3 -m experiments.stage23.summary`，`python3 -m experiments.stage23timing.library --compiler "$XDL"`。同时复查相邻超限、恢复、存储未知位与双时钟 |
+| [多时钟](docs/stage-24.md)和[有界验证](docs/stage-25.md) | 准备 `XDL_LIBERTY` 后测 `stage24`，另测 `stage25`。用 `python3 -m xdl_tools clockpaths --help` 和 `python3 -m xdl_tools verify --help` 查看入口。核实实际路径、豁免与未决项。反例需回到相同采样相位，不外推有限步结果 |
+| [大型工程](docs/roadmap.md#第-20-至-28-阶段执行顺序) | 分别测 `stage26cpu`、`stage26dsp`、`stage26npu`。另按 [R8](experiments/stage26cpu/README.md)、[信号和视频](experiments/stage26dsp/README.md)、[N5](experiments/stage26npu/README.md)复跑真实负载。比较综合必须从同等状态启动，调试导出另用进程或验证无影响。保留延迟模式和碰撞反例 |
+| [编辑](docs/stage-27.md)与[交付](experiments/stage28/README.md) | `python3 -m xdl_tools assist --help`，`python3 -m experiments.stage27 --compiler "$XDL" --verify`，`python3 -m unittest discover -s experiments/stage28 -t .`。完整检查按交付说明新建报告，运行 `python3 -m experiments.stage28` 比较。离线单测不代替执行 |
 
 ## 如何推进一次修改
 
