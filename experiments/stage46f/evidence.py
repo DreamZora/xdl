@@ -7,8 +7,10 @@ from xdl_tools.project import digest
 
 HERE = Path(__file__).resolve().parent
 COUNTS = dict(arb=1, bits=2, cdc=1, coding=8, control=5, crossing=3, flow=2,
-              math=6, memory=3, numeric=3, product=2, queues=5, storage=1)
+              math=6, memory=3, numeric=3, product=2, queues=5, storage=1, words=3)
 CALLERS = {
+    "experiments/stage48e/CircularMeter": ["words"],
+    "experiments/stage48e/DispatchRing": ["words"],
     "examples/stage46h/Products": ["product"],
     "examples/stage46i/LineTap": ["memory"],
     "examples/stage46i/RouteLookup": ["memory"],

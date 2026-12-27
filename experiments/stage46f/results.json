@@ -182,9 +182,31 @@
         "std.crossing.XResetReady"
       ],
       "source": "7c55c63b66440e92337a66b90581b876b3b368dd4361d9daa0bed757d038118b"
+    },
+    "experiments/stage48e/CircularMeter": {
+      "keys": [
+        "std.words"
+      ],
+      "modules": [
+        "std.words.XRotate",
+        "std.words.XWideShift",
+        "std.words.XWindow"
+      ],
+      "source": "8b5c3ac3f470dd5356bae0b150df68101a641fc10149160463f87cfe7b3c9286"
+    },
+    "experiments/stage48e/DispatchRing": {
+      "keys": [
+        "std.words"
+      ],
+      "modules": [
+        "std.words.XRotate",
+        "std.words.XWideShift",
+        "std.words.XWindow"
+      ],
+      "source": "93ed225817bbb799519049e82f88d9d5dbf17685848ca7b3f3e1068cde6690e5"
     }
   },
-  "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+  "compiler": "e0306283151f620a25950a07b93f4b2ce4d6ca9ca25270372d3dc05e4d1beca3",
   "files": {
     "stdlib/std/XAddCarry.xdl": {
       "key": "std.math",
@@ -410,6 +432,14 @@
       "public": true,
       "sha256": "220609e8e7859537c1ecc97b066f90f9e5a9fc26faaf005e1f1ce2da09005def"
     },
+    "stdlib/std/XRotate.xdl": {
+      "key": "std.words",
+      "kind": "module",
+      "library": "Words",
+      "name": "XRotate",
+      "public": true,
+      "sha256": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4"
+    },
     "stdlib/std/XRoundEven.xdl": {
       "key": "std.numeric",
       "kind": "module",
@@ -489,6 +519,22 @@
       "name": "XUnsignedProduct",
       "public": true,
       "sha256": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9"
+    },
+    "stdlib/std/XWideShift.xdl": {
+      "key": "std.words",
+      "kind": "module",
+      "library": "Words",
+      "name": "XWideShift",
+      "public": true,
+      "sha256": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba"
+    },
+    "stdlib/std/XWindow.xdl": {
+      "key": "std.words",
+      "kind": "module",
+      "library": "Words",
+      "name": "XWindow",
+      "public": true,
+      "sha256": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
     },
     "stdlib/std/XZeroCount.xdl": {
       "key": "std.coding",
@@ -602,6 +648,14 @@
       "public": true,
       "sha256": "b18fb88e5eddc960748a5d98f73d5e94182cbdeeebff604f2967dd06e521bba3"
     },
+    "stdlib/std/words.xdl": {
+      "key": "std.words",
+      "kind": "library",
+      "library": "Words",
+      "name": "Words",
+      "public": true,
+      "sha256": "d2631a8964dc12044b146868d11531fa87c8239d9e5869cb27d593dd03cda91a"
+    },
     "stdlib/trial/XExtend.xdl": {
       "key": "std.numeric",
       "kind": "module",
@@ -659,7 +713,7 @@
       "sha256": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
     }
   },
-  "map": "4e361e8e5e1844445a4e11d6b613a06da38bb0d8f105f2f55ee9140de59b89e6",
+  "map": "474d3f497c0bd22a85bf9e985db185e0d15f3ed50b27f67ace4b89ce470108cf",
   "signatures": {
     "std.arb.XRoundRobin": {
       "interface": {
@@ -4397,6 +4451,250 @@
         "source": "stdlib/trial/XFifo.xdl"
       },
       "sha256": "a5fe045cc4a87e647d57dc5288d3fee69ebe1d061f39731fc32707b4859f7f4c"
+    },
+    "std.words.XRotate": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 5
+            },
+            "text": "K >= bits(W - 1)"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "amount": {
+            "at": {
+              "column": 29,
+              "end_column": 35,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[4]",
+            "width": 4
+          },
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$words$$XRotate",
+        "outputs": {
+          "left": {
+            "at": {
+              "column": 25,
+              "end_column": 29,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "right": {
+            "at": {
+              "column": 44,
+              "end_column": 49,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid": {
+            "at": {
+              "column": 9,
+              "end_column": 14,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "K": 4,
+          "W": 8
+        },
+        "source": "stdlib/std/XRotate.xdl"
+      },
+      "sha256": "8e3cd60455c5bfd62f0afe3bbd20da71a051b7d9af19b4348ee2795d5056a2c1"
+    },
+    "std.words.XWideShift": {
+      "interface": {
+        "constraints": [],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "amount": {
+            "at": {
+              "column": 29,
+              "end_column": 35,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[4]",
+            "width": 4
+          },
+          "arithmetic": {
+            "at": {
+              "column": 49,
+              "end_column": 59,
+              "line": 3
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "latch": null,
+        "module": "std$words$$XWideShift",
+        "outputs": {
+          "left": {
+            "at": {
+              "column": 9,
+              "end_column": 13,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "right": {
+            "at": {
+              "column": 28,
+              "end_column": 33,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          }
+        },
+        "parameters": {
+          "K": 4,
+          "W": 8
+        },
+        "source": "stdlib/std/XWideShift.xdl"
+      },
+      "sha256": "bb2b646700c9e0ea276020444f91334a79b1c841adc7f8285fabafa88012ce8d"
+    },
+    "std.words.XWindow": {
+      "interface": {
+        "constraints": [
+          {
+            "at": {
+              "column": 3,
+              "end_column": 8,
+              "line": 5
+            },
+            "text": "N <= W"
+          },
+          {
+            "at": {
+              "column": 16,
+              "end_column": 21,
+              "line": 5
+            },
+            "text": "K >= bits(W - N)"
+          }
+        ],
+        "domains": {},
+        "format": "xdl-signature-v1",
+        "inputs": {
+          "data_in": {
+            "at": {
+              "column": 8,
+              "end_column": 15,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "offset": {
+            "at": {
+              "column": 29,
+              "end_column": 35,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[4]",
+            "width": 4
+          },
+          "replacement": {
+            "at": {
+              "column": 49,
+              "end_column": 60,
+              "line": 3
+            },
+            "domain": null,
+            "type": "uint[1]",
+            "width": 1
+          }
+        },
+        "latch": null,
+        "module": "std$words$$XWindow",
+        "outputs": {
+          "extracted": {
+            "at": {
+              "column": 25,
+              "end_column": 34,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[1]",
+            "width": 1
+          },
+          "updated": {
+            "at": {
+              "column": 49,
+              "end_column": 56,
+              "line": 4
+            },
+            "domain": null,
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid": {
+            "at": {
+              "column": 9,
+              "end_column": 14,
+              "line": 4
+            },
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "parameters": {
+          "K": 4,
+          "N": 1,
+          "W": 8
+        },
+        "source": "stdlib/std/XWindow.xdl"
+      },
+      "sha256": "d09e20c549b579c8ed2ee8931b8aee34eb218a3d395507eb13091c389312363a"
     }
   }
 }

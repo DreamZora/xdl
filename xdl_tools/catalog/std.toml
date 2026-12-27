@@ -13,3 +13,4 @@
 "std.product" = "../../stdlib/std/product.xdl"
 "std.queues" = "../../stdlib/std/queues.xdl"
 "std.storage" = "../../stdlib/std/storage.xdl"
+"std.words" = "../../stdlib/std/words.xdl"
