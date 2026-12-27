@@ -1,0 +1,430 @@
+{
+  "cpu": {
+    "bad": {
+      "mapping": {
+        "children": 5,
+        "locations": {
+          "gates": 19078,
+          "rtlil": 1839,
+          "sv": 567,
+          "v": 713
+        },
+        "registers": 38,
+        "sources": {
+          "Alu32.xdl": "1583dd6b499652280429b1c836d9c95136a9bc43c7631c001a89c94e1debc251",
+          "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "state_bits": 1158
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 2296572,
+          "comb_cells": 5023,
+          "comb_levels": 78,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 666,
+            "$_MUX_": 3554,
+            "$_NOT_": 155,
+            "$_OR_": 394,
+            "$_SDFFE_PP0N_": 96,
+            "$_SDFFE_PP0P_": 1058,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 254
+          },
+          "latches": 0,
+          "mapped": 95,
+          "raw": 95,
+          "sha256": "4157ce107eecc5055a52ad4306ca5bb0bc6b48b9d8bcef475fdb40029efffb75",
+          "state_minus_estimate": 0
+        },
+        "rtlil": {
+          "bytes": 210688,
+          "comb_cells": 5495,
+          "comb_levels": 63,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 628,
+            "$_MUX_": 3926,
+            "$_NOT_": 186,
+            "$_OR_": 503,
+            "$_SDFFE_PP0N_": 95,
+            "$_SDFFE_PP0P_": 1059,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 95,
+          "raw": 95,
+          "sha256": "8b8dffabedf4e52ebc096958a9a7b56b38908d6fce9568aa7c5797cf0f66c271",
+          "state_minus_estimate": 0
+        },
+        "sv": {
+          "bytes": 24777,
+          "comb_cells": 5499,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 642,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3907,
+            "$_NOT_": 189,
+            "$_OR_": 509,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 95,
+          "raw": 95,
+          "sha256": "874f442618d481dd08e02d52a3a08a166935649fe1ecb2f3f17fcee835097fc8",
+          "state_minus_estimate": 5
+        },
+        "v": {
+          "bytes": 37106,
+          "comb_cells": 5499,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 642,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3907,
+            "$_NOT_": 189,
+            "$_OR_": 509,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 95,
+          "raw": 95,
+          "sha256": "f84099e5de556afff346de50811229bc0a859a5c883c7bb895d95a71df190c50",
+          "state_minus_estimate": 5
+        }
+      }
+    },
+    "explicit": {
+      "mapping": {
+        "children": 5,
+        "locations": {
+          "gates": 18822,
+          "rtlil": 1835,
+          "sv": 567,
+          "v": 713
+        },
+        "registers": 38,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "state_bits": 1158
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 2267557,
+          "comb_cells": 4955,
+          "comb_levels": 78,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 632,
+            "$_MUX_": 3551,
+            "$_NOT_": 155,
+            "$_OR_": 363,
+            "$_SDFFE_PP0N_": 96,
+            "$_SDFFE_PP0P_": 1058,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 254
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "df835393381e4598be72a96396fb529b3756a9ea6c7eab0193df81f15ab9f969",
+          "state_minus_estimate": 0
+        },
+        "rtlil": {
+          "bytes": 210047,
+          "comb_cells": 5392,
+          "comb_levels": 63,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 583,
+            "$_MUX_": 3894,
+            "$_NOT_": 186,
+            "$_OR_": 477,
+            "$_SDFFE_PP0N_": 95,
+            "$_SDFFE_PP0P_": 1059,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "b1c60cdb855aa499cedfb61c520b03149977c480f5e7316d047044eb7b20fbe8",
+          "state_minus_estimate": 0
+        },
+        "sv": {
+          "bytes": 24752,
+          "comb_cells": 5396,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 597,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3875,
+            "$_NOT_": 189,
+            "$_OR_": 483,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "40b648055f7e96f9f218769b240856a8af6b423a7a1b42b57662e715c4660d1f",
+          "state_minus_estimate": 5
+        },
+        "v": {
+          "bytes": 37081,
+          "comb_cells": 5396,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 597,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3875,
+            "$_NOT_": 189,
+            "$_OR_": 483,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "815bfa9802874d44118f49ecf2267f00882839d6c64ea72ce79adfa687b93e87",
+          "state_minus_estimate": 5
+        }
+      }
+    }
+  },
+  "dsp": {
+    "bad": {
+      "mapping": {
+        "children": 2,
+        "locations": {
+          "gates": 3515,
+          "rtlil": 290,
+          "sv": 109,
+          "v": 136
+        },
+        "registers": 5,
+        "sources": {
+          "Cordic.xdl": "a7670a109995864a4426b64a93697adf83becc1c1e43aec6afab6fe47610e12b",
+          "CordicShift.xdl": "17cdfe7c41c4659cfbe41b73fa96121c926cd17e0887b7cda4ad6cee9a3b7184"
+        },
+        "state_bits": 74
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 405396,
+          "comb_cells": 912,
+          "comb_levels": 34,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 45,
+            "$_MUX_": 492,
+            "$_NOT_": 87,
+            "$_OR_": 22,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 266
+          },
+          "latches": 0,
+          "mapped": 7,
+          "raw": 7,
+          "sha256": "3e593b8d19ba36d34f9055b637c6970c9d5c9a198161578f843a21659942b519",
+          "state_minus_estimate": 0
+        },
+        "rtlil": {
+          "bytes": 31333,
+          "comb_cells": 1169,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 418,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 7,
+          "raw": 7,
+          "sha256": "c332f4a8e9d2caafd8571b4a610bbb3ad642d13a3b402ed0f9bf2dbc5da5bd92",
+          "state_minus_estimate": 0
+        },
+        "sv": {
+          "bytes": 4558,
+          "comb_cells": 1169,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 418,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 7,
+          "raw": 7,
+          "sha256": "4c5cc9105ebd9f97c2d616049e20602533a8cdbe36d6a2a17e855558cbaedefa",
+          "state_minus_estimate": 0
+        },
+        "v": {
+          "bytes": 6865,
+          "comb_cells": 1169,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 418,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 7,
+          "raw": 7,
+          "sha256": "9258eb23b5cbe52a982a68d3cf97fb078936d5847146bbf8ad289052fa39b758",
+          "state_minus_estimate": 0
+        }
+      }
+    },
+    "explicit": {
+      "mapping": {
+        "children": 2,
+        "locations": {
+          "gates": 3512,
+          "rtlil": 288,
+          "sv": 109,
+          "v": 136
+        },
+        "registers": 5,
+        "sources": {
+          "Cordic.xdl": "a7670a109995864a4426b64a93697adf83becc1c1e43aec6afab6fe47610e12b",
+          "CordicShift.xdl": "1e9b9917ab1f8cffb3a0082bcf5e81d67531da7b8bc495c1125db6170c469bda"
+        },
+        "state_bits": 74
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 405088,
+          "comb_cells": 903,
+          "comb_levels": 34,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 45,
+            "$_MUX_": 484,
+            "$_NOT_": 87,
+            "$_OR_": 22,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 265
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "ef8c81ca06707fadb187551fb439d0d677295a6dbe9d4a2be076c15622f20016",
+          "state_minus_estimate": 0
+        },
+        "rtlil": {
+          "bytes": 31002,
+          "comb_cells": 1161,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 410,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "57f27f44550f0787bb2425a01cf899e3ad3df9862482ef4487281a18947abfd1",
+          "state_minus_estimate": 0
+        },
+        "sv": {
+          "bytes": 4549,
+          "comb_cells": 1161,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 410,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "70ae0298a585fb38712c99172b17f66717ba2e9fc051e7907f42ee9b0958c76b",
+          "state_minus_estimate": 0
+        },
+        "v": {
+          "bytes": 6856,
+          "comb_cells": 1161,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 410,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "30b5d9517144cdd8d28297f8d7b08d787dc3dce75bb71e28159215aebbf5fa6e",
+          "state_minus_estimate": 0
+        }
+      }
+    }
+  }
+}
