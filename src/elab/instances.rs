@@ -120,20 +120,28 @@ impl Builder {
     // never from the spelling of a domain or declaration order. A single
     // clocked child still has to match the surrounding sync block.
     fn controls(&self, child: &Design, call: &Call) -> Result<Bindings> {
+        // A root asynchronous input may feed its local synchronizer.
+        // No raw input may cross a module boundary.
+        if child
+            .signals
+            .iter()
+            .any(|s| s.domain.as_deref() == Some("async"))
+        {
+            return Err(Error::new(
+                call.name.at,
+                "E_DOMAIN",
+                format!(
+                    "{}: asynchronous inputs must be synchronized before entering a child",
+                    child.module
+                ),
+            ));
+        }
         for d in [&self.design, child] {
-            if d.latch.is_some()
-                || d.domains.values().any(|domain| domain.edge == Edge::Both)
-                || d.signals
-                    .iter()
-                    .any(|s| s.domain.as_deref() == Some("async"))
-            {
+            if d.latch.is_some() || d.domains.values().any(|domain| domain.edge == Edge::Both) {
                 return Err(Error::new(
                     call.name.at,
                     "E_DOMAIN",
-                    format!(
-                        "{}: hierarchy requires single-edge domains without @async inputs",
-                        d.module
-                    ),
+                    format!("{}: hierarchy requires single-edge domains", d.module),
                 ));
             }
         }

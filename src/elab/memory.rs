@@ -66,11 +66,11 @@ impl<'a> Ports<'a> {
                 let owner = block.domain.as_ref().expect("sync block").text.as_str();
                 let domain = &b.design.domains[owner];
                 let name = &spec.name;
-                if domain.edge == Edge::Both || domain.mode != ResetMode::Sync {
+                if domain.edge == Edge::Both || domain.mode == ResetMode::Async {
                     return Err(Error::new(
                         name.at,
                         "E_RAM",
-                        "memory requires a single active edge and synchronous or no reset",
+                        "memory requires a single active edge without direct asynchronous reset",
                     )
                     .related(&b.design.source, domain.at));
                 }
@@ -132,6 +132,17 @@ impl<'a> Ports<'a> {
                 format!("duplicate read port for {}", port.memory.text),
             )
             .related(&b.design.source, prev.at));
+        }
+        // An asynchronous read has no output flop to reset. The same
+        // local release chain as the writer suppresses writes for two edges.
+        let domain = &b.design.domains[bank.domain];
+        if domain.mode == ResetMode::AsyncSync && port.mode != crate::ir::ReadMode::Now {
+            return Err(Error::new(
+                bank.spec.name.at,
+                "E_RAM",
+                "async_sync storage requires a combinational read_now port",
+            )
+            .related(&b.design.source, port.at));
         }
         bank.read = Some(ReadPort {
             name: port.name.text.clone(),

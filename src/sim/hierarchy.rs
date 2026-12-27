@@ -307,12 +307,16 @@ impl<'a> Frame<'a> {
                 name: format!("{}{}", self.prefix, s.name),
                 ty: s.ty,
                 at: s.at,
-                domain: s
-                    .domain
-                    .as_deref()
-                    .map(|name| self.roots[name])
-                    .or(self.inherited)
-                    .map(str::to_owned),
+                domain: if self.caller.is_none() {
+                    // The top-level @async marker is not a clock domain.
+                    s.domain.clone()
+                } else {
+                    s.domain
+                        .as_deref()
+                        .map(|name| self.roots[name])
+                        .or(self.inherited)
+                        .map(str::to_owned)
+                },
                 role,
             });
         }
