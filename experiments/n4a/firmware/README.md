@@ -23,3 +23,28 @@
 - [N3 未分块参考](../../conv/reference/__init__.py)提供独立位置、累加值与量化值。核对两项任务的全部 700 个结果和整个 RAM，含保护区。即使写入值等于原值，也必须看到唯一一次写入。
 - 用冻结的机器码独立恢复指令提交与总线事务。比较所有取指、访存顺序、字节选通、返回值、下一 PC 和寄存器写回。只允许忙轮询和 UART 等待的重复次数变化。注入错任务、结果错位、缺写、保护区损坏、轮询超时和程序截断，保留首差。
 - 指令模型只能检查程序所见的访问顺序和值。提前完成、握手期间负载是否保持以及 UART 串行波形由整机逐拍核对。
+
+## 复测
+
+[程序](poll.S)的链接长度为 648 字节，首字节对应复位 PC。退出写位于 `0x80000280`，后一个字为停机自跳转，余下 376 字节填零。失败码 2、3、4、5、6 分别表示写入任务号后读回不符、计算轮询超时或状态非法、完成计数或任务号不符、确认后未空闲、UART 等待超时。
+
+从仓库根用 `python3 -m unittest experiments.n4a.firmware.test_firmware` 运行[冻结 ROM](poll.hex)和[反例](test_firmware.py)，无需 LLVM。[独立检查器](audit.py)用 R4c 的指令模型执行机器码，逐笔对照 RAM 布局、控制和设备访问。对每个任务，计算状态读取上限为 512 次，UART 状态读取上限为 16 次，均包含最终成功的读取。实际达到上限且仍然忙时，脚本验证退出码 3 或 6。
+
+- `audit.trace(busy=(31, 42), uart_wait=(1, 0))` 返回退休列表、AXI4-Lite 事务列表和 RAM 末态。参数是各任务成功读取前的等待次数，用于改变指令流。无等待时正好退休 2,235 条指令，共 3,984 笔事务，含取指。每多等一次增加 5 条指令与 6 笔事务。
+- `audit.check(commits, transfers=None, ram=None)` 接受每次退休沿前的 Core32 输出。若提供事务则逐笔比对，包括取指。格式沿用 [R4c](../../mcu/audit.py) 的 `(F/R/W, 对齐地址, 写选通或零, 数据, 响应)`。若提供 RAM 末态则逐字节检查全部 4 KiB。对照程序只从实际退休记录取等待次数，所有数据、位置和结果另行计算。结果差异报告任务号、退休序号、PC、访问地址、空间坐标、通道和块坐标。
+
+以下命令重建机器码，核对每条指令、入口、终止自跳转以及冻结镜像。依赖 Clang、`ld.lld-21`、`llvm-objcopy`、`llvm-objdump`、`llvm-readelf` 和 `llvm-nm`，已用 LLVM 21.1.8 复测。
+
+```sh
+python3 - <<'PY'
+from hashlib import sha256
+from tempfile import TemporaryDirectory
+from experiments.n4a.firmware import build, image
+from experiments.n4a.firmware.audit import check, trace
+with TemporaryDirectory() as d:
+    rom = build(d)
+    assert rom == image()
+    print(len(rom), sha256(rom).hexdigest())
+print(check(*trace(busy=(31, 42), uart_wait=(1, 0))))
+PY
+```
