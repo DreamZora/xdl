@@ -106,6 +106,24 @@ class Imports(TestCase):
         replay = self.invoke("--replay-bundle", bundle)
         self.assertEqual(json.loads(replay.stdout)["diagnostic"], diagnostic)
 
+    @skipUnless(all(shutil.which(tool) for tool in ("yosys", "iverilog", "vvp")), "needs EDA tools")
+    def test_distinct_cells_survive_all_four_backends(self):
+        def run(*cmd):
+            return subprocess.run(cmd, cwd=self.src, capture_output=True, text=True,
+                                  timeout=30, check=True).stdout
+
+        bench = FIXTURE.parent/"bench.sv"
+        for fmt in ("sv", "v", "rtlil", "gates"):
+            with self.subTest(fmt=fmt):
+                self.invoke("Top.xdl", "--library", "common.src=first.xdl", "--emit", fmt, "-o", fmt)
+                reader = {"sv": "read_verilog -sv", "v": "read_verilog"}.get(fmt, "read_rtlil")
+                run("yosys", "-qp", f"{reader} {fmt}; hierarchy -check -top Top; proc; "
+                    "check -assert; write_verilog -noattr before.v; synth -top Top -flatten; "
+                    "check -assert; write_verilog -noattr after.v")
+                for file in (fmt if fmt in ("sv", "v") else "before.v", "after.v"):
+                    run("iverilog", "-g2012", "-s", "tb", "-o", "sim", file, bench)
+                    self.assertEqual(run("vvp", "sim").strip(), "PASS")
+
     @skipUnless(os.name == "posix", "requires directory symlinks")
     def test_recursive_directory_alias_stops_at_the_first_repeated_index(self):
         (self.src/"loop").symlink_to(".", target_is_directory=True)
