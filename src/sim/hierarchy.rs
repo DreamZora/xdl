@@ -68,7 +68,7 @@ impl Build {
         if top.instances.is_empty() {
             return Ok(top.clone());
         }
-        let forward = self.check_expansion(symbol)?;
+        let (forward, keys) = self.check_expansion(symbol)?;
         let mut model = Design {
             source: top.source.clone(),
             module: top.module.clone(),
@@ -82,9 +82,14 @@ impl Build {
             memories: vec![],
         };
         let mut registers = vec![];
-        let mut literals = BTreeMap::new();
-        let root_literals = emit_literals(top, &mut model.nodes);
-        let mut stack = vec![Frame::new(top, String::new(), None, root_literals)];
+        let layouts: BTreeMap<_, _> = keys
+            .into_iter()
+            .map(|key| {
+                let design = &self.definitions[key].design;
+                (key, Layout::new(design, &mut model.nodes))
+            })
+            .collect();
+        let mut stack = vec![Frame::new(top, String::new(), None, &layouts[symbol])];
         while let Some(frame) = stack.last_mut() {
             if let Some(call) = frame.calls.next() {
                 // The parent IDs must exist when wiring the child's inputs.
@@ -93,10 +98,8 @@ impl Build {
                 let child = &self.definitions[&call.definition].design;
                 let path = format!("{}{}.", frame.prefix, call.name);
                 inspect(child, &path);
-                let first = *literals
-                    .entry(call.definition.as_str())
-                    .or_insert_with(|| emit_literals(child, &mut model.nodes));
-                let next = Frame::new(child, path, Some((call, frame)), first);
+                let layout = &layouts[call.definition.as_str()];
+                let next = Frame::new(child, path, Some((call, frame)), layout);
                 stack.push(next);
                 continue;
             }
@@ -116,7 +119,7 @@ impl Build {
     // The number of instances can grow exponentially even with a tiny number
     // of specializations. Estimate the whole expansion once per definition
     // before allocating the first frame, including the cost of qualified names.
-    fn check_expansion(&self, symbol: &str) -> Result<bool> {
+    fn check_expansion(&self, symbol: &str) -> Result<(bool, Vec<&str>)> {
         // A standalone child must not inherit scheduling or limits from its
         // callers or siblings. The full root already covers the build order.
         let mut reachable = BTreeSet::new();
@@ -135,7 +138,8 @@ impl Build {
             }
         }
         let mut forward = false;
-        let mut sizes = BTreeMap::<&str, (usize, usize)>::new();
+        let mut sizes = BTreeMap::<&str, Size>::new();
+        let mut literals = 0usize;
         for key in &self.order {
             if !reachable.is_empty() && !reachable.contains(key.as_str()) {
                 continue;
@@ -149,7 +153,8 @@ impl Build {
                     "hierarchy does not support latch definitions",
                 ));
             }
-            let mut records = 1usize + d.nodes.len() + d.signals.len() + d.memories.len();
+            let mut raw = 1usize + d.nodes.len() + d.signals.len() + d.memories.len();
+            let mut records = raw;
             let mut names = d.signals.iter().map(|s| s.name.len()).sum::<usize>();
             for memory in &d.memories {
                 names = names.saturating_add(memory.name.len() + memory.read.name.len());
@@ -162,42 +167,116 @@ impl Build {
                     e.message.push_str(&format!(" in {key}"));
                     e
                 })?;
-                if let Op::Ref(name) = &node.op {
-                    names = names.saturating_add(name.len());
+                match &node.op {
+                    Op::Ref(name) => names = names.saturating_add(name.len()),
+                    Op::Const(_) => {
+                        records -= 1;
+                        literals = literals.saturating_add(1);
+                    }
+                    _ => (),
                 }
             }
             for call in &d.instances {
-                let (count, bytes) = sizes[call.definition.as_str()];
-                records = records.saturating_add(count);
+                let child = &sizes[call.definition.as_str()];
+                records = records.saturating_add(child.records);
+                raw = raw.saturating_add(child.raw);
                 names = names
-                    .saturating_add(bytes)
-                    .saturating_add((call.name.len() + 1).saturating_mul(count));
+                    .saturating_add(child.names)
+                    .saturating_add((call.name.len() + 1).saturating_mul(child.raw));
             }
-            if records > 1 << 20 || names > 64 << 20 {
+            // Only the requested root reaches all the counted literals.
+            // A diamond must not charge a shared descendant twice.
+            let charged = if key == symbol {
+                records.saturating_add(literals)
+            } else {
+                records
+            };
+            if charged > 1 << 20 || names > 64 << 20 {
                 let mut err = Error::new(d.at, "E_TARGET", format!(
                     "{key}: simulation expansion exceeds 1048576 records or 64 MiB of name storage"));
                 err.source = Some(d.source.clone());
                 return Err(err);
             }
-            sizes.insert(key, (records, names));
+            sizes.insert(
+                key,
+                Size {
+                    records,
+                    raw,
+                    names,
+                },
+            );
         }
-        Ok(forward)
+        Ok((forward, sizes.into_keys().collect()))
     }
 }
 
-// A literal has no incoming edges and its value, type and position are
-// properties of the specialization. Keep one contiguous copy in source
-// order for all instances. The guard still charges the unshared expansion.
-fn emit_literals(design: &Design, nodes: &mut Vec<Node>) -> Id {
-    let first = nodes.len();
-    nodes.extend(
-        design
-            .nodes
-            .iter()
-            .filter(|n| matches!(n.op, Op::Const(_)))
-            .cloned(),
-    );
-    first
+struct Size {
+    // Charge every instance and reference, even when a read can be reused.
+    records: usize,
+    // Keep the original full expansion for the conservative path-byte bound.
+    raw: usize,
+    names: usize,
+}
+
+// Literal slots belong to a specialization. Read aliases are LOCAL node
+// indices and must pass through each instance's own relocation table.
+struct Layout {
+    first_literal: Id,
+    reads: Vec<Id>,
+}
+
+impl Layout {
+    fn new(design: &Design, nodes: &mut Vec<Node>) -> Self {
+        let first_literal = nodes.len();
+        let mut reads: Vec<_> = (0..design.nodes.len()).collect();
+        let mut first = HashMap::new();
+        for (id, node) in design.nodes.iter().enumerate() {
+            match &node.op {
+                Op::Const(_) => nodes.push(node.clone()),
+                Op::Ref(name) => reads[id] = *first.entry(name.as_str()).or_insert(id),
+                _ => (),
+            }
+        }
+        // Only internal expression operands can be folded. Preserve the
+        // exact source spans of drivers, instance pins and memory operations.
+        let mut keep = |id: Id| reads[id] = id;
+        for signal in &design.signals {
+            match signal.role {
+                Role::Output { drive } => keep(drive),
+                Role::Let { bind } => keep(bind),
+                Role::Reg { next, reset } => {
+                    keep(next);
+                    if let Some(id) = reset {
+                        keep(id);
+                    }
+                }
+                _ => (),
+            }
+        }
+        for call in &design.instances {
+            for &input in call.inputs.values() {
+                keep(input);
+            }
+        }
+        for memory in &design.memories {
+            keep(memory.read.address);
+            if let Some(id) = memory.read.enable {
+                keep(id);
+            }
+            if let Some(w) = &memory.write {
+                keep(w.address);
+                keep(w.data);
+                keep(w.enable);
+                if let Some(id) = w.mask {
+                    keep(id);
+                }
+            }
+        }
+        Self {
+            first_literal,
+            reads,
+        }
+    }
 }
 
 struct Frame<'a> {
@@ -212,6 +291,7 @@ struct Frame<'a> {
     // Local node index to absolute index in the shared execution array.
     ids: Vec<Id>,
     next_literal: Id,
+    reads: &'a [Id],
 }
 
 impl<'a> Frame<'a> {
@@ -219,7 +299,7 @@ impl<'a> Frame<'a> {
         design: &'a Design,
         prefix: String,
         caller: Option<(&'a Instance, &Frame<'a>)>,
-        next_literal: Id,
+        layout: &'a Layout,
     ) -> Self {
         let (roots, inherited) = match caller {
             None => (
@@ -249,14 +329,22 @@ impl<'a> Frame<'a> {
             inherited,
             calls: design.instances.iter(),
             ids: Vec::with_capacity(design.nodes.len()),
-            next_literal,
+            next_literal: layout.first_literal,
+            reads: &layout.reads,
         }
     }
 
     fn emit(&mut self, nodes: &mut Vec<Node>, end: Id) {
         for n in &self.design.nodes[self.ids.len()..end] {
             let op = match &n.op {
-                Op::Ref(name) => Op::Ref(format!("{}{name}", self.prefix)),
+                Op::Ref(name) => {
+                    let first = self.reads[self.ids.len()];
+                    if first < self.ids.len() {
+                        self.ids.push(self.ids[first]);
+                        continue;
+                    }
+                    Op::Ref(format!("{}{name}", self.prefix))
+                }
                 Op::Const(_) => {
                     self.ids.push(self.next_literal);
                     self.next_literal += 1;
