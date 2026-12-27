@@ -1,0 +1,26 @@
+module RoundRobinTx[DIV: pos = 3](
+    in clk: clock, in rst: bit,
+    in valid_a: bit, in data_a: uint[8], in valid_b: bit, in data_b: uint[8],
+    out ready_a: bit, out ready_b: bit, out offer: bit, out source_b: bit,
+    out payload: uint[8], out sink_ready: bit, out tx: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst a = Fifo2(clk = clk, rst = rst, valid_in = valid_a, data_in = data_a,
+                       {{a}})
+        inst b = Fifo2(clk = clk, rst = rst, valid_in = valid_b, data_in = data_b,
+                       {{b}})
+        inst grant = Grant(clk = clk, rst = rst,
+                           {{grant}})
+        inst uart = UartTx[DIV = DIV](clk = clk, rst = rst,
+                                     {{uart}})
+
+        drive ready_a = a.ready_in
+        drive ready_b = b.ready_in
+        // Also expose the grant interface so premature pops can be localized.
+        drive offer = grant.offer
+        drive source_b = grant.source_b
+        drive payload = grant.payload
+        drive sink_ready = uart.ready_in
+        drive tx = uart.tx
+    }
+}
