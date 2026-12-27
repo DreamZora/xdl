@@ -1,0 +1,381 @@
+{
+  "cases": {
+    "handoff": {
+      "counterexamples": {
+        "cause": "sample 129 external state: expected (0, 0, 0, 0, 0, 0, 1, 1), got (0, 0, 0, 0, 0, 0, 1, 0)",
+        "cfg_wstrb": "sample 64 AW/W: expected (1, 0, 1, 15), got (1, 0, 1, 14)",
+        "mem_data": "sample 4791 store: expected (8220, 0, 15, 1), got (8220, 0, 15, 0)",
+        "next_pc": "sample 891 next PC: expected 2147483736, got 2147483737",
+        "payload": "sample 4718 TX payload: expected 56, got 57",
+        "pc": "sample 754 PC: expected 2147483736, got 2147483737",
+        "rd_data": "sample 16 writeback: expected (1, 8, 8192), got (1, 8, 8193)",
+        "wr_strb": "sample 751 RAM write: expected (1, 2147500796, 4290740031, 1), got (1, 2147500796, 4290740031, 0)"
+      },
+      "firmware": {
+        "ack": 845,
+        "dma_words": 64,
+        "guards": 4,
+        "irq_enter": 754,
+        "mmio": 45,
+        "mret": 891,
+        "pairs": 64,
+        "push_at": [
+          4684,
+          4718,
+          4752
+        ],
+        "result_retire": 4791,
+        "result_write": 4788,
+        "resumed_pc": 2147483736,
+        "retired_to_result": 628,
+        "signature_retire": 4621,
+        "source_stores": 4,
+        "start": 464,
+        "tx": "52380a",
+        "watchdog_arm": 64,
+        "watchdog_reset": 129
+      },
+      "manifest": "b0ce41cb5a14d7a17200b7d54fa8a75f5baa1caa72ed304e52f04f3f5e0e8709",
+      "memory": {
+        "cpu_bytes": 28,
+        "dma_bytes": 253,
+        "ram_sha256": "de419357a204a18307393c2220a4b4f0768463fb01231618f6475f4e5777a484",
+        "rom_sha256": "bbc8a9a7504c8a2fe10b7ebe1c899fb0dd0698b71a0bb8625704ef28e9fd3f66"
+      },
+      "pins": {
+        "bytes_hex": "52380a",
+        "done": 9577,
+        "gpio": [
+          429,
+          461
+        ],
+        "idle_half_cycles": 11616,
+        "observations": 24001,
+        "starts": [
+          9385,
+          10385,
+          11385
+        ],
+        "trace_sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+        "watchdog": [
+          257,
+          259
+        ]
+      },
+      "uart": {
+        "bytes_hex": "52380a",
+        "io_edges": 6000,
+        "starts": [
+          9385,
+          10385,
+          11385
+        ]
+      }
+    },
+    "off": {
+      "counterexamples": {
+        "cause": "sample 99 external state: expected (0, 0, 0, 0, 0, 0, 1, 1), got (0, 0, 0, 0, 0, 0, 1, 0)",
+        "cfg_wstrb": "sample 34 AW/W: expected (1, 0, 1, 15), got (1, 0, 1, 14)",
+        "mem_data": "sample 3041 store: expected (8220, 0, 15, 1), got (8220, 0, 15, 0)",
+        "next_pc": "sample 645 next PC: expected 2147483740, got 2147483741",
+        "payload": "sample 3003 TX payload: expected 56, got 57",
+        "pc": "sample 565 PC: expected 2147483740, got 2147483741",
+        "rd_data": "sample 5 writeback: expected (1, 8, 8192), got (1, 8, 8193)",
+        "wr_strb": "sample 557 RAM write: expected (1, 2147500796, 4290740031, 1), got (1, 2147500796, 4290740031, 0)"
+      },
+      "firmware": {
+        "ack": 620,
+        "dma_words": 64,
+        "guards": 4,
+        "irq_enter": 565,
+        "mmio": 44,
+        "mret": 645,
+        "pairs": 64,
+        "push_at": [
+          2980,
+          3003,
+          3026
+        ],
+        "result_retire": 3041,
+        "result_write": 3039,
+        "resumed_pc": 2147483740,
+        "retired_to_result": 621,
+        "signature_retire": 2947,
+        "source_stores": 1,
+        "start": 270,
+        "tx": "52380a",
+        "watchdog_arm": 34,
+        "watchdog_reset": 99
+      },
+      "manifest": "1096e87d186806a34a784d235b9fb3b6895f39bfb9ed54213c9f0128b2900be4",
+      "memory": {
+        "cpu_bytes": 16,
+        "dma_bytes": 253,
+        "ram_sha256": "de419357a204a18307393c2220a4b4f0768463fb01231618f6475f4e5777a484",
+        "rom_sha256": "bbc8a9a7504c8a2fe10b7ebe1c899fb0dd0698b71a0bb8625704ef28e9fd3f66"
+      },
+      "pins": {
+        "bytes_hex": "52380a",
+        "done": 6079,
+        "gpio": [
+          285,
+          313
+        ],
+        "idle_half_cycles": 15024,
+        "observations": 24001,
+        "starts": [
+          5977,
+          6977,
+          7977
+        ],
+        "trace_sha256": "b641de01f36145ed8f9a0938d790bad287ef1656fc810e4ef93646162bd26df3",
+        "watchdog": [
+          197,
+          199
+        ]
+      },
+      "uart": {
+        "bytes_hex": "52380a",
+        "io_edges": 6000,
+        "starts": [
+          5977,
+          6977,
+          7977
+        ]
+      }
+    },
+    "paused": {
+      "firmware": {
+        "ack": 845,
+        "dma_words": 64,
+        "guards": 4,
+        "irq_enter": 754,
+        "mmio": 45,
+        "mret": 891,
+        "pairs": 64,
+        "push_at": [
+          4684,
+          4718,
+          4752
+        ],
+        "result_retire": 4791,
+        "result_write": 4788,
+        "resumed_pc": 2147483736,
+        "retired_to_result": 628,
+        "signature_retire": 4621,
+        "source_stores": 4,
+        "start": 464,
+        "tx": "52380a",
+        "watchdog_arm": 64,
+        "watchdog_reset": 129
+      },
+      "manifest": "b0ce41cb5a14d7a17200b7d54fa8a75f5baa1caa72ed304e52f04f3f5e0e8709",
+      "memory": {
+        "cpu_bytes": 28,
+        "dma_bytes": 253,
+        "ram_sha256": "de419357a204a18307393c2220a4b4f0768463fb01231618f6475f4e5777a484",
+        "rom_sha256": "bbc8a9a7504c8a2fe10b7ebe1c899fb0dd0698b71a0bb8625704ef28e9fd3f66"
+      },
+      "uart": {
+        "bytes_hex": "52380a",
+        "io_edges": 5400,
+        "starts": [
+          10814,
+          11814,
+          12814
+        ]
+      }
+    }
+  },
+  "control": {
+    "arm": 29,
+    "held_response": 3,
+    "read_errors": 1,
+    "refresh": 93,
+    "ticks": 159,
+    "timeout": 157,
+    "write_errors": 7
+  },
+  "edits": [
+    {
+      "checked": 24257,
+      "hit": false,
+      "ir_timing_sha256": "824d5faa45c5521e3dcc4d31d7e276ec0950b853e10c351aaee8d0ef41b787e3",
+      "mode": "handoff",
+      "rebuilt": [
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "IrqCsr",
+        "RegFile",
+        "PipeCore32",
+        "CacheLine",
+        "WordCache",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "BoardIo",
+        "DmaControl",
+        "DmaPlan",
+        "DmaCopy",
+        "SharedRam",
+        "DmaSoc",
+        "Fifo2$W$8",
+        "UartTx$DIV$25",
+        "R8Top"
+      ],
+      "reused": [],
+      "sinks": {
+        "io_clk": 2,
+        "sys_clk": 15
+      }
+    },
+    {
+      "checked": 24257,
+      "hit": true,
+      "ir_timing_sha256": "824d5faa45c5521e3dcc4d31d7e276ec0950b853e10c351aaee8d0ef41b787e3",
+      "mode": "handoff",
+      "rebuilt": [],
+      "reused": [
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "IrqCsr",
+        "RegFile",
+        "PipeCore32",
+        "CacheLine",
+        "WordCache",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "BoardIo",
+        "DmaControl",
+        "DmaPlan",
+        "DmaCopy",
+        "SharedRam",
+        "DmaSoc",
+        "Fifo2$W$8",
+        "UartTx$DIV$25",
+        "R8Top"
+      ],
+      "sinks": {
+        "io_clk": 2,
+        "sys_clk": 15
+      }
+    },
+    {
+      "checked": 24257,
+      "hit": false,
+      "ir_timing_sha256": "3bedbeb6693f7a46b6ea401a583519c45da18ffdf401cf83dd6171d1522ad66f",
+      "mode": "off",
+      "rebuilt": [
+        "DmaSoc",
+        "R8Top"
+      ],
+      "reused": [
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "IrqCsr",
+        "RegFile",
+        "PipeCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "BoardIo",
+        "DmaControl",
+        "DmaPlan",
+        "DmaCopy",
+        "SharedRam",
+        "Fifo2$W$8",
+        "UartTx$DIV$25"
+      ],
+      "sinks": {
+        "io_clk": 2,
+        "sys_clk": 10
+      }
+    },
+    {
+      "checked": 24257,
+      "hit": false,
+      "ir_timing_sha256": "824d5faa45c5521e3dcc4d31d7e276ec0950b853e10c351aaee8d0ef41b787e3",
+      "mode": "handoff",
+      "rebuilt": [
+        "CacheLine",
+        "WordCache",
+        "DmaSoc",
+        "R8Top"
+      ],
+      "reused": [
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "IrqCsr",
+        "RegFile",
+        "PipeCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "BoardIo",
+        "DmaControl",
+        "DmaPlan",
+        "DmaCopy",
+        "SharedRam",
+        "Fifo2$W$8",
+        "UartTx$DIV$25"
+      ],
+      "sinks": {
+        "io_clk": 2,
+        "sys_clk": 15
+      }
+    },
+    {
+      "at": {
+        "column": 76,
+        "end_column": 81,
+        "file": "R8Top.xdl",
+        "line": 73
+      },
+      "mode": "handoff",
+      "rejected": "E_CDC"
+    },
+    {
+      "checked": 24257,
+      "hit": true,
+      "ir_timing_sha256": "824d5faa45c5521e3dcc4d31d7e276ec0950b853e10c351aaee8d0ef41b787e3",
+      "mode": "handoff",
+      "rebuilt": [],
+      "reused": [
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "IrqCsr",
+        "RegFile",
+        "PipeCore32",
+        "CacheLine",
+        "WordCache",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "BoardIo",
+        "DmaControl",
+        "DmaPlan",
+        "DmaCopy",
+        "SharedRam",
+        "DmaSoc",
+        "Fifo2$W$8",
+        "UartTx$DIV$25",
+        "R8Top"
+      ],
+      "sinks": {
+        "io_clk": 2,
+        "sys_clk": 15
+      }
+    }
+  ],
+  "engines": {
+    "interpreter": "R8Top.xdl:66:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+    "orc": "BootRom.xdl:19:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)"
+  },
+  "version": 1
+}
