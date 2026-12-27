@@ -32,8 +32,14 @@ module Cordic(
         let a1 = cat(cat(base | 20860, base | 41718), cat(base | 83416, base | 166669))
         let a2 = cat(cat(base | 1304, base | 2608), cat(base | 5215, base | 10430))
         let a3 = cat(cat(base | 81, base | 163), cat(base | 326, base | 652))
-        inst atan = C.XMux[N = 16, W = 24](
-            words = cat(cat(a3, a2), cat(a1, a0)), index = slice(index, 3, 0))
+        let col = slice(index, 1, 0)
+        inst row0 = C.XMux[W = 24](words = a0, index = col)
+        inst row1 = C.XMux[W = 24](words = a1, index = col)
+        inst row2 = C.XMux[W = 24](words = a2, index = col)
+        inst row3 = C.XMux[W = 24](words = a3, index = col)
+        inst atan = C.XMux[W = 24](
+            words = cat(cat(row3.data_out, row2.data_out), cat(row1.data_out, row0.data_out)),
+            index = slice(index, 3, 2))
         let angle = atan.data_out
 
         // Take both shifts from the same pre-edge vector.

@@ -1,18 +1,35 @@
 // N packed words, word zero in the least significant W bits. Invalid indices return zero.
+// Shift one word at a time using constant slices. No intermediate exceeds (N+1)*W data bits.
 module XMux[N: pos = 4, W: pos = 8](
     in words: uint[N * W], in index: uint[bits(N - 1)],
     out data_out: uint[W], out valid: bit
 ) where N <= 16 {
+    const TOP = (N + 1) * W - 1
     let z = slice(words, W - 1, 0) & 0
-    let z2 = cat(z, z)
-    let z4 = cat(z2, z2)
-    let z8 = cat(z4, z4)
-    let z16 = cat(z8, z8)
-    let sel = slice(cat(z4, index), 3, 0)
-    let lanes = slice(cat(z16, words), 16 * W - 1, 0)
-    let a = bit_at(sel, 3) ? slice(lanes, 16 * W - 1, 8 * W) : slice(lanes, 8 * W - 1, 0)
-    let b = bit_at(sel, 2) ? slice(a, 8 * W - 1, 4 * W) : slice(a, 4 * W - 1, 0)
-    let c = bit_at(sel, 1) ? slice(b, 4 * W - 1, 2 * W) : slice(b, 2 * W - 1, 0)
-    drive data_out = bit_at(sel, 0) ? slice(c, 2 * W - 1, W) : slice(c, W - 1, 0)
+    let pad = index & 0
+    let sel = slice(cat(cat(pad, pad), cat(pad, index)), 3, 0)
+
+    // Select shifts by 8, 4, 2 and 1 lanes. Each slice is just wiring.
+    let p1 = slice(cat(z, words), TOP, W)
+    let p2 = slice(cat(z, p1), TOP, W)
+    let p3 = slice(cat(z, p2), TOP, W)
+    let p4 = slice(cat(z, p3), TOP, W)
+    let p5 = slice(cat(z, p4), TOP, W)
+    let p6 = slice(cat(z, p5), TOP, W)
+    let p7 = slice(cat(z, p6), TOP, W)
+    let p8 = slice(cat(z, p7), TOP, W)
+    let a = bit_at(sel, 3) ? p8 : words
+
+    let q1 = slice(cat(z, a), TOP, W)
+    let q2 = slice(cat(z, q1), TOP, W)
+    let q3 = slice(cat(z, q2), TOP, W)
+    let q4 = slice(cat(z, q3), TOP, W)
+    let b = bit_at(sel, 2) ? q4 : a
+
+    let r1 = slice(cat(z, b), TOP, W)
+    let r2 = slice(cat(z, r1), TOP, W)
+    let c = bit_at(sel, 1) ? r2 : b
+    let d = bit_at(sel, 0) ? slice(cat(z, c), TOP, W) : c
+    drive data_out = slice(d, W - 1, 0)
     drive valid = sel <= (N - 1)
 }
