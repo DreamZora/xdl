@@ -1,0 +1,15 @@
+// Inclusive prefix XOR from the most significant bit. Six doubling steps cover 64 bits.
+module XGrayToBinary[W: pos = 8](in gray: uint[W], out binary: uint[W]) where W <= 64 {
+    let z = bit_at(gray, 0) & 0
+    let z2 = cat(z, z)
+    let z4 = cat(z2, z2)
+    let z8 = cat(z4, z4)
+    let z16 = cat(z8, z8)
+    let z32 = cat(z16, z16)
+    let a = gray ^ slice(cat(z, gray), W, 1)
+    let b = a ^ slice(cat(z2, a), W + 1, 2)
+    let c = b ^ slice(cat(z4, b), W + 3, 4)
+    let d = c ^ slice(cat(z8, c), W + 7, 8)
+    let e = d ^ slice(cat(z16, d), W + 15, 16)
+    drive binary = e ^ slice(cat(z32, e), W + 31, 32)
+}

@@ -1,0 +1,31 @@
+import std.coding as C
+
+// Exercise both directions independently, including invalid one-hot encodings.
+module Word[W: pos = 8](
+    in data_in: uint[W], in index: uint[bits(W - 1)],
+    out gray: uint[W], out binary: uint[W], out one_hot: uint[W], out in_range: bit,
+    out position: uint[bits(W - 1)], out valid: bit, out multiple: bit,
+    out count: uint[bits(W)], out leading: uint[bits(W)], out trailing: uint[bits(W)],
+    out any_set: bit, out all_set: bit, out parity: bit
+) {
+    inst enc = C.XBinaryToGray[W = W](binary = data_in)
+    inst dec = C.XGrayToBinary[W = W](gray = data_in)
+    inst decode = C.XOneHotDecode[N = W](index = index)
+    inst encode = C.XOneHotEncode[N = W](one_hot = data_in)
+    inst pop = C.XPopCount[W = W](data_in = data_in)
+    inst zeros = C.XZeroCount[W = W](data_in = data_in)
+    inst stats = C.XReduce[W = W](data_in = data_in)
+    drive gray = enc.gray
+    drive binary = dec.binary
+    drive one_hot = decode.one_hot
+    drive in_range = decode.valid
+    drive position = encode.index
+    drive valid = encode.valid
+    drive multiple = encode.multiple
+    drive count = pop.count
+    drive leading = zeros.leading
+    drive trailing = zeros.trailing
+    drive any_set = stats.any_set
+    drive all_set = stats.all_set
+    drive parity = stats.parity
+}

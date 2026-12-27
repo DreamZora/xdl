@@ -1,0 +1,14 @@
+// parity is the even-parity check bit: appending it gives even population.
+module XReduce[W: pos = 8](
+    in data_in: uint[W], out any_set: bit, out all_set: bit, out parity: bit
+) where W <= 64 {
+    inst word = XPad64[W = W](data_in = data_in)
+    let a = slice(word.padded, 63, 32) ^ slice(word.padded, 31, 0)
+    let b = slice(a, 31, 16) ^ slice(a, 15, 0)
+    let c = slice(b, 15, 8) ^ slice(b, 7, 0)
+    let d = slice(c, 7, 4) ^ slice(c, 3, 0)
+    let e = slice(d, 3, 2) ^ slice(d, 1, 0)
+    drive any_set = data_in != 0
+    drive all_set = data_in == ((data_in & 0) -% 1)
+    drive parity = bit_at(e, 1) ^ bit_at(e, 0)
+}

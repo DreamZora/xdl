@@ -1,0 +1,10 @@
+import std.coding as C
+
+module Select[N: pos = 4, W: pos = 8](
+    in words: uint[N * W], in index: uint[bits(N - 1)],
+    out data_out: uint[W], out valid: bit
+) {
+    inst pick = C.XMux[N = N, W = W](words = words, index = index)
+    drive data_out = pick.data_out
+    drive valid = pick.valid
+}
