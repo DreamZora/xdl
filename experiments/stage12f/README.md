@@ -13,7 +13,7 @@
 cargo build --release --locked
 python3 -m experiments.stage12f.cases --compiler target/release/xdl
 python3 -m unittest discover -s experiments/stage12f -t .
-python3 -m experiments.stage12f --compiler target/release/xdl --json target/12f.json
+python3 -m experiments.stage12f --compiler target/release/xdl --verify --json target/12f.json
 ```
 
 ## 补充 F04 异常字段

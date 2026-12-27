@@ -155,10 +155,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     parser.add_argument("--json", type=Path)
+    parser.add_argument("--verify", action="store_true",
+                        help="compare design, stimuli, coverage and failures with the archive")
     args = parser.parse_args()
     binary = args.compiler.resolve(strict=True)
-    if args.json and args.json.resolve() == binary:
-        parser.error("report path must differ from compiler")
+    archive = Path(__file__).with_name("results.json")
+    if args.json and args.json.resolve() in (binary, archive.resolve()):
+        parser.error("choose a report path distinct from compiler and reference archive")
     report = dict(compiler=digest(binary), version=version(binary, "--version"),
                   python=platform.python_version(), engine="interpreter")
     for group, task in (("batch", batch_run), ("conv", conv_run), ("ram", ram_run), ("irq", irq_run)):
@@ -168,6 +171,14 @@ def main():
             print(group, result["samples"], result["coverage"])
     compare("compiler", digest(binary), report["compiler"])
     validate(report)
+    print("compiler", report["compiler"])
+    if args.verify:
+        baseline = json.loads(archive.read_text())
+        if baseline["compiler"] != report["compiler"]:
+            print("compiler differs from archive", baseline["compiler"])
+        for group in ("engine", "batch", "conv", "ram", "irq"):
+            if baseline[group] != report[group]:
+                raise ValueError(f"{group}: source, input, coverage or first difference changed")
     if args.json:
         args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print("Batch 8/8, writeback 4/5 (with operands 5/5), RAM known bits 3/3, traps 4/4")
