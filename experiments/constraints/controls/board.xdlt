@@ -1,0 +1,6 @@
+timing for Stage {
+    clock c = period(10ns, rise = 0ns, fall = 5ns)
+    input enable relative rising(c) min 2ns max 3ns
+    input d relative rising(c) min 2ns max 3ns
+    output q relative rising(c) min -0.05ns max 0.15ns
+}
