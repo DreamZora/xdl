@@ -53,3 +53,13 @@ class Timeline(unittest.TestCase):
         for args in [(A+1,), (B+1, 1), (A, 3), (B, 0, None, True), (A, 2, 0, True)]:
             with self.assertRaises(ValueError):
                 Access(*args)
+
+    def test_synchronous_cancellation(self):
+        trace = list(rows())
+        self.assertEqual([i for i, (pins, _, _) in enumerate(trace, 1) if pins["rst"]],
+                         [1, 189, 197, 205])
+        self.assertEqual(trace[196][2]["hready"], 0)
+        self.assertEqual(trace[204][2]["hresp"], 1)
+        for row in (188, 196, 204):
+            self.assertEqual(trace[row][1], dict.fromkeys(trace[row][1], 0) | {"hready": 1})
+            self.assertEqual(trace[row+1][2], trace[row][1])

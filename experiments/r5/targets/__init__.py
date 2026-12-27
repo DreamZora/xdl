@@ -99,20 +99,18 @@ def rows():
     images = [bytearray(4), bytearray(4)]
     writes = [0, 0]
 
-    def observe(slot, reset=False):
+    def observe(slot):
         ready, error = dict(idle=(1, 0), wait=(0, 0), okay=(1, 0),
                             error_first=(0, 1), error_last=(1, 1))[slot.response]
         a, b = [int.from_bytes(buf, "little") for buf in images]
         data = 0
-        if reset:
-            ready, error = 1, 0
-        elif slot.response == "okay" and slot.owner.data is None:
+        if slot.response == "okay" and slot.owner.data is None:
             data = (a, b)[slot.owner.route[0]]
         return dict(hready=ready, hresp=error, hrdata=data, image0=a, image1=b,
                     writes0=writes[0], writes1=writes[1])
 
     for i, slot in enumerate(slots):
-        before = observe(slot, slot.reset)
+        before = observe(slot)
         op = slot.owner
         if slot.reset:
             images = [bytearray(4), bytearray(4)]
@@ -127,7 +125,7 @@ def rows():
         yield slot.pins(), observe(following), before
 
 
-VECTORS = "387c572a03be9ca6e3e5ceb5e9127d8504ebd1695d0892030526c7b7fe3c6bfe"
+VECTORS = "c7a3629aec12aeb276666c1134c4930ef2245441740ae5a50c651ef8e584695e"
 # One-based first visible differences, frozen with the stimulus before the design.
 FIRST = {
     "early_data": (3, "after", "image0", 0x11223344, 0),
@@ -136,5 +134,5 @@ FIRST = {
     "short_error": (12, "after", "hready", 0, 1),
     "commit_error": (14, "after", "image0", 0x11223344, 0x12345678),
     "widen_byte": (37, "after", "image0", 0x112233c4, 0xe1e2d3c4),
-    "stall_reset": (197, "before", "hready", 1, 0),
+    "stall_reset": (1, "after", "hready", 1, 0),
 }
