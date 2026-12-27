@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.project_manifest.targets import resolve as resolve_target
 from xdl_tools.project import check_boundaries, digest, encoded, resolve
+from xdl_tools.project.sources import source_graph
 from . import LIBRARIES, TYPICAL, mapping, opensta, require, settings
 from .constraints import lower
 
@@ -31,20 +32,22 @@ def export(args, work):
     if args.source.suffix == ".toml":
         require(not (args.lib or args.timing or args.params), "E_INPUT",
                 "set libs, timing and params in the project manifest")
-        project = resolve(args.source)
+        project = resolve(args.source, compiler=compiler)
         if project.dependencies or project.lockfile.exists():
             project.verify_lock()
         records = project.records()
         directory = project.manifest.parent
+        libs = [project.relative(file) for file in project.libs]
         command = [compiler, project.relative(project.source)]
-        for file in project.libs:
-            command.extend(["--lib", project.relative(file)])
+        for file in libs:
+            command.extend(["--lib", file])
         for file in sorted(project.timing):
             command.extend(["--timing", project.relative(file)])
         for key, value in sorted(project.params.items()):
             command.extend(["-P", f"{key}={value}"])
     else:
         require(args.source.suffix == ".xdl", "E_INPUT", "expected .toml or .xdl")
+        libs = args.lib
         command = [compiler, args.source]
         for flag, values in (("--lib", args.lib), ("--timing", args.timing), ("-P", args.params)):
             for value in values:
@@ -59,6 +62,7 @@ def export(args, work):
     require(lock, "E_TARGET", "provide --target manifest.toml or [target] in the project")
     tool = settings(lock)
     compiler_info = dict(version=run(directory, [compiler], "--version").strip(), sha256=digest(compiler))
+    sources = source_graph(compiler, directory, command[1], libs)
     for fmt in ("netmap", "rtlil", "timing"):
         (work/f"design.{fmt}").write_text(run(directory, command, "--emit", fmt))
     graph = json.loads(run(directory, command, "--emit", "ir"))
@@ -68,12 +72,12 @@ def export(args, work):
                               "--verify-rtlil", work/"design.rtlil"))
     require(verified == dict(ok=True, top=meta["top"], verified=["map", "rtlil"])
             and timing == meta["timing"], "E_STALE_MAP", "different RTLIL, map or timing snapshot")
+    if sources:
+        require(meta["sources"] == {p: row.sha256 for p, row in sources.items()},
+                "E_CHANGED", "import graph differs from netmap")
     if project:
         check_boundaries(project, graph)
         require(meta["top"] == project.top, "E_TOP", f"expected {project.top}, got {meta['top']}")
-        current = resolve(args.source)
-        require(current.records() == records and current.target == project.target,
-                "E_CHANGED", "project changed during compilation")
     constraints = lower(meta, graph, tool)
     (work/"design.sdc").write_text(constraints.sdc)
     if args.check_sdc:
@@ -132,6 +136,18 @@ def execute(args, work):
         files.extend(["mapped.v", "map.ys", "raw.json", "cells.json"])
         for corner in report["corners"]:
             files.extend([f"{corner}.tcl", f"{corner}.log"])
+    # A user edit may overlap external synthesis or timing analysis.
+    root = Path.cwd()
+    if report["project"] is not None:
+        current = resolve(args.source, compiler=args.compiler)
+        if current.dependencies or current.lockfile.exists():
+            current.verify_lock()
+        require(current.records() == report["project"] and
+                (args.target is not None or current.target == report["target"]),
+                "E_CHANGED", "project changed during analysis")
+        root = current.manifest.parent
+    require(all(digest(root / p) == sha for p, sha in report["sources"].items()),
+            "E_CHANGED", "source changed during analysis")
     report["artifacts"] = {file: digest(work/file) for file in files}
     payload = encoded(report)
     if args.verify_report:

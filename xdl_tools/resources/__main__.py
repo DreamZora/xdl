@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import sys
 
+from xdl_tools.project import build, resolve
+from xdl_tools.project.sources import source_graph
 from .difference import checked, compare
 from .inventory import TARGETS, digest, inventory
 from .synthesis import measure
@@ -63,22 +65,28 @@ def inputs_for(args, compiler):
             raise Failure("E_INPUT", "use either a standalone project manifest or XDL source options")
         if sys.version_info < (3, 11):
             raise Failure("E_INPUT", "TOML projects require Python 3.11+")
-        from xdl_tools.project import build, resolve
 
         # Check dependency visibility, lock and declared tests with the project entry point.
-        project = resolve(args.source)
+        project = resolve(args.source, compiler=compiler)
+        records = project.records()
         result = build(args.source, compiler)
         return (project.manifest.parent, project.relative(project.source),
                 [project.relative(p) for p in project.libs],
-                sorted(project.relative(p) for p in project.timing), project.params, {}, result)
+                sorted(project.relative(p) for p in project.timing), project.params, {}, result,
+                records)
     return (Path.cwd(), args.source, sorted(args.lib), sorted(args.timing),
-            assignments(args.params, int), assignments(args.image), None)
+            assignments(args.params, int), assignments(args.image), None, None)
 
 
 def generate(args):
     compiler, identity = executable(args.compiler, "--version")
-    root, top, libs, timing, params, images, project = inputs_for(args, compiler)
-    sources = {p: (root / p).read_bytes() for p in [top, *libs]}
+    root, top, libs, timing, params, images, project, records = inputs_for(args, compiler)
+    graph = source_graph(compiler, root, top, libs)
+    sources = {p: (root / p).read_bytes() for p in (graph or [top, *libs])}
+    if graph:
+        top = next(p for p, row in graph.items() if row.path == (root / top).resolve())
+        if any(digest(sources[p]) != row.sha256 for p, row in graph.items()):
+            raise Failure("E_CHANGED", "imported source changed before compilation")
     inputs = dict(top=top, sources={p: digest(data) for p, data in sources.items()},
                   params=params, image_files=images,
                   images={n: digest((root / p).read_bytes()) for n, p in images.items()},
@@ -110,6 +118,12 @@ def generate(args):
             or any(digest((root / p).read_bytes()) != inputs["images"][k] for k, p in images.items())
             or any(digest((root / t["file"]).read_bytes()) != t["sha256"] for t in inputs["timing"])):
         raise Failure("E_CHANGED", "XDL input changed during measurement")
+    if project:
+        current = resolve(args.source, compiler=compiler)
+        if current.dependencies or current.lockfile.exists():
+            current.verify_lock()
+        if current.records() != records:
+            raise Failure("E_CHANGED", "project changed during measurement")
     if args.compare:
         report["comparison"] = compare(checked(json.loads(args.compare.read_bytes())), report)
     report["report_sha256"] = digest(report)
