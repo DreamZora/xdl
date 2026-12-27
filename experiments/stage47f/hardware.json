@@ -1,0 +1,1278 @@
+{
+  "bench": "ce223543eb741e3972174f1c9052d50364877bab2e1d14ca295ae0bc119297a6",
+  "cases": {
+    "inline": {
+      "formats": {
+        "gates": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_AND_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "0308eff9d1c556b38e84f8f116b317b60c829558b45a532660ab1a74b0c11286",
+          "hx1k": {
+            "bitstream": "447922c49e333712f21ada78db3fe940a08a2791ec544e1e7ae0d807d9b499c1",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "3e74b124150d4f82097c08a763cf33dc4c56813be993e2123b836e81087d3465"
+        },
+        "rtlil": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "37f6b3dd30f046096540c77b0958116d269191c56add5e8cd0b8caa4868f72da",
+          "hx1k": {
+            "bitstream": "43423a1f58363b45ba95d78c74413e0e90be4254c71b34c97f391c5efff8dbb6",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "71fc403d3cf0c76742b7693a92ebb17ebb61b83fd770e5a8c33686bf7fe28fbb"
+        },
+        "sv": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "c6c49d71813c053383334e689b11944163bad53dbdc5d436229551d24a0b9785",
+          "hx1k": {
+            "bitstream": "43423a1f58363b45ba95d78c74413e0e90be4254c71b34c97f391c5efff8dbb6",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "32bf83cc2a6a83f2407274a709f0ad24f8dc118308bb557a9facf790e28f356b"
+        },
+        "v": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "5a9f60ec4f447d018eba927728cbd2669cd3ebb24d278f54ed33f026dc112f49",
+          "hx1k": {
+            "bitstream": "d441f4989d0eb4f24763b51c817aa89c3c8006b0963300edaf57d400ebf34c47",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "3eedd7427cb4c198fb0506358848b0e7608cde40999d195bd3fbf0c0ea473488"
+        }
+      },
+      "lock": "7f30e8098037b6e331435e12ecf149e1cc7b84d73a99c724bc0881b3dfb59730",
+      "netmap": "e1083be1fd11f3850da4caf7643467f75a187c79ccdce9720a3a33409a9d35f0",
+      "oracle": "6ed7e32c96c566a07c6dcdbf2d2097a6913e0c5172ac8cd16dbd99e6cb3031bc",
+      "samples": 1297
+    },
+    "std": {
+      "formats": {
+        "gates": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_AND_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "79f254e01b7e22083f27cc13c3edeb391724b6c58cf16602542449ddee3eafd5",
+          "hx1k": {
+            "bitstream": "447922c49e333712f21ada78db3fe940a08a2791ec544e1e7ae0d807d9b499c1",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "8fde5412e8bc4cde752938d24e1610289020027562237e3b885072522b81bbf2"
+        },
+        "rtlil": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "b7cc44deae0b578d7457dc7426478fbe0d9536663e0427a0115945413a306bf1",
+          "hx1k": {
+            "bitstream": "43423a1f58363b45ba95d78c74413e0e90be4254c71b34c97f391c5efff8dbb6",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "18957ae69e771e0426d9f637385697229d580b51321b1fed35f6d36b7a2dfeed"
+        },
+        "sv": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "ef413de6db9a77227b78a3f95360612cfb2c64a783599b57e4c772926e082c4f",
+          "hx1k": {
+            "bitstream": "43423a1f58363b45ba95d78c74413e0e90be4254c71b34c97f391c5efff8dbb6",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "3167c0c85f3397a61c9033f1b74b446463a6275dcd70b8d4d3b7a91b7e9ae23d"
+        },
+        "v": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "66b0884e9662023d35587e11a85742f12c9ff2ef04e32a55c2a2cacd09df93e4",
+          "hx1k": {
+            "bitstream": "d441f4989d0eb4f24763b51c817aa89c3c8006b0963300edaf57d400ebf34c47",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "191f1559b88fd305e65b2df43248e0033ce660f3d67a16e1867ba1c243ef95ca"
+        }
+      },
+      "lock": "e34542a4bb192176f8822022e807d01081bf852b34d0ed19d64dcbc685a8e575",
+      "netmap": "4cd1e28c19829c74d02329138210bec5d38908b1c61fdd25530ad13c917ff248",
+      "oracle": "6ed7e32c96c566a07c6dcdbf2d2097a6913e0c5172ac8cd16dbd99e6cb3031bc",
+      "samples": 1297
+    },
+    "swap": {
+      "formats": {
+        "gates": {
+          "after": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+          "before": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+          "counts": {
+            "comb_cells": 48,
+            "comb_levels": 2,
+            "flops": 36,
+            "histogram": {
+              "$_AND_": 16,
+              "$_NOT_": 18,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "fc1c79077b7811a9878c77d2220f2c208a641eadf6d355a7d2ef161704615f19",
+          "hx1k": {
+            "bitstream": "ac780d9ec9b83f9c82c8e159c3dc9626539ecd9e164db23fbe4a6464e215f67c",
+            "decoded_trace": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 36
+            },
+            "mapped_trace": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 74,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "e8094f100b64780175432051fb49e1283a68648c8507d8845e8ba2f3dd02870d"
+        },
+        "rtlil": {
+          "after": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+          "before": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+          "counts": {
+            "comb_cells": 48,
+            "comb_levels": 2,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_NOT_": 18,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "ae223d8af26c435fd29a62818a364db5bc81a2997067d7305f186815dd88feac",
+          "hx1k": {
+            "bitstream": "2a4685dcbd46b275899796f1475cae6b2d0669ad3ffbdfdbbed49010ccc861f3",
+            "decoded_trace": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 36
+            },
+            "mapped_trace": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 74,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "0c00e897a1ca13350ba328cd4269187c396a580fa7ddad61314987632437c223"
+        },
+        "sv": {
+          "after": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+          "before": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+          "counts": {
+            "comb_cells": 48,
+            "comb_levels": 2,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_NOT_": 18,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "f324b66839a3836e781b45313ee13e9f4d231fa29ea7f6bf9ec85ac428c88cfc",
+          "hx1k": {
+            "bitstream": "7324a0167f70e47e44cf8f62ad02de1e5d14bf201f87c7d04a973fa37b794280",
+            "decoded_trace": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 36
+            },
+            "mapped_trace": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 74,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "83e57eb121d839b50a7777593bd54cb7f527089dbaa74d49a1025047b804da8f"
+        },
+        "v": {
+          "after": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+          "before": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+          "counts": {
+            "comb_cells": 48,
+            "comb_levels": 2,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_NOT_": 18,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "151efa996feafef4adebe0a0c18cd239c0b6b2f612fc149c14e1566bda9a9e76",
+          "hx1k": {
+            "bitstream": "c9345dfd07055f654fea702b4722c39bd83b93b0d1b9478ab648b4413b587783",
+            "decoded_trace": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 36
+            },
+            "mapped_trace": "0ed4bb5cf66130540d1b34243bd8099ab6700842e28939914568e21bbf1fcad3",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 74,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "29cabb568af190aeba57f0e14f7868f287cadffbf9a8b3556932dc58fbd4acc2"
+        }
+      },
+      "lock": "7a0181542a772d424811f493bffab0053d89f8a4653b5c23f464dacae555932b",
+      "netmap": "1629fea685cb226f215fe0c7955047066216b21e2786d8a9bb3b678d5521f24c",
+      "oracle": "bb78bda423baaafd57c4b2218d622a9b98834c264afa93c78f3e0a3018004d49",
+      "samples": 1297
+    },
+    "user": {
+      "formats": {
+        "gates": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_AND_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "f2648fd08e84263610d2ad1b717926e94d9b5bd24c48025f0e25c4b2ca7312cf",
+          "hx1k": {
+            "bitstream": "447922c49e333712f21ada78db3fe940a08a2791ec544e1e7ae0d807d9b499c1",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "43321ef37f32afb7c62aab91e8ff43732290069a4833f855653ee04a5038a5f0"
+        },
+        "rtlil": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "5d14e08b70f268d1ebe368f96b6517fa691858f5700a2b2ab307fb525663e946",
+          "hx1k": {
+            "bitstream": "43423a1f58363b45ba95d78c74413e0e90be4254c71b34c97f391c5efff8dbb6",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "eb06d373b404b3600214356da9ab44b10ca88aa4fe11e95f496828d35a564ec5"
+        },
+        "sv": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "fd75ccc849d6b3ac4460058060e51d95e723a4f72c2fe7424a1e7788bab61dcb",
+          "hx1k": {
+            "bitstream": "43423a1f58363b45ba95d78c74413e0e90be4254c71b34c97f391c5efff8dbb6",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "109e6ff5f8132d0390c1859af6b6be4586b047ec18d3e19fd025a20e7b2913d6"
+        },
+        "v": {
+          "after": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "before": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+          "counts": {
+            "comb_cells": 30,
+            "comb_levels": 1,
+            "flops": 36,
+            "histogram": {
+              "$_MUX_": 16,
+              "$_SDFFE_PP0P_": 36,
+              "$_XOR_": 14
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "generic": "2cd996886b5375a4f204ad784b0ec883bc2a5fd94696156ec00d42e663f55632",
+          "hx1k": {
+            "bitstream": "d441f4989d0eb4f24763b51c817aa89c3c8006b0963300edaf57d400ebf34c47",
+            "decoded_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "detail_ps": {
+              "ready[0]": 1436,
+              "ready[1]": 1436,
+              "saved[0]": 1436,
+              "saved[10]": 1436,
+              "saved[11]": 1436,
+              "saved[12]": 1436,
+              "saved[13]": 1436,
+              "saved[14]": 1436,
+              "saved[15]": 1436,
+              "saved[1]": 1436,
+              "saved[2]": 1436,
+              "saved[3]": 1436,
+              "saved[4]": 1436,
+              "saved[5]": 1436,
+              "saved[6]": 1436,
+              "saved[7]": 1436,
+              "saved[8]": 1436,
+              "saved[9]": 1436
+            },
+            "endpoints_ps": {
+              "ready[0]": 1596,
+              "ready[1]": 1596,
+              "saved[0]": 1596,
+              "saved[10]": 1596,
+              "saved[11]": 1596,
+              "saved[12]": 1596,
+              "saved[13]": 1596,
+              "saved[14]": 1596,
+              "saved[15]": 1596,
+              "saved[1]": 1596,
+              "saved[2]": 1596,
+              "saved[3]": 1596,
+              "saved[4]": 1596,
+              "saved[5]": 1596,
+              "saved[6]": 1596,
+              "saved[7]": 1596,
+              "saved[8]": 1596,
+              "saved[9]": 1596
+            },
+            "mapped": {
+              "SB_DFFESR": 36,
+              "SB_LUT4": 32
+            },
+            "mapped_trace": "3b3fc26db5fb51da66695da0ddbe7a21619f7255c01e24d9c690fec1d0a47801",
+            "missing_rejected": "saved[8]",
+            "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+            "packed": {
+              "ICESTORM_LC": 70,
+              "SB_GB": 4,
+              "SB_IO": 82
+            },
+            "pcf": "841a72dd982fba806593fc79da1b722543a37bae5e32a514a76651d73fab7e84",
+            "period_ps": 1596
+          },
+          "output": "1b9919dd89c61103eb11d4f031523dd5987065a51600408b4a2756c03804481c"
+        }
+      },
+      "lock": "419767c77e149c346f55b4519b54cb01f77d1acedf926fe649309bd5602bd5dd",
+      "netmap": "ffb72b0a7e3d13abf60f664daf680d4f237fbbb1f7efeb6da3b8cf0e39ca0109",
+      "oracle": "6ed7e32c96c566a07c6dcdbf2d2097a6913e0c5172ac8cd16dbd99e6cb3031bc",
+      "samples": 1297
+    }
+  },
+  "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+  "synth": "synth -top Twin -flatten -noabc; check -assert; scc -expect 0; ",
+  "tools": {
+    "chipdb": "aa02964924bf24738564c50f56b1aaa2aaf68c29cd04cb7328eaf911f1a981d1",
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "sha256": {
+      "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+      "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "versions": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  }
+}
