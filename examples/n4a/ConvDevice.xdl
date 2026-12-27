@@ -1,0 +1,123 @@
+// One independent AXI4-Lite slot per direction, at 0x40000000.
+module ConvDevice(
+    in clk: clock, in rst: bit,
+    in awvalid: bit, in awaddr: uint[32], in awprot: uint[3],
+    in wvalid: bit, in wdata: uint[32], in wstrb: uint[4], in bready: bit,
+    in arvalid: bit, in araddr: uint[32], in arprot: uint[3], in rready: bit,
+    out awready: bit, out wready: bit, out bvalid: bit, out bresp: uint[2],
+    out arready: bit, out rvalid: bit, out rdata: uint[32], out rresp: uint[2],
+    out beat_valid: bit, out beat_ready: bit, out a_word: uint[32], out b_word: uint[32],
+    out store: bit, out store_index: uint[8], out store_sum: uint[32], out store_value: uint[8]
+) {
+    const COMMAND = 1073741824
+    const STATUS = 1073741828
+    const COUNT = 1073741832
+    const TASK = 1073741836
+    const COMPLETED = 1073741840
+    const PIXELS = 256
+    const LAST_PIXEL = 444
+    const WEIGHTS = 512
+    const LAST_WEIGHT = 644
+    const LOADED = 648
+    const SLVERR = 2
+
+    sync rising(clk) reset high(rst) {
+        reg have_aw: bit = 0
+        reg have_w: bit = 0
+        reg held_addr: uint[32] = 0
+        reg held_data: uint[32] = 0
+        reg held_mask: uint[4] = 0
+        reg pending_b: bit = 0
+        reg failed_b: bit = 0
+        reg pending_r: bit = 0
+        reg failed_r: bit = 0
+        reg reply: uint[32] = 0
+
+        reg cursor: uint[12] = PIXELS
+        reg configured: uint[32] = 0
+        reg completed: uint[32] = 0
+        reg total: uint[32] = 0
+        reg phase: uint[2] = 0
+
+        // Neither AW nor W waits for its peer. Keep the first until both arrive.
+        let open_aw = !have_aw & !pending_b
+        let open_w = !have_w & !pending_b
+        let take_aw = open_aw & awvalid
+        let take_w = open_w & wvalid
+        let pair = (have_aw | take_aw) & (have_w | take_w)
+        let addr = have_aw ? held_addr : awaddr
+        let word = have_w ? held_data : wdata
+        let mask = have_w ? held_mask : wstrb
+        let full = mask == 15
+        let idle = phase == 0
+        let busy = phase == 1
+        let done = phase == 2
+        let loaded = cursor == LOADED
+        let offset = slice(addr, 11, 0)
+        let pixel_tail = offset == LAST_PIXEL
+        let weight_tail = offset == LAST_WEIGHT
+        let mask_ok = pixel_tail ? (mask == 1) : weight_tail ? (full | (mask == 7)) : full
+        let payload = pixel_tail ? (word & 255) : weight_tail ? (word & 16777215) : word
+
+        let configure = pair & idle & full & (addr == TASK)
+        let control = pair & full & (addr == COMMAND)
+        let launch = control & idle & loaded & (word == 1)
+        let acknowledge = control & done & (word == 2)
+        let upload = pair & idle & !loaded & mask_ok & (offset == cursor)
+                   & (slice(addr, 31, 12) == 262144)
+        let valid_write = configure | launch | acknowledge | upload
+
+        // The external status advances one edge after the last result is stored.
+        inst engine = ConvEngine(clk = clk, rst = rst, clear = launch, load = upload,
+                                 offset = offset, data_in = payload, index = slice(araddr, 9, 2))
+        let finish = busy & engine.finished
+
+        // A simultaneous AR captures the old phase. Mask all prior results on ACK.
+        let take_ar = arvalid & !pending_r
+        let index_ok = done & (slice(araddr, 1, 0) == 0) & (slice(araddr, 9, 2) < 175)
+        let read_sum = index_ok & (slice(araddr, 31, 10) == 1048577)
+        let read_value = index_ok & (slice(araddr, 31, 10) == 1048578)
+        let valid_read = (araddr == STATUS) | (araddr == COUNT) | (araddr == TASK)
+                       | (araddr == COMPLETED) | read_sum | read_value
+        let status_word = cat(slice(total, 29, 0) & 0, phase)
+        let byte_word = cat(slice(total, 23, 0) & 0, engine.value)
+        let result = (araddr == STATUS) ? status_word : (araddr == COUNT) ? total :
+                     (araddr == TASK) ? configured : (araddr == COMPLETED) ? completed :
+                     read_sum ? engine.sum : read_value ? byte_word : 0
+
+        next cursor = acknowledge ? PIXELS : !upload ? cursor :
+                      pixel_tail ? WEIGHTS : cursor +% 4
+        next configured = configure ? word : configured
+        next completed = finish ? configured : completed
+        next total = finish ? total +% 1 : total
+        next phase = launch ? 1 : finish ? 2 : acknowledge ? 0 : phase
+
+        next have_aw = (have_aw | take_aw) & !pair
+        next have_w = (have_w | take_w) & !pair
+        next held_addr = take_aw ? awaddr : held_addr
+        next held_data = take_w ? wdata : held_data
+        next held_mask = take_w ? wstrb : held_mask
+        next pending_b = pair | (pending_b & !bready)
+        next failed_b = pair ? !valid_write : failed_b
+        next pending_r = take_ar | (pending_r & !rready)
+        next failed_r = take_ar ? !valid_read : failed_r
+        next reply = take_ar ? result : reply
+
+        drive awready = open_aw
+        drive wready = open_w
+        drive bvalid = pending_b
+        drive bresp = (pending_b & failed_b) ? SLVERR : 0
+        drive arready = !pending_r
+        drive rvalid = pending_r
+        drive rdata = pending_r ? reply : 0
+        drive rresp = (pending_r & failed_r) ? SLVERR : 0
+        drive beat_valid = engine.beat_valid
+        drive beat_ready = engine.beat_ready
+        drive a_word = engine.a_word
+        drive b_word = engine.b_word
+        drive store = engine.store
+        drive store_index = engine.store_index
+        drive store_sum = engine.store_sum
+        drive store_value = engine.store_value
+    }
+}
