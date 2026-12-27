@@ -1,0 +1,16 @@
+module Samples(
+    in clk: clock, in rst: bit,
+    in update: bit, in slot: uint[8], in lanes: uint[2], in reading: uint[16],
+    in request: bit, in key: uint[8],
+    out value: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        ram cells: uint[16] depth 256 init DATA
+        port result = read_new(cells, key, request)
+        let off = slice(reading, 7, 0) & 0
+        let lo = bit_at(lanes, 0) ? 255 : off
+        let hi = bit_at(lanes, 1) ? 255 : off
+        write cells(slot, reading, update, cat(hi, lo))
+        drive value = result
+    }
+}

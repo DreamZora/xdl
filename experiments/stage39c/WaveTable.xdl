@@ -1,0 +1,12 @@
+module WaveTable(
+    in clk: clock, in rst: bit, in tick: bit, in index: uint[8],
+    in patch: bit, in point: uint[8], in level: uint[8],
+    out value: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        ram cells: uint[8] depth 256 init DATA
+        port result = read_new(cells, index, tick)
+        write cells(point, level, patch)
+        drive value = result
+    }
+}

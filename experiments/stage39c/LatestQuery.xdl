@@ -1,0 +1,30 @@
+module LatestQuery(
+    in clk: clock, in rst: bit,
+    in update: bit, in slot: uint[8], in lanes: uint[2], in reading: uint[16],
+    in query: bit, in key: uint[8], in take: bit,
+    out ready: bit, out valid: bit, out tag: uint[8],
+    out reply: uint[16], out checksum: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        reg pending: bit = 0
+        reg requested: uint[8] = 0
+        reg fold: uint[16] = 0
+
+        let room = !pending | take
+        let accepted = query & room
+        inst bank = Samples(clk = clk, rst = rst, update = update, slot = slot,
+            lanes = lanes, reading = reading, request = accepted, key = key)
+        // Fold only the delivered snapshot. A simultaneous request replaces it.
+        let rotated = cat(slice(fold, 14, 0), bit_at(fold, 15))
+        let hashed = rotated ^ bank.value ^ cat(requested, requested)
+        next pending = accepted | (pending & !take)
+        next requested = accepted ? key : requested
+        next fold = (pending & take) ? hashed : fold
+
+        drive ready = room
+        drive valid = pending
+        drive tag = requested
+        drive reply = bank.value
+        drive checksum = fold
+    }
+}

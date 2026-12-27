@@ -1,0 +1,29 @@
+module SynthVoice(
+    in clk: clock, in rst: bit, in tick: bit,
+    in increment: uint[12], in offset: uint[8], in attenuate: bit,
+    in patch: bit, in point: uint[8], in level: uint[8],
+    out strobe: bit, out dac: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[12] = 0
+        reg pending: bit = 0
+        reg half_gain: bit = 0
+        reg update: bit = 0
+        reg sound: uint[8] = 128
+
+        let address = slice(phase, 11, 4) +% offset
+        inst bank = WaveTable(clk = clk, rst = rst, tick = tick, index = address,
+            patch = patch, point = point, level = level)
+        // Unsigned PCM. Half gain about the midpoint rounds down.
+        let zero = bit_at(bank.value, 7) & 0
+        let quiet = cat(zero, slice(bank.value, 7, 1)) +% 64
+        let scaled = half_gain ? quiet : bank.value
+        next phase = tick ? phase +% increment : phase
+        next pending = tick
+        next half_gain = tick ? attenuate : half_gain
+        next update = pending
+        next sound = pending ? scaled : sound
+        drive strobe = update
+        drive dac = sound
+    }
+}
