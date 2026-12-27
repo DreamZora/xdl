@@ -1,0 +1,63 @@
+module Dispatch[L: pos = 2](
+    in clk: clock, in rst: bit @pipe, in cancel: bit @pipe,
+    in offer: bit @pipe, in req: uint[65] @pipe, in tag_in: uint[16] @pipe,
+    in ready_out: bit @pipe,
+    out ready_in: bit @pipe, out present: bit @pipe,
+    out tag_out: uint[16] @pipe, out grant: uint[65] @pipe,
+    out nonempty: bit @pipe, out multiple: bit @pipe,
+    out inflight: uint[3] @pipe, out buffered: uint[3] @pipe
+) where L >= 2 where L <= 3 {
+    // Probe has no reset or enable. The caller flushes transaction state only.
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg occupied: uint[3]
+        reg queued: uint[3]
+        reg meta0: uint[17]
+        reg meta1: uint[17]
+        reg meta2: uint[17]
+        reg meta3: uint[17]
+        reg q0: uint[83]
+        reg q1: uint[83]
+        reg q2: uint[83]
+        reg q3: uint[83]
+
+        inst core = Probe(clk = clk, req = req)
+        let flush = rst | cancel
+        // L is 2 or 3. Match the transaction metadata to the fixed core latency.
+        let meta = (L - 2) ? meta3 : meta2
+        let returned = bit_at(meta, 16)
+        let word = cat(slice(meta, 15, 0), cat(core.multiple, cat(core.valid, core.selected)))
+
+        let saved = queued != 0
+        let sending = flush ? 0 : (saved | returned)
+        let take = sending & ready_out
+        let ready = flush ? 0 : ((occupied < 4) | take)
+        let enter = offer & ready
+
+        // A direct transfer needs no queue entry. Otherwise append after a possible pop.
+        let pop = saved & ready_out
+        let push = returned & (saved | !ready_out)
+        let kept = pop ? queued -% 1 : queued
+        let front = saved ? q0 : word
+
+        next occupied = flush ? 0 : ((enter == take) ? occupied : (enter ? occupied +% 1 : occupied -% 1))
+        next queued = flush ? 0 : (push ? kept +% 1 : kept)
+        next meta0 = flush ? 0 : cat(enter, tag_in)
+        next meta1 = flush ? 0 : meta0
+        next meta2 = flush ? 0 : meta1
+        next meta3 = flush ? 0 : meta2
+        next q0 = (push & (kept == 0)) ? word : (pop ? q1 : q0)
+        next q1 = (push & (kept == 1)) ? word : (pop ? q2 : q1)
+        next q2 = (push & (kept == 2)) ? word : (pop ? q3 : q2)
+        next q3 = (push & (kept == 3)) ? word : q3
+
+        drive ready_in = ready
+        drive present = sending
+        drive tag_out = sending ? slice(front, 82, 67) : 0
+        drive grant = sending ? slice(front, 64, 0) : 0
+        drive nonempty = sending ? bit_at(front, 65) : 0
+        drive multiple = sending ? bit_at(front, 66) : 0
+        drive inflight = flush ? 0 : occupied
+        drive buffered = flush ? 0 : queued
+    }
+}
