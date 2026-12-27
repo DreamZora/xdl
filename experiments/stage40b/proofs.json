@@ -1,0 +1,146 @@
+{
+  "2-cancel-gates-cancel-quiet": {
+    "script": "e8e5554b1f440f3d65d9348efa6bdeccef66071765753d87d5bbeda8f42c0ce2",
+    "witness": true
+  },
+  "2-cancel-rtlil-cancel-quiet": {
+    "script": "6a407ab0415c41f2b1a627f940fb7ef9599b09b8826fad95e02a536db4121b9a",
+    "witness": true
+  },
+  "2-normal-gates-cancel-first": {
+    "script": "881991d4d4672b4581bed7df042ce033ef014d12828ffd7c605b43c8dd2792d7",
+    "witness": false
+  },
+  "2-normal-gates-cancel-held": {
+    "script": "e41610e7dcb396bdad8aabac381ef6f18abff1e054e27e95aeacfee2dddcc147",
+    "witness": false
+  },
+  "2-normal-gates-cancel-quiet": {
+    "script": "963586cd42b27f90ca369d38ca366e5443e9a39a77f1120cee5b0f62e3f2aea9",
+    "witness": false
+  },
+  "2-normal-gates-rst-first": {
+    "script": "2fd8dd3bc32024843e8e97526536cbc5cf4e019e73698301553bf51b674112d3",
+    "witness": false
+  },
+  "2-normal-gates-rst-held": {
+    "script": "0e5ade6231598aee79cadd82fb4c7c3a86ec1b9b024fc08e41b2a251f60f0e9f",
+    "witness": false
+  },
+  "2-normal-gates-rst-quiet": {
+    "script": "5aac819fdafba7ffb071584ec65180dcd880f84d4aac50ec6a049ec45221839f",
+    "witness": false
+  },
+  "2-normal-rtlil-cancel-first": {
+    "script": "44dc25b7820052734962a49c3ef6389429c02b8319ec9711e7461f156dc103b8",
+    "witness": false
+  },
+  "2-normal-rtlil-cancel-held": {
+    "script": "29faa323c49071ecc984778dfeef41635cf8f7c6f0a06e36c372d33d4718dc70",
+    "witness": false
+  },
+  "2-normal-rtlil-cancel-quiet": {
+    "script": "82eb6666dbbb4e7ce03e142a0617a8746203475d4c7accbffc88d5d644272629",
+    "witness": false
+  },
+  "2-normal-rtlil-rst-first": {
+    "script": "e7b9d690a7203a06ab1c903fc16a07fbc586800a3b0a5445310d13cfb07d11d8",
+    "witness": false
+  },
+  "2-normal-rtlil-rst-held": {
+    "script": "6842f3803cc4b6f0aa686d3165bdd1d2dadae51d3429232a3b7e595b010febed",
+    "witness": false
+  },
+  "2-normal-rtlil-rst-quiet": {
+    "script": "e7ec97907fe4555d6a564971097c5c1923f5891adfb56c097682ee54fa4932fe",
+    "witness": false
+  },
+  "2-stall-gates-cancel-held": {
+    "script": "e36bc0f43ca3b8e17814b0c2a4b92983c81c0f9de158bd0a4f832cc9811fc289",
+    "witness": true
+  },
+  "2-stall-rtlil-cancel-held": {
+    "script": "85b6fc01459a31f221d1da28cef5575d0e953f4418083b8be44fa1160849ba6c",
+    "witness": true
+  },
+  "2-tag-gates-cancel-first": {
+    "script": "87d1b6a2d05211c69c86af9b9120c8237852e23d84d043923c5d6eca3092e972",
+    "witness": true
+  },
+  "2-tag-rtlil-cancel-first": {
+    "script": "945582c7f8b7720c5b1497734ac6208fcbd36075c7c01310659ef3a5b043656b",
+    "witness": true
+  },
+  "3-cancel-gates-cancel-quiet": {
+    "script": "10444b087180717c93f114ab1544a0e799a4b23c41e21d2ecc8f74f3541db811",
+    "witness": true
+  },
+  "3-cancel-rtlil-cancel-quiet": {
+    "script": "6dca4f36d01b6e927353014176ba386bebd6de3c2e0d929c212150f3c495f096",
+    "witness": true
+  },
+  "3-normal-gates-cancel-first": {
+    "script": "509f1418f941493aec0b2dd0afe8517ab8551dc46773e913108224bec0e9cc37",
+    "witness": false
+  },
+  "3-normal-gates-cancel-held": {
+    "script": "402f484bce6091fe0d3b545d3340549b1d535d0a45e3ad0da90c0a02ac0b6f68",
+    "witness": false
+  },
+  "3-normal-gates-cancel-quiet": {
+    "script": "1b66c0ab0ec1b08cf5f67480104f408ba87a7b95ceeb881f915a6204d113d3a1",
+    "witness": false
+  },
+  "3-normal-gates-rst-first": {
+    "script": "c9014790167d535f9b46b29583e33d681cda2a85c6cbc453f97fc72d4d3f67ce",
+    "witness": false
+  },
+  "3-normal-gates-rst-held": {
+    "script": "956931abafe486bb99296ba6f73e0f4ea40de5a31f89b1b01e54141f03c1494c",
+    "witness": false
+  },
+  "3-normal-gates-rst-quiet": {
+    "script": "b3c27e9677eeeeacb73507fc2e7bfa00f28973a86a8d685b98e3848f04a850cf",
+    "witness": false
+  },
+  "3-normal-rtlil-cancel-first": {
+    "script": "880f7401a7368c6e9c0a8a5c1f3892082b1ef0c35f3c4665189a53285fac9987",
+    "witness": false
+  },
+  "3-normal-rtlil-cancel-held": {
+    "script": "db09d3cc09c927c2eff135960c9bdacdd307ea952a9ee478e2c467347871ec1f",
+    "witness": false
+  },
+  "3-normal-rtlil-cancel-quiet": {
+    "script": "2b9d4ef5c62b2643c79bc094fc3a8136ba41066c5e50e22df46386fa42f8e502",
+    "witness": false
+  },
+  "3-normal-rtlil-rst-first": {
+    "script": "0b9810e9e1f9812c96011a9d370f3d1872cf520b8990c651ce44ea50c4a9de89",
+    "witness": false
+  },
+  "3-normal-rtlil-rst-held": {
+    "script": "5827c304dcd8b2eac7cbc0d360066aca4092ca1f973d8b045523d537ef7fc7c8",
+    "witness": false
+  },
+  "3-normal-rtlil-rst-quiet": {
+    "script": "ff220ffd8d8455831fc63204ed12da0895f2f5f76ebb58fc846f8ca3b85fec3a",
+    "witness": false
+  },
+  "3-stall-gates-cancel-held": {
+    "script": "217125e7d3761f9d0cec24969b520e2dde19021bfe1f0dc43bda5888966ebbd5",
+    "witness": true
+  },
+  "3-stall-rtlil-cancel-held": {
+    "script": "2220de31dee6cc574a9fe0d3798b9f9c79196e5512dcaa38ac70f2995d235e07",
+    "witness": true
+  },
+  "3-tag-gates-cancel-first": {
+    "script": "020fcf1560b24368f3828bc8320612e7525ee935983461241d43789527e5881e",
+    "witness": true
+  },
+  "3-tag-rtlil-cancel-first": {
+    "script": "61e35c75606e9e9a6abac4ce6bbf53ef81dbecab47a413e961eb10274b6c72d0",
+    "witness": true
+  }
+}
