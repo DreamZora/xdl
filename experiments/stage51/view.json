@@ -1,0 +1,52 @@
+{
+  "artifacts": {
+    "gates": "c6e47ac0303e80502165499cc68f955fcbb3602aa16c4edbf43b13d4d1492b36",
+    "ir": "9324c67354ecdc5e295befaeb454ecf90cc364a25036b4972d248e0f11c0f723",
+    "netmap": "c71b77a20f9ab252c20545b09d7f7ab6e3c6e5833293cceb581fba5f713143c4",
+    "rtlil": "163561dca9808b911590b9a4b78a55cf2ca1e0a1db2e08c5f86635870fc3cbf9",
+    "sv": "a2aa0f2df97f9753ccda6a908ca1e14ddf9db3a0ffd6399ff715981b14841102",
+    "v": "fa1a4c69559d1146de0c4474685a9ddafb517d78341784803d5685628da52beb"
+  },
+  "bench": "530f98aea993bd0f0a46dc0e1c60fed5dbead0f88f4b9fa81a15ba05971e4e3f",
+  "binaries": {
+    "default": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+    "orc": "4ba1ecbfcc09066d3670b30e54444a17154f3872ef32051e64a21795b29fcfdc",
+    "static": "7f70216293a2b7ebb093a8a2754afd4c90a2e84ee38e4126f67565c0624d8869"
+  },
+  "commit": "5df5423fada1828e667777e936b721435bc875d7717b03f7e8daeb356a01ff39",
+  "expected": "9b35e505c80905df937b949dbd8ddad52c1a053e5e93c868fcb8bcfcfb5f8742",
+  "hardware": {
+    "gates/raw": 65536,
+    "gates/synth": 65536,
+    "rtlil/raw": 65536,
+    "rtlil/synth": 65536,
+    "sv/raw": 65536,
+    "sv/synth": 65536,
+    "v/raw": 65536,
+    "v/synth": 65536
+  },
+  "inputs": "66a18bf266819dd726f05aae2c0ad3bb2c73bf685a8fa9dc1e326caba1834879",
+  "kit": "8d71e691c7b5e351a252f15255c6e65c764d7d8c00d295a41be5ddc856b85128",
+  "library_files": 63,
+  "sources": "8cfad0a1f905034d8c169c7e3b87f850ba22557e5cb732b8cd6b24f34d881907",
+  "summaries": {
+    "default": {
+      "checked": 65536,
+      "engine": "interpreter",
+      "samples": 65536,
+      "status": "ok"
+    },
+    "orc": {
+      "checked": 65536,
+      "engine": "orc",
+      "samples": 65536,
+      "status": "ok"
+    },
+    "static": {
+      "checked": 65536,
+      "engine": "interpreter",
+      "samples": 65536,
+      "status": "ok"
+    }
+  }
+}
