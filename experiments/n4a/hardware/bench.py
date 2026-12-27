@@ -3,8 +3,8 @@ from pathlib import Path
 from time import perf_counter_ns
 
 from ...stage7d.measure import digest
-from ...syntax.verify_rtl import run
 from . import TOP
+from .build import tool
 
 
 def packed(widths, values):
@@ -108,11 +108,13 @@ def check_log(stdout, outputs, count):
 def replay(folder, file, trace):
     start = perf_counter_ns()
     language = "-g2012" if file.endswith(".sv") else "-g2001"
-    run(folder, "iverilog", language, "-s", "tb", "-o", "sim", file, "tb.v", timeout=1200)
+    tool(folder, "iverilog", language, "-s", "tb", "-o", "sim", file, "tb.v",
+         inputs=[file, "tb.v"], outputs=["sim"], timeout=1200)
     built = perf_counter_ns()
-    actual = run(folder, "vvp", "sim", timeout=10800)
+    tool(folder, "vvp", "sim", inputs=["sim", "trace.hex"], timeout=10800,
+         expected_stdout=f"PASS {trace['samples']}",
+         validate=lambda text: check_log(text, trace["signals"], trace["samples"]))
     end = perf_counter_ns()
-    check_log(actual, trace["signals"], trace["samples"])
     return dict(compile_ns=built-start, run_ns=end-built)
 
 

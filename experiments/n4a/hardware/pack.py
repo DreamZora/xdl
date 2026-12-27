@@ -166,16 +166,19 @@ def verify(unit, grouped, restored):
     return dict(primitives=len(old), groups=len(grouped["cells"]), initialized_bits=len(initial(unit)))
 
 
-def compact(folder, top, source, *, banked=False):
+def compact(folder, top, source, *, banked=False, runner=None):
     unit = json.loads(source.read_bytes())["modules"][top]
     modules = {}
     grouped = pack(unit, modules if banked else None)
     modules[top] = grouped
     (folder/"grouped.json").write_text(json.dumps(dict(modules=modules)))
-    run(folder, "yosys", "-q", "-p",
-        f"read_json grouped.json; hierarchy -check -top {top}; check -assert; "
-        "write_verilog -noattr compact.v; simplemap; flatten; check -assert; write_json restored.json",
-        timeout=600)
+    script = (f"read_json grouped.json; hierarchy -check -top {top}; check -assert; "
+              "write_verilog -noattr compact.v; simplemap; flatten; check -assert; write_json restored.json")
+    if runner is None:  # Standalone N5 packing keeps its original invocation.
+        run(folder, "yosys", "-q", "-p", script, timeout=600)
+    else:
+        runner(folder, "yosys", "-q", "-p", script, timeout=600,
+               inputs=["grouped.json"], outputs=["compact.v", "restored.json"])
     restored = json.loads((folder/"restored.json").read_bytes())["modules"][top]
     stats = verify(unit, grouped, restored)
     return dict(**stats, sha256=digest(folder/"compact.v"))
