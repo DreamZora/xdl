@@ -1,0 +1,210 @@
+{
+  "cases": {
+    "Ledger_A10_B6": {
+      "files": {
+        "Ledger.xdl": "53acce372692559c3bd1c585565cdbd8424a85402745153ea41b60f80b1e19eb",
+        "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+      },
+      "interpreter": {
+        "argv": [
+          "Ledger.xdl",
+          "--library",
+          "std.product=stdlib/std/product.xdl",
+          "-P",
+          "A=10",
+          "-P",
+          "B=6",
+          "--sim",
+          "vectors.jsonl",
+          "--engine",
+          "interpreter",
+          "--batch-size",
+          "67"
+        ],
+        "code": 0,
+        "error": "",
+        "trace": "b8b0236562fec8a6e58bf85b4729df4f093463c4999ad556089cc47199ccea5f"
+      },
+      "netmap": "f27464f51d04f9add025317533629a46f47344a68d114cb20bbcd9aa2b9d5318",
+      "outputs": {
+        "gates": "531ae2e48b2894170ac609496a98bb70b4065b51fa72468f5aa4efc13a706b4d",
+        "rtlil": "23f063df840fcc4e982d96a661d7d1241d67f42c2865ce7ff6995df3ed3290c5",
+        "sv": "32ba7c5a62370afaf1e365434705db55f6b6ad8450770b5549a9a28c1fcee392",
+        "v": "57b925044b767ccc8818808e493859a5ed174d094eb68b358775402d40ee8e23"
+      },
+      "rejected": {
+        "smul": "Ledger.xdl:19:22: E_CALL: unknown function or wrong arity: smul/2 in Ledger {\"A\": 10, \"B\": 6} (end column 26)",
+        "umul": "Ledger.xdl:18:22: E_CALL: unknown function or wrong arity: umul/2 in Ledger {\"A\": 10, \"B\": 6} (end column 26)"
+      }
+    },
+    "Ledger_A13_B9": {
+      "files": {
+        "Ledger.xdl": "53acce372692559c3bd1c585565cdbd8424a85402745153ea41b60f80b1e19eb",
+        "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+      },
+      "interpreter": {
+        "argv": [
+          "Ledger.xdl",
+          "--library",
+          "std.product=stdlib/std/product.xdl",
+          "-P",
+          "A=13",
+          "-P",
+          "B=9",
+          "--sim",
+          "vectors.jsonl",
+          "--engine",
+          "interpreter",
+          "--batch-size",
+          "67"
+        ],
+        "code": 0,
+        "error": "",
+        "trace": "dbfd4736872f441c8affe69d5c05367afff437f399e310159443eaedf6a62c34"
+      },
+      "netmap": "98b82300d99d46f99a75548824bb6f19d557ebe4fc1eddbb7bfa7562fd4b4a5d",
+      "outputs": {
+        "gates": "31ae484685161fdab5ac0521773f60a5fc7213a44b5188291d04b97fd5eb16e0",
+        "rtlil": "e2316fb93d2a8b5d92c00bf9bcfa1dd0783c54c0c7f7cb1917082f4c15dee264",
+        "sv": "3daebd4da8c94908111741ba6da467110c4012d6dbf76275922eaa67c26c12c2",
+        "v": "29f2fe008d39ff3b3bd6a02e159b242df351c23c19e3bc7d6d4218614ebc8340"
+      },
+      "rejected": {
+        "smul": "Ledger.xdl:19:22: E_CALL: unknown function or wrong arity: smul/2 in Ledger {\"A\": 13, \"B\": 9} (end column 26)",
+        "umul": "Ledger.xdl:18:22: E_CALL: unknown function or wrong arity: umul/2 in Ledger {\"A\": 13, \"B\": 9} (end column 26)"
+      }
+    },
+    "Ledger_A1_B4": {
+      "files": {
+        "Ledger.xdl": "53acce372692559c3bd1c585565cdbd8424a85402745153ea41b60f80b1e19eb",
+        "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+      },
+      "interpreter": {
+        "argv": [
+          "Ledger.xdl",
+          "--library",
+          "std.product=stdlib/std/product.xdl",
+          "-P",
+          "A=1",
+          "-P",
+          "B=4",
+          "--sim",
+          "vectors.jsonl",
+          "--engine",
+          "interpreter",
+          "--batch-size",
+          "67"
+        ],
+        "code": 0,
+        "error": "",
+        "trace": "711ec423dfa42b6406fb76e5edcbded114c210d19ede574657f6360c28c18c32"
+      },
+      "netmap": "aef0378768c57995ec5f5b06dd966a8a3f839a6f6b14515d7e828768f9266fd7",
+      "outputs": {
+        "gates": "36b9da4d7ff5b81478270aa478939b5dc776b39d42a4d3afec86852910674e75",
+        "rtlil": "98cccf27b419e8de6f626100f498bc1ac313ecdede54a59e4495a7721438b8ba",
+        "sv": "199cdfd36260fa19aef8cde118a2b69372fb3d0570fc2b37e23011d5067b2173",
+        "v": "0ca96e8d5b5b1d2e85be7ddf7c9b2c90c8a89f5f2eff907dcef34bc780129d6d"
+      },
+      "rejected": {
+        "smul": "Ledger.xdl:19:22: E_CALL: unknown function or wrong arity: smul/2 in Ledger {\"A\": 1, \"B\": 4} (end column 26)",
+        "umul": "Ledger.xdl:18:22: E_CALL: unknown function or wrong arity: umul/2 in Ledger {\"A\": 1, \"B\": 4} (end column 26)"
+      }
+    },
+    "Ledger_A3_B2": {
+      "files": {
+        "Ledger.xdl": "53acce372692559c3bd1c585565cdbd8424a85402745153ea41b60f80b1e19eb",
+        "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+      },
+      "interpreter": {
+        "argv": [
+          "Ledger.xdl",
+          "--library",
+          "std.product=stdlib/std/product.xdl",
+          "-P",
+          "A=3",
+          "-P",
+          "B=2",
+          "--sim",
+          "vectors.jsonl",
+          "--engine",
+          "interpreter",
+          "--batch-size",
+          "67"
+        ],
+        "code": 0,
+        "error": "",
+        "trace": "1ea8987f26f35b98066ed0d6bfe192fbba459260a2aed7c6661219cb294a3d39"
+      },
+      "netmap": "f7caa4f00ff80712267a23b6e9bcfd211f8559823b0a53a3e4cf334894eae3eb",
+      "outputs": {
+        "gates": "6ae60938b68eca30616e9c191ea393b9d1b0143bc5726e091e415fb590fee3af",
+        "rtlil": "6dd55bea78151b838792fcdd89515bbb40ff732b546364e9666a440eca9b05fa",
+        "sv": "984113a7d389e58821da9f3c8279ce47dc98f527cb867e60bbfe5f546ed56e73",
+        "v": "9fc638ab776ba177f296942dc46f157b8ee1b625ea8df70ff08ff89521f7d008"
+      },
+      "rejected": {
+        "smul": "Ledger.xdl:19:22: E_CALL: unknown function or wrong arity: smul/2 in Ledger {\"A\": 3, \"B\": 2} (end column 26)",
+        "umul": "Ledger.xdl:18:22: E_CALL: unknown function or wrong arity: umul/2 in Ledger {\"A\": 3, \"B\": 2} (end column 26)"
+      }
+    },
+    "Ledger_A5_B7": {
+      "files": {
+        "Ledger.xdl": "53acce372692559c3bd1c585565cdbd8424a85402745153ea41b60f80b1e19eb",
+        "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+      },
+      "interpreter": {
+        "argv": [
+          "Ledger.xdl",
+          "--library",
+          "std.product=stdlib/std/product.xdl",
+          "-P",
+          "A=5",
+          "-P",
+          "B=7",
+          "--sim",
+          "vectors.jsonl",
+          "--engine",
+          "interpreter",
+          "--batch-size",
+          "67"
+        ],
+        "code": 0,
+        "error": "",
+        "trace": "37d315761aa3ca0dd376a41a130b5bebc0bd8737a971c523a42472897861aa57"
+      },
+      "netmap": "4aa35241142f7741e9de2019ee4de88f7912d6baf1def22edee0fe2152139903",
+      "outputs": {
+        "gates": "e2eef20769f51e8c0820f24b7fae41f5ff6f988aae64e01945ff24dd1c510b12",
+        "rtlil": "51c63ccdc2d734a4c4d107a2e65878b2ca835755c7bd61923b3823a5a85a2317",
+        "sv": "d7cab3b44298693c0422f91a874ab21bc45af67aabe70d3d332041441b5c0c65",
+        "v": "6bfe11a98bc96fa131cd9baa6d811d48e2b20e3e81d94d1ab276f9d0901580e3"
+      },
+      "rejected": {
+        "smul": "Ledger.xdl:19:22: E_CALL: unknown function or wrong arity: smul/2 in Ledger {\"A\": 5, \"B\": 7} (end column 26)",
+        "umul": "Ledger.xdl:18:22: E_CALL: unknown function or wrong arity: umul/2 in Ledger {\"A\": 5, \"B\": 7} (end column 26)"
+      }
+    }
+  },
+  "compiler": "e0306283151f620a25950a07b93f4b2ce4d6ca9ca25270372d3dc05e4d1beca3"
+}
