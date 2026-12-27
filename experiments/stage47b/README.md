@@ -6,3 +6,7 @@
 2. 接口按方向绑定两个端点，必须用编译器对实际模块的签名、方向、类型、来源和连接做核验。独立接线意图须覆盖每个生成的输入。生成前后的同宽误接都要拒绝，留存确切端点和首差。模板仅替换指定位置，非接口信号保留手写。
 3. 沿用阶段 21 的手写工程、模板、独立向量和故障预期。分别验证 AxiLoop 双向多通道、RoundRobinTx 多组握手与 Mac2 单向计算级联。新工具不得依赖这些实验。手写与展开版本逐拍核对解释执行及 ORC，比较去位置的 IR、寄存器位数及去源码注释的四种输出。对相同产物运行综合前后回放。区分握手轨迹验证和静态接线验证。
 4. 不将生成工具计入语言能力或将工具一致性视为设计正确性。记录未测边界和复测命令。
+
+## 复测
+
+从仓库根运行 `python3 -m unittest discover -s experiments/stage47b -t .` 核对声明、计划与归档。用 `python3 -m experiments.stage47b --compiler "$compiler" --orc "$jit" --hardware --jobs 4` 复测两份编译器及硬件。另用 `python3 -m experiments.stage47b.library --compiler "$compiler" --orc "$jit"` 检查逻辑库。命令示例、工具版本和已知边界见[结果报告](../../docs/stage-47b.md)。
