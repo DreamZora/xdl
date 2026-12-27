@@ -1,0 +1,98 @@
+{
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "fragments": {
+    "let a0": [
+      26,
+      "a",
+      0
+    ],
+    "let a1": [
+      27,
+      "a",
+      1
+    ],
+    "let a2": [
+      28,
+      "a",
+      2
+    ],
+    "let a3": [
+      29,
+      "a",
+      3
+    ],
+    "let b0": [
+      30,
+      "b",
+      0
+    ],
+    "let b1": [
+      31,
+      "b",
+      1
+    ],
+    "let b2": [
+      32,
+      "b",
+      2
+    ],
+    "let used_a": [
+      16,
+      "a",
+      "slot_a"
+    ],
+    "let used_b": [
+      17,
+      "b",
+      "slot_b"
+    ],
+    "let was_a": [
+      18,
+      "a",
+      "ra"
+    ],
+    "let was_b": [
+      19,
+      "b",
+      "rb"
+    ],
+    "next a": [
+      35,
+      "a",
+      "pack"
+    ],
+    "next b": [
+      36,
+      "b",
+      "pack"
+    ]
+  },
+  "frozen": "217f01f3c012c75eddc6501f059434628860239916d16f02e808df733fd1044f",
+  "observation_first_difference": null,
+  "plan": {
+    "error": "KeyError",
+    "message": "'Allocator.xdl'"
+  },
+  "resources": {
+    "banks": 2,
+    "read_register_bits": 8,
+    "reads": 2,
+    "register_bits": 11,
+    "storage_bits": 28,
+    "writes": 2
+  },
+  "rows_sha256": "f323df817b8095adf647b7bff23ced7366eebd50509f1d95a7578e035b57bc8f",
+  "samples": 2062,
+  "task": "11bfb5da4c35",
+  "unequal": {
+    "error": "ValueError",
+    "message": "expected a static bank count 1..8 and a known selector"
+  },
+  "uniform_leaf": {
+    "Banks": {
+      "b0": "Ram$W$8$D$3",
+      "b1": "Ram$W$8$D$3"
+    },
+    "Ram$W$8$D$3": {}
+  }
+}
