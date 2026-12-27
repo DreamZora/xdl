@@ -1,0 +1,46 @@
+{
+  "after": {
+    "compiler": "c9f3a1066248da30f53ee3e890b2fe0edf4ce4720e6e3a6fad04da13720ef002",
+    "failure": {
+      "code": "E_LIMIT",
+      "event": null,
+      "instance": "Fabric.p62.p15.dma.engine",
+      "message": "timing expansion exceeds 65536 instance paths or 16 MiB of path names at Fabric.p62.p15.dma.engine (65537 paths, 2491349 bytes)",
+      "params": {},
+      "primary": {
+        "column": 14,
+        "end_column": 20,
+        "file": "ConvDma.xdl",
+        "line": 64
+      },
+      "secondary": null
+    },
+    "library": "2e87e613bc4fa97f28dd14aeb045f57dd733e66789098e7564988311c1d8add8",
+    "report": {
+      "pins": 43364,
+      "report_sha256": "30f49ebf237e31eda35b3654166eb481a3fe2bc585bcce4d05c91b53e4d39ab1"
+    }
+  },
+  "before": {
+    "compiler": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+    "failure": {
+      "code": "E_LIMIT",
+      "event": null,
+      "instance": "Fabric.p62.p15.dma.engine",
+      "message": "timing expansion exceeds 65536 instance paths or 16 MiB of path names at Fabric.p62.p15.dma.engine (65537 paths, 2491349 bytes)",
+      "params": {},
+      "primary": {
+        "column": 14,
+        "end_column": 20,
+        "file": "ConvDma.xdl",
+        "line": 64
+      },
+      "secondary": null
+    },
+    "library": "2e87e613bc4fa97f28dd14aeb045f57dd733e66789098e7564988311c1d8add8",
+    "report": {
+      "pins": 43364,
+      "report_sha256": "30f49ebf237e31eda35b3654166eb481a3fe2bc585bcce4d05c91b53e4d39ab1"
+    }
+  }
+}
