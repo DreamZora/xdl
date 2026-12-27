@@ -57,7 +57,11 @@ def hardware(work, command, target, mapping, rows, fault):
         if kinds - raw.keys() - ALLOWED[target] - extra:
             raise ValueError(f"unexpected {target} cells {kinds}")
     check_language(work, "v", "mapped")
-    circuit = mapped(module_for(CASE, json.loads((work/"mapped.json").read_bytes())["modules"]))
+    flat = module_for(CASE, json.loads((work/"mapped.json").read_bytes())["modules"])
+    # Flattening a hierarchy preserves $scopeinfo records for the two children.
+    cells = {k: c for k, c in flat["cells"].items() if c["type"] != "$scopeinfo"}
+    circuit = mapped(flat | dict(cells=cells))
+    circuit["metadata"] = len(flat["cells"]) - len(cells)
     replay(work, CASE, rows, artifact, fault)
     return dict(sha256=sha256(text.encode()).hexdigest(), bytes=len(text.encode()), **circuit)
 

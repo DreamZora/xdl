@@ -1,0 +1,246 @@
+{
+  "baseline": {
+    "events_sha256": "ee5271fe96d3ed2322382c0a4d4028363ddc89e7b0f6774b7584a0de4d4cc54c",
+    "hardware": {
+      "gates": {
+        "bytes": 415194,
+        "cells": 1084,
+        "flops": 254,
+        "metadata": 2,
+        "sha256": "6aad549d22443d1723e102192b4b02f6054159bfa374c622f367abca66e3e467"
+      },
+      "rtlil": {
+        "bytes": 43770,
+        "cells": 1354,
+        "flops": 257,
+        "metadata": 2,
+        "sha256": "8479dd777d134492843bb2eb2fd2cba1d89c51b964b99c86af252f595964d7b9"
+      },
+      "sv": {
+        "bytes": 8622,
+        "cells": 1354,
+        "flops": 257,
+        "metadata": 2,
+        "sha256": "0a6652566d86d30b8747a8039e834367501196bd630d6747620dd4a7f7f71bd9"
+      },
+      "v": {
+        "bytes": 11629,
+        "cells": 1354,
+        "flops": 257,
+        "metadata": 2,
+        "sha256": "977c9a877bdce706e83075b178573761e0e0ad3ac9427efe8fde385b3cf36a7b"
+      }
+    },
+    "sim_sha256": "5f560593a1d87395abe923edb7cb2ff545977316ada7de96db771a0506669507",
+    "sources": {
+      "VideoEdge.xdl": "b60530bb8b6eb1f3316470028dcfab2e4a57a73abba64ed785aeb44c4a8aac97",
+      "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+      "next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+    }
+  },
+  "bleed": {
+    "events_sha256": "12c38a80af7e6c9795fbeaac267329c669ecec06cfea5a978edd0884226b896c",
+    "file": "Window.xdl",
+    "first_difference": [
+      18,
+      "after",
+      "valid_out",
+      "0",
+      "1"
+    ],
+    "hardware": {
+      "gates": {
+        "bytes": 415194,
+        "cells": 1084,
+        "flops": 254,
+        "metadata": 2,
+        "sha256": "4ec41c8eb71875897c10243b131ef612ffa6984a713e18ee2d0080b0809f8d1c"
+      },
+      "rtlil": {
+        "bytes": 43770,
+        "cells": 1356,
+        "flops": 257,
+        "metadata": 2,
+        "sha256": "9d7fdd8d627d0caeddcba7eaac2adb648ec13365421c20888f664c0fcc1a11c3"
+      },
+      "sv": {
+        "bytes": 8622,
+        "cells": 1356,
+        "flops": 257,
+        "metadata": 2,
+        "sha256": "27ba21585aee86d0bb28a51b329ef51eff1daee6fa9bdde64618a05279803cfd"
+      },
+      "v": {
+        "bytes": 11629,
+        "cells": 1356,
+        "flops": 257,
+        "metadata": 2,
+        "sha256": "dd73ae50920b930326aee503f0d77ca6970641fb7f55596830d4035f6d3ed3ca"
+      }
+    },
+    "line": 27,
+    "sources": {
+      "VideoEdge.xdl": "b60530bb8b6eb1f3316470028dcfab2e4a57a73abba64ed785aeb44c4a8aac97",
+      "Window.xdl": "00936365ec0915d7f860208e5587730ca65620e42186ea0a63bee864778592d9",
+      "next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+    }
+  },
+  "compiler": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+  "corpus_sha256": "8faed2e4a0cb4c06245f711cc95ba37df66ab7721de2d503571128e6b58e9149",
+  "coverage": {
+    "blocked": 62,
+    "bubbles": 76,
+    "frames": 10,
+    "inputs": 368,
+    "lines": 30,
+    "outputs": 150,
+    "resets": 2,
+    "saturated": 7,
+    "stalls": 89,
+    "tail_stalls": 9
+  },
+  "gradient": {
+    "events_sha256": "b1bcde553d1fd2a973147f75df5e57659c7946d222a69c248f425221c8998cb1",
+    "file": "VideoEdge.xdl",
+    "first_difference": [
+      19,
+      "after",
+      "strength",
+      "00010000",
+      "00000100"
+    ],
+    "hardware": {
+      "gates": {
+        "bytes": 415194,
+        "cells": 796,
+        "flops": 238,
+        "metadata": 2,
+        "sha256": "142f1cc2999a8b9d3aa33fda3fa871f9b74ef1c9ca09e9eaca874ff6042cb98d"
+      },
+      "rtlil": {
+        "bytes": 43770,
+        "cells": 918,
+        "flops": 241,
+        "metadata": 2,
+        "sha256": "42ee28bbe7251e334826b805bb8b223bdcc42a65e1e6f5d73004b2d37b8cdb49"
+      },
+      "sv": {
+        "bytes": 8622,
+        "cells": 918,
+        "flops": 241,
+        "metadata": 2,
+        "sha256": "c18aeb5b43ade9a45867600fabaa5bc4fb519ce1cf14f0b7f5f700dd4a1e3384"
+      },
+      "v": {
+        "bytes": 11629,
+        "cells": 918,
+        "flops": 241,
+        "metadata": 2,
+        "sha256": "e26aa2b58158882b5a440a244e57d3147cccda87aa5817cb9a13bee6c81e0de5"
+      }
+    },
+    "line": 29,
+    "sources": {
+      "VideoEdge.xdl": "d09baca2d7874bd5bad3f5f98d09e0d86962083fde4622247d89edf5b267223d",
+      "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+      "next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+    }
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "lost_tail": {
+    "events_sha256": "f75095ad61fcab5f8d32b6fbede9902437374ae6599890e6b9cb9431bd92aa00",
+    "file": "VideoEdge.xdl",
+    "first_difference": [
+      37,
+      "after",
+      "last_out",
+      "1",
+      "0"
+    ],
+    "hardware": {
+      "gates": {
+        "bytes": 415512,
+        "cells": 1080,
+        "flops": 252,
+        "metadata": 2,
+        "sha256": "11d930d4c37f2b7d35af56c43241189868c9f92a7382a763a4509f37d0ef48db"
+      },
+      "rtlil": {
+        "bytes": 44108,
+        "cells": 1350,
+        "flops": 255,
+        "metadata": 2,
+        "sha256": "897184e153cf60d7a70f75413f1299700774fc18349738c6916cf7e5a8ac380f"
+      },
+      "sv": {
+        "bytes": 8633,
+        "cells": 1350,
+        "flops": 255,
+        "metadata": 2,
+        "sha256": "935dcd7afc4d21d34a17acdd5778b9d0d1799de8b11a242afb8045ccc5064a5d"
+      },
+      "v": {
+        "bytes": 11638,
+        "cells": 1350,
+        "flops": 255,
+        "metadata": 2,
+        "sha256": "180475f73d8cc7489c7327d20215a3415c17c9a2fe121b3cf924ec9f73311f42"
+      }
+    },
+    "line": 33,
+    "sources": {
+      "VideoEdge.xdl": "b2aae7671b54c5276966b7bafb86c9e899eb32f9a743e5fec56911496cbd1a1d",
+      "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+      "next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+    }
+  },
+  "samples": 508,
+  "stall": {
+    "events_sha256": "a3fa8ef0f1f7697636b3ed6983505dceb9d70c0df8e84a50441601208e8659f3",
+    "file": "next.xdl",
+    "first_difference": [
+      90,
+      "before",
+      "ready_in",
+      "0",
+      "1"
+    ],
+    "hardware": {
+      "gates": {
+        "bytes": 415489,
+        "cells": 1085,
+        "flops": 254,
+        "metadata": 2,
+        "sha256": "13af9f457e6891af78b5394c2c4f65aada83a8b77d52b1969b3259caabbd456c"
+      },
+      "rtlil": {
+        "bytes": 44095,
+        "cells": 1355,
+        "flops": 257,
+        "metadata": 2,
+        "sha256": "09797f142f52f77f95afb6494f09e749c6562f0fa33e78a2348ffbbff4037614"
+      },
+      "sv": {
+        "bytes": 8635,
+        "cells": 1355,
+        "flops": 257,
+        "metadata": 2,
+        "sha256": "b41a0b021dcad7ddc851fabfcce5ac5000fe1ccc44e71aa3589c23879106955a"
+      },
+      "v": {
+        "bytes": 11642,
+        "cells": 1355,
+        "flops": 257,
+        "metadata": 2,
+        "sha256": "7dabe6511a669fff7507f573f26edf22014fb243c7afcf7459d76a13a97f071d"
+      }
+    },
+    "line": 8,
+    "sources": {
+      "VideoEdge.xdl": "b60530bb8b6eb1f3316470028dcfab2e4a57a73abba64ed785aeb44c4a8aac97",
+      "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+      "next.xdl": "f7cb717b47e3c5fb8915088de3b58e6eef93971c2438538639782d45786da6da"
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
