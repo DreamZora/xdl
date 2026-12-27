@@ -1,0 +1,593 @@
+{
+  "binaries": {
+    "base": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+    "new": "729cebc5ed5587c66a41bb8b084f0caf7f17603cfbe03e5c50e729fc468b4224"
+  },
+  "edits": {
+    "checks": {
+      "restore": {
+        "sv": "199885d4ec36d21f2e0257b40899bedd1390277b84427d0293cffea14478fa41",
+        "trace": [
+          {
+            "after": {
+              "y0": 562949953421312,
+              "y1": 562949953421312,
+              "y10": 562949953421312,
+              "y11": 562949953421312,
+              "y12": 562949953421312,
+              "y13": 562949953421312,
+              "y14": 562949953421312,
+              "y15": 562949953421312,
+              "y2": 562949953421312,
+              "y3": 562949953421312,
+              "y4": 562949953421312,
+              "y5": 562949953421312,
+              "y6": 562949953421312,
+              "y7": 562949953421312,
+              "y8": 562949953421312,
+              "y9": 562949953421312
+            },
+            "before": null,
+            "sample": 1
+          },
+          {
+            "checked": 1,
+            "engine": "interpreter",
+            "samples": 1,
+            "status": "ok"
+          }
+        ]
+      },
+      "reuse": {
+        "sv": "199885d4ec36d21f2e0257b40899bedd1390277b84427d0293cffea14478fa41",
+        "trace": [
+          {
+            "after": {
+              "y0": 562949953421312,
+              "y1": 562949953421312,
+              "y10": 562949953421312,
+              "y11": 562949953421312,
+              "y12": 562949953421312,
+              "y13": 562949953421312,
+              "y14": 562949953421312,
+              "y15": 562949953421312,
+              "y2": 562949953421312,
+              "y3": 562949953421312,
+              "y4": 562949953421312,
+              "y5": 562949953421312,
+              "y6": 562949953421312,
+              "y7": 562949953421312,
+              "y8": 562949953421312,
+              "y9": 562949953421312
+            },
+            "before": null,
+            "sample": 1
+          },
+          {
+            "checked": 1,
+            "engine": "interpreter",
+            "samples": 1,
+            "status": "ok"
+          }
+        ]
+      },
+      "swap": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 562949953421312,
+          "expected": 2306405959167115264,
+          "index": 2,
+          "inputs": {
+            "origin": 1,
+            "rst": 0,
+            "scan": 0,
+            "scan_addr": 0
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "y0"
+        },
+        "instance": "Fabric",
+        "message": "sample 2 phase=after signal=y0 expected=2306405959167115264 actual=562949953421312 inputs={\"origin\":1,\"rst\":0,\"scan\":0,\"scan_addr\":0} in Fabric {}",
+        "params": {},
+        "primary": {
+          "column": 23,
+          "end_column": 25,
+          "file": "Fabric.xdl",
+          "line": 27
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 765,
+          "file": "vectors.jsonl",
+          "line": 2
+        }
+      }
+    },
+    "samples": {
+      "base": {
+        "restore_cold": [
+          {
+            "ns": 81927209,
+            "peak_kib": 40404
+          },
+          {
+            "ns": 80094620,
+            "peak_kib": 40308
+          },
+          {
+            "ns": 81579356,
+            "peak_kib": 40212
+          },
+          {
+            "ns": 65761377,
+            "peak_kib": 40352
+          },
+          {
+            "ns": 57206415,
+            "peak_kib": 40428
+          },
+          {
+            "ns": 54149289,
+            "peak_kib": 40252
+          },
+          {
+            "ns": 63957512,
+            "peak_kib": 40400
+          }
+        ],
+        "restore_warm": [
+          {
+            "ns": 59872367,
+            "peak_kib": 43756
+          },
+          {
+            "ns": 59539994,
+            "peak_kib": 47184
+          },
+          {
+            "ns": 81081231,
+            "peak_kib": 50492
+          },
+          {
+            "ns": 46644138,
+            "peak_kib": 50492
+          },
+          {
+            "ns": 40631927,
+            "peak_kib": 50492
+          },
+          {
+            "ns": 39908649,
+            "peak_kib": 53108
+          },
+          {
+            "ns": 43549731,
+            "peak_kib": 52872
+          }
+        ],
+        "reuse_cold": [
+          {
+            "ns": 79505294,
+            "peak_kib": 40296
+          },
+          {
+            "ns": 78086943,
+            "peak_kib": 40472
+          },
+          {
+            "ns": 120371951,
+            "peak_kib": 40408
+          },
+          {
+            "ns": 61649902,
+            "peak_kib": 40404
+          },
+          {
+            "ns": 56737055,
+            "peak_kib": 40196
+          },
+          {
+            "ns": 56991572,
+            "peak_kib": 40476
+          },
+          {
+            "ns": 77306578,
+            "peak_kib": 40328
+          }
+        ],
+        "reuse_warm": [
+          {
+            "ns": 7851181,
+            "peak_kib": 43756
+          },
+          {
+            "ns": 7599710,
+            "peak_kib": 47184
+          },
+          {
+            "ns": 11159468,
+            "peak_kib": 50492
+          },
+          {
+            "ns": 6094776,
+            "peak_kib": 50492
+          },
+          {
+            "ns": 5718450,
+            "peak_kib": 50492
+          },
+          {
+            "ns": 5939624,
+            "peak_kib": 53108
+          },
+          {
+            "ns": 6634017,
+            "peak_kib": 52872
+          }
+        ],
+        "swap_cold": [
+          {
+            "ns": 79009774,
+            "peak_kib": 40404
+          },
+          {
+            "ns": 83791576,
+            "peak_kib": 40380
+          },
+          {
+            "ns": 77917135,
+            "peak_kib": 40392
+          },
+          {
+            "ns": 96145476,
+            "peak_kib": 40188
+          },
+          {
+            "ns": 56902786,
+            "peak_kib": 40308
+          },
+          {
+            "ns": 52911848,
+            "peak_kib": 40288
+          },
+          {
+            "ns": 84347640,
+            "peak_kib": 40156
+          }
+        ],
+        "swap_warm": [
+          {
+            "ns": 62657683,
+            "peak_kib": 42904
+          },
+          {
+            "ns": 62290655,
+            "peak_kib": 43792
+          },
+          {
+            "ns": 58067691,
+            "peak_kib": 50492
+          },
+          {
+            "ns": 75357121,
+            "peak_kib": 50492
+          },
+          {
+            "ns": 37902015,
+            "peak_kib": 50492
+          },
+          {
+            "ns": 38031377,
+            "peak_kib": 53104
+          },
+          {
+            "ns": 54193422,
+            "peak_kib": 52872
+          }
+        ]
+      },
+      "new": {
+        "restore_cold": [
+          {
+            "ns": 65825287,
+            "peak_kib": 37828
+          },
+          {
+            "ns": 68694250,
+            "peak_kib": 37800
+          },
+          {
+            "ns": 101150687,
+            "peak_kib": 37908
+          },
+          {
+            "ns": 54442870,
+            "peak_kib": 37920
+          },
+          {
+            "ns": 45090903,
+            "peak_kib": 37796
+          },
+          {
+            "ns": 41929802,
+            "peak_kib": 37796
+          },
+          {
+            "ns": 49917068,
+            "peak_kib": 37812
+          }
+        ],
+        "restore_warm": [
+          {
+            "ns": 40190528,
+            "peak_kib": 38984
+          },
+          {
+            "ns": 44173782,
+            "peak_kib": 39640
+          },
+          {
+            "ns": 62810740,
+            "peak_kib": 46844
+          },
+          {
+            "ns": 48589757,
+            "peak_kib": 46844
+          },
+          {
+            "ns": 31514770,
+            "peak_kib": 46844
+          },
+          {
+            "ns": 27049002,
+            "peak_kib": 46848
+          },
+          {
+            "ns": 29274336,
+            "peak_kib": 46848
+          }
+        ],
+        "reuse_cold": [
+          {
+            "ns": 65291686,
+            "peak_kib": 37860
+          },
+          {
+            "ns": 63538416,
+            "peak_kib": 37808
+          },
+          {
+            "ns": 68096838,
+            "peak_kib": 37884
+          },
+          {
+            "ns": 48873070,
+            "peak_kib": 37800
+          },
+          {
+            "ns": 43215044,
+            "peak_kib": 37800
+          },
+          {
+            "ns": 43619502,
+            "peak_kib": 37880
+          },
+          {
+            "ns": 50628703,
+            "peak_kib": 37912
+          }
+        ],
+        "reuse_warm": [
+          {
+            "ns": 7119989,
+            "peak_kib": 38984
+          },
+          {
+            "ns": 8711815,
+            "peak_kib": 39640
+          },
+          {
+            "ns": 8559570,
+            "peak_kib": 46844
+          },
+          {
+            "ns": 5789303,
+            "peak_kib": 46844
+          },
+          {
+            "ns": 5373282,
+            "peak_kib": 46844
+          },
+          {
+            "ns": 5068099,
+            "peak_kib": 46848
+          },
+          {
+            "ns": 6205904,
+            "peak_kib": 46848
+          }
+        ],
+        "swap_cold": [
+          {
+            "ns": 55166728,
+            "peak_kib": 37640
+          },
+          {
+            "ns": 65647913,
+            "peak_kib": 37660
+          },
+          {
+            "ns": 62759885,
+            "peak_kib": 37540
+          },
+          {
+            "ns": 59148469,
+            "peak_kib": 37600
+          },
+          {
+            "ns": 43063058,
+            "peak_kib": 37348
+          },
+          {
+            "ns": 41419004,
+            "peak_kib": 37624
+          },
+          {
+            "ns": 45890143,
+            "peak_kib": 37584
+          }
+        ],
+        "swap_warm": [
+          {
+            "ns": 45902095,
+            "peak_kib": 38320
+          },
+          {
+            "ns": 40196420,
+            "peak_kib": 38984
+          },
+          {
+            "ns": 44021878,
+            "peak_kib": 46844
+          },
+          {
+            "ns": 37788532,
+            "peak_kib": 46844
+          },
+          {
+            "ns": 27458310,
+            "peak_kib": 46844
+          },
+          {
+            "ns": 26065316,
+            "peak_kib": 46848
+          },
+          {
+            "ns": 35410850,
+            "peak_kib": 46848
+          }
+        ]
+      }
+    }
+  },
+  "guard": [
+    {
+      "n": 88,
+      "rebuilt": [
+        "IrqCsr",
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "RegFile",
+        "IrqCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "AxiInbox",
+        "AxiApb",
+        "Fifo2$W$8",
+        "UartTx$DIV$4",
+        "ApbUart",
+        "ConvControl",
+        "DmaPlan",
+        "TileQueue",
+        "Input4",
+        "Controller4",
+        "Mul8",
+        "Pe",
+        "Array4",
+        "Result4",
+        "TinyTpu",
+        "Accumulate",
+        "Quant",
+        "Writeback",
+        "ReConv",
+        "ConvEngine",
+        "ConvDma",
+        "SharedRam",
+        "ConvDmaSoc",
+        "Bank16",
+        "Bank8",
+        "Fabric"
+      ],
+      "reused": [],
+      "sv": "b0d5228dd5ec14eb460c3b7fb4b2162eccc54a00a449d8cffba4e598b2d84062"
+    },
+    {
+      "diagnostic": {
+        "code": "E_TARGET",
+        "event": null,
+        "instance": "Fabric",
+        "message": "Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage",
+        "params": {},
+        "primary": {
+          "column": 8,
+          "end_column": 14,
+          "file": "Fabric.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "n": 89
+    },
+    {
+      "n": 88,
+      "rebuilt": [
+        "Bank8",
+        "Fabric"
+      ],
+      "reused": [
+        "IrqCsr",
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "RegFile",
+        "IrqCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "AxiInbox",
+        "AxiApb",
+        "Fifo2$W$8",
+        "UartTx$DIV$4",
+        "ApbUart",
+        "ConvControl",
+        "DmaPlan",
+        "TileQueue",
+        "Input4",
+        "Controller4",
+        "Mul8",
+        "Pe",
+        "Array4",
+        "Result4",
+        "TinyTpu",
+        "Accumulate",
+        "Quant",
+        "Writeback",
+        "ReConv",
+        "ConvEngine",
+        "ConvDma",
+        "SharedRam",
+        "ConvDmaSoc",
+        "Bank16"
+      ],
+      "sv": "b0d5228dd5ec14eb460c3b7fb4b2162eccc54a00a449d8cffba4e598b2d84062"
+    }
+  ],
+  "orc": "340a1c0c8c76262610116014adfa2186421686a72a48e21b3be6c03b44d555d6",
+  "retry": {
+    "code": "E_TARGET",
+    "event": null,
+    "instance": "Fabric.p0.p0.boot",
+    "message": "LLVM ORC does not support memory cells. Use the interpreter",
+    "params": {},
+    "primary": {
+      "column": 13,
+      "end_column": 18,
+      "file": "BootRom.xdl",
+      "line": 18
+    },
+    "secondary": null
+  }
+}
