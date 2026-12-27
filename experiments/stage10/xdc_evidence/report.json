@@ -1,0 +1,47 @@
+{
+  "cases": {
+    "base": {
+      "clock_count": 1,
+      "delay_count": 26,
+      "period_ns": 10,
+      "rejected": [
+        "direction",
+        "missing_max",
+        "waveform",
+        "wrong_bit",
+        "wrong_clock",
+        "wrong_sign"
+      ],
+      "sha256": "28daa8651d5abcbc633a1b8bfa9a020f7a4570ca0c84934395595d8b4d40f341"
+    },
+    "tight": {
+      "clock_count": 1,
+      "delay_count": 26,
+      "period_ns": 1,
+      "rejected": [
+        "direction",
+        "missing_max",
+        "waveform",
+        "wrong_bit",
+        "wrong_clock",
+        "wrong_sign"
+      ],
+      "sha256": "adece7e5ff4f1e2bedb4da9429955151b7b5cacc64b7bc92d38140cf584e502c"
+    }
+  },
+  "inputs": {
+    "PipeAdd.xdl": "6912fe9ca568472c3ea2655ebf74f0a08895cfc286287d12c882651a1f3f1723",
+    "cells.toml": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
+    "events.jsonl": "2440fe97589ffafb837a065b84036feb1a162391a3d011796f9f1c45d4157155",
+    "opensta.toml": "194ab341aba8330e9494fe8e1c768e1dab8eed8fe36ed796606016c2ad75502d",
+    "p1.xdlt": "5eee664b17b340946272d7c5983133ee6f46e228b00ae9f542246b7892f61f36",
+    "p10.xdlt": "1a760d3f91df20e07da87f2d196714df975b05a115e84d82caeb584055546126",
+    "ports.xdlt": "4f4d07734bd979fc211b2d4f09c8a63b72691cd4e6b6ba7e04494e5b38f45ce4",
+    "sg13g2.toml": "f85a5c83a9bd729c4d5b78ec7a5452bfbdaa19afe3463ca4dede64164f6516fb"
+  },
+  "schema": 1,
+  "stage": "text",
+  "tcl_probe": "15a1d5bcb3128cb805effd733c359bda3d787fa4b267e83a6ceb65e64d022b70",
+  "vendor_coverage": "unverified",
+  "vivado": "not_found"
+}
