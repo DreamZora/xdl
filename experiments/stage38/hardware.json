@@ -1,0 +1,30 @@
+{
+  "baseline": "0ddc223bdd33ef48a31f8ee3bf79d8a133bf5ac86eda3f3eae67b80b4b2a597d",
+  "candidate": "66e453e5add6832be3f4ed92f3cfbd5686219260d93138eecb3fc30ce97cf15e",
+  "reports": {
+    "35a": {
+      "archive": "c91a4f54b71dbcdece3ce849b44d28db2113478a20302d388da4772c7ce8e38a",
+      "measured": "327c931916cfcee30e883526e985b4e0236c26bf5587310422ff10f4677de4e9"
+    },
+    "35b": {
+      "archive": "b874c61c5d4cd69a97f1de7f051ed176c31d976223ca3a94417c562cc9c37474",
+      "measured": "c1062a997e3047b6dcf3019a3e17e0309c7eff41560833e12620026c3459e8f1"
+    },
+    "36a": {
+      "archive": "f0aaa8c8ecaf2247b3bc3d98943312e7cdd76a1625f9df8ae3b9a7acfbc2d5a3",
+      "measured": "97f2655d7a06024dc177081db6135fa418391964a6402e15ce032c40fe6223c3"
+    },
+    "36b": {
+      "archive": "4f3c3db1e1ea0f7ae341ff158521b1991a480629470d3ee1f58cdd709a4a1a4e",
+      "measured": "958070a89861d48a985fcc995728567da963ecba047779c263eb041b8c85d4ce"
+    },
+    "36c": {
+      "archive": "4eb8485a2276cceb2bf10299420778296f9153fd2bd903b24aafc44b48de51b0",
+      "measured": "5ec481956e767311d9eac3a5fed2093dd3f463b71305a0e789a24b990f30dca2"
+    },
+    "36d": {
+      "archive": "bdbbc54341fbbd5861eb47ba6ba20732c5a5513349ab0bf83cddcc547ac3286c",
+      "measured": "bdbbc54341fbbd5861eb47ba6ba20732c5a5513349ab0bf83cddcc547ac3286c"
+    }
+  }
+}
