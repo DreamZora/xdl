@@ -203,3 +203,88 @@ fn replay_requires_exactly_the_transitive_inputs_and_verifies_live_files_only_on
         assert_eq!(p.replay(&modified, false)["diagnostic"]["code"], "E_BUNDLE");
     }
 }
+
+#[test]
+fn invalid_editor_buffers_are_rejected_and_never_become_data_files() {
+    let p = Fixture::new("invalid-overlay");
+    let buffers = [
+        Value::Null,
+        json!([]),
+        json!({"Top.xdl":TOP}),
+        json!({"":TOP}),
+        json!({(p.path("Top.xdl")):true}),
+        json!({(p.path("lib/Leaf.xdl")): LEAF, (p.path("lib/./Leaf.xdl")): LEAF}),
+    ];
+    for input in buffers {
+        let request = json!({"version":1,"top":"Top.xdl","overlays":input});
+        let reply = p.send(&[request]).pop().unwrap();
+        assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
+    }
+    let mut requests = vec![];
+    for (key, value) in [
+        ("images", json!({"ROM":"file"})),
+        ("timing", json!(["file"])),
+        ("events", json!("file")),
+    ] {
+        requests.push(
+            json!({"version":1, "top":"Top.xdl", key:value, "overlays":{(p.path("file")):"draft"}}),
+        );
+    }
+    for (reply, code) in p
+        .send(&requests)
+        .iter()
+        .zip(["E_IO", "E_TIMING_FILE", "E_IO"])
+    {
+        assert_eq!(reply["diagnostic"]["code"], code, "{reply}");
+        assert_eq!(reply["diagnostic"]["primary"]["file"], "file");
+    }
+}
+
+#[test]
+fn replayable_header_errors_and_missing_imports_are_distinct() {
+    let p = Fixture::new("header");
+    let request = json!({"version":1,"top":"Top.xdl","capture":true});
+    fs::remove_file(p.path("lib/Leaf.xdl")).unwrap();
+    let missing = p.send(std::slice::from_ref(&request)).pop().unwrap();
+    assert_eq!(missing["diagnostic"]["code"], "E_IO", "{missing}");
+    assert_eq!(missing["diagnostic"]["primary"]["file"], "lib/Leaf.xdl");
+    assert!(missing.get("bundle").is_none());
+    fs::write(p.path("lib/blocks.xdl"), "library Blocks {}").unwrap();
+    let bad = p.send(&[request]).pop().unwrap();
+    assert_eq!(bad["diagnostic"]["code"], "E_LIBRARY", "{bad}");
+    assert_eq!(bad["diagnostic"]["primary"]["file"], "lib/blocks.xdl");
+    fs::remove_dir_all(p.path("lib")).unwrap();
+    assert_eq!(p.replay(&bad["bundle"], false)["reproduced"], true);
+}
+
+#[test]
+fn source_paths_cannot_double_as_timing_images_or_stimuli() {
+    let p = Fixture::new("collision");
+    for path in ["lib/blocks.xdl", "./lib/Buffer.xdl", "lib/Leaf.xdl"] {
+        let requests = [
+            json!({"version":1,"top":"Top.xdl","timing":[path]}),
+            json!({"version":1,"top":"Top.xdl","images":{"ROM":path}}),
+            json!({"version":1,"top":"Top.xdl","sim":path}),
+            json!({"version":1,"top":"Top.xdl","events":path}),
+        ];
+        for reply in p.send(&requests) {
+            assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
+        }
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn verify_rechecks_hard_links_for_imported_sources() {
+    let p = Fixture::new("alias");
+    fs::write(p.path("run.jsonl"), LEAF).unwrap();
+    let request = json!({"version":1,"top":"Top.xdl","capture":true,"sim":"run.jsonl"});
+    let reply = p.send(std::slice::from_ref(&request)).pop().unwrap();
+    let bundle = &reply["bundle"];
+    assert_eq!(p.replay(bundle, true)["reproduced"], true, "{reply}");
+    fs::remove_file(p.path("run.jsonl")).unwrap();
+    fs::hard_link(p.path("lib/Leaf.xdl"), p.path("run.jsonl")).unwrap();
+    assert_eq!(p.replay(bundle, true)["diagnostic"]["code"], "E_STALE");
+    assert_eq!(p.replay(bundle, false)["reproduced"], true);
+    assert_eq!(p.send(&[request])[0]["diagnostic"]["code"], "E_REQUEST");
+}
