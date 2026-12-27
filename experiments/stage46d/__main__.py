@@ -16,6 +16,8 @@ def jobs():
         yield case, "library"
         if case.name in ("Alu32", "Fft4", "Saturate"):
             yield case, "explicit"
+        if case.name == "Fft4":
+            yield case, "wide"
         for name, (key, *_) in FAULTS.items():
             if case.key == key:
                 yield case, name

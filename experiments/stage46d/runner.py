@@ -38,6 +38,8 @@ FAULTS = {
                 (350, "after", "y", 4294967295, 2147483647)),
     "fft": ("Fft4", HERE/"Butterfly8.xdl", "add_lane.signed_sat", "add_lane.sum",
             (6, "after", "spectrum", 0x7F7F, 0xFCFC)),
+    "no_round": ("Fft4", HERE/"wide/Narrow8.xdl", "half ? rounded.rounded : value", "value",
+                 (3, "after", "spectrum", 0x0002000200020002, 0x0003000300030003)),
 }
 
 
@@ -52,7 +54,9 @@ def prepare(work, exe, case, variant):
     cmd = [exe, str(top)]
     paths = [top]
     if case.name == "Fft4":
-        for child in ([FFT/"Butterfly8.xdl", FFT/"Narrow8.xdl"] if explicit else [HERE/"Butterfly8.xdl"]):
+        directory = FFT if explicit else HERE/"wide" if variant in ("wide", "no_round") else HERE
+        members = ["Butterfly8.xdl"] if directory == HERE else ["Butterfly8.xdl", "Narrow8.xdl"]
+        for child in (directory/name for name in members):
             paths.append(child)
             cmd += ["--lib", str(child)]
     if (case.name == "Fft4" and not explicit) or (case.name == "Saturate" and explicit):

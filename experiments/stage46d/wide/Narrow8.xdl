@@ -1,0 +1,11 @@
+import std.numeric as Q
+
+// The scaling choice belongs to this butterfly stage.
+module Narrow8(
+    in value: uint[9], in half: bit, out result: uint[8], out clipped: bit
+) {
+    inst rounded = Q.XRoundEven[W = 9, F = 1](data_in = value)
+    inst bounded = Q.XNarrow[W = 9, N = 8](data_in = half ? rounded.rounded : value)
+    drive result = bounded.saturated
+    drive clipped = bounded.clipped
+}

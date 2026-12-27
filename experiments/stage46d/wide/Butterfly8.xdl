@@ -1,0 +1,18 @@
+import std.math as M
+import std.numeric as Q
+
+// Keep the full signed nine-bit result and round before clipping.
+module Butterfly8(
+    in a: uint[8], in b: uint[8], in half: bit,
+    out plus: uint[8], out minus: uint[8], out clipped: bit
+) {
+    inst x = Q.XExtend[W = 8, E = 1](data_in = a)
+    inst y = Q.XExtend[W = 8, E = 1](data_in = b)
+    inst sum_path = M.XAddCarry[W = 9](a = x.sign_ext, b = y.sign_ext, carry_in = 0)
+    inst diff_path = M.XSubBorrow[W = 9](a = x.sign_ext, b = y.sign_ext, borrow_in = 0)
+    inst add_lane = Narrow8(value = sum_path.sum, half = half)
+    inst sub_lane = Narrow8(value = diff_path.difference, half = half)
+    drive plus = add_lane.result
+    drive minus = sub_lane.result
+    drive clipped = add_lane.clipped | sub_lane.clipped
+}
