@@ -8,7 +8,7 @@ use crate::project::Build;
 use crate::syntax::{ClockSpec, Timing};
 use crate::{Error, Result, Span};
 use serde_json::{json, Value};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Debug)]
 pub struct ClockCheck {
@@ -64,7 +64,7 @@ struct Site<'a> {
     call: &'a Instance,
     parent: &'a Design,
     /// Propagated via the actual clock pin connection, never its spelling.
-    root: Option<&'a str>,
+    roots: BTreeMap<&'a str, &'a str>,
 }
 
 impl<'a> Site<'a> {
@@ -74,7 +74,7 @@ impl<'a> Site<'a> {
         entries: &[Timing],
         file: &str,
         external: bool,
-        binding: &mut Option<ClockBinding>,
+        bindings: &mut BTreeMap<&str, ClockBinding>,
         ir: &TimingIr,
     ) -> Result<()> {
         let unit = &build.definitions[&self.call.definition];
@@ -98,15 +98,12 @@ impl<'a> Site<'a> {
                     ..
                 } => (*at, port, *attribute),
             };
-            let root = self
-                .root
-                .filter(|_| d.domains.values().any(|domain| domain.clock == port.text))
-                .ok_or_else(|| {
-                    target(
-                        port.at,
-                        format!("expected a connected clock input, got {}", port.text),
-                    )
-                })?;
+            let root = self.roots.get(port.text.as_str()).copied().ok_or_else(|| {
+                target(
+                    port.at,
+                    format!("expected a connected clock input, got {}", port.text),
+                )
+            })?;
             let master = ir.clocks.get(root).ok_or_else(|| {
                 target(
                     at,
@@ -198,8 +195,8 @@ impl<'a> Site<'a> {
                     ),
                 ).related(&primary.file, primary.at));
             }
-            binding
-                .as_mut()
+            bindings
+                .get_mut(port.text.as_str())
                 .expect("master has a sink")
                 .checks
                 .push(check);
@@ -218,20 +215,32 @@ impl<'a> Site<'a> {
         let symbol = &self.call.definition;
         let d = &build.definitions[symbol].design;
         let module = build.module(symbol);
-        let mut binding = self
-            .root
-            .filter(|name| ir.clocks.contains_key(*name))
-            .map(|root| {
-                let clock = &d.domains.values().next().expect("clock connection").clock;
-                let port = d
-                    .signals
-                    .iter()
-                    .find(|s| s.name == *clock)
-                    .expect("checked input");
+        // Multiple domains (e.g. opposite phases) may share one physical
+        // pin. Emit exactly one constraint binding per connected pin.
+        let mut bindings = BTreeMap::new();
+        for port in &d.signals {
+            let Some(&root) = self.roots.get(port.name.as_str()) else {
+                continue;
+            };
+            if !ir.clocks.contains_key(root) {
+                continue;
+            }
+            if ir.bindings.len() + bindings.len() >= 65536 {
+                return Err(Error::new(
+                    self.call.at,
+                    "E_LIMIT",
+                    format!(
+                        "timing expansion exceeds 65536 connected clock pins at {}",
+                        self.path
+                    ),
+                ));
+            }
+            bindings.insert(
+                port.name.as_str(),
                 ClockBinding {
                     instance: self.path.clone(),
                     definition: symbol.clone(),
-                    port: clock.clone(),
+                    port: port.name.clone(),
                     root_port: root.to_owned(),
                     call: Origin {
                         file: self.parent.source.clone(),
@@ -241,8 +250,9 @@ impl<'a> Site<'a> {
                     declared_at: port.at,
                     file: d.source.clone(),
                     checks: Vec::new(),
-                }
-            });
+                },
+            );
+        }
         let mut local = |entries: &[Timing], file: &str, external: bool| {
             // Module-scoped constraints are replicated at every matching instance.
             if let Some(entry) = entries.get(*remaining_checks) {
@@ -263,7 +273,7 @@ impl<'a> Site<'a> {
                 ));
             }
             *remaining_checks -= entries.len();
-            self.check(build, entries, file, external, &mut binding, ir)
+            self.check(build, entries, file, external, &mut bindings, ir)
                 .map_err(|mut e| {
                     e.message.push_str(&format!(
                         " in {} ({symbol} {:?}) called at {}:{}:{}",
@@ -283,9 +293,7 @@ impl<'a> Site<'a> {
                 local(&f.entries, f.file, true)?;
             }
         }
-        if let Some(b) = binding {
-            ir.bindings.push(b);
-        }
+        ir.bindings.extend(bindings.into_values());
         Ok(())
     }
 }
@@ -318,7 +326,12 @@ pub(crate) fn check_project(build: &Build, files: &[(&str, &str)]) -> Result<Tim
     }
     // Traverse in declaration order so the first failing path is stable
     // even when the same definition is used by several siblings.
-    let mut pending = vec![(d, build.top.clone(), None, d.instances.iter())];
+    let roots: BTreeMap<_, _> = d
+        .domains
+        .values()
+        .map(|domain| (domain.clock.as_str(), domain.clock.as_str()))
+        .collect();
+    let mut pending = vec![(d, build.top.clone(), roots, d.instances.iter())];
     let mut sites = 0usize;
     let mut name_bytes = 0usize;
     let mut remaining_checks = 65536;
@@ -337,15 +350,19 @@ pub(crate) fn check_project(build: &Build, files: &[(&str, &str)]) -> Result<Tim
                 ));
             }
             let child = &build.definitions[&call.definition].design;
-            let root = child.domains.values().next().map(|domain| {
-                let pin = call.controls[&domain.clock].as_str();
-                upstream.unwrap_or(pin)
-            });
+            let roots = child
+                .domains
+                .values()
+                .map(|domain| {
+                    let pin = call.controls[&domain.clock].as_str();
+                    (domain.clock.as_str(), upstream[pin])
+                })
+                .collect();
             let site = Site {
                 path: format!("{path}.{}", call.name),
                 call,
                 parent,
-                root,
+                roots,
             };
             site.resolve(build, &mut ir, &files, &mut matched, &mut remaining_checks)
                 .map_err(|e| {
@@ -354,7 +371,7 @@ pub(crate) fn check_project(build: &Build, files: &[(&str, &str)]) -> Result<Tim
                 })?;
             pending.push((parent, path, upstream, children));
             if !child.instances.is_empty() {
-                pending.push((child, site.path, root, child.instances.iter()));
+                pending.push((child, site.path, site.roots, child.instances.iter()));
             }
         }
     }
