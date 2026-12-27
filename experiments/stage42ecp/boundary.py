@@ -4,7 +4,7 @@ import json
 
 from ..stage7d.measure import digest
 from ..stage36a.audit import elaborated
-from ..stage39b.shared import FULL, require, transactions
+from ..stage39b.shared import FULL, require, transactions, word
 from ..stage39ecp.flow import run
 from . import HERE
 from .layout import blocks, inspect, LANES, location
@@ -52,6 +52,38 @@ def response(mask):
     unknown = "".join("x" if change >> i & 1 else str(base >> i & 1) for i in reversed(range(16)))
     return (f"M {mask:04x} {mask:04x} {base:04x} {opposite:04x} {base:04x} {base:04x} "
             f"{opposite:04x} {unknown} {opposite:04x} {opposite:04x}")
+
+
+def targeted():
+    """Single-address reference for the executable distributed alternative only."""
+    requests = [(1, 1, 0, 0)]
+    for mask in MASKS:
+        requests.extend([(0, 1, 1, mask), (0, 1, 0, mask), (0, 0, 0, mask)])
+    cell, q, delayed = word(13), 0, 0
+    stimulus, expected = [], []
+    for step, (rst, re, we, mask) in enumerate(requests, 1):
+        stimulus.append(f"{rst} {re} d {we} d {DATA:x} {mask:x}")
+        if step != 1:
+            expected.append(f"{step} P {q:016b} {delayed:016b}")
+        if we:
+            cell = (cell & ~mask) | (DATA & mask)
+        if not rst:
+            delayed, q = q, cell if re else q
+        expected.append(f"{step} S {q:016b} {delayed:016b}")
+    expected.append(f"END {step}")
+    return "\n".join(stimulus)+"\n", "\n".join(expected)+"\n"
+
+
+def replay_extra(work):
+    sub = work/"targeted"
+    sub.mkdir()
+    inputs, expected = targeted()
+    (sub/"stimulus.txt").write_text(inputs)
+    output = run(sub, "vvp", work/"distributed.vvp")
+    require(output == expected, "distributed target mismatch")
+    (sub/"observed.txt").write_text(output)
+    return dict(inputs=digest(sub/"stimulus.txt"), output=digest(sub/"observed.txt"),
+                cycles=len(inputs.splitlines()), observations=len(output.splitlines())-1)
 
 
 def verify(trace, depth, variant):

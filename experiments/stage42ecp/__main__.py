@@ -9,7 +9,7 @@ from ..stage39b.shared import require
 from ..stage39ecp.audit import inspect_case
 from ..stage39ecp.flow import BOARD, build, resolve, setup, top
 from . import ARCHIVE, CASES, HERE
-from .boundary import exercise
+from .boundary import exercise, replay_extra
 from .layout import inspect
 from .models import libraries, raw
 
@@ -36,7 +36,7 @@ def rebuild(base, compilers, candidate, jobs):
         results = raw(folder, models, mapped, depth, variant)
         edges = exercise(folder, models["v0.52"], depth, variant, layout)
         return dict(depth=depth, variant=variant, bits=16*depth, layout=layout, models=results,
-                    boundary=edges,
+                    boundary=edges, distributed_extra=replay_extra(folder),
                     source=CASES[key]["output_sha256"], netlist=digest(folder/"native.v"),
                     fallback=CASES[key]["distributed"]["trace"])
 
