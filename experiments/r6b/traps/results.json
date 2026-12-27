@@ -1,0 +1,459 @@
+{
+  "engines": [
+    "interpreter",
+    "orc"
+  ],
+  "entries": [
+    {
+      "cause": 2147483659,
+      "mepc": 2147483668,
+      "mtval": 0,
+      "pc": 2147483668,
+      "sample": 16
+    },
+    {
+      "cause": 2147483659,
+      "mepc": 2147483668,
+      "mtval": 0,
+      "pc": 2147483668,
+      "sample": 20
+    },
+    {
+      "cause": 2147483651,
+      "mepc": 2147483668,
+      "mtval": 0,
+      "pc": 2147483668,
+      "sample": 24
+    },
+    {
+      "cause": 2147483655,
+      "mepc": 2147483668,
+      "mtval": 0,
+      "pc": 2147483668,
+      "sample": 28
+    },
+    {
+      "cause": 2147483651,
+      "mepc": 2147483672,
+      "mtval": 0,
+      "pc": 2147483672,
+      "sample": 53
+    },
+    {
+      "cause": 2147483659,
+      "mepc": 2147483668,
+      "mtval": 0,
+      "pc": 2147483668,
+      "sample": 88
+    },
+    {
+      "cause": 2147483659,
+      "mepc": 2147483680,
+      "mtval": 0,
+      "pc": 2147483680,
+      "sample": 121
+    },
+    {
+      "cause": 2147483655,
+      "mepc": 2147483668,
+      "mtval": 0,
+      "pc": 2147483668,
+      "sample": 140
+    },
+    {
+      "cause": 1,
+      "mepc": 2147483664,
+      "mtval": 2147483664,
+      "pc": 2147483664,
+      "sample": 183
+    },
+    {
+      "cause": 1,
+      "mepc": 2147483668,
+      "mtval": 2147483668,
+      "pc": 2147483668,
+      "sample": 219
+    },
+    {
+      "cause": 5,
+      "mepc": 2147483664,
+      "mtval": 7,
+      "pc": 2147483664,
+      "sample": 256
+    },
+    {
+      "cause": 7,
+      "mepc": 2147483664,
+      "mtval": 6,
+      "pc": 2147483664,
+      "sample": 293
+    },
+    {
+      "cause": 4,
+      "mepc": 2147483664,
+      "mtval": 2,
+      "pc": 2147483664,
+      "sample": 327
+    },
+    {
+      "cause": 6,
+      "mepc": 2147483664,
+      "mtval": 7,
+      "pc": 2147483664,
+      "sample": 361
+    },
+    {
+      "cause": 0,
+      "mepc": 2147483664,
+      "mtval": 2147483666,
+      "pc": 2147483664,
+      "sample": 395
+    },
+    {
+      "cause": 2,
+      "mepc": 2147483664,
+      "mtval": 4294967295,
+      "pc": 2147483664,
+      "sample": 429
+    },
+    {
+      "cause": 2,
+      "mepc": 2147483664,
+      "mtval": 4047507571,
+      "pc": 2147483664,
+      "sample": 463
+    },
+    {
+      "cause": 3,
+      "mepc": 2147483664,
+      "mtval": 2147483664,
+      "pc": 2147483664,
+      "sample": 497
+    },
+    {
+      "cause": 11,
+      "mepc": 2147483664,
+      "mtval": 0,
+      "pc": 2147483664,
+      "sample": 531
+    },
+    {
+      "cause": 2147483659,
+      "mepc": 2147483668,
+      "mtval": 0,
+      "pc": 2147483668,
+      "sample": 607
+    },
+    {
+      "cause": 2147483659,
+      "mepc": 2147483668,
+      "mtval": 0,
+      "pc": 2147483668,
+      "sample": 691
+    }
+  ],
+  "events": {
+    "csr_read": 58,
+    "csr_write": 86,
+    "fetch": 227,
+    "interrupt": 10,
+    "load": 3,
+    "rd_we": 100,
+    "reset": 31,
+    "retire": 205,
+    "retired_loads": 1,
+    "retired_stores": 1,
+    "store": 2,
+    "trap": 21
+  },
+  "faults": {
+    "consume_old_error": {
+      "diagnostic": [
+        164,
+        36
+      ],
+      "first_difference": [
+        16,
+        "after",
+        "req_valid",
+        1,
+        0
+      ],
+      "line": 133,
+      "source": "PipeCore32.xdl"
+    },
+    "ignore_alignment": {
+      "diagnostic": [
+        164,
+        36
+      ],
+      "first_difference": [
+        325,
+        "after",
+        "req_valid",
+        0,
+        1
+      ],
+      "line": 110,
+      "source": "PipeCore32.xdl"
+    },
+    "misreport_store": {
+      "diagnostic": [
+        196,
+        28
+      ],
+      "first_difference": [
+        293,
+        "after",
+        "mcause",
+        7,
+        5
+      ],
+      "line": 152,
+      "source": "PipeCore32.xdl"
+    },
+    "no_prefetch_irq": {
+      "diagnostic": [
+        175,
+        36
+      ],
+      "first_difference": [
+        16,
+        "before",
+        "pc",
+        2147483668,
+        0
+      ],
+      "line": 116,
+      "source": "PipeCore32.xdl"
+    },
+    "no_return_enable": {
+      "diagnostic": [
+        164,
+        36
+      ],
+      "first_difference": [
+        19,
+        "after",
+        "req_valid",
+        0,
+        1
+      ],
+      "line": 70,
+      "source": "IrqCsr.xdl"
+    },
+    "save_offered": {
+      "diagnostic": [
+        195,
+        26
+      ],
+      "first_difference": [
+        53,
+        "after",
+        "mepc",
+        2147483672,
+        2147483668
+      ],
+      "line": 117,
+      "source": "PipeCore32.xdl"
+    },
+    "withdraw_on_stall": {
+      "diagnostic": [
+        164,
+        36
+      ],
+      "first_difference": [
+        53,
+        "before",
+        "req_valid",
+        1,
+        0
+      ],
+      "line": 125,
+      "source": "PipeCore32.xdl"
+    },
+    "wrong_priority": {
+      "diagnostic": [
+        196,
+        28
+      ],
+      "first_difference": [
+        16,
+        "after",
+        "mcause",
+        2147483659,
+        2147483651
+      ],
+      "line": 32,
+      "source": "IrqCsr.xdl"
+    },
+    "wrong_vector": {
+      "diagnostic": [
+        166,
+        30
+      ],
+      "first_difference": [
+        16,
+        "after",
+        "addr",
+        16,
+        2147483668
+      ],
+      "line": 143,
+      "source": "PipeCore32.xdl"
+    }
+  },
+  "fingerprints": {
+    "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+    "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+    "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+    "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+    "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+    "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+    "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+    "interpreter": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+    "orc": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd"
+  },
+  "hardware": {
+    "gates": {
+      "bytes": 3035665,
+      "cells": 7587,
+      "combinational": 6259,
+      "depth": 84,
+      "flops": 1322,
+      "kinds": {
+        "$_AND_": 983,
+        "$_MUX_": 4225,
+        "$_NOT_": 223,
+        "$_OR_": 542,
+        "$_SDFFE_PP0P_": 1315,
+        "$_SDFFE_PP1P_": 2,
+        "$_SDFF_PP0_": 5,
+        "$_XOR_": 286,
+        "$scopeinfo": 6
+      },
+      "metadata": 6,
+      "sha256": "72723b82a5e0aabca75f2b5407b283192ea078a5fa17c34e2a6a2da4d75ae003"
+    },
+    "rtlil": {
+      "bytes": 275196,
+      "cells": 7988,
+      "combinational": 6660,
+      "depth": 69,
+      "flops": 1322,
+      "kinds": {
+        "$_AND_": 647,
+        "$_MUX_": 4832,
+        "$_NOT_": 255,
+        "$_OR_": 642,
+        "$_SDFFE_PP0P_": 1315,
+        "$_SDFFE_PP1P_": 2,
+        "$_SDFF_PP0_": 5,
+        "$_XOR_": 284,
+        "$scopeinfo": 6
+      },
+      "metadata": 6,
+      "sha256": "efad101414ec53a758024694b4314b67d795c72363a2a7e57b0f69625c19ebd2"
+    },
+    "sv": {
+      "bytes": 34560,
+      "cells": 8028,
+      "combinational": 6696,
+      "depth": 71,
+      "flops": 1326,
+      "kinds": {
+        "$_AND_": 658,
+        "$_DFF_P_": 7,
+        "$_MUX_": 4812,
+        "$_NOT_": 263,
+        "$_OR_": 679,
+        "$_SDFFE_PP0P_": 1315,
+        "$_SDFFE_PP1P_": 2,
+        "$_SDFF_PP0_": 2,
+        "$_XOR_": 284,
+        "$scopeinfo": 6
+      },
+      "metadata": 6,
+      "sha256": "c04e6fe303e683b43fa43045f7d55fd6f76533410ff2087c5d7e7fdd0ab0184a"
+    },
+    "v": {
+      "bytes": 49000,
+      "cells": 8028,
+      "combinational": 6696,
+      "depth": 71,
+      "flops": 1326,
+      "kinds": {
+        "$_AND_": 658,
+        "$_DFF_P_": 7,
+        "$_MUX_": 4812,
+        "$_NOT_": 263,
+        "$_OR_": 679,
+        "$_SDFFE_PP0P_": 1315,
+        "$_SDFFE_PP1P_": 2,
+        "$_SDFF_PP0_": 2,
+        "$_XOR_": 284,
+        "$scopeinfo": 6
+      },
+      "metadata": 6,
+      "sha256": "7d7ea8fa55f5cf4f4293c2c4e28d70e083bdc3e1d8c84743d193983fcf495e2a"
+    }
+  },
+  "mapping": {
+    "children": 6,
+    "locations": {
+      "gates": 25024,
+      "rtlil": 2390,
+      "sv": 794,
+      "v": 953
+    },
+    "registers": 48,
+    "sources": {
+      "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+      "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+      "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+      "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+      "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+      "PipeCore32.xdl": "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240",
+      "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+    },
+    "state_bits": 1383
+  },
+  "quick": false,
+  "samples": 700,
+  "starts": {
+    "breakpoint": 482,
+    "csr_live_and_mask": 97,
+    "ecall": 516,
+    "fetch_and_data_stalls": 66,
+    "fetch_error": 169,
+    "illegal": 414,
+    "irq_and_response": 1,
+    "irq_before_response": 125,
+    "load_error": 238,
+    "load_misaligned": 312,
+    "no_rearbitrate": 149,
+    "prefetch_error": 202,
+    "readonly": 448,
+    "reset_csr": 635,
+    "reset_drain": 592,
+    "reset_interrupt": 571,
+    "reset_load_reply": 614,
+    "reset_mret": 676,
+    "reset_stalled": 550,
+    "reset_trap": 655,
+    "stalled_redirect": 38,
+    "store_error": 275,
+    "store_misaligned": 346,
+    "target_misaligned": 380
+  },
+  "top": "PipeCore32",
+  "vectors_sha256": "b238b3e8afda347d86ffa0a8ed972caced40149e0049b62974755d445f8025b5",
+  "versions": {
+    "interpreter": "xdl 0.6.0",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "orc": "xdl 0.6.0",
+    "python": "3.14.4",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

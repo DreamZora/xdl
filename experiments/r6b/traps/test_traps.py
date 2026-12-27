@@ -82,3 +82,21 @@ class TrapSchedule(unittest.TestCase):
         for number, phase, pin, required, injected in FIRST.values():
             self.assertEqual(rows[number-1][1 if phase == "after" else 2][pin], required)
             self.assertNotEqual(required, injected)
+
+    def test_archive(self):
+        from pathlib import Path
+        import json
+        from .check import FIRST, VECTORS, reference
+        report = json.loads(Path(__file__).with_name("results.json").read_text())
+        self.assertEqual(report["vectors_sha256"], VECTORS)
+        self.assertEqual(report["engines"], ["interpreter", "orc"])
+        self.assertFalse(report["quick"])
+        for key, expected in reference(plan()).items():
+            self.assertEqual(report[key], expected)
+        observed = {name: tuple(item["first_difference"]) for name, item in report["faults"].items()}
+        self.assertEqual(observed, FIRST)
+        self.assertEqual(set(report["hardware"]), {"sv", "v", "rtlil", "gates"})
+        for key, fingerprint in report["mapping"]["sources"].items():
+            self.assertEqual(report["fingerprints"][key], fingerprint)
+        for unit in report["hardware"].values():
+            self.assertEqual(unit["cells"], unit["metadata"] + unit["combinational"] + unit["flops"])
