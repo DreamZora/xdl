@@ -1,0 +1,613 @@
+{
+  "control": {
+    "coverage": {
+      "ack": [
+        20,
+        25,
+        179,
+        235,
+        259,
+        283
+      ],
+      "cancelled": {
+        "read": 1,
+        "write": 3
+      },
+      "first_valid_order": {
+        "aw_first": 3,
+        "together": 69,
+        "w_first": 49
+      },
+      "handshake_order": {
+        "aw_first": 3,
+        "together": 69,
+        "w_first": 49
+      },
+      "handshakes": {
+        "ar": 118,
+        "aw": 122,
+        "b": 120,
+        "r": 117,
+        "w": 122
+      },
+      "longest_stall": {
+        "ar": 3,
+        "aw": 6,
+        "b": 5,
+        "r": 3,
+        "w": 2
+      },
+      "resets": 4,
+      "responses": {
+        "b": {
+          "00": 17,
+          "01": 0,
+          "10": 103,
+          "11": 0
+        },
+        "r": {
+          "00": 107,
+          "01": 0,
+          "10": 10,
+          "11": 0
+        }
+      },
+      "samples": 308,
+      "stalls": {
+        "ar": 3,
+        "aw": 6,
+        "b": 7,
+        "r": 4,
+        "w": 2
+      },
+      "start": [
+        9,
+        22,
+        176,
+        189,
+        209,
+        305
+      ]
+    },
+    "faults": {
+      "busy": {
+        "diagnostic": [
+          71,
+          46
+        ],
+        "first_difference": [
+          12,
+          "after",
+          "bresp",
+          2,
+          0
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 263842,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "01bd4c2347ca8cdf48ec2a1a8660dcb78dde77a0550558932f4f061c606701bb"
+          },
+          "rtlil": {
+            "bytes": 33803,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "4b6469545689d19bd84ecaf7804dd0e119ff6ee250eeee6aaa7f51ebf47acb86"
+          },
+          "sv": {
+            "bytes": 4937,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "557cde4335b6621118c265376f46a60962d54e9290918c4a119b64f4bd304d28"
+          },
+          "v": {
+            "bytes": 5554,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "039e4cb8b626b526aba58b4e57741a3ffd4f776123b4a8001eeb3cf5869b76a5"
+          }
+        },
+        "line": 44,
+        "source": "ConvControl.xdl"
+      },
+      "change_pending": {
+        "diagnostic": [
+          71,
+          46
+        ],
+        "first_difference": [
+          18,
+          "after",
+          "bresp",
+          2,
+          0
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 263211,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "564c5d18c30227dd8cb1409fa9b882c5aaa10b90badc70b6f77aa6b0b5a30837"
+          },
+          "rtlil": {
+            "bytes": 33189,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "82864b778cec382e0fa818de62b46faab0b74616e6090f508851d037bd11b945"
+          },
+          "sv": {
+            "bytes": 4924,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "b8ae0000816a10add5a3e692d47283a7dfddb4cd7fe362b704128d9986ce2bef"
+          },
+          "v": {
+            "bytes": 5541,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "5c187be70d6f2ff5cdf88c068de7fc3fd15bb84d28af999019c5f3b93605207e"
+          }
+        },
+        "line": 41,
+        "source": "ConvControl.xdl"
+      },
+      "extra_ack": {
+        "diagnostic": [
+          71,
+          46
+        ],
+        "first_difference": [
+          27,
+          "after",
+          "bresp",
+          2,
+          0
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 263821,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "fe07f43adf79b14f9cdf6ac89623221cd803b4de7572273e0abc94d1ece8c80f"
+          },
+          "rtlil": {
+            "bytes": 33731,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "86734ce801528c790a745e4772fe0da2d9253488d18e55ec6c1b67125e0fc3ae"
+          },
+          "sv": {
+            "bytes": 4930,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "edf70bc1903a03672aaa7e4e69e54c4f5467c6fe6d469cef782705a920c2a569"
+          },
+          "v": {
+            "bytes": 5547,
+            "cells": 440,
+            "flops": 137,
+            "sha256": "d54367ef0957782eb6f9d176e63b882ac5f7b1b28e7eb2253898c7848e128c1b"
+          }
+        },
+        "line": 43,
+        "source": "ConvControl.xdl"
+      },
+      "forget_aw": {
+        "diagnostic": [
+          71,
+          46
+        ],
+        "first_difference": [
+          3,
+          "after",
+          "bresp",
+          0,
+          2
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 255785,
+            "cells": 378,
+            "flops": 105,
+            "sha256": "b2a6187f957c1eb9d726452b36b1ce66d0c65b6d5b567ed06e6a0a76b8c8e04c"
+          },
+          "rtlil": {
+            "bytes": 34144,
+            "cells": 378,
+            "flops": 105,
+            "sha256": "2c1d8c22b0ce71609bc0872ce4f885c2c22539aaa230e0ca1075378feef7076a"
+          },
+          "sv": {
+            "bytes": 4924,
+            "cells": 378,
+            "flops": 105,
+            "sha256": "04abe2f14511d6db31079886dcfa5eda4cbe4a7831fa04f876d8f1d404cee99b"
+          },
+          "v": {
+            "bytes": 5541,
+            "cells": 378,
+            "flops": 105,
+            "sha256": "b51994720a1176e60e08ec5fca569013f309e39645cf2fb557151fa3d5fcc7d3"
+          }
+        },
+        "line": 38,
+        "source": "ConvControl.xdl"
+      },
+      "forget_word": {
+        "diagnostic": [
+          78,
+          22
+        ],
+        "first_difference": [
+          7,
+          "after",
+          "base",
+          2147502080,
+          0
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 255848,
+            "cells": 378,
+            "flops": 105,
+            "sha256": "eeaf771240be4d19f88f95fe647330b89ea3555652e55f8030105a7a13727295"
+          },
+          "rtlil": {
+            "bytes": 34145,
+            "cells": 378,
+            "flops": 105,
+            "sha256": "8643e2673625defdeacddbffc348b6b33943e0d3c11d97d622688ae0ca0798ae"
+          },
+          "sv": {
+            "bytes": 4925,
+            "cells": 378,
+            "flops": 105,
+            "sha256": "e728512368a535e103879760781f8dcddf117c7dcca6debe493da51fc5925c26"
+          },
+          "v": {
+            "bytes": 5542,
+            "cells": 378,
+            "flops": 105,
+            "sha256": "3917f9566ce0776a438567af65bf7d6b9090fd7b45f9888cddf0a6e2ff071e1f"
+          }
+        },
+        "line": 39,
+        "source": "ConvControl.xdl"
+      },
+      "read_new": {
+        "diagnostic": [
+          74,
+          33
+        ],
+        "first_difference": [
+          7,
+          "after",
+          "rdata",
+          2147500032,
+          2147502080
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 264376,
+            "cells": 442,
+            "flops": 137,
+            "sha256": "723b8d08c86017c33e644c8a164e520c76e9b78ee02743fec636e17eb3dc45c5"
+          },
+          "rtlil": {
+            "bytes": 34413,
+            "cells": 442,
+            "flops": 137,
+            "sha256": "bce67384415917b85e33589d42cdeec86bed81bcb873a66b85d5fb413eba0aa7"
+          },
+          "sv": {
+            "bytes": 4946,
+            "cells": 442,
+            "flops": 137,
+            "sha256": "081dde2f93b7a7848470788e13857bd8615ec168df524b445a5b70ae2fc02801"
+          },
+          "v": {
+            "bytes": 5563,
+            "cells": 442,
+            "flops": 137,
+            "sha256": "d4aed1c18ac11c53465e438b30b2f83a5404d127b2cb5ebd78c6936c03294c7f"
+          }
+        },
+        "line": 51,
+        "source": "ConvControl.xdl"
+      },
+      "repeat_start": {
+        "diagnostic": [
+          76,
+          23
+        ],
+        "first_difference": [
+          10,
+          "after",
+          "start",
+          0,
+          1
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 265435,
+            "cells": 444,
+            "flops": 137,
+            "sha256": "eb3616b8c5e819758740b4050dbffb0842bad0a689efb7cd4b5335184f9c1166"
+          },
+          "rtlil": {
+            "bytes": 35379,
+            "cells": 444,
+            "flops": 137,
+            "sha256": "e822a6f7ffbf22e647169a7e7036d740a65d9714453b2c9114e7ab58ac715132"
+          },
+          "sv": {
+            "bytes": 4974,
+            "cells": 444,
+            "flops": 137,
+            "sha256": "6ae29eb0b2e29901b1478fbfe3bab6ac2771a449206f58e547fa6215bb897c55"
+          },
+          "v": {
+            "bytes": 5591,
+            "cells": 444,
+            "flops": 137,
+            "sha256": "65bb915f7ca43a84d2b3768258888510dd57bd7bbd20b75474a0b0a34154008c"
+          }
+        },
+        "line": 65,
+        "source": "ConvControl.xdl"
+      }
+    },
+    "hardware": {
+      "gates": {
+        "all": {
+          "inputs": 116,
+          "outputs": 75,
+          "paths": 0
+        },
+        "axi": {
+          "axi_input_bits": 111,
+          "axi_output_bits": 41,
+          "paths": 0,
+          "registers": 137
+        },
+        "bytes": 264472,
+        "cells": 442,
+        "combinational": 305,
+        "depth": 16,
+        "flops": 137,
+        "kinds": {
+          "$_AND_": 57,
+          "$_MUX_": 100,
+          "$_NOT_": 29,
+          "$_OR_": 119,
+          "$_SDFFE_PP0P_": 131,
+          "$_SDFF_PP0_": 6
+        },
+        "metadata": 0,
+        "sha256": "0e03eff923169c8eff2408e4f744aca7d4fff96f30632d3860395cd818c55f62"
+      },
+      "rtlil": {
+        "all": {
+          "inputs": 116,
+          "outputs": 75,
+          "paths": 0
+        },
+        "axi": {
+          "axi_input_bits": 111,
+          "axi_output_bits": 41,
+          "paths": 0,
+          "registers": 137
+        },
+        "bytes": 34416,
+        "cells": 442,
+        "combinational": 305,
+        "depth": 16,
+        "flops": 137,
+        "kinds": {
+          "$_AND_": 25,
+          "$_MUX_": 132,
+          "$_NOT_": 29,
+          "$_OR_": 119,
+          "$_SDFFE_PP0P_": 131,
+          "$_SDFF_PP0_": 6
+        },
+        "metadata": 0,
+        "sha256": "7d49a2a6e35a4ca54156989ce74b29fe52f7f212c2e10987bc11ba45d2aebb2d"
+      },
+      "sv": {
+        "all": {
+          "inputs": 116,
+          "outputs": 75,
+          "paths": 0
+        },
+        "axi": {
+          "axi_input_bits": 111,
+          "axi_output_bits": 41,
+          "paths": 0,
+          "registers": 137
+        },
+        "bytes": 4949,
+        "cells": 442,
+        "combinational": 305,
+        "depth": 16,
+        "flops": 137,
+        "kinds": {
+          "$_AND_": 25,
+          "$_MUX_": 132,
+          "$_NOT_": 29,
+          "$_OR_": 119,
+          "$_SDFFE_PP0P_": 131,
+          "$_SDFF_PP0_": 6
+        },
+        "metadata": 0,
+        "sha256": "5aac01459114eb434a6d80013b68e39a9e62423b959b08b1922514e1be79fc82"
+      },
+      "v": {
+        "all": {
+          "inputs": 116,
+          "outputs": 75,
+          "paths": 0
+        },
+        "axi": {
+          "axi_input_bits": 111,
+          "axi_output_bits": 41,
+          "paths": 0,
+          "registers": 137
+        },
+        "bytes": 5566,
+        "cells": 442,
+        "combinational": 305,
+        "depth": 16,
+        "flops": 137,
+        "kinds": {
+          "$_AND_": 25,
+          "$_MUX_": 132,
+          "$_NOT_": 29,
+          "$_OR_": 119,
+          "$_SDFFE_PP0P_": 131,
+          "$_SDFF_PP0_": 6
+        },
+        "metadata": 0,
+        "sha256": "30e3248870511e630d978f5bcc4930227748900c8de297d75c035ac475c04855"
+      }
+    },
+    "mapping": {
+      "children": 0,
+      "locations": {
+        "gates": 2270,
+        "rtlil": 287,
+        "sv": 112,
+        "v": 113
+      },
+      "registers": 13,
+      "sources": {
+        "ConvControl.xdl": "ba3f9898100389186b7b196d7bd2c51b2efa1ec4361da844092d1356f08b4a47"
+      },
+      "state_bits": 137
+    },
+    "vectors_sha256": "b7c2ecaa442f77250d7e579d8a90ca05650c0b0639b949ee7709a597a96af7e7"
+  },
+  "engines": {
+    "interpreter": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+    "orc": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd"
+  },
+  "ram": {
+    "coverage": {
+      "competition": 15,
+      "dma": 26,
+      "grants": 43,
+      "reads": 18,
+      "refused": 9,
+      "samples": 1107,
+      "scan": 1024,
+      "stalled": {
+        "c_b": 14,
+        "c_r": 18,
+        "d_b": 19,
+        "d_r": 34
+      },
+      "writes": 15
+    },
+    "faults": {
+      "allow_crossing": {
+        "diagnostic": [
+          195,
+          35
+        ],
+        "first_difference": [
+          48,
+          "after",
+          "grant_error",
+          1,
+          0
+        ],
+        "line": 107
+      },
+      "ignore_injection": {
+        "diagnostic": [
+          180,
+          45
+        ],
+        "first_difference": [
+          27,
+          "after",
+          "d_bresp",
+          2,
+          0
+        ],
+        "line": 162
+      },
+      "lost_lane": {
+        "diagnostic": [
+          200,
+          30
+        ],
+        "first_difference": [
+          11,
+          "after",
+          "rd_data",
+          3727998584,
+          3727998606
+        ],
+        "line": 123
+      },
+      "repeat_injection": {
+        "diagnostic": [
+          180,
+          45
+        ],
+        "first_difference": [
+          36,
+          "after",
+          "d_bresp",
+          0,
+          2
+        ],
+        "line": 132
+      },
+      "short_scan": {
+        "diagnostic": [
+          187,
+          28
+        ],
+        "first_difference": [
+          340,
+          "before",
+          "probe",
+          2034503641,
+          540033108
+        ],
+        "line": 120
+      },
+      "starvation": {
+        "diagnostic": [
+          191,
+          27
+        ],
+        "first_difference": [
+          3,
+          "after",
+          "grant_dma",
+          1,
+          0
+        ],
+        "line": 91
+      }
+    },
+    "final_sha256": "3152d456b655c18c88bfe9c2f97b1c39a4e846cefa068023b831f3daafe5f3e5",
+    "initial_sha256": "bacafbb65de7e5f25e45180a101114f3fb9a4f4e9157c47542a2f7427745b235",
+    "orc": {
+      "diagnostic": "SharedRam.xdl:68:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "samples": 0
+    },
+    "source_sha256": "01a50a1297a167f580deea94eb3827f818bc1795900af5b5ec1e1ff8d28ec8dd",
+    "vectors_sha256": "b9ae30d68cc3afba4e3acf2b673db731247cbd84795d3ddb1863e12a762a0ad3"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "xdl": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
