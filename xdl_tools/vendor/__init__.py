@@ -161,6 +161,12 @@ def vendor(manifest, cache, *, action="offline", ca_file=None):
         if action == "fetch" and record != prior:
             raise ProjectError("E_VENDOR_LOCK", "Git contents differ from vendor.lock")
     contents = blobs(cache, record["sha256"], fetched)
+    if action != "offline":
+        # Network requests may outlive an editor save. Recheck before moving any project files.
+        latest = lock_data(lockfile) if os.path.lexists(lockfile) else None
+        current = inventory(directory) if os.path.lexists(directory) else None
+        if latest != prior or current != existing or load(manifest) != (sources, bindings):
+            raise ProjectError("E_VENDOR_CHANGED", "project or vendor/ changed during fetch")
     replace = existing != record["sha256"]
     if replace or record != prior:
         publish(directory, contents, lockfile, record if record != prior else None, replace)

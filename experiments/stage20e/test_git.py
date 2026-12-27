@@ -159,6 +159,26 @@ class GitTest(Fixture):
         self.assertEqual(old, (self.lock.read_bytes(), self.op.read_bytes()))
         self.assertFalse(list(self.app.glob(".xdl-stage-*")))
 
+    def test_edit_during_fetch_is_preserved(self):
+        from xdl_tools.vendor import acquire, vendor
+
+        first, second = repository(self.repo, "sha1")
+        self.specify(entry(first))
+        self.cli("--write-lock")
+        lock = self.lock.read_bytes()
+        self.specify(entry(second))
+
+        def fetch_then_edit(*args):
+            data = acquire(*args)
+            self.op.write_text("saved while fetching")
+            return data
+
+        with patch("xdl_tools.vendor.acquire", side_effect=fetch_then_edit):
+            with self.assertRaisesRegex(ValueError, "changed during fetch"):
+                vendor(self.spec, self.cache, action="write-lock")
+        self.assertEqual(self.op.read_text(), "saved while fetching")
+        self.assertEqual(self.lock.read_bytes(), lock)
+
     def test_no_ambient_config_or_checkout(self):
         first, _ = repository(self.repo, "sha1")
         marker = self.root / "unexpected"
