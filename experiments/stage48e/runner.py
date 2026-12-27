@@ -11,11 +11,11 @@ from ..stage6a.oracle import vectors_text
 from ..stage7a.runner import invoke, success
 from ..stage7d.measure import digest
 from ..stage22.hardware import FORMATS
-from .hardware import replay
 from ..stage22.project import definition, refusal
 from ..stage46d.runner import simulate
 from ..syntax.verify_rtl import ROOT
 from . import cases
+from .hardware import replay
 
 HERE = Path(__file__).resolve().parent
 LIB = ROOT / "stdlib/std/words.xdl"

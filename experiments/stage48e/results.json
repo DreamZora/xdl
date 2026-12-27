@@ -1,0 +1,2068 @@
+{
+  "cases": {
+    "CircularMeter_W17_N5/explicit": {
+      "cost": {
+        "gates": {
+          "combinational": 406,
+          "depth": 26,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 407,
+          "depth": 26,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 407,
+          "depth": 26,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 407,
+          "depth": 26,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "CircularMeter.xdl": "233eacf33dbf0dde5b01089c483c0803e3bc1f3efc5d14256ad3d06b6f863ca6"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "34d429fdd92a76f46251989e809381cd770aa352722df86d9fdba965cdd29413",
+        "rtlil": "b4ace6b5d85d7291c725e71eb8b02603fd3b8757d8923efd765414db84a3c395",
+        "sv": "4831d730d26aec4dbbea78dc81f8b60336d55d7b4d03bb69153f1b627b14d0f3",
+        "v": "d803b4982b2f7bae388df906bd0bc4ee42f625655e7d679e78fc44f1e4618632"
+      },
+      "samples": 771,
+      "vectors": "f0f9356b9ccf76528d657cafd22259949daee8a1d49e1de921785c327ecc5a95"
+    },
+    "CircularMeter_W17_N5/library": {
+      "cost": {
+        "gates": {
+          "combinational": 698,
+          "depth": 32,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 694,
+          "depth": 34,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 694,
+          "depth": 34,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 694,
+          "depth": 34,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "CircularMeter.xdl": "8b5c3ac3f470dd5356bae0b150df68101a641fc10149160463f87cfe7b3c9286",
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4",
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba",
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a",
+        "words.xdl": "d2631a8964dc12044b146868d11531fa87c8239d9e5869cb27d593dd03cda91a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "65ee94a819300d64409c36ce12e42dc10a3c42ba59f5e31d81ac7cff817bae1b",
+        "rtlil": "171ed6b8a5081db795a801b66b2b96bbedfcb2d6a41a7ab1d3f4e1f48fdac003",
+        "sv": "4ff05da6634a2753d59eea6c51728ca51f2e0ab2693ee459957925cb44c0316e",
+        "v": "4255c49d655719688faa1434b0e942dd150ff05f52bf120dd1d52d59ce2461ce"
+      },
+      "samples": 771,
+      "vectors": "f0f9356b9ccf76528d657cafd22259949daee8a1d49e1de921785c327ecc5a95"
+    },
+    "CircularMeter_W17_N5/meter": {
+      "cost": {
+        "gates": {
+          "combinational": 701,
+          "depth": 32,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 697,
+          "depth": 34,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 697,
+          "depth": 34,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 697,
+          "depth": 34,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "files": {
+        "CircularMeter.xdl": "4c2fe6845e87fb9fa878206b79db6d9a6fc3ab40617a9cc842c625b0786a66bd",
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4",
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba",
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a",
+        "words.xdl": "d2631a8964dc12044b146868d11531fa87c8239d9e5869cb27d593dd03cda91a"
+      },
+      "first": [
+        1,
+        "after",
+        "corrected",
+        131071,
+        131063
+      ],
+      "outputs": {
+        "gates": "780cb35fd900b782a1e7650aefa32e700c0af3cc5134dea45c3a6228a93b4ed3",
+        "rtlil": "6d5b1a5d3816eca7c06e26941532726cb5c65d2e92e4816ce9f989aa10f1f2b5",
+        "sv": "ec2004cb8b716af4c1648ff29dfafe59b5b11ba181fb5305c530fde3d67619c6",
+        "v": "ff3718308580225c569a6d48e988c9eb7001b740a12146ac8bf3dbccad40da56"
+      },
+      "samples": 771,
+      "vectors": "f0f9356b9ccf76528d657cafd22259949daee8a1d49e1de921785c327ecc5a95"
+    },
+    "CircularMeter_W65_N9/explicit": {
+      "cost": {
+        "gates": {
+          "combinational": 1845,
+          "depth": 35,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1851,
+          "depth": 35,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1851,
+          "depth": 35,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1851,
+          "depth": 35,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "CircularMeter.xdl:6:25: E_TARGET: LLVM ORC supports values up to 128 bits, got 130 bits (end column 28)"
+      },
+      "files": {
+        "CircularMeter.xdl": "233eacf33dbf0dde5b01089c483c0803e3bc1f3efc5d14256ad3d06b6f863ca6"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "2cad2125e78bb43c53001dda0a758462ca8c109dfb50cf4fbef405018e89d220",
+        "rtlil": "2288f6ebe76a075d39ea7fdda2920bed2708cfbbdc3f090f60c60e901e767313",
+        "sv": "366ac1b031458c0ce0b454196fc72098197aecc6b26d8f8e2ac89beb304027f3",
+        "v": "5e9221d9a2b0fed911cb3166ee56c754666d1b7f94d2979ce1c33e688b000e0c"
+      },
+      "samples": 771,
+      "vectors": "277c1102e051f25456d27492d46597fdb26f0e5db7888c99da90520b34bce08c"
+    },
+    "CircularMeter_W65_N9/library": {
+      "cost": {
+        "gates": {
+          "combinational": 3192,
+          "depth": 41,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 3186,
+          "depth": 42,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 3186,
+          "depth": 42,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 3186,
+          "depth": 42,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "CircularMeter.xdl": "8b5c3ac3f470dd5356bae0b150df68101a641fc10149160463f87cfe7b3c9286",
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4",
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba",
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a",
+        "words.xdl": "d2631a8964dc12044b146868d11531fa87c8239d9e5869cb27d593dd03cda91a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "fe9b67678a3137c04c9f349db4b6367965ced9de802797a6fe9aa2f11db25707",
+        "rtlil": "d34c3a59b2fc2181e0a767aa9396215b92ee44362326d2e22ddecd644c2afba9",
+        "sv": "01a7032e10ba51029bce8004beee0e4595555378fe734012ac4715cb06d1412d",
+        "v": "f55ea3a03bbfc60ee29d285cfd58de20184137882b48d82f30250ac076033df1"
+      },
+      "samples": 771,
+      "vectors": "277c1102e051f25456d27492d46597fdb26f0e5db7888c99da90520b34bce08c"
+    },
+    "DispatchRing_W17/direction": {
+      "cost": {
+        "gates": {
+          "combinational": 519,
+          "depth": 16,
+          "flops": 17
+        },
+        "rtlil": {
+          "combinational": 515,
+          "depth": 16,
+          "flops": 17
+        },
+        "sv": {
+          "combinational": 515,
+          "depth": 16,
+          "flops": 17
+        },
+        "v": {
+          "combinational": 515,
+          "depth": 16,
+          "flops": 17
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "files": {
+        "DispatchRing.xdl": "57aed7b271cb566b3915774d2c3b3ba51ceced9d2bb2c44573937be66719b29a",
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4",
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba",
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a",
+        "words.xdl": "d2631a8964dc12044b146868d11531fa87c8239d9e5869cb27d593dd03cda91a"
+      },
+      "first": [
+        3,
+        "before",
+        "grant",
+        65536,
+        0
+      ],
+      "outputs": {
+        "gates": "0874711709e67d705ec07c960472bd1372049679ca53075b260ce755f78394f5",
+        "rtlil": "e2294b632d7f2d85c9cd0362d437ca753384981ebb11bac126344edf77d665c2",
+        "sv": "45df365e8ee4f05df8d297ee09ea6924261d0c73f94045ba631c9bd7bfb0f482",
+        "v": "9b6e46bb18581d62090285374166ebe5a1a6e6aef018bfd1dbbc867e84a5f2c4"
+      },
+      "samples": 1027,
+      "vectors": "4078807b1395ecbe1d2ae3f4a10f7b27a355e31447318033cf6f368c5766c83b"
+    },
+    "DispatchRing_W17/explicit": {
+      "cost": {
+        "gates": {
+          "combinational": 415,
+          "depth": 30,
+          "flops": 17
+        },
+        "rtlil": {
+          "combinational": 465,
+          "depth": 27,
+          "flops": 17
+        },
+        "sv": {
+          "combinational": 465,
+          "depth": 27,
+          "flops": 17
+        },
+        "v": {
+          "combinational": 465,
+          "depth": 27,
+          "flops": 17
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "DispatchRing.xdl": "c689819f51be466cf276e1f9275b94e20756b40b688b733e49b02488f1f489ef"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "9a480000defc696d57a93b8e85748fca83dff6aa4a683a06f1b1c4ecd531390a",
+        "rtlil": "dd64c672e4f10ff4078a9b40a553ad143169d28c445eeb513166a47ebba33d46",
+        "sv": "a7bf595060bd0c020fc91cba9279b12ed41bf1624dd6822105cb9066944719a7",
+        "v": "0fec836cc7636889015c94b9ef47abc9d2f6ce873e25bc0aa122319d76b31c13"
+      },
+      "samples": 1027,
+      "vectors": "4078807b1395ecbe1d2ae3f4a10f7b27a355e31447318033cf6f368c5766c83b"
+    },
+    "DispatchRing_W17/library": {
+      "cost": {
+        "gates": {
+          "combinational": 519,
+          "depth": 16,
+          "flops": 17
+        },
+        "rtlil": {
+          "combinational": 515,
+          "depth": 16,
+          "flops": 17
+        },
+        "sv": {
+          "combinational": 515,
+          "depth": 16,
+          "flops": 17
+        },
+        "v": {
+          "combinational": 515,
+          "depth": 16,
+          "flops": 17
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "DispatchRing.xdl": "93ed225817bbb799519049e82f88d9d5dbf17685848ca7b3f3e1068cde6690e5",
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4",
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba",
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a",
+        "words.xdl": "d2631a8964dc12044b146868d11531fa87c8239d9e5869cb27d593dd03cda91a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "ff55f637e3435d70453c587578524211953485934e493f118d9b7ba720b0bae1",
+        "rtlil": "28e01a7016be8ef36c60453ea721256ead1192888f8a372b21e3f69d396d9860",
+        "sv": "464ffb916c01571d5bdf8aa06fa4e922e58051fafc11057204e87417aab07b55",
+        "v": "3417abcb2c974eda762eb17be1294376c296c092c6b619bdda95bb9f4eb90680"
+      },
+      "samples": 1027,
+      "vectors": "4078807b1395ecbe1d2ae3f4a10f7b27a355e31447318033cf6f368c5766c83b"
+    },
+    "DispatchRing_W65/explicit": {
+      "cost": {
+        "gates": {
+          "combinational": 1745,
+          "depth": 82,
+          "flops": 65
+        },
+        "rtlil": {
+          "combinational": 1986,
+          "depth": 39,
+          "flops": 65
+        },
+        "sv": {
+          "combinational": 1986,
+          "depth": 39,
+          "flops": 65
+        },
+        "v": {
+          "combinational": 1986,
+          "depth": 39,
+          "flops": 65
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "DispatchRing.xdl:13:28: E_TARGET: LLVM ORC supports values up to 128 bits, got 130 bits (end column 31)"
+      },
+      "files": {
+        "DispatchRing.xdl": "c689819f51be466cf276e1f9275b94e20756b40b688b733e49b02488f1f489ef"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "dafc2e1fec07c51e1168c90452a97cd45d894922ab481a7685e8944172e90849",
+        "rtlil": "24c0c01c280a05311562a1f22cf39f12536e074ded3986c30d3fe9c821cd16d9",
+        "sv": "9ef5aa4a1c20539f2eff688a290d03c61db9c09ebe332f455783f7aa4decf108",
+        "v": "1a1bad9a5563f8a1a983a9af36fd190fc421108fa1c5dca2937f306e8cd2d7af"
+      },
+      "samples": 1027,
+      "vectors": "781b62f3444eabeb069ec5a775e2d7e32ea50d6a7382e1b4e8842f32d4da7e25"
+    },
+    "DispatchRing_W65/library": {
+      "cost": {
+        "gates": {
+          "combinational": 2229,
+          "depth": 20,
+          "flops": 65
+        },
+        "rtlil": {
+          "combinational": 2224,
+          "depth": 20,
+          "flops": 65
+        },
+        "sv": {
+          "combinational": 2224,
+          "depth": 20,
+          "flops": 65
+        },
+        "v": {
+          "combinational": 2224,
+          "depth": 20,
+          "flops": 65
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "DispatchRing.xdl": "93ed225817bbb799519049e82f88d9d5dbf17685848ca7b3f3e1068cde6690e5",
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4",
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba",
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a",
+        "words.xdl": "d2631a8964dc12044b146868d11531fa87c8239d9e5869cb27d593dd03cda91a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "b179b936e870d6f240e3485b34f4792f802ad3b3d5be5ab8c5e4ebec65dc657a",
+        "rtlil": "a1f70a4d36e021cc45a8e70d6f4f76d3b338b01ee3030575733e4980fd12ed1c",
+        "sv": "2192872aaee5af4817e88417cd49ad87e57254ee6d7418202f766da70fc436ae",
+        "v": "34cb5325b1a0823708067ee08878432cda91d9e03f07537e985f40b25a91b421"
+      },
+      "samples": 1027,
+      "vectors": "781b62f3444eabeb069ec5a775e2d7e32ea50d6a7382e1b4e8842f32d4da7e25"
+    },
+    "XRotate_W129_K8/library": {
+      "cost": {
+        "gates": {
+          "combinational": 4407,
+          "depth": 11,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 4401,
+          "depth": 11,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 4401,
+          "depth": 11,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 4401,
+          "depth": 11,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "XRotate.xdl:3:8: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 15)"
+      },
+      "files": {
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "4091f726c0a96092b6304a2717a53efea825661661618c8fb430c81fd6540a2a",
+        "rtlil": "08e6ac024bb07a3f5b6f276b9530872982b5dee2a10072dc9c9395cb41d5c2b2",
+        "sv": "8a7465554b76a4dcfa6610a73def1b7f803a14bb5aec66eaded6536262c84a4b",
+        "v": "8d46764ea5e2975df8af3d59a1dd0cccb89a0edb1117598f787b98ef225c706f"
+      },
+      "samples": 61,
+      "vectors": "8381bc4e79e0353b96ed45c368dc2a218078f9cca895e7682df39eec05bb952e"
+    },
+    "XRotate_W17_K129/high": {
+      "cost": {
+        "gates": {
+          "combinational": 1287,
+          "depth": 139,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1195,
+          "depth": 24,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1195,
+          "depth": 24,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1195,
+          "depth": 24,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "XRotate.xdl:3:29: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 35)"
+      },
+      "files": {
+        "XRotate.xdl": "0a06b2be549b6e8cf5d45111ec11fa15bef3698f2b00f3230729d9591c6510a7"
+      },
+      "first": [
+        1,
+        "after",
+        "valid",
+        0,
+        1
+      ],
+      "outputs": {
+        "gates": "f5b31f44e23db3e45a46a067fd6533f514f7089c089d5e5a0f61c5aea6c4fd7e",
+        "rtlil": "2a5b8480a0d1d34d0aad6c5ead61030118333824b087d1bded40142621ef3b6a",
+        "sv": "21a0887aa6b1c7fd68737d27df51ebcf54f4b5fa55f57a8574ab58a0b3cac83b",
+        "v": "e0e73167e5ec13078deca3c52a6b33d20556e62c76b415e1045e31cf7a95eb88"
+      },
+      "samples": 81,
+      "vectors": "ec1832a668b0fb3c930bdec8ce683f416281dcd1e1b244c75b27d19ebd3b3880"
+    },
+    "XRotate_W17_K129/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1280,
+          "depth": 139,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1195,
+          "depth": 24,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1195,
+          "depth": 24,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1195,
+          "depth": 24,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "XRotate.xdl:3:29: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 35)"
+      },
+      "files": {
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "d028801468809b1e6f40c0a5a4be7aacd82beab23b8b7ac677c6b1792c59e98a",
+        "rtlil": "9ccf5adf1e41def2616e1ab7b56930afd19d30aa7bbc7af36136bbc50eeebc87",
+        "sv": "81cd7c872520e00a3900764462a1922c42b7c5f58180156f0eaddbe04070ca98",
+        "v": "6500b3c7a279ebd46507845120a11b4b5b65b7a3e6bd85a1a3fa960c7bb697e9"
+      },
+      "samples": 81,
+      "vectors": "ec1832a668b0fb3c930bdec8ce683f416281dcd1e1b244c75b27d19ebd3b3880"
+    },
+    "XRotate_W17_K5/library": {
+      "cost": {
+        "gates": {
+          "combinational": 386,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 383,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 383,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 383,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "80cefa7447c2c7a849bd25d13a7974f6e59e4a3f5f7563187f4332545549cc64",
+        "rtlil": "69aa9e1f0c10b5dbb142065d2438b2504328a5d9cf7928f20314e2ced0e3628f",
+        "sv": "fa9347ef7ffd929515ffcbaf6b72cc746df682a4f776de85175d926032cfbea8",
+        "v": "b499ecd07a73efd538263175f20f69fd12eb0bbc313813424373cd6e2487eab5"
+      },
+      "samples": 61,
+      "vectors": "97e49125fe6d37f199415635b446f0da71a82f5258867cac965ce1533f3caf4a"
+    },
+    "XRotate_W1_K1/library": {
+      "cost": {
+        "gates": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "7576e0a412f52d25be517ceefec7516ecc4d9f0a361b84434a273cbf94695a61",
+        "rtlil": "7bddb150ff1b64ee4be9ef4f62e8fe0422d8ffdc241b0317ad3327233964954d",
+        "sv": "8fceb4ad4db60e04093054b5774631b002df895ef8453ec67a52164fe631b002",
+        "v": "701172994ef97953649c915cb3a09b77e8fdfc971aba0aebbe0603c02cda5e8e"
+      },
+      "samples": 5,
+      "vectors": "b9c4469720e02ee4b1a0e159787085aec969ecfa1768fbd533ce35e7c7f80685"
+    },
+    "XRotate_W3_K2/library": {
+      "cost": {
+        "gates": {
+          "combinational": 33,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 35,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 35,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 35,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "6bf9594cff72379ac4de13950911cd4fab523ddbfbcb2acb5e99158bafc836aa",
+        "rtlil": "e60d4fb87b8f1ce58ce71a04c2b7e116204451db4b78986b50642713b7930e10",
+        "sv": "6bda27dcf77fbf931ae4ce21a9224ec1af398ad675fd52fdfa32c24ac5e10a45",
+        "v": "0de27b927be17b2fb75186ec42937e19f924b1d740132ac9902ce5f711addf6f"
+      },
+      "samples": 33,
+      "vectors": "c58cfd225114201e3868245952cc68ba01f83f49020c58fe2fc70404a0c51ac5"
+    },
+    "XRotate_W64_K6/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1280,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1134,
+          "depth": 7,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1134,
+          "depth": 7,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1134,
+          "depth": 7,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "b1e1c292adc8369aeb0dd5c7b985afe567ed5e91bc944554e2ad351ab603e9f7",
+        "rtlil": "d281b85a0c7c3979dfab26d2b6e0906986f10d4643d31951cc45f8de13eb8cf2",
+        "sv": "18a465f5e5d90bf188f7dc27703d7b1dbd9ee973e6f4099665300257dbb015f6",
+        "v": "79fda0b6f9db9f6eec62b039591ddca96f0816816e7bfd199542f5fcac787be7"
+      },
+      "samples": 51,
+      "vectors": "4bd40a6f81e3a83c6c7c7c16d99d1bdebb766dfad6f9283667007e3e56dfaaa4"
+    },
+    "XRotate_W64_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1536,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1526,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1526,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1526,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "e2e7acdee7bdc62523d0c17c8f74481f85ea9cbfec72e7d92262aa99ee9a55a3",
+        "rtlil": "64374f904b6d2f24c0cbc343d12c613881b39500cfb1ffe1a451a68c038e9faf",
+        "sv": "2958be339997249135bbc254e938e8c21d2f26eeacea07f9936f2ee36cedb168",
+        "v": "83085b7934113779f1cb888092e0c52efb5515534a2044e9506f06855f7e53c8"
+      },
+      "samples": 61,
+      "vectors": "6aa04aaf98fefdee79ebc44fce550d575bbb90fc498b3e388ced91a8299e305b"
+    },
+    "XRotate_W65_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1968,
+          "depth": 10,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1964,
+          "depth": 11,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1964,
+          "depth": 11,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1964,
+          "depth": 11,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "77ce9f844cea5eec1ca9917864e0a4379471430e84dad070eb5e44d5e7777b7f",
+        "rtlil": "1eb50719536c62ac2af59b8fa83156bc6e5b6d489a2490ea262ed6a10a6bc32c",
+        "sv": "a2ebe834ccd34cdb6155f546a11ffdf437edde80b6d8319c201ab0cb5a7a80a6",
+        "v": "68000a7ce73895557078886c6dfd9962755c21fb87c2f532418148a5ba27e2f6"
+      },
+      "samples": 61,
+      "vectors": "40889acddba75feb41829687f1bdce965d4cee3fc50f6e0abfb2d3968a7e22f9"
+    },
+    "XWideShift_W129_K8/library": {
+      "cost": {
+        "gates": {
+          "combinational": 2065,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 2065,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 2065,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 2065,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "XWideShift.xdl:3:8: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 15)"
+      },
+      "files": {
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "e2ae65e114045a7ff6093abb294620566f6a1a2505bff260bb59acf2b9683a4c",
+        "rtlil": "17c16ff9ab4e5f692ebfd1db93341e55abb3aa1e47275749d174672a43576576",
+        "sv": "42b02182a05a31bfba65d6da316c5eff062b943bcdd052d8a5d31d847708ee1b",
+        "v": "481180bbf8e82f44ba5e1786445d13150229acf39ea57ab04d5075a89402e8c4"
+      },
+      "samples": 121,
+      "vectors": "a59b2241bf6123f7f683edf8e7ab273c745764cfb7cb868d1796d6fe1a8cdebb"
+    },
+    "XWideShift_W17_K1/library": {
+      "cost": {
+        "gates": {
+          "combinational": 35,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 35,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 35,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 35,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "9c206a83eb24138ad0e24dba89e29972cd9daa1d8b94cc31d49dd6fa7af8c13a",
+        "rtlil": "c66e428991aae5e5085b71153c90bda92c7ef0d5969844c2e28b5b14ae0e9623",
+        "sv": "12729eb785f9edbe956a8e60b8d4b2bafc25b79a4c9b009182ed3d86e1efd632",
+        "v": "9e9010b81cbe77ab2805cee3289d574b6183dd967175c1cff4e55984f64d9510"
+      },
+      "samples": 41,
+      "vectors": "138bc10f9630d3324cbc0a2a5c6616ffdb603426251a476c78a9bee23cdcfc38"
+    },
+    "XWideShift_W17_K129/library": {
+      "cost": {
+        "gates": {
+          "combinational": 328,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 328,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 328,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 328,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "XWideShift.xdl:3:29: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 35)"
+      },
+      "files": {
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "7acd646858824d35378881c2c1b1f9b3fd4bde01a8749458f3152a9fbec1fd00",
+        "rtlil": "389c2ca76eaf19c1978ca60504518d268a621dca634f8ba7f2ff8166f0ffdef5",
+        "sv": "ebbd748dfa9798b22d36e3f92775c5639250cbcd23264b837e73037e53c8d87a",
+        "v": "e0f72e8499bcaab0e2de3956675ecf9fc8e730733d4a7685d6d52d5fcca6d006"
+      },
+      "samples": 161,
+      "vectors": "cfb726751bc72ab537e0aef491a2454e61492242c6ee000303b9bd245754216b"
+    },
+    "XWideShift_W17_K5/fill": {
+      "cost": {
+        "gates": {
+          "combinational": 172,
+          "depth": 7,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 172,
+          "depth": 7,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 172,
+          "depth": 7,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 172,
+          "depth": 7,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "files": {
+        "XWideShift.xdl": "bf4f0f00732988e437ccdb1451df79b4fed09f4a66bd4ccb88d24706fbbe5c98"
+      },
+      "first": [
+        1,
+        "after",
+        "right",
+        98304,
+        32768
+      ],
+      "outputs": {
+        "gates": "9afa94f1bebb1081dc888c621be4545e195277bbaa87ed11ced9e22f303861cc",
+        "rtlil": "d4741b0aad451f894619128e3726776004aad84c3c983a3ee3edbb04589b4edd",
+        "sv": "b0ab7c2ce4e661360512d3e8b17e0c218cdca9cc64b7f2c7add92fc7dea6cd14",
+        "v": "a682d3f78911f72a25ee2adfd1ca3888c1b8dc05f495e1c120d399fbd42dd6a6"
+      },
+      "samples": 121,
+      "vectors": "d07106c0565ce595ca5890085ae676dc8db8b4764dda799a4efd00c925aa8856"
+    },
+    "XWideShift_W17_K5/library": {
+      "cost": {
+        "gates": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "2a2cfafd90116a4a22fcc81b5700a758809e3a1711a9427ddc61055461e2c1fe",
+        "rtlil": "480cd5c08ed6b8125535bfd5c627ccbd49076944f77f8d2a7544541252ff8ce1",
+        "sv": "7d52691028312d640f721bbc9e70c4c747ac469128be35f41b407a76746b9293",
+        "v": "a1baa00d54fc64848ebc2d1c8a3671acae0d2cf0a7eb2905a2f37daf5bff5ebb"
+      },
+      "samples": 121,
+      "vectors": "d07106c0565ce595ca5890085ae676dc8db8b4764dda799a4efd00c925aa8856"
+    },
+    "XWideShift_W17_K5/prior": {
+      "cost": {
+        "gates": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XShift.xdl": "15c234cfe8b327a855498343d7d9760bcc1df3bd8c5e5e0e2a397bda0851620e"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "46fc5c21b268a81c100b4239cfdaae7cab2e3bf4304d84d8a265fff54b8a0de0",
+        "rtlil": "647240f6b4ae3bb4132ce5d338bbc9f9b6fa416248f3ea5a77b3ed30a52c45ad",
+        "sv": "ed1c711d2532f1947e0a22a2ab49e9fd2e2372a4ef64639829e2d50b877659aa",
+        "v": "051376e649de498e61ab9fe029d55ec14ef2636b0e8557433719b17d09640318"
+      },
+      "samples": 121,
+      "vectors": "d07106c0565ce595ca5890085ae676dc8db8b4764dda799a4efd00c925aa8856"
+    },
+    "XWideShift_W1_K1/library": {
+      "cost": {
+        "gates": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "17725fcfa5b3bfb56e7a664b36fad5bb9d0cae44354cd22f9c18ca46be043214",
+        "rtlil": "d6a17cbe0ed19ac4ea5449df742a837a7bf5d2e9ccd1b15c5a4fdcd2b81f600a",
+        "sv": "1b4f58f8ff1785ceff29789e067274621d1c5dfc328ecb63b7e1d513ee01974a",
+        "v": "7bd383296341fc2df27ca615ac4eb083d015cb38fe120a3611b152868181618d"
+      },
+      "samples": 9,
+      "vectors": "6c92a38cb12f8a9c2aee3f9696281828ba6f2dadf4a16d4abea5f8e76eb58887"
+    },
+    "XWideShift_W1_K1/prior": {
+      "cost": {
+        "gates": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XShift.xdl": "15c234cfe8b327a855498343d7d9760bcc1df3bd8c5e5e0e2a397bda0851620e"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "ca1b3cdfa8a248fc4fb73bb9a57a3447dcae6bf98511eb7805ae7ef5350efd4b",
+        "rtlil": "c877fe6821927f76af23ac437dd86304359568b816228922090b7883819abf37",
+        "sv": "ff1080a6a0a142ca2e9fbff1a0d6f0c6c0d1392f713530f1c4c19adc42a02599",
+        "v": "de241734e19f11629c880fea4bec0c66578c989729b14a82ad295cd1b0aeae56"
+      },
+      "samples": 9,
+      "vectors": "6c92a38cb12f8a9c2aee3f9696281828ba6f2dadf4a16d4abea5f8e76eb58887"
+    },
+    "XWideShift_W3_K2/library": {
+      "cost": {
+        "gates": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "e070f68e4fb9706f5ffd49920e1bad33e20c46af43679a394252777981a22a63",
+        "rtlil": "ffa4b25dfbf25213c758a1604fd2f7d7f9ec71512bc6d6d2b4a98324bf3a9bf7",
+        "sv": "7b63920593605a84eeecf86e377d5a82186e8e912c2336b734f1a9b43cfabe32",
+        "v": "5f3fbd7f0bcc1e74dcfb67683427276b40466e2c8f7e723d4fc7533fedce703e"
+      },
+      "samples": 65,
+      "vectors": "8aed9b18ffb0cff2e7595bbbc42981b66a6b26b2594f29a49a73b9ac0329fe7c"
+    },
+    "XWideShift_W3_K2/prior": {
+      "cost": {
+        "gates": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XShift.xdl": "15c234cfe8b327a855498343d7d9760bcc1df3bd8c5e5e0e2a397bda0851620e"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "6d146410311e177d185eff1245c98004c61bb9c93793a716e8397f008dda27b9",
+        "rtlil": "e13f318d3bf176e9aad1500df3bbd17c5a21af73a8d90fcd993f44fef95cbf19",
+        "sv": "56c7d825089088d5778dce9f439d0a22b21c81d3075eb829a2b4899cb6c789f4",
+        "v": "1d720f3141028f27ffd00bdccc59d4609e29451f7519e495c786d5674da6bb3d"
+      },
+      "samples": 65,
+      "vectors": "8aed9b18ffb0cff2e7595bbbc42981b66a6b26b2594f29a49a73b9ac0329fe7c"
+    },
+    "XWideShift_W64_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "9f72bf3c32fc35d244763d16f8c84044d135f8d517ca419ec1d6c10e6bd31bde",
+        "rtlil": "835e8314ab3632420244523748e06dd8434c53ba12a5bbfe81816e6b7728c6b9",
+        "sv": "e0a0c41a3c6a23eb219798b05b64372b882e718385b9f4a64118868b497e4f96",
+        "v": "edd6671bdaa1b2eddbca3f8c2aef794a88142e30c2a8ebe6e7415fe1a3631335"
+      },
+      "samples": 121,
+      "vectors": "2b534a1075ef9b01ab90f16fcb58552d978ca8c660a9b29db574a22a31b7ed7f"
+    },
+    "XWideShift_W64_K7/prior": {
+      "cost": {
+        "gates": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XShift.xdl": "15c234cfe8b327a855498343d7d9760bcc1df3bd8c5e5e0e2a397bda0851620e"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "b2bfc2d0dc13752b69403dfd6db6298a64f69a3c02e6f852ca6c9b4f6be68545",
+        "rtlil": "c4dc2386d9be1b3e605fdbb9220fa07dab162b807eeb8906c6af672285139cf9",
+        "sv": "604367c09f0540c496ad34933d4d620ca56314cafab8762be124807c3b165ba6",
+        "v": "7497fdbd460aa33658ffc16ca51b4eabdf3213951ce72fdefb063c124538c49b"
+      },
+      "samples": 121,
+      "vectors": "2b534a1075ef9b01ab90f16fcb58552d978ca8c660a9b29db574a22a31b7ed7f"
+    },
+    "XWideShift_W65_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 911,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 911,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 911,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 911,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "ea13b321f57531c69aff48bb4885152f00be7e9c2d8b0cc204b60ccfc51c0da8",
+        "rtlil": "357374fa18936f95e4ef20ef4a7aeda8e910f4e98884dc7a0430869bffb1232d",
+        "sv": "806838f36589ed35b77ed3fefd5272453b11b0d0df2281b857069364fa0b1e6c",
+        "v": "8c8e4313dd6e78844986ec1979df7b370ff48d59c393993c0f5ce3011536824b"
+      },
+      "samples": 121,
+      "vectors": "2dbe2bb26849ab4ec692b7df26607a05651b316dfcef52941a5f96c79e237d8f"
+    },
+    "XWindow_W129_N129_K8/library": {
+      "cost": {
+        "gates": {
+          "combinational": 3099,
+          "depth": 12,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 3091,
+          "depth": 12,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 3091,
+          "depth": 12,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 3091,
+          "depth": 12,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "XWindow.xdl:3:8: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 15)"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "65c5311fb3b2e9ef9ae6dddabfec722e3ff9e31b9afa0e1f425e5e73c80648c3",
+        "rtlil": "0cccad4f413d1a7cfb79ecc06af1e52d6051bca17eb25c266290ec29bfda2938",
+        "sv": "1f8cc529f8033e8b35a65f88546f8edf59f769e387284ff39cb6dd6ffceba205",
+        "v": "752a441fcf33dde3b508b67e1612e154196e2f74015ab81dbfc9c4d139a928cd"
+      },
+      "samples": 181,
+      "vectors": "228b8de3c8ea28aecdbd6b807b0be0da666f2271b6b23b09adb1ef633d7c6c23"
+    },
+    "XWindow_W129_N1_K8/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1434,
+          "depth": 12,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1432,
+          "depth": 12,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1432,
+          "depth": 12,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1432,
+          "depth": 12,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "XWindow.xdl:3:8: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 15)"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "f9e83176a0cb14a80b5cf6a487b0745a483fb20647964964ed456f0dd29c4cbd",
+        "rtlil": "332528a4f93a94025c2c462a27ae1c9ab38e5ac75de1abbf55b463be61e5b19e",
+        "sv": "e1b095731b74feb60c34a0d5e64d0824ea272963895b79b9f40bef0e4a73b8ca",
+        "v": "f2ea361a233fe154199ac683d088438f4ce7edb22851d176b08a26486f91071e"
+      },
+      "samples": 181,
+      "vectors": "0541240f5b2297bbbe4db3a11f64f24c60deee82cec7ec3bf82ebf577a4ac049"
+    },
+    "XWindow_W129_N5_K8/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1770,
+          "depth": 12,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1764,
+          "depth": 12,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1764,
+          "depth": 12,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1764,
+          "depth": 12,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "XWindow.xdl:3:8: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 15)"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "f4e460c938d3c87cab862a45020c117872b35f58b4f0b5dc18c7234edc759624",
+        "rtlil": "3fc7a5020cac968af347c9b551dd32b1d392d2c8712f4c46d9e1ba107bb8c1f1",
+        "sv": "2917506235d78835fa34e84e58db61aad1da742f31f1e7331b15ebdcbb6e9c3b",
+        "v": "91eba2c3a605debd8ff640c0ab3d8892124edfe0b74f529a9289c58b012c836e"
+      },
+      "samples": 241,
+      "vectors": "afba9b2a203abd603169b9c6f5ab39bfe4a362050a72b174f6c19a8dea1154d9"
+    },
+    "XWindow_W17_N17_K5/library": {
+      "cost": {
+        "gates": {
+          "combinational": 306,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 301,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 301,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 301,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "59a3a8c4234a2731081c0a0325f79987f888599d6d93c0c8e561dba02d6eb565",
+        "rtlil": "ce7894a44d61e53e451dc683c4dd8bc758d2dd394f6af71def569e1035e48244",
+        "sv": "c8593483393cd9a2c4515ad4913ca949cf89f6e89f3e5f9d61ebe98568c2bf83",
+        "v": "d94da971e44fe4745d82f69e84a3716d031526ec5951fc03259c2e7d97dbad6f"
+      },
+      "samples": 181,
+      "vectors": "b1da4377c8cff97fd6474c0118fc82ee68d3218976b8ead48109dce80cd6b88b"
+    },
+    "XWindow_W17_N1_K5/library": {
+      "cost": {
+        "gates": {
+          "combinational": 193,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 191,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 191,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 191,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "0732b04b6218c30bcfc5c257198d418611d973fc5f9ad6c4334003f035920e8d",
+        "rtlil": "a3f9a214e0f13262596f09ed84a3f63a1c892e024a38129b760c3f4debd4b5d9",
+        "sv": "55960b5c48ec2dbdbec70d386ee30ced93d8ca51501a4b2b6e9807b85dcb0b21",
+        "v": "ebe6777beae34dbe3f88881c63245e7c6b920e154fae73b3a751046f53fa0713"
+      },
+      "samples": 181,
+      "vectors": "21b1c874aa08215b4af20b629161d1a73973502f4c420a573d8912f3176a597e"
+    },
+    "XWindow_W17_N5_K129/library": {
+      "cost": {
+        "gates": {
+          "combinational": 622,
+          "depth": 12,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 959,
+          "depth": 27,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 959,
+          "depth": 27,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 959,
+          "depth": 27,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "XWindow.xdl:3:29: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 35)"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "dbcfd07d3e288cc2cde4d1b28c37372c8d266aa451f72081e90b553a374e442c",
+        "rtlil": "b9a32e32b03febde825f2dd8f8eaaf46554a295350ff0f2e3134e4672f0a4db0",
+        "sv": "5be8089940b0560e8c7ea7003f7e8cf601a613f076f8d1c4fe19c93374cf044f",
+        "v": "1b630e2c51acea71b5fd3afd1506ef24e7c85509010ed3def15a7f29b8af7596"
+      },
+      "samples": 271,
+      "vectors": "e768cc01a7de235c725a248add92e0b8c66e3b92131ce0357b79970f1b637723"
+    },
+    "XWindow_W17_N5_K4/library": {
+      "cost": {
+        "gates": {
+          "combinational": 207,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 204,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 204,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 204,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "db313a0945268a5d989f37f446eb246555f793d0f5d6689678c2861972cd5d86",
+        "rtlil": "ab5bb435acb1dd8971f38b19c221de26b7bab72e206a4dc03125c4e227a27402",
+        "sv": "885deb737c72b4a63234bbbad8e7ba727f7a77beabe3afc177a8e8914f5b1f02",
+        "v": "9e6fb19d463aa07a91b61cbb80bd0784ea521d7b99fb780655aed04eee9b51e0"
+      },
+      "samples": 211,
+      "vectors": "6ec75ad2a72066a1db85365614635015c16bf44e522f2e592c9a208f5562efc8"
+    },
+    "XWindow_W17_N5_K5/library": {
+      "cost": {
+        "gates": {
+          "combinational": 250,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 249,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 249,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 249,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "20a98b7034941d75ee5264b4bb884ff764078bbdaaa78b9be22d7c64f288a5ac",
+        "rtlil": "edb23054997d3a9433140a1323c9417c103d8564466dc510d399abac7d044452",
+        "sv": "0bfaef196dd4819da7024f49b3e6f62673f6392398e3f6abbb58f34cf7841ccb",
+        "v": "4ff38023fbaa9692d751acbab43b269221e59e4f4d12875cd96a24fcf066bc92"
+      },
+      "samples": 241,
+      "vectors": "a19d5d4a0d8cafc055eb990ed7556ffc31c85ea8fd1b1382f076b638ae003032"
+    },
+    "XWindow_W17_N5_K5/partial": {
+      "cost": {
+        "gates": {
+          "combinational": 233,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 232,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 232,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 232,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "files": {
+        "XWindow.xdl": "95f7a1b9eecb19203f70981bd0801ff9104ea599b8282241997d22b378898ccd"
+      },
+      "first": [
+        1,
+        "after",
+        "updated",
+        131071,
+        8191
+      ],
+      "outputs": {
+        "gates": "66daf1e17e541e50d513ed5e223c05143af48aa166875a70a9a9367ae89e79d5",
+        "rtlil": "e846691e31eedd5b09b9e9a02f84f475e2028763251551053c3bf919b9b150b1",
+        "sv": "c940163a9322127674d28db4b3a03eb580403348f65b639ae57ab597f3ad50be",
+        "v": "114849f49bedbe5535dccd6c1179ba9b02aa8d5d13b7565b4c335bacbbac223a"
+      },
+      "samples": 241,
+      "vectors": "a19d5d4a0d8cafc055eb990ed7556ffc31c85ea8fd1b1382f076b638ae003032"
+    },
+    "XWindow_W1_N1_K1/library": {
+      "cost": {
+        "gates": {
+          "combinational": 7,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "5e98353ecec4b0cfb66ab4c20cc178a422073af3500e4b45fefdb657cae5b93b",
+        "rtlil": "dd473e93f6e777272147c82b32fd1e3e71126b2108bce4ed01a186af94e59a37",
+        "sv": "9d6beb9ce76c5946e3a73cee69579b96abafad47b3af7dea8731fbaaef71adb8",
+        "v": "c184b9f6bdb2a7c336aa47e7f64aa88aaed452b62a43bf3304b69f8bb1dadbbc"
+      },
+      "samples": 9,
+      "vectors": "05a3314c084ae40b3396a8c0549e381f847c256047ac4e9c79c2bbd0cc09f02b"
+    },
+    "XWindow_W3_N1_K2/library": {
+      "cost": {
+        "gates": {
+          "combinational": 30,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 28,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 28,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 28,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "5fad6e4f6842841e956fb292fbc574467951407e0e1f19aa64c55cd9837965d1",
+        "rtlil": "60d5770d8bc76c65daa6cbdfa38acf282267b0347522618e67e069672647e515",
+        "sv": "c6ea5599865b5b344888a03e364d00d2d0f097d9be3bfd8974480186616ab435",
+        "v": "00aed23dbae9b4a734b78b96fa558313a44d628ec95178cc195797f703b06e04"
+      },
+      "samples": 65,
+      "vectors": "b97f7c3f2be19aad0c6f7765217e65202d3e740b4af98352deb0df955a54a728"
+    },
+    "XWindow_W3_N3_K2/library": {
+      "cost": {
+        "gates": {
+          "combinational": 33,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 31,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 31,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 31,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "c8ee85b081e7ab2d36cf844eccc93cb1f5bdb352a8fb9c93282ace1412426111",
+        "rtlil": "77f670bd1b38cc14139c39f5eaf2bdf5ee602a635a14b4aea7a2998b5c48cba0",
+        "sv": "926f688b8796504c79620237bde226916d68c88a6d4b33e096d42be58a40215c",
+        "v": "652e545dda4677a1d7a06c8a0bf993b5589439e97c2b1365b0467a440c85ac15"
+      },
+      "samples": 257,
+      "vectors": "6ca2f2a35d75ff1d9b0cdea95ce5d8886a492090ea7543fd2c23b2a483cc5be6"
+    },
+    "XWindow_W64_N1_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 719,
+          "depth": 11,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 712,
+          "depth": 11,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 712,
+          "depth": 11,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 712,
+          "depth": 11,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "0ea11622dc54bc2176aba1adcac423e31a02ec09bad389c746b633e4f8aea0dc",
+        "rtlil": "a40836ef078d0be0a00cd580b19f53966849a89783cbc80f005aecadf8e12c68",
+        "sv": "80af60f8512692c159d0c86576c95eac2f85fb03dd4ccfb36c19c4f550eb2494",
+        "v": "f788fec557d6f7f741a02fbe88cf1d83b1f89b3aefa92aa396c19e247927ab78"
+      },
+      "samples": 181,
+      "vectors": "892fd5f215b5c2cba5136e317719fa9bfb159f76c7533af1adcadab39bbdc1d8"
+    },
+    "XWindow_W64_N5_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 897,
+          "depth": 11,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 894,
+          "depth": 11,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 894,
+          "depth": 11,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 894,
+          "depth": 11,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "d11bcc179dd92c6c3ae89046996173dcdbb094b22b345713152b053909a9b55a",
+        "rtlil": "095aa5e7f7ffa627f933c3eb5d477df93df8183dba8fabea3613742828f4e809",
+        "sv": "28565a40c0b8aefd36ee5c3c89a56930af3d3b15495af606b0e2d5d40228ae57",
+        "v": "bf574255a558e26b58bc7aad4c5108cd033600c0752e7d25f825617ca125e792"
+      },
+      "samples": 211,
+      "vectors": "2a9fe8511e50acfb72f4bdfb9702543a26c37b31bf3b002d2c96b3f1cc071236"
+    },
+    "XWindow_W64_N64_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1412,
+          "depth": 11,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1405,
+          "depth": 11,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1405,
+          "depth": 11,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1405,
+          "depth": 11,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "f272ba18e2135f5a00614e00dcf11c35d24a28d44f6df9518aec839ddb12d63a",
+        "rtlil": "42efd2ed344014f7a85444d18b9cefc5541dca690345da8326628c239641a21c",
+        "sv": "9f2934aec7fbd27a698b42297e0a2e7c355a78c49f36b73cf6244a505dceb7e8",
+        "v": "428921b6f175f625e4f6d1c9f23e49ea0d38403308e5a131b3f61415e8623937"
+      },
+      "samples": 151,
+      "vectors": "015ea3f5f817480045f386e947d292c8a5920c24dba2cc0e34980abaae71bef4"
+    },
+    "XWindow_W65_N1_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 727,
+          "depth": 11,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 725,
+          "depth": 11,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 725,
+          "depth": 11,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 725,
+          "depth": 11,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "70cf0b8cd7f4eb50366e85e0480d47d39d2b72c3f64138cf3916025681ad3351",
+        "rtlil": "61ff08fe6048d2f7175b007438fbd2ca6b7a87543db51b590f0eddc794aeb7b0",
+        "sv": "3398c0d7a4d79adace8b0865b6c4349ecf26f4e624e9c2745669b53b4d327022",
+        "v": "794b6c27e131c4d2b11b0f3a13915217a2086a691b8cbb1d2ae11119dcadb85c"
+      },
+      "samples": 181,
+      "vectors": "1bb41dfe9b04ba2536aa0be0fbc618880f84660ea260f414ebac4367fb55d5a9"
+    },
+    "XWindow_W65_N5_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 911,
+          "depth": 11,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 906,
+          "depth": 11,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 906,
+          "depth": 11,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 906,
+          "depth": 11,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "feb7ff365a2157a9e0b67157ef836e02f116c9e19c098a383a8ef6c080df740c",
+        "rtlil": "1a0687b4d5e3b7d6405d21796fb229405201dd8b99096615e5615375cf77ad35",
+        "sv": "aab535e8bd5982607c6f02f9692e5cd2261f84a5bac8f9ba91ad3d9dfbadf3e3",
+        "v": "8528a65bb8c0eae7c0df38a8fb1cdddf195150784ba2851653c8d50e9d768dd8"
+      },
+      "samples": 241,
+      "vectors": "be32c2b3d32da140f68b3c96d83bab6fe5256d35ba2d4579d63752eca57175d8"
+    },
+    "XWindow_W65_N65_K7/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1432,
+          "depth": 11,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1425,
+          "depth": 11,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1425,
+          "depth": 11,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1425,
+          "depth": 11,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "files": {
+        "XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "first": null,
+      "outputs": {
+        "gates": "83c6d13519791949e15353a604556a7d7a8563be8cc94fcfd2ec3fd2622fc889",
+        "rtlil": "1000ec775ed3762c3dfa030288a0a16738f014468f191fedec0a15a2de4441f3",
+        "sv": "548d38474058fce90fb83f6de1fecbf538bf481607e4827febb29049fd4e1704",
+        "v": "03636d6df654da08aebd2d0d3fb33e72b65a40f91ac9fba244b0f3d9785875a1"
+      },
+      "samples": 181,
+      "vectors": "1dc5e92ad5c586602f2349c90c6b3999d773e39f74f631d4df814fbfde58718e"
+    }
+  },
+  "errors": {
+    "XRotate W=65 K=6": "XRotate.xdl:5:3: E_CONSTRAINT: K >= bits(W - 1) failed (6 >= 7) in XRotate {\"K\": 6, \"W\": 65} (end column 8)",
+    "XShift W=65": "XShift.xdl:6:3: E_CONSTRAINT: W <= 64 failed (65 <= 64) in XShift {\"W\": 65} (end column 8)",
+    "XWindow W=17 N=18": "XWindow.xdl:5:3: E_CONSTRAINT: N <= W failed (18 <= 17) in XWindow {\"K\": 5, \"N\": 18, \"W\": 17} (end column 8)",
+    "XWindow W=65 N=1 K=6": "XWindow.xdl:5:16: E_CONSTRAINT: K >= bits(W - N) failed (6 >= 7) in XWindow {\"K\": 6, \"N\": 1, \"W\": 65} (end column 21)"
+  },
+  "tools": {
+    "compiler": "ddbbd09c7f1a27ebdd547a9c32876f79f0e2b164fbd78fa74083dddc5476c252",
+    "orc": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449"
+  }
+}
