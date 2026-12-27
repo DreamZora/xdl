@@ -1,0 +1,8 @@
+{"inputs":{"a":15,"b":15,"signed_mode":0,"offset":0,"patch":7},"expect":{"valid":1,"old_field":0,"updated":119}}
+{"inputs":{"a":15,"b":15,"signed_mode":1,"offset":0,"patch":7},"expect":{"valid":1,"old_field":0,"updated":7}}
+{"inputs":{"a":13,"b":3,"signed_mode":1,"offset":5,"patch":1},"expect":{"valid":1,"old_field":7,"updated":59}}
+{"inputs":{"a":13,"b":3,"signed_mode":0,"offset":5,"patch":1},"expect":{"valid":1,"old_field":0,"updated":51}}
+{"inputs":{"a":13,"b":3,"signed_mode":1,"offset":6,"patch":1},"expect":{"valid":0,"old_field":0,"updated":251}}
+{"inputs":{"a":15,"b":15,"signed_mode":0,"offset":15,"patch":7},"expect":{"valid":0,"old_field":0,"updated":112}}
+{"inputs":{"a":8,"b":8,"signed_mode":1,"offset":3,"patch":4},"expect":{"valid":1,"old_field":4,"updated":32}}
+{"inputs":{"a":8,"b":7,"signed_mode":1,"offset":2,"patch":2},"expect":{"valid":1,"old_field":1,"updated":232}}

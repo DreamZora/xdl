@@ -1,0 +1,18 @@
+import std.words as Words
+
+// Multiply, halve and read/replace a field. The low bit of the field is offset.
+// An invalid offset leaves the scaled value unchanged and returns no old field.
+module ProductView(
+    in a: uint[4], in b: uint[4], in signed_mode: bit,
+    in offset: uint[4], in patch: uint[3],
+    out valid: bit, out old_field: uint[3], out updated: uint[8]
+) {
+    let product: uint[8] = signed_mode ? smul(a, b) : umul(a, b)
+    let scaled = signed_mode ? sar(product, 1) : shr(product, 1)
+    inst field = Words.XWindow[W = 8, N = 3](
+        data_in = scaled, offset = offset, replacement = patch
+    )
+    drive valid = field.valid
+    drive old_field = field.extracted
+    drive updated = field.updated
+}
