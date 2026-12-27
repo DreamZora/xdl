@@ -1,0 +1,1170 @@
+{
+  "builds": {
+    "experimental-local-types": "b932ec335bf3a851a5368f0d165abaf86267951bc645b145b648e7f6729e3d56",
+    "experimental-local-types,llvm-orc": "89af5fc97a15fba6db75641692efc9f91b3bbea85c38d2e54e01dd32b6be569f",
+    "plain": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947"
+  },
+  "cases": {
+    "255": {
+      "coverage": {
+        "a_fast0_to0": 1,
+        "a_fast0_to1": 1,
+        "a_fast1_to0": 15,
+        "a_fast1_to1": 19,
+        "b_fast0_to0": 1,
+        "b_fast0_to1": 2,
+        "b_fast1_to0": 19,
+        "b_fast1_to1": 20,
+        "cancelled": 93,
+        "over_threshold": 18,
+        "reset_partial": 5,
+        "simultaneous": 6,
+        "single": 66,
+        "stall_partial": 172
+      },
+      "first_after_a": {
+        "early": 255,
+        "late": 513
+      },
+      "ordinary": {
+        "bytes": 854,
+        "hardware": {
+          "gates": {
+            "bytes": 69769,
+            "cells": {
+              "SB_DFFESR": 19,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 59
+            },
+            "pins": "92af8ce3f99174fe748ff0cb65f94fba641636e97540b4240a5ac4a7d92fa89d",
+            "route": [
+              [
+                63,
+                134.192
+              ],
+              [
+                63,
+                124.378
+              ],
+              [
+                63,
+                128.866
+              ],
+              [
+                63,
+                122.564
+              ],
+              [
+                63,
+                133.191
+              ],
+              [
+                63,
+                140.115
+              ],
+              [
+                63,
+                134.192
+              ]
+            ],
+            "source": "79acbc8db96fbe787ca7b855f2f2c5427066b6c1424db731d629988ee43af085",
+            "trace": "a5d9831cdfd8f95daf0cb5762f4abd2c3fff14d0be7df0313bb0c9284efe8aab"
+          },
+          "rtlil": {
+            "bytes": 17126,
+            "cells": {
+              "SB_CARRY": 30,
+              "SB_DFFESR": 19,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 47
+            },
+            "pins": "92af8ce3f99174fe748ff0cb65f94fba641636e97540b4240a5ac4a7d92fa89d",
+            "route": [
+              [
+                68,
+                127.437
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                143.864
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ]
+            ],
+            "source": "dcc2845ec1126f9ef1e9e21b63433dbbb2b0947d08dfd7c70c7f41d1963de208",
+            "trace": "a5d9831cdfd8f95daf0cb5762f4abd2c3fff14d0be7df0313bb0c9284efe8aab"
+          },
+          "sv": {
+            "bytes": 4169,
+            "cells": {
+              "SB_CARRY": 30,
+              "SB_DFFESR": 19,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 47
+            },
+            "pins": "92af8ce3f99174fe748ff0cb65f94fba641636e97540b4240a5ac4a7d92fa89d",
+            "route": [
+              [
+                68,
+                146.071
+              ],
+              [
+                68,
+                150.218
+              ],
+              [
+                68,
+                150.218
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                153.116
+              ],
+              [
+                68,
+                150.218
+              ]
+            ],
+            "source": "d868c1c9b33a0df4b953be32f93231b2b530ad2ff25e0e8c60b0235004b8107d",
+            "trace": "a5d9831cdfd8f95daf0cb5762f4abd2c3fff14d0be7df0313bb0c9284efe8aab"
+          },
+          "v": {
+            "bytes": 4611,
+            "cells": {
+              "SB_CARRY": 30,
+              "SB_DFFESR": 19,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 47
+            },
+            "pins": "92af8ce3f99174fe748ff0cb65f94fba641636e97540b4240a5ac4a7d92fa89d",
+            "route": [
+              [
+                68,
+                146.071
+              ],
+              [
+                68,
+                150.218
+              ],
+              [
+                68,
+                150.218
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                153.116
+              ],
+              [
+                68,
+                150.218
+              ]
+            ],
+            "source": "08fa9c77dac591d3c44e2b4b02109a3d535bce6872313c8e6aa975e11b331153",
+            "trace": "a5d9831cdfd8f95daf0cb5762f4abd2c3fff14d0be7df0313bb0c9284efe8aab"
+          }
+        },
+        "lines": 24,
+        "map": "f643454ce380162aa236d884c479c782af9f195bb05934d1077d8b709acce102",
+        "nodes": 116,
+        "source": "9c4050ff12250fb80617e99a063c1e2e5232a44c053aba2e9a9e285beca6cbb3",
+        "state": 21
+      },
+      "samples": 1538,
+      "typed": {
+        "bytes": 829,
+        "hardware": {
+          "gates": {
+            "bytes": 57322,
+            "cells": {
+              "SB_DFFESR": 19,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 59
+            },
+            "pins": "92af8ce3f99174fe748ff0cb65f94fba641636e97540b4240a5ac4a7d92fa89d",
+            "route": [
+              [
+                63,
+                134.445
+              ],
+              [
+                63,
+                133.44
+              ],
+              [
+                63,
+                140.39
+              ],
+              [
+                63,
+                140.39
+              ],
+              [
+                63,
+                133.44
+              ],
+              [
+                63,
+                140.39
+              ],
+              [
+                63,
+                133.44
+              ]
+            ],
+            "source": "d7c44282f485d1c2fe38958f1a285286de8488841950aaa1068b51d13bcdf953",
+            "trace": "a5d9831cdfd8f95daf0cb5762f4abd2c3fff14d0be7df0313bb0c9284efe8aab"
+          },
+          "rtlil": {
+            "bytes": 14919,
+            "cells": {
+              "SB_CARRY": 30,
+              "SB_DFFESR": 19,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 47
+            },
+            "pins": "92af8ce3f99174fe748ff0cb65f94fba641636e97540b4240a5ac4a7d92fa89d",
+            "route": [
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                150.218
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ]
+            ],
+            "source": "0bd699fa9723b230afe258244831ebf7afc018bf084b86d0434eee5a78e480f5",
+            "trace": "a5d9831cdfd8f95daf0cb5762f4abd2c3fff14d0be7df0313bb0c9284efe8aab"
+          },
+          "sv": {
+            "bytes": 4029,
+            "cells": {
+              "SB_CARRY": 30,
+              "SB_DFFESR": 19,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 47
+            },
+            "pins": "92af8ce3f99174fe748ff0cb65f94fba641636e97540b4240a5ac4a7d92fa89d",
+            "route": [
+              [
+                68,
+                127.437
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                143.864
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ]
+            ],
+            "source": "9adbfeb435aca19e038d4eda990d87eaee4a58e18cd95899cf74b60d7de184d2",
+            "trace": "a5d9831cdfd8f95daf0cb5762f4abd2c3fff14d0be7df0313bb0c9284efe8aab"
+          },
+          "v": {
+            "bytes": 4409,
+            "cells": {
+              "SB_CARRY": 30,
+              "SB_DFFESR": 19,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 47
+            },
+            "pins": "92af8ce3f99174fe748ff0cb65f94fba641636e97540b4240a5ac4a7d92fa89d",
+            "route": [
+              [
+                68,
+                127.437
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                143.864
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ],
+              [
+                68,
+                159.084
+              ]
+            ],
+            "source": "1079b58bad367df3b09dfd3056535bd5d37702853dcfeedb8c7383bda4b12160",
+            "trace": "a5d9831cdfd8f95daf0cb5762f4abd2c3fff14d0be7df0313bb0c9284efe8aab"
+          }
+        },
+        "lines": 23,
+        "map": "862d2ff822531aa0bed71a74d0faf54baa7949c1d383f042129f4a6c8336db5b",
+        "nodes": 102,
+        "source": "1b8bc85d958ef83145edbb854d73697af9e0b5342bf2fc2297f496aae972fa6a",
+        "state": 21
+      },
+      "vectors": "68ab027eed2295e3dbec9acdc5ddfea16307847d80f17d97fc3c285163073f9b"
+    },
+    "256": {
+      "coverage": {
+        "a_fast0_to0": 1,
+        "a_fast0_to1": 1,
+        "a_fast1_to0": 17,
+        "a_fast1_to1": 19,
+        "b_fast0_to0": 1,
+        "b_fast0_to1": 2,
+        "b_fast1_to0": 17,
+        "b_fast1_to1": 18,
+        "cancelled": 99,
+        "over_threshold": 11,
+        "reset_partial": 5,
+        "simultaneous": 4,
+        "single": 68,
+        "stall_partial": 178
+      },
+      "first_after_a": {
+        "early": 256,
+        "late": 515
+      },
+      "ordinary": {
+        "bytes": 854,
+        "hardware": {
+          "gates": {
+            "bytes": 73250,
+            "cells": {
+              "SB_DFFESR": 20,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 60
+            },
+            "pins": "04f3f292d9a2365ec4047f4a319f5c789cc49452d4d6d177eae87c1eb4ebbaaf",
+            "route": [
+              [
+                65,
+                118.694
+              ],
+              [
+                65,
+                114.325
+              ],
+              [
+                65,
+                132.45
+              ],
+              [
+                65,
+                115.714
+              ],
+              [
+                65,
+                116.945
+              ],
+              [
+                65,
+                109.757
+              ],
+              [
+                65,
+                115.714
+              ]
+            ],
+            "source": "48d07ee2173294afdc113353f8597fde9c83c07f27166f32daba4888defbdd83",
+            "trace": "8a140705b8e8812caa3131a69d7b708510176d5b891564544245ec1142ae35e4"
+          },
+          "rtlil": {
+            "bytes": 17134,
+            "cells": {
+              "SB_CARRY": 32,
+              "SB_DFFESR": 20,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 49
+            },
+            "pins": "04f3f292d9a2365ec4047f4a319f5c789cc49452d4d6d177eae87c1eb4ebbaaf",
+            "route": [
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                144.592
+              ]
+            ],
+            "source": "250703261bcf8571ff94db392beca4b716a2bdff1ffdf3fc4ba860b55ec47c05",
+            "trace": "8a140705b8e8812caa3131a69d7b708510176d5b891564544245ec1142ae35e4"
+          },
+          "sv": {
+            "bytes": 4169,
+            "cells": {
+              "SB_CARRY": 32,
+              "SB_DFFESR": 20,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 49
+            },
+            "pins": "04f3f292d9a2365ec4047f4a319f5c789cc49452d4d6d177eae87c1eb4ebbaaf",
+            "route": [
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                136.184
+              ]
+            ],
+            "source": "6038e60307c6ccd6b686df19c6551698d9595941810dc537920c9f75915cb620",
+            "trace": "8a140705b8e8812caa3131a69d7b708510176d5b891564544245ec1142ae35e4"
+          },
+          "v": {
+            "bytes": 4611,
+            "cells": {
+              "SB_CARRY": 32,
+              "SB_DFFESR": 20,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 49
+            },
+            "pins": "04f3f292d9a2365ec4047f4a319f5c789cc49452d4d6d177eae87c1eb4ebbaaf",
+            "route": [
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                136.184
+              ]
+            ],
+            "source": "c988765dd8779b65e62c3713913276e08a486107dd030bb1a922821894310409",
+            "trace": "8a140705b8e8812caa3131a69d7b708510176d5b891564544245ec1142ae35e4"
+          }
+        },
+        "lines": 24,
+        "map": "0a818ba8494529d9cc70e448310906e85f922e41d060a168ca5694bdd4394218",
+        "nodes": 116,
+        "source": "9c4050ff12250fb80617e99a063c1e2e5232a44c053aba2e9a9e285beca6cbb3",
+        "state": 22
+      },
+      "samples": 1542,
+      "typed": {
+        "bytes": 829,
+        "hardware": {
+          "gates": {
+            "bytes": 60092,
+            "cells": {
+              "SB_DFFESR": 20,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 60
+            },
+            "pins": "04f3f292d9a2365ec4047f4a319f5c789cc49452d4d6d177eae87c1eb4ebbaaf",
+            "route": [
+              [
+                65,
+                118.596
+              ],
+              [
+                65,
+                134.698
+              ],
+              [
+                65,
+                108.26
+              ],
+              [
+                65,
+                114.325
+              ],
+              [
+                65,
+                135.722
+              ],
+              [
+                65,
+                139.295
+              ],
+              [
+                65,
+                139.295
+              ]
+            ],
+            "source": "a3dc401a0ac5acd4236a3f009f9bd9e5e597f8c7c7ac0d74c83b5f244f098330",
+            "trace": "8a140705b8e8812caa3131a69d7b708510176d5b891564544245ec1142ae35e4"
+          },
+          "rtlil": {
+            "bytes": 14926,
+            "cells": {
+              "SB_CARRY": 32,
+              "SB_DFFESR": 20,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 49
+            },
+            "pins": "04f3f292d9a2365ec4047f4a319f5c789cc49452d4d6d177eae87c1eb4ebbaaf",
+            "route": [
+              [
+                71,
+                131.544
+              ],
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                150.218
+              ]
+            ],
+            "source": "95d86fcbb223da81c58d4da22419f5548d4d93cb517d70a8fd582df1175fcd31",
+            "trace": "8a140705b8e8812caa3131a69d7b708510176d5b891564544245ec1142ae35e4"
+          },
+          "sv": {
+            "bytes": 4029,
+            "cells": {
+              "SB_CARRY": 32,
+              "SB_DFFESR": 20,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 49
+            },
+            "pins": "04f3f292d9a2365ec4047f4a319f5c789cc49452d4d6d177eae87c1eb4ebbaaf",
+            "route": [
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                130.582
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ]
+            ],
+            "source": "d6c4bfbb742d34ff75ba03550dfe5aa0ed70ca06d6d7f0d3fcaabd038c51f738",
+            "trace": "8a140705b8e8812caa3131a69d7b708510176d5b891564544245ec1142ae35e4"
+          },
+          "v": {
+            "bytes": 4409,
+            "cells": {
+              "SB_CARRY": 32,
+              "SB_DFFESR": 20,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 49
+            },
+            "pins": "04f3f292d9a2365ec4047f4a319f5c789cc49452d4d6d177eae87c1eb4ebbaaf",
+            "route": [
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                130.582
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                150.218
+              ],
+              [
+                71,
+                159.084
+              ],
+              [
+                71,
+                159.084
+              ]
+            ],
+            "source": "09832b372816d28b4928d204837ec32414ad2530786846832965aa6321383eb1",
+            "trace": "8a140705b8e8812caa3131a69d7b708510176d5b891564544245ec1142ae35e4"
+          }
+        },
+        "lines": 23,
+        "map": "6e54132efb78b2c4f4b7f398c22f8d00bfb542b8f0869f2784771ab0e922cc91",
+        "nodes": 102,
+        "source": "1b8bc85d958ef83145edbb854d73697af9e0b5342bf2fc2297f496aae972fa6a",
+        "state": 22
+      },
+      "vectors": "fdae8330c343e9cd0d4b34fa3090073a6b060cc3303b0baa8cc52dd19de09892"
+    },
+    "4": {
+      "coverage": {
+        "a_fast0_to0": 2,
+        "a_fast0_to1": 2,
+        "a_fast1_to0": 19,
+        "a_fast1_to1": 22,
+        "b_fast0_to0": 1,
+        "b_fast0_to1": 2,
+        "b_fast1_to0": 16,
+        "b_fast1_to1": 16,
+        "cancelled": 81,
+        "over_threshold": 16,
+        "reset_partial": 5,
+        "simultaneous": 6,
+        "single": 68,
+        "stall_partial": 172
+      },
+      "first_after_a": {
+        "early": 4,
+        "late": 11
+      },
+      "ordinary": {
+        "bytes": 854,
+        "hardware": {
+          "gates": {
+            "bytes": 31906,
+            "cells": {
+              "SB_DFFESR": 8,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 22
+            },
+            "pins": "b70b7847a89ea71660b06479123a56bd1910df80f4294fe04b7b6cba316577a9",
+            "route": [
+              [
+                27,
+                210.837
+              ],
+              [
+                27,
+                204.792
+              ],
+              [
+                27,
+                187.582
+              ],
+              [
+                27,
+                207.168
+              ],
+              [
+                27,
+                208.377
+              ],
+              [
+                27,
+                192.382
+              ],
+              [
+                27,
+                195.542
+              ]
+            ],
+            "source": "99ed4f686d7111268924c23e6ed2d5cced74f6ef3bf5a35cf0723bcc54af5dd3",
+            "trace": "03c50e86736cec0c61496342fac95d980b7f95b3aecd73966277f9152891381d"
+          },
+          "rtlil": {
+            "bytes": 17030,
+            "cells": {
+              "SB_CARRY": 8,
+              "SB_DFFESR": 8,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 24
+            },
+            "pins": "b70b7847a89ea71660b06479123a56bd1910df80f4294fe04b7b6cba316577a9",
+            "route": [
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ]
+            ],
+            "source": "0931bd153cab2d012964ae145990445ab2caa9edd7c7d588f15cf89f35371f66",
+            "trace": "03c50e86736cec0c61496342fac95d980b7f95b3aecd73966277f9152891381d"
+          },
+          "sv": {
+            "bytes": 4153,
+            "cells": {
+              "SB_CARRY": 8,
+              "SB_DFFESR": 8,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 24
+            },
+            "pins": "b70b7847a89ea71660b06479123a56bd1910df80f4294fe04b7b6cba316577a9",
+            "route": [
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ]
+            ],
+            "source": "22b17e8ffd7cb7082a755c4326c80b0e5e467c7f3c9611e536da64275e2c5cf9",
+            "trace": "03c50e86736cec0c61496342fac95d980b7f95b3aecd73966277f9152891381d"
+          },
+          "v": {
+            "bytes": 4595,
+            "cells": {
+              "SB_CARRY": 8,
+              "SB_DFFESR": 8,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 24
+            },
+            "pins": "b70b7847a89ea71660b06479123a56bd1910df80f4294fe04b7b6cba316577a9",
+            "route": [
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ]
+            ],
+            "source": "672c4d6e4afa586d5bb839c26eeaaba74edeefe2a92958cbd19f2e9218be77b9",
+            "trace": "03c50e86736cec0c61496342fac95d980b7f95b3aecd73966277f9152891381d"
+          }
+        },
+        "lines": 24,
+        "map": "d1e4a432c0640f0b98604d3744c9f50f1fdfd08c852c40eb8f8447787b194144",
+        "nodes": 116,
+        "source": "9c4050ff12250fb80617e99a063c1e2e5232a44c053aba2e9a9e285beca6cbb3",
+        "state": 10
+      },
+      "samples": 534,
+      "typed": {
+        "bytes": 829,
+        "hardware": {
+          "gates": {
+            "bytes": 27106,
+            "cells": {
+              "SB_DFFESR": 8,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 22
+            },
+            "pins": "b70b7847a89ea71660b06479123a56bd1910df80f4294fe04b7b6cba316577a9",
+            "route": [
+              [
+                27,
+                204.792
+              ],
+              [
+                27,
+                193.424
+              ],
+              [
+                27,
+                204.792
+              ],
+              [
+                27,
+                184.672
+              ],
+              [
+                27,
+                195.542
+              ],
+              [
+                27,
+                207.168
+              ],
+              [
+                27,
+                192.382
+              ]
+            ],
+            "source": "69f662d15ad7f8b7e4af14845dd8244492a4a5fc44ec494285dc63278fe5cd54",
+            "trace": "03c50e86736cec0c61496342fac95d980b7f95b3aecd73966277f9152891381d"
+          },
+          "rtlil": {
+            "bytes": 14834,
+            "cells": {
+              "SB_CARRY": 8,
+              "SB_DFFESR": 8,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 24
+            },
+            "pins": "b70b7847a89ea71660b06479123a56bd1910df80f4294fe04b7b6cba316577a9",
+            "route": [
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ]
+            ],
+            "source": "8a6dfb1823593ddbc2fd4d1312ba3b7cb46276f31b20546b0387e6dc431b25ec",
+            "trace": "03c50e86736cec0c61496342fac95d980b7f95b3aecd73966277f9152891381d"
+          },
+          "sv": {
+            "bytes": 4013,
+            "cells": {
+              "SB_CARRY": 8,
+              "SB_DFFESR": 8,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 24
+            },
+            "pins": "b70b7847a89ea71660b06479123a56bd1910df80f4294fe04b7b6cba316577a9",
+            "route": [
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ]
+            ],
+            "source": "059e6ee00d033d1f4ff844e35b656b626c98b1f2f279388694ee49f144824d29",
+            "trace": "03c50e86736cec0c61496342fac95d980b7f95b3aecd73966277f9152891381d"
+          },
+          "v": {
+            "bytes": 4393,
+            "cells": {
+              "SB_CARRY": 8,
+              "SB_DFFESR": 8,
+              "SB_DFFSR": 2,
+              "SB_LUT4": 24
+            },
+            "pins": "b70b7847a89ea71660b06479123a56bd1910df80f4294fe04b7b6cba316577a9",
+            "route": [
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ],
+              [
+                36,
+                187.477
+              ]
+            ],
+            "source": "2a218db72ca945da1c843abf2bcc16a3d51bac3c12e95f51ac06837f5f876d26",
+            "trace": "03c50e86736cec0c61496342fac95d980b7f95b3aecd73966277f9152891381d"
+          }
+        },
+        "lines": 23,
+        "map": "9f01a8697e8f0db83457fd1195802ce61b4a8e6c5fd079f84cbbf7deb9b78d09",
+        "nodes": 102,
+        "source": "1b8bc85d958ef83145edbb854d73697af9e0b5342bf2fc2297f496aae972fa6a",
+        "state": 10
+      },
+      "vectors": "938aa7bea4afff17289ecbfef3856edc2f2cf12e095526448b7f523a5da20766"
+    }
+  },
+  "seeds": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "tools": {
+    "sha256": {
+      "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+      "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "versions": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  },
+  "top": "79df252bd89be70cd2a5b087f0ed43d7a02bdc6cb6ad187a4fe93ff19434ddff"
+}

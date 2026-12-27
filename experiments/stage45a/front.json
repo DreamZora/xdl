@@ -1,0 +1,348 @@
+{
+  "anchor": {
+    "bare": "uint[8]",
+    "marked": "uint[8]"
+  },
+  "bit_index": {
+    "bare": "bit",
+    "marked": "bit"
+  },
+  "branch": {
+    "bare": "uint[8]",
+    "marked": "uint[8]"
+  },
+  "branch_nested": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 28,
+      "end_column": 29,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": "uint[8]"
+  },
+  "carry": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 15,
+      "end_column": 16,
+      "line": 3,
+      "token": "y"
+    },
+    "marked": {
+      "code": "E_TYPE",
+      "column": 26,
+      "end_column": 27,
+      "line": 2,
+      "token": "?"
+    }
+  },
+  "concat_short": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 15,
+      "end_column": 16,
+      "line": 3,
+      "token": "y"
+    },
+    "marked": {
+      "code": "E_TYPE",
+      "column": 22,
+      "end_column": 25,
+      "line": 2,
+      "token": "cat"
+    }
+  },
+  "constant_cat": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 13,
+      "end_column": 16,
+      "line": 2,
+      "token": "cat"
+    },
+    "marked": {
+      "code": "E_TYPE",
+      "column": 22,
+      "end_column": 25,
+      "line": 2,
+      "token": "cat"
+    }
+  },
+  "constant_cmp": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 15,
+      "end_column": 17,
+      "line": 2,
+      "token": "=="
+    },
+    "marked": {
+      "code": "E_TYPE",
+      "column": 20,
+      "end_column": 22,
+      "line": 2,
+      "token": "=="
+    }
+  },
+  "constant_slice": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 13,
+      "end_column": 18,
+      "line": 2,
+      "token": "slice"
+    },
+    "marked": {
+      "code": "E_TYPE",
+      "column": 22,
+      "end_column": 27,
+      "line": 2,
+      "token": "slice"
+    }
+  },
+  "index_uint": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 15,
+      "end_column": 16,
+      "line": 3,
+      "token": "y"
+    },
+    "marked": {
+      "code": "E_TYPE",
+      "column": 22,
+      "end_column": 28,
+      "line": 2,
+      "token": "bit_at"
+    }
+  },
+  "nested_bit": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 24,
+      "end_column": 25,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": "bit"
+  },
+  "nested_pair": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 24,
+      "end_column": 25,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": "uint[8]"
+  },
+  "one_bit_vec": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 17,
+      "end_column": 18,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": "uint[1]"
+  },
+  "outer_anchor": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 35,
+      "end_column": 36,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": {
+      "code": "E_TYPE",
+      "column": 44,
+      "end_column": 45,
+      "line": 2,
+      "token": "?"
+    }
+  },
+  "slice_bit": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 15,
+      "end_column": 16,
+      "line": 3,
+      "token": "y"
+    },
+    "marked": {
+      "code": "E_TYPE",
+      "column": 18,
+      "end_column": 23,
+      "line": 2,
+      "token": "slice"
+    }
+  },
+  "stale8": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 17,
+      "end_column": 18,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": "uint[8]"
+  },
+  "stale9": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 17,
+      "end_column": 18,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": {
+      "code": "E_TYPE",
+      "column": 15,
+      "end_column": 16,
+      "line": 3,
+      "token": "y"
+    }
+  },
+  "truncation": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 27,
+      "end_column": 28,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": {
+      "code": "E_RANGE",
+      "column": 44,
+      "end_column": 47,
+      "line": 2,
+      "token": "256"
+    }
+  },
+  "unary_bit": {
+    "bare": "bit",
+    "marked": "bit"
+  },
+  "unsigned_cmp": {
+    "bare": {
+      "code": "E_RANGE",
+      "column": 18,
+      "end_column": 21,
+      "line": 2,
+      "token": "256"
+    },
+    "marked": {
+      "code": "E_RANGE",
+      "column": 23,
+      "end_column": 26,
+      "line": 2,
+      "token": "256"
+    }
+  },
+  "width129_0": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 28,
+      "end_column": 29,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": "uint[129]"
+  },
+  "width129_1": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 28,
+      "end_column": 29,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": {
+      "code": "E_RANGE",
+      "column": 51,
+      "end_column": 90,
+      "line": 2,
+      "token": "680564733841876926926749214863536422912"
+    }
+  },
+  "width65_0": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 28,
+      "end_column": 29,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": "uint[65]"
+  },
+  "width65_1": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 28,
+      "end_column": 29,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": {
+      "code": "E_RANGE",
+      "column": 51,
+      "end_column": 71,
+      "line": 2,
+      "token": "36893488147419103232"
+    }
+  },
+  "width8_0": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 28,
+      "end_column": 29,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": "uint[8]"
+  },
+  "width8_1": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 28,
+      "end_column": 29,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": {
+      "code": "E_RANGE",
+      "column": 51,
+      "end_column": 54,
+      "line": 2,
+      "token": "256"
+    }
+  },
+  "width9_0": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 28,
+      "end_column": 29,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": "uint[9]"
+  },
+  "width9_1": {
+    "bare": {
+      "code": "E_TYPE",
+      "column": 28,
+      "end_column": 29,
+      "line": 2,
+      "token": "?"
+    },
+    "marked": {
+      "code": "E_RANGE",
+      "column": 51,
+      "end_column": 54,
+      "line": 2,
+      "token": "512"
+    }
+  }
+}
