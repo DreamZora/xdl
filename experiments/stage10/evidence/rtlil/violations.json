@@ -1,0 +1,53 @@
+[
+  {
+    "capture": {
+      "capture": "g44/D",
+      "cell": "g44",
+      "declaration": {
+        "column": 13,
+        "end_column": 18,
+        "line": 10
+      },
+      "driver": {
+        "column": 27,
+        "end_column": 29,
+        "line": 13
+      },
+      "launch": "g44/Q"
+    },
+    "clock": [
+      {
+        "column": 22,
+        "end_column": 27,
+        "file": "p1.xdlt",
+        "kind": "file",
+        "line": 1
+      }
+    ],
+    "instance": "PipeAdd",
+    "launch": {
+      "capture": "g32/D",
+      "cell": "g32",
+      "declaration": {
+        "column": 13,
+        "end_column": 17,
+        "line": 8
+      },
+      "driver": {
+        "column": 21,
+        "end_column": 24,
+        "line": 11
+      },
+      "launch": "g32/Q"
+    },
+    "log_line": 389,
+    "scene": "slow_1p08V_125C-tight",
+    "slack_ns": "-0.466097",
+    "source": "PipeAdd.xdl",
+    "violating_pairs": 16,
+    "worst": [
+      "left[0]",
+      "total[4]"
+    ]
+  }
+]

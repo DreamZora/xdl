@@ -1,0 +1,1140 @@
+{
+  "clock": "ideal",
+  "inputs": {
+    "digests": {
+      "device": "b51a21a29af127882ccbba967dcd0c188a2a5d455e06fa12a0135d4b0abcced9",
+      "hardware": "c654e71451d9d0740078df1ac5f200453a45732a8bb86f2ff53a4c970b2b8500",
+      "primitive": "482614d043dff241b67fe84f3564d18f9de8224ae1b7f458a005a8e27372aad8",
+      "tests": "164c49965c137433ef91debafb3f5294ca549bd50236cf7f80ebca23179828fc",
+      "timing": "2e1b706ad41aae15218b81b32f224501c69f32044e11a492098a9e5393dd7f5f",
+      "toolchain": "97123ed16341b990887baa0d8f1573efc8a5c797366588daab54fb5b7b97fe26"
+    },
+    "libs": [],
+    "params": {},
+    "sha256": {
+      "PipeAdd.xdl": "6912fe9ca568472c3ea2655ebf74f0a08895cfc286287d12c882651a1f3f1723",
+      "cells.toml": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
+      "events.jsonl": "2440fe97589ffafb837a065b84036feb1a162391a3d011796f9f1c45d4157155",
+      "opensta.toml": "194ab341aba8330e9494fe8e1c768e1dab8eed8fe36ed796606016c2ad75502d",
+      "p1.xdlt": "5eee664b17b340946272d7c5983133ee6f46e228b00ae9f542246b7892f61f36",
+      "p10.xdlt": "1a760d3f91df20e07da87f2d196714df975b05a115e84d82caeb584055546126",
+      "ports.xdlt": "4f4d07734bd979fc211b2d4f09c8a63b72691cd4e6b6ba7e04494e5b38f45ce4",
+      "sg13g2.toml": "f85a5c83a9bd729c4d5b78ec7a5452bfbdaa19afe3463ca4dede64164f6516fb"
+    },
+    "source": "PipeAdd.xdl",
+    "target": {
+      "packages": {
+        "ihp-sg13g2": {
+          "config": {
+            "capacitance_unit": "pF",
+            "corners": [
+              "fast_1p32V_m40C",
+              "typ_1p20V_25C",
+              "slow_1p08V_125C"
+            ],
+            "map_corner": "typ_1p20V_25C",
+            "revision": "e73adb4045731ddec21634146d536380057f6a26",
+            "time_unit": "ns"
+          },
+          "files": {},
+          "kind": "device",
+          "libs": [],
+          "path": "sg13g2.toml",
+          "requires": {},
+          "sha256": "f85a5c83a9bd729c4d5b78ec7a5452bfbdaa19afe3463ca4dede64164f6516fb",
+          "version": "1.0.0"
+        },
+        "opensta": {
+          "config": {
+            "input_transition_ns": "0.1",
+            "output_load_pf": "0.05",
+            "source_edges": [
+              "rising"
+            ],
+            "sta_version": "2.0.17"
+          },
+          "files": {
+            "tight": {
+              "path": "p1.xdlt",
+              "sha256": "5eee664b17b340946272d7c5983133ee6f46e228b00ae9f542246b7892f61f36"
+            }
+          },
+          "kind": "toolchain",
+          "libs": [],
+          "path": "opensta.toml",
+          "requires": {},
+          "sha256": "194ab341aba8330e9494fe8e1c768e1dab8eed8fe36ed796606016c2ad75502d",
+          "version": "1.0.0"
+        },
+        "sg13g2-register": {
+          "config": {
+            "cell": "sg13g2_dfrbpq_1",
+            "clock": "CLK",
+            "data": "D",
+            "inactive": {
+              "RESET_B": "1"
+            },
+            "output": "Q"
+          },
+          "files": {},
+          "kind": "primitive",
+          "libs": [],
+          "path": "cells.toml",
+          "requires": {},
+          "sha256": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
+          "version": "1.0.0"
+        }
+      },
+      "schema": 1,
+      "selected": {
+        "device": "ihp-sg13g2",
+        "primitive": "sg13g2-register",
+        "toolchain": "opensta"
+      }
+    },
+    "tests": {
+      "events": "events.jsonl"
+    },
+    "timing": [
+      "p10.xdlt",
+      "ports.xdlt"
+    ],
+    "top": "PipeAdd"
+  },
+  "interconnect": "no extracted parasitics",
+  "liberty": {
+    "fast_1p32V_m40C": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+    "slow_1p08V_125C": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+    "typ_1p20V_25C": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396"
+  },
+  "rtlil": {
+    "rejected_reports": [
+      "edge",
+      "incomplete",
+      "io",
+      "lost_check",
+      "old_build",
+      "retarget"
+    ],
+    "scenes": {
+      "fast_1p32V_m40C-base": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "f9ebb5c465af291c59249ff55a3b493b6605606bd9bd7f486747e169759dc689",
+        "log_sha256": "013e9fe712f927e0d9ed10e016dbdae9b15a38120b335261d4c08fb94759cf97",
+        "max": {
+          "log_line": 1513,
+          "slack_ns": "9.386134",
+          "violating_pairs": 0,
+          "worst": [
+            "right[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 2294,
+          "slack_ns": "0.127701",
+          "violating_pairs": 0,
+          "worst": [
+            "total[0]",
+            "sum[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "met",
+        "warnings": 0
+      },
+      "fast_1p32V_m40C-cut": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "daddb4eb6e08e58d6b60fe8291053a8388920fdbfe91f473ea215074d969300d",
+        "log_sha256": "ec0f604770b1d1d1872e18913507bc4a4318878c76e4d35c699b9383bb48c1f2",
+        "max": {
+          "log_line": 1451,
+          "slack_ns": "9.386134",
+          "violating_pairs": 0,
+          "worst": [
+            "right[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 2232,
+          "slack_ns": "0.127701",
+          "violating_pairs": 0,
+          "worst": [
+            "total[0]",
+            "sum[0]"
+          ]
+        },
+        "missing": [
+          [
+            "left[0]",
+            "total[4]",
+            "max"
+          ],
+          [
+            "left[0]",
+            "total[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 0
+      },
+      "fast_1p32V_m40C-missing": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "c2f192ee103b19f035e5aa4d416fb8b98d96058573550055e9405d7d4661f7f3",
+        "log_sha256": "a52a9ae6170cf58caf44eb8c8234bbd8e226d7e14b4a4162158cba9526af1317",
+        "max": {
+          "log_line": 1517,
+          "slack_ns": "9.386134",
+          "violating_pairs": 0,
+          "worst": [
+            "right[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 2298,
+          "slack_ns": "0.127701",
+          "violating_pairs": 0,
+          "worst": [
+            "total[0]",
+            "sum[0]"
+          ]
+        },
+        "missing": [
+          [
+            "total[4]",
+            "sum[4]",
+            "max"
+          ],
+          [
+            "total[4]",
+            "sum[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 2
+      },
+      "fast_1p32V_m40C-tight": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "1.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "0.50"
+          ]
+        },
+        "expected": 82,
+        "inputs": "40618167f8d27e7c958f8438b4b61638f85707c2532c4b28d4a7352a73cf4600",
+        "log_sha256": "fdcf044c18ba1700c4f453faf0917d374fedbfbab7553e7f858eeeda92ba3f96",
+        "max": {
+          "log_line": 1513,
+          "slack_ns": "0.386134",
+          "violating_pairs": 0,
+          "worst": [
+            "right[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 2294,
+          "slack_ns": "0.127701",
+          "violating_pairs": 0,
+          "worst": [
+            "total[0]",
+            "sum[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "met",
+        "warnings": 0
+      },
+      "slow_1p08V_125C-base": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "ec4b29cb8f6abd9456ca04c9184f26df7d3c93ccbebb28530a5b559082910bf9",
+        "log_sha256": "5f982dfdaf292a77b41f38d8fe6f0c4871ebc7038869d6f05d830175efd360e2",
+        "max": {
+          "log_line": 389,
+          "slack_ns": "8.533904",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.187212",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "met",
+        "warnings": 0
+      },
+      "slow_1p08V_125C-cut": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "3453a9d8205b1c1621c346eb502ee050cef160893047410b636ca775a7fe5582",
+        "log_sha256": "dea8158d2281193ca6821c116df85f28d0aa103dec0a29cff94bd0234c466626",
+        "max": {
+          "log_line": 323,
+          "slack_ns": "8.537693",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[3]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.187212",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [
+          [
+            "left[0]",
+            "total[4]",
+            "max"
+          ],
+          [
+            "left[0]",
+            "total[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 0
+      },
+      "slow_1p08V_125C-missing": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "407bd8965609254aae6a89cd4c1d5f1ee85301728165b618861994b54e1a0472",
+        "log_sha256": "dbb33e6735d0c72c050463a5fdc41121afcba444d95b83c96df87e2556b4d7cc",
+        "max": {
+          "log_line": 393,
+          "slack_ns": "8.533904",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 50,
+          "slack_ns": "0.187212",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [
+          [
+            "total[4]",
+            "sum[4]",
+            "max"
+          ],
+          [
+            "total[4]",
+            "sum[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 2
+      },
+      "slow_1p08V_125C-tight": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "1.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "0.50"
+          ]
+        },
+        "expected": 82,
+        "inputs": "ce7ae7542a0651ac5aeb7f2053025c5b8252a1e6f3d0015c49f558a2fd4e0391",
+        "log_sha256": "f349f0285313fab09bbb9d824b416b1d1770225ad3ca03cff031aa4f2ae50745",
+        "max": {
+          "log_line": 389,
+          "slack_ns": "-0.466097",
+          "violating_pairs": 16,
+          "worst": [
+            "left[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.187212",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "violated",
+        "warnings": 0
+      },
+      "typ_1p20V_25C-base": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "ebc9d828a2b175870ea0ac0ed2af9f8b95e431df800c2e3e87a06a2dfb2b404a",
+        "log_sha256": "54c20c0eb17b4b22d00cb3c46d2eb1682d5011c5dbeaef68a8d6ceb1bc13f2f5",
+        "max": {
+          "log_line": 323,
+          "slack_ns": "9.073384",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[3]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.164045",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "met",
+        "warnings": 0
+      },
+      "typ_1p20V_25C-cut": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "2424be345d96d8d0298c96652e754cd30e8beb9848ea820ff2230b2f5b535172",
+        "log_sha256": "d4a695a3ed1cf4641e4b1ef2fb0844eb3a9358402e3f045585b6a68889ef67b6",
+        "max": {
+          "log_line": 323,
+          "slack_ns": "9.073384",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[3]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.164045",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [
+          [
+            "left[0]",
+            "total[4]",
+            "max"
+          ],
+          [
+            "left[0]",
+            "total[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 0
+      },
+      "typ_1p20V_25C-missing": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "ff0a3e1ba1ecb4ba27b6ef8d1f35bd9d93a2a5cbd701df8092c9b0fc2ceceb9f",
+        "log_sha256": "7daeff63b089c9173f09f2b0d7ab3ab730db56af50f4edd77e9a65ad69bec03f",
+        "max": {
+          "log_line": 327,
+          "slack_ns": "9.073384",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[3]"
+          ]
+        },
+        "min": {
+          "log_line": 50,
+          "slack_ns": "0.164045",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [
+          [
+            "total[4]",
+            "sum[4]",
+            "max"
+          ],
+          [
+            "total[4]",
+            "sum[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 2
+      },
+      "typ_1p20V_25C-tight": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "1.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "0.50"
+          ]
+        },
+        "expected": 82,
+        "inputs": "1f97a858863fea19e6ffbbf95ebe1f69bb2188f8d1af280dd748be2ee71f7f5f",
+        "log_sha256": "0c933b9d7378c489f3a0c97992a56bfc3e17161bd8e78df39c23ba7937a88a77",
+        "max": {
+          "log_line": 323,
+          "slack_ns": "0.073383",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[3]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.164045",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "met",
+        "warnings": 0
+      }
+    }
+  },
+  "schema": 1,
+  "stage": "L2",
+  "tools": {
+    "abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a",
+    "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "sta": "2.0.17",
+    "xdl": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "v": {
+    "rejected_reports": [
+      "edge",
+      "incomplete",
+      "io",
+      "lost_check",
+      "old_build",
+      "retarget"
+    ],
+    "scenes": {
+      "fast_1p32V_m40C-base": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "a4de079ebf47dee7b41fcce74cebefffad8ff22ee7ffc313aaac35b2cbc387a9",
+        "log_sha256": "f27bea6570bdfe5e68fc9a8a9404c3ec1e1473831d1b8d58fc38e10c33c0ac49",
+        "max": {
+          "log_line": 1513,
+          "slack_ns": "9.386134",
+          "violating_pairs": 0,
+          "worst": [
+            "right[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 2294,
+          "slack_ns": "0.127701",
+          "violating_pairs": 0,
+          "worst": [
+            "total[0]",
+            "sum[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "met",
+        "warnings": 0
+      },
+      "fast_1p32V_m40C-cut": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "7a0a0a5f62a4c1d3246944dbb493b0e23dd70e3f14c0fa167b4f71f20d43e307",
+        "log_sha256": "13369b9b9d709493e9b7aeb0bbc559389960cbc1240629ce669fc191c0160f56",
+        "max": {
+          "log_line": 1451,
+          "slack_ns": "9.386134",
+          "violating_pairs": 0,
+          "worst": [
+            "right[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 2232,
+          "slack_ns": "0.127701",
+          "violating_pairs": 0,
+          "worst": [
+            "total[0]",
+            "sum[0]"
+          ]
+        },
+        "missing": [
+          [
+            "left[0]",
+            "total[4]",
+            "max"
+          ],
+          [
+            "left[0]",
+            "total[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 0
+      },
+      "fast_1p32V_m40C-missing": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "7a4fd7d58164511a814d1da47c57e93b9134fb593cf21bba904616daf6c7a3e4",
+        "log_sha256": "326bbf45dd9be8a32c04df41ee351341f21bb2e07490e1916896cdf8279c7b59",
+        "max": {
+          "log_line": 1517,
+          "slack_ns": "9.386134",
+          "violating_pairs": 0,
+          "worst": [
+            "right[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 2298,
+          "slack_ns": "0.127701",
+          "violating_pairs": 0,
+          "worst": [
+            "total[0]",
+            "sum[0]"
+          ]
+        },
+        "missing": [
+          [
+            "total[4]",
+            "sum[4]",
+            "max"
+          ],
+          [
+            "total[4]",
+            "sum[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 2
+      },
+      "fast_1p32V_m40C-tight": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "1.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "0.50"
+          ]
+        },
+        "expected": 82,
+        "inputs": "1e3533fd95a7569c3c5c2481c2018b8fcf3771f29fafa40364ccb91fa00d53ee",
+        "log_sha256": "cba67486e70ae6778cd57445a925016b13887e1f2670ec786f16312bc5a72b1c",
+        "max": {
+          "log_line": 1513,
+          "slack_ns": "0.386134",
+          "violating_pairs": 0,
+          "worst": [
+            "right[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 2294,
+          "slack_ns": "0.127701",
+          "violating_pairs": 0,
+          "worst": [
+            "total[0]",
+            "sum[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "met",
+        "warnings": 0
+      },
+      "slow_1p08V_125C-base": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "17f7fc86261ccea04a53cf4004cb35843bbafa066d61d69c492ebb54361a7082",
+        "log_sha256": "3fa13470821533bb0d307dbd681fdc0b78cacd21e462d3c9d62736b6e12f9174",
+        "max": {
+          "log_line": 389,
+          "slack_ns": "8.533904",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.187212",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "met",
+        "warnings": 0
+      },
+      "slow_1p08V_125C-cut": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "b7443598420a6aa16dc6016024e4b590a522b599be4566a39be9448035377735",
+        "log_sha256": "bcd5acb1bced3a4fa8e46ce11e113902a71428607c283341bcaea561fdfae66b",
+        "max": {
+          "log_line": 323,
+          "slack_ns": "8.537693",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[3]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.187212",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [
+          [
+            "left[0]",
+            "total[4]",
+            "max"
+          ],
+          [
+            "left[0]",
+            "total[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 0
+      },
+      "slow_1p08V_125C-missing": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "15557bafd8222884c0bca50519c0e6d9350d135fccee86845a51d6d8dcf9ae24",
+        "log_sha256": "862055773500c5f46580568e2f98e27fb0e4a46a455572dc449777b2e1c53e40",
+        "max": {
+          "log_line": 393,
+          "slack_ns": "8.533904",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 50,
+          "slack_ns": "0.187212",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [
+          [
+            "total[4]",
+            "sum[4]",
+            "max"
+          ],
+          [
+            "total[4]",
+            "sum[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 2
+      },
+      "slow_1p08V_125C-tight": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "1.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "0.50"
+          ]
+        },
+        "expected": 82,
+        "inputs": "8da88c1f1df1cb360b97463963f463d0abc19d7f8174bb347ff8c908b24e344c",
+        "log_sha256": "19fe3ab4a2986ffac31f8c49bc6fc0f911a82f6e0a5c60be38369ed4948e71e3",
+        "max": {
+          "log_line": 389,
+          "slack_ns": "-0.466097",
+          "violating_pairs": 16,
+          "worst": [
+            "left[0]",
+            "total[4]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.187212",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "violated",
+        "warnings": 0
+      },
+      "typ_1p20V_25C-base": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "543758a232e7a0c17789c7837a233511302f3425d77d10028c1fdff442f60863",
+        "log_sha256": "ca54f729ab88566b2096b27b1b91904ee1ac868d8cc50153eb231c8258f1fd8d",
+        "max": {
+          "log_line": 323,
+          "slack_ns": "9.073384",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[3]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.164045",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "met",
+        "warnings": 0
+      },
+      "typ_1p20V_25C-cut": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "36ae5f0b79f079950993fb724d1d79aa257ae40d4643515dce13256a8a59a655",
+        "log_sha256": "5417dbfc961028c1375d90d4ce3c5e73d91e7595c7621515e7e147bb1bd06ad8",
+        "max": {
+          "log_line": 323,
+          "slack_ns": "9.073384",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[3]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.164045",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [
+          [
+            "left[0]",
+            "total[4]",
+            "max"
+          ],
+          [
+            "left[0]",
+            "total[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 0
+      },
+      "typ_1p20V_25C-missing": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "10.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "5.00"
+          ]
+        },
+        "expected": 82,
+        "inputs": "c26bb4a15203a3063eec9ff860a0d26fa2f9d293421e8926b59b9d215080ba65",
+        "log_sha256": "f58abb96ada8d8b38882249bcdb4a5f28722b4305d011bf87baf309a8a7e8422",
+        "max": {
+          "log_line": 327,
+          "slack_ns": "9.073384",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[3]"
+          ]
+        },
+        "min": {
+          "log_line": 50,
+          "slack_ns": "0.164045",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [
+          [
+            "total[4]",
+            "sum[4]",
+            "max"
+          ],
+          [
+            "total[4]",
+            "sum[4]",
+            "min"
+          ]
+        ],
+        "observed": 80,
+        "status": "incomplete",
+        "warnings": 2
+      },
+      "typ_1p20V_25C-tight": {
+        "clock": {
+          "name": "clk",
+          "period_ns": "1.000000",
+          "rising_registers": 13,
+          "waveform_ns": [
+            "0.00",
+            "0.50"
+          ]
+        },
+        "expected": 82,
+        "inputs": "ecc863ba1c414ff3cd7877bcea035e74bb1ebf040da1dae835578e734d0db44e",
+        "log_sha256": "e893cb09f9b5b21be83b8b33dfc6b8edaa7f9140e9ed85eeb5ace911839be202",
+        "max": {
+          "log_line": 323,
+          "slack_ns": "0.073383",
+          "violating_pairs": 0,
+          "worst": [
+            "left[0]",
+            "total[3]"
+          ]
+        },
+        "min": {
+          "log_line": 46,
+          "slack_ns": "0.164045",
+          "violating_pairs": 0,
+          "worst": [
+            "lhs[0]",
+            "left[0]"
+          ]
+        },
+        "missing": [],
+        "observed": 82,
+        "status": "met",
+        "warnings": 0
+      }
+    }
+  }
+}

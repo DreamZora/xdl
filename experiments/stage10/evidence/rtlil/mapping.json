@@ -1,0 +1,214 @@
+{
+  "aliases": {
+    "left[0]": {
+      "capture": "g32/D",
+      "cell": "g32",
+      "declaration": {
+        "column": 13,
+        "end_column": 17,
+        "line": 8
+      },
+      "driver": {
+        "column": 21,
+        "end_column": 24,
+        "line": 11
+      },
+      "launch": "g32/Q"
+    },
+    "left[1]": {
+      "capture": "g33/D",
+      "cell": "g33",
+      "declaration": {
+        "column": 13,
+        "end_column": 17,
+        "line": 8
+      },
+      "driver": {
+        "column": 21,
+        "end_column": 24,
+        "line": 11
+      },
+      "launch": "g33/Q"
+    },
+    "left[2]": {
+      "capture": "g34/D",
+      "cell": "g34",
+      "declaration": {
+        "column": 13,
+        "end_column": 17,
+        "line": 8
+      },
+      "driver": {
+        "column": 21,
+        "end_column": 24,
+        "line": 11
+      },
+      "launch": "g34/Q"
+    },
+    "left[3]": {
+      "capture": "g35/D",
+      "cell": "g35",
+      "declaration": {
+        "column": 13,
+        "end_column": 17,
+        "line": 8
+      },
+      "driver": {
+        "column": 21,
+        "end_column": 24,
+        "line": 11
+      },
+      "launch": "g35/Q"
+    },
+    "right[0]": {
+      "capture": "g36/D",
+      "cell": "g36",
+      "declaration": {
+        "column": 13,
+        "end_column": 18,
+        "line": 9
+      },
+      "driver": {
+        "column": 22,
+        "end_column": 25,
+        "line": 12
+      },
+      "launch": "g36/Q"
+    },
+    "right[1]": {
+      "capture": "g37/D",
+      "cell": "g37",
+      "declaration": {
+        "column": 13,
+        "end_column": 18,
+        "line": 9
+      },
+      "driver": {
+        "column": 22,
+        "end_column": 25,
+        "line": 12
+      },
+      "launch": "g37/Q"
+    },
+    "right[2]": {
+      "capture": "g38/D",
+      "cell": "g38",
+      "declaration": {
+        "column": 13,
+        "end_column": 18,
+        "line": 9
+      },
+      "driver": {
+        "column": 22,
+        "end_column": 25,
+        "line": 12
+      },
+      "launch": "g38/Q"
+    },
+    "right[3]": {
+      "capture": "g39/D",
+      "cell": "g39",
+      "declaration": {
+        "column": 13,
+        "end_column": 18,
+        "line": 9
+      },
+      "driver": {
+        "column": 22,
+        "end_column": 25,
+        "line": 12
+      },
+      "launch": "g39/Q"
+    },
+    "total[0]": {
+      "capture": "g40/D",
+      "cell": "g40",
+      "declaration": {
+        "column": 13,
+        "end_column": 18,
+        "line": 10
+      },
+      "driver": {
+        "column": 27,
+        "end_column": 29,
+        "line": 13
+      },
+      "launch": "g40/Q"
+    },
+    "total[1]": {
+      "capture": "g41/D",
+      "cell": "g41",
+      "declaration": {
+        "column": 13,
+        "end_column": 18,
+        "line": 10
+      },
+      "driver": {
+        "column": 27,
+        "end_column": 29,
+        "line": 13
+      },
+      "launch": "g41/Q"
+    },
+    "total[2]": {
+      "capture": "g42/D",
+      "cell": "g42",
+      "declaration": {
+        "column": 13,
+        "end_column": 18,
+        "line": 10
+      },
+      "driver": {
+        "column": 27,
+        "end_column": 29,
+        "line": 13
+      },
+      "launch": "g42/Q"
+    },
+    "total[3]": {
+      "capture": "g43/D",
+      "cell": "g43",
+      "declaration": {
+        "column": 13,
+        "end_column": 18,
+        "line": 10
+      },
+      "driver": {
+        "column": 27,
+        "end_column": 29,
+        "line": 13
+      },
+      "launch": "g43/Q"
+    },
+    "total[4]": {
+      "capture": "g44/D",
+      "cell": "g44",
+      "declaration": {
+        "column": 13,
+        "end_column": 18,
+        "line": 10
+      },
+      "driver": {
+        "column": 27,
+        "end_column": 29,
+        "line": 13
+      },
+      "launch": "g44/Q"
+    }
+  },
+  "cells": {
+    "sg13g2_a21oi_1": 1,
+    "sg13g2_and2_1": 1,
+    "sg13g2_dfrbpq_1": 13,
+    "sg13g2_nand2_1": 3,
+    "sg13g2_nand2b_1": 1,
+    "sg13g2_nor2_1": 2,
+    "sg13g2_o21ai_1": 2,
+    "sg13g2_or2_1": 1,
+    "sg13g2_xnor2_1": 3,
+    "sg13g2_xor2_1": 3
+  },
+  "netlist": "4abd1a25070717d8df90f58b7377e40d182abb95c81e11700386fdbdb86a65d0",
+  "source": "85cf6cfa4b9ef1c8f166838d2353621b78cb32a5b5d09d3275454840353a0c2c",
+  "sums": 256
+}
