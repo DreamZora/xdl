@@ -1,0 +1,71 @@
+{
+  "compiler_sha256": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "manifest_sha256": "da1fd79c1cf8abe123029fd999de106df33817a944e5cec3e41da6d0012d15ab",
+  "phases": 41469,
+  "profile": "irq_retry",
+  "samples": 20735,
+  "scans": 5120,
+  "stages": {
+    "compute": {
+      "begin": 1181,
+      "completed": 0,
+      "edge": 1903,
+      "errors": 0,
+      "interrupts": 0,
+      "memory_sha256": "f210b97421a705a7ca1d534a27d5a1d2b0ae14dd4e9f1b2e0b315f0c013a92ae",
+      "physical_dma_writes": 0,
+      "read_responses": 82,
+      "stored": 31,
+      "work": 484880773
+    },
+    "finish": {
+      "begin": 9991,
+      "completed": 2,
+      "edge": 19711,
+      "errors": 1,
+      "interrupts": 3,
+      "memory_sha256": "71e337273bb462f2647f20e1e41cb9e20176332729e989c851b2b296b94a9ae3",
+      "physical_dma_writes": 442,
+      "read_responses": 246,
+      "stored": 525,
+      "work": 484880849
+    },
+    "read": {
+      "begin": 2,
+      "completed": 0,
+      "edge": 156,
+      "errors": 0,
+      "interrupts": 0,
+      "memory_sha256": "bacafbb65de7e5f25e45180a101114f3fb9a4f4e9157c47542a2f7427745b235",
+      "physical_dma_writes": 0,
+      "read_responses": 1,
+      "stored": 0,
+      "work": 484880764
+    },
+    "response": {
+      "begin": 6458,
+      "completed": 0,
+      "edge": 8966,
+      "errors": 0,
+      "interrupts": 0,
+      "memory_sha256": "d11436d2bd3834459dd26efb65f05cc581b91750a87d09d320cd1fb1b014616f",
+      "physical_dma_writes": 4,
+      "read_responses": 82,
+      "stored": 175,
+      "work": 484880849
+    },
+    "write": {
+      "begin": 2928,
+      "completed": 0,
+      "edge": 5433,
+      "errors": 0,
+      "interrupts": 0,
+      "memory_sha256": "4978cd578955629a6f116e2649a05b46b295ed22e43875c1409333f5691ae835",
+      "physical_dma_writes": 2,
+      "read_responses": 82,
+      "stored": 175,
+      "work": 484880811
+    }
+  },
+  "vectors_sha256": "ccee8c0a06a17be23ae0a9176534278adb3d2e122f9f5f0e94900afa1ae1378d"
+}
