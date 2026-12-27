@@ -1,0 +1,122 @@
+{
+  "compiler": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+  "contracts": {
+    "mcu.json": "bb93fa72569d4e0ecff2b9b0dc0f273c134f4d7d76f818dd713b598c4fc0e531",
+    "video.json": "afa260f56365fd43fb1f47cd71ef3a988a053003a1a1a66be36d31f117e8c590"
+  },
+  "layouts": {
+    "Address": {
+      "bits": 32,
+      "checked": 34,
+      "synthesized": [
+        "sv",
+        "v",
+        "rtlil",
+        "gates"
+      ]
+    },
+    "Data": {
+      "bits": 32,
+      "checked": 34,
+      "synthesized": [
+        "sv",
+        "v",
+        "rtlil",
+        "gates"
+      ]
+    },
+    "Patch": {
+      "bits": 72,
+      "checked": 74,
+      "synthesized": [
+        "sv",
+        "v",
+        "rtlil",
+        "gates"
+      ]
+    },
+    "Pixel": {
+      "bits": 15,
+      "checked": 17,
+      "synthesized": [
+        "sv",
+        "v",
+        "rtlil",
+        "gates"
+      ]
+    }
+  },
+  "mcu": {
+    "checks": 27,
+    "complete": [
+      "Mcu.watchdog"
+    ],
+    "lane": "E_WIRING: experiments/stage12d/mcu.json: Mcu.gpio.d1 declared at ApbGpio.xdl:17:13-15, expression at ApbGpio.xdl:17:18-24: expected ['bit_at', 1, 'pstrb'], got ['bit_at', 0] (arity 1)",
+    "mask": "E_WIRING: experiments/stage12d/mcu.json: Mcu.local_addr declared at Mcu.xdl:179:13-23, expression at Mcu.xdl:179:41-42 from Address.offset (experiments/stage12d/mcu.json#/layouts/Address/fields/0): expected 15, got 7",
+    "mask_first": "sample 122 phase=after signal=pslverr expected=0 actual=1",
+    "priority": "E_WIRING: experiments/stage12d/mcu.json: Mcu.watchdog.cause declared at ApbWatchdog.xdl:13:13-18, expression at ApbWatchdog.xdl:36:39-40: expected ['|', 'expire', ['&', 'cause', ['!', 'clear']]], got ['&'] (arity 2)",
+    "priority_first": "sample 36 phase=after signal=wd_cause expected=1 actual=0",
+    "samples": 1140,
+    "select": "E_WIRING: experiments/stage12d/mcu.json: Mcu.watchdog.psel declared at ApbWatchdog.xdl:4:8-12, expression at Mcu.xdl:254:20-31: expected Mcu.select_watchdog (Mcu.xdl:251:13-28), got Mcu.select_gpio (Mcu.xdl:192:13-24)",
+    "sources": {
+      "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+      "ApbGpio.xdl": "016c8781314fae1947c6f93d831cd0616eacea7f9b3e337fa6e060aed0b0fbc5",
+      "ApbI2c.xdl": "3a8c846cd9d675c399c58da7d563dcf6b728fc7ae61be51aa6cbd33927da0081",
+      "ApbPwm.xdl": "1ff5be06f6b65b53d0038ed4149f0354c181a9c569843d3ac959b86ab9e21971",
+      "ApbSpi.xdl": "f857b14d0a8235e3a7ddf5e892d82a611bc4a7ac71d40ab97cd2adaee3c9c7d6",
+      "ApbTimer.xdl": "b1254b7362be6d096c84a3aa0b503e2688de97aecdf4e6007f40faa9b6386c8f",
+      "ApbUart.xdl": "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54",
+      "ApbWatchdog.xdl": "3ecec1e2bcd9dfc3198009b5f009d1485d32e4f0e7d3fdd28fabad2e6680661f",
+      "AxiApb.xdl": "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede",
+      "AxiBridge.xdl": "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3",
+      "AxiInbox.xdl": "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8",
+      "BusGrant.xdl": "8fcc7529a44baa9acc999410e6549c154c4b023a70bdc2c0d050b1b16ca7621c",
+      "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+      "CoreAxi.xdl": "87c6a45d73f7cea8251d0a0935b796b0c20af514da1fc4a14aeb34872b24c955",
+      "CoreFabric.xdl": "91c8381d065f6f6d82304f21d035fe4bb7f1cf086871e22294c0f0076a22576e",
+      "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+      "Fabric.xdl": "9b65895fc8ff54af9a3e8c340e701a0345d7708e4e434298e3eec3afa71485d2",
+      "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+      "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+      "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+      "Mcu.xdl": "6c5254287ffc937339d3326a3a8e5ee8586dbb374df2ef31758f8e31e21cf974",
+      "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919",
+      "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+    },
+    "swapped": "E_WIRING: experiments/stage12d/mcu.json: Mcu.wd_cause declared at Mcu.xdl:138:9-17, expression at Mcu.xdl:404:35-43: expected Mcu.watchdog.wd_cause (ApbWatchdog.xdl:7:28-36), got Mcu.watchdog.wd_reset (ApbWatchdog.xdl:7:9-17)",
+    "watchdog": 597
+  },
+  "video": {
+    "backpressure": "E_WIRING: experiments/stage12d/video.json: VideoEdge.window.ready_out declared at Window.xdl:4:45-54, expression at VideoEdge.xdl:9:83-92: expected VideoEdge.stage.ready_in (next.xdl:3:9-17), got VideoEdge.ready_out (VideoEdge.xdl:3:73-82)",
+    "checks": 32,
+    "complete": [
+      "VideoEdge.window",
+      "VideoEdge.stage"
+    ],
+    "direction": "E_WIRING: experiments/stage12d/video.json: VideoEdge.xdl:35:35: E_PORT: Elastic$W$15 has no input valid_out binding VideoEdge.stage to Elastic$W$15 (next.xdl:1:8) in VideoEdge {} (end column 44)",
+    "migrated": {
+      "events": 1016,
+      "layout": "287d9bdca70a568fe88b4b2646e3b82c97bb16ab4b031df8da6ed6f2cd50f7ec",
+      "source": "9dd4f27f9af4e321f9d10a1021b44be6bd54321ba9b99ca5f8ab2d12b3851996",
+      "trace": "ee5271fe96d3ed2322382c0a4d4028363ddc89e7b0f6774b7584a0de4d4cc54c"
+    },
+    "missing": "E_WIRING: experiments/stage12d/video.json: VideoEdge.xdl:34:14: E_PORT: stage missing inputs [\"valid_in\"] binding VideoEdge.stage to Elastic$W$15 (next.xdl:1:8) in VideoEdge {} (end column 19)",
+    "pack": "E_WIRING: experiments/stage12d/video.json: VideoEdge.tag declared at VideoEdge.xdl:33:13-16, expression at VideoEdge.xdl:33:51-55: expected VideoEdge.window.top_y (Window.xdl:6:38-43), got VideoEdge.window.left (Window.xdl:6:9-13)",
+    "pixel": "E_WIRING: experiments/stage12d/video.json: VideoEdge.e declared at VideoEdge.xdl:19:13-14, expression at VideoEdge.xdl:19:27-32 from Patch.e (experiments/stage12d/video.json#/layouts/Patch/fields/5): expected ['slice', 47, 40, 'window.pixels'], got ['slice', 39, 32] (arity 1)",
+    "samples": 508,
+    "sources": {
+      "VideoEdge.xdl": "b60530bb8b6eb1f3316470028dcfab2e4a57a73abba64ed785aeb44c4a8aac97",
+      "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+      "next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+    },
+    "uncovered_gradient": [
+      19,
+      "after",
+      "strength",
+      "00010000",
+      "00000100"
+    ],
+    "unpack": "E_WIRING: experiments/stage12d/video.json: VideoEdge.x declared at VideoEdge.xdl:5:9-10, expression at VideoEdge.xdl:41:19-24 from Pixel.x (experiments/stage12d/video.json#/layouts/Pixel/fields/1): expected ['slice', 10, 8, 'stage.data_out'], got ['slice', 13, 11] (arity 1)"
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
