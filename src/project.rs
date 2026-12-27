@@ -5,7 +5,10 @@ mod imports;
 use crate::elab::Builder;
 use crate::syntax::{self, Binding, Module, Name};
 use crate::{rtl, timing, Error, Result, Span};
-pub use imports::{has_imports, load_imports, load_imports_at, source_manifest};
+pub use imports::{
+    has_imports, load_imports, load_imports_at, load_mapped_imports_at, source_manifest,
+    source_manifest_with_libraries, valid_library_key,
+};
 use num_bigint::BigUint;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
@@ -161,6 +164,7 @@ impl Build {
         sources: &BTreeMap<String, String>,
         top_path: &str,
         old: Option<&Build>,
+        libraries: &BTreeMap<String, String>,
     ) -> Result<()> {
         let by_path: BTreeMap<_, _> = old
             .into_iter()
@@ -168,7 +172,7 @@ impl Build {
             .map(|(name, src)| (src.path.as_str(), (name, src)))
             .collect();
         let mut index = if has_imports(sources) {
-            let catalog = imports::Catalog::index(sources)?;
+            let catalog = imports::Catalog::index(sources, libraries)?;
             catalog.check_top(top_path)?;
             catalog
         } else {
@@ -336,7 +340,21 @@ impl Project {
         files: &[(&str, &str)],
         images: &BTreeMap<String, String>,
     ) -> Result<Build> {
-        self.build_inner(sources, top_path, params, files, images, None)
+        self.build_with_libraries(sources, top_path, params, files, images, &BTreeMap::new())
+    }
+
+    /// Build an immutable snapshot using explicit logical library roots.
+    /// Each value is a key in the source snapshot, independent of its importer.
+    pub fn build_with_libraries(
+        &mut self,
+        sources: &BTreeMap<String, String>,
+        top_path: &str,
+        params: &Params,
+        files: &[(&str, &str)],
+        images: &BTreeMap<String, String>,
+        libraries: &BTreeMap<String, String>,
+    ) -> Result<Build> {
+        self.build_inner(sources, top_path, params, files, images, (libraries, None))
     }
 
     /// As build_with_timing, with separate clocks for hardware versus
@@ -355,7 +373,7 @@ impl Project {
             params,
             files,
             &BTreeMap::new(),
-            Some(&mut times),
+            (&BTreeMap::new(), Some(&mut times)),
         )?;
         Ok((build, times))
     }
@@ -367,7 +385,7 @@ impl Project {
         params: &Params,
         files: &[(&str, &str)],
         images: &BTreeMap<String, String>,
-        profile: Option<&mut BuildTimes>,
+        (libraries, profile): (&BTreeMap<String, String>, Option<&mut BuildTimes>),
     ) -> Result<Build> {
         let start = profile.as_ref().map(|_| Instant::now());
         let old = self.previous.as_ref();
@@ -377,7 +395,7 @@ impl Project {
                 .map_or_else(|| Arc::new(images.clone()), |b| b.images.clone()),
             ..Build::default()
         };
-        next.index(sources, top_path, old)?;
+        next.index(sources, top_path, old, libraries)?;
         let clean = old.map(|b| next.unchanged(b)).unwrap_or_default();
         let mut walk = Walk {
             next,

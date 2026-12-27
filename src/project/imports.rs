@@ -29,6 +29,25 @@ fn relative(base: &str, path: &str) -> String {
         .expect("UTF-8 source paths")
 }
 
+/// Logical keys are explicitly bound. No directory search or file suffix inference.
+pub fn valid_library_key(key: &str) -> bool {
+    key.split('.').all(|part| {
+        let mut bytes = part.bytes();
+        bytes
+            .next()
+            .is_some_and(|c| c.is_ascii_alphabetic() || c == b'_')
+            && bytes.all(|c| c.is_ascii_alphanumeric() || c == b'_')
+    })
+}
+
+fn entry(path: &str, item: &syntax::Import, roots: &Texts) -> Option<String> {
+    if item.logical {
+        roots.get(&item.path.text).map(|p| relative("", p))
+    } else {
+        Some(relative(path, &item.path.text))
+    }
+}
+
 /// Whether a snapshot uses library declarations or imports. Callers doing I/O
 /// can use this to check file identity even when all members are preloaded.
 pub fn has_imports(sources: &Texts) -> bool {
@@ -49,6 +68,16 @@ pub fn load_imports<E>(
 /// declaration span, so an I/O failure can identify both ends of an edge.
 pub fn load_imports_at<E>(
     sources: &mut Texts,
+    read: impl FnMut(&str, &str, crate::Span) -> std::result::Result<String, E>,
+) -> std::result::Result<(), E> {
+    load_mapped_imports_at(sources, &BTreeMap::new(), read)
+}
+
+/// Load the reachable library graph. Missing bindings are semantic errors in
+/// the index, so a failing request remains replayable without a filesystem.
+pub fn load_mapped_imports_at<E>(
+    sources: &mut Texts,
+    roots: &Texts,
     mut read: impl FnMut(&str, &str, crate::Span) -> std::result::Result<String, E>,
 ) -> std::result::Result<(), E> {
     if !has_imports(sources) {
@@ -59,13 +88,15 @@ pub fn load_imports_at<E>(
         .rev()
         .map(|path| (path.clone(), None))
         .collect();
+    // Distinct logical keys may point to same-named libraries. Keep the
+    // path-only guard for repeated directory aliases in invalid legacy graphs.
+    let mapped: BTreeSet<_> = roots.values().map(|p| relative("", p)).collect();
     let mut libraries = BTreeSet::new();
     while let Some((path, expected)) = todo.pop() {
         let Ok(header) = syntax::header(&sources[&path]) else {
             continue;
         };
-        let mut add = |item: Name, library: bool| -> std::result::Result<(), E> {
-            let file = relative(&path, &item.text);
+        let mut add = |file: String, item: Name, library: bool| -> std::result::Result<(), E> {
             if !sources.contains_key(&file) {
                 sources.insert(file.clone(), read(&file, &path, item.at)?);
                 todo.push((file, Some(library)));
@@ -75,14 +106,17 @@ pub fn load_imports_at<E>(
         match header {
             Header::Module { imports, .. } if expected != Some(true) => {
                 for item in imports {
-                    add(item.path, true)?;
+                    if let Some(file) = entry(&path, &item, roots) {
+                        add(file, item.path, true)?;
+                    }
                 }
             }
             Header::Library { name, members }
-                if expected != Some(false) && libraries.insert(name.text.clone()) =>
+                if expected != Some(false)
+                    && (mapped.contains(&path) || libraries.insert(name.text.clone())) =>
             {
                 for item in members {
-                    add(item.path, false)?;
+                    add(relative(&path, &item.path.text), item.path, false)?;
                 }
             }
             _ => (),
@@ -106,20 +140,20 @@ pub(super) fn ordinary(text: &str) -> bool {
 #[derive(Debug, Default, PartialEq, Eq)]
 pub(super) struct Scope {
     owner: Option<String>,
-    exports: BTreeMap<String, Arc<BTreeSet<String>>>,
+    exports: BTreeMap<String, (String, Arc<BTreeSet<String>>)>,
 }
 
 impl Scope {
     pub(super) fn qualify(&self, name: &mut String) {
         if let Some(library) = &self.owner {
-            *name = format!("{library}$${name}");
+            *name = format!("{}$${name}", library.replace('.', "$"));
         }
     }
 
     pub(super) fn resolve(&self, name: &Name) -> Result<Name> {
         let mut resolved = name.clone();
         if let Some((lib, member)) = name.text.split_once('.') {
-            let Some(exports) = self.exports.get(lib) else {
+            let Some((key, exports)) = self.exports.get(lib) else {
                 return Err(Error::new(
                     name.at,
                     "E_IMPORT",
@@ -133,7 +167,7 @@ impl Scope {
                     format!("{lib} does not export {member}"),
                 ));
             }
-            resolved.text = format!("{lib}$${member}");
+            resolved.text = format!("{}$${member}", key.replace('.', "$"));
         } else {
             // A member cannot accidentally bind an unrelated --lib module.
             self.qualify(&mut resolved.text);
@@ -147,6 +181,9 @@ pub(super) struct Catalog {
     pub modules: BTreeMap<String, (Name, Scope)>,
     pub libraries: Texts,
     private: BTreeSet<String>,
+    mapped: Texts,
+    declarations: Texts,
+    bindings: Vec<serde_json::Value>,
 }
 
 fn problem(path: &str, item: &Name, code: &'static str, why: impl Into<String>) -> Error {
@@ -166,7 +203,7 @@ impl Catalog {
         Ok(())
     }
 
-    pub fn index(sources: &Texts) -> Result<Self> {
+    pub fn index(sources: &Texts, roots: &Texts) -> Result<Self> {
         let mut catalog = Self::default();
         let mut headers = BTreeMap::new();
         let mut libs = BTreeMap::new();
@@ -185,23 +222,31 @@ impl Catalog {
                     format!("same logical source as {first}"),
                 ));
             }
-            if let Header::Library { name, members } = &head {
-                let public: BTreeSet<String> = members
-                    .iter()
-                    .filter(|m| m.public)
-                    .map(|m| m.name.text.clone())
-                    .collect();
-                if let Some((first, _)) =
-                    libs.insert(name.text.clone(), (path.as_str(), Arc::new(public)))
-                {
-                    return Err(problem(
-                        path,
-                        name,
-                        "E_LIBRARY",
-                        format!("duplicate library {}, also in {first}", name.text),
-                    ));
+            if let Header::Module { imports, .. } = &head {
+                for item in imports.iter().filter(|item| item.logical) {
+                    let file = entry(path, item, roots).ok_or_else(|| {
+                        problem(
+                            path,
+                            &item.path,
+                            "E_IMPORT",
+                            format!(
+                                "unbound library {}. Supply --library {}=FILE",
+                                item.path.text, item.path.text
+                            ),
+                        )
+                    })?;
+                    if let Some(other) = catalog.mapped.insert(file.clone(), item.path.text.clone())
+                    {
+                        if other != item.path.text {
+                            return Err(problem(
+                                path,
+                                &item.path,
+                                "E_LIBRARY",
+                                format!("{file} is already bound as {other}"),
+                            ));
+                        }
+                    }
                 }
-                catalog.libraries.insert(path.clone(), text.clone());
             }
             headers.insert(path.as_str(), head);
         }
@@ -210,6 +255,24 @@ impl Catalog {
             let Header::Library { name, members } = head else {
                 continue;
             };
+            let id = catalog.mapped.get(*path).unwrap_or(&name.text);
+            let public: BTreeSet<_> = members
+                .iter()
+                .filter(|m| m.public)
+                .map(|m| m.name.text.clone())
+                .collect();
+            if let Some(first) = catalog.declarations.insert(id.clone(), name.text.clone()) {
+                return Err(problem(
+                    path,
+                    name,
+                    "E_LIBRARY",
+                    format!("duplicate library {id}, previously declared as {first}"),
+                ));
+            }
+            catalog
+                .libraries
+                .insert((*path).into(), sources[*path].clone());
+            libs.insert(*path, (id.clone(), name.text.clone(), Arc::new(public)));
             for member in members {
                 let file = relative(path, &member.path.text);
                 let Some(Header::Module { name: declared, .. }) = headers.get(file.as_str()) else {
@@ -232,7 +295,7 @@ impl Catalog {
                     )
                     .related(&file, declared.at));
                 }
-                if let Some(first) = owners.insert(file.clone(), name.text.clone()) {
+                if let Some(first) = owners.insert(file.clone(), id.clone()) {
                     return Err(problem(
                         path,
                         &member.path,
@@ -256,33 +319,42 @@ impl Catalog {
                 ..Scope::default()
             };
             for item in imports {
-                let file = relative(path, &item.path.text);
-                let Some((declared, public)) = libs.get(&item.name.text) else {
-                    return Err(problem(
-                        path,
-                        &item.name,
-                        "E_IMPORT",
-                        format!("expected library {} in {file}", item.name.text),
-                    ));
-                };
-                if *declared != file {
+                let file = entry(path, &item, roots).expect("logical keys checked above");
+                let Some((id, declared, public)) = libs.get(file.as_str()) else {
                     return Err(problem(
                         path,
                         &item.path,
                         "E_IMPORT",
+                        format!("expected library {} in {file}", item.path.text),
+                    ));
+                };
+                if !item.logical && declared != &item.name.text {
+                    return Err(problem(
+                        path,
+                        &item.name,
+                        "E_IMPORT",
                         format!(
-                            "library {} is declared in {declared}, not {file}",
+                            "expected library {}, found {declared} in {file}",
                             item.name.text
                         ),
                     ));
                 }
-                if let Some(owner) = &scope.owner {
-                    edges
-                        .entry(owner.clone())
-                        .or_default()
-                        .push((path, item.name.clone()));
+                if item.logical {
+                    catalog.bindings.push(serde_json::json!({"source":path,"key":id,"local":item.name.text,"path":file,
+                        "library":declared,"line":item.path.at.line,"column":item.path.at.column}));
                 }
-                scope.exports.insert(item.name.text, public.clone());
+                if let Some(owner) = &scope.owner {
+                    edges.entry(owner.clone()).or_default().push((
+                        path,
+                        Name {
+                            text: id.clone(),
+                            at: item.path.at,
+                        },
+                    ));
+                }
+                scope
+                    .exports
+                    .insert(item.name.text, (id.clone(), public.clone()));
             }
             let mut key = name.text.clone();
             scope.qualify(&mut key);
@@ -342,23 +414,53 @@ fn check_cycles(edges: &BTreeMap<String, Vec<(&str, Name)>>) -> Result<()> {
 
 /// Header-only inventory for project locks, dependency watchers and editors.
 pub fn source_manifest(sources: &Texts) -> Result<serde_json::Value> {
-    let graph = Catalog::index(sources)?;
+    source_manifest_with_libraries(sources, &Texts::new())
+}
+
+/// List logical binding edges as well as the source file inventory.
+pub fn source_manifest_with_libraries(sources: &Texts, roots: &Texts) -> Result<serde_json::Value> {
+    let graph = Catalog::index(sources, roots)?;
     let mut files = vec![];
     for (path, text) in sources {
-        let (name, library, kind) = if let Some((name, scope)) = graph.modules.get(path) {
-            (name.text.clone(), scope.owner.clone(), "module")
+        let (name, library, kind, key) = if let Some((name, scope)) = graph.modules.get(path) {
+            (
+                name.text.clone(),
+                scope
+                    .owner
+                    .as_ref()
+                    .map(|id| graph.declarations[id].clone()),
+                "module",
+                scope.owner.as_ref().filter(|id| {
+                    roots
+                        .get(*id)
+                        .is_some_and(|p| graph.mapped.contains_key(&relative("", p)))
+                }),
+            )
         } else {
             let Header::Library { name, .. } = syntax::header(text)? else {
                 unreachable!()
             };
-            (name.text.clone(), Some(name.text), "library")
+            (
+                name.text.clone(),
+                Some(name.text),
+                "library",
+                graph.mapped.get(path),
+            )
         };
         let hash = Sha256::digest(text.as_bytes());
         let sha256: String = hash.iter().map(|b| format!("{b:02x}")).collect();
-        files.push(serde_json::json!({
+        let mut row = serde_json::json!({
             "path":path, "name":name, "library":library, "kind":kind,
             "public":!graph.private.contains(path), "sha256":sha256
-        }));
+        });
+        if let Some(key) = key {
+            row["key"] = key.as_str().into();
+        }
+        files.push(row);
     }
-    Ok(serde_json::json!({"format":"xdl-sources-v1","files":files}))
+    let mut result = serde_json::json!({"format":"xdl-sources-v1","files":files});
+    if !graph.bindings.is_empty() {
+        result["bindings"] = graph.bindings.into();
+    }
+    Ok(result)
 }
