@@ -88,6 +88,17 @@ impl Builder {
                     let y = self.cast(&slots[b], w);
                     self.value(w, format_args!("add {x}, {}", y.name))
                 }
+                UMul(a, b, _) | SMul(a, b, ..) => {
+                    let w = slots[a].width + slots[b].width;
+                    let extend = if matches!(op, SMul(..)) {
+                        "sext"
+                    } else {
+                        "zext"
+                    };
+                    let x = self.value(w, format_args!("{extend} {} to i{w}", slots[a]));
+                    let y = self.value(w, format_args!("{extend} {} to i{w}", slots[b]));
+                    self.value(w, format_args!("mul {x}, {}", y.name))
+                }
                 And(a, b) => binary("and", a, b, slots[a].width),
                 Or(a, b, w) => binary("or", a, b, w),
                 Xor(a, b) => binary("xor", a, b, slots[a].width),

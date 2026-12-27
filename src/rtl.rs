@@ -352,7 +352,37 @@ impl Rtl {
                 self.text.push_str(name);
                 return;
             }
-        } else if verilog::sized_op(node).is_some() {
+        }
+        if let Op::Binary(op @ (Bin::UMul | Bin::SMul), a, b) = node.op {
+            // Verilog has a full-width unsigned temporary. In SV supply
+            // that context here, then clear the signedness before an
+            // outer comparison or widening operation sees the product.
+            let sv = self.aliases.is_none();
+            if sv {
+                write!(self.text, "$unsigned({width}'(").unwrap();
+            }
+            self.text.push('(');
+            for (i, id) in [a, b].into_iter().enumerate() {
+                let cast = if op == Bin::SMul {
+                    "$signed("
+                } else {
+                    "$unsigned("
+                };
+                self.text.push_str(cast);
+                // Protect self-determined widths just like concatenation.
+                self.binary_operand(d, Bin::Cat, id);
+                self.text.push(')');
+                if i == 0 {
+                    self.text.push_str(" * ");
+                }
+            }
+            self.text.push(')');
+            if sv {
+                self.text.push_str("))");
+            }
+            return;
+        }
+        if self.aliases.is_none() && verilog::sized_op(node).is_some() {
             write!(self.text, "{width}'").unwrap();
         }
         match &node.op {
@@ -397,6 +427,7 @@ impl Rtl {
                     Bin::Gt => " > ",
                     Bin::Ge => " >= ",
                     Bin::Cat => ", ",
+                    Bin::UMul | Bin::SMul => unreachable!(),
                 });
                 self.binary_operand(d, *op, *r);
                 self.text.push(if cat { '}' } else { ')' });

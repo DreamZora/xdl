@@ -1,4 +1,4 @@
-//! LSB-first lowering of binary operations on width-checked unsigned values.
+//! LSB-first lowering of binary operations on width-checked bit vectors.
 use crate::ir::Bin;
 
 pub(super) trait Logic {
@@ -13,9 +13,10 @@ pub(super) trait Logic {
 pub(super) fn binary<L: Logic>(ctx: &mut L, op: Bin, a: &[L::Bit], b: &[L::Bit]) -> Vec<L::Bit> {
     use Bin::*;
     debug_assert!(!a.is_empty() && !b.is_empty());
-    debug_assert!(op == Cat || a.len() == b.len());
+    debug_assert!(matches!(op, Cat | UMul | SMul) || a.len() == b.len());
     match op {
         Cat => [b, a].concat(),
+        UMul | SMul => product(ctx, a, b, op == SMul),
         AddWrap | AddWide | SubWrap => {
             let wide = op == AddWide;
             let mut out = Vec::with_capacity(a.len() + usize::from(wide));
@@ -61,6 +62,65 @@ pub(super) fn binary<L: Logic>(ctx: &mut L, op: Bin, a: &[L::Bit], b: &[L::Bit])
             }]
         }
     }
+}
+
+// Compress each weight into one sum bit and carries for the next column.
+// Consume earlier terms first, leaving the last carry for the final adder.
+// Like other primitive gate networks, a partially unknown input may leave
+// some outputs known even when a behavioral multiply would return all X.
+fn product<L: Logic>(ctx: &mut L, a: &[L::Bit], b: &[L::Bit], signed: bool) -> Vec<L::Bit> {
+    use std::collections::VecDeque;
+    let width = a.len() + b.len();
+    // Negating a partial product bit equals inverting it minus one.
+    // The sum of all corrections modulo 2^(A+B) is
+    // 2^(A-1) + 2^(B-1) + 2^(A+B-1). Merge coincident positions.
+    let corrections: &[usize] = if !signed || width == 2 {
+        &[]
+    } else if a.len() == b.len() {
+        &[a.len(), width - 1]
+    } else {
+        &[a.len() - 1, b.len() - 1, width - 1]
+    };
+    let mut result = Vec::with_capacity(width);
+    let mut terms = VecDeque::new();
+    let mut carries = Vec::new();
+    for k in 0..width {
+        let low = k.saturating_sub(b.len() - 1);
+        for (i, bit) in a.iter().enumerate().take(k + 1).skip(low) {
+            let j = k - i;
+            let term = ctx.gate("$_AND_", bit.clone(), b[j].clone());
+            let negative = (i == a.len() - 1) ^ (j == b.len() - 1);
+            terms.push_back(if signed && negative {
+                ctx.invert(term)
+            } else {
+                term
+            });
+        }
+
+        if corrections.contains(&k) {
+            terms.push_back(ctx.one());
+        }
+        terms.extend(carries.drain(..));
+        while terms.len() >= 2 {
+            let x = terms.pop_front().unwrap();
+            let y = terms.pop_front().unwrap();
+            let p = ctx.gate("$_XOR_", x.clone(), y.clone());
+            if let Some(z) = terms.pop_front() {
+                let sum = ctx.gate("$_XOR_", p.clone(), z.clone());
+                if k + 1 < width {
+                    carries.push(ctx.choose(p, z, x));
+                }
+                terms.push_back(sum);
+            } else {
+                if k + 1 < width {
+                    carries.push(ctx.gate("$_AND_", x, y));
+                }
+                terms.push_back(p);
+            }
+        }
+        result.push(terms.pop_front().unwrap_or_else(|| ctx.zero()));
+    }
+    result
 }
 
 fn lanes<L: Logic>(ctx: &mut L, gate: &'static str, a: &[L::Bit], b: &[L::Bit]) -> Vec<L::Bit> {
@@ -124,6 +184,50 @@ mod tests {
 
     fn bits(value: u32, width: usize) -> Vec<bool> {
         (0..width).map(|i| value & (1 << i) != 0).collect()
+    }
+
+    #[test]
+    fn exhaustive_rectangular_products() {
+        let signed = |n: u32, width| ((n << (32 - width)) as i32) >> (32 - width);
+        for aw in 1..=6 {
+            for bw in 1..=6 {
+                for x in 0..1u32 << aw {
+                    for y in 0..1u32 << bw {
+                        let a = bits(x, aw);
+                        let b = bits(y, bw);
+                        let full = (signed(x, aw) * signed(y, bw)) as u32;
+                        for (op, expect) in [(Bin::UMul, x * y), (Bin::SMul, full)] {
+                            assert_eq!(
+                                binary(&mut Eval, op, &a, &b),
+                                bits(expect, aw + bw),
+                                "{aw}'d{x} {op:?} {bw}'d{y}"
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn products_crossing_native_words() {
+        // (-2^64) * (-2^127) has just bit 191 set. As unsigned values
+        // both factors are powers of two with that same product.
+        let mut a = [false; 65];
+        let mut b = [false; 128];
+        a[64] = true;
+        b[127] = true;
+        let mut expected = [false; 193];
+        expected[191] = true;
+        for op in [Bin::UMul, Bin::SMul] {
+            assert_eq!(binary(&mut Eval, op, &a, &b), expected);
+        }
+        // 1'b1 interpreted as -1 times an asymmetric positive operand.
+        let mut positive = [false; 129];
+        positive[1] = true;
+        let mut minus_two = [true; 130];
+        minus_two[0] = false;
+        assert_eq!(binary(&mut Eval, Bin::SMul, &[true], &positive), minus_two);
     }
 
     #[test]

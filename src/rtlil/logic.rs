@@ -82,6 +82,7 @@ impl Writer<'_> {
                 let kind = match op {
                     Bin::AddWide | Bin::AddWrap => "$add",
                     Bin::SubWrap => "$sub",
+                    Bin::UMul | Bin::SMul => "$mul",
                     Bin::And => "$and",
                     Bin::Or => "$or",
                     Bin::Xor => "$xor",
@@ -93,12 +94,13 @@ impl Writer<'_> {
                     Bin::Ge => "$ge",
                     Bin::Cat => unreachable!(),
                 };
+                let signed = if op == Bin::SMul { "1" } else { "0" };
                 self.cell(
                     at,
                     kind,
                     &[
-                        ("A_SIGNED", "0".into()),
-                        ("B_SIGNED", "0".into()),
+                        ("A_SIGNED", signed.into()),
+                        ("B_SIGNED", signed.into()),
                         ("A_WIDTH", a.width.to_string()),
                         ("B_WIDTH", b.width.to_string()),
                         ("Y_WIDTH", width.to_string()),
@@ -153,5 +155,73 @@ impl Logic for Gates<'_, '_> {
             &[("S", &s), ("A", &f), ("B", &t), ("Y", &y)],
         );
         y
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::ir::{Bin, Design, Op};
+    use crate::{compile, rtl};
+
+    // Build checked signals and nodes independently of the front-end switch.
+    // Concatenation has the same operand widths and result shape.
+    fn products(a: usize, b: usize) -> Design {
+        let text = format!(
+            "module P(in a:uint[{a}],in b:uint[{b}],out u:uint[{a}+{b}],out s:uint[{a}+{b}]) {{
+                drive u=cat(a,b)
+                drive s=cat(a,b)
+            }}"
+        );
+        let mut d = compile("p.xdl", &text, &Default::default()).unwrap();
+        let mut ops = [Bin::UMul, Bin::SMul].into_iter();
+        for node in &mut d.nodes {
+            if let Op::Binary(op @ Bin::Cat, ..) = &mut node.op {
+                *op = ops.next().unwrap();
+            }
+        }
+        assert!(ops.next().is_none());
+        d
+    }
+
+    #[test]
+    fn word_products_use_exact_operand_widths_and_signs() {
+        let d = products(3, 5);
+        let il = rtl::emit(&d, "rtlil", true).unwrap();
+        let cells: Vec<_> = il.split("cell $mul ").skip(1).collect();
+        assert_eq!(cells.len(), 2);
+        for (signed, cell) in cells.iter().enumerate() {
+            let params = cell.split("  end").next().unwrap();
+            for (param, value) in [
+                ("A_WIDTH", 3),
+                ("B_WIDTH", 5),
+                ("Y_WIDTH", 8),
+                ("A_SIGNED", signed),
+                ("B_SIGNED", signed),
+            ] {
+                assert!(params.contains(&format!("parameter \\{param} {value}\n")));
+            }
+        }
+        let gates = rtl::emit(&d, "gates", true).unwrap();
+        assert!(!gates.contains("cell $mul"));
+        assert!(gates.contains("cell $_AND_"));
+        assert!(gates.contains("cell $_MUX_"));
+    }
+
+    #[test]
+    fn product_budget_is_cumulative_and_gate_only() {
+        for (size, line) in [(724, 3), (1024, 2), (70000, 2)] {
+            let d = products(size, size);
+            let err = rtl::emit(&d, "gates", false).unwrap_err();
+            assert_eq!(err.code, "E_TARGET");
+            assert_eq!(err.at.line, line);
+            assert!(err.message.contains("product expansion"));
+            assert_eq!(
+                rtl::emit(&d, "rtlil", false)
+                    .unwrap()
+                    .matches("cell $mul ")
+                    .count(),
+                2
+            );
+        }
     }
 }

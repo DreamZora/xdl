@@ -279,6 +279,22 @@ fn check(d: &Design, gates: bool) -> Result<()> {
             })?;
         }
     }
+    if gates {
+        // Operand and result widths alone do not bound a multiplier.
+        // Charge each partial product bit before allocating any gate lanes.
+        for node in &d.nodes {
+            if let Op::Binary(crate::ir::Bin::UMul | crate::ir::Bin::SMul, a, b) = node.op {
+                let partials = d.nodes[a].ty.width().saturating_mul(d.nodes[b].ty.width());
+                budget = budget.checked_sub(partials).ok_or_else(|| {
+                    Error::new(
+                        node.at,
+                        "E_TARGET",
+                        "RTLIL product expansion exceeds 1048576 bits per definition",
+                    )
+                })?;
+            }
+        }
+    }
     Ok(())
 }
 

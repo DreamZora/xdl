@@ -3,7 +3,7 @@
 use super::{memory::Memory, plan::Instruction, Design};
 use num_bigint::BigUint;
 use num_traits::{One, ToPrimitive, Zero};
-use std::ops::{Add, BitAnd, BitOr, BitXor, Shl};
+use std::ops::{Add, BitAnd, BitOr, BitXor, Mul, Shl};
 
 pub(super) enum Bank {
     U64(State<u64>),
@@ -61,6 +61,7 @@ pub trait Word: Clone + Ord + Zero + One + From<bool> + ToPrimitive {
     fn slice(&self, low: usize, width: usize) -> Self;
     fn add_wrap(&self, rhs: &Self, width: usize) -> Self;
     fn sub_wrap(&self, rhs: &Self, width: usize) -> Self;
+    fn signed_product(&self, rhs: &Self, a: usize, b: usize) -> Self;
 }
 
 macro_rules! native {
@@ -85,6 +86,14 @@ macro_rules! native {
             }
             fn sub_wrap(&self, rhs: &Self, width: usize) -> Self {
                 self.wrapping_sub(*rhs) & Self::mask(width)
+            }
+            fn signed_product(&self, rhs: &Self, a: usize, b: usize) -> Self {
+                // Flipping and subtracting the sign bit sign-extends a word.
+                let extend = |value: $t, width: usize| {
+                    let sign = (1 as $t) << (width - 1);
+                    (value ^ sign).wrapping_sub(sign)
+                };
+                extend(*self, a).wrapping_mul(extend(*rhs, b)) & Self::mask(a + b)
             }
         }
     };
@@ -125,6 +134,18 @@ impl Word for BigUint {
             self - rhs
         }
     }
+    fn signed_product(&self, rhs: &Self, a: usize, b: usize) -> Self {
+        // (x - sign_x * 2^a)(y - sign_y * 2^b) modulo 2^(a+b).
+        // Multiply at the original widths, even for highly asymmetric inputs.
+        let mut product = self * rhs;
+        if self.bit((a - 1) as u64) {
+            product = product.sub_wrap(&(rhs << a), a + b);
+        }
+        if rhs.bit((b - 1) as u64) {
+            product = product.sub_wrap(&(self << b), a + b);
+        }
+        product
+    }
 }
 
 pub(super) struct State<T> {
@@ -146,6 +167,7 @@ impl<T: Word> State<T> {
     pub(super) fn settle(&mut self, code: &[Instruction])
     where
         for<'b> &'b T: Add<Output = T>
+            + Mul<Output = T>
             + BitAnd<Output = T>
             + BitOr<Output = T>
             + BitXor<Output = T>
@@ -168,6 +190,10 @@ impl<T: Word> State<T> {
                 Instruction::AddWrap(a, b, width) => v[a].add_wrap(&v[b], width),
                 Instruction::SubWrap(a, b, width) => v[a].sub_wrap(&v[b], width),
                 Instruction::AddWide(a, b, _) => &v[a] + &v[b],
+                Instruction::UMul(a, b, _) => &v[a] * &v[b],
+                Instruction::SMul(a, b, aw, bw) => {
+                    v[a].signed_product(&v[b], aw as usize, bw as usize)
+                }
                 Instruction::And(a, b) => &v[a] & &v[b],
                 Instruction::Or(a, b, _) => &v[a] | &v[b],
                 Instruction::Xor(a, b) => &v[a] ^ &v[b],

@@ -9,6 +9,8 @@ pub(super) fn sized_op(node: &Node) -> Option<&'static str> {
         Op::Binary(Bin::AddWrap, ..) => "add",
         Op::Binary(Bin::SubWrap, ..) => "sub",
         Op::Binary(Bin::AddWide, ..) => "add_wide",
+        Op::Binary(Bin::UMul, ..) => "umul",
+        Op::Binary(Bin::SMul, ..) => "smul",
         Op::Slice { .. } if node.ty == Type::Bit => "bit",
         Op::Slice { .. } => "slice",
         _ => return None,

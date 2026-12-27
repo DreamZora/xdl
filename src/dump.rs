@@ -36,6 +36,8 @@ fn binary(op: Bin) -> &'static str {
         Bin::AddWrap => "+%",
         Bin::SubWrap => "-%",
         Bin::AddWide => "+&",
+        Bin::UMul => "umul",
+        Bin::SMul => "smul",
         Bin::And => "&",
         Bin::Or => "|",
         Bin::Xor => "^",

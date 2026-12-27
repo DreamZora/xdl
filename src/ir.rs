@@ -193,6 +193,10 @@ pub enum Bin {
     AddWrap,
     SubWrap,
     AddWide,
+    /// Full A+B bits. Operands may have independent nonzero widths.
+    UMul,
+    /// Treat both inputs as two's complement. Return an unsigned bit pattern.
+    SMul,
     And,
     Or,
     Xor,

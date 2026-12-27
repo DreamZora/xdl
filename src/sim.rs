@@ -16,6 +16,8 @@ mod orc;
 pub use orc::{Orc, OrcInputs, OrcTimings, OrcTrace};
 mod plan;
 mod ports;
+#[cfg(test)]
+mod products;
 mod unknown;
 mod word;
 pub use events::{EventInterpreter, Observed};

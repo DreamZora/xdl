@@ -13,6 +13,7 @@ llvm-orc = []
 # Compatibility with the isolated pre-adoption builds.
 experimental-local-types = ["local-types"]
 experimental-word-ops = ["word-ops"]
+experimental-product = []
 experimental-ram-forwarding = []
 experimental-rtlil-forwarding = []
 

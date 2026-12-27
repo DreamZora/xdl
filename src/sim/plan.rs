@@ -27,6 +27,10 @@ pub(super) enum Instruction {
     Ge(Id, Id),
     // Concatenation shifts by the width of the right operand.
     Cat(Id, Id, usize),
+    UMul(Id, Id, usize),
+    // Signed products need both sign positions. check_width limits each
+    // to 2^20 bits, so the two widths fit in a single 64-bit word.
+    SMul(Id, Id, u32, u32),
 }
 
 #[derive(Clone, Debug)]
@@ -141,6 +145,13 @@ impl Program {
                         Bin::AddWrap => Instruction::AddWrap(left, right, width),
                         Bin::SubWrap => Instruction::SubWrap(left, right, width),
                         Bin::AddWide => Instruction::AddWide(left, right, width),
+                        Bin::UMul => Instruction::UMul(left, right, width),
+                        Bin::SMul => Instruction::SMul(
+                            left,
+                            right,
+                            design.nodes[*a].ty.width() as u32,
+                            design.nodes[*b].ty.width() as u32,
+                        ),
                         Bin::And => Instruction::And(left, right),
                         Bin::Or => Instruction::Or(left, right, width),
                         Bin::Xor => Instruction::Xor(left, right),

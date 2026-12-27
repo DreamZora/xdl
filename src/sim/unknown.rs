@@ -34,6 +34,13 @@ impl<T: Word> State<T> {
         T: BitOr<Output = T>,
         for<'b> T: BitOr<&'b T, Output = T>,
     {
+        let arithmetic = |a: &T, b: &T, width| {
+            if a.is_zero() && b.is_zero() {
+                T::zero()
+            } else {
+                T::mask(width)
+            }
+        };
         let v = &self.values;
         let x = &mut self.unknown;
         for (id, &op) in code.iter().enumerate() {
@@ -81,13 +88,9 @@ impl<T: Word> State<T> {
                 }
                 Instruction::AddWrap(a, b, width)
                 | Instruction::SubWrap(a, b, width)
-                | Instruction::AddWide(a, b, width) => {
-                    if x[a].is_zero() && x[b].is_zero() {
-                        T::zero()
-                    } else {
-                        T::mask(width)
-                    }
-                }
+                | Instruction::AddWide(a, b, width)
+                | Instruction::UMul(a, b, width) => arithmetic(&x[a], &x[b], width),
+                Instruction::SMul(a, b, aw, bw) => arithmetic(&x[a], &x[b], (aw + bw) as usize),
                 Instruction::Lt(a, b)
                 | Instruction::Le(a, b)
                 | Instruction::Gt(a, b)

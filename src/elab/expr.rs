@@ -72,6 +72,8 @@ impl Builder {
                     }
                     Ok(a / b)
                 }
+                #[cfg(feature = "experimental-product")]
+                ("umul" | "smul", [_, _]) => Err(nonconstant()),
                 ("slice", [_, _, _]) | ("bit_at" | "cat", [_, _]) => Err(nonconstant()),
                 #[cfg(feature = "word-ops")]
                 ("shl" | "shr" | "sar" | "repeat", [_, _]) => Err(nonconstant()),
@@ -192,6 +194,20 @@ impl Builder {
         let id = match (name, args) {
             #[cfg(feature = "word-ops")]
             ("shl" | "shr" | "sar" | "repeat", [x, k]) => self.word_call(name, x, k, at)?,
+            #[cfg(feature = "experimental-product")]
+            ("umul" | "smul", [x, y]) => {
+                let mut operand = |v: &Expr| -> Result<(Id, usize)> {
+                    let id = self.expr(v, None)?.node(v.at)?;
+                    match self.design.nodes[id].ty {
+                        Type::Uint(w) => Ok((id, w)),
+                        _ => Err(Error::new(v.at, "E_TYPE", "product operands must be uint")),
+                    }
+                };
+                let (a, aw) = operand(x)?;
+                let (b, bw) = operand(y)?;
+                let op = if name == "smul" { Bin::SMul } else { Bin::UMul };
+                self.node(at, widen(aw, bw, at)?, Op::Binary(op, a, b))
+            }
             ("slice", [v, hi, _]) | ("bit_at", [v, hi]) => {
                 let id = self.expr(v, None)?.node(at)?;
                 let width = self.design.nodes[id].ty.width();
