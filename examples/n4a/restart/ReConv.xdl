@@ -1,0 +1,71 @@
+// One 7x9x3 -> 5x7x5 layer per synchronous reset or clear. External reads are
+// scheduled by the stream producer. The array may run while a tile drains.
+module ReConv(
+    in clk: clock, in rst: bit, in clear: bit, in valid_in: bit, in a_in: uint[32],
+    in b_in: uint[32], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out out_addr: uint[8],
+    out out_sum: uint[32], out out_value: uint[8], out last: bit, out finished: bit,
+    out wr_mask: uint[4], out rd_mask: uint[4], out wr_slot: uint[1],
+    out rd_slot: uint[1], out used: uint[2], out launch: bit,
+    out raw_done: bit, out commit: bit, out publish: bit, out tag: uint[7],
+    out a_tile: uint[128], out b_tile: uint[128], out partial: uint[512]
+) {
+    sync rising(clk) reset high(rst) {
+        reg busy: bit = 0
+        reg settled: bit = 0
+        reg k_block: uint[3] = 0
+        reg ordinal: uint[7] = 0
+
+        // Reserve the single writeback buffer before issuing the final
+        // K block. Earlier blocks can accumulate through a long stall.
+        let final_k = k_block == 6
+        let first_k = k_block == 0
+        let issue_ok = !busy & (!final_k | !back.valid_out)
+        inst queue = TileQueue(clk = clk, rst = rst, clear = clear, valid_in = valid_in,
+                               a_in = a_in, b_in = b_in, issue_ok = issue_ok,
+                               short_k = final_k)
+        inst core = TinyTpu(clk = clk, rst = rst, clear = clear, start = queue.launch,
+                            a_in = queue.a_tile, b_in = queue.b_tile)
+
+        inst r0 = Accumulate(clk = clk, rst = rst, clear = clear, update = settled,
+                             first = first_k, row = slice(core.c_buf, 127, 0))
+        inst r1 = Accumulate(clk = clk, rst = rst, clear = clear, update = settled,
+                             first = first_k, row = slice(core.c_buf, 255, 128))
+        inst r2 = Accumulate(clk = clk, rst = rst, clear = clear, update = settled,
+                             first = first_k, row = slice(core.c_buf, 383, 256))
+        inst r3 = Accumulate(clk = clk, rst = rst, clear = clear, update = settled,
+                             first = first_k, row = slice(core.c_buf, 511, 384))
+        let total = cat(cat(r3.total, r2.total), cat(r1.total, r0.total))
+        let emit_tile = settled & final_k
+        inst back = Writeback(clk = clk, rst = rst, clear = clear, publish = emit_tile,
+                              tile = total, ready_out = ready_out)
+
+        // Relative to launch, done rises at +14, C[3][3] lands at +15,
+        // and the accumulator samples the complete result at +16.
+        next busy = clear ? 0 : queue.launch ? 1 : settled ? 0 : busy
+        next settled = clear ? 0 : core.done
+        next k_block = clear ? 0 : settled ? (final_k ? 0 : k_block +% 1) : k_block
+        next ordinal = clear ? 0 : settled ? ordinal +% 1 : ordinal
+
+        drive ready_in = queue.ready_in
+        drive valid_out = back.valid_out
+        drive out_addr = back.out_addr
+        drive out_sum = back.out_sum
+        drive out_value = back.out_value
+        drive last = back.last
+        drive finished = back.finished
+        drive wr_mask = queue.wr_mask
+        drive rd_mask = queue.rd_mask
+        drive wr_slot = queue.wr_slot
+        drive rd_slot = queue.rd_slot
+        drive used = queue.used
+        drive launch = queue.launch
+        drive raw_done = core.done
+        drive commit = settled
+        drive publish = emit_tile
+        drive tag = ordinal
+        drive a_tile = queue.a_tile
+        drive b_tile = queue.b_tile
+        drive partial = settled ? total : 0
+    }
+}
