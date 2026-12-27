@@ -1,0 +1,34 @@
+// The mailbox and the displayed frame are independent. A boundary write
+// becomes visible at the next frame. Each digit gets a dark setup slot.
+module HexScan(
+    in clk: clock, in rst: bit, in advance: bit, in load: bit, in word: uint[12],
+    out segments: uint[8], out select_digit: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg pending: uint[12] = 0
+        reg frame: uint[12] = 0
+        reg slot: uint[2] = 0
+        let first = (slot == 1) | (slot == 2)
+        let lit = (slot == 2) | (slot == 0)
+        let visible = first ? bit_at(frame, 10) : bit_at(frame, 11)
+        let point = first ? bit_at(frame, 8) : bit_at(frame, 9)
+        let digit = first ? slice(frame, 3, 0) : slice(frame, 7, 4)
+
+        // Active high, bit zero selects segment A.
+        let glyph: uint[7] = digit == 0 ? 63 : digit == 1 ? 6 :
+            digit == 2 ? 91 : digit == 3 ? 79 :
+            digit == 4 ? 102 : digit == 5 ? 109 :
+            digit == 6 ? 125 : digit == 7 ? 7 :
+            digit == 8 ? 127 : digit == 9 ? 111 :
+            digit == 10 ? 119 : digit == 11 ? 124 :
+            digit == 12 ? 57 : digit == 13 ? 94 :
+            digit == 14 ? 121 : 113
+        let selected: uint[2] = first ? 1 : 2
+
+        next pending = load ? word : pending
+        next frame = (advance & (slot == 0)) ? pending : frame
+        next slot = advance ? slot +% 1 : slot
+        drive segments = visible ? cat(point, glyph) : 0
+        drive select_digit = (lit & visible) ? selected : 0
+    }
+}
