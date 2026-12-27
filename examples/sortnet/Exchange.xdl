@@ -1,0 +1,5 @@
+module Exchange(in a: uint[12], in b: uint[12], out lo: uint[12], out hi: uint[12]) {
+    let swap = slice(a, 11, 4) > slice(b, 11, 4)
+    drive lo = swap ? b : a
+    drive hi = swap ? a : b
+}

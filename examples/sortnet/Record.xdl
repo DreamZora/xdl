@@ -1,0 +1,4 @@
+// The sort key is {pad, key, input position}. Payload bits never break ties.
+module Record(in pad: bit, in key: uint[4], in rank: uint[3], in tag: uint[4], out item: uint[12]) {
+    drive item = cat(cat(pad, key), cat(rank, tag))
+}
