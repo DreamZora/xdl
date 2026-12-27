@@ -1,5 +1,7 @@
 # 20b · 在编辑器中使用逻辑库
 
+最新入口见[选区排版](stage-45fmt.md)与[跨文件定义、引用和重命名预览](stage-47e.md)。下文记录逻辑库首次接入时的范围。
+
 沿用[源码库编辑入口](import-editor.md)的受信工作区、UTF-16 区间和未保存文档处理。支持单段 `import Trial`、多段 `import common.math` 和局部名 `import common.math as M`。映射来自显式参数或工程清单，库成员仍在库文件中按相对路径声明。
 
 ## 预登记

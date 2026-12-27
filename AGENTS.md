@@ -30,6 +30,8 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
+Rust 默认启用[局部类型、定宽位操作与全积](docs/syntax.md)。使用[标准库索引](stdlib/std/README.md)查找组件，与用户库共用显式导入规则。模板、记录、枚举译码与协议监测在[配套工具](docs/stage-51.md#按工程问题查能力)层实现，生成或检查普通 XDL。变更时按实际层次保留原始输入、来源和端点。
+
 Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 在进程内编译隐式沿二态重放。多时钟仿真使用显式事件。Rust 支持[同域 RAM、ROM 与同步 FIFO](docs/storage.md#rust-存储与镜像)。Python 原型保留独立对照、跨域通道和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
@@ -135,7 +137,7 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 | 变更范围 | 最小复测和依赖 |
 | --- | --- |
 | [首差追踪](docs/stage-12b.md)与[测试台命名](docs/stage-12b-bench.md) | `python3 -m experiments.stage12b --verify`，`XDL_COMPILER=target/release/xdl python3 -m unittest experiments.syntax.test_bench_names`。九路验证需 Icarus 和 Yosys。记录覆盖了哪些来源及未覆盖改动 |
-| [前端](docs/stage-12c.md)与[算术](docs/stage-12c-ranges.md) | `cargo test --locked --test local_types`，另用 `--features experimental-local-types` 运行同一组。局部类型只在试验构建启用。范围检查用 `python3 -m experiments.range_checks --compiler target/release/xdl --json target/ranges.json`，含硬件对照 |
+| [前端](docs/stage-12c.md)与[算术](docs/stage-12c-ranges.md) | `cargo test --locked --test local_types`，另用 `--no-default-features` 验证旧语法，用 `--no-default-features --features experimental-local-types` 核对历史开关。范围检查用 `python3 -m experiments.range_checks --compiler target/release/xdl --json target/ranges.json`，含硬件对照 |
 | [接线](docs/stage-12d.md)、[展开](docs/stage-12e.md)和[采样](docs/stage-12f.md) | `python3 -m experiments.stage12d --compiler target/release/xdl`，`python3 -m experiments.stage12e --quick`，`python3 -m experiments.stage12f --verify --json target/12f.json`。改硬件时给 12d 加 `--hardware`，将 12e 的 `--quick` 换成 `--check --json target/12e.json`。采样检查为 Python 库 `xdl_tools.observe` |
 | [试用库](docs/stage-13.md)与[工程迁移](docs/stage-17.md) | `python3 -m experiments.stage13 --quick`，完整硬件回放去掉 `--quick`。用 `python3 -m experiments.stage17.compatibility --baseline "$old" --compiler target/release/xdl` 对照 `f3d6050` 的默认 release。历史用例沿用 `--lib`，复核原始归档见[历史选项](experiments/stage18/README.md) |
 | [清单](docs/stage-14.md)与[编辑器](docs/stage-14-editor.md) | `python3 -m xdl_tools project experiments/stage14/xdl.toml --locked --compiler target/release/xdl`，`python3 -m xdl_tools editor fmt examples/blink/next.xdl`，`XDL_EDITOR_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/editor -t .`。锁不符要报错，另查错误后恢复 |
@@ -188,6 +190,13 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 - **[同步读口](docs/stage-39a.md)** 默认、双 RTL 和 `experimental-rtlil-forwarding` 字级试验分别构建。字级试验用 `python3 -m experiments.stage8b.hardware --compiler target/word/release/xdl --rtlil-forwarding`。另验[四态控制](docs/stage-39four.md)、[器件与下游路径](docs/stage-39b.md)、[保留工程](docs/stage-39hold.md)和[迭代代价](docs/stage-39cost.md)。
 - **[调用者](docs/stage-40b.md)** 用 `python3 -m experiments.stage40b.project --radix 8x9 --full --out target/dispatch2` 生成两拍工程，三拍改用 `--radix 8` 和新目录。分开核对可见与交付。[核心时序](docs/stage-40a.md)不能代表带反压的完整路径。
 - **[联合验收](docs/stage-40.md#从仓库根复测)** 用 `python3 -m experiments.stage40.verify --help` 查看四种构建与五份报告的输入。另从干净检出运行 `python3 -m experiments.stage34 --jobs 6`。覆盖缺项保留为未测。
+
+## 第 41 至 51 阶段的入口
+
+- 先用 `cargo build --release --locked --bin xdl`。改[前端](docs/stage-44a.md)、[展开](docs/stage-44b.md)或[库身份](docs/stage-44c.md)跑 `cargo test --locked --test syntax_regressions --test elab_regressions --test library_regressions`。改表达式跑 `cargo test --locked --test local_types --test word_ops --test full_product`，另加 `--no-default-features` 核对旧入口。按[位操作](docs/stage-48.md)和[全积](docs/stage-50.md)复核双引擎与四种输出，单列超宽拒绝、未知位和门级预算。
+- 改[标准库](docs/stdlib-plan.md)用 `python3 -m xdl_tools catalog check --std` 核对全部公开签名。用 `target/release/xdl examples/word_view/ProductView.xdl --library std.words=stdlib/std/words.xdl --sim examples/word_view/short.jsonl` 检查组合调用。工具用 Python 3.11+，按[八项入口](docs/stage-51.md#按工程问题查能力)选择相应模块。例 `python3 -m unittest discover -s experiments/stage47e -t .` 核对跨文件编辑。
+- 变更调用时序先核对[完整路径](docs/stage-41.md)和[交付时刻](docs/stage-41bind.md)。换目标、镜像或输出后重查[锁与实际交付物](docs/stage-42b.md)。[UP5K](docs/stage-51timing.md)用 `python3 -m experiments.stage51timing --compiler target/release/xdl --compare`，需对应模型、Icarus、Yosys 和 nextpnr-ice40。复现时序违例或缺失端点不能计作约束通过。
+- 完整合并复测在干净 Git 副本运行 `sh experiments/stage51/rebuild.sh`，需 Linux x86-64、Python 3.12+、LLVM 21、Rust、Icarus、Yosys 等，按[重建与试用](docs/stage-51.md#重建与试用)准备环境。试用包从提交取源码，验证未提交的候选时不要把历史程序的结果算进来。
 
 ## 如何推进一次修改
 
