@@ -1,0 +1,23 @@
+import std.words as Words
+
+// One request per slot. Patch first, then consume pending requests within the span.
+// Hold freezes both the patch and the grants. The pre-edge grant is authoritative.
+module DispatchRing[W: pos = 17](
+    in clk: clock, in rst: bit, in hold: bit, in patch: bit, in request: uint[1],
+    in slot: uint[bits(W)], in cursor: uint[bits(W)], in span: uint[bits(W)],
+    out pending: uint[W], out grant: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[W] = 0
+        let one: bit = 1
+        let full = repeat(one, W)
+        inst update = Words.XWindow[W = W](data_in = saved, offset = slot, replacement = request)
+        let offered = patch ? update.updated : saved
+        inst blocked = Words.XWideShift[W = W](data_in = full, amount = span, arithmetic = 0)
+        inst slots = Words.XRotate[W = W](data_in = blocked.left ^ full, amount = cursor)
+        let take = !hold & slots.valid ? offered & slots.left : 0
+        next saved = hold ? saved : offered ^ take
+        drive pending = saved
+        drive grant = take
+    }
+}

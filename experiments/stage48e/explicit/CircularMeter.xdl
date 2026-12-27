@@ -1,0 +1,13 @@
+module CircularMeter[W: pos = 65, N: pos = 9](
+    in frame: uint[W], in origin: uint[bits(W)], in tap: uint[bits(W)],
+    in attenuation: uint[bits(N)], out valid: bit, out corrected: uint[W]
+) where N <= W {
+    let ok = (origin < W) & (tap <= W - N)
+    let aligned = slice(shr(cat(frame, frame), origin), W - 1, 0)
+    let sample = slice(shr(aligned, tap), N - 1, 0)
+    let attenuated = sar(sample, attenuation)
+    let delta = slice(cat(frame & 0, sample ^ attenuated), W - 1, 0)
+    let changed = aligned ^ shl(delta, tap)
+    drive valid = ok
+    drive corrected = ok ? slice(shl(cat(changed, changed), origin), 2 * W - 1, W) : frame
+}

@@ -1,0 +1,19 @@
+module DispatchRing[W: pos = 17](
+    in clk: clock, in rst: bit, in hold: bit, in patch: bit, in request: uint[1],
+    in slot: uint[bits(W)], in cursor: uint[bits(W)], in span: uint[bits(W)],
+    out pending: uint[W], out grant: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[W] = 0
+        let one: uint[W] = 1
+        let full = (saved & 0) -% 1
+        let bit_mask = patch ? shl(one, slot) : 0
+        let offered = bit_at(request, 0) ? saved | bit_mask : saved & (bit_mask ^ full)
+        let prefix = shl(one, span) -% 1
+        let active = slice(shl(cat(prefix, prefix), cursor), 2 * W - 1, W)
+        let take = !hold & (cursor < W) ? offered & active : 0
+        next saved = hold ? saved : offered & (take ^ full)
+        drive pending = saved
+        drive grant = take
+    }
+}

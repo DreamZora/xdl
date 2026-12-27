@@ -1,0 +1,17 @@
+import std.words as Words
+
+// Normalize one signed sample in a frame whose origin may cross the capture boundary.
+module CircularMeter[W: pos = 65, N: pos = 9](
+    in frame: uint[W], in origin: uint[bits(W)], in tap: uint[bits(W)],
+    in attenuation: uint[bits(N)], out valid: bit, out corrected: uint[W]
+) where N <= W {
+    inst align = Words.XRotate[W = W](data_in = frame, amount = origin)
+    inst field = Words.XWindow[W = W, N = N](
+        data_in = align.right, offset = tap, replacement = scale.right)
+    inst scale = Words.XWideShift[W = N](
+        data_in = field.extracted, amount = attenuation, arithmetic = 1)
+    inst restore = Words.XRotate[W = W](data_in = field.updated, amount = origin)
+    let ok = align.valid & field.valid
+    drive valid = ok
+    drive corrected = ok ? restore.left : frame
+}
