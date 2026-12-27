@@ -1,5 +1,6 @@
 """Replay explicit XDL, checked record bindings, negative cases and generated codecs."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -7,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from ..axi_lite.replay import simulation
-from ..baselines.runner import check_fault, hardware, project
+from ..baselines.runner import check_fault, project
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
 from ..stage7a.runner import invoke
@@ -21,6 +22,7 @@ from ..stage21.cases import FIRST, case, intent, tx
 from ..stage21.emit import template
 from ..stage21.groups import render
 from ..video import PORTS, SOURCES, oracle
+from .hardware import hardware
 
 ROOT = Path("experiments/stage47b")
 CATALOG = ROOT / "records.json"
@@ -118,15 +120,19 @@ def faults(work, cmd, fixture, params, plan, source, template_path):
             spec["views"]["Queue"][key] = value
             bad.write_text(json.dumps(spec))
             report[key] = reject("check", reason, binding=bad)
+        spec = json.loads(plan.read_text())
+        spec["views"]["Queue"]["pins"]["ready"] = "rst"
+        bad.write_text(json.dumps(spec))
+        report["control"] = reject("check", "expected data bit, got reset", binding=bad)
         contract = json.loads(Path(params[1]).read_text())
         del contract["checks"]["RoundRobinTx.grant.valid_a"]
         bad.write_text(json.dumps(contract))
         params[1] = bad
-        report["omitted"] = reject("connect", "expected None")
+        report["omitted"] = reject("connect", "missing independent check")
     return report
 
 
-def evaluate(work, compiler, jit, top, synth):
+def evaluate(work, compiler, jit, top, synth, jobs):
     spec, fixture, bits = case(top)
     cmd = project(work, compiler, spec)
     path = work / cmd[1]
@@ -176,8 +182,12 @@ def evaluate(work, compiler, jit, top, synth):
         current = emit(work, cmd, fmt)
         if current != old:
             raise ValueError(f"{top} changed {fmt}")
-        report["outputs"][fmt] = (hardware(work, spec, fixture, fmt, current, None, bits) if synth else
-                                  dict(sha256=sha256(current.encode()).hexdigest()))
+        report["outputs"][fmt] = dict(sha256=sha256(current.encode()).hexdigest())
+    if synth:
+        with ThreadPoolExecutor(max_workers=jobs) as workers:
+            tasks = {fmt: workers.submit(hardware, work / fmt, spec, fixture, fmt, text, bits)
+                     for fmt, text in outputs.items()}
+            report["outputs"] = {fmt: task.result() for fmt, task in tasks.items()}
     return report
 
 
@@ -186,6 +196,7 @@ def main():
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--orc", type=Path, required=True)
     cli.add_argument("--hardware", action="store_true")
+    cli.add_argument("--jobs", type=int, default=2)
     args = cli.parse_args()
     compiler, jit = args.compiler.resolve(strict=True), args.orc.resolve(strict=True)
     report = dict(compiler=digest(compiler), orc=digest(jit), hardware=args.hardware,
@@ -198,7 +209,7 @@ def main():
         report["video"] = video(work / "video", compiler)
     for top in ("AxiLoop", "RoundRobinTx", "Mac2"):
         with TemporaryDirectory() as tmp:
-            report["projects"][top] = evaluate(Path(tmp), compiler, jit, top, args.hardware)
+            report["projects"][top] = evaluate(Path(tmp), compiler, jit, top, args.hardware, args.jobs)
     if report["compiler"] != digest(compiler) or report["orc"] != digest(jit):
         raise ValueError("compiler changed during replay")
     print(json.dumps(report, indent=2, sort_keys=True))

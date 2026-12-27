@@ -65,25 +65,25 @@
       "outputs": {
         "gates": {
           "bytes": 255302,
-          "cells": 918,
+          "combinational": 690,
           "flops": 226,
           "sha256": "4d6afc279c40f83b89190ee2816165899dddf82943120b87f235860791d126d2"
         },
         "rtlil": {
           "bytes": 54713,
-          "cells": 950,
+          "combinational": 722,
           "flops": 226,
           "sha256": "df3e392b811c20b4ec19bc838d06e69cf8c11a79bf8f10bb74a113b7a2d9567d"
         },
         "sv": {
           "bytes": 10115,
-          "cells": 950,
+          "combinational": 722,
           "flops": 226,
           "sha256": "f94c7af6bdc2c27d66068457c8098ff37f8b4248d26db3c4248ab35ee90a9c5a"
         },
         "v": {
           "bytes": 11294,
-          "cells": 950,
+          "combinational": 722,
           "flops": 226,
           "sha256": "d79eee34989fff1f80463dda0ffa8de504dac2c8782897e88cdd437e42902ddb"
         }
@@ -118,25 +118,25 @@
       "outputs": {
         "gates": {
           "bytes": 150184,
-          "cells": 918,
+          "combinational": 818,
           "flops": 96,
           "sha256": "b0fa5397453706a4f50933b6877680829fc44fdc9d94a46417683398c0bdcc1a"
         },
         "rtlil": {
           "bytes": 11056,
-          "cells": 1490,
+          "combinational": 1356,
           "flops": 96,
           "sha256": "e8af08794295ca430410724272ea2b227e9a21a382bbdc24243e068258a88fec"
         },
         "sv": {
           "bytes": 3081,
-          "cells": 1490,
+          "combinational": 1356,
           "flops": 96,
           "sha256": "87fa5af0d2fbbe935b0ee5637052f37506c233c154efd03f23dba7eb75283787"
         },
         "v": {
           "bytes": 4255,
-          "cells": 1486,
+          "combinational": 1356,
           "flops": 96,
           "sha256": "6b191a12edaa07c6b6c0e762b77d408672c842422d302ee95817e5b9f9d7fdf5"
         }
@@ -171,6 +171,7 @@
         "simultaneous": 132
       },
       "faults": {
+        "control": "E_RECORD: bad.json#/links/0 Stream8.ready (grant.take_a -> a.rst) from experiments/stage47b/records.json#/records/Accept/fields/0: a.rst at next.xdl:2:23-26 expected data bit, got reset bit",
         "definition": "E_RECORD: bad.json#/links/0 Stream8.valid (a.valid_out -> grant.valid_a) from experiments/stage47b/records.json#/records/Offer/fields/0: RoundRobinTx.a expected Fifo2$W$7, got Fifo2$W$8",
         "first": [
           2,
@@ -180,7 +181,7 @@
           1
         ],
         "kind": "E_RECORD: experiments/stage47b/RoundRobinTx.json#/links/0 Stream8.valid (a.valid_out -> grant.valid_a) from bad.json#/records/Offer/fields/0: a.valid_out at next.xdl:3:28-37 expected data uint[1], got data bit",
-        "omitted": "E_RECORD: experiments/stage47b/RoundRobinTx.json#/links/0 Stream8.valid (a.valid_out -> grant.valid_a) from experiments/stage47b/records.json#/records/Offer/fields/0: bad.json#/checks/RoundRobinTx.grant.valid_a expected None, plan has ['input', 1, 'a.valid_out']",
+        "omitted": "E_RECORD: experiments/stage47b/RoundRobinTx.json#/links/0 Stream8.valid (a.valid_out -> grant.valid_a) from experiments/stage47b/records.json#/records/Offer/fields/0: bad.json missing independent check for RoundRobinTx.grant.valid_a",
         "pins": "E_RECORD: bad.json#/links/0 Stream8.valid (a.valid_in -> grant.valid_a) from experiments/stage47b/records.json#/records/Offer/fields/0: missing output a.valid_in in Fifo2$W$8",
         "plan": "E_RECORD: bad.json#/links/0 Stream8.valid (b.valid_out -> grant.valid_a) from experiments/stage47b/records.json#/records/Offer/fields/0: experiments/stage47b/RoundRobinTx.intent.json#/checks/RoundRobinTx.grant.valid_a expected ['input', 1, 'a.valid_out'], plan has ['input', 1, 'b.valid_out']",
         "source": "E_RECORD: experiments/stage47b/RoundRobinTx.json against experiments/stage47b/RoundRobinTx.intent.json: RoundRobinTx.grant.valid_a declared at Grant.xdl:3:8-15, expression at RoundRobinTx.xdl:13:40-49: expected RoundRobinTx.a.valid_out (next.xdl:3:28-37), got RoundRobinTx.b.valid_out (next.xdl:3:28-37)"
@@ -192,25 +193,25 @@
       "outputs": {
         "gates": {
           "bytes": 33278,
-          "cells": 236,
+          "combinational": 161,
           "flops": 70,
           "sha256": "66d837dc19595140a960378be61b439c27ae2f1602b0b7373b4cf21f23e742b7"
         },
         "rtlil": {
           "bytes": 17832,
-          "cells": 234,
+          "combinational": 159,
           "flops": 70,
           "sha256": "82c2a4e9250487bbbe1eda81aa31592c523a608672b18e6cc88ce055187a700d"
         },
         "sv": {
           "bytes": 4998,
-          "cells": 234,
+          "combinational": 159,
           "flops": 70,
           "sha256": "f53d4311872e2591119164f6db88e10b706b5ff311bb1740a5c13c9e20bd8716"
         },
         "v": {
           "bytes": 5441,
-          "cells": 234,
+          "combinational": 159,
           "flops": 70,
           "sha256": "0130fb94f515c9889a9786169be03fdd81aba1ee7ed8a34ac7af4c8c83becc71"
         }

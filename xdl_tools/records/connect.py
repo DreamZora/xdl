@@ -119,7 +119,8 @@ class Plan:
                 checks[key] = [role, field.width]
                 if role == "input":
                     checks[key].append(wire.source)
-                    rule = contract["checks"].get(key)
+                    require(key in contract["checks"], label, f"{intent} missing independent check for {key}")
+                    rule = contract["checks"][key]
                     require(rule == checks[key], label,
                             f"{intent}#/checks/{key} expected {rule}, plan has {checks[key]}")
             members[wire.target] = dict(interface=wire.interface, link=wire.origin, direction=wire.direction,
@@ -129,7 +130,9 @@ class Plan:
             verify(contract, layouts, ir, mapping)
         except ValueError as error:
             raise ValueError(f"{self.path} against {intent}: {error}") from error
-        require(identity == sha256(intent.read_bytes()).hexdigest(), intent, "contract changed during check")
+        for path, expected in ((self.catalog.path, self.catalog.digest), (self.path, self.digest),
+                               (intent, identity)):
+            require(sha256(path.read_bytes()).hexdigest() == expected, path, "declaration changed during check")
         return dict(format="xdl-connections-v1", catalog=self.catalog.digest, plan=self.digest,
                     intent=dict(path=str(intent), sha256=identity),
                     links=self.links, members=members, **report)
