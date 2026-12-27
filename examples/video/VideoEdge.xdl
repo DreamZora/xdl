@@ -1,0 +1,47 @@
+// Grayscale raster 7x5 -> 5x3, one Sobel strength per interior pixel.
+module VideoEdge(
+    in clk: clock, in rst: bit, in valid_in: bit, in pixel: uint[8], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out strength: uint[8],
+    out x: uint[3], out y: uint[3], out first: bit, out eol: bit, out last_out: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst window = Window[W = 7, H = 5, P = 8](
+            clk = clk, rst = rst, valid_in = valid_in, pixel = pixel, ready_out = stage.ready_in
+        )
+
+        // The center coefficient is zero in both kernels. Extend before
+        // adding. Each side is at most 1020 and the rounded sum at most 2042.
+        let zero = slice(window.pixels, 2, 0) & 0
+        let nw = cat(zero, slice(window.pixels, 7, 0))
+        let n = cat(zero, slice(window.pixels, 15, 8))
+        let ne = cat(zero, slice(window.pixels, 23, 16))
+        let w = cat(zero, slice(window.pixels, 31, 24))
+        let e = cat(zero, slice(window.pixels, 47, 40))
+        let sw = cat(zero, slice(window.pixels, 55, 48))
+        let s = cat(zero, slice(window.pixels, 63, 56))
+        let se = cat(zero, slice(window.pixels, 71, 64))
+        let west = (nw +% sw) +% (w +% w)
+        let east = (ne +% se) +% (e +% e)
+        let north = (nw +% ne) +% (n +% n)
+        let south = (sw +% se) +% (s +% s)
+        let dx = west > east ? west -% east : east -% west
+        let dy = north > south ? north -% south : south -% north
+        let rounded = slice((dx +% dy) +% 2, 10, 2)
+        let limited = rounded > 255 ? 255 : slice(rounded, 7, 0)
+
+        // Keep the frame marker, coordinates and intensity in the same slot.
+        let tag = cat(window.last_out, cat(window.top_y, window.left))
+        inst stage = Elastic[W = 15](
+            clk = clk, rst = rst, valid_in = window.valid_out,
+            data_in = cat(tag, limited), ready_out = ready_out
+        )
+        drive ready_in = window.ready_in
+        drive valid_out = stage.valid_out
+        drive strength = slice(stage.data_out, 7, 0)
+        drive x = slice(stage.data_out, 10, 8)
+        drive y = slice(stage.data_out, 13, 11)
+        drive first = stage.valid_out & (slice(stage.data_out, 13, 8) == 0)
+        drive eol = stage.valid_out & (slice(stage.data_out, 10, 8) == 4)
+        drive last_out = bit_at(stage.data_out, 14)
+    }
+}
