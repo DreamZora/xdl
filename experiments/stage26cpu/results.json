@@ -552,7 +552,7 @@
         "evicted": 1856
       },
       "new": {
-        "cells": 34341,
+        "cells": 34339,
         "flops": 11327
       },
       "old": {
@@ -567,10 +567,6 @@
         "cut-4": 1856,
         "dirty": 1856,
         "evicted": 1856
-      },
-      "short": {
-        "cells": 34339,
-        "flops": 11327
       }
     },
     "rtlil": {
@@ -584,7 +580,7 @@
         "evicted": 1856
       },
       "new": {
-        "cells": 36017,
+        "cells": 36004,
         "flops": 11335
       },
       "old": {
@@ -599,10 +595,6 @@
         "cut-4": 1856,
         "dirty": 1856,
         "evicted": 1856
-      },
-      "short": {
-        "cells": 36004,
-        "flops": 11335
       }
     },
     "sv": {

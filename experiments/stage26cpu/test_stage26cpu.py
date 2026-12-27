@@ -88,7 +88,7 @@ class Migration(TestCase):
         for record in doc["hardware"].values():
             self.assertEqual(record["raw"], expected)
             self.assertEqual(record["mapped"], expected)
-            self.assertEqual(record["old"], record.get("short", record["new"]))
+            self.assertEqual(record["old"], record["new"])
 
     def test_package_scope(self):
         work = json.loads((HERE/"workspace.json").read_bytes())

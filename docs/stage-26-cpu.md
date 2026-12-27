@@ -75,3 +75,5 @@ python3 -m experiments.stage26cpu.synth_order --baseline "$old" --compiler "$exe
 ## 复查版本
 
 [早期硬件记录](../experiments/stage26cpu/prewrite.json)中的旧、新编译器 SHA-256 前缀分别为 `f163f4f8`、`de6bf6ba`。合并版 `c9f3a106` 复跑快速对照和工程包入口。相同 16 份新版导出、两种布局轨迹、锁及故障全部匹配。交叉实验使用 `f163f4f8` 和 `c9f3a106`，详细指纹保留在[独立档案](../experiments/stage26cpu/synth-order.json)。
+
+修复后用 `de6bf6ba` 和 `c9f3a106` 各重跑一遍完整入口。各自的 56 次硬件回放全部通过。[更新后的统计](../experiments/stage26cpu/results.json)显示四路新旧同流程计数相等。两次完整结果只有编译器文件摘要不同。前后两次测量使用同一份 XDL 导出，已保留首次测量及流程差异作为反例。
