@@ -34,6 +34,8 @@ class BenchNames(unittest.TestCase):
                 check_language(work, target)
                 if mismatch is None:
                     simulate(work, interface, vectors, target)
+                    if "soft" in interface.outputs:
+                        self.assertIn(r".\soft (port$soft)", (work / "tb.sv").read_text())
                 else:
                     with self.assertRaises(ToolFailure) as error:
                         simulate(work, interface, vectors, target)
@@ -47,6 +49,7 @@ class BenchNames(unittest.TestCase):
             ("Probe", "i", "dut"),
             ("Probe", "expected_q", "q"),
             ("Probe", "a", "bins"),
+            ("Probe", "a", "soft"),
             ("always", "input", "output"),
             ("tb", "a", "b"),
         ]:

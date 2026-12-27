@@ -12,7 +12,7 @@ python3 -m unittest experiments.syntax.test_bench_names.BenchNames.test_names
 
 修复提交 `363eda46e07e` 保留设计名称，在测试台边界做三项处理。
 
-- 模块名和具名端口连接复用 [sv_id](../experiments/syntax/names.py) 处理 `always`、`input`、`output`、`edge`、`bins` 等词。测试台内使用 `port$…`、`expected$…`、`before$…`，避免 `samples`、`i`、`dut` 及形如 `expected_q` 的端口覆盖内部对象。
+- 模块名和具名端口连接复用 [sv_id](../experiments/syntax/names.py) 处理 `always`、`input`、`output`、`edge`、`bins` 等词。对照 Rust 输出器还发现 Python 转义表漏掉 `soft`，补齐前两种格式均在具名绑定处失败，现已补齐并验证。测试台内使用 `port$…`、`expected$…`、`before$…`，避免 `samples`、`i`、`dut` 及形如 `expected_q` 的端口覆盖内部对象。
 - 生成台使用独立顶层 `xdl$tb`。XDL 源名称不能包含 `$`，顶层和子模块都可叫 `tb`。复用生成台时，[仲裁串口](../experiments/round_robin/__main__.py)和 [6a](../experiments/stage6a/measure.py) 读取同一个顶层常量。手写测试台的默认入口仍是 `tb`。
 - 保留逐位四态比较、首拍复位与沿前和沿后采样顺序。诊断继续报告原端口、实际值、期望值和输入位串。纯输出设计的输入显示为 `inputs=-`，避免空拼接。
 
