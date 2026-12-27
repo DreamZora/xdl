@@ -22,9 +22,11 @@ pub enum Header {
 
 #[derive(Debug, Clone)]
 pub struct Import {
+    /// Local name used to qualify instances.
     pub name: Name,
-    /// Unquoted path with a span covering the original quoted token.
+    /// Full logical key or unquoted path. A path span includes its quotes.
     pub path: Name,
+    pub logical: bool,
 }
 
 #[derive(Debug, Clone)]

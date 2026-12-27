@@ -29,6 +29,7 @@ fn imports_and_library_members_retain_order_and_quoted_spans() {
     assert_eq!(imports[1].name.text, "More");
     assert_eq!(imports[1].path.text, "./more.xdl");
     for import in imports {
+        assert!(!import.logical);
         assert_eq!(token(source, import.name.at), import.name.text);
         assert_eq!(
             token(source, import.path.at),

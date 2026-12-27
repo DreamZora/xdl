@@ -41,7 +41,11 @@ impl Parser<'_> {
             unique(&mut names, &name, "E_IMPORT")?;
             let path = self.source_path("E_IMPORT")?;
             unique(&mut paths, &path, "E_IMPORT")?;
-            imports.push(Import { name, path });
+            imports.push(Import {
+                name,
+                path,
+                logical: false,
+            });
         }
         Ok(imports)
     }
