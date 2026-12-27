@@ -1,0 +1,895 @@
+{
+  "cases": {
+    "latch": {
+      "args": [
+        "examples/clocks/high.xdl"
+      ],
+      "definitions": 1,
+      "estimate": {
+        "banks": 0,
+        "latch_bits": 1,
+        "read_ports": 0,
+        "read_register_bits": 0,
+        "register_bits": 0,
+        "reset_release_bits": 0,
+        "state_bits": 1,
+        "storage_bits": 0,
+        "synchronizer_bits": 0,
+        "write_ports": 0
+      },
+      "generic": {
+        "gates": {
+          "comb_cells": 0,
+          "comb_levels": 0,
+          "flops": 0,
+          "latches": 1,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "rtlil": {
+          "comb_cells": 0,
+          "comb_levels": 0,
+          "flops": 0,
+          "latches": 1,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "sv": {
+          "comb_cells": 0,
+          "comb_levels": 0,
+          "flops": 0,
+          "latches": 1,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "v": {
+          "comb_cells": 0,
+          "comb_levels": 0,
+          "flops": 0,
+          "latches": 1,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        }
+      },
+      "inputs_sha256": "ed9ef5b2302a600174c47f85980e3d1ec9c18fe504218695be7f80ba16132b9b",
+      "paths": 1,
+      "reports_sha256": [
+        "24d733b4699f54f448fbde70de177797fbda0c9066211176f76abcb87d8f9b34",
+        "7d8ac0ea7a2ca2cb3a2b353e7ff61c41fe36971f4ada4aa750b24d47cc28e6f7"
+      ],
+      "samples_ns": [
+        [
+          152223982,
+          568877045
+        ],
+        [
+          227864489,
+          557797956
+        ],
+        [
+          148361494,
+          514176392
+        ],
+        [
+          175669988,
+          699403253
+        ],
+        [
+          171467573,
+          951918799
+        ],
+        [
+          327643480,
+          894949748
+        ],
+        [
+          304157880,
+          848179877
+        ]
+      ]
+    },
+    "mac": {
+      "args": [
+        "examples/mac/Mac2.xdl",
+        "--lib",
+        "examples/mac/Mac1.xdl",
+        "--lib",
+        "examples/mac/Mul8.xdl"
+      ],
+      "definitions": 3,
+      "estimate": {
+        "banks": 0,
+        "latch_bits": 0,
+        "read_ports": 0,
+        "read_register_bits": 0,
+        "register_bits": 96,
+        "reset_release_bits": 0,
+        "state_bits": 96,
+        "storage_bits": 0,
+        "synchronizer_bits": 0,
+        "write_ports": 0
+      },
+      "generic": {
+        "gates": {
+          "comb_cells": 818,
+          "comb_levels": 39,
+          "flops": 96,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "rtlil": {
+          "comb_cells": 1392,
+          "comb_levels": 39,
+          "flops": 96,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "sv": {
+          "comb_cells": 1380,
+          "comb_levels": 40,
+          "flops": 96,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "v": {
+          "comb_cells": 1389,
+          "comb_levels": 40,
+          "flops": 96,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        }
+      },
+      "inputs_sha256": "dae85cc13e0c17e8addbb9002b56bb57ef6f2ce72630b57dc792069e6d1ec5eb",
+      "paths": 5,
+      "reports_sha256": [
+        "3f1fa9302ecd2e947dad292bd185d1e08b03630deefba0d116ea4f1e70ce7525",
+        "33e46467399835d2247a5c6115edd7386d78bc8497ab2cd2f9d19370d6810c20"
+      ],
+      "samples_ns": [
+        [
+          460552308,
+          3265111244
+        ],
+        [
+          214379034,
+          3185554258
+        ],
+        [
+          308276178,
+          3345477909
+        ],
+        [
+          150106549,
+          2759054598
+        ],
+        [
+          153622897,
+          2781136384
+        ],
+        [
+          145353349,
+          2812489537
+        ],
+        [
+          151657099,
+          3401700078
+        ]
+      ]
+    },
+    "packages": {
+      "args": [
+        "experiments/stage14/xdl.toml"
+      ],
+      "definitions": 4,
+      "estimate": {
+        "banks": 0,
+        "latch_bits": 0,
+        "read_ports": 0,
+        "read_register_bits": 0,
+        "register_bits": 70,
+        "reset_release_bits": 0,
+        "state_bits": 70,
+        "storage_bits": 0,
+        "synchronizer_bits": 0,
+        "write_ports": 0
+      },
+      "generic": {
+        "gates": {
+          "comb_cells": 161,
+          "comb_levels": 16,
+          "flops": 70,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "rtlil": {
+          "comb_cells": 159,
+          "comb_levels": 16,
+          "flops": 70,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "sv": {
+          "comb_cells": 159,
+          "comb_levels": 16,
+          "flops": 70,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "v": {
+          "comb_cells": 159,
+          "comb_levels": 16,
+          "flops": 70,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        }
+      },
+      "inputs_sha256": "8979c0dd08f6b13a199082cc6afa5e5772d322d479b28ba39493a871ca58ee57",
+      "paths": 6,
+      "reports_sha256": [
+        "4c40d3d4e77e8a422f431371c52e36db9bf5ccf35f09d985252d3431a51298ad",
+        "1dc699c7de9ea2b6a95770c5e611fa0df4e2a2133cab4d858f6a73ec43886279"
+      ],
+      "samples_ns": [
+        [
+          465670974,
+          2692123905
+        ],
+        [
+          450837960,
+          2226414901
+        ],
+        [
+          370828245,
+          1915072849
+        ],
+        [
+          507622955,
+          1869100645
+        ],
+        [
+          599596961,
+          2740338228
+        ],
+        [
+          612360340,
+          2304146241
+        ],
+        [
+          334112609,
+          2117413093
+        ]
+      ]
+    },
+    "ram3": {
+      "args": [
+        "examples/storage/ram.xdl",
+        "-P",
+        "D=3"
+      ],
+      "definitions": 1,
+      "estimate": {
+        "banks": 1,
+        "latch_bits": 0,
+        "read_ports": 1,
+        "read_register_bits": 8,
+        "register_bits": 0,
+        "reset_release_bits": 0,
+        "state_bits": 32,
+        "storage_bits": 24,
+        "synchronizer_bits": 0,
+        "write_ports": 1
+      },
+      "generic": {
+        "gates": {
+          "comb_cells": 65,
+          "comb_levels": 5,
+          "flops": 32,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "rtlil": {
+          "comb_cells": 67,
+          "comb_levels": 5,
+          "flops": 32,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 24,
+          "write_ports": 1
+        },
+        "sv": {
+          "comb_cells": 67,
+          "comb_levels": 5,
+          "flops": 32,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 24,
+          "write_ports": 1
+        },
+        "v": {
+          "comb_cells": 67,
+          "comb_levels": 5,
+          "flops": 32,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 24,
+          "write_ports": 1
+        }
+      },
+      "inputs_sha256": "e0132c263c01d612543f5066a9a0e92f398f44eac83adeedb27dc05c46c13131",
+      "paths": 1,
+      "reports_sha256": [
+        "265615ab89abdc24e340056ef22a1f6119cf482827cbdbad1692d6dacf839847",
+        "5bd5fabace56f2a07ef7adde8353d205dbfb318848d25342aed6a4fe7a777615"
+      ],
+      "samples_ns": [
+        [
+          97342299,
+          563300602
+        ],
+        [
+          80909373,
+          476655335
+        ],
+        [
+          82246362,
+          533247639
+        ],
+        [
+          87074482,
+          495425987
+        ],
+        [
+          103789297,
+          529607718
+        ],
+        [
+          141374473,
+          782891436
+        ],
+        [
+          115265621,
+          816288985
+        ]
+      ]
+    },
+    "ram5": {
+      "args": [
+        "examples/storage/ram.xdl",
+        "-P",
+        "D=5"
+      ],
+      "definitions": 1,
+      "estimate": {
+        "banks": 1,
+        "latch_bits": 0,
+        "read_ports": 1,
+        "read_register_bits": 8,
+        "register_bits": 0,
+        "reset_release_bits": 0,
+        "state_bits": 48,
+        "storage_bits": 40,
+        "synchronizer_bits": 0,
+        "write_ports": 1
+      },
+      "generic": {
+        "gates": {
+          "comb_cells": 113,
+          "comb_levels": 7,
+          "flops": 48,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "rtlil": {
+          "comb_cells": 110,
+          "comb_levels": 8,
+          "flops": 48,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 40,
+          "write_ports": 1
+        },
+        "sv": {
+          "comb_cells": 110,
+          "comb_levels": 8,
+          "flops": 48,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 40,
+          "write_ports": 1
+        },
+        "v": {
+          "comb_cells": 110,
+          "comb_levels": 8,
+          "flops": 48,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 40,
+          "write_ports": 1
+        }
+      },
+      "inputs_sha256": "848662b8eed1d804b7ed03eb9b845d49f1292d7f28b7ccf40353d2cbdcc1ae79",
+      "paths": 1,
+      "reports_sha256": [
+        "89674d2cca2d0caa64ea478ba405b86a5011ea06a9f2a7eeea0ce97c9556a098",
+        "8aa5bfbbb5ab224dda2fe95d50a47690df44374fcd5ca695e6705778a9d40881"
+      ],
+      "samples_ns": [
+        [
+          215365314,
+          788673035
+        ],
+        [
+          101701238,
+          767637131
+        ],
+        [
+          122792305,
+          817390502
+        ],
+        [
+          250910564,
+          1504972502
+        ],
+        [
+          270489613,
+          873161884
+        ],
+        [
+          131748641,
+          759869215
+        ],
+        [
+          135382189,
+          732373891
+        ]
+      ]
+    },
+    "relay": {
+      "args": [
+        "examples/stage8c/Relay.xdl",
+        "--lib",
+        "examples/stage8c/Consumer.xdl",
+        "--lib",
+        "examples/stage8c/Producer.xdl",
+        "--lib",
+        "examples/storage/async_fifo.xdl"
+      ],
+      "definitions": 4,
+      "estimate": {
+        "banks": 1,
+        "latch_bits": 0,
+        "read_ports": 1,
+        "read_register_bits": 0,
+        "register_bits": 52,
+        "reset_release_bits": 4,
+        "state_bits": 104,
+        "storage_bits": 32,
+        "synchronizer_bits": 16,
+        "write_ports": 1
+      },
+      "generic": {
+        "gates": {
+          "comb_cells": 111,
+          "comb_levels": 14,
+          "flops": 102,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "rtlil": {
+          "comb_cells": 130,
+          "comb_levels": 15,
+          "flops": 102,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 32,
+          "write_ports": 1
+        },
+        "sv": {
+          "comb_cells": 130,
+          "comb_levels": 15,
+          "flops": 102,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 32,
+          "write_ports": 1
+        },
+        "v": {
+          "comb_cells": 130,
+          "comb_levels": 15,
+          "flops": 102,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 32,
+          "write_ports": 1
+        }
+      },
+      "inputs_sha256": "753da6783727e0c75208d454c69ccb10b7c2f924b3c1aa974e41ea3168098048",
+      "paths": 4,
+      "reports_sha256": [
+        "4ae99015e2eb0246117b9c5531e648837953b96cf1ffb66c643b4f55e91995f9",
+        "788c7253c0e89c6fa79665e618cebbe7dc1c7e89a4fa8b51b4687e0d40dabcf4"
+      ],
+      "samples_ns": [
+        [
+          278159395,
+          1232504687
+        ],
+        [
+          151050781,
+          1275570228
+        ],
+        [
+          152716697,
+          1220720464
+        ],
+        [
+          278103300,
+          1051499287
+        ],
+        [
+          153310280,
+          904090852
+        ],
+        [
+          136068878,
+          879661600
+        ],
+        [
+          176294159,
+          1145000419
+        ]
+      ]
+    },
+    "rig": {
+      "args": [
+        "experiments/hierarchy_probe/rig/xdl.toml"
+      ],
+      "definitions": 11,
+      "estimate": {
+        "banks": 0,
+        "latch_bits": 0,
+        "read_ports": 0,
+        "read_register_bits": 0,
+        "register_bits": 190,
+        "reset_release_bits": 0,
+        "state_bits": 190,
+        "storage_bits": 0,
+        "synchronizer_bits": 0,
+        "write_ports": 0
+      },
+      "generic": {
+        "gates": {
+          "comb_cells": 427,
+          "comb_levels": 15,
+          "flops": 190,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "rtlil": {
+          "comb_cells": 434,
+          "comb_levels": 14,
+          "flops": 190,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "sv": {
+          "comb_cells": 434,
+          "comb_levels": 14,
+          "flops": 190,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "v": {
+          "comb_cells": 434,
+          "comb_levels": 14,
+          "flops": 190,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        }
+      },
+      "inputs_sha256": "a9218939acb4eb78edae474f4adb0a99a38fbe57b04e2df59fbbd52eedb7b06c",
+      "paths": 25,
+      "reports_sha256": [
+        "22fa7b7a57605d5b4c761b9c219a9c7e760faa3e44bad3cbba33a7a00f3a8483",
+        "f246df1dac67a11c4316ddd4d7003f03f6fcf234e51fc86245f37f186b571c13"
+      ],
+      "samples_ns": [
+        [
+          256194850,
+          3371239810
+        ],
+        [
+          362949019,
+          4798607601
+        ],
+        [
+          439786172,
+          5320010523
+        ],
+        [
+          547289307,
+          5999599224
+        ],
+        [
+          466793009,
+          3866788858
+        ],
+        [
+          384213862,
+          3676554552
+        ],
+        [
+          381338447,
+          3531108788
+        ]
+      ]
+    },
+    "rom": {
+      "args": [
+        "examples/storage/rom.xdl",
+        "--image",
+        "CODE=examples/storage/rom.hex"
+      ],
+      "definitions": 1,
+      "estimate": {
+        "banks": 1,
+        "latch_bits": 0,
+        "read_ports": 1,
+        "read_register_bits": 0,
+        "register_bits": 0,
+        "reset_release_bits": 0,
+        "state_bits": 24,
+        "storage_bits": 24,
+        "synchronizer_bits": 0,
+        "write_ports": 0
+      },
+      "generic": {
+        "gates": {
+          "comb_cells": 3,
+          "comb_levels": 2,
+          "flops": 0,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "rtlil": {
+          "comb_cells": 7,
+          "comb_levels": 3,
+          "flops": 0,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 24,
+          "write_ports": 0
+        },
+        "sv": {
+          "comb_cells": 7,
+          "comb_levels": 3,
+          "flops": 0,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 24,
+          "write_ports": 0
+        },
+        "v": {
+          "comb_cells": 7,
+          "comb_levels": 3,
+          "flops": 0,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 1,
+          "storage_bits": 24,
+          "write_ports": 0
+        }
+      },
+      "inputs_sha256": "bc81b856b86386543ae1ce57fe10b178674157ed3367a7f72f4fdf03e4f7e27b",
+      "paths": 1,
+      "reports_sha256": [
+        "df05431883ea553153faa420f262bdeda98fa2b63f9087a0300dab79e98958dc",
+        "8bd97c056b2542ecdd4b06f8195ea12711567b89a0d724a0b3642b4453b7197d"
+      ],
+      "samples_ns": [
+        [
+          181830808,
+          610880844
+        ],
+        [
+          156787335,
+          460977266
+        ],
+        [
+          123273177,
+          683706459
+        ],
+        [
+          317784801,
+          921730190
+        ],
+        [
+          307202544,
+          1036350491
+        ],
+        [
+          220595799,
+          1080763020
+        ],
+        [
+          325388960,
+          637970357
+        ]
+      ]
+    },
+    "tile": {
+      "args": [
+        "examples/conv/TileQueue.xdl"
+      ],
+      "definitions": 1,
+      "estimate": {
+        "banks": 8,
+        "latch_bits": 0,
+        "read_ports": 8,
+        "read_register_bits": 0,
+        "register_bits": 14,
+        "reset_release_bits": 0,
+        "state_bits": 526,
+        "storage_bits": 512,
+        "synchronizer_bits": 0,
+        "write_ports": 8
+      },
+      "generic": {
+        "gates": {
+          "comb_cells": 694,
+          "comb_levels": 10,
+          "flops": 526,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 0,
+          "storage_bits": 0,
+          "write_ports": 0
+        },
+        "rtlil": {
+          "comb_cells": 702,
+          "comb_levels": 11,
+          "flops": 527,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 8,
+          "storage_bits": 512,
+          "write_ports": 8
+        },
+        "sv": {
+          "comb_cells": 702,
+          "comb_levels": 11,
+          "flops": 527,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 8,
+          "storage_bits": 512,
+          "write_ports": 8
+        },
+        "v": {
+          "comb_cells": 702,
+          "comb_levels": 11,
+          "flops": 527,
+          "latches": 0,
+          "multipliers": 0,
+          "read_ports": 8,
+          "storage_bits": 512,
+          "write_ports": 8
+        }
+      },
+      "inputs_sha256": "7de549dfae557919b3d3eddb5ac9315b752492d726174675e6e5a52499626142",
+      "paths": 1,
+      "reports_sha256": [
+        "67b735f998fcf3f41765e908fda0ab23b6b61b4057ae74269bc39ff6d504fb2a",
+        "e1baa131cc3741fa300f596119dc34bfeaee6c3d7055b221bb117c019f719a32"
+      ],
+      "samples_ns": [
+        [
+          403097497,
+          4544736502
+        ],
+        [
+          270030632,
+          3569790583
+        ],
+        [
+          278569044,
+          3555863319
+        ],
+        [
+          420606412,
+          2934889025
+        ],
+        [
+          531399791,
+          4507760837
+        ],
+        [
+          655230715,
+          3929977029
+        ],
+        [
+          371742871,
+          5108368465
+        ]
+      ]
+    }
+  },
+  "python": "3.14.4",
+  "tools": {
+    "compiler": {
+      "sha256": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+      "version": "xdl 0.6.0"
+    },
+    "yosys": {
+      "sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  }
+}
