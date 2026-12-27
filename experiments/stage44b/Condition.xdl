@@ -1,0 +1,3 @@
+module Condition(in s:bit, out q:uint[3]) {
+    drive q = (s ? 1 : 0) ? 7 : 2
+}
