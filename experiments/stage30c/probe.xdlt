@@ -1,0 +1,7 @@
+timing for Probe {
+    clock clk = 2ns
+    input req relative rising(clk) min 0.1ns max 0.2ns
+    output selected relative rising(clk) min -0.05ns max 0.15ns
+    output valid relative rising(clk) min -0.05ns max 0.15ns
+    output multiple relative rising(clk) min -0.05ns max 0.15ns
+}

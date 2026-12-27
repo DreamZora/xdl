@@ -1,0 +1,20 @@
+module Probe[W: pos = 65](
+    in clk: clock, in req: uint[W] @pipe,
+    out selected: uint[W] @pipe, out valid: bit @pipe, out multiple: bit @pipe
+) {
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg entry: uint[W]
+        reg picked: uint[W]
+        reg any_r: bit
+        reg many_r: bit
+        inst pick = XFirstOne[W = W](req = entry)
+        next entry = req
+        next picked = pick.selected
+        next any_r = pick.valid
+        next many_r = pick.multiple
+        drive selected = picked
+        drive valid = any_r
+        drive multiple = many_r
+    }
+}
