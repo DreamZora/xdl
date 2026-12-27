@@ -179,3 +179,134 @@ fn library_is_one_complete_declaration_with_at_least_one_export() {
         assert!(header(source).is_err(), "{source}");
     }
 }
+
+#[test]
+fn logical_imports_keep_full_keys_and_only_bind_local_names() {
+    let source = r#"import Trial
+        import common.math
+        import other.math as M
+        import Utilities as U
+        import Blocks from "lib/blocks.xdl"
+        module Top(in as:bit, out y:bit) {
+            inst a = math.Buffer(data=as)
+            inst b = M.Buffer(data=a.result)
+            drive y = b.result
+        }"#;
+    let Header::Module { name, imports } = header(source).unwrap() else {
+        panic!("expected module header")
+    };
+    assert_eq!(module_name(source).unwrap().at, name.at);
+    assert_eq!(imports.len(), 5);
+    for (import, (key, local)) in imports.iter().zip([
+        ("Trial", "Trial"),
+        ("common.math", "math"),
+        ("other.math", "M"),
+        ("Utilities", "U"),
+    ]) {
+        assert!(import.logical);
+        assert_eq!(import.path.text, key);
+        assert_eq!(import.name.text, local);
+        assert_eq!(token(source, import.path.at), key);
+        assert_eq!(token(source, import.name.at), local);
+    }
+    assert!(!imports[4].logical);
+    assert_eq!(imports[4].name.text, "Blocks");
+    let parsed = parse(source).unwrap();
+    assert_eq!(parsed.ports[0].name.text, "as");
+    let [Binding::Instance(a), Binding::Instance(b)] = &parsed.blocks[0].bindings[..] else {
+        panic!("expected both instances")
+    };
+    assert_eq!(a.module.text, "math.Buffer");
+    assert_eq!(b.module.text, "M.Buffer");
+    assert_eq!(parse_standalone(source).unwrap_err().code, "E_IMPORT");
+}
+
+#[test]
+fn logical_segments_and_aliases_are_contextual_and_can_span_lines() {
+    let src = "import a . b // first line\r\n . as\nimport other.thing as\n    import\nmodule as";
+    let Header::Module { name, imports } = header(src).unwrap() else {
+        panic!("expected module header")
+    };
+    assert_eq!(name.text, "as");
+    assert_eq!(imports[0].path.text, "a.b.as");
+    assert_eq!(token(src, imports[0].path.at), "a . b");
+    assert_eq!(imports[0].name.text, "as");
+    assert_eq!(imports[0].name.at.line, 2);
+    assert_eq!(imports[1].name.text, "import");
+    assert_eq!(imports[1].name.at.line, 4);
+}
+
+#[test]
+fn repeated_keys_and_local_name_collisions_point_to_the_second_occurrence() {
+    for (first, second, conflict) in [
+        ("a.math", "b.math", "math"),
+        ("a.math as M", "other as M", "M"),
+        ("a.math as A", "a.math as B", "a.math"),
+        ("Trial", "Trial as T", "Trial"),
+        ("Trial as T", "lib.T", "T"),
+        ("T from \"t.xdl\"", "other as T", "T"),
+        ("other as T", "T from \"t.xdl\"", "T"),
+    ] {
+        let src = format!("import {first}\nimport {second}\nmodule T(in x:bit) {{}}");
+        for err in [
+            header(&src).unwrap_err(),
+            module_name(&src).unwrap_err(),
+            parse(&src).unwrap_err(),
+        ] {
+            assert_eq!(err.code, "E_IMPORT", "{src}");
+            assert_eq!(err.at.line, 2, "{src}");
+            assert_eq!(token(&src, err.at), conflict, "{src}");
+        }
+    }
+}
+
+#[test]
+fn logical_imports_reject_malformed_names_and_path_aliases() {
+    for item in [
+        "",
+        ".a",
+        "a.",
+        "a..b",
+        "a.1x",
+        "a.bit",
+        "a/b",
+        "a.*",
+        "a.\"x\"",
+        "a as",
+        "a as 123",
+        "a as bit",
+        "a as x.y",
+        "a as x as y",
+        "a.b from \"a.xdl\"",
+        "a as A from \"a.xdl\"",
+        "a from \"a.xdl\" as A",
+    ] {
+        let src = format!("import {item}\nmodule Top(in x:bit) {{}}");
+        let err = header(&src).unwrap_err();
+        for other in [parse(&src).unwrap_err(), module_name(&src).unwrap_err()] {
+            assert_eq!((err.code, err.at), (other.code, other.at), "{item}");
+        }
+    }
+    let source = "import a.b\nmodule Top(in x:bit) { inst u = a.b.Buffer(data=x) }";
+    assert_eq!(parse(source).unwrap_err().code, "E_SYNTAX");
+}
+
+#[test]
+fn long_logical_imports_are_iterative_and_index_only_the_header() {
+    let key = format!("{}tail", "part.".repeat(16_384));
+    let mut source = format!("import {key}\n");
+    for n in 0..1_024 {
+        source.push_str(&format!("import other.unit{n} as Unit{n}\n"));
+    }
+    source.push_str("module Top(???");
+    let Header::Module { imports, .. } = header(&source).unwrap() else {
+        panic!("expected module header")
+    };
+    assert_eq!(imports.len(), 1_025);
+    assert_eq!(imports[0].path.text, key);
+    assert_eq!(imports[0].name.text, "tail");
+    assert_eq!(imports[0].name.at.column, 8 + 5 * 16_384);
+    assert_eq!(imports.last().unwrap().name.text, "Unit1023");
+    assert_eq!(module_name(&source).unwrap().text, "Top");
+    assert!(parse(&source).is_err());
+}

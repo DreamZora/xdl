@@ -427,13 +427,7 @@ impl<'a> Parser<'a> {
             } else {
                 let mut module = self.name()?;
                 if self.eat(".") {
-                    let member = self.name()?;
-                    // Spans cannot cross lines. Point at the qualifier for a split name.
-                    if module.at.line == member.at.line {
-                        module.at.end_column = member.at.end_column;
-                    }
-                    module.text.push('.');
-                    module.text.push_str(&member.text);
+                    module.append_segment(&self.name()?);
                 }
                 let params = if self.eat("[") {
                     self.arguments("]")?
@@ -573,6 +567,17 @@ impl<'a> Parser<'a> {
         };
         check_depth(at, height)?;
         Ok((Expr { at, kind }, height))
+    }
+}
+
+impl Name {
+    fn append_segment(&mut self, segment: &Self) {
+        // Spans cannot cross lines. Keep the first line of a split name.
+        if self.at.line == segment.at.line {
+            self.at.end_column = segment.at.end_column;
+        }
+        self.text.push('.');
+        self.text.push_str(&segment.text);
     }
 }
 

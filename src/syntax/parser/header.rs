@@ -36,15 +36,40 @@ impl Parser<'_> {
         let mut imports = Vec::new();
         let mut names = HashSet::new();
         let mut paths = HashSet::new();
+        let mut keys = HashSet::new();
         while self.eat("import") {
-            let name = self.name()?;
-            unique(&mut names, &name, "E_IMPORT")?;
-            let path = self.source_path("E_IMPORT")?;
-            unique(&mut paths, &path, "E_IMPORT")?;
+            let mut name = self.name()?;
+            let logical = self.here().text != "from";
+            let path = if logical {
+                let mut key = name.clone();
+                while self.eat(".") {
+                    name = self.name()?;
+                    key.append_segment(&name);
+                }
+                if self.eat("as") {
+                    name = self.name()?;
+                }
+                // A second alias cannot import the same logical key twice.
+                unique(&mut keys, &key, "E_IMPORT")?;
+                unique(&mut names, &name, "E_IMPORT")?;
+                key
+            } else {
+                unique(&mut names, &name, "E_IMPORT")?;
+                let path = self.source_path("E_IMPORT")?;
+                unique(&mut paths, &path, "E_IMPORT")?;
+                if self.here().text == "as" {
+                    return Err(Error::new(
+                        self.here().at,
+                        "E_IMPORT",
+                        "only logical imports support an alias",
+                    ));
+                }
+                path
+            };
             imports.push(Import {
                 name,
                 path,
-                logical: false,
+                logical,
             });
         }
         Ok(imports)
