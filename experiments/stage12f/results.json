@@ -1,0 +1,754 @@
+{
+  "batch": {
+    "coverage": {
+      "stream": {
+        "accepted": 294,
+        "bytes": {
+          "attempts": 92,
+          "bound": 2,
+          "breaks": 89,
+          "cancelled": 1,
+          "credited": 428,
+          "debited": 427,
+          "drains": 3,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 576,
+          "status": "observed",
+          "wait": 0
+        },
+        "completions": 101,
+        "delivered": 292,
+        "half_inactive": 943,
+        "held_cancelled": 1,
+        "resets": 2,
+        "stalled_last": 36,
+        "stalls": 147
+      }
+    },
+    "fault_inputs": "0c7535d4c6f08b3f4d279a26390fbb1efa9df82ec458ef54d5e2c205e45088d3",
+    "fault_samples": 685,
+    "faults": {
+      "capture": {
+        "file": "Batch.xdl",
+        "line": 23,
+        "pins": [
+          4,
+          "after",
+          "partial",
+          92,
+          0
+        ],
+        "stream": {
+          "key": [
+            4,
+            "after",
+            "partial",
+            92,
+            0
+          ],
+          "rule": "saved"
+        }
+      },
+      "early": {
+        "file": "Batch.xdl",
+        "line": 40,
+        "pins": [
+          16,
+          "after",
+          "done",
+          0,
+          1
+        ],
+        "stream": {
+          "key": [
+            16,
+            "after",
+            "done",
+            0,
+            1
+          ],
+          "rule": "pulse"
+        }
+      },
+      "ghost": {
+        "file": "Batch.xdl",
+        "line": 16,
+        "pins": [
+          1,
+          "after",
+          "done",
+          0,
+          1
+        ],
+        "stream": {
+          "key": [
+            1,
+            "after",
+            "done",
+            0,
+            1
+          ],
+          "rule": "pulse"
+        }
+      },
+      "leak": {
+        "file": "Batch.xdl",
+        "line": 49,
+        "pins": [
+          5,
+          "after",
+          "partial",
+          0,
+          92
+        ],
+        "stream": {
+          "key": [
+            5,
+            "after",
+            "partial",
+            0,
+            92
+          ],
+          "rule": "saved.inactive"
+        }
+      },
+      "padding": {
+        "file": "Batch.xdl",
+        "line": 28,
+        "pins": [
+          7,
+          "after",
+          "word_out",
+          1507420,
+          1572700
+        ],
+        "stream": {
+          "key": [
+            7,
+            "after",
+            "word_out",
+            1507420,
+            1572700
+          ],
+          "rule": "word"
+        }
+      },
+      "permit": {
+        "file": "Batch.xdl",
+        "line": 21,
+        "pins": [
+          2,
+          "before",
+          "part_ready",
+          0,
+          1
+        ],
+        "stream": {
+          "key": [
+            2,
+            "before",
+            "part_ready",
+            0,
+            1
+          ],
+          "rule": "capacity"
+        }
+      },
+      "tag": {
+        "file": "Batch.xdl",
+        "line": 46,
+        "pins": [
+          2,
+          "after",
+          "part_tag",
+          5,
+          4
+        ],
+        "stream": {
+          "key": [
+            2,
+            "after",
+            "part_tag",
+            5,
+            4
+          ],
+          "rule": "fragment"
+        }
+      },
+      "withdraw": {
+        "file": "Batch.xdl",
+        "line": 50,
+        "pins": [
+          5,
+          "after",
+          "valid_out",
+          1,
+          0
+        ],
+        "stream": {
+          "key": [
+            5,
+            "after",
+            "valid_out",
+            1,
+            0
+          ],
+          "rule": "word"
+        }
+      }
+    },
+    "inputs": "0c7535d4c6f08b3f4d279a26390fbb1efa9df82ec458ef54d5e2c205e45088d3",
+    "legacy": {
+      "pulse": {
+        "capture": [
+          4,
+          "after",
+          "partial",
+          92,
+          0
+        ],
+        "early": [
+          16,
+          "after",
+          "done",
+          0,
+          1
+        ],
+        "ghost": [
+          2,
+          "before",
+          "done",
+          0,
+          1
+        ],
+        "leak": null,
+        "padding": [
+          7,
+          "after",
+          "word_out",
+          1507420,
+          1572700
+        ],
+        "permit": [
+          2,
+          "after",
+          "part_ready",
+          0,
+          1
+        ],
+        "tag": [
+          2,
+          "after",
+          "part_tag",
+          5,
+          4
+        ],
+        "withdraw": [
+          5,
+          "after",
+          "valid_out",
+          1,
+          0
+        ]
+      },
+      "sticky_false_positive": [
+        9,
+        "after",
+        "done",
+        1,
+        0
+      ]
+    },
+    "prefix": {
+      "accepted_bytes": 428,
+      "accepted_words": 294,
+      "batches": 101,
+      "cancelled_words": 2,
+      "delivered_words": 292,
+      "discarded_half": 1,
+      "peak_words": 2,
+      "released_bytes": 427,
+      "triple": 143,
+      "unreleased_cancelled_bytes": 1
+    },
+    "prefix_status": {
+      "1": "untriggered",
+      "17": "cancelled",
+      "2": "pending",
+      "3": "premise_absent",
+      "9": "observed"
+    },
+    "samples": 685,
+    "sources": {
+      "Batch.xdl": "bb9713469a66c21cfe9fe1dba924dfdff4f5d0aaf97223fb30b8784a9496d3bb"
+    }
+  },
+  "compiler": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+  "conv": {
+    "coverage": {
+      "with_tiles": {
+        "accepted": 1506,
+        "completions": 3,
+        "delivered": 525,
+        "held_cancelled": 1,
+        "resets": 5,
+        "stalled_last": 18,
+        "stalls": 453,
+        "words": {
+          "attempts": 140,
+          "bound": 16,
+          "breaks": 86,
+          "cancelled": 16,
+          "credited": 541,
+          "debited": 525,
+          "drains": 54,
+          "peak_wait": 16,
+          "pending": 0,
+          "premise_absent": 453,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "write": {
+        "accepted": 1506,
+        "completions": 3,
+        "delivered": 525,
+        "held_cancelled": 1,
+        "resets": 5,
+        "stalled_last": 18,
+        "stalls": 453,
+        "words": {
+          "attempts": 140,
+          "bound": 16,
+          "breaks": 86,
+          "cancelled": 16,
+          "credited": 541,
+          "debited": 525,
+          "drains": 54,
+          "peak_wait": 16,
+          "pending": 0,
+          "premise_absent": 453,
+          "status": "observed",
+          "wait": 0
+        }
+      }
+    },
+    "fault_inputs": "fdc15368deb2ee1c6b944e501dd95678b64bb5c9fc4a102897b0ad2ba82cad7d",
+    "fault_samples": 2236,
+    "faults": {
+      "early_finish": {
+        "file": "Writeback.xdl",
+        "line": 38,
+        "pins": [
+          2224,
+          "after",
+          "finished",
+          0,
+          1
+        ],
+        "with_tiles": {
+          "key": [
+            2224,
+            "after",
+            "finished",
+            0,
+            1
+          ],
+          "rule": "sticky"
+        },
+        "write": {
+          "key": [
+            2224,
+            "after",
+            "finished",
+            0,
+            1
+          ],
+          "rule": "sticky"
+        }
+      },
+      "late_address": {
+        "file": "Writeback.xdl",
+        "line": 41,
+        "pins": [
+          2223,
+          "after",
+          "out_addr",
+          174,
+          175
+        ],
+        "with_tiles": {
+          "key": [
+            2223,
+            "after",
+            "out_addr",
+            174,
+            175
+          ],
+          "rule": "write"
+        },
+        "write": {
+          "key": [
+            2223,
+            "after",
+            "out_addr",
+            174,
+            175
+          ],
+          "rule": "write"
+        }
+      },
+      "no_reservation": {
+        "file": "Conv.xdl",
+        "line": 23,
+        "pins": [
+          226,
+          "after",
+          "ready_in",
+          0,
+          1
+        ],
+        "with_tiles": {
+          "key": [
+            226,
+            "after",
+            "ready_in",
+            0,
+            1
+          ],
+          "rule": "capacity"
+        },
+        "write": {
+          "key": [
+            226,
+            "after",
+            "ready_in",
+            0,
+            1
+          ],
+          "rule": "capacity"
+        }
+      },
+      "overwrite": {
+        "file": "Writeback.xdl",
+        "line": 33,
+        "pins": [
+          125,
+          "after",
+          "out_sum",
+          4294932415,
+          3448
+        ],
+        "with_tiles": {
+          "key": [
+            125,
+            "after",
+            "out_sum",
+            4294932415,
+            3448
+          ],
+          "rule": "hold"
+        },
+        "write": {
+          "key": [
+            125,
+            "after",
+            "out_sum",
+            4294932415,
+            3448
+          ],
+          "rule": "hold"
+        }
+      },
+      "tail_k": {
+        "file": "TileQueue.xdl",
+        "line": 51,
+        "pins": [
+          107,
+          "after",
+          "a_tile",
+          801280122417227169795929605172053172,
+          137711763709308542749117422091456693428
+        ],
+        "with_tiles": {
+          "key": [
+            107,
+            "after",
+            "a_tile",
+            801280122417227169795929605172053172,
+            137711763709308542749117422091456693428
+          ],
+          "rule": "operand"
+        },
+        "write": null
+      }
+    },
+    "inputs": "33788cf909b7fb863fa9d2075d75f728eb832f101ee6a865353d1c51f818d317",
+    "samples": 6770,
+    "sources": {
+      "Accumulate.xdl": "9824d5faf5efe5f36bab803890267a592dc30c494254750e4d89ccb506f40301",
+      "Array4.xdl": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+      "Controller4.xdl": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+      "Conv.xdl": "8f6249b40a2f13c89fc1dcbd555e71b46fe0fa400307888b3701a964ed582a7c",
+      "Input4.xdl": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+      "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+      "Pe.xdl": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+      "Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+      "Result4.xdl": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+      "TileQueue.xdl": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+      "TinyTpu.xdl": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+      "Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf"
+    }
+  },
+  "engine": "interpreter",
+  "irq": {
+    "coverage": {
+      "trap": {
+        "cancelled": 1,
+        "exceptions": 3,
+        "irq": 12,
+        "stalls": 24
+      }
+    },
+    "fault_inputs": "f7f28c3ea8429c7190d767753db460c6ace354ff941ea82a2571cd996d86e286",
+    "fault_samples": 767,
+    "faults": {
+      "offset": {
+        "file": "IrqCore32.xdl",
+        "legacy": {
+          "key": [
+            474,
+            "after",
+            "mtval",
+            7,
+            4
+          ],
+          "rule": "trap"
+        },
+        "line": 143,
+        "pins": [
+          474,
+          "after",
+          "mtval",
+          7,
+          4
+        ],
+        "trap": {
+          "key": [
+            474,
+            "after",
+            "mtval",
+            7,
+            4
+          ],
+          "rule": "saved"
+        }
+      },
+      "overlap": {
+        "file": "IrqCore32.xdl",
+        "legacy": {
+          "key": [
+            37,
+            "before",
+            "retire",
+            0,
+            1
+          ],
+          "rule": "exclusive"
+        },
+        "line": 162,
+        "pins": [
+          36,
+          "after",
+          "retire",
+          0,
+          1
+        ],
+        "trap": {
+          "key": [
+            36,
+            "after",
+            "retire",
+            0,
+            1
+          ],
+          "rule": "exclusive"
+        }
+      },
+      "swap": {
+        "file": "IrqCore32.xdl",
+        "legacy": {
+          "key": [
+            37,
+            "after",
+            "mcause",
+            2147483659,
+            0
+          ],
+          "rule": "trap"
+        },
+        "line": 184,
+        "pins": [
+          37,
+          "after",
+          "mcause",
+          2147483659,
+          0
+        ],
+        "trap": {
+          "key": [
+            37,
+            "after",
+            "mcause",
+            2147483659,
+            0
+          ],
+          "rule": "saved"
+        }
+      },
+      "withdraw": {
+        "file": "IrqCore32.xdl",
+        "legacy": {
+          "key": [
+            240,
+            "before",
+            "req_valid",
+            1,
+            0
+          ],
+          "rule": "hold"
+        },
+        "line": 51,
+        "pins": [
+          240,
+          "before",
+          "req_valid",
+          1,
+          0
+        ],
+        "trap": {
+          "key": [
+            240,
+            "before",
+            "req_valid",
+            1,
+            0
+          ],
+          "rule": "hold"
+        }
+      }
+    },
+    "inputs": "f7f28c3ea8429c7190d767753db460c6ace354ff941ea82a2571cd996d86e286",
+    "samples": 767,
+    "sources": {
+      "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+      "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+      "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+      "IrqCore32.xdl": "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06",
+      "IrqCsr.xdl": "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4",
+      "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+      "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+    }
+  },
+  "python": "3.14.4",
+  "ram": {
+    "coverage": {
+      "known": 215,
+      "partial": 10,
+      "unknown": 2
+    },
+    "faults": {
+      "flip": {
+        "bits": {
+          "changed": 1,
+          "gained": 0,
+          "key": [
+            3,
+            "after",
+            "q",
+            {
+              "known": 85,
+              "value": 85
+            },
+            {
+              "known": 85,
+              "value": 84
+            }
+          ],
+          "lost": 0,
+          "rule": "known"
+        },
+        "plain": [
+          8,
+          "after",
+          "q",
+          255,
+          254
+        ]
+      },
+      "gain": {
+        "bits": {
+          "changed": 0,
+          "gained": 2,
+          "key": [
+            3,
+            "after",
+            "q",
+            {
+              "known": 85,
+              "value": 85
+            },
+            {
+              "known": 87,
+              "value": 87
+            }
+          ],
+          "lost": 0,
+          "rule": "known"
+        },
+        "plain": [
+          9,
+          "after",
+          "q",
+          170,
+          168
+        ]
+      },
+      "lose": {
+        "bits": {
+          "changed": 0,
+          "gained": 0,
+          "key": [
+            3,
+            "after",
+            "q",
+            {
+              "known": 85,
+              "value": 85
+            },
+            {
+              "known": 84,
+              "value": 84
+            }
+          ],
+          "lost": 1,
+          "rule": "known"
+        },
+        "plain": [
+          8,
+          "after",
+          "q",
+          255,
+          null
+        ]
+      }
+    },
+    "inputs": "b0061274c098742c85454a1a67dafecb13f67003a1d62ec5c583427867e053af",
+    "samples": 114,
+    "sources": {
+      "Ram.xdl": "9d15b4a851f73c1e6b055f49a3360d2c473c195def33079cd64294e157a4cef1"
+    }
+  },
+  "version": "xdl 0.6.0"
+}

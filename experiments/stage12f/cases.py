@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from ..conv import faults, oracle, project
+from ..conv import faults, oracle
 from ..round1.monitor.__main__ import IRQ_FAULTS
 from ..round3.batches import oracle as batch
 from ..round3.batches.__main__ import monitor_test

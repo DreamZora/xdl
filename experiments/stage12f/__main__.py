@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 from xdl_tools.observe import Difference
 from ..baselines.runner import project
+from ..conv import project as conv
 from ..interrupts import local
 from ..round1.monitor.cases import IRQ, control
 from ..round2.monitor import runner
@@ -70,15 +71,19 @@ def batch_run(work, binary):
     rows = list(spec.frames())
     report, actual = replay(work, project(work, binary, spec), spec.OUTPUTS,
                             rows, rows, spec.FAULTS.items(), dict(stream=bindings.batches))
-    compare("batch prefix", spec.audit(actual), spec.audit(rows))
     report["prefix"] = spec.audit(actual)
+    compare("batch prefix", report["prefix"], spec.audit(rows))
+    report["prefix_status"] = {
+        str(n): bindings.batches(actual[:n], rows[:n])["bytes"]["status"]
+        for n in (1, 2, 3, 9, 17)
+    }
     report["legacy"] = cases.legacy(binary)
     return report
 
 
 def conv_run(work, binary):
     checks = dict(write=bindings.writeback, with_tiles=partial(bindings.writeback, tiles=True))
-    report, _ = replay(work, cases.project.materialize(work, binary), cases.project.OUTPUTS,
+    report, _ = replay(work, conv.materialize(work, binary), conv.OUTPUTS,
                        cases.conv_rows(False), cases.conv_rows(True), cases.conv_mutations(), checks)
     return report
 
@@ -130,6 +135,9 @@ def validate(report):
         compare("samples", group["samples"], samples)
         compare("fault inventory", set(group["faults"]), set(names))
     compare("trap", irq["coverage"]["trap"], dict(stalls=24, irq=12, exceptions=3, cancelled=1))
+    compare("finite prefixes", batch["prefix_status"],
+            {"1": "untriggered", "2": "pending", "3": "premise_absent",
+             "9": "observed", "17": "cancelled"})
     b = batch["coverage"]["stream"]
     c = conv["coverage"]["write"]
     compare("additional operands", conv["coverage"]["with_tiles"], c)
@@ -139,8 +147,8 @@ def validate(report):
     keys = "credited debited cancelled pending attempts breaks drains premise_absent peak_wait".split()
     compare("bytes", [b["bytes"][k] for k in keys], [428, 427, 1, 0, 92, 89, 3, 576, 1])
     compare("words", [c["words"][k] for k in keys], [541, 525, 16, 0, 140, 86, 54, 453, 16])
-    if not b["half_inactive"] or not all(ram["coverage"].values()):
-        raise ValueError("inactive payloads or known masks were never exercised")
+    compare("inactive half", b["half_inactive"], 943)
+    compare("known masks", ram["coverage"], dict(known=215, partial=10, unknown=2))
 
 
 def main():
