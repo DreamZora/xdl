@@ -439,8 +439,7 @@ impl<'a> Parser<'a> {
 
     fn bindings(&mut self, clocked: bool) -> Result<Vec<Binding>> {
         let mut bindings = vec![];
-        while matches!(self.here().text, "let" | "inst") || (clocked && self.here().text == "port")
-        {
+        while matches!(self.here().text, "let" | "inst" | "port") {
             let keyword = self.take();
             let name = self.binding_name(false)?;
             #[cfg(feature = "experimental-local-types")]
@@ -454,6 +453,15 @@ impl<'a> Parser<'a> {
             if keyword.text == "let" {
                 bindings.push(Binding::Let(name, self.expr()?));
             } else if keyword.text == "port" {
+                // Diagnose malformed declarations (including a local type
+                // annotation on a port) before checking the enclosing scope.
+                if !clocked {
+                    return Err(Error::new(
+                        keyword.at,
+                        "E_RAM",
+                        "expected a sync block for memory access, got port",
+                    ));
+                }
                 bindings.push(Binding::Read(self.read_port(name)?));
             } else {
                 let mut module = self.name()?;

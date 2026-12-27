@@ -112,6 +112,8 @@ fn control_and_data_types_remain_distinct() {
 
 #[test]
 fn unclocked_state_errors_point_to_the_statement_and_require_a_clock() {
+    // A malformed declaration itself still points to the illegal annotation.
+    reject("module T(in x:bit){ port y:bit = x }", "E_SYNTAX", ":");
     for (stmt, keyword, code) in [
         ("reg r:bit=0", "reg", "E_CLOCK"),
         ("next q = x", "next", "E_CLOCK"),
