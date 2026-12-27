@@ -65,6 +65,6 @@ sha256sum "$work/xdl.tar.gz"
 
 - R8 暂无板卡，按安排跳过。设备就绪后按[上板步骤](stage-r8-board.md)核对串口、GPIO 与重启。
 - 10b 缺 Vivado。需实际打开目标设计，确认时钟、约束对象、优先级和真实路径覆盖。现有 [OpenSTA](stage-24.md) 与 [Tcl 参数检查](stage-10.md)只覆盖各自范围。
-- [第四轮评审](stage-round4.md)没有独立真人作答。未参与设计的参与者可用时再收集首稿、耗时、失败与修复记录。
+- [第四轮评审](stage-round4.md)的真人组未测。第 29 阶段起暂不考虑，不影响后续工作的执行。
 
 既有 [vvp 崩溃](vvp-fault.md)仍缺首次异常写入的现场，继续保留[四态替代路径](vvp-allocator.md)和故障采集步骤。后续工程问题按[反馈表](feedback-results.md)继续登记。
