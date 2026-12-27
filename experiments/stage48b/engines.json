@@ -1,0 +1,125 @@
+{
+  "cpu": {
+    "direct": {
+      "fault": {
+        "diagnostic": [
+          141,
+          38
+        ],
+        "first_difference": [
+          95,
+          "after",
+          "rd_data",
+          2147483648,
+          0
+        ]
+      },
+      "samples": 8044,
+      "sources": {
+        "Alu32.xdl": "675cce01464c8432423d4e016c53121be940d50d650633146ebc74335a1cba04",
+        "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Imm32.xdl": "9702f99e5d7d0738672849b98ea8f9bb85ff3cc18427ea9f7208a2d3422a1c1c",
+        "Lane32.xdl": "987b80149cfb85eb15678c7db56bb8dafbe24bdb05835b00c7a187d41d59018a",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+      },
+      "vectors_sha256": "f1d17138a18ce8722564eb5d49518dad31c04c37a92d6700b2713e2aabdd6b43"
+    },
+    "explicit": {
+      "fault": {
+        "diagnostic": [
+          141,
+          38
+        ],
+        "first_difference": [
+          95,
+          "after",
+          "rd_data",
+          2147483648,
+          0
+        ]
+      },
+      "samples": 8044,
+      "sources": {
+        "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+      },
+      "vectors_sha256": "f1d17138a18ce8722564eb5d49518dad31c04c37a92d6700b2713e2aabdd6b43"
+    },
+    "shared": {
+      "fault": {
+        "diagnostic": [
+          141,
+          38
+        ],
+        "first_difference": [
+          95,
+          "after",
+          "rd_data",
+          2147483648,
+          0
+        ]
+      },
+      "samples": 8044,
+      "sources": {
+        "Alu32.xdl": "9eafdf787c32b0a5d15ad36b5aa0bd83e7f1f536fb17323ba80bf4b24b4e2999",
+        "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+        "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "Imm32.xdl": "9702f99e5d7d0738672849b98ea8f9bb85ff3cc18427ea9f7208a2d3422a1c1c",
+        "Lane32.xdl": "987b80149cfb85eb15678c7db56bb8dafbe24bdb05835b00c7a187d41d59018a",
+        "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+      },
+      "vectors_sha256": "f1d17138a18ce8722564eb5d49518dad31c04c37a92d6700b2713e2aabdd6b43"
+    }
+  },
+  "dsp": {
+    "direct": {
+      "fault": {
+        "diagnostic": [
+          57,
+          23
+        ],
+        "first_difference": [
+          7,
+          "after",
+          "dbg_x",
+          1047779,
+          785635
+        ]
+      },
+      "samples": 5245,
+      "sources": {
+        "Cordic.xdl": "44d6d7c8748993dbf5a03c72a5e57d738dd7c589daf44d676c742598d050df33",
+        "CordicShift.xdl": "f4034bbdef0e4bbfbd9a969d5f8f4bf0a1d307c229b2854268bc00b637666fec"
+      },
+      "vectors_sha256": "370efa4ab7ef4eeb2e3f626acf8d51ef9bea45afd12001cd08856c77c303c571"
+    },
+    "explicit": {
+      "fault": {
+        "diagnostic": [
+          55,
+          23
+        ],
+        "first_difference": [
+          7,
+          "after",
+          "dbg_x",
+          1047779,
+          785635
+        ]
+      },
+      "samples": 5245,
+      "sources": {
+        "Cordic.xdl": "a7670a109995864a4426b64a93697adf83becc1c1e43aec6afab6fe47610e12b",
+        "CordicShift.xdl": "1e9b9917ab1f8cffb3a0082bcf5e81d67531da7b8bc495c1125db6170c469bda"
+      },
+      "vectors_sha256": "370efa4ab7ef4eeb2e3f626acf8d51ef9bea45afd12001cd08856c77c303c571"
+    }
+  },
+  "interpreter": "a385123bc86a7e56efa8045a7105b8eb898cd3746271d74be6eba70ebc1110d4",
+  "orc": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449"
+}
