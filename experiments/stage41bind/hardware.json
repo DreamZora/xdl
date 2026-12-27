@@ -1,0 +1,355 @@
+{
+  "bench": "4c540949782c66924422035df0a5872f9d9e357cfd8dd0de3e940d0a5eff63f7",
+  "cases": {
+    "3": {
+      "events": "5c64b9f14e380a6197da6e443ce1395a0a5b346ff1038d42235aa3a2abedc493",
+      "formats": {
+        "gates": {
+          "after": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "before": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "counts": {
+            "comb_cells": 486,
+            "comb_levels": 24,
+            "flops": 86,
+            "histogram": {
+              "$_AND_": 94,
+              "$_MUX_": 137,
+              "$_NOT_": 22,
+              "$_OR_": 35,
+              "$_SDFFE_PP0P_": 86,
+              "$_XOR_": 198
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "f248891e6bcf2724f0998217764694bbee20e5e5cbd1d94ba6e3bab8909b55c7",
+          "output": "41edb5f5dcc2a1f1b5a5d8e18812ec7977a9afba69d6458017aea3ebb43b5601",
+          "raw_bits": {
+            "FixedPipe": 86,
+            "Mul8": 0
+          }
+        },
+        "rtlil": {
+          "after": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "before": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "counts": {
+            "comb_cells": 696,
+            "comb_levels": 31,
+            "flops": 86,
+            "histogram": {
+              "$_AND_": 243,
+              "$_MUX_": 114,
+              "$_NOT_": 25,
+              "$_OR_": 119,
+              "$_SDFFE_PP0P_": 86,
+              "$_XOR_": 195
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "68b41aab9ab7f1c3d73c1e90b71560efbde9c4390bde9ac17edc9d6a6efc6b06",
+          "output": "15c95d868128311f9793d0629457f10ccb7bdcc8ddc13a6d4788c7486ee67786",
+          "raw_bits": {
+            "FixedPipe": 86,
+            "Mul8": 0
+          }
+        },
+        "sv": {
+          "after": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "before": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "counts": {
+            "comb_cells": 696,
+            "comb_levels": 31,
+            "flops": 86,
+            "histogram": {
+              "$_AND_": 243,
+              "$_MUX_": 114,
+              "$_NOT_": 25,
+              "$_OR_": 119,
+              "$_SDFFE_PP0P_": 86,
+              "$_XOR_": 195
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "66b3178fd603511f9bdeca069099a324a8a577455caf0940a2f9612b593927da",
+          "output": "b5651055f7af165e5f6a804c287b5d1a625efa47df99693a3bebdce299abf3a7",
+          "raw_bits": {
+            "FixedPipe": 86,
+            "Mul8": 0
+          }
+        },
+        "v": {
+          "after": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "before": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "counts": {
+            "comb_cells": 696,
+            "comb_levels": 31,
+            "flops": 86,
+            "histogram": {
+              "$_AND_": 243,
+              "$_MUX_": 114,
+              "$_NOT_": 25,
+              "$_OR_": 119,
+              "$_SDFFE_PP0P_": 86,
+              "$_XOR_": 195
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "f5d0a8414fa79ea84b401d5880a81ea5245176b61112cb53d79ecad5b1b6d5bf",
+          "output": "3a99501bead9bbb320e88f1a28e2f6f2fd0b1c6122cb6e34910fac6ca2a8e85e",
+          "raw_bits": {
+            "FixedPipe": 86,
+            "Mul8": 0
+          }
+        }
+      },
+      "lock": "b12259fd3e5ba7d2a1125ec3ac24bbe9b2ee92d6d338fd3bca2ba7996f5e6db1",
+      "netmap": "4db8559765010413c8223b90a3fc48580d7cf5211c962add2664f70a11f127e8",
+      "parameters": {
+        "STAGES": 3
+      },
+      "samples": 8753,
+      "sources": {
+        "FixedPipe.xdl": "f0e31e0e01e9a7e2660640e6262ec838a276cd8bdea9a2d44e3070040400da85",
+        "mul/Mul8.xdl": "153b3503ac5d9c8ecfe426c179ac5f5ee7bc224e277039171d6e500aac58a907"
+      }
+    },
+    "4": {
+      "events": "0bbb641087f5dc0dceb4477fc8b3799c2740e0e1db7034c53fb8319f3f575f61",
+      "formats": {
+        "gates": {
+          "after": "dc9d6d0631342a0d479d703cd75fb35b5767712b2514c003d0f770d298ae7500",
+          "before": "dc9d6d0631342a0d479d703cd75fb35b5767712b2514c003d0f770d298ae7500",
+          "counts": {
+            "comb_cells": 488,
+            "comb_levels": 21,
+            "flops": 135,
+            "histogram": {
+              "$_AND_": 94,
+              "$_MUX_": 137,
+              "$_NOT_": 23,
+              "$_OR_": 36,
+              "$_SDFFE_PP0P_": 135,
+              "$_XOR_": 198
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "35dc09d0ccfc61f06f5292c2aef67a1fb502807c8841ea8f7d1390a85be2de03",
+          "output": "075f1c72cf6612154844295a82f665db1adc1b05658bfc200a768ead41e9341b",
+          "raw_bits": {
+            "FixedPipe": 119,
+            "Mul8": 16
+          }
+        },
+        "rtlil": {
+          "after": "dc9d6d0631342a0d479d703cd75fb35b5767712b2514c003d0f770d298ae7500",
+          "before": "dc9d6d0631342a0d479d703cd75fb35b5767712b2514c003d0f770d298ae7500",
+          "counts": {
+            "comb_cells": 698,
+            "comb_levels": 23,
+            "flops": 135,
+            "histogram": {
+              "$_AND_": 243,
+              "$_MUX_": 114,
+              "$_NOT_": 26,
+              "$_OR_": 120,
+              "$_SDFFE_PP0P_": 135,
+              "$_XOR_": 195
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "e5a05a7f4691224478713b0ebd46cb5bdea67138ffb9fc746e680dd3bdb91bd9",
+          "output": "1f36e384c5c101ce56826415f4719e359108133bc0ee0b5bdaba414498497b6e",
+          "raw_bits": {
+            "FixedPipe": 119,
+            "Mul8": 16
+          }
+        },
+        "sv": {
+          "after": "dc9d6d0631342a0d479d703cd75fb35b5767712b2514c003d0f770d298ae7500",
+          "before": "dc9d6d0631342a0d479d703cd75fb35b5767712b2514c003d0f770d298ae7500",
+          "counts": {
+            "comb_cells": 698,
+            "comb_levels": 23,
+            "flops": 135,
+            "histogram": {
+              "$_AND_": 243,
+              "$_MUX_": 114,
+              "$_NOT_": 26,
+              "$_OR_": 120,
+              "$_SDFFE_PP0P_": 135,
+              "$_XOR_": 195
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "24c077f33fa187752b83809780d3647b353f842510863fb17273c5682628b6e9",
+          "output": "f61a6d15886ef14513e84fa49ac4bbff5b9922532b419aa9767374248dd3f35a",
+          "raw_bits": {
+            "FixedPipe": 119,
+            "Mul8": 16
+          }
+        },
+        "v": {
+          "after": "dc9d6d0631342a0d479d703cd75fb35b5767712b2514c003d0f770d298ae7500",
+          "before": "dc9d6d0631342a0d479d703cd75fb35b5767712b2514c003d0f770d298ae7500",
+          "counts": {
+            "comb_cells": 698,
+            "comb_levels": 23,
+            "flops": 135,
+            "histogram": {
+              "$_AND_": 243,
+              "$_MUX_": 114,
+              "$_NOT_": 26,
+              "$_OR_": 120,
+              "$_SDFFE_PP0P_": 135,
+              "$_XOR_": 195
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "947689d573113a9417ea3728f126b34679c8f5c5ed7ef68a48efe046c2cb2511",
+          "output": "12835bee0e9ecbdce6208552c58f0da9fed67ddb76d26c0ab193eceffed53ad7",
+          "raw_bits": {
+            "FixedPipe": 119,
+            "Mul8": 16
+          }
+        }
+      },
+      "lock": "e247e9c6286e4f6ddbd88c9bab7dfdc4c28bac9b55f04cddb71c23011889858b",
+      "netmap": "03dbb86262d1913ac80f01515194f7db7db80c10d8372d3158a75daeeb5ab3c1",
+      "parameters": {
+        "STAGES": 4
+      },
+      "samples": 8753,
+      "sources": {
+        "FixedPipe.xdl": "d884401cb0a85c13a0886702e9a6bf60426e03c71f954f7cdbe73e2d15c03866",
+        "mul/Mul8.xdl": "6038fc0621f1437140895c15900ec22fc1e7ac82a7d32647861591c4f8003b30"
+      }
+    },
+    "original": {
+      "events": "5c64b9f14e380a6197da6e443ce1395a0a5b346ff1038d42235aa3a2abedc493",
+      "formats": {
+        "gates": {
+          "after": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "before": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "counts": {
+            "comb_cells": 486,
+            "comb_levels": 24,
+            "flops": 86,
+            "histogram": {
+              "$_AND_": 94,
+              "$_MUX_": 137,
+              "$_NOT_": 22,
+              "$_OR_": 35,
+              "$_SDFFE_PP0P_": 86,
+              "$_XOR_": 198
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "f87a11c6d32fbb4ffa3cffecbe7229edd7891c0670b7e3a0c16be46147d26458",
+          "output": "5907f8152386987f0e0758282b7d8832fdf756abed7c4ac8a6e0cf9e7b5218ed",
+          "raw_bits": {
+            "FixedPipe": 86,
+            "Mul8": 0
+          }
+        },
+        "rtlil": {
+          "after": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "before": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "counts": {
+            "comb_cells": 696,
+            "comb_levels": 31,
+            "flops": 86,
+            "histogram": {
+              "$_AND_": 243,
+              "$_MUX_": 114,
+              "$_NOT_": 25,
+              "$_OR_": 119,
+              "$_SDFFE_PP0P_": 86,
+              "$_XOR_": 195
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "1d2ba521247bd66344f5666640f134d2c934daeca69fedd72c728d87f5737622",
+          "output": "75749badeb90659761587a86c9ed08bde2b531c825fed475ce3e778da46768c1",
+          "raw_bits": {
+            "FixedPipe": 86,
+            "Mul8": 0
+          }
+        },
+        "sv": {
+          "after": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "before": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "counts": {
+            "comb_cells": 696,
+            "comb_levels": 31,
+            "flops": 86,
+            "histogram": {
+              "$_AND_": 243,
+              "$_MUX_": 114,
+              "$_NOT_": 25,
+              "$_OR_": 119,
+              "$_SDFFE_PP0P_": 86,
+              "$_XOR_": 195
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "bb0c791530c2ea5f1aa8b98dc3abff3219703994017848b7adefe638c7fcaf78",
+          "output": "8270d24a33b5e1bcfa4256286b6737a1fab05bcec5e6dd0fe7111cc55a427e5d",
+          "raw_bits": {
+            "FixedPipe": 86,
+            "Mul8": 0
+          }
+        },
+        "v": {
+          "after": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "before": "64917460d7f1d0bc46739678df8712cd31365f4113fd5e5295e8515990062932",
+          "counts": {
+            "comb_cells": 696,
+            "comb_levels": 31,
+            "flops": 86,
+            "histogram": {
+              "$_AND_": 243,
+              "$_MUX_": 114,
+              "$_NOT_": 25,
+              "$_OR_": 119,
+              "$_SDFFE_PP0P_": 86,
+              "$_XOR_": 195
+            },
+            "latches": 0,
+            "state_minus_estimate": 0
+          },
+          "mapped": "83b4e823fa841d45534c5e7b0b7e023e2816ba8b29323f10dd58d92803920985",
+          "output": "8e07a4a29127f7f699b7c079551c5381e657524de29eb0fa2d2ce7197449d0f2",
+          "raw_bits": {
+            "FixedPipe": 86,
+            "Mul8": 0
+          }
+        }
+      },
+      "lock": null,
+      "netmap": "b08b0d8cb8af44125bfe44b74bb6e956f9f78e71767ee9f7ea893f20ae202061",
+      "parameters": {},
+      "samples": 8753,
+      "sources": {
+        "FixedPipe.xdl": "d467a0d3ef489d853ce5d1750975701f79e3538a6088c391812190d35d1d49d4",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      }
+    }
+  },
+  "synth": "synth -flatten -top FixedPipe -noabc; check -assert; scc -expect 0; ",
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "xdl": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
