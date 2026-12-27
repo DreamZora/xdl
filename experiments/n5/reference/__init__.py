@@ -64,3 +64,9 @@ def conv(features: bytes, weights: bytes) -> bytes:
     for y, x, k, value in accumulators(features, weights):
         result[output_offset(y, x, k)] = int8(value) & 255
     return bytes(result)
+
+
+def stages(log, features: bytes, weights: bytes):
+    """Check intermediate transactions emitted by the N5 observation overlay."""
+    from .pipeline import stages as compare
+    return compare(log, features, weights)
