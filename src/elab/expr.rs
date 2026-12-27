@@ -109,7 +109,9 @@ impl Builder {
                 self.node(at, Type::Bit, Op::Not(id))
             }
             ExprKind::Mux(c, a, b) => {
-                let cond = self.expr(c, None)?;
+                // A nested select driving this pin has a bit destination,
+                // independent of the width (or lack of a hint) on the arms.
+                let cond = self.expr(c, Some(Type::Bit))?;
                 let cond = self.fit(cond, Type::Bit, at)?;
                 let yes = self.expr(a, hint)?;
                 let no = self.expr(b, hint)?;
