@@ -1,0 +1,26 @@
+// Signed W-bit data times a signed byte. All partial products are W+8 bits.
+module Mul8[W: pos = 8](in a: uint[W], in b: uint[8], out product: uint[W + 8]) {
+    let zero = b & 0
+    let sign_fill = bit_at(a, W - 1) ? zero -% 1 : zero
+    let x0 = cat(sign_fill, a)
+    let x1 = cat(slice(x0, W + 6, 0), slice(zero, 0, 0))
+    let x2 = cat(slice(x0, W + 5, 0), slice(zero, 1, 0))
+    let x3 = cat(slice(x0, W + 4, 0), slice(zero, 2, 0))
+    let x4 = cat(slice(x0, W + 3, 0), slice(zero, 3, 0))
+    let x5 = cat(slice(x0, W + 2, 0), slice(zero, 4, 0))
+    let x6 = cat(slice(x0, W + 1, 0), slice(zero, 5, 0))
+    let x7 = cat(slice(x0, W, 0), slice(zero, 6, 0))
+
+    let p0 = bit_at(b, 0) ? x0 : 0
+    let p1 = bit_at(b, 1) ? x1 : 0
+    let p2 = bit_at(b, 2) ? x2 : 0
+    let p3 = bit_at(b, 3) ? x3 : 0
+    let p4 = bit_at(b, 4) ? x4 : 0
+    let p5 = bit_at(b, 5) ? x5 : 0
+    let p6 = bit_at(b, 6) ? x6 : 0
+    let p7 = bit_at(b, 7) ? x7 : 0
+
+    let low_half = (p0 +% p1) +% (p2 +% p3)
+    let high_half = (p4 +% p5) +% (p6 -% p7)
+    drive product = low_half +% high_half
+}
