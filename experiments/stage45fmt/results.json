@@ -1,0 +1,100 @@
+{
+  "cases": {
+    "logical_project/workspace": {
+      "artifacts": {
+        "gates": "ae0c92e82d03bae3f4683aee7c9298a3d0da338341079f9e919c3b3127bb4791",
+        "ir": "4ffc769efa9485cf1cb37e9935f95dfec919ad4f0b77205eb9481bd686e839c9",
+        "rtlil": "039503c818a82dae13dc2ec63bc42cf2b91c471cc48e7666c53e43b4bb1cf70a",
+        "sv": "60f19cc52fe1d1cb8f1748bd25ab4ce510c04c0090f32077c535fd85eed9c2cf",
+        "timing": "51ea82409d1ad0dac32609725fe5759e8fa3a1e0b0cf6b8ea041985ec5d5f98a",
+        "v": "5638f595f61734ef9b5cf21661dc109625e2d1193e9f04d720a942a1432bd1f8"
+      },
+      "checked": 6,
+      "edits": {
+        "PipeAdd.xdl": {
+          "after": "bfb663e1477e712b4320047f5536915f24681e71b82e3f7c9eb863f3b80efe83",
+          "before": "9228b47e462932dfad039b3a57e385aea14f33244869a7a2e53d6dd316e911c6"
+        },
+        "io.xdlt": {
+          "after": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "before": "32f385b1283be7a41c9b8c8716753554ca36074464c9444b1e3d4f2dc5224ecf"
+        },
+        "lib/Leaf.xdl": {
+          "after": "f047f02b2d1ebf7c6a250af5d6fcda3db2959ac00e579eea8e19ce0fa6054054",
+          "before": "44c8ad1cb52f1b86f041905455f811e5f9d583525d06c939ddbd68dc131ddea0"
+        },
+        "lib/math.xdl": {
+          "after": "7a18a093e75fb0b94a45a204797715611725f855cc606ac6e0c7020c2e7e77ee",
+          "before": "8221729bb1ba2d295cf1e47fd3fb339e271cfaa0077bc5ca5f934cd6d287260c"
+        },
+        "low/Lower.xdl": {
+          "after": "37f678867217062197dba0027a81f325fd20e85e79b6362ca7ce71fe54da1be6",
+          "before": "f7737f1ba4ffbc926ac033eb90c0b74d6315d9ba99ef047adcf0986386c9c6e5"
+        },
+        "normal/Add.xdl": {
+          "after": "8b4b882f98338658d0e04459ff0e6a8162f517126b96cae44360de9c7ca37a83",
+          "before": "fcf328c3f2728c3da07b71a64813a66d322191b089bb2c5f536227773315762f"
+        }
+      },
+      "engine": "interpreter",
+      "events": 6,
+      "inputs": "2440fe97589ffafb837a065b84036feb1a162391a3d011796f9f1c45d4157155",
+      "stale": "E_LOCK",
+      "status": "ok",
+      "trace": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c"
+    },
+    "stage15": {
+      "artifacts": {
+        "gates": "af764c3475ee3264e2b898041f0ebd161aa649a95389cd2be59a8cf760cd6574",
+        "ir": "7aebec90e1af76494c402600f0387481ae450e8df82b2e39c61454062ef37582",
+        "rtlil": "5c95940cf7d3e1ce7f1eff2e5a0ec5bdc07992c7adac93d62300e81ae8edf3cd",
+        "sv": "4af727c77fbfead62c51ea64ed051d1e1429b4ff0fbf9dbc979f05ee474f17e1",
+        "timing": "c6d4236f77645835d24e6f6b54b01ea6b7b7f37c79bb8ced7c1ab7b8071cd881",
+        "v": "4af727c77fbfead62c51ea64ed051d1e1429b4ff0fbf9dbc979f05ee474f17e1"
+      },
+      "checked": 12,
+      "edits": {
+        "Ram.xdl": {
+          "after": "07a737d744dc734e0716601498d65c51169472c4045fbf52344db9ba27e5fb96",
+          "before": "b8ecccaa94b68d5138aea682fd5edd9cdd3d5a4a49cc980f48c088c2909b0957"
+        },
+        "ram.xdlt": {
+          "after": "b4305c40aa5ec71128fc48d3e7babe3ed0a0d644ebfe25752f5e3c17b6ff7e38",
+          "before": "23e47348c65b0780596c08cca4b7218ad14d8e98b9bdc88f05c5a7342a95f6a4"
+        }
+      },
+      "engine": "interpreter",
+      "events": 12,
+      "inputs": "803f8512d5bd9d802a147c3cb08880e35000f9fd75240f1f2d2541b997429106",
+      "status": "ok",
+      "trace": "347e995547abc7b907c5548100c0b104df786cbef70ab38936ff1e9c66a923af"
+    },
+    "stage39hold/project": {
+      "artifacts": {
+        "gates": "a783749c933637ab56f52416c10662532e449ff601430d3588f742a7082bd6a9",
+        "ir": "98eccabc840e1c33025670c922bd9b0924d5b833f31107dd588af4e592f20871",
+        "rtlil": "f2b9b23f3da43ac3aa188d47bcdf787928a4c961717ed47c978e72fde618ae2c",
+        "sv": "9df97c86e92db59a38e7af40073b6e6d3dbfde017c1ea174a26c0264c0f38d8f",
+        "timing": "f58b0d9aac43be3860ce635507d4d5e56e623f312b521a522b9a7b5ae042ad73",
+        "v": "b5fe01a915f2f54c84638d8cddde03a3d3b81a09a2814dc3e8e5807f8ad18239"
+      },
+      "checked": 4735,
+      "edits": {
+        "Crc8Byte.xdl": {
+          "after": "653b19c4fa84392ff41a600ea0f2237637e9bf15ad9be9d1036c8037e26f04b3",
+          "before": "f6aae2c401449f22296598d441e847242fd64ad2e0a085c7a8b49713b6edb914"
+        },
+        "Join.xdl": {
+          "after": "0b58469ba73ec2a3cb7b5b20916a40bff90e608cdca1de6c01344aba8d3f9dc5",
+          "before": "05abdbd3dde0e647da708c49accc3567d7eb1e0c5562607bf2e11d8616583ddb"
+        }
+      },
+      "engine": "interpreter",
+      "inputs": "64390eb2b1afe5e93968fb696e92128532277cf85cc3f285dc99e0084c699791",
+      "samples": 4735,
+      "status": "ok",
+      "trace": "6f7b4fd5e776aa5b862c2c7a491bbf7f9b46d493db95e27672cff0e165bba72a"
+    }
+  },
+  "compiler": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947"
+}
