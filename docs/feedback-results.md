@@ -42,4 +42,6 @@
 
 **[F26 逻辑导入](language-feedback.md#f26-逻辑导入与库身份)** 已接入默认编译器。[六个工程](stage-20a.md)核对 17,151 个样本，Clip 上移、下移都只改成员清单。调用处少 142 字节，另增 233 字节映射。[工程锁](logical-project.md)拒绝错绑及过期输入，[编辑器](logical-editor.md)能在未保存内容上定位错名和循环。[N5](stage-26-npu.md)移动索引后四种无注释输出不变，带注释来源更新，旧映射被拒绝。未实例化成员变化仍可能使所有依赖单元重建。
 
-已有编号出现新证据时更新原项。外部前提和后续顺序见[路线图](roadmap.md#第-20-至-28-阶段执行顺序)。
+**[F27 综合流程的可比性](language-feedback.md#f27-综合流程的可比性)** 已修复。[独立控制变量](stage-26-cpu.md)确认预写 Verilog 才会在本例引出字级 13 个、位级 2 个或门的差异。分别在 OPT_CLEAN 和 OPT_MERGE 观察到删除数不同。采用独立进程后，各布局四种输出的通用单元计数和触发器数分别相等。保留[原始混杂测量](../experiments/stage26cpu/prewrite.json)、[对照矩阵](../experiments/stage26cpu/synth-order.json)和[独立重跑](../experiments/stage26cpu/results.json)。结论限当前版本和输入。
+
+下一条新反馈从 F28 继续。已有编号出现新证据时更新原项。外部前提和后续顺序见[路线图](roadmap.md#第-20-至-28-阶段执行顺序)。

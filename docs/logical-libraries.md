@@ -46,6 +46,7 @@ target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bit
 
 - 每个模块在 `module` 前单独导入。简称不传给子模块，不能重名或隐藏循环。不提供通配导入、自动重导出或隐式搜索。
 - 两份索引均可声明 `library Math`，只要分别绑定到不同的键。例如 `left.math` 和 `right.math` 中的 `Cell` 生成 `left$math$$Cell` 和 `right$math$$Cell`。改简称不改变模块身份。切换实际映射必须重新核对来源。
+- 同一构建中，两个不同模块可以分别按相对路径和逻辑键引用同一索引。编译器只读一次，并以实际使用的逻辑键作为身份。同名库的识别与导入顺序无关。多包工程还需遵守[各包单独验锁的约束](logical-project.md)。
 - CLI 重复传 `--library KEY=PATH`，每个键只绑定一次。路径相对于工作目录，也可用绝对路径。两个实际使用的键不能指向同一索引。只加载可达的库，未用映射也受到输出覆盖保护。默认编译不读环境中的库路径或清单，不联网。
 - `--emit sources` 只检查声明头和导入关系，不能代替完整编译。逻辑库文件有 `key`，`bindings` 逐条列出 `source`、`line`、`column`、`key`、`local`、`path` 和 `library`。纯路径工程沿用原有报告格式。
 
