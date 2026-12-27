@@ -1,0 +1,6 @@
+{"inputs":{"rst":1,"ready_out":0,"read_en":0,"write_en":0,"mask":0,"data_in":0,"addr":1,"clk":0}}
+{"inputs":{"rst":1,"ready_out":0,"read_en":0,"write_en":0,"mask":0,"data_in":0,"addr":1,"clk":1}}
+{"inputs":{"rst":0,"ready_out":0,"read_en":0,"write_en":1,"mask":15,"data_in":255,"addr":1,"clk":0}}
+{"inputs":{"rst":0,"ready_out":0,"read_en":0,"write_en":1,"mask":15,"data_in":255,"addr":1,"clk":1}}
+{"inputs":{"rst":0,"ready_out":0,"read_en":1,"write_en":0,"mask":0,"data_in":0,"addr":1,"clk":0}}
+{"inputs":{"rst":0,"ready_out":0,"read_en":1,"write_en":0,"mask":0,"data_in":0,"addr":1,"clk":1}}

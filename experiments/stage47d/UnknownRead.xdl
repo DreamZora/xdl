@@ -1,0 +1,17 @@
+// No image. A partial first write must not initialize the other bits.
+module UnknownRead(
+    in clk: clock, in rst: bit, in ready_out: bit, in read_en: bit,
+    in write_en: bit, in mask: uint[8], in data_in: uint[8], in addr: uint[2],
+    out valid_out: bit, out data_out: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        ram cells: uint[8] depth 4
+        let can_read = !full | ready_out
+        port result = read_old(cells, addr, read_en & can_read)
+        write cells(addr, data_in, write_en, mask)
+        next full = can_read ? read_en : full
+        drive valid_out = full
+        drive data_out = result
+    }
+}
