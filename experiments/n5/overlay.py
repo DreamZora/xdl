@@ -166,3 +166,39 @@ N5Select read_{signal}_{bank}(.enable(sc2buf_{prefix}_rd_en{suffix}),
     .wa(wa), .we(we), .di(di));
 endmodule
 """)
+
+
+def fetch(out, folder):
+    """Switch CDMA address arithmetic and the CSC feature read decision."""
+    root = out/"vmod/nvdla"
+    for block, name, begin, stop, inst in [
+        ("cdma", "NV_NVDLA_CDMA_dc", "assign {mon_req_addr_grain_base_inc,",
+         "always @(posedge nvdla_core_clk", """N5ReadData data_position(
+    .start(is_first_running), .batch_end(is_req_batch_end), .channel_end(is_req_ch_end),
+    .atom_end(is_req_atm_end), .selection_end(is_req_atm_sel_end),
+    .origin(req_addr_ori), .grain(req_addr_grain_base), .batch(req_addr_batch_base),
+    .surface(req_addr_ch_base), .current(req_addr_base), .atom(req_atm_cnt),
+    .grain_step(grain_addr), .batch_step(reg2dp_batch_stride), .surface_step(reg2dp_surf_stride),
+    .next_grain(req_addr_grain_base_w), .next_batch(req_addr_batch_base_w),
+    .next_channel(req_addr_ch_base_w), .next_base(req_addr_base_w), .address(req_addr));"""),
+        ("cdma", "NV_NVDLA_CDMA_wt", "assign wt_req_addr_inc =", "assign wt_req_size_out_w =",
+         """N5ReadWeight weight_position(.active(wt_req_stage_vld_d2),
+    .base({reg2dp_weight_addr_high,reg2dp_weight_addr_low}), .previous(wt_req_addr_d2),
+    .address(wt_req_addr_w));"""),
+        ("csc", "NV_NVDLA_CSC_dl", "assign dat_req_addr_sum =", "assign {mon_dat_req_addr_minus1,",
+         """N5Feature feature_position(.start(layer_st), .dummy(dat_req_dummy_d1),
+    .valid(dat_req_valid_d1), .force_read(pixel_force_fetch_d1),
+    .banks(data_bank), .previous(dat_req_addr_last), .base(dat_req_base_d1),
+    .channels(c_bias_d1), .rows(h_bias_d1), .columns(w_bias_d1),
+    .fetch(sc2buf_dat_rd_en_w), .address(dat_req_addr_w));"""),
+    ]:
+        source = root/block/(name+".v")
+        text = source.read_text()
+        start = text.index("\n"+begin)+1
+        end = text.index("\n"+stop, start)
+        text = text[:start]+inst+text[end:]
+        if block == "csc":
+            text, n = re.subn(r"^assign sc2buf_dat_rd_en_w = .*?;", "", text, flags=re.M)
+            if n != 1:
+                raise ValueError("unexpected feature read driver")
+        (folder/source.name).write_text(NOTICE + text)

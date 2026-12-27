@@ -10,7 +10,7 @@ import sys
 from time import perf_counter_ns
 
 from . import ARCHIVE, CASE, REV, SOURCES
-from .overlay import create, extend, PARTS
+from .overlay import create, extend, fetch, PARTS
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,7 +22,7 @@ TRACE = BASE/"trace"
 BLOB = TRACE/"trace.bin"
 RTL = BASE/"xdl"
 XDL = ROOT/"target/release/xdl"
-RUNS = ("plain", "fpga_plain", "obs", "joined", "fpga", "fpga_joined", "extended")
+RUNS = ("plain", "fpga_plain", "obs", "joined", "fpga", "fpga_joined", "extended", "fetched")
 BLOCKS = dict(bank="N5Select", mask="N5Mask", dot="N5Dot", sum="N5Sum")
 
 
@@ -116,17 +116,20 @@ def run(label, jobs):
     if label.endswith("plain"):
         shutil.copyfile(driver/"nvdla.cpp", folder/"nvdla.cpp")
     else:
-        use_xdl = label.endswith("joined") or label == "extended"
+        use_xdl = label.endswith("joined") or label in ("extended", "fetched")
         create(OUT, folder, PARTS if use_xdl else ())
-        extra.extend(sorted(folder.glob("NV_NVDLA_*.v")))
         if use_xdl:
             names = list(BLOCKS.values())
-            if label == "extended":
+            if label in ("extended", "fetched"):
                 extend(OUT, folder)
                 names += ["N5Bank", "N5Partial", "N5Cursor"]
                 extra.extend(sorted(folder.glob("nv_ram_rws_*.v")))
+            if label == "fetched":
+                fetch(OUT, folder)
+                names += ["N5ReadData", "N5ReadWeight", "N5Feature"]
             emit(names)
             extra.extend(sorted(RTL/f"{name}.sv" for name in names))
+        extra.extend(sorted(folder.glob("NV_NVDLA_*.v")))
     if label.startswith("fpga"):
         extra.append(OUT/"vmod/rams/fpga/model/nv_ram_rws_16x272.v")
     libs = []
