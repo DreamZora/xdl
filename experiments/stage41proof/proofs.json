@@ -1,0 +1,325 @@
+{
+  "cases": {
+    "2-gates": {
+      "normal": {
+        "netlist": "e222ccae86605d6cd00bbe39875975b87e62531634fb426c9b7324e6d786b8ed",
+        "proved": 4,
+        "script": "bd577a0b05d1b988fda3a9b1a1b4681956b378ac6df08cf8a7a1b7aa17fc5a87",
+        "witnessed": 18
+      },
+      "payload": {
+        "counterexample": {
+          "next_q2": 0,
+          "q1": 0,
+          "q3": 9671406556917033397649407
+        },
+        "netlist": "738bbf7188e58f5efbf059dcd5446d27bca24198cac5b0791d76fad19d859d4d",
+        "script": "b1bfaca30888d29aae5a50f407dd34e89e40ab08457f20e90f00f7a61535df30"
+      },
+      "prefix": {
+        "counterexample": {
+          "active": 0,
+          "queued": 1
+        },
+        "netlist": "ce4c367f980328c790df95aa1fc15b714efeddf9e8eaf9889573d693a6a70d31",
+        "script": "a20074694d703cbc1c8d95d8762e09da0fb7a53091ae01e793b1065eee115e65"
+      }
+    },
+    "2-rtlil": {
+      "normal": {
+        "netlist": "bb913bc66b06d428b11376a5385e6fe982f8f983d890a9026dea2df7a198811c",
+        "proved": 4,
+        "script": "b01c811c010ce507bdcb7dcc67762f5feeea1f5ee8cfeef422bf397acac2f3a7",
+        "witnessed": 18
+      },
+      "payload": {
+        "counterexample": {
+          "next_q2": 0,
+          "q1": 0,
+          "q3": 9671406556917033397649407
+        },
+        "netlist": "7dda6812003373bd06c48ca3801345bb22c7cc42464462cb590c42d3fec25c14",
+        "script": "a184200f1d86d91880170aa6b4fc3c4e465499513aadb18414f40a85f04b193e"
+      },
+      "prefix": {
+        "counterexample": {
+          "active": 0,
+          "queued": 1
+        },
+        "netlist": "3ec0ea24de9f02d20e2eee2c29a37d2c7e3c315eab3297ca7c73a1ec80004840",
+        "script": "d19b07aa470affc8b555044c831fd0f016b57712084176ce5333e956e95972b8"
+      }
+    },
+    "3-gates": {
+      "normal": {
+        "netlist": "51e2a03b1c0b1e8328ee4eacc679aa36210d4a2b3708c7d8cf113bb3524596c3",
+        "proved": 4,
+        "script": "ae946320fcc241e9a0b3951af520216f8e4cc6fd6c586c8af9815ba6d9a5f8bc",
+        "witnessed": 18
+      },
+      "payload": {
+        "counterexample": {
+          "next_q2": 0,
+          "q1": 0,
+          "q3": 9671406556917033397649407
+        },
+        "netlist": "ac227d257ea4e4380369ae044d0d7db915a318a215b58184ddd4ed6241d34ab9",
+        "script": "642b458ee5823e2ef236bc680a41253ba39e9e28207bba324e5c924f568cf27a"
+      },
+      "prefix": {
+        "counterexample": {
+          "active": 0,
+          "queued": 1
+        },
+        "netlist": "f4c324c16e2cd22975a804fd61c4bd482c7449af29b3075dc4b766ddabb0c185",
+        "script": "7d93cbb11ceb9491aea8c2ff79ce0307b05187d671eb37c0ef33cd8181fde5f0"
+      }
+    },
+    "3-rtlil": {
+      "normal": {
+        "netlist": "c34b1b6b18a550e1a7a94a511a9cc53fcd8b41297180f4b59c782d6625e2669e",
+        "proved": 4,
+        "script": "e4f822c786514aa041be5f7f5dbc3c5e34e37bf098333199d25beb4ac4442481",
+        "witnessed": 18
+      },
+      "payload": {
+        "counterexample": {
+          "next_q2": 0,
+          "q1": 0,
+          "q3": 9671406556917033397649407
+        },
+        "netlist": "9eb3c37e1c001dea2c977112f7db1020e5ec318d113bd949558a8aea1a16800c",
+        "script": "a63e20aadf6b6fba6d099a2fd8974c49f6d4acf71075069e649a456df04de6a6"
+      },
+      "prefix": {
+        "counterexample": {
+          "active": 0,
+          "queued": 1
+        },
+        "netlist": "bc4f9b787896b1e9f87a1e45133d706aaa003f11cac303a9cfaca81410ea99e7",
+        "script": "51781ffc0092b2ca1f735af5096e3cde4c6622fb377baef0fbe4da55d63e2beb"
+      }
+    }
+  },
+  "checker": "2516a81ee7c9ccec7995b13aa722dab83f6e0106c808d7625553dbad362b9ec9",
+  "prior": "a69793188ac28bca7a483903c1f6e9b595be2f028a5ad28e847912aea50e508d",
+  "witnesses": [
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 0,
+      "offer": 1,
+      "queued": 0,
+      "ready_out": 0,
+      "returned": 0,
+      "rst": 0,
+      "take": 0
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 0,
+      "offer": 1,
+      "queued": 0,
+      "ready_out": 1,
+      "returned": 0,
+      "rst": 0,
+      "take": 0
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 1,
+      "offer": 1,
+      "queued": 0,
+      "ready_out": 0,
+      "returned": 1,
+      "rst": 0,
+      "take": 0
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 1,
+      "offer": 1,
+      "queued": 0,
+      "ready_out": 1,
+      "returned": 1,
+      "rst": 0,
+      "take": 1
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 1,
+      "offer": 1,
+      "queued": 1,
+      "ready_out": 0,
+      "returned": 0,
+      "rst": 0,
+      "take": 0
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 1,
+      "offer": 1,
+      "queued": 1,
+      "ready_out": 1,
+      "returned": 0,
+      "rst": 0,
+      "take": 1
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 2,
+      "offer": 1,
+      "queued": 1,
+      "ready_out": 0,
+      "returned": 1,
+      "rst": 0,
+      "take": 0
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 2,
+      "offer": 1,
+      "queued": 1,
+      "ready_out": 1,
+      "returned": 1,
+      "rst": 0,
+      "take": 1
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 2,
+      "offer": 1,
+      "queued": 2,
+      "ready_out": 0,
+      "returned": 0,
+      "rst": 0,
+      "take": 0
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 2,
+      "offer": 1,
+      "queued": 2,
+      "ready_out": 1,
+      "returned": 0,
+      "rst": 0,
+      "take": 1
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 3,
+      "offer": 1,
+      "queued": 2,
+      "ready_out": 0,
+      "returned": 1,
+      "rst": 0,
+      "take": 0
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 3,
+      "offer": 1,
+      "queued": 2,
+      "ready_out": 1,
+      "returned": 1,
+      "rst": 0,
+      "take": 1
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 3,
+      "offer": 1,
+      "queued": 3,
+      "ready_out": 0,
+      "returned": 0,
+      "rst": 0,
+      "take": 0
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 3,
+      "offer": 1,
+      "queued": 3,
+      "ready_out": 1,
+      "returned": 0,
+      "rst": 0,
+      "take": 1
+    },
+    {
+      "cancel": 0,
+      "enter": 0,
+      "legal": 1,
+      "occupied": 4,
+      "offer": 1,
+      "queued": 3,
+      "ready_out": 0,
+      "returned": 1,
+      "rst": 0,
+      "take": 0
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 4,
+      "offer": 1,
+      "queued": 3,
+      "ready_out": 1,
+      "returned": 1,
+      "rst": 0,
+      "take": 1
+    },
+    {
+      "cancel": 0,
+      "enter": 0,
+      "legal": 1,
+      "occupied": 4,
+      "offer": 1,
+      "queued": 4,
+      "ready_out": 0,
+      "returned": 0,
+      "rst": 0,
+      "take": 0
+    },
+    {
+      "cancel": 0,
+      "enter": 1,
+      "legal": 1,
+      "occupied": 4,
+      "offer": 1,
+      "queued": 4,
+      "ready_out": 1,
+      "returned": 0,
+      "rst": 0,
+      "take": 1
+    }
+  ],
+  "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+}
