@@ -1,0 +1,1751 @@
+{
+  "compiler": "a385123bc86a7e56efa8045a7105b8eb898cd3746271d74be6eba70ebc1110d4",
+  "cpu": {
+    "direct": {
+      "equivalent": [
+        "Alu32",
+        "Imm32",
+        "Lane32"
+      ],
+      "fault": {
+        "mapping": {
+          "children": 5,
+          "duplicates": {
+            "gates": 39,
+            "rtlil": 39
+          },
+          "generated": 39,
+          "locations": {
+            "gates": 19761,
+            "rtlil": 1975,
+            "sv": 579,
+            "v": 579
+          },
+          "registers": 38,
+          "sources": {
+            "Alu32.xdl": "5b0c53e0dd55ab25f2d992bbe71a6071bc2993d78f89b508a2bb80ced0b775ef",
+            "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+            "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+            "Imm32.xdl": "9702f99e5d7d0738672849b98ea8f9bb85ff3cc18427ea9f7208a2d3422a1c1c",
+            "Lane32.xdl": "987b80149cfb85eb15678c7db56bb8dafbe24bdb05835b00c7a187d41d59018a",
+            "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+          },
+          "state_bits": 1158
+        },
+        "outputs": {
+          "gates": {
+            "bytes": 2383273,
+            "comb_cells": 5119,
+            "comb_levels": 78,
+            "flops": 1158,
+            "histogram": {
+              "$_AND_": 631,
+              "$_MUX_": 3690,
+              "$_NOT_": 155,
+              "$_OR_": 389,
+              "$_SDFFE_PP0N_": 96,
+              "$_SDFFE_PP0P_": 1058,
+              "$_SDFFE_PP1N_": 1,
+              "$_SDFF_PP0_": 3,
+              "$_XOR_": 254
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "6c76fd0bc39dd45914b0d01405c901ef2f40ff843cace9b6286a89230bd93cda",
+            "state_minus_estimate": 0
+          },
+          "rtlil": {
+            "bytes": 222564,
+            "comb_cells": 5557,
+            "comb_levels": 63,
+            "flops": 1158,
+            "histogram": {
+              "$_AND_": 582,
+              "$_MUX_": 4034,
+              "$_NOT_": 186,
+              "$_OR_": 503,
+              "$_SDFFE_PP0N_": 95,
+              "$_SDFFE_PP0P_": 1059,
+              "$_SDFFE_PP1N_": 1,
+              "$_SDFF_PP0_": 3,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "57f01025e495aa9c11aed1a8de0ccbf3a04498b50dbc0fbef796b526085bac39",
+            "state_minus_estimate": 0
+          },
+          "sv": {
+            "bytes": 27532,
+            "comb_cells": 5561,
+            "comb_levels": 63,
+            "flops": 1163,
+            "histogram": {
+              "$_AND_": 596,
+              "$_DFF_P_": 8,
+              "$_MUX_": 4015,
+              "$_NOT_": 189,
+              "$_OR_": 509,
+              "$_SDFFE_PP0P_": 1154,
+              "$_SDFFE_PP1P_": 1,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "560835bf118187175151b7cf61b2296305ff05e806920940c86b8e0c4e6fb9d8",
+            "state_minus_estimate": 5
+          },
+          "v": {
+            "bytes": 43843,
+            "comb_cells": 5561,
+            "comb_levels": 63,
+            "flops": 1163,
+            "histogram": {
+              "$_AND_": 596,
+              "$_DFF_P_": 8,
+              "$_MUX_": 4015,
+              "$_NOT_": 189,
+              "$_OR_": 509,
+              "$_SDFFE_PP0P_": 1154,
+              "$_SDFFE_PP1P_": 1,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "5039211dd6afe441c76ec0549d5d935ec81c7a2370fe6309a138ae5716d8be19",
+            "state_minus_estimate": 5
+          }
+        },
+        "sim": {
+          "diagnostic": [
+            141,
+            38
+          ],
+          "first_difference": [
+            95,
+            "after",
+            "rd_data",
+            2147483648,
+            0
+          ]
+        }
+      },
+      "mapping": {
+        "children": 5,
+        "duplicates": {
+          "gates": 39,
+          "rtlil": 39
+        },
+        "generated": 39,
+        "locations": {
+          "gates": 19588,
+          "rtlil": 1970,
+          "sv": 579,
+          "v": 579
+        },
+        "registers": 38,
+        "sources": {
+          "Alu32.xdl": "675cce01464c8432423d4e016c53121be940d50d650633146ebc74335a1cba04",
+          "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "9702f99e5d7d0738672849b98ea8f9bb85ff3cc18427ea9f7208a2d3422a1c1c",
+          "Lane32.xdl": "987b80149cfb85eb15678c7db56bb8dafbe24bdb05835b00c7a187d41d59018a",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "state_bits": 1158
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 2364032,
+          "comb_cells": 5061,
+          "comb_levels": 78,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 631,
+            "$_MUX_": 3658,
+            "$_NOT_": 155,
+            "$_OR_": 363,
+            "$_SDFFE_PP0N_": 96,
+            "$_SDFFE_PP0P_": 1058,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 254
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "a9b3158f359e9634295549b1eca669c6f8de0f39842fd7e3ba56a38d222fb8e5",
+          "state_minus_estimate": 0
+        },
+        "rtlil": {
+          "bytes": 221859,
+          "comb_cells": 5499,
+          "comb_levels": 63,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 582,
+            "$_MUX_": 4002,
+            "$_NOT_": 186,
+            "$_OR_": 477,
+            "$_SDFFE_PP0N_": 95,
+            "$_SDFFE_PP0P_": 1059,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "25f02332436029105d12c143c67f377b9a1880d3ac1f20c8c93cc9712028a163",
+          "state_minus_estimate": 0
+        },
+        "sv": {
+          "bytes": 27522,
+          "comb_cells": 5503,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 596,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3983,
+            "$_NOT_": 189,
+            "$_OR_": 483,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "b2fcc5f2f3a69149f0a73a57c8ed5c10d8b789c8366a3253cf2d0b451065c516",
+          "state_minus_estimate": 5
+        },
+        "v": {
+          "bytes": 43778,
+          "comb_cells": 5503,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 596,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3983,
+            "$_NOT_": 189,
+            "$_OR_": 483,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "f976b888c4aa38dea1bc5e268d97b07484a48f2a92f33ab8fb1cb1bb4a3fa1e3",
+          "state_minus_estimate": 5
+        }
+      },
+      "parts": {
+        "Alu32": {
+          "samples": 4160,
+          "vectors_sha256": "ab560182c12718fc3cb06f048e79a1083471c65797f83c2218dc027e7874a48c"
+        },
+        "Imm32": {
+          "samples": 117,
+          "vectors_sha256": "5b8d12dd1062fa8581c01c833a8d8e854f6f058d51c96993d228a8b1b1236803"
+        },
+        "Lane32": {
+          "samples": 320,
+          "vectors_sha256": "11966d5ed61cc662549df9c015fc028d6a73c11873c9f69a61712c33cedfb484"
+        }
+      },
+      "sim": {
+        "samples": 8044,
+        "vectors_sha256": "f1d17138a18ce8722564eb5d49518dad31c04c37a92d6700b2713e2aabdd6b43"
+      },
+      "source": {
+        "Alu32": {
+          "lines": 16,
+          "operators": {
+            "bit_at": 0,
+            "cat": 0,
+            "repeat": 0,
+            "sar": 1,
+            "shl": 1,
+            "shr": 1,
+            "slice": 1
+          },
+          "tokens": 183
+        },
+        "Imm32": {
+          "lines": 18,
+          "operators": {
+            "bit_at": 4,
+            "cat": 12,
+            "repeat": 1,
+            "sar": 0,
+            "shl": 0,
+            "shr": 0,
+            "slice": 14
+          },
+          "tokens": 306
+        },
+        "Lane32": {
+          "lines": 21,
+          "operators": {
+            "bit_at": 3,
+            "cat": 3,
+            "repeat": 2,
+            "sar": 0,
+            "shl": 1,
+            "shr": 1,
+            "slice": 3
+          },
+          "tokens": 297
+        }
+      }
+    },
+    "explicit": {
+      "fault": {
+        "mapping": {
+          "children": 5,
+          "locations": {
+            "gates": 19078,
+            "rtlil": 1839,
+            "sv": 567,
+            "v": 713
+          },
+          "registers": 38,
+          "sources": {
+            "Alu32.xdl": "1583dd6b499652280429b1c836d9c95136a9bc43c7631c001a89c94e1debc251",
+            "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+            "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+            "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+            "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+            "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+          },
+          "state_bits": 1158
+        },
+        "outputs": {
+          "gates": {
+            "bytes": 2296572,
+            "comb_cells": 5023,
+            "comb_levels": 78,
+            "flops": 1158,
+            "histogram": {
+              "$_AND_": 666,
+              "$_MUX_": 3554,
+              "$_NOT_": 155,
+              "$_OR_": 394,
+              "$_SDFFE_PP0N_": 96,
+              "$_SDFFE_PP0P_": 1058,
+              "$_SDFFE_PP1N_": 1,
+              "$_SDFF_PP0_": 3,
+              "$_XOR_": 254
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "4157ce107eecc5055a52ad4306ca5bb0bc6b48b9d8bcef475fdb40029efffb75",
+            "state_minus_estimate": 0
+          },
+          "rtlil": {
+            "bytes": 210688,
+            "comb_cells": 5495,
+            "comb_levels": 63,
+            "flops": 1158,
+            "histogram": {
+              "$_AND_": 628,
+              "$_MUX_": 3926,
+              "$_NOT_": 186,
+              "$_OR_": 503,
+              "$_SDFFE_PP0N_": 95,
+              "$_SDFFE_PP0P_": 1059,
+              "$_SDFFE_PP1N_": 1,
+              "$_SDFF_PP0_": 3,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "8b8dffabedf4e52ebc096958a9a7b56b38908d6fce9568aa7c5797cf0f66c271",
+            "state_minus_estimate": 0
+          },
+          "sv": {
+            "bytes": 24777,
+            "comb_cells": 5499,
+            "comb_levels": 63,
+            "flops": 1163,
+            "histogram": {
+              "$_AND_": 642,
+              "$_DFF_P_": 8,
+              "$_MUX_": 3907,
+              "$_NOT_": 189,
+              "$_OR_": 509,
+              "$_SDFFE_PP0P_": 1154,
+              "$_SDFFE_PP1P_": 1,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "874f442618d481dd08e02d52a3a08a166935649fe1ecb2f3f17fcee835097fc8",
+            "state_minus_estimate": 5
+          },
+          "v": {
+            "bytes": 37106,
+            "comb_cells": 5499,
+            "comb_levels": 63,
+            "flops": 1163,
+            "histogram": {
+              "$_AND_": 642,
+              "$_DFF_P_": 8,
+              "$_MUX_": 3907,
+              "$_NOT_": 189,
+              "$_OR_": 509,
+              "$_SDFFE_PP0P_": 1154,
+              "$_SDFFE_PP1P_": 1,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "f84099e5de556afff346de50811229bc0a859a5c883c7bb895d95a71df190c50",
+            "state_minus_estimate": 5
+          }
+        },
+        "sim": {
+          "diagnostic": [
+            141,
+            38
+          ],
+          "first_difference": [
+            95,
+            "after",
+            "rd_data",
+            2147483648,
+            0
+          ]
+        }
+      },
+      "mapping": {
+        "children": 5,
+        "locations": {
+          "gates": 18822,
+          "rtlil": 1835,
+          "sv": 567,
+          "v": 713
+        },
+        "registers": 38,
+        "sources": {
+          "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+          "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+          "Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "state_bits": 1158
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 2267557,
+          "comb_cells": 4955,
+          "comb_levels": 78,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 632,
+            "$_MUX_": 3551,
+            "$_NOT_": 155,
+            "$_OR_": 363,
+            "$_SDFFE_PP0N_": 96,
+            "$_SDFFE_PP0P_": 1058,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 254
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "df835393381e4598be72a96396fb529b3756a9ea6c7eab0193df81f15ab9f969",
+          "state_minus_estimate": 0
+        },
+        "rtlil": {
+          "bytes": 210047,
+          "comb_cells": 5392,
+          "comb_levels": 63,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 583,
+            "$_MUX_": 3894,
+            "$_NOT_": 186,
+            "$_OR_": 477,
+            "$_SDFFE_PP0N_": 95,
+            "$_SDFFE_PP0P_": 1059,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "b1c60cdb855aa499cedfb61c520b03149977c480f5e7316d047044eb7b20fbe8",
+          "state_minus_estimate": 0
+        },
+        "sv": {
+          "bytes": 24752,
+          "comb_cells": 5396,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 597,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3875,
+            "$_NOT_": 189,
+            "$_OR_": 483,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "40b648055f7e96f9f218769b240856a8af6b423a7a1b42b57662e715c4660d1f",
+          "state_minus_estimate": 5
+        },
+        "v": {
+          "bytes": 37081,
+          "comb_cells": 5396,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 597,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3875,
+            "$_NOT_": 189,
+            "$_OR_": 483,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "815bfa9802874d44118f49ecf2267f00882839d6c64ea72ce79adfa687b93e87",
+          "state_minus_estimate": 5
+        }
+      },
+      "parts": {
+        "Alu32": {
+          "samples": 4160,
+          "vectors_sha256": "ab560182c12718fc3cb06f048e79a1083471c65797f83c2218dc027e7874a48c"
+        },
+        "Imm32": {
+          "samples": 117,
+          "vectors_sha256": "5b8d12dd1062fa8581c01c833a8d8e854f6f058d51c96993d228a8b1b1236803"
+        },
+        "Lane32": {
+          "samples": 320,
+          "vectors_sha256": "11966d5ed61cc662549df9c015fc028d6a73c11873c9f69a61712c33cedfb484"
+        }
+      },
+      "sim": {
+        "samples": 8044,
+        "vectors_sha256": "f1d17138a18ce8722564eb5d49518dad31c04c37a92d6700b2713e2aabdd6b43"
+      },
+      "source": {
+        "Alu32": {
+          "lines": 29,
+          "operators": {
+            "bit_at": 12,
+            "cat": 14,
+            "repeat": 0,
+            "sar": 0,
+            "shl": 0,
+            "shr": 0,
+            "slice": 14
+          },
+          "tokens": 481
+        },
+        "Imm32": {
+          "lines": 18,
+          "operators": {
+            "bit_at": 4,
+            "cat": 12,
+            "repeat": 0,
+            "sar": 0,
+            "shl": 0,
+            "shr": 0,
+            "slice": 14
+          },
+          "tokens": 305
+        },
+        "Lane32": {
+          "lines": 21,
+          "operators": {
+            "bit_at": 7,
+            "cat": 4,
+            "repeat": 0,
+            "sar": 0,
+            "shl": 0,
+            "shr": 0,
+            "slice": 10
+          },
+          "tokens": 379
+        }
+      }
+    },
+    "factored": {
+      "equivalent": [
+        "Alu32",
+        "Imm32",
+        "Lane32"
+      ],
+      "fault": {
+        "mapping": {
+          "children": 5,
+          "duplicates": {
+            "gates": 31,
+            "rtlil": 31
+          },
+          "generated": 31,
+          "locations": {
+            "gates": 19079,
+            "rtlil": 1913,
+            "sv": 563,
+            "v": 563
+          },
+          "registers": 38,
+          "sources": {
+            "Alu32.xdl": "74448d88d330e7d56e9267274e524bee01d79f312e9464cc345c3f2ce183430b",
+            "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+            "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+            "Imm32.xdl": "9702f99e5d7d0738672849b98ea8f9bb85ff3cc18427ea9f7208a2d3422a1c1c",
+            "Lane32.xdl": "d6b06f4f73aaed2ac9c8980ad05a69d52f715a9919b509c2e581bb315715acfe",
+            "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+          },
+          "state_bits": 1158
+        },
+        "outputs": {
+          "gates": {
+            "bytes": 2298992,
+            "comb_cells": 5013,
+            "comb_levels": 78,
+            "flops": 1158,
+            "histogram": {
+              "$_AND_": 632,
+              "$_MUX_": 3583,
+              "$_NOT_": 155,
+              "$_OR_": 389,
+              "$_SDFFE_PP0N_": 96,
+              "$_SDFFE_PP0P_": 1058,
+              "$_SDFFE_PP1N_": 1,
+              "$_SDFF_PP0_": 3,
+              "$_XOR_": 254
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "b30d803b4c7a56b17f8ec192c1deb4ae4cde86560ee8b82ed54d130faa0eacfa",
+            "state_minus_estimate": 0
+          },
+          "rtlil": {
+            "bytes": 216890,
+            "comb_cells": 5450,
+            "comb_levels": 63,
+            "flops": 1158,
+            "histogram": {
+              "$_AND_": 583,
+              "$_MUX_": 3926,
+              "$_NOT_": 186,
+              "$_OR_": 503,
+              "$_SDFFE_PP0N_": 95,
+              "$_SDFFE_PP0P_": 1059,
+              "$_SDFFE_PP1N_": 1,
+              "$_SDFF_PP0_": 3,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "4c54dd91f646550158020972435f4021e83a5221ee46f02f7a7f95f23caf2764",
+            "state_minus_estimate": 0
+          },
+          "sv": {
+            "bytes": 26667,
+            "comb_cells": 5454,
+            "comb_levels": 63,
+            "flops": 1163,
+            "histogram": {
+              "$_AND_": 597,
+              "$_DFF_P_": 8,
+              "$_MUX_": 3907,
+              "$_NOT_": 189,
+              "$_OR_": 509,
+              "$_SDFFE_PP0P_": 1154,
+              "$_SDFFE_PP1P_": 1,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "25ab71443b8383418e25e3b0c2ee826d058bc75a4308dc79c25eda3f910c35df",
+            "state_minus_estimate": 5
+          },
+          "v": {
+            "bytes": 41306,
+            "comb_cells": 5454,
+            "comb_levels": 63,
+            "flops": 1163,
+            "histogram": {
+              "$_AND_": 597,
+              "$_DFF_P_": 8,
+              "$_MUX_": 3907,
+              "$_NOT_": 189,
+              "$_OR_": 509,
+              "$_SDFFE_PP0P_": 1154,
+              "$_SDFFE_PP1P_": 1,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "f1db8d33135ae0f85ffc14809a16730aabd868fa6ca5d75b0479ee93f7428e3d",
+            "state_minus_estimate": 5
+          }
+        },
+        "sim": {
+          "diagnostic": [
+            141,
+            38
+          ],
+          "first_difference": [
+            95,
+            "after",
+            "rd_data",
+            2147483648,
+            0
+          ]
+        }
+      },
+      "mapping": {
+        "children": 5,
+        "duplicates": {
+          "gates": 31,
+          "rtlil": 31
+        },
+        "generated": 31,
+        "locations": {
+          "gates": 18906,
+          "rtlil": 1908,
+          "sv": 563,
+          "v": 563
+        },
+        "registers": 38,
+        "sources": {
+          "Alu32.xdl": "9eafdf787c32b0a5d15ad36b5aa0bd83e7f1f536fb17323ba80bf4b24b4e2999",
+          "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "9702f99e5d7d0738672849b98ea8f9bb85ff3cc18427ea9f7208a2d3422a1c1c",
+          "Lane32.xdl": "d6b06f4f73aaed2ac9c8980ad05a69d52f715a9919b509c2e581bb315715acfe",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "state_bits": 1158
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 2279721,
+          "comb_cells": 4955,
+          "comb_levels": 78,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 632,
+            "$_MUX_": 3551,
+            "$_NOT_": 155,
+            "$_OR_": 363,
+            "$_SDFFE_PP0N_": 96,
+            "$_SDFFE_PP0P_": 1058,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 254
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "a8b71fc3d6b8eb96b07568cfebd92d0bef1466176ac1b262bb29639293e645c0",
+          "state_minus_estimate": 0
+        },
+        "rtlil": {
+          "bytes": 216191,
+          "comb_cells": 5392,
+          "comb_levels": 63,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 583,
+            "$_MUX_": 3894,
+            "$_NOT_": 186,
+            "$_OR_": 477,
+            "$_SDFFE_PP0N_": 95,
+            "$_SDFFE_PP0P_": 1059,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "1c713c86b3341de85a5f1db12087aa3c2e97b7fe4ab331e38b1ea89a48c1137e",
+          "state_minus_estimate": 0
+        },
+        "sv": {
+          "bytes": 26657,
+          "comb_cells": 5396,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 597,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3875,
+            "$_NOT_": 189,
+            "$_OR_": 483,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "1edb3dd363a45dde986917970b42e523fe82f4923be950ea27187abdc0d47729",
+          "state_minus_estimate": 5
+        },
+        "v": {
+          "bytes": 41241,
+          "comb_cells": 5396,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 597,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3875,
+            "$_NOT_": 189,
+            "$_OR_": 483,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "a60cb60db43593e5558f7a993b37548928609481fb6b8f721a0d944afc8f4ae6",
+          "state_minus_estimate": 5
+        }
+      },
+      "parts": {
+        "Alu32": {
+          "samples": 4160,
+          "vectors_sha256": "ab560182c12718fc3cb06f048e79a1083471c65797f83c2218dc027e7874a48c"
+        },
+        "Imm32": {
+          "samples": 117,
+          "vectors_sha256": "5b8d12dd1062fa8581c01c833a8d8e854f6f058d51c96993d228a8b1b1236803"
+        },
+        "Lane32": {
+          "samples": 320,
+          "vectors_sha256": "11966d5ed61cc662549df9c015fc028d6a73c11873c9f69a61712c33cedfb484"
+        }
+      },
+      "sim": {
+        "samples": 8044,
+        "vectors_sha256": "f1d17138a18ce8722564eb5d49518dad31c04c37a92d6700b2713e2aabdd6b43"
+      },
+      "source": {
+        "Alu32": {
+          "lines": 17,
+          "operators": {
+            "bit_at": 1,
+            "cat": 1,
+            "repeat": 0,
+            "sar": 1,
+            "shl": 1,
+            "shr": 0,
+            "slice": 2
+          },
+          "tokens": 197
+        },
+        "Imm32": {
+          "lines": 18,
+          "operators": {
+            "bit_at": 4,
+            "cat": 12,
+            "repeat": 1,
+            "sar": 0,
+            "shl": 0,
+            "shr": 0,
+            "slice": 14
+          },
+          "tokens": 306
+        },
+        "Lane32": {
+          "lines": 20,
+          "operators": {
+            "bit_at": 5,
+            "cat": 3,
+            "repeat": 2,
+            "sar": 0,
+            "shl": 1,
+            "shr": 1,
+            "slice": 4
+          },
+          "tokens": 318
+        }
+      }
+    },
+    "shared": {
+      "equivalent": [
+        "Alu32",
+        "Imm32",
+        "Lane32"
+      ],
+      "fault": {
+        "mapping": {
+          "children": 5,
+          "duplicates": {
+            "gates": 35,
+            "rtlil": 35
+          },
+          "generated": 35,
+          "locations": {
+            "gates": 19362,
+            "rtlil": 1943,
+            "sv": 573,
+            "v": 573
+          },
+          "registers": 38,
+          "sources": {
+            "Alu32.xdl": "74448d88d330e7d56e9267274e524bee01d79f312e9464cc345c3f2ce183430b",
+            "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+            "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+            "Imm32.xdl": "9702f99e5d7d0738672849b98ea8f9bb85ff3cc18427ea9f7208a2d3422a1c1c",
+            "Lane32.xdl": "987b80149cfb85eb15678c7db56bb8dafbe24bdb05835b00c7a187d41d59018a",
+            "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+          },
+          "state_bits": 1158
+        },
+        "outputs": {
+          "gates": {
+            "bytes": 2334357,
+            "comb_cells": 5037,
+            "comb_levels": 78,
+            "flops": 1158,
+            "histogram": {
+              "$_AND_": 632,
+              "$_MUX_": 3607,
+              "$_NOT_": 155,
+              "$_OR_": 389,
+              "$_SDFFE_PP0N_": 96,
+              "$_SDFFE_PP0P_": 1058,
+              "$_SDFFE_PP1N_": 1,
+              "$_SDFF_PP0_": 3,
+              "$_XOR_": 254
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "7aa3f8d682ff0b9ad4d36225d8be4ec5c6f122e2b13016eb1474aef3ef483c87",
+            "state_minus_estimate": 0
+          },
+          "rtlil": {
+            "bytes": 219597,
+            "comb_cells": 5474,
+            "comb_levels": 63,
+            "flops": 1158,
+            "histogram": {
+              "$_AND_": 583,
+              "$_MUX_": 3950,
+              "$_NOT_": 186,
+              "$_OR_": 503,
+              "$_SDFFE_PP0N_": 95,
+              "$_SDFFE_PP0P_": 1059,
+              "$_SDFFE_PP1N_": 1,
+              "$_SDFF_PP0_": 3,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "4eda8f8479c67cacbab323d43a3de009fe75c5036c05b2dc9f283c13b95a55a8",
+            "state_minus_estimate": 0
+          },
+          "sv": {
+            "bytes": 27133,
+            "comb_cells": 5478,
+            "comb_levels": 63,
+            "flops": 1163,
+            "histogram": {
+              "$_AND_": 597,
+              "$_DFF_P_": 8,
+              "$_MUX_": 3931,
+              "$_NOT_": 189,
+              "$_OR_": 509,
+              "$_SDFFE_PP0P_": 1154,
+              "$_SDFFE_PP1P_": 1,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "9a5801eaa35e107f2b6a549ce5e956269e4f4c4ddf748e1689bd076b3c5f6fa3",
+            "state_minus_estimate": 5
+          },
+          "v": {
+            "bytes": 42581,
+            "comb_cells": 5478,
+            "comb_levels": 63,
+            "flops": 1163,
+            "histogram": {
+              "$_AND_": 597,
+              "$_DFF_P_": 8,
+              "$_MUX_": 3931,
+              "$_NOT_": 189,
+              "$_OR_": 509,
+              "$_SDFFE_PP0P_": 1154,
+              "$_SDFFE_PP1P_": 1,
+              "$_XOR_": 252
+            },
+            "latches": 0,
+            "mapped": 95,
+            "raw": 95,
+            "sha256": "cdf14d8a85382215fd43b342d7f3526a26b49f9d722eaa22dacae5eaa0f3943f",
+            "state_minus_estimate": 5
+          }
+        },
+        "sim": {
+          "diagnostic": [
+            141,
+            38
+          ],
+          "first_difference": [
+            95,
+            "after",
+            "rd_data",
+            2147483648,
+            0
+          ]
+        }
+      },
+      "mapping": {
+        "children": 5,
+        "duplicates": {
+          "gates": 35,
+          "rtlil": 35
+        },
+        "generated": 35,
+        "locations": {
+          "gates": 19189,
+          "rtlil": 1938,
+          "sv": 573,
+          "v": 573
+        },
+        "registers": 38,
+        "sources": {
+          "Alu32.xdl": "9eafdf787c32b0a5d15ad36b5aa0bd83e7f1f536fb17323ba80bf4b24b4e2999",
+          "Core32.xdl": "30523e005808dccf5ac4c620815a82e62659b96b032ec2a56f88849b468a9d78",
+          "Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+          "Imm32.xdl": "9702f99e5d7d0738672849b98ea8f9bb85ff3cc18427ea9f7208a2d3422a1c1c",
+          "Lane32.xdl": "987b80149cfb85eb15678c7db56bb8dafbe24bdb05835b00c7a187d41d59018a",
+          "RegFile.xdl": "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+        },
+        "state_bits": 1158
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 2315086,
+          "comb_cells": 4979,
+          "comb_levels": 78,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 632,
+            "$_MUX_": 3575,
+            "$_NOT_": 155,
+            "$_OR_": 363,
+            "$_SDFFE_PP0N_": 96,
+            "$_SDFFE_PP0P_": 1058,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 254
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "4f0aeb3066f760700f42973d1d371626b6d56071e2bc1584354a911ad9d0c668",
+          "state_minus_estimate": 0
+        },
+        "rtlil": {
+          "bytes": 218898,
+          "comb_cells": 5416,
+          "comb_levels": 63,
+          "flops": 1158,
+          "histogram": {
+            "$_AND_": 583,
+            "$_MUX_": 3918,
+            "$_NOT_": 186,
+            "$_OR_": 477,
+            "$_SDFFE_PP0N_": 95,
+            "$_SDFFE_PP0P_": 1059,
+            "$_SDFFE_PP1N_": 1,
+            "$_SDFF_PP0_": 3,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "37e90eb8cf4f0f1f336b9e6c79fb6a58b40ebb7f5dda0b545a044bf1d02f25b8",
+          "state_minus_estimate": 0
+        },
+        "sv": {
+          "bytes": 27123,
+          "comb_cells": 5420,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 597,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3899,
+            "$_NOT_": 189,
+            "$_OR_": 483,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "08f5eff843a95fbc0247e69e9171c9df30dd191243a0024e5ae7ff02486c5eba",
+          "state_minus_estimate": 5
+        },
+        "v": {
+          "bytes": 42516,
+          "comb_cells": 5420,
+          "comb_levels": 63,
+          "flops": 1163,
+          "histogram": {
+            "$_AND_": 597,
+            "$_DFF_P_": 8,
+            "$_MUX_": 3899,
+            "$_NOT_": 189,
+            "$_OR_": 483,
+            "$_SDFFE_PP0P_": 1154,
+            "$_SDFFE_PP1P_": 1,
+            "$_XOR_": 252
+          },
+          "latches": 0,
+          "mapped": 8044,
+          "raw": 8044,
+          "sha256": "204bfb9cc1a23f22ad70c8b03f124b83417f7242c5f323ca3ad2278b1565ed1f",
+          "state_minus_estimate": 5
+        }
+      },
+      "parts": {
+        "Alu32": {
+          "samples": 4160,
+          "vectors_sha256": "ab560182c12718fc3cb06f048e79a1083471c65797f83c2218dc027e7874a48c"
+        },
+        "Imm32": {
+          "samples": 117,
+          "vectors_sha256": "5b8d12dd1062fa8581c01c833a8d8e854f6f058d51c96993d228a8b1b1236803"
+        },
+        "Lane32": {
+          "samples": 320,
+          "vectors_sha256": "11966d5ed61cc662549df9c015fc028d6a73c11873c9f69a61712c33cedfb484"
+        }
+      },
+      "sim": {
+        "samples": 8044,
+        "vectors_sha256": "f1d17138a18ce8722564eb5d49518dad31c04c37a92d6700b2713e2aabdd6b43"
+      },
+      "source": {
+        "Alu32": {
+          "lines": 17,
+          "operators": {
+            "bit_at": 1,
+            "cat": 1,
+            "repeat": 0,
+            "sar": 1,
+            "shl": 1,
+            "shr": 0,
+            "slice": 2
+          },
+          "tokens": 197
+        },
+        "Imm32": {
+          "lines": 18,
+          "operators": {
+            "bit_at": 4,
+            "cat": 12,
+            "repeat": 1,
+            "sar": 0,
+            "shl": 0,
+            "shr": 0,
+            "slice": 14
+          },
+          "tokens": 306
+        },
+        "Lane32": {
+          "lines": 21,
+          "operators": {
+            "bit_at": 3,
+            "cat": 3,
+            "repeat": 2,
+            "sar": 0,
+            "shl": 1,
+            "shr": 1,
+            "slice": 3
+          },
+          "tokens": 297
+        }
+      }
+    }
+  },
+  "dsp": {
+    "direct": {
+      "equivalent": [
+        "CordicShift"
+      ],
+      "fault": {
+        "mapping": {
+          "children": 2,
+          "duplicates": {
+            "gates": 6,
+            "rtlil": 6
+          },
+          "generated": 6,
+          "locations": {
+            "gates": 3743,
+            "rtlil": 295,
+            "sv": 99,
+            "v": 99
+          },
+          "registers": 5,
+          "sources": {
+            "Cordic.xdl": "44d6d7c8748993dbf5a03c72a5e57d738dd7c589daf44d676c742598d050df33",
+            "CordicShift.xdl": "ebb4e7e573c04358cd5e5a0b49065c5082de947814e36f8cf5f45c5a20f2e394"
+          },
+          "state_bits": 74
+        },
+        "outputs": {
+          "gates": {
+            "bytes": 430678,
+            "comb_cells": 912,
+            "comb_levels": 34,
+            "flops": 74,
+            "histogram": {
+              "$_AND_": 45,
+              "$_MUX_": 492,
+              "$_NOT_": 87,
+              "$_OR_": 22,
+              "$_SDFFE_PP0P_": 72,
+              "$_SDFFE_PP1P_": 1,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 266
+            },
+            "latches": 0,
+            "mapped": 7,
+            "raw": 7,
+            "sha256": "70f90e7616a07b7801c80df2353b58f4716cbb8e55228fcfd686c863a7ce4c2c",
+            "state_minus_estimate": 0
+          },
+          "rtlil": {
+            "bytes": 31961,
+            "comb_cells": 1169,
+            "comb_levels": 30,
+            "flops": 74,
+            "histogram": {
+              "$_AND_": 322,
+              "$_MUX_": 418,
+              "$_NOT_": 105,
+              "$_OR_": 124,
+              "$_SDFFE_PP0P_": 72,
+              "$_SDFFE_PP1P_": 1,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 200
+            },
+            "latches": 0,
+            "mapped": 7,
+            "raw": 7,
+            "sha256": "4505ee97ec324ff98c7d9b40843fdbc2dbac39ca7d91ac53f85242c3c7f893d7",
+            "state_minus_estimate": 0
+          },
+          "sv": {
+            "bytes": 4785,
+            "comb_cells": 1169,
+            "comb_levels": 30,
+            "flops": 74,
+            "histogram": {
+              "$_AND_": 322,
+              "$_MUX_": 418,
+              "$_NOT_": 105,
+              "$_OR_": 124,
+              "$_SDFFE_PP0P_": 72,
+              "$_SDFFE_PP1P_": 1,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 200
+            },
+            "latches": 0,
+            "mapped": 7,
+            "raw": 7,
+            "sha256": "49cb6904174d1b00530a5c3964b447884baa444c6d6b2b74b85e62923a0bc804",
+            "state_minus_estimate": 0
+          },
+          "v": {
+            "bytes": 7563,
+            "comb_cells": 1169,
+            "comb_levels": 30,
+            "flops": 74,
+            "histogram": {
+              "$_AND_": 322,
+              "$_MUX_": 418,
+              "$_NOT_": 105,
+              "$_OR_": 124,
+              "$_SDFFE_PP0P_": 72,
+              "$_SDFFE_PP1P_": 1,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 200
+            },
+            "latches": 0,
+            "mapped": 7,
+            "raw": 7,
+            "sha256": "6dfbfcbba3c982216be8dc68b903ac2adb0179f3b773e2736ca1b9eef909a30a",
+            "state_minus_estimate": 0
+          }
+        },
+        "sim": {
+          "diagnostic": [
+            57,
+            23
+          ],
+          "first_difference": [
+            7,
+            "after",
+            "dbg_x",
+            1047779,
+            785635
+          ]
+        }
+      },
+      "mapping": {
+        "children": 2,
+        "duplicates": {
+          "gates": 11,
+          "rtlil": 11
+        },
+        "generated": 11,
+        "locations": {
+          "gates": 3760,
+          "rtlil": 312,
+          "sv": 109,
+          "v": 109
+        },
+        "registers": 5,
+        "sources": {
+          "Cordic.xdl": "44d6d7c8748993dbf5a03c72a5e57d738dd7c589daf44d676c742598d050df33",
+          "CordicShift.xdl": "f4034bbdef0e4bbfbd9a969d5f8f4bf0a1d307c229b2854268bc00b637666fec"
+        },
+        "state_bits": 74
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 432156,
+          "comb_cells": 903,
+          "comb_levels": 34,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 45,
+            "$_MUX_": 484,
+            "$_NOT_": 87,
+            "$_OR_": 22,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 265
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "f67b60765f74a0ab2bcd7ce55cf4aa1f86ec281db441580d46aca9362f4deeec",
+          "state_minus_estimate": 0
+        },
+        "rtlil": {
+          "bytes": 33355,
+          "comb_cells": 1161,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 410,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "d7b1db0937995a13653e94f8944eb489c5568c558af5aef83a5bf1ea79f3e268",
+          "state_minus_estimate": 0
+        },
+        "sv": {
+          "bytes": 5185,
+          "comb_cells": 1161,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 410,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "3894d035ed6e6a86d44b857ea47d08991de42cbca1f99ce9d93d552de5582c45",
+          "state_minus_estimate": 0
+        },
+        "v": {
+          "bytes": 8215,
+          "comb_cells": 1161,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 410,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "67f0e4c18bae9e1b2c907f2aad3bce4136056df5ff1b2d0d6aa77264099b574b",
+          "state_minus_estimate": 0
+        }
+      },
+      "sim": {
+        "samples": 5245,
+        "vectors_sha256": "370efa4ab7ef4eeb2e3f626acf8d51ef9bea45afd12001cd08856c77c303c571"
+      },
+      "source": {
+        "Cordic": {
+          "lines": 51,
+          "operators": {
+            "bit_at": 2,
+            "cat": 1,
+            "repeat": 1,
+            "sar": 0,
+            "shl": 1,
+            "shr": 1,
+            "slice": 6
+          },
+          "tokens": 592
+        },
+        "CordicShift": {
+          "lines": 3,
+          "operators": {
+            "bit_at": 0,
+            "cat": 0,
+            "repeat": 0,
+            "sar": 1,
+            "shl": 0,
+            "shr": 0,
+            "slice": 0
+          },
+          "tokens": 38
+        }
+      }
+    },
+    "explicit": {
+      "fault": {
+        "mapping": {
+          "children": 2,
+          "locations": {
+            "gates": 3515,
+            "rtlil": 290,
+            "sv": 109,
+            "v": 136
+          },
+          "registers": 5,
+          "sources": {
+            "Cordic.xdl": "a7670a109995864a4426b64a93697adf83becc1c1e43aec6afab6fe47610e12b",
+            "CordicShift.xdl": "17cdfe7c41c4659cfbe41b73fa96121c926cd17e0887b7cda4ad6cee9a3b7184"
+          },
+          "state_bits": 74
+        },
+        "outputs": {
+          "gates": {
+            "bytes": 405396,
+            "comb_cells": 912,
+            "comb_levels": 34,
+            "flops": 74,
+            "histogram": {
+              "$_AND_": 45,
+              "$_MUX_": 492,
+              "$_NOT_": 87,
+              "$_OR_": 22,
+              "$_SDFFE_PP0P_": 72,
+              "$_SDFFE_PP1P_": 1,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 266
+            },
+            "latches": 0,
+            "mapped": 7,
+            "raw": 7,
+            "sha256": "3e593b8d19ba36d34f9055b637c6970c9d5c9a198161578f843a21659942b519",
+            "state_minus_estimate": 0
+          },
+          "rtlil": {
+            "bytes": 31333,
+            "comb_cells": 1169,
+            "comb_levels": 30,
+            "flops": 74,
+            "histogram": {
+              "$_AND_": 322,
+              "$_MUX_": 418,
+              "$_NOT_": 105,
+              "$_OR_": 124,
+              "$_SDFFE_PP0P_": 72,
+              "$_SDFFE_PP1P_": 1,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 200
+            },
+            "latches": 0,
+            "mapped": 7,
+            "raw": 7,
+            "sha256": "c332f4a8e9d2caafd8571b4a610bbb3ad642d13a3b402ed0f9bf2dbc5da5bd92",
+            "state_minus_estimate": 0
+          },
+          "sv": {
+            "bytes": 4558,
+            "comb_cells": 1169,
+            "comb_levels": 30,
+            "flops": 74,
+            "histogram": {
+              "$_AND_": 322,
+              "$_MUX_": 418,
+              "$_NOT_": 105,
+              "$_OR_": 124,
+              "$_SDFFE_PP0P_": 72,
+              "$_SDFFE_PP1P_": 1,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 200
+            },
+            "latches": 0,
+            "mapped": 7,
+            "raw": 7,
+            "sha256": "4c5cc9105ebd9f97c2d616049e20602533a8cdbe36d6a2a17e855558cbaedefa",
+            "state_minus_estimate": 0
+          },
+          "v": {
+            "bytes": 6865,
+            "comb_cells": 1169,
+            "comb_levels": 30,
+            "flops": 74,
+            "histogram": {
+              "$_AND_": 322,
+              "$_MUX_": 418,
+              "$_NOT_": 105,
+              "$_OR_": 124,
+              "$_SDFFE_PP0P_": 72,
+              "$_SDFFE_PP1P_": 1,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 200
+            },
+            "latches": 0,
+            "mapped": 7,
+            "raw": 7,
+            "sha256": "9258eb23b5cbe52a982a68d3cf97fb078936d5847146bbf8ad289052fa39b758",
+            "state_minus_estimate": 0
+          }
+        },
+        "sim": {
+          "diagnostic": [
+            55,
+            23
+          ],
+          "first_difference": [
+            7,
+            "after",
+            "dbg_x",
+            1047779,
+            785635
+          ]
+        }
+      },
+      "mapping": {
+        "children": 2,
+        "locations": {
+          "gates": 3512,
+          "rtlil": 288,
+          "sv": 109,
+          "v": 136
+        },
+        "registers": 5,
+        "sources": {
+          "Cordic.xdl": "a7670a109995864a4426b64a93697adf83becc1c1e43aec6afab6fe47610e12b",
+          "CordicShift.xdl": "1e9b9917ab1f8cffb3a0082bcf5e81d67531da7b8bc495c1125db6170c469bda"
+        },
+        "state_bits": 74
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 405088,
+          "comb_cells": 903,
+          "comb_levels": 34,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 45,
+            "$_MUX_": 484,
+            "$_NOT_": 87,
+            "$_OR_": 22,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 265
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "ef8c81ca06707fadb187551fb439d0d677295a6dbe9d4a2be076c15622f20016",
+          "state_minus_estimate": 0
+        },
+        "rtlil": {
+          "bytes": 31002,
+          "comb_cells": 1161,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 410,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "57f27f44550f0787bb2425a01cf899e3ad3df9862482ef4487281a18947abfd1",
+          "state_minus_estimate": 0
+        },
+        "sv": {
+          "bytes": 4549,
+          "comb_cells": 1161,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 410,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "70ae0298a585fb38712c99172b17f66717ba2e9fc051e7907f42ee9b0958c76b",
+          "state_minus_estimate": 0
+        },
+        "v": {
+          "bytes": 6856,
+          "comb_cells": 1161,
+          "comb_levels": 30,
+          "flops": 74,
+          "histogram": {
+            "$_AND_": 322,
+            "$_MUX_": 410,
+            "$_NOT_": 105,
+            "$_OR_": 124,
+            "$_SDFFE_PP0P_": 72,
+            "$_SDFFE_PP1P_": 1,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 200
+          },
+          "latches": 0,
+          "mapped": 5245,
+          "raw": 5245,
+          "sha256": "30b5d9517144cdd8d28297f8d7b08d787dc3dce75bb71e28159215aebbf5fa6e",
+          "state_minus_estimate": 0
+        }
+      },
+      "sim": {
+        "samples": 5245,
+        "vectors_sha256": "370efa4ab7ef4eeb2e3f626acf8d51ef9bea45afd12001cd08856c77c303c571"
+      },
+      "source": {
+        "Cordic": {
+          "lines": 50,
+          "operators": {
+            "bit_at": 1,
+            "cat": 2,
+            "repeat": 0,
+            "sar": 0,
+            "shl": 0,
+            "shr": 0,
+            "slice": 9
+          },
+          "tokens": 594
+        },
+        "CordicShift": {
+          "lines": 10,
+          "operators": {
+            "bit_at": 5,
+            "cat": 7,
+            "repeat": 0,
+            "sar": 0,
+            "shl": 0,
+            "shr": 0,
+            "slice": 4
+          },
+          "tokens": 165
+        }
+      }
+    }
+  },
+  "probes": {
+    "repeat": {
+      "samples": 2048,
+      "vectors_sha256": "ef1c098998faf618e9d8f99f475caa988d053944a430d39f59672d496750858e"
+    },
+    "sar": {
+      "samples": 2048,
+      "vectors_sha256": "81010b0aeea7d541e6aee73c427a56ab8ffc2f296b64d7e780adb04a002db056"
+    },
+    "shl": {
+      "samples": 2048,
+      "vectors_sha256": "6c8e2522b507b3544cc684e083efd5be58b612b6c8cf29753fc259d4306f3947"
+    },
+    "shr": {
+      "samples": 2048,
+      "vectors_sha256": "c63b458855f4a6959a788538ec14fe1224aa19abf7a2b5918d115ad23cb5e78c"
+    }
+  },
+  "tools": {
+    "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "ld.lld-21": "Ubuntu LLD 21.1.8 (compatible with GNU linkers)",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
