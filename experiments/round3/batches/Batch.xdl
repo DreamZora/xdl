@@ -1,0 +1,54 @@
+module Batch(
+    in clk: clock, in rst: bit, in valid_in: bit, in word_in: uint[21],
+    in permit: bit, in ready_out: bit,
+    out ready_in: bit, out part_valid: bit, out part_ready: bit,
+    out part_byte: uint[8], out part_tag: uint[3], out part_last: bit,
+    out half: bit, out partial: uint[8], out valid_out: bit,
+    out word_out: uint[21], out done: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg pending: bit = 0
+        reg slot: uint[21] = 0
+        reg holding: bit = 0
+        reg saved: uint[8] = 0
+        reg full: bit = 0
+        reg stored: uint[21] = 0
+        reg retired: bit = 0
+
+        let room = !full | ready_out
+        let single = bit_at(slot, 16)
+        let final_byte = pending & (holding | single)
+        let can_move = permit & (!final_byte | room)
+        let transfer = pending & can_move
+        let capture = transfer & !final_byte
+        let available = !pending | (transfer & final_byte)
+        let incoming = valid_in & available
+        let octet = holding ? slice(slot, 15, 8) : slice(slot, 7, 0)
+
+        let high_byte = single ? 0 : octet
+        let low_byte = holding ? saved : octet
+        let merged = cat(slice(slot, 20, 16), cat(high_byte, low_byte))
+        let offer = final_byte & permit
+        let last_batch = full & bit_at(stored, 17)
+
+        next pending = available ? valid_in : pending
+        next slot = incoming ? word_in : slot
+        next holding = transfer ? !final_byte : holding
+        next saved = capture ? octet : saved
+        next full = room ? offer : full
+        next stored = (offer & room) ? merged : stored
+        next retired = last_batch & ready_out
+
+        drive ready_in = available
+        drive part_valid = pending
+        drive part_ready = can_move
+        drive part_byte = pending ? octet : 0
+        drive part_tag = pending ? slice(slot, 20, 18) : 0
+        drive part_last = final_byte
+        drive half = holding
+        drive partial = holding ? saved : 0
+        drive valid_out = full
+        drive word_out = full ? stored : 0
+        drive done = retired
+    }
+}
