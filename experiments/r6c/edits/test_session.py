@@ -19,6 +19,17 @@ class TestSession(unittest.TestCase):
             self.assertEqual(expected({path: "new"}, {path: "old"}, design), modules | {"DmaSoc"})
         self.assertEqual(expected({"vectors.jsonl": "new"}, {"vectors.jsonl": "old"}, design), set())
 
+    def test_same_hardware_delivery(self):
+        here = Path(__file__).parent
+        edits = json.loads((here / "results.json").read_text())
+        hardware = json.loads((here.parent / "hardware/results.json").read_text())
+        for name, result in edits["projects"].items():
+            inputs = hardware["inputs"][name]
+            for key in ("samples", "collisions", "ram_sha256", "vectors_sha256"):
+                self.assertEqual(result[key], inputs[key])
+            for target in ("v", "sv"):
+                self.assertEqual(result["outputs"][target], hardware["projects"][name][target]["sha256"])
+
     def test_inputs_and_recovery(self):
         archive = json.loads(Path(__file__).with_name("results.json").read_text())
         self.assertEqual(set(ORDER), set(archive["projects"]))
@@ -64,6 +75,10 @@ class TestSession(unittest.TestCase):
             self.assertEqual(counts["register_bits"], 2270 if core == "pipe" else 2301)
             self.assertEqual(archive["faults"][core+"/quiet"]["mutated_sha256"],
                              archive["faults"][core+"/race"]["mutated_sha256"])
+
+    def test_diagnostic_paths(self):
+        archive = json.loads(Path(__file__).with_name("results.json").read_text())
+        case, files, _ = workload(ORDER[0])
         for key in ("width", "image"):
             info = archive["faults"][key]
             reply = dict(ok=False, diagnostic=info | {"event": None})
