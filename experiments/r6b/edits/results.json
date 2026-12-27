@@ -1,0 +1,1012 @@
+{
+  "local": {
+    "actual": 0,
+    "expected": 1,
+    "mutated_sha256": "041154c80e2b45c60167934d497812b9adc19d8deacb7d88b88b86878b0a8c3c",
+    "primary": {
+      "column": 36,
+      "end_column": 37,
+      "file": "PipeCore32.xdl",
+      "line": 164
+    },
+    "sample": 16,
+    "samples": 37,
+    "signal": "req_valid"
+  },
+  "projects": {
+    "ahb-irq": {
+      "changes": {
+        "added": [
+          "PipeCore32.xdl"
+        ],
+        "changes": {
+          "CoreAhb.xdl": {
+            "deleted": 1,
+            "inserted": 1
+          },
+          "IrqCore32.xdl": {
+            "deleted": 187,
+            "inserted": 0
+          },
+          "PipeCore32.xdl": {
+            "deleted": 0,
+            "inserted": 199
+          }
+        },
+        "deleted": 188,
+        "inserted": 200,
+        "modified": [
+          "CoreAhb.xdl"
+        ],
+        "removed": [
+          "IrqCore32.xdl"
+        ],
+        "unchanged": 27
+      },
+      "mutations": {
+        "irq_mutant_sha256": "041154c80e2b45c60167934d497812b9adc19d8deacb7d88b88b86878b0a8c3c",
+        "irq_sv_sha256": "386cc8ed7f2dee0f8323bdcf2f0cad1046467f4baf20a08cba2cde5a2282dcbc",
+        "redirect": {
+          "actual": 1,
+          "branch": 213,
+          "expected": 0,
+          "fetch": 215,
+          "primary": {
+            "column": 30,
+            "end_column": 36,
+            "file": "NativeMcu.xdl",
+            "line": 192
+          },
+          "sample": 217,
+          "signal": "retire"
+        },
+        "repair_rebuilt": [
+          "CoreAhb",
+          "CoreFabric",
+          "Mcu",
+          "NativeMcu",
+          "PipeCore32"
+        ]
+      },
+      "original": {
+        "core": {
+          "ir_nodes": 574,
+          "register_bits": 228,
+          "signature_sha256": "71bdf64749cc21d98f81b005aea86923ebe19c4c42f77feea4862305ee958abd"
+        },
+        "events_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+        "images": {
+          "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+          "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+        },
+        "manifest_sha256": "d74162481cfc7f39eb6f2ff06c40b24ec50171cb82ce913bc4ff620ccc00aff9",
+        "outputs": {
+          "ir": "6bfafcd45452e120bba1b38da38eea36e5a8dd2bb34b94db46b12c0dc5998b0b",
+          "map": "1996f24da3042f7b861a72daacc9862f9ea09c3121114f3d76a8628363f90670",
+          "sv": "f1c7dd834f02992b84643ee4d483b2c25290bc6752c7120f697321c48e8a1028",
+          "v": "25dabb70599d4fab9049f0f41ecabeb27111e8320720b070dd7d2472cb79ebe7"
+        },
+        "samples": 1562,
+        "structure": {
+          "board_ports": 128,
+          "control_bindings": 48,
+          "definitions": 29,
+          "files": 29,
+          "input_bindings": 267,
+          "instances": 28,
+          "ir_nodes": 5613,
+          "lines": 2620,
+          "sources_sha256": "294550aef6fc6bda78f2068b36ffb7bea33524cc3e7975f673c773907ad363fe"
+        },
+        "trace_sha256": "ea07825fbe9cb1412b51ad07c634738ddf1230e3ba625c7cd1170f4f2e601307",
+        "vectors_sha256": "0cbd49e85256f9d29094fefaf234600f89e31cd2599bfb27f5d1e2c7c0fd355b"
+      },
+      "pipe": {
+        "core": {
+          "ir_nodes": 636,
+          "register_bits": 197,
+          "signature_sha256": "71bdf64749cc21d98f81b005aea86923ebe19c4c42f77feea4862305ee958abd"
+        },
+        "events_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+        "images": {
+          "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+          "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+        },
+        "manifest_sha256": "0baf15e03ccbff273cf708955e06b626685e6223b107cb0751fe80ff3c4bfe7d",
+        "outputs": {
+          "ir": "c17c95f793b8bc1f55601860487544f1c1ee0221a0096a372cbaf21e5e01147e",
+          "map": "33aeac5dd241af96e10653a84e6afe35baa727133bf3b3dd6f6fa86f0c76212a",
+          "sv": "5ef359c5093285f7a05884279b275c6cb3d76af42b38c938520f004caf4df6a3",
+          "v": "32128bd3376e767deb0b1d198148f144b57aace2f5d616ce203b59efc3c214a1"
+        },
+        "samples": 1193,
+        "structure": {
+          "board_ports": 128,
+          "control_bindings": 48,
+          "definitions": 29,
+          "files": 29,
+          "input_bindings": 267,
+          "instances": 28,
+          "ir_nodes": 5675,
+          "lines": 2632,
+          "sources_sha256": "285afca273b0224d7c8cfa6692886d62f50e16b964e0fc440e860bb8ea664be4"
+        },
+        "trace_sha256": "a0181bfee0f2e97c46387fab6bf1ab86d390b6d205d6380e6b9084725e6a4d6c",
+        "vectors_sha256": "f9350ec5d6aa1aef9444afad03a3de23c7aabaf66ffe29f2eeaf36923d9429e2"
+      },
+      "switches": {
+        "original": {
+          "rebuilt": [
+            "AhbBridge",
+            "AhbFabric",
+            "Alu32",
+            "ApbGpio",
+            "ApbI2c",
+            "ApbIrq",
+            "ApbMsip",
+            "ApbMtime",
+            "ApbPwm",
+            "ApbSpi",
+            "ApbTimer",
+            "ApbUart",
+            "ApbWatchdog",
+            "AxiApb",
+            "AxiInbox",
+            "BootRom",
+            "CoreAhb",
+            "CoreFabric",
+            "Decode32",
+            "Fifo2$W$8",
+            "Imm32",
+            "IrqCore32",
+            "IrqCsr",
+            "Lane32",
+            "Mcu",
+            "NativeMcu",
+            "RegFile",
+            "ScratchRam",
+            "UartTx$DIV$4"
+          ],
+          "reused": 0,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAhb.xdl",
+              "line": 45
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "IrqCore32.xdl",
+              "line": 5
+            }
+          }
+        },
+        "pipe": {
+          "missing": {
+            "code": "E_MODULE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 20,
+              "end_column": 29,
+              "file": "CoreAhb.xdl",
+              "line": 43
+            },
+            "secondary": null
+          },
+          "rebuilt": [
+            "CoreAhb",
+            "CoreFabric",
+            "Mcu",
+            "NativeMcu",
+            "PipeCore32"
+          ],
+          "reused": 24,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAhb.xdl",
+              "line": 45
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "PipeCore32.xdl",
+              "line": 5
+            }
+          }
+        },
+        "restore": {
+          "missing": {
+            "code": "E_MODULE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 20,
+              "end_column": 30,
+              "file": "CoreAhb.xdl",
+              "line": 43
+            },
+            "secondary": null
+          },
+          "rebuilt": [
+            "CoreAhb",
+            "CoreFabric",
+            "IrqCore32",
+            "Mcu",
+            "NativeMcu"
+          ],
+          "reused": 24,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAhb.xdl",
+              "line": 45
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "IrqCore32.xdl",
+              "line": 5
+            }
+          }
+        }
+      }
+    },
+    "ahb-poll": {
+      "changes": {
+        "added": [
+          "PipeCore32.xdl"
+        ],
+        "changes": {
+          "CoreAhb.xdl": {
+            "deleted": 1,
+            "inserted": 1
+          },
+          "IrqCore32.xdl": {
+            "deleted": 187,
+            "inserted": 0
+          },
+          "PipeCore32.xdl": {
+            "deleted": 0,
+            "inserted": 199
+          }
+        },
+        "deleted": 188,
+        "inserted": 200,
+        "modified": [
+          "CoreAhb.xdl"
+        ],
+        "removed": [
+          "IrqCore32.xdl"
+        ],
+        "unchanged": 27
+      },
+      "mutations": {
+        "irq_mutant_sha256": "041154c80e2b45c60167934d497812b9adc19d8deacb7d88b88b86878b0a8c3c",
+        "irq_sv_sha256": "507a94248f1632e513380bf4166b70be7a53893986fb52c1e5eacb24161b19e3",
+        "redirect": {
+          "actual": 1,
+          "branch": 213,
+          "expected": 0,
+          "fetch": 215,
+          "primary": {
+            "column": 30,
+            "end_column": 36,
+            "file": "NativeMcu.xdl",
+            "line": 192
+          },
+          "sample": 217,
+          "signal": "retire"
+        },
+        "repair_rebuilt": [
+          "CoreAhb",
+          "CoreFabric",
+          "Mcu",
+          "NativeMcu",
+          "PipeCore32"
+        ]
+      },
+      "original": {
+        "core": {
+          "ir_nodes": 574,
+          "register_bits": 228,
+          "signature_sha256": "71bdf64749cc21d98f81b005aea86923ebe19c4c42f77feea4862305ee958abd"
+        },
+        "events_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+        "images": {
+          "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+          "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+        },
+        "manifest_sha256": "4b60ed7c789cadc85937e79d0ddf72532ceaa4b0c7def1428a5ff79d191f98c1",
+        "outputs": {
+          "ir": "78dbe9590120cc985f63bef181b087b4794e45ad92adae324e28c0b4dd19544c",
+          "map": "22e19b8fa64192f0d7960e2cb3195b0bad07688b38aa346497157efde19e0e24",
+          "sv": "0c7983dc187f915909d08b1e6359049dcf5f3826bfb58db7a5871595468a5c7d",
+          "v": "5bcf94cf7515dd700fc86afde3bb9e61e96bf7d1ebfe2fd7998e9d9eac0de88f"
+        },
+        "samples": 1509,
+        "structure": {
+          "board_ports": 128,
+          "control_bindings": 48,
+          "definitions": 29,
+          "files": 29,
+          "input_bindings": 267,
+          "instances": 28,
+          "ir_nodes": 5613,
+          "lines": 2620,
+          "sources_sha256": "294550aef6fc6bda78f2068b36ffb7bea33524cc3e7975f673c773907ad363fe"
+        },
+        "trace_sha256": "df44b9035a0e6f43a1962af1fa0956f9a348c79e1465a0cafa5dad11b94fac2d",
+        "vectors_sha256": "8ecc53fb62bbafaff9e931b3cbe48a70acbab5b88eb73b5f020e045260b3d9a9"
+      },
+      "pipe": {
+        "core": {
+          "ir_nodes": 636,
+          "register_bits": 197,
+          "signature_sha256": "71bdf64749cc21d98f81b005aea86923ebe19c4c42f77feea4862305ee958abd"
+        },
+        "events_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+        "images": {
+          "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+          "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+        },
+        "manifest_sha256": "08ade588299e3ba61994e41723ab4ae9516fe099bf7e67f50b628e53532a4ec7",
+        "outputs": {
+          "ir": "165a73047e4114c3cfbcd5a957d00fa7ae4ba111fd1f52e9ce1896b2797d9a66",
+          "map": "3ab0839e67d6504bda7e22c1430ceb2ca39d924b503bc96d564e2be0d71802c9",
+          "sv": "1c9ed79ed88678e96150a348ebea01bf865f7425c85d90e9965a2b5cf701c1be",
+          "v": "876846baddcc68fef67b43f4c04bafbdf01cfc034822d232226e2a095d47a05b"
+        },
+        "samples": 1197,
+        "structure": {
+          "board_ports": 128,
+          "control_bindings": 48,
+          "definitions": 29,
+          "files": 29,
+          "input_bindings": 267,
+          "instances": 28,
+          "ir_nodes": 5675,
+          "lines": 2632,
+          "sources_sha256": "285afca273b0224d7c8cfa6692886d62f50e16b964e0fc440e860bb8ea664be4"
+        },
+        "trace_sha256": "fcaf0236c8ea4542de38c57d35b7dd6a926befd47ad9ce18a34710b94de0fab6",
+        "vectors_sha256": "315b393128641be173463d8b38bf27a9eaf5f13602cd59f0e14634aeccea2421"
+      },
+      "switches": {
+        "original": {
+          "rebuilt": [
+            "AhbBridge",
+            "AhbFabric",
+            "Alu32",
+            "ApbGpio",
+            "ApbI2c",
+            "ApbIrq",
+            "ApbMsip",
+            "ApbMtime",
+            "ApbPwm",
+            "ApbSpi",
+            "ApbTimer",
+            "ApbUart",
+            "ApbWatchdog",
+            "AxiApb",
+            "AxiInbox",
+            "BootRom",
+            "CoreAhb",
+            "CoreFabric",
+            "Decode32",
+            "Fifo2$W$8",
+            "Imm32",
+            "IrqCore32",
+            "IrqCsr",
+            "Lane32",
+            "Mcu",
+            "NativeMcu",
+            "RegFile",
+            "ScratchRam",
+            "UartTx$DIV$4"
+          ],
+          "reused": 0,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAhb.xdl",
+              "line": 45
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "IrqCore32.xdl",
+              "line": 5
+            }
+          }
+        },
+        "pipe": {
+          "missing": {
+            "code": "E_MODULE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 20,
+              "end_column": 29,
+              "file": "CoreAhb.xdl",
+              "line": 43
+            },
+            "secondary": null
+          },
+          "rebuilt": [
+            "CoreAhb",
+            "CoreFabric",
+            "Mcu",
+            "NativeMcu",
+            "PipeCore32"
+          ],
+          "reused": 24,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAhb.xdl",
+              "line": 45
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "PipeCore32.xdl",
+              "line": 5
+            }
+          }
+        },
+        "restore": {
+          "missing": {
+            "code": "E_MODULE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 20,
+              "end_column": 30,
+              "file": "CoreAhb.xdl",
+              "line": 43
+            },
+            "secondary": null
+          },
+          "rebuilt": [
+            "CoreAhb",
+            "CoreFabric",
+            "IrqCore32",
+            "Mcu",
+            "NativeMcu"
+          ],
+          "reused": 24,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAhb.xdl",
+              "line": 45
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "IrqCore32.xdl",
+              "line": 5
+            }
+          }
+        }
+      }
+    },
+    "axi-irq": {
+      "changes": {
+        "added": [
+          "PipeCore32.xdl"
+        ],
+        "changes": {
+          "CoreAxi.xdl": {
+            "deleted": 1,
+            "inserted": 1
+          },
+          "IrqCore32.xdl": {
+            "deleted": 187,
+            "inserted": 0
+          },
+          "PipeCore32.xdl": {
+            "deleted": 0,
+            "inserted": 199
+          }
+        },
+        "deleted": 188,
+        "inserted": 200,
+        "modified": [
+          "CoreAxi.xdl"
+        ],
+        "removed": [
+          "IrqCore32.xdl"
+        ],
+        "unchanged": 28
+      },
+      "mutations": {
+        "irq_mutant_sha256": "041154c80e2b45c60167934d497812b9adc19d8deacb7d88b88b86878b0a8c3c",
+        "irq_sv_sha256": "0047fc0f80d98e013bb5cb7b041cd9889f43c986410931ba86981bc726915a66",
+        "redirect": {
+          "actual": 1,
+          "branch": 249,
+          "expected": 0,
+          "fetch": 252,
+          "primary": {
+            "column": 30,
+            "end_column": 36,
+            "file": "NativeMcu.xdl",
+            "line": 249
+          },
+          "sample": 254,
+          "signal": "retire"
+        },
+        "repair_rebuilt": [
+          "CoreAxi",
+          "CoreFabric",
+          "Mcu",
+          "NativeMcu",
+          "PipeCore32"
+        ]
+      },
+      "original": {
+        "core": {
+          "ir_nodes": 574,
+          "register_bits": 228,
+          "signature_sha256": "71bdf64749cc21d98f81b005aea86923ebe19c4c42f77feea4862305ee958abd"
+        },
+        "events_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+        "images": {
+          "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+          "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+        },
+        "manifest_sha256": "6ff884f722bac33fab1ab99ca2b89b1c7e8583e6530302e6de4a19eb5db0ffac",
+        "outputs": {
+          "ir": "eb6ade7b9fa576838a83b71878b7ffd9b561092f34c27553ae39a10a357ca6ed",
+          "map": "0bb9af1311b30955704b1b9171aa820e722c6e6984dbcccec52cd639cdd8d83a",
+          "sv": "ea9afd37aa827f3b926e5ff6ff780d9bc3bed7fc8e09911c0b42cc9968e06325",
+          "v": "67759a26781dacc342030c12a7fa7f5098ed0b766d5b6bd54e29a7346e348eb1"
+        },
+        "samples": 1761,
+        "structure": {
+          "board_ports": 155,
+          "control_bindings": 54,
+          "definitions": 30,
+          "files": 30,
+          "input_bindings": 348,
+          "instances": 31,
+          "ir_nodes": 5989,
+          "lines": 2900,
+          "sources_sha256": "ffd8dde49fd182eb3c7c6ef2d47c31c107f8c84d30b0dcdce2fd8cada08862f2"
+        },
+        "trace_sha256": "be8a8d92943ae9a3b05e7e834064bcb548aab15b46021bdff330f699d65fa920",
+        "vectors_sha256": "acd8109b1770acaccfa4f32b8ca98732dcaf0f08612e83073c3f5b830f0f5675"
+      },
+      "pipe": {
+        "core": {
+          "ir_nodes": 636,
+          "register_bits": 197,
+          "signature_sha256": "71bdf64749cc21d98f81b005aea86923ebe19c4c42f77feea4862305ee958abd"
+        },
+        "events_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+        "images": {
+          "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+          "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+        },
+        "manifest_sha256": "4eb9caed41a469716c185e5cd63c4f92b960551623c1d36e4f6aef7dd1168111",
+        "outputs": {
+          "ir": "1a885e87bd2c284f1b417a7820210a3eafb98e550563386a1b50f1470e435350",
+          "map": "2222853c4d5973f40630f1517ca23263312c472ae49212e3d1a3789a27cd883c",
+          "sv": "13bbbef1c489c9772829fbf853f0f7a6c52d25e72abf986dbe2d88c019da35b9",
+          "v": "f842e1b1b3883c7603c98daaf9ff0d7af54f8f590fcb38f1d9481c05ab26e59b"
+        },
+        "samples": 1406,
+        "structure": {
+          "board_ports": 155,
+          "control_bindings": 54,
+          "definitions": 30,
+          "files": 30,
+          "input_bindings": 348,
+          "instances": 31,
+          "ir_nodes": 6051,
+          "lines": 2912,
+          "sources_sha256": "848b80bf80b5aeaf49360955c82bf797e0804fea98f99c746dba520e3395aa7e"
+        },
+        "trace_sha256": "07e2204dbda626ab29549cc005b3061624bc179d7f8504a2649ed01697589c2f",
+        "vectors_sha256": "a1466998d0a36de537f5dfbe5e430385bee2c15abf334802b3e5f5adf6eba266"
+      },
+      "switches": {
+        "original": {
+          "rebuilt": [
+            "Alu32",
+            "ApbGpio",
+            "ApbI2c",
+            "ApbIrq",
+            "ApbMsip",
+            "ApbMtime",
+            "ApbPwm",
+            "ApbSpi",
+            "ApbTimer",
+            "ApbUart",
+            "ApbWatchdog",
+            "AxiApb",
+            "AxiBridge$CLEAR_WORD$1025",
+            "AxiInbox",
+            "BootRom",
+            "BusGrant$MODE$1",
+            "CoreAxi",
+            "CoreFabric",
+            "Decode32",
+            "Fabric",
+            "Fifo2$W$8",
+            "Imm32",
+            "IrqCore32",
+            "IrqCsr",
+            "Lane32",
+            "Mcu",
+            "NativeMcu",
+            "RegFile",
+            "ScratchRam",
+            "UartTx$DIV$4"
+          ],
+          "reused": 0,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAxi.xdl",
+              "line": 53
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "IrqCore32.xdl",
+              "line": 5
+            }
+          }
+        },
+        "pipe": {
+          "missing": {
+            "code": "E_MODULE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 20,
+              "end_column": 29,
+              "file": "CoreAxi.xdl",
+              "line": 51
+            },
+            "secondary": null
+          },
+          "rebuilt": [
+            "CoreAxi",
+            "CoreFabric",
+            "Mcu",
+            "NativeMcu",
+            "PipeCore32"
+          ],
+          "reused": 25,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAxi.xdl",
+              "line": 53
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "PipeCore32.xdl",
+              "line": 5
+            }
+          }
+        },
+        "restore": {
+          "missing": {
+            "code": "E_MODULE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 20,
+              "end_column": 30,
+              "file": "CoreAxi.xdl",
+              "line": 51
+            },
+            "secondary": null
+          },
+          "rebuilt": [
+            "CoreAxi",
+            "CoreFabric",
+            "IrqCore32",
+            "Mcu",
+            "NativeMcu"
+          ],
+          "reused": 25,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAxi.xdl",
+              "line": 53
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "IrqCore32.xdl",
+              "line": 5
+            }
+          }
+        }
+      }
+    },
+    "axi-poll": {
+      "changes": {
+        "added": [
+          "PipeCore32.xdl"
+        ],
+        "changes": {
+          "CoreAxi.xdl": {
+            "deleted": 1,
+            "inserted": 1
+          },
+          "IrqCore32.xdl": {
+            "deleted": 187,
+            "inserted": 0
+          },
+          "PipeCore32.xdl": {
+            "deleted": 0,
+            "inserted": 199
+          }
+        },
+        "deleted": 188,
+        "inserted": 200,
+        "modified": [
+          "CoreAxi.xdl"
+        ],
+        "removed": [
+          "IrqCore32.xdl"
+        ],
+        "unchanged": 28
+      },
+      "mutations": {
+        "irq_mutant_sha256": "041154c80e2b45c60167934d497812b9adc19d8deacb7d88b88b86878b0a8c3c",
+        "irq_sv_sha256": "d463aaa487e33c46dedfd4db4f9cd7cd17059f205e08ae41af04f53af3a1eb7f",
+        "redirect": {
+          "actual": 1,
+          "branch": 249,
+          "expected": 0,
+          "fetch": 252,
+          "primary": {
+            "column": 30,
+            "end_column": 36,
+            "file": "NativeMcu.xdl",
+            "line": 249
+          },
+          "sample": 254,
+          "signal": "retire"
+        },
+        "repair_rebuilt": [
+          "CoreAxi",
+          "CoreFabric",
+          "Mcu",
+          "NativeMcu",
+          "PipeCore32"
+        ]
+      },
+      "original": {
+        "core": {
+          "ir_nodes": 574,
+          "register_bits": 228,
+          "signature_sha256": "71bdf64749cc21d98f81b005aea86923ebe19c4c42f77feea4862305ee958abd"
+        },
+        "events_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+        "images": {
+          "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+          "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+        },
+        "manifest_sha256": "702de702ad80bb2f0705b22210a4ed397d4c1d5b5381a7567ba23f88e3ee648f",
+        "outputs": {
+          "ir": "f7d4fa8c214c18d7f051de66cc784273a8a569d8c37f845bc857a152314eacea",
+          "map": "28a2d07e79e2586fbfb9f3329d91a5cfd2fbf8f7d5349de407a3cfda1fe56585",
+          "sv": "303734f09464819eb0878022ea65201252aaeed11d8dd98cac5760a3e44c9d9d",
+          "v": "f8711e91d6324feafdd5afd623e4a6ddd486bb75dd52a39fb18add4a0a6477c4"
+        },
+        "samples": 1702,
+        "structure": {
+          "board_ports": 155,
+          "control_bindings": 54,
+          "definitions": 30,
+          "files": 30,
+          "input_bindings": 348,
+          "instances": 31,
+          "ir_nodes": 5989,
+          "lines": 2900,
+          "sources_sha256": "ffd8dde49fd182eb3c7c6ef2d47c31c107f8c84d30b0dcdce2fd8cada08862f2"
+        },
+        "trace_sha256": "187eee8f79b6f6db97b32ceff7351e0b87583850003ce3ebddd6ccadd23f5bd7",
+        "vectors_sha256": "7ba0dd842e3f870576d7fdf783375151b6ea8aeaa7aaacb1f127a4c2281bbf1c"
+      },
+      "pipe": {
+        "core": {
+          "ir_nodes": 636,
+          "register_bits": 197,
+          "signature_sha256": "71bdf64749cc21d98f81b005aea86923ebe19c4c42f77feea4862305ee958abd"
+        },
+        "events_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+        "images": {
+          "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+          "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+        },
+        "manifest_sha256": "bf6ee8a028dd7cb40fe4f8171a5821f11a76bd19b54a1c9d44a16ae246f94fac",
+        "outputs": {
+          "ir": "6230ce82079423d1780c7d09df532c3bf0af94fb898f8e0bd265f9c685d2417b",
+          "map": "f60f67497c30419c331979da544673e08d5978291566dee2325b0755d74d3247",
+          "sv": "30c009f643c66b18ecb87df4f126ef7c28ba2f0564236a9d43628f4ff8eb5dd7",
+          "v": "6dab4083b2a4fe0c6e724e63064279691a33e05debf92d6f8a5029851b8221cd"
+        },
+        "samples": 1415,
+        "structure": {
+          "board_ports": 155,
+          "control_bindings": 54,
+          "definitions": 30,
+          "files": 30,
+          "input_bindings": 348,
+          "instances": 31,
+          "ir_nodes": 6051,
+          "lines": 2912,
+          "sources_sha256": "848b80bf80b5aeaf49360955c82bf797e0804fea98f99c746dba520e3395aa7e"
+        },
+        "trace_sha256": "0a353ad7cbad1e24409c297a3cf1962bd39d0867d5b250e6647f0aa7aafc2719",
+        "vectors_sha256": "d40a94f54c0de8cb69e174eac84a479637cd11f7612099593d8c4cd59744a222"
+      },
+      "switches": {
+        "original": {
+          "rebuilt": [
+            "Alu32",
+            "ApbGpio",
+            "ApbI2c",
+            "ApbIrq",
+            "ApbMsip",
+            "ApbMtime",
+            "ApbPwm",
+            "ApbSpi",
+            "ApbTimer",
+            "ApbUart",
+            "ApbWatchdog",
+            "AxiApb",
+            "AxiBridge$CLEAR_WORD$1025",
+            "AxiInbox",
+            "BootRom",
+            "BusGrant$MODE$1",
+            "CoreAxi",
+            "CoreFabric",
+            "Decode32",
+            "Fabric",
+            "Fifo2$W$8",
+            "Imm32",
+            "IrqCore32",
+            "IrqCsr",
+            "Lane32",
+            "Mcu",
+            "NativeMcu",
+            "RegFile",
+            "ScratchRam",
+            "UartTx$DIV$4"
+          ],
+          "reused": 0,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAxi.xdl",
+              "line": 53
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "IrqCore32.xdl",
+              "line": 5
+            }
+          }
+        },
+        "pipe": {
+          "missing": {
+            "code": "E_MODULE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 20,
+              "end_column": 29,
+              "file": "CoreAxi.xdl",
+              "line": 51
+            },
+            "secondary": null
+          },
+          "rebuilt": [
+            "CoreAxi",
+            "CoreFabric",
+            "Mcu",
+            "NativeMcu",
+            "PipeCore32"
+          ],
+          "reused": 25,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAxi.xdl",
+              "line": 53
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "PipeCore32.xdl",
+              "line": 5
+            }
+          }
+        },
+        "restore": {
+          "missing": {
+            "code": "E_MODULE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 20,
+              "end_column": 30,
+              "file": "CoreAxi.xdl",
+              "line": 51
+            },
+            "secondary": null
+          },
+          "rebuilt": [
+            "CoreAxi",
+            "CoreFabric",
+            "IrqCore32",
+            "Mcu",
+            "NativeMcu"
+          ],
+          "reused": 25,
+          "width": {
+            "code": "E_TYPE",
+            "instance": "NativeMcu.board.soc.core.cpu",
+            "primary": {
+              "column": 32,
+              "end_column": 40,
+              "file": "CoreAxi.xdl",
+              "line": 53
+            },
+            "secondary": {
+              "column": 28,
+              "end_column": 37,
+              "file": "IrqCore32.xdl",
+              "line": 5
+            }
+          }
+        }
+      }
+    }
+  },
+  "tools": {
+    "xdl": "xdl 0.6.0",
+    "xdl_sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80"
+  }
+}
