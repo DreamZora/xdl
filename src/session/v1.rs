@@ -423,6 +423,7 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
             }
             std::fs::read_to_string(name).map_err(io_error)
         })?;
+        crate::check_source_aliases(&snapshot.sources).map_err(|e| failure("E_REQUEST", &e))?;
         let result = if req.stream_trace {
             snapshot.execute(project, &req, || {
                 live.insert(stream::Array::new(

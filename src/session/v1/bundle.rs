@@ -133,6 +133,7 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
         return Err(invalid("unreferenced inputs in bundle"));
     }
     if verify {
+        crate::check_source_aliases(&snapshot.sources).map_err(|e| failure("E_STALE", &e))?;
         req.check_image_paths()
             .map_err(|e| failure("E_STALE", &e))?;
     }

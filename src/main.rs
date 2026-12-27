@@ -62,6 +62,28 @@ fn file_id(path: &str) -> io::Result<std::path::PathBuf> {
     fs::canonicalize(path)
 }
 
+// A member cannot acquire another owner (or a global name) through an
+// alternate spelling, a symlink or a hard link. Check without rewriting any
+// logical names: source maps and standalone bundles depend on those names.
+fn check_source_aliases(sources: &BTreeMap<String, String>) -> Result<(), String> {
+    if sources.len() < 2 || !xdl::project::has_imports(sources) {
+        return Ok(());
+    }
+    let mut seen = BTreeMap::new();
+    for path in sources.keys() {
+        // Files have already been read. A V1 editor buffer may have no
+        // physical identity yet, so preserve its absolute logical identity.
+        let key =
+            file_id(path).map_err(|_| std::path::absolute(path).unwrap_or_else(|_| path.into()));
+        if let Some(first) = seen.insert(key, path) {
+            return Err(format!(
+                "source {path:?} aliases {first:?} in library graph"
+            ));
+        }
+    }
+    Ok(())
+}
+
 struct Files {
     top: String,
     libraries: Vec<String>,
@@ -96,6 +118,7 @@ impl Files {
         xdl::project::load_imports_at(&mut sources, |path, caller, at| {
             read_source(path).map_err(|e| format!("{caller}:{}:{}: {e}", at.line, at.column))
         })?;
+        check_source_aliases(&sources).map_err(|e| format!("E_LIBRARY: {e}"))?;
         Ok(sources)
     }
 
