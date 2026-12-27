@@ -1,0 +1,3 @@
+module Combine(in lo: uint[4], in hi: bit, out result: uint[5]) {
+    drive result = cat(hi, lo)
+}

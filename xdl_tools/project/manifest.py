@@ -1,12 +1,15 @@
 """Read explicit local dependencies. Nothing in a manifest is executable."""
 
 from dataclasses import dataclass
-from hashlib import file_digest, sha256
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import re
-import tomllib
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .sources import Source
 
 
 class ProjectError(ValueError):
@@ -21,8 +24,11 @@ def encoded(value):
 
 
 def digest(path):
+    hasher = sha256()
     with Path(path).open("rb") as stream:
-        return file_digest(stream, "sha256").hexdigest()
+        while chunk := stream.read(262144):
+            hasher.update(chunk)
+    return hasher.hexdigest()
 
 
 def _difference(expected, actual):
@@ -50,6 +56,12 @@ class Project:
     dependencies: dict[str, "Project"]
     target: dict | None
     target_files: tuple[Path, ...]
+    local_imports: tuple["Source", ...] = ()
+
+    @property
+    def imports(self):
+        return tuple(sorted({src.path for unit in self.units().values()
+                             for src in unit.local_imports}, key=self.relative))
 
     def units(self):
         """Postorder, sharing a diamond's common dependency."""
@@ -75,23 +87,34 @@ class Project:
 
     def files(self):
         return (self.manifest, self.source, *self.local_libs, *self.timing,
-                *self.tests.values(), *self.target_files)
+                *self.tests.values(), *self.target_files, *(src.path for src in self.local_imports))
 
     def records(self):
         """All declared inputs, relative to this root, including private files."""
-        return {
-            name: dict(version=unit.version, top=unit.top, path=self.relative(unit.manifest),
-                       dependencies=sorted(unit.dependencies),
-                       sha256={self.relative(p): digest(p) for p in unit.files()})
-            for name, unit in self.units().items()
-        }
+        from .sources import has_import
+
+        records = {}
+        for name, unit in self.units().items():
+            record = dict(version=unit.version, top=unit.top, path=self.relative(unit.manifest),
+                          dependencies=sorted(unit.dependencies),
+                          sha256={self.relative(p): digest(p) for p in unit.files()})
+            if unit.local_imports:
+                record["imports"] = {self.relative(src.path): src.metadata() for src in unit.local_imports}
+            elif any(has_import(p) for p in (unit.source, *unit.local_libs)):
+                raise ProjectError("E_SOURCES", f"{name}: resolve imports with compiler=... or --compiler")
+            records[name] = record
+        return records
 
     def lock(self):
         # Caller sources, tests and parameters are editable without repinning.
         packages = self.records()
-        del packages[self.name]
-        return dict(format="xdl-lock-v1", dependencies=sorted(self.dependencies),
-                    packages=packages, target=self.target)
+        root = packages.pop(self.name)
+        result = dict(format="xdl-lock-v1", dependencies=sorted(self.dependencies),
+                      packages=packages, target=self.target)
+        if "imports" in root:
+            result["imports"] = {p: dict(meta, sha256=root["sha256"][p])
+                                 for p, meta in root["imports"].items()}
+        return result
 
     @property
     def lockfile(self):
@@ -129,8 +152,10 @@ def _package(name, version, path):
         raise ProjectError("E_PACKAGE", f"{path}: expected exact version x.y.z, got {version!r}")
 
 
-def resolve(path: str | Path) -> Project:
+def resolve(path: str | Path, *, compiler=None) -> Project:
     """Read a project without building it or enforcing its lock (suitable for editors)."""
+    import tomllib
+
     loaded, owners, names = {}, {}, {}
 
     def load(path, chain):
@@ -220,7 +245,11 @@ def resolve(path: str | Path) -> Project:
         return loaded[path]
 
     try:
-        return load(Path(path).resolve(strict=True), ())
+        project = load(Path(path).resolve(strict=True), ())
+        if compiler is not None:
+            from .sources import discover
+            return discover(project, Path(compiler).resolve(strict=True))
+        return project
     except ProjectError:
         raise
     except (OSError, ValueError, RuntimeError) as error:

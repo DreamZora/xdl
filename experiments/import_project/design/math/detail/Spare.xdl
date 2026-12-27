@@ -1,0 +1,3 @@
+module Spare(in a: bit, out b: bit) {
+    drive b = a
+}

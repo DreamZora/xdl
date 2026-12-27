@@ -1,0 +1,5 @@
+module Leaf(in a: uint[4], in b: uint[4], out lo: uint[4], out hi: bit) {
+    let value = a +& b
+    drive lo = slice(value, 3, 0)
+    drive hi = bit_at(value, 4)
+}

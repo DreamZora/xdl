@@ -35,7 +35,7 @@ def _publish(path, contents):
             Path(temp.name).unlink(missing_ok=True)
 
 
-def _snapshot(project, directory):
+def _snapshot(project, directory, compiler):
     files = {p for unit in project.units().values() for p in unit.files()}
     root = Path(os.path.commonpath(list(files)))
 
@@ -45,7 +45,7 @@ def _snapshot(project, directory):
     for path in files:
         dest(path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, dest(path))
-    copied = resolve(dest(project.manifest))
+    copied = resolve(dest(project.manifest), compiler=compiler)
     if copied.records() != project.records() or copied.target != project.target:
         raise ProjectError("E_CHANGED", "inputs changed while copying or are not relocatable")
     return copied
@@ -58,18 +58,37 @@ def check_boundaries(unit, graph):
     owners = {p: owner for owner in unit.units().values()
               for p in (owner.source, *owner.local_libs)}
 
+    imported = {src.path: src for owner in unit.units().values() for src in owner.local_imports}
+
     def locate(node):
         source = (unit.manifest.parent / node["source"]).resolve()
-        if source not in owners:
+        if source not in imported and source not in owners:
             raise ProjectError("E_VISIBILITY", f"unknown source {node['source']} in project IR")
-        return owners[source], source
+        return source
+
+    def library_edge(caller, callee):
+        # Rust checks individual import declarations. The package view adds
+        # ownership, which an unqualified member reference cannot override.
+        if callee not in imported:
+            return False
+        member = imported[callee]
+        if caller in imported:
+            return member.public or imported[caller].library == member.library
+        return member.public and member in owners[caller].local_imports
 
     definitions = graph["definitions"]
     for parent in definitions.values():
-        owner, _ = locate(parent)
+        caller = locate(parent)
         for instance, edge in parent.get("instances", {}).items():
             child = definitions[edge["definition"]]
-            callee, source = locate(child)
+            source = locate(child)
+            if caller in imported or source in imported:
+                if library_edge(caller, source):
+                    continue
+                raise ProjectError("E_VISIBILITY", f"{parent['module']}.{instance}: "
+                                   f"cannot access {child['module']} across a library boundary",
+                                   primary=dict(file=parent["source"], **edge["at"]))
+            owner, callee = owners[caller], owners[source]
             if owner is callee:
                 continue
             if callee.name not in owner.dependencies or source != callee.source:
@@ -171,21 +190,21 @@ def build(manifest, compiler, *, cache=None, locked=False, write_lock=False, eve
     """Build a project or a single named unit. A failed build never updates the lock."""
     if write_lock and (locked or unit):
         raise ProjectError("E_LOCK", "write_lock needs a complete unlocked build")
-    project = resolve(manifest)
+    compiler = Path(compiler).resolve(strict=True)
+    project = resolve(manifest, compiler=compiler)
     check = not write_lock and (locked or project.dependencies or project.lockfile.exists())
     if check:
         project.verify_lock()
     if write_lock and any(project.lockfile in pkg.files() for pkg in project.units().values()):
         raise ProjectError("E_LOCK", f"{project.lockfile}: cannot replace a declared input")
     with TemporaryDirectory(prefix="xdl-project-") as temp:
-        copied = _snapshot(project, Path(temp))
+        copied = _snapshot(project, Path(temp), compiler)
         if check and encoded(copied.lock()) != project.lockfile.read_bytes():
             raise ProjectError("E_LOCK", "snapshot does not match dependency lock")
         if unit and unit not in copied.units():
             raise ProjectError("E_PACKAGE", f"unknown unit {unit}")
         selected = copied.units()[unit] if unit else copied
-        result = _build(selected, Path(compiler).resolve(strict=True),
-                        Path(cache) if cache else None, events)
+        result = _build(selected, compiler, Path(cache) if cache else None, events)
         if write_lock:
             _publish(project.lockfile, encoded(copied.lock()))
         return result

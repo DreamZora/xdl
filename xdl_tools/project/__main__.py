@@ -13,9 +13,8 @@ from .build import EMITS
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--inputs", action="store_true", help="inspect resolution without compiling")
-    mode.add_argument("--compiler", type=Path, help="trusted Rust XDL executable")
+    parser.add_argument("--inputs", action="store_true", help="inspect inputs, add --compiler to discover imports")
+    parser.add_argument("--compiler", type=Path, help="trusted Rust XDL executable")
     lock = parser.add_mutually_exclusive_group()
     lock.add_argument("--locked", action="store_true", help="require a matching lock even for a flat project")
     lock.add_argument("--write-lock", action="store_true", help="replace the lock after a successful build")
@@ -24,11 +23,13 @@ def main():
     parser.add_argument("--events", action="store_true", help="replay all tests with explicit clock levels")
     parser.add_argument("--emit", choices=EMITS, help="print a selected artifact instead of a build report")
     args = parser.parse_args()
+    if not args.inputs and not args.compiler:
+        parser.error("expected --compiler or --inputs")
     if args.inputs and any((args.emit, args.write_lock, args.cache, args.unit, args.events)):
-        parser.error("--inputs only accepts --locked")
+        parser.error("--inputs only accepts --locked and --compiler")
     try:
         if args.inputs:
-            project = resolve(args.manifest)
+            project = resolve(args.manifest, compiler=args.compiler)
             if args.locked:
                 project.verify_lock()
             output = dict(status="not_run", inputs=project.records(), lock=project.lock())
