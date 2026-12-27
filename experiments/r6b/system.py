@@ -181,3 +181,29 @@ def audit(case, rows):
     useful, activity = project(body, done, rom, axi)
     _retired(body, useful, rom[:case.record["firmware"]["image_bytes"]])
     return r5.capture(body, useful, stores, rom=rom, ram=ram), checks | activity
+
+
+def main():
+    import argparse
+    from pathlib import Path
+    import shlex
+
+    cli = argparse.ArgumentParser(description="Materialize a standalone R6b project and print its replay command.")
+    cli.add_argument("bus", choices=board.BUSES)
+    cli.add_argument("profile", choices=("poll", "irq"))
+    cli.add_argument("directory", type=Path)
+    cli.add_argument("--compiler", type=Path, help="path to the XDL binary, default xdl from PATH")
+    cli.add_argument("--rebuild", action="store_true", help="rebuild and verify the firmware")
+    args = cli.parse_args()
+    compiler = str(args.compiler.resolve(strict=True)) if args.compiler else "xdl"
+    args.directory.mkdir(exist_ok=True, parents=True)
+    if any(args.directory.iterdir()):
+        cli.error("expected an empty output directory")
+    case = prepare(args.directory, args.bus, args.profile, rebuild=args.rebuild)
+    audit(case, case.rows)
+    print(shlex.join(["cd", "--", str(args.directory.resolve())]))
+    print(shlex.join([compiler, *case.args, "--sim", "vectors.jsonl", "--batch-size", "64"]))
+
+
+if __name__ == "__main__":
+    main()
