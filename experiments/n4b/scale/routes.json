@@ -1,0 +1,138 @@
+{
+  "cases": {
+    "2": {
+      "base": {
+        "build": {
+          "bytes": 0,
+          "ns": 9321249,
+          "peak_kib": 8176,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "result": "ok",
+        "sim": {
+          "bytes": 3,
+          "ns": 6973093,
+          "peak_kib": 7884,
+          "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22"
+        },
+        "sv": {
+          "bytes": 241144,
+          "ns": 13326944,
+          "peak_kib": 8980,
+          "sha256": "847891cf0f3f9ef2aa508def5876c9d236114fe0fa45ac6fd871692c5e4b5a9e"
+        }
+      },
+      "swap": {
+        "build": {
+          "bytes": 0,
+          "ns": 9873845,
+          "peak_kib": 8240,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "result": "route 0 slot 2",
+        "sim": {
+          "bytes": 54,
+          "ns": 7728580,
+          "peak_kib": 7860,
+          "sha256": "609ea788e8149f498a00899dd07dae52ba7c98004a365ed8b713dbb0a0805992"
+        },
+        "sv": {
+          "bytes": 241144,
+          "ns": 14473324,
+          "peak_kib": 9168,
+          "sha256": "298fd5c3c7645f39c67a15cfa0bb9315267c5aaf9dfd45e91d8083e304df813a"
+        }
+      }
+    },
+    "16": {
+      "base": {
+        "build": {
+          "bytes": 0,
+          "ns": 31391056,
+          "peak_kib": 14844,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "result": "ok",
+        "sim": {
+          "bytes": 3,
+          "ns": 26255981,
+          "peak_kib": 9352,
+          "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22"
+        },
+        "sv": {
+          "bytes": 405697,
+          "ns": 18366359,
+          "peak_kib": 10504,
+          "sha256": "199885d4ec36d21f2e0257b40899bedd1390277b84427d0293cffea14478fa41"
+        }
+      },
+      "swap": {
+        "build": {
+          "bytes": 0,
+          "ns": 30210952,
+          "peak_kib": 14232,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "result": "route 0 slot 2",
+        "sim": {
+          "bytes": 55,
+          "ns": 27001199,
+          "peak_kib": 9404,
+          "sha256": "fd3154e7e41eac868e08152819c4202c8256088086f4d44de23457174e709421"
+        },
+        "sv": {
+          "bytes": 405697,
+          "ns": 18737034,
+          "peak_kib": 10744,
+          "sha256": "2348b6cdeb985f440b38adbad8f9ad9dfaeeedd51ba04bc203d3b8880dfdd2ce"
+        }
+      }
+    },
+    "1537": {
+      "base": {
+        "build": {
+          "bytes": 0,
+          "ns": 2366004911,
+          "peak_kib": 535208,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "result": "ok",
+        "sim": {
+          "bytes": 3,
+          "ns": 2126776542,
+          "peak_kib": 238248,
+          "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22"
+        },
+        "sv": {
+          "bytes": 642302,
+          "ns": 25188769,
+          "peak_kib": 13480,
+          "sha256": "f0e1ee773e05899aad3a8ca70f620bbd6f6f3eca3ab10d9f5522bd6b06e19eb1"
+        }
+      },
+      "swap": {
+        "build": {
+          "bytes": 0,
+          "ns": 2309081823,
+          "peak_kib": 535196,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "result": "route 0 slot 2",
+        "sim": {
+          "bytes": 55,
+          "ns": 2172115668,
+          "peak_kib": 236788,
+          "sha256": "cad0e357aed07b0940786f18831af419c4d48783d00f5443c54abf204dd997b5"
+        },
+        "sv": {
+          "bytes": 642302,
+          "ns": 27295031,
+          "peak_kib": 13616,
+          "sha256": "02a1d68849af916afc1c262558ef863baca8d795db2c3841af5647f001828faa"
+        }
+      }
+    }
+  },
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()"
+}
