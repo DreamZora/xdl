@@ -21,12 +21,12 @@ def _control(rows, done):
             for ch in ("ar", "aw"):
                 bus, leaf = "m0_" + ch, "cfg_" + ch
                 take = pre[bus+"valid"] and pre[bus+"ready"]
-                forward = take and pre[bus+"addr"] >> 12 == 2
+                forward = take and control.SRC <= pre[bus+"addr"] < control.SRC+16
                 _equal(label + " " + ch, pre[leaf+"valid"] and pre[leaf+"ready"], forward)
                 if forward and ch == "aw":
                     _equal(label + " write data", pre["cfg_wvalid"] and pre["cfg_wready"], 1)
                     _equal(label + " host data", pre["m0_wvalid"] and pre["m0_wready"], 1)
-            if n in done and done[n][1] >> 12 == 2:
+            if n in done and control.SRC <= done[n][1] < control.SRC+16:
                 routed[n] = done[n]
         pins = dict(rst=ins["rst"])
         if pre is not None:

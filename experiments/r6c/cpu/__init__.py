@@ -29,8 +29,8 @@ def _status(label, view, state):
     busy, done, error = view["busy"], view["done"], view["error"]
     if busy + done + error > 1:
         raise ValueError(f"{label} conflicting DMA status")
-    _equal(label + " interrupt line", (view["irq"], view["mip"]),
-           (done | error, (done | error) << 11))
+    _equal(label + " interrupt line", (view["irq"], view["meip"], view["mip"]),
+           (done | error, done | error, (done | error) << 11))
     return busy + 2*done + 4*error
 
 

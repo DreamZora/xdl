@@ -14,3 +14,5 @@
 在仓库根运行 `python3 -B -m unittest discover -s experiments/r6c/cpu -t .`。离线测试用已有两级核的 Python 模型和单拍本地存储执行[三份固件](../firmware/README.md)，另外构造带 AR 停顿的错路读。覆盖逐项漏读、错地址、损坏的返回现场、分支与写回篡改等反例。该夹具的完成延迟和字节复制是预设刺激，不能用来证明真实 DMA 行为。
 
 整机调用 `experiments.r6c.cpu.audit(rows, profile)`。每行是输入、沿后输出和沿前输出，首行沿前值为 `None`。摘要中 `local` 为核侧完成笔数，`ctrl` 为实际控制口完成笔数，`overlap` 为重叠取指笔数，`discarded` 包含中断和重定向丢弃。其中 `killed_by_irq` 优先统计与重定向同时发生的中断。调用方按所选核型检查是否发生重叠。
+
+整机联调出现过同名观测口覆盖。CPU 首条 LUI 向 x8 写入 `0x2000`，共享 RAM 此时读数据为零。两者曾共用 `rd_data`，检查器在两级核第 5 拍、多周期核第 7 拍检出首差。现分别观察 `rd_data` 和 `mem_rd_data`，由 `test_ram_probe_cannot_shadow_writeback` 固定这条反例。

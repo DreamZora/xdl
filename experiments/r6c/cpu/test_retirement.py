@@ -19,7 +19,7 @@ def _trace(profile):
 
     def lines():
         return dict(busy=int(status == 1), done=int(status == 2),
-                    error=int(status == 4), irq=int(status >= 2))
+                    error=int(status == 4), irq=int(status >= 2), meip=int(status >= 2))
 
     for n in range(1, 5000):
         pins = dict.fromkeys(INPUTS, 0) | dict(
@@ -66,9 +66,21 @@ class RetirementTest(unittest.TestCase):
             self.assertEqual(report["irq_count"], 1 + int(profile == "retry"))
             self.assertEqual(workload.check(events, profile)["exit"], 1)
 
+    def test_ram_probe_cannot_shadow_writeback(self):
+        # The first LUI writes x8 while the shared read-data probe is idle.
+        rows, useful, rom = _trace("quiet")
+        first = next(pre for _, _, pre in rows[1:] if pre["retire"])
+        self.assertEqual((first["pc"], first["rd"], first["rd_data"]), (fw.BASE, 8, 0x2000))
+        first["mem_rd_data"] = 0
+        _retired(rows, useful, rom)
+        first["rd_data"] = first["mem_rd_data"]
+        with self.assertRaisesRegex(ValueError, "writeback"):
+            _retired(rows, useful, rom)
+
     def test_corrupted_retirements(self):
         rows, useful, rom = _trace("retry")
         for pick, port, key in (
+            (lambda p: p["interrupt"], 2, "meip"),
             (lambda p: p["interrupt"], 2, "interrupt"),
             (lambda p: p["interrupt"], 1, "mepc"),
             (lambda p: p["interrupt"], 1, "mcause"),
