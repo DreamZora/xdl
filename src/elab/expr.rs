@@ -20,17 +20,6 @@ impl Value {
             )),
         }
     }
-
-    fn natural(self, at: Span) -> Result<BigUint> {
-        match self {
-            Value::Natural(n, _) => Ok(n),
-            _ => Err(Error::new(
-                at,
-                "E_CONST",
-                "expected a compile-time natural number",
-            )),
-        }
-    }
 }
 
 impl Builder {
@@ -40,8 +29,54 @@ impl Builder {
         id
     }
 
-    pub(super) fn natural(&mut self, e: &Expr) -> Result<BigUint> {
-        self.expr(e, None)?.natural(e.at)
+    // The same constant operations are legal inside a data expression and
+    // in a width or parameter. Never resolve hardware or build IR here:
+    // caller arguments are checked before entering any sync block.
+    pub(super) fn natural(&self, e: &Expr) -> Result<BigUint> {
+        let at = e.at;
+        let nonconstant = || Error::new(at, "E_CONST", "expected a compile-time natural number");
+        match &e.kind {
+            ExprKind::Number(raw) => raw
+                .parse()
+                .map_err(|_| Error::new(at, "E_CONST", "invalid number")),
+            ExprKind::Ref(name) => self.constants.get(name).cloned().ok_or_else(|| {
+                if self.index.contains_key(name) {
+                    Error::new(
+                        at,
+                        "E_CONST",
+                        format!("expected a compile-time natural number, got signal {name}"),
+                    )
+                } else {
+                    Error::new(at, "E_NAME", format!("unknown or unreadable value {name}"))
+                }
+            }),
+            ExprKind::Binary(op, a, b) if natural_operator(op) => {
+                let (x, y) = (self.natural(a)?, self.natural(b)?);
+                match op.as_str() {
+                    "+" => Ok(x + y),
+                    "*" => Ok(x * y),
+                    _ if x >= y => Ok(x - y),
+                    _ => Err(Error::new(at, "E_CONST", "negative elaboration value")),
+                }
+            }
+            ExprKind::Call(name, args) => match (name.as_str(), args.as_slice()) {
+                ("bits", [n]) => Ok(self.natural(n)?.bits().max(1).into()),
+                ("exact_div", [x, y]) => {
+                    let (a, b) = (self.natural(x)?, self.natural(y)?);
+                    if b.is_zero() || !(&a % &b).is_zero() {
+                        return Err(Error::new(
+                            at,
+                            "E_DIV",
+                            format!("expected exact division, got {a} / {b}"),
+                        ));
+                    }
+                    Ok(a / b)
+                }
+                ("slice", [_, _, _]) | ("bit_at" | "cat", [_, _]) => Err(nonconstant()),
+                _ => Err(invalid_call(at, name, args)),
+            },
+            _ => Err(nonconstant()),
+        }
     }
 
     pub(super) fn fit(&mut self, v: Value, ty: Type, at: Span) -> Result<Id> {
@@ -90,13 +125,7 @@ impl Builder {
     pub(super) fn expr(&mut self, e: &Expr, hint: Option<Type>) -> Result<Value> {
         let at = e.at;
         let id = match &e.kind {
-            ExprKind::Number(raw) => {
-                return Ok(Value::Natural(
-                    raw.parse()
-                        .map_err(|_| Error::new(at, "E_CONST", "invalid number"))?,
-                    at,
-                ))
-            }
+            ExprKind::Number(_) => return Ok(Value::Natural(self.natural(e)?, at)),
             ExprKind::Ref(name) => {
                 if let Some(n) = self.constants.get(name) {
                     return Ok(Value::Natural(n.clone(), at));
@@ -118,20 +147,16 @@ impl Builder {
                 let (yes, no, ty) = self.pair(yes, no, hint, "?", at)?;
                 self.node(at, ty, Op::Mux(cond, yes, no))
             }
+            ExprKind::Call(f, _) if matches!(f.as_str(), "bits" | "exact_div") => {
+                return Ok(Value::Natural(self.natural(e)?, at));
+            }
             ExprKind::Call(f, args) => return self.call(f, args, at),
+            ExprKind::Binary(op, _, _) if natural_operator(op) => {
+                return Ok(Value::Natural(self.natural(e)?, at));
+            }
             ExprKind::Binary(op, a, b) => {
                 let lhs = self.expr(a, None)?;
                 let rhs = self.expr(b, None)?;
-                if matches!(op.as_str(), "+" | "-" | "*") {
-                    let (x, y) = (lhs.natural(at)?, rhs.natural(at)?);
-                    let n = match op.as_str() {
-                        "+" => x + y,
-                        "*" => x * y,
-                        _ if x >= y => x - y,
-                        _ => return Err(Error::new(at, "E_CONST", "negative elaboration value")),
-                    };
-                    return Ok(Value::Natural(n, at));
-                }
                 let (a, b, ty) = self.pair(lhs, rhs, None, op, at)?;
                 let (kind, result) = match op.as_str() {
                     "+%" | "+&" | "-%" if ty == Type::Bit => {
@@ -163,19 +188,6 @@ impl Builder {
 
     fn call(&mut self, name: &str, args: &[Expr], at: Span) -> Result<Value> {
         let id = match (name, args) {
-            ("bits", [n]) => return Ok(Value::Natural(self.natural(n)?.bits().max(1).into(), at)),
-            ("exact_div", [x, y]) => {
-                let a = self.natural(x)?;
-                let b = self.natural(y)?;
-                if b.is_zero() || !(&a % &b).is_zero() {
-                    return Err(Error::new(
-                        at,
-                        "E_DIV",
-                        format!("expected exact division, got {a} / {b}"),
-                    ));
-                }
-                return Ok(Value::Natural(a / b, at));
-            }
             ("slice", [v, hi, _]) | ("bit_at", [v, hi]) => {
                 let id = self.expr(v, None)?.node(at)?;
                 let width = self.design.nodes[id].ty.width();
@@ -210,16 +222,22 @@ impl Builder {
                 )?;
                 self.node(at, out, Op::Binary(Bin::Cat, a, b))
             }
-            _ => {
-                return Err(Error::new(
-                    at,
-                    "E_CALL",
-                    format!("unknown function or wrong arity: {name}/{}", args.len()),
-                ))
-            }
+            _ => return Err(invalid_call(at, name, args)),
         };
         Ok(Value::Hardware(id))
     }
+}
+
+fn natural_operator(op: &str) -> bool {
+    matches!(op, "+" | "-" | "*")
+}
+
+fn invalid_call(at: Span, name: &str, args: &[Expr]) -> Error {
+    Error::new(
+        at,
+        "E_CALL",
+        format!("unknown function or wrong arity: {name}/{}", args.len()),
+    )
 }
 
 fn widen(a: usize, b: usize, at: Span) -> Result<Type> {

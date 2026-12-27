@@ -101,7 +101,7 @@ impl Builder {
             }
             let value = self.natural(expr).map_err(|e| {
                 let mut error = Error::new(
-                    expr.at,
+                    e.at,
                     "E_CONST",
                     format!(
                         "{}.{} requires an elaboration constant: {}",
