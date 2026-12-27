@@ -1,0 +1,242 @@
+{
+  "catalog": "6d8abf6f484a3ef8589343ad6b46db9a6b642fe567b2f5ef1103f058f1c1de8c",
+  "codecs": {
+    "Accept": {
+      "samples": 3,
+      "sha256": "439782a590ea9f3a3b3a0376ad80e63bd3b5263dbd6f06cd074ec93a9b05ff2b",
+      "zero_cells": [
+        "sv",
+        "v",
+        "rtlil",
+        "gates"
+      ]
+    },
+    "Flags": {
+      "samples": 4,
+      "sha256": "dea9defe89263c035f86530a67f5cc8313494fe6b0b31a5cc731c3ead98c5767",
+      "zero_cells": [
+        "sv",
+        "v",
+        "rtlil",
+        "gates"
+      ]
+    },
+    "One": {
+      "samples": 3,
+      "sha256": "9133a05f484a9808ff077ad64d6f9ce6c9e78655e058db5e4f1698e0b3ff5b98",
+      "zero_cells": [
+        "sv",
+        "v",
+        "rtlil",
+        "gates"
+      ]
+    },
+    "Pixel": {
+      "samples": 17,
+      "sha256": "b9d74d80c490b6f942c7c3713a627f2a68d6994a87f42e74f130a3e176ef4890",
+      "zero_cells": [
+        "sv",
+        "v",
+        "rtlil",
+        "gates"
+      ]
+    }
+  },
+  "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+  "hardware": true,
+  "orc": "3b82c9bf5a9ad16a0fd0ec769eb174aee2987915fbf584c2c7447bbeb91cc51a",
+  "projects": {
+    "AxiLoop": {
+      "faults": {
+        "first": [
+          3,
+          "after",
+          "rsp_error",
+          0,
+          1
+        ],
+        "plan": "E_RECORD: bad.json#/links/0 Lite.aw.addr (bridge.wdata -> device.awaddr) from experiments/stage47b/records.json#/records/Request/fields/0 -> experiments/stage47b/records.json#/records/Address/fields/1: experiments/stage47b/AxiLoop.intent.json#/checks/AxiLoop.device.awaddr expected ['input', 32, 'bridge.awaddr'], plan has ['input', 32, 'bridge.wdata']",
+        "source": "E_RECORD: experiments/stage47b/AxiLoop.json against experiments/stage47b/AxiLoop.intent.json: AxiLoop.device.awaddr declared at AxiDevice.xdl:4:43-49, expression at AxiLoop.xdl:27:29-34: expected AxiLoop.bridge.awaddr (AxiBridge.xdl:9:44-50), got AxiLoop.bridge.wdata (AxiBridge.xdl:10:42-47)"
+      },
+      "generated": "2b5d34d5019bcfdadfd74955253df0cb45f78549077d720c46a69b128ae5c9c8",
+      "intent": "78041c54ff87fec1310a90b355e0582b6a635626d40b9d732743fc7ff23ce4e5",
+      "links": 1,
+      "members": 19,
+      "outputs": {
+        "gates": {
+          "bytes": 255302,
+          "cells": 918,
+          "flops": 226,
+          "sha256": "4d6afc279c40f83b89190ee2816165899dddf82943120b87f235860791d126d2"
+        },
+        "rtlil": {
+          "bytes": 54713,
+          "cells": 950,
+          "flops": 226,
+          "sha256": "df3e392b811c20b4ec19bc838d06e69cf8c11a79bf8f10bb74a113b7a2d9567d"
+        },
+        "sv": {
+          "bytes": 10115,
+          "cells": 950,
+          "flops": 226,
+          "sha256": "f94c7af6bdc2c27d66068457c8098ff37f8b4248d26db3c4248ab35ee90a9c5a"
+        },
+        "v": {
+          "bytes": 11294,
+          "cells": 950,
+          "flops": 226,
+          "sha256": "d79eee34989fff1f80463dda0ffa8de504dac2c8782897e88cdd437e42902ddb"
+        }
+      },
+      "plan": "295256081ee8b066e4eef20843cf1369be21f2ad85a604121e06f2bc036e70fb",
+      "register_bits": 231,
+      "samples": 69,
+      "sources": {
+        "AxiBridge.xdl": "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3",
+        "AxiDevice.xdl": "da410f1d9024ab277517d37a970e899ce66f60720f155f1139fbe7de3a74d480",
+        "AxiLoop.xdl": "64e61aef3d9e4cd5445852dbf732faed341437c841bc757b8634845ecf3e0e6c"
+      },
+      "template": "64a4b27c06eeca794b23e0ae92c6acd30c1068a153942641d88cd0b9c1bbecda",
+      "vectors": "94b8ff6aed28bdf60752525eae355d5e8a1909d374b3dbe73d0fefb37fa0f002"
+    },
+    "Mac2": {
+      "faults": {
+        "first": [
+          3,
+          "after",
+          "act1",
+          3,
+          255
+        ],
+        "plan": "E_RECORD: bad.json#/links/0 Pair.activation (first.weight -> second.act) from experiments/stage47b/records.json#/records/Partial/fields/0: experiments/stage47b/Mac2.intent.json#/checks/Mac2.second.act expected ['input', 8, 'first.act_out'], plan has ['input', 8, 'first.weight']",
+        "source": "E_RECORD: experiments/stage47b/Mac2.json against experiments/stage47b/Mac2.intent.json: Mac2.second.act declared at Mac1.xdl:4:8-11, expression at Mac2.xdl:12:40-46: expected Mac2.first.act_out (Mac1.xdl:5:30-37), got Mac2.first.weight (Mac1.xdl:5:9-15)"
+      },
+      "generated": "57233e17bb41778d987237e80fe13456bcf3e16d26fe43373d91259d29c6f9ad",
+      "intent": "86bd9cf6af84e6af53ceb1c22c4dd2acdd8439907dfaf55d92d6a73510fbe1bc",
+      "links": 1,
+      "members": 2,
+      "outputs": {
+        "gates": {
+          "bytes": 150184,
+          "cells": 918,
+          "flops": 96,
+          "sha256": "b0fa5397453706a4f50933b6877680829fc44fdc9d94a46417683398c0bdcc1a"
+        },
+        "rtlil": {
+          "bytes": 11056,
+          "cells": 1490,
+          "flops": 96,
+          "sha256": "e8af08794295ca430410724272ea2b227e9a21a382bbdc24243e068258a88fec"
+        },
+        "sv": {
+          "bytes": 3081,
+          "cells": 1490,
+          "flops": 96,
+          "sha256": "87fa5af0d2fbbe935b0ee5637052f37506c233c154efd03f23dba7eb75283787"
+        },
+        "v": {
+          "bytes": 4255,
+          "cells": 1486,
+          "flops": 96,
+          "sha256": "6b191a12edaa07c6b6c0e762b77d408672c842422d302ee95817e5b9f9d7fdf5"
+        }
+      },
+      "plan": "59bf7f9a8ad4ac10ef4494111a22a7708b31b944d7c759a9b835c5e3c52486f3",
+      "register_bits": 96,
+      "samples": 4096,
+      "sources": {
+        "Mac1.xdl": "802194b3035f79dc016dccc2651897cfad5ac10c2ed549864eee8098ce385395",
+        "Mac2.xdl": "bae6f6b50a522a7649b4c4b4708101acdffd09531b43bbb1d6229ee7c34e4187",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      },
+      "template": "50cdc26d15bca2c4b5f2c406ad18d387d7995823d64fa93774107d917a4e38ad",
+      "vectors": "148eeb3f9ee5868289b1ba442e47bcb8dfc29b4f49aa4414912ba65fe0baee1d"
+    },
+    "RoundRobinTx": {
+      "audit": {
+        "accepted": [
+          72,
+          71
+        ],
+        "alternations": 128,
+        "completed": [
+          68,
+          68
+        ],
+        "dropped": [
+          4,
+          3
+        ],
+        "longest_stall": 29,
+        "simultaneous": 132
+      },
+      "faults": {
+        "definition": "E_RECORD: bad.json#/links/0 Stream8.valid (a.valid_out -> grant.valid_a) from experiments/stage47b/records.json#/records/Offer/fields/0: RoundRobinTx.a expected Fifo2$W$7, got Fifo2$W$8",
+        "first": [
+          2,
+          "after",
+          "source_b",
+          0,
+          1
+        ],
+        "kind": "E_RECORD: experiments/stage47b/RoundRobinTx.json#/links/0 Stream8.valid (a.valid_out -> grant.valid_a) from bad.json#/records/Offer/fields/0: a.valid_out at next.xdl:3:28-37 expected data uint[1], got data bit",
+        "omitted": "E_RECORD: experiments/stage47b/RoundRobinTx.json#/links/0 Stream8.valid (a.valid_out -> grant.valid_a) from experiments/stage47b/records.json#/records/Offer/fields/0: bad.json#/checks/RoundRobinTx.grant.valid_a expected None, plan has ['input', 1, 'a.valid_out']",
+        "pins": "E_RECORD: bad.json#/links/0 Stream8.valid (a.valid_in -> grant.valid_a) from experiments/stage47b/records.json#/records/Offer/fields/0: missing output a.valid_in in Fifo2$W$8",
+        "plan": "E_RECORD: bad.json#/links/0 Stream8.valid (b.valid_out -> grant.valid_a) from experiments/stage47b/records.json#/records/Offer/fields/0: experiments/stage47b/RoundRobinTx.intent.json#/checks/RoundRobinTx.grant.valid_a expected ['input', 1, 'a.valid_out'], plan has ['input', 1, 'b.valid_out']",
+        "source": "E_RECORD: experiments/stage47b/RoundRobinTx.json against experiments/stage47b/RoundRobinTx.intent.json: RoundRobinTx.grant.valid_a declared at Grant.xdl:3:8-15, expression at RoundRobinTx.xdl:13:40-49: expected RoundRobinTx.a.valid_out (next.xdl:3:28-37), got RoundRobinTx.b.valid_out (next.xdl:3:28-37)"
+      },
+      "generated": "e42304f1356e014f61482e80d036ba8d1cfbf8ad7f22bce38aa5e4ed5355ff4c",
+      "intent": "f1d86e86297f258af149bd59bdbe4a02123e0f2536188988900629b696876eac",
+      "links": 3,
+      "members": 9,
+      "outputs": {
+        "gates": {
+          "bytes": 33278,
+          "cells": 236,
+          "flops": 70,
+          "sha256": "66d837dc19595140a960378be61b439c27ae2f1602b0b7373b4cf21f23e742b7"
+        },
+        "rtlil": {
+          "bytes": 17832,
+          "cells": 234,
+          "flops": 70,
+          "sha256": "82c2a4e9250487bbbe1eda81aa31592c523a608672b18e6cc88ce055187a700d"
+        },
+        "sv": {
+          "bytes": 4998,
+          "cells": 234,
+          "flops": 70,
+          "sha256": "f53d4311872e2591119164f6db88e10b706b5ff311bb1740a5c13c9e20bd8716"
+        },
+        "v": {
+          "bytes": 5441,
+          "cells": 234,
+          "flops": 70,
+          "sha256": "0130fb94f515c9889a9786169be03fdd81aba1ee7ed8a34ac7af4c8c83becc71"
+        }
+      },
+      "plan": "49672b74b31a13970ac31a76ada8c1f8d93597ddc517c94819b17e272a3a188c",
+      "register_bits": 70,
+      "samples": 4104,
+      "sources": {
+        "Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+        "RoundRobinTx.xdl": "b097c1dfb33a2fbf2888f5a749723fdf5f7c02f194b57455a82fee87aa48bea5",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+        "next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c"
+      },
+      "template": "1386ddaa6b87adbcb40f4fab093b96fbc9bb97341bb668f9416913265fc5ee1b",
+      "vectors": "c004d6a0a50e7abc4bed5d181efb09c2b66acf3aebc0306b7e86f65005a2d052"
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "video": {
+    "events": 1016,
+    "samples": 508,
+    "source": "96ff08526d86689fd22d01572efa8c0c63a0f24ac3a52bfc749eaec16ef20190",
+    "trace": "ee5271fe96d3ed2322382c0a4d4028363ddc89e7b0f6774b7584a0de4d4cc54c"
+  }
+}
