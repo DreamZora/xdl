@@ -123,6 +123,9 @@ def dma(case, pre, post, scans, writes):
     raw = sum(p["wr_strb"].bit_count() for p in pre if p["wr_fire"])
     return dict(cut=case.cut, cancelled="B" if case.cut in schedule["b"] else "write",
                 prefix_bytes=count, raw_grant_bytes=raw,
+                write_candidates=[n for n in grants if n <= case.cut],
+                accepted_w=[n for n in schedule["w"] if n < case.cut],
+                completed_b=[n for n in schedule["b"] if n < case.cut],
                 actual_bytes=enables[1], new_b=last_b, ack=ack,
                 ram_sha256=[sha256(r).hexdigest() for r in scans])
 
@@ -194,13 +197,19 @@ def serial(stimulus, rows, pre, post, writes):
     equal("fully drained", (len(pending), len(fifo), active, incoming), (0, 0, 0, 0))
     if full_at is None or full_at >= case.resume or launches[-1]+550 > len(pre):
         raise ValueError("missing full stop or idle tail")
-    return dict(full=full_at, delivered=sent, launches=launches, bytes_hex=bytes(wire).hex())
+    return dict(pushes=list(offers), full=full_at, delivered=sent, launches=launches,
+                bytes_hex=bytes(wire).hex(), cancelled_hex=OLD.hex() if case.external else "")
 
 
 def inspect(stimulus, rows):
     pre = [rows[i] for i in stimulus.pre]
     post = [rows[i] for i in stimulus.post]
-    scans = [words([r["probe_ram"] for r in rows[i:i+256]]) for i in stimulus.scans]
+    scans = []
+    for i in stimulus.scans:
+        scan = rows[i:i+256]
+        for address, row in enumerate(scan):
+            equal(f"event {i+address} stopped line", row["uart_tx"], rows[i-1]["uart_tx"])
+        scans.append(words([r["probe_ram"] for r in scan]))
     writes, program = control(stimulus.case, pre, post)
     memory = dma(stimulus.case, pre, post, scans, writes)
     uart = serial(stimulus, rows, pre, post, writes)

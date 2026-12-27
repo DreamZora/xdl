@@ -1,0 +1,614 @@
+{
+  "cases": {
+    "external-first": {
+      "dma": {
+        "accepted_w": [
+          132,
+          134,
+          136,
+          138,
+          150,
+          152,
+          154,
+          156,
+          168,
+          170
+        ],
+        "ack": 294,
+        "actual_bytes": 41,
+        "cancelled": "write",
+        "completed_b": [
+          140,
+          158
+        ],
+        "cut": 171,
+        "new_b": 271,
+        "prefix_bytes": 36,
+        "ram_sha256": [
+          "00305db0d0b3a9d7f44beb027cfb5cee9ba28af481672a64dd02eacb6b0b3261",
+          "00305db0d0b3a9d7f44beb027cfb5cee9ba28af481672a64dd02eacb6b0b3261",
+          "0ce636348c40c3fb8076ab64565052c87da0c15692aa3f9b340ae674b4031b9c"
+        ],
+        "raw_grant_bytes": 45,
+        "write_candidates": [
+          133,
+          135,
+          137,
+          139,
+          151,
+          153,
+          155,
+          157,
+          169,
+          171
+        ]
+      },
+      "events": 2772,
+      "inputs_sha256": "3d1e7a3d520072bebf3a8e215c00ab43df99677c3c6a8607f18e036dd9ac35d7",
+      "outputs_sha256": "e95dbf3eb863aa960085df3028c8f8d3566055431f68a1e094bb7980a004baad",
+      "program": {
+        "arm": 108,
+        "blocked_polls": 0,
+        "boots": [
+          5,
+          177
+        ],
+        "result": 300
+      },
+      "uart": {
+        "bytes_hex": "ad",
+        "cancelled_hex": "96015ae3",
+        "delivered": [
+          151,
+          153,
+          155,
+          225
+        ],
+        "full": 66,
+        "launches": [
+          153,
+          227
+        ],
+        "pushes": [
+          35,
+          45,
+          55,
+          65,
+          220
+        ]
+      }
+    },
+    "external-frame": {
+      "dma": {
+        "accepted_w": [
+          132,
+          134,
+          136,
+          138,
+          150,
+          152,
+          154,
+          156,
+          168,
+          170
+        ],
+        "ack": 294,
+        "actual_bytes": 41,
+        "cancelled": "write",
+        "completed_b": [
+          140,
+          158
+        ],
+        "cut": 171,
+        "new_b": 271,
+        "prefix_bytes": 36,
+        "ram_sha256": [
+          "00305db0d0b3a9d7f44beb027cfb5cee9ba28af481672a64dd02eacb6b0b3261",
+          "00305db0d0b3a9d7f44beb027cfb5cee9ba28af481672a64dd02eacb6b0b3261",
+          "0ce636348c40c3fb8076ab64565052c87da0c15692aa3f9b340ae674b4031b9c"
+        ],
+        "raw_grant_bytes": 45,
+        "write_candidates": [
+          133,
+          135,
+          137,
+          139,
+          151,
+          153,
+          155,
+          157,
+          169,
+          171
+        ]
+      },
+      "events": 2771,
+      "inputs_sha256": "014222664e6f1d044398178c83a3d97f919e3710feb4f106dc270113dc7d9b58",
+      "outputs_sha256": "51b1c021cac6a82cb79ad516041a1d7e6b53a0329983a4c3aceab4653c942ff7",
+      "program": {
+        "arm": 108,
+        "blocked_polls": 0,
+        "boots": [
+          5,
+          177
+        ],
+        "result": 300
+      },
+      "uart": {
+        "bytes_hex": "ad",
+        "cancelled_hex": "96015ae3",
+        "delivered": [
+          151,
+          153,
+          155,
+          225
+        ],
+        "full": 66,
+        "launches": [
+          153,
+          227
+        ],
+        "pushes": [
+          35,
+          45,
+          55,
+          65,
+          220
+        ]
+      }
+    },
+    "external-full": {
+      "dma": {
+        "accepted_w": [
+          132,
+          134,
+          136,
+          138,
+          150,
+          152,
+          154,
+          156,
+          168,
+          170
+        ],
+        "ack": 346,
+        "actual_bytes": 41,
+        "cancelled": "write",
+        "completed_b": [
+          140,
+          158
+        ],
+        "cut": 171,
+        "new_b": 323,
+        "prefix_bytes": 36,
+        "ram_sha256": [
+          "00305db0d0b3a9d7f44beb027cfb5cee9ba28af481672a64dd02eacb6b0b3261",
+          "00305db0d0b3a9d7f44beb027cfb5cee9ba28af481672a64dd02eacb6b0b3261",
+          "0ce636348c40c3fb8076ab64565052c87da0c15692aa3f9b340ae674b4031b9c"
+        ],
+        "raw_grant_bytes": 45,
+        "write_candidates": [
+          133,
+          135,
+          137,
+          139,
+          151,
+          153,
+          155,
+          157,
+          169,
+          171
+        ]
+      },
+      "events": 2771,
+      "inputs_sha256": "6f55f9299be4e7c48593fb75199493812e793d87b2c6ff9a076573a7e58631ef",
+      "outputs_sha256": "6cf26ea2a5b9716b64c45e71b3fbe532c10ccc7b481d342d162e3e4a54ea7759",
+      "program": {
+        "arm": 108,
+        "blocked_polls": 4,
+        "boots": [
+          5,
+          177
+        ],
+        "result": 352
+      },
+      "uart": {
+        "bytes_hex": "ad",
+        "cancelled_hex": "96015ae3",
+        "delivered": [
+          277
+        ],
+        "full": 66,
+        "launches": [
+          279
+        ],
+        "pushes": [
+          35,
+          45,
+          55,
+          65,
+          272
+        ]
+      }
+    },
+    "warm-frame": {
+      "dma": {
+        "accepted_w": [
+          132,
+          134,
+          136,
+          138,
+          150,
+          152,
+          154,
+          156,
+          168,
+          170,
+          172
+        ],
+        "ack": 290,
+        "actual_bytes": 45,
+        "cancelled": "write",
+        "completed_b": [
+          140,
+          158
+        ],
+        "cut": 173,
+        "new_b": 267,
+        "prefix_bytes": 40,
+        "ram_sha256": [
+          "e52c7ec3b8e87d758ca33c376cc59228fb4f7f540a76c0e02ce26f2e5b8f7a82",
+          "e52c7ec3b8e87d758ca33c376cc59228fb4f7f540a76c0e02ce26f2e5b8f7a82",
+          "14e2a4a7eef034d7f599a4b3f5c82f057536a5eda9e60057ef42a0569b54ab9a"
+        ],
+        "raw_grant_bytes": 49,
+        "write_candidates": [
+          133,
+          135,
+          137,
+          139,
+          151,
+          153,
+          155,
+          157,
+          169,
+          171,
+          173
+        ]
+      },
+      "events": 6771,
+      "inputs_sha256": "7758918ea0273cf274227064c030f449367e47403def0eef797192d2789b8dc2",
+      "outputs_sha256": "a0109518316607235d705ae59808a3f709a66e431b2e4fb081d023cf276a85fc",
+      "program": {
+        "arm": 108,
+        "blocked_polls": 0,
+        "boots": [
+          5,
+          177
+        ],
+        "result": 296
+      },
+      "uart": {
+        "bytes_hex": "96015ae34b",
+        "cancelled_hex": "",
+        "delivered": [
+          151,
+          153,
+          155,
+          653,
+          1153
+        ],
+        "full": 66,
+        "launches": [
+          153,
+          653,
+          1153,
+          1653,
+          2153
+        ],
+        "pushes": [
+          35,
+          45,
+          55,
+          65,
+          216
+        ]
+      }
+    },
+    "warm-full": {
+      "dma": {
+        "accepted_w": [
+          132,
+          134,
+          136,
+          138,
+          150,
+          152,
+          154,
+          156,
+          168,
+          170,
+          172
+        ],
+        "ack": 342,
+        "actual_bytes": 45,
+        "cancelled": "write",
+        "completed_b": [
+          140,
+          158
+        ],
+        "cut": 173,
+        "new_b": 319,
+        "prefix_bytes": 40,
+        "ram_sha256": [
+          "e52c7ec3b8e87d758ca33c376cc59228fb4f7f540a76c0e02ce26f2e5b8f7a82",
+          "e52c7ec3b8e87d758ca33c376cc59228fb4f7f540a76c0e02ce26f2e5b8f7a82",
+          "14e2a4a7eef034d7f599a4b3f5c82f057536a5eda9e60057ef42a0569b54ab9a"
+        ],
+        "raw_grant_bytes": 49,
+        "write_candidates": [
+          133,
+          135,
+          137,
+          139,
+          151,
+          153,
+          155,
+          157,
+          169,
+          171,
+          173
+        ]
+      },
+      "events": 6771,
+      "inputs_sha256": "d9f0310f549fcecd3939894975a9c2ea6c1eda672985ec2623a9e2340f320f1a",
+      "outputs_sha256": "fefb35bf33b43688e317049c20625fd10b54663d70a5eb75b490501df80881c3",
+      "program": {
+        "arm": 108,
+        "blocked_polls": 4,
+        "boots": [
+          5,
+          177
+        ],
+        "result": 348
+      },
+      "uart": {
+        "bytes_hex": "96015ae34b",
+        "cancelled_hex": "",
+        "delivered": [
+          255,
+          257,
+          259,
+          757,
+          1257
+        ],
+        "full": 66,
+        "launches": [
+          257,
+          757,
+          1257,
+          1757,
+          2257
+        ],
+        "pushes": [
+          35,
+          45,
+          55,
+          65,
+          268
+        ]
+      }
+    },
+    "warm-response": {
+      "dma": {
+        "accepted_w": [
+          215,
+          217,
+          219,
+          221,
+          233,
+          235,
+          237,
+          239
+        ],
+        "ack": 423,
+        "actual_bytes": 37,
+        "cancelled": "B",
+        "completed_b": [
+          223
+        ],
+        "cut": 241,
+        "new_b": 401,
+        "prefix_bytes": 32,
+        "ram_sha256": [
+          "5dd071f18abd3901573dcecbab90d3bf56dcaac897cecf4b48585127fe14b8df",
+          "5dd071f18abd3901573dcecbab90d3bf56dcaac897cecf4b48585127fe14b8df",
+          "e80dad2866e9cedc7dd12c96ee8425266b3fc25a638c1c71d3d4ccc803a5baae"
+        ],
+        "raw_grant_bytes": 37,
+        "write_candidates": [
+          216,
+          218,
+          220,
+          222,
+          234,
+          236,
+          238,
+          240
+        ]
+      },
+      "events": 6771,
+      "inputs_sha256": "771d136eed9a5817306a1570d21097a1f9cf4a6020b6e6d92514427f21c927d2",
+      "outputs_sha256": "2a710248d45d869d8347d0bffe08662e6dde3760ad9bb4280de2023d99f62048",
+      "program": {
+        "arm": 176,
+        "blocked_polls": 0,
+        "boots": [
+          16,
+          256
+        ],
+        "result": 430
+      },
+      "uart": {
+        "bytes_hex": "96015ae34b",
+        "cancelled_hex": "",
+        "delivered": [
+          221,
+          223,
+          225,
+          723,
+          1223
+        ],
+        "full": 111,
+        "launches": [
+          223,
+          723,
+          1223,
+          1723,
+          2223
+        ],
+        "pushes": [
+          56,
+          78,
+          88,
+          110,
+          326
+        ]
+      }
+    }
+  },
+  "exports": {
+    "handoff/gates": "34360f1cbb68fedf921a9ce91b11ebb35adc148de5b88a5d9284c5504212820d",
+    "handoff/rtlil": "fe14f8c730a24deba52699b287a4b67f98c8cf1664b21152507e958d7d4066b3",
+    "handoff/sv": "1425cf415a62dc2f393222dac4cc4100a3d405391f87772c9bba19e94dc367c1",
+    "handoff/v": "e1e3550affb15d3f4d532d24d467c4b53ccf184be714027ab53e6ebc5d237b68",
+    "off/gates": "b9bb969764b58844b03a2997a4d2e346dcea15655c7dc22ee36675a6205c60e7",
+    "off/rtlil": "30f2bd532b5a2cd2ff5367532b26a8d4cbcde231cb935436e8e102de075b6f26",
+    "off/sv": "cbef1254b581529d61f22699b4897a5c4fee2db14f435331aad399f5a8347c40",
+    "off/v": "fba54f3c3baad15c0ff29c7274600b1c2031ce7614fee2eb77204f682e3c6f22"
+  },
+  "faults": {
+    "serial": "edge 307 UART: expected 0, got 1",
+    "store": "after RAM 0x80004228: expected 5aa5c33c, got 0a4a8aca"
+  },
+  "hardware": {
+    "handoff/gates": {
+      "events": {
+        "mapped/warm-response": 6771,
+        "raw/warm-response": 6771
+      },
+      "packed_assignment": {}
+    },
+    "handoff/rtlil": {
+      "events": {
+        "mapped/warm-response": 6771,
+        "raw/warm-response": 6771
+      },
+      "packed_assignment": {}
+    },
+    "handoff/sv": {
+      "events": {
+        "mapped/warm-response": 6771,
+        "raw/warm-response": 6771
+      },
+      "packed_assignment": {}
+    },
+    "handoff/v": {
+      "events": {
+        "mapped/warm-response": 6771,
+        "raw/warm-response": 6771
+      },
+      "packed_assignment": {}
+    },
+    "off/gates": {
+      "events": {
+        "mapped/external-first": 2772,
+        "mapped/external-frame": 2771,
+        "mapped/external-full": 2771,
+        "mapped/warm-frame": 6771,
+        "mapped/warm-full": 6771,
+        "raw/external-first": 2772,
+        "raw/external-frame": 2771,
+        "raw/external-full": 2771,
+        "raw/warm-frame": 6771,
+        "raw/warm-full": 6771
+      },
+      "packed_assignment": {
+        "mapped/external-first": "matched",
+        "mapped/external-frame": "mapped/external-frame event 738 probe_ram expected 00111100110000111010010101011010 got 11001001100010010100100100001001",
+        "raw/external-first": "matched",
+        "raw/external-frame": "raw/external-frame event 738 probe_ram expected 00111100110000111010010101011010 got 11001001100010010100100100001001"
+      }
+    },
+    "off/rtlil": {
+      "events": {
+        "mapped/external-first": 2772,
+        "mapped/external-frame": 2771,
+        "mapped/external-full": 2771,
+        "mapped/warm-frame": 6771,
+        "mapped/warm-full": 6771,
+        "raw/external-first": 2772,
+        "raw/external-frame": 2771,
+        "raw/external-full": 2771,
+        "raw/warm-frame": 6771,
+        "raw/warm-full": 6771
+      },
+      "packed_assignment": {
+        "mapped/external-first": "matched",
+        "mapped/external-frame": "mapped/external-frame event 738 probe_ram expected 00111100110000111010010101011010 got 11001001100010010100100100001001",
+        "raw/external-first": "matched",
+        "raw/external-frame": "raw/external-frame event 738 probe_ram expected 00111100110000111010010101011010 got 11001001100010010100100100001001"
+      }
+    },
+    "off/sv": {
+      "events": {
+        "mapped/external-first": 2772,
+        "mapped/external-frame": 2771,
+        "mapped/external-full": 2771,
+        "mapped/warm-frame": 6771,
+        "mapped/warm-full": 6771,
+        "raw/external-first": 2772,
+        "raw/external-frame": 2771,
+        "raw/external-full": 2771,
+        "raw/warm-frame": 6771,
+        "raw/warm-full": 6771
+      },
+      "packed_assignment": {
+        "mapped/external-first": "matched",
+        "mapped/external-frame": "mapped/external-frame event 738 probe_ram expected 00111100110000111010010101011010 got 11001001100010010100100100001001",
+        "raw/external-first": "matched",
+        "raw/external-frame": "matched"
+      }
+    },
+    "off/v": {
+      "events": {
+        "mapped/external-first": 2772,
+        "mapped/external-frame": 2771,
+        "mapped/external-full": 2771,
+        "mapped/warm-frame": 6771,
+        "mapped/warm-full": 6771,
+        "raw/external-first": 2772,
+        "raw/external-frame": 2771,
+        "raw/external-full": 2771,
+        "raw/warm-frame": 6771,
+        "raw/warm-full": 6771
+      },
+      "packed_assignment": {
+        "mapped/external-first": "matched",
+        "mapped/external-frame": "mapped/external-frame event 738 probe_ram expected 00111100110000111010010101011010 got 11001001100010010100100100001001",
+        "raw/external-first": "matched",
+        "raw/external-frame": "matched"
+      }
+    }
+  },
+  "projects": {
+    "handoff": "4a956042443f6d77321d41fc775b2881e1a42a1389cab58bcaf6fee61e13bc50",
+    "off": "f2be1348cb2fd980226b5f9227430bcd7afd94c04e8297be213c7a7ee8878d6b"
+  },
+  "tools": {
+    "compiler_sha256": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "xdl": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
