@@ -32,3 +32,29 @@ SV 和 V 直接按各自语言模式解析，RTLIL 由 Yosys 转为 V。每种�
 ## 两版导出对照
 
 [复位修复对照](reset.json)保存基线和候选二进制的完整 SHA-256。两个编译器在相同清单和空 PATH 下独立导出，四份文件都逐字节相同。取两份编译器用 `python3 -m experiments.n4a.hardware.compare --baseline "$base" --compiler "$candidate"` 复测。它只检查导出内容，不能替代针对异步复位的专门测试。
+
+## 全程观察和边界
+
+[实测归档](results.json)覆盖 34,906 拍连续执行和 1,024 拍扫描。每份产物比较 61 个输出、每个观察点 694 位，无顶层输出被略去。原始与综合后四路共八次连续重放，合计 287,440 拍、574,872 个沿前或沿后观察点。沿前沿后的相位计数按每次重放 71,859 个观察点计算。
+
+这里用冻结的 `c79b03065c59` 二进制再次运行解释器和事务审计。此前的[软件归档](../results.json)使用 `cce72bd52863`，两者的项目清单和输入序列一致。硬件预期使用前者的新轨迹，对照其总线、提交、任务和内存检查。这里没有独立实现整机的每一根组合引脚，空闲数据的一致性只能说明硬件与解释器相符。没有运行 ORC、形式等价、器件映射或 STA。
+
+### 写使能重放优化
+
+直接门级产物的 42,904 个数据位各有独立写使能。为减少 vvp 在空闲拍调度进程的成本，脚本检查 Yosys 写出的每一条 `if (E[i]) Q[i] <= D[i]`，只将完全符合该形式的同沿单元合并。语句不变，外层加 `if (|E)`。只要存在一个确定的 1，所有逐位判断都会执行。没有已知 1 时，没有一个原始判断会写入，含 X 或 Z 的情况同样成立。任何写使能、数据、位序、时钟或赋值形式变化均停止。两位小例用 Icarus 穷举旧状态、输入和使能的 4,096 种四态组合，分别与原始语句和独立真值判据比较。
+
+反展开只证明加外层条件前的单比特图一致。归档同时保存该文件和最终重放文件的指纹。另在第 1,001 拍沿后翻转预期最低位，原始门级逐位版本和合并版本均在该拍报告首差。[N4b](../../n4b/hardware/README.md)在四套固件上单列完整逐位版本与合并版本对照。N4a 为评估 Icarus 开销而启动的额外逐位版本试跑未完成，均未计入八次回放。
+
+[成本](cost.json)记录成功分支的编译和仿真墙钟纳秒数、导出与 Yosys 进程峰值 KiB。早期独立解析超时使 gates 的导出和综合时长缺失，不从其他路径推算。并发任务与机器负载不同，不据此推算性能提升。
+
+## 从仓库根复测
+
+需要 Python 3.10+、Cargo 默认 release、GNU time、Yosys 0.52 和 Icarus 12.0。不重新链接固件。仅做离线核验用 `--check`，实际长回放可用 `--jobs 4`。选择 `--target sv` 等单路时仍执行整个双任务。额外指定 `--target gates --per-bit-enables` 可保留存储每位的独立进程。
+
+```sh
+python3 -m unittest discover -s experiments/n4a/hardware -t .
+python3 -m experiments.n4a.hardware --check
+cargo build --release --locked
+python3 -m experiments.n4a.hardware --jobs 4 \
+  --json target/n4a-hardware.json --cost target/n4a-hardware-cost.json
+```

@@ -1,0 +1,76 @@
+{
+  "poll": {
+    "gates": {
+      "build": {
+        "emit_kib": 99504,
+        "yosys_kib": 1209140
+      },
+      "mapped": {
+        "compile_ns": 18720870220,
+        "pack_ns": 33638779866,
+        "parse_ns": 31876499085,
+        "run_ns": 460338183195
+      },
+      "raw": {
+        "compile_ns": 7957697203,
+        "pack_ns": 16103680388,
+        "parse_ns": 5562897317,
+        "run_ns": 71540531426
+      }
+    },
+    "rtlil": {
+      "build": {
+        "emit_kib": 9560,
+        "emit_ns": 17211073,
+        "yosys_kib": 397836,
+        "yosys_ns": 29703318648
+      },
+      "mapped": {
+        "compile_ns": 11260492081,
+        "pack_ns": 32513614612,
+        "parse_ns": 9329106043,
+        "run_ns": 518340727289
+      },
+      "raw": {
+        "compile_ns": 65923521,
+        "run_ns": 3148063234
+      }
+    },
+    "sv": {
+      "build": {
+        "emit_kib": 8344,
+        "emit_ns": 12932127,
+        "yosys_kib": 438372,
+        "yosys_ns": 42554201264
+      },
+      "mapped": {
+        "compile_ns": 21422922403,
+        "pack_ns": 34316435216,
+        "parse_ns": 24964812185,
+        "run_ns": 565940301963
+      },
+      "raw": {
+        "compile_ns": 47468284,
+        "run_ns": 2851153428
+      }
+    },
+    "v": {
+      "build": {
+        "emit_kib": 8564,
+        "emit_ns": 13191093,
+        "yosys_kib": 441000,
+        "yosys_ns": 43836654994
+      },
+      "mapped": {
+        "compile_ns": 10327951295,
+        "pack_ns": 31517506485,
+        "parse_ns": 18572630321,
+        "run_ns": 606740022588
+      },
+      "raw": {
+        "compile_ns": 48818477,
+        "run_ns": 2856156816
+      }
+    }
+  }
+}
