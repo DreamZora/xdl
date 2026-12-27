@@ -1,0 +1,242 @@
+{
+  "boundaries": {
+    "mixed": {
+      "launch": 384,
+      "scan": 2570,
+      "status": 2546
+    },
+    "probe": {
+      "launch": 3603,
+      "scan": 5789,
+      "status": 5765
+    }
+  },
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "faults": {
+    "accept_under_b": {
+      "diagnostic": [
+        106,
+        25
+      ],
+      "first_difference": [
+        6,
+        "after",
+        "awready",
+        0,
+        1
+      ],
+      "line": 43
+    },
+    "duplicate_start": {
+      "diagnostic": [
+        109,
+        46
+      ],
+      "first_difference": [
+        403,
+        "after",
+        "bresp",
+        2,
+        0
+      ],
+      "line": 64
+    },
+    "early": {
+      "diagnostic": [
+        112,
+        33
+      ],
+      "first_difference": [
+        2546,
+        "after",
+        "rdata",
+        0,
+        4294932415
+      ],
+      "line": 73
+    },
+    "lose_w_mask": {
+      "diagnostic": [
+        109,
+        46
+      ],
+      "first_difference": [
+        77,
+        "after",
+        "bresp",
+        0,
+        2
+      ],
+      "line": 50
+    },
+    "pixel_mask": {
+      "diagnostic": [
+        109,
+        46
+      ],
+      "first_difference": [
+        249,
+        "after",
+        "bresp",
+        2,
+        0
+      ],
+      "line": 59
+    },
+    "stale": {
+      "diagnostic": [
+        112,
+        33
+      ],
+      "first_difference": [
+        3286,
+        "after",
+        "rdata",
+        0,
+        4294932415
+      ],
+      "line": 77
+    },
+    "start_unloaded": {
+      "diagnostic": [
+        109,
+        46
+      ],
+      "first_difference": [
+        46,
+        "after",
+        "bresp",
+        2,
+        0
+      ],
+      "line": 64
+    },
+    "wrong_tag": {
+      "diagnostic": [
+        112,
+        33
+      ],
+      "first_difference": [
+        2554,
+        "after",
+        "rdata",
+        4276949556,
+        0
+      ],
+      "line": 91
+    }
+  },
+  "hardware": {
+    "gates": {
+      "engine_storage_bits": 9624,
+      "observations_per_run": 13959,
+      "sha256": "fc4881bb526158e654fc5c8573f7751f2c691b5f54350dc3538cf93bb270863e"
+    },
+    "rtlil": {
+      "engine_storage_bits": 9624,
+      "observations_per_run": 13959,
+      "sha256": "cfc3abe8c0917450d9eae6e19c585c10b71ac699457ff9cb71e1716c7c189816"
+    },
+    "sv": {
+      "engine_storage_bits": 9624,
+      "observations_per_run": 13959,
+      "sha256": "fa3bfeb3d3ecc5b063ce69b2bbeb9656055bd94280f2a44b998a327204a0e34e"
+    },
+    "v": {
+      "engine_storage_bits": 9624,
+      "observations_per_run": 13959,
+      "sha256": "9e6fcbd53f08afb422285ff45c03ea2590a10d1949e0e5d423036b4611400025"
+    }
+  },
+  "levels": {
+    "checked": 13959,
+    "events": 13960
+  },
+  "observed": {
+    "acks": [
+      3276,
+      6495
+    ],
+    "grants": {
+      "ar": 764,
+      "aw": 316,
+      "b": 314,
+      "r": 763,
+      "w": 316
+    },
+    "launches": [
+      384,
+      3603,
+      6820
+    ],
+    "pairs": {
+      "aw_first": 85,
+      "same": 142,
+      "w_first": 88
+    },
+    "read_errors": 26,
+    "stalls": {
+      "ar": 3,
+      "aw": 3,
+      "b": 72,
+      "r": 40,
+      "w": 3
+    },
+    "tasks": {
+      "mixed": {
+        "ack": 3276,
+        "beats": 486,
+        "count": 1,
+        "first_store": 520,
+        "last_store": 2545,
+        "launch": 384,
+        "scan_sha256": "6f20cdb44d97efd22e4318e97e22e118e05e8a09788c738a5a234c2915c37a78",
+        "stalls": 172,
+        "stores": 175,
+        "task": 4276949556
+      },
+      "probe": {
+        "ack": 6495,
+        "beats": 486,
+        "count": 2,
+        "first_store": 3739,
+        "last_store": 5764,
+        "launch": 3603,
+        "scan_sha256": "f18472752e093bfa04517279cbad5b50ea7a268469bc1189a7a8d607216bc612",
+        "stalls": 172,
+        "stores": 175,
+        "task": 3203356280
+      }
+    },
+    "write_errors": 58
+  },
+  "orc": {
+    "compiler": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd",
+    "diagnostic": "ConvEngine.xdl:16:13: E_TARGET: LLVM ORC does not support memory pixels. Use the interpreter (end column 19)",
+    "samples": 0
+  },
+  "samples": 6980,
+  "sources": {
+    "Accumulate.xdl": "a37daef732958b2b438dca28215bab39ec839bff56c359ca150c888e51e50a6b",
+    "Array4.xdl": "b90282fbb56a0ec33c2250ed5216a2fe361ac2c86426d27620f68dd7cf4d0706",
+    "Controller4.xdl": "7fa3c590e27ce7fd4210508cdc9dc5079ca3b5ae47988e1141aa5bb39a91584d",
+    "ConvDevice.xdl": "ea4cdd6b1977fa75308661274543a769c413b0e0e3e8be2269ef6264ef8c9ae4",
+    "ConvEngine.xdl": "98cb91394f72b76434732ad951ec6c08eb2b4073649a343b82b274b1fbf877e7",
+    "Input4.xdl": "cf3ea256667be2de7759109f00f11ebeed2548d97f1a6811e661ce5be9cc86d4",
+    "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "Pe.xdl": "91cbd2ddbf028394098883cfc79f2a4d49ff34a89749fc6a2379f3f7185ffb5d",
+    "Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+    "ReConv.xdl": "f12a419e8b3e255a8ac19bb77271b7a5fb75152b8aa4d140faf03e1b239116ca",
+    "Result4.xdl": "42ee9f1c49f63796f1a370091074fe3ae609493d5b693e06b4683f994e1e330a",
+    "TileQueue.xdl": "bb4061becf5e3cd2b47f6583994ee943a0f27c88da825c5048679847088f2bca",
+    "TinyTpu.xdl": "bb7ccbd0213d0b40c83f275da4df9b4c56f513ac124dfcc7a1d6114e1d8ad782",
+    "Writeback.xdl": "ab1a91dd47b3262ddd5aaff68a0e4376643d32a403332176fe4dfb60ad150124"
+  },
+  "tools": {
+    "interpreter": "xdl 0.6.0",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "vectors_sha256": "1c2a253b4eafd4837f1701ac2884dda96b0d8281ea29cf42052a24f5f2e5b6aa"
+}

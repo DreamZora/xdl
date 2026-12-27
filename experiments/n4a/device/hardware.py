@@ -7,9 +7,8 @@ from types import SimpleNamespace
 
 from ...stage7a.runner import check_hierarchy, check_ports, invoke, success
 from ...stage7d.measure import digest
-from ...stage8b.system_hw.bench import replay
 from ...syntax.verify_rtl import run, yosys_read
-from ..engine.hardware import TARGETS, check_storage
+from ..engine.hardware import TARGETS, check_storage, replay
 from . import TOP, DEBUG, GRAPH, INPUTS, OUTPUTS
 
 
