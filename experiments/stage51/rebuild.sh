@@ -50,6 +50,7 @@ python3 -m experiments.stage34 --jobs 6 > "$d/tests.log"
 cp "$(head -1 "$d/tests.log")/results.json" "$d/results.json"
 if [ -f tests/full_product.rs ]; then
   python3 -m xdl_tools catalog check --std
+  python3 -m experiments.stage51.snippets --compiler "$exe" --jit "$cache/jit/release/xdl"
   python3 -m experiments.stage18 --out "$d/xdl-linux-x86_64.tar.gz"
   python3 -m experiments.stage51 --compiler "$exe" --jit "$cache/jit/release/xdl" \
       --kit "$d/xdl-linux-x86_64.tar.gz" --compare

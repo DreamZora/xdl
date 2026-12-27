@@ -55,6 +55,8 @@ python3 -m xdl_tools catalog check --std
 python3 -m xdl_tools catalog show --std std.words.XWindow -P W=65 -P N=7
 ```
 
+[手册回归](../experiments/stage51/snippets.py)直接从[语法手册](syntax.md)提取 `Align` 和 `Gain`，避免重抄示例。用 `python3 -m experiments.stage51.snippets` 跑解释器，另加 `--jit 路径` 跑 ORC。每个引擎分别穷举 8,192 和 4,096 组，逐项比对补码和向下取整。在临时副本中将算术右移换成逻辑右移，或把补码乘法换成无符号乘法。两引擎分别在第 4,100 和第 2 组报沿后首差。
+
 [本地打包](../experiments/stage18/__main__.py)从 Git HEAD 取出源码，使用默认特性和静态 C 运行库。修订 `5df5423` 的包摘要为 `8d71e691c7b5e351a252f15255c6e65c764d7d8c00d295a41be5ddc856b85128`。包内含独立编译器、库源码、示例和清单。ORC 及 Python 工程工具另从源码运行。此包仅供 Linux x86-64 本地试用，未发布稳定版本。
 
 [穷举脚本](../experiments/stage51/__main__.py)解包后复核清单、全部 63 份库源和实际顶层。以整数模型计算补码、除二向下取整与位段更新，遍历 65,536 组输入，含越界写。默认解释器、显式 ORC 与空环境静态解释器分别以 1、7、256 条组批，逐条核对。三份程序的 IR、网表映射及四格式文件一致，每种产物在综合前后均独立通过全部输入。见[归档](../experiments/stage51/view.json)。更换修订或构建时 `--compare` 单列身份差异，仍要求产物和观察结果逐项相同。
