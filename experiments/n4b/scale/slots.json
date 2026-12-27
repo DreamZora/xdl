@@ -1,0 +1,58 @@
+{
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "runs": {
+    "2": {
+      "build": {
+        "bytes": 8209,
+        "ns": 19504831933,
+        "peak_kib": 312304,
+        "sha256": "36d61736c4baa55bafddc3ada3baae53c41f8a49bb551d8bdd2f0524faf0d343"
+      },
+      "expected": "add9e6af9838151849d9a7ea5c0e02c11139fb21794f9dc63d1cd163a3ba0d47",
+      "phases": 31846,
+      "run": {
+        "bytes": 46,
+        "ns": 19745312,
+        "peak_kib": 4608,
+        "sha256": "a968c88353ef84e590c535a05ce9730dd1fa8ae912e528edc971aca7e3c56a6a"
+      },
+      "samples": 15924,
+      "samples_each": 7962,
+      "sv": {
+        "bytes": 241144,
+        "ns": 18273780,
+        "peak_kib": 9224,
+        "sha256": "847891cf0f3f9ef2aa508def5876c9d236114fe0fa45ac6fd871692c5e4b5a9e"
+      },
+      "systems": 2,
+      "tb": "9f070e5a99060f201745be006da8459ae87f06b0de90ab649b33ab1acc7f5966"
+    },
+    "1537": {
+      "build": {
+        "bytes": 8209,
+        "ns": 20122398694,
+        "peak_kib": 311636,
+        "sha256": "48cba3cde9d73a1fa23dcc2e66cca7d1d4759154bd25447097f5a93b36a5c0d5"
+      },
+      "expected": "add9e6af9838151849d9a7ea5c0e02c11139fb21794f9dc63d1cd163a3ba0d47",
+      "phases": 29192241,
+      "run": {
+        "bytes": 42356,
+        "ns": 11491855383,
+        "peak_kib": 4644,
+        "sha256": "2b86bde70a8fd7458f9910321d30c8595856d7286455d6220f22d5805204e5f4"
+      },
+      "samples": 14596889,
+      "samples_each": 9497,
+      "sv": {
+        "bytes": 642302,
+        "ns": 49976199,
+        "peak_kib": 13576,
+        "sha256": "f0e1ee773e05899aad3a8ca70f620bbd6f6f3eca3ab10d9f5522bd6b06e19eb1"
+      },
+      "systems": 1537,
+      "tb": "9f070e5a99060f201745be006da8459ae87f06b0de90ab649b33ab1acc7f5966"
+    }
+  },
+  "verilator": "Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429"
+}
