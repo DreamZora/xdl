@@ -1,0 +1,47 @@
+{
+  "changed": {
+    "combined": {
+      "gates": 0,
+      "rtlil": 17,
+      "sv": 16,
+      "v": 16
+    },
+    "default": {
+      "gates": 0,
+      "rtlil": 0,
+      "sv": 0,
+      "v": 0
+    },
+    "forward": {
+      "gates": 0,
+      "rtlil": 0,
+      "sv": 16,
+      "v": 16
+    },
+    "word": {
+      "gates": 0,
+      "rtlil": 17,
+      "sv": 0,
+      "v": 0
+    }
+  },
+  "compilers": {
+    "combined": "c523ca096f5f892090aee74bc0e72e716f1396c3a6b872a76f28a2282296c78f",
+    "default": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+    "forward": "03e4d25de7ab621702dcf4f69122746bc2786c30a2a24b32f9cc036d9727beb3",
+    "word": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3"
+  },
+  "storage": {
+    "combined": "528d9b54e9f380b5b5247aacbfe798dc57146ae004a77d66a4ee7263170689fa",
+    "default": "5e6c80cb34ce9710b119b98b01b70bf6f20aabcffb1ec53aaa81e0360f7dded2",
+    "forward": "e8a66f53c92fa6f32d4b2e40914bb8390fc1259a75efb0199969ba78e4dd3ec6",
+    "word": "31dc02f285a005ea7d19415461653d136f2fbf785df8e1f67aa8c51932d0f150"
+  },
+  "systems": {
+    "36c": "d430e4ad3164175319bca8fbaf136d00d5c00e720fbd17fb451c2dc7d1e1eae0",
+    "39a": "1656955980e8b6f57062b02a9bfc49255e9c1b0f30c58c0bb95b6e33490a25b3",
+    "39c": "588e375d7e5cec2ba6a3ec6a633fd02bdeffd9fa6512e679c86d8fb02d0286e4",
+    "40a": "7201d0512834db94f38352d2abc49c9fade914febf61685bf03f221f9996fd3b",
+    "40b": "3e0fd68135bd0430d450d1fdc7e7b07ebe839e76fffd8f52bc914cd04ee8ca06"
+  }
+}
