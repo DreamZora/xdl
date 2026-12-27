@@ -1,0 +1,17 @@
+// Clip a ten-bit stream. Keep the overflow bit in the same slot as the word.
+// Expose zeros at the public boundary when the slot is empty.
+module LimitStage(
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[10], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[10], out clipped: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst limit = XNarrow[W = 10, N = 8](data_in = data_in)
+        inst slot = XStored[W = 9](clk = clk, rst = rst, valid_in = valid_in,
+            data_in = cat(limit.clipped, limit.saturated), ready_out = ready_out)
+        inst widen = XExtend[W = 8, E = 2](data_in = slice(slot.data_out, 7, 0))
+        drive ready_in = slot.ready_in
+        drive valid_out = slot.valid_out
+        drive data_out = slot.valid_out ? widen.sign_ext : 0
+        drive clipped = slot.valid_out & bit_at(slot.data_out, 8)
+    }
+}

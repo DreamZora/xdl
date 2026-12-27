@@ -1,0 +1,20 @@
+module XRoundRobin[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid_a: bit, in data_a: uint[W], in valid_b: bit, in data_b: uint[W],
+    in sink_ready: bit, out take_a: bit, out take_b: bit,
+    out offer: bit, out source_b: bit, out payload: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg prefer_b: bit = 0
+        let valid = valid_a | valid_b
+        let choose_b = valid_b & (!valid_a | prefer_b)
+
+        // During a stall the chosen source must hold valid and data. Lock the choice too.
+        next prefer_b = valid ? (sink_ready ? !choose_b : choose_b) : prefer_b
+        drive take_a = sink_ready & !choose_b
+        drive take_b = sink_ready & choose_b
+        drive offer = valid
+        drive source_b = choose_b
+        drive payload = choose_b ? data_b : data_a
+    }
+}

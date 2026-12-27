@@ -1,0 +1,16 @@
+// Two's-complement saturation. The retained sign and every discarded bit
+// must agree for the value to fit. Low bits are also available unconditionally.
+module XNarrow[W: pos = 10, N: pos = 8](
+    in data_in: uint[W], out low_bits: uint[N], out saturated: uint[N], out clipped: bit
+) where N >= 2 where N < W {
+    let sign = bit_at(data_in, W - 1)
+    let head = slice(data_in, W - 1, N - 1)
+    let ones = (head & 0) -% 1
+    let overflow = (head != 0) & (head != ones)
+    let zeros = slice(data_in, N - 2, 0) & 0
+    let bound = cat(sign, sign ? zeros : zeros -% 1)
+    let tail = slice(data_in, N - 1, 0)
+    drive low_bits = tail
+    drive saturated = overflow ? bound : tail
+    drive clipped = overflow
+}
