@@ -1,0 +1,21 @@
+import common.pack as Pack
+
+module PipeAdd(
+    in clk: clock,
+    in lhs: uint[4] @pipe, in rhs: uint[4] @pipe,
+    out sum: uint[5] @pipe
+) {
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg left: uint[4]
+        reg right: uint[4]
+        reg total: uint[5]
+        inst narrow = Lower(a = left, b = right)
+        inst carry = Upper(a = left, b = right)
+        inst joined = Pack.Join(lo = narrow.lo, hi = carry.hi)
+        next left = lhs
+        next right = rhs
+        next total = joined.result
+        drive sum = total
+    }
+}

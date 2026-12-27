@@ -1,0 +1,6 @@
+timing for PipeAdd {
+    clock clk = period(10ns)
+    input lhs relative rising(clk) min 0.1ns max 0.2ns
+    input rhs relative rising(clk) min 0.1ns max 0.2ns
+    output sum relative rising(clk) min -0.05ns max 0.15ns
+}

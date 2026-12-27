@@ -53,7 +53,8 @@ def library_options(values):
     for pair in values:
         key, sep, value = pair.partition("=")
         validate_library_key(key)
-        if not sep or not value or key in result:
+        if (not sep or key in result or Path(value).suffix != ".xdl"
+                or any(ord(c) < 32 or 127 <= ord(c) < 160 for c in value)):
             raise ProjectError("E_LIBRARY", f"invalid or duplicate --library {pair!r}")
         result[key] = value
     return result
@@ -80,6 +81,7 @@ class Project:
     target_files: tuple[Path, ...]
     local_imports: tuple["Source", ...] = ()
     local_libraries: dict[str, Path] = field(default_factory=dict)
+    bindings: tuple[dict, ...] = ()
 
     @property
     def libraries(self):
@@ -133,10 +135,18 @@ class Project:
                           dependencies=sorted(unit.dependencies),
                           sha256={self.relative(p): digest(p) for p in unit.files()})
             if unit.local_libraries:
+                used = {row["key"] for row in unit.bindings}
                 record["libraries"] = {
-                    key: dict(path=self.relative(path), sha256=record["sha256"][self.relative(path)])
+                    key: dict(path=self.relative(path), sha256=record["sha256"][self.relative(path)],
+                              used=key in used)
                     for key, path in unit.local_libraries.items()
                 }
+            if unit.bindings:
+                record["bindings"] = [
+                    dict(row, path=self.relative(unit.manifest.parent / row["path"]),
+                         source=self.relative(unit.manifest.parent / row["source"]))
+                    for row in unit.bindings
+                ]
             if unit.local_imports:
                 record["imports"] = {self.relative(src.path): src.metadata() for src in unit.local_imports}
             elif any(has_import(p) for p in (unit.source, *unit.local_libs)):

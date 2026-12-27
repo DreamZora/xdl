@@ -1,0 +1,6 @@
+import common.math as Calc
+
+module Lower(in a: uint[4], in b: uint[4], out lo: uint[4]) {
+    inst op = Calc.Sum(a = a, b = b)
+    drive lo = slice(op.wide, 3, 0)
+}

@@ -1,0 +1,4 @@
+module Sum(in a: uint[4], in b: uint[4], out wide: uint[5]) {
+    inst add = Leaf(a = a, b = b)
+    drive wide = add.wide
+}

@@ -1,0 +1,6 @@
+import common.math
+
+module Upper(in a: uint[4], in b: uint[4], out hi: bit) {
+    inst op = math.Sum(a = a, b = b)
+    drive hi = bit_at(op.wide, 4)
+}

@@ -1,0 +1,3 @@
+module Add(in a: uint[4], in b: uint[4], out wide: uint[5]) {
+    drive wide = a +& (b +% 1)
+}

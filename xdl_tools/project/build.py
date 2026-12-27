@@ -73,7 +73,8 @@ def check_boundaries(unit, graph):
             return False
         member = imported[callee]
         if caller in imported:
-            return member.public or imported[caller].library == member.library
+            parent = imported[caller]
+            return member.public or (parent.key, parent.library) == (member.key, member.library)
         return member.public and member in owners[caller].local_imports
 
     definitions = graph["definitions"]
@@ -119,6 +120,8 @@ def _compile(unit, compiler, events):
     base = dict(version=1, top=unit.relative(unit.source), params=unit.params,
                 libs=[unit.relative(p) for p in unit.libs],
                 timing=sorted(unit.relative(p) for p in unit.timing))
+    if unit.libraries:
+        base["libraries"] = unit.library_paths()
     requests = [dict(base, emit=EMITS)]
     mode = "events" if events else "sim"
     requests.extend({**base, mode: unit.relative(p)} for p in unit.tests.values())
@@ -177,12 +180,29 @@ def _build(project, compiler, cache, events):
                              sha256={kind: sha256(data.encode()).hexdigest()
                                      if isinstance(data, str) else _hash(data)
                                      for kind, data in artifacts.items()})
+        if unit.libraries:
+            graph = artifacts["ir"]
+            definitions = graph.get("definitions", {unit.top: graph})
+            active = {node["source"] for node in definitions.values()}
+            members = {unit.relative(src.path) for package in unit.units().values()
+                       for src in package.local_imports if src.kind == "module"}
+            results[name].update(libraries=unit.library_paths(local=True),
+                                 bindings=list(unit.bindings),
+                                 instantiated=sorted(active),
+                                 unused_members=sorted(members - active))
     if identity != digest(compiler):
         raise ProjectError("E_CHANGED", "compiler changed during build")
     for path, contents in pending.items():
         _publish(path, contents)
     report = dict(format="xdl-build-v1", status="passed", unit=project.name,
                   compiler_sha256=identity, units=results)
+    if project.libraries:
+        # Shared importers appear in multiple package closures. Their paths
+        # in records() have already been rebased to the selected project.
+        edges = {(edge["source"], edge["key"]): edge for rec in project.records().values()
+                 for edge in rec.get("bindings", [])}
+        report.update(libraries=project.library_paths(),
+                      bindings=[edges[key] for key in sorted(edges)])
     return Build(report, artifacts)
 
 

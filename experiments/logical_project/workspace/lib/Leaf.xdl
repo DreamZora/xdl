@@ -1,0 +1,6 @@
+import basic.ops as Ops
+
+module Leaf(in a: uint[4], in b: uint[4], out wide: uint[5]) {
+    inst cell = Ops.Add(a = a, b = b)
+    drive wide = cell.wide
+}
