@@ -1,0 +1,76 @@
+// One outstanding local request. AHB-Lite SINGLE transfers use byte addresses.
+module AhbBridge(
+    in clk: clock, in rst: bit,
+    in req_valid: bit, out req_ready: bit, in fetch: bit,
+    in addr: uint[32], in write_en: bit, in size_code: uint[2],
+    in strb: uint[4], in req_data: uint[32],
+    out rsp_valid: bit, in rsp_ready: bit, out rsp_error: bit, out rsp_data: uint[32],
+
+    out htrans: uint[2], out hsize: uint[3], out haddr: uint[32],
+    out hwrite: bit, out hwdata: uint[32], out hprot: uint[4],
+    out hburst: uint[3], out hmastlock: bit,
+    in hready: bit, in hresp: bit, in hrdata: uint[32]
+) {
+    const IDLE = 0
+    const ADDRESS = 1
+    const DATA = 2
+    const HOLD = 3
+
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[2] = IDLE
+        reg address: uint[32] = 0
+        reg width: uint[2] = 0
+        reg writing: bit = 0
+        reg opcode: bit = 0
+        reg payload: uint[32] = 0
+        reg fault: bit = 0
+
+        let lane = slice(addr, 1, 0)
+        let byte_ok = ((lane == 0) & (strb == 1)) | ((lane == 1) & (strb == 2))
+                    | ((lane == 2) & (strb == 4)) | ((lane == 3) & (strb == 8))
+        let half_ok = ((lane == 0) & (strb == 3)) | ((lane == 2) & (strb == 12))
+        let word_ok = (size_code == 2) & (lane == 0) & (strb == 15)
+        let lanes_ok = ((size_code == 0) & byte_ok) | ((size_code == 1) & half_ok) | word_ok
+        // UART RX and interrupt claim consume the word even on a narrow read.
+        let index = slice(addr, 31, 2)
+        let destructive = ((index == 1025) | (index == 1054)) & !write_en
+        let legal = lanes_ok & (!fetch | (word_ok & !write_en)) & (!destructive | word_ok)
+
+        let free = phase == IDLE
+        let sending = phase == ADDRESS
+        let active = phase == DATA
+        let held = phase == HOLD
+        let take = free & req_valid
+        let launch = take & legal
+        // HRESP=1 with HREADY=0 begins ERROR. Only its final beat may reply.
+        let done = active & hready
+        let result = (!writing & !hresp) ? hrdata : 0
+        let save = done & !rsp_ready
+
+        next phase = take ? (legal ? ADDRESS : HOLD)
+                   : (sending & hready) ? DATA
+                   : done ? (rsp_ready ? IDLE : HOLD)
+                   : (held & rsp_ready) ? IDLE : phase
+        next address = launch ? addr : address
+        next width = launch ? size_code : width
+        next writing = launch ? write_en : writing
+        next opcode = launch ? fetch : opcode
+        // Reuse the completed write's storage for the pending local response.
+        next payload = take ? (legal ? req_data : 0) : save ? result : payload
+        next fault = take ? !legal : save ? hresp : fault
+
+        drive req_ready = free
+        drive rsp_valid = held | done
+        drive rsp_error = (held & fault) | (done & hresp)
+        drive rsp_data = held ? payload : done ? result : 0
+
+        drive htrans = sending ? 2 : 0
+        drive hsize = sending ? width +& 0 : 0
+        drive haddr = sending ? address : 0
+        drive hwrite = sending & writing
+        drive hwdata = (active & writing) ? payload : 0
+        drive hprot = (sending & opcode) ? 2 : 3
+        drive hburst = 0
+        drive hmastlock = 0
+    }
+}
