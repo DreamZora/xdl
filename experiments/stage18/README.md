@@ -1,5 +1,7 @@
 # 本地交付复测
 
+当前试用包和六种构建的入口见[第 51 阶段](../../docs/stage-51.md#重建与试用)。本页其余命令为第 18 阶段的历史对照。当前默认构建已启用局部类型，单独增加 `experimental-local-types` 不会改变默认行为。
+
 在具有 Git 历史的干净检出目录运行。需 Linux x86-64、Python 3.12+、Rust、llvm-config-21、GNU time、Icarus 和 Yosys。归档比较会核对外部工具版本。版本见[验收报告](../../docs/stage-18.md)。回放可信的本地工程和归档。
 
 ## 隔离构建
