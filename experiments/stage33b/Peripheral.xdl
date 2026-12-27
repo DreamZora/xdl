@@ -1,0 +1,40 @@
+// Four compact write selectors stand in for the CPU's word-addressed transactions.
+module Peripheral[DIV: pos = 25](
+    in sys_clk: clock, in io_clk: clock, in rst_n: reset,
+    in wr: bit @sys, in sel: uint[2] @sys, in data: uint[9] @sys,
+    in gpio_i: bit @async, out gpio_o: bit @sys, out gpio_oe: bit @sys,
+    out sampled: bit @sys, out tx_ready: bit @sys, out uart_tx: bit @serial,
+    out done: bit @sys, out fault: bit @sys, out wd_reset: bit @sys, out cause: bit @sys
+) {
+    domain sys = rising(sys_clk) reset async_sync low(rst_n)
+    domain serial = rising(io_clk) reset async_sync low(rst_n)
+    channel bytes: async_fifo[8, 4] from sys to serial
+
+    sync sys {
+        sync_level pad = gpio_i
+        let zero9 = data & 0
+        let zero5 = slice(zero9, 4, 0)
+        inst io = BoardIo(
+            clk = sys_clk, rst_n = rst_n, write_req = wr,
+            address = sel == 0 ? 8208 : (sel == 1 ? 8212 : (sel == 2 ? 8216 : 8220)),
+            word = cat(cat(zero9, zero9), cat(zero5, data)),
+            raddr = 8212, pin_sync = pad, tx_ready = bytes.ready
+        )
+        send bytes(io.push, io.payload)
+        drive gpio_o = io.pad_data
+        drive gpio_oe = io.pad_drive
+        drive sampled = bit_at(io.reply, 2)
+        drive tx_ready = bytes.ready
+        drive done = io.success
+        drive fault = io.failure
+        drive wd_reset = io.reboot
+        drive cause = io.cause
+    }
+    sync serial {
+        inst transmitter = UartTx[DIV = DIV](
+            clk = io_clk, rst_n = rst_n, valid_in = bytes.valid, data_in = bytes.data
+        )
+        accept bytes(transmitter.ready_in)
+        drive uart_tx = transmitter.tx
+    }
+}
