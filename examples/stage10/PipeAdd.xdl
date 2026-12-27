@@ -1,0 +1,16 @@
+module PipeAdd(
+    in clk: clock,
+    in lhs: uint[4] @pipe, in rhs: uint[4] @pipe,
+    out sum: uint[5] @pipe
+) {
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg left: uint[4]
+        reg right: uint[4]
+        reg total: uint[5]
+        next left = lhs
+        next right = rhs
+        next total = left +& right
+        drive sum = total
+    }
+}

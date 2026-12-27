@@ -1,0 +1,1 @@
+timing for PipeAdd { clock clk = period(1ns) }

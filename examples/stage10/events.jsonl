@@ -1,0 +1,6 @@
+{"inputs":{"clk":0,"lhs":15,"rhs":14},"expect":{"sum":null}}
+{"inputs":{"clk":1,"lhs":15,"rhs":14},"expect":{"sum":null}}
+{"inputs":{"clk":0,"lhs":2,"rhs":3},"expect":{"sum":null}}
+{"inputs":{"clk":1,"lhs":2,"rhs":3},"expect":{"sum":29}}
+{"inputs":{"clk":0,"lhs":0,"rhs":0},"expect":{"sum":29}}
+{"inputs":{"clk":1,"lhs":0,"rhs":0},"expect":{"sum":5}}
