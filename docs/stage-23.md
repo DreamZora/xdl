@@ -55,7 +55,7 @@ N4b 显式 ORC 请求在 Fabric.p0.p0.boot 的 BootRom.xdl 第 18 行报 `E_TARG
 
 ## 从仓库根复测
 
-[构建脚本](../experiments/stage23/build.sh)隔离导出 `fe1fd44`，新版只替换 `6813999` 的 src/sim/hierarchy.rs。需要 Linux、GNU time、LLVM 21 共享库和 llvm-config。正式测量的 CLI 基线使用第 19 阶段保留的程序，探针从固定修订重建。重建版 CLI 摘要前缀 `7c4410fb57c6` 与旧档不同，重新采样时以实际程序摘要为准。合并版应另行核对。离线汇总仅需 Python，重算新旧 88 套、89 套、99 套短测以及 99 套全程输出的逐行摘要。
+[构建脚本](../experiments/stage23/build.sh)隔离导出 `fe1fd44`，新版只替换 `6813999` 的 src/sim/hierarchy.rs。需要 Linux、GNU time、LLVM 21 共享库和 llvm-config。正式测量的 CLI 基线使用第 19 阶段保留的程序，探针从固定修订重建。首次重建版 CLI 摘要前缀 `7c4410fb57c6` 与旧档不同。换目录复查时，两份探针摘要相同，CLI 中可见不同的 src/project/imports.rs 构建绝对路径，CLI 摘要随之变化。重新采样时以实际程序摘要为准。合并版应另行核对。离线汇总仅需 Python，重算新旧 88 套、89 套、99 套短测以及 99 套全程输出的逐行摘要。
 
 ```sh
 python3 -m experiments.stage23.summary
