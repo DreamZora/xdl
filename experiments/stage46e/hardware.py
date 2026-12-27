@@ -66,11 +66,18 @@ def mapped(module, c, grouped):
         check(a, "0", clock, True)
         check(b, a, clock, True)
         require(bits(f"xdl${name}$reset") == [b], "release chain")
+    startup = {}
     for index, site in enumerate(c.channels):
         prefix, link = (site+".", "link") if grouped else ("", site)
         names = {"reader_seen": ("src", "reader_up"), "writer_seen": ("dst", "writer_up")}
         if index == 0:
             names.update(rgray_sync=("src", "rgray"), wgray_sync=("dst", "wgray"))
+            for direction in ("r", "w"):
+                pointer = f"{prefix}{link}${direction}"
+                binary, gray = bits(pointer+"bin"), bits(pointer+"gray")
+                require(len(binary) == len(gray) == c.depth.bit_length()
+                        and set(binary) & set(gray) == {binary[-1]} == {gray[-1]},
+                        "expected shared Gray/binary high bit")
         else:
             names.update(ack_sync=("src", "ack"), req_sync=("dst", "req"))
         for label, (domain, peer) in names.items():
@@ -79,6 +86,9 @@ def mapped(module, c, grouped):
             last = bits(f"{prefix}{link}${label}")
             inputs = bits(f"{prefix}{link}${peer}")
             require(len(first) == (c.depth.bit_length() if "gray" in label else 1), "sync width")
+            if label.endswith("_seen"):
+                require(startup.setdefault(clk, (first, last)) == (first, last),
+                        "duplicated peer startup chain")
             for x, a, b in zip(inputs, first, last, strict=True):
                 check(a, x, clk)
                 check(b, a, clk)
