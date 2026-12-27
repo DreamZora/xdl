@@ -1,0 +1,401 @@
+{
+  "build": {
+    "flags": "-O2 -g0",
+    "source": "a68cb1ef7c017ef090ebedb2bc3e39ef90ecc70a3400afb4aa94303bc3beaa7d",
+    "variants": {
+      "control": {
+        "executable": "7b7086562cf80dc6842b67def22f56d546c83ba25471299c94ce764c1e4fa6de",
+        "object": "325924021a3b39ff69b34ba1abe016bcc92514c53f24633507b227d39e960c17",
+        "pool_symbol": true,
+        "schedule": "75478e9600a7d2f9ec0acdd3444db3912abd84bbd0f8233a42ab0a4b57b71590",
+        "version": "Icarus Verilog runtime version 12.0 (stable) ()"
+      },
+      "ordinary": {
+        "executable": "59f267beee00a15a19e1048f4f35ed8de858549ed292f2765c837a1254e8795f",
+        "object": "68554cb9af630939b15ab2edb61648ed8532b0379842ad070304e645a1a11563",
+        "pool_symbol": false,
+        "schedule": "64180a20807fa98b5fe3ceb11bed3f65411a98fc95f49add113ab6bdd6337d4a",
+        "version": "Icarus Verilog runtime version 12.0 (stable) ()"
+      }
+    },
+    "versions": {
+      "autoconf": "autoconf (GNU Autoconf) 2.72",
+      "bison": "bison (GNU Bison) 3.8.2",
+      "flex": "flex 2.6.4",
+      "g++": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "make": "GNU Make 4.4.1",
+      "nm": "GNU nm (GNU Binutils for Ubuntu) 2.46"
+    }
+  },
+  "four_sha256": "c409a5a080544f0874647fbefdab7ac23a0e62b493adca59c20a20ed9409249c",
+  "frozen": {
+    "binaries": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+    },
+    "files": {
+      "compact.v": "08cdc66497149b9f6b4ff40ffea19c6f8a3376e74cac5fd58b428439edc89cae",
+      "sim": "530cad7e59014b82cb46aa6843fe5934ddfb107bee6495ab730a30f842080db6",
+      "sv/input.sv": "a5bce442378d5b838e54bcc36c17a71baecf43aa8cf9c3758f0d96f25e8afe87",
+      "sv/netlist.v": "e11bddedabec0086208c71b2ca6e715bad72765e328f93b5d1aab0fad5971b0c",
+      "tb.v": "49eba60c5319d3c271fa950ecb98caa017dbe674dade46aa619ba17a0afcb92e",
+      "trace.hex": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413"
+    },
+    "observed_bits": 1694,
+    "phases": 21491,
+    "samples": 10746,
+    "tools": {
+      "compiler_sha256": "e35db8f04960c0ca832c385a8aaf99c1ac75fd022a65008aa45ea4e27f2fa93a",
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    },
+    "vectors_sha256": "ffc4b9cb31c5fea798fd3ebf590eec08ac9b40037bd4e7f1350aac7c7f8ccbbd"
+  },
+  "runs": {
+    "control": {
+      "first_bit": {
+        "argv": [
+          "sim"
+        ],
+        "inputs": {
+          "sim": "530cad7e59014b82cb46aa6843fe5934ddfb107bee6495ab730a30f842080db6",
+          "trace.hex": "180570e3cafa1aa15c0bd9f5e90d07601bca984e7f740d75a18ce92735a27836"
+        },
+        "observed": "sample 1 after d_rlast: expected 1, got 0",
+        "process": {
+          "cancelled": null,
+          "dependency_errors": [],
+          "diagnostic": null,
+          "invalid_stdout": false,
+          "missing": [],
+          "orphan_pids": [],
+          "outputs": {},
+          "returncode": 0,
+          "signal": null,
+          "stack_bytes": [
+            8388608,
+            -1
+          ],
+          "status": "ok",
+          "timeout": false
+        },
+        "vpi": {
+          "system.vpi": "82443928a2f5ab958c364c24d2a5977efbda188124edb80f88208c881ff1ce3c",
+          "v2005_math.vpi": "87061607a103ddc26e43f901a4a080719b7189a4a40224bf553c78ecf8b2ce38",
+          "va_math.vpi": "5643b9b9cdc4790add02448783e0d5c91f5d86d434f69cb163a05cc85ba7e007",
+          "vhdl_sys.vpi": "cdf7eb852430285c3d50776bc18c15dc6a18eaf794c7e81c53ba4de1d90d3e40",
+          "vhdl_textio.vpi": "04de488c0541d8092fbc57b7ea8bed58c4403de5ee1ac0a2d22e6d4ac62cf1ba"
+        }
+      },
+      "four": {
+        "argv": [
+          "sim"
+        ],
+        "inputs": {
+          "sim": "dd5186f0d7a22e01f2fef14a2f482a51c64604f7d1e3d9a2bb21d23709a691e7"
+        },
+        "observed": [
+          "0 0",
+          "1 1",
+          "x x",
+          "z z",
+          "x x",
+          "x x",
+          "0 0",
+          "z z"
+        ],
+        "process": {
+          "cancelled": null,
+          "dependency_errors": [],
+          "diagnostic": null,
+          "invalid_stdout": false,
+          "missing": [],
+          "orphan_pids": [],
+          "outputs": {},
+          "returncode": 0,
+          "signal": null,
+          "stack_bytes": [
+            8388608,
+            -1
+          ],
+          "status": "ok",
+          "timeout": false
+        },
+        "vpi": {
+          "system.vpi": "82443928a2f5ab958c364c24d2a5977efbda188124edb80f88208c881ff1ce3c",
+          "v2005_math.vpi": "87061607a103ddc26e43f901a4a080719b7189a4a40224bf553c78ecf8b2ce38",
+          "va_math.vpi": "5643b9b9cdc4790add02448783e0d5c91f5d86d434f69cb163a05cc85ba7e007",
+          "vhdl_sys.vpi": "cdf7eb852430285c3d50776bc18c15dc6a18eaf794c7e81c53ba4de1d90d3e40",
+          "vhdl_textio.vpi": "04de488c0541d8092fbc57b7ea8bed58c4403de5ee1ac0a2d22e6d4ac62cf1ba"
+        }
+      },
+      "full": {
+        "argv": [
+          "-v",
+          "sim"
+        ],
+        "inputs": {
+          "sim": "530cad7e59014b82cb46aa6843fe5934ddfb107bee6495ab730a30f842080db6",
+          "trace.hex": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413"
+        },
+        "observed": {
+          "assign events": 340881,
+          "generic_pool": 40960,
+          "marker": "PASS 10746",
+          "other events": 95872728,
+          "thread schedule events": 47490,
+          "time steps": 32239
+        },
+        "process": {
+          "cancelled": null,
+          "dependency_errors": [],
+          "diagnostic": null,
+          "invalid_stdout": false,
+          "missing": [],
+          "orphan_pids": [],
+          "outputs": {},
+          "resources": {
+            "max_stack_map_kib": 136,
+            "peak_rss_kib": 75140,
+            "samples": 1649,
+            "stack_soft_bytes": [
+              8388608
+            ]
+          },
+          "returncode": 0,
+          "signal": null,
+          "stack_bytes": [
+            8388608,
+            -1
+          ],
+          "status": "ok",
+          "timeout": false
+        },
+        "vpi": {
+          "system.vpi": "82443928a2f5ab958c364c24d2a5977efbda188124edb80f88208c881ff1ce3c",
+          "v2005_math.vpi": "87061607a103ddc26e43f901a4a080719b7189a4a40224bf553c78ecf8b2ce38",
+          "va_math.vpi": "5643b9b9cdc4790add02448783e0d5c91f5d86d434f69cb163a05cc85ba7e007",
+          "vhdl_sys.vpi": "cdf7eb852430285c3d50776bc18c15dc6a18eaf794c7e81c53ba4de1d90d3e40",
+          "vhdl_textio.vpi": "04de488c0541d8092fbc57b7ea8bed58c4403de5ee1ac0a2d22e6d4ac62cf1ba"
+        }
+      },
+      "swapped": {
+        "argv": [
+          "sim",
+          "+swap"
+        ],
+        "inputs": {
+          "sim": "dd5186f0d7a22e01f2fef14a2f482a51c64604f7d1e3d9a2bb21d23709a691e7"
+        },
+        "observed": [
+          "0 0",
+          "1 1",
+          "x z",
+          "z x",
+          "x z",
+          "x z",
+          "0 0",
+          "z x"
+        ],
+        "process": {
+          "cancelled": null,
+          "dependency_errors": [],
+          "diagnostic": null,
+          "invalid_stdout": false,
+          "missing": [],
+          "orphan_pids": [],
+          "outputs": {},
+          "returncode": 0,
+          "signal": null,
+          "stack_bytes": [
+            8388608,
+            -1
+          ],
+          "status": "ok",
+          "timeout": false
+        },
+        "vpi": {
+          "system.vpi": "82443928a2f5ab958c364c24d2a5977efbda188124edb80f88208c881ff1ce3c",
+          "v2005_math.vpi": "87061607a103ddc26e43f901a4a080719b7189a4a40224bf553c78ecf8b2ce38",
+          "va_math.vpi": "5643b9b9cdc4790add02448783e0d5c91f5d86d434f69cb163a05cc85ba7e007",
+          "vhdl_sys.vpi": "cdf7eb852430285c3d50776bc18c15dc6a18eaf794c7e81c53ba4de1d90d3e40",
+          "vhdl_textio.vpi": "04de488c0541d8092fbc57b7ea8bed58c4403de5ee1ac0a2d22e6d4ac62cf1ba"
+        }
+      }
+    },
+    "ordinary": {
+      "first_bit": {
+        "argv": [
+          "sim"
+        ],
+        "inputs": {
+          "sim": "530cad7e59014b82cb46aa6843fe5934ddfb107bee6495ab730a30f842080db6",
+          "trace.hex": "180570e3cafa1aa15c0bd9f5e90d07601bca984e7f740d75a18ce92735a27836"
+        },
+        "observed": "sample 1 after d_rlast: expected 1, got 0",
+        "process": {
+          "cancelled": null,
+          "dependency_errors": [],
+          "diagnostic": null,
+          "invalid_stdout": false,
+          "missing": [],
+          "orphan_pids": [],
+          "outputs": {},
+          "returncode": 0,
+          "signal": null,
+          "stack_bytes": [
+            8388608,
+            -1
+          ],
+          "status": "ok",
+          "timeout": false
+        },
+        "vpi": {
+          "system.vpi": "82443928a2f5ab958c364c24d2a5977efbda188124edb80f88208c881ff1ce3c",
+          "v2005_math.vpi": "87061607a103ddc26e43f901a4a080719b7189a4a40224bf553c78ecf8b2ce38",
+          "va_math.vpi": "5643b9b9cdc4790add02448783e0d5c91f5d86d434f69cb163a05cc85ba7e007",
+          "vhdl_sys.vpi": "cdf7eb852430285c3d50776bc18c15dc6a18eaf794c7e81c53ba4de1d90d3e40",
+          "vhdl_textio.vpi": "04de488c0541d8092fbc57b7ea8bed58c4403de5ee1ac0a2d22e6d4ac62cf1ba"
+        }
+      },
+      "four": {
+        "argv": [
+          "sim"
+        ],
+        "inputs": {
+          "sim": "dd5186f0d7a22e01f2fef14a2f482a51c64604f7d1e3d9a2bb21d23709a691e7"
+        },
+        "observed": [
+          "0 0",
+          "1 1",
+          "x x",
+          "z z",
+          "x x",
+          "x x",
+          "0 0",
+          "z z"
+        ],
+        "process": {
+          "cancelled": null,
+          "dependency_errors": [],
+          "diagnostic": null,
+          "invalid_stdout": false,
+          "missing": [],
+          "orphan_pids": [],
+          "outputs": {},
+          "returncode": 0,
+          "signal": null,
+          "stack_bytes": [
+            8388608,
+            -1
+          ],
+          "status": "ok",
+          "timeout": false
+        },
+        "vpi": {
+          "system.vpi": "82443928a2f5ab958c364c24d2a5977efbda188124edb80f88208c881ff1ce3c",
+          "v2005_math.vpi": "87061607a103ddc26e43f901a4a080719b7189a4a40224bf553c78ecf8b2ce38",
+          "va_math.vpi": "5643b9b9cdc4790add02448783e0d5c91f5d86d434f69cb163a05cc85ba7e007",
+          "vhdl_sys.vpi": "cdf7eb852430285c3d50776bc18c15dc6a18eaf794c7e81c53ba4de1d90d3e40",
+          "vhdl_textio.vpi": "04de488c0541d8092fbc57b7ea8bed58c4403de5ee1ac0a2d22e6d4ac62cf1ba"
+        }
+      },
+      "full": {
+        "argv": [
+          "-v",
+          "sim"
+        ],
+        "inputs": {
+          "sim": "530cad7e59014b82cb46aa6843fe5934ddfb107bee6495ab730a30f842080db6",
+          "trace.hex": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413"
+        },
+        "observed": {
+          "assign events": 340881,
+          "generic_pool": 0,
+          "marker": "PASS 10746",
+          "other events": 95872728,
+          "thread schedule events": 47490,
+          "time steps": 32239
+        },
+        "process": {
+          "cancelled": null,
+          "dependency_errors": [],
+          "diagnostic": null,
+          "invalid_stdout": false,
+          "missing": [],
+          "orphan_pids": [],
+          "outputs": {},
+          "resources": {
+            "max_stack_map_kib": 136,
+            "peak_rss_kib": 75728,
+            "samples": 1658,
+            "stack_soft_bytes": [
+              8388608
+            ]
+          },
+          "returncode": 0,
+          "signal": null,
+          "stack_bytes": [
+            8388608,
+            -1
+          ],
+          "status": "ok",
+          "timeout": false
+        },
+        "vpi": {
+          "system.vpi": "82443928a2f5ab958c364c24d2a5977efbda188124edb80f88208c881ff1ce3c",
+          "v2005_math.vpi": "87061607a103ddc26e43f901a4a080719b7189a4a40224bf553c78ecf8b2ce38",
+          "va_math.vpi": "5643b9b9cdc4790add02448783e0d5c91f5d86d434f69cb163a05cc85ba7e007",
+          "vhdl_sys.vpi": "cdf7eb852430285c3d50776bc18c15dc6a18eaf794c7e81c53ba4de1d90d3e40",
+          "vhdl_textio.vpi": "04de488c0541d8092fbc57b7ea8bed58c4403de5ee1ac0a2d22e6d4ac62cf1ba"
+        }
+      },
+      "swapped": {
+        "argv": [
+          "sim",
+          "+swap"
+        ],
+        "inputs": {
+          "sim": "dd5186f0d7a22e01f2fef14a2f482a51c64604f7d1e3d9a2bb21d23709a691e7"
+        },
+        "observed": [
+          "0 0",
+          "1 1",
+          "x z",
+          "z x",
+          "x z",
+          "x z",
+          "0 0",
+          "z x"
+        ],
+        "process": {
+          "cancelled": null,
+          "dependency_errors": [],
+          "diagnostic": null,
+          "invalid_stdout": false,
+          "missing": [],
+          "orphan_pids": [],
+          "outputs": {},
+          "returncode": 0,
+          "signal": null,
+          "stack_bytes": [
+            8388608,
+            -1
+          ],
+          "status": "ok",
+          "timeout": false
+        },
+        "vpi": {
+          "system.vpi": "82443928a2f5ab958c364c24d2a5977efbda188124edb80f88208c881ff1ce3c",
+          "v2005_math.vpi": "87061607a103ddc26e43f901a4a080719b7189a4a40224bf553c78ecf8b2ce38",
+          "va_math.vpi": "5643b9b9cdc4790add02448783e0d5c91f5d86d434f69cb163a05cc85ba7e007",
+          "vhdl_sys.vpi": "cdf7eb852430285c3d50776bc18c15dc6a18eaf794c7e81c53ba4de1d90d3e40",
+          "vhdl_textio.vpi": "04de488c0541d8092fbc57b7ea8bed58c4403de5ee1ac0a2d22e6d4ac62cf1ba"
+        }
+      }
+    }
+  }
+}
