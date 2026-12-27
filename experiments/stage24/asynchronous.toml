@@ -1,0 +1,8 @@
+kind = "asynchronous"
+source = "clk_src"
+target = "clk_dst"
+reason = "Independent oscillators. Only request and response first stages were reviewed."
+waive = [
+    "EventBridge.link$req -> EventBridge.xdl$link$req_sync$meta",
+    "EventBridge.link$ack -> EventBridge.xdl$link$ack_sync$meta"
+]

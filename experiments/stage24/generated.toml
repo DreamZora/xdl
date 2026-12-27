@@ -1,0 +1,4 @@
+kind = "generated"
+source = "clk_src"
+target = "clk_dst"
+divide_by = 2

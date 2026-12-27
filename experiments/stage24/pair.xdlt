@@ -1,0 +1,4 @@
+timing for Pair {
+    clock ws = 10ns
+    clock rd = 20ns
+}

@@ -1,0 +1,4 @@
+timing for LevelBridge {
+    clock clk_src = 0.1ns
+    clock clk_dst = 0.2ns
+}

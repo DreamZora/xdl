@@ -1,0 +1,4 @@
+timing for LevelBridge {
+    clock clk_src = 10ns
+    clock clk_dst = period(10ns, rise = 0ns, fall = 3ns)
+}

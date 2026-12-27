@@ -1,0 +1,4 @@
+kind = "generated"
+source = "ws"
+target = "rd"
+divide_by = 2
