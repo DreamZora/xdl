@@ -1,0 +1,114 @@
+{
+  "cases": {
+    "library/signed/dsp": {
+      "cells": {
+        "SB_CARRY": 48,
+        "SB_LUT4": 183
+      },
+      "expected": "d8ae7a1b08403364acdb3058236c316b9298dacdb8ed292079dec8e19a955281",
+      "multipliers": 0,
+      "samples": 65536,
+      "shape": {},
+      "source": "50dc212e337cafe604df1cd9d07c1a8acfa605f4c902eaa1d874de777e0dabda"
+    },
+    "library/unsigned/dsp": {
+      "cells": {
+        "SB_CARRY": 48,
+        "SB_LUT4": 144
+      },
+      "expected": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0",
+      "multipliers": 0,
+      "samples": 65536,
+      "shape": {},
+      "source": "fb408087b202e539f351dfd33b1eae89efa0fa27fb375a28376631c6f3d4033c"
+    },
+    "original/signed/dsp": {
+      "cells": {
+        "SB_CARRY": 13,
+        "SB_LUT4": 164
+      },
+      "expected": "d8ae7a1b08403364acdb3058236c316b9298dacdb8ed292079dec8e19a955281",
+      "multipliers": 0,
+      "samples": 65536,
+      "shape": {},
+      "source": "b88e8a1ab97365f40b7c08202733ad03ac536ff57dbb79bc82f81bdb1c713eff"
+    },
+    "verilog/signed/dsp": {
+      "cells": {
+        "SB_MAC16": 1
+      },
+      "expected": "d8ae7a1b08403364acdb3058236c316b9298dacdb8ed292079dec8e19a955281",
+      "multipliers": 1,
+      "samples": 65536,
+      "shape": {
+        "A_SIGNED": 1,
+        "A_WIDTH": 16,
+        "B_SIGNED": 1,
+        "B_WIDTH": 16,
+        "Y_WIDTH": 16
+      },
+      "source": "60cc57370d37251e5234eb42896a72b029cbbe3966590cf3e983d3eae0bcf08c"
+    },
+    "verilog/signed/soft": {
+      "cells": {
+        "SB_CARRY": 10,
+        "SB_LUT4": 166
+      },
+      "expected": "d8ae7a1b08403364acdb3058236c316b9298dacdb8ed292079dec8e19a955281",
+      "multipliers": 1,
+      "samples": 65536,
+      "shape": {
+        "A_SIGNED": 1,
+        "A_WIDTH": 16,
+        "B_SIGNED": 1,
+        "B_WIDTH": 16,
+        "Y_WIDTH": 16
+      },
+      "source": "60cc57370d37251e5234eb42896a72b029cbbe3966590cf3e983d3eae0bcf08c"
+    },
+    "verilog/unsigned/dsp": {
+      "cells": {
+        "SB_MAC16": 1
+      },
+      "expected": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0",
+      "multipliers": 1,
+      "samples": 65536,
+      "shape": {
+        "A_SIGNED": 0,
+        "A_WIDTH": 8,
+        "B_SIGNED": 0,
+        "B_WIDTH": 8,
+        "Y_WIDTH": 16
+      },
+      "source": "f13e03aaeb03ed7f6b885d54c893e7c8e6db3e9be0cc03dcb4c241afdda34e28"
+    },
+    "verilog/unsigned/soft": {
+      "cells": {
+        "SB_CARRY": 10,
+        "SB_LUT4": 143
+      },
+      "expected": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0",
+      "multipliers": 1,
+      "samples": 65536,
+      "shape": {
+        "A_SIGNED": 0,
+        "A_WIDTH": 8,
+        "B_SIGNED": 0,
+        "B_WIDTH": 8,
+        "Y_WIDTH": 16
+      },
+      "source": "f13e03aaeb03ed7f6b885d54c893e7c8e6db3e9be0cc03dcb4c241afdda34e28"
+    }
+  },
+  "hashes": {
+    "bench": "fe398d234377496c251b1a5ab638d0172fefdd3e7295cb7434952231816a1bc0",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "xdl": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
