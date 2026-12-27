@@ -32,6 +32,6 @@
 ```sh
 script="$PWD/experiments/stage43/rebuild.sh"
 work=$(mktemp -d)
-git clone --quiet --local . "$work/src"
+git clone --quiet --no-hardlinks . "$work/src"
 (cd "$work/src" && git checkout --quiet --detach abea642 && sh "$script")
 ```

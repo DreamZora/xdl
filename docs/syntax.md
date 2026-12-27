@@ -8,6 +8,18 @@
 
 Rust 版已用[时钟属性、`timing` 声明和独立 `.xdlt` 约束](timing.md#三种入口怎样选择)实现[单模块主钟检查](stage-6c.md)。`in clk: clock @period(20ns)` 约束周期，数据端口的 `@src` 仍指时钟域。`//` 始终是注释，`where` 只检查展开参数。下文的现有原型示例不依赖新增语法。
 
+## Rust 定宽位操作
+
+`shl(x,k)` 左移，`shr(x,k)` 逻辑右移，`sar(x,k)` 按原符号位填充右移。x 为定宽 uint，结果同宽。k 是硬件 uint 或编译期自然数。完整距离达到字宽后全部填充。需要截取低位时调用方显式切片。`repeat(x,N)` 将硬件 bit 或 uint 拼接 N 份，N 必须是编译期正整数，结果为 uint。四个名字仍可作普通标识符。见[四轮验证及硬件取舍](stage-48.md)。
+
+```xdl
+module Align[W: pos = 8](in data: uint[W], in distance: uint[bits(W)],
+    in enable: bit, out aligned: uint[W]) {
+    let mask = repeat(enable, W)
+    drive aligned = sar(data, distance) & mask
+}
+```
+
 ## 从分频 Blink 看差别
 
 以下是[可直接编译的 next 实现](../examples/blink/next.xdl)。模块声明中的两个正整数在展开时求值，端口传输的是电路信号。
