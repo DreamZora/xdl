@@ -31,6 +31,7 @@ Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 --session-v1 reads one complete request per line, e.g.
   {\"version\":1,\"top\":\"Top.xdl\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
 Only version and top are required. Use events instead of sim for explicit clock levels.
+stream_trace=true writes the trace array first with sim or events. Wait for the complete line.
 capture=true embeds source, timing, image and stimulus files on failure. seed records a u64.
 --replay-bundle reads a saved bundle object without the project. --verify-files also
 checks the current inputs against the snapshot. Exit 0 means the failure reproduced.

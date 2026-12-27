@@ -27,7 +27,7 @@ impl Write for Prefix {
 pub(super) struct Array<W: Write> {
     dest: BufWriter<W>,
     started: bool,
-    failed: bool,
+    failed: Option<io::Error>,
     pub prefix: Option<Prefix>,
 }
 
@@ -36,7 +36,7 @@ impl<W: Write> Array<W> {
         Self {
             dest: BufWriter::with_capacity(64 * 1024, out),
             started: false,
-            failed: false,
+            failed: None,
             prefix: capture.then(Prefix::default),
         }
     }
@@ -50,9 +50,9 @@ impl<W: Write> Array<W> {
     }
 
     pub fn finish(mut self, fields: &Value) -> io::Result<()> {
-        if self.failed {
+        if let Some(error) = self.failed {
             // A partial response cannot be repaired by appending a diagnostic.
-            return Err(io::Error::other("incomplete session trace"));
+            return Err(error);
         }
         self.begin()?;
         self.dest.write_all(b"]")?;
@@ -65,16 +65,8 @@ impl<W: Write> Array<W> {
         self.dest.write_all(b"}")?;
         self.dest.flush()
     }
-}
 
-// Trace with a batch of one writes one complete newline-terminated JSON row
-// at a time. Only write the comma when the *next* row actually arrives.
-impl<W: Write> Write for Array<W> {
-    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
-        if bytes.is_empty() {
-            return Ok(0);
-        }
-        self.failed = true;
+    fn observation(&mut self, bytes: &[u8]) -> io::Result<usize> {
         let row = bytes
             .strip_suffix(b"\n")
             .ok_or_else(|| io::Error::other("incomplete observation"))?;
@@ -87,13 +79,49 @@ impl<W: Write> Write for Array<W> {
         if let Some(prefix) = &mut self.prefix {
             prefix.write_all(bytes)?;
         }
-        self.failed = false;
         Ok(bytes.len())
+    }
+}
+
+// Trace with a batch of one writes one complete newline-terminated JSON row
+// at a time. Only write the comma when the *next* row actually arrives.
+impl<W: Write> Write for Array<W> {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        if bytes.is_empty() {
+            return Ok(0);
+        }
+        self.observation(bytes).inspect_err(|error| {
+            self.failed = Some(io::Error::new(error.kind(), error.to_string()));
+        })
     }
 
     fn flush(&mut self) -> io::Result<()> {
         // Each logical row is now complete. The session flushes the physical
         // buffer at the end of the request, not at every observation.
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_failed_chunk_cannot_be_completed_as_a_valid_reply() {
+        let mut short = [0; 31];
+        let mut live = Array::new(short.as_mut_slice(), true);
+        live.write_all(b"1\n").unwrap();
+        let mut row = vec![b'0'; 65537];
+        row.push(b'\n');
+        let error = live.write_all(&row).unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::WriteZero);
+        assert_eq!(
+            live.prefix.as_ref().unwrap().hex(),
+            super::super::bundle::digest(b"1\n")
+        );
+        let saved = live.finish(&serde_json::json!({"ok": false})).unwrap_err();
+        assert_eq!(saved.kind(), error.kind());
+        assert_eq!(saved.to_string(), error.to_string());
+        assert!(serde_json::from_slice::<Value>(&short).is_err());
     }
 }
