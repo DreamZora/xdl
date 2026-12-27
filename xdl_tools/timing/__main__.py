@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.project_manifest.targets import resolve as resolve_target
 from xdl_tools.project import check_boundaries, digest, encoded, resolve
+from xdl_tools.project.manifest import library_flags, library_options
 from xdl_tools.project.sources import source_graph
 from . import LIBRARIES, TYPICAL, mapping, opensta, require, settings
 from .constraints import lower
@@ -30,13 +31,14 @@ def export(args, work):
     project = None
     directory = Path.cwd()
     if args.source.suffix == ".toml":
-        require(not (args.lib or args.timing or args.params), "E_INPUT",
-                "set libs, timing and params in the project manifest")
+        require(not (args.lib or args.library or args.timing or args.params), "E_INPUT",
+                "set libs, libraries, timing and params in the project manifest")
         project = resolve(args.source, compiler=compiler)
         if project.dependencies or project.lockfile.exists():
             project.verify_lock()
         records = project.records()
         directory = project.manifest.parent
+        libraries = project.library_paths()
         libs = [project.relative(file) for file in project.libs]
         command = [compiler, project.relative(project.source)]
         for file in libs:
@@ -47,11 +49,13 @@ def export(args, work):
             command.extend(["-P", f"{key}={value}"])
     else:
         require(args.source.suffix == ".xdl", "E_INPUT", "expected .toml or .xdl")
+        libraries = library_options(args.library)
         libs = args.lib
         command = [compiler, args.source]
         for flag, values in (("--lib", args.lib), ("--timing", args.timing), ("-P", args.params)):
             for value in values:
                 command.extend([flag, value])
+    command.extend(library_flags(libraries))
     lock = project.target if project else None
     if args.target:
         require(not lock, "E_TARGET", "project already selects [target]")
@@ -62,7 +66,7 @@ def export(args, work):
     require(lock, "E_TARGET", "provide --target manifest.toml or [target] in the project")
     tool = settings(lock)
     compiler_info = dict(version=run(directory, [compiler], "--version").strip(), sha256=digest(compiler))
-    sources = source_graph(compiler, directory, command[1], libs)
+    sources = source_graph(compiler, directory, command[1], libs, libraries)
     for fmt in ("netmap", "rtlil", "timing"):
         (work/f"design.{fmt}").write_text(run(directory, command, "--emit", fmt))
     graph = json.loads(run(directory, command, "--emit", "ir"))
@@ -88,6 +92,8 @@ def export(args, work):
                   sources=meta["sources"], timing_files=meta["timing_files"],
                   clock=constraints.clock, waveform_ns=constraints.waveform,
                   status="not_run", vivado="not_run")
+    if libraries:
+        report.update(libraries=libraries, bindings=list(sources.bindings))
     return report, constraints, meta
 
 
@@ -173,6 +179,7 @@ def main():
     parser.add_argument("--target", type=Path, help="manifest with a [target] table")
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     parser.add_argument("--lib", action="append", default=[])
+    parser.add_argument("--library", action="append", default=[], metavar="KEY=PATH")
     parser.add_argument("--timing", action="append", default=[])
     parser.add_argument("-P", dest="params", action="append", default=[])
     parser.add_argument("--check-sdc", type=Path, help="compare bytes with canonical SDC, never execute input Tcl")

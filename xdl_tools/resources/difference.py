@@ -25,6 +25,8 @@ def compare(before, after):
         raise ValueError("cannot compare different synthesis targets")
     inputs = {k: changed(before["inputs"][k], after["inputs"][k])
               for k in ("sources", "images", "params", "image_files")}
+    if any("libraries" in r["inputs"] for r in (before, after)):
+        inputs["libraries"] = changed(*(r["inputs"].get("libraries", {}) for r in (before, after)))
     timing = [{t["file"]: t["sha256"] for t in r["inputs"]["timing"]} for r in (before, after)]
     inputs["timing"] = changed(*timing)
     inputs["project_changed"] = before["inputs"].get("project_key") != after["inputs"].get("project_key")

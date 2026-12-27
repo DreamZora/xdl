@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from xdl_tools.project import build, resolve
+from xdl_tools.project.manifest import library_options
 from xdl_tools.project.sources import source_graph
 from .difference import checked, compare
 from .inventory import TARGETS, digest, inventory
@@ -61,7 +62,7 @@ def compile_project(compiler, root, request):
 
 def inputs_for(args, compiler):
     if args.source.endswith(".toml"):
-        if args.lib or args.timing or args.image or args.params:
+        if args.lib or args.library or args.timing or args.image or args.params:
             raise Failure("E_INPUT", "use either a standalone project manifest or XDL source options")
         if sys.version_info < (3, 11):
             raise Failure("E_INPUT", "TOML projects require Python 3.11+")
@@ -73,15 +74,16 @@ def inputs_for(args, compiler):
         return (project.manifest.parent, project.relative(project.source),
                 [project.relative(p) for p in project.libs],
                 sorted(project.relative(p) for p in project.timing), project.params, {}, result,
-                records)
+                records, project.library_paths())
     return (Path.cwd(), args.source, sorted(args.lib), sorted(args.timing),
-            assignments(args.params, int), assignments(args.image), None, None)
+            assignments(args.params, int), assignments(args.image), None, None,
+            library_options(args.library))
 
 
 def generate(args):
     compiler, identity = executable(args.compiler, "--version")
-    root, top, libs, timing, params, images, project, records = inputs_for(args, compiler)
-    graph = source_graph(compiler, root, top, libs)
+    root, top, libs, timing, params, images, project, records, libraries = inputs_for(args, compiler)
+    graph = source_graph(compiler, root, top, libs, libraries)
     sources = {p: (root / p).read_bytes() for p in (graph or [top, *libs])}
     if graph:
         top = next(p for p, row in graph.items() if row.path == (root / top).resolve())
@@ -93,6 +95,9 @@ def generate(args):
                   timing=[dict(file=p, sha256=digest((root / p).read_bytes())) for p in timing])
     request = dict(version=1, top=top, libs=libs, timing=timing, params=params, images=images,
                    emit=["ir", "netmap", *TARGETS])
+    if libraries:
+        request["libraries"] = libraries
+        inputs.update(libraries=libraries, bindings=list(graph.bindings))
     art = compile_project(compiler, root, request)
     if project:
         if any(art[key] != project.artifacts[key] for key in ("ir", "sv", "v")):
@@ -139,6 +144,7 @@ def main():
     parser.add_argument("source", help="top .xdl source, or xdl.toml (Python 3.11+)")
     parser.add_argument("--compiler", default="target/release/xdl")
     parser.add_argument("--lib", action="append", default=[])
+    parser.add_argument("--library", action="append", default=[], metavar="KEY=PATH")
     parser.add_argument("--timing", action="append", default=[])
     parser.add_argument("--image", metavar="NAME=FILE", action="append", default=[])
     parser.add_argument("-P", dest="params", metavar="NAME=NUMBER", action="append", default=[])
