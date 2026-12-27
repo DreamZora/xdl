@@ -1,0 +1,415 @@
+{
+  "compiler": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+  "reference": "f5e30c739503565bc80e99e32c1020cd9cba56c5054905c63593f4e54774026a",
+  "results": {
+    "Select_N16_W65/gates": {
+      "costs": {
+        "XMux": [
+          987,
+          5
+        ]
+      },
+      "source": "3a921569bf24ca8d480c60a9b867db9bb058363f31a37321aa9a142cf0a92437"
+    },
+    "Select_N16_W65/rtlil": {
+      "costs": {
+        "XMux": [
+          980,
+          4
+        ]
+      },
+      "source": "9630054509456eb7a4f6d3491f0d7ac2343b13d19bc7f4ac4f3a4b9d45924081"
+    },
+    "Select_N16_W65/sv": {
+      "costs": {
+        "XMux": [
+          980,
+          4
+        ]
+      },
+      "source": "f3d8ba221775222a1bdc6bd8912f25145bcb59cbf956b6ceaea4c126b38b622a"
+    },
+    "Select_N16_W65/v": {
+      "costs": {
+        "XMux": [
+          980,
+          4
+        ]
+      },
+      "source": "4a819df7a492bdd30bcf382f6578b638e96a1cb54a4aff4e60b285dfeb05a294"
+    },
+    "Select_N4_W8/gates": {
+      "costs": {
+        "XMux": [
+          30,
+          4
+        ]
+      },
+      "source": "b4685346e6eab42ba39b0a3caa094e11b4054bc155dec9bd041f4d5378455d92"
+    },
+    "Select_N4_W8/rtlil": {
+      "costs": {
+        "XMux": [
+          27,
+          3
+        ]
+      },
+      "source": "dbf4738d461993885f32fba1c65beac9250930d5b07bdd8dca65dfee930414ba"
+    },
+    "Select_N4_W8/sv": {
+      "costs": {
+        "XMux": [
+          27,
+          3
+        ]
+      },
+      "source": "bf1fded89c447d1cf15eba59ed762780a3acf37450e0ab77a4cd126839ae49bb"
+    },
+    "Select_N4_W8/v": {
+      "costs": {
+        "XMux": [
+          27,
+          3
+        ]
+      },
+      "source": "6e4a25b4069a75c239f9b8221327360cda6e7bc90130d16dc1701ff5a36f6a26"
+    },
+    "Word_W64/gates": {
+      "costs": {
+        "XBinaryToGray": [
+          63,
+          1
+        ],
+        "XGrayToBinary": [
+          321,
+          6
+        ],
+        "XOneHotDecode": [
+          125,
+          6
+        ],
+        "XOneHotEncode": [
+          196,
+          11
+        ],
+        "XPopCount": [
+          297,
+          16
+        ],
+        "XReduce": [
+          254,
+          8
+        ],
+        "XZeroCount": [
+          254,
+          22
+        ]
+      },
+      "source": "00b06d8740b6da26f57fdd86d866eaa963b0164ec834eb5d4a3064b06712d839"
+    },
+    "Word_W64/rtlil": {
+      "costs": {
+        "XBinaryToGray": [
+          63,
+          1
+        ],
+        "XGrayToBinary": [
+          321,
+          6
+        ],
+        "XOneHotDecode": [
+          125,
+          6
+        ],
+        "XOneHotEncode": [
+          196,
+          11
+        ],
+        "XPopCount": [
+          311,
+          26
+        ],
+        "XReduce": [
+          254,
+          8
+        ],
+        "XZeroCount": [
+          254,
+          22
+        ]
+      },
+      "source": "3c699c94a56e9a91f0cfea6c93ac11a81588ad039f6fdbb74110c13cabf82578"
+    },
+    "Word_W64/sv": {
+      "costs": {
+        "XBinaryToGray": [
+          63,
+          1
+        ],
+        "XGrayToBinary": [
+          321,
+          6
+        ],
+        "XOneHotDecode": [
+          125,
+          6
+        ],
+        "XOneHotEncode": [
+          196,
+          11
+        ],
+        "XPopCount": [
+          311,
+          26
+        ],
+        "XReduce": [
+          254,
+          8
+        ],
+        "XZeroCount": [
+          254,
+          22
+        ]
+      },
+      "source": "3a818ce3f1ba1847573fddbbca46150df8b5363cbf9e491ae97b1ec932eb56ab"
+    },
+    "Word_W64/v": {
+      "costs": {
+        "XBinaryToGray": [
+          63,
+          1
+        ],
+        "XGrayToBinary": [
+          321,
+          6
+        ],
+        "XOneHotDecode": [
+          125,
+          6
+        ],
+        "XOneHotEncode": [
+          196,
+          11
+        ],
+        "XPopCount": [
+          311,
+          26
+        ],
+        "XReduce": [
+          254,
+          8
+        ],
+        "XZeroCount": [
+          254,
+          22
+        ]
+      },
+      "source": "1d098963408d1354e7e756f53d99665fa3b7e2e7dee0a2feadd90d4038ecf73d"
+    },
+    "Word_W8/gates": {
+      "costs": {
+        "XBinaryToGray": [
+          7,
+          1
+        ],
+        "XGrayToBinary": [
+          17,
+          3
+        ],
+        "XOneHotDecode": [
+          13,
+          3
+        ],
+        "XOneHotEncode": [
+          25,
+          7
+        ],
+        "XPopCount": [
+          42,
+          11
+        ],
+        "XReduce": [
+          30,
+          5
+        ],
+        "XZeroCount": [
+          72,
+          19
+        ]
+      },
+      "source": "287cd277eac6e3b21d4c9ef995cd9249e6f97a5ae6324788392f94d3c2b2ba51"
+    },
+    "Word_W8/rtlil": {
+      "costs": {
+        "XBinaryToGray": [
+          7,
+          1
+        ],
+        "XGrayToBinary": [
+          17,
+          3
+        ],
+        "XOneHotDecode": [
+          13,
+          3
+        ],
+        "XOneHotEncode": [
+          25,
+          7
+        ],
+        "XPopCount": [
+          26,
+          11
+        ],
+        "XReduce": [
+          30,
+          5
+        ],
+        "XZeroCount": [
+          72,
+          19
+        ]
+      },
+      "source": "9dbc74dfa5f2064f6ef901d04ccbf2b37ede9729b130c02948052f9c23cebb39"
+    },
+    "Word_W8/sv": {
+      "costs": {
+        "XBinaryToGray": [
+          7,
+          1
+        ],
+        "XGrayToBinary": [
+          17,
+          3
+        ],
+        "XOneHotDecode": [
+          13,
+          3
+        ],
+        "XOneHotEncode": [
+          25,
+          7
+        ],
+        "XPopCount": [
+          26,
+          11
+        ],
+        "XReduce": [
+          30,
+          5
+        ],
+        "XZeroCount": [
+          72,
+          19
+        ]
+      },
+      "source": "33802831ec28e95b86ee6e07061006c0b1ed77502e0f4f6184a17575b1c7bd87"
+    },
+    "Word_W8/v": {
+      "costs": {
+        "XBinaryToGray": [
+          7,
+          1
+        ],
+        "XGrayToBinary": [
+          17,
+          3
+        ],
+        "XOneHotDecode": [
+          13,
+          3
+        ],
+        "XOneHotEncode": [
+          25,
+          7
+        ],
+        "XPopCount": [
+          26,
+          11
+        ],
+        "XReduce": [
+          30,
+          5
+        ],
+        "XZeroCount": [
+          72,
+          19
+        ]
+      },
+      "source": "5afdea36b4f8a61d6ff4c09030e60b225b32232888d463ead44f19066c5ddf47"
+    },
+    "ref/Word_W64/gates": {
+      "costs": {
+        "XOneHotEncode": [
+          292,
+          34
+        ]
+      },
+      "source": "40fa1c9a8b4ac8f9035f81e184fe0f0b8326efdb4966270ce5051ca46612b2cb"
+    },
+    "ref/Word_W64/rtlil": {
+      "costs": {
+        "XOneHotEncode": [
+          313,
+          35
+        ]
+      },
+      "source": "860556b522d121b5fcda617ba953664558443c7838b643a7ad859a6afe7909d2"
+    },
+    "ref/Word_W64/sv": {
+      "costs": {
+        "XOneHotEncode": [
+          313,
+          35
+        ]
+      },
+      "source": "fca8193a9ea0e021c131388b00b50603ba4776d266162bbdc55e7e4441a74a4b"
+    },
+    "ref/Word_W64/v": {
+      "costs": {
+        "XOneHotEncode": [
+          313,
+          35
+        ]
+      },
+      "source": "241c73d3497e0a12d261ab7309c2f3055f1899d55e54107df7f414046751afc3"
+    },
+    "ref/Word_W8/gates": {
+      "costs": {
+        "XOneHotEncode": [
+          95,
+          28
+        ]
+      },
+      "source": "9b57b8f364845ae729fc5c4d38d8932b01e9d193c861d00fb2b3fa84a93a34fe"
+    },
+    "ref/Word_W8/rtlil": {
+      "costs": {
+        "XOneHotEncode": [
+          104,
+          29
+        ]
+      },
+      "source": "f9b445e48048a5633450297702347dfc3a21ce9b3c9cfaded0ba4994debf117b"
+    },
+    "ref/Word_W8/sv": {
+      "costs": {
+        "XOneHotEncode": [
+          104,
+          29
+        ]
+      },
+      "source": "9891b7d8ce05c87f54eec92f0c47360f07abb8ecd1873c342f3048022d2f979e"
+    },
+    "ref/Word_W8/v": {
+      "costs": {
+        "XOneHotEncode": [
+          104,
+          29
+        ]
+      },
+      "source": "ac1f199a0e7505288a620cac2e9e10a3e20f94b4b6eb319502c74cda7a74e4a9"
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}

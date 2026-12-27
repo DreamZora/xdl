@@ -1,0 +1,143 @@
+{
+  "cases": {
+    "Select_N16_W65/group": {
+      "cost": {
+        "gates": {
+          "combinational": 987,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 980,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 980,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 980,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "E_TARGET"
+      },
+      "first_difference": null,
+      "netmap": "1c59bec2148ec9b0665a23fb3bfe12ba37c6423b95c655f1913456b4cbdc81a1",
+      "outputs": {
+        "gates": "3a921569bf24ca8d480c60a9b867db9bb058363f31a37321aa9a142cf0a92437",
+        "rtlil": "9630054509456eb7a4f6d3491f0d7ac2343b13d19bc7f4ac4f3a4b9d45924081",
+        "sv": "f3d8ba221775222a1bdc6bd8912f25145bcb59cbf956b6ceaea4c126b38b622a",
+        "v": "4a819df7a492bdd30bcf382f6578b638e96a1cb54a4aff4e60b285dfeb05a294"
+      },
+      "samples": 1056,
+      "state_bits": 0,
+      "unknown_before": null,
+      "vectors": "28fbac845487e75c8ac92ed9190f4caa9126182b1e698c3093d70e71d063326c"
+    },
+    "Word_W64/group": {
+      "cost": {
+        "gates": {
+          "combinational": 1163,
+          "depth": 34,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1260,
+          "depth": 35,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1260,
+          "depth": 35,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1260,
+          "depth": 35,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "netmap": "e5529ffe628d1c2c8a623bb6552ca736c3ed9f7f266e2d095927216dfbe2172c",
+      "outputs": {
+        "gates": "40fa1c9a8b4ac8f9035f81e184fe0f0b8326efdb4966270ce5051ca46612b2cb",
+        "rtlil": "860556b522d121b5fcda617ba953664558443c7838b643a7ad859a6afe7909d2",
+        "sv": "fca8193a9ea0e021c131388b00b50603ba4776d266162bbdc55e7e4441a74a4b",
+        "v": "241c73d3497e0a12d261ab7309c2f3055f1899d55e54107df7f414046751afc3"
+      },
+      "samples": 226,
+      "state_bits": 0,
+      "unknown_before": null,
+      "vectors": "6bc7136e0ba037798abce53ba713dc7a004fbd685709a7ba3fde6f9559a9d5ce"
+    },
+    "Word_W8/group": {
+      "cost": {
+        "gates": {
+          "combinational": 183,
+          "depth": 28,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 182,
+          "depth": 29,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 182,
+          "depth": 29,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 182,
+          "depth": 29,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "netmap": "3cae31b607d3b76a5cb47630e739e2ee271ed404d4db3a83bdfe74f6ee2b479b",
+      "outputs": {
+        "gates": "9b57b8f364845ae729fc5c4d38d8932b01e9d193c861d00fb2b3fa84a93a34fe",
+        "rtlil": "f9b445e48048a5633450297702347dfc3a21ce9b3c9cfaded0ba4994debf117b",
+        "sv": "9891b7d8ce05c87f54eec92f0c47360f07abb8ecd1873c342f3048022d2f979e",
+        "v": "ac1f199a0e7505288a620cac2e9e10a3e20f94b4b6eb319502c74cda7a74e4a9"
+      },
+      "samples": 2048,
+      "state_bits": 0,
+      "unknown_before": "unknown_word",
+      "vectors": "2fd4fb5708fa741622a1178ce01d16202dc9e224f8b4e6cf846116fb0f34e1f1"
+    }
+  },
+  "library": {
+    "stdlib/std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+    "stdlib/std/XCount8.xdl": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7",
+    "stdlib/std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+    "stdlib/std/XMux.xdl": "9eb28e64a523a2e19eacdbd91c8cc89d1121997768decbb9b55f5e1a4efcf872",
+    "stdlib/std/XOneHotDecode.xdl": "801790730ff6321b091eb0cfdeb1b3bf5d27bc473f2c7d534b42585aa3b1fc4c",
+    "stdlib/std/XOneHotEncode.xdl": "f5e30c739503565bc80e99e32c1020cd9cba56c5054905c63593f4e54774026a",
+    "stdlib/std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
+    "stdlib/std/XPopCount.xdl": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
+    "stdlib/std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+    "stdlib/std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
+    "stdlib/std/coding.xdl": "be25baeb572e61a322665bc4d03d74f7920c3acd3459cc96435ab35610d3733d"
+  },
+  "tools": {
+    "compiler": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "orc": "c523ca096f5f892090aee74bc0e72e716f1396c3a6b872a76f28a2282296c78f",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
