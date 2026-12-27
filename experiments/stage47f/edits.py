@@ -1,0 +1,107 @@
+"""Compare real package cache entries against uncached, locked rebuilds."""
+from copy import deepcopy
+from time import monotonic_ns
+
+from xdl_tools.project import build, digest, encoded, ProjectError
+from ..stage30c.measure import load
+from . import configure, require
+
+ALL = ["@root", "left", "right"]
+LEFT = ["@root", "left"]
+
+
+def content(result):
+    report = deepcopy(result.report)
+    for item in report["units"].values():
+        del item["state"]
+    return report
+
+
+def apply_edits(work, compiler, mode, timings):
+    manifest = work/"xdl.toml"
+    lock, cache, cases = work/"xdl.lock", work/"cache", {}
+
+    def compare(label, expected, *, update=False):
+        start = monotonic_ns()
+        hot = build(manifest, compiler, cache=cache, write_lock=update, locked=not update)
+        split = monotonic_ns()
+        fresh = build(manifest, compiler, locked=True)
+        timings[label] = dict(cached=split-start, fresh=monotonic_ns()-split)
+        require(content(hot) == content(fresh) and hot.artifacts == fresh.artifacts, label)
+        units = hot.report["units"]
+        require(sorted(units) == ALL and all(u["state"] in {"rebuilt", "reused"}
+                                            for u in units.values()), "unit status")
+        rebuilt = sorted(k for k, v in units.items() if v["state"] == "rebuilt")
+        require(rebuilt == expected, (label, rebuilt))
+        root = units["@root"]
+        cases[label] = dict(rebuilt=rebuilt, lock=digest(lock), ir=root["sha256"]["ir"],
+                            stream=root["traces"]["stream"]["sha256"])
+        return hot
+
+    def snapshot():
+        return digest(lock), {p: digest(p) for p in cache.rglob("*") if p.is_file()}
+
+    def failure(label, code, fragment, *, update=False):
+        before = snapshot()
+        for directory in (cache, None):
+            try:
+                build(manifest, compiler, cache=directory, write_lock=update, locked=not update)
+            except ProjectError as error:
+                require(error.code == code and fragment in str(error), (label, error.code, error))
+            else:
+                raise ValueError(f"unexpected success {label}")
+            require(snapshot() == before, f"{label} changed cache or lock")
+        cases[label] = {"code": code, "contains": fragment}
+
+    def restore(label):
+        restored = compare(label, [], update=True)
+        require(content(restored) == content(baseline) and digest(lock) == original, label)
+
+    baseline = compare("prime", ALL, update=True)
+    original = digest(lock)
+    compare("hit", [])
+    left = work/"left/Left.xdl"
+    source = left.read_text()
+    alias = "QA" if mode == "inline" else "A"
+    left.write_text(source.replace(f"as {alias}\n", "as Flip\n").replace(f"= {alias}.", "= Flip."))
+    failure("stale_alias", "E_LOCK", "left")
+    changed = compare("alias", LEFT, update=True)
+    require(any(b["local"] == "Flip" for b in changed.report["bindings"]), "new alias missing")
+    require(cases["alias"]["stream"] == cases["prime"]["stream"], "alias changed results")
+    left.write_text(source)
+    restore("undo_alias")
+    if mode != "user":
+        return baseline, cases
+
+    # Forge valid JSON, not a parse failure. Try it against a populated cache.
+    saved, bad = lock.read_bytes(), load(lock)
+    bad["packages"]["left"]["sha256"]["codec/Encoder.xdl"] = "0"*64
+    lock.write_bytes(encoded(bad))
+    failure("tamper", "E_LOCK", "codec/Encoder.xdl")
+    lock.write_bytes(saved)
+    compare("undo_tamper", [])
+
+    leaf = work/"codec/Encoder.xdl"
+    body = leaf.read_text()
+    leaf.write_text(body.replace("= gray.gray", "= (gray.gray)"))
+    failure("stale_leaf", "E_LOCK", "codec/Encoder.xdl")
+    compare("edit_leaf", ALL, update=True)
+    require(cases["edit_leaf"]["stream"] == cases["prime"]["stream"], "equivalent body")
+    leaf.write_text(body)
+    restore("undo_leaf")
+
+    path = work/"left/xdl.toml"
+    path.write_text(path.read_text().replace("../codec/", "../alt/"))
+    failure("split", "E_LIBRARY", "conflicting library acme.codec")
+    trace = work/"rows.jsonl"
+    previous = trace.read_bytes()
+    configure(work, "swap")
+    trace.write_bytes(previous)
+    failure("old_lock", "E_LOCK", "left")
+    failure("wrong_reference", "E_MISMATCH", "sample 1 phase=after signal=codes expected=32896 actual=32639",
+            update=True)
+    configure(work, "swap")
+    compare("swap", ALL, update=True)
+    configure(work, "user")
+    restore("return")
+    return baseline, cases
