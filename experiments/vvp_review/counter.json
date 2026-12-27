@@ -1,0 +1,11 @@
+{
+  "default": {
+    "first_line": "PASS 0",
+    "literal_zero": true
+  },
+  "observed": {
+    "first_line": "PASS 2",
+    "literal_zero": false
+  },
+  "version": "Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429"
+}
