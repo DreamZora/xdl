@@ -120,3 +120,49 @@ def create(out, folder, replace=()):
             text = substitute(part, text)
         index = text.index("\nendmodule")
         (folder/path.name).write_text(NOTICE + text[:index] + probe(part) + text[index:])
+
+
+def extend(out, folder):
+    """Allow a second run with XDL on the storage and weight request paths."""
+    cbuf = folder/"NV_NVDLA_cbuf.v"
+    text = cbuf.read_text()
+    for bank in range(32):
+        for signal, prefix, suffix in (("data_rd0", "dat", "0"), ("data_rd1", "dat", "1"),
+                                       ("wt_rd", "wt", "")):
+            names = []
+            for half in range(2):
+                wire = f"bank{bank}_ram{half}_{signal}_en"
+                text, n = re.subn(rf"^wire {wire} = .*?;", f"wire {wire};", text, flags=re.M)
+                if n != 1:
+                    raise ValueError(wire)
+                names.append(wire)
+            pos = f"wire {names[1]};"
+            text = one(text, pos, pos+f"""
+N5Select read_{signal}_{bank}(.enable(sc2buf_{prefix}_rd_en{suffix}),
+    .addr(sc2buf_{prefix}_rd_addr{suffix}), .bank(5'd{bank}),
+    .even({names[0]}), .odd({names[1]}));""")
+    cbuf.write_text(text)
+    wl = folder/"NV_NVDLA_CSC_wl.v"
+    text = wl.read_text()
+    start = text.index("assign {mon_wt_req_addr_inc,")
+    end = text.index("//| eperl: generated_end", start)
+    inst = """N5Cursor select_weight(.clk(nvdla_core_clk), .rst_n(nvdla_core_rstn),
+    .load(addr_init), .start(wt_entry_st_w[13:0]), .base(data_bank), .span(weight_bank),
+    .valid(wt_req_pipe_valid), .available(wt_byte_avl), .required(wt_req_bytes),
+    .channel_end(wt_req_channel_end), .group_end(wt_req_group_end),
+    .fetch(wt_req_valid), .address(wt_req_addr_out));
+"""
+    text, n = re.subn(r"^assign wt_req_valid = .*?;", "", text[:start]+inst+text[end:], flags=re.M)
+    if n != 1:
+        raise ValueError("unexpected weight request driver")
+    wl.write_text(text)
+    # Match only the two named memory cells. Do not substitute other SRAMs.
+    for w, d, bits, module in ((64, 256, 8, "N5Bank"), (272, 16, 4, "N5Partial")):
+        name = f"nv_ram_rws_{d}x{w}"
+        (folder/(name+".v")).write_text(f"""module {name}(
+    input clk, input [{bits-1}:0] ra, input re, output [{w-1}:0] dout,
+    input [{bits-1}:0] wa, input we, input [{w-1}:0] di, input [31:0] pwrbus_ram_pd);
+{module} storage(.clk(clk), .rst(1'b0), .ra(ra), .re(re), .dout(dout),
+    .wa(wa), .we(we), .di(di));
+endmodule
+""")

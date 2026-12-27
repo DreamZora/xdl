@@ -10,7 +10,7 @@ import sys
 from time import perf_counter_ns
 
 from . import ARCHIVE, CASE, REV, SOURCES
-from .overlay import create, PARTS
+from .overlay import create, extend, PARTS
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,7 +22,7 @@ TRACE = BASE/"trace"
 BLOB = TRACE/"trace.bin"
 RTL = BASE/"xdl"
 XDL = ROOT/"target/release/xdl"
-RUNS = ("plain", "fpga_plain", "obs", "joined", "fpga", "fpga_joined")
+RUNS = ("plain", "fpga_plain", "obs", "joined", "fpga", "fpga_joined", "extended")
 BLOCKS = dict(bank="N5Select", mask="N5Mask", dot="N5Dot", sum="N5Sum")
 
 
@@ -100,9 +100,9 @@ def unit(name):
     return args
 
 
-def emit():
+def emit(names):
     RTL.mkdir(exist_ok=True)
-    for name in BLOCKS.values():
+    for name in names:
         with (RTL/f"{name}.sv").open("wb") as f:
             subprocess.run([*unit(name), "--emit", "sv"], cwd=ROOT, stdout=f, check=True)
 
@@ -116,12 +116,17 @@ def run(label, jobs):
     if label.endswith("plain"):
         shutil.copyfile(driver/"nvdla.cpp", folder/"nvdla.cpp")
     else:
-        use_xdl = label.endswith("joined")
+        use_xdl = label.endswith("joined") or label == "extended"
         create(OUT, folder, PARTS if use_xdl else ())
         extra.extend(sorted(folder.glob("NV_NVDLA_*.v")))
         if use_xdl:
-            emit()
-            extra.extend(sorted(RTL/f"{name}.sv" for name in BLOCKS.values()))
+            names = list(BLOCKS.values())
+            if label == "extended":
+                extend(OUT, folder)
+                names += ["N5Bank", "N5Partial", "N5Cursor"]
+                extra.extend(sorted(folder.glob("nv_ram_rws_*.v")))
+            emit(names)
+            extra.extend(sorted(RTL/f"{name}.sv" for name in names))
     if label.startswith("fpga"):
         extra.append(OUT/"vmod/rams/fpga/model/nv_ram_rws_16x272.v")
     libs = []
