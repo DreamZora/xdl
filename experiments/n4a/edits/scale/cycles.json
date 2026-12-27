@@ -1,0 +1,269 @@
+{
+  "binary": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+  "projects": {
+    "100000/mixed": {
+      "counts": {
+        "error": 250,
+        "repair": 250,
+        "swap": 250,
+        "undo": 250
+      },
+      "edits": 1000,
+      "memory": {
+        "0": {
+          "peak": 138160,
+          "rss": 80972
+        },
+        "100": {
+          "peak": 138160,
+          "rss": 80972
+        },
+        "1000": {
+          "peak": 138160,
+          "rss": 80972
+        },
+        "200": {
+          "peak": 138160,
+          "rss": 80972
+        },
+        "300": {
+          "peak": 138160,
+          "rss": 80972
+        },
+        "400": {
+          "peak": 138160,
+          "rss": 80972
+        },
+        "500": {
+          "peak": 138160,
+          "rss": 80972
+        },
+        "600": {
+          "peak": 138160,
+          "rss": 80972
+        },
+        "700": {
+          "peak": 138160,
+          "rss": 80972
+        },
+        "800": {
+          "peak": 138160,
+          "rss": 80972
+        },
+        "900": {
+          "peak": 138160,
+          "rss": 80972
+        }
+      },
+      "p50_ns": 1532085,
+      "p95_ns": 4286292,
+      "rebuilt": 500,
+      "timing": "E_LIMIT"
+    },
+    "100000/uniform": {
+      "counts": {
+        "error": 250,
+        "repair": 250,
+        "swap": 250,
+        "undo": 250
+      },
+      "edits": 1000,
+      "memory": {
+        "0": {
+          "peak": 134580,
+          "rss": 77552
+        },
+        "100": {
+          "peak": 134580,
+          "rss": 77552
+        },
+        "1000": {
+          "peak": 134580,
+          "rss": 77552
+        },
+        "200": {
+          "peak": 134580,
+          "rss": 77552
+        },
+        "300": {
+          "peak": 134580,
+          "rss": 77552
+        },
+        "400": {
+          "peak": 134580,
+          "rss": 77552
+        },
+        "500": {
+          "peak": 134580,
+          "rss": 77552
+        },
+        "600": {
+          "peak": 134580,
+          "rss": 77552
+        },
+        "700": {
+          "peak": 134580,
+          "rss": 77552
+        },
+        "800": {
+          "peak": 134580,
+          "rss": 77552
+        },
+        "900": {
+          "peak": 134580,
+          "rss": 77552
+        }
+      },
+      "p50_ns": 392736,
+      "p95_ns": 566924,
+      "rebuilt": 500,
+      "timing": "E_LIMIT"
+    },
+    "1000000/mixed": {
+      "counts": {
+        "error": 250,
+        "repair": 250,
+        "swap": 250,
+        "undo": 250
+      },
+      "edits": 1000,
+      "memory": {
+        "0": {
+          "peak": 39476,
+          "rss": 25252
+        },
+        "100": {
+          "peak": 39476,
+          "rss": 25252
+        },
+        "1000": {
+          "peak": 39476,
+          "rss": 25252
+        },
+        "200": {
+          "peak": 39476,
+          "rss": 25252
+        },
+        "300": {
+          "peak": 39476,
+          "rss": 25252
+        },
+        "400": {
+          "peak": 39476,
+          "rss": 25252
+        },
+        "500": {
+          "peak": 39476,
+          "rss": 25252
+        },
+        "600": {
+          "peak": 39476,
+          "rss": 25252
+        },
+        "700": {
+          "peak": 39476,
+          "rss": 25252
+        },
+        "800": {
+          "peak": 39476,
+          "rss": 25252
+        },
+        "900": {
+          "peak": 39476,
+          "rss": 25252
+        }
+      },
+      "p50_ns": 1964015,
+      "p95_ns": 3458349,
+      "rebuilt": 500,
+      "timing": "E_LIMIT"
+    },
+    "1000000/uniform": {
+      "counts": {
+        "error": 250,
+        "repair": 250,
+        "swap": 250,
+        "undo": 250
+      },
+      "edits": 1000,
+      "memory": {
+        "0": {
+          "peak": 35092,
+          "rss": 21032
+        },
+        "100": {
+          "peak": 35092,
+          "rss": 21032
+        },
+        "1000": {
+          "peak": 35092,
+          "rss": 21032
+        },
+        "200": {
+          "peak": 35092,
+          "rss": 21032
+        },
+        "300": {
+          "peak": 35092,
+          "rss": 21032
+        },
+        "400": {
+          "peak": 35092,
+          "rss": 21032
+        },
+        "500": {
+          "peak": 35092,
+          "rss": 21032
+        },
+        "600": {
+          "peak": 35092,
+          "rss": 21032
+        },
+        "700": {
+          "peak": 35092,
+          "rss": 21032
+        },
+        "800": {
+          "peak": 35092,
+          "rss": 21032
+        },
+        "900": {
+          "peak": 35092,
+          "rss": 21032
+        }
+      },
+      "p50_ns": 480601,
+      "p95_ns": 723037,
+      "rebuilt": 500,
+      "timing": "E_LIMIT"
+    }
+  },
+  "simulation": {
+    "code": "E_TARGET",
+    "event": null,
+    "instance": "Tree",
+    "message": "Tree: simulation expansion exceeds 1048576 records or 64 MiB of name storage",
+    "params": {},
+    "primary": {
+      "column": 8,
+      "end_column": 12,
+      "file": "Tree.xdl",
+      "line": 1
+    },
+    "secondary": null
+  },
+  "timing": {
+    "code": "E_LIMIT",
+    "event": null,
+    "instance": "Tree",
+    "message": "timing expansion exceeds 65536 instance paths or 16 MiB of path names",
+    "params": {},
+    "primary": {
+      "column": 14,
+      "end_column": 17,
+      "file": "Tree.xdl",
+      "line": 68
+    },
+    "secondary": null
+  }
+}
