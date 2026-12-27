@@ -11,6 +11,7 @@ profile-replay = []
 llvm-orc = []
 # Compatibility with the isolated pre-adoption builds.
 experimental-local-types = ["local-types"]
+experimental-word-ops = []
 experimental-ram-forwarding = []
 experimental-rtlil-forwarding = []
 

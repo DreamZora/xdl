@@ -4,6 +4,8 @@ mod clocks;
 mod expr;
 mod instances;
 mod memory;
+#[cfg(feature = "experimental-word-ops")]
+mod word_ops;
 
 use crate::ir::{Design, Id, Op, Role, Signal, Type};
 use crate::syntax::{self, Binding, Expr, Module, Name};
