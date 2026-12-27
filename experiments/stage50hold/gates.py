@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from ..rtl_map.audit import require
-from . import HERE, SEAL, case, sealed
+from . import HERE, SEAL, sealed
 from .oracle import WIDTHS, FAULTS
 
 ARCHIVE = HERE / "gates.json"
@@ -30,7 +30,7 @@ def inspect(previous, current):
     sealed()
     require(previous["seal"] == current["seal"] == SEAL, "changed task")
     require(set(current["builds"]) == {"interpreter", "orc"}, "missing compiler")
-    keys = {f"{case(a,b).key}/{mode}/{variant}" for a, b in WIDTHS
+    keys = {f"Ledger_A{a}_B{b}/{mode}/{variant}" for a, b in WIDTHS
             for mode in ("ordinary", "native") for variant in ("clean", *FAULTS)}
     require(set(previous["cases"]) == set(current["cases"]) == keys, "incomplete case coverage")
     replacements = {}
