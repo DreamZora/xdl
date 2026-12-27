@@ -145,3 +145,30 @@ def audit(case, rows):
             or bool(program["overlap"]) != (case.core == "pipe")):
         raise ValueError("inconsistent instruction, memory or DMA counts")
     return program, grants, transfers
+
+
+def main():
+    import argparse
+    import shlex
+
+    from .generate import CORES
+
+    cli = argparse.ArgumentParser(description="Generate a standalone SoC with independently checked vectors.")
+    cli.add_argument("core", choices=CORES)
+    cli.add_argument("profile", choices=firmware.PROFILES)
+    cli.add_argument("directory", type=Path)
+    cli.add_argument("--compiler", type=Path, help="also verify with this XDL executable")
+    cli.add_argument("--rebuild", action="store_true", help="rebuild and verify the firmware")
+    args = cli.parse_args()
+    compiler = args.compiler.resolve(strict=True) if args.compiler else None
+    args.directory.mkdir(parents=True, exist_ok=True)
+    if any(args.directory.iterdir()):
+        cli.error("expected an empty project directory")
+    case = prepare(args.directory, args.core, args.profile, rebuild=args.rebuild, compiler=compiler)
+    audit(case, case.rows)
+    print(shlex.join(["cd", "--", str(args.directory.resolve())]))
+    print(shlex.join([str(compiler or "xdl"), *case.args, "--sim", "vectors.jsonl", "--batch-size", "64"]))
+
+
+if __name__ == "__main__":
+    main()
