@@ -21,3 +21,33 @@
 前三种的综合前单元按字级计，gates 按单比特计。组合列均为综合后的通用单元数。四个配置各自校验 13 个存储体。直接门级共有 47,983 个触发器，含 42,904 个可写存储位和 5,079 个普通状态位。与 N4a 相比，增加的 372 位全部来自普通状态。共享 RAM 模块本身的非数据状态由 36 位变为 303 位，两套整机还存在 CPU、中断与互连差异，不能把总增量全算给 DMA。最长路径都位于 `cpu.size[1].Q` 到 `bridge.rejected.D`。
 
 [复位修复对照](reset.json)逐字节核对两版编译器的十六份输出，均相同。复测用 `python3 -m experiments.n4b.hardware.compare --baseline "$base" --compiler "$candidate"`。
+
+## 完整回放
+
+[结果](results.json)以硬件导出所用的同一份解释器执行固件。每组先与独立 Python 参考逐拍比较，另做指令、总线、仲裁、内存和串行输出审计。四种输出在综合前后均比较全部 174 个输出引脚、每个观察点 1,694 位。共完成 32 次全程 Icarus 回放，合计 298,632 拍。开头不观测复位前状态，其后不跳过空闲时间和未握手的数据。每次执行完成后追加 1,024 拍 ROM 和 RAM 扫描。
+
+| 固件 | 执行拍 | 含扫描总拍 | 观察点 | 四路综合前后 |
+|---|---:|---:|---:|---|
+| poll | 6,937 | 7,961 | 15,921 | 8/8 |
+| irq | 7,129 | 8,153 | 16,305 | 8/8 |
+| poll_retry | 9,445 | 10,469 | 20,937 | 8/8 |
+| irq_retry | 9,722 | 10,746 | 21,491 | 8/8 |
+
+原始 gates 另跑一次保留每位独立 `always` 的对照。四组均通过，未并入上表的 32 次。各组 212,828 个单比特单元全部反展开核对，归组后顶层有 11,940 个单元。每组独立确认初始数据、全部使能与所有写回。单独看 vvp 的本轮墙钟时间，按块跳过空闲写入的四次用时 94～121 秒，逐位版本为 483～603 秒。负载和并发顺序不同，不能据此推定加速比。[成本记录](cost.json)按纳秒和 KiB 记载。poll 早期原样网表解析尝试中止，仅保留导出和 Yosys 进程的峰值内存。原始门级归组脚本与回放分开执行，预处理时间见独立写使能分支。
+
+`irq_retry` 的 SV 综合结果第一次运行 vvp 12.0 收到 SIGSEGV。将该进程的栈软限额从 8 MiB 提到 128 MiB，重新生成完全相同的网表（SHA-256 前缀 `08cdc66497149b9f`）和测试台后跑完 10,746 拍。未确定段错误原因。重放器不自动重试，也不会将缺失结果判为通过。
+
+## 从仓库根复测
+
+使用 Python 3.10+、Cargo 默认 release、GNU time、Yosys 0.52 和 Icarus 12.0。默认固件由仓库内的镜像生成，不需要重新链接。手工扩大栈限额可用子 shell，避免影响其余命令。
+
+```sh
+python3 -m unittest discover -s experiments/n4b/hardware -t .
+python3 -m experiments.n4b.hardware --check
+cargo build --release --locked
+(ulimit -s 131072 && python3 -m experiments.n4b.hardware --jobs 4 \
+  --json target/n4b-hardware.json --cost target/n4b-hardware-cost.json)
+python3 -m experiments.n4b.hardware --profile poll --target gates --per-bit-enables
+```
+
+`--check` 只核验本地全量归档。选择单个固件或格式时仍跑完该固件，不把子集当作全量。这里仅覆盖直接连接的中断核，缓存和多系统扩展另测。没有测器件、时序收敛、ORC 仿真或形式等价。
