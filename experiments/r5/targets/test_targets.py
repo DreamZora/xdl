@@ -1,9 +1,12 @@
 from hashlib import sha256
+import json
+from pathlib import Path
 import unittest
 
-from ...baselines.runner import interface, vectors_text
+from ...baselines.runner import FORMATS, ROOT, interface, vectors_text
 from .. import targets
-from . import A, B, Access, FIRST, VECTORS, rows, schedule
+from . import A, B, Access, FIRST, SOURCES, VECTORS, rows, schedule
+from .__main__ import coverage, faults
 
 
 class Timeline(unittest.TestCase):
@@ -63,3 +66,28 @@ class Timeline(unittest.TestCase):
         for row in (188, 196, 204):
             self.assertEqual(trace[row][1], dict.fromkeys(trace[row][1], 0) | {"hready": 1})
             self.assertEqual(trace[row+1][2], trace[row][1])
+
+    def test_archive(self):
+        report = json.loads(Path(__file__).with_name("results.json").read_text())
+        self.assertEqual(report["coverage"], coverage())
+        self.assertEqual(report["coverage"]["accepted"], 116)
+        self.assertEqual(report["coverage"]["completed"], 113)
+        self.assertEqual(report["coverage"]["cross_modes"], dict(WW=1, WR=17, RR=36, RW=16))
+        self.assertEqual(report["vectors_sha256"], VECTORS)
+        self.assertEqual(report["engines"], ["interpreter", "orc"])
+        self.assertEqual(report["mapping"]["sources"],
+                         {Path(p).name: sha256((ROOT / p).read_bytes()).hexdigest() for p in SOURCES})
+        self.assertEqual(report["mapping"]["state_bits"], 91)
+        self.assertEqual(set(report["faults"]), set(FIRST))
+        for name, (file, src, _, first) in faults().items():
+            archived = report["faults"][name]
+            text = (ROOT / "examples" / "ahb" / file).read_text()
+            self.assertEqual(text.count(src), 1)
+            self.assertEqual(archived["line"], text[:text.index(src)].count("\n")+1)
+            self.assertEqual(archived["first_difference"], list(first))
+        for entry in [report, *report["faults"].values()]:
+            self.assertEqual(set(entry["hardware"]), set(FORMATS))
+            for output in entry["hardware"].values():
+                self.assertEqual(len(output["sha256"]), 64)
+                if entry is report:
+                    self.assertEqual(output["flops"], 91)
