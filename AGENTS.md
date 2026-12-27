@@ -137,12 +137,23 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 | [首差追踪](docs/stage-12b.md)与[测试台命名](docs/stage-12b-bench.md) | `python3 -m experiments.stage12b --verify`，`XDL_COMPILER=target/release/xdl python3 -m unittest experiments.syntax.test_bench_names`。九路验证需 Icarus 和 Yosys。记录覆盖了哪些来源及未覆盖改动 |
 | [前端](docs/stage-12c.md)与[算术](docs/stage-12c-ranges.md) | `cargo test --locked --test local_types`，另用 `--features experimental-local-types` 运行同一组。局部类型只在试验构建启用。范围检查用 `python3 -m experiments.range_checks --compiler target/release/xdl --json target/ranges.json`，含硬件对照 |
 | [接线](docs/stage-12d.md)、[展开](docs/stage-12e.md)和[采样](docs/stage-12f.md) | `python3 -m experiments.stage12d --compiler target/release/xdl`，`python3 -m experiments.stage12e --quick`，`python3 -m experiments.stage12f --verify --json target/12f.json`。改硬件时给 12d 加 `--hardware`，将 12e 的 `--quick` 换成 `--check --json target/12e.json`。采样检查为 Python 库 `xdl_tools.observe` |
-| [试用库](docs/stage-13.md)与[工程迁移](docs/stage-17.md) | `python3 -m experiments.stage13 --quick`，完整硬件回放去掉 `--quick`。用 `python3 -m experiments.stage17.compatibility --baseline "$old" --compiler target/release/xdl` 对照 `f3d6050` 的默认 release。库文件显式传给 `--lib` |
+| [试用库](docs/stage-13.md)与[工程迁移](docs/stage-17.md) | `python3 -m experiments.stage13 --quick`，完整硬件回放去掉 `--quick`。用 `python3 -m experiments.stage17.compatibility --baseline "$old" --compiler target/release/xdl` 对照 `f3d6050` 的默认 release。历史用例沿用 `--lib`，复核原始归档见[历史选项](experiments/stage18/README.md) |
 | [清单](docs/stage-14.md)与[编辑器](docs/stage-14-editor.md) | `python3 -m xdl_tools project experiments/stage14/xdl.toml --locked --compiler target/release/xdl`，`python3 -m xdl_tools editor fmt examples/blink/next.xdl`，`XDL_EDITOR_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/editor -t .`。锁不符要报错，另查错误后恢复 |
 | [时序](docs/stage-15.md)与[资源](docs/stage-15-resources.md) | `python3 -m xdl_tools timing examples/stage10/xdl.toml --export-only --out target/sdc` 需要空输出目录。将 `--export-only` 换成 `--liberty "$libs"` 另需 SG13G2 三角库、Yosys、ABC、OpenSTA。资源用 `python3 -m xdl_tools resources examples/storage/ram.xdl -P D=3 --synth all`，需 Yosys |
 | [层次仿真](docs/stage-16.md)、[时序规模](docs/stage-16-timing.md)和[V1](docs/stage-16-session.md) | `cargo test --locked --release --test hierarchy_perf --test timing_scale --test stream_trace -- --include-ignored`，`python3 -m experiments.stage16.summary`，`python3 -m unittest discover -s experiments/timing_scale -t .`。配对测量需 Linux 和 GNU time。ORC 测试另需 LLVM 21 |
 | [外部进程](docs/stage-16-process.md)和[重启](docs/stage-17-reset.md) | Linux、procfs、GNU time、硬件工具。用 `python3 -m unittest discover -s experiments/process_review -t .` 和 `python3 -m experiments.reset_review --quick --compare experiments/reset_review/results.json`。后者去掉 `--quick` 复测硬件 |
 | [交付](docs/stage-18.md) | `python3 -m unittest discover -s experiments/stage18 -t .`，`python3 -m experiments.stage18 --out target/xdl-trial.tar.gz`。后者从 Git HEAD 构建，需 x86-64 Linux、Python 3.12+、Cargo、readelf 和未占用的文件名 |
+
+## 第 19 阶段的入口
+
+[用户源码库](docs/source-libraries.md)和试用标准库共用声明与导入规则。库名、路径、模块名不得触发专用处理。保留显式 `--lib` 和不带库声明的工程。排查依赖先用 `target/release/xdl examples/imports/AudioMeter.xdl --emit sources`，再编译顶层检查实例化的模块体。
+
+| 修改范围 | 从仓库根验证 |
+| --- | --- |
+| 解析、绑定、缓存及 V1 | `cargo test --locked --lib --test source_libraries --test import_session`。用 `python3 -m experiments.import_usage --compiler target/release/xdl --quick`，完整复查去掉 `--quick`，按需加 `--orc "$jit"`。检查私有访问、相邻目录、来源、未用声明与失效回切 |
+| [工程](docs/import-project.md)与[编辑器](docs/import-editor.md) | `XDL_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/import_project -t .`，另重跑上表编辑器、资源与时序入口。工具读取传递输入，只在可信项目中运行 |
+| [RAM](docs/ram-defined.md)与[饱和](docs/narrow-fix.md) | `python3 -m experiments.ram_defined --compiler target/release/xdl` 和 `python3 -m experiments.narrow_fix --compiler target/release/xdl --orc "$jit" --json target/narrow.json`。保留首沿前、未知掩码、旧回归与新工程约定 |
+| [外部仿真](docs/vvp-fault.md) | `python3 -m unittest discover -s experiments/vvp_review -t .`，`python3 -m unittest discover -s experiments/vvp_allocator -t .`。按[现场重放](docs/vvp-review.md)或[本地四态构建](docs/vvp-allocator.md)的命令另建目录。核对工具、输入、观测与故障状态，二态结果不得冲销四态失败 |
 
 ## 如何推进一次修改
 
