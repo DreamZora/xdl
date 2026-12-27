@@ -1,14 +1,14 @@
 {
   "compiler": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
   "modules": 449,
-  "tests": 1898,
+  "tests": 1899,
   "complete": true,
   "groups": [
     {
       "log": "0.log",
       "modules": 75,
       "exit": 0,
-      "tests": 311,
+      "tests": 312,
       "complete": true
     },
     {
