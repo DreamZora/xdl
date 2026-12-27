@@ -52,18 +52,31 @@ def run(binary, quick):
     return report
 
 
+def check(report):
+    archived = json.loads(Path(__file__).with_name("results.json").read_text())
+    archived["compiler"] = report["compiler"]
+    archived["original_chain"]["engines"]["interpreter"] = report["compiler"]
+    if json.dumps(report, sort_keys=True) != json.dumps(archived, sort_keys=True):
+        raise ValueError("different result, compare --json output with experiments/stage12e/results.json")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--quick", action="store_true", help="skip hardware replays and large IRQ walk")
     cli.add_argument("--json", type=Path)
+    cli.add_argument("--check", action="store_true", help="compare full results to the archive")
     args = cli.parse_args()
     binary = args.compiler.resolve(strict=True)
-    if args.json and args.json.resolve() == binary:
-        cli.error("choose an output separate from the compiler")
+    if args.check and args.quick:
+        cli.error("--check needs hardware and the size walk")
+    if args.json and args.json.resolve() in (binary, Path(__file__).with_name("results.json").resolve()):
+        cli.error("choose an output separate from the compiler and archive")
     result = run(binary, args.quick)
     if args.json:
         args.json.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    if args.check:
+        check(result)
     print(f"Allocator {result['allocator']['samples']} cycles, "
           f"IRQ {sum(v['samples'] for v in result['irq'].values())} cycles, "
           f"columns and original chain passed. Hardware and walk {'skipped' if args.quick else 'passed'}.")

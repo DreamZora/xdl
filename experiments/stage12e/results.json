@@ -1,0 +1,1192 @@
+{
+  "allocator": {
+    "cases": {
+      "alias": {
+        "events": {
+          "bits": {
+            "actual": {
+              "known": 3,
+              "value": 1
+            },
+            "changed": 1,
+            "event": 8,
+            "expected": {
+              "known": 3,
+              "value": 0
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "freed",
+            "sample": 4
+          },
+          "plain": {
+            "actual": 1,
+            "event": 8,
+            "expected": 0,
+            "phase": "after",
+            "pin": "freed",
+            "sample": 4
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped_comb_cells": 176,
+            "mapped_flops": 47,
+            "raw_comb_cells": 290,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 180,
+            "mapped_flops": 47,
+            "raw_comb_cells": 102,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 180,
+            "mapped_flops": 47,
+            "raw_comb_cells": 115,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 180,
+            "mapped_flops": 47,
+            "raw_comb_cells": 108,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "original_location": {
+          "coordinate": [
+            0
+          ],
+          "end": 20,
+          "line": 41,
+          "role": "retire",
+          "start": 20,
+          "template": "experiments/stage12e/generate.py"
+        }
+      },
+      "base": {
+        "events": {
+          "bits": null,
+          "plain": null
+        },
+        "hardware": {
+          "gates": {
+            "mapped_comb_cells": 178,
+            "mapped_flops": 47,
+            "raw_comb_cells": 292,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "raw_comb_cells": 104,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "raw_comb_cells": 117,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "raw_comb_cells": 110,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        }
+      },
+      "block_reissue": {
+        "events": {
+          "bits": {
+            "actual": {
+              "known": 3,
+              "value": 2
+            },
+            "changed": 1,
+            "event": 6,
+            "expected": {
+              "known": 3,
+              "value": 3
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "issued",
+            "sample": 3
+          },
+          "plain": {
+            "actual": 2,
+            "event": 6,
+            "expected": 3,
+            "phase": "after",
+            "pin": "issued",
+            "sample": 3
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped_comb_cells": 172,
+            "mapped_flops": 47,
+            "raw_comb_cells": 286,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 176,
+            "mapped_flops": 47,
+            "raw_comb_cells": 101,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 176,
+            "mapped_flops": 47,
+            "raw_comb_cells": 114,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 176,
+            "mapped_flops": 47,
+            "raw_comb_cells": 107,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "original_location": {
+          "coordinate": [
+            0
+          ],
+          "end": 22,
+          "line": 46,
+          "role": "issue",
+          "start": 22,
+          "template": "experiments/stage12e/generate.py"
+        }
+      },
+      "forward_new": {
+        "events": {
+          "bits": {
+            "actual": {
+              "known": 255,
+              "value": 168
+            },
+            "changed": 5,
+            "event": 6,
+            "expected": {
+              "known": 245,
+              "value": 165
+            },
+            "gained": 10,
+            "lost": 0,
+            "phase": "after",
+            "pin": "tokens",
+            "sample": 3
+          },
+          "plain": {
+            "actual": 168,
+            "event": 6,
+            "expected": null,
+            "phase": "after",
+            "pin": "tokens",
+            "sample": 3
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped_comb_cells": 198,
+            "mapped_flops": 47,
+            "raw_comb_cells": 316,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 202,
+            "mapped_flops": 47,
+            "raw_comb_cells": 110,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 203,
+            "mapped_flops": 47,
+            "raw_comb_cells": 124,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 203,
+            "mapped_flops": 47,
+            "raw_comb_cells": 117,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "original_location": {
+          "coordinate": [
+            0
+          ],
+          "end": 24,
+          "line": 49,
+          "role": "read",
+          "start": 24,
+          "template": "experiments/stage12e/generate.py"
+        }
+      },
+      "lost_bit": {
+        "events": {
+          "bits": {
+            "actual": {
+              "known": 244,
+              "value": 164
+            },
+            "changed": 0,
+            "event": 6,
+            "expected": {
+              "known": 245,
+              "value": 165
+            },
+            "gained": 0,
+            "lost": 1,
+            "phase": "after",
+            "pin": "tokens",
+            "sample": 3
+          },
+          "plain": null
+        },
+        "hardware": {
+          "gates": {
+            "mapped_comb_cells": 187,
+            "mapped_flops": 47,
+            "raw_comb_cells": 304,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 191,
+            "mapped_flops": 47,
+            "raw_comb_cells": 106,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 191,
+            "mapped_flops": 47,
+            "raw_comb_cells": 119,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 191,
+            "mapped_flops": 47,
+            "raw_comb_cells": 112,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "original_location": {
+          "coordinate": [
+            0
+          ],
+          "end": 33,
+          "line": 55,
+          "role": "write",
+          "start": 33,
+          "template": "experiments/stage12e/generate.py"
+        }
+      },
+      "other_source": {
+        "events": {
+          "bits": {
+            "actual": {
+              "known": 245,
+              "value": 85
+            },
+            "changed": 240,
+            "event": 6,
+            "expected": {
+              "known": 245,
+              "value": 165
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "tokens",
+            "sample": 3
+          },
+          "plain": {
+            "actual": 133,
+            "event": 12,
+            "expected": 117,
+            "phase": "after",
+            "pin": "tokens",
+            "sample": 6
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped_comb_cells": 178,
+            "mapped_flops": 47,
+            "raw_comb_cells": 292,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "raw_comb_cells": 104,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "raw_comb_cells": 117,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "raw_comb_cells": 110,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "original_location": {
+          "coordinate": [
+            1
+          ],
+          "end": 34,
+          "line": 55,
+          "role": "write",
+          "start": 34,
+          "template": "experiments/stage12e/generate.py"
+        }
+      },
+      "tail": {
+        "events": {
+          "bits": {
+            "actual": {
+              "known": 3,
+              "value": 3
+            },
+            "changed": 2,
+            "event": 10,
+            "expected": {
+              "known": 3,
+              "value": 1
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "issued",
+            "sample": 5
+          },
+          "plain": {
+            "actual": 3,
+            "event": 10,
+            "expected": 1,
+            "phase": "after",
+            "pin": "issued",
+            "sample": 5
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped_comb_cells": 177,
+            "mapped_flops": 47,
+            "raw_comb_cells": 286,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 181,
+            "mapped_flops": 47,
+            "raw_comb_cells": 102,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 181,
+            "mapped_flops": 47,
+            "raw_comb_cells": 115,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 181,
+            "mapped_flops": 47,
+            "raw_comb_cells": 109,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "original_location": {
+          "coordinate": [
+            1
+          ],
+          "end": 23,
+          "line": 46,
+          "role": "issue",
+          "start": 23,
+          "template": "experiments/stage12e/generate.py"
+        }
+      }
+    },
+    "duplicate": "Allocator.xdl:26:23: E_RAM: duplicate read port for notes_b in Allocator {} (end column 31)",
+    "rows_sha256": "f323df817b8095adf647b7bff23ced7366eebd50509f1d95a7578e035b57bc8f",
+    "samples": 2062,
+    "source": "fe22693377803de28cb9502ac4a813b7c1fc3bef1c5a023de49857ee72f7642d",
+    "storage": {
+      "a": {
+        "gates": {
+          "words": [
+            {
+              "line": 2100,
+              "name": "xdl$notes_a$0"
+            },
+            {
+              "line": 2203,
+              "name": "xdl$notes_a$1"
+            },
+            {
+              "line": 2306,
+              "name": "xdl$notes_a$2"
+            },
+            {
+              "line": 2409,
+              "name": "xdl$notes_a$3"
+            }
+          ]
+        },
+        "rtlil": {
+          "line": 1419,
+          "name": "$xdl$c99"
+        },
+        "sv": {
+          "column": 15,
+          "end_column": 22,
+          "line": 19,
+          "name": "notes_a"
+        },
+        "v": {
+          "column": 15,
+          "end_column": 22,
+          "line": 19,
+          "name": "notes_a"
+        },
+        "xdl": {
+          "column": 13,
+          "end_column": 20,
+          "line": 12
+        }
+      },
+      "b": {
+        "gates": {
+          "words": [
+            {
+              "line": 2811,
+              "name": "xdl$notes_b$0"
+            },
+            {
+              "line": 2914,
+              "name": "xdl$notes_b$1"
+            },
+            {
+              "line": 3017,
+              "name": "xdl$notes_b$2"
+            }
+          ]
+        },
+        "rtlil": {
+          "line": 1535,
+          "name": "$xdl$c107"
+        },
+        "sv": {
+          "column": 15,
+          "end_column": 22,
+          "line": 20,
+          "name": "notes_b"
+        },
+        "v": {
+          "column": 15,
+          "end_column": 22,
+          "line": 20,
+          "name": "notes_b"
+        },
+        "xdl": {
+          "column": 13,
+          "end_column": 20,
+          "line": 13
+        }
+      }
+    }
+  },
+  "columns": {
+    "alias": {
+      "diagnostic": [
+        8,
+        19
+      ],
+      "first_difference": [
+        5,
+        "after",
+        "q",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 13634,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "0b405d90202fa15d7e9f1a182a492073d2a12c754efce061ea23e6a1efa70d9d"
+        },
+        "rtlil": {
+          "bytes": 3682,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "aee1296dd8ae288c229c7e87a196f00f1e9237182509c85e64cf5f18c03a1111"
+        },
+        "sv": {
+          "bytes": 673,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "f3035f5f4c30ad9196cafe12fe1297e4d52084c55fc87c2881db92f6ceb110a3"
+        },
+        "v": {
+          "bytes": 1114,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "c6d2796e7b6405237ac9afb57c64dc7f758e06701e3439420a85387da3b2936f"
+        }
+      },
+      "line": 7,
+      "source": "Column.xdl"
+    },
+    "dynamic": {
+      "hardware": {
+        "gates": {
+          "bytes": 13240,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "2fa1fabbd85bcb1dfe0d2130fa73e954b39868966ddf1cabed918d48a2502a72"
+        },
+        "rtlil": {
+          "bytes": 3383,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "5b89e6d8cbc4448d53c827a8d11bc0548fa365e650b3124d868261554f70cd18"
+        },
+        "sv": {
+          "bytes": 647,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "2aef672abf95b13371134387d604ad95b1c388b705dc2f55f058ff3146de5118"
+        },
+        "v": {
+          "bytes": 976,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "d014ec394494cd77f3d9c4878ff72fbc2970a0063d13a6a73bb93cb4f03fe04e"
+        }
+      },
+      "mapping": {
+        "children": 0,
+        "locations": {
+          "gates": 119,
+          "rtlil": 32,
+          "sv": 10,
+          "v": 16
+        },
+        "registers": 1,
+        "sources": {
+          "Column.xdl": "763a4dcea134d9ba61382facffb7e9c84a0ad32188d89baa6c10b8c7de5a77d9"
+        },
+        "state_bits": 10
+      },
+      "vectors_sha256": "3f6d07bb815ecffd6ac98e38b21b731f88909a11665fda795b5986b5b23ae957"
+    },
+    "reversed": {
+      "diagnostic": [
+        8,
+        19
+      ],
+      "first_difference": [
+        2,
+        "after",
+        "q",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 13241,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "9d053e6e9c73e1d82d6b01c7911bd0842298bd043bccf9e5633bccf938906d26"
+        },
+        "rtlil": {
+          "bytes": 3384,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "12d831a516f9497dd20822ed55a7954772807e55d7ec415cf61f67e333577d47"
+        },
+        "sv": {
+          "bytes": 647,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "e6914221d30fa162ad886a50023fe4b9f1b410607106049d239b73cbab3faa7b"
+        },
+        "v": {
+          "bytes": 976,
+          "cells": 45,
+          "flops": 10,
+          "sha256": "b7b0740f2ea94ca80bb3c9406569c5bf3d6c33b7f262918d550834412c55a773"
+        }
+      },
+      "line": 7,
+      "source": "Column.xdl"
+    },
+    "static": {
+      "hardware": {
+        "gates": {
+          "bytes": 2419,
+          "cells": 10,
+          "flops": 10,
+          "sha256": "28f096c71f0358c9fc723106ff457ac5b68c2bc08165a3eceef201d279a3b613"
+        },
+        "rtlil": {
+          "bytes": 1054,
+          "cells": 10,
+          "flops": 10,
+          "sha256": "45fd042a870dbdd13ad0af15b648eb9b31d340ea00a5c03de0876249d8192e26"
+        },
+        "sv": {
+          "bytes": 516,
+          "cells": 10,
+          "flops": 10,
+          "sha256": "fb494c6ac52a571306715c7e2fe85757a64733e1cf37e0f851094a503452abce"
+        },
+        "v": {
+          "bytes": 622,
+          "cells": 10,
+          "flops": 10,
+          "sha256": "83025aff890eaf85704d09e7644731027a698218cc295f12827d2bb4390a691a"
+        }
+      },
+      "mapping": {
+        "children": 0,
+        "locations": {
+          "gates": 23,
+          "rtlil": 14,
+          "sv": 10,
+          "v": 12
+        },
+        "registers": 1,
+        "sources": {
+          "Column.xdl": "1d2e2b7a7138c13d20c24c6b910eac16d5f1b427f3fa762721ceb7d8f771ce80"
+        },
+        "state_bits": 10
+      },
+      "vectors_sha256": "873f34b3036ec82144cb936edb0d27ef7c2f3f646ed865cd156cf45aefc0c43d"
+    }
+  },
+  "compiler": "b4ef25143200196dc159736aaf6e93c3cd1befb3bcaa4bfa98b64699fa22e162",
+  "hardware": true,
+  "irq": {
+    "1": {
+      "events": {
+        "banks": 1,
+        "claims": 35,
+        "distinct_winners": 32,
+        "resets": 9,
+        "sources": 32
+      },
+      "faults": {},
+      "normal": {
+        "hardware": {
+          "gates": {
+            "bytes": 213887,
+            "cells": 592,
+            "flops": 64,
+            "sha256": "e5d15254053c6398a0b28573c544d6a7b757fa8a33e57d7c4bbef397a86cb52d"
+          },
+          "rtlil": {
+            "bytes": 59481,
+            "cells": 601,
+            "flops": 64,
+            "sha256": "a5ec10488cc4627bc16fcfa2788c027e39b3ca17807697902bef49e491a72843"
+          },
+          "sv": {
+            "bytes": 10355,
+            "cells": 601,
+            "flops": 64,
+            "sha256": "6218bc3a56b1c3c123332543baccc4cf7e7eae962c6bf46e82332eeba3995cf8"
+          },
+          "v": {
+            "bytes": 14252,
+            "cells": 601,
+            "flops": 64,
+            "sha256": "6751bbd0bca6f06dfaab495c4185043e7821704ad52c9d28dd4e0e5159f40d87"
+          }
+        },
+        "mapping": {
+          "children": 33,
+          "locations": {
+            "gates": 2082,
+            "rtlil": 628,
+            "sv": 299,
+            "v": 364
+          },
+          "registers": 33,
+          "sources": {
+            "IrqBank.xdl": "f2ef1f5e732d8433d8af22de200c0e68feb0794b148435e5a0551932955aef39",
+            "IrqCell.xdl": "23cbe4b3fd88d0adbe081a7c536945908275180716b8f319a91643fca72f9a0f",
+            "IrqTree.xdl": "91305daf6ba41daa2398521ab405c04c63df522ebc2b50b4d109ba3d6ba6260b"
+          },
+          "state_bits": 64
+        },
+        "vectors_sha256": "91fdc711cae9339f5392d372bae9450489b7ebad541d330bba90ba6cdb30a84c"
+      },
+      "samples": 59
+    },
+    "3": {
+      "events": {
+        "banks": 3,
+        "claims": 99,
+        "distinct_winners": 96,
+        "resets": 11,
+        "sources": 96
+      },
+      "faults": {
+        "swap_groups": {
+          "diagnostic": [
+            30,
+            37
+          ],
+          "first_difference": [
+            2,
+            "after",
+            "pending",
+            2147483648,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 274594,
+              "cells": 1788,
+              "flops": 192,
+              "sha256": "de7588e84aaa8189f7a1c483251fd2e04cc4ad1fff066553acd23db54e6ab069"
+            },
+            "rtlil": {
+              "bytes": 67732,
+              "cells": 1817,
+              "flops": 192,
+              "sha256": "30cfc05c43245b7510865bc27cba5374952de67506dec32c34d15fdccebaf75c"
+            },
+            "sv": {
+              "bytes": 11580,
+              "cells": 1817,
+              "flops": 192,
+              "sha256": "58dfef044fdf3b37a834828eeb78af151ab17da65d2db187f19fde90ad1cb8df"
+            },
+            "v": {
+              "bytes": 15478,
+              "cells": 1817,
+              "flops": 192,
+              "sha256": "8086cbdac7c45f817eda0951c165ba87302d35c6088b747fa76a56f51ff63cac"
+            }
+          },
+          "line": 24,
+          "original_location": {
+            "coordinate": [
+              1
+            ],
+            "end": 26,
+            "line": 123,
+            "role": "group",
+            "start": 24,
+            "template": "experiments/stage12e/generate.py"
+          },
+          "original_pin": {
+            "actual": {
+              "column": 62,
+              "end_column": 69,
+              "line": 24
+            },
+            "gates": {
+              "line": 9781,
+              "name": "events"
+            },
+            "rtlil": {
+              "line": 2411,
+              "name": "events"
+            },
+            "sv": {
+              "column": 85,
+              "end_column": 91,
+              "line": 143,
+              "name": "events"
+            },
+            "v": {
+              "column": 85,
+              "end_column": 91,
+              "line": 215,
+              "name": "events"
+            }
+          },
+          "source": "IrqTree.xdl"
+        },
+        "swap_lanes": {
+          "diagnostic": [
+            30,
+            37
+          ],
+          "first_difference": [
+            10,
+            "after",
+            "pending",
+            2863311530,
+            2997529258
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 274594,
+              "cells": 1788,
+              "flops": 192,
+              "sha256": "2ef4f100c8ed9c0b3828140bffb10950507e62f54ec3da4faa8637b289d75370"
+            },
+            "rtlil": {
+              "bytes": 67732,
+              "cells": 1817,
+              "flops": 192,
+              "sha256": "9c7d3e98f2370ed387f35d0bff098c56c9d82b1281704ca59039f18cdfac5d03"
+            },
+            "sv": {
+              "bytes": 11580,
+              "cells": 1817,
+              "flops": 192,
+              "sha256": "e65a9ffecc72fec09d1438a4b513a9c76108687dcd6c26311c2990f4feaa2dac"
+            },
+            "v": {
+              "bytes": 15478,
+              "cells": 1817,
+              "flops": 192,
+              "sha256": "277bfaea426a025d074b22a3acb5e6115c7bc992649bc466c69ea517cab6ccb8"
+            }
+          },
+          "line": 97,
+          "original_location": {
+            "coordinate": [
+              27
+            ],
+            "end": 98,
+            "line": 91,
+            "role": "line",
+            "start": 97,
+            "template": "experiments/stage12e/generate.py"
+          },
+          "original_pin": {
+            "actual": {
+              "column": 61,
+              "end_column": 67,
+              "line": 97
+            },
+            "gates": {
+              "line": 6270,
+              "name": "pulse"
+            },
+            "rtlil": {
+              "line": 1867,
+              "name": "pulse"
+            },
+            "sv": {
+              "column": 43,
+              "end_column": 48,
+              "line": 93,
+              "name": "pulse"
+            },
+            "v": {
+              "column": 43,
+              "end_column": 48,
+              "line": 161,
+              "name": "pulse"
+            }
+          },
+          "source": "IrqBank.xdl"
+        }
+      },
+      "normal": {
+        "hardware": {
+          "gates": {
+            "bytes": 274594,
+            "cells": 1788,
+            "flops": 192,
+            "sha256": "2fb6c582f5ef64267c7e1912fed77510b9f50da34b5e56a1f0e9cd754f918865"
+          },
+          "rtlil": {
+            "bytes": 67732,
+            "cells": 1817,
+            "flops": 192,
+            "sha256": "0dffb85b8f57f3b61352915514eaa71702a5857417624c05e3fdef1af162ab09"
+          },
+          "sv": {
+            "bytes": 11580,
+            "cells": 1817,
+            "flops": 192,
+            "sha256": "2adb35d3b1dbd69f4473bfe07fb33a67e7a4ae98f6e5212522785f117658a328"
+          },
+          "v": {
+            "bytes": 15478,
+            "cells": 1817,
+            "flops": 192,
+            "sha256": "afbf5c7f75b7479eb7d8d16e3706d2b6300a6831363dfdaf5f4d16b6d30d99ef"
+          }
+        },
+        "mapping": {
+          "children": 99,
+          "locations": {
+            "gates": 2604,
+            "rtlil": 704,
+            "sv": 331,
+            "v": 396
+          },
+          "registers": 99,
+          "sources": {
+            "IrqBank.xdl": "f2ef1f5e732d8433d8af22de200c0e68feb0794b148435e5a0551932955aef39",
+            "IrqCell.xdl": "23cbe4b3fd88d0adbe081a7c536945908275180716b8f319a91643fca72f9a0f",
+            "IrqTree.xdl": "4266c626c251735b367a919c4a1571f592a4fa6e9bbca89f52b74b3d95ca5648"
+          },
+          "state_bits": 192
+        },
+        "vectors_sha256": "606914296ebb2e3f9ab4c4e351cd5361bfc15260f2fd84c42ad305746edd53df"
+      },
+      "samples": 149
+    }
+  },
+  "original_chain": {
+    "bypass": {
+      "diagnostic": [
+        11,
+        29
+      ],
+      "first_difference": [
+        4,
+        "after",
+        "data_out",
+        1,
+        2
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 9861,
+          "cells": 46,
+          "flops": 19,
+          "sha256": "3390b972cb51837df6866638beb40aff7d92798aa4baa7a964e8c447f3ab5bd1"
+        },
+        "rtlil": {
+          "bytes": 5400,
+          "cells": 46,
+          "flops": 19,
+          "sha256": "4a86ac423c92d9dae3a435863b8c6f7ec4997b40dad0c656126173a81f5ef63f"
+        },
+        "sv": {
+          "bytes": 2392,
+          "cells": 46,
+          "flops": 19,
+          "sha256": "f597cf75eda5703cc603ae62ffc2dc763826ae02838b232039afb6a4eba0defb"
+        },
+        "v": {
+          "bytes": 2423,
+          "cells": 46,
+          "flops": 19,
+          "sha256": "5f727c6c2346aa3b57f3e0f88a5e514b765ec65bc3447727926d2d54df9f2e2b"
+        }
+      },
+      "line": 8,
+      "source": "Chain.xdl"
+    },
+    "definitions": [
+      "Chain",
+      "Elastic$W$8"
+    ],
+    "design": {
+      "hardware": {
+        "gates": {
+          "bytes": 9861,
+          "cells": 63,
+          "flops": 27,
+          "sha256": "b5ba9b124f0fb0ab4e8e101caabc7fb22af383726985ea9a95fefa53fc063bed"
+        },
+        "rtlil": {
+          "bytes": 5400,
+          "cells": 63,
+          "flops": 27,
+          "sha256": "e1460fe27ebf4f065c646efc721ab0a64fe2726e22fea71ab9921f572a0d29a7"
+        },
+        "sv": {
+          "bytes": 2392,
+          "cells": 63,
+          "flops": 27,
+          "sha256": "436aab2ea575aa573ae74e1d1e329bf4dd6826a0804d530e636852ca120c2da2"
+        },
+        "v": {
+          "bytes": 2423,
+          "cells": 63,
+          "flops": 27,
+          "sha256": "1291d87017911cee1b1590dcdd9c352b99ad74492e39e19391d04698ebd8fd67"
+        }
+      },
+      "mapping": {
+        "children": 3,
+        "locations": {
+          "gates": 123,
+          "rtlil": 82,
+          "sv": 68,
+          "v": 68
+        },
+        "registers": 6,
+        "sources": {
+          "Chain.xdl": "848f216c94e11bafc28a55cfde3a59a65d1cfe3368824575b1690595a4636417",
+          "next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+        },
+        "state_bits": 27
+      },
+      "vectors_sha256": "abce077f8b5bbe8b5912cfa577a15233cffc3034c45325b3f7bf4f15e6d01ec2"
+    },
+    "diagnostics": [
+      "Chain.xdl:6:14: E_COMB_LOOP: combinational loop (reads from) -> Chain.s0.ready_in (Chain.xdl:6:14) -> Chain.s0.ready_in (examples/elastic/next.xdl:3:9) -> Chain.s0.ready (examples/elastic/next.xdl:8:13) -> Chain.s0.ready_out (examples/elastic/next.xdl:2:75) -> Chain.s0.ready_out (Chain.xdl:6:111) -> Chain.s1.ready_in (Chain.xdl:7:14) -> Chain.s1.ready_in (examples/elastic/next.xdl:3:9) -> Chain.s1.ready (examples/elastic/next.xdl:8:13) -> Chain.s1.ready_out (examples/elastic/next.xdl:2:75) -> Chain.s1.ready_out (Chain.xdl:7:123) -> Chain.s2.ready_in (Chain.xdl:8:14) -> Chain.s2.ready_in (examples/elastic/next.xdl:3:9) -> Chain.s2.ready (examples/elastic/next.xdl:8:13) -> Chain.s2.ready_out (examples/elastic/next.xdl:2:75) -> Chain.s2.ready_out (Chain.xdl:8:119) -> Chain.s0.ready_in (Chain.xdl:6:14) (end column 16)",
+      "Chain.xdl:7:31: E_CONST: s1.W requires an elaboration constant: valid_in belongs to default, accessed from outside sync at Chain.s1 (end column 39)",
+      "Chain.xdl:4:3: E_CONSTRAINT: W <= 16 failed (17 <= 16) in Chain {\"W\": 17} (end column 8)"
+    ],
+    "engines": {
+      "interpreter": "b4ef25143200196dc159736aaf6e93c3cd1befb3bcaa4bfa98b64699fa22e162"
+    },
+    "instances": [
+      "s0",
+      "s1",
+      "s2"
+    ],
+    "paths": 9,
+    "samples": 9
+  },
+  "tools": [
+    "xdl 0.6.0",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Icarus Verilog runtime version 12.0 (stable) ()"
+  ],
+  "walk": [
+    {
+      "groups": 30,
+      "rebuilt": [
+        "IrqBank",
+        "IrqCell",
+        "IrqTree"
+      ],
+      "response_sha256": "c2980c4a743280b3e63cb8e13626eabb832e45688d2235d6e76dc932659c0a3d",
+      "samples": 1403
+    },
+    {
+      "groups": 31,
+      "rebuilt": [
+        "IrqTree"
+      ],
+      "response_sha256": "edc92914f65592d893080027dc487cefb72c1e4b27d2a6286be5761ac57b2cd6",
+      "samples": 1449
+    },
+    {
+      "groups": 32,
+      "rebuilt": [
+        "IrqTree"
+      ],
+      "response_sha256": "e4950beb8852957f15582db4aadf6c5ecedb3f9bfcaf707d505f1d4b8767e5ff",
+      "samples": 1495
+    },
+    {
+      "groups": 31,
+      "rebuilt": [
+        "IrqTree"
+      ],
+      "response_sha256": "edc92914f65592d893080027dc487cefb72c1e4b27d2a6286be5761ac57b2cd6",
+      "samples": 1449
+    },
+    {
+      "groups": 30,
+      "rebuilt": [
+        "IrqTree"
+      ],
+      "response_sha256": "c2980c4a743280b3e63cb8e13626eabb832e45688d2235d6e76dc932659c0a3d",
+      "samples": 1403
+    }
+  ]
+}
