@@ -51,6 +51,28 @@ def _snapshot(project, directory, compiler):
     return copied
 
 
+def _check_image_scope(unit, graph, owners):
+    """The same imported definition may be instantiated by several packages."""
+    scopes = {name: pkg.images for name, pkg in unit.units().items()}
+    pending = [(graph["top"], unit.name)]
+    visited = set()
+    while pending:
+        key, caller = pending.pop()
+        node = graph["definitions"][key]
+        source = (unit.manifest.parent / node["source"]).resolve()
+        # A package starts its own scope. A library inherits its caller's scope.
+        owner = owners[source].name if source in owners else caller
+        if (key, owner) in visited:
+            continue
+        visited.add((key, owner))
+        for bank in node.get("memories", {}).values():
+            image = bank.get("image")
+            if image and image not in scopes[owner]:
+                raise ProjectError("E_IMAGE", f"{owner}: undeclared image {image} in {node['module']}",
+                                   unit=owner, primary=dict(file=node["source"], **bank["init_at"]))
+        pending.extend((edge["definition"], owner) for edge in node.get("instances", {}).values())
+
+
 def check_boundaries(unit, graph):
     """Check real instance edges, including edges inside private definitions."""
     if graph.get("format") != "xdl-project-v1":
@@ -77,6 +99,9 @@ def check_boundaries(unit, graph):
             return member.public or (parent.key, parent.library) == (member.key, member.library)
         return member.public and member in owners[caller].local_imports
 
+    # Direct IR consumers (e.g. timing) may link every package at once.
+    if unit.images and unit.dependencies:
+        _check_image_scope(unit, graph, owners)
     definitions = graph["definitions"]
     for parent in definitions.values():
         caller = locate(parent)
@@ -211,6 +236,8 @@ def _build(project, compiler, cache, events, reuse_unused):
                              sha256={kind: sha256(data.encode()).hexdigest()
                                      if isinstance(data, str) else _hash(data)
                                      for kind, data in artifacts.items()})
+        if unit.images:
+            results[name]["images"] = unit.image_paths()
         if unit.libraries:
             graph = artifacts["ir"]
             definitions = graph.get("definitions", {unit.top: graph})

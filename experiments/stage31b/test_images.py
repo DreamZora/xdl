@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import ProjectError, build, digest, resolve
+from xdl_tools.project import ProjectError, build, check_boundaries, digest, resolve
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPILER = Path(os.environ.get("XDL_COMPILER", ROOT / "target/release/xdl")).resolve()
@@ -191,3 +191,34 @@ class Replay(Fixture):
         self.assertEqual(report["image_files"], {"DATA": "rom.hex"})
         self.image.write_text("2\n0\n")
         self.tool("timing", *args, "--verify-report", path, error="E_STALE_REPORT")
+
+    def test_direct_ir_consumer_rejects_parent_only_binding(self):
+        self.manifest.write_text('''version = 1
+top = "Top"
+source = "Top.xdl"
+[images]
+CODE = "rom.hex"
+[dependencies]
+leaf = { path = "leaf.toml", version = "1.0.0" }
+''')
+        (self.root / "Top.xdl").write_text('''module Top(in clk: clock, in rst: bit, in addr: uint[2], out q: uint[8]) {
+    sync rising(clk) reset high(rst) {
+        inst u = Rom(clk=clk, rst=rst, addr=addr)
+        drive q=u.q
+    }
+}
+''')
+        leaf = self.root / "leaf.toml"
+        leaf.write_text(MANIFEST.split("[images]")[0] + '[package]\nname="leaf"\nversion="1.0.0"\n')
+        # Direct linking succeeds because the compiler has no package boundaries.
+        ir = json.loads(subprocess.check_output(
+            [COMPILER, "Top.xdl", "--lib", "rom.xdl", "--image", "CODE=rom.hex", "--emit", "ir"],
+            cwd=self.root))
+        bad = self.reject(check_boundaries, "E_IMAGE", resolve(self.manifest), ir)
+        self.assertEqual((bad["unit"], bad["primary"]["line"]), ("leaf", 3))
+        self.reject(self.compile, "E_IMAGE", write_lock=True)
+        leaf.write_text(leaf.read_text() + '[images]\nCODE="rom.hex"\n')
+        check_boundaries(resolve(self.manifest), ir)
+        built = self.compile(write_lock=True)
+        for unit in built.report["units"].values():
+            self.assertEqual(unit["images"], {"CODE": "rom.hex"})
