@@ -1,0 +1,106 @@
+{
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "models": {
+    "fpga": {
+      "contract": {
+        "acknowledgements": 336,
+        "clear_tick": 174770,
+        "crc": "3d870ff3",
+        "data_reads": 46200,
+        "first_irq": 174710,
+        "last_b": 174688,
+        "last_irq": 174796,
+        "register_writes": 160,
+        "replies": 9848,
+        "request_samples": 79354,
+        "response_samples": 79354,
+        "sync": 174768,
+        "weight_mask_7": 3282,
+        "weight_mask_8": 22500,
+        "weight_reads": 25782,
+        "writes_0": 13748,
+        "writes_1": 12508
+      },
+      "matched": true,
+      "output": {
+        "crc": "3d870ff3",
+        "first": null,
+        "mismatches": 0,
+        "reads": 9848,
+        "sha256": "4e155cdf0424bb240a6fd0700cde8c3a8c701dc946b507d60ce7ea313737db90",
+        "writes": 336
+      },
+      "paired": "53fc3da494f0fcc2e9c49ce04ea73cdb9c480c0aa274d9929e4340ae37b17bf7",
+      "plain": "61a51061bd52769933836333ef8e797405a01433c0dcfbc3e1ebefd3f91e729b",
+      "stages": {
+        "dots": 367500,
+        "feedback_mismatches": 0,
+        "final_count": 2100,
+        "final_mismatches": 0,
+        "first_cacc": null,
+        "sums": 367500
+      }
+    },
+    "obs": {
+      "contract": {
+        "acknowledgements": 336,
+        "clear_tick": 174770,
+        "crc": "532dc722",
+        "data_reads": 46200,
+        "first_irq": 174710,
+        "last_b": 174688,
+        "last_irq": 174796,
+        "register_writes": 160,
+        "replies": 9848,
+        "request_samples": 79354,
+        "response_samples": 79354,
+        "sync": 174768,
+        "weight_mask_7": 3282,
+        "weight_mask_8": 22500,
+        "weight_reads": 25782,
+        "writes_0": 13748,
+        "writes_1": 12508
+      },
+      "matched": false,
+      "output": {
+        "crc": "532dc722",
+        "first": {
+          "actual": 128,
+          "address": "0x80000005",
+          "expected": 127
+        },
+        "mismatches": 939,
+        "reads": 9848,
+        "sha256": "77b7bf92ef4b078043386d1790550c2c0ba862377184f9112769bb9f76379ecd",
+        "writes": 336
+      },
+      "paired": "4e04213d4f4fa1dd815bb8f470100ba9acf02d1b8bda6bffd36cfb6d71e76f6f",
+      "plain": "ee3d30c0be48089b6b4708240cfa18f87742f1afdd9a0b83f05fedd199aa4e74",
+      "stages": {
+        "dots": 367500,
+        "feedback_mismatches": 364698,
+        "final_count": 2100,
+        "final_mismatches": 2100,
+        "first_cacc": {
+          "actual": 13979,
+          "expected": -16851,
+          "k": 0,
+          "lane": 0,
+          "signal": "in_op",
+          "tick": 56904,
+          "x": 0,
+          "y": 1
+        },
+        "sums": 367500
+      }
+    }
+  },
+  "sv": {
+    "N5Dot": "e1b3f085d6814cebff7370a0ae0a0b2cae12783e0f168293a918fe3f1a4045b5",
+    "N5Mask": "eb673b1c48f517bccb47aeed204d2634de943378650ba02e4ddb696e2c9e4abd",
+    "N5Select": "d0dbd3cec55d36a9970515596d290b6c65f34a97fba41b89240452672714094d",
+    "N5Sum": "659525c27285eacddb8f6ac5464ddeb7447f54b8929749c51af0b6d42a1e1b26"
+  },
+  "trace": "4ed828145505542cb46d8efbd1475e9b36f5ac25076e72230101999698a56781",
+  "verilator": "Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429"
+}
