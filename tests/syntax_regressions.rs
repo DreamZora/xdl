@@ -212,3 +212,48 @@ fn accepted_newlines_and_eof_positions_are_unchanged() {
         assert_eq!((e.at.line, e.at.column, e.at.end_column), (2, 1, 1));
     }
 }
+
+#[test]
+fn expression_limits_include_the_boundary_before_rejecting_excess() {
+    for n in [96, 97, 1024] {
+        for expr in [
+            format!("{}x", "!".repeat(n)),
+            format!("{}x{}", "(".repeat(n), ")".repeat(n)),
+            format!("{}x", "x|".repeat(n)),
+            format!("{}x", "x?x:".repeat(n)),
+            format!("{}x{}", "bits(".repeat(n), ")".repeat(n)),
+        ] {
+            let text = format!("module T(in x:bit,out y:bit){{ drive y={expr} }}");
+            let parsed = syntax::parse(&text);
+            if n == 96 {
+                parsed.unwrap();
+            } else {
+                assert_eq!(parsed.unwrap_err().code, "E_LIMIT");
+            }
+        }
+    }
+}
+
+#[test]
+fn every_incomplete_prefix_is_rejected_without_a_panic() {
+    let module = "import math.bits as M\nmodule T[W:pos=8](in x:uint[W],out q:bit) where W>0 {
+        inst u=M.Probe[W=W](d=x)
+        let y=!u.empty
+        drive q=y ? bit_at(u.bits_out,W-1) : 0
+    }";
+    let library =
+        "library L { export Probe from \"探针/甲.xdl\" private Inner from \"inner.xdl\" }";
+    let timing = "timing for T.u { clock c=period(10ns,rise=0ns,fall=5ns) }";
+    syntax::parse(module).unwrap();
+    syntax::header(library).unwrap();
+    syntax::parse_timing(timing).unwrap();
+    for (i, _) in module.char_indices() {
+        assert!(syntax::parse(&module[..i]).is_err(), "{i}");
+    }
+    for (i, _) in library.char_indices() {
+        assert!(syntax::header(&library[..i]).is_err(), "{i}");
+    }
+    for (i, _) in timing.char_indices() {
+        assert!(syntax::parse_timing(&timing[..i]).is_err(), "{i}");
+    }
+}
