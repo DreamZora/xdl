@@ -68,3 +68,26 @@ def audit(case, rows):
     checks = boundaries(body, case.profile == "poll", requests=("htrans",))
     checks.update(ahb.device_audit(body, case.reference.final))
     return capture(body, done, stores, rom=rom, ram=ram), checks
+
+
+def main():
+    import argparse
+    from pathlib import Path
+    import shlex
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("profile", choices=("poll", "irq"))
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--fast", action="store_true", help="return successful responses without buffering")
+    args = parser.parse_args()
+    args.directory.mkdir(exist_ok=True, parents=True)
+    if any(args.directory.iterdir()):
+        parser.error("expected an empty output directory")
+    case = prepare(args.directory, args.profile, fast=args.fast)
+    audit(case, case.rows)
+    print(shlex.join(["cd", str(args.directory)]))
+    print(shlex.join(["xdl", *case.args, "--sim", "vectors.jsonl", "--batch-size", "64"]))
+
+
+if __name__ == "__main__":
+    main()
