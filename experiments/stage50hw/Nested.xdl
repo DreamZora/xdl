@@ -1,0 +1,14 @@
+module Nested(
+    in a: uint[3], in b: uint[4], in c: uint[2], in flag: bit,
+    out joined: uint[14], out negative: bit, out chain: uint[9], out middle: uint[3],
+    out order: bit, out chosen: uint[7], out adjusted: uint[7]
+) {
+    drive joined = cat(smul(a, b), umul(a, b))
+    drive negative = bit_at(smul(a, b), 6)
+    drive chain = smul(smul(a, b), c)
+    drive middle = slice(umul(a, b), 5, 3)
+    // Inputs to comparisons and addition are the raw unsigned result bits.
+    drive order = smul(a, b) < umul(a, b)
+    drive chosen = flag ? smul(a, b) : umul(a, b)
+    drive adjusted = smul(a +% 3, b -% 1) +% 9
+}

@@ -1,0 +1,28 @@
+import std.product as P
+
+// One registered response. row, pitch and offset count bytes in the same region.
+module BlockAddress(
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in ready_out: bit, in tag: uint[5],
+    in base: uint[19], in row: uint[7], in pitch: uint[11], in offset: uint[11],
+    out ready_in: bit, out valid_out: bit, out tag_out: uint[5], out address: uint[20]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg held: uint[5] = 0
+        reg result: uint[20] = 0
+        let ready = !full | ready_out
+        inst stride = P.XUnsignedProduct[A = 7, B = 11](a = row, b = pitch)
+        let distance = stride.product
+        let zero: uint[8] = 0
+        let displacement = cat(bit_at(zero, 0), distance) +% cat(zero, offset)
+        let computed = base +& displacement
+        next full = ready ? valid_in : full
+        next held = ready ? (valid_in ? tag : 0) : held
+        next result = ready ? (valid_in ? computed : 0) : result
+        drive ready_in = ready
+        drive valid_out = full
+        drive tag_out = held
+        drive address = result
+    }
+}

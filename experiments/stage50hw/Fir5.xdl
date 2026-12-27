@@ -1,0 +1,58 @@
+// Signed Q1.7 input, Q5.14 accumulator and saturated Q1.7 output.
+module Fir5(
+    in clk: clock, in rst: bit, in clear: bit, in valid_in: bit, in data_in: uint[8],
+    out acc: uint[19], out data_out: uint[8], out valid_out: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg d1: uint[8] = 0
+        reg d2: uint[8] = 0
+        reg d3: uint[8] = 0
+        reg d4: uint[8] = 0
+        reg result: uint[19] = 0
+        reg valid: bit = 0
+
+        // Newest to oldest: 111, -101, 89, -77, 65 in units of 1/128.
+        let c0: uint[8] = 111
+        let m0 = smul(data_in, c0)
+        let c1: uint[8] = 155
+        let m1 = smul(d1, c1)
+        let c2: uint[8] = 89
+        let m2 = smul(d2, c2)
+        let c3: uint[8] = 179
+        let m3 = smul(d3, c3)
+        let c4: uint[8] = 65
+        let m4 = smul(d4, c4)
+
+        // Each product needs three additional sign bits before summation.
+        let s0 = bit_at(m0, 15)
+        let s1 = bit_at(m1, 15)
+        let s2 = bit_at(m2, 15)
+        let s3 = bit_at(m3, 15)
+        let s4 = bit_at(m4, 15)
+        let p0 = cat(cat(s0, cat(s0, s0)), m0)
+        let p1 = cat(cat(s1, cat(s1, s1)), m1)
+        let p2 = cat(cat(s2, cat(s2, s2)), m2)
+        let p3 = cat(cat(s3, cat(s3, s3)), m3)
+        let p4 = cat(cat(s4, cat(s4, s4)), m4)
+        let total = ((p0 +% p1) +% (p2 +% p3)) +% p4
+
+        // Floor + nonnegative remainder works for negative half-way cases too.
+        let whole = slice(result, 18, 7)
+        let rem = slice(result, 6, 0)
+        let up = (rem > 64) | ((rem == 64) & bit_at(whole, 0))
+        let rounded = up ? whole +% 1 : whole
+        let high_bits = slice(rounded, 11, 7)
+        let fits = (high_bits == 0) | (high_bits == 31)
+
+        next d1 = clear ? 0 : valid_in ? data_in : d1
+        next d2 = clear ? 0 : valid_in ? d1 : d2
+        next d3 = clear ? 0 : valid_in ? d2 : d3
+        next d4 = clear ? 0 : valid_in ? d3 : d4
+        next result = clear ? 0 : valid_in ? total : result
+        next valid = !clear & valid_in
+
+        drive acc = result
+        drive data_out = fits ? slice(rounded, 7, 0) : bit_at(rounded, 11) ? 128 : 127
+        drive valid_out = valid
+    }
+}

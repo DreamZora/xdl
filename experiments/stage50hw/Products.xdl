@@ -1,0 +1,7 @@
+module Products[A: pos = 8, B: pos = 8](
+    in a: uint[A], in b: uint[B],
+    out unsigned_full: uint[A + B], out signed_full: uint[A + B]
+) {
+    drive unsigned_full = umul(a, b)
+    drive signed_full = smul(a, b)
+}
