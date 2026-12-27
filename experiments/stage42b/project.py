@@ -53,11 +53,11 @@ class Catalog:
                 require(choice not in self.cases, "ambiguous target evidence")
                 self.cases[choice] = ({k: v for k, v in case.items() if k != "targets"}, result)
 
-    def identify(self, choice, compiler):
+    def identify(self, choice, compiler_sha256):
         require(choice in self.cases, f"no matching target evidence for {choice.name}")
         context, result = self.cases[choice]
         files, trace, identity = inputs(choice)
-        identity.update(compiler_sha256=digest(compiler))
+        identity.update(compiler_sha256=compiler_sha256)
         for key, value in identity.items():
             require(context[key] == value, f"{choice.name} differs at {key}")
         # Pin only the selected toolchain and measurement. An unrelated target
@@ -91,7 +91,7 @@ def select(catalog, choice, compiler, output, cache=None):
     with TemporaryDirectory(dir=output.parent) as tmp:
         work = Path(tmp) / "project"
         work.mkdir()
-        files, trace, evidence = catalog.identify(choice, compiler)
+        files, trace, evidence = catalog.identify(choice, digest(compiler))
         for name, contents in files.items():
             (work / name).write_bytes(contents)
         manifest = work / "xdl.toml"
