@@ -15,3 +15,13 @@
 - 若未使用编码更少，则直接检测它们。只有缺口少于已声明成员的有限空间才枚举缺口。
 - 若每个合法动作均与等宽输入编码相同，则在非法时回退，否则直通。多分支选择时跳过与回退动作相同的分支。
 - 独立核对所有原有样本、非法标志和映射。折叠后的行要能回到所有被合并的声明。另验小码空间的稠密、稀疏、满覆盖、常数输出和分组。只讨论已知输入，两种写法的 X/Z 行为可能不同。逐工程、逐目标保留成本，不能从两个实例推断普遍更小。
+
+## 从仓库根复测
+
+```sh
+python3 -m unittest discover -s experiments/stage47c -t .
+python3 -m experiments.stage47c --quick
+python3 -m experiments.stage47c --compare
+```
+
+[接口、复测依赖和手写成本对照](../../docs/stage-47c.md)。快速入口验证生成、解释器与导出映射。完整入口重新综合和仿真并比较 [results.json](results.json)。故障条目的 `samples` 截止到首个错误，`vectors_sha256` 覆盖整份激励文件。
