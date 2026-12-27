@@ -1,0 +1,33 @@
+module Fixed[W: pos = 8](
+    in data_in: uint[W],
+    out l0: uint[W], out r0: uint[W], out s0: uint[W],
+    out l1: uint[W], out r1: uint[W], out s1: uint[W],
+    out llast: uint[W], out rlast: uint[W], out slast: uint[W],
+    out lfull: uint[W], out rfull: uint[W], out sfull: uint[W],
+    out lpast: uint[W], out rpast: uint[W], out spast: uint[W],
+    out lhuge: uint[W], out rhuge: uint[W], out shuge: uint[W],
+    out sign_word: uint[W], out doubled: uint[2 * W], out one: uint[1]
+) {
+    const HUGE = 340282366920938463463374607431768211457
+    drive l0 = shl(data_in, 0)
+    drive r0 = shr(data_in, 0)
+    drive s0 = sar(data_in, 0)
+    drive l1 = shl(data_in, 1)
+    drive r1 = shr(data_in, 1)
+    drive s1 = sar(data_in, 1)
+    drive llast = shl(data_in, W - 1)
+    drive rlast = shr(data_in, W - 1)
+    drive slast = sar(data_in, W - 1)
+    drive lfull = shl(data_in, W)
+    drive rfull = shr(data_in, W)
+    drive sfull = sar(data_in, W)
+    drive lpast = shl(data_in, W + 1)
+    drive rpast = shr(data_in, W + 1)
+    drive spast = sar(data_in, W + 1)
+    drive lhuge = shl(data_in, HUGE)
+    drive rhuge = shr(data_in, HUGE)
+    drive shuge = sar(data_in, HUGE)
+    drive sign_word = repeat(bit_at(data_in, W - 1), W)
+    drive doubled = repeat(data_in, 2)
+    drive one = repeat(bit_at(data_in, 0), 1)
+}

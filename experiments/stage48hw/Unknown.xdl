@@ -1,0 +1,25 @@
+module Unknown(
+    in clk: clock, in rst: bit, in enable: bit, in seed: uint[1],
+    in data_in: uint[3], in data_mask: uint[3],
+    in distance: uint[4], in distance_mask: uint[4],
+    out left: uint[3], out logical_right: uint[3], out signed_right: uint[3],
+    out doubled: uint[6], out sign_word: uint[3], out fixed_right: uint[3]
+) {
+    sync rising(clk) reset high(rst) {
+        ram mem: uint[1] depth 1
+        port raw = read_now(mem, 0)
+
+        // None of the control inputs is unknown. Before the first enabled
+        // write the uninitialized RAM bit supplies the holes in both words.
+        let u = bit_at(raw, 0)
+        let value = (data_in & data_mask) | (repeat(u, 3) & (data_mask ^ 7))
+        let k = (distance & distance_mask) | (repeat(u, 4) & (distance_mask ^ 15))
+        write mem(0, seed, enable)
+        drive left = shl(value, k)
+        drive logical_right = shr(value, k)
+        drive signed_right = sar(value, k)
+        drive doubled = repeat(value, 2)
+        drive sign_word = repeat(bit_at(value, 2), 3)
+        drive fixed_right = sar(value, 1)
+    }
+}

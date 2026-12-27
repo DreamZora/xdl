@@ -1,0 +1,12 @@
+import std.math as M
+
+module Distance[W: pos = 8](
+    in data_in: uint[W], in amount: uint[bits(W)],
+    out left: uint[W], out logical_right: uint[W], out signed_right: uint[W]
+) {
+    inst clear = M.XShift[W = W](data_in = data_in, amount = amount, arithmetic = 0)
+    inst extend = M.XShift[W = W](data_in = data_in, amount = amount, arithmetic = 1)
+    drive left = clear.left
+    drive logical_right = clear.right
+    drive signed_right = extend.right
+}

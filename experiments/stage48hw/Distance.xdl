@@ -1,0 +1,8 @@
+module Distance[W: pos = 8, K: pos = bits(W)](
+    in data_in: uint[W], in amount: uint[K],
+    out left: uint[W], out logical_right: uint[W], out signed_right: uint[W]
+) {
+    drive left = shl(data_in, amount)
+    drive logical_right = shr(data_in, amount)
+    drive signed_right = sar(data_in, amount)
+}
