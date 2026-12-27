@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -14,7 +15,7 @@ def _run(compiler, project, texts):
     with TemporaryDirectory(prefix="xdl-editor-") as scratch:
         names = {}
         for i, (path, text) in enumerate(texts.items()):
-            name = f"buffer{i}{path.suffix}"
+            name = f"xdl-buffer-{i}{path.suffix}"
             (Path(scratch) / name).write_bytes(text.encode("utf-8"))
             names[path] = name
         request = {"version": 1, "top": next(iter(names.values()))}
@@ -45,8 +46,10 @@ def _run(compiler, project, texts):
 
     path, span = locate(diag["primary"]) if diag["primary"] else (
         next(iter(names)), line_range(0, "", 0, 0))
-    message = diag["message"]
-    if diag["instance"]:
+    # Cross-instance diagnostics may embed source paths in the prose too.
+    message = re.sub(r"\bxdl-buffer-\d+\.xdlt?\b",
+                     lambda match: str(paths.get(match[0], match[0])), diag["message"])
+    if diag["instance"] and diag["instance"] not in message:
         message = f"{diag['instance']} — {message}"
     item = {"source": "xdl", "severity": 1, "code": diag["code"], "message": message,
             "range": span, "data": {"instance": diag["instance"], "params": diag["params"]}}
