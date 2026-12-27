@@ -40,6 +40,12 @@ def costs(record):
         raise ValueError("different register or logic count")
     if not 0 < metrics["depth"] <= metrics["combinational"]:
         raise ValueError("invalid combinational depth")
+    path = metrics["path"]
+    if not path["start"] or not path["end"] or sum(path["gates"].values()) != metrics["depth"]:
+        raise ValueError("missing endpoints or depth mismatch")
+    if any(k == "$scopeinfo" or "DFF" in k or not 0 < n <= kinds.get(k, 0)
+           for k, n in path["gates"].items()):
+        raise ValueError("unexpected cell on path")
 
 
 def check_record(bus, case, target, stimulus_record, record):

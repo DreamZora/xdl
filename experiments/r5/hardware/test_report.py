@@ -3,14 +3,16 @@
 from copy import deepcopy
 import unittest
 
+from .paths import longest
 from .report import costs, review
 
 
 class Costs(unittest.TestCase):
     def setUp(self):
         kinds = {"$_DFF_P_": 2, "$_OR_": 3, "$scopeinfo": 4}
+        path = dict(start="en", end="r.E", gates={"$_OR_": 2})
         self.record = dict(mapped=dict(flops=2, cells=5),
-                           logic=dict(kinds=kinds, metadata=4, combinational=3, depth=2))
+                           logic=dict(kinds=kinds, metadata=4, combinational=3, depth=2, path=path))
 
     def test_scope_is_not_hardware(self):
         costs(self.record)
@@ -30,3 +32,25 @@ class Costs(unittest.TestCase):
     def test_incomplete(self):
         with self.assertRaisesRegex(ValueError, "both buses"):
             review(dict(projects={"axi/poll": {}}))
+
+    def test_crossing_flop_is_forbidden(self):
+        top = dict(ports=dict(a=dict(direction="input", bits=[1]),
+                              q=dict(direction="output", bits=[5])),
+                   netnames=dict(r=dict(bits=[3])),
+                   cells=dict(a=dict(type="$_NOT_", connections=dict(A=[1], Y=[2])),
+                              r=dict(type="$_DFFE_PP_", connections=dict(C=[9], E=[2], D=[1], Q=[3])),
+                              b=dict(type="$_OR_", connections=dict(A=[3], B=[1], Y=[4])),
+                              c=dict(type="$_NOT_", connections=dict(A=[4], Y=[5]))))
+        self.assertEqual(longest(top), dict(start="r.Q", end="q", gates={"$_OR_": 1, "$_NOT_": 1}))
+        top["ports"]["q"]["bits"] = [3]
+        top["cells"]["r"]["connections"]["E"] = [5]
+        self.assertEqual(longest(top)["end"], "r.E")
+
+    def test_depth_witness(self):
+        path = self.record["logic"]["path"]
+        path["gates"] = {"$_OR_": 1}
+        with self.assertRaisesRegex(ValueError, "depth mismatch"):
+            costs(self.record)
+        path["gates"] = {"$_DFF_P_": 2}
+        with self.assertRaisesRegex(ValueError, "on path"):
+            costs(self.record)
