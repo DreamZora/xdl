@@ -1,0 +1,14 @@
+// Isolate the SharedRam CPU/DMA turn rule. Inputs are pending requests.
+module Turn(
+    in clk: clock, in rst: bit, in cpu: bit, in dma: bit, in ready: bit,
+    out grant: bit, out dma_fire: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg prefer_dma: bit = 0
+        let issue = ready & (cpu | dma)
+        let owner = dma & (!cpu | prefer_dma)
+        next prefer_dma = issue ? !owner : prefer_dma
+        drive grant = issue
+        drive dma_fire = issue & owner
+    }
+}
