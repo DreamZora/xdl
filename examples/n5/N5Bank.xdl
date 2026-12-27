@@ -1,0 +1,12 @@
+// Even or odd half of one 512-entry CBUF bank.
+module N5Bank(
+    in clk: clock, in rst: bit, in ra: uint[8], in re: bit,
+    in wa: uint[8], in we: bit, in di: uint[64], out dout: uint[64]
+) {
+    sync rising(clk) reset high(rst) {
+        ram words: uint[64] depth 256
+        port q = read_old(words, ra, re)
+        write words(wa, di, we)
+        drive dout = q
+    }
+}

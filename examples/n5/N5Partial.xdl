@@ -1,0 +1,12 @@
+// A row of eight 34-bit partial sums for each position in a stripe.
+module N5Partial(
+    in clk: clock, in rst: bit, in ra: uint[4], in re: bit,
+    in wa: uint[4], in we: bit, in di: uint[272], out dout: uint[272]
+) {
+    sync rising(clk) reset high(rst) {
+        ram words: uint[272] depth 16
+        port q = read_old(words, ra, re)
+        write words(wa, di, we)
+        drive dout = q
+    }
+}

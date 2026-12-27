@@ -1,0 +1,28 @@
+// The address viewed by the buffer includes the feature bank prefix.
+// The cursor is relative to the weight partition. Save the next group start.
+module N5Cursor(
+    in clk: clock, in rst_n: reset,
+    in load: bit @core, in start: uint[14] @core,
+    in base: uint[5] @core, in span: uint[5] @core,
+    in valid: bit @core, in available: uint[8] @core, in required: uint[8] @core,
+    in channel_end: bit @core, in group_end: bit @core,
+    out fetch: bit @core, out address: uint[14] @core
+) {
+    domain core = rising(clk) reset async low(rst_n)
+    sync core {
+        reg cursor: uint[14] = 0
+        reg saved: uint[14] = 0
+        let take = valid & (available < required)
+        let zeros = slice(start & 0, 8, 0)
+        let prefix = cat(base, zeros)
+        let limit = cat(span, zeros)
+        let increment = cursor +% 1
+        let step_value = increment == limit ? 0 : increment
+        let advance = take ? step_value : cursor
+        let target = load ? start : ((channel_end & !group_end) ? saved : advance)
+        next saved = (load | (valid & group_end)) ? target : saved
+        next cursor = (load | take | (valid & channel_end)) ? target : cursor
+        drive address = prefix +% cursor
+        drive fetch = take
+    }
+}
