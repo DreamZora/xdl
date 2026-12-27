@@ -1,0 +1,430 @@
+{
+  "builds": {
+    "interpreter": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+    "orc": "4ba1ecbfcc09066d3670b30e54444a17154f3872ef32051e64a21795b29fcfdc"
+  },
+  "current": "bb174b0468d0a8554d0783d7b8579f3ce679d52b0bbc00f9a41788cfed049736",
+  "native": {
+    "Ledger_A10_B6/native/adjust": {
+      "gates": {
+        "bytes": 150329,
+        "combinational": 548,
+        "depth": 20,
+        "flops": 53,
+        "products": [],
+        "raw_state": 53,
+        "sha256": "ddd3733dc1ee674c42c7bb60a85150eebfafc142349dc27cd5c6a24dc92b25d4"
+      },
+      "netmap": "d553d0d817cafc8d91969f44873d3a1c104532cdd6a78f5a07fa1f3db50abb1f"
+    },
+    "Ledger_A10_B6/native/cancel": {
+      "gates": {
+        "bytes": 154972,
+        "combinational": 573,
+        "depth": 20,
+        "flops": 53,
+        "products": [],
+        "raw_state": 53,
+        "sha256": "0dbcb70d75526136dd4f6d25c2f20f250db20599bc9d36a18a70fc3fc0d733b6"
+      },
+      "netmap": "5bc532bcf13bebe7ff4c2c31783687e177a61f820327982b5b5a5e56ef2bb28d"
+    },
+    "Ledger_A10_B6/native/clean": {
+      "gates": {
+        "bytes": 155569,
+        "combinational": 574,
+        "depth": 20,
+        "flops": 53,
+        "products": [],
+        "raw_state": 53,
+        "sha256": "90c3fadaa0cea817928ef695cf24fb6ec5c9a5357dbf94934c5d8c54d5b06076"
+      },
+      "netmap": "6b7375661a2eb1f373d5ce740905b662b2faefa5e6d9d74783875fbd11cf07a3"
+    },
+    "Ledger_A10_B6/native/extend": {
+      "gates": {
+        "bytes": 155469,
+        "combinational": 573,
+        "depth": 20,
+        "flops": 53,
+        "products": [],
+        "raw_state": 53,
+        "sha256": "4300ad84294da9560180a81abd1c980d20b1d188a595a637a58957631761380b"
+      },
+      "netmap": "808f9731faea3584a6b0639b7e385e624b5af3aed4b5079126eae4b5b25feb9a"
+    },
+    "Ledger_A10_B6/native/gross": {
+      "gates": {
+        "bytes": 160810,
+        "combinational": 600,
+        "depth": 20,
+        "flops": 53,
+        "products": [],
+        "raw_state": 53,
+        "sha256": "165ce11c8600dd549a0ed8b95570eeb61fb86b8cb4fc1b4b4434263d40123934"
+      },
+      "netmap": "c626c496e5c3f2cb2122d0f7e5a322e3c12f238f35146c1a1593bed389fe4e6a"
+    },
+    "Ledger_A10_B6/native/high": {
+      "gates": {
+        "bytes": 155791,
+        "combinational": 571,
+        "depth": 20,
+        "flops": 52,
+        "products": [],
+        "raw_state": 53,
+        "sha256": "78658013a383384ed0d9053e62ec3921904093e0ebc34aded376cd60d68b021a"
+      },
+      "netmap": "c0b292ecb3f36a8457b4a33567e3844460fd8c6ab0085bb8a70fc82d8ee110ad"
+    },
+    "Ledger_A10_B6/native/stall": {
+      "gates": {
+        "bytes": 155569,
+        "combinational": 574,
+        "depth": 20,
+        "flops": 53,
+        "products": [],
+        "raw_state": 53,
+        "sha256": "dffdfe22116021ce6d19986329c9eb24190f54730587b9c2477575abba78390a"
+      },
+      "netmap": "f083b12e195a6afcf01853235014c3bc26b7c03e01174a79d4063308f93d2d8a"
+    },
+    "Ledger_A13_B9/native/adjust": {
+      "gates": {
+        "bytes": 277806,
+        "combinational": 1084,
+        "depth": 26,
+        "flops": 71,
+        "products": [],
+        "raw_state": 71,
+        "sha256": "790d346d66466ffb37d08f6f57c91fbc6b39df2505fa4bef85d25c9437fab0b1"
+      },
+      "netmap": "c7b2cbad0f2c24a3debf9dd99aeac7c1221316ac3d8fb3ac1e9a26bee4678f8e"
+    },
+    "Ledger_A13_B9/native/cancel": {
+      "gates": {
+        "bytes": 283723,
+        "combinational": 1115,
+        "depth": 26,
+        "flops": 71,
+        "products": [],
+        "raw_state": 71,
+        "sha256": "e7303fd8caba6fb4f0ad864bbf0162e2bffdaaa888c1c8ef05d0204bb532b13d"
+      },
+      "netmap": "fdf4a373d809df5bb9840512bb14dc3d471db77650388370f10a45a8765d8db2"
+    },
+    "Ledger_A13_B9/native/clean": {
+      "gates": {
+        "bytes": 284329,
+        "combinational": 1116,
+        "depth": 26,
+        "flops": 71,
+        "products": [],
+        "raw_state": 71,
+        "sha256": "61108196ddeeeb6e48d69eb70252f5d242bebb344700e9567f9bcad4dd0a83bc"
+      },
+      "netmap": "372408274a54eaf76a6bda5c949833c1f15bfb62873b0909d9075b4343bff1ab"
+    },
+    "Ledger_A13_B9/native/extend": {
+      "gates": {
+        "bytes": 284229,
+        "combinational": 1115,
+        "depth": 26,
+        "flops": 71,
+        "products": [],
+        "raw_state": 71,
+        "sha256": "90f6319b724b994a71d458697d7bb85da02e5c3ba97c2ea2b801bbfdd91b9cec"
+      },
+      "netmap": "c096c7914477a169709147b40431a89e483d233fb160597180b282a26aba275c"
+    },
+    "Ledger_A13_B9/native/gross": {
+      "gates": {
+        "bytes": 290839,
+        "combinational": 1148,
+        "depth": 26,
+        "flops": 71,
+        "products": [],
+        "raw_state": 71,
+        "sha256": "e27de080d440107744d4d7bfc5515ea0d9dc1bab082ed35ce89812661a40be9f"
+      },
+      "netmap": "cdd9d9a437e05cfb515be5e6bd57a0d16290473b7ca25f58a86c71f59a5b7a3b"
+    },
+    "Ledger_A13_B9/native/high": {
+      "gates": {
+        "bytes": 284557,
+        "combinational": 1109,
+        "depth": 26,
+        "flops": 70,
+        "products": [],
+        "raw_state": 71,
+        "sha256": "98777f29cd07116894abcb5cb3d10cab9e48700f01bf7ebcc720cb2652fca5db"
+      },
+      "netmap": "59eff4a0bee5df4d878c28796ace2a8571243d54e03dbae5612caa476a208f72"
+    },
+    "Ledger_A13_B9/native/stall": {
+      "gates": {
+        "bytes": 284329,
+        "combinational": 1116,
+        "depth": 26,
+        "flops": 71,
+        "products": [],
+        "raw_state": 71,
+        "sha256": "8b9c3d0e2a96fa226ec6bd76b06f5f68551bfe9c01d4a4fbbf4b3b344bf7471e"
+      },
+      "netmap": "4d385915791904c9d9e7e28aeb2bb5e86a1491a7ed3a8a8e2344f6691b72853b"
+    },
+    "Ledger_A1_B4/native/adjust": {
+      "gates": {
+        "bytes": 27463,
+        "combinational": 55,
+        "depth": 9,
+        "flops": 18,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "9f44377249568ba6e28878313212d022a4fa2a31c81171f612fdc4c9fc95c2b4"
+      },
+      "netmap": "df6316eb843c526a0316b748a37e5997705a012f8a0dea9530438dedc771f62c"
+    },
+    "Ledger_A1_B4/native/cancel": {
+      "gates": {
+        "bytes": 29574,
+        "combinational": 68,
+        "depth": 9,
+        "flops": 19,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "c40ccc2ad1016b93d549c92734df2703edd648378b867888bdfba9cda37832b8"
+      },
+      "netmap": "573376ff53b0edb785e4807bcd1c237f15f4053817cead34d022cfa016c3d694"
+    },
+    "Ledger_A1_B4/native/clean": {
+      "gates": {
+        "bytes": 30165,
+        "combinational": 69,
+        "depth": 9,
+        "flops": 19,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "5102bfcf691bdca386afe9f03d641e708ab3323b6f6a0dc0f77f78919532ff88"
+      },
+      "netmap": "0b495b58b7d6387d8ec0a9ef98cfe1c6a6623047d61079bbf34af7002e4fbef4"
+    },
+    "Ledger_A1_B4/native/extend": {
+      "gates": {
+        "bytes": 30066,
+        "combinational": 68,
+        "depth": 9,
+        "flops": 19,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "22227e45e825f44d173469f84ad87c6b3b2a74037a94fef57bbbac00d0e67d6f"
+      },
+      "netmap": "271586e7f9961ce1b44d5e3f1bdecaf9a474e356aad1dea133b4d8ed1fcae995"
+    },
+    "Ledger_A1_B4/native/gross": {
+      "gates": {
+        "bytes": 32900,
+        "combinational": 82,
+        "depth": 9,
+        "flops": 20,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "e05aaa30182f2d423fa89553b54d77e5b569a6f32c73ab0b6007bf2c6e31fb8f"
+      },
+      "netmap": "1518506c372c3669a2ea4dcf8771323d7a9f6cb59aefe8e741bc253244e547f2"
+    },
+    "Ledger_A1_B4/native/high": {
+      "gates": {
+        "bytes": 30373,
+        "combinational": 69,
+        "depth": 9,
+        "flops": 19,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "0ba09dbf70443d28fef5a860f788c23c03c2076cc73fe9a988c36a3d9a901983"
+      },
+      "netmap": "a293b7916421f913370a76a515f503b758c01e63febb463c7d6152439649eeb4"
+    },
+    "Ledger_A1_B4/native/stall": {
+      "gates": {
+        "bytes": 30165,
+        "combinational": 69,
+        "depth": 9,
+        "flops": 19,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "325d0f2552143d4dcf6ba15aeff906d28c0a4ab0cd50598092e64ac05c71207c"
+      },
+      "netmap": "10f15eed2f2e88eeb906b2d43de86417eecffb1c8dbeb6c8b58b05da5b1ed765"
+    },
+    "Ledger_A3_B2/native/adjust": {
+      "gates": {
+        "bytes": 31797,
+        "combinational": 78,
+        "depth": 9,
+        "flops": 20,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "56c19054b6344d9e53030eaacf69d463b299b6099c8bb99546a55e321477dfaf"
+      },
+      "netmap": "be1dfcdc40d581776a328ba5ec843176490681256a14b946351224320bba77c9"
+    },
+    "Ledger_A3_B2/native/cancel": {
+      "gates": {
+        "bytes": 33054,
+        "combinational": 86,
+        "depth": 9,
+        "flops": 20,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "119255e41af750e8de56d5652c85d684f2dc5a6f01badaa37ba15de221892d00"
+      },
+      "netmap": "a42d9f53ff3dc8e59d8687e31a5f575eac4bed1f29969877bfbdde4cb2936665"
+    },
+    "Ledger_A3_B2/native/clean": {
+      "gates": {
+        "bytes": 33651,
+        "combinational": 87,
+        "depth": 9,
+        "flops": 20,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "bc54d807c207f5b1c6f298e34c7ed2e0f999a05f815cbf0a56a72a7639584f7d"
+      },
+      "netmap": "e4e68974e400a35dbbf556b27bcd8ed9c477271e854c646978b178212293ac16"
+    },
+    "Ledger_A3_B2/native/extend": {
+      "gates": {
+        "bytes": 33552,
+        "combinational": 86,
+        "depth": 9,
+        "flops": 20,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "9d889212dde63ae3355d9fac66cf9ae5930c92b02a6ed56550e70f8f848ee3df"
+      },
+      "netmap": "af6a3981856dcffa87df530a8b1fb6f4b351629a0a6cb2350932e1b3eb801fa1"
+    },
+    "Ledger_A3_B2/native/gross": {
+      "gates": {
+        "bytes": 35507,
+        "combinational": 96,
+        "depth": 9,
+        "flops": 20,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "1173419295bfbea48f0be67338a393d9000586c1324e1c2b002a4333348eccd3"
+      },
+      "netmap": "8784be51e59fd380968d173d32be3dbe97f9fc7baddd3e26f8c8854f5b66d04e"
+    },
+    "Ledger_A3_B2/native/high": {
+      "gates": {
+        "bytes": 33859,
+        "combinational": 84,
+        "depth": 9,
+        "flops": 19,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "58961f000b214eae3716bbab1073fd3a072040c67811a9a108f82c5359b381be"
+      },
+      "netmap": "43b8f06e257d8f1267efcad8272238bb8289e27d8744e28f1b865c8e704f8648"
+    },
+    "Ledger_A3_B2/native/stall": {
+      "gates": {
+        "bytes": 33651,
+        "combinational": 87,
+        "depth": 9,
+        "flops": 20,
+        "products": [],
+        "raw_state": 20,
+        "sha256": "6709febad71f1929a780db73677c5cc23c3a1a7c5f9343be2b5624479a931c44"
+      },
+      "netmap": "39b3036ca0449d4aa082f623ccffb9bfa5956cd1a6615e9c03a8fcf6627f51e3"
+    },
+    "Ledger_A5_B7/native/adjust": {
+      "gates": {
+        "bytes": 98109,
+        "combinational": 336,
+        "depth": 16,
+        "flops": 41,
+        "products": [],
+        "raw_state": 41,
+        "sha256": "c263098a75d2e06b2d54934dc36acb7808f9f0577f92bd0863e79c1b85d51427"
+      },
+      "netmap": "f88efb72a51785d1d1e4775162b9bc06dd451214663d3bc0af450d8b7e655c47"
+    },
+    "Ledger_A5_B7/native/cancel": {
+      "gates": {
+        "bytes": 100284,
+        "combinational": 350,
+        "depth": 16,
+        "flops": 41,
+        "products": [],
+        "raw_state": 41,
+        "sha256": "b771ad58a60ebdf8415807ba1b864f33af7ddbc9844213d83041832223c34048"
+      },
+      "netmap": "04f1575af39f273caacc635a2b5b237110bfdc153576cc735d85d7b5ba852948"
+    },
+    "Ledger_A5_B7/native/clean": {
+      "gates": {
+        "bytes": 100881,
+        "combinational": 351,
+        "depth": 16,
+        "flops": 41,
+        "products": [],
+        "raw_state": 41,
+        "sha256": "ff464f08fca7be641659fef1026d95c2b57983221fec6f3f3f92d0987fdca72f"
+      },
+      "netmap": "322ce5d20501725bca346830932138c6f0f38b53d2f875888ad09d04f6de8dd5"
+    },
+    "Ledger_A5_B7/native/extend": {
+      "gates": {
+        "bytes": 100781,
+        "combinational": 350,
+        "depth": 16,
+        "flops": 41,
+        "products": [],
+        "raw_state": 41,
+        "sha256": "4be97f1042d4b5610d2530771fb49074fc37d098367ffaaf966e19c5a87bc594"
+      },
+      "netmap": "c79ccd7ea1ccf5bf83d197815594a8746b29880116c32c2cf57c14ac65d5ae3c"
+    },
+    "Ledger_A5_B7/native/gross": {
+      "gates": {
+        "bytes": 103661,
+        "combinational": 366,
+        "depth": 16,
+        "flops": 41,
+        "products": [],
+        "raw_state": 41,
+        "sha256": "1772e1483b4e993606cfe6d3b87a9bd9738ffbf1b1a1c46b143e878c46d110c4"
+      },
+      "netmap": "14d70a33fb449979eb9dcbd2f73c354abd3f0018077e54fbac69dcd1d87e4868"
+    },
+    "Ledger_A5_B7/native/high": {
+      "gates": {
+        "bytes": 101099,
+        "combinational": 348,
+        "depth": 16,
+        "flops": 40,
+        "products": [],
+        "raw_state": 41,
+        "sha256": "5bd5fca1b44c46a0399a5328484611909e1ffe6831b8d1ce1d08c29de83140c0"
+      },
+      "netmap": "0bffedb1f4518876359319bb76047c9f55bb41ddaf1dfc7338fa26fd385c3d53"
+    },
+    "Ledger_A5_B7/native/stall": {
+      "gates": {
+        "bytes": 100881,
+        "combinational": 351,
+        "depth": 16,
+        "flops": 41,
+        "products": [],
+        "raw_state": 41,
+        "sha256": "1e4f6588fa20cde72810338fd36802320e9db75da59805cf04501d87bf3f665f"
+      },
+      "netmap": "e6c633e24a09e0dd371a05c1cec4f6033f97447d78d0bfdbbaaf4a8cc26f2bf8"
+    }
+  },
+  "previous": "e5bcf726da2ca502ae63b18030a4b596b2d6b2c979e200c06cc264cdc8d19227"
+}
