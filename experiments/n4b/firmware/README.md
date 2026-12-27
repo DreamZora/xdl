@@ -16,3 +16,24 @@
 3. 重试版要求首次任务的第一笔写突发已落地、B 返回 SLVERR。首次 error 确认后直接使用原配置重新启动。两次成功任务均抽读 INT32 和 INT8 结果区的首尾整字，包括量化末字未启用的高字节。完整结果、每次实际写入和最终 RAM 由整机另验。
 4. 每个成功任务向 `0x1000` 写一个 ASCII 字符，顺序为 1、2。最后留出至少 48 条指令供 UART 发完第二帧，再检查就绪。以向 RAM 首字写入 1 的指令退休为成功终点。失败写入大于 1 的故障码。不得重复签退或以超时替代完成。
 5. 分别核对每次取指、寄存器写回、分支、CSR 变化、中断入口及恢复地址。将核侧请求与 m0 的地址、数据和响应握手配对。固件核对不代替 [DMA](../dma/README.md) 的突发和末拍检查。故障样本要能识别程序截断、写回篡改、中断越界、漏确认、工作区破坏和错误结果。
+
+## 重建与逐拍核对
+
+[control.S](control.S) 与 [R6c 链接脚本](../../r6c/firmware/link.ld)生成的四个程序链接长度均为 588 字节，含向量前填充。补零至 1 KiB 后分别核对冻结的十六进制字和字节摘要。退出写位于 `0x80000180`，下一条指令自跳转。等待循环最多 512 轮。退出码 2～7 分别表示基址不符、等待失败、结果状态不符、结果抽读不符、UART 未就绪和中断或确认失败。
+
+从仓库根执行以下命令。重建依赖 Clang、`ld.lld-21`、`llvm-readelf`、`llvm-nm` 与 `llvm-objcopy`，已用 LLVM 21.1.8 复测。
+
+```sh
+python3 - <<'PY'
+from hashlib import sha256
+from tempfile import TemporaryDirectory
+from experiments.n4b.firmware import PROFILES, build, image
+with TemporaryDirectory() as work:
+    for name in PROFILES:
+        code = build(work, name)
+        assert code == image(name)
+        print(name, len(code), sha256(code).hexdigest())
+PY
+```
+
+[处理器检查器](audit.py)的 `check(rows, profile)` 接收开头复位到退出写退休的每一拍，元素为输入、沿后、沿前三元组。剔除退出后的复位扫描。用 [R6a 指令模型](../../interrupts/core.py)从实际下游响应和 DMA 结果电平独立重建处理器输出。对照两侧引脚、所有提交与 CSR。另从五个 AXI4-Lite 通道的握手重组完成事务，按核侧请求和退休指令核对地址、选通及数据。状态读取以 AR 接受沿为准。按任务检查工作字从初值递增和最终还原，按中断服务检查应答、恢复与重新启动。总线等待和循环次数均由本次轨迹决定。
