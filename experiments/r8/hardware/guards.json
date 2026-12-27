@@ -1,0 +1,26 @@
+{
+  "compiler": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+  "targets": {
+    "gates": {
+      "fifo": 32,
+      "ram": 8192,
+      "sha256": "1b4f5de72b64f6b1eaccefbc03c744a2f1a4701d131ce8ef504b8c89c53b6116"
+    },
+    "rtlil": {
+      "fifo": 8,
+      "ram": 32,
+      "sha256": "fe496c87dda0112b47cee0f1de57526da569eabdeb9b1dafa949f7401a0d43bb"
+    },
+    "sv": {
+      "fifo": 8,
+      "ram": 32,
+      "sha256": "75c2ae587dbf91a6c1d8fbf20aa8b558c45ec6ad52770d69568dbbc958013261"
+    },
+    "v": {
+      "fifo": 8,
+      "ram": 32,
+      "sha256": "ea30e1e8be5e92732f752241a57cd72fd6c1a2112320b6171e2b6e2f1dc7bc62"
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}

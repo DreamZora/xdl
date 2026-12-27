@@ -68,3 +68,9 @@ python3 -m unittest discover -s experiments/r8/hardware -t .
 ```sh
 python3 -m experiments.r8.hardware.remap --compiler target/r8/release/xdl --json target/r8/map-check.json
 ```
+
+### 写端保护结构核对
+
+另跑 `python3 -m experiments.r8.hardware.guards --compiler target/r8/release/xdl --json target/r8/guards.json`。这项检查只读[压平前的四份网表](guards.py)。先核对顶层、子系统、共享 RAM 的原始引脚直连。只把该引脚固定为低，释放级和其他状态全部保持未知。用 AND、OR、MUX 的保守常量传播逐位检查写使能必为零。再解除原始断言，拒绝仍能由相同规则推出常零的使能。不能单凭这一步证明所有地址可写。
+
+[实测](guards.json)在 SV、V 和字级各核对 8 位跨域队列、32 位共享 RAM 写口。直接门级逐个检查 32 和 8,192 个数据触发器的使能。单测另将断言输入替为常量或其他状态，确保漏接线和恒零都不能冒充有效保护。实际同拍事件的行为仍由[核心定向回归](../../../tests/release_ports.rs)验证。
