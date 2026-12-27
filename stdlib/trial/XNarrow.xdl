@@ -3,10 +3,16 @@
 module XNarrow[W: pos = 10, N: pos = 8](
     in data_in: uint[W], out low_bits: uint[N], out saturated: uint[N], out clipped: bit
 ) where N >= 2 where N < W {
+    const INTERIOR = W - N - 1
     let sign = bit_at(data_in, W - 1)
     let head = slice(data_in, W - 1, N - 1)
-    let ones = (head & 0) -% 1
-    let overflow = (head != 0) & (head != ones)
+    // A typed zero makes this width test constant even with unknown input.
+    // With no interior bits, only the two signs can disagree.
+    // For longer heads, 0x1 already proves overflow despite the unknown bit.
+    let zero_head = head & 0
+    let ones = zero_head -% 1
+    let overflow = zero_head == INTERIOR ? sign != bit_at(data_in, N - 1) :
+                   (head != 0) & (head != ones)
     let zeros = slice(data_in, N - 2, 0) & 0
     let bound = cat(sign, sign ? zeros : zeros -% 1)
     let tail = slice(data_in, N - 1, 0)
