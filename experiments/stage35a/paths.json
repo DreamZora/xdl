@@ -1,0 +1,466 @@
+[
+  {
+    "corner": "fast_1p32V_m40C",
+    "fmt": "rtlil",
+    "io_pairs_unchanged": 66,
+    "max": {
+      "fixed": 0,
+      "improved": 550,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.483341",
+        "delta_ns": "-0.011922",
+        "end": "picked[5]",
+        "size_ns": "1.471419",
+        "start": "entry[0]"
+      },
+      "regressed": 42,
+      "unchanged": 0
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 74,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "0.476210",
+        "delta_ns": "-0.076192",
+        "end": "picked[31]",
+        "size_ns": "0.400018",
+        "start": "entry[13]"
+      },
+      "regressed": 424,
+      "unchanged": 94
+    },
+    "table_sha256": {
+      "base": "f6238f4c4f862c6f2375193f3f7492faf9cacb50166067419ba30c850a0e50cf",
+      "size": "ce825851a5f8c24435875478148c81db587a7ddbf2b58e24a3ee73c68739412f"
+    },
+    "width": 32
+  },
+  {
+    "corner": "typ_1p20V_25C",
+    "fmt": "rtlil",
+    "io_pairs_unchanged": 66,
+    "max": {
+      "fixed": 0,
+      "improved": 550,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.205832",
+        "delta_ns": "-0.013873",
+        "end": "picked[5]",
+        "size_ns": "1.191959",
+        "start": "entry[0]"
+      },
+      "regressed": 42,
+      "unchanged": 0
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 75,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "0.732269",
+        "delta_ns": "-0.113974",
+        "end": "picked[31]",
+        "size_ns": "0.618295",
+        "start": "entry[13]"
+      },
+      "regressed": 426,
+      "unchanged": 91
+    },
+    "table_sha256": {
+      "base": "3b0a18484c8a4aa1f7003dc132075d42804b55b991794506459b826e6acd95c4",
+      "size": "a016234f4f527b20950d4f873ad1b43c4c04c7e11062d446f7d1bdd630952980"
+    },
+    "width": 32
+  },
+  {
+    "corner": "slow_1p08V_125C",
+    "fmt": "rtlil",
+    "io_pairs_unchanged": 66,
+    "max": {
+      "fixed": 118,
+      "improved": 550,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "0.708670",
+        "delta_ns": "-0.028409",
+        "end": "picked[7]",
+        "size_ns": "0.680261",
+        "start": "entry[3]"
+      },
+      "regressed": 42,
+      "unchanged": 0
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 74,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.161004",
+        "delta_ns": "-0.181087",
+        "end": "picked[31]",
+        "size_ns": "0.979917",
+        "start": "entry[13]"
+      },
+      "regressed": 425,
+      "unchanged": 93
+    },
+    "table_sha256": {
+      "base": "025d6cc2045b0c66ed314cf93e6cb3bde3f4951505cd615e7bf7f2135b9d268d",
+      "size": "0c407426b693c024fa59fa5acdfaaa550b70dda1a3a8d06c962080a8bf01efdc"
+    },
+    "width": 32
+  },
+  {
+    "corner": "fast_1p32V_m40C",
+    "fmt": "gates",
+    "io_pairs_unchanged": 66,
+    "max": {
+      "fixed": 0,
+      "improved": 535,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.743235",
+        "delta_ns": "-0.010072",
+        "end": "picked[0]",
+        "size_ns": "1.733163",
+        "start": "entry[0]"
+      },
+      "regressed": 42,
+      "unchanged": 15
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 60,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "0.637320",
+        "delta_ns": "-0.065766",
+        "end": "any_r[0]",
+        "size_ns": "0.571554",
+        "start": "entry[0]"
+      },
+      "regressed": 452,
+      "unchanged": 80
+    },
+    "table_sha256": {
+      "base": "f9f4d6bea24f1176c6a4b1d0dcc00538890e8f59b43d3572da7b271ae7f2c918",
+      "size": "d7eea345f60832cbf94ee12bbb8b5d58227b7b38242feb8e4d43fabd669d38a6"
+    },
+    "width": 32
+  },
+  {
+    "corner": "typ_1p20V_25C",
+    "fmt": "gates",
+    "io_pairs_unchanged": 66,
+    "max": {
+      "fixed": 0,
+      "improved": 522,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.607979",
+        "delta_ns": "-0.014562",
+        "end": "picked[0]",
+        "size_ns": "1.593417",
+        "start": "entry[0]"
+      },
+      "regressed": 58,
+      "unchanged": 12
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 52,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "0.972899",
+        "delta_ns": "-0.103719",
+        "end": "any_r[0]",
+        "size_ns": "0.869180",
+        "start": "entry[0]"
+      },
+      "regressed": 460,
+      "unchanged": 80
+    },
+    "table_sha256": {
+      "base": "a48d8fa2e7ced02291dc33e5027829f29652f185f039387730eb7f109a4095a2",
+      "size": "ea7f46c4ee31f71891740cd9982cc4cea0822c359fe4f243bdd4505de5d9fa7e"
+    },
+    "width": 32
+  },
+  {
+    "corner": "slow_1p08V_125C",
+    "fmt": "gates",
+    "io_pairs_unchanged": 66,
+    "max": {
+      "fixed": 47,
+      "improved": 545,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.358674",
+        "delta_ns": "-0.021436",
+        "end": "picked[0]",
+        "size_ns": "1.337238",
+        "start": "entry[0]"
+      },
+      "regressed": 42,
+      "unchanged": 5
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 53,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.548115",
+        "delta_ns": "-0.164218",
+        "end": "any_r[0]",
+        "size_ns": "1.383897",
+        "start": "entry[0]"
+      },
+      "regressed": 460,
+      "unchanged": 79
+    },
+    "table_sha256": {
+      "base": "b057a669d966ce20c35292b386f02989759ab8be87c86ee803da307c4e592daa",
+      "size": "18465dffcad5380a6a2ddfbd15f3129117197e4afadd121426c78cc0b778c5d9"
+    },
+    "width": 32
+  },
+  {
+    "corner": "fast_1p32V_m40C",
+    "fmt": "rtlil",
+    "io_pairs_unchanged": 132,
+    "max": {
+      "fixed": 0,
+      "improved": 2137,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.643179",
+        "delta_ns": "-0.051407",
+        "end": "picked[8]",
+        "size_ns": "1.591772",
+        "start": "entry[8]"
+      },
+      "regressed": 113,
+      "unchanged": 25
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 161,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "0.668507",
+        "delta_ns": "-0.115636",
+        "end": "picked[39]",
+        "size_ns": "0.552871",
+        "start": "entry[1]"
+      },
+      "regressed": 2062,
+      "unchanged": 52
+    },
+    "table_sha256": {
+      "base": "4389e8bbcaf733a7b7597382e9d45fad9879df3d1b1ecb1b6ef54b7e9c448c76",
+      "size": "b26442dc3ece6dd12f650323c382feb095fe007a0a45520ca01486860ff26624"
+    },
+    "width": 65
+  },
+  {
+    "corner": "typ_1p20V_25C",
+    "fmt": "rtlil",
+    "io_pairs_unchanged": 132,
+    "max": {
+      "fixed": 1076,
+      "improved": 2159,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.461112",
+        "delta_ns": "-0.075351",
+        "end": "picked[8]",
+        "size_ns": "1.385761",
+        "start": "entry[8]"
+      },
+      "regressed": 109,
+      "unchanged": 7
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 172,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.058084",
+        "delta_ns": "-0.163660",
+        "end": "picked[39]",
+        "size_ns": "0.894424",
+        "start": "entry[2]"
+      },
+      "regressed": 2056,
+      "unchanged": 47
+    },
+    "table_sha256": {
+      "base": "5a223fd2a0d27465f1d9aa47f0a21d7ab97919c824822bb107f7f1c72880d822",
+      "size": "69a5e6d9c60feb98cd7a3604bc7fdbec93462dbaa861d5263cd0ba448e4b59e8"
+    },
+    "width": 65
+  },
+  {
+    "corner": "slow_1p08V_125C",
+    "fmt": "rtlil",
+    "io_pairs_unchanged": 132,
+    "max": {
+      "fixed": 208,
+      "improved": 2127,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.131186",
+        "delta_ns": "-0.117919",
+        "end": "picked[8]",
+        "size_ns": "1.013267",
+        "start": "entry[8]"
+      },
+      "regressed": 123,
+      "unchanged": 25
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 169,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.678302",
+        "delta_ns": "-0.265889",
+        "end": "picked[39]",
+        "size_ns": "1.412413",
+        "start": "entry[2]"
+      },
+      "regressed": 2056,
+      "unchanged": 50
+    },
+    "table_sha256": {
+      "base": "bf14228053f6453e547e84f92a78d8b8b678252e2786b23ba3f5adbaa96666c8",
+      "size": "af88019eaedf5127493b0d3d7d656ba5ddbf2939605ef44b65fb952ba4c2475a"
+    },
+    "width": 65
+  },
+  {
+    "corner": "fast_1p32V_m40C",
+    "fmt": "gates",
+    "io_pairs_unchanged": 132,
+    "max": {
+      "fixed": 8,
+      "improved": 2150,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.022609",
+        "delta_ns": "-0.018094",
+        "end": "picked[50]",
+        "size_ns": "1.004515",
+        "start": "entry[38]"
+      },
+      "regressed": 122,
+      "unchanged": 3
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 204,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "0.730642",
+        "delta_ns": "-0.220524",
+        "end": "picked[57]",
+        "size_ns": "0.510118",
+        "start": "entry[0]"
+      },
+      "regressed": 1885,
+      "unchanged": 186
+    },
+    "table_sha256": {
+      "base": "c88bcf06df286f4e1b531824f7adc7c46b01f0f0af515ab5794cce25269449b2",
+      "size": "e70ccabdd4fe5af76fe6afd951cabd905f55194f263f6f888f984b7572c375cb"
+    },
+    "width": 65
+  },
+  {
+    "corner": "typ_1p20V_25C",
+    "fmt": "gates",
+    "io_pairs_unchanged": 132,
+    "max": {
+      "fixed": 938,
+      "improved": 2146,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "0.449739",
+        "delta_ns": "-0.027792",
+        "end": "picked[51]",
+        "size_ns": "0.421947",
+        "start": "entry[36]"
+      },
+      "regressed": 122,
+      "unchanged": 7
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 194,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.108238",
+        "delta_ns": "-0.324659",
+        "end": "picked[57]",
+        "size_ns": "0.783579",
+        "start": "entry[0]"
+      },
+      "regressed": 1882,
+      "unchanged": 199
+    },
+    "table_sha256": {
+      "base": "873fcc29d7fbfee1661ee85b2821e3f246b5ba3ce5f7153260e9ea3bc5e749aa",
+      "size": "082c78a1f530fd7175fe3e087c2351e82205c7501347e72cecc4b198c371515d"
+    },
+    "width": 65
+  },
+  {
+    "corner": "slow_1p08V_125C",
+    "fmt": "gates",
+    "io_pairs_unchanged": 132,
+    "max": {
+      "fixed": 138,
+      "improved": 2147,
+      "introduced": [
+        {
+          "base_ns": "0.022853",
+          "delta_ns": "-0.028754",
+          "end": "picked[42]",
+          "size_ns": "-0.005901",
+          "start": "entry[36]"
+        }
+      ],
+      "largest_loss": {
+        "base_ns": "-0.351774",
+        "delta_ns": "-0.065724",
+        "end": "picked[49]",
+        "size_ns": "-0.417498",
+        "start": "entry[36]"
+      },
+      "regressed": 125,
+      "unchanged": 3
+    },
+    "min": {
+      "fixed": 0,
+      "improved": 194,
+      "introduced": [],
+      "largest_loss": {
+        "base_ns": "1.782359",
+        "delta_ns": "-0.521150",
+        "end": "picked[61]",
+        "size_ns": "1.261209",
+        "start": "entry[0]"
+      },
+      "regressed": 1881,
+      "unchanged": 200
+    },
+    "table_sha256": {
+      "base": "b32c70a60288983efa390ad455149f1efe7c8e4c183fa34ec167e559c80e0cf3",
+      "size": "2ce70445beaaca58f821c3c589106cd40a56cb4012cf664aedcfa9ae4f41deec"
+    },
+    "width": 65
+  }
+]
