@@ -13,7 +13,13 @@ ARCHIVE = Path(__file__).resolve().parents[3] / "docs/measurements/rv32-r3.json"
 QUIET = dict.fromkeys(local.OUTPUTS, 0) | local.RESET
 INPUTS = dict.fromkeys(local.INPUTS, 0)
 # Extra cycles before acceptance and response, error on discarded fetch.
-PROFILES = {"fast": (0, 0, False), "held": (2, 3, True), "late": (0, 32, False)}
+PROFILES = {
+    "fast": (0, 0, False),
+    "held": (2, 3, True),
+    "wait21": (0, 21, False),
+    "wait22": (0, 22, False),
+    "late": (0, 32, False),
+}
 
 
 def workloads(work, linker):

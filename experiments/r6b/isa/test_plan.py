@@ -28,6 +28,21 @@ class ScheduleTests(unittest.TestCase):
         self.assertEqual((after["mepc"], after["mtval"], after["mcause"]),
                          (BASE+SIZE, BASE+SIZE, 1))
 
+    def test_adjacent_response_delays(self):
+        # Replay a redirect so the killed word and failed target both pay
+        # exactly the same extra cycles as every other fetch on either core.
+        for pipe in (False, True):
+            for delay in (21, 22):
+                rows = schedule(self.cases["fetch_end"], pipe, f"wait{delay}")
+                offers = [i for i, (_, _, pre) in enumerate(rows) if pre["req_valid"]]
+                accepts = [i for i, (p, _, _) in enumerate(rows) if p["req_ready"]]
+                replies = [i for i, (p, _, _) in enumerate(rows) if p["rsp_valid"]]
+                self.assertEqual(len(offers), 4 if pipe else 3)
+                self.assertEqual(offers, accepts)
+                self.assertEqual(replies, [i + 1 + delay for i in accepts])
+                self.assertEqual([rows[i][0]["rsp_error"] for i in replies],
+                                 [0] * (len(offers) - 1) + [1])
+
     def test_fence_and_environment(self):
         case = self.cases["fence_fields"]
         for pipe in (False, True):
