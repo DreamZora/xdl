@@ -1,0 +1,74 @@
+{
+  "compared_bytes": true,
+  "compiler": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+  "exports": {
+    "gates": {
+      "bytes": 16176039,
+      "sha256": "1b4f5de72b64f6b1eaccefbc03c744a2f1a4701d131ce8ef504b8c89c53b6116"
+    },
+    "rtlil": {
+      "bytes": 815823,
+      "sha256": "fe496c87dda0112b47cee0f1de57526da569eabdeb9b1dafa949f7401a0d43bb"
+    },
+    "sv": {
+      "bytes": 162470,
+      "sha256": "75c2ae587dbf91a6c1d8fbf20aa8b558c45ec6ad52770d69568dbbc958013261"
+    },
+    "v": {
+      "bytes": 187199,
+      "sha256": "ea30e1e8be5e92732f752241a57cd72fd6c1a2112320b6171e2b6e2f1dc7bc62"
+    }
+  },
+  "netmap": "5244e8b384f7b20a34b1d1b37bb7f0cd62bf0d7e7990c54eb1d59737732e23b5",
+  "replay_compiler": "689c2b9407713b763f5f4afa42015790eb3a85eb5f642586f13328cb351b141b",
+  "replay_netmap": "0e85d3887a629c4a6510d5612736f7a89df7488e1dd342c3f5cf88e6494ed095",
+  "resets": {
+    "domains": {
+      "AxiBridge$CLEAR_WORD$1025.core": "xdl$core$reset",
+      "BoardIo.bus": "xdl$bus$reset",
+      "BootRom.core": "xdl$core$reset",
+      "CacheLine.core": "xdl$core$reset",
+      "DmaControl.core": "xdl$core$reset",
+      "DmaCopy.core": "xdl$core$reset",
+      "DmaSoc.core": "xdl$core$reset",
+      "Fifo2$W$8.core": "xdl$core$reset",
+      "IrqCsr.core": "xdl$core$reset",
+      "PipeCore32.core": "xdl$core$reset",
+      "R8Top.serial": "rst_n",
+      "R8Top.sys": "rst_n",
+      "RegFile.core": "xdl$core$reset",
+      "SharedRam.core": "xdl$core$reset",
+      "UartTx$DIV$25.core": "xdl$core$reset",
+      "WordCache.core": "xdl$core$reset"
+    },
+    "pins": {
+      "DmaControl.peripheral.xdl$bus$reset": "xdl$core$reset",
+      "DmaSoc.boot.xdl$core$reset": "xdl$core$reset",
+      "DmaSoc.bridge.xdl$core$reset": "xdl$core$reset",
+      "DmaSoc.cache.xdl$core$reset": "xdl$core$reset",
+      "DmaSoc.control.xdl$core$reset": "xdl$core$reset",
+      "DmaSoc.cpu.xdl$core$reset": "xdl$core$reset",
+      "DmaSoc.dma.xdl$core$reset": "xdl$core$reset",
+      "DmaSoc.shared.xdl$core$reset": "xdl$core$reset",
+      "PipeCore32.csr.xdl$core$reset": "xdl$core$reset",
+      "PipeCore32.regs.xdl$core$reset": "xdl$core$reset",
+      "R8Top.machine.xdl$core$reset": "xdl$sys$reset",
+      "R8Top.transmitter.xdl$core$reset": "xdl$serial$reset",
+      "UartTx$DIV$25.queue.xdl$core$reset": "xdl$core$reset",
+      "WordCache.d0.xdl$core$reset": "xdl$core$reset",
+      "WordCache.d1.xdl$core$reset": "xdl$core$reset",
+      "WordCache.i0.xdl$core$reset": "xdl$core$reset",
+      "WordCache.i1.xdl$core$reset": "xdl$core$reset"
+    },
+    "writes": {
+      "R8Top.bytes$slots": {
+        "active_high": false,
+        "signal": "rst_n"
+      },
+      "SharedRam.cells": {
+        "active_high": false,
+        "signal": "rst_n"
+      }
+    }
+  }
+}

@@ -58,3 +58,13 @@ python3 -m unittest discover -s experiments/r8/hardware -t .
 ## 复位修复后的复测判据
 
 因发现同步释放域中异步复位断言与写沿同拍时可能误写，另存[原回放](before-reset/results.json)与[原故障对照](before-reset/faults.json)。本测试台只在计时开始前断言复位，没有撞写输入，不足以检验该缺陷本身。修复后应重新导出四路、重新综合、重放全部 24,001 次采样和两个外部故障。要求工程源、初始化、刺激、逐位轨迹和首差不变。分别核对每路实际输出摘要和寄存器、组合门数量，检查变化原因，不以新版本覆盖原始基线。
+
+### 最终复位映射
+
+写入保护修复后，编译器另一次改动更正了子实例物理复位引脚的映射。用[独立回查脚本](remap.py)复核 17 条子域复位接线。顶层按域保留低有效 `rst_n` 和两级释放，子域使用已同步释放的高有效复位。顶层异步 FIFO 的 `bytes$slots` 和 `SharedRam.cells` 两处写口还必须记录低有效原始引脚。旧版把子域复位也报成 `rst_n`，回查在 `AxiBridge$CLEAR_WORD$1025.core` 检出首个差异。
+
+[最终映射记录](final-map.json)保留两版编译器和映射摘要。写入保护修复后的四路交付和最终映射版本逐字节比较相同。最终映射版本仅重新导出和核验，硬件回放属于产生完全相同设计文件的前一版。若使用其他二进制，先重跑完整回放。可用以下命令对照本次归档，另有前一版二进制时加 `--previous` 及其路径做双版本字节比较。
+
+```sh
+python3 -m experiments.r8.hardware.remap --compiler target/r8/release/xdl --json target/r8/map-check.json
+```
