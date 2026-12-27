@@ -191,3 +191,33 @@ def rows(fast):
         pins = frame.pins()
         nxt = frames[i+1] if i+1 < len(frames) else Slot()
         yield pins, observe(nxt, pins, fast), observe(frame, pins, fast)
+
+
+VECTORS = ("0e539d6238ff7b4a0ed6a7991902a1df58a0e606a7dc2efdaf37444063734808",
+           "f25465e854a33f47de1be999cb4340c262a58eeeefc2e4b76e110ff7d1274173")
+
+
+def first(fast):
+    """1-based sample, phase, output, required value and injected value."""
+    def error(n):
+        # Ignoring SLVERR in the fast version also changes HREADY immediately.
+        return (n, "before", "hready", 0, 1) if fast else (n, "before", "hresp", 1, 0)
+
+    return {
+        "raw_address": (2, "after", "s1_awaddr", RAM, RAM+3),
+        "mask": (2, "after", "s1_wstrb", 8, 4),
+        "drop_w": (3, "after", "s1_wvalid", 1, 0),
+        "repeat_aw": (3, "after", "s1_awvalid", 0, 1),
+        "address_on_wait": (3, "after", "s0_arvalid", 0, 1),
+        "return_cycle": (7, "before", "hready", int(fast), int(not fast)),
+        "miss_overlap": (7 if fast else 8, "after", "hready", 0, 1),
+        "opcode": (7 if fast else 8, "after", "s0_arprot", 4, 0),
+        "ignore_apb_error": error(19 if fast else 22),
+        "ignore_rom_error": error(23 if fast else 26),
+        "short_error": (19 if fast else 22, "after", "hresp", 1, 0),
+        "io_alias": (204 if fast else 256, "after", "hresp", 1, 0),
+        "misaligned": (207 if fast else 259, "after", "hresp", 1, 0),
+        "oversize": (222 if fast else 274, "after", "hresp", 1, 0),
+        "destructive_claim": (300 if fast else 352, "after", "hresp", 1, 0),
+        "foreign_reply": (403 if fast else 457, "after", "hready", 0, 1),
+    }

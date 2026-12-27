@@ -1,8 +1,11 @@
 """Validate address overlap, split writes and explicit error phases without XDL."""
 from collections import Counter
+from hashlib import sha256
+from types import SimpleNamespace
 import unittest
 
-from . import IO, RAM, ROM, rows, schedule
+from ...stage6a.oracle import vectors_text
+from . import IO, RAM, ROM, VECTORS, first, rows, schedule
 
 
 class ScriptTests(unittest.TestCase):
@@ -61,3 +64,12 @@ class ScriptTests(unittest.TestCase):
                 for i, ready in [(index, 0), (index+1, 1)]:
                     before = data[i][2]
                     self.assertEqual(before, dict.fromkeys(before, 0) | dict(hready=ready, hresp=1))
+
+    def test_expected_first_difference(self):
+        for fast in (False, True):
+            vectors = list(rows(fast))
+            text = vectors_text(SimpleNamespace(vectors=vectors))
+            self.assertEqual(sha256(text.encode()).hexdigest(), VECTORS[fast])
+            for n, phase, pin, required, injected in first(fast).values():
+                self.assertEqual(vectors[n-1][2 if phase == "before" else 1][pin], required)
+                self.assertNotEqual(required, injected)
