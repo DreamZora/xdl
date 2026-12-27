@@ -6,12 +6,13 @@ import json
 from . import REGISTER, identifier, require
 
 
+def read_design(top):
+    return f"read_rtlil design.rtlil\nhierarchy -check -top {identifier(top)}\n"
+
+
 def script(top):
     # Reimport the selected Liberty as black boxes to obtain real pin directions.
-    return f"""read_rtlil design.rtlil
-hierarchy -check -top {identifier(top)}
-write_json raw.json
-synth -top {top} -flatten -noabc
+    return read_design(top) + f"""synth -top {top} -flatten -noabc
 check -assert
 scc -expect 0
 dfflibmap -liberty map.lib

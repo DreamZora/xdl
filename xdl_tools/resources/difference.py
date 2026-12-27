@@ -23,6 +23,10 @@ def compare(before, after):
         raise ValueError("cannot compare different toolchains")
     if before["generic"].keys() != after["generic"].keys():
         raise ValueError("cannot compare different synthesis targets")
+    for target, left in before["generic"].items():
+        right = after["generic"][target]
+        if any(left.get(k) != right.get(k) for k in ("command", "inspect_command")):
+            raise ValueError(f"{target}: cannot compare different synthesis commands")
     inputs = {k: changed(before["inputs"][k], after["inputs"][k])
               for k in ("sources", "images", "params", "image_files")}
     if any("libraries" in r["inputs"] for r in (before, after)):

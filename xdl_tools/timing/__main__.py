@@ -123,6 +123,9 @@ def analyze(args, work, report, constraints, meta):
         require(sha256(models[corner]).hexdigest() == LIBRARIES[corner],
                 "E_CORNER", f"wrong revision or corner: {file}")
     (work/"map.lib").write_bytes(models[TYPICAL])
+    # Yosys state affected by a diagnostic write can change the mapped circuit.
+    (work/"raw.ys").write_text(mapping.read_design(meta["top"]) + "write_json raw.json\n")
+    run(work, ["yosys"], "-s", "raw.ys")
     (work/"map.ys").write_text(mapping.script(meta["top"]))
     run(work, ["yosys"], "-s", "map.ys")
     pairs, resources = mapping.inspect(work, meta, constraints)
@@ -146,7 +149,7 @@ def execute(args, work):
     files = ["design.netmap", "design.rtlil", "design.timing", "design.sdc"]
     if not args.export_only:
         analyze(args, work, report, constraints, meta)
-        files.extend(["mapped.v", "map.ys", "raw.json", "cells.json"])
+        files.extend(["mapped.v", "map.ys", "raw.ys", "raw.json", "cells.json"])
         for corner in report["corners"]:
             files.extend([f"{corner}.tcl", f"{corner}.log"])
     # A user edit may overlap external synthesis or timing analysis.

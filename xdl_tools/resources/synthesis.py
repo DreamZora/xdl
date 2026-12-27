@@ -95,20 +95,21 @@ def measure(yosys, target, art, report):
     else:
         read = "read_rtlil dut"
         collect = "select *"
-    # Save before memory port inspection so its transforms cannot skew the mapped results.
-    script = (
-        f"{read}; hierarchy -check -top {top}; proc; check -assert; design -save source; "
-        f"flatten; {collect}; check -assert; write_json raw.json; design -load source; "
-        f"synth -top {top} -flatten -noabc; check -assert; scc -expect 0; "
-        "select -assert-none t:$mem*; write_json mapped.json"
-    )
+    # An in-process design restore does not reset every optimization input.
+    start = f"{read}; hierarchy -check -top {top}; "
+    inspect = start + f"proc; check -assert; flatten; {collect}; check -assert; write_json raw.json"
+    script = (start + f"synth -top {top} -flatten -noabc; check -assert; scc -expect 0; "
+              "select -assert-none t:$mem*; write_json mapped.json")
     with TemporaryDirectory(prefix="xdl-resources-") as tmp:
         work = Path(tmp)
         (work / "dut").write_bytes(art[target].encode())
-        result = subprocess.run([yosys, "-q", "-p", script], cwd=work, capture_output=True,
-                                text=True, timeout=120)
-        if result.returncode:
-            raise ValueError(f"Yosys {target} failed ({result.returncode}): {result.stderr.strip()}")
+        warnings = []
+        for phase, commands in (("inspect", inspect), ("synth", script)):
+            result = subprocess.run([yosys, "-q", "-p", commands], cwd=work, capture_output=True,
+                                    text=True, timeout=120)
+            if result.returncode:
+                raise ValueError(f"Yosys {target} {phase} failed ({result.returncode}): {result.stderr.strip()}")
+            warnings.extend(result.stderr.splitlines())
 
         def load(filename):
             modules = json.loads((work / filename).read_bytes())["modules"]
@@ -116,6 +117,6 @@ def measure(yosys, target, art, report):
                 raise ValueError(f"expected flattened {top}, got {sorted(modules)}")
             return modules[top]["cells"]
 
-        return dict(top=top, command=script, warnings=result.stderr.splitlines(),
+        return dict(top=top, command=script, inspect_command=inspect, warnings=warnings,
                     raw=raw_counts(load("raw.json"), report, target),
                     mapped=mapped_counts(load("mapped.json"), report["estimate"]))
