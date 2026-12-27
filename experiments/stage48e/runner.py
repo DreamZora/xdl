@@ -18,9 +18,7 @@ from ..syntax.verify_rtl import ROOT
 from . import cases
 
 HERE = Path(__file__).resolve().parent
-LIB = HERE / "library/words.xdl"
-if not LIB.exists():
-    LIB = ROOT / "stdlib/std/words.xdl"
+LIB = ROOT / "stdlib/std/words.xdl"
 MEMBERS = ("XWideShift", "XWindow", "XRotate")
 FAULTS = {
     "fill": ("XWideShift_W17_K5", "XWideShift", "arithmetic & bit_at", "!arithmetic & bit_at",
