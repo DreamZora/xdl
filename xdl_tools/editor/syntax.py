@@ -90,7 +90,7 @@ def _space(left: str, right: str, ternary: bool) -> bool:
     return True
 
 
-def format_text(text: str, indent: str = "    ") -> str:
+def format_text(text: str, indent: str = "    ", *, max_chars: int | None = None) -> str:
     """Preserve line boundaries, comment text and the exact token stream."""
     if re.search(r"\r(?!\n)", text):
         raise ValueError("use LF or CRLF line endings")
@@ -99,6 +99,7 @@ def format_text(text: str, indent: str = "    ") -> str:
     stack = []
     pending = 0
     result = []
+    size = 0
     for number, raw in enumerate(text.split("\n"), 1):
         words = TOKEN.findall(raw.removesuffix("\r"))
         comment = words.pop() if words and words[-1].startswith("//") else ""
@@ -116,7 +117,11 @@ def format_text(text: str, indent: str = "    ") -> str:
                     raise ValueError(f"line {number}: unexpected {word}")
                 if i == 0:
                     depth -= 1
-            if i and _space(words[i - 1], word, bool(pending)):
+            # Keep a timing sign adjacent to its quantity, even though the
+            # lexer emits two tokens. Do not bind subtraction in "min - 1".
+            signed = (i >= 2 and words[i-2] in {"min", "max"} and words[i-1] in {"+", "-"}
+                      and re.fullmatch(r"[0-9][0-9_.]*[A-Za-z]+", word))
+            if i and not signed and _space(words[i - 1], word, bool(pending)):
                 parts.append(" ")
             parts.append(word)
             if word == "?":
@@ -128,7 +133,11 @@ def format_text(text: str, indent: str = "    ") -> str:
             raise ValueError(f"line {number}: layout would change tokens")
         if comment:
             line += (" " if line else "") + comment
-        result.append((indent * depth if line else "") + line + ("\r" if raw.endswith("\r") else ""))
+        formatted = (indent * depth if line else "") + line + ("\r" if raw.endswith("\r") else "")
+        size += len(formatted) + (number > 1)
+        if max_chars is not None and size > max_chars:
+            raise ValueError("formatted document exceeds the editor limit")
+        result.append(formatted)
     if stack:
         raise ValueError(f"expected {stack[-1]} at end of file")
     return "\n".join(result)

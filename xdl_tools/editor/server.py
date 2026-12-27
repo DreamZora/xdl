@@ -6,15 +6,18 @@ import sys
 
 from .diagnostics import Workspace
 from .syntax import format_text, symbols
-from .text import Document, apply_changes, end_position, path_of, position
+from .text import Document, apply_changes, end_position, offset, path_of, position, units
 
+LIMIT = 16 * 1024 * 1024
 CAPABILITIES = {
     "positionEncoding": "utf-16",
     "textDocumentSync": {"openClose": True, "change": 2},
     "documentFormattingProvider": True,
+    "documentRangeFormattingProvider": True,
     "documentSymbolProvider": True,
 }
-REQUESTS = {"initialize", "shutdown", "textDocument/formatting", "textDocument/documentSymbol"}
+FORMATTING = {"textDocument/formatting", "textDocument/rangeFormatting"}
+REQUESTS = {"initialize", "shutdown", "textDocument/documentSymbol", *FORMATTING}
 NOTICES = {"initialized", "textDocument/didOpen", "textDocument/didChange", "textDocument/didClose"}
 
 
@@ -38,7 +41,7 @@ def read_frame(stream):
             if length is not None or not value.strip().isdigit():
                 raise ValueError("invalid Content-Length")
             length = int(value)
-    if length is None or length > 16 * 1024 * 1024:
+    if length is None or length > LIMIT:
         raise ValueError("missing or excessive Content-Length")
     payload = stream.read(length)
     if len(payload) != length:
@@ -54,6 +57,33 @@ def send(**message):
 
 def error(code, message, request_id=None):
     send(id=request_id, error={"code": code, "message": message})
+
+
+def formatting(text, options, selection=None):
+    """Expand a nonempty UTF-16 selection to touched lines without replacing their outer EOLs."""
+    size, spaces = options["tabSize"], options["insertSpaces"]
+    if type(size) is not int or not 1 <= size <= 16 or type(spaces) is not bool:
+        raise ValueError("expected tabSize 1..16 and boolean insertSpaces")
+    if selection is not None:
+        start, end = selection["start"], selection["end"]
+        a, b = offset(text, start), offset(text, end)
+        if a > b:
+            raise ValueError("reversed range")
+        if a == b:
+            return []
+        first, last = start["line"], end["line"] - (end["character"] == 0)
+    formatted = format_text(text, size * " " if spaces else "\t", max_chars=LIMIT)
+    if selection is None:
+        span = {"start": position(0, 0), "end": end_position(text)}
+    else:
+        # Compute the depth from the complete document, including preceding
+        # delimiters, then return just the selected lines of the edit.
+        lines = text.split("\n")[first:last+1]
+        span = {"start": position(first, 0),
+                "end": position(last, units(lines[-1].removesuffix("\r")))}
+        text = "\n".join(lines).removesuffix("\r")
+        formatted = "\n".join(formatted.split("\n")[first:last+1]).removesuffix("\r")
+    return [] if formatted == text else [{"range": span, "newText": formatted}]
 
 
 class Server:
@@ -134,14 +164,12 @@ class Server:
             return []
         elif method == "textDocument/documentSymbol":
             return symbols(uri, doc.text)
-        elif method == "textDocument/formatting":
-            opts = params["options"]
-            size, spaces = opts["tabSize"], opts["insertSpaces"]
-            if type(size) is not int or not 1 <= size <= 16 or type(spaces) is not bool:
-                raise ValueError("expected tabSize 1..16 and boolean insertSpaces")
-            text = format_text(doc.text, size * " " if spaces else "\t")
-            span = {"start": position(0, 0), "end": end_position(doc.text)}
-            return [] if text == doc.text else [{"range": span, "newText": text}]
+        elif method in FORMATTING:
+            if method == "textDocument/rangeFormatting":
+                if not isinstance(params["range"], dict):
+                    raise ValueError("expected a formatting range")
+                return formatting(doc.text, params["options"], params["range"])
+            return formatting(doc.text, params["options"])
 
     def handle(self, packet):
         if (not isinstance(packet, dict) or packet.get("jsonrpc") != "2.0"
