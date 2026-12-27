@@ -133,3 +133,24 @@ def simulate(work, rows, count):
         for trace, column in zip(actual, zip(*phases, strict=True), strict=True):
             trace[group] = "".join(column)
     return actual
+
+
+def controls(work, events):
+    """Rerun changed OPT_DFF boundaries with each option isolated. Also omit ABC."""
+    variants = []
+    for entry, leave in zip(events, events[1:]):
+        name, number = entry["step"], entry["before"]
+        if name == "OPT_DFF" and entry["snapshot"] != leave["snapshot"]:
+            script = f"read_rtlil yosys_dump_{number}.il; opt_dff "
+            commands = {tag: script+opts for tag, opts in
+                        (("direct", ""), ("keepdc", "-keepdc"), ("nodffe", "-nodffe"))}
+        elif name == "ABC":
+            commands = {"noabc": "read_rtlil ram.il; synth -top Ram -noabc"}
+        else:
+            continue
+        for tag, cmd in commands.items():
+            path = number+"-"+tag+".v"
+            run(work, "yosys", "-QTq", "-p", f"{cmd}; write_verilog -noattr {path}")
+            variants.append(dict(file=path, entry=entry["snapshot"], leave=leave["snapshot"],
+                                 step=number, tag=tag, sha256=digest(work/path)))
+    return variants

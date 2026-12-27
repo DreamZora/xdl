@@ -10,7 +10,7 @@ from ..stage7d.measure import version
 from ..stage33b.__main__ import digest, run
 from ..stage36c import require
 from . import BUILDS, CASES, HERE, differences, source, vectors
-from .snapshot import compile_views, simulate, synth, write_json
+from .snapshot import compile_views, controls, simulate, synth, write_json
 
 
 def fingerprint(obj):
@@ -53,10 +53,19 @@ def replay(work, compiler, build, args, simlib, old, patterns):
             "source or input netlist changed since 39a")
     views, events, report = synth(work)
     report["input"] = digest(work/"ram.il")
-    report["bench"] = compile_views(work, views, mode == "falling", simlib)
+    variants = controls(work, events)
+    report["bench"] = compile_views(work, views+variants, mode == "falling", simlib)
     rows, raw, ff = vectors(*args)
-    trace = simulate(work, rows, len(views))
-    observations, opened, cleared = trace[:-2], trace[-2], trace[-1]
+    trace = simulate(work, rows, len(views)+len(variants))
+    observations, opened, cleared = trace[:len(views)], trace[-2], trace[-1]
+    report["controls"] = {}
+    for variant, actual in zip(variants, trace[len(views):-2], strict=True):
+        before = observations[variant["entry"]]
+        after = observations[variant["leave"]]
+        label = "same" if actual == before == after else "entry" if actual == before else "exit"
+        require(actual in (before, after), variant)
+        report["controls"].setdefault(variant["step"], {})[variant["tag"]] = label
+    report["variants"] = fingerprint(variants)
     report["faults"] = {
         "hold": differences(raw["hold"], opened["hold"])[0],
         "startup": differences(raw["startup"], cleared["startup"])[0],
