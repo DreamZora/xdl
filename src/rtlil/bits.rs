@@ -90,7 +90,8 @@ fn product<L: Logic>(ctx: &mut L, a: &[L::Bit], b: &[L::Bit], signed: bool) -> V
         levels.push((height, Vec::new()));
         height += height / 2;
     }
-    let mut carry = None;
+    let mut prefix = Vec::new();
+    let mut outgoing = Vec::new();
     for k in 0..width {
         let low = k.saturating_sub(b.len() - 1);
         for (i, bit) in a.iter().enumerate().take(k + 1).skip(low) {
@@ -111,7 +112,6 @@ fn product<L: Logic>(ctx: &mut L, a: &[L::Bit], b: &[L::Bit], signed: bool) -> V
             // A full adder removes two bits of height. An odd excess
             // needs one half adder. Both send one bit to the next column.
             let excess = (terms.len() + incoming.len()).saturating_sub(*target);
-            let mut outgoing = Vec::with_capacity(excess.div_ceil(2));
             for remaining in (1..=excess).rev().step_by(2) {
                 let x = terms.pop_front().unwrap();
                 let y = terms.pop_front().unwrap();
@@ -125,26 +125,63 @@ fn product<L: Logic>(ctx: &mut L, a: &[L::Bit], b: &[L::Bit], signed: bool) -> V
                     outgoing.push(ctx.gate("$_AND_", x, y));
                 }
             }
-            terms.extend(std::mem::replace(incoming, outgoing));
+            terms.extend(incoming.drain(..));
+            std::mem::swap(incoming, &mut outgoing);
             debug_assert!(terms.len() <= *target);
         }
         debug_assert!(terms.len() <= 2);
-        terms.extend(carry.take());
-        if terms.len() >= 2 {
-            let x = terms.pop_front().unwrap();
-            let y = terms.pop_front().unwrap();
+        // A pair (p, g) sends carry c to p ? c : g. The first
+        // active column has c=0, so compute its carry directly.
+        let x = terms.pop_front().unwrap_or_else(|| ctx.zero());
+        let (propagate, generate) = if let Some(y) = terms.pop_front() {
             let p = ctx.gate("$_XOR_", x.clone(), y.clone());
-            if let Some(z) = terms.pop_front() {
-                terms.push_back(ctx.gate("$_XOR_", p.clone(), z.clone()));
-                carry = Some(ctx.choose(p, z, x));
+            let g = if prefix.is_empty() {
+                ctx.gate("$_AND_", x, y)
             } else {
-                terms.push_back(p);
-                carry = Some(ctx.gate("$_AND_", x, y));
-            }
+                x
+            };
+            (p, g)
+        } else if !prefix.is_empty() {
+            (x, ctx.zero())
+        } else {
+            result.push(x);
+            continue;
+        };
+        if k + 1 < width {
+            prefix.push((propagate.clone(), generate));
         }
-        result.push(terms.pop_front().unwrap_or_else(|| ctx.zero()));
+        result.push(propagate);
+    }
+    let start = width - prefix.len();
+    prefix_carries(ctx, &mut prefix);
+    for (bit, (_, carry)) in result[start..].iter_mut().zip(prefix) {
+        *bit = ctx.gate("$_XOR_", bit.clone(), carry);
     }
     result
+}
+
+// Brent-Kung scan. In the upward pass combine adjacent equal-size
+// ranges. A range starting at the first bit already knows its carry,
+// so it needs no group propagate. Fill the gaps on the way down.
+fn prefix_carries<L: Logic>(ctx: &mut L, pairs: &mut [(L::Bit, L::Bit)]) {
+    let mut step = 1;
+    while step * 2 <= pairs.len() {
+        for i in (2 * step - 1..pairs.len()).step_by(2 * step) {
+            let (p, g) = pairs[i].clone();
+            pairs[i].1 = ctx.choose(p.clone(), pairs[i - step].1.clone(), g);
+            if i + 1 > 2 * step {
+                pairs[i].0 = ctx.gate("$_AND_", p, pairs[i - step].0.clone());
+            }
+        }
+        step *= 2;
+    }
+    while step > 1 {
+        step /= 2;
+        for i in (3 * step - 1..pairs.len()).step_by(2 * step) {
+            let (p, g) = pairs[i].clone();
+            pairs[i].1 = ctx.choose(p, pairs[i - step].1.clone(), g);
+        }
+    }
 }
 
 fn lanes<L: Logic>(ctx: &mut L, gate: &'static str, a: &[L::Bit], b: &[L::Bit]) -> Vec<L::Bit> {
