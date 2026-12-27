@@ -1,4 +1,4 @@
-"""Replay a complete frame corpus and four independently predicted source mutations."""
+"""Replay a complete frame corpus and six independently predicted source mutations."""
 import argparse
 from hashlib import sha256
 import json
@@ -26,6 +26,10 @@ FAULTS = {
     "gradient": ("VideoEdge.xdl", "dx +% dy", "dx +% dx", (19, "after", "strength", "00010000", "00000100")),
     "lost_tail": ("VideoEdge.xdl", "cat(window.last_out,", "cat(window.last_out & 0,",
                   (37, "after", "last_out", "1", "0")),
+    "lost_pixel": ("Window.xdl", "take & complete", "take & complete & !end_frame",
+                   (37, "after", "valid_out", "1", "0")),
+    "drift": ("Window.xdl", "let take = space & valid_in", "let take = valid_in",
+              (94, "after", "strength", "11111111", "00000000")),
     "stall": ("next.xdl", "!full | ready_out", "!full | ready_out | valid_in",
               (90, "before", "ready_in", "0", "1")),
 }
