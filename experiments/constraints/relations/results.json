@@ -1,0 +1,1065 @@
+{
+  "branches": {
+    "rtlil": {
+      "divided_ps": {
+        "FALL": [
+          25000,
+          45000,
+          65000,
+          85000
+        ],
+        "RISE": [
+          15000,
+          35000,
+          55000,
+          75000
+        ],
+        "SOURCE": [
+          15000,
+          25000,
+          35000,
+          45000,
+          55000,
+          65000,
+          75000,
+          85000
+        ]
+      },
+      "mapped_sha256": "90c322947fb20415539ee242fb1ae27ea112f3566dfacaa8e7f86f5f7cfdcbab",
+      "paths": {
+        "acknowledge": [
+          "g62",
+          "g70",
+          "g71"
+        ],
+        "reader_up": [
+          "g73",
+          "g65",
+          "g66"
+        ],
+        "request": [
+          "g67",
+          "g68",
+          "g69"
+        ],
+        "writer_up": [
+          "g61",
+          "g63",
+          "g64"
+        ]
+      },
+      "runs": {
+        "asynchronous": {
+          "checks": {
+            "acknowledge.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "acknowledge.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "reader_up.1.max": {
+              "capture_ns": 10,
+              "launch_ns": 5,
+              "slack_ns": "4.512950",
+              "status": "MET"
+            },
+            "reader_up.1.min": {
+              "capture_ns": 0,
+              "launch_ns": 5,
+              "slack_ns": "5.366399",
+              "status": "MET"
+            },
+            "reader_up.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "reader_up.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "request.2.max": {
+              "capture_ns": 15,
+              "launch_ns": 5,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "request.2.min": {
+              "capture_ns": 5,
+              "launch_ns": 5,
+              "slack_ns": "0.190167",
+              "status": "MET"
+            },
+            "writer_up.1.max": {
+              "capture_ns": 5,
+              "launch_ns": 0,
+              "slack_ns": "4.512950",
+              "status": "MET"
+            },
+            "writer_up.1.min": {
+              "capture_ns": 5,
+              "launch_ns": 10,
+              "slack_ns": "5.366400",
+              "status": "MET"
+            },
+            "writer_up.2.max": {
+              "capture_ns": 15,
+              "launch_ns": 5,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "writer_up.2.min": {
+              "capture_ns": 5,
+              "launch_ns": 5,
+              "slack_ns": "0.190167",
+              "status": "MET"
+            }
+          },
+          "generated": 0,
+          "log_sha256": "f6dbd3a24a45611bb97492676a8243261f2196291dc19e89ac46689407673c64",
+          "primary": 2,
+          "relation": "asynchronous",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\nset_false_path -from [get_pins bridge/g67/CLK] -to [get_pins bridge/g68/D]\nset_false_path -from [get_pins bridge/g62/CLK] -to [get_pins bridge/g70/D]\n",
+          "unresolved": false,
+          "waived": [
+            "request.1.min",
+            "request.1.max",
+            "acknowledge.1.min",
+            "acknowledge.1.max"
+          ]
+        },
+        "generated": {
+          "checks": {
+            "acknowledge.1.max": {
+              "capture_ns": 20,
+              "launch_ns": 10,
+              "slack_ns": "9.662960",
+              "status": "MET"
+            },
+            "acknowledge.1.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.233600",
+              "status": "MET"
+            },
+            "acknowledge.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "acknowledge.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "reader_up.1.max": {
+              "capture_ns": 20,
+              "launch_ns": 10,
+              "slack_ns": "9.512951",
+              "status": "MET"
+            },
+            "reader_up.1.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.366400",
+              "status": "MET"
+            },
+            "reader_up.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "reader_up.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "request.1.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.662516",
+              "status": "MET"
+            },
+            "request.1.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.233605",
+              "status": "MET"
+            },
+            "request.2.max": {
+              "capture_ns": 30,
+              "launch_ns": 10,
+              "slack_ns": "19.727245",
+              "status": "MET"
+            },
+            "request.2.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "writer_up.1.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.512951",
+              "status": "MET"
+            },
+            "writer_up.1.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.366400",
+              "status": "MET"
+            },
+            "writer_up.2.max": {
+              "capture_ns": 30,
+              "launch_ns": 10,
+              "slack_ns": "19.727245",
+              "status": "MET"
+            },
+            "writer_up.2.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            }
+          },
+          "generated": 1,
+          "log_sha256": "2dfd98473085b107ac31f13df77c8005d2d367fc97db9f4b643d3446f66821a6",
+          "primary": 1,
+          "relation": "generated",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_generated_clock -name clk_dst -source [get_pins divider/CLK] -divide_by 2 [get_pins divider/Q]\n",
+          "unresolved": false,
+          "waived": []
+        },
+        "group_cut": {
+          "log_sha256": "73cb62e31d7ff81bb5b041961b177dbaff94a9a62d22b0791ac43cf5a2cb94c9",
+          "missing": 8,
+          "observed": 8,
+          "rejected": "E_REL_COVERAGE: expected ['request.1.min', 'request.1.max', 'acknowledge.1.min', 'acknowledge.1.max'], missing ['request.1.min', 'request.1.max', 'acknowledge.1.min', 'acknowledge.1.max', 'writer_up.1.min', 'writer_up.1.max', 'reader_up.1.min', 'reader_up.1.max']",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\nset_false_path -from [get_pins bridge/g67/CLK] -to [get_pins bridge/g68/D]\nset_false_path -from [get_pins bridge/g62/CLK] -to [get_pins bridge/g70/D]\nset_clock_groups -asynchronous -group [get_clocks clk_src] -group [get_clocks clk_dst]\n",
+          "warnings": []
+        },
+        "ignored_q": {
+          "log_sha256": "e19d9d02ad3ec5c32f8016c50356a3c170fa256b3481dfd5baa1e35016c3cf6f",
+          "missing": 0,
+          "observed": 16,
+          "rejected": "E_REL_COVERAGE: expected ['request.1.min', 'request.1.max', 'acknowledge.1.min', 'acknowledge.1.max'], missing []",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\nset_false_path -from [get_pins bridge/g67/Q] -to [get_pins bridge/g68/D]\nset_false_path -from [get_pins bridge/g62/Q] -to [get_pins bridge/g70/D]\n",
+          "warnings": [
+            "Warning: ignored_q.sdc, line 3 'bridge/g67/Q' is not a valid startpoint.",
+            "Warning: ignored_q.sdc, line 4 'bridge/g62/Q' is not a valid startpoint."
+          ]
+        },
+        "same_waveform": {
+          "log_sha256": "357f21fde58d938046fbcd14b95458aeca3cf5609886211730b7951d16b8c49f",
+          "missing": 0,
+          "observed": 16,
+          "rejected": "E_REL_GENERATED: generated",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_generated_clock -name clk_dst -source [get_pins divider/CLK] -divide_by 2 [get_pins divider/Q]\ncreate_clock -name clk_dst -period 20 [get_pins divider/Q]\n",
+          "warnings": []
+        },
+        "second_stage": {
+          "log_sha256": "481e7e350df2b764a463e66fb4aecebc8af224261100027473a018120710faae",
+          "missing": 6,
+          "observed": 10,
+          "rejected": "E_REL_COVERAGE: expected ['request.1.min', 'request.1.max', 'acknowledge.1.min', 'acknowledge.1.max'], missing ['request.1.min', 'request.1.max', 'request.2.min', 'request.2.max', 'acknowledge.1.min', 'acknowledge.1.max']",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\nset_false_path -from [get_pins bridge/g67/CLK] -to [get_pins bridge/g68/D]\nset_false_path -from [get_pins bridge/g62/CLK] -to [get_pins bridge/g70/D]\nset_false_path -from [get_pins bridge/g68/CLK] -to [get_pins bridge/g69/D]\n",
+          "warnings": []
+        },
+        "silent_cut": {
+          "log_sha256": "73cb62e31d7ff81bb5b041961b177dbaff94a9a62d22b0791ac43cf5a2cb94c9",
+          "missing": 8,
+          "observed": 8,
+          "rejected": "E_REL_COVERAGE: expected [], missing ['request.1.min', 'request.1.max', 'acknowledge.1.min', 'acknowledge.1.max', 'writer_up.1.min', 'writer_up.1.max', 'reader_up.1.min', 'reader_up.1.max']",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\nset_clock_groups -asynchronous -group [get_clocks clk_src] -group [get_clocks clk_dst]\n",
+          "warnings": []
+        },
+        "unknown": {
+          "checks": {
+            "acknowledge.1.max": {
+              "capture_ns": 10,
+              "launch_ns": 5,
+              "slack_ns": "4.662961",
+              "status": "MET"
+            },
+            "acknowledge.1.min": {
+              "capture_ns": 0,
+              "launch_ns": 5,
+              "slack_ns": "5.233600",
+              "status": "MET"
+            },
+            "acknowledge.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "acknowledge.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "reader_up.1.max": {
+              "capture_ns": 10,
+              "launch_ns": 5,
+              "slack_ns": "4.512950",
+              "status": "MET"
+            },
+            "reader_up.1.min": {
+              "capture_ns": 0,
+              "launch_ns": 5,
+              "slack_ns": "5.366399",
+              "status": "MET"
+            },
+            "reader_up.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "reader_up.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "request.1.max": {
+              "capture_ns": 5,
+              "launch_ns": 0,
+              "slack_ns": "4.662515",
+              "status": "MET"
+            },
+            "request.1.min": {
+              "capture_ns": 5,
+              "launch_ns": 10,
+              "slack_ns": "5.233604",
+              "status": "MET"
+            },
+            "request.2.max": {
+              "capture_ns": 15,
+              "launch_ns": 5,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "request.2.min": {
+              "capture_ns": 5,
+              "launch_ns": 5,
+              "slack_ns": "0.190167",
+              "status": "MET"
+            },
+            "writer_up.1.max": {
+              "capture_ns": 5,
+              "launch_ns": 0,
+              "slack_ns": "4.512950",
+              "status": "MET"
+            },
+            "writer_up.1.min": {
+              "capture_ns": 5,
+              "launch_ns": 10,
+              "slack_ns": "5.366400",
+              "status": "MET"
+            },
+            "writer_up.2.max": {
+              "capture_ns": 15,
+              "launch_ns": 5,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "writer_up.2.min": {
+              "capture_ns": 5,
+              "launch_ns": 5,
+              "slack_ns": "0.190167",
+              "status": "MET"
+            }
+          },
+          "generated": 0,
+          "log_sha256": "14d46e910c1e8dd99a8b3656bc7015b0b0e727cb60688f4db8fcb494c3eb5955",
+          "primary": 2,
+          "relation": "unknown",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\n",
+          "unresolved": true,
+          "waived": []
+        },
+        "wrong_divisor": {
+          "log_sha256": "51c129d949c3bc53774d2eaa40df00111fb60370173738710c746858205e58d0",
+          "missing": 0,
+          "observed": 16,
+          "rejected": "E_REL_CLOCKS: [('clk_src', '10.000000'), ('clk_dst', '40.000000')]",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_generated_clock -name clk_dst -source [get_pins divider/CLK] -divide_by 4 [get_pins divider/Q]\n",
+          "warnings": []
+        }
+      },
+      "source_sha256": "457b1f130818c20554a8fff19c02a0deabf37b7d49a644eec2820e8823fd2448"
+    },
+    "v": {
+      "divided_ps": {
+        "FALL": [
+          25000,
+          45000,
+          65000,
+          85000
+        ],
+        "RISE": [
+          15000,
+          35000,
+          55000,
+          75000
+        ],
+        "SOURCE": [
+          15000,
+          25000,
+          35000,
+          45000,
+          55000,
+          65000,
+          75000,
+          85000
+        ]
+      },
+      "mapped_sha256": "b14ef705984fa49399aaadbd1631c474070ee0747d8ac9882430a63963138605",
+      "paths": {
+        "acknowledge": [
+          "g71",
+          "g62",
+          "g63"
+        ],
+        "reader_up": [
+          "g73",
+          "g60",
+          "g61"
+        ],
+        "request": [
+          "g66",
+          "g67",
+          "g68"
+        ],
+        "writer_up": [
+          "g70",
+          "g64",
+          "g65"
+        ]
+      },
+      "runs": {
+        "asynchronous": {
+          "checks": {
+            "acknowledge.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "acknowledge.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "reader_up.1.max": {
+              "capture_ns": 10,
+              "launch_ns": 5,
+              "slack_ns": "4.512950",
+              "status": "MET"
+            },
+            "reader_up.1.min": {
+              "capture_ns": 0,
+              "launch_ns": 5,
+              "slack_ns": "5.366399",
+              "status": "MET"
+            },
+            "reader_up.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "reader_up.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "request.2.max": {
+              "capture_ns": 15,
+              "launch_ns": 5,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "request.2.min": {
+              "capture_ns": 5,
+              "launch_ns": 5,
+              "slack_ns": "0.190167",
+              "status": "MET"
+            },
+            "writer_up.1.max": {
+              "capture_ns": 5,
+              "launch_ns": 0,
+              "slack_ns": "4.512950",
+              "status": "MET"
+            },
+            "writer_up.1.min": {
+              "capture_ns": 5,
+              "launch_ns": 10,
+              "slack_ns": "5.366400",
+              "status": "MET"
+            },
+            "writer_up.2.max": {
+              "capture_ns": 15,
+              "launch_ns": 5,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "writer_up.2.min": {
+              "capture_ns": 5,
+              "launch_ns": 5,
+              "slack_ns": "0.190167",
+              "status": "MET"
+            }
+          },
+          "generated": 0,
+          "log_sha256": "b438abb70f6071dd3e1cfb105cf2d7ad9e767c06e5bcf578205afec9731e7998",
+          "primary": 2,
+          "relation": "asynchronous",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\nset_false_path -from [get_pins bridge/g66/CLK] -to [get_pins bridge/g67/D]\nset_false_path -from [get_pins bridge/g71/CLK] -to [get_pins bridge/g62/D]\n",
+          "unresolved": false,
+          "waived": [
+            "request.1.min",
+            "request.1.max",
+            "acknowledge.1.min",
+            "acknowledge.1.max"
+          ]
+        },
+        "generated": {
+          "checks": {
+            "acknowledge.1.max": {
+              "capture_ns": 20,
+              "launch_ns": 10,
+              "slack_ns": "9.662960",
+              "status": "MET"
+            },
+            "acknowledge.1.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.233600",
+              "status": "MET"
+            },
+            "acknowledge.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "acknowledge.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "reader_up.1.max": {
+              "capture_ns": 20,
+              "launch_ns": 10,
+              "slack_ns": "9.512951",
+              "status": "MET"
+            },
+            "reader_up.1.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.366400",
+              "status": "MET"
+            },
+            "reader_up.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "reader_up.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "request.1.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.662516",
+              "status": "MET"
+            },
+            "request.1.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.233605",
+              "status": "MET"
+            },
+            "request.2.max": {
+              "capture_ns": 30,
+              "launch_ns": 10,
+              "slack_ns": "19.727245",
+              "status": "MET"
+            },
+            "request.2.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "writer_up.1.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.512951",
+              "status": "MET"
+            },
+            "writer_up.1.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.366400",
+              "status": "MET"
+            },
+            "writer_up.2.max": {
+              "capture_ns": 30,
+              "launch_ns": 10,
+              "slack_ns": "19.727245",
+              "status": "MET"
+            },
+            "writer_up.2.min": {
+              "capture_ns": 10,
+              "launch_ns": 10,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            }
+          },
+          "generated": 1,
+          "log_sha256": "4a04716015f95f3a0a1385c265909f527a1cef5f420ed8aef12c92873c4db132",
+          "primary": 1,
+          "relation": "generated",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_generated_clock -name clk_dst -source [get_pins divider/CLK] -divide_by 2 [get_pins divider/Q]\n",
+          "unresolved": false,
+          "waived": []
+        },
+        "group_cut": {
+          "log_sha256": "9d49eef91299bb488ff50022cbe718a00a2867c7dd1f4ab3c83431e08a3b48d1",
+          "missing": 8,
+          "observed": 8,
+          "rejected": "E_REL_COVERAGE: expected ['request.1.min', 'request.1.max', 'acknowledge.1.min', 'acknowledge.1.max'], missing ['request.1.min', 'request.1.max', 'acknowledge.1.min', 'acknowledge.1.max', 'writer_up.1.min', 'writer_up.1.max', 'reader_up.1.min', 'reader_up.1.max']",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\nset_false_path -from [get_pins bridge/g66/CLK] -to [get_pins bridge/g67/D]\nset_false_path -from [get_pins bridge/g71/CLK] -to [get_pins bridge/g62/D]\nset_clock_groups -asynchronous -group [get_clocks clk_src] -group [get_clocks clk_dst]\n",
+          "warnings": []
+        },
+        "ignored_q": {
+          "log_sha256": "f2552c0d20373f030be16592c71c881b89beb213e3496961344f528bdd3aca95",
+          "missing": 0,
+          "observed": 16,
+          "rejected": "E_REL_COVERAGE: expected ['request.1.min', 'request.1.max', 'acknowledge.1.min', 'acknowledge.1.max'], missing []",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\nset_false_path -from [get_pins bridge/g66/Q] -to [get_pins bridge/g67/D]\nset_false_path -from [get_pins bridge/g71/Q] -to [get_pins bridge/g62/D]\n",
+          "warnings": [
+            "Warning: ignored_q.sdc, line 3 'bridge/g66/Q' is not a valid startpoint.",
+            "Warning: ignored_q.sdc, line 4 'bridge/g71/Q' is not a valid startpoint."
+          ]
+        },
+        "same_waveform": {
+          "log_sha256": "4f510586abaf255d26e0aac7a096e5b87be6eaaab5f05cca0fa1ed06f8f71284",
+          "missing": 0,
+          "observed": 16,
+          "rejected": "E_REL_GENERATED: generated",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_generated_clock -name clk_dst -source [get_pins divider/CLK] -divide_by 2 [get_pins divider/Q]\ncreate_clock -name clk_dst -period 20 [get_pins divider/Q]\n",
+          "warnings": []
+        },
+        "second_stage": {
+          "log_sha256": "f675c3de61d1e6af36b06d3568c47f214316253f40b356f05f7b9f56288f0491",
+          "missing": 6,
+          "observed": 10,
+          "rejected": "E_REL_COVERAGE: expected ['request.1.min', 'request.1.max', 'acknowledge.1.min', 'acknowledge.1.max'], missing ['request.1.min', 'request.1.max', 'request.2.min', 'request.2.max', 'acknowledge.1.min', 'acknowledge.1.max']",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\nset_false_path -from [get_pins bridge/g66/CLK] -to [get_pins bridge/g67/D]\nset_false_path -from [get_pins bridge/g71/CLK] -to [get_pins bridge/g62/D]\nset_false_path -from [get_pins bridge/g67/CLK] -to [get_pins bridge/g68/D]\n",
+          "warnings": []
+        },
+        "silent_cut": {
+          "log_sha256": "9d49eef91299bb488ff50022cbe718a00a2867c7dd1f4ab3c83431e08a3b48d1",
+          "missing": 8,
+          "observed": 8,
+          "rejected": "E_REL_COVERAGE: expected [], missing ['request.1.min', 'request.1.max', 'acknowledge.1.min', 'acknowledge.1.max', 'writer_up.1.min', 'writer_up.1.max', 'reader_up.1.min', 'reader_up.1.max']",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\nset_clock_groups -asynchronous -group [get_clocks clk_src] -group [get_clocks clk_dst]\n",
+          "warnings": []
+        },
+        "unknown": {
+          "checks": {
+            "acknowledge.1.max": {
+              "capture_ns": 10,
+              "launch_ns": 5,
+              "slack_ns": "4.662961",
+              "status": "MET"
+            },
+            "acknowledge.1.min": {
+              "capture_ns": 0,
+              "launch_ns": 5,
+              "slack_ns": "5.233600",
+              "status": "MET"
+            },
+            "acknowledge.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "acknowledge.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "reader_up.1.max": {
+              "capture_ns": 10,
+              "launch_ns": 5,
+              "slack_ns": "4.512950",
+              "status": "MET"
+            },
+            "reader_up.1.min": {
+              "capture_ns": 0,
+              "launch_ns": 5,
+              "slack_ns": "5.366399",
+              "status": "MET"
+            },
+            "reader_up.2.max": {
+              "capture_ns": 10,
+              "launch_ns": 0,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "reader_up.2.min": {
+              "capture_ns": 0,
+              "launch_ns": 0,
+              "slack_ns": "0.190166",
+              "status": "MET"
+            },
+            "request.1.max": {
+              "capture_ns": 5,
+              "launch_ns": 0,
+              "slack_ns": "4.662515",
+              "status": "MET"
+            },
+            "request.1.min": {
+              "capture_ns": 5,
+              "launch_ns": 10,
+              "slack_ns": "5.233604",
+              "status": "MET"
+            },
+            "request.2.max": {
+              "capture_ns": 15,
+              "launch_ns": 5,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "request.2.min": {
+              "capture_ns": 5,
+              "launch_ns": 5,
+              "slack_ns": "0.190167",
+              "status": "MET"
+            },
+            "writer_up.1.max": {
+              "capture_ns": 5,
+              "launch_ns": 0,
+              "slack_ns": "4.512950",
+              "status": "MET"
+            },
+            "writer_up.1.min": {
+              "capture_ns": 5,
+              "launch_ns": 10,
+              "slack_ns": "5.366400",
+              "status": "MET"
+            },
+            "writer_up.2.max": {
+              "capture_ns": 15,
+              "launch_ns": 5,
+              "slack_ns": "9.727248",
+              "status": "MET"
+            },
+            "writer_up.2.min": {
+              "capture_ns": 5,
+              "launch_ns": 5,
+              "slack_ns": "0.190167",
+              "status": "MET"
+            }
+          },
+          "generated": 0,
+          "log_sha256": "150b86e127cae27ebabc333528eeeded6af35ce3e0483a7adc93956bc48208ff",
+          "primary": 2,
+          "relation": "unknown",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_clock -name clk_dst -period 10 -waveform {0 5} [get_ports clk_dst]\n",
+          "unresolved": true,
+          "waived": []
+        },
+        "wrong_divisor": {
+          "log_sha256": "5f1069e012cc226f4f19b347403a4a30b455cd8c94d1d8402d60f0c475731bc4",
+          "missing": 0,
+          "observed": 16,
+          "rejected": "E_REL_CLOCKS: [('clk_src', '10.000000'), ('clk_dst', '40.000000')]",
+          "sdc": "create_clock -name clk_src -period 10 -waveform {0 5} [get_ports clk_src]\ncreate_generated_clock -name clk_dst -source [get_pins divider/CLK] -divide_by 4 [get_pins divider/Q]\n",
+          "warnings": []
+        }
+      },
+      "source_sha256": "ab59ce2c5bd891813f900a01dbd8c5afd9fb16e6359e00f0d93e85006b4d9f2f"
+    }
+  },
+  "domains": {
+    "dst": {
+      "at": {
+        "column": 18,
+        "end_column": 25,
+        "line": 7
+      },
+      "clock": "clk_dst",
+      "edge": "falling",
+      "reset": {
+        "active_high": false,
+        "mode": "async_sync",
+        "priority": "before_update",
+        "release_stages": 2,
+        "signal": "rst_n"
+      }
+    },
+    "src": {
+      "at": {
+        "column": 18,
+        "end_column": 24,
+        "line": 6
+      },
+      "clock": "clk_src",
+      "edge": "rising",
+      "reset": {
+        "active_high": false,
+        "mode": "async_sync",
+        "priority": "before_update",
+        "release_stages": 2,
+        "signal": "rst_n"
+      }
+    }
+  },
+  "inputs": {
+    "divided.v": "29d3f09bbfb5b33527602e65eb169c57048c45c55ae14874d80d7c3fb50c92d2",
+    "divided.xdlt": "a65b0aa4cb01888fe4c61d290ee1c9eb6459ee3cab49694b8d6e472c6e087f81",
+    "edges.v": "aba77ecf8b150fc871b88d9b56dc75a959c511498b6b53452c01ea3fbeb3225d",
+    "event.xdl": "0bd759ff1b3818201062693ccb301b9fca84bfd36b61aa6973c58e60bdae2216",
+    "inputs.v": "bc46c789bd6666b1becc05f9adf584df5f47d18f9dcca118acbe8b0aeeb8a5a3",
+    "inputs.xdlt": "1c2d8b85c4be610f2a8b3eea668f1eb68df40116ac5c011c0b288b1fdce99d3c",
+    "query.tcl": "4cb815698739173b627167de51c751273d3ae6a81873225e5ea3826b19f8dab2",
+    "scenarios.toml": "dd50cc30027ee2ea4ac98208cbfa338f0de20494683b943b38b4f2ea97cb1158"
+  },
+  "liberty_sha256": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+  "library": "typ_1p20V_25C",
+  "logical": {
+    "acknowledge": [
+      "link$ack",
+      "xdl$link$ack_sync$meta",
+      "link$ack_sync"
+    ],
+    "reader_up": [
+      "link$reader_up",
+      "xdl$link$reader_seen$meta",
+      "link$reader_seen"
+    ],
+    "request": [
+      "link$req",
+      "xdl$link$req_sync$meta",
+      "link$req_sync"
+    ],
+    "writer_up": [
+      "link$writer_up",
+      "xdl$link$writer_seen$meta",
+      "link$writer_seen"
+    ]
+  },
+  "scenarios": {
+    "asynchronous": {
+      "board": "inputs",
+      "reason": "Independent oscillators. Waive only the reviewed event handshake inputs.",
+      "source": "clk_src",
+      "target": "clk_dst",
+      "timing": "inputs.xdlt",
+      "waive": {
+        "acknowledge": "EventBridge.link$ack -> EventBridge.xdl$link$ack_sync$meta",
+        "request": "EventBridge.link$req -> EventBridge.xdl$link$req_sync$meta"
+      }
+    },
+    "generated": {
+      "board": "divided",
+      "divide_by": 2,
+      "output_pin": "divider/Q",
+      "source": "clk_src",
+      "source_pin": "divider/CLK",
+      "target": "clk_dst",
+      "timing": "divided.xdlt"
+    },
+    "unknown": {
+      "board": "inputs",
+      "source": "clk_src",
+      "target": "clk_dst",
+      "timing": "inputs.xdlt"
+    }
+  },
+  "timing": {
+    "divided": {
+      "clock_bindings": [],
+      "clock_relations": "unverified",
+      "clocks": [
+        {
+          "bit": 0,
+          "declared_at": {
+            "column": 27,
+            "end_column": 34,
+            "line": 2
+          },
+          "default_waveform": true,
+          "direction": "input",
+          "fall_ns": "10",
+          "frequency_hz": "50000000",
+          "period_ns": "20",
+          "port": "clk_dst",
+          "rise_ns": "0",
+          "sources": [
+            {
+              "column": 5,
+              "end_column": 10,
+              "file": "divided.xdlt",
+              "kind": "file",
+              "line": 3
+            }
+          ]
+        },
+        {
+          "bit": 0,
+          "declared_at": {
+            "column": 8,
+            "end_column": 15,
+            "line": 2
+          },
+          "default_waveform": true,
+          "direction": "input",
+          "fall_ns": "5",
+          "frequency_hz": "100000000",
+          "period_ns": "10",
+          "port": "clk_src",
+          "rise_ns": "0",
+          "sources": [
+            {
+              "column": 5,
+              "end_column": 10,
+              "file": "divided.xdlt",
+              "kind": "file",
+              "line": 2
+            }
+          ]
+        }
+      ],
+      "exceptions": [],
+      "format": "xdl-timing-v1",
+      "instance": "EventBridge",
+      "io_budgets": [],
+      "level": "L0",
+      "module": "EventBridge",
+      "parameters": {},
+      "requirements": [],
+      "scenario": "default",
+      "source": "event.xdl",
+      "sta": "not_run",
+      "unconstrained_clocks": [],
+      "unconstrained_io": [
+        "rst_n",
+        "valid_in",
+        "ready_in",
+        "ready_out",
+        "valid_out"
+      ]
+    },
+    "inputs": {
+      "clock_bindings": [],
+      "clock_relations": "unverified",
+      "clocks": [
+        {
+          "bit": 0,
+          "declared_at": {
+            "column": 27,
+            "end_column": 34,
+            "line": 2
+          },
+          "default_waveform": true,
+          "direction": "input",
+          "fall_ns": "5",
+          "frequency_hz": "100000000",
+          "period_ns": "10",
+          "port": "clk_dst",
+          "rise_ns": "0",
+          "sources": [
+            {
+              "column": 5,
+              "end_column": 10,
+              "file": "inputs.xdlt",
+              "kind": "file",
+              "line": 3
+            }
+          ]
+        },
+        {
+          "bit": 0,
+          "declared_at": {
+            "column": 8,
+            "end_column": 15,
+            "line": 2
+          },
+          "default_waveform": true,
+          "direction": "input",
+          "fall_ns": "5",
+          "frequency_hz": "100000000",
+          "period_ns": "10",
+          "port": "clk_src",
+          "rise_ns": "0",
+          "sources": [
+            {
+              "column": 5,
+              "end_column": 10,
+              "file": "inputs.xdlt",
+              "kind": "file",
+              "line": 2
+            }
+          ]
+        }
+      ],
+      "exceptions": [],
+      "format": "xdl-timing-v1",
+      "instance": "EventBridge",
+      "io_budgets": [],
+      "level": "L0",
+      "module": "EventBridge",
+      "parameters": {},
+      "requirements": [],
+      "scenario": "default",
+      "source": "event.xdl",
+      "sta": "not_run",
+      "unconstrained_clocks": [],
+      "unconstrained_io": [
+        "rst_n",
+        "valid_in",
+        "ready_in",
+        "ready_out",
+        "valid_out"
+      ]
+    }
+  },
+  "tools": {
+    "abc": "UC Berkeley, ABC 1.01 (compiled May  4 2025 16:37:33)",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "sta": "2.0.17",
+    "xdl_sha256": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
