@@ -7,30 +7,9 @@ from xdl_tools.timing import LIBRARIES, TYPICAL
 from ..stage30c.measure import load, run
 from ..stage40b import HERE, PINS, reference, require, schedule
 from ..stage40b.run import check, decode
+from .evidence import faults, verify
 
-
-def faults(rows, lag):
-    """Predict the first changes from the burst and the first four stalled requests."""
-    high = 1 << 64
-    single = next(i for i, (group, p) in enumerate(rows, 1)
-                  if group == "continuous" and p["req"] == high)
-    blocked = next(i for i, (group, _) in enumerate(rows, 1) if group == "blocked")
-    first, second = rows[blocked-1][1], rows[blocked][1]
-    require(first["req"] == high and second["req"] == high >> 1 and
-            all(p["offer"] and not p["ready_out"] for _, p in rows[blocked-1:blocked+3]),
-            "expected four consecutive blocked requests")
-
-    def after(cycle, **differences):
-        return dict(event=2*cycle, cycle=cycle, phase="after", differences=differences)
-
-    # With two stages a response is already visible at the fourth edge. With
-    # three it just became visible, so only the upstream ready signal changes.
-    wrong = dict(ready_in=[0, 1])
-    if lag == 2:
-        wrong.update(inflight=[4, 3], buffered=[1, 0], grant=[high, high >> 1],
-                     tag_out=[first["tag_in"], second["tag_in"]])
-    return {"msb": after(single+lag, grant=[high, 0], nonempty=[1, 0]),
-            "ready": after(blocked+3, **wrong)}
+__all__ = ["replay", "verify"]
 
 
 def miswire(text, fault):
