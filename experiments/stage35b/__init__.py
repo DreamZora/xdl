@@ -3,11 +3,11 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-RADICES = (2, 4)
+CONFIGS = ((2, False), (4, False), (4, True), (6, True), (8, True), (9, True))
 
 
 def stages(width, radix):
-    if width not in (32, 65) or radix not in RADICES:
+    if width not in (32, 65) or radix not in {r for r, _ in CONFIGS}:
         raise ValueError("unsupported width or radix")
     stride = 1
     while stride < width:
@@ -35,11 +35,15 @@ def _two(bits):
     return _two(a) + _two(b) + [f"(({' | '.join(a)}) & ({' | '.join(b)}))"]
 
 
-def source(width, radix, early=False):
+def latency(width, radix, fused):
+    return len(list(stages(width, radix))) + int(not fused)
+
+
+def source(width, radix, fused, *, early=False):
     """Right-aligned groups leave a possible short region at the low end."""
     plan = list(stages(width, radix))
     code = [
-        f"// Fixed width, radix {radix}, latency {len(plan)+1} rising edges from acceptance.",
+        f"// Fixed width, radix {radix}, latency {latency(width, radix, fused)} rising edges from acceptance.",
         f"module Probe[W: pos = {width}](",
         "    in clk: clock, in req: uint[W] @pipe,",
         "    out selected: uint[W] @pipe, out valid: bit @pipe, out multiple: bit @pipe",
@@ -60,15 +64,20 @@ def source(width, radix, early=False):
     for level, step in enumerate(plan, 1):
         code.append(f"        // Occupancy of up to {step * radix} adjacent bits ending at each index.")
         prior, prior_many = any_bits, many
+        combine = fused and level == len(plan)
         any_bits, many = [], {}
         for i in range(width):
             ends = list(range(i, max(-1, i-step*radix), -step))
             parts = [prior[j] for j in ends]
-            any_bits.append(register(f"p{level}_{i}", " | ".join(parts)))
+            term = " | ".join(parts)
+            any_bits.append(term if combine else register(f"p{level}_{i}", term))
             if (width-i-1) % (step*radix) == 0 and i > 0:
                 terms = [prior_many[j] for j in ends if j in prior_many] + _two(parts)
-                many[i] = register(f"m{level}_{i}", " | ".join(terms))
-    hits = [any_bits[0]] + [f"({a} & !{b})" for a, b in zip(any_bits[1:], any_bits)]
+                expr = " | ".join(terms)
+                many[i] = expr if combine else register(f"m{level}_{i}", expr)
+    # If no lower bit is occupied, a hit in the window ending at i can only be i.
+    hit_windows = prior if fused else any_bits
+    hits = [hit_windows[0]] + [f"({a} & !({b}))" for a, b in zip(hit_windows[1:], any_bits)]
     wiring = []
     register("picked", _concat(wiring, hits), "uint[W]")
     register("any_r", any_bits[-1])

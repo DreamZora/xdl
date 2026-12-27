@@ -12,8 +12,8 @@ from . import source
 from .support import pairs
 
 
-def export(work, compiler, width, radix, fmt):
-    (work/"Probe.xdl").write_text(source(width, radix))
+def export(work, compiler, width, radix, fused, fmt):
+    (work/"Probe.xdl").write_text(source(width, radix, fused))
     shutil.copyfile(REFERENCE/"probe.xdlt", work/"probe.xdlt")
     cmd = [compiler, "Probe.xdl", "-P", f"W={width}", "--timing", "probe.xdlt"]
     for kind, file in (("netmap", "map.json"), ("ir", "ir.json"), (fmt, "design.il")):
@@ -27,8 +27,8 @@ def export(work, compiler, width, radix, fmt):
     return meta, limits
 
 
-def synth(work, width, radix, meta, limits):
-    expected = set(pairs(width, radix))
+def synth(work, width, radix, fused, meta, limits):
+    expected = set(pairs(width, radix, fused))
     registers = {a for a, b in expected} & {b for a, b in expected}
     for name, script in (("raw", READ+"write_json raw.json\n"), ("generic", GENERIC), ("map", MAPPING)):
         (work/f"{name}.ys").write_text(script)

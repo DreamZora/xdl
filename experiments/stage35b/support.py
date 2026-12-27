@@ -1,7 +1,7 @@
 """Determine required timing pairs from the interval specification, before mapping."""
 
 
-def pairs(width, radix):
+def pairs(width, radix, fused):
     for bit in range(width):
         yield f"req[{bit}]", f"entry[{bit}]"
         yield f"picked[{bit}]", f"selected[{bit}]"
@@ -13,15 +13,23 @@ def pairs(width, radix):
     level = 0
     while span < width:
         launch = [f"p{level}_{i}[0]" if level else f"entry[{i}]" for i in range(width)]
+        last = fused and span*radix >= width
         for bit, start in enumerate(launch):
+            if last:
+                yield start, f"picked[{bit}]"
             for i in range(bit, min(bit + span*radix, width), span):
-                yield start, f"p{level+1}_{i}[0]"
+                if not last:
+                    yield start, f"p{level+1}_{i}[0]"
+                elif i+1 < width:
+                    yield start, f"picked[{i+1}]"
+                else:
+                    yield start, "any_r[0]"
 
         # Non-overlapping groups tessellate the word starting from its MSB.
         hi = width
         while hi:
             lo = max(0, hi - span*radix)
-            dst = f"m{level+1}_{hi-1}[0]"
+            dst = "many_r[0]" if last else f"m{level+1}_{hi-1}[0]"
             ends = list(range(hi-1, lo-1, -span))
             for end in ends:
                 if len(ends) > 1:
@@ -29,6 +37,8 @@ def pairs(width, radix):
                 if span > 1 and end > lo:
                     yield f"m{level}_{end}[0]", dst
             hi = lo
+        if last:
+            return
         span *= radix
         level += 1
 
