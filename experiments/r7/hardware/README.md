@@ -31,3 +31,30 @@ python3 -m experiments.r7.hardware --compiler target/release/xdl --orc target/8b
 ## 整机追加判据
 
 固定 `handoff/retry`，两级核、缓存、DMA、共享 SRAM 与原生 ROM。预期执行 4,614 拍，保持复位再扫描 256 拍，逐项核对 159 路输出共 1,598 位。核对 CPU → 缓存 → 桥请求与返回引脚、四个行实例、原始镜像。源首字由旧值 0xDEADBEEF 更新至 0xC0804000，目的区取源区前 253 字节，末四字依次 2、1、0、1，其余字节不变。四种输出分别在综合前后重放。此项不能代表其余固件或整机 ORC。
+
+## 整机测量方法
+
+同一环境另需 GNU time。整机使用 [R7 生成器](../generate.py)和[系统模型](../system.py)。以下命令将四路分进程并行，内存受限可去掉 `--jobs 4`。
+
+```sh
+python3 -m experiments.r7.hardware.system --compiler target/release/xdl --jobs 4 --json target/r7-soc.json
+python3 -m unittest discover -s experiments/r7/hardware -t .
+```
+
+- 每路单独生成空工程。校对工程摘要、整段 JSONL、`--emit netmap` 和本次导出文件，要求每一路 `--verify-map` 通过。严格核对每个缓存请求和返回的 CPU 端、桥端及观察端口，核对固定字节选通、使能和时钟复位。
+- 未压平网表检查 16 个定义和 18 个子实例，包括共享 RAM 和 4 个行实例。RTL 与字级核对 ROM 1R0W、RAM 1R1W 与镜像。门级核对 ROM 256 个常数字和 RAM 8,192 个独立带使能的数据位。另从原输入运行 `synth -flatten -noabc`。每种输出都重放原始和独立综合后设计。
+- 复用 [8b 外部激励与全引脚检查](../../stage8b/system_hw/bench.py)，只驱动输入。除首个复位沿前以外，每一拍都核对沿前、沿后值。扫描在复位期间读取所有 1 KiB ROM 和 1 KiB RAM。实验不执行真实布局布线或物理时序分析。
+- 单测重新生成独立预期，核对输入归档和三种首差。另测试共享数据位和篡改扫描保护字，两个反例均须失败。离线检查不会运行硬件仿真。
+
+## 整机实测
+
+[整机记录](soc.json)四路均通过 4,614 拍执行、256 拍扫描及两次硬件回放。八次硬件回放累计核对 36,912 拍固件和 2,048 拍扫描。生成的工程、激励和映射摘要四路相同，完整 ROM、RAM 字节比较通过。
+
+| 输出 | 综合后触发器 | 组合门 | 最长级数 | 其中一条起止路径 |
+| --- | ---: | ---: | ---: | --- |
+| SV | 11,223 | 22,962 | 85 | cpu.size[1].Q → bridge.rejected.D |
+| V | 11,223 | 22,962 | 85 | cpu.size[1].Q → bridge.rejected.D |
+| 字级 | 11,215 | 22,868 | 85 | cpu.size[1].Q → bridge.rejected.D |
+| 门级 | 11,215 | 21,406 | 96 | cpu.size[1].Q → cache.d1.modified.D |
+
+每个 `cost` 记录导出、Yosys、Icarus 原设计和映射后重放耗时，单位 ns。另记导出和综合峰值 RSS，单位 KiB。Icarus 项含测试台准备和编译，计时不含映射核验。与 [R6c](../../r6c/hardware/README.md) 相比，本次整机还改变了程序、初始数据和探针集合，无法把全部差异归因到缓存。

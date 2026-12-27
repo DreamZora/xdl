@@ -1,0 +1,276 @@
+{
+  "inputs": {
+    "final_ram": "8a15d2ecab465599aa3a401c1c33dbdd6b7d670e3e369ba9978f13f616fc2c3c",
+    "firmware_cycles": 4614,
+    "netmap": "b757a3e47ca33cf70e32dbb7e2c2fed04d2fa2b9feb54d43d5b2e43ad96652f4",
+    "output_bits": 1598,
+    "outputs": 159,
+    "project": "4d778167e469f21b36983cd838a3586193ebef7a09ce523f6c7dcdfed4fa4f24",
+    "rom": "a683ae4adea483f2dc562d3a324e34b2483a8a00d57c05321a330751b2744c0a",
+    "scan_cycles": 256,
+    "vectors": "35efc3a297b16bdff0c8a9af175168ae7969a85e07290631e29e889ff6c13b37"
+  },
+  "mode": "handoff",
+  "profile": "retry",
+  "targets": {
+    "gates": {
+      "cost": {
+        "export": {
+          "bytes": 14920091,
+          "ns": 113252814,
+          "peak_kib": 36616,
+          "sha256": "683d853feaf42f8602ca98fb9db75db02a38286c87cbc07ce4e5127fb5383cc6"
+        },
+        "mapped_ns": 108301397523,
+        "original_ns": 93048961232,
+        "yosys_ns": 59195477833,
+        "yosys_peak_kib": 326984
+      },
+      "logic": {
+        "combinational": 21406,
+        "depth": 96,
+        "kinds": {
+          "$_AND_": 1871,
+          "$_DFFE_PP_": 8192,
+          "$_MUX_": 16275,
+          "$_NOT_": 512,
+          "$_OR_": 1787,
+          "$_SDFFE_PP0P_": 2946,
+          "$_SDFFE_PP1P_": 2,
+          "$_SDFF_PP0_": 75,
+          "$_XOR_": 961,
+          "$scopeinfo": 18
+        },
+        "metadata": 18,
+        "path": {
+          "end": "cache.d1.modified.D",
+          "gates": {
+            "$_AND_": 16,
+            "$_MUX_": 52,
+            "$_NOT_": 6,
+            "$_OR_": 19,
+            "$_XOR_": 3
+          },
+          "start": "cpu.size[1].Q"
+        }
+      },
+      "mapped": {
+        "cells": 32621,
+        "flops": 11215
+      },
+      "raw": {
+        "boot": {
+          "constant_words": 256,
+          "initial_sha256": "a683ae4adea483f2dc562d3a324e34b2483a8a00d57c05321a330751b2744c0a"
+        },
+        "children": 18,
+        "definitions": 16,
+        "shared": {
+          "data_flops": 8192,
+          "initial_sha256": "806ee708cd4a13ca4a3a19fdc79c1461ec3db2065bc01c6b90a98fe1e75c46dd"
+        }
+      }
+    },
+    "rtlil": {
+      "cost": {
+        "export": {
+          "bytes": 675926,
+          "ns": 21457470,
+          "peak_kib": 8496,
+          "sha256": "21955016cc1a299b0d01b8091e098c3d652b0035849530f4f93ab19f6401d5ab"
+        },
+        "mapped_ns": 90090130391,
+        "original_ns": 1604337234,
+        "yosys_ns": 12981173329,
+        "yosys_peak_kib": 134648
+      },
+      "logic": {
+        "combinational": 22868,
+        "depth": 85,
+        "kinds": {
+          "$_AND_": 3401,
+          "$_DFFE_PP_": 8192,
+          "$_MUX_": 16065,
+          "$_NOT_": 723,
+          "$_OR_": 1772,
+          "$_SDFFE_PP0P_": 2946,
+          "$_SDFFE_PP1P_": 2,
+          "$_SDFF_PP0_": 75,
+          "$_XOR_": 907,
+          "$scopeinfo": 18
+        },
+        "metadata": 18,
+        "path": {
+          "end": "bridge.rejected.D",
+          "gates": {
+            "$_AND_": 18,
+            "$_MUX_": 37,
+            "$_NOT_": 12,
+            "$_OR_": 17,
+            "$_XOR_": 1
+          },
+          "start": "cpu.size[1].Q"
+        }
+      },
+      "mapped": {
+        "cells": 34083,
+        "flops": 11215
+      },
+      "raw": {
+        "boot": {
+          "depth": 256,
+          "initial_sha256": "a683ae4adea483f2dc562d3a324e34b2483a8a00d57c05321a330751b2744c0a",
+          "reads": 1,
+          "width": 32,
+          "writes": 0
+        },
+        "children": 18,
+        "definitions": 16,
+        "shared": {
+          "depth": 256,
+          "initial_sha256": "806ee708cd4a13ca4a3a19fdc79c1461ec3db2065bc01c6b90a98fe1e75c46dd",
+          "reads": 1,
+          "width": 32,
+          "writes": 1
+        }
+      }
+    },
+    "sv": {
+      "cost": {
+        "export": {
+          "bytes": 127556,
+          "ns": 16492074,
+          "peak_kib": 7684,
+          "sha256": "61d5133752a5965473dcbcd91298f78195a75636a66832d7a5431daa98e874f0"
+        },
+        "mapped_ns": 96901600937,
+        "original_ns": 1660146628,
+        "yosys_ns": 22473048081,
+        "yosys_peak_kib": 145740
+      },
+      "logic": {
+        "combinational": 22962,
+        "depth": 85,
+        "kinds": {
+          "$_AND_": 3427,
+          "$_DFFE_PP_": 8192,
+          "$_DFF_P_": 15,
+          "$_MUX_": 16030,
+          "$_NOT_": 742,
+          "$_OR_": 1856,
+          "$_SDFFE_PP0P_": 2942,
+          "$_SDFFE_PP1P_": 2,
+          "$_SDFF_PP0_": 72,
+          "$_XOR_": 907,
+          "$scopeinfo": 18
+        },
+        "metadata": 18,
+        "path": {
+          "end": "bridge.rejected.D",
+          "gates": {
+            "$_AND_": 18,
+            "$_MUX_": 37,
+            "$_NOT_": 12,
+            "$_OR_": 17,
+            "$_XOR_": 1
+          },
+          "start": "cpu.size[1].Q"
+        }
+      },
+      "mapped": {
+        "cells": 34185,
+        "flops": 11223
+      },
+      "raw": {
+        "boot": {
+          "depth": 256,
+          "initial_sha256": "a683ae4adea483f2dc562d3a324e34b2483a8a00d57c05321a330751b2744c0a",
+          "reads": 1,
+          "width": 32,
+          "writes": 0
+        },
+        "children": 18,
+        "definitions": 16,
+        "shared": {
+          "depth": 256,
+          "initial_sha256": "806ee708cd4a13ca4a3a19fdc79c1461ec3db2065bc01c6b90a98fe1e75c46dd",
+          "reads": 1,
+          "width": 32,
+          "writes": 1
+        }
+      }
+    },
+    "v": {
+      "cost": {
+        "export": {
+          "bytes": 150433,
+          "ns": 15828709,
+          "peak_kib": 7720,
+          "sha256": "0ea448f9b16e0bba112b061e9aaf9dd41aeed3603035416295692c0137fcec8a"
+        },
+        "mapped_ns": 101399321745,
+        "original_ns": 1601429638,
+        "yosys_ns": 20845335549,
+        "yosys_peak_kib": 146984
+      },
+      "logic": {
+        "combinational": 22962,
+        "depth": 85,
+        "kinds": {
+          "$_AND_": 3427,
+          "$_DFFE_PP_": 8192,
+          "$_DFF_P_": 15,
+          "$_MUX_": 16030,
+          "$_NOT_": 742,
+          "$_OR_": 1856,
+          "$_SDFFE_PP0P_": 2942,
+          "$_SDFFE_PP1P_": 2,
+          "$_SDFF_PP0_": 72,
+          "$_XOR_": 907,
+          "$scopeinfo": 18
+        },
+        "metadata": 18,
+        "path": {
+          "end": "bridge.rejected.D",
+          "gates": {
+            "$_AND_": 18,
+            "$_MUX_": 37,
+            "$_NOT_": 12,
+            "$_OR_": 17,
+            "$_XOR_": 1
+          },
+          "start": "cpu.size[1].Q"
+        }
+      },
+      "mapped": {
+        "cells": 34185,
+        "flops": 11223
+      },
+      "raw": {
+        "boot": {
+          "depth": 256,
+          "initial_sha256": "a683ae4adea483f2dc562d3a324e34b2483a8a00d57c05321a330751b2744c0a",
+          "reads": 1,
+          "width": 32,
+          "writes": 0
+        },
+        "children": 18,
+        "definitions": 16,
+        "shared": {
+          "depth": 256,
+          "initial_sha256": "806ee708cd4a13ca4a3a19fdc79c1461ec3db2065bc01c6b90a98fe1e75c46dd",
+          "reads": 1,
+          "width": 32,
+          "writes": 1
+        }
+      }
+    }
+  },
+  "tools": {
+    "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "version": "xdl 0.6.0",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
