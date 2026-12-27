@@ -1,0 +1,11 @@
+module Step[W: pos = 8](
+    in clk: clock, in rst: bit, in load: bit, in data_in: uint[W],
+    in advance: bit, in fast: bit, out q: uint[W]
+) where W >= 8 {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[W] = 0
+        let delta = fast ? (count & 0) +% 131 : (count & 0) +% 7
+        next count = load ? data_in : advance ? count +% delta : count
+        drive q = count
+    }
+}

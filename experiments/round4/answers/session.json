@@ -1,0 +1,34 @@
+{
+  "width-old": {
+    "start_ns": 1798366130678255546,
+    "end_ns": 1798366138616031085,
+    "elapsed_ms": 7937,
+    "other_edits": 0,
+    "library_unchanged": null,
+    "compiler_sha256": "48fa201e813cae2fc8acc56f19ac61ed9b3bf565d75f0514612168c06ee99a4f"
+  },
+  "queue-lib": {
+    "start_ns": 1798366128119395020,
+    "end_ns": 1798366138703751002,
+    "elapsed_ms": 10584,
+    "other_edits": 0,
+    "library_unchanged": true,
+    "compiler_sha256": "cce72bd5286352fd3922ad46910e91ba504b914b16751c460dfbcd4bfd4ce1dc"
+  },
+  "queue-old": {
+    "start_ns": 1798366132915617210,
+    "end_ns": 1798366144359912868,
+    "elapsed_ms": 11444,
+    "other_edits": 0,
+    "library_unchanged": null,
+    "compiler_sha256": "cce72bd5286352fd3922ad46910e91ba504b914b16751c460dfbcd4bfd4ce1dc"
+  },
+  "width-local": {
+    "start_ns": 1798366165051888320,
+    "end_ns": 1798366172836192103,
+    "elapsed_ms": 7784,
+    "other_edits": 0,
+    "library_unchanged": null,
+    "compiler_sha256": "48fa201e813cae2fc8acc56f19ac61ed9b3bf565d75f0514612168c06ee99a4f"
+  }
+}

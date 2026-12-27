@@ -1,0 +1,14 @@
+module Chain[W: pos = 8](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W]
+) where W <= 16 {
+    sync rising(clk) reset high(rst) {
+        inst s0 = Stored[W = W](clk = clk, rst = rst, valid_in = valid_in, data_in = data_in, ready_out = s1.ready_in)
+        inst s1 = Stored[W = W + 0](clk = clk, rst = rst, valid_in = s0.valid_out, data_in = s0.data_out, ready_out = s2.ready_in)
+        inst s2 = Stored[W = W](clk = clk, rst = rst, valid_in = s1.valid_out, data_in = s1.data_out, ready_out = s3.ready_in)
+        inst s3 = Stored[W = W](clk = clk, rst = rst, valid_in = s2.valid_out, data_in = s2.data_out, ready_out = ready_out)
+        drive ready_in = s0.ready_in
+        drive valid_out = s3.valid_out
+        drive data_out = s3.valid_out ? s3.data_out : 0
+    }
+}
