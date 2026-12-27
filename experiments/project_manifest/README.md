@@ -34,4 +34,39 @@ python3 -m experiments.project_manifest experiments/project_manifest/pipe/xdl.to
 
 所有文件相对清单所在目录解析，可引用相邻目录。只对可信工程使用。读取声明文件的实际内容，按共同目录结构复制到临时目录。没有文件名通配或目录扫描，相同解析路径重复声明会报错。仅声明库却未被顶层引用时，仍记录库内容，只有实际展开的特化进入 `hierarchy`。
 
-输出为 JSON。每个输入的 SHA-256 见 `inputs.sha256`。规范化后的文件名、内容摘要与对应配置按硬件、约束、测试三部分进入 `inputs.digests`。这三个值仅描述各类输入，具体重建范围需由增量会话另行验证。完整重放还记录编译器版本与文件摘要、IR 和 L0 时序报告摘要、主钟、实例依赖、每条测试的拍数和输出摘要。退出成功且状态为 `passed` 要求所有测试逐拍比对及末尾检查计数通过。命令失败时保留首条诊断并非零退出。器件、工具包和原语选择留到 9a。
+输出为 JSON。每个输入的 SHA-256 见 `inputs.sha256`。规范化后的文件名、内容摘要与对应配置按硬件、约束、测试三部分进入 `inputs.digests`。这三个值仅描述各类输入，具体重建范围需由增量会话另行验证。完整重放还记录编译器版本与文件摘要、IR 和 L0 时序报告摘要、主钟、实例依赖、每条测试的拍数和输出摘要。退出成功且状态为 `passed` 要求所有测试逐拍比对及末尾检查计数通过。命令失败时保留首条诊断并非零退出。器件、原语和工具选择从 [9a](../../docs/stage-9a.md) 开始接入。
+
+## 可选目标包
+
+原有清单可增加以下三项。路径相对清单，必须同时指定。无该表时保持原有接口。
+
+```toml
+[target]
+device = "device.toml"
+primitive = "cell.toml"
+toolchain = "tools.toml"
+```
+
+各包采用相同的声明方式。所有文件路径相对于各自包。下面是一个例子。
+
+```toml
+schema = 1
+kind = "primitive"
+name = "demo-cells"
+version = "1.0.0"
+libs = ["model"]
+
+[files]
+model = "Buffer.xdl"
+
+[requires]
+common = { path = "common.toml", version = "1.2.0" }
+
+[config]
+cell = "BUF"
+```
+
+- `kind` 对应目标角色，依赖包也可以是 `support`。每个包名只允许对应同一份文件。`[requires]` 按名称和三段数字版本精确匹配，不下载、不自动升级、不扫描目录。
+- `libs` 是 `[files]` 中声明的 XDL 文件键，解析后并入工程 `--lib`。其余文件不会自动执行。可选的 `[config]` 内容必须能表示为 JSON。具体参数、可用工具与外部资源的兼容性由调用方校验。
+- `--inputs` 报告 `inputs.target`，含三个入口及全部包、依赖、配置和文件 SHA-256。三个目标摘要分别覆盖各自入口可达的包。换行为模型同时影响硬件输入。改包注释也会改变包摘要。只使用可搬移的可信本地文件，复制后再解析一次，拒绝依赖不一致的快照。
+- Python 入口为 `from experiments.project_manifest.targets import resolve`，调用 `t = resolve(manifest_path)` 读取选择，`t.primitive.config` 为参数表，`t.primitive.files` 为文件键到绝对路径的字典。`t.lock()` 返回本次解析冻结的相对路径记录。编辑后重新解析。清单重放只执行明确传入的 XDL 编译器，其他工具由对应实验另行启动。

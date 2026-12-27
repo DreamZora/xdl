@@ -10,6 +10,8 @@ import sys
 from tempfile import TemporaryDirectory
 import tomllib
 
+from .targets import ROLES, closure, resolve
+
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"))
@@ -24,7 +26,7 @@ def snapshot(manifest, directory):
     manifest = manifest.resolve(strict=True)
     base = manifest.parent
     data = tomllib.loads(manifest.read_text(encoding="utf-8"))
-    unknown = data.keys() - {"version", "top", "source", "libs", "timing", "params", "tests"}
+    unknown = data.keys() - {"version", "top", "source", "libs", "timing", "params", "tests", "target"}
     if unknown:
         raise ValueError(f"unknown fields {sorted(unknown)}")
     if type(data.get("version")) is not int or data["version"] != 1:
@@ -68,6 +70,16 @@ def snapshot(manifest, directory):
     timing = paths("timing", ".xdlt")
     vectors = {name: select(file, ".jsonl") for name, file in sorted(tests.items())}
 
+    target = resolve(manifest, data) if "target" in data else None
+    if target:
+        lock = target.lock()
+        for package in target.packages.values():
+            libs.extend(select(os.path.relpath(path, base), ".xdl") for path in package.libs)
+        libs.sort()
+        for package in target.packages.values():
+            for path in [package.path, *package.files.values()]:
+                files.setdefault(os.path.relpath(path, base), path)
+
     root = Path(os.path.commonpath([base, *files.values()]))
     work = directory / base.relative_to(root)
     work.mkdir(parents=True, exist_ok=True)
@@ -86,6 +98,13 @@ def snapshot(manifest, directory):
         timing=digest([(name, hashes[name]) for name in timing]),
         tests=digest([(name, path, hashes[path]) for name, path in vectors.items()]),
     )
+    if target:
+        copied = work / manifest.name
+        copied.write_bytes(manifest.read_bytes())
+        if tomllib.loads(copied.read_text(encoding="utf-8")) != data or resolve(copied).lock() != lock:
+            raise ValueError(f"{manifest}: changed or non-relocatable package inputs")
+        inputs["target"] = lock
+        inputs["digests"].update({role: digest(closure(lock, role)) for role in ROLES})
     return work, inputs
 
 
