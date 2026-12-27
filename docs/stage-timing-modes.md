@@ -11,3 +11,35 @@
 5. 实际试错角、错模式和仅一场景丢失单项约束。另查漏掉最危险的两个场景却仍有完整的起止对集合、同数量场景重复、移用其他模式或另一份网表的报告、未完成输出。覆盖和裕量分开判定，拒绝同数量、不同身份。原始证据和复测入口置于独立目录。
 
 本试验只验证 L2 理想时钟下的指定路径、模式和角。未提取寄生，未处理模式切换时序、逻辑状态互斥、时钟树、片上变化、锁存借时或物理签核。两种实现和每种查询方法都不能扩大独立工程数。
+
+## 实测与复现
+
+**探针复现了两类真实违例和三类只看汇总就会漏掉的错误。** [运行命令](../experiments/constraints/modes/README.md)保留独立进程和原生多角两条路径。这里使用 OpenSTA 2.0.17，将每个模式置于独立进程，联合结果由工程层按逻辑对象合并。原生多角同进程并不等于工具同时持有两种模式的全部约束。此为 P2 研究证据，不改变默认能力。
+
+### 同一实现的六个场景
+
+[高速模式](../experiments/constraints/modes/evidence/speed.sdc)选原版 `p1.xdlt` 与 `ports.xdlt`。[外设模式](../experiments/constraints/modes/evidence/peripheral.sdc)选 `p10.xdlt` 和[另一份端口合同](../experiments/constraints/modes/peripheral.xdlt)。输出最小延迟为负时，工具从捕获参考减去这个负值，外设要求因此从 0.05 ns 移到 0.20 ns。输入转换时间 0.1 ns，输出负载 0.05 pF。每张网表对所有模式和角复用同一组逻辑位到物理引脚的绑定。
+
+| 模式 | 工艺角 | 最小裕量 ns | 最大裕量 ns | 每份网表违例 |
+| --- | --- | ---: | ---: | --- |
+| 高速 | 快 | +0.127701 | +0.386134 | 无 |
+| 高速 | 典型 | +0.164045 | +0.073383 | 无 |
+| 高速 | 慢 | +0.187212 | −0.466097 | 最大 16 对 |
+| 外设 | 快 | −0.022299 | +9.386134 | 最小 5 对 |
+| 外设 | 典型 | +0.062703 | +9.073384 | 无 |
+| 外设 | 慢 | +0.187212 | +8.533904 | 无 |
+
+每条实现 492/492 项，两路逐项到达、要求与裕量均相同。另有 246 项控制组全部满足。每个模式的 246 项独立进程结果均与原生三角加载、反序加载一致。时间表以 fs 整数保存，取自六位小数 ns 报告。[Verilog 全表](../experiments/constraints/modes/evidence/v/views.tsv)、[直接 RTLIL 全表](../experiments/constraints/modes/evidence/rtlil/views.tsv)保留每项的原始到达、要求与裕量。[逐对最差表](../experiments/constraints/modes/evidence/v/worst.tsv)有 82 项，其中 36 项在两种模式下并列。
+
+- 高速慢角从 [left 第 0 位](../examples/stage10/PipeAdd.xdl#L8)到 [total 第 4 位](../examples/stage10/PipeAdd.xdl#L10)，到达 1.229930 ns，要求 0.763833 ns。[Verilog](../experiments/constraints/modes/evidence/v/speed.txt) 引脚为 `g33/Q → g32/D`，[RTLIL](../experiments/constraints/modes/evidence/rtlil/speed.txt) 为 `g32/Q → g44/D`。
+- 外设快角各位 `total → sum` 并列，到达 0.177701 ns，保持要求 0.200000 ns。[Verilog 第 0 位](../experiments/constraints/modes/evidence/v/peripheral.txt)从 `g41/Q` 发出，[RTLIL 第 0 位](../experiments/constraints/modes/evidence/rtlil/peripheral.txt)从 `g40/Q` 发出。两份网表的枚举名不能互换。
+
+### 如何漏掉真实违例
+
+1. **只看最差。** 不给 `-corner` 时，每个模式的 82 个结果来自快角 41 项、慢角 41 项，典型角没有一项入选。实际交换快、慢两个库的角标签后，82 个最差裕量仍逐个相同。高速的 16 对被误记到快角，外设的 5 对误记到慢角。独立单角逐对复核才发现归因反转。库文件集合相同无法证明绑定正确。
+2. **只看并集。** 丢掉高速慢角和外设快角，剩余 328 项全满足，最差仍有 +0.062703 ns。合并后仍能找到全部 82 个起止对和检查种类，却漏了 164 个场景检查，恰好掩盖所有违例。复制两份典型角凑满 492 项，同样被拒绝。
+3. **只看时钟。** 外设快角误用控制组 SDC，时钟仍是 10 ns，82 项都存在，5 位违例全部消失。单独删除 `sum[4]` 的最小输出预算时，工具无告警，81 项可见，最大检查仍在。检查器按位报告缺失的 `total[4] → sum[4]` 最小检查。换模式旧报告、跨网表报告和截断报告也被拒绝。
+
+[记录](../experiments/constraints/modes/evidence/report.json)含每种实现 17 个实际 STA 进程的输入身份和输出摘要。[外部耗时](../experiments/constraints/modes/times.json)为一次复测，映射及 Icarus 检查两路分别约 0.551、0.695 秒，OpenSTA 各 17 次合计约 8.994、11.986 秒。未做配对性能试验，不能据此给出速度排名。
+
+后续若评估正式接口，至少需要保留模式文件、具体角到库内容的对应、实现摘要、端点角色与逐项检查身份。仅把各角报告串在一起、只保存一种最差角或只看全局最差值都会损失证据。P1 各项能否组合使用仍需另行验证。
