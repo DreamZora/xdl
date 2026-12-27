@@ -1,0 +1,4 @@
+module SelectByte(in word: uint[32], in index: uint[2], out selected: uint[8]) {
+    let half = bit_at(index, 1) ? slice(word, 31, 16) : slice(word, 15, 0)
+    drive selected = bit_at(index, 0) ? slice(half, 15, 8) : slice(half, 7, 0)
+}

@@ -1,0 +1,6 @@
+module Place(in code: uint[2], in pos_in: uint[2], in value: uint[32], out word: uint[32]) {
+    let portion = code == 0 ? value & 255 : code == 1 ? value & 65535 : value
+    let zeros = value & 0
+    let stage = bit_at(pos_in, 0) ? cat(slice(portion, 23, 0), slice(zeros, 7, 0)) : portion
+    drive word = bit_at(pos_in, 1) ? cat(slice(stage, 15, 0), slice(zeros, 15, 0)) : stage
+}

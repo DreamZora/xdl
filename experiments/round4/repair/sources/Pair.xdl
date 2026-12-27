@@ -1,0 +1,16 @@
+module Pair(in clk: clock, in rst: bit, in addr_valid: bit, in addr_in: uint[8],
+    in data_valid: bit, in data_in: uint[16], in sink_ready: bit,
+    out addr_ready: bit, out data_ready: bit, out offer: bit,
+    out addr_out: uint[8], out data_out: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        inst aw = Slot[W=8](clk=clk, rst=rst, valid_in=addr_valid, value=addr_in, take=merge.take)
+        inst w = Slot[W=16](clk=clk, rst=rst, valid_in=data_valid, value=data_in, take=merge.take)
+        inst merge = Join(a_ok=aw.full, d_ok=w.full, addr=aw.payload, data=w.payload, ready=sink_ready)
+        drive addr_ready = aw.ready_in
+        drive data_ready = w.ready_in
+        drive offer = merge.offer
+        drive addr_out = merge.address
+        drive data_out = merge.word
+    }
+}
