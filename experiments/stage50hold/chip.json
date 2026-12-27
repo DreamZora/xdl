@@ -1,0 +1,296 @@
+{
+  "cases": {
+    "Ledger_A10_B6/current": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 53,
+        "SB_LUT4": 383
+      },
+      "cycles": 299,
+      "flops": 53,
+      "mapped": "1e21877567b394bc9f710f62caa56972f3d5d08f9bb1e5212fcba60561407d1a",
+      "netlist": "90c3fadaa0cea817928ef695cf24fb6ec5c9a5357dbf94934c5d8c54d5b06076",
+      "observations": 597,
+      "stimulus": "92670c92ec2fc6fac1e3686ac0abc6de1b75502b12a3ff1bd596bee578e05c72",
+      "vectors": "ea3195d73e42110deff6d11260aaeaf1b502122032342116ec55960d511ead00"
+    },
+    "Ledger_A10_B6/library": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 53,
+        "SB_LUT4": 426
+      },
+      "cycles": 299,
+      "flops": 53,
+      "mapped": "5ec7b811ef761d16e238de52c2a95b99dcc205f7ac65b7fc72954d607a0bbae0",
+      "netlist": "531ae2e48b2894170ac609496a98bb70b4065b51fa72468f5aa4efc13a706b4d",
+      "observations": 597,
+      "stimulus": "92670c92ec2fc6fac1e3686ac0abc6de1b75502b12a3ff1bd596bee578e05c72",
+      "vectors": "ea3195d73e42110deff6d11260aaeaf1b502122032342116ec55960d511ead00"
+    },
+    "Ledger_A10_B6/previous": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 53,
+        "SB_LUT4": 389
+      },
+      "cycles": 299,
+      "flops": 53,
+      "mapped": "54a384369f653d3c362b640b5542496783820e97adeac6a7e88f36aa42988f0c",
+      "netlist": "97919c6c0d6d85b4a45823070df4347feeed58ba471cdabf6497da3b3abf5947",
+      "observations": 597,
+      "stimulus": "92670c92ec2fc6fac1e3686ac0abc6de1b75502b12a3ff1bd596bee578e05c72",
+      "vectors": "ea3195d73e42110deff6d11260aaeaf1b502122032342116ec55960d511ead00"
+    },
+    "Ledger_A10_B6/word": {
+      "cells": {
+        "SB_CARRY": 36,
+        "SB_DFFESR": 53,
+        "SB_LUT4": 370
+      },
+      "cycles": 299,
+      "flops": 53,
+      "mapped": "36562cf3a689a77e0586232ce9f397629c1916dabb975b064e17c4193daa4464",
+      "netlist": "389087d5ed5a8543b942f230cc30fa83940c52d6d917ac99337fb9a91b69d0e7",
+      "observations": 597,
+      "stimulus": "92670c92ec2fc6fac1e3686ac0abc6de1b75502b12a3ff1bd596bee578e05c72",
+      "vectors": "ea3195d73e42110deff6d11260aaeaf1b502122032342116ec55960d511ead00"
+    },
+    "Ledger_A13_B9/current": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 71,
+        "SB_LUT4": 736
+      },
+      "cycles": 299,
+      "flops": 71,
+      "mapped": "0edd13f3628ba707b1a1f779ef53e563bd85f06094aa9c8ac85ca60219765dfb",
+      "netlist": "61108196ddeeeb6e48d69eb70252f5d242bebb344700e9567f9bcad4dd0a83bc",
+      "observations": 597,
+      "stimulus": "7f210f1edc152fdb7e78ee66efa27d82db412d6c6be2602b55ad04e7e971c764",
+      "vectors": "08f4e1b4bed0d251042dbbc8327a99259089c47f3c4932b325866e5816c20cd4"
+    },
+    "Ledger_A13_B9/library": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 71,
+        "SB_LUT4": 789
+      },
+      "cycles": 299,
+      "flops": 71,
+      "mapped": "e1c7337a21dbddb4c09fab9c711cf89642ef370a32c920552fd1f38470467c70",
+      "netlist": "31ae484685161fdab5ac0521773f60a5fc7213a44b5188291d04b97fd5eb16e0",
+      "observations": 597,
+      "stimulus": "7f210f1edc152fdb7e78ee66efa27d82db412d6c6be2602b55ad04e7e971c764",
+      "vectors": "08f4e1b4bed0d251042dbbc8327a99259089c47f3c4932b325866e5816c20cd4"
+    },
+    "Ledger_A13_B9/previous": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 71,
+        "SB_LUT4": 702
+      },
+      "cycles": 299,
+      "flops": 71,
+      "mapped": "6ffac59148837e9763d54e22f59c0159d6ce5c0c48adcb46bb111ed943cc8042",
+      "netlist": "e95610eca638d49542f10e70c8c66065e0ff544e53565c7fd6523f9d21855361",
+      "observations": 597,
+      "stimulus": "7f210f1edc152fdb7e78ee66efa27d82db412d6c6be2602b55ad04e7e971c764",
+      "vectors": "08f4e1b4bed0d251042dbbc8327a99259089c47f3c4932b325866e5816c20cd4"
+    },
+    "Ledger_A13_B9/word": {
+      "cells": {
+        "SB_CARRY": 52,
+        "SB_DFFESR": 71,
+        "SB_LUT4": 710
+      },
+      "cycles": 299,
+      "flops": 71,
+      "mapped": "50439c6bef5cb84736e86facdc96e8ec5001bb84079d4410ac58edfe8f599432",
+      "netlist": "7a61583e3a55d1665a17e631308e5856e666002f574534fc655ef91168efe510",
+      "observations": 597,
+      "stimulus": "7f210f1edc152fdb7e78ee66efa27d82db412d6c6be2602b55ad04e7e971c764",
+      "vectors": "08f4e1b4bed0d251042dbbc8327a99259089c47f3c4932b325866e5816c20cd4"
+    },
+    "Ledger_A1_B4/current": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 19,
+        "SB_LUT4": 48
+      },
+      "cycles": 316,
+      "flops": 19,
+      "mapped": "44e23011104e5590add11713325fbacca7c165a8bb9d37c303609acf83aa609d",
+      "netlist": "5102bfcf691bdca386afe9f03d641e708ab3323b6f6a0dc0f77f78919532ff88",
+      "observations": 631,
+      "stimulus": "c346c4a12b7fdca7c1e2a7e940bd21930d66865d31a3da686eb2a45375ec6501",
+      "vectors": "510bbd725968c740e24b594bd49d62295d8e0b24292f60879d3fd26457a11953"
+    },
+    "Ledger_A1_B4/library": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 20,
+        "SB_LUT4": 52
+      },
+      "cycles": 316,
+      "flops": 20,
+      "mapped": "4be5933d46e426f92d8ab156d2cecb9f04f62332780146bb73e8abfaa1e92c88",
+      "netlist": "36b9da4d7ff5b81478270aa478939b5dc776b39d42a4d3afec86852910674e75",
+      "observations": 631,
+      "stimulus": "c346c4a12b7fdca7c1e2a7e940bd21930d66865d31a3da686eb2a45375ec6501",
+      "vectors": "510bbd725968c740e24b594bd49d62295d8e0b24292f60879d3fd26457a11953"
+    },
+    "Ledger_A1_B4/previous": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 19,
+        "SB_LUT4": 48
+      },
+      "cycles": 316,
+      "flops": 19,
+      "mapped": "44e23011104e5590add11713325fbacca7c165a8bb9d37c303609acf83aa609d",
+      "netlist": "8fa5118a5a0511fb3315a4336522fd3e8b00adae2c861d83a98db927197476d1",
+      "observations": 631,
+      "stimulus": "c346c4a12b7fdca7c1e2a7e940bd21930d66865d31a3da686eb2a45375ec6501",
+      "vectors": "510bbd725968c740e24b594bd49d62295d8e0b24292f60879d3fd26457a11953"
+    },
+    "Ledger_A1_B4/word": {
+      "cells": {
+        "SB_CARRY": 8,
+        "SB_DFFESR": 19,
+        "SB_LUT4": 44
+      },
+      "cycles": 316,
+      "flops": 19,
+      "mapped": "db6691c41fad89b66b441cb847158617e5daa12b66d36507aafa443eeb27147a",
+      "netlist": "d17c707cdf7d3ff2b072ad4f4b58b14a626700f0aee46b26bbaeceb0107e400c",
+      "observations": 631,
+      "stimulus": "c346c4a12b7fdca7c1e2a7e940bd21930d66865d31a3da686eb2a45375ec6501",
+      "vectors": "510bbd725968c740e24b594bd49d62295d8e0b24292f60879d3fd26457a11953"
+    },
+    "Ledger_A3_B2/current": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 20,
+        "SB_LUT4": 59
+      },
+      "cycles": 326,
+      "flops": 20,
+      "mapped": "c6f73d208cd8ada3330cbe5d5793e09a10a365bf1c752ffc20b8fd20ee6fea67",
+      "netlist": "bc54d807c207f5b1c6f298e34c7ed2e0f999a05f815cbf0a56a72a7639584f7d",
+      "observations": 651,
+      "stimulus": "0c375681b073ea7bb430d08146adacfa2ff3c4ae13759d1a1f60a4159325d0c0",
+      "vectors": "5781d679c353ff9180a494f41663a40da5d7ed5bd3651f9e3c108560ce381837"
+    },
+    "Ledger_A3_B2/library": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 20,
+        "SB_LUT4": 59
+      },
+      "cycles": 326,
+      "flops": 20,
+      "mapped": "0de01e297b5913919c6989f8255e9c5c931d19f426b3098b69f5fe4b5822e679",
+      "netlist": "6ae60938b68eca30616e9c191ea393b9d1b0143bc5726e091e415fb590fee3af",
+      "observations": 651,
+      "stimulus": "0c375681b073ea7bb430d08146adacfa2ff3c4ae13759d1a1f60a4159325d0c0",
+      "vectors": "5781d679c353ff9180a494f41663a40da5d7ed5bd3651f9e3c108560ce381837"
+    },
+    "Ledger_A3_B2/previous": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 20,
+        "SB_LUT4": 59
+      },
+      "cycles": 326,
+      "flops": 20,
+      "mapped": "257c3b083caf79db5924e44f5484d3269b0a68acc2f0fc87f1f6b916cfa477dc",
+      "netlist": "58111a89a0fb6159935db78539a3d7f26ed4116e39e1384136f8daadf65c2465",
+      "observations": 651,
+      "stimulus": "0c375681b073ea7bb430d08146adacfa2ff3c4ae13759d1a1f60a4159325d0c0",
+      "vectors": "5781d679c353ff9180a494f41663a40da5d7ed5bd3651f9e3c108560ce381837"
+    },
+    "Ledger_A3_B2/word": {
+      "cells": {
+        "SB_CARRY": 9,
+        "SB_DFFESR": 20,
+        "SB_LUT4": 51
+      },
+      "cycles": 326,
+      "flops": 20,
+      "mapped": "bd65638b1049271e296d83d744990e11ba0e62d1ae94ab54f79269ad2f3389a2",
+      "netlist": "9c5f25a3d38f0f509d52e7c89fb195f97b696bb219486858062bb7717c47b956",
+      "observations": 651,
+      "stimulus": "0c375681b073ea7bb430d08146adacfa2ff3c4ae13759d1a1f60a4159325d0c0",
+      "vectors": "5781d679c353ff9180a494f41663a40da5d7ed5bd3651f9e3c108560ce381837"
+    },
+    "Ledger_A5_B7/current": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 41,
+        "SB_LUT4": 237
+      },
+      "cycles": 4395,
+      "flops": 41,
+      "mapped": "233dbe43e96f805c767dd6f9d6fc0dffccaf1d074239272414b3e9909e5dfe72",
+      "netlist": "ff464f08fca7be641659fef1026d95c2b57983221fec6f3f3f92d0987fdca72f",
+      "observations": 8789,
+      "stimulus": "44470191b92a08c3be3556b742800d091d2a7c718387ebc45d3b923213ab938e",
+      "vectors": "23252d71021bbd41cd8a7b46dd43b69a8115e269af50e9a5bea178a1ecbdd4c9"
+    },
+    "Ledger_A5_B7/library": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 41,
+        "SB_LUT4": 271
+      },
+      "cycles": 4395,
+      "flops": 41,
+      "mapped": "cc43283dbc845b0942f75aedd507c24a531affeea4a81003a2b3bada8e8f6da7",
+      "netlist": "e2eef20769f51e8c0820f24b7fae41f5ff6f988aae64e01945ff24dd1c510b12",
+      "observations": 8789,
+      "stimulus": "44470191b92a08c3be3556b742800d091d2a7c718387ebc45d3b923213ab938e",
+      "vectors": "23252d71021bbd41cd8a7b46dd43b69a8115e269af50e9a5bea178a1ecbdd4c9"
+    },
+    "Ledger_A5_B7/previous": {
+      "cells": {
+        "SB_CARRY": 0,
+        "SB_DFFESR": 41,
+        "SB_LUT4": 234
+      },
+      "cycles": 4395,
+      "flops": 41,
+      "mapped": "30512dc3c4b07d8ca5e6b7f6b8c45482c28974bf315627013479e54e3d383cab",
+      "netlist": "453d326bbfa69f6ac546a7a5fddc1ef1984099a1243d94c1b0e7de533420bc49",
+      "observations": 8789,
+      "stimulus": "44470191b92a08c3be3556b742800d091d2a7c718387ebc45d3b923213ab938e",
+      "vectors": "23252d71021bbd41cd8a7b46dd43b69a8115e269af50e9a5bea178a1ecbdd4c9"
+    },
+    "Ledger_A5_B7/word": {
+      "cells": {
+        "SB_CARRY": 25,
+        "SB_DFFESR": 41,
+        "SB_LUT4": 214
+      },
+      "cycles": 4395,
+      "flops": 41,
+      "mapped": "3ce3e50eebfdfb795a414cbfce8370d491060e684e0f82716a51fdac920fe89e",
+      "netlist": "ef5c1fb02753f333f5a06a57564ae9796e8ec0dea989dd679363b3ba38b13913",
+      "observations": 8789,
+      "stimulus": "44470191b92a08c3be3556b742800d091d2a7c718387ebc45d3b923213ab938e",
+      "vectors": "23252d71021bbd41cd8a7b46dd43b69a8115e269af50e9a5bea178a1ecbdd4c9"
+    }
+  },
+  "hashes": {
+    "compiler": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "old": "38b858a25f8e9233539a24e8fa89e12c7e3fa0ea56a50832b64e8678d2bb11e0",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "seal": "444bff68d0171240749f4c953ab2a7acf1585cf260657d10b138a51e18700d91",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
