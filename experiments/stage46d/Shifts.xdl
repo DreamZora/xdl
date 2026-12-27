@@ -1,0 +1,14 @@
+import std.math as M
+
+module Shifts[W: pos = 8, N: pos = 1](
+    in data_in: uint[W], in amount: uint[bits(W)], in arithmetic: bit,
+    out fixed_left: uint[W], out fixed_right: uint[W],
+    out left: uint[W], out right: uint[W]
+) {
+    inst fixed = M.XShiftBy[W = W, N = N](data_in = data_in, arithmetic = arithmetic)
+    inst barrel = M.XShift[W = W](data_in = data_in, amount = amount, arithmetic = arithmetic)
+    drive fixed_left = fixed.left
+    drive fixed_right = fixed.right
+    drive left = barrel.left
+    drive right = barrel.right
+}

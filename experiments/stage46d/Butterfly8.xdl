@@ -1,0 +1,24 @@
+import std.math as M
+import std.numeric as Q
+
+// Use the saturated outputs only when unscaled. Scaling needs the full
+// signed result, including the positive difference 255, before rounding.
+module Butterfly8(
+    in a: uint[8], in b: uint[8], in half: bit,
+    out plus: uint[8], out minus: uint[8], out clipped: bit
+) {
+    inst add_lane = M.XAddCarry(a = a, b = b, carry_in = 0)
+    inst sub_lane = M.XSubBorrow(a = a, b = b, borrow_in = 0)
+    let s = add_lane.sum
+    let d = sub_lane.difference
+    let wide_s = cat(bit_at(s, 7) ^ add_lane.overflow, s)
+    let wide_d = cat(bit_at(d, 7) ^ sub_lane.overflow, d)
+    inst avg = Q.XRoundEven[W = 9, F = 1](data_in = wide_s)
+    inst delta = Q.XRoundEven[W = 9, F = 1](data_in = wide_d)
+    inst bounded = Q.XNarrow[W = 9, N = 8](data_in = delta.rounded)
+
+    // The mean of two signed bytes always fits. A rounded half-difference may be +128.
+    drive plus = half ? slice(avg.rounded, 7, 0) : add_lane.signed_sat
+    drive minus = half ? bounded.saturated : sub_lane.signed_sat
+    drive clipped = half ? bounded.clipped : add_lane.overflow | sub_lane.overflow
+}

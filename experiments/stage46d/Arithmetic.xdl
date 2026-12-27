@@ -1,0 +1,31 @@
+import std.math as M
+
+module Arithmetic[W: pos = 8](
+    in a: uint[W], in b: uint[W], in extra: bit,
+    out sum: uint[W], out carry: bit, out add_overflow: bit,
+    out sum_u: uint[W], out sum_s: uint[W],
+    out difference: uint[W], out borrow: bit, out sub_overflow: bit,
+    out difference_u: uint[W], out difference_s: uint[W],
+    out less: bit, out minimum: uint[W], out maximum: uint[W],
+    out negative: bit, out magnitude: uint[W]
+) {
+    inst plus = M.XAddCarry[W = W](a = a, b = b, carry_in = extra)
+    inst minus = M.XSubBorrow[W = W](a = a, b = b, borrow_in = extra)
+    inst order = M.XSignedOrder[W = W](a = a, b = b)
+    inst absolute = M.XMagnitude[W = W](data_in = a)
+    drive sum = plus.sum
+    drive carry = plus.carry_out
+    drive add_overflow = plus.overflow
+    drive sum_u = plus.unsigned_sat
+    drive sum_s = plus.signed_sat
+    drive difference = minus.difference
+    drive borrow = minus.borrow_out
+    drive sub_overflow = minus.overflow
+    drive difference_u = minus.unsigned_sat
+    drive difference_s = minus.signed_sat
+    drive less = order.less
+    drive minimum = order.minimum
+    drive maximum = order.maximum
+    drive negative = absolute.negative
+    drive magnitude = absolute.magnitude
+}
