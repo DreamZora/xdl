@@ -29,6 +29,10 @@
             "stale": [
               "E_IO",
               "examples/imports/samples.xdl:3:23"
+            ],
+            "up_stale": [
+              "E_IO",
+              "examples/imports/samples.xdl:3:23"
             ]
           },
           "headers": 0,
@@ -60,6 +64,14 @@
             "stale": [
               "E_IO",
               "examples/imports/samples.xdl:3:23"
+            ],
+            "up_internal": [
+              "E_IO",
+              "examples/imports/samples/Clip.xdl:1:19"
+            ],
+            "up_stale": [
+              "E_IO",
+              "examples/imports/samples.xdl:3:23"
             ]
           },
           "headers": 5,
@@ -84,6 +96,10 @@
               "examples/imports/AudioMeter.xdl:11:22"
             ],
             "stale": [
+              "E_IO",
+              "examples/imports/samples.xdl:3:23"
+            ],
+            "up_stale": [
               "E_IO",
               "examples/imports/samples.xdl:3:23"
             ]
@@ -111,6 +127,10 @@
               "examples/imports/AudioMeter.xdl:11:22"
             ],
             "stale": [
+              "E_IO",
+              "examples/imports/samples.xdl:3:23"
+            ],
+            "up_stale": [
               "E_IO",
               "examples/imports/samples.xdl:3:23"
             ]
