@@ -1,0 +1,13 @@
+set_io clk 21
+set_io rst 112
+set_io valid_in 113
+set_io data_in[0] 114
+set_io data_in[1] 115
+set_io data_in[2] 116
+set_io data_in[3] 117
+set_io data_in[4] 118
+set_io data_in[5] 119
+set_io data_in[6] 120
+set_io data_in[7] 121
+set_io ready_in 88
+set_io tx 87
