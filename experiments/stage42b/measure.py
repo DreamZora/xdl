@@ -16,7 +16,7 @@ from ..stage39cost import ROUNDS
 from . import EVIDENCE, config
 from .__main__ import DEFAULTS
 from .project import Catalog, select
-from .switch import snapshot, switching
+from .switch import delivery, snapshot, switching
 
 
 def schedule(choices, rounds):
@@ -93,6 +93,7 @@ def main():
     (args.out / "checks.json").write_bytes(encoded(checks))
     print(len(checks["cases"]), "choices", len(checks["steps"]), "cache requests",
           checks["errors"], flush=True)
+    (args.out / "delivery.json").write_bytes(encoded(delivery(catalog, programs, args.out)))
     if not args.verify_only:
         result = measure(catalog, programs, args.out, checks["cases"], cache)
         result["checks_sha256"] = digest(args.out / "checks.json")

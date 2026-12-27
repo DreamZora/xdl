@@ -1,0 +1,16 @@
+{
+  "256/forward_il/edited/hx1k": {
+    "actual": "85864d065c03691f82752dcc21c828b949678746d7e0e10a512703e15a7e0779",
+    "diagnostic": "different file: ram.il",
+    "expected": "3c558128734f7de66753fa5af8320b94e212e63acd4a172ce257a051a3d723cc",
+    "inputs": "passed",
+    "restored": "rebuilt"
+  },
+  "256/forward_sv/edited/hx1k": {
+    "actual": "8c3b8e14b74f62e2282449a0a957d8477d370d15c87634dc9ed2788136f81687",
+    "diagnostic": "different file: ram.sv",
+    "expected": "0f3f1146fa342e24de31a2b174ec11bf8509d855265444ac824cdc325dfcf13e",
+    "inputs": "passed",
+    "restored": "rebuilt"
+  }
+}

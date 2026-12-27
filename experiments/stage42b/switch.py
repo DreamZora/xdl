@@ -7,7 +7,7 @@ from xdl_tools.project import ProjectError, build, digest, encoded
 
 from ..stage39b.shared import require
 from . import Choice, config, hexdigest
-from .project import select
+from .project import check, select
 
 
 def snapshot(path, result):
@@ -118,3 +118,33 @@ def switching(catalog, programs, cache, output):
     with TemporaryDirectory(dir=output) as tmp:
         errors = faults(Path(tmp), catalog, programs, refs, cache)
     return dict(cases=refs, steps=steps, errors=errors)
+
+
+def delivery(catalog, programs, output):
+    """Swap only the selected netlist. Project inputs and lock stay current."""
+
+    cases = {}
+    for variant in ("forward_sv", "forward_il"):
+        compiler = programs[config(variant)[0]]
+        choice = Choice(256, variant, "edited", "hx1k")
+        with TemporaryDirectory(dir=output) as tmp:
+            fresh, stale = Path(tmp) / "fresh", Path(tmp) / "stale"
+            select(catalog, replace(choice, image="original"), compiler, stale)
+            result, _ = select(catalog, choice, compiler, fresh)
+            file = fresh / result["file"]
+            clean = file.read_bytes()
+            file.write_bytes((stale / file.name).read_bytes())
+            require(clean != file.read_bytes(), "inactive image change")
+            before = digest(file)
+            root = build(fresh / "xdl.toml", compiler, locked=True)
+            require(root.report["units"]["@root"]["traces"]["readback"] == result["trace"],
+                    "unchanged input project failed")
+            reason = expect_error(f"different file: {file.name}",
+                                  lambda: check(catalog, choice, compiler, fresh))
+            require(before == digest(file), "check modified the supplied netlist")
+            file.write_bytes(clean)
+            restored, state = check(catalog, choice, compiler, fresh)
+            require(restored == result and state == "rebuilt", "wrong restored delivery")
+            cases[choice.name] = dict(actual=before, expected=digest(file), diagnostic=reason,
+                                      inputs=root.report["status"], restored=state)
+    return cases

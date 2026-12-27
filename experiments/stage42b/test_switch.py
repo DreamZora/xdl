@@ -65,3 +65,13 @@ class Switches(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no matching"):
             self.catalog.identify(Choice(8, "default_sv", "edited", "ecp5_nobram"),
                                   self.catalog.tools["compilers"]["default"])
+
+    def test_stale_artifacts_have_the_other_images_bytes(self):
+        delivery = json.loads((HERE / "delivery.json").read_bytes())
+        self.assertEqual(len(delivery), 2)
+        for fmt in ("sv", "il"):
+            name = f"256/forward_{fmt}/edited/hx1k"
+            self.assertEqual(delivery[name], dict(
+                actual=self.refs[name.replace("edited", "original")]["output"],
+                expected=self.refs[name]["output"],
+                diagnostic=f"different file: ram.{fmt}", inputs="passed", restored="rebuilt"))

@@ -7,7 +7,7 @@ import subprocess
 from xdl_tools.project import ProjectError
 
 from . import Choice, DEPTHS, EVIDENCE, IMAGES, TARGETS, VARIANTS, config
-from .project import Catalog, select
+from .project import Catalog, check, select
 
 
 DEFAULTS = dict(default=Path("target/release/xdl"), forward=Path("target/forward/release/xdl"),
@@ -23,12 +23,20 @@ def main():
     cli.add_argument("--compiler", type=Path)
     cli.add_argument("--evidence", type=Path, default=EVIDENCE)
     cli.add_argument("--cache", type=Path)
-    cli.add_argument("--out", type=Path, required=True)
+    mode = cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path, help="new directory")
+    mode.add_argument("--check", type=Path, help="compare an existing selection with a clean rebuild")
     args = cli.parse_args()
+    if args.cache and args.check:
+        cli.error("--check always rebuilds without --cache")
     choice = Choice(args.depth, args.variant, args.image, args.target)
     compiler = args.compiler or DEFAULTS[config(choice.variant)[0]]
     try:
-        summary, state = select(Catalog(args.evidence), choice, compiler, args.out, args.cache)
+        catalog = Catalog(args.evidence)
+        if args.check:
+            summary, state = check(catalog, choice, compiler, args.check)
+        else:
+            summary, state = select(catalog, choice, compiler, args.out, args.cache)
     except (OSError, ValueError, ProjectError, KeyError, TypeError, subprocess.SubprocessError) as error:
         cli.error(str(error))
     print(json.dumps(dict(cache=state, **summary), sort_keys=True))

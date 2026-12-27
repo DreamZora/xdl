@@ -118,3 +118,22 @@ def select(catalog, choice, compiler, output, cache=None):
         (work / "selection.json").write_bytes(encoded(summary))
         work.rename(output)
     return summary, unit["state"]
+
+
+def compare_files(project, rebuilt):
+    """The ordinary input lock alone cannot detect a swapped output file."""
+    expected = {p.name for p in rebuilt.iterdir()}
+    require(expected == {p.name for p in project.iterdir()}, "different project file set")
+    for name in sorted(expected):
+        actual = project / name
+        require(not actual.is_symlink() and actual.is_file() and
+                actual.read_bytes() == (rebuilt / name).read_bytes(), f"different file: {name}")
+
+
+def check(catalog, choice, compiler, project):
+    """Rebuild from the caller's choices without running code from the supplied directory."""
+    with TemporaryDirectory() as tmp:
+        rebuilt = Path(tmp) / "fresh"
+        summary, state = select(catalog, choice, compiler, rebuilt)
+        compare_files(project, rebuilt)
+    return summary, state
