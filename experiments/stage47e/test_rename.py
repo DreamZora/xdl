@@ -4,6 +4,9 @@ from .test_navigation import Session
 from xdl_tools.editor.text import apply_changes, path_of
 from xdl_tools.project import build
 from experiments.editor import COMPILER
+from experiments.logical_project.__main__ import VECTORS
+from experiments.stage45fmt.__main__ import snapshot
+from experiments.stage45fmt.test_range import selection
 
 
 class Rename(Session):
@@ -179,6 +182,8 @@ class Rename(Session):
     def test_packaged_project(self):
         folder = self.root / "move"
         shutil.copytree("experiments/logical_project/workspace", folder)
+        shutil.copyfile(VECTORS, folder / "inputs.jsonl")
+        baseline, _ = snapshot(COMPILER, folder, True)
         self.start("--project", folder/"xdl.toml")
         root = folder / "PipeAdd.xdl"
         self.open(root.as_uri(), root.read_text())
@@ -186,4 +191,73 @@ class Rename(Session):
         updated = self.preview(self.at(root, 0, 22), "Pack", "JoinLib", {root: (1, root.read_text())})
         self.assertEqual(updated[root], root.read_text().replace("Pack", "JoinLib"))
         self.failure(self.at(root, 14, 27), "E_LOCK")
+        text = updated[root].replace("        inst joined", " inst  joined").replace(
+            "hi = carry.hi)", "hi = carry.hi) // Pack.Join 😀")
+        self.change(root.as_uri(), 2, {"text": text})
+        self.clean((root, 2))
+        options = dict(textDocument={"uri": root.as_uri()}, options=dict(insertSpaces=True, tabSize=4),
+                       range=selection((14, 0), (15, 0)))
+        edit, = self.request("textDocument/rangeFormatting", **options)
+        changed = apply_changes(text, [dict(range=edit["range"], text=edit["newText"])])
+        self.assertEqual(changed, updated[root].replace("hi = carry.hi)", "hi = carry.hi) // Pack.Join 😀"))
+        self.change(root.as_uri(), 3, {"text": changed})
+        self.clean((root, 3))
+        self.assertEqual(self.request("textDocument/rangeFormatting", **options), [])
+        second = changed.replace("right = rhs", "right = absentB")
+        for version, broken, token in ((4, second.replace("left = lhs", "left = absentA"), "absentA"),
+                                       (5, second, "absentB")):
+            self.change(root.as_uri(), version, {"text": broken})
+            failure, = self.diagnostics(root.as_uri(), version)
+            self.assertEqual(failure["code"], "E_NAME")
+            self.assertIn(token, failure["message"])
+            self.failure(self.at(root, 0, 22), "E_NAME")
+        self.change(root.as_uri(), 6, {"text": changed})
+        self.clean((root, 6))
+        self.assertEqual(self.request("textDocument/definition", **self.at(root, 14, 31)),
+                         self.loc(folder/"lib/Join.xdl", 0, 7, 11))
+        self.shutdown()
+        # Simulate accepting the complete client edit in a new empty workspace.
+        moved = self.root / "replay"
+        shutil.copytree(folder, moved)
+        (moved / root.name).write_text(changed)
+        build(moved / "xdl.toml", COMPILER, locked=True)
+        final, _ = snapshot(COMPILER, moved, True)
+        self.assertEqual(baseline, final)
+        self.assertEqual(final["checked"], 6)
+
+    def test_private_helper_multiple_calls_and_no_caller_edits(self):
+        helper = self.root / "Internal.xdl"
+        helper.write_text('module H(in d:bit,out q:bit){drive q=!d}')
+        self.index.write_text('library Blocks { export Cell from "Cell.xdl" private H from "Internal.xdl" }')
+        self.body = 'module Cell(in d:bit,out q:bit){inst a=H(d=d) inst b=H(d=a.q) drive q=b.q}'
+        self.leaf.write_text(self.body)
+        self.start_top()
+        self.open_members()
+        self.open(helper.as_uri(), helper.read_text())
+        self.clean((self.top, 1), (self.leaf, 1), (self.index, 1), (helper, 1))
+        base = {p: (1, p.read_text()) for p in (self.index, self.leaf, helper)}
+        expected = {p: text.replace("H", "Invert") for p, (_, text) in base.items()}
+        self.assertEqual(self.preview(self.at(helper, 0, 7), "H", "Invert", base), expected)
+        self.shutdown()
+
+    def test_multiple_open_roots_and_implicit_key(self):
+        self.start("--library", f"vendor.first={self.index}", "--library", f"other.first={self.left}")
+        caller = self.root / "Caller.xdl"
+        text = ('import vendor.first\nmodule Caller(in x:bit,out q:bit){'
+                'inst c=first.Cell(d=x) drive q=c.q}')
+        self.open(self.top.as_uri(), self.source)
+        self.clean((self.top, 1))
+        self.open(caller.as_uri(), text)
+        self.clean((caller, 1))
+        self.failure(self.at(caller, 0, 14), "explicit")
+        self.assertEqual(len(self.refs(self.at(self.top, 5, 4))), 4)
+        self.open(self.leaf.as_uri(), self.body)
+        self.clean((self.top, 1), (self.leaf, 1), (caller, 1))
+        self.open(self.index.as_uri(), self.index.read_text())
+        self.clean((self.top, 1), (self.leaf, 1), (caller, 1), (self.index, 1))
+        base = {self.top: (1, self.source), caller: (1, text),
+                self.leaf: (1, self.body), self.index: (1, self.index.read_text())}
+        preview = self.preview(self.at(self.top, 5, 4), "Cell", "Entry", base)
+        self.assertEqual(preview.keys(), base.keys())
+        self.assertEqual(preview[caller], text.replace("first.Cell", "first.Entry"))
         self.shutdown()
