@@ -40,3 +40,26 @@ class Reset(unittest.TestCase):
             result = guards["targets"][target]
             self.assertEqual((result["fifo"], result["ram"]), expected)
             self.assertEqual(result["sha256"], final["exports"][target]["sha256"])
+
+    def test_replayed_same_inputs_and_different_hardware(self):
+        before, after = read("before-reset/results.json"), read("results.json")
+        final = read("final-map.json")
+        self.assertEqual(after["tools"]["compiler_sha256"], final["replay_compiler"])
+        self.assertEqual(after["project"]["netmap"], final["replay_netmap"])
+        self.assertNotEqual(after["project"]["netmap"], final["netmap"])
+        for key in ("graph", "sources", "images", "instances"):
+            self.assertEqual(before["project"][key], after["project"][key])
+        for key in ("bench_sha256", "observed"):
+            self.assertEqual(before[key], after[key])
+        for key in ("reference", "gpio_low", "lost_frame"):
+            self.assertEqual(read("before-reset/faults.json")[key], read("faults.json")[key])
+        for target in ("sv", "v", "rtlil", "gates"):
+            original = before["project"]["exports"][target]
+            current = after["project"]["exports"][target]
+            self.assertNotEqual(original["sha256"], current["sha256"])
+            self.assertEqual(final["exports"][target], {k: current[k] for k in ("bytes", "sha256")})
+            old, new = before["targets"][target], after["targets"][target]
+            self.assertEqual(old["clocks"], new["clocks"])
+            self.assertEqual(old["combinational"]+2, new["combinational"])
+            for phase in ("raw", "mapped"):
+                self.assertEqual(old[phase]["sha256"], new[phase]["sha256"])

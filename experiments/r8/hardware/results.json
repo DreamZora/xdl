@@ -23,24 +23,24 @@
   "project": {
     "exports": {
       "gates": {
-        "bytes": 16175361,
-        "export_ns": 163819251,
-        "sha256": "d26842a4b1d06e59dfef1bbd164b8b12d6f4b336a5825d4a4c59c2aeda270d18"
+        "bytes": 16176039,
+        "export_ns": 210376988,
+        "sha256": "1b4f5de72b64f6b1eaccefbc03c744a2f1a4701d131ce8ef504b8c89c53b6116"
       },
       "rtlil": {
-        "bytes": 815147,
-        "export_ns": 57010578,
-        "sha256": "0915d15b85b0b2d85c8e810ca04be51cb32bd1f4bded1c47ffaa2398af8ca844"
+        "bytes": 815823,
+        "export_ns": 44390187,
+        "sha256": "fe496c87dda0112b47cee0f1de57526da569eabdeb9b1dafa949f7401a0d43bb"
       },
       "sv": {
-        "bytes": 162452,
-        "export_ns": 20548414,
-        "sha256": "fad2063fcb641ccf1e9872a26d0b6ed99c143c56abe9bff8657b4b27a03bc980"
+        "bytes": 162470,
+        "export_ns": 27612073,
+        "sha256": "75c2ae587dbf91a6c1d8fbf20aa8b558c45ec6ad52770d69568dbbc958013261"
       },
       "v": {
-        "bytes": 187181,
-        "export_ns": 16253937,
-        "sha256": "b089d5fffb64d39cbeda68906e699730652c0cc85d3d09f5c219376760cd84f5"
+        "bytes": 187199,
+        "export_ns": 37295774,
+        "sha256": "ea30e1e8be5e92732f752241a57cd72fd6c1a2112320b6171e2b6e2f1dc7bc62"
       }
     },
     "graph": {
@@ -99,7 +99,7 @@
       "data.hex": "b0b5cd8d3fc6d45834a3adcfc3edf9389aee65891c49b90da23d7b14fbb8ea50"
     },
     "instances": 22,
-    "netmap": "0a5949a47293bf89b006bc268be7f8b9079bbc472bfdd90abdb1efebe43243a0",
+    "netmap": "0e85d3887a629c4a6510d5612736f7a89df7488e1dd342c3f5cf88e6494ed095",
     "sources": {
       "Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
       "AxiBridge.xdl": "14587668a5b242257de907e14c9918a324f4ffe2d6c2eaf2daa070a708af9ab5",
@@ -125,92 +125,92 @@
   },
   "targets": {
     "gates": {
-      "cells": 34249,
+      "cells": 34251,
       "clocks": {
         "io_clk": 51,
         "sys_clk": 11275
       },
-      "combinational": 22923,
+      "combinational": 22925,
       "flops": 11326,
       "mapped": {
-        "compile_ns": 52108422482,
+        "compile_ns": 150236329353,
         "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
-        "simulation_check_ns": 205245097090
+        "simulation_check_ns": 119309980455
       },
       "raw": {
-        "compile_ns": 45724245547,
+        "compile_ns": 130901833262,
         "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
-        "simulation_check_ns": 213890298280
+        "simulation_check_ns": 125867576185
       },
-      "yosys_ns": 84957967934,
-      "yosys_peak_kib": 429984
+      "yosys_ns": 89742959749,
+      "yosys_peak_kib": 429100
     },
     "rtlil": {
-      "cells": 35866,
+      "cells": 35868,
       "clocks": {
         "io_clk": 51,
         "sys_clk": 11283
       },
-      "combinational": 24532,
+      "combinational": 24534,
       "flops": 11334,
       "mapped": {
-        "compile_ns": 62996528163,
+        "compile_ns": 106695615808,
         "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
-        "simulation_check_ns": 182115081765
+        "simulation_check_ns": 176420542663
       },
       "raw": {
-        "compile_ns": 364231240,
+        "compile_ns": 414028826,
         "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
-        "simulation_check_ns": 993688346
+        "simulation_check_ns": 1251050159
       },
-      "yosys_ns": 29310347730,
-      "yosys_peak_kib": 144080
+      "yosys_ns": 23475779081,
+      "yosys_peak_kib": 143860
     },
     "sv": {
-      "cells": 35866,
+      "cells": 35868,
       "clocks": {
         "io_clk": 51,
         "sys_clk": 11283
       },
-      "combinational": 24532,
+      "combinational": 24534,
       "flops": 11334,
       "mapped": {
-        "compile_ns": 66057351942,
+        "compile_ns": 118698690613,
         "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
-        "simulation_check_ns": 193236566187
+        "simulation_check_ns": 161915928824
       },
       "raw": {
-        "compile_ns": 157607916,
+        "compile_ns": 175167629,
         "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
-        "simulation_check_ns": 1476241480
+        "simulation_check_ns": 1594807492
       },
-      "yosys_ns": 33684378241,
-      "yosys_peak_kib": 155396
+      "yosys_ns": 33981348799,
+      "yosys_peak_kib": 156432
     },
     "v": {
-      "cells": 35866,
+      "cells": 35868,
       "clocks": {
         "io_clk": 51,
         "sys_clk": 11283
       },
-      "combinational": 24532,
+      "combinational": 24534,
       "flops": 11334,
       "mapped": {
-        "compile_ns": 49261366031,
+        "compile_ns": 97673414820,
         "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
-        "simulation_check_ns": 196939404664
+        "simulation_check_ns": 179366421933
       },
       "raw": {
-        "compile_ns": 282835868,
+        "compile_ns": 236480681,
         "sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
-        "simulation_check_ns": 2998076778
+        "simulation_check_ns": 2089086526
       },
-      "yosys_ns": 33266906066,
-      "yosys_peak_kib": 156764
+      "yosys_ns": 29078383530,
+      "yosys_peak_kib": 158036
     }
   },
   "tools": {
-    "compiler_sha256": "f2d7b7610a292481ce298ca21efb0b816a9177f5449e1ff3d573a0d231c98b6e",
+    "compiler_sha256": "689c2b9407713b763f5f4afa42015790eb3a85eb5f642586f13328cb351b141b",
     "iverilog": "Icarus Verilog version 12.0 (stable) ()",
     "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
     "xdl": "xdl 0.6.0",

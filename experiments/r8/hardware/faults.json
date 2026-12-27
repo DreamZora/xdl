@@ -1,5 +1,5 @@
 {
-  "compiler": "f2d7b7610a292481ce298ca21efb0b816a9177f5449e1ff3d573a0d231c98b6e",
+  "compiler": "689c2b9407713b763f5f4afa42015790eb3a85eb5f642586f13328cb351b141b",
   "gpio_low": {
     "error": "event 687 fault: expected 0 edges, got [687]",
     "trace_sha256": "d0ca4f3777ebb29ac29c8d59dd019e7d40e152438836a0d1384930d44c1abcf6"
@@ -29,6 +29,6 @@
       259
     ]
   },
-  "verilog": "b089d5fffb64d39cbeda68906e699730652c0cc85d3d09f5c219376760cd84f5",
+  "verilog": "ea30e1e8be5e92732f752241a57cd72fd6c1a2112320b6171e2b6e2f1dc7bc62",
   "vvp": "Icarus Verilog runtime version 12.0 (stable) ()"
 }
