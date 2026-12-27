@@ -7,6 +7,12 @@ from .bus import Bus
 from .effects import compare, control, cpu_traffic, dma_traffic
 
 
+def _shared(pins):
+    # The CPU's architectural rd_data lives alongside the physical RAM read.
+    # Alias only on the private copy passed to the shared-memory checker.
+    return pins | {"rd_data": pins["mem_rd_data"]}
+
+
 def audit(rows, profile, final: bytes):
     """Audit the full run, excluding any reset-based RAM scan after CPU exit."""
     if profile not in fw.PROFILES or not rows:
@@ -20,9 +26,9 @@ def audit(rows, profile, final: bytes):
         if pins.get("scan", 0) or pins["inject"] != retry:
             raise ValueError(f"sample {n}: wrong scan or inject mode for {profile}")
         if n == 1:
-            bus.view(n, after, "after")
+            bus.view(n, _shared(after), "after")
         else:
-            bus.step(n, before, after)
+            bus.step(n, _shared(before), _shared(after))
     bus.drain(len(rows))
     if bool(bus.collisions) != (profile == "race"):
         raise ValueError(f"{profile}: unexpected contention count {bus.collisions}")

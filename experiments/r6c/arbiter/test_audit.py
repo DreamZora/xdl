@@ -24,6 +24,9 @@ def fixture(profile, tail=1):
             pins.update(p)
         pins.update(args)
         _, after, before = board.step(pins)
+        for view in (before, after):
+            view["mem_rd_data"] = view.pop("rd_data")
+            view["rd_data"] = 123  # unrelated CPU register writeback
         pre = pins | before | state if rows else None
         state = status or state
         rows.append((pins, pins | after | state, pre))
@@ -73,6 +76,15 @@ class FirmwareEffects(unittest.TestCase):
                 self.assertEqual(report["collisions"], 2 if profile == "race" else 0)
                 self.assertEqual(report["guards"], 755 if profile == "race" else 759)
                 self.assertEqual([c["error"] for c in report["commands"]], [1, 0] if profile == "retry" else [0])
+
+    def test_cpu_writeback_cannot_hide_a_bad_ram_read(self):
+        rows, final = fixture("quiet")
+        view = next(r[2] for r in rows if r[2] and r[2]["rd_fire"])
+        view["rd_data"] = view["mem_rd_data"]
+        view["mem_rd_data"] ^= 1
+        with self.assertRaisesRegex(ValueError, "before.rd_data"):
+            audit(rows, "quiet", final)
+        self.assertNotEqual(view["rd_data"], view["mem_rd_data"])
 
     def test_invalid_tail_even_when_consistent_with_ram(self):
         rows, final = fixture("quiet", tail=15)
