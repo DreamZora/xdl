@@ -1,0 +1,30 @@
+module Strip[G: pos = 5](
+    in clk: clock, in rst: bit, in cancel: bit,
+    in offer: bit, in take: bit,
+    in dots: uint[3 * G], in offset: uint[bits(3 * G) + 1],
+    in right: bit, in extend: bit,
+    in phase: uint[3], in polarity: bit,
+    out available: bit, out present: bit, out pins: uint[3 * G]
+) {
+    const W = 3 * G
+    sync rising(clk) reset none {
+        reg full: bit
+        reg row_bits: uint[W]
+        let flush = rst | cancel
+        let room = !full | take
+        let visible = !flush & full
+        let moving_left = shl(dots, offset)
+        let padded = shr(dots, offset)
+        let stretched = sar(dots, offset)
+        let select_mask = repeat(phase, G)
+        let invert_mask = repeat(polarity, W)
+        let aligned = right ? (extend ? stretched : padded) : moving_left
+        let row_data = (aligned & select_mask) ^ invert_mask
+
+        next full = flush ? 0 : (room ? offer : full)
+        next row_bits = flush ? 0 : ((room & offer) ? row_data : row_bits)
+        drive available = !flush & room
+        drive present = visible
+        drive pins = visible ? row_bits : 0
+    }
+}
