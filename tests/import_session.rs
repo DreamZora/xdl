@@ -315,3 +315,14 @@ fn relative_inputs_above_the_working_directory_still_find_absolute_overlays() {
     let reply = p.send(&[edit]).pop().unwrap();
     assert_eq!(reply["trace"][0]["after"]["y"], 0, "{reply}");
 }
+
+#[test]
+fn verification_applies_the_same_path_checks_as_capture_to_a_legacy_request() {
+    // Legacy V1 does not stat explicit source and simulation paths against
+    // each other. A malformed vector must reproduce with unchanged files.
+    let p = Fixture::new("legacy");
+    let request = json!({"version":1,"top":"lib/Leaf.xdl","sim":"./lib/Leaf.xdl","capture":true});
+    let reply = p.send(&[request]).pop().unwrap();
+    assert_eq!(reply["diagnostic"]["code"], "E_VECTOR", "{reply}");
+    assert_eq!(p.replay(&reply["bundle"], true)["reproduced"], true);
+}
