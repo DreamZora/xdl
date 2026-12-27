@@ -35,7 +35,7 @@ def verify(compiler, name, target):
     core, profile = name.split("/")
     with TemporaryDirectory(prefix="xdl-dma-hw-") as tmp:
         work = Path(tmp)
-        case = prepare(work, core, profile, compiler=compiler)
+        case = prepare(work, core, profile)
         stimulus = inputs(work, case, core, profile)
         source, stats = emit(work, compiler, case, target)
         original = work / (f"input.{target}" if target in RTL else "input.il")

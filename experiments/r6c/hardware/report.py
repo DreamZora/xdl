@@ -99,7 +99,7 @@ def differences(projects):
 
 
 def review(report, compiler=None):
-    from ..system import DEFAULT, prepare
+    from ..system import prepare
     if set(report["projects"]) != set(NAMES) or set(report["inputs"]) != set(NAMES):
         raise ValueError("need both cores and all three profiles")
     tools = report["tools"]
@@ -113,7 +113,7 @@ def review(report, compiler=None):
             raise ValueError(f"{name}: incomplete hardware paths")
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            case = prepare(work, core, profile, compiler=compiler or DEFAULT)
+            case = prepare(work, core, profile)
             if report["inputs"][name] != inputs(work, case, core, profile):
                 raise ValueError(f"{name}: changed stimulus or final scan")
             for t, record in results.items():

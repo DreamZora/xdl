@@ -1,0 +1,1657 @@
+{
+  "delta": {
+    "quiet": {
+      "gates": {
+        "cells": 218,
+        "combinational": 249,
+        "depth": 2,
+        "flops": -31
+      },
+      "rtlil": {
+        "cells": 219,
+        "combinational": 250,
+        "depth": 8,
+        "flops": -31
+      },
+      "sv": {
+        "cells": 237,
+        "combinational": 269,
+        "depth": 8,
+        "flops": -32
+      },
+      "v": {
+        "cells": 239,
+        "combinational": 271,
+        "depth": 8,
+        "flops": -32
+      }
+    },
+    "race": {
+      "gates": {
+        "cells": 218,
+        "combinational": 249,
+        "depth": 2,
+        "flops": -31
+      },
+      "rtlil": {
+        "cells": 219,
+        "combinational": 250,
+        "depth": 8,
+        "flops": -31
+      },
+      "sv": {
+        "cells": 237,
+        "combinational": 269,
+        "depth": 8,
+        "flops": -32
+      },
+      "v": {
+        "cells": 239,
+        "combinational": 271,
+        "depth": 8,
+        "flops": -32
+      }
+    },
+    "retry": {
+      "gates": {
+        "cells": 218,
+        "combinational": 249,
+        "depth": 2,
+        "flops": -31
+      },
+      "rtlil": {
+        "cells": 219,
+        "combinational": 250,
+        "depth": 8,
+        "flops": -31
+      },
+      "sv": {
+        "cells": 237,
+        "combinational": 269,
+        "depth": 8,
+        "flops": -32
+      },
+      "v": {
+        "cells": 239,
+        "combinational": 271,
+        "depth": 8,
+        "flops": -32
+      }
+    }
+  },
+  "inputs": {
+    "old/quiet": {
+      "collisions": 0,
+      "commands": [
+        {
+          "ack": 535,
+          "error": 0,
+          "issued": 145,
+          "response": 432,
+          "start": 144
+        }
+      ],
+      "cpu": {
+        "ctrl": 27,
+        "discarded": 0,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          440
+        ],
+        "irq_count": 1,
+        "killed_by_irq": 0,
+        "local": 723,
+        "mret_at": [
+          575
+        ],
+        "mret_count": 1,
+        "overlap": 0,
+        "pairs": 64,
+        "polls": 20,
+        "retired": 561,
+        "scratch": 0,
+        "services": [
+          2
+        ]
+      },
+      "output_bits": 1489,
+      "outputs": 147,
+      "ram_sha256": "de419357a204a18307393c2220a4b4f0768463fb01231618f6475f4e5777a484",
+      "rom_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370",
+      "samples": 3989,
+      "scan": 256,
+      "scratch": 0,
+      "vectors_sha256": "1de0141f230d9483d0daa538bc28bcc34b3548fbba701887e18a5e71406d1be6"
+    },
+    "old/race": {
+      "collisions": 7,
+      "commands": [
+        {
+          "ack": 537,
+          "error": 0,
+          "issued": 145,
+          "response": 439,
+          "start": 144
+        }
+      ],
+      "cpu": {
+        "ctrl": 7,
+        "discarded": 0,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          442
+        ],
+        "irq_count": 1,
+        "killed_by_irq": 0,
+        "local": 719,
+        "mret_at": [
+          577
+        ],
+        "mret_count": 1,
+        "overlap": 0,
+        "pairs": 64,
+        "polls": 0,
+        "retired": 563,
+        "scratch": 7,
+        "services": [
+          2
+        ]
+      },
+      "output_bits": 1489,
+      "outputs": 147,
+      "ram_sha256": "07274a0499c5fe2f1592c63eb90efbc95da07907d7ad2391f2e5e05aaa8e36fb",
+      "rom_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4",
+      "samples": 3997,
+      "scan": 256,
+      "scratch": 7,
+      "vectors_sha256": "c689dc68cf900cea8a6e348eb9dcee817f86898a58af6ba14825e05c34262ffc"
+    },
+    "old/retry": {
+      "collisions": 0,
+      "commands": [
+        {
+          "ack": 283,
+          "error": 1,
+          "issued": 145,
+          "response": 162,
+          "start": 144
+        },
+        {
+          "ack": 725,
+          "error": 0,
+          "issued": 332,
+          "response": 619,
+          "start": 331
+        }
+      ],
+      "cpu": {
+        "ctrl": 32,
+        "discarded": 0,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          170,
+          624
+        ],
+        "irq_count": 2,
+        "killed_by_irq": 0,
+        "local": 758,
+        "mret_at": [
+          338,
+          771
+        ],
+        "mret_count": 2,
+        "overlap": 0,
+        "pairs": 64,
+        "polls": 21,
+        "retired": 591,
+        "scratch": 0,
+        "services": [
+          4,
+          2
+        ]
+      },
+      "output_bits": 1489,
+      "outputs": 147,
+      "ram_sha256": "8a15d2ecab465599aa3a401c1c33dbdd6b7d670e3e369ba9978f13f616fc2c3c",
+      "rom_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e",
+      "samples": 4185,
+      "scan": 256,
+      "scratch": 0,
+      "vectors_sha256": "a46203eaa77f26d26c2142b3152aa40c7f3492f2ef75783e774e0ffac1a03230"
+    },
+    "pipe/quiet": {
+      "collisions": 0,
+      "commands": [
+        {
+          "ack": 435,
+          "error": 0,
+          "issued": 86,
+          "response": 373,
+          "start": 85
+        }
+      ],
+      "cpu": {
+        "ctrl": 30,
+        "discarded": 85,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          380
+        ],
+        "irq_count": 1,
+        "killed_by_irq": 0,
+        "local": 817,
+        "mret_at": [
+          460
+        ],
+        "mret_count": 1,
+        "overlap": 393,
+        "pairs": 64,
+        "polls": 23,
+        "retired": 567,
+        "scratch": 0,
+        "services": [
+          2
+        ]
+      },
+      "output_bits": 1489,
+      "outputs": 147,
+      "ram_sha256": "de419357a204a18307393c2220a4b4f0768463fb01231618f6475f4e5777a484",
+      "rom_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370",
+      "samples": 2762,
+      "scan": 256,
+      "scratch": 0,
+      "vectors_sha256": "dfd7bb71cb2ab385eb69138f98fabbd99bf16e0d0240ca7e60ee930b7cdf0594"
+    },
+    "pipe/race": {
+      "collisions": 4,
+      "commands": [
+        {
+          "ack": 434,
+          "error": 0,
+          "issued": 86,
+          "response": 377,
+          "start": 85
+        }
+      ],
+      "cpu": {
+        "ctrl": 7,
+        "discarded": 73,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          378
+        ],
+        "irq_count": 1,
+        "killed_by_irq": 1,
+        "local": 816,
+        "mret_at": [
+          459
+        ],
+        "mret_count": 1,
+        "overlap": 410,
+        "pairs": 64,
+        "polls": 0,
+        "retired": 581,
+        "scratch": 10,
+        "services": [
+          2
+        ]
+      },
+      "output_bits": 1489,
+      "outputs": 147,
+      "ram_sha256": "ff77da4f861ecfa1303bb01dba45e3babfadf0ec4589e6be707a6ad0ba560373",
+      "rom_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4",
+      "samples": 2775,
+      "scan": 256,
+      "scratch": 10,
+      "vectors_sha256": "c95267ddea691981659b49d7fceadd7c2172c062d975c7809c493b0366410850"
+    },
+    "pipe/retry": {
+      "collisions": 0,
+      "commands": [
+        {
+          "ack": 171,
+          "error": 1,
+          "issued": 86,
+          "response": 103,
+          "start": 85
+        },
+        {
+          "ack": 554,
+          "error": 0,
+          "issued": 202,
+          "response": 489,
+          "start": 201
+        }
+      ],
+      "cpu": {
+        "ctrl": 35,
+        "discarded": 88,
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          107,
+          493
+        ],
+        "irq_count": 2,
+        "killed_by_irq": 0,
+        "local": 855,
+        "mret_at": [
+          206,
+          585
+        ],
+        "mret_count": 2,
+        "overlap": 413,
+        "pairs": 64,
+        "polls": 24,
+        "retired": 597,
+        "scratch": 0,
+        "services": [
+          4,
+          2
+        ]
+      },
+      "output_bits": 1489,
+      "outputs": 147,
+      "ram_sha256": "8a15d2ecab465599aa3a401c1c33dbdd6b7d670e3e369ba9978f13f616fc2c3c",
+      "rom_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e",
+      "samples": 2887,
+      "scan": 256,
+      "scratch": 0,
+      "vectors_sha256": "2d61cff4a97c45363f43d87293b607a60b348f48efc367353bfe96289f9d3f68"
+    }
+  },
+  "projects": {
+    "old/quiet": {
+      "gates": {
+        "bytes": 14292545,
+        "logic": {
+          "combinational": 19450,
+          "depth": 89,
+          "kinds": {
+            "$_AND_": 1679,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14997,
+            "$_NOT_": 462,
+            "$_OR_": 1497,
+            "$_SDFFE_PP0N_": 64,
+            "$_SDFFE_PP0P_": 2094,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 68,
+            "$_XOR_": 815,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 12,
+              "$_MUX_": 48,
+              "$_NOT_": 8,
+              "$_OR_": 19,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 29870,
+          "flops": 10420
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370"
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "data_flops": 8192,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a"
+          }
+        },
+        "sha256": "274f8d487d31f1d16dcf8c7a8b144cc8fa89881d80fa7a5760b65ea203f6007a"
+      },
+      "rtlil": {
+        "bytes": 578629,
+        "logic": {
+          "combinational": 20917,
+          "depth": 73,
+          "kinds": {
+            "$_AND_": 3335,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14654,
+            "$_NOT_": 672,
+            "$_OR_": 1495,
+            "$_SDFFE_PP0N_": 64,
+            "$_SDFFE_PP0P_": 2094,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 68,
+            "$_XOR_": 761,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 16,
+              "$_MUX_": 30,
+              "$_NOT_": 7,
+              "$_OR_": 18,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31337,
+          "flops": 10420
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "bf2c4c880720a43626721c4a8dccb075e2c311b4e7aa0af6cce5d190f457303d"
+      },
+      "sv": {
+        "bytes": 113190,
+        "logic": {
+          "combinational": 20930,
+          "depth": 73,
+          "kinds": {
+            "$_AND_": 3351,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 8,
+            "$_MUX_": 14632,
+            "$_NOT_": 676,
+            "$_OR_": 1510,
+            "$_SDFFE_PP0P_": 2158,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 65,
+            "$_XOR_": 761,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 16,
+              "$_MUX_": 30,
+              "$_NOT_": 7,
+              "$_OR_": 18,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31355,
+          "flops": 10425
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "b26714c28bc058ef8ac1e5a8b8033b3922452db463da7132a8724cda165e582f"
+      },
+      "v": {
+        "bytes": 134067,
+        "logic": {
+          "combinational": 20932,
+          "depth": 73,
+          "kinds": {
+            "$_AND_": 3351,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 8,
+            "$_MUX_": 14632,
+            "$_NOT_": 676,
+            "$_OR_": 1512,
+            "$_SDFFE_PP0P_": 2158,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 65,
+            "$_XOR_": 761,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 16,
+              "$_MUX_": 30,
+              "$_NOT_": 7,
+              "$_OR_": 18,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31357,
+          "flops": 10425
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "06952de706770c1d6ec5c458a579b78c2a5f577fc568bfc774adce0f1331c153"
+      }
+    },
+    "old/race": {
+      "gates": {
+        "bytes": 14292545,
+        "logic": {
+          "combinational": 19498,
+          "depth": 89,
+          "kinds": {
+            "$_AND_": 1677,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15047,
+            "$_NOT_": 462,
+            "$_OR_": 1497,
+            "$_SDFFE_PP0N_": 64,
+            "$_SDFFE_PP0P_": 2094,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 68,
+            "$_XOR_": 815,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 12,
+              "$_MUX_": 48,
+              "$_NOT_": 8,
+              "$_OR_": 19,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 29918,
+          "flops": 10420
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4"
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "data_flops": 8192,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a"
+          }
+        },
+        "sha256": "0ad4113800f6c1f87e8fd2ea49e724c85ea8e1996cffacd62e177b6347b95016"
+      },
+      "rtlil": {
+        "bytes": 578629,
+        "logic": {
+          "combinational": 20960,
+          "depth": 73,
+          "kinds": {
+            "$_AND_": 3335,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14697,
+            "$_NOT_": 672,
+            "$_OR_": 1495,
+            "$_SDFFE_PP0N_": 64,
+            "$_SDFFE_PP0P_": 2094,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 68,
+            "$_XOR_": 761,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 16,
+              "$_MUX_": 30,
+              "$_NOT_": 7,
+              "$_OR_": 18,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31380,
+          "flops": 10420
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "a5765911f4b8dc1fea541a668117a39c54e9c742944c88a187e21ed67c739635"
+      },
+      "sv": {
+        "bytes": 113215,
+        "logic": {
+          "combinational": 20973,
+          "depth": 73,
+          "kinds": {
+            "$_AND_": 3351,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 8,
+            "$_MUX_": 14675,
+            "$_NOT_": 676,
+            "$_OR_": 1510,
+            "$_SDFFE_PP0P_": 2158,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 65,
+            "$_XOR_": 761,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 16,
+              "$_MUX_": 30,
+              "$_NOT_": 7,
+              "$_OR_": 18,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31398,
+          "flops": 10425
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "ce3763de96e52834dcfd5aa61e4acb8c20a59824cf492286ac5aa631372d8e36"
+      },
+      "v": {
+        "bytes": 134092,
+        "logic": {
+          "combinational": 20975,
+          "depth": 73,
+          "kinds": {
+            "$_AND_": 3351,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 8,
+            "$_MUX_": 14675,
+            "$_NOT_": 676,
+            "$_OR_": 1512,
+            "$_SDFFE_PP0P_": 2158,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 65,
+            "$_XOR_": 761,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 16,
+              "$_MUX_": 30,
+              "$_NOT_": 7,
+              "$_OR_": 18,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31400,
+          "flops": 10425
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "b24a656e27cc63b3d1843105ddcbb491762763bc30103aef695fdf3a643a8e13"
+      }
+    },
+    "old/retry": {
+      "gates": {
+        "bytes": 14292545,
+        "logic": {
+          "combinational": 19466,
+          "depth": 89,
+          "kinds": {
+            "$_AND_": 1679,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15013,
+            "$_NOT_": 462,
+            "$_OR_": 1497,
+            "$_SDFFE_PP0N_": 64,
+            "$_SDFFE_PP0P_": 2094,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 68,
+            "$_XOR_": 815,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 12,
+              "$_MUX_": 48,
+              "$_NOT_": 8,
+              "$_OR_": 19,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 29886,
+          "flops": 10420
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e"
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "data_flops": 8192,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a"
+          }
+        },
+        "sha256": "ded5f5474e6a19de3ff99e5ab9698d0e439502d229e98feb4f6a5d2276931961"
+      },
+      "rtlil": {
+        "bytes": 578629,
+        "logic": {
+          "combinational": 20933,
+          "depth": 73,
+          "kinds": {
+            "$_AND_": 3335,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14670,
+            "$_NOT_": 672,
+            "$_OR_": 1495,
+            "$_SDFFE_PP0N_": 64,
+            "$_SDFFE_PP0P_": 2094,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 68,
+            "$_XOR_": 761,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 16,
+              "$_MUX_": 30,
+              "$_NOT_": 7,
+              "$_OR_": 18,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31353,
+          "flops": 10420
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "028ddc2af98bd822ee5dff578fd89627359c31a9e5103e67bb2ad2b7699d5f5f"
+      },
+      "sv": {
+        "bytes": 113231,
+        "logic": {
+          "combinational": 20946,
+          "depth": 73,
+          "kinds": {
+            "$_AND_": 3351,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 8,
+            "$_MUX_": 14648,
+            "$_NOT_": 676,
+            "$_OR_": 1510,
+            "$_SDFFE_PP0P_": 2158,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 65,
+            "$_XOR_": 761,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 16,
+              "$_MUX_": 30,
+              "$_NOT_": 7,
+              "$_OR_": 18,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31371,
+          "flops": 10425
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "99e2c594b90f4522f20b1bc0f4e8c10adb51a52c3741d95ecee12610f7e2b9f0"
+      },
+      "v": {
+        "bytes": 134108,
+        "logic": {
+          "combinational": 20948,
+          "depth": 73,
+          "kinds": {
+            "$_AND_": 3351,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 8,
+            "$_MUX_": 14648,
+            "$_NOT_": 676,
+            "$_OR_": 1512,
+            "$_SDFFE_PP0P_": 2158,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 65,
+            "$_XOR_": 761,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 16,
+              "$_MUX_": 30,
+              "$_NOT_": 7,
+              "$_OR_": 18,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31373,
+          "flops": 10425
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "246bb0c1820b3af30966c31e859b4fbf5a752fdf00af7654489a246e0c149a1b"
+      }
+    },
+    "pipe/quiet": {
+      "gates": {
+        "bytes": 14354216,
+        "logic": {
+          "combinational": 19699,
+          "depth": 91,
+          "kinds": {
+            "$_AND_": 1759,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15056,
+            "$_NOT_": 473,
+            "$_OR_": 1564,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 69,
+            "$_XOR_": 847,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 13,
+              "$_MUX_": 49,
+              "$_NOT_": 8,
+              "$_OR_": 19,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 30088,
+          "flops": 10389
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370"
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "data_flops": 8192,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a"
+          }
+        },
+        "sha256": "7e0be40cf2fb7cfad008695d5058bd23956aa28e2152ec14d015567569dfd9d7"
+      },
+      "rtlil": {
+        "bytes": 589048,
+        "logic": {
+          "combinational": 21167,
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 3344,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14786,
+            "$_NOT_": 684,
+            "$_OR_": 1560,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 69,
+            "$_XOR_": 793,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31556,
+          "flops": 10389
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "59b70132ffdabaa6c42aee1fb649e8214f1ff88bf8e5a30c3c97b82133602d3e"
+      },
+      "sv": {
+        "bytes": 113914,
+        "logic": {
+          "combinational": 21199,
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 3359,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 7,
+            "$_MUX_": 14762,
+            "$_NOT_": 691,
+            "$_OR_": 1594,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 66,
+            "$_XOR_": 793,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31592,
+          "flops": 10393
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "7ae6735ad8ba36c01a62997c336ae24992903583b679dec9463af8e9b8c3aef1"
+      },
+      "v": {
+        "bytes": 135168,
+        "logic": {
+          "combinational": 21203,
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 3359,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 7,
+            "$_MUX_": 14762,
+            "$_NOT_": 691,
+            "$_OR_": 1598,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 66,
+            "$_XOR_": 793,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31596,
+          "flops": 10393
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "104d25aed1084b7fe5e0a12828a4f97c4f55c02b711a701568638186fb612370",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "4b8a84591d68f1827beca88361257dcad5c2453b550ed067f700438ba8b405a9"
+      }
+    },
+    "pipe/race": {
+      "gates": {
+        "bytes": 14354216,
+        "logic": {
+          "combinational": 19747,
+          "depth": 91,
+          "kinds": {
+            "$_AND_": 1757,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15106,
+            "$_NOT_": 473,
+            "$_OR_": 1564,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 69,
+            "$_XOR_": 847,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 13,
+              "$_MUX_": 49,
+              "$_NOT_": 8,
+              "$_OR_": 19,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 30136,
+          "flops": 10389
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4"
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "data_flops": 8192,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a"
+          }
+        },
+        "sha256": "1ea4bce3250d949a1a8289b6c6d0a730cf2f4076b90f8ad1d83e8519f85c6297"
+      },
+      "rtlil": {
+        "bytes": 589048,
+        "logic": {
+          "combinational": 21210,
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 3344,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14829,
+            "$_NOT_": 684,
+            "$_OR_": 1560,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 69,
+            "$_XOR_": 793,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31599,
+          "flops": 10389
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "d09cc973819e19312d42c43cadec6710f57105e6c3470dd994dd29301723f4dd"
+      },
+      "sv": {
+        "bytes": 113939,
+        "logic": {
+          "combinational": 21242,
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 3359,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 7,
+            "$_MUX_": 14805,
+            "$_NOT_": 691,
+            "$_OR_": 1594,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 66,
+            "$_XOR_": 793,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31635,
+          "flops": 10393
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "c1d4211f6940c4be94411aafcf8f7a6b0c243c77523ee2bb43e2bf1c8cfe395e"
+      },
+      "v": {
+        "bytes": 135193,
+        "logic": {
+          "combinational": 21246,
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 3359,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 7,
+            "$_MUX_": 14805,
+            "$_NOT_": 691,
+            "$_OR_": 1598,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 66,
+            "$_XOR_": 793,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31639,
+          "flops": 10393
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "efeb000f27175db244437f73218be727b1f7d14d99b5e3358c23164af0c43bd4",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "c4675dbe4267d5b4fac4fa4a8a2f9f497e59a705513d55d04f3ac2056136c9c9"
+      }
+    },
+    "pipe/retry": {
+      "gates": {
+        "bytes": 14354216,
+        "logic": {
+          "combinational": 19715,
+          "depth": 91,
+          "kinds": {
+            "$_AND_": 1759,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15072,
+            "$_NOT_": 473,
+            "$_OR_": 1564,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 69,
+            "$_XOR_": 847,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 13,
+              "$_MUX_": 49,
+              "$_NOT_": 8,
+              "$_OR_": 19,
+              "$_XOR_": 2
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 30104,
+          "flops": 10389
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e"
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "data_flops": 8192,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a"
+          }
+        },
+        "sha256": "25b0a3a9415fb41cee65f736b599ed99220a231c8da92fc67ac3089e3db41a7a"
+      },
+      "rtlil": {
+        "bytes": 589048,
+        "logic": {
+          "combinational": 21183,
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 3344,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14802,
+            "$_NOT_": 684,
+            "$_OR_": 1560,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 69,
+            "$_XOR_": 793,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31572,
+          "flops": 10389
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "4d00f82ba0dcd7c131c9794022c0a01ebb327c2b2cddbb616fc7cb216b08a914"
+      },
+      "sv": {
+        "bytes": 113955,
+        "logic": {
+          "combinational": 21215,
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 3359,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 7,
+            "$_MUX_": 14778,
+            "$_NOT_": 691,
+            "$_OR_": 1594,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 66,
+            "$_XOR_": 793,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31608,
+          "flops": 10393
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "a8d02b17cf108bda4555baa869eb0bbc1b04e7c2e54dd537c22043cfa5803e30"
+      },
+      "v": {
+        "bytes": 135209,
+        "logic": {
+          "combinational": 21219,
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 3359,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 7,
+            "$_MUX_": 14778,
+            "$_NOT_": 691,
+            "$_OR_": 1598,
+            "$_SDFFE_PP0P_": 2126,
+            "$_SDFFE_PP1P_": 2,
+            "$_SDFF_PP0_": 66,
+            "$_XOR_": 793,
+            "$scopeinfo": 13
+          },
+          "metadata": 13,
+          "path": {
+            "end": "bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31612,
+          "flops": 10393
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "16121e18a7423700091b8b4a444d32b16d069299ce1174562bd22520de24324e",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 13,
+          "definitions": 14,
+          "shared": {
+            "depth": 256,
+            "initial_sha256": "81dba1b769058539020b3658275ff774c2dc32253642d7673d126047b1c7b44a",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "1c2bf008c63ca023c8ab2b19a846cf8e2f683c8eeb0213b52de50fbea856ee6f"
+      }
+    }
+  },
+  "tools": {
+    "compiler_sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

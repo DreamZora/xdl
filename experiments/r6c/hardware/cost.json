@@ -1,0 +1,350 @@
+{
+  "old/quiet": {
+    "gates": {
+      "export": {
+        "bytes": 14292545,
+        "ns": 75769551,
+        "peak_kib": 34320,
+        "sha256": "274f8d487d31f1d16dcf8c7a8b144cc8fa89881d80fa7a5760b65ea203f6007a"
+      },
+      "mapped_ns": 38043612725,
+      "raw_ns": 25849488765,
+      "yosys": {
+        "ns": 20791120022,
+        "peak_kib": 303484
+      }
+    },
+    "rtlil": {
+      "export": {
+        "bytes": 578629,
+        "ns": 11236684,
+        "peak_kib": 7860,
+        "sha256": "bf2c4c880720a43626721c4a8dccb075e2c311b4e7aa0af6cce5d190f457303d"
+      },
+      "mapped_ns": 35521162495,
+      "raw_ns": 733974837,
+      "yosys": {
+        "ns": 5648598714,
+        "peak_kib": 110240
+      }
+    },
+    "sv": {
+      "export": {
+        "bytes": 113190,
+        "ns": 7817578,
+        "peak_kib": 7992,
+        "sha256": "b26714c28bc058ef8ac1e5a8b8033b3922452db463da7132a8724cda165e582f"
+      },
+      "mapped_ns": 35226812981,
+      "raw_ns": 837020827,
+      "yosys": {
+        "ns": 8145854170,
+        "peak_kib": 119752
+      }
+    },
+    "v": {
+      "export": {
+        "bytes": 134067,
+        "ns": 12511707,
+        "peak_kib": 7124,
+        "sha256": "06952de706770c1d6ec5c458a579b78c2a5f577fc568bfc774adce0f1331c153"
+      },
+      "mapped_ns": 34734798046,
+      "raw_ns": 802871231,
+      "yosys": {
+        "ns": 8229554903,
+        "peak_kib": 119764
+      }
+    }
+  },
+  "old/race": {
+    "gates": {
+      "export": {
+        "bytes": 14292545,
+        "ns": 82023335,
+        "peak_kib": 34396,
+        "sha256": "0ad4113800f6c1f87e8fd2ea49e724c85ea8e1996cffacd62e177b6347b95016"
+      },
+      "mapped_ns": 38238644064,
+      "raw_ns": 27070546493,
+      "yosys": {
+        "ns": 20230164822,
+        "peak_kib": 303736
+      }
+    },
+    "rtlil": {
+      "export": {
+        "bytes": 578629,
+        "ns": 10522855,
+        "peak_kib": 7900,
+        "sha256": "a5765911f4b8dc1fea541a668117a39c54e9c742944c88a187e21ed67c739635"
+      },
+      "mapped_ns": 32112519241,
+      "raw_ns": 758633796,
+      "yosys": {
+        "ns": 5636836283,
+        "peak_kib": 111368
+      }
+    },
+    "sv": {
+      "export": {
+        "bytes": 113215,
+        "ns": 10121432,
+        "peak_kib": 7748,
+        "sha256": "ce3763de96e52834dcfd5aa61e4acb8c20a59824cf492286ac5aa631372d8e36"
+      },
+      "mapped_ns": 31275369622,
+      "raw_ns": 809791035,
+      "yosys": {
+        "ns": 8328564961,
+        "peak_kib": 120604
+      }
+    },
+    "v": {
+      "export": {
+        "bytes": 134092,
+        "ns": 9452286,
+        "peak_kib": 7732,
+        "sha256": "b24a656e27cc63b3d1843105ddcbb491762763bc30103aef695fdf3a643a8e13"
+      },
+      "mapped_ns": 30304807413,
+      "raw_ns": 848856786,
+      "yosys": {
+        "ns": 8322830662,
+        "peak_kib": 122240
+      }
+    }
+  },
+  "old/retry": {
+    "gates": {
+      "export": {
+        "bytes": 14292545,
+        "ns": 77666409,
+        "peak_kib": 34568,
+        "sha256": "ded5f5474e6a19de3ff99e5ab9698d0e439502d229e98feb4f6a5d2276931961"
+      },
+      "mapped_ns": 26184334735,
+      "raw_ns": 26321447187,
+      "yosys": {
+        "ns": 20715737728,
+        "peak_kib": 303248
+      }
+    },
+    "rtlil": {
+      "export": {
+        "bytes": 578629,
+        "ns": 12492069,
+        "peak_kib": 7932,
+        "sha256": "028ddc2af98bd822ee5dff578fd89627359c31a9e5103e67bb2ad2b7699d5f5f"
+      },
+      "mapped_ns": 34954564426,
+      "raw_ns": 817880084,
+      "yosys": {
+        "ns": 5896975628,
+        "peak_kib": 110600
+      }
+    },
+    "sv": {
+      "export": {
+        "bytes": 113231,
+        "ns": 9459309,
+        "peak_kib": 7772,
+        "sha256": "99e2c594b90f4522f20b1bc0f4e8c10adb51a52c3741d95ecee12610f7e2b9f0"
+      },
+      "mapped_ns": 31839061628,
+      "raw_ns": 868844641,
+      "yosys": {
+        "ns": 8455219590,
+        "peak_kib": 119412
+      }
+    },
+    "v": {
+      "export": {
+        "bytes": 134108,
+        "ns": 9953086,
+        "peak_kib": 7576,
+        "sha256": "246bb0c1820b3af30966c31e859b4fbf5a752fdf00af7654489a246e0c149a1b"
+      },
+      "mapped_ns": 34080017966,
+      "raw_ns": 850498717,
+      "yosys": {
+        "ns": 8662635316,
+        "peak_kib": 118608
+      }
+    }
+  },
+  "pipe/quiet": {
+    "gates": {
+      "export": {
+        "bytes": 14354216,
+        "ns": 90652917,
+        "peak_kib": 34740,
+        "sha256": "7e0be40cf2fb7cfad008695d5058bd23956aa28e2152ec14d015567569dfd9d7"
+      },
+      "mapped_ns": 30566047072,
+      "raw_ns": 24550839960,
+      "yosys": {
+        "ns": 20030152739,
+        "peak_kib": 306872
+      }
+    },
+    "rtlil": {
+      "export": {
+        "bytes": 589048,
+        "ns": 12324726,
+        "peak_kib": 7872,
+        "sha256": "59b70132ffdabaa6c42aee1fb649e8214f1ff88bf8e5a30c3c97b82133602d3e"
+      },
+      "mapped_ns": 30844713859,
+      "raw_ns": 579041588,
+      "yosys": {
+        "ns": 5119657332,
+        "peak_kib": 110408
+      }
+    },
+    "sv": {
+      "export": {
+        "bytes": 113914,
+        "ns": 8534414,
+        "peak_kib": 7212,
+        "sha256": "7ae6735ad8ba36c01a62997c336ae24992903583b679dec9463af8e9b8c3aef1"
+      },
+      "mapped_ns": 34067735520,
+      "raw_ns": 610919261,
+      "yosys": {
+        "ns": 8133244320,
+        "peak_kib": 122300
+      }
+    },
+    "v": {
+      "export": {
+        "bytes": 135168,
+        "ns": 9777175,
+        "peak_kib": 7804,
+        "sha256": "4b8a84591d68f1827beca88361257dcad5c2453b550ed067f700438ba8b405a9"
+      },
+      "mapped_ns": 33412055702,
+      "raw_ns": 623781204,
+      "yosys": {
+        "ns": 8171343718,
+        "peak_kib": 122204
+      }
+    }
+  },
+  "pipe/race": {
+    "gates": {
+      "export": {
+        "bytes": 14354216,
+        "ns": 81480366,
+        "peak_kib": 35020,
+        "sha256": "1ea4bce3250d949a1a8289b6c6d0a730cf2f4076b90f8ad1d83e8519f85c6297"
+      },
+      "mapped_ns": 26875395380,
+      "raw_ns": 24211269556,
+      "yosys": {
+        "ns": 21575781205,
+        "peak_kib": 306120
+      }
+    },
+    "rtlil": {
+      "export": {
+        "bytes": 589048,
+        "ns": 12794247,
+        "peak_kib": 7964,
+        "sha256": "d09cc973819e19312d42c43cadec6710f57105e6c3470dd994dd29301723f4dd"
+      },
+      "mapped_ns": 32467619565,
+      "raw_ns": 606084048,
+      "yosys": {
+        "ns": 5975093164,
+        "peak_kib": 111392
+      }
+    },
+    "sv": {
+      "export": {
+        "bytes": 113939,
+        "ns": 11262452,
+        "peak_kib": 7768,
+        "sha256": "c1d4211f6940c4be94411aafcf8f7a6b0c243c77523ee2bb43e2bf1c8cfe395e"
+      },
+      "mapped_ns": 34120146853,
+      "raw_ns": 584905189,
+      "yosys": {
+        "ns": 8946744505,
+        "peak_kib": 120612
+      }
+    },
+    "v": {
+      "export": {
+        "bytes": 135193,
+        "ns": 10375448,
+        "peak_kib": 7784,
+        "sha256": "c4675dbe4267d5b4fac4fa4a8a2f9f497e59a705513d55d04f3ac2056136c9c9"
+      },
+      "mapped_ns": 35609057687,
+      "raw_ns": 636894460,
+      "yosys": {
+        "ns": 8760093060,
+        "peak_kib": 122268
+      }
+    }
+  },
+  "pipe/retry": {
+    "gates": {
+      "export": {
+        "bytes": 14354216,
+        "ns": 88321432,
+        "peak_kib": 35008,
+        "sha256": "25b0a3a9415fb41cee65f736b599ed99220a231c8da92fc67ac3089e3db41a7a"
+      },
+      "mapped_ns": 19410988346,
+      "raw_ns": 18852148325,
+      "yosys": {
+        "ns": 18656678173,
+        "peak_kib": 304876
+      }
+    },
+    "rtlil": {
+      "export": {
+        "bytes": 589048,
+        "ns": 12540601,
+        "peak_kib": 7964,
+        "sha256": "4d00f82ba0dcd7c131c9794022c0a01ebb327c2b2cddbb616fc7cb216b08a914"
+      },
+      "mapped_ns": 27056061665,
+      "raw_ns": 559159211,
+      "yosys": {
+        "ns": 5836883182,
+        "peak_kib": 112952
+      }
+    },
+    "sv": {
+      "export": {
+        "bytes": 113955,
+        "ns": 12216362,
+        "peak_kib": 7728,
+        "sha256": "a8d02b17cf108bda4555baa869eb0bbc1b04e7c2e54dd537c22043cfa5803e30"
+      },
+      "mapped_ns": 30046099125,
+      "raw_ns": 657351364,
+      "yosys": {
+        "ns": 8018150573,
+        "peak_kib": 121388
+      }
+    },
+    "v": {
+      "export": {
+        "bytes": 135209,
+        "ns": 10418429,
+        "peak_kib": 7736,
+        "sha256": "1c2bf008c63ca023c8ab2b19a846cf8e2f683c8eeb0213b52de50fbea856ee6f"
+      },
+      "mapped_ns": 24684845061,
+      "raw_ns": 589803340,
+      "yosys": {
+        "ns": 9365443602,
+        "peak_kib": 121452
+      }
+    }
+  }
+}
