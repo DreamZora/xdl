@@ -8,6 +8,7 @@ from xdl_tools.project import build, digest, encoded, resolve
 
 from ..stage39b.shared import require
 from ..stage39cost.__main__ import command
+from ..stage42paths.audit import validate
 from . import Choice, hexdigest, inputs
 
 
@@ -43,6 +44,7 @@ class Catalog:
         data = path.read_bytes()
         self.sha256 = hexdigest(data)
         raw = json.loads(data)
+        validate(raw)
         self.tools = raw["tools"]
         self.cases = {}
         for case in raw["cases"]:
