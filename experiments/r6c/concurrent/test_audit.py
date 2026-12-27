@@ -42,3 +42,29 @@ class Checks(unittest.TestCase):
             tags[6] = None
             with self.assertRaisesRegex(ValueError, "sample 7 target_event"):
                 audit(rows, ids, tags)
+
+    def test_archived_profiles(self):
+        import json
+        from pathlib import Path
+        from . import VECTORS
+        from .faults import SOFTWARE, negative
+        from .hardware import FAULTS
+        report = json.loads(Path(__file__).with_name("results.json").read_text())
+        self.assertFalse(report["quick"])
+        self.assertTrue({"interpreter", "orc"} <= set(report["tools"]))
+        for ids in (1, 2):
+            actual = report["profiles"][str(ids)]
+            rows, tags = timeline(ids)
+            for field, value in audit(rows, ids, tags).items():
+                self.assertEqual(actual[field], value)
+            self.assertEqual(actual["counterexamples"], negative(rows, ids, tags))
+            self.assertEqual(actual["vectors_sha256"], VECTORS[ids])
+            hw = actual["hardware"]
+            self.assertEqual(hw["vectors_sha256"], VECTORS[ids])
+            self.assertEqual(set(hw["targets"]), {"v", "sv", "rtlil", "gates"})
+            for key, value in hw["mapping"]["sources"].items():
+                self.assertEqual(report["fingerprints"][key], value)
+            for key, (_, _, expected) in (SOFTWARE | FAULTS).items():
+                self.assertEqual(actual["mutations"][key]["first_difference"], list(expected))
+                if key in FAULTS:
+                    self.assertEqual(hw["faults"][key]["first_difference"], list(expected))
