@@ -1,7 +1,9 @@
 import shutil
 
 from .test_navigation import Session
-from xdl_tools.editor.text import apply_changes, path_of
+from xdl_tools.editor.text import Document, apply_changes, path_of
+from xdl_tools.editor.server import Server
+from xdl_tools.editor.rename import rename
 from xdl_tools.project import build
 from experiments.editor import COMPILER
 from experiments.logical_project.__main__ import VECTORS
@@ -170,6 +172,16 @@ class Rename(Session):
         self.start_top()
         self.failure(self.alias, "documentChanges")
         self.shutdown()
+
+    def test_replacement_text_limit_counts_every_use(self):
+        server = Server(COMPILER, None, {"vendor.first": self.index, "other.first": self.left})
+        server.versioned = True
+        server.docs[self.top] = Document(self.top.as_uri(), 1, self.source)
+        args = self.at(self.top, 4, 10)
+        rename(server, "textDocument/prepareRename", self.top, args, 7)
+        with self.assertRaisesRegex(ValueError, "limit"):
+            rename(server, "textDocument/rename", self.top, dict(args, newName="Port"), 7)
+        self.assertEqual(server.docs[self.top].text, self.source)
 
     def test_unused_member_may_still_reference_renamed_export(self):
         self.index.write_text('library Blocks { export Cell from "Cell.xdl" private Spare from "Spare.xdl" }')

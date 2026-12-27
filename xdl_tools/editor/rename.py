@@ -93,12 +93,16 @@ def _prepare(server, path, params):
     return {"range": site.span(index.lines), "placeholder": target.name}
 
 
-def _preview(server, before, target, name):
+def _preview(server, before, target, name, limit):
     if not isinstance(name, str) or not re.fullmatch(IDENT, name) or name == target.name:
         raise ValueError("expected a different identifier")
     by_file = defaultdict(list)
     for site in before.uses(target):
         by_file[site.path].append(site)
+    # Bound a short request that would duplicate a large proposed identifier
+    # across many references. XDL identifiers are ASCII.
+    if len(name) * sum(map(len, by_file.values())) > limit:
+        raise ValueError("replacement text exceeds the editor limit")
     docs = server.docs.copy()
     changes = []
     for path, sites in by_file.items():
@@ -143,7 +147,7 @@ def _preview(server, before, target, name):
     return {"documentChanges": changes}
 
 
-def rename(server, method, path, params):
+def rename(server, method, path, params, limit):
     prepared, server.prepared = server.prepared, None
     if path in server.images or path.suffix != ".xdl":
         raise ValueError("rename requires an XDL source document")
@@ -159,7 +163,7 @@ def rename(server, method, path, params):
             or any(p not in server.docs or server.docs[p].version != v for p, v in versions.items())
             or _snapshot(server, index) != snapshot):
         raise Stale("source or rename selection changed")
-    result = _preview(server, index, target, params["newName"])
+    result = _preview(server, index, target, params["newName"], limit)
     _guard_project(server, index, set(versions))
     if _snapshot(server, index) != snapshot:
         raise Stale("source changed during rename")

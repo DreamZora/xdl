@@ -173,7 +173,7 @@ class Server:
             self.docs[path] = doc.changed(item["version"], params["contentChanges"])
             self.refresh(path)
         elif method in RENAME:
-            return rename(self, method, path, params)
+            return rename(self, method, path, params, LIMIT)
         elif method in NAVIGATION:
             if path in self.images or path.suffix != ".xdl":
                 return None if method == "textDocument/definition" else []
@@ -217,9 +217,10 @@ class Server:
                 edit = caps.get("workspace", {}).get("workspaceEdit", {})
                 self.versioned = edit.get("documentChanges") is True
                 self.transactional = edit.get("failureHandling") in ("transactional", "textOnlyTransactional")
+                prepare = caps.get("textDocument", {}).get("rename", {}).get("prepareSupport") is True
                 self.initialized = True
                 result = {"capabilities": dict(CAPABILITIES, renameProvider=(
-                    {"prepareProvider": True} if self.versioned else False))}
+                    {"prepareProvider": True} if self.versioned and prepare else False))}
             elif method == "shutdown":
                 self.shutdown = True
                 result = None
