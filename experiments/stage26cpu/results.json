@@ -1,0 +1,1039 @@
+{
+  "cases": {
+    "cut-0": {
+      "after_reset": [
+        "deadbeef",
+        "c1814101",
+        "c2824202",
+        "c3834303"
+      ],
+      "aw_w": [
+        198
+      ],
+      "b_offers": [],
+      "b_taken": [],
+      "cut": 199,
+      "events": 1856,
+      "external": true,
+      "inputs_sha256": "f62448d7890cb35b832544bd910ad164e10b70e09847630d88b79fc5a54f9637",
+      "loads": [
+        144,
+        161,
+        166,
+        171,
+        286,
+        291,
+        296,
+        313
+      ],
+      "local_completed": 18,
+      "outputs_sha256": "d5b3342451e5ac2bb4ae0e20a2d16925004dfef10a48c041ff7962ed48fe0bed",
+      "ram_sha256": "806ee708cd4a13ca4a3a19fdc79c1461ec3db2065bc01c6b90a98fe1e75c46dd",
+      "read_responses": [
+        98,
+        102,
+        106,
+        110,
+        272,
+        276,
+        280,
+        284
+      ],
+      "result": 323,
+      "retained": 0,
+      "retired": [
+        25,
+        126
+      ],
+      "stores": [
+        112,
+        129,
+        134,
+        139
+      ],
+      "write_offers": [
+        199
+      ]
+    },
+    "cut-1": {
+      "after_reset": [
+        "10203040",
+        "c1814101",
+        "c2824202",
+        "c3834303"
+      ],
+      "aw_w": [
+        198,
+        202
+      ],
+      "b_offers": [
+        200
+      ],
+      "b_taken": [
+        200
+      ],
+      "cut": 203,
+      "events": 1856,
+      "external": true,
+      "inputs_sha256": "075440e60f702ad12eed585c05a06a2073f1e11e8123b6dc4b9da350e77dcde5",
+      "loads": [
+        144,
+        161,
+        166,
+        171,
+        290,
+        295,
+        300,
+        317
+      ],
+      "local_completed": 18,
+      "outputs_sha256": "e0d1aeff859567f3e110154723d456aa7cfcc113e37d78636662010c489e4363",
+      "ram_sha256": "a6f0cd77a650d359d7d26752ea591d3dbb3cbee7d1728c013cbc34400c863ae7",
+      "read_responses": [
+        98,
+        102,
+        106,
+        110,
+        276,
+        280,
+        284,
+        288
+      ],
+      "result": 327,
+      "retained": 1,
+      "retired": [
+        25,
+        125
+      ],
+      "stores": [
+        112,
+        129,
+        134,
+        139
+      ],
+      "write_offers": [
+        199,
+        203
+      ]
+    },
+    "cut-2": {
+      "after_reset": [
+        "10203040",
+        "89abcdef",
+        "c2824202",
+        "c3834303"
+      ],
+      "aw_w": [
+        198,
+        202,
+        206
+      ],
+      "b_offers": [
+        200,
+        204
+      ],
+      "b_taken": [
+        200,
+        204
+      ],
+      "cut": 207,
+      "events": 1856,
+      "external": true,
+      "inputs_sha256": "766d5a934d395d1d804c9494f80134a38d0be34f6931e3e43cb6128e981df1bb",
+      "loads": [
+        144,
+        161,
+        166,
+        171,
+        294,
+        299,
+        304,
+        321
+      ],
+      "local_completed": 18,
+      "outputs_sha256": "eafb5462d3c2eae7cda076af4bb4daa705f3a59feabd89766602041dd191bd29",
+      "ram_sha256": "57f2683657d9171e45f809cc4601834ee56b2cb4814672cd29d0c533fc544311",
+      "read_responses": [
+        98,
+        102,
+        106,
+        110,
+        280,
+        284,
+        288,
+        292
+      ],
+      "result": 331,
+      "retained": 2,
+      "retired": [
+        25,
+        124
+      ],
+      "stores": [
+        112,
+        129,
+        134,
+        139
+      ],
+      "write_offers": [
+        199,
+        203,
+        207
+      ]
+    },
+    "cut-3": {
+      "after_reset": [
+        "10203040",
+        "89abcdef",
+        "55aa33cc",
+        "c3834303"
+      ],
+      "aw_w": [
+        198,
+        202,
+        206,
+        210
+      ],
+      "b_offers": [
+        200,
+        204,
+        208
+      ],
+      "b_taken": [
+        200,
+        204,
+        208
+      ],
+      "cut": 211,
+      "events": 1856,
+      "external": true,
+      "inputs_sha256": "799ec7b800ba47c16f21ef0a498d42026c33dc5c048ac43481cbcd617f4f734c",
+      "loads": [
+        144,
+        161,
+        166,
+        171,
+        298,
+        303,
+        308,
+        325
+      ],
+      "local_completed": 18,
+      "outputs_sha256": "631813ab0991fc4a48a741e231a7f463992506b4823ee7e37f2a343f2d054886",
+      "ram_sha256": "4a75e0ad88cfe809cc711d552da6fe5d924e21f0f3eeb2347b0de78d20b06c96",
+      "read_responses": [
+        98,
+        102,
+        106,
+        110,
+        284,
+        288,
+        292,
+        296
+      ],
+      "result": 335,
+      "retained": 3,
+      "retired": [
+        25,
+        123
+      ],
+      "stores": [
+        112,
+        129,
+        134,
+        139
+      ],
+      "write_offers": [
+        199,
+        203,
+        207,
+        211
+      ]
+    },
+    "cut-4": {
+      "after_reset": [
+        "10203040",
+        "89abcdef",
+        "55aa33cc",
+        "76543210"
+      ],
+      "aw_w": [
+        198,
+        202,
+        206,
+        210
+      ],
+      "b_offers": [
+        200,
+        204,
+        208,
+        212
+      ],
+      "b_taken": [
+        200,
+        204,
+        208
+      ],
+      "cut": 212,
+      "events": 1856,
+      "external": true,
+      "inputs_sha256": "77666fd28612c13927301b2ab3be65957f23e3114255932189e9b504c0b1671a",
+      "loads": [
+        144,
+        161,
+        166,
+        171,
+        299,
+        304,
+        309,
+        326
+      ],
+      "local_completed": 18,
+      "outputs_sha256": "c05d768d5776286d742726c8a47c56c97f931b1a008322aa44288ee1483e3e73",
+      "ram_sha256": "51fed8e94b99727026a85a7655c9a18f370378abdc53f56fccde474adb8372f6",
+      "read_responses": [
+        98,
+        102,
+        106,
+        110,
+        285,
+        289,
+        293,
+        297
+      ],
+      "result": 336,
+      "retained": 4,
+      "retired": [
+        25,
+        123
+      ],
+      "stores": [
+        112,
+        129,
+        134,
+        139
+      ],
+      "write_offers": [
+        199,
+        203,
+        207,
+        211
+      ]
+    },
+    "dirty": {
+      "after_reset": [
+        "deadbeef",
+        "c1814101",
+        "c2824202",
+        "c3834303"
+      ],
+      "aw_w": [],
+      "b_offers": [],
+      "b_taken": [],
+      "cut": 267,
+      "events": 1856,
+      "external": false,
+      "inputs_sha256": "32e702ed315217fc19a7d17f2bb043e79787c36d8cb04b9682da1d74db955cc9",
+      "loads": [
+        144,
+        161,
+        166,
+        171,
+        342,
+        347,
+        352,
+        369
+      ],
+      "local_completed": 18,
+      "outputs_sha256": "f97542d360cfd86dafd6a0116018887498248a4a55b554c43899d8aaf05ad81e",
+      "ram_sha256": "806ee708cd4a13ca4a3a19fdc79c1461ec3db2065bc01c6b90a98fe1e75c46dd",
+      "read_responses": [
+        98,
+        102,
+        106,
+        110,
+        328,
+        332,
+        336,
+        340
+      ],
+      "result": 379,
+      "retained": 0,
+      "retired": [
+        39,
+        110
+      ],
+      "stores": [
+        112,
+        129,
+        134,
+        139
+      ],
+      "write_offers": []
+    },
+    "evicted": {
+      "after_reset": [
+        "10203040",
+        "89abcdef",
+        "55aa33cc",
+        "76543210"
+      ],
+      "aw_w": [
+        198,
+        202,
+        206,
+        210
+      ],
+      "b_offers": [
+        200,
+        204,
+        208,
+        212
+      ],
+      "b_taken": [
+        200,
+        204,
+        208,
+        212
+      ],
+      "cut": 302,
+      "events": 1856,
+      "external": false,
+      "inputs_sha256": "8eeb978b71e3d6b264e88e381c5138ee00d1fc5b612f4ec1b6293a104abefea0",
+      "loads": [
+        144,
+        161,
+        166,
+        171,
+        377,
+        382,
+        387,
+        404
+      ],
+      "local_completed": 19,
+      "outputs_sha256": "2279c470050128f8f29bddadb38e1ae2eb6c5ef1a73f86e56a3ab41a9c4d51ec",
+      "ram_sha256": "51fed8e94b99727026a85a7655c9a18f370378abdc53f56fccde474adb8372f6",
+      "read_responses": [
+        98,
+        102,
+        106,
+        110,
+        216,
+        220,
+        224,
+        228,
+        363,
+        367,
+        371,
+        375
+      ],
+      "result": 414,
+      "retained": 4,
+      "retired": [
+        40,
+        101
+      ],
+      "stores": [
+        112,
+        129,
+        134,
+        139
+      ],
+      "write_offers": [
+        199,
+        203,
+        207,
+        211
+      ]
+    },
+    "uncached": {
+      "after_reset": [
+        "10203040",
+        "89abcdef",
+        "55aa33cc",
+        "76543210"
+      ],
+      "aw_w": [
+        59,
+        67,
+        75,
+        83
+      ],
+      "b_offers": [
+        61,
+        69,
+        77,
+        85
+      ],
+      "b_taken": [
+        61,
+        69,
+        77,
+        85
+      ],
+      "cut": 204,
+      "events": 1856,
+      "external": false,
+      "inputs_sha256": "32e702ed315217fc19a7d17f2bb043e79787c36d8cb04b9682da1d74db955cc9",
+      "loads": [
+        94,
+        102,
+        110,
+        118,
+        234,
+        242,
+        250,
+        258
+      ],
+      "local_completed": 18,
+      "outputs_sha256": "1ac705711dda0c000cdb7389eee20fe6a834e416e5c8e9b035ad6273a4e28057",
+      "ram_sha256": "51fed8e94b99727026a85a7655c9a18f370378abdc53f56fccde474adb8372f6",
+      "read_responses": [
+        93,
+        101,
+        109,
+        117,
+        233,
+        241,
+        249,
+        257
+      ],
+      "result": 268,
+      "retained": 4,
+      "retired": [
+        37,
+        99
+      ],
+      "stores": [
+        62,
+        70,
+        78,
+        86
+      ],
+      "write_offers": [
+        60,
+        68,
+        76,
+        84
+      ]
+    }
+  },
+  "faults": {
+    "dirty": {
+      "changed_sha256": "ade42aa869fa3bf2ac619cbb44516561e5ef546f92fbe7b92fe6673497cd2289",
+      "diff": {
+        "lower_addr": [
+          2147500096,
+          2147500352
+        ],
+        "lower_req_data": [
+          270544960,
+          0
+        ],
+        "lower_write_en": [
+          1,
+          0
+        ]
+      },
+      "failure": "edge 197 bridge request: expected (2147500096, 0, 1, 15, 2), got (2147500352, 0, 0, 15, 2)",
+      "first_event": 393
+    },
+    "missing": "lib/soc/cpu/core/PipeCore32.xdl:1:8: E_IMPORT: unbound library soc.cpu.ops. Supply --library soc.cpu.ops=FILE (end column 19)"
+  },
+  "hardware": {
+    "gates": {
+      "mapped": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "new": {
+        "cells": 34341,
+        "flops": 11327
+      },
+      "old": {
+        "cells": 34339,
+        "flops": 11327
+      },
+      "raw": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "short": {
+        "cells": 34339,
+        "flops": 11327
+      }
+    },
+    "rtlil": {
+      "mapped": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "new": {
+        "cells": 36017,
+        "flops": 11335
+      },
+      "old": {
+        "cells": 36004,
+        "flops": 11335
+      },
+      "raw": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "short": {
+        "cells": 36004,
+        "flops": 11335
+      }
+    },
+    "sv": {
+      "mapped": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "new": {
+        "cells": 36004,
+        "flops": 11335
+      },
+      "old": {
+        "cells": 36004,
+        "flops": 11335
+      },
+      "raw": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      }
+    },
+    "v": {
+      "mapped": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      },
+      "new": {
+        "cells": 36004,
+        "flops": 11335
+      },
+      "old": {
+        "cells": 36004,
+        "flops": 11335
+      },
+      "raw": {
+        "cut-0": 1856,
+        "cut-1": 1856,
+        "cut-2": 1856,
+        "cut-3": 1856,
+        "cut-4": 1856,
+        "dirty": 1856,
+        "evicted": 1856
+      }
+    }
+  },
+  "original": {
+    "handoff": {
+      "events": 24257,
+      "firmware": {
+        "ack": 845,
+        "dma_words": 64,
+        "guards": 4,
+        "irq_enter": 754,
+        "mmio": 45,
+        "mret": 891,
+        "pairs": 64,
+        "push_at": [
+          4684,
+          4718,
+          4752
+        ],
+        "result_retire": 4791,
+        "result_write": 4788,
+        "resumed_pc": 2147483736,
+        "retired_to_result": 628,
+        "signature_retire": 4621,
+        "source_stores": 4,
+        "start": 464,
+        "tx": "52380a",
+        "watchdog_arm": 64,
+        "watchdog_reset": 129
+      },
+      "memory": {
+        "cpu_bytes": 28,
+        "dma_bytes": 253,
+        "ram_sha256": "de419357a204a18307393c2220a4b4f0768463fb01231618f6475f4e5777a484",
+        "rom_sha256": "bbc8a9a7504c8a2fe10b7ebe1c899fb0dd0698b71a0bb8625704ef28e9fd3f66"
+      },
+      "sha256": "58135b21987e66d695fadb9a275c0b0dfe31e697fa299f9fb5e01fa9e2e77113",
+      "uart": {
+        "bytes_hex": "52380a",
+        "io_edges": 6000,
+        "starts": [
+          9385,
+          10385,
+          11385
+        ]
+      }
+    },
+    "off": {
+      "events": 24257,
+      "firmware": {
+        "ack": 620,
+        "dma_words": 64,
+        "guards": 4,
+        "irq_enter": 565,
+        "mmio": 44,
+        "mret": 645,
+        "pairs": 64,
+        "push_at": [
+          2980,
+          3003,
+          3026
+        ],
+        "result_retire": 3041,
+        "result_write": 3039,
+        "resumed_pc": 2147483740,
+        "retired_to_result": 621,
+        "signature_retire": 2947,
+        "source_stores": 1,
+        "start": 270,
+        "tx": "52380a",
+        "watchdog_arm": 34,
+        "watchdog_reset": 99
+      },
+      "memory": {
+        "cpu_bytes": 16,
+        "dma_bytes": 253,
+        "ram_sha256": "de419357a204a18307393c2220a4b4f0768463fb01231618f6475f4e5777a484",
+        "rom_sha256": "bbc8a9a7504c8a2fe10b7ebe1c899fb0dd0698b71a0bb8625704ef28e9fd3f66"
+      },
+      "sha256": "78d75dd124219ef287f93e1f52a9be2b6440fd8dd0c9f03660b124775aabe6b4",
+      "uart": {
+        "bytes_hex": "52380a",
+        "io_edges": 6000,
+        "starts": [
+          5977,
+          6977,
+          7977
+        ]
+      }
+    }
+  },
+  "projects": {
+    "dirty/handoff": {
+      "definitions": 20,
+      "domains": 16,
+      "images": {
+        "CODE": "55953f25402cd8fad56e8b48e47e8448ec3162a880f15728f95c121f8e6d5be9",
+        "DATA": "b0b5cd8d3fc6d45834a3adcfc3edf9389aee65891c49b90da23d7b14fbb8ea50"
+      },
+      "instances": 22,
+      "keys": [
+        "io.serial",
+        "soc.board",
+        "soc.bus.lite",
+        "soc.cpu.core",
+        "soc.cpu.ops",
+        "soc.dma",
+        "soc.mem.cache",
+        "soc.mem.store"
+      ],
+      "outputs": {
+        "gates": {
+          "flat": "32243f0518d61b9bd04eb6f2fe9467338795aa9ae050e7855d327c7d4c3bc35f",
+          "library": "2650791d02ed1e0258f7306de92508b102086f328f059af6a3c309c6840b1501",
+          "normalized": "bf0dd65ac79fc5bbfa9d4b701f3148e21d553c4400bf4fa255fe55ff2de4f980"
+        },
+        "rtlil": {
+          "flat": "a9e0dcfed83fba192a227020998f734500c205cac6969e07de26740f3e6b2ffb",
+          "library": "0d711cd89378576b10051e3451a098e053700bdf3c982cb43b0da019d9c07db2",
+          "normalized": "ba0e1441d01d7eef9b5bdbc6d49029df4a11fa1e0560dca0cd462cbc3cbb9dc4"
+        },
+        "sv": {
+          "flat": "0e21398496cf38efd3672ea8d1d8d7d13f99f4e2de8570ead8b92954e7c3f146",
+          "library": "baff73fcdbb80e0c6c33f5208db9be65b73f83fa99e862c6086c9c733e32b60d",
+          "normalized": "32f704a9fd1b68f3c631d754e7fdc85b676202d3819c924dbc6f57c56f2fea6d"
+        },
+        "v": {
+          "flat": "cf10055300ac7e36313687af9caf0b1a56bb662debae2030a37292051c9ae5f6",
+          "library": "c921ff7aa1980663284c41f12305480ebe673159852907f55d888a56e75207e1",
+          "normalized": "f45aaf8338ab9e9cf7b99a6cfa28b28453783145e24ec5822fdd0a9e7ced8b36"
+        }
+      },
+      "sources": {
+        "boards/handoff/DmaSoc.xdl": "87ca03500916659aafeaf66f1e7037b50b084cad5e58e73edaaca13791173cf2",
+        "boards/handoff/entry.xdl": "f4c5a19b30e4f66bbad937adce5a8b1d90ef4d51855aaa22401a71a42c35715c",
+        "lib/io/serial/Fifo2.xdl": "dafeb41f885ec6a387318d7bf14640c36a51f83739eae9854dcfa3d7d17d4638",
+        "lib/io/serial/UartTx.xdl": "dfabb6b2126681432898f6a453894c05f51890a94c3ee35f50c472bfb8bd441f",
+        "lib/io/serial/entry.xdl": "88d28ce6620598744c02f0e64878a338253794269327659c7843238dbb9ef98e",
+        "lib/soc/bus/lite/AxiBridge.xdl": "14587668a5b242257de907e14c9918a324f4ffe2d6c2eaf2daa070a708af9ab5",
+        "lib/soc/bus/lite/entry.xdl": "235cb86afd40d725704fed9cdf73786eaac5550a203fa426abb0215bcb3eceb5",
+        "lib/soc/cpu/core/IrqCsr.xdl": "47caa6642f07c6d5ec5bd2643b93d6201fb42b1cfa3d0a23f5aba8aef2b64d2b",
+        "lib/soc/cpu/core/PipeCore32.xdl": "26c1d069c7a175510c885e306f08453219905c747e7aea3750eca7b2a25b432f",
+        "lib/soc/cpu/core/RegFile.xdl": "ec184a124bc2b0088c62e8bbbceaef67e129ac293bfd289d140bc7f7d6c3f765",
+        "lib/soc/cpu/core/entry.xdl": "cbad7ba32033804f10783d846b77a80b2f072949fa2077729e1f6de7ca4c568a",
+        "lib/soc/cpu/ops/Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "lib/soc/cpu/ops/Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "lib/soc/cpu/ops/Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "lib/soc/cpu/ops/Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "lib/soc/cpu/ops/entry.xdl": "290267ad94c06c8f453badb48c7529703f7b05a2baed6565e0334c177153a0af",
+        "lib/soc/dma/BoardIo.xdl": "313d9942f3b1639379e91a042da065dcc6c40aba142a99bf8a5f00a320c46d98",
+        "lib/soc/dma/DmaControl.xdl": "96ffbf01259bbbe4332609f33164117a5710db5fa4dff9aa49137ad6e61273b1",
+        "lib/soc/dma/DmaCopy.xdl": "6b4160037db5fd8a7a56542cc1ef50d2cc28235a12caa1569b41066f8fe91da7",
+        "lib/soc/dma/DmaPlan.xdl": "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa",
+        "lib/soc/dma/entry.xdl": "7d17fe3e70a2d72d6edf15c6420cf3a1c24cca7df02b8e99779d3cbf0a620991",
+        "lib/soc/mem/cache/CacheLine.xdl": "53ce1e6571e9af4cd7fddd5cc707e1b5ca9588a8476adabc366435be8355de7c",
+        "lib/soc/mem/cache/WordCache.xdl": "068962e0f7fe3f8030e24fc1d44f0c2d56ef174ec19c05463e937f2501d56443",
+        "lib/soc/mem/cache/entry.xdl": "b25429199d3f6bff5824789443f365f2c10dd39bb3782a7708b309213bc79801",
+        "lib/soc/mem/store/BootRom.xdl": "c0ebb237d118dee2b00c111f993f8c768510d55a034e4331bb144b63710a3bac",
+        "lib/soc/mem/store/SharedRam.xdl": "f5ce797840803b796919bc2a270c53153357b5c9519164633c789a2db59ee818",
+        "lib/soc/mem/store/entry.xdl": "7a11df041e2ad2ba9c7bd4eea5bb4294af9f15dfb7d5cee784567756d81b833d",
+        "tops/handoff/R8Top.xdl": "4f5f97b2a03334b7bc1be479581000015809528eb730f0bcfafd096cb5dc6b90"
+      }
+    },
+    "dirty/off": {
+      "definitions": 18,
+      "domains": 14,
+      "images": {
+        "CODE": "55953f25402cd8fad56e8b48e47e8448ec3162a880f15728f95c121f8e6d5be9",
+        "DATA": "b0b5cd8d3fc6d45834a3adcfc3edf9389aee65891c49b90da23d7b14fbb8ea50"
+      },
+      "instances": 17,
+      "keys": [
+        "io.serial",
+        "soc.board",
+        "soc.bus.lite",
+        "soc.cpu.core",
+        "soc.cpu.ops",
+        "soc.dma",
+        "soc.mem.store"
+      ],
+      "outputs": {
+        "gates": {
+          "flat": "0c1a063ddfc393836dce339858276173ece0c0690102f04773460a1dee6924d7",
+          "library": "7a0263b4c0db8ee37736ea3b60ff13cc1e5d2792feb766351e51dfa61c9868c2",
+          "normalized": "a47979ae712d2fd117f82eef0d4e8eced92bdfd6dc7c376e0146e3f6137cacdc"
+        },
+        "rtlil": {
+          "flat": "8fc2a9ada49a86f3621de56ce777980b69943646cd3d18a9be3e51d4e2e52778",
+          "library": "e395ac51adfddbd8a5712babe54c7a824027651b8e959ad123e08fee1a006fca",
+          "normalized": "8e35c3fc6defbb93450df9337586d4d6037ba822e448f8a18c1cb31f24845032"
+        },
+        "sv": {
+          "flat": "0c7257a63e2871158cf6667cf71e1377ad8c484860693e3a93c7d8fdcde0ba54",
+          "library": "70d13e25a08ed62c00acedd2d7b065e03ea0554d82d2c0dfcf86a4b4f2bcdb57",
+          "normalized": "403250df050f06ffd4ab04f3fc67a300da3a726de4a23341ae051c23612aa294"
+        },
+        "v": {
+          "flat": "bf3c29b00765a6ad5889aab9bac72a89cf5b3b74f0cb1d48769b87dfe596dcf0",
+          "library": "400c72e6faf07508081ed39c4629f979770b8004d4bc74af46a490ed065529d5",
+          "normalized": "f3c9a3064d79e29d8f1036923d9693586ab5d1f49f719140a2c4b744aa2c1612"
+        }
+      },
+      "sources": {
+        "boards/off/DmaSoc.xdl": "fcbf88e66127c82fab47f9f7c2ea04cfc201dbb61b706c3b980fb5961e38d5b9",
+        "boards/off/entry.xdl": "f4c5a19b30e4f66bbad937adce5a8b1d90ef4d51855aaa22401a71a42c35715c",
+        "lib/io/serial/Fifo2.xdl": "dafeb41f885ec6a387318d7bf14640c36a51f83739eae9854dcfa3d7d17d4638",
+        "lib/io/serial/UartTx.xdl": "dfabb6b2126681432898f6a453894c05f51890a94c3ee35f50c472bfb8bd441f",
+        "lib/io/serial/entry.xdl": "88d28ce6620598744c02f0e64878a338253794269327659c7843238dbb9ef98e",
+        "lib/soc/bus/lite/AxiBridge.xdl": "14587668a5b242257de907e14c9918a324f4ffe2d6c2eaf2daa070a708af9ab5",
+        "lib/soc/bus/lite/entry.xdl": "235cb86afd40d725704fed9cdf73786eaac5550a203fa426abb0215bcb3eceb5",
+        "lib/soc/cpu/core/IrqCsr.xdl": "47caa6642f07c6d5ec5bd2643b93d6201fb42b1cfa3d0a23f5aba8aef2b64d2b",
+        "lib/soc/cpu/core/PipeCore32.xdl": "26c1d069c7a175510c885e306f08453219905c747e7aea3750eca7b2a25b432f",
+        "lib/soc/cpu/core/RegFile.xdl": "ec184a124bc2b0088c62e8bbbceaef67e129ac293bfd289d140bc7f7d6c3f765",
+        "lib/soc/cpu/core/entry.xdl": "cbad7ba32033804f10783d846b77a80b2f072949fa2077729e1f6de7ca4c568a",
+        "lib/soc/cpu/ops/Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "lib/soc/cpu/ops/Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "lib/soc/cpu/ops/Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "lib/soc/cpu/ops/Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "lib/soc/cpu/ops/entry.xdl": "290267ad94c06c8f453badb48c7529703f7b05a2baed6565e0334c177153a0af",
+        "lib/soc/dma/BoardIo.xdl": "313d9942f3b1639379e91a042da065dcc6c40aba142a99bf8a5f00a320c46d98",
+        "lib/soc/dma/DmaControl.xdl": "96ffbf01259bbbe4332609f33164117a5710db5fa4dff9aa49137ad6e61273b1",
+        "lib/soc/dma/DmaCopy.xdl": "6b4160037db5fd8a7a56542cc1ef50d2cc28235a12caa1569b41066f8fe91da7",
+        "lib/soc/dma/DmaPlan.xdl": "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa",
+        "lib/soc/dma/entry.xdl": "7d17fe3e70a2d72d6edf15c6420cf3a1c24cca7df02b8e99779d3cbf0a620991",
+        "lib/soc/mem/store/BootRom.xdl": "c0ebb237d118dee2b00c111f993f8c768510d55a034e4331bb144b63710a3bac",
+        "lib/soc/mem/store/SharedRam.xdl": "f5ce797840803b796919bc2a270c53153357b5c9519164633c789a2db59ee818",
+        "lib/soc/mem/store/entry.xdl": "7a11df041e2ad2ba9c7bd4eea5bb4294af9f15dfb7d5cee784567756d81b833d",
+        "tops/off/R8Top.xdl": "b2268178a79ffdf8cb15a4bba87da09fcf523b84e2567591d725370502e30a92"
+      }
+    },
+    "original/handoff": {
+      "definitions": 20,
+      "domains": 16,
+      "images": {
+        "CODE": "13c795638c06f5c97da7590f86a3b1a9b0c7f622d60253511840219ab9fac2b9",
+        "DATA": "b0b5cd8d3fc6d45834a3adcfc3edf9389aee65891c49b90da23d7b14fbb8ea50"
+      },
+      "instances": 22,
+      "keys": [
+        "io.serial",
+        "soc.board",
+        "soc.bus.lite",
+        "soc.cpu.core",
+        "soc.cpu.ops",
+        "soc.dma",
+        "soc.mem.cache",
+        "soc.mem.store"
+      ],
+      "outputs": {
+        "gates": {
+          "flat": "7710666b08fa1e5255d10f3f7dd559f206e2b1c477cde59546dec254c5d5955b",
+          "library": "1a4fc4ce2a0268db549dbce5ff2b8cdb982791c95fb14719bde8aeae0eeb7771",
+          "normalized": "de24c57f3b2d6d523685a84231f21a311d501dd48ff78a537f65bf2c4b91a2fc"
+        },
+        "rtlil": {
+          "flat": "86227ffd2ed5b757bcb9c368f5cfd93207fd38a6feb548c5f2b25c7eb9a53551",
+          "library": "49837da3f9b5795ba48258990c4eefe79e14da5640cd5fabae53820205b0a273",
+          "normalized": "aeef30dd1d9bf01f681f1878b4b163b5077a1e7b9ff67a2472c2891a9ab95a61"
+        },
+        "sv": {
+          "flat": "d6c84928c284cd12a59fd96d8e3910810320901afd4796bdb80428ce88dacf90",
+          "library": "8b332a8b6f02066a87c3a5f26a22c4797a79cd5c49ff78e87c15213aa44af19f",
+          "normalized": "8ad993409931fe1a9804f3946c082c66fc9f964a8773066a2d3d323532172adb"
+        },
+        "v": {
+          "flat": "a509ec696f9202929fd83a0f40c8b737c72fb49f48f199e1684337465bb17053",
+          "library": "fdb2bf4c588332fff98914e7d7527b43f30e8400bbcf48e0f362e609d4a45dc2",
+          "normalized": "208f01848ed1bf6653c090df3e38cbf54d05ac5d1d2a4680d45c58212a235d91"
+        }
+      },
+      "sources": {
+        "boards/handoff/DmaSoc.xdl": "87ca03500916659aafeaf66f1e7037b50b084cad5e58e73edaaca13791173cf2",
+        "boards/handoff/entry.xdl": "f4c5a19b30e4f66bbad937adce5a8b1d90ef4d51855aaa22401a71a42c35715c",
+        "lib/io/serial/Fifo2.xdl": "dafeb41f885ec6a387318d7bf14640c36a51f83739eae9854dcfa3d7d17d4638",
+        "lib/io/serial/UartTx.xdl": "dfabb6b2126681432898f6a453894c05f51890a94c3ee35f50c472bfb8bd441f",
+        "lib/io/serial/entry.xdl": "88d28ce6620598744c02f0e64878a338253794269327659c7843238dbb9ef98e",
+        "lib/soc/bus/lite/AxiBridge.xdl": "14587668a5b242257de907e14c9918a324f4ffe2d6c2eaf2daa070a708af9ab5",
+        "lib/soc/bus/lite/entry.xdl": "235cb86afd40d725704fed9cdf73786eaac5550a203fa426abb0215bcb3eceb5",
+        "lib/soc/cpu/core/IrqCsr.xdl": "47caa6642f07c6d5ec5bd2643b93d6201fb42b1cfa3d0a23f5aba8aef2b64d2b",
+        "lib/soc/cpu/core/PipeCore32.xdl": "26c1d069c7a175510c885e306f08453219905c747e7aea3750eca7b2a25b432f",
+        "lib/soc/cpu/core/RegFile.xdl": "ec184a124bc2b0088c62e8bbbceaef67e129ac293bfd289d140bc7f7d6c3f765",
+        "lib/soc/cpu/core/entry.xdl": "cbad7ba32033804f10783d846b77a80b2f072949fa2077729e1f6de7ca4c568a",
+        "lib/soc/cpu/ops/Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "lib/soc/cpu/ops/Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "lib/soc/cpu/ops/Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "lib/soc/cpu/ops/Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "lib/soc/cpu/ops/entry.xdl": "290267ad94c06c8f453badb48c7529703f7b05a2baed6565e0334c177153a0af",
+        "lib/soc/dma/BoardIo.xdl": "313d9942f3b1639379e91a042da065dcc6c40aba142a99bf8a5f00a320c46d98",
+        "lib/soc/dma/DmaControl.xdl": "96ffbf01259bbbe4332609f33164117a5710db5fa4dff9aa49137ad6e61273b1",
+        "lib/soc/dma/DmaCopy.xdl": "6b4160037db5fd8a7a56542cc1ef50d2cc28235a12caa1569b41066f8fe91da7",
+        "lib/soc/dma/DmaPlan.xdl": "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa",
+        "lib/soc/dma/entry.xdl": "7d17fe3e70a2d72d6edf15c6420cf3a1c24cca7df02b8e99779d3cbf0a620991",
+        "lib/soc/mem/cache/CacheLine.xdl": "53ce1e6571e9af4cd7fddd5cc707e1b5ca9588a8476adabc366435be8355de7c",
+        "lib/soc/mem/cache/WordCache.xdl": "068962e0f7fe3f8030e24fc1d44f0c2d56ef174ec19c05463e937f2501d56443",
+        "lib/soc/mem/cache/entry.xdl": "b25429199d3f6bff5824789443f365f2c10dd39bb3782a7708b309213bc79801",
+        "lib/soc/mem/store/BootRom.xdl": "c0ebb237d118dee2b00c111f993f8c768510d55a034e4331bb144b63710a3bac",
+        "lib/soc/mem/store/SharedRam.xdl": "f5ce797840803b796919bc2a270c53153357b5c9519164633c789a2db59ee818",
+        "lib/soc/mem/store/entry.xdl": "7a11df041e2ad2ba9c7bd4eea5bb4294af9f15dfb7d5cee784567756d81b833d",
+        "tops/handoff/R8Top.xdl": "57c5de415f817b32d3e9e252f597079accb05267c6d202bcc158a170c771894a"
+      }
+    },
+    "original/off": {
+      "definitions": 18,
+      "domains": 14,
+      "images": {
+        "CODE": "13c795638c06f5c97da7590f86a3b1a9b0c7f622d60253511840219ab9fac2b9",
+        "DATA": "b0b5cd8d3fc6d45834a3adcfc3edf9389aee65891c49b90da23d7b14fbb8ea50"
+      },
+      "instances": 17,
+      "keys": [
+        "io.serial",
+        "soc.board",
+        "soc.bus.lite",
+        "soc.cpu.core",
+        "soc.cpu.ops",
+        "soc.dma",
+        "soc.mem.store"
+      ],
+      "outputs": {
+        "gates": {
+          "flat": "f7b1ef9849650a871090f3e1b83c03a968b0eb0e85dc8a8271a70db693cad072",
+          "library": "1b91905e9055fcd9c27c022849228fa2697a05bd8639bec78a8cb0f307931f6c",
+          "normalized": "ceb538ca3f8bbd87e5eeb1a8f41554d2edc885ee3ea255b107d55598fad4fef3"
+        },
+        "rtlil": {
+          "flat": "ec3ecab976ced4f03c194e7c8c3775d5e6e494684ecade009db317f99aaae06c",
+          "library": "c1b877fdc13436672156b11a36bc4b9b2fdd9413a10a6b8f6e8fb3ab60bf0cd4",
+          "normalized": "3391d2b4ec54188b53c501e89e62a5cd299ba5a9a4142e04c5e2f157651e16fc"
+        },
+        "sv": {
+          "flat": "fd9850c5b7320b03a0fca082ffbe768d4681d571fa2e1072a4fd8ed24a1fab35",
+          "library": "5b6c87f28f0892f61416b11323148eac0211bd2e4c1892257cc576ef889dbfbe",
+          "normalized": "1b0a69fc87a2474b07323f55dcd15e928006ae4d4c072dc2bec868848b3d7485"
+        },
+        "v": {
+          "flat": "bf3cc547d5d03d524ec00073b3c7c9bc1418b2158d3baab6167026ad467f9220",
+          "library": "b6004d6d4ab6831d4e656227603432d81df3e052e6a9ded9b1226639ebf2217a",
+          "normalized": "5fd042366d58068d455a862d24d9cdc25a677da77ed2d74a2cf1344b4b34ea4f"
+        }
+      },
+      "sources": {
+        "boards/off/DmaSoc.xdl": "fcbf88e66127c82fab47f9f7c2ea04cfc201dbb61b706c3b980fb5961e38d5b9",
+        "boards/off/entry.xdl": "f4c5a19b30e4f66bbad937adce5a8b1d90ef4d51855aaa22401a71a42c35715c",
+        "lib/io/serial/Fifo2.xdl": "dafeb41f885ec6a387318d7bf14640c36a51f83739eae9854dcfa3d7d17d4638",
+        "lib/io/serial/UartTx.xdl": "dfabb6b2126681432898f6a453894c05f51890a94c3ee35f50c472bfb8bd441f",
+        "lib/io/serial/entry.xdl": "88d28ce6620598744c02f0e64878a338253794269327659c7843238dbb9ef98e",
+        "lib/soc/bus/lite/AxiBridge.xdl": "14587668a5b242257de907e14c9918a324f4ffe2d6c2eaf2daa070a708af9ab5",
+        "lib/soc/bus/lite/entry.xdl": "235cb86afd40d725704fed9cdf73786eaac5550a203fa426abb0215bcb3eceb5",
+        "lib/soc/cpu/core/IrqCsr.xdl": "47caa6642f07c6d5ec5bd2643b93d6201fb42b1cfa3d0a23f5aba8aef2b64d2b",
+        "lib/soc/cpu/core/PipeCore32.xdl": "26c1d069c7a175510c885e306f08453219905c747e7aea3750eca7b2a25b432f",
+        "lib/soc/cpu/core/RegFile.xdl": "ec184a124bc2b0088c62e8bbbceaef67e129ac293bfd289d140bc7f7d6c3f765",
+        "lib/soc/cpu/core/entry.xdl": "cbad7ba32033804f10783d846b77a80b2f072949fa2077729e1f6de7ca4c568a",
+        "lib/soc/cpu/ops/Alu32.xdl": "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d",
+        "lib/soc/cpu/ops/Decode32.xdl": "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28",
+        "lib/soc/cpu/ops/Imm32.xdl": "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796",
+        "lib/soc/cpu/ops/Lane32.xdl": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+        "lib/soc/cpu/ops/entry.xdl": "290267ad94c06c8f453badb48c7529703f7b05a2baed6565e0334c177153a0af",
+        "lib/soc/dma/BoardIo.xdl": "313d9942f3b1639379e91a042da065dcc6c40aba142a99bf8a5f00a320c46d98",
+        "lib/soc/dma/DmaControl.xdl": "96ffbf01259bbbe4332609f33164117a5710db5fa4dff9aa49137ad6e61273b1",
+        "lib/soc/dma/DmaCopy.xdl": "6b4160037db5fd8a7a56542cc1ef50d2cc28235a12caa1569b41066f8fe91da7",
+        "lib/soc/dma/DmaPlan.xdl": "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa",
+        "lib/soc/dma/entry.xdl": "7d17fe3e70a2d72d6edf15c6420cf3a1c24cca7df02b8e99779d3cbf0a620991",
+        "lib/soc/mem/store/BootRom.xdl": "c0ebb237d118dee2b00c111f993f8c768510d55a034e4331bb144b63710a3bac",
+        "lib/soc/mem/store/SharedRam.xdl": "f5ce797840803b796919bc2a270c53153357b5c9519164633c789a2db59ee818",
+        "lib/soc/mem/store/entry.xdl": "7a11df041e2ad2ba9c7bd4eea5bb4294af9f15dfb7d5cee784567756d81b833d",
+        "tops/off/R8Top.xdl": "57c5de415f817b32d3e9e252f597079accb05267c6d202bcc158a170c771894a"
+      }
+    }
+  },
+  "tools": {
+    "baseline_sha256": "f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb",
+    "compiler_sha256": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "xdl": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

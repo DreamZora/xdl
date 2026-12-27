@@ -8,3 +8,30 @@
 - 不驱逐时，关缓存应保留全部四字。开缓存时，核已提交且能读到新值，看门狗暖重启将清空脏行，RAM 留下原四字。强制驱逐完成再启动看门狗则四字全留。设定看门狗与暖重启相隔 65 个系统沿。避免把已退休的 store 当成持久化承诺。
 - 驱逐中逐次把外部复位断言置于第 1～4 次物理写的系统上升沿，另查最后一次写完成、尚未取 B 时的复位。先用无复位组确定固定沿号。切断时只保留此前写入的字，同沿写取消，未完成的冲突 load 不应退休。复位后通过 GPIO 走只读分支，顺序读出四字并报告。两钟均运行。硬件回放在同一仿真时刻先稳定复位再送时钟，参见[第 17 阶段的调度限制](../../docs/stage-17-reset.md)。
 - 故意让同接口缓存漏报 dirty 并保留最早偏差，另测错绑或遗漏依赖。正常新缓存工程要经解释器、SV、Verilog、字级和位级 RTLIL 综合前后回放，逐事件覆盖所有观测脚，拒绝 X/Z 和短轨迹。只把真正跑过的配置计入硬件证据。综合仅报告通用单元，不推断器件面积及频率。
+
+## 从仓库根复查
+
+完整运行使用 Python 3.14.4、LLVM 21.1.8、Icarus 12.0 和 Yosys 0.52。工程解析用 Python 3.11 起内置的 tomllib。需要 Git 中的基线修订、Rust 和可执行的工具。若已有两份二进制，直接设置 `old` 和 `exe`。
+
+```sh
+set -eu
+mkdir -p target
+work=$(mktemp -d "$PWD/target/review26.XXXXXXXX")
+mkdir "$work/old"
+git archive fe1fd44 Cargo.toml Cargo.lock src build.rs examples | tar -x -C "$work/old"
+cargo build --manifest-path "$work/old/Cargo.toml" --locked --release --bin xdl --target-dir "$work/base"
+cargo build --locked --release --bin xdl --target-dir "$work/new"
+old="$work/base/release/xdl"
+exe="$work/new/release/xdl"
+python3 -m unittest discover -s experiments/stage26cpu -t .
+python3 -m experiments.stage26cpu --baseline "$old" --compiler "$exe" --rebuild \
+  --compare experiments/stage26cpu/results.json --save "$work/full.json"
+python3 -m experiments.stage26cpu.workspace --compiler "$exe" --archive "$work/full.json" \
+  --compare experiments/stage26cpu/workspace.json --save "$work/projects.json" --out "$work/layouts"
+```
+
+第一条运行命令可加 `--quick` 跳过硬件回放与综合。仍会对照全部 16 对新旧导出、来源、固件、轨迹和两项故障。不加 `--rebuild` 就直接用已固定的 [ROM](dirty.hex)。完整硬件回放默认四个并行任务，可用 `--jobs 1` 串行。`--compare` 核对实测内容，允许更换工具与编译器，具体指纹应另读输出中的 `tools` 或 `compiler_sha256`。
+
+第二条运行命令检查三层工程包，并重新执行原程序和脏行测试。保留工程时 `--out` 要指向一个尚不存在的目录。结果分别在 `layouts/original` 和 `layouts/dirty`，每个目录有 `off.toml`、`handoff.toml` 和相应的锁。运行命令参数见[工程包记录](workspace.json)中的 `args`，工作目录为对应的固件目录。仅在逻辑库布局的脏行缓存组做了四路硬件回放。
+
+[阶段说明](../../docs/stage-26-cpu.md)给出写入、复位和读回边界。[完整档案](results.json)保留每组输入输出摘要、实际写与 B 的沿号、故障首差及综合结果。沿号和故障事件下标从零开始。
