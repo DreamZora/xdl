@@ -1,0 +1,321 @@
+{
+  "cases": {
+    "mask": {
+      "decoded": {
+        "pins": 68,
+        "sha256": {
+          "bench.sv": "3d0ae52ae4ffce0adbaa1cad110f82e68176f864a1a0d8848d60b773443240ba",
+          "chip.v": "73c2e641351032e699429c9d54a81d854b7b556d6cb320c37ed082cb99f28d25",
+          "decoded.asc": "3407490635e2a8553915164b9bf5d104358be45d7257986b6156dfe6c07e3c24",
+          "ram.bin": "ac77c4739f319b6a4c6c79750223d38dce1b7594d3ddb1604c02a9f02a22bf18",
+          "stimulus.txt": "7f374bf004268f6b9df20a10080b4176c7bb9218bf3e9dbd57cb72cc73f6304c"
+        },
+        "site": "X10/Y3/ram",
+        "trace": {
+          "cycles": 5450,
+          "negative_control": {
+            "compared_to": "whole",
+            "differences": 8324,
+            "first": {
+              "actual": 51816,
+              "expected": 51966,
+              "group": "partial",
+              "phase": "S",
+              "step": 261
+            }
+          },
+          "observations": 10899,
+          "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+        }
+      },
+      "flip": {
+        "pins": 68,
+        "sha256": {
+          "bench.sv": "3d0ae52ae4ffce0adbaa1cad110f82e68176f864a1a0d8848d60b773443240ba",
+          "chip.v": "d17ac6ad97709ac4a7b991aa857c1da0c6efd34825b4dd0dc061af427a3814ee",
+          "decoded.asc": "0085c6b9880f93c6d275e85f56584e4c1ef050e0a9821aa8e9178db033e68917",
+          "ram.bin": "860bd58780d04193e412b3cadc92827f3c9d1b150f1cc2ee1ad22b5c6f03d643",
+          "stimulus.txt": "7f374bf004268f6b9df20a10080b4176c7bb9218bf3e9dbd57cb72cc73f6304c"
+        },
+        "site": "X10/Y3/ram",
+        "trace": {
+          "cycles": 5450,
+          "negative_control": {
+            "compared_to": "mask",
+            "differences": 4,
+            "first": {
+              "actual": 19900,
+              "expected": 17852,
+              "group": "initial",
+              "phase": "S",
+              "step": 175
+            }
+          },
+          "observations": 10899,
+          "sha256": "66752ec4b3e8dc2bf5b8a61b341370e2bf064324e515b32e93b0505c75739783"
+        }
+      },
+      "fmax_MHz": {
+        "achieved": 164.88046264648438,
+        "constraint": 25
+      },
+      "init_bits": 4096,
+      "interpreter": {
+        "cycles": 5450,
+        "negative_control": {
+          "compared_to": "whole",
+          "differences": 8324,
+          "first": {
+            "actual": 51816,
+            "expected": 51966,
+            "group": "partial",
+            "phase": "S",
+            "step": 261
+          }
+        },
+        "observations": 10899,
+        "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+      },
+      "mapped": {
+        "SB_DFF": 72,
+        "SB_DFFSR": 51,
+        "SB_LUT4": 127,
+        "SB_RAM40_4K": 1
+      },
+      "mapped_sim": {
+        "cycles": 5450,
+        "negative_control": {
+          "compared_to": "whole",
+          "differences": 8324,
+          "first": {
+            "actual": 51816,
+            "expected": 51966,
+            "group": "partial",
+            "phase": "S",
+            "step": 261
+          }
+        },
+        "observations": 10899,
+        "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+      },
+      "raw": {
+        "cycles": 5450,
+        "negative_control": {
+          "compared_to": "whole",
+          "differences": 8324,
+          "first": {
+            "actual": 51816,
+            "expected": 51966,
+            "group": "partial",
+            "phase": "S",
+            "step": 261
+          }
+        },
+        "observations": 10899,
+        "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+      },
+      "routed": {
+        "ICESTORM_LC": 235,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 2,
+        "SB_IO": 68
+      },
+      "routed_sim": {
+        "cycles": 5450,
+        "negative_control": {
+          "compared_to": "whole",
+          "differences": 8324,
+          "first": {
+            "actual": 51816,
+            "expected": 51966,
+            "group": "partial",
+            "phase": "S",
+            "step": 261
+          }
+        },
+        "observations": 10899,
+        "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+      },
+      "sha256": {
+        "Ram.xdl": "173b008fa38a90201ae8723787c29e220dd7cf35f1b209050a14b3602012b0d1",
+        "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "map.json": "aac6a2e8403eb25d3ddec270c98f15493b6b46d61b04899281367f188b6bf8e4",
+        "mapped.v": "04156da2913b1398b38f59c4bf50b40e5d6778d8b13127338e5644f46dfb3d92",
+        "pins.pcf": "49663d202c6f08ab0ae6b03684516116f373c14544db802daf9dd240bb9167cf",
+        "ram.il": "30abb82244c1527c164285334747a3bfd558bbcdb80545701d8008ad980f3188",
+        "raw.v": "c74e89b7efc0492f4d06cf40d774d3a351102890970f4a10177d88403469a980",
+        "routed.v": "aab9f974b6eff8ac66a8fa770d8e9278dcd349172c56bcdaa526ede0e166ab04"
+      },
+      "site": "X10/Y3/ram"
+    },
+    "whole": {
+      "decoded": {
+        "pins": 52,
+        "sha256": {
+          "bench.sv": "c3102a30e3f7e4cfc908ac9530f5e855d227ad0fb64ae273b8c770c57e262a2f",
+          "chip.v": "7d15580d8fd1c4115444e62a8923f0767afb7c8c64560181d9c8c6a4ed949a98",
+          "decoded.asc": "a3fec1401d43ba9802959eb2da0a800066e69af929317dbe5bf3477b086e813c",
+          "ram.bin": "93449eef1b03ed609127f4128e2140bb427dcff90325d2a7c341013cedf85227",
+          "stimulus.txt": "7f374bf004268f6b9df20a10080b4176c7bb9218bf3e9dbd57cb72cc73f6304c"
+        },
+        "site": "X10/Y5/ram",
+        "trace": {
+          "cycles": 5450,
+          "negative_control": {
+            "compared_to": "mask",
+            "differences": 8324,
+            "first": {
+              "actual": 51966,
+              "expected": 51816,
+              "group": "partial",
+              "phase": "S",
+              "step": 261
+            }
+          },
+          "observations": 10899,
+          "sha256": "543920da9da07b903159b55d0e29a2a4019e44b2d57e6ea65dd5bc4b0039d6ed"
+        }
+      },
+      "flip": {
+        "pins": 52,
+        "sha256": {
+          "bench.sv": "c3102a30e3f7e4cfc908ac9530f5e855d227ad0fb64ae273b8c770c57e262a2f",
+          "chip.v": "08cf2b0a40da4f215781d8fa47853b36deb49790cd891df57b57bc92eb34937e",
+          "decoded.asc": "9880b3ead01920f1ab68809d380fa7243f2f0e560db50ddb75af3b6276281a3c",
+          "ram.bin": "40d52da1aee21d30f2b6b8536c759e9066d67395d3a952a668872fcbfe6ea15c",
+          "stimulus.txt": "7f374bf004268f6b9df20a10080b4176c7bb9218bf3e9dbd57cb72cc73f6304c"
+        },
+        "site": "X10/Y5/ram",
+        "trace": {
+          "cycles": 5450,
+          "negative_control": {
+            "compared_to": "whole",
+            "differences": 4,
+            "first": {
+              "actual": 19900,
+              "expected": 17852,
+              "group": "initial",
+              "phase": "S",
+              "step": 175
+            }
+          },
+          "observations": 10899,
+          "sha256": "d1cb707dfdf042a8f30b5297129c3240947e48f079e5d2dd6a6ee6d5e89fb9a0"
+        }
+      },
+      "fmax_MHz": {
+        "achieved": 164.25755310058594,
+        "constraint": 25
+      },
+      "init_bits": 4096,
+      "interpreter": {
+        "cycles": 5450,
+        "negative_control": {
+          "compared_to": "mask",
+          "differences": 8324,
+          "first": {
+            "actual": 51966,
+            "expected": 51816,
+            "group": "partial",
+            "phase": "S",
+            "step": 261
+          }
+        },
+        "observations": 10899,
+        "sha256": "543920da9da07b903159b55d0e29a2a4019e44b2d57e6ea65dd5bc4b0039d6ed"
+      },
+      "mapped": {
+        "SB_DFF": 42,
+        "SB_DFFSR": 36,
+        "SB_LUT4": 67,
+        "SB_RAM40_4K": 1
+      },
+      "mapped_sim": {
+        "cycles": 5450,
+        "negative_control": {
+          "compared_to": "mask",
+          "differences": 8324,
+          "first": {
+            "actual": 51966,
+            "expected": 51816,
+            "group": "partial",
+            "phase": "S",
+            "step": 261
+          }
+        },
+        "observations": 10899,
+        "sha256": "543920da9da07b903159b55d0e29a2a4019e44b2d57e6ea65dd5bc4b0039d6ed"
+      },
+      "raw": {
+        "cycles": 5450,
+        "negative_control": {
+          "compared_to": "mask",
+          "differences": 8324,
+          "first": {
+            "actual": 51966,
+            "expected": 51816,
+            "group": "partial",
+            "phase": "S",
+            "step": 261
+          }
+        },
+        "observations": 10899,
+        "sha256": "543920da9da07b903159b55d0e29a2a4019e44b2d57e6ea65dd5bc4b0039d6ed"
+      },
+      "routed": {
+        "ICESTORM_LC": 145,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 2,
+        "SB_IO": 68
+      },
+      "routed_sim": {
+        "cycles": 5450,
+        "negative_control": {
+          "compared_to": "mask",
+          "differences": 8324,
+          "first": {
+            "actual": 51966,
+            "expected": 51816,
+            "group": "partial",
+            "phase": "S",
+            "step": 261
+          }
+        },
+        "observations": 10899,
+        "sha256": "543920da9da07b903159b55d0e29a2a4019e44b2d57e6ea65dd5bc4b0039d6ed"
+      },
+      "sha256": {
+        "Ram.xdl": "60ffa195334a9090f33af356e8a1a471620cd7cb57811f1afa596ad641eed0d4",
+        "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "map.json": "1c3ab0198e468bee20f2795a3aeb2164e250409baddb25d37a6fe4c998e9500f",
+        "mapped.v": "229e378ef8cce46ed6a9ab685e6e70c89945851650913ea3c158de86df46a77f",
+        "pins.pcf": "49663d202c6f08ab0ae6b03684516116f373c14544db802daf9dd240bb9167cf",
+        "ram.il": "018551fa8dc1d4170f771e095a71aec62ea99cb648951e515196a2a4801c0806",
+        "raw.v": "e9d6c05bc7ad0ee09424b8db85fa6773b109fc2b95d001064fcb8a3a91e95f06",
+        "routed.v": "bf7ba37165f678d09253a51c5326fda3231e82492fb08e0af3fcf5df9058f38d"
+      },
+      "site": "X10/Y5/ram"
+    }
+  },
+  "compiler": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3",
+  "seed": 41,
+  "synth": "read_rtlil ram.il; synth_ice40 -device hx -top Ram -json mapped.json; check -assert; write_verilog -noattr mapped.v",
+  "tools": {
+    "sha256": {
+      "cells_sim": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+      "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+      "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "versions": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  }
+}
