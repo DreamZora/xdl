@@ -1,0 +1,1675 @@
+{
+  "baseline": "f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb",
+  "compiler": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+  "fir": {
+    "baseline": {
+      "events": "27380a966bb8ed1a3549b10166d855cd1d1d997f2b14169ecf63573167e3e087",
+      "faults": {
+        "advance_idle": {
+          "events": "554f290c3bd892a3a9b1e7bcc1c7ada842a0afd0abb17137db2f0e593494a332",
+          "file": "Fir5.xdl",
+          "first": [
+            4,
+            "after",
+            "acc",
+            "1111110011011000000",
+            "0000010001001010011"
+          ],
+          "line": 42,
+          "source_sha256": "f89668820c129a291fccf4a830c415b66bcc6901497220375bcb7aced55000fc"
+        },
+        "keep_history": {
+          "events": "6c38ef0aaf609e291a3203342f69bc97c063151f31587b348fe62089915c89ec",
+          "file": "Fir5.xdl",
+          "first": [
+            16,
+            "after",
+            "acc",
+            "0000000000000000000",
+            "0000011001010000000"
+          ],
+          "line": 42,
+          "source_sha256": "c7c76331fe43e1063a4391e5901259d9c92c8e6b206867b5dbb22e9afa07cf93"
+        },
+        "reversed": {
+          "events": "a7277fbb262ed9b567a999b78d2df958f4b34ffa7b9b325ddc5829e341f1fb0f",
+          "file": "Fir5.xdl",
+          "first": [
+            2,
+            "after",
+            "acc",
+            "0000001101111000000",
+            "0000001000001000000"
+          ],
+          "line": 15,
+          "source_sha256": "fc3e1bfe6db532d3e51132de6ff3c79d486bc8129aa105a82de79772e656ea23"
+        },
+        "round_half_up": {
+          "events": "9cd511eca56acf66a04ee53b642c653c1fc3f083b83f6617998cb3fc921f83d3",
+          "file": "Fir5.xdl",
+          "first": [
+            5,
+            "after",
+            "data_out",
+            "00101100",
+            "00101101"
+          ],
+          "line": 37,
+          "source_sha256": "9583bb41eab536e914ce9b26cbad8a8f09da137267aaab6cc43f788ae0f5ee8e"
+        },
+        "wrap": {
+          "events": "6f35d7d8934fd91eeeac14439a77a8b7c2ded19d0b32561bea183d224087579d",
+          "file": "Fir5.xdl",
+          "first": [
+            10,
+            "after",
+            "data_out",
+            "10000000",
+            "00101101"
+          ],
+          "line": 50,
+          "source_sha256": "39365a9c631d9ddf11d1ab44f1671535373cc46617d23a52b72a7ccc11981683"
+        },
+        "zero_extend": {
+          "events": "ad82940d1a88331f7a5515d2439949d10eb3b5b12954931c35568abd2ef8ded6",
+          "file": "Fir5.xdl",
+          "first": [
+            4,
+            "after",
+            "acc",
+            "1111110011011000000",
+            "0001110011011000000"
+          ],
+          "line": 23,
+          "source_sha256": "f28ff452d12f6ee845fc082a19cb5e015c0003e7e9cbc56e2a7b727a09efd0e5"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 305168,
+          "cells": 1078,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "5962371e033d7e52e304c19edbd911b66ac6aadd079443d41517ad2e0e7a83a0"
+        },
+        "rtlil": {
+          "bytes": 25887,
+          "cells": 1453,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "bd00ab81cb464036c4578876cb92d5cd7a7475ae500136d0e2de1aa296fa18fe"
+        },
+        "sv": {
+          "bytes": 4442,
+          "cells": 1453,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "99ef36061e3a7d15e8a5d254541456eee1e531dc72444256972287232f220940"
+        },
+        "v": {
+          "bytes": 7356,
+          "cells": 1476,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "9729faeeac80a96cd2e5e08aa57ba9c5cc36325ade88a345ba49c6b9a8b84570"
+        }
+      },
+      "paths": {
+        "Fir5": "Fir5",
+        "Fir5.m0": "Mul8",
+        "Fir5.m1": "Mul8",
+        "Fir5.m2": "Mul8",
+        "Fir5.m3": "Mul8",
+        "Fir5.m4": "Mul8"
+      },
+      "register_bits": 52,
+      "signature": {
+        "domains": {
+          "default": {
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "inputs": {
+          "clear": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "clk": {
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "rst": {
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "outputs": {
+          "acc": {
+            "domain": "default",
+            "type": "uint[19]",
+            "width": 19
+          },
+          "data_out": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        }
+      },
+      "sim": "d5302b7e5dce868e22c6e449d4942174f1cf4a58574df41cd8e12b0fa6aeefb0",
+      "sources": {
+        "Fir5.xdl": "f04fd7c5081ebf2843156328d69d59684cd123da8e8f9b3729fabf455f5e8584",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      }
+    },
+    "corpus": {
+      "coverage": {
+        "accepted": 685,
+        "clears": 4,
+        "coefficients": [
+          111,
+          -101,
+          89,
+          -77,
+          65
+        ],
+        "maximum": 56439,
+        "minimum": -56526,
+        "paused": 102,
+        "resets": 4,
+        "saturated": 118,
+        "ties": 12
+      },
+      "samples": 795,
+      "sha256": "2be9b69391dd7f1d9da60b00f0ebc9cda7e565d1564de490b84167a42f685be2"
+    },
+    "migrated": {
+      "edits": {
+        "added": 18,
+        "manifests": {
+          "multiply.xdl": 3,
+          "xdl.toml": 7
+        },
+        "new_lines": 47,
+        "old_lines": 53,
+        "removed": 24
+      },
+      "errors": {
+        "E_IMPORT": "Fir5.xdl:2:8: E_IMPORT: unbound library std.numeric. Supply --library std.numeric=FILE (end column 19)",
+        "E_TYPE": "Fir5.xdl:34:66: E_TYPE: expected Uint(12), got Uint(13) for clip.data_in at ../../../stdlib/trial/XNarrow.xdl:4:8 binding Fir5.clip to std$numeric$$XNarrow$W$12$N$8 (../../../stdlib/trial/XNarrow.xdl:3:8) in Fir5 {} (end column 73)"
+      },
+      "events": "27380a966bb8ed1a3549b10166d855cd1d1d997f2b14169ecf63573167e3e087",
+      "faults": {
+        "advance_idle": {
+          "events": "554f290c3bd892a3a9b1e7bcc1c7ada842a0afd0abb17137db2f0e593494a332",
+          "file": "Fir5.xdl",
+          "first": [
+            4,
+            "after",
+            "acc",
+            "1111110011011000000",
+            "0000010001001010011"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 381914,
+              "cells": 1072,
+              "flops": 52,
+              "samples": 4,
+              "sha256": "9f261d6a94d6eb2e5a416f6afb773c34678661b7ca2eeaa6d595ada06a1647b6"
+            },
+            "rtlil": {
+              "bytes": 35830,
+              "cells": 1449,
+              "flops": 52,
+              "samples": 4,
+              "sha256": "327cb65fa9b566f27111e0fe84f932bdb7f96013f5077c312eadffed1efc2ad8"
+            },
+            "sv": {
+              "bytes": 7288,
+              "cells": 1449,
+              "flops": 52,
+              "samples": 4,
+              "sha256": "f0c0a6d4099ebe137a5bd437b4ec302141fc16b532c2a9efa84dbd0967e301b5"
+            },
+            "v": {
+              "bytes": 10493,
+              "cells": 1487,
+              "flops": 52,
+              "samples": 4,
+              "sha256": "1f7a39b45f8f01ae6c76d702b0af4306dbe3b37d29ff35d3f60151cbbfc979cd"
+            }
+          },
+          "line": 36,
+          "source_sha256": "3e156a66a773ec86de375a226046b00d7ac9ed4a0c938c5ed67427f9d761c91c"
+        },
+        "keep_history": {
+          "events": "6c38ef0aaf609e291a3203342f69bc97c063151f31587b348fe62089915c89ec",
+          "file": "Fir5.xdl",
+          "first": [
+            16,
+            "after",
+            "acc",
+            "0000000000000000000",
+            "0000011001010000000"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 384001,
+              "cells": 1072,
+              "flops": 52,
+              "samples": 16,
+              "sha256": "7372bbd7ffd22de2ec4f889bb33e8d225648b02fb917f1002976ed6b594788db"
+            },
+            "rtlil": {
+              "bytes": 36069,
+              "cells": 1449,
+              "flops": 52,
+              "samples": 16,
+              "sha256": "70693d26979047bb740046d5d5bf7a5832151047e39837d50eaefa67816ff673"
+            },
+            "sv": {
+              "bytes": 7304,
+              "cells": 1449,
+              "flops": 52,
+              "samples": 16,
+              "sha256": "c2eead1b811cac8a1b0142e92aafa76476e8ff89bae8db07e62ef915030b0468"
+            },
+            "v": {
+              "bytes": 10509,
+              "cells": 1496,
+              "flops": 52,
+              "samples": 16,
+              "sha256": "6e0db24286773af6cc560cc65373d3beb83f8bfcf43e9137eca432daa6d747f2"
+            }
+          },
+          "line": 36,
+          "source_sha256": "ef2171a39abd9c237e3cba5508eeb4a62de38e4fe4bb9f2f0d085e2f972f9976"
+        },
+        "reversed": {
+          "events": "a7277fbb262ed9b567a999b78d2df958f4b34ffa7b9b325ddc5829e341f1fb0f",
+          "file": "Fir5.xdl",
+          "first": [
+            2,
+            "after",
+            "acc",
+            "0000001101111000000",
+            "0000001000001000000"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 383969,
+              "cells": 1072,
+              "flops": 52,
+              "samples": 2,
+              "sha256": "ded9239f9c98a2619c827b71ebc2a9fd6cd23fea2f9a1edc26439fa00a9fefd0"
+            },
+            "rtlil": {
+              "bytes": 36076,
+              "cells": 1449,
+              "flops": 52,
+              "samples": 2,
+              "sha256": "04573d66e16547cc17f5503c80a6fb4229655b7980ebef097db1202de4a1ae75"
+            },
+            "sv": {
+              "bytes": 7306,
+              "cells": 1449,
+              "flops": 52,
+              "samples": 2,
+              "sha256": "d3a03063a63c4e05a6fcaeec692e938a95f92fd1920856e5dad3c4ff19710fa7"
+            },
+            "v": {
+              "bytes": 10511,
+              "cells": 1472,
+              "flops": 52,
+              "samples": 2,
+              "sha256": "774c9a07b91235fb465e06836487d6eeb43cf7eb2ab789b360c68d41304a76c9"
+            }
+          },
+          "line": 18,
+          "source_sha256": "58161655d7c79172114e15fe32b3457795f7a5096dbbc427adad69d497605817"
+        },
+        "round_half_up": {
+          "events": "9cd511eca56acf66a04ee53b642c653c1fc3f083b83f6617998cb3fc921f83d3",
+          "file": "../../../stdlib/std/XRoundEven.xdl",
+          "first": [
+            5,
+            "after",
+            "data_out",
+            "00101100",
+            "00101101"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 383467,
+              "cells": 1065,
+              "flops": 52,
+              "samples": 5,
+              "sha256": "b804d13e1860a218d247fe905439f686f657cb689978f9b5ef7a238052eb5762"
+            },
+            "rtlil": {
+              "bytes": 35572,
+              "cells": 1442,
+              "flops": 52,
+              "samples": 5,
+              "sha256": "faba6ea57cf10e7f5558082788fab405020b9a57b8290672b789d3a21ddabf4d"
+            },
+            "sv": {
+              "bytes": 7285,
+              "cells": 1442,
+              "flops": 52,
+              "samples": 5,
+              "sha256": "71308dc94ccc9af96b4fe370f7595b3cad375e82223c723ca0765d2b3c0219aa"
+            },
+            "v": {
+              "bytes": 10452,
+              "cells": 1480,
+              "flops": 52,
+              "samples": 5,
+              "sha256": "a5dbd2c968720ef26347101542941ad5e9e12abc5dbccbe12046a27373bd47e2"
+            }
+          },
+          "line": 12,
+          "source_sha256": "05e864c58d1808f5a563952b5622a8331ee24de140e018dba44e1a913883781e",
+          "stale_lock": "E_LOCK"
+        },
+        "wrap": {
+          "events": "6f35d7d8934fd91eeeac14439a77a8b7c2ded19d0b32561bea183d224087579d",
+          "file": "Fir5.xdl",
+          "first": [
+            10,
+            "after",
+            "data_out",
+            "10000000",
+            "00101101"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 383968,
+              "cells": 1032,
+              "flops": 52,
+              "samples": 10,
+              "sha256": "67f3b20754acf61bec4e811a89ee4a594bc8ff7c0077477bd169ba36b6fdb98e"
+            },
+            "rtlil": {
+              "bytes": 36075,
+              "cells": 1404,
+              "flops": 52,
+              "samples": 10,
+              "sha256": "90b0a2210c8a415ca65f912fee61f6094fed17581f0727613ffa312d27ec3958"
+            },
+            "sv": {
+              "bytes": 7305,
+              "cells": 1404,
+              "flops": 52,
+              "samples": 10,
+              "sha256": "399d68f4edb335e49da3d70723964cad24c1fabd524b8b5e6abfd10710bc0e6a"
+            },
+            "v": {
+              "bytes": 10510,
+              "cells": 1442,
+              "flops": 52,
+              "samples": 10,
+              "sha256": "21e7e74d34ac9b157aa54dc7ab8f1d454ed244d51dfd306d7edc6713c3725a7c"
+            }
+          },
+          "line": 44,
+          "source_sha256": "acb9da2f3b8a4ad85452658acb23bde0bc9ef82f31224a0f7dbde24268a1238a"
+        },
+        "zero_extend": {
+          "events": "ad82940d1a88331f7a5515d2439949d10eb3b5b12954931c35568abd2ef8ded6",
+          "file": "Fir5.xdl",
+          "first": [
+            4,
+            "after",
+            "acc",
+            "1111110011011000000",
+            "0001110011011000000"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 383969,
+              "cells": 1072,
+              "flops": 52,
+              "samples": 4,
+              "sha256": "a896ab0e054706b9c25774a85780786ca5810f5381a2e7be63517dfddafac6ef"
+            },
+            "rtlil": {
+              "bytes": 36076,
+              "cells": 1454,
+              "flops": 52,
+              "samples": 4,
+              "sha256": "2b874b69904864f491db37cd6e76f460f3b7cb7d4a638483b2407ec57ff78edb"
+            },
+            "sv": {
+              "bytes": 7306,
+              "cells": 1454,
+              "flops": 52,
+              "samples": 4,
+              "sha256": "d63c4f9360c0e41eb401df829c6e5bffb0d57474ae948514db5b08514b39908b"
+            },
+            "v": {
+              "bytes": 10511,
+              "cells": 1492,
+              "flops": 52,
+              "samples": 4,
+              "sha256": "3481f753c0f952c0d00afbd86d1b45582404d439e412e4a69916d3d2ba86e721"
+            }
+          },
+          "line": 30,
+          "source_sha256": "cf06b2bf31822bbd7839bf52b1fbccb5d23fc153fd8e81298f594492d12bd789"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 383969,
+          "cells": 1072,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "ebafc3c46f42fe0e7658ca73c1763f6223a15c3ec73acaab5d2847613536f3df"
+        },
+        "rtlil": {
+          "bytes": 36076,
+          "cells": 1449,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "b5140a2c936f0d17decb9779805396f1b36e9cf3d9b1f434e642ed07005c2a0b"
+        },
+        "sv": {
+          "bytes": 7306,
+          "cells": 1449,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "0094371e26be35c03054c2fcfd94b0873ae8735daa3160e76eb8dc4988bdbe26"
+        },
+        "v": {
+          "bytes": 10511,
+          "cells": 1487,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "f04d604eb10146bfaaeebe446d94d26eb9cc37f88346f7235e7ff83ea1309554"
+        }
+      },
+      "libraries": {
+        "dsp.multiply": "multiply.xdl",
+        "std.numeric": "../../../stdlib/std/numeric.xdl"
+      },
+      "lock": "b401fe289deb7a594f6c7c4e337e355a489c4b002e84267628ca136caeb6a44f",
+      "manifest": "2d0f1ec872bb1727e9e09f6aa50d1864fc0a08ce755012c58fd17137beee451d",
+      "paths": {
+        "Fir5": "Fir5",
+        "Fir5.clip": "std$numeric$$XNarrow$W$13$N$8",
+        "Fir5.ext0": "std$numeric$$XExtend$W$16$E$3",
+        "Fir5.ext1": "std$numeric$$XExtend$W$16$E$3",
+        "Fir5.ext2": "std$numeric$$XExtend$W$16$E$3",
+        "Fir5.ext3": "std$numeric$$XExtend$W$16$E$3",
+        "Fir5.ext4": "std$numeric$$XExtend$W$16$E$3",
+        "Fir5.m0": "dsp$multiply$$Mul8",
+        "Fir5.m1": "dsp$multiply$$Mul8",
+        "Fir5.m2": "dsp$multiply$$Mul8",
+        "Fir5.m3": "dsp$multiply$$Mul8",
+        "Fir5.m4": "dsp$multiply$$Mul8",
+        "Fir5.rounded": "std$numeric$$XRoundEven$W$19$F$7"
+      },
+      "register_bits": 52,
+      "restored": "reused",
+      "signature": {
+        "domains": {
+          "default": {
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "inputs": {
+          "clear": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "clk": {
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "rst": {
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "outputs": {
+          "acc": {
+            "domain": "default",
+            "type": "uint[19]",
+            "width": 19
+          },
+          "data_out": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        }
+      },
+      "sim": "d5302b7e5dce868e22c6e449d4942174f1cf4a58574df41cd8e12b0fa6aeefb0",
+      "sources": {
+        "../../../examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+        "../../../stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "../../../stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "../../../stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "../../../stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "Fir5.xdl": "57263da63c683f70564ee9b462f1116d18a25b2c202a71fadad8c4bb51d079d8",
+        "multiply.xdl": "1cee3b7e9a8b29837d80e7f3900a85b6e55c0a05e8a9f11ab890702e6b970497"
+      }
+    },
+    "original": {
+      "events": "27380a966bb8ed1a3549b10166d855cd1d1d997f2b14169ecf63573167e3e087",
+      "faults": {
+        "advance_idle": {
+          "events": "554f290c3bd892a3a9b1e7bcc1c7ada842a0afd0abb17137db2f0e593494a332",
+          "file": "Fir5.xdl",
+          "first": [
+            4,
+            "after",
+            "acc",
+            "1111110011011000000",
+            "0000010001001010011"
+          ],
+          "line": 42,
+          "source_sha256": "f89668820c129a291fccf4a830c415b66bcc6901497220375bcb7aced55000fc"
+        },
+        "keep_history": {
+          "events": "6c38ef0aaf609e291a3203342f69bc97c063151f31587b348fe62089915c89ec",
+          "file": "Fir5.xdl",
+          "first": [
+            16,
+            "after",
+            "acc",
+            "0000000000000000000",
+            "0000011001010000000"
+          ],
+          "line": 42,
+          "source_sha256": "c7c76331fe43e1063a4391e5901259d9c92c8e6b206867b5dbb22e9afa07cf93"
+        },
+        "reversed": {
+          "events": "a7277fbb262ed9b567a999b78d2df958f4b34ffa7b9b325ddc5829e341f1fb0f",
+          "file": "Fir5.xdl",
+          "first": [
+            2,
+            "after",
+            "acc",
+            "0000001101111000000",
+            "0000001000001000000"
+          ],
+          "line": 15,
+          "source_sha256": "fc3e1bfe6db532d3e51132de6ff3c79d486bc8129aa105a82de79772e656ea23"
+        },
+        "round_half_up": {
+          "events": "9cd511eca56acf66a04ee53b642c653c1fc3f083b83f6617998cb3fc921f83d3",
+          "file": "Fir5.xdl",
+          "first": [
+            5,
+            "after",
+            "data_out",
+            "00101100",
+            "00101101"
+          ],
+          "line": 37,
+          "source_sha256": "9583bb41eab536e914ce9b26cbad8a8f09da137267aaab6cc43f788ae0f5ee8e"
+        },
+        "wrap": {
+          "events": "6f35d7d8934fd91eeeac14439a77a8b7c2ded19d0b32561bea183d224087579d",
+          "file": "Fir5.xdl",
+          "first": [
+            10,
+            "after",
+            "data_out",
+            "10000000",
+            "00101101"
+          ],
+          "line": 50,
+          "source_sha256": "39365a9c631d9ddf11d1ab44f1671535373cc46617d23a52b72a7ccc11981683"
+        },
+        "zero_extend": {
+          "events": "ad82940d1a88331f7a5515d2439949d10eb3b5b12954931c35568abd2ef8ded6",
+          "file": "Fir5.xdl",
+          "first": [
+            4,
+            "after",
+            "acc",
+            "1111110011011000000",
+            "0001110011011000000"
+          ],
+          "line": 23,
+          "source_sha256": "f28ff452d12f6ee845fc082a19cb5e015c0003e7e9cbc56e2a7b727a09efd0e5"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 305168,
+          "cells": 1078,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "5962371e033d7e52e304c19edbd911b66ac6aadd079443d41517ad2e0e7a83a0"
+        },
+        "rtlil": {
+          "bytes": 25887,
+          "cells": 1453,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "bd00ab81cb464036c4578876cb92d5cd7a7475ae500136d0e2de1aa296fa18fe"
+        },
+        "sv": {
+          "bytes": 4442,
+          "cells": 1453,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "99ef36061e3a7d15e8a5d254541456eee1e531dc72444256972287232f220940"
+        },
+        "v": {
+          "bytes": 7356,
+          "cells": 1476,
+          "flops": 52,
+          "samples": 795,
+          "sha256": "9729faeeac80a96cd2e5e08aa57ba9c5cc36325ade88a345ba49c6b9a8b84570"
+        }
+      },
+      "paths": {
+        "Fir5": "Fir5",
+        "Fir5.m0": "Mul8",
+        "Fir5.m1": "Mul8",
+        "Fir5.m2": "Mul8",
+        "Fir5.m3": "Mul8",
+        "Fir5.m4": "Mul8"
+      },
+      "register_bits": 52,
+      "signature": {
+        "domains": {
+          "default": {
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "inputs": {
+          "clear": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "clk": {
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "rst": {
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "outputs": {
+          "acc": {
+            "domain": "default",
+            "type": "uint[19]",
+            "width": 19
+          },
+          "data_out": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        }
+      },
+      "sim": "d5302b7e5dce868e22c6e449d4942174f1cf4a58574df41cd8e12b0fa6aeefb0",
+      "sources": {
+        "Fir5.xdl": "f04fd7c5081ebf2843156328d69d59684cd123da8e8f9b3729fabf455f5e8584",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      }
+    }
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "video": {
+    "baseline": {
+      "events": "ee5271fe96d3ed2322382c0a4d4028363ddc89e7b0f6774b7584a0de4d4cc54c",
+      "faults": {
+        "bleed": {
+          "events": "12c38a80af7e6c9795fbeaac267329c669ecec06cfea5a978edd0884226b896c",
+          "file": "Window.xdl",
+          "first": [
+            18,
+            "after",
+            "valid_out",
+            "0",
+            "1"
+          ],
+          "line": 27,
+          "source_sha256": "00936365ec0915d7f860208e5587730ca65620e42186ea0a63bee864778592d9"
+        },
+        "drift": {
+          "events": "5c471146724c571ea46f3a4a897dac97852c21778bb0784bc8d3374f8b55ecc5",
+          "file": "Window.xdl",
+          "first": [
+            94,
+            "after",
+            "strength",
+            "11111111",
+            "00000000"
+          ],
+          "line": 24,
+          "source_sha256": "d955e497cebd0ab2910cfeb70265c691b3ee7dc8ceb3788483b5ee8be4f933cc"
+        },
+        "gradient": {
+          "events": "b1bcde553d1fd2a973147f75df5e57659c7946d222a69c248f425221c8998cb1",
+          "file": "VideoEdge.xdl",
+          "first": [
+            19,
+            "after",
+            "strength",
+            "00010000",
+            "00000100"
+          ],
+          "line": 29,
+          "source_sha256": "d09baca2d7874bd5bad3f5f98d09e0d86962083fde4622247d89edf5b267223d"
+        },
+        "lost_pixel": {
+          "events": "4d9746f2d91e839a99c31e185b983cfde1ee4989cdfcdfc9d485b3f947faff7d",
+          "file": "Window.xdl",
+          "first": [
+            37,
+            "after",
+            "valid_out",
+            "1",
+            "0"
+          ],
+          "line": 28,
+          "source_sha256": "344e8649e5859f0145f183d314a92615be8d00b43d39b9cbcb7c9803b27f015c"
+        },
+        "lost_tail": {
+          "events": "f75095ad61fcab5f8d32b6fbede9902437374ae6599890e6b9cb9431bd92aa00",
+          "file": "VideoEdge.xdl",
+          "first": [
+            37,
+            "after",
+            "last_out",
+            "1",
+            "0"
+          ],
+          "line": 33,
+          "source_sha256": "b2aae7671b54c5276966b7bafb86c9e899eb32f9a743e5fec56911496cbd1a1d"
+        },
+        "stall": {
+          "events": "a3fa8ef0f1f7697636b3ed6983505dceb9d70c0df8e84a50441601208e8659f3",
+          "file": "next.xdl",
+          "first": [
+            90,
+            "before",
+            "ready_in",
+            "0",
+            "1"
+          ],
+          "line": 8,
+          "source_sha256": "f7cb717b47e3c5fb8915088de3b58e6eef93971c2438538639782d45786da6da"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 415194,
+          "cells": 1084,
+          "flops": 254,
+          "samples": 508,
+          "sha256": "6aad549d22443d1723e102192b4b02f6054159bfa374c622f367abca66e3e467"
+        },
+        "rtlil": {
+          "bytes": 43770,
+          "cells": 1354,
+          "flops": 257,
+          "samples": 508,
+          "sha256": "8479dd777d134492843bb2eb2fd2cba1d89c51b964b99c86af252f595964d7b9"
+        },
+        "sv": {
+          "bytes": 8622,
+          "cells": 1354,
+          "flops": 257,
+          "samples": 508,
+          "sha256": "0a6652566d86d30b8747a8039e834367501196bd630d6747620dd4a7f7f71bd9"
+        },
+        "v": {
+          "bytes": 11629,
+          "cells": 1354,
+          "flops": 257,
+          "samples": 508,
+          "sha256": "977c9a877bdce706e83075b178573761e0e0ad3ac9427efe8fde385b3cf36a7b"
+        }
+      },
+      "paths": {
+        "VideoEdge": "VideoEdge",
+        "VideoEdge.stage": "Elastic$W$15",
+        "VideoEdge.window": "Window$W$7$H$5$P$8"
+      },
+      "register_bits": 150,
+      "signature": {
+        "domains": {
+          "default": {
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "inputs": {
+          "clk": {
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "pixel": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "outputs": {
+          "eol": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "first": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "last_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "ready_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "strength": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "x": {
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          },
+          "y": {
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          }
+        }
+      },
+      "sim": "5f560593a1d87395abe923edb7cb2ff545977316ada7de96db771a0506669507",
+      "sources": {
+        "VideoEdge.xdl": "b60530bb8b6eb1f3316470028dcfab2e4a57a73abba64ed785aeb44c4a8aac97",
+        "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+        "next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+      }
+    },
+    "corpus": {
+      "coverage": {
+        "blocked": 62,
+        "bubbles": 76,
+        "frames": 10,
+        "inputs": 368,
+        "lines": 30,
+        "outputs": 150,
+        "resets": 2,
+        "saturated": 7,
+        "stalls": 89,
+        "tail_stalls": 9
+      },
+      "samples": 508,
+      "sha256": "8faed2e4a0cb4c06245f711cc95ba37df66ab7721de2d503571128e6b58e9149"
+    },
+    "migrated": {
+      "edits": {
+        "added": 18,
+        "manifests": {
+          "flow.xdl": 3,
+          "rows.xdl": 3,
+          "xdl.toml": 8
+        },
+        "new_lines": 50,
+        "old_lines": 47,
+        "removed": 15
+      },
+      "errors": {
+        "E_IMPORT": "VideoEdge.xdl:3:8: E_IMPORT: unbound library std.numeric. Supply --library std.numeric=FILE (end column 19)",
+        "E_TYPE": "VideoEdge.xdl:26:33: E_TYPE: expected Uint(10), got Uint(11) in VideoEdge {} (end column 35)"
+      },
+      "events": "ee5271fe96d3ed2322382c0a4d4028363ddc89e7b0f6774b7584a0de4d4cc54c",
+      "faults": {
+        "bleed": {
+          "events": "12c38a80af7e6c9795fbeaac267329c669ecec06cfea5a978edd0884226b896c",
+          "file": "../../../examples/window/Window.xdl",
+          "first": [
+            18,
+            "after",
+            "valid_out",
+            "0",
+            "1"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 470138,
+              "cells": 1084,
+              "flops": 254,
+              "samples": 18,
+              "sha256": "9478de06dbd2a01e4fbec104e4310155e0612ca5eeb93c9b1f257204ad52089c"
+            },
+            "rtlil": {
+              "bytes": 51349,
+              "cells": 1356,
+              "flops": 257,
+              "samples": 18,
+              "sha256": "5cb311f5ee17ee5a95a39ce1c1249951ebd50579c24dbcba7286ed02a02af207"
+            },
+            "sv": {
+              "bytes": 10482,
+              "cells": 1356,
+              "flops": 257,
+              "samples": 18,
+              "sha256": "814c39f636e48944fcd961b8effa083d9b2f2c9f62272274f416fe99b733aa3e"
+            },
+            "v": {
+              "bytes": 13508,
+              "cells": 1356,
+              "flops": 257,
+              "samples": 18,
+              "sha256": "784f26c2686e606715446e04ae4021f9f505d316b51786de9f9901638032337e"
+            }
+          },
+          "line": 27,
+          "source_sha256": "00936365ec0915d7f860208e5587730ca65620e42186ea0a63bee864778592d9",
+          "stale_lock": "E_LOCK"
+        },
+        "drift": {
+          "events": "5c471146724c571ea46f3a4a897dac97852c21778bb0784bc8d3374f8b55ecc5",
+          "file": "../../../examples/window/Window.xdl",
+          "first": [
+            94,
+            "after",
+            "strength",
+            "11111111",
+            "00000000"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 469736,
+              "cells": 1083,
+              "flops": 254,
+              "samples": 94,
+              "sha256": "2ed4ab170702c2a38508c33ff7a780d3ce7ebe36d511293e38797d997b623f57"
+            },
+            "rtlil": {
+              "bytes": 50964,
+              "cells": 1353,
+              "flops": 257,
+              "samples": 94,
+              "sha256": "df967682f4b5236e0d7f397cbd02e387dfb38437774b41fb4b876a127609cc1e"
+            },
+            "sv": {
+              "bytes": 10472,
+              "cells": 1353,
+              "flops": 257,
+              "samples": 94,
+              "sha256": "6080be1ab2810284182ab8c77fdeb08bb30b49293de1132cb08cdf7db755473a"
+            },
+            "v": {
+              "bytes": 13498,
+              "cells": 1353,
+              "flops": 257,
+              "samples": 94,
+              "sha256": "3ca3a6284e33f5340212a1a19bcefa9b265f8d1762d6427aa8b939b9148e408f"
+            }
+          },
+          "line": 24,
+          "source_sha256": "d955e497cebd0ab2910cfeb70265c691b3ee7dc8ceb3788483b5ee8be4f933cc",
+          "stale_lock": "E_LOCK"
+        },
+        "gradient": {
+          "events": "b1bcde553d1fd2a973147f75df5e57659c7946d222a69c248f425221c8998cb1",
+          "file": "VideoEdge.xdl",
+          "first": [
+            19,
+            "after",
+            "strength",
+            "00010000",
+            "00000100"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 470138,
+              "cells": 796,
+              "flops": 238,
+              "samples": 19,
+              "sha256": "dee577250db941d0577bef7db80e816e04260ea566d2d2ce971a0ec7239fc10e"
+            },
+            "rtlil": {
+              "bytes": 51349,
+              "cells": 918,
+              "flops": 241,
+              "samples": 19,
+              "sha256": "92d010ad3be3ac8e7cd08e9243f08630a20209a5c77b8339e7cc44a56a0f2817"
+            },
+            "sv": {
+              "bytes": 10482,
+              "cells": 918,
+              "flops": 241,
+              "optimized_out": [
+                "n",
+                "s"
+              ],
+              "samples": 19,
+              "sha256": "bb95dd2bf0c8a6c10b928b1a22dacb257ece5b1022ab90fc65e003ba9b9f6b8b"
+            },
+            "v": {
+              "bytes": 13508,
+              "cells": 918,
+              "flops": 241,
+              "optimized_out": [
+                "n",
+                "s"
+              ],
+              "samples": 19,
+              "sha256": "a5af4b88a404cfb4ed3e3f08370391dffc036e9e13d254a243143ac88efda5c4"
+            }
+          },
+          "line": 32,
+          "source_sha256": "216d45b50c318bd552635ff0587a6ced4e67d6f509e98a01147c4ebe7cdd064d"
+        },
+        "lost_pixel": {
+          "events": "4d9746f2d91e839a99c31e185b983cfde1ee4989cdfcdfc9d485b3f947faff7d",
+          "file": "../../../examples/window/Window.xdl",
+          "first": [
+            37,
+            "after",
+            "valid_out",
+            "1",
+            "0"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 470907,
+              "cells": 1086,
+              "flops": 254,
+              "samples": 37,
+              "sha256": "d81cc121394cc47c306bf6346766edfadc85e37dff4345269f1f9d804c51836b"
+            },
+            "rtlil": {
+              "bytes": 52047,
+              "cells": 1356,
+              "flops": 257,
+              "samples": 37,
+              "sha256": "62a211d4051d158038848852f4f9916545a4eb4afb74b6c69cb1bb03e5257a8a"
+            },
+            "sv": {
+              "bytes": 10499,
+              "cells": 1356,
+              "flops": 257,
+              "samples": 37,
+              "sha256": "ce639811c802337f573d1abd1d599885f7b9dd0660efdbd7e2af5fc355051d89"
+            },
+            "v": {
+              "bytes": 13525,
+              "cells": 1356,
+              "flops": 257,
+              "samples": 37,
+              "sha256": "27f080f3ffaa5c89e541bd619f28a0964504de828c6feefdc4727d12f1d7fc02"
+            }
+          },
+          "line": 28,
+          "source_sha256": "344e8649e5859f0145f183d314a92615be8d00b43d39b9cbcb7c9803b27f015c",
+          "stale_lock": "E_LOCK"
+        },
+        "lost_tail": {
+          "events": "f75095ad61fcab5f8d32b6fbede9902437374ae6599890e6b9cb9431bd92aa00",
+          "file": "VideoEdge.xdl",
+          "first": [
+            37,
+            "after",
+            "last_out",
+            "1",
+            "0"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 470453,
+              "cells": 1080,
+              "flops": 252,
+              "samples": 37,
+              "sha256": "6dfb24a195c573d54f956297cc5bf6edea425939d6173425095e5c0676271ac0"
+            },
+            "rtlil": {
+              "bytes": 51684,
+              "cells": 1350,
+              "flops": 255,
+              "samples": 37,
+              "sha256": "a9a22b26c8b40c923dd477984fdbe2f98197ed20376a02b651fc8a24d49ec4ea"
+            },
+            "sv": {
+              "bytes": 10493,
+              "cells": 1350,
+              "flops": 255,
+              "samples": 37,
+              "sha256": "c1222a0fd493aaae9f808bd9c6dc8dcdfdc3c25d879298ae4df4c6c2d02869f8"
+            },
+            "v": {
+              "bytes": 13517,
+              "cells": 1350,
+              "flops": 255,
+              "samples": 37,
+              "sha256": "37a596d5fc12dc2be6026ec326e6fda843dc83924d21fac1547f1a9c0000e049"
+            }
+          },
+          "line": 36,
+          "source_sha256": "beff5ada8a9d476c70811ca98b993f0db2ede5319c3b23f423259865d49b1598"
+        },
+        "stall": {
+          "events": "a3fa8ef0f1f7697636b3ed6983505dceb9d70c0df8e84a50441601208e8659f3",
+          "file": "../../../examples/elastic/next.xdl",
+          "first": [
+            90,
+            "before",
+            "ready_in",
+            "0",
+            "1"
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 470511,
+              "cells": 1085,
+              "flops": 254,
+              "samples": 90,
+              "sha256": "bce9f0b3f7d93fcdb851a074e307f58bafa4f63aed97078b183d5807c7383535"
+            },
+            "rtlil": {
+              "bytes": 51726,
+              "cells": 1355,
+              "flops": 257,
+              "samples": 90,
+              "sha256": "9179e994437ef6b3cd68d3dd3ebce90f19fc91dd3fcb6af7e353f295e542608e"
+            },
+            "sv": {
+              "bytes": 10495,
+              "cells": 1355,
+              "flops": 257,
+              "samples": 90,
+              "sha256": "d456562f252418b548c61d89fcc27e48517bad5fde080715c316517470f1d3a5"
+            },
+            "v": {
+              "bytes": 13521,
+              "cells": 1355,
+              "flops": 257,
+              "samples": 90,
+              "sha256": "a40ad7edadc005ec10580dc27956e3592f04378a0faa4130034d82089f2f7c59"
+            }
+          },
+          "line": 8,
+          "source_sha256": "f7cb717b47e3c5fb8915088de3b58e6eef93971c2438538639782d45786da6da",
+          "stale_lock": "E_LOCK"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 470138,
+          "cells": 1084,
+          "flops": 254,
+          "samples": 508,
+          "sha256": "dd133920b11b53b5eb95b49db42b882547cb16947214222dc27d562debd927fd"
+        },
+        "rtlil": {
+          "bytes": 51349,
+          "cells": 1354,
+          "flops": 257,
+          "samples": 508,
+          "sha256": "919b919521c306617e0d72a9d94c7779ac4fa2a05a9ae9acd5254a691b580809"
+        },
+        "sv": {
+          "bytes": 10482,
+          "cells": 1354,
+          "flops": 257,
+          "samples": 508,
+          "sha256": "5b6a6024e8b8765c2573054bef8445ad0350f73a5a3be13cbb5f6b96df54cd77"
+        },
+        "v": {
+          "bytes": 13508,
+          "cells": 1354,
+          "flops": 257,
+          "samples": 508,
+          "sha256": "091699b7debb9b89573a7d17330a2cd3b9738798cf00a7d24e4b68ab149f5acb"
+        }
+      },
+      "libraries": {
+        "std.numeric": "../../../stdlib/std/numeric.xdl",
+        "stream.flow": "flow.xdl",
+        "video.rows": "rows.xdl"
+      },
+      "lock": "b1b746f6a18146bea9ebf6c07ecbedf03f503d874f613ab8d26c22794a6bf030",
+      "manifest": "c94fd29fd055fe2df3e043e732760c8c50e07afca97924ad153554a28f0e1c44",
+      "paths": {
+        "VideoEdge": "VideoEdge",
+        "VideoEdge.e": "std$numeric$$XExtend$W$8$E$3",
+        "VideoEdge.n": "std$numeric$$XExtend$W$8$E$3",
+        "VideoEdge.ne": "std$numeric$$XExtend$W$8$E$3",
+        "VideoEdge.nw": "std$numeric$$XExtend$W$8$E$3",
+        "VideoEdge.s": "std$numeric$$XExtend$W$8$E$3",
+        "VideoEdge.se": "std$numeric$$XExtend$W$8$E$3",
+        "VideoEdge.stage": "stream$flow$$Elastic$W$15",
+        "VideoEdge.sw": "std$numeric$$XExtend$W$8$E$3",
+        "VideoEdge.w": "std$numeric$$XExtend$W$8$E$3",
+        "VideoEdge.window": "video$rows$$Window$W$7$H$5$P$8"
+      },
+      "register_bits": 150,
+      "restored": "reused",
+      "signature": {
+        "domains": {
+          "default": {
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "inputs": {
+          "clk": {
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "pixel": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "outputs": {
+          "eol": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "first": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "last_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "ready_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "strength": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "x": {
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          },
+          "y": {
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          }
+        }
+      },
+      "sim": "5f560593a1d87395abe923edb7cb2ff545977316ada7de96db771a0506669507",
+      "sources": {
+        "../../../examples/elastic/next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e",
+        "../../../examples/window/Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+        "../../../stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "../../../stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "../../../stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "../../../stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "VideoEdge.xdl": "5185abef844d0c90ab1cc7d0fb2abaffe1d3f5417add8d91ed190969806bb9c4",
+        "flow.xdl": "38f9424e3690e23f4983f82482d7f42f559fe1dec963793cb373382f0119de4b",
+        "rows.xdl": "7fb3f4c7d14eb47b8924b65364096120c9a48fcf6060c04a8e768e543503bdbd"
+      }
+    },
+    "original": {
+      "events": "ee5271fe96d3ed2322382c0a4d4028363ddc89e7b0f6774b7584a0de4d4cc54c",
+      "faults": {
+        "bleed": {
+          "events": "12c38a80af7e6c9795fbeaac267329c669ecec06cfea5a978edd0884226b896c",
+          "file": "Window.xdl",
+          "first": [
+            18,
+            "after",
+            "valid_out",
+            "0",
+            "1"
+          ],
+          "line": 27,
+          "source_sha256": "00936365ec0915d7f860208e5587730ca65620e42186ea0a63bee864778592d9"
+        },
+        "drift": {
+          "events": "5c471146724c571ea46f3a4a897dac97852c21778bb0784bc8d3374f8b55ecc5",
+          "file": "Window.xdl",
+          "first": [
+            94,
+            "after",
+            "strength",
+            "11111111",
+            "00000000"
+          ],
+          "line": 24,
+          "source_sha256": "d955e497cebd0ab2910cfeb70265c691b3ee7dc8ceb3788483b5ee8be4f933cc"
+        },
+        "gradient": {
+          "events": "b1bcde553d1fd2a973147f75df5e57659c7946d222a69c248f425221c8998cb1",
+          "file": "VideoEdge.xdl",
+          "first": [
+            19,
+            "after",
+            "strength",
+            "00010000",
+            "00000100"
+          ],
+          "line": 29,
+          "source_sha256": "d09baca2d7874bd5bad3f5f98d09e0d86962083fde4622247d89edf5b267223d"
+        },
+        "lost_pixel": {
+          "events": "4d9746f2d91e839a99c31e185b983cfde1ee4989cdfcdfc9d485b3f947faff7d",
+          "file": "Window.xdl",
+          "first": [
+            37,
+            "after",
+            "valid_out",
+            "1",
+            "0"
+          ],
+          "line": 28,
+          "source_sha256": "344e8649e5859f0145f183d314a92615be8d00b43d39b9cbcb7c9803b27f015c"
+        },
+        "lost_tail": {
+          "events": "f75095ad61fcab5f8d32b6fbede9902437374ae6599890e6b9cb9431bd92aa00",
+          "file": "VideoEdge.xdl",
+          "first": [
+            37,
+            "after",
+            "last_out",
+            "1",
+            "0"
+          ],
+          "line": 33,
+          "source_sha256": "b2aae7671b54c5276966b7bafb86c9e899eb32f9a743e5fec56911496cbd1a1d"
+        },
+        "stall": {
+          "events": "a3fa8ef0f1f7697636b3ed6983505dceb9d70c0df8e84a50441601208e8659f3",
+          "file": "next.xdl",
+          "first": [
+            90,
+            "before",
+            "ready_in",
+            "0",
+            "1"
+          ],
+          "line": 8,
+          "source_sha256": "f7cb717b47e3c5fb8915088de3b58e6eef93971c2438538639782d45786da6da"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 415194,
+          "cells": 1084,
+          "flops": 254,
+          "samples": 508,
+          "sha256": "6aad549d22443d1723e102192b4b02f6054159bfa374c622f367abca66e3e467"
+        },
+        "rtlil": {
+          "bytes": 43770,
+          "cells": 1354,
+          "flops": 257,
+          "samples": 508,
+          "sha256": "8479dd777d134492843bb2eb2fd2cba1d89c51b964b99c86af252f595964d7b9"
+        },
+        "sv": {
+          "bytes": 8622,
+          "cells": 1354,
+          "flops": 257,
+          "samples": 508,
+          "sha256": "0a6652566d86d30b8747a8039e834367501196bd630d6747620dd4a7f7f71bd9"
+        },
+        "v": {
+          "bytes": 11629,
+          "cells": 1354,
+          "flops": 257,
+          "samples": 508,
+          "sha256": "977c9a877bdce706e83075b178573761e0e0ad3ac9427efe8fde385b3cf36a7b"
+        }
+      },
+      "paths": {
+        "VideoEdge": "VideoEdge",
+        "VideoEdge.stage": "Elastic$W$15",
+        "VideoEdge.window": "Window$W$7$H$5$P$8"
+      },
+      "register_bits": 150,
+      "signature": {
+        "domains": {
+          "default": {
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "inputs": {
+          "clk": {
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "pixel": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "outputs": {
+          "eol": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "first": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "last_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "ready_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "strength": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "valid_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "x": {
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          },
+          "y": {
+            "domain": "default",
+            "type": "uint[3]",
+            "width": 3
+          }
+        }
+      },
+      "sim": "5f560593a1d87395abe923edb7cb2ff545977316ada7de96db771a0506669507",
+      "sources": {
+        "VideoEdge.xdl": "b60530bb8b6eb1f3316470028dcfab2e4a57a73abba64ed785aeb44c4a8aac97",
+        "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+        "next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+      }
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
