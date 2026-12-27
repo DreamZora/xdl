@@ -79,6 +79,20 @@ def project(work, compiler, yosys, size, mixed):
         costs[fmt]["netlist"] = dict(yosys_ns=cost["ns"], peak_kib=cost["peak_kib"],
                                      replay_ns=perf_counter_ns()-start, children=paths)
         print(size, mixed, fmt, paths, flush=True)
+    # Detect the same wiring interchange even beyond the native simulator limit.
+    (work / "Tree.xdl").write_text(circuit(lanes, swap=True)["Tree.xdl"])
+    data, costs["swapped_sv"] = run(work, cmd+["--emit", "sv"])
+    (work / "bad.sv").write_bytes(data)
+    script = "read_verilog -sv bad.sv; hierarchy -top Tree -check; proc; write_json bad.json"
+    run(work, [yosys, "-qp", script])
+    modules = json.loads((work / "bad.json").read_text())["modules"]
+    peer = "y16" if mixed else "y1"
+    swapped = [(pins, after | {"y0": after[peer], peer: after["y0"]}, before)
+               for pins, after, before in rows]
+    paths = replay(modules, swapped, predicted["copies"])
+    first = next(n for n, (_, a, _) in enumerate(rows, 1) if a["y0"] != a[peer])
+    result["exchange"] = dict(children=paths, sample=first, signal="y0", peer=peer,
+                              expected=rows[first-1][1]["y0"], actual=swapped[first-1][1]["y0"])
     return result
 
 

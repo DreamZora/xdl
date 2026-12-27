@@ -8,72 +8,78 @@
           "bytes": 475496,
           "netlist": {
             "children": 1000,
-            "peak_kib": 19540,
-            "replay_ns": 9445066,
-            "yosys_ns": 67309905
+            "peak_kib": 19964,
+            "replay_ns": 37717679,
+            "yosys_ns": 157353800
           },
-          "ns": 8312793,
-          "peak_kib": 7360,
+          "ns": 19925606,
+          "peak_kib": 7384,
           "sha256": "87a633c388da2fcf201afc9413e7af41553e60a8d62d87913c74877fdbee3277"
         },
         "interpreter": {
           "bytes": 3361,
-          "ns": 6437474,
-          "peak_kib": 7080,
+          "ns": 16719952,
+          "peak_kib": 6940,
           "sha256": "d9c101071c9e4c0e12245b541b0aa5f2337d09b7532b8ca8f4ae012c950f948f"
         },
         "ir": {
           "bytes": 1031443,
-          "ns": 18206210,
-          "peak_kib": 15628,
+          "ns": 70875322,
+          "peak_kib": 15824,
           "sha256": "c3f1eb56333e06ccdce12749fe499f4483fffe2901f1145722d9d4db046f492f"
         },
         "map": {
           "bytes": 1364180,
-          "ns": 26091780,
-          "peak_kib": 17940,
+          "ns": 100313817,
+          "peak_kib": 18164,
           "sha256": "db3d97bd0a4792fe3ef7841fc6149e6a195aa03867502012289f10ea4e8457d1"
         },
         "rtlil": {
           "bytes": 165547,
           "netlist": {
             "children": 1000,
-            "peak_kib": 17700,
-            "replay_ns": 6010344,
-            "yosys_ns": 55788874
+            "peak_kib": 17984,
+            "replay_ns": 9146181,
+            "yosys_ns": 146144007
           },
-          "ns": 6468012,
-          "peak_kib": 6164,
+          "ns": 30927158,
+          "peak_kib": 6596,
           "sha256": "50925790947e9e6a96d66d0e8bd614e522187130a8046a25180c645249ad8d96"
         },
         "sv": {
           "bytes": 61823,
           "netlist": {
             "children": 1000,
-            "peak_kib": 21632,
-            "replay_ns": 4747926,
-            "yosys_ns": 62056401
+            "peak_kib": 21544,
+            "replay_ns": 24998484,
+            "yosys_ns": 152020593
           },
-          "ns": 5225362,
-          "peak_kib": 6392,
+          "ns": 20294007,
+          "peak_kib": 6188,
           "sha256": "244883f75034801da6bb2bc1111d5a5159f7fb74de0dcaa3058946e78fef6cb3"
+        },
+        "swapped_sv": {
+          "bytes": 61823,
+          "ns": 33505085,
+          "peak_kib": 6380,
+          "sha256": "63f35d790e71a0ca7187123d7599f7945d7aeef2301087ec7bf73f17dd51b216"
         },
         "timing": {
           "bytes": 429260,
-          "ns": 13529617,
-          "peak_kib": 12044,
+          "ns": 39006437,
+          "peak_kib": 12056,
           "sha256": "457c56d435964624f2b335ce93ee14da4bc10b0f3080522e19b223ecc5db4168"
         },
         "v": {
           "bytes": 61823,
           "netlist": {
             "children": 1000,
-            "peak_kib": 22104,
-            "replay_ns": 4647437,
-            "yosys_ns": 62430282
+            "peak_kib": 22128,
+            "replay_ns": 10169882,
+            "yosys_ns": 112926852
           },
-          "ns": 4732417,
-          "peak_kib": 6416,
+          "ns": 11931527,
+          "peak_kib": 6364,
           "sha256": "244883f75034801da6bb2bc1111d5a5159f7fb74de0dcaa3058946e78fef6cb3"
         }
       },
@@ -90,6 +96,14 @@
         "signals": 5307,
         "specializations": 145
       },
+      "exchange": {
+        "actual": 1,
+        "children": 1000,
+        "expected": 0,
+        "peer": "y16",
+        "sample": 6,
+        "signal": "y0"
+      },
       "files": 10,
       "flattened_map": true,
       "source_sha256": "1d3b3e89c66b35b37528311ff702fbfbf9da593a1e18d6accadcc1f0146215bc",
@@ -101,72 +115,78 @@
           "bytes": 35454,
           "netlist": {
             "children": 1000,
-            "peak_kib": 16192,
-            "replay_ns": 4826904,
-            "yosys_ns": 10746377
+            "peak_kib": 16648,
+            "replay_ns": 10736756,
+            "yosys_ns": 30210804
           },
-          "ns": 3019573,
-          "peak_kib": 4620,
+          "ns": 11781325,
+          "peak_kib": 5136,
           "sha256": "1890581a55bf074a4c59a060497cf46d642ab7c48ff473e552587fbbdacd2179"
         },
         "interpreter": {
           "bytes": 3379,
-          "ns": 4588497,
-          "peak_kib": 5656,
+          "ns": 24223801,
+          "peak_kib": 5824,
           "sha256": "808ae693d6ed0884c491c03dda9a652dadbc52a65242c0ec6ffb7eef2d7ba04a"
         },
         "ir": {
           "bytes": 118027,
-          "ns": 7953629,
-          "peak_kib": 6172,
+          "ns": 21826713,
+          "peak_kib": 5876,
           "sha256": "f0febf7daf21c0d13ce7454b8ffd18705442855fd22e10151641d386fdc83df4"
         },
         "map": {
           "bytes": 227613,
-          "ns": 6480155,
-          "peak_kib": 7164,
+          "ns": 32806404,
+          "peak_kib": 7120,
           "sha256": "80e7e796a3041ae19ef08b5147666878d0a8ed0c2d51456d3b1990b5790ea183"
         },
         "rtlil": {
           "bytes": 17422,
           "netlist": {
             "children": 1000,
-            "peak_kib": 16332,
-            "replay_ns": 5062887,
-            "yosys_ns": 9850316
+            "peak_kib": 16712,
+            "replay_ns": 5573537,
+            "yosys_ns": 28439621
           },
-          "ns": 3648704,
-          "peak_kib": 4904,
+          "ns": 14286275,
+          "peak_kib": 5140,
           "sha256": "45ca2ba48c1867812093cdc7977123810c14c09959a5d8e919c8e1a6d04cf424"
         },
         "sv": {
           "bytes": 8149,
           "netlist": {
             "children": 1000,
-            "peak_kib": 17444,
-            "replay_ns": 3579393,
-            "yosys_ns": 12100407
+            "peak_kib": 17504,
+            "replay_ns": 6103151,
+            "yosys_ns": 32883449
           },
-          "ns": 3250227,
-          "peak_kib": 5140,
+          "ns": 15932423,
+          "peak_kib": 4564,
           "sha256": "e96c7185cb2b059345a67b81c502e773f6b0ef75f29190e71b38ad543660e3c2"
+        },
+        "swapped_sv": {
+          "bytes": 8149,
+          "ns": 12434060,
+          "peak_kib": 5084,
+          "sha256": "9fe3a1ae1ba5cd96255cd060fbf4aaa09e87b75dc3a7662bd6007fe17bc00c8c"
         },
         "timing": {
           "bytes": 428833,
-          "ns": 11636577,
-          "peak_kib": 10772,
+          "ns": 65218287,
+          "peak_kib": 11024,
           "sha256": "75e8fa404c8bd912f418df0193f7ef46e65052f41b4f0d41eaf99f242888d548"
         },
         "v": {
           "bytes": 8149,
           "netlist": {
             "children": 1000,
-            "peak_kib": 17468,
-            "replay_ns": 3376253,
-            "yosys_ns": 11528885
+            "peak_kib": 17316,
+            "replay_ns": 6483775,
+            "yosys_ns": 36179533
           },
-          "ns": 2662464,
-          "peak_kib": 5356,
+          "ns": 14523240,
+          "peak_kib": 5068,
           "sha256": "e96c7185cb2b059345a67b81c502e773f6b0ef75f29190e71b38ad543660e3c2"
         }
       },
@@ -183,6 +203,14 @@
         "signals": 5307,
         "specializations": 10
       },
+      "exchange": {
+        "actual": 1,
+        "children": 1000,
+        "expected": 0,
+        "peer": "y1",
+        "sample": 2,
+        "signal": "y0"
+      },
       "files": 10,
       "flattened_map": true,
       "source_sha256": "9993cdfee34551c0e5d3785b06968b1f64d22c2dd77fbdd052072b83cbea8aaa",
@@ -194,72 +222,78 @@
           "bytes": 807159,
           "netlist": {
             "children": 10000,
-            "peak_kib": 21808,
-            "replay_ns": 45620831,
-            "yosys_ns": 120168062
+            "peak_kib": 22592,
+            "replay_ns": 98077651,
+            "yosys_ns": 372457644
           },
-          "ns": 12345326,
-          "peak_kib": 8884,
+          "ns": 47015444,
+          "peak_kib": 8720,
           "sha256": "295fbf5a82c3f346dde4e1fe70a8d19516e47cadb8fc7222d0473fb37899bbd7"
         },
         "interpreter": {
           "bytes": 3987,
-          "ns": 27357465,
-          "peak_kib": 18144,
+          "ns": 164587782,
+          "peak_kib": 18440,
           "sha256": "c540f5211b4154b4fb35e6045606f9ff0ed9b6bf97e04614b62dd663e4daeb66"
         },
         "ir": {
           "bytes": 1707868,
-          "ns": 33450895,
-          "peak_kib": 22996,
+          "ns": 159531806,
+          "peak_kib": 23080,
           "sha256": "fe076a291273afc218098631ce752ddb1c3107164b766c546e3a2879a1444a97"
         },
         "map": {
           "bytes": 2722066,
-          "ns": 60854826,
-          "peak_kib": 29952,
+          "ns": 174005072,
+          "peak_kib": 30208,
           "sha256": "6cca7cdd464f1ae269c810e48b2b2f207b3c7de00741f284fe6ee56866f88ed2"
         },
         "rtlil": {
           "bytes": 277421,
           "netlist": {
             "children": 10000,
-            "peak_kib": 18516,
-            "replay_ns": 26873617,
-            "yosys_ns": 83636188
+            "peak_kib": 18616,
+            "replay_ns": 76065059,
+            "yosys_ns": 320676198
           },
-          "ns": 7964138,
-          "peak_kib": 7360,
+          "ns": 42813199,
+          "peak_kib": 7708,
           "sha256": "9d551ab641ffdbca2ed0d49341a8a4223b1b8c89b456d1ac6a2aada37d36417c"
         },
         "sv": {
           "bytes": 100468,
           "netlist": {
             "children": 10000,
-            "peak_kib": 25328,
-            "replay_ns": 31104994,
-            "yosys_ns": 108091278
+            "peak_kib": 25272,
+            "replay_ns": 115702971,
+            "yosys_ns": 192646889
           },
-          "ns": 6562380,
-          "peak_kib": 7440,
+          "ns": 57843340,
+          "peak_kib": 7416,
           "sha256": "8480da8e35ca8e383641915f251d4da96cb7d32d37f486715c76ead134f00904"
+        },
+        "swapped_sv": {
+          "bytes": 100468,
+          "ns": 45521170,
+          "peak_kib": 7420,
+          "sha256": "a248b309ae6fa92a2bee88d358becbca497ab647135193b28f1ebd7751319793"
         },
         "timing": {
           "bytes": 4394622,
-          "ns": 105677692,
-          "peak_kib": 67772,
+          "ns": 440837914,
+          "peak_kib": 67844,
           "sha256": "9b7d0158d985ccba0136637c893613a4488e764d58ce45e84b477fab6b5ca553"
         },
         "v": {
           "bytes": 100468,
           "netlist": {
             "children": 10000,
-            "peak_kib": 24372,
-            "replay_ns": 31432759,
-            "yosys_ns": 104422878
+            "peak_kib": 25552,
+            "replay_ns": 109644734,
+            "yosys_ns": 357008257
           },
-          "ns": 7538129,
-          "peak_kib": 7152,
+          "ns": 46320380,
+          "peak_kib": 7380,
           "sha256": "8480da8e35ca8e383641915f251d4da96cb7d32d37f486715c76ead134f00904"
         }
       },
@@ -276,6 +310,14 @@
         "signals": 52568,
         "specializations": 241
       },
+      "exchange": {
+        "actual": 1,
+        "children": 10000,
+        "expected": 0,
+        "peer": "y16",
+        "sample": 6,
+        "signal": "y0"
+      },
       "files": 16,
       "flattened_map": true,
       "source_sha256": "4546b2c4f5b55210f12e0d8511d01468a748d3b5174f2336ee2ebf23805bf06e",
@@ -287,72 +329,78 @@
           "bytes": 56611,
           "netlist": {
             "children": 10000,
-            "peak_kib": 17028,
-            "replay_ns": 40639919,
-            "yosys_ns": 13253810
+            "peak_kib": 16828,
+            "replay_ns": 107796967,
+            "yosys_ns": 69518867
           },
-          "ns": 3964166,
-          "peak_kib": 5444,
+          "ns": 18250233,
+          "peak_kib": 5340,
           "sha256": "f330d9697b13547e121e8fc9b0c5e58b03f056cb0ce98b73bfed5a495371b598"
         },
         "interpreter": {
           "bytes": 4011,
-          "ns": 22922256,
-          "peak_kib": 16400,
+          "ns": 91870124,
+          "peak_kib": 16412,
           "sha256": "bf15501422370d31a008bf0fa90b76dc960b7669b2e20e9e3400d27b59b7bd9f"
         },
         "ir": {
           "bytes": 170458,
-          "ns": 5791634,
-          "peak_kib": 6912,
+          "ns": 29700998,
+          "peak_kib": 6956,
           "sha256": "e462b5ca92312de12080127824a9e907056a62b0ed1832f655af39753871292f"
         },
         "map": {
           "bytes": 782118,
-          "ns": 14664476,
-          "peak_kib": 11196,
+          "ns": 67740280,
+          "peak_kib": 11512,
           "sha256": "99b5e0fb5124d8bb9f1c5e5e881568b4b382465e19cb0ac1ae072e457a69785a"
         },
         "rtlil": {
           "bytes": 25787,
           "netlist": {
             "children": 10000,
-            "peak_kib": 16604,
-            "replay_ns": 25499981,
-            "yosys_ns": 11810723
+            "peak_kib": 16572,
+            "replay_ns": 94827954,
+            "yosys_ns": 31901236
           },
-          "ns": 4027915,
-          "peak_kib": 5104,
+          "ns": 14025215,
+          "peak_kib": 5040,
           "sha256": "b19f0bf7d91f24864b88e9396217402a3ddfc2b3d912fea80acecce74b6d0d6a"
         },
         "sv": {
           "bytes": 11412,
           "netlist": {
             "children": 10000,
-            "peak_kib": 17128,
-            "replay_ns": 29886339,
-            "yosys_ns": 15384307
+            "peak_kib": 17668,
+            "replay_ns": 94284073,
+            "yosys_ns": 38397795
           },
-          "ns": 3780211,
-          "peak_kib": 5168,
+          "ns": 13486104,
+          "peak_kib": 5084,
           "sha256": "d64a0c6f72fe11d6a6c2c4d8b231ba887157f775850e2254adeda0321cfa36fe"
+        },
+        "swapped_sv": {
+          "bytes": 11412,
+          "ns": 21124516,
+          "peak_kib": 5096,
+          "sha256": "bfe7ffc4ebb6eceace17bc9b6ac7fede61dd000294064863be5f29e1d3051223"
         },
         "timing": {
           "bytes": 4391059,
-          "ns": 105855014,
-          "peak_kib": 65776,
+          "ns": 400434667,
+          "peak_kib": 66068,
           "sha256": "94e15fc9cdf4bc7e848f33f54514c0bf4ad77e97c6fd47def7249b84ae001fd9"
         },
         "v": {
           "bytes": 11412,
           "netlist": {
             "children": 10000,
-            "peak_kib": 17204,
-            "replay_ns": 31642523,
-            "yosys_ns": 14920456
+            "peak_kib": 17688,
+            "replay_ns": 70841929,
+            "yosys_ns": 32106120
           },
-          "ns": 3388115,
-          "peak_kib": 4856,
+          "ns": 9010346,
+          "peak_kib": 5064,
           "sha256": "d64a0c6f72fe11d6a6c2c4d8b231ba887157f775850e2254adeda0321cfa36fe"
         }
       },
@@ -369,6 +417,14 @@
         "signals": 52568,
         "specializations": 16
       },
+      "exchange": {
+        "actual": 1,
+        "children": 10000,
+        "expected": 0,
+        "peer": "y1",
+        "sample": 2,
+        "signal": "y0"
+      },
       "files": 16,
       "flattened_map": true,
       "source_sha256": "3896395eeb4fc2516922aad8f40cc84850611f6616112ef0b4afa2aa6c571035",
@@ -380,71 +436,77 @@
           "bytes": 1029772,
           "netlist": {
             "children": 100000,
-            "peak_kib": 23836,
-            "replay_ns": 394161126,
-            "yosys_ns": 153531913
+            "peak_kib": 24248,
+            "replay_ns": 656975599,
+            "yosys_ns": 308365870
           },
-          "ns": 14383780,
-          "peak_kib": 9960,
+          "ns": 41647753,
+          "peak_kib": 10524,
           "sha256": "5ae833f52d623dd26257043abb7d4f0ec16c63c89a6f6ffc6d6ad23178db4f5d"
         },
         "interpreter": {
           "bytes": 3361,
-          "ns": 261290688,
-          "peak_kib": 136032,
+          "ns": 606843968,
+          "peak_kib": 136460,
           "sha256": "d9c101071c9e4c0e12245b541b0aa5f2337d09b7532b8ca8f4ae012c950f948f"
         },
         "ir": {
           "bytes": 2306898,
-          "ns": 48780228,
-          "peak_kib": 28900,
+          "ns": 153566905,
+          "peak_kib": 29600,
           "sha256": "d6256dd1a2a6fdd1cdd81e2a46e46b3d208497d0e1bc4395a5a608c80538d155"
         },
         "map": {
           "bytes": 2960035,
-          "ns": 97478883,
-          "peak_kib": 39580,
+          "ns": 272434733,
+          "peak_kib": 39688,
           "sha256": "d946ae812c2d8a5d079f5ada059035bb4f6b3fe3a660fc467262ea85bf2bdf77"
         },
         "rtlil": {
           "bytes": 377191,
           "netlist": {
             "children": 100000,
-            "peak_kib": 18972,
-            "replay_ns": 238338265,
-            "yosys_ns": 112722095
+            "peak_kib": 19576,
+            "replay_ns": 485477561,
+            "yosys_ns": 453046992
           },
-          "ns": 10887361,
-          "peak_kib": 8984,
+          "ns": 51405161,
+          "peak_kib": 8808,
           "sha256": "df49cbf9d79535abcb286f6120495ebf12b3d1eb1c569603e70b281190c64594"
         },
         "sv": {
           "bytes": 134090,
           "netlist": {
             "children": 100000,
-            "peak_kib": 26936,
-            "replay_ns": 267337369,
-            "yosys_ns": 137710797
+            "peak_kib": 28196,
+            "replay_ns": 488273778,
+            "yosys_ns": 287760178
           },
-          "ns": 10621644,
-          "peak_kib": 8472,
+          "ns": 24460946,
+          "peak_kib": 8412,
           "sha256": "a320b0bbe528d2081cb962e1313b1ea3a20a2d1f383b253dd489dcc90db4fded"
+        },
+        "swapped_sv": {
+          "bytes": 134090,
+          "ns": 26536860,
+          "peak_kib": 8460,
+          "sha256": "37c60b71d178a0c711e7376a9d8fbfc2a1ea0debfe533c00748684177a72935d"
         },
         "timing": {
           "diagnostic": "Relay1.xdl:5:14: E_LIMIT: timing expansion exceeds 65536 instance paths or 16 MiB of path names (end column 15)",
-          "ns": 52407262,
-          "peak_kib": 36884
+          "ns": 103609801,
+          "peak_kib": 37100
         },
         "v": {
           "bytes": 134090,
           "netlist": {
             "children": 100000,
-            "peak_kib": 27332,
-            "replay_ns": 271324468,
-            "yosys_ns": 162153013
+            "peak_kib": 27816,
+            "replay_ns": 498729807,
+            "yosys_ns": 252431502
           },
-          "ns": 9363072,
-          "peak_kib": 8456,
+          "ns": 29764617,
+          "peak_kib": 8704,
           "sha256": "a320b0bbe528d2081cb962e1313b1ea3a20a2d1f383b253dd489dcc90db4fded"
         }
       },
@@ -461,6 +523,14 @@
         "signals": 525057,
         "specializations": 329
       },
+      "exchange": {
+        "actual": 1,
+        "children": 100000,
+        "expected": 0,
+        "peer": "y16",
+        "sample": 6,
+        "signal": "y0"
+      },
       "files": 24,
       "flattened_map": false,
       "source_sha256": "85c44513c7f1ab1ae2a739e3c4795ce81c6b94cc82cff38530f7882342823428",
@@ -472,71 +542,77 @@
           "bytes": 81466,
           "netlist": {
             "children": 100000,
-            "peak_kib": 16664,
-            "replay_ns": 397099357,
-            "yosys_ns": 18606951
+            "peak_kib": 16836,
+            "replay_ns": 821358297,
+            "yosys_ns": 86296015
           },
-          "ns": 5793127,
-          "peak_kib": 5344,
+          "ns": 23934638,
+          "peak_kib": 5380,
           "sha256": "844db223480db0d26c30b9219cb7e142860991b8986c3a58e6f3a3124275c706"
         },
         "interpreter": {
           "bytes": 3379,
-          "ns": 252597051,
-          "peak_kib": 133216,
+          "ns": 955942444,
+          "peak_kib": 133564,
           "sha256": "808ae693d6ed0884c491c03dda9a652dadbc52a65242c0ec6ffb7eef2d7ba04a"
         },
         "ir": {
           "bytes": 214959,
-          "ns": 7039454,
-          "peak_kib": 6584,
+          "ns": 49864850,
+          "peak_kib": 7080,
           "sha256": "10f029e7e3137b8b74fec62c10df9dcff6d8c2efec99e00fd7df42d401373471"
         },
         "map": {
           "bytes": 312259,
-          "ns": 29580665,
-          "peak_kib": 16092,
+          "ns": 133245025,
+          "peak_kib": 16384,
           "sha256": "9d6511d879bbaeb8cc309358ab8f7b6c3ffd8c40adbac789aa816dff959b0087"
         },
         "rtlil": {
           "bytes": 33496,
           "netlist": {
             "children": 100000,
-            "peak_kib": 16252,
-            "replay_ns": 249501655,
-            "yosys_ns": 14628840
+            "peak_kib": 16644,
+            "replay_ns": 523061549,
+            "yosys_ns": 58058594
           },
-          "ns": 4090693,
-          "peak_kib": 5296,
+          "ns": 17647632,
+          "peak_kib": 5376,
           "sha256": "3be566b5dd4e4411eb37e7084ef18454429c5a03cf0b0dc7ac6f55632b1f811e"
         },
         "sv": {
           "bytes": 13655,
           "netlist": {
             "children": 100000,
-            "peak_kib": 17560,
-            "replay_ns": 276891410,
-            "yosys_ns": 17207827
+            "peak_kib": 17936,
+            "replay_ns": 533027759,
+            "yosys_ns": 74302722
           },
-          "ns": 4258678,
-          "peak_kib": 5376,
+          "ns": 109683416,
+          "peak_kib": 5388,
           "sha256": "ac7bb0568e75f4c83edd6ca798f62f9ddcd42cf0ab69cafb1565a8d60bc840cd"
+        },
+        "swapped_sv": {
+          "bytes": 13655,
+          "ns": 13848604,
+          "peak_kib": 5360,
+          "sha256": "8204a628ef0b0cd36869e74cec6a98a1ed75db50e243145c1a15933862d1cd87"
         },
         "timing": {
           "diagnostic": "Relay1.xdl:5:14: E_LIMIT: timing expansion exceeds 65536 instance paths or 16 MiB of path names (end column 15)",
-          "ns": 40275576,
-          "peak_kib": 34564
+          "ns": 116281336,
+          "peak_kib": 34808
         },
         "v": {
           "bytes": 13655,
           "netlist": {
             "children": 100000,
-            "peak_kib": 18024,
-            "replay_ns": 273215746,
-            "yosys_ns": 16359476
+            "peak_kib": 17684,
+            "replay_ns": 751864186,
+            "yosys_ns": 79851274
           },
-          "ns": 3866101,
-          "peak_kib": 5364,
+          "ns": 29452411,
+          "peak_kib": 5376,
           "sha256": "ac7bb0568e75f4c83edd6ca798f62f9ddcd42cf0ab69cafb1565a8d60bc840cd"
         }
       },
@@ -553,6 +629,14 @@
         "signals": 525057,
         "specializations": 24
       },
+      "exchange": {
+        "actual": 1,
+        "children": 100000,
+        "expected": 0,
+        "peer": "y1",
+        "sample": 2,
+        "signal": "y0"
+      },
       "files": 24,
       "flattened_map": false,
       "source_sha256": "eca6b45b50ba77745729ec5295e518257b772df01db13ab52ba27a2e040d9725",
@@ -564,70 +648,76 @@
           "bytes": 1560078,
           "netlist": {
             "children": 1000000,
-            "peak_kib": 28676,
-            "replay_ns": 4553908481,
-            "yosys_ns": 295858103
+            "peak_kib": 28352,
+            "replay_ns": 6133724988,
+            "yosys_ns": 510006704
           },
-          "ns": 25002071,
-          "peak_kib": 13076,
+          "ns": 44441014,
+          "peak_kib": 12812,
           "sha256": "8f2c2b5ccfe92b042b7fdcb005f0102d4e214ba82e3f319abe9675fdccae0158"
         },
         "interpreter": {
           "diagnostic": "Tree.xdl:1:8: E_TARGET: Tree: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 12)",
-          "ns": 9502960,
-          "peak_kib": 9156
+          "ns": 21313460,
+          "peak_kib": 8992
         },
         "ir": {
           "bytes": 3234801,
-          "ns": 66977558,
-          "peak_kib": 39864,
+          "ns": 194000640,
+          "peak_kib": 39948,
           "sha256": "3f69c71bb1d14fba7d7255956bd56762fcca2f2e6082190f445452fcadc99748"
         },
         "map": {
           "bytes": 4156675,
-          "ns": 128790567,
-          "peak_kib": 55280,
+          "ns": 264209691,
+          "peak_kib": 55548,
           "sha256": "8bf0b80a628f464e4240c5b3aaf109aa48d7e3f2247f8be09c5fc2134f98df0a"
         },
         "rtlil": {
           "bytes": 532399,
           "netlist": {
             "children": 1000000,
-            "peak_kib": 20948,
-            "replay_ns": 2950696338,
-            "yosys_ns": 196215144
+            "peak_kib": 20852,
+            "replay_ns": 3924745065,
+            "yosys_ns": 288980247
           },
-          "ns": 20558183,
-          "peak_kib": 10008,
+          "ns": 30322673,
+          "peak_kib": 10276,
           "sha256": "ff5494f14588cd755e972d8750fb9845c14ecb5421d29025086cd9127bf82e2f"
         },
         "sv": {
           "bytes": 187459,
           "netlist": {
             "children": 1000000,
-            "peak_kib": 32212,
-            "replay_ns": 3047943632,
-            "yosys_ns": 205614600
+            "peak_kib": 32332,
+            "replay_ns": 4633071884,
+            "yosys_ns": 359632590
           },
-          "ns": 12792463,
-          "peak_kib": 9740,
+          "ns": 26020833,
+          "peak_kib": 9744,
           "sha256": "413edf78d404ebf8481411ab9e27f8c07b0c05c17f2fa241bde1afa8beb3b67f"
+        },
+        "swapped_sv": {
+          "bytes": 187459,
+          "ns": 18457271,
+          "peak_kib": 9728,
+          "sha256": "c68e661a3d5cbb06d4eafa673cebd3a1ae5abbfa779e4e0977e60aae5fd367dd"
         },
         "timing": {
           "diagnostic": "Node13.xdl:5:14: E_LIMIT: timing expansion exceeds 65536 instance paths or 16 MiB of path names (end column 15)",
-          "ns": 51370656,
-          "peak_kib": 38932
+          "ns": 96871368,
+          "peak_kib": 38928
         },
         "v": {
           "bytes": 187459,
           "netlist": {
             "children": 1000000,
-            "peak_kib": 32048,
-            "replay_ns": 2919300702,
-            "yosys_ns": 199569988
+            "peak_kib": 32764,
+            "replay_ns": 4819755405,
+            "yosys_ns": 422520517
           },
-          "ns": 10735654,
-          "peak_kib": 9736,
+          "ns": 29055696,
+          "peak_kib": 9892,
           "sha256": "413edf78d404ebf8481411ab9e27f8c07b0c05c17f2fa241bde1afa8beb3b67f"
         }
       },
@@ -644,6 +734,14 @@
         "signals": 5250068,
         "specializations": 461
       },
+      "exchange": {
+        "actual": 1,
+        "children": 1000000,
+        "expected": 0,
+        "peer": "y16",
+        "sample": 6,
+        "signal": "y0"
+      },
       "files": 30,
       "flattened_map": false,
       "source_sha256": "ebefa826c20ca4299e5e7121345f7756cc50729f1eac23809eed2db62ef67e8c",
@@ -655,70 +753,76 @@
           "bytes": 102843,
           "netlist": {
             "children": 1000000,
-            "peak_kib": 17180,
-            "replay_ns": 4395657486,
-            "yosys_ns": 20724303
+            "peak_kib": 17240,
+            "replay_ns": 8325031329,
+            "yosys_ns": 53734421
           },
-          "ns": 5836347,
-          "peak_kib": 5084,
+          "ns": 19751018,
+          "peak_kib": 5656,
           "sha256": "2a4bae56ee851edf0dfdf1e62e93bb70dd24a201d14a09381af22770e918c27b"
         },
         "interpreter": {
           "diagnostic": "Tree.xdl:1:8: E_TARGET: Tree: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 12)",
-          "ns": 4021052,
-          "peak_kib": 5340
+          "ns": 13385004,
+          "peak_kib": 5352
         },
         "ir": {
           "bytes": 267466,
-          "ns": 7775985,
-          "peak_kib": 7676,
+          "ns": 19460864,
+          "peak_kib": 7956,
           "sha256": "eeed99a4ecd49b42c5fcb354369fbdb6877f6266dfc0bdda87bd7cd30343d02a"
         },
         "map": {
           "bytes": 387671,
-          "ns": 33109565,
-          "peak_kib": 18176,
+          "ns": 78046457,
+          "peak_kib": 18140,
           "sha256": "55e53bf0dce299abb7355b0543d6b992dc43872e68247fdcc97504d12474f8cd"
         },
         "rtlil": {
           "bytes": 41946,
           "netlist": {
             "children": 1000000,
-            "peak_kib": 16548,
-            "replay_ns": 2470803794,
-            "yosys_ns": 18400905
+            "peak_kib": 16928,
+            "replay_ns": 4854318976,
+            "yosys_ns": 85434238
           },
-          "ns": 5425216,
-          "peak_kib": 5360,
+          "ns": 23656106,
+          "peak_kib": 5400,
           "sha256": "6f078bac8d2802dfc35b59779d042ec4b0ca14a89b8c87743827e4cf40d0a2ce"
         },
         "sv": {
           "bytes": 16943,
           "netlist": {
             "children": 1000000,
-            "peak_kib": 18132,
-            "replay_ns": 2907085977,
-            "yosys_ns": 21574478
+            "peak_kib": 18244,
+            "replay_ns": 5509513342,
+            "yosys_ns": 42196633
           },
-          "ns": 5151604,
-          "peak_kib": 5388,
+          "ns": 11696085,
+          "peak_kib": 5320,
           "sha256": "08627e5653cf55a03054f5b1cda661596f4c7c554cc0e74378eb9405cb93b1b5"
+        },
+        "swapped_sv": {
+          "bytes": 16943,
+          "ns": 11964058,
+          "peak_kib": 5336,
+          "sha256": "378d539ebbce74d7f7379c9c6193066647c575f5fe9aaa0cbe9ca66875439541"
         },
         "timing": {
           "diagnostic": "Node13.xdl:5:14: E_LIMIT: timing expansion exceeds 65536 instance paths or 16 MiB of path names (end column 15)",
-          "ns": 42130344,
-          "peak_kib": 35316
+          "ns": 79530561,
+          "peak_kib": 35276
         },
         "v": {
           "bytes": 16943,
           "netlist": {
             "children": 1000000,
-            "peak_kib": 18168,
-            "replay_ns": 2929611769,
-            "yosys_ns": 20611631
+            "peak_kib": 18312,
+            "replay_ns": 5342968347,
+            "yosys_ns": 43442239
           },
-          "ns": 3644676,
-          "peak_kib": 5392,
+          "ns": 10659270,
+          "peak_kib": 5328,
           "sha256": "08627e5653cf55a03054f5b1cda661596f4c7c554cc0e74378eb9405cb93b1b5"
         }
       },
@@ -734,6 +838,14 @@
         "roots": 24,
         "signals": 5250068,
         "specializations": 30
+      },
+      "exchange": {
+        "actual": 1,
+        "children": 1000000,
+        "expected": 0,
+        "peer": "y1",
+        "sample": 2,
+        "signal": "y0"
       },
       "files": 30,
       "flattened_map": false,

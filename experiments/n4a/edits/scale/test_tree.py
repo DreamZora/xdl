@@ -55,6 +55,9 @@ class RecordedRuns(unittest.TestCase):
                 digest = sha256(stimulus(inputs)[1].encode()).hexdigest()
                 self.assertEqual(run["vectors_sha256"], digest)
                 self.assertEqual(run["flattened_map"], size <= 65536)
+                self.assertEqual(run["exchange"]["children"], size)
+                self.assertEqual(run["exchange"]["sample"], 6 if mixed else 2)
+                self.assertNotEqual(run["exchange"]["expected"], run["exchange"]["actual"])
                 for style in ("sv", "v", "rtlil", "gates"):
                     self.assertEqual(run["costs"][style]["netlist"]["children"], size)
                 self.assertEqual("diagnostic" in run["costs"]["timing"], size > 65536)
