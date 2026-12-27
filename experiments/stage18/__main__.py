@@ -14,6 +14,7 @@ import tomllib
 TARGET = "x86_64-unknown-linux-gnu"
 BLINK = "examples/blink/next.xdl"
 ROWS = "examples/blink/short.jsonl"
+IMPORTS = "examples/imports"
 DOC = "experiments/stage18/QUICKSTART.md"
 
 
@@ -45,6 +46,14 @@ def check_default(root):
     require(reply["ok"] and reply["trace"] == lines, "session observations differ")
     run(BLINK, "--sim", ROWS, error=b"E_MISMATCH: sample 4 phase=after signal=led")
     run(*args, "--engine", "orc", error=b"E_TARGET")
+    for name, count in [("Widen", 4), ("AudioMeter", 10), ("AlarmPanel", 8)]:
+        sample = f"{IMPORTS}/{name}"
+        trace = run(sample + ".xdl", "--sim", sample + ".jsonl")
+        require(json.loads(trace.splitlines()[-1])["checked"] == count, name)
+    sources = json.loads(run(f"{IMPORTS}/AudioMeter.xdl", "--emit", "sources"))
+    require(len(sources["files"]) == 15, "incomplete transitive library graph")
+    for item in sources["files"]:
+        require(digest((root / item["path"]).read_bytes()) == item["sha256"], item["path"])
     trial = root / "Local.xdl"
     trial.write_text("module T(in a:bit, out q:bit) { let v: bit = a drive q = v }")
     run(trial.name, error=b"E_SYNTAX")
@@ -77,7 +86,7 @@ def build(root, rev):
     # Read only committed sources, including the lockfile. Do not package a
     # pre-existing local executable or pick up untracked example modifications.
     source = subprocess.check_output(["git", "archive", rev, "Cargo.toml", "Cargo.lock",
-                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, DOC])
+                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, IMPORTS, DOC])
     with tarfile.open(fileobj=io.BytesIO(source)) as tar:
         tar.extractall(root, filter="data")
     env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"),
@@ -89,7 +98,9 @@ def build(root, rev):
     elf = subprocess.check_output(["readelf", "-d", "-l", binary], env=dict(os.environ, LC_ALL="C"))
     require(b"NEEDED" not in elf and b"INTERP" not in elf, "dynamic dependencies")
     paths = [root / BLINK, root / ROWS, root / "stdlib/examples/LimitStage.xdl",
-             root / "stdlib/examples/short.jsonl", *(root / "stdlib/trial").glob("*.xdl")]
+             root / "stdlib/examples/short.jsonl", root / "stdlib/trial.xdl",
+             *(root / "stdlib/trial").glob("*.xdl"),
+             *(root / IMPORTS).rglob("*.xdl"), *(root / IMPORTS).glob("*.jsonl")]
     files = {str(path.relative_to(root)): path.read_bytes() for path in paths}
     files.update({"xdl": binary.read_bytes(), "README.md": (root / DOC).read_bytes()})
     metadata = dict(commit=rev, target=TARGET, features=[], channel="local-trial",
