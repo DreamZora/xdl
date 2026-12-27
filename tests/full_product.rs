@@ -13,7 +13,7 @@ fn products_do_not_reserve_identifiers_or_redefine_static_math() {
     );
 }
 
-#[cfg(not(feature = "experimental-product"))]
+#[cfg(not(feature = "full-product"))]
 #[test]
 fn legacy_rejects_product_functions() {
     for op in ["umul", "smul"] {
@@ -25,7 +25,7 @@ fn legacy_rejects_product_functions() {
     }
 }
 
-#[cfg(feature = "experimental-product")]
+#[cfg(feature = "full-product")]
 #[test]
 fn reject_unsized_or_non_word_inputs_and_output_truncation() {
     for (expr, code, token) in [
@@ -56,7 +56,7 @@ fn reject_unsized_or_non_word_inputs_and_output_truncation() {
         "E_RANGE"
     );
 }
-#[cfg(feature = "experimental-product")]
+#[cfg(feature = "full-product")]
 #[test]
 fn unequal_inputs_nested_and_unsigned_result() {
     use xdl::sim::{Interpreter, Values};

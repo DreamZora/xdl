@@ -72,7 +72,7 @@ impl Builder {
                     }
                     Ok(a / b)
                 }
-                #[cfg(feature = "experimental-product")]
+                #[cfg(feature = "full-product")]
                 ("umul" | "smul", [_, _]) => Err(nonconstant()),
                 ("slice", [_, _, _]) | ("bit_at" | "cat", [_, _]) => Err(nonconstant()),
                 #[cfg(feature = "word-ops")]
@@ -194,7 +194,7 @@ impl Builder {
         let id = match (name, args) {
             #[cfg(feature = "word-ops")]
             ("shl" | "shr" | "sar" | "repeat", [x, k]) => self.word_call(name, x, k, at)?,
-            #[cfg(feature = "experimental-product")]
+            #[cfg(feature = "full-product")]
             ("umul" | "smul", [x, y]) => {
                 let mut operand = |v: &Expr| -> Result<(Id, usize)> {
                     let id = self.expr(v, None)?.node(v.at)?;

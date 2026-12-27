@@ -5,15 +5,16 @@ edition = "2021"
 publish = false
 
 [features]
-default = ["local-types", "word-ops"]
+default = ["local-types", "word-ops", "full-product"]
 local-types = []
 word-ops = []
+full-product = []
 profile-replay = []
 llvm-orc = []
 # Compatibility with the isolated pre-adoption builds.
 experimental-local-types = ["local-types"]
 experimental-word-ops = ["word-ops"]
-experimental-product = []
+experimental-product = ["full-product"]
 experimental-ram-forwarding = []
 experimental-rtlil-forwarding = []
 
