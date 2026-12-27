@@ -1,0 +1,10 @@
+module ClockWidth(in a:clock, in b:clock, in n:bit @up, out q:bit @down) {
+    domain up=rising(a) reset none
+    domain down=rising(b) reset none
+    sync up {}
+    sync down {
+        reg count:uint[n]
+        next count = 1
+        drive q = bit_at(count,0)
+    }
+}

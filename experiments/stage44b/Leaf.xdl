@@ -1,0 +1,1 @@
+module Leaf[W:pos=2](out q:bit) { drive q=1 }

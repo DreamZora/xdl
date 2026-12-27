@@ -1,0 +1,6 @@
+module Parent(in clk:clock, in rst:bit, in n:uint[3], out q:bit) {
+    sync rising(clk) reset high(rst) {
+        inst u = Leaf[W = 1 + n]()
+        drive q = u.q
+    }
+}

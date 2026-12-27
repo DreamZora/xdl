@@ -13,3 +13,15 @@ target/p44b/baseline experiments/stage44b/Condition.xdl --emit ir
 | `!(s ? 1 : 0)` | 编译成功 | 取反之前与首例的内层条件同型 |
 
 旧错误信息为 `cannot infer width of two untyped operands of '?'`。同一选择用作取反输入时，原编译器能正确传入 `bit`。不能把三位输出宽度传给条件，也不能由比较结果反推两个常量操作数的宽度。
+
+## 展开期硬件引用
+
+同一构建再运行以下两条命令。两者必须拒绝，原因是运行期输入不能充当实例参数或整型宽度。更换时钟域不能改变常量性。
+
+```sh
+target/p44b/baseline experiments/stage44b/Parent.xdl --lib experiments/stage44b/Leaf.xdl --emit ir
+target/p44b/baseline experiments/stage44b/ClockWidth.xdl --emit ir
+```
+
+- [Parent](Parent.xdl) 在同步块内把 `1 + n` 传给 [Leaf](Leaf.xdl)。`n` 就在该域内，原版却在第 3 行第 29 列的 `+` 上报 `E_CONST`，详情为 `n belongs to default, accessed from outside sync`。应指向第 31 列的 `n`，保留 `Parent.u` 和 `W`。
+- [ClockWidth](ClockWidth.xdl) 的 `reg count:uint[n]` 原报 `E_CDC`，将输入的 `@up` 改成 `@down` 就变为 `E_CONST`。两种声明均应在第 6 行第 24 列拒绝非展开期常量。另以真实数据跨域验证 `E_CDC` 不受影响。
