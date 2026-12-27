@@ -1,0 +1,379 @@
+{
+  "compilers": [
+    "0ddc223bdd33ef48a31f8ee3bf79d8a133bf5ac86eda3f3eae67b80b4b2a597d",
+    "66e453e5add6832be3f4ed92f3cfbd5686219260d93138eecb3fc30ce97cf15e"
+  ],
+  "corpus_sha256": "a9ad44d293aa1565d42365d06c21b33f7d8be4d33a9f8cdb2d581bb2cce10d09",
+  "costs": {
+    "collision": {
+      "sv": [
+        {
+          "cells": 144,
+          "flops": 32
+        },
+        {
+          "cells": 161,
+          "flops": 49
+        }
+      ],
+      "v": [
+        {
+          "cells": 144,
+          "flops": 32
+        },
+        {
+          "cells": 161,
+          "flops": 49
+        }
+      ]
+    },
+    "read_new_W17_D1": {
+      "sv": [
+        {
+          "cells": 160,
+          "flops": 34
+        },
+        {
+          "cells": 195,
+          "flops": 69
+        }
+      ],
+      "v": [
+        {
+          "cells": 160,
+          "flops": 34
+        },
+        {
+          "cells": 195,
+          "flops": 69
+        }
+      ]
+    },
+    "read_new_W17_D3": {
+      "sv": [
+        {
+          "cells": 288,
+          "flops": 68
+        },
+        {
+          "cells": 323,
+          "flops": 103
+        }
+      ],
+      "v": [
+        {
+          "cells": 288,
+          "flops": 68
+        },
+        {
+          "cells": 323,
+          "flops": 103
+        }
+      ]
+    },
+    "read_new_W17_D5": {
+      "sv": [
+        {
+          "cells": 403,
+          "flops": 102
+        },
+        {
+          "cells": 438,
+          "flops": 137
+        }
+      ],
+      "v": [
+        {
+          "cells": 403,
+          "flops": 102
+        },
+        {
+          "cells": 438,
+          "flops": 137
+        }
+      ]
+    },
+    "read_new_W17_D8": {
+      "sv": [
+        {
+          "cells": 534,
+          "flops": 153
+        },
+        {
+          "cells": 569,
+          "flops": 188
+        }
+      ],
+      "v": [
+        {
+          "cells": 534,
+          "flops": 153
+        },
+        {
+          "cells": 569,
+          "flops": 188
+        }
+      ]
+    },
+    "read_new_W17_D9": {
+      "sv": [
+        {
+          "cells": 623,
+          "flops": 170
+        },
+        {
+          "cells": 658,
+          "flops": 205
+        }
+      ],
+      "v": [
+        {
+          "cells": 623,
+          "flops": 170
+        },
+        {
+          "cells": 658,
+          "flops": 205
+        }
+      ]
+    },
+    "read_new_W1_D1": {
+      "sv": [
+        {
+          "cells": 16,
+          "flops": 2
+        },
+        {
+          "cells": 19,
+          "flops": 5
+        }
+      ],
+      "v": [
+        {
+          "cells": 16,
+          "flops": 2
+        },
+        {
+          "cells": 19,
+          "flops": 5
+        }
+      ]
+    },
+    "read_new_W1_D3": {
+      "sv": [
+        {
+          "cells": 32,
+          "flops": 4
+        },
+        {
+          "cells": 35,
+          "flops": 7
+        }
+      ],
+      "v": [
+        {
+          "cells": 32,
+          "flops": 4
+        },
+        {
+          "cells": 35,
+          "flops": 7
+        }
+      ]
+    },
+    "read_new_W1_D5": {
+      "sv": [
+        {
+          "cells": 51,
+          "flops": 6
+        },
+        {
+          "cells": 54,
+          "flops": 9
+        }
+      ],
+      "v": [
+        {
+          "cells": 51,
+          "flops": 6
+        },
+        {
+          "cells": 54,
+          "flops": 9
+        }
+      ]
+    },
+    "read_new_W1_D8": {
+      "sv": [
+        {
+          "cells": 54,
+          "flops": 9
+        },
+        {
+          "cells": 57,
+          "flops": 12
+        }
+      ],
+      "v": [
+        {
+          "cells": 54,
+          "flops": 9
+        },
+        {
+          "cells": 57,
+          "flops": 12
+        }
+      ]
+    },
+    "read_new_W1_D9": {
+      "sv": [
+        {
+          "cells": 79,
+          "flops": 10
+        },
+        {
+          "cells": 82,
+          "flops": 13
+        }
+      ],
+      "v": [
+        {
+          "cells": 79,
+          "flops": 10
+        },
+        {
+          "cells": 82,
+          "flops": 13
+        }
+      ]
+    },
+    "read_new_W8_D1": {
+      "sv": [
+        {
+          "cells": 79,
+          "flops": 16
+        },
+        {
+          "cells": 96,
+          "flops": 33
+        }
+      ],
+      "v": [
+        {
+          "cells": 79,
+          "flops": 16
+        },
+        {
+          "cells": 96,
+          "flops": 33
+        }
+      ]
+    },
+    "read_new_W8_D3": {
+      "sv": [
+        {
+          "cells": 144,
+          "flops": 32
+        },
+        {
+          "cells": 161,
+          "flops": 49
+        }
+      ],
+      "v": [
+        {
+          "cells": 144,
+          "flops": 32
+        },
+        {
+          "cells": 161,
+          "flops": 49
+        }
+      ]
+    },
+    "read_new_W8_D5": {
+      "sv": [
+        {
+          "cells": 205,
+          "flops": 48
+        },
+        {
+          "cells": 222,
+          "flops": 65
+        }
+      ],
+      "v": [
+        {
+          "cells": 205,
+          "flops": 48
+        },
+        {
+          "cells": 222,
+          "flops": 65
+        }
+      ]
+    },
+    "read_new_W8_D8": {
+      "sv": [
+        {
+          "cells": 264,
+          "flops": 72
+        },
+        {
+          "cells": 281,
+          "flops": 89
+        }
+      ],
+      "v": [
+        {
+          "cells": 264,
+          "flops": 72
+        },
+        {
+          "cells": 281,
+          "flops": 89
+        }
+      ]
+    },
+    "read_new_W8_D9": {
+      "sv": [
+        {
+          "cells": 317,
+          "flops": 80
+        },
+        {
+          "cells": 334,
+          "flops": 97
+        }
+      ],
+      "v": [
+        {
+          "cells": 317,
+          "flops": 80
+        },
+        {
+          "cells": 334,
+          "flops": 97
+        }
+      ]
+    }
+  },
+  "faults": 8,
+  "quick": false,
+  "reports": [
+    "ad2a1adf6db0a43cefe73530d1486ba322c8c872ad801445afcaf98a5dacc812",
+    "d2eb77c4ea87f6407c07267526ae4372167399170cf3c38cd89702e0023967e8"
+  ],
+  "samples": 12621,
+  "targets": [
+    "sv",
+    "v",
+    "rtlil",
+    "gates"
+  ],
+  "tools": [
+    "xdl 0.6.0",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ]
+}
