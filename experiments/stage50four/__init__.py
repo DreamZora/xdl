@@ -52,6 +52,7 @@ def classify(pairs, exact, observed):
                 if g != "x" and g != e:
                     kind = "false certainty" if e == "x" else "wrong value"
                     raise ValueError(f"{kind} at {n}, {pair}, bit {len(got)-index-1}: {want}, {got}")
+            require("x" in raw or want == got, f"lost known product at {n}: {want}, {got}")
             delta = got.count("x") - want.count("x")
             report["unknown_bits"] += got.count("x")
             report["all_x_rows"] += int(set(got) == {"x"})
