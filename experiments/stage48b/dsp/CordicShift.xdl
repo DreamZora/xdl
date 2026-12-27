@@ -1,0 +1,4 @@
+// Arithmetic right shift of a Q2.20 value by the micro-rotation index.
+module CordicShift(in value: uint[22], in amount: uint[4], out shifted: uint[22]) {
+    drive shifted = sar(value, amount)
+}

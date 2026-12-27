@@ -1,0 +1,22 @@
+// op is funct3 with bit 3 set only for SUB and SRA.
+module Alu32(in a: uint[32], in b: uint[32], in op: uint[4], out y: uint[32]) {
+    // Order two's complement values by moving the negative half below zero.
+    let signed_lt = (a ^ 2147483648) < (b ^ 2147483648)
+    let arith = op == 13
+    // Register shifts explicitly discard the upper 27 bits of the amount.
+    let amount = slice(b, 4, 0)
+    let left = shl(a, amount)
+    // Choose the sign once for the whole shifter. Return only the low 32 bits.
+    let extended = cat(arith & bit_at(a, 31), a)
+    let right = slice(sar(extended, amount), 31, 0)
+
+    drive y = op == 0 ? a +% b :
+              op == 1 ? left :
+              op == 2 ? (signed_lt ? 1 : 0) :
+              op == 3 ? ((a < b) ? 1 : 0) :
+              op == 4 ? a ^ b :
+              (op == 5) | arith ? right :
+              op == 6 ? a | b :
+              op == 7 ? a & b :
+              op == 8 ? a -% b : 0
+}

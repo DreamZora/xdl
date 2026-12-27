@@ -1,0 +1,25 @@
+// Little-endian aligned word interface. size is log2(bytes).
+module Lane32(
+    in offset: uint[2], in size: uint[2], in unsigned_load: bit,
+    in word: uint[32], in store_data: uint[32],
+    out aligned: bit, out load: uint[32], out byte_en: uint[4], out wdata: uint[32]
+) {
+    let one = size == 0
+    let two = (size == 1) & !bit_at(offset, 0)
+    let four = (size == 2) & (offset == 0)
+
+    // A halfword is consumed only when its offset is even.
+    let shift = cat(offset, slice(word & 0, 2, 0))
+    let data = shr(word, shift)
+    let half = slice(data, 15, 0)
+    let octet = slice(data, 7, 0)
+    let high8 = repeat(!unsigned_load & bit_at(octet, 7), 24)
+    let high16 = repeat(!unsigned_load & bit_at(half, 15), 16)
+    let payload = one ? store_data & 255 : two ? store_data & 65535 : four ? store_data : 0
+
+    drive aligned = one | two | four
+    drive load = one ? cat(high8, octet) : two ? cat(high16, half) : four ? word : 0
+    drive byte_en = one ? (offset == 3 ? 8 : offset == 2 ? 4 : offset == 1 ? 2 : 1) :
+                    two ? (offset == 2 ? 12 : 3) : four ? 15 : 0
+    drive wdata = shl(payload, shift)
+}
