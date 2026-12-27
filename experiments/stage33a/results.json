@@ -1,0 +1,674 @@
+{
+  "adapter": {
+    "CCU2": 858,
+    "DCCA ungated": 2,
+    "DPRAM": 2056,
+    "FF DI": 1067,
+    "FF M": 1996,
+    "LOGIC": 9707,
+    "RAMW wiring": 514,
+    "RAMW_BLOCK": 1028,
+    "TRELLIS_IO": 7
+  },
+  "carry": {
+    "corrected": [
+      "00",
+      "01",
+      "01",
+      "10",
+      "01",
+      "10",
+      "10",
+      "11"
+    ],
+    "original": [
+      "z0",
+      "z1",
+      "z1",
+      "z0",
+      "z1",
+      "z0",
+      "z0",
+      "z1"
+    ]
+  },
+  "device": {
+    "fmax": {
+      "$glbnet$io_clk": {
+        "achieved": 189.42982482910156,
+        "constraint": 12.5
+      },
+      "$glbnet$sys_clk$TRELLIS_IO_IN": {
+        "achieved": 30.683317184448242,
+        "constraint": 25
+      }
+    },
+    "io": {
+      "done": {
+        "direction": "OUTPUT",
+        "pull": "NONE",
+        "site": "B2"
+      },
+      "fault": {
+        "direction": "OUTPUT",
+        "pull": "NONE",
+        "site": "C2"
+      },
+      "gpio": {
+        "direction": "BIDIR",
+        "pull": "DOWN",
+        "site": "B11"
+      },
+      "rst_n": {
+        "direction": "INPUT",
+        "pull": "UP",
+        "site": "D6"
+      },
+      "sys_clk": {
+        "direction": "INPUT",
+        "pull": "NONE",
+        "site": "G2"
+      },
+      "uart_tx": {
+        "direction": "OUTPUT",
+        "pull": "UP",
+        "site": "L4"
+      },
+      "wd_reset": {
+        "direction": "OUTPUT",
+        "pull": "NONE",
+        "site": "C1"
+      }
+    },
+    "physical": {
+      "DCCA": 2,
+      "TRELLIS_COMB": 13649,
+      "TRELLIS_FF": 3063,
+      "TRELLIS_IO": 7,
+      "TRELLIS_RAMW": 514
+    },
+    "registers": {
+      "$glbnet$io_clk": 51,
+      "$glbnet$sys_clk$TRELLIS_IO_IN": 3012
+    },
+    "routed_switches": 209915,
+    "same_domain": {
+      "$glbnet$io_clk": {
+        "delay_ps": 5279,
+        "slack_ps": 74721
+      },
+      "$glbnet$sys_clk$TRELLIS_IO_IN": {
+        "delay_ps": 32591,
+        "slack_ps": 7409
+      }
+    }
+  },
+  "elaborated": {
+    "mapped": {
+      "CCU2C": 361,
+      "L6MUX21": 762,
+      "LUT4": 9705,
+      "PFUMX": 2219,
+      "TRELLIS_DPR16X4": 514,
+      "TRELLIS_FF": 3063,
+      "TRELLIS_IO": 1
+    },
+    "packed": {
+      "TRELLIS_COMB": 12621,
+      "TRELLIS_FF": 3063,
+      "TRELLIS_IO": 7
+    }
+  },
+  "files": {
+    "board.lpf": "99b8a0f5c668f823701ce3fce2c25495e16e257738029d925ef674b782c009b0",
+    "board.sv": "e0da6ebe8de78e6a9d5c3278b79d2cdb97dc9d005bf0043f168717ffa1d26ca4",
+    "board.xdlt": "496773c9b3ff01ae372778ecb39e562d636a9a9d333d90f6713a1eb770e6bfc0",
+    "design.sv": "75c2ae587dbf91a6c1d8fbf20aa8b558c45ec6ad52770d69568dbbc958013261",
+    "device.cfg": "a43227867802e44021ec8033109943eae88b39997ab510568bcc16bebdb722cb",
+    "map.json": "c8b47ab87ecd4ce7d6b917ecf4726ba042369ef9189e961d0ac17a8dc334abef",
+    "mapped.json": "9f234c0a2ff4f8c6afad508fa91a41a28bf61378fcead577a9d7346b0e0d81df",
+    "mapped.v": "3cc83521edc68cd15362fa21dbc32e5c0b29cdbac906d48b0644bdb85b6bd11c",
+    "packed.v": "2a0eecaf96d889296dd1e487f04b1e48e2b84ac4381176fdfea66b00e4961f10",
+    "packed_cells.v": "a1c7569be727fc80c7216ff81ffeb94ba9bdcbde143e2dcd7ee45ff8f3822096",
+    "physical.json": "3447d5d5a7db052004adf3fd0d7124410e3aad6625a06023a55ced7f3c7dd731",
+    "project.json": "ee96f1e8f66bf0b29cd539b3c0ba4d17000aeacd1ca161528993e6b6c3dfcf32",
+    "report.json": "878c3d65a4eb4a2b5739f04d6a29a7580cfa2c8fdb20e57aeb2c0b9f6d1ca41d",
+    "timing.json": "d4ce54bef7d1172bbb4150aa33b5caf36f54752f94e891ea30fc090e64d96cf9"
+  },
+  "firmware": {
+    "CODE": {
+      "path": "code.hex",
+      "sha256": "13c795638c06f5c97da7590f86a3b1a9b0c7f622d60253511840219ab9fac2b9"
+    },
+    "DATA": {
+      "path": "data.hex",
+      "sha256": "b0b5cd8d3fc6d45834a3adcfc3edf9389aee65891c49b90da23d7b14fbb8ea50"
+    }
+  },
+  "memory": {
+    "lanes": 2056,
+    "memories": 514,
+    "unused_lanes": 1536
+  },
+  "probes": {
+    "carry.sv": "634053548ee88fef1392d96ecd64fa3a19fe38ee9ea6a1606465ae7b1a0eb861",
+    "pins.sv": "6ba00264912a2c59566caa646fc3d7107e75d9687923f24dd2219cfce1e52b1e"
+  },
+  "raw": {
+    "missing": {
+      "DCCA": 2,
+      "TRELLIS_RAMW": 514
+    },
+    "parameters": [
+      "DATAMUX_MDDR",
+      "DATAMUX_ODDR",
+      "SD",
+      "WCKMUX"
+    ]
+  },
+  "runs": [
+    [
+      1,
+      "1z000"
+    ],
+    [
+      1,
+      "11000"
+    ],
+    [
+      1,
+      "10000"
+    ],
+    [
+      1,
+      "1z000"
+    ],
+    [
+      272,
+      "10000"
+    ],
+    [
+      2,
+      "10100"
+    ],
+    [
+      170,
+      "10000"
+    ],
+    [
+      3,
+      "11000"
+    ],
+    [
+      1,
+      "1x000"
+    ],
+    [
+      31,
+      "11000"
+    ],
+    [
+      2,
+      "1z000"
+    ],
+    [
+      1,
+      "11000"
+    ],
+    [
+      1,
+      "1z000"
+    ],
+    [
+      8919,
+      "10000"
+    ],
+    [
+      60,
+      "00000"
+    ],
+    [
+      1,
+      "1z000"
+    ],
+    [
+      1,
+      "11000"
+    ],
+    [
+      1,
+      "10000"
+    ],
+    [
+      1,
+      "1z000"
+    ],
+    [
+      272,
+      "10000"
+    ],
+    [
+      2,
+      "10100"
+    ],
+    [
+      170,
+      "10000"
+    ],
+    [
+      3,
+      "11000"
+    ],
+    [
+      1,
+      "1x000"
+    ],
+    [
+      31,
+      "11000"
+    ],
+    [
+      2,
+      "1z000"
+    ],
+    [
+      1,
+      "11000"
+    ],
+    [
+      1,
+      "1z000"
+    ],
+    [
+      8919,
+      "10000"
+    ],
+    [
+      196,
+      "00000"
+    ],
+    [
+      4,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      200,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      100,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      100,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      400,
+      "00010"
+    ],
+    [
+      300,
+      "10010"
+    ],
+    [
+      200,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      200,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      100,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      400,
+      "00010"
+    ],
+    [
+      3720,
+      "10010"
+    ],
+    [
+      1,
+      "1z000"
+    ],
+    [
+      1,
+      "11000"
+    ],
+    [
+      1,
+      "10000"
+    ],
+    [
+      1,
+      "1z000"
+    ],
+    [
+      272,
+      "10000"
+    ],
+    [
+      2,
+      "10100"
+    ],
+    [
+      170,
+      "10000"
+    ],
+    [
+      3,
+      "11000"
+    ],
+    [
+      1,
+      "1x000"
+    ],
+    [
+      31,
+      "11000"
+    ],
+    [
+      2,
+      "1z000"
+    ],
+    [
+      1,
+      "11000"
+    ],
+    [
+      1,
+      "1z000"
+    ],
+    [
+      8919,
+      "10000"
+    ],
+    [
+      196,
+      "00000"
+    ],
+    [
+      4,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      200,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      100,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      100,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      400,
+      "00010"
+    ],
+    [
+      300,
+      "10010"
+    ],
+    [
+      200,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      200,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      100,
+      "00010"
+    ],
+    [
+      100,
+      "10010"
+    ],
+    [
+      400,
+      "00010"
+    ],
+    [
+      3720,
+      "10010"
+    ],
+    [
+      1,
+      "1z000"
+    ],
+    [
+      1,
+      "11000"
+    ],
+    [
+      1,
+      "10000"
+    ],
+    [
+      1,
+      "1z000"
+    ],
+    [
+      272,
+      "10000"
+    ],
+    [
+      2,
+      "10100"
+    ],
+    [
+      428,
+      "10000"
+    ],
+    [
+      1314,
+      "10001"
+    ]
+  ],
+  "scope_metadata": 23,
+  "simulation": {
+    "mapped": {
+      "boots": {
+        "interrupt": {
+          "aborted_after": 9440,
+          "first": 9381
+        },
+        "repeat": {
+          "done": 9577,
+          "message": "52380a",
+          "quiet": 3620,
+          "starts": [
+            9381,
+            10381,
+            11381
+          ]
+        },
+        "restart": {
+          "done": 9577,
+          "message": "52380a",
+          "quiet": 3620,
+          "starts": [
+            9381,
+            10381,
+            11381
+          ]
+        },
+        "short": {
+          "fault": 687,
+          "observed": 2000
+        }
+      },
+      "samples": 43538,
+      "sha256": "39d9c3b481ce1d84ebc30a3c733decacab28ff282038fd7a84c9e1e5804956ce"
+    },
+    "packed": {
+      "boots": {
+        "interrupt": {
+          "aborted_after": 9440,
+          "first": 9381
+        },
+        "repeat": {
+          "done": 9577,
+          "message": "52380a",
+          "quiet": 3620,
+          "starts": [
+            9381,
+            10381,
+            11381
+          ]
+        },
+        "restart": {
+          "done": 9577,
+          "message": "52380a",
+          "quiet": 3620,
+          "starts": [
+            9381,
+            10381,
+            11381
+          ]
+        },
+        "short": {
+          "fault": 687,
+          "observed": 2000
+        }
+      },
+      "samples": 43538,
+      "sha256": "39d9c3b481ce1d84ebc30a3c733decacab28ff282038fd7a84c9e1e5804956ce"
+    },
+    "rtl": {
+      "boots": {
+        "interrupt": {
+          "aborted_after": 9440,
+          "first": 9381
+        },
+        "repeat": {
+          "done": 9577,
+          "message": "52380a",
+          "quiet": 3620,
+          "starts": [
+            9381,
+            10381,
+            11381
+          ]
+        },
+        "restart": {
+          "done": 9577,
+          "message": "52380a",
+          "quiet": 3620,
+          "starts": [
+            9381,
+            10381,
+            11381
+          ]
+        },
+        "short": {
+          "fault": 687,
+          "observed": 2000
+        }
+      },
+      "samples": 43538,
+      "sha256": "39d9c3b481ce1d84ebc30a3c733decacab28ff282038fd7a84c9e1e5804956ce"
+    }
+  },
+  "tools": {
+    "compiler": "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "model_files": {
+      "cells_ff.vh": "9d3c49d7a470d87a8888ffef5312334f5a4b9567d71bffb33782f88a59c296f4",
+      "cells_io.vh": "bbc7bb1406ed0d249ac588f1216c3c3964eb98a802816a4a21b14703d8dae62b",
+      "cells_sim.v": "23c1d1d35b5bd9ba5a07e17cf7d5c07fe7b6840e1deb6c2f746c3f430b4cec54"
+    },
+    "nextpnr": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.9-3)",
+    "pnr": [
+      "--85k",
+      "--package",
+      "CABGA381",
+      "--speed",
+      "6",
+      "--seed",
+      "41",
+      "--router",
+      "router1",
+      "--placer",
+      "heap",
+      "--lpf",
+      "board.lpf",
+      "--json",
+      "mapped.json",
+      "--report",
+      "report.json",
+      "--write",
+      "physical.json",
+      "--textcfg",
+      "device.cfg"
+    ],
+    "programs": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ecp5": "e04cb2d706765056c177e624f3acf4ca55d987faef6e3b81ce00c0eb302b5aed",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "synth": "read_verilog -sv design.sv board.sv; synth_ecp5 -top board -json mapped.json; check -assert",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
