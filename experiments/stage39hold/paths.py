@@ -109,4 +109,20 @@ def analyze(cells, timing):
 def paths(work):
     cells = json.loads((work/"routed.json").read_bytes())["modules"]["top"]["cells"]
     timing = json.loads((work/"timing.json").read_bytes())
-    return analyze(cells, timing)
+    result = analyze(cells, timing)
+
+    # The global fmax remains present when this one endpoint is missing.
+    # Verify that a valid global report cannot hide partial coverage.
+    low = cells["payload[0]$sb_io"]["connections"]["D_OUT_0"]
+    consumer, = [k for k, v in cells.items() if v["connections"].get("O") == low]
+    for row in timing["detailed_net_timings"]:
+        row["endpoints"] = [ep for ep in row["endpoints"]
+                            if ep["cell"] != consumer or not ep["port"].startswith("I")]
+    try:
+        analyze(cells, timing)
+    except ValueError as error:
+        require(str(error).startswith(f"missing/ambiguous timing at {consumer}/"),
+                f"unexpected timing fault: {error}")
+    else:
+        raise ValueError("missing payload[0] timing was accepted")
+    return result
