@@ -9,15 +9,17 @@ def pairs(width, radix, fused):
     yield "many_r[0]", "multiple"
 
     # Each sliding window is the union of consecutive smaller windows.
+    sizes = list(map(int, radix.split("x")))
     span = 1
     level = 0
     while span < width:
+        size = sizes[min(level, len(sizes)-1)]
         launch = [f"p{level}_{i}[0]" if level else f"entry[{i}]" for i in range(width)]
-        last = fused and span*radix >= width
+        last = fused and span*size >= width
         for bit, start in enumerate(launch):
             if last:
                 yield start, f"picked[{bit}]"
-            for i in range(bit, min(bit + span*radix, width), span):
+            for i in range(bit, min(bit + span*size, width), span):
                 if not last:
                     yield start, f"p{level+1}_{i}[0]"
                 elif i+1 < width:
@@ -28,7 +30,7 @@ def pairs(width, radix, fused):
         # Non-overlapping groups tessellate the word starting from its MSB.
         hi = width
         while hi:
-            lo = max(0, hi - span*radix)
+            lo = max(0, hi - span*size)
             dst = "many_r[0]" if last else f"m{level+1}_{hi-1}[0]"
             ends = list(range(hi-1, lo-1, -span))
             for end in ends:
@@ -39,7 +41,7 @@ def pairs(width, radix, fused):
             hi = lo
         if last:
             return
-        span *= radix
+        span *= size
         level += 1
 
     for bit in range(width):
