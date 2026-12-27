@@ -1,0 +1,5 @@
+library HandshakeDomains {
+    export XEventBridge from "XEventBridge.xdl"
+    export XAsyncFifo from "XAsyncFifo.xdl"
+    export XResetReady from "XResetReady.xdl"
+}
