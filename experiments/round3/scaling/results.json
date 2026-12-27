@@ -1,0 +1,3902 @@
+{
+  "cases": {
+    "changed": {
+      "checks": {
+        "bits": {
+          "bytes": 1282,
+          "first": {
+            "actual": {
+              "known": 15,
+              "value": 14
+            },
+            "changed": 1,
+            "event": 8,
+            "expected": {
+              "known": 15,
+              "value": 15
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "history",
+            "sample": 4
+          }
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 642,
+          "first": null
+        }
+      },
+      "compiler": "current",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 431,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 485,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 485,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 485,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "76d1f2cfa02d3dbbfd0b43e9de8b9dcc8168acc425ba6d6b0dd05a5c4b6079b6",
+      "lines": 48,
+      "nodes": 142,
+      "outputs": {
+        "gates": "10114ae744d99bb6e95f9d20e34463067b9a7112dd356c9bd45aa8c06a8f4065",
+        "rtlil": "2b4aa02d976d005a3ff3d995165dc5aaf453db016891478bae57b4a3f5adc894",
+        "sv": "c91de07505c5aca0bfc21d3faf38e8907d1863f6cd90cfb6e7e82bd8b074ae31",
+        "v": "c3d9c0b92c7702dec8db9a3bc7b50c99409283d7d2910b7d96f933652bdc9c34"
+      },
+      "samples": 4,
+      "source_bytes": 1893,
+      "sources": {
+        "ScaleLog.xdl": "2d558854f38389ad1468ec524ee7e0ea1760312ad189a6db72db84b78b25b5be",
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "style": "explicit",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "clamp": {
+      "checks": {
+        "interpreter": [
+          5,
+          "cursor",
+          4,
+          15
+        ],
+        "orc": [
+          5,
+          "cursor",
+          4,
+          15
+        ]
+      },
+      "compiler": "current",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 158,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 212,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 212,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 212,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "8a7d791aa65342e3cec991ccff5accfdba39ea88044a3d31899664ecd04f69e3",
+      "lines": 48,
+      "nodes": 133,
+      "outputs": {
+        "gates": "a37f7d662a76d4de13efc5cbf1f7a5da5bedc1e9a9f58036639e42a29c6e8fa7",
+        "rtlil": "c009d13eca8df068b2d1225505f34003800b36e9f883698b57d76d40c4c95aa5",
+        "sv": "45039eef34dfd63ee9c857f0060f655159170441236567095c76fa24df181ff9",
+        "v": "e7b29f366f9a421e1d04fec6a22be3c81997b94b74d7a008a8764972e59feda2"
+      },
+      "samples": 5,
+      "source_bytes": 1910,
+      "sources": {
+        "Strip.xdl": "f54c681101991d4e5786a09502cbc38785046b30b4817f3ad9e8b00b3bd879c3"
+      },
+      "style": "explicit",
+      "top": "Strip",
+      "width": 4
+    },
+    "conditional_lost": {
+      "checks": {
+        "bits": {
+          "bytes": 1280,
+          "first": {
+            "actual": {
+              "known": 7,
+              "value": 7
+            },
+            "changed": 0,
+            "event": 8,
+            "expected": {
+              "known": 15,
+              "value": 15
+            },
+            "gained": 0,
+            "lost": 8,
+            "phase": "after",
+            "pin": "history",
+            "sample": 4
+          }
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 642,
+          "first": null
+        }
+      },
+      "compiler": "current",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 434,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 488,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 488,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 488,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "76d1f2cfa02d3dbbfd0b43e9de8b9dcc8168acc425ba6d6b0dd05a5c4b6079b6",
+      "lines": 48,
+      "nodes": 147,
+      "outputs": {
+        "gates": "43003182077f13bea8bd484ebdc5bcbbc48c1184eaee9046ffdb8e427fa36cf6",
+        "rtlil": "382875b66efe4d9097ed999cd07f9348d98e18ef32ffe1bfd37d8b81acaece4f",
+        "sv": "68fb82831cf6ac86cc0cc1aec3ebde94fdb0a3bca487720ff976638d0616996d",
+        "v": "5482c1fd391c8dab1fb05f7372ef1c50dbdd09e11a62b6a93a822c48be04238d"
+      },
+      "samples": 4,
+      "source_bytes": 1893,
+      "sources": {
+        "ScaleLog.xdl": "097e395515697c2c0d9491bee20019d4ee9c7ef7098ae951bf3e66d733239647",
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "style": "explicit",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "current-log": {
+      "checks": {
+        "bits": {
+          "bytes": 892815,
+          "first": null
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 415940,
+          "first": null
+        }
+      },
+      "compiler": "current",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 157,
+          "mapped_logic": 430,
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "c21b48ba3ebeca8a607f69e4305e845b2e82b521555bf4d6c974530b98d9fd7b",
+      "lines": 48,
+      "nodes": 140,
+      "outputs": {
+        "gates": "16995e2b2f1c39553706789594087ca5d7791c4da22f9cb71be5db9f12f52666",
+        "rtlil": "2baf6e38f4f36162324b9be92ba0d84501becd7336631e4199d94e9c5f26218f",
+        "sv": "969f3628abd1543015424ce88070340096f0de32f6b5222a298d9f651dfa56cb",
+        "v": "c171aa4efa92950ac1a7b8afed6254ad9f0c5c1dd783078c76413cf08bd935f3"
+      },
+      "samples": 2807,
+      "source_bytes": 1893,
+      "sources": {
+        "ScaleLog.xdl": "e7785616e2af6c25b69ef03763409882a464107cbc578dc0fe73525a52ec286c",
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "style": "explicit",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "current-w4": {
+      "checks": {
+        "interpreter": null,
+        "orc": null
+      },
+      "compiler": "current",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 42,
+          "mapped_logic": 146,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "98bc70f76406ed1a93c03044f7e511dba70a487cf439f46fbc19e6d560f7758d",
+      "lines": 48,
+      "nodes": 128,
+      "outputs": {
+        "gates": "6d3bf9aa5d9808d9baa42da233b879b8f861ba6c883e320fa7781dc9b2a95564",
+        "rtlil": "948c937df8127339f2d3c0ff62e9577ffec54a4ea44592999087352c5f614662",
+        "sv": "155101a6e585ea04d8d75c417dcf785f0290e70dd497f1b9ba75de11ddcc837d",
+        "v": "9f3f4ebe52d170564f0bd0107c8758c2a82349ac1aef9086a19ea94ca416a3f3"
+      },
+      "samples": 2807,
+      "source_bytes": 1893,
+      "sources": {
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "style": "explicit",
+      "top": "Strip",
+      "width": 4
+    },
+    "current-w5": {
+      "checks": {
+        "interpreter": null,
+        "orc": null
+      },
+      "compiler": "current",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 44,
+          "mapped_logic": 148,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "98bc70f76406ed1a93c03044f7e511dba70a487cf439f46fbc19e6d560f7758d",
+      "lines": 48,
+      "nodes": 128,
+      "outputs": {
+        "gates": "9af2ddc8def34fb779efe46f3b3fa05fae3cb6c209f274a5193486eceb6eedb9",
+        "rtlil": "ce2c275ed92a763d44767f9d5ffbc799bf446f920781245a281487606315adf0",
+        "sv": "9e3b912f9584b4c8efe2ef5d7c5d48de8867f5ae8e8894470369e38068ce5b22",
+        "v": "d15f8099695778a34e4670d9bdc90c01de2ec8b8b3867df4c6b450aaedd6ea00"
+      },
+      "samples": 2807,
+      "source_bytes": 1893,
+      "sources": {
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "style": "explicit",
+      "top": "Strip",
+      "width": 5
+    },
+    "lost": {
+      "checks": {
+        "bits": {
+          "bytes": 1280,
+          "first": {
+            "actual": {
+              "known": 7,
+              "value": 7
+            },
+            "changed": 0,
+            "event": 8,
+            "expected": {
+              "known": 15,
+              "value": 15
+            },
+            "gained": 0,
+            "lost": 8,
+            "phase": "after",
+            "pin": "history",
+            "sample": 4
+          }
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 642,
+          "first": null
+        }
+      },
+      "compiler": "current",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 398,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 452,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 452,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 452,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "76d1f2cfa02d3dbbfd0b43e9de8b9dcc8168acc425ba6d6b0dd05a5c4b6079b6",
+      "lines": 48,
+      "nodes": 142,
+      "outputs": {
+        "gates": "0b1c61793d2e925ae9ec4d1dd9a693c4f104427095d53dc60e773a4365446556",
+        "rtlil": "dbfd1a1c5336ab6f69bf59bbf1b1696d6ab12d8f4a9d17cca566169359c8e26e",
+        "sv": "a60ab8a977299cbcf51332554b1a3e186f4568ea1701302b08bf27950907aeea",
+        "v": "b36e8ef25b29861f4133e15b4e02122cabf4561d80d772476dce4f0411c6ec9e"
+      },
+      "samples": 4,
+      "source_bytes": 1893,
+      "sources": {
+        "ScaleLog.xdl": "5c45e234bfe98e1d0bca4f21a7b609164a00a9fd26dfe1031120e13f493499b3",
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "style": "explicit",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "suffix-changed": {
+      "checks": {
+        "bits": {
+          "bytes": 1282,
+          "first": {
+            "actual": {
+              "known": 15,
+              "value": 14
+            },
+            "changed": 1,
+            "event": 8,
+            "expected": {
+              "known": 15,
+              "value": 15
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "history",
+            "sample": 4
+          }
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 642,
+          "first": null
+        }
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 431,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 485,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 485,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 485,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "76d1f2cfa02d3dbbfd0b43e9de8b9dcc8168acc425ba6d6b0dd05a5c4b6079b6",
+      "lines": 47,
+      "nodes": 135,
+      "outputs": {
+        "gates": "29c0a37bd7fb420f7de97fa1d9d613dd469b20ca1116ba44e8c428f2294acc30",
+        "rtlil": "d0bcffb748e6e1b6cf7f44cf4df6eb6e88cec1c556a3e3199d4118b72cc8f778",
+        "sv": "f4cfca69aa9db8d3914f9b15e7414f24d05aaf1b3e180eb03b081e1ed3461b44",
+        "v": "a4dfc3b4a1964d80713a803e6a537036d733c0fad5fcde169efbbf4b51abffea"
+      },
+      "samples": 4,
+      "source_bytes": 1853,
+      "sources": {
+        "ScaleLog.xdl": "2d558854f38389ad1468ec524ee7e0ea1760312ad189a6db72db84b78b25b5be",
+        "Strip.xdl": "9ba11ddad8b4f80f05887a1fc564e4e43fa8cee4efff45898f79daf9ae248fc0"
+      },
+      "style": "suffix",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "suffix-clamp": {
+      "checks": {
+        "interpreter": [
+          5,
+          "cursor",
+          4,
+          15
+        ],
+        "orc": [
+          5,
+          "cursor",
+          4,
+          15
+        ]
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 158,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 212,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 212,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 212,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "8a7d791aa65342e3cec991ccff5accfdba39ea88044a3d31899664ecd04f69e3",
+      "lines": 47,
+      "nodes": 126,
+      "outputs": {
+        "gates": "ba15c7f290d63ad765c4c55b93c6dc256ce9b0306136e2feb9af2c68e1771786",
+        "rtlil": "4ae1a9a162300bbec696b25b6a24e43ab1f6176b569453a1c117ca13dfd2e870",
+        "sv": "7cdf2875f93deb58877a5b2b9a0deda2f8912c7da91d63ee4793870c75e58f18",
+        "v": "3e0894145869bec8a6f13b14bd33754e28bcaad0dc78732b73ead412e213eabe"
+      },
+      "samples": 5,
+      "source_bytes": 1870,
+      "sources": {
+        "Strip.xdl": "3f6cddf472c3d4ce74d59064502c827d464c293bd3833f5f896cd14f37084e18"
+      },
+      "style": "suffix",
+      "top": "Strip",
+      "width": 4
+    },
+    "suffix-conditional_lost": {
+      "checks": {
+        "bits": {
+          "bytes": 1280,
+          "first": {
+            "actual": {
+              "known": 7,
+              "value": 7
+            },
+            "changed": 0,
+            "event": 8,
+            "expected": {
+              "known": 15,
+              "value": 15
+            },
+            "gained": 0,
+            "lost": 8,
+            "phase": "after",
+            "pin": "history",
+            "sample": 4
+          }
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 642,
+          "first": null
+        }
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 434,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 488,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 488,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 488,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "76d1f2cfa02d3dbbfd0b43e9de8b9dcc8168acc425ba6d6b0dd05a5c4b6079b6",
+      "lines": 47,
+      "nodes": 140,
+      "outputs": {
+        "gates": "8468585909a9271cf98582178d7d28a2052537d3d7495e300fc64d76300d60b3",
+        "rtlil": "f7c8298000f97002cb622c144e87bd6ebb5192db8be5dc79ab69dc5640851e28",
+        "sv": "e49886acb91e963ab8008d1dec544c12fca210f55e9365c007c83925e33757bc",
+        "v": "38fc6194acf6fee9e62201cb5f5474d1ed045133865ddf6a6b38163104c49080"
+      },
+      "samples": 4,
+      "source_bytes": 1853,
+      "sources": {
+        "ScaleLog.xdl": "097e395515697c2c0d9491bee20019d4ee9c7ef7098ae951bf3e66d733239647",
+        "Strip.xdl": "9ba11ddad8b4f80f05887a1fc564e4e43fa8cee4efff45898f79daf9ae248fc0"
+      },
+      "style": "suffix",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "suffix-log": {
+      "checks": {
+        "bits": {
+          "bytes": 892815,
+          "first": null
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 415940,
+          "first": null
+        }
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 157,
+          "mapped_logic": 430,
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "c21b48ba3ebeca8a607f69e4305e845b2e82b521555bf4d6c974530b98d9fd7b",
+      "lines": 47,
+      "nodes": 133,
+      "outputs": {
+        "gates": "1442513701f3304eb634c56d94f3722c47f8743d78f27df119d8dfca6fab216e",
+        "rtlil": "7a3f8b133b20b5cd502e5750fd5096f8da68a29a49fc567c45989175a0838194",
+        "sv": "1b74b5db4d6c8037e73c58199d6c520e3239b78b1462e23813fcadc654ebe1dd",
+        "v": "8f6743ab54e9f6741266b57fa6e2f38310b5e6a9a4ebb682427086da73ea98ea"
+      },
+      "samples": 2807,
+      "source_bytes": 1853,
+      "sources": {
+        "ScaleLog.xdl": "e7785616e2af6c25b69ef03763409882a464107cbc578dc0fe73525a52ec286c",
+        "Strip.xdl": "9ba11ddad8b4f80f05887a1fc564e4e43fa8cee4efff45898f79daf9ae248fc0"
+      },
+      "style": "suffix",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "suffix-lost": {
+      "checks": {
+        "bits": {
+          "bytes": 1280,
+          "first": {
+            "actual": {
+              "known": 7,
+              "value": 7
+            },
+            "changed": 0,
+            "event": 8,
+            "expected": {
+              "known": 15,
+              "value": 15
+            },
+            "gained": 0,
+            "lost": 8,
+            "phase": "after",
+            "pin": "history",
+            "sample": 4
+          }
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 642,
+          "first": null
+        }
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 398,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 452,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 452,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 452,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "76d1f2cfa02d3dbbfd0b43e9de8b9dcc8168acc425ba6d6b0dd05a5c4b6079b6",
+      "lines": 47,
+      "nodes": 135,
+      "outputs": {
+        "gates": "6c1ef735ba2260e33426ca60c1d5c10059ea8083974081c4e9c0cfda95475561",
+        "rtlil": "1596db9bec34f3694e8dae80edf00e61062436892efb1a600025abae41c37dd7",
+        "sv": "656d5fdbd78170a8266c5dd6a613d42cec8e46cadf2a69fcbf3a1d0a46d75a33",
+        "v": "201bb4a799bdfb29389a5fd8a792e27f35237590ee74e4408c638537fe712f67"
+      },
+      "samples": 4,
+      "source_bytes": 1853,
+      "sources": {
+        "ScaleLog.xdl": "5c45e234bfe98e1d0bca4f21a7b609164a00a9fd26dfe1031120e13f493499b3",
+        "Strip.xdl": "9ba11ddad8b4f80f05887a1fc564e4e43fa8cee4efff45898f79daf9ae248fc0"
+      },
+      "style": "suffix",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "suffix-truncate": {
+      "checks": {
+        "interpreter": [
+          11,
+          "code",
+          127,
+          128
+        ],
+        "orc": [
+          11,
+          "code",
+          127,
+          128
+        ]
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 129,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "aa9e26ea58cafa77f2080ff7ad80fff1b1e4b6a145936567547e54ed3e241365",
+      "lines": 47,
+      "nodes": 116,
+      "outputs": {
+        "gates": "b7f6fbed8c28340a34263ccde9c58c9dc7527a369b010f84670ec5be5562daf9",
+        "rtlil": "fb9531efeaee654ad5a78d6e4d8e18497c1b1b469b8f587319f5449f4c339a44",
+        "sv": "fc310df317fc13a2cbda73a439b89b3d011c54d9670bc406e48f601d617cf354",
+        "v": "40b705834591a13d572fd98ae51c6fb95ab56ef711d784ee9335dcd3495d488d"
+      },
+      "samples": 11,
+      "source_bytes": 1830,
+      "sources": {
+        "Strip.xdl": "91fe6067c3af827abba7ec3b273bb5f5a2119f085f4fe1ebea4976575d3876bd"
+      },
+      "style": "suffix",
+      "top": "Strip",
+      "width": 4
+    },
+    "suffix-unsigned": {
+      "checks": {
+        "interpreter": [
+          2,
+          "numerator",
+          1917,
+          125
+        ],
+        "orc": [
+          2,
+          "numerator",
+          1917,
+          125
+        ]
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 150,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "7218fd7e34996aa8431a72cf3f60486c2e36c8a17186e23bf4d9c69f0d43c0ab",
+      "lines": 47,
+      "nodes": 123,
+      "outputs": {
+        "gates": "c7cf67c2df9a8644d68a4666253907d600dabea0307c3714893eeaf594c297e6",
+        "rtlil": "82ffb02b6e23b5e89ac632e5e872583d2c5f986618ba5e10e3353fa26df39103",
+        "sv": "9a20ca14d4801ea741a4331d870f080e68eae38f3672f0a6dac79897d03cdb28",
+        "v": "2801ac0b67348542802f3fe00ded87dca905b8a39a200162238a3eff971aeb11"
+      },
+      "samples": 2,
+      "source_bytes": 1857,
+      "sources": {
+        "Strip.xdl": "946aab71a0a6a3a04847eb60605ee8d84df654ae61adbc7b4a64bac5b93bd4e4"
+      },
+      "style": "suffix",
+      "top": "Strip",
+      "width": 4
+    },
+    "suffix-upward": {
+      "checks": {
+        "interpreter": [
+          3,
+          "nearest",
+          510,
+          511
+        ],
+        "orc": [
+          3,
+          "nearest",
+          510,
+          511
+        ]
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 144,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "7fcdf83840641e057c74da92a539ec9610fe4be5aa4070686ddc465b39cfc60a",
+      "lines": 47,
+      "nodes": 117,
+      "outputs": {
+        "gates": "498a4431ffbaa34614f950dd2b20a9cdd18ae87256b93571ecb412c9cd326d98",
+        "rtlil": "6a5ab032eab643978a5c35b8c19e7befff21b5611fc0013eecb2655f6d0f7c5a",
+        "sv": "1a6fc23f16dfdea817d0a6e8bcdc1de5d6d54ecbee950398cb44dad6ce8881c9",
+        "v": "17223257267b413e06c1532d9d9290194043be6fdcb9753ab59dbb1ce9d8e568"
+      },
+      "samples": 3,
+      "source_bytes": 1822,
+      "sources": {
+        "Strip.xdl": "406322a6c4f69c4459f3590b83e873db63c44f06c0d0abbe3525bec6a9a6d9e3"
+      },
+      "style": "suffix",
+      "top": "Strip",
+      "width": 4
+    },
+    "suffix-w4": {
+      "checks": {
+        "interpreter": null,
+        "orc": null
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 42,
+          "mapped_logic": 146,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "98bc70f76406ed1a93c03044f7e511dba70a487cf439f46fbc19e6d560f7758d",
+      "lines": 47,
+      "nodes": 121,
+      "outputs": {
+        "gates": "d0904ed00e151103d32d6ea3d6b1de22dc1d82bd627cc450ec641e5043e1479d",
+        "rtlil": "d4d7b7d154d2a47eec05dbc319639f4f8eb10f5aaf22ee3fd3359a7f147262d4",
+        "sv": "733b4a24680dab2f71339f3ceaaa32cb39e432a650f4804b93520167fdf3d572",
+        "v": "1a605b44f8597e4fc55670cd51a270250172d124641c7d018e1b09b4660f9978"
+      },
+      "samples": 2807,
+      "source_bytes": 1853,
+      "sources": {
+        "Strip.xdl": "9ba11ddad8b4f80f05887a1fc564e4e43fa8cee4efff45898f79daf9ae248fc0"
+      },
+      "style": "suffix",
+      "top": "Strip",
+      "width": 4
+    },
+    "suffix-w5": {
+      "checks": {
+        "interpreter": null,
+        "orc": null
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 44,
+          "mapped_logic": 148,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "98bc70f76406ed1a93c03044f7e511dba70a487cf439f46fbc19e6d560f7758d",
+      "lines": 47,
+      "nodes": 121,
+      "outputs": {
+        "gates": "a7c57f860454ca26dd73b644c864a37f25ff1012265a1bf42e78f4d3885b5650",
+        "rtlil": "cd6a6b82e9da14b0d6d579d0bf2e5d4eedb6d187529525d069484650b031d180",
+        "sv": "abe450bc26019edf0e987ed11236153bf2e2eae7ae65085ad63e7a71f1336b8a",
+        "v": "f5c1d67b18f0840342c0e413e422ff2a00346600e5ab051cbb4e9b1ffc73d1c7"
+      },
+      "samples": 2807,
+      "source_bytes": 1853,
+      "sources": {
+        "Strip.xdl": "8bdeb4e11565e94335c14f4a87c11a239c85a748a6ace44b480d0cd726c9110e"
+      },
+      "style": "suffix",
+      "top": "Strip",
+      "width": 5
+    },
+    "trial-log": {
+      "checks": {
+        "bits": {
+          "bytes": 892815,
+          "first": null
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 415940,
+          "first": null
+        }
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 157,
+          "mapped_logic": 430,
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "c21b48ba3ebeca8a607f69e4305e845b2e82b521555bf4d6c974530b98d9fd7b",
+      "lines": 48,
+      "nodes": 140,
+      "outputs": {
+        "gates": "16995e2b2f1c39553706789594087ca5d7791c4da22f9cb71be5db9f12f52666",
+        "rtlil": "2baf6e38f4f36162324b9be92ba0d84501becd7336631e4199d94e9c5f26218f",
+        "sv": "969f3628abd1543015424ce88070340096f0de32f6b5222a298d9f651dfa56cb",
+        "v": "c171aa4efa92950ac1a7b8afed6254ad9f0c5c1dd783078c76413cf08bd935f3"
+      },
+      "samples": 2807,
+      "source_bytes": 1893,
+      "sources": {
+        "ScaleLog.xdl": "e7785616e2af6c25b69ef03763409882a464107cbc578dc0fe73525a52ec286c",
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "style": "explicit",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "trial-w4": {
+      "checks": {
+        "interpreter": null,
+        "orc": null
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 42,
+          "mapped_logic": 146,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "98bc70f76406ed1a93c03044f7e511dba70a487cf439f46fbc19e6d560f7758d",
+      "lines": 48,
+      "nodes": 128,
+      "outputs": {
+        "gates": "6d3bf9aa5d9808d9baa42da233b879b8f861ba6c883e320fa7781dc9b2a95564",
+        "rtlil": "948c937df8127339f2d3c0ff62e9577ffec54a4ea44592999087352c5f614662",
+        "sv": "155101a6e585ea04d8d75c417dcf785f0290e70dd497f1b9ba75de11ddcc837d",
+        "v": "9f3f4ebe52d170564f0bd0107c8758c2a82349ac1aef9086a19ea94ca416a3f3"
+      },
+      "samples": 2807,
+      "source_bytes": 1893,
+      "sources": {
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "style": "explicit",
+      "top": "Strip",
+      "width": 4
+    },
+    "trial-w5": {
+      "checks": {
+        "interpreter": null,
+        "orc": null
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 44,
+          "mapped_logic": 148,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "98bc70f76406ed1a93c03044f7e511dba70a487cf439f46fbc19e6d560f7758d",
+      "lines": 48,
+      "nodes": 128,
+      "outputs": {
+        "gates": "9af2ddc8def34fb779efe46f3b3fa05fae3cb6c209f274a5193486eceb6eedb9",
+        "rtlil": "ce2c275ed92a763d44767f9d5ffbc799bf446f920781245a281487606315adf0",
+        "sv": "9e3b912f9584b4c8efe2ef5d7c5d48de8867f5ae8e8894470369e38068ce5b22",
+        "v": "d15f8099695778a34e4670d9bdc90c01de2ec8b8b3867df4c6b450aaedd6ea00"
+      },
+      "samples": 2807,
+      "source_bytes": 1893,
+      "sources": {
+        "Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "style": "explicit",
+      "top": "Strip",
+      "width": 5
+    },
+    "truncate": {
+      "checks": {
+        "interpreter": [
+          11,
+          "code",
+          127,
+          128
+        ],
+        "orc": [
+          11,
+          "code",
+          127,
+          128
+        ]
+      },
+      "compiler": "current",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 129,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "aa9e26ea58cafa77f2080ff7ad80fff1b1e4b6a145936567547e54ed3e241365",
+      "lines": 48,
+      "nodes": 123,
+      "outputs": {
+        "gates": "5390f2e6d3a66b6fbab46fe7c30a4dfdba3475c9de532d1d0cd2bedae854bc3a",
+        "rtlil": "8ad6783936c7e78a40b9816a5736560865d742b1039d64ecaac1a6c4e78015ab",
+        "sv": "329451a5172398d915595933196edb6d3124fcb80ff5c0e510188fcc773da704",
+        "v": "3f0a93b66021d44b41f10e4313a9ed63de509524064a455b4a89d8b48e539539"
+      },
+      "samples": 11,
+      "source_bytes": 1870,
+      "sources": {
+        "Strip.xdl": "3f6559f7bffea43cfaad475b0bcc8f67274067c2329cfdb902bbb6bf3b9f2825"
+      },
+      "style": "explicit",
+      "top": "Strip",
+      "width": 4
+    },
+    "typed-changed": {
+      "checks": {
+        "bits": {
+          "bytes": 1282,
+          "first": {
+            "actual": {
+              "known": 15,
+              "value": 14
+            },
+            "changed": 1,
+            "event": 8,
+            "expected": {
+              "known": 15,
+              "value": 15
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "history",
+            "sample": 4
+          }
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 642,
+          "first": null
+        }
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 431,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 485,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 485,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 485,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxx1110"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "76d1f2cfa02d3dbbfd0b43e9de8b9dcc8168acc425ba6d6b0dd05a5c4b6079b6",
+      "lines": 47,
+      "nodes": 135,
+      "outputs": {
+        "gates": "2dc9361e028d113c32258e2dfa18755940b0984b4bbe584e55eab1f352f3abf1",
+        "rtlil": "4b3373fc6856b8412b28ddc64b6f9a2c5e1fd61d672be40da4a2e877086a9b53",
+        "sv": "f4cfca69aa9db8d3914f9b15e7414f24d05aaf1b3e180eb03b081e1ed3461b44",
+        "v": "62550dd4251533c441c77b5a978869c0b5b49db1e0e265d858a91bfc6be2fa3a"
+      },
+      "samples": 4,
+      "source_bytes": 1867,
+      "sources": {
+        "ScaleLog.xdl": "2d558854f38389ad1468ec524ee7e0ea1760312ad189a6db72db84b78b25b5be",
+        "Strip.xdl": "43223bd63e114dcc9f10f0d22bbd564a8af8143d867d2d1ad3d0ba5003435cf5"
+      },
+      "style": "typed",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "typed-clamp": {
+      "checks": {
+        "interpreter": [
+          5,
+          "cursor",
+          4,
+          15
+        ],
+        "orc": [
+          5,
+          "cursor",
+          4,
+          15
+        ]
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 158,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 212,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 212,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 212,
+          "raw_first": [
+            5,
+            "after",
+            "cursor",
+            "0100",
+            "1111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "8a7d791aa65342e3cec991ccff5accfdba39ea88044a3d31899664ecd04f69e3",
+      "lines": 47,
+      "nodes": 126,
+      "outputs": {
+        "gates": "ecbce3f35343492f40b314e7b99715ca51aa1e1cf24368e99cc8ae3d866caef2",
+        "rtlil": "be345dcf24ad5821e5dbff74e85f512f567eb5537d1d215eff7ed1970c54d8b4",
+        "sv": "7cdf2875f93deb58877a5b2b9a0deda2f8912c7da91d63ee4793870c75e58f18",
+        "v": "1ae0642124407f52ff57151d31837dc103142daef45a3de46f0e42b4a169d1d3"
+      },
+      "samples": 5,
+      "source_bytes": 1884,
+      "sources": {
+        "Strip.xdl": "701f57a4721425879ef5be5c703c75b07e3ba4297899d8230d8c24c322b279c9"
+      },
+      "style": "typed",
+      "top": "Strip",
+      "width": 4
+    },
+    "typed-conditional_lost": {
+      "checks": {
+        "bits": {
+          "bytes": 1280,
+          "first": {
+            "actual": {
+              "known": 7,
+              "value": 7
+            },
+            "changed": 0,
+            "event": 8,
+            "expected": {
+              "known": 15,
+              "value": 15
+            },
+            "gained": 0,
+            "lost": 8,
+            "phase": "after",
+            "pin": "history",
+            "sample": 4
+          }
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 642,
+          "first": null
+        }
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 434,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 488,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 488,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "mapped_flops": 157,
+          "mapped_logic": 488,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "76d1f2cfa02d3dbbfd0b43e9de8b9dcc8168acc425ba6d6b0dd05a5c4b6079b6",
+      "lines": 47,
+      "nodes": 140,
+      "outputs": {
+        "gates": "87f704e9cf65286c1cfa64701dc9ac82104ad12e08e0dee636dadb6662d1fa51",
+        "rtlil": "0a5e5d0a583481ef500a49856b0147e7d81aed506ec46a9283ddbcdd18eb975a",
+        "sv": "e49886acb91e963ab8008d1dec544c12fca210f55e9365c007c83925e33757bc",
+        "v": "80f52bec2ff2da4abb30b4c7e732e2e486f88bd3efbe3f56a4cc580fefc0a5bc"
+      },
+      "samples": 4,
+      "source_bytes": 1867,
+      "sources": {
+        "ScaleLog.xdl": "097e395515697c2c0d9491bee20019d4ee9c7ef7098ae951bf3e66d733239647",
+        "Strip.xdl": "43223bd63e114dcc9f10f0d22bbd564a8af8143d867d2d1ad3d0ba5003435cf5"
+      },
+      "style": "typed",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "typed-log": {
+      "checks": {
+        "bits": {
+          "bytes": 892815,
+          "first": null
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 415940,
+          "first": null
+        }
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 157,
+          "mapped_logic": 430,
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_flops": 157,
+          "mapped_logic": 484,
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "c21b48ba3ebeca8a607f69e4305e845b2e82b521555bf4d6c974530b98d9fd7b",
+      "lines": 47,
+      "nodes": 133,
+      "outputs": {
+        "gates": "0aba2a0ad8790b2674920083d2a92d950cdab2c754031bff84fe9e088e7b852e",
+        "rtlil": "c6a795d027313f2da106dcfc35ad2478837992226af6f1dc0cebd628a7940bb8",
+        "sv": "1b74b5db4d6c8037e73c58199d6c520e3239b78b1462e23813fcadc654ebe1dd",
+        "v": "c05eb2d49f2da1d6a3ca25c7bd73706f5369467e6f3e14a5790a8812dab5de36"
+      },
+      "samples": 2807,
+      "source_bytes": 1867,
+      "sources": {
+        "ScaleLog.xdl": "e7785616e2af6c25b69ef03763409882a464107cbc578dc0fe73525a52ec286c",
+        "Strip.xdl": "43223bd63e114dcc9f10f0d22bbd564a8af8143d867d2d1ad3d0ba5003435cf5"
+      },
+      "style": "typed",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "typed-lost": {
+      "checks": {
+        "bits": {
+          "bytes": 1280,
+          "first": {
+            "actual": {
+              "known": 7,
+              "value": 7
+            },
+            "changed": 0,
+            "event": 8,
+            "expected": {
+              "known": 15,
+              "value": 15
+            },
+            "gained": 0,
+            "lost": 8,
+            "phase": "after",
+            "pin": "history",
+            "sample": 4
+          }
+        },
+        "orc": "ScaleLog.xdl:8:13: E_TARGET: LLVM ORC does not support memory entries. Use the interpreter (end column 20)",
+        "ordinary": {
+          "bytes": 642,
+          "first": null
+        }
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 398,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 178,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0,
+          "shared_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 452,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 1,
+          "shared_write_ports": 1
+        },
+        "sv": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 452,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        },
+        "v": {
+          "mapped_first": [
+            2,
+            "after",
+            "history",
+            "xxxxxxxx",
+            "xxxx0xxx"
+          ],
+          "mapped_flops": 140,
+          "mapped_logic": 452,
+          "mapped_matches_prediction": false,
+          "raw_first": [
+            4,
+            "after",
+            "history",
+            "xxxx1111",
+            "xxxxx111"
+          ],
+          "raw_flops": 50,
+          "raw_memory_bits": 128,
+          "raw_read_ports": 1,
+          "raw_write_ports": 8,
+          "shared_write_ports": 1
+        }
+      },
+      "inputs": "76d1f2cfa02d3dbbfd0b43e9de8b9dcc8168acc425ba6d6b0dd05a5c4b6079b6",
+      "lines": 47,
+      "nodes": 135,
+      "outputs": {
+        "gates": "400569abc8693c3a6421c2772ed2b7997213b6530bfe944ffa019c19ef5b7397",
+        "rtlil": "b1b228dff2d8a42ab7a356c4c17cde3188189c13b7d547fea81710919fb43430",
+        "sv": "656d5fdbd78170a8266c5dd6a613d42cec8e46cadf2a69fcbf3a1d0a46d75a33",
+        "v": "cf689c3560130de79703d633434113d1e82e03ebb9fcc277b6dfd1320f4b4103"
+      },
+      "samples": 4,
+      "source_bytes": 1867,
+      "sources": {
+        "ScaleLog.xdl": "5c45e234bfe98e1d0bca4f21a7b609164a00a9fd26dfe1031120e13f493499b3",
+        "Strip.xdl": "43223bd63e114dcc9f10f0d22bbd564a8af8143d867d2d1ad3d0ba5003435cf5"
+      },
+      "style": "typed",
+      "top": "ScaleLog",
+      "width": 4
+    },
+    "typed-truncate": {
+      "checks": {
+        "interpreter": [
+          11,
+          "code",
+          127,
+          128
+        ],
+        "orc": [
+          11,
+          "code",
+          127,
+          128
+        ]
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 129,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "aa9e26ea58cafa77f2080ff7ad80fff1b1e4b6a145936567547e54ed3e241365",
+      "lines": 47,
+      "nodes": 116,
+      "outputs": {
+        "gates": "418060d0279e5bb17d3fca1d1edc5764806b4cb31fe8e18529f6ab2e352f18a3",
+        "rtlil": "0c72a8a087008965691c0108e624639055f17e8a8f788076e126a104b35ab316",
+        "sv": "fc310df317fc13a2cbda73a439b89b3d011c54d9670bc406e48f601d617cf354",
+        "v": "cf284f2ef910c7c93457f5f787d230d721b672e4a57ff452c4755f5672f56049"
+      },
+      "samples": 11,
+      "source_bytes": 1844,
+      "sources": {
+        "Strip.xdl": "bbdeb632c2e89841b1b3a134946d67282cbf34c9a8226781059eda962796df15"
+      },
+      "style": "typed",
+      "top": "Strip",
+      "width": 4
+    },
+    "typed-unsigned": {
+      "checks": {
+        "interpreter": [
+          2,
+          "numerator",
+          1917,
+          125
+        ],
+        "orc": [
+          2,
+          "numerator",
+          1917,
+          125
+        ]
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 150,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "7218fd7e34996aa8431a72cf3f60486c2e36c8a17186e23bf4d9c69f0d43c0ab",
+      "lines": 47,
+      "nodes": 123,
+      "outputs": {
+        "gates": "e08123c69d9d7db68f13946963643c0425979e835a7c2e85ea8ca23d01af834b",
+        "rtlil": "7726766314dccd2146f3033f6e743b969538d4f7dcb39c8fb6a725447a4129fe",
+        "sv": "9a20ca14d4801ea741a4331d870f080e68eae38f3672f0a6dac79897d03cdb28",
+        "v": "7aeb92ab09a21aa356d6a6fdd233c508c0ed5c95b7cc5e969d6f4abdbfd01ff5"
+      },
+      "samples": 2,
+      "source_bytes": 1871,
+      "sources": {
+        "Strip.xdl": "e7c34fb76533ac4bd09b4629311432185809d2a06fbfc151d8f0232686baa611"
+      },
+      "style": "typed",
+      "top": "Strip",
+      "width": 4
+    },
+    "typed-upward": {
+      "checks": {
+        "interpreter": [
+          3,
+          "nearest",
+          510,
+          511
+        ],
+        "orc": [
+          3,
+          "nearest",
+          510,
+          511
+        ]
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 144,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "7fcdf83840641e057c74da92a539ec9610fe4be5aa4070686ddc465b39cfc60a",
+      "lines": 47,
+      "nodes": 117,
+      "outputs": {
+        "gates": "7fbfe24f3a2317640a9e03edb89e905148cc2461714295b198f4f64cfe67e3a8",
+        "rtlil": "b6278e8b99ad9a841d1eee49d560605323e0404ea78330ae5dd9e7c607685829",
+        "sv": "1a6fc23f16dfdea817d0a6e8bcdc1de5d6d54ecbee950398cb44dad6ce8881c9",
+        "v": "09e464a25a7d0f50ea2914911b93af3a3fb6ff9ab0580f347a9f89694250b9b7"
+      },
+      "samples": 3,
+      "source_bytes": 1836,
+      "sources": {
+        "Strip.xdl": "e98da52d309d603789f98efe93f2e08bc8a5ea1c20057baa320242fba5c98e64"
+      },
+      "style": "typed",
+      "top": "Strip",
+      "width": 4
+    },
+    "typed-w4": {
+      "checks": {
+        "interpreter": null,
+        "orc": null
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 42,
+          "mapped_logic": 146,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "98bc70f76406ed1a93c03044f7e511dba70a487cf439f46fbc19e6d560f7758d",
+      "lines": 47,
+      "nodes": 121,
+      "outputs": {
+        "gates": "e8219d65c9579b8122ff5eecf2c55bcba07777c005781db9ffe3a17a55ceb726",
+        "rtlil": "a0ab643e81b56764de321c5db95b35adb4bad195c7189a69f4b9302100286721",
+        "sv": "733b4a24680dab2f71339f3ceaaa32cb39e432a650f4804b93520167fdf3d572",
+        "v": "6a70cf019158ba08e76618fbd3aed030a48b5bf84f5b4783f15f474014ff155a"
+      },
+      "samples": 2807,
+      "source_bytes": 1867,
+      "sources": {
+        "Strip.xdl": "43223bd63e114dcc9f10f0d22bbd564a8af8143d867d2d1ad3d0ba5003435cf5"
+      },
+      "style": "typed",
+      "top": "Strip",
+      "width": 4
+    },
+    "typed-w5": {
+      "checks": {
+        "interpreter": null,
+        "orc": null
+      },
+      "compiler": "trial",
+      "hardware": {
+        "gates": {
+          "mapped_flops": 44,
+          "mapped_logic": 148,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "98bc70f76406ed1a93c03044f7e511dba70a487cf439f46fbc19e6d560f7758d",
+      "lines": 47,
+      "nodes": 121,
+      "outputs": {
+        "gates": "53fbff86e977f9ab41f839faf0a8927246ebfb082bb1f978ec5cc93e570d92b6",
+        "rtlil": "6164ceb0d656da09292df2b0766fda51e042ec732d545c24a40ae785cfb3cfd2",
+        "sv": "abe450bc26019edf0e987ed11236153bf2e2eae7ae65085ad63e7a71f1336b8a",
+        "v": "0c5caa235f6ce308cde1c8fa3cd6cdd594cd2402596cfcf454e4cd8b382a4872"
+      },
+      "samples": 2807,
+      "source_bytes": 1867,
+      "sources": {
+        "Strip.xdl": "43223bd63e114dcc9f10f0d22bbd564a8af8143d867d2d1ad3d0ba5003435cf5"
+      },
+      "style": "typed",
+      "top": "Strip",
+      "width": 5
+    },
+    "unsigned": {
+      "checks": {
+        "interpreter": [
+          2,
+          "numerator",
+          1917,
+          125
+        ],
+        "orc": [
+          2,
+          "numerator",
+          1917,
+          125
+        ]
+      },
+      "compiler": "current",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 150,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "7218fd7e34996aa8431a72cf3f60486c2e36c8a17186e23bf4d9c69f0d43c0ab",
+      "lines": 48,
+      "nodes": 130,
+      "outputs": {
+        "gates": "48476475ae3be3c1a81f4a18e6815c7a6524982f288f12353831c01d83f90fb2",
+        "rtlil": "5766d5c438a97dc70cdf24128b0fa153bbdba1143fde1e31c7f5a880a1e32be9",
+        "sv": "eafd600b44b8941ffd24f38a4301c9b92345782a522a55d6f8232c3fdd0c0690",
+        "v": "ef5cb3c1a4814de84d0087ac51fac316e1bb1b4e0d2a452b4d40833704e6b722"
+      },
+      "samples": 2,
+      "source_bytes": 1897,
+      "sources": {
+        "Strip.xdl": "2203a3e359c652a8a78203433c2519edecfed44ed867c6acc3bfa96684a609cc"
+      },
+      "style": "explicit",
+      "top": "Strip",
+      "width": 4
+    },
+    "upward": {
+      "checks": {
+        "interpreter": [
+          3,
+          "nearest",
+          510,
+          511
+        ],
+        "orc": [
+          3,
+          "nearest",
+          510,
+          511
+        ]
+      },
+      "compiler": "current",
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 144,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": "7fcdf83840641e057c74da92a539ec9610fe4be5aa4070686ddc465b39cfc60a",
+      "lines": 48,
+      "nodes": 124,
+      "outputs": {
+        "gates": "f1e2489f5453e0a50bf5158706944e584f0be6ef9709a29415fe4a57a44ca4de",
+        "rtlil": "7a21347633861d08031a73e2ef60588698bf24c5243729d739594f77b159bbef",
+        "sv": "75c01c6a683bdb16a65cf0660e12430ec6bae4669b26cdfd55b7df7bec6a7e6b",
+        "v": "f55c10bd630da5a838282480d737dff4bf727c9d6cbd1eec8aadf399fb3eff8c"
+      },
+      "samples": 3,
+      "source_bytes": 1862,
+      "sources": {
+        "Strip.xdl": "80d66622f84115a58ec616ad39e5c1b4ad1d639514fa78cce5c1a1b68d32b6ac"
+      },
+      "style": "explicit",
+      "top": "Strip",
+      "width": 4
+    }
+  },
+  "mode": "full",
+  "tools": {
+    "compilers": {
+      "current": "cce72bd5286352fd3922ad46910e91ba504b914b16751c460dfbcd4bfd4ce1dc",
+      "current-orc": "c9cdfa41f0df76487c98db48e78c0f7457457b5f55fe9b1133734b72343c3a82",
+      "public": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+      "trial": "48fa201e813cae2fc8acc56f19ac61ed9b3bf565d75f0514612168c06ee99a4f",
+      "trial-orc": "74be9fb63983f8fc107d1026972469584ce055a0a019686edf792312f51469ba"
+    },
+    "current": "fc9021bb3dd72d5da090e44d240026633a7d4941199449e01ab1fbe08afd6b85",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "public": "f9ac24cc7581e9f9f94f2943baaccdf348677537ef604cc94a03ed03660127ce",
+    "python": "3.14.4",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "transfer": {
+    "ScaleLog": {
+      "dependency": {
+        "direct": [
+          "ScaleLog.pipe"
+        ],
+        "rebuilt": [
+          "ScaleLog",
+          "Strip$W$4"
+        ]
+      },
+      "edit": {
+        "delta": {
+          "banks": 0,
+          "read_register_bits": 0,
+          "reads": 0,
+          "register_bits": 0,
+          "storage_bits": 0,
+          "writes": 0
+        },
+        "edits": {},
+        "inputs": {
+          "files": [
+            "Strip.xdl"
+          ],
+          "images": [],
+          "params": []
+        },
+        "moved": [
+          "ScaleLog.pipe.addr",
+          "ScaleLog.pipe.address",
+          "ScaleLog.pipe.octet",
+          "ScaleLog.pipe.phase_q",
+          "ScaleLog.pipe.raw",
+          "ScaleLog.pipe.tail",
+          "ScaleLog.pipe.valid",
+          "ScaleLog.pipe.whole"
+        ]
+      },
+      "estimate": {
+        "banks": 1,
+        "read_register_bits": 8,
+        "reads": 1,
+        "register_bits": 42,
+        "storage_bits": 128,
+        "writes": 1
+      },
+      "nonleaf": "only leaf synthesis is supported",
+      "paths": {
+        "ScaleLog": "ScaleLog",
+        "ScaleLog.pipe": "Strip$W$4"
+      },
+      "stale_gates": "stale input, map, parameter or hardware output",
+      "stale_inputs": "stale input, map, parameter or hardware output",
+      "stale_map": "stale input, map, parameter or hardware output",
+      "stale_rtlil": "stale input, map, parameter or hardware output",
+      "stale_sv": "stale input, map, parameter or hardware output",
+      "stale_v": "stale input, map, parameter or hardware output",
+      "wrong_child": "stale hardware evidence or mismatched synthesis root"
+    },
+    "Strip": {
+      "estimate": {
+        "banks": 0,
+        "read_register_bits": 0,
+        "reads": 0,
+        "register_bits": 42,
+        "storage_bits": 0,
+        "writes": 0
+      },
+      "paths": {
+        "Strip": "Strip"
+      },
+      "post_minus_estimate": {
+        "gates": 0,
+        "rtlil": 0,
+        "sv": 0,
+        "v": 0
+      }
+    },
+    "diagnostics": {
+      "keyword": {
+        "advice": null,
+        "code": "E_NAME",
+        "column": 13,
+        "end_column": 17,
+        "line": 22,
+        "message": "expected an identifier, got send",
+        "token": "send"
+      },
+      "occupied": "invalid, reserved or occupied replacement",
+      "overflow": {
+        "advice": null,
+        "code": "E_RANGE",
+        "column": 44,
+        "end_column": 48,
+        "line": 21,
+        "message": "2048 does not fit Uint(11) in Strip {\"W\": 4}",
+        "token": "2048"
+      },
+      "pos": "outside the channel keyword experiment",
+      "reserved_pos": {
+        "advice": null,
+        "code": "E_NAME",
+        "column": 13,
+        "end_column": 16,
+        "line": 8,
+        "message": "expected an identifier, got pos",
+        "token": "pos"
+      },
+      "reserved_step": {
+        "advice": null,
+        "code": "E_NAME",
+        "column": 36,
+        "end_column": 40,
+        "line": 3,
+        "message": "expected an identifier, got step",
+        "token": "step"
+      },
+      "send_repair": {
+        "replacement": "bias",
+        "spans": [
+          [
+            22,
+            13,
+            17
+          ],
+          [
+            23,
+            26,
+            30
+          ]
+        ]
+      },
+      "stale": {
+        "advice": null,
+        "code": "E_TYPE",
+        "column": 28,
+        "end_column": 30,
+        "line": 28,
+        "message": "expected Uint(5), got Uint(4) in Strip {\"W\": 5}",
+        "token": "+%"
+      },
+      "step": "outside the channel keyword experiment",
+      "suffix": {
+        "advice": null,
+        "code": "E_SYNTAX",
+        "column": 55,
+        "end_column": 59,
+        "line": 21,
+        "message": "invalid decimal integer '0u11'",
+        "token": "0u11"
+      },
+      "trial_untyped": {
+        "advice": "Bind the selection at a typed destination or use a typed branch.",
+        "code": "E_TYPE",
+        "column": 53,
+        "end_column": 54,
+        "line": 22,
+        "message": "cannot infer width of two untyped operands in Strip {\"W\": 4}",
+        "token": "?"
+      },
+      "typed": {
+        "advice": null,
+        "code": "E_SYNTAX",
+        "column": 17,
+        "end_column": 18,
+        "line": 21,
+        "message": "expected =, got :",
+        "token": ":"
+      },
+      "untyped": {
+        "advice": "Bind the selection at a typed destination or use a typed branch.",
+        "code": "E_TYPE",
+        "column": 53,
+        "end_column": 54,
+        "line": 22,
+        "message": "cannot infer width of two untyped operands in Strip {\"W\": 4}",
+        "token": "?"
+      }
+    },
+    "ranges": {
+      "legal_interval": {
+        "allowed": [
+          0,
+          9
+        ],
+        "bits": 4,
+        "bound": [
+          0,
+          10
+        ],
+        "reason": "bound escapes target without a concrete witness",
+        "signed": false,
+        "site": {
+          "column": 35,
+          "end_column": 36,
+          "file": "Strip.xdl",
+          "line": 31,
+          "signal": "phase_q"
+        },
+        "status": "unknown"
+      },
+      "legal_points": {
+        "allowed": [
+          0,
+          9
+        ],
+        "bits": 4,
+        "bound": [
+          0,
+          9
+        ],
+        "signed": false,
+        "site": {
+          "column": 35,
+          "end_column": 36,
+          "file": "Strip.xdl",
+          "line": 31,
+          "signal": "phase_q"
+        },
+        "status": "safe"
+      },
+      "numerator": {
+        "allowed": [
+          -1024,
+          1023
+        ],
+        "bits": 11,
+        "reason": "unsupported operator <",
+        "signed": true,
+        "site": {
+          "column": 23,
+          "end_column": 25,
+          "file": "Strip.xdl",
+          "line": 23,
+          "signal": "n"
+        },
+        "status": "unknown"
+      },
+      "ring": {
+        "allowed": [
+          0,
+          15
+        ],
+        "bits": 4,
+        "bound": [
+          5,
+          20
+        ],
+        "signed": false,
+        "site": {
+          "column": 28,
+          "end_column": 30,
+          "file": "Strip.xdl",
+          "line": 29,
+          "signal": "advance"
+        },
+        "status": "intentional_wrap",
+        "witness": {
+          "encoded": 4,
+          "exact": 20,
+          "inputs": {
+            "addr": 15
+          }
+        }
+      },
+      "tail": {
+        "allowed": [
+          -128,
+          127
+        ],
+        "bits": 8,
+        "reason": "unsupported operator <",
+        "signed": true,
+        "site": {
+          "column": 32,
+          "end_column": 33,
+          "file": "Strip.xdl",
+          "line": 26,
+          "signal": "rounded"
+        },
+        "status": "unknown"
+      },
+      "too_narrow": {
+        "allowed": [
+          -128,
+          127
+        ],
+        "bits": 8,
+        "bound": [
+          -256,
+          254
+        ],
+        "signed": true,
+        "site": {
+          "column": 26,
+          "end_column": 28,
+          "file": "Strip.xdl",
+          "line": 19,
+          "signal": "twice"
+        },
+        "status": "counterexample",
+        "witness": {
+          "encoded": 0,
+          "exact": -256,
+          "inputs": {
+            "sample": -128
+          }
+        }
+      },
+      "twice": {
+        "allowed": [
+          -256,
+          255
+        ],
+        "bits": 9,
+        "bound": [
+          -256,
+          254
+        ],
+        "signed": true,
+        "site": {
+          "column": 26,
+          "end_column": 28,
+          "file": "Strip.xdl",
+          "line": 19,
+          "signal": "twice"
+        },
+        "status": "safe"
+      },
+      "unconstrained": {
+        "allowed": [
+          0,
+          15
+        ],
+        "bits": 4,
+        "bound": [
+          0,
+          16
+        ],
+        "signed": false,
+        "site": {
+          "column": 35,
+          "end_column": 36,
+          "file": "Strip.xdl",
+          "line": 31,
+          "signal": "phase_q"
+        },
+        "status": "counterexample",
+        "witness": {
+          "encoded": 0,
+          "exact": 16,
+          "inputs": {
+            "advance_in": 1,
+            "phase_q": 15
+          }
+        }
+      }
+    }
+  }
+}
