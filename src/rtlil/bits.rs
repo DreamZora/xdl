@@ -64,8 +64,9 @@ pub(super) fn binary<L: Logic>(ctx: &mut L, op: Bin, a: &[L::Bit], b: &[L::Bit])
     }
 }
 
-// Compress each weight into one sum bit and carries for the next column.
-// Consume earlier terms first, leaving the last carry for the final adder.
+// Reduce the partial products to two rows with a Dadda tree. Generate
+// columns from low to high, but keep carries separated by compression
+// level so a carry never feeds another compressor on the same level.
 // Like other primitive gate networks, a partially unknown input may leave
 // some outputs known even when a behavioral multiply would return all X.
 fn product<L: Logic>(ctx: &mut L, a: &[L::Bit], b: &[L::Bit], signed: bool) -> Vec<L::Bit> {
@@ -83,7 +84,13 @@ fn product<L: Logic>(ctx: &mut L, a: &[L::Bit], b: &[L::Bit], signed: bool) -> V
     };
     let mut result = Vec::with_capacity(width);
     let mut terms = VecDeque::new();
-    let mut carries = Vec::new();
+    let mut levels = Vec::new();
+    let mut height = 2;
+    while height < a.len().min(b.len()) + usize::from(signed) {
+        levels.push((height, Vec::new()));
+        height += height / 2;
+    }
+    let mut carry = None;
     for k in 0..width {
         let low = k.saturating_sub(b.len() - 1);
         for (i, bit) in a.iter().enumerate().take(k + 1).skip(low) {
@@ -100,22 +107,39 @@ fn product<L: Logic>(ctx: &mut L, a: &[L::Bit], b: &[L::Bit], signed: bool) -> V
         if corrections.contains(&k) {
             terms.push_back(ctx.one());
         }
-        terms.extend(carries.drain(..));
-        while terms.len() >= 2 {
+        for (target, incoming) in levels.iter_mut().rev() {
+            // A full adder removes two bits of height. An odd excess
+            // needs one half adder. Both send one bit to the next column.
+            let excess = (terms.len() + incoming.len()).saturating_sub(*target);
+            let mut outgoing = Vec::with_capacity(excess.div_ceil(2));
+            for remaining in (1..=excess).rev().step_by(2) {
+                let x = terms.pop_front().unwrap();
+                let y = terms.pop_front().unwrap();
+                let p = ctx.gate("$_XOR_", x.clone(), y.clone());
+                if remaining >= 2 {
+                    let z = terms.pop_front().unwrap();
+                    terms.push_back(ctx.gate("$_XOR_", p.clone(), z.clone()));
+                    outgoing.push(ctx.choose(p, z, x));
+                } else {
+                    terms.push_back(p);
+                    outgoing.push(ctx.gate("$_AND_", x, y));
+                }
+            }
+            terms.extend(std::mem::replace(incoming, outgoing));
+            debug_assert!(terms.len() <= *target);
+        }
+        debug_assert!(terms.len() <= 2);
+        terms.extend(carry.take());
+        if terms.len() >= 2 {
             let x = terms.pop_front().unwrap();
             let y = terms.pop_front().unwrap();
             let p = ctx.gate("$_XOR_", x.clone(), y.clone());
             if let Some(z) = terms.pop_front() {
-                let sum = ctx.gate("$_XOR_", p.clone(), z.clone());
-                if k + 1 < width {
-                    carries.push(ctx.choose(p, z, x));
-                }
-                terms.push_back(sum);
+                terms.push_back(ctx.gate("$_XOR_", p.clone(), z.clone()));
+                carry = Some(ctx.choose(p, z, x));
             } else {
-                if k + 1 < width {
-                    carries.push(ctx.gate("$_AND_", x, y));
-                }
                 terms.push_back(p);
+                carry = Some(ctx.gate("$_AND_", x, y));
             }
         }
         result.push(terms.pop_front().unwrap_or_else(|| ctx.zero()));
