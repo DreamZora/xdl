@@ -1,9 +1,11 @@
 //! Checked, in-memory source snapshots. Only the last successful build is a
 //! candidate for reuse. A Build can outlive its Project and owns no live state.
 mod connections;
+mod imports;
 use crate::elab::Builder;
 use crate::syntax::{self, Binding, Module, Name};
 use crate::{rtl, timing, Error, Result, Span};
+pub use imports::{load_imports, load_imports_at, source_manifest};
 use num_bigint::BigUint;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
@@ -17,6 +19,7 @@ type Renders = Arc<Mutex<BTreeMap<(String, bool, bool), String>>>;
 struct Source {
     path: String,
     text: String,
+    scope: imports::Scope,
     module: OnceLock<Result<Module>>,
     rtl_path: OnceLock<String>,
 }
@@ -24,7 +27,11 @@ struct Source {
 impl Source {
     fn parse(&self) -> Result<&Module> {
         self.module
-            .get_or_init(|| syntax::parse(&self.text))
+            .get_or_init(|| {
+                let mut module = syntax::parse(&self.text)?;
+                self.scope.qualify(&mut module.name.text);
+                Ok(module)
+            })
             .as_ref()
             .map_err(Clone::clone)
     }
@@ -72,6 +79,7 @@ pub struct Build {
     pub rebuilt: Vec<String>,
     pub reused: Vec<String>,
     sources: BTreeMap<String, Arc<Source>>,
+    library_files: Arc<BTreeMap<String, String>>,
     /// Explicit logical names and exact contents. No filesystem lookup in elaboration.
     images: Arc<BTreeMap<String, String>>,
     // Keep exact constraint inputs with the immutable snapshot, even if a
@@ -91,10 +99,15 @@ impl Build {
         &self.definitions[&self.top]
     }
 
-    pub(crate) fn source_files(&self) -> impl Iterator<Item = (&str, &str)> {
+    pub fn source_files(&self) -> impl Iterator<Item = (&str, &str)> {
         self.sources
             .values()
             .map(|s| (s.path.as_str(), s.text.as_str()))
+            .chain(
+                self.library_files
+                    .iter()
+                    .map(|(p, t)| (p.as_str(), t.as_str())),
+            )
     }
 
     // source_path may relativize an absolute path against the current
@@ -154,18 +167,48 @@ impl Build {
             .flat_map(|b| b.sources.iter())
             .map(|(name, src)| (src.path.as_str(), (name, src)))
             .collect();
+        let mut index = if sources.values().all(|text| imports::ordinary(text)) {
+            imports::Catalog::default()
+        } else {
+            imports::Catalog::index(sources)?
+        };
+        self.library_files = Arc::new(std::mem::take(&mut index.libraries));
         for (path, text) in sources {
-            let (name, source) = if let Some((name, src)) =
-                by_path.get(path.as_str()).filter(|(_, s)| s.text == *text)
+            if self.library_files.contains_key(path) {
+                if path == top_path {
+                    let syntax::Header::Library { name, .. } = syntax::header(text)? else {
+                        unreachable!()
+                    };
+                    return Err(locate(
+                        Error::new(
+                            name.at,
+                            "E_LIBRARY",
+                            "expected a top module, use --emit sources to inspect a library",
+                        ),
+                        path,
+                    ));
+                }
+                continue;
+            }
+            let (header, scope) = index.modules.remove(path).unzip();
+            let scope = scope.unwrap_or_default();
+            let (name, source) = if let Some((name, src)) = by_path
+                .get(path.as_str())
+                .filter(|(_, s)| s.text == *text && s.scope == scope)
             {
                 ((*name).clone(), Arc::clone(src))
             } else {
-                let name = syntax::module_name(text).map_err(|e| locate(e, path))?;
+                let mut name = match header {
+                    Some(item) => item,
+                    None => syntax::module_name(text).map_err(|e| locate(e, path))?,
+                };
+                scope.qualify(&mut name.text);
                 (
                     name.text,
                     Arc::new(Source {
                         path: path.clone(),
                         text: text.clone(),
+                        scope,
                         module: OnceLock::new(),
                         rtl_path: OnceLock::new(),
                     }),
@@ -544,7 +587,12 @@ impl Walk<'_> {
                 }
                 requests.push(Request {
                     site: call.name.clone(),
-                    module: call.module.clone(),
+                    module: source.scope.resolve(&call.module).map_err(|e| {
+                        e.in_instance(
+                            &format!("{path}.{}", call.name.text),
+                            &builder.design.parameters,
+                        )
+                    })?,
                     params: builder.arguments(call).map_err(|mut e| {
                         let instance = format!("{path}.{}", call.name.text);
                         e.message.push_str(&format!(" at {instance}"));

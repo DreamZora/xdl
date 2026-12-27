@@ -13,7 +13,7 @@ use std::process::ExitCode;
 use xdl::project::{Build, Project};
 
 const USAGE: &str =
-    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap] [--sim-rtl] [--no-source-comments] [-o FILE]
+    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources] [--sim-rtl] [--no-source-comments] [-o FILE]
        xdl FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
                 [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
                 [--sim-rtl] [--no-source-comments]
@@ -23,6 +23,8 @@ const USAGE: &str =
        xdl --session-v1
        xdl --replay-bundle FILE [--verify-files]
 OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--timing FILE.xdlt]... [--image NAME=FILE]...
+import Blocks from \"lib/blocks.xdl\" loads an XDL library relative to the importing source.
+--emit sources lists module and library headers and hashes without elaborating a design.
 --image binds init NAME to one hex word per line, in address order.
 Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 --emit map traces both RTL dialects. --emit netmap adds word and gate RTLIL.
@@ -83,6 +85,19 @@ impl Files {
         std::iter::once(&self.top).chain(&self.libraries)
     }
 
+    fn load(&self) -> Result<BTreeMap<String, String>, String> {
+        let mut sources = BTreeMap::new();
+        for path in self.sources() {
+            if sources.insert(path.clone(), read_source(path)?).is_some() {
+                return Err(format!("{path}: E_MODULE: duplicate source"));
+            }
+        }
+        xdl::project::load_imports_at(&mut sources, |path, caller, at| {
+            read_source(path).map_err(|e| format!("{caller}:{}:{}: {e}", at.line, at.column))
+        })?;
+        Ok(sources)
+    }
+
     fn build<'a>(
         &'a self,
         project: &mut Project,
@@ -94,11 +109,9 @@ impl Files {
             self.sources().chain(&self.timing).chain(other_inputs),
         )
         .map_err(|e| format!("E_IMAGE: {e}"))?;
-        let mut sources = BTreeMap::new();
-        for path in self.sources() {
-            if sources.insert(path.clone(), read_source(path)?).is_some() {
-                return Err(format!("{path}: E_MODULE: duplicate source"));
-            }
+        let sources = self.load()?;
+        if sources.len() > 1 + self.libraries.len() {
+            images::distinct(&self.images, sources.keys()).map_err(|e| format!("E_IMAGE: {e}"))?;
         }
         let mut selected = BTreeMap::new();
         for file in &self.timing {
@@ -132,7 +145,7 @@ impl Files {
     ) -> xdl::Result<Value> {
         let root = build.root();
         Ok(match target {
-            "ir" if single_file => xdl::dump(&root.design),
+            "ir" if single_file && build.definitions.len() == 1 => xdl::dump(&root.design),
             "ir" => build.dump(),
             "signature" => build.signature(),
             "timing" => build.timing_json(),
@@ -421,6 +434,19 @@ fn run() -> Result<ExitCode, String> {
     if matches!(target, "ir" | "signature" | "timing") && !comments {
         return Err("--no-source-comments requires an RTL target".into());
     }
+    if target == "sources" {
+        if sim_rtl
+            || !comments
+            || !params.is_empty()
+            || !files.images.is_empty()
+            || !files.timing.is_empty()
+        {
+            return Err("--emit sources accepts only source files and -o".into());
+        }
+        let sources = files.load()?;
+        let inventory = xdl::project::source_manifest(&sources).map_err(|e| files.diagnostic(e))?;
+        return deliver(inventory, out, sources.keys().map(String::as_str));
+    }
     let other_inputs = verify.values().chain(
         vectors
             .iter()
@@ -450,6 +476,22 @@ fn run() -> Result<ExitCode, String> {
         sim_rtl,
     )
     .map_err(|e| files.diagnostic(e))?;
+    deliver(
+        artifact,
+        out,
+        build
+            .source_files()
+            .map(|(path, _)| path)
+            .chain(files.timing.iter().map(String::as_str))
+            .chain(files.images.values().map(String::as_str)),
+    )
+}
+
+fn deliver<'a>(
+    artifact: Value,
+    out: Option<String>,
+    inputs: impl Iterator<Item = &'a str>,
+) -> Result<ExitCode, String> {
     let code = match artifact {
         Value::String(rtl) => rtl,
         json => format!(
@@ -460,11 +502,7 @@ fn run() -> Result<ExitCode, String> {
     if let Some(dest) = out {
         if fs::exists(&dest).map_err(|e| format!("{dest}: {e}"))? {
             let output_id = file_id(&dest).map_err(|e| format!("{dest}: {e}"))?;
-            for input in files
-                .sources()
-                .chain(&files.timing)
-                .chain(files.images.values())
-            {
+            for input in inputs {
                 if file_id(input).map_err(|e| format!("{input}: {e}"))? == output_id {
                     return Err(format!("output would overwrite input {input}"));
                 }
