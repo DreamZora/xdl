@@ -1,4 +1,5 @@
 """Run each specialization in isolation with identical pins across all engines."""
+from dataclasses import replace
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -37,6 +38,9 @@ FAULTS = {
 def jobs():
     for case in cases():
         yield case, "library"
+        w = case.params["W"]
+        if case.name == "XWideShift" and w <= 64 and case.params["K"] == w.bit_length():
+            yield case, "prior"
         if case.name not in MEMBERS:
             yield case, "explicit"
         for tag, (key, *_) in FAULTS.items():
@@ -46,7 +50,7 @@ def jobs():
 
 def expected_graph(case, variant):
     children = {}
-    if case.name not in MEMBERS and variant != "explicit":
+    if case.name not in MEMBERS and variant not in ("explicit", "prior"):
         w = case.params["W"]
         n = case.params.get("N", 1)
         window = definition("words", "XWindow", W=w, N=n, K=w.bit_length())
@@ -61,10 +65,14 @@ def expected_graph(case, variant):
 
 
 def evaluate(work, case, variant, compiler, orc, library, quick):
+    if variant == "prior":
+        case = replace(case, name="XShift", params={"W": case.params["W"]})
     top = case.name + ".xdl"
     cmd, paths = [compiler, top], []
     if case.name in MEMBERS:
         paths.append(library.parent / top)
+    elif variant == "prior":
+        paths.append(ROOT / "stdlib/std" / top)
     elif variant == "explicit":
         paths.append(HERE / "explicit" / top)
     else:
