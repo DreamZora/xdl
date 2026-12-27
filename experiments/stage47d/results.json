@@ -1,0 +1,2015 @@
+{
+  "cases": {
+    "complete": {
+      "binding": {
+        "clock": "clk",
+        "domain": "default",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "sync",
+          "priority": "before_update",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 8,
+        "rows": 8
+      },
+      "contract": {
+        "clear": null,
+        "fields": [
+          "data_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "data_in",
+          "data_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 3,
+        "cancel": 1,
+        "cancelled_ids": 1,
+        "delivered": 2,
+        "hold": 2,
+        "reference_pins": 0,
+        "reset_checks": 2,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": null,
+      "kind": "finite_trace",
+      "missing": [],
+      "mode": "sim",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 8,
+        "asynchronous": 0,
+        "before": 7,
+        "between": 0
+      },
+      "revision": {
+        "arguments": [
+          "Elastic.xdl"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "beb8fe44083c44db1c7fe54349553cc44234595edea50e8b6d1ea34a5408647f",
+        "signature": "b69f7dd4f3b0e5eb6d7a5271d0ec8f6cfa843584e7986beff049197a0b9f70f5",
+        "sources": {
+          "Elastic.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+        }
+      },
+      "simulated": 8,
+      "status": "sampled",
+      "stimulus": "6a848c8fb904ec5f0740e64adc1927e6427ea5b4161d2cfb1061ee338235b2dd",
+      "trace": "756bc28cadb8df7db2d56bef5a49956f4db9589e251324843737ce0532627aad"
+    },
+    "cut": {
+      "binding": {
+        "clock": "clk",
+        "domain": "default",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "sync",
+          "priority": "before_update",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 3,
+        "rows": 3
+      },
+      "contract": {
+        "clear": null,
+        "fields": [
+          "data_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "data_in",
+          "data_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 1,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 0,
+        "hold": 1,
+        "reference_pins": 0,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": null,
+      "kind": "finite_trace",
+      "missing": [
+        "cancel"
+      ],
+      "mode": "sim",
+      "open_hold": true,
+      "pending_ids": 1,
+      "phases": {
+        "after": 3,
+        "asynchronous": 0,
+        "before": 2,
+        "between": 0
+      },
+      "revision": {
+        "arguments": [
+          "Elastic.xdl"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "beb8fe44083c44db1c7fe54349553cc44234595edea50e8b6d1ea34a5408647f",
+        "signature": "b69f7dd4f3b0e5eb6d7a5271d0ec8f6cfa843584e7986beff049197a0b9f70f5",
+        "sources": {
+          "Elastic.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+        }
+      },
+      "simulated": 3,
+      "status": "incomplete",
+      "stimulus": "af0968f161327ce4e87352fd64bf8e06a5138bdda81fab46b20334f9b9197247",
+      "trace": "bd2b17dfc127a1400f4f1102e6765622c67da8eff7cdc12de863b053bdd74a0a"
+    },
+    "drop": {
+      "binding": {
+        "clock": "clk",
+        "domain": "default",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "sync",
+          "priority": "before_update",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 3,
+        "rows": 3
+      },
+      "contract": {
+        "clear": null,
+        "fields": [
+          "data_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "data_in",
+          "data_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 1,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 0,
+        "hold": 1,
+        "reference_pins": 0,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 0,
+        "edge": 3,
+        "expected": 1,
+        "field": "valid_out",
+        "index": 3,
+        "inputs": {
+          "data_in": 22,
+          "ready_out": 0,
+          "rst": 0,
+          "valid_in": 1
+        },
+        "observed": {
+          "data_out": 0,
+          "ready_in": 1,
+          "valid_out": 0
+        },
+        "phase": "after",
+        "row": 3,
+        "rule": "hold",
+        "trigger": {
+          "edge": 3,
+          "index": 3,
+          "payload": {
+            "data_out": 17
+          }
+        }
+      },
+      "kind": "finite_trace",
+      "missing": [
+        "cancel"
+      ],
+      "mode": "sim",
+      "open_hold": true,
+      "pending_ids": 1,
+      "phases": {
+        "after": 3,
+        "asynchronous": 0,
+        "before": 2,
+        "between": 0
+      },
+      "prefix_sha256": "c13bea0c6068c6eef2794709fe90e390386f64d47c677bccd8f67e264ea9c4a7",
+      "replayed_rows": 3,
+      "revision": {
+        "arguments": [
+          "Elastic.xdl"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "9dc61c7d2a702cf8b959841cd5a0b72e07444ef27a0f6aedff6c7068e7f8eec6",
+        "signature": "b69f7dd4f3b0e5eb6d7a5271d0ec8f6cfa843584e7986beff049197a0b9f70f5",
+        "sources": {
+          "Elastic.xdl": "821b19705659f8c5a9cfc8509b98bd25ed9178c752076e45d36aab33bf0e04ba"
+        }
+      },
+      "simulated": 8,
+      "status": "failed",
+      "stimulus": "6a848c8fb904ec5f0740e64adc1927e6427ea5b4161d2cfb1061ee338235b2dd",
+      "trace": "37b19f7c2d8fb749ba218a3d80bee02c4af8e9734c10805db3b438de4bd3f206"
+    },
+    "empty": {
+      "binding": {
+        "clock": "clk",
+        "domain": "default",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "sync",
+          "priority": "before_update",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 3,
+        "rows": 3
+      },
+      "contract": {
+        "clear": null,
+        "fields": [
+          "data_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "data_in",
+          "data_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 1,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 1,
+        "hold": 0,
+        "reference_pins": 0,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": null,
+      "kind": "finite_trace",
+      "missing": [
+        "hold",
+        "cancel"
+      ],
+      "mode": "sim",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 3,
+        "asynchronous": 0,
+        "before": 2,
+        "between": 0
+      },
+      "revision": {
+        "arguments": [
+          "Elastic.xdl"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "beb8fe44083c44db1c7fe54349553cc44234595edea50e8b6d1ea34a5408647f",
+        "signature": "b69f7dd4f3b0e5eb6d7a5271d0ec8f6cfa843584e7986beff049197a0b9f70f5",
+        "sources": {
+          "Elastic.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+        }
+      },
+      "simulated": 3,
+      "status": "uncovered",
+      "stimulus": "93f0ff9d48a58d2e46a461d9e109dcbd7b80d517ba159fe0f9dcc84c4596c7b6",
+      "trace": "092bf7f9663a1c93be2f5ddaa4caa8f386772698be1152a9b48058969fb03fc4"
+    },
+    "leak": {
+      "binding": {
+        "clock": "clk",
+        "domain": "default",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "sync",
+          "priority": "before_update",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 6,
+        "rows": 6
+      },
+      "contract": {
+        "clear": null,
+        "fields": [
+          "data_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "data_in",
+          "data_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 2,
+        "cancel": 1,
+        "cancelled_ids": 1,
+        "delivered": 1,
+        "hold": 2,
+        "reference_pins": 0,
+        "reset_checks": 2,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 1,
+        "edge": 6,
+        "expected": 0,
+        "field": "valid_out",
+        "index": 6,
+        "inputs": {
+          "data_in": 63,
+          "ready_out": 1,
+          "rst": 1,
+          "valid_in": 1
+        },
+        "observed": {
+          "data_out": 0,
+          "ready_in": 1,
+          "valid_out": 1
+        },
+        "phase": "after",
+        "row": 6,
+        "rule": "cancel"
+      },
+      "kind": "finite_trace",
+      "missing": [],
+      "mode": "sim",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 6,
+        "asynchronous": 0,
+        "before": 5,
+        "between": 0
+      },
+      "prefix_sha256": "c4a93ced48f606ed0c64b05bc8a57b0e2b1e71150fc27939dfc58e3f6661d352",
+      "replayed_rows": 6,
+      "revision": {
+        "arguments": [
+          "Elastic.xdl"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "c27588e1fabb0f41c1cb28ce712f6d686d12d0d4a0681837d1eab3f0aff71921",
+        "signature": "b69f7dd4f3b0e5eb6d7a5271d0ec8f6cfa843584e7986beff049197a0b9f70f5",
+        "sources": {
+          "Elastic.xdl": "9b2f71eb5a3fe5d68e134cf9b2ffc74ee1cd95aeccea4878a09056a0e08f8909"
+        }
+      },
+      "simulated": 8,
+      "status": "failed",
+      "stimulus": "6a848c8fb904ec5f0740e64adc1927e6427ea5b4161d2cfb1061ee338235b2dd",
+      "trace": "b38e11a6ace07b0612777483363a7e5ebbfa3cadabdf4ca129102d25bccad891"
+    },
+    "no_reset": {
+      "binding": {
+        "clock": "clk",
+        "domain": "default",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "sync",
+          "priority": "before_update",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 5,
+        "rows": 5
+      },
+      "contract": {
+        "clear": null,
+        "fields": [
+          "data_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "data_in",
+          "data_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 2,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 2,
+        "hold": 1,
+        "reference_pins": 0,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": null,
+      "kind": "finite_trace",
+      "missing": [
+        "cancel"
+      ],
+      "mode": "sim",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 5,
+        "asynchronous": 0,
+        "before": 4,
+        "between": 0
+      },
+      "revision": {
+        "arguments": [
+          "Elastic.xdl"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "beb8fe44083c44db1c7fe54349553cc44234595edea50e8b6d1ea34a5408647f",
+        "signature": "b69f7dd4f3b0e5eb6d7a5271d0ec8f6cfa843584e7986beff049197a0b9f70f5",
+        "sources": {
+          "Elastic.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+        }
+      },
+      "simulated": 5,
+      "status": "uncovered",
+      "stimulus": "9dc6ad40d1a0194f3817e7363ca373fb7138afca675efc3c5fcca5cf51904f3f",
+      "trace": "7c6dfdc651ca34cc4129e0315ca54805684b7840e3b73ae958a6971a33dcc60e"
+    },
+    "no_wait": {
+      "binding": {
+        "clock": "clk",
+        "domain": "default",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "sync",
+          "priority": "before_update",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 3,
+        "rows": 3
+      },
+      "contract": {
+        "clear": null,
+        "fields": [
+          "data_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "data_in",
+          "data_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 1,
+        "cancel": 1,
+        "cancelled_ids": 1,
+        "delivered": 0,
+        "hold": 0,
+        "reference_pins": 0,
+        "reset_checks": 2,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": null,
+      "kind": "finite_trace",
+      "missing": [
+        "hold"
+      ],
+      "mode": "sim",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 3,
+        "asynchronous": 0,
+        "before": 2,
+        "between": 0
+      },
+      "revision": {
+        "arguments": [
+          "Elastic.xdl"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "beb8fe44083c44db1c7fe54349553cc44234595edea50e8b6d1ea34a5408647f",
+        "signature": "b69f7dd4f3b0e5eb6d7a5271d0ec8f6cfa843584e7986beff049197a0b9f70f5",
+        "sources": {
+          "Elastic.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+        }
+      },
+      "simulated": 3,
+      "status": "uncovered",
+      "stimulus": "798ba8fb0ad8fb51030274f2981d5c7656ca7e9d93ecb8b10facdec1c2c6cc68",
+      "trace": "092bf7f9663a1c93be2f5ddaa4caa8f386772698be1152a9b48058969fb03fc4"
+    },
+    "pipe3": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 4377,
+        "rows": 8754
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 2806,
+        "cancel": 15,
+        "cancelled_ids": 39,
+        "delivered": 2767,
+        "hold": 1375,
+        "reference_pins": 35016,
+        "reset_checks": 16,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": null,
+      "kind": "finite_trace",
+      "missing": [],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 4377,
+        "asynchronous": 0,
+        "before": 4376,
+        "between": 4376
+      },
+      "revision": {
+        "arguments": [
+          "pipe3/FixedPipe.xdl",
+          "--lib",
+          "pipe3/mul/Mul8.xdl",
+          "-P",
+          "STAGES=3"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "683378b332fac1d694786b31c83372a6ce5bc90c802dd6393aef2731973ab331",
+        "signature": "da53eaed472840f0e1e2f6a0a727e2f9fd545d7d141b46bb5a20d3671482dd71",
+        "sources": {
+          "pipe3/FixedPipe.xdl": "f0e31e0e01e9a7e2660640e6262ec838a276cd8bdea9a2d44e3070040400da85",
+          "pipe3/mul/Mul8.xdl": "153b3503ac5d9c8ecfe426c179ac5f5ee7bc224e277039171d6e500aac58a907"
+        }
+      },
+      "simulated": 8754,
+      "status": "sampled",
+      "stimulus": "5f88e236a16aea777a2f55b06f088fbb5bcff310ac42a22b900af4a8eda88bac",
+      "trace": "1c1e9876970b8560989d1bb62b4b1d8201d55a0e6cabb506e0ac1fc7b2147e38"
+    },
+    "pipe3_empty": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 218,
+        "rows": 436
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 213,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 213,
+        "hold": 0,
+        "reference_pins": 1744,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": null,
+      "kind": "finite_trace",
+      "missing": [
+        "hold",
+        "cancel"
+      ],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 218,
+        "asynchronous": 0,
+        "before": 217,
+        "between": 217
+      },
+      "revision": {
+        "arguments": [
+          "pipe3/FixedPipe.xdl",
+          "--lib",
+          "pipe3/mul/Mul8.xdl",
+          "-P",
+          "STAGES=3"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "683378b332fac1d694786b31c83372a6ce5bc90c802dd6393aef2731973ab331",
+        "signature": "da53eaed472840f0e1e2f6a0a727e2f9fd545d7d141b46bb5a20d3671482dd71",
+        "sources": {
+          "pipe3/FixedPipe.xdl": "f0e31e0e01e9a7e2660640e6262ec838a276cd8bdea9a2d44e3070040400da85",
+          "pipe3/mul/Mul8.xdl": "153b3503ac5d9c8ecfe426c179ac5f5ee7bc224e277039171d6e500aac58a907"
+        }
+      },
+      "simulated": 436,
+      "status": "uncovered",
+      "stimulus": "0abe4b6c234dca4eec298e96091a23dbd98ac8ce8aa1f20f429fa8985ae70279",
+      "trace": "6dc3678fd96dd343f0f000f4492aa984e1e2cf9f28febf48524cef0cadda672a"
+    },
+    "pipe3_internal": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 231,
+        "rows": 462
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 218,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 216,
+        "hold": 7,
+        "reference_pins": 1848,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 11,
+        "edge": 231,
+        "expected": 4,
+        "field": "y",
+        "index": 462,
+        "inputs": {
+          "a": 0,
+          "addend": 0,
+          "b": 0,
+          "clk": 1,
+          "ready_out": 1,
+          "rst": 0,
+          "seq_in": 0,
+          "valid_in": 0
+        },
+        "observed": {
+          "ready_in": 1,
+          "seq_out": 217,
+          "valid_out": 1,
+          "y": 11
+        },
+        "phase": "after",
+        "row": 462,
+        "rule": "reference"
+      },
+      "kind": "finite_trace",
+      "missing": [
+        "cancel"
+      ],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": 2,
+      "phases": {
+        "after": 231,
+        "asynchronous": 0,
+        "before": 230,
+        "between": 230
+      },
+      "prefix_sha256": "b010a42b09e4763333aaf736ecec2a783d2cf3a4b0979374ad44f96f8fafaea9",
+      "replayed_rows": 462,
+      "revision": {
+        "arguments": [
+          "pipe3/FixedPipe.xdl",
+          "--lib",
+          "pipe3/mul/Mul8.xdl",
+          "-P",
+          "STAGES=3"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "f8aa667ceb3e12373b512a55e56d328316aa52cb541416578e15249559af51da",
+        "signature": "da53eaed472840f0e1e2f6a0a727e2f9fd545d7d141b46bb5a20d3671482dd71",
+        "sources": {
+          "pipe3/FixedPipe.xdl": "083d3e74ee59368d26b41ecb0685c6a21e726a4dbf524d809c014948c807d9c1",
+          "pipe3/mul/Mul8.xdl": "153b3503ac5d9c8ecfe426c179ac5f5ee7bc224e277039171d6e500aac58a907"
+        }
+      },
+      "simulated": 470,
+      "status": "failed",
+      "stimulus": "ebc611e7bf41b6027f70e0e0e6b7a5f6c6a7df7e6da0f95b6978163bde3329b5",
+      "trace": "6620d7fd1358c127e2fcdc25477e543cd750d5adc899334beb5d3bca90c38533"
+    },
+    "pipe3_payload": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 223,
+        "rows": 446
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 217,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 214,
+        "hold": 1,
+        "reference_pins": 1780,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 3,
+        "edge": 223,
+        "expected": 2,
+        "field": "y",
+        "index": 446,
+        "inputs": {
+          "a": 64,
+          "addend": 0,
+          "b": 22,
+          "clk": 1,
+          "ready_out": 0,
+          "rst": 0,
+          "seq_in": 218,
+          "valid_in": 1
+        },
+        "observed": {
+          "ready_in": 0,
+          "seq_out": 215,
+          "valid_out": 1,
+          "y": 3
+        },
+        "phase": "after",
+        "row": 446,
+        "rule": "hold",
+        "trigger": {
+          "edge": 223,
+          "index": 445,
+          "payload": {
+            "seq_out": 215,
+            "y": 2
+          }
+        }
+      },
+      "kind": "finite_trace",
+      "missing": [
+        "cancel"
+      ],
+      "mode": "events",
+      "open_hold": true,
+      "pending_ids": 3,
+      "phases": {
+        "after": 223,
+        "asynchronous": 0,
+        "before": 222,
+        "between": 222
+      },
+      "prefix_sha256": "03eadaf6fb74bd2897693f7f014a8148070638d6efd5cda27ec70dcb8aaff7b0",
+      "replayed_rows": 446,
+      "revision": {
+        "arguments": [
+          "pipe3/FixedPipe.xdl",
+          "--lib",
+          "pipe3/mul/Mul8.xdl",
+          "-P",
+          "STAGES=3"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "f38f4b1bb09343a36a405b39521823394ce73c0d7e5881bdaaead47f71436da8",
+        "signature": "da53eaed472840f0e1e2f6a0a727e2f9fd545d7d141b46bb5a20d3671482dd71",
+        "sources": {
+          "pipe3/FixedPipe.xdl": "7ec8f8dfaa9f2f48f0c922d94e32543a71833595a471c43293531ffb4144e105",
+          "pipe3/mul/Mul8.xdl": "153b3503ac5d9c8ecfe426c179ac5f5ee7bc224e277039171d6e500aac58a907"
+        }
+      },
+      "simulated": 454,
+      "status": "failed",
+      "stimulus": "2f78b59cddc91b21075a67ec96255fe535754f6a20ecceed662ac7c4f4a0548b",
+      "trace": "4f0a450880b69c8e1442deecd13cf4811d1686897396b53c1164c06a9fec2be4"
+    },
+    "pipe3_reset": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 253,
+        "rows": 506
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 226,
+        "cancel": 3,
+        "cancelled_ids": 6,
+        "delivered": 220,
+        "hold": 7,
+        "reference_pins": 2020,
+        "reset_checks": 4,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 1,
+        "edge": 253,
+        "expected": 0,
+        "field": "valid_out",
+        "index": 506,
+        "inputs": {
+          "a": 128,
+          "addend": 0,
+          "b": 128,
+          "clk": 1,
+          "ready_out": 0,
+          "rst": 1,
+          "seq_in": 227,
+          "valid_in": 1
+        },
+        "observed": {
+          "ready_in": 1,
+          "seq_out": 0,
+          "valid_out": 1,
+          "y": 0
+        },
+        "phase": "after",
+        "row": 506,
+        "rule": "cancel"
+      },
+      "kind": "finite_trace",
+      "missing": [],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 253,
+        "asynchronous": 0,
+        "before": 252,
+        "between": 252
+      },
+      "prefix_sha256": "dbfcfa467aca51edd9ecf91b6379fa18397af89cef73c969327a0b2231a62feb",
+      "replayed_rows": 506,
+      "revision": {
+        "arguments": [
+          "pipe3/FixedPipe.xdl",
+          "--lib",
+          "pipe3/mul/Mul8.xdl",
+          "-P",
+          "STAGES=3"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "63009f5795da64072f7b58a7c2597b24b23a7c46c0d38e9fb788f7d037663e88",
+        "signature": "da53eaed472840f0e1e2f6a0a727e2f9fd545d7d141b46bb5a20d3671482dd71",
+        "sources": {
+          "pipe3/FixedPipe.xdl": "c01858040d058d8c4a8ab24859177ab11a271542ba8fcf36f4f88adbdd295df6",
+          "pipe3/mul/Mul8.xdl": "153b3503ac5d9c8ecfe426c179ac5f5ee7bc224e277039171d6e500aac58a907"
+        }
+      },
+      "simulated": 514,
+      "status": "failed",
+      "stimulus": "c3f2c2024ce8fc6c486158e5032d3832849cd5c70db25dc70573b522d9552f1c",
+      "trace": "c19a48562a655073bfd28d3209fc1479e21a7777a4442bd9d137a3112d25696d"
+    },
+    "pipe3_tag": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 4,
+        "rows": 8
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 3,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 0,
+        "hold": 0,
+        "reference_pins": 28,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 2,
+        "edge": 4,
+        "expected": 1,
+        "field": "seq_out",
+        "index": 8,
+        "inputs": {
+          "a": 1,
+          "addend": 65407,
+          "b": 1,
+          "clk": 1,
+          "ready_out": 1,
+          "rst": 0,
+          "seq_in": 3,
+          "valid_in": 1
+        },
+        "observed": {
+          "ready_in": 1,
+          "seq_out": 2,
+          "valid_out": 1,
+          "y": 32
+        },
+        "phase": "after",
+        "row": 8,
+        "rule": "order"
+      },
+      "kind": "finite_trace",
+      "missing": [
+        "hold",
+        "cancel"
+      ],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": 3,
+      "phases": {
+        "after": 4,
+        "asynchronous": 0,
+        "before": 3,
+        "between": 3
+      },
+      "prefix_sha256": "9263da7c0609015e70aab7be165dd1677f5b42613bc93b9bb85e7865c2d87379",
+      "replayed_rows": 8,
+      "revision": {
+        "arguments": [
+          "pipe3/FixedPipe.xdl",
+          "--lib",
+          "pipe3/mul/Mul8.xdl",
+          "-P",
+          "STAGES=3"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "1e0e8b691e1c9746429478536180613e32025e87d93eebbd5813db267bfd4de9",
+        "signature": "da53eaed472840f0e1e2f6a0a727e2f9fd545d7d141b46bb5a20d3671482dd71",
+        "sources": {
+          "pipe3/FixedPipe.xdl": "de8062d673c2722a5bbd4a64ae843146cdfb757f5d680fe8c105ac6a857bae7d",
+          "pipe3/mul/Mul8.xdl": "153b3503ac5d9c8ecfe426c179ac5f5ee7bc224e277039171d6e500aac58a907"
+        }
+      },
+      "simulated": 16,
+      "status": "failed",
+      "stimulus": "9c196349b27e54784643f950812d09bb7039cc26117f8672b9a4efe811a31cc6",
+      "trace": "b872cd43e4df635c2e614569e459ec500328e8c240820abcd15518c005066c6e"
+    },
+    "pipe4": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 4377,
+        "rows": 8754
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 2806,
+        "cancel": 15,
+        "cancelled_ids": 48,
+        "delivered": 2758,
+        "hold": 1375,
+        "reference_pins": 35016,
+        "reset_checks": 16,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": null,
+      "kind": "finite_trace",
+      "missing": [],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 4377,
+        "asynchronous": 0,
+        "before": 4376,
+        "between": 4376
+      },
+      "revision": {
+        "arguments": [
+          "pipe4/FixedPipe.xdl",
+          "--lib",
+          "pipe4/mul/Mul8.xdl",
+          "-P",
+          "STAGES=4"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "20695cc65d65aed1bce1311e1e82e221cb5c35b7329a68eaf36538d2ea9e8c86",
+        "signature": "5d80317e46f9adc2b70ac276a2fb6ba734f3d2e9dd3b4bba0ce6b92b44f0399e",
+        "sources": {
+          "pipe4/FixedPipe.xdl": "d884401cb0a85c13a0886702e9a6bf60426e03c71f954f7cdbe73e2d15c03866",
+          "pipe4/mul/Mul8.xdl": "6038fc0621f1437140895c15900ec22fc1e7ac82a7d32647861591c4f8003b30"
+        }
+      },
+      "simulated": 8754,
+      "status": "sampled",
+      "stimulus": "eeb83682a63a7ea4c18486e88f38a8d1461e3d9cbe3da7511c42ab5c9b8a0a65",
+      "trace": "05d93a9736bb035732d4cb4efa5388d0de19c0dde85b48fbaa6ef400a6431a41"
+    },
+    "pipe4_empty": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 218,
+        "rows": 436
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 213,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 213,
+        "hold": 0,
+        "reference_pins": 1744,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": null,
+      "kind": "finite_trace",
+      "missing": [
+        "hold",
+        "cancel"
+      ],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 218,
+        "asynchronous": 0,
+        "before": 217,
+        "between": 217
+      },
+      "revision": {
+        "arguments": [
+          "pipe4/FixedPipe.xdl",
+          "--lib",
+          "pipe4/mul/Mul8.xdl",
+          "-P",
+          "STAGES=4"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "20695cc65d65aed1bce1311e1e82e221cb5c35b7329a68eaf36538d2ea9e8c86",
+        "signature": "5d80317e46f9adc2b70ac276a2fb6ba734f3d2e9dd3b4bba0ce6b92b44f0399e",
+        "sources": {
+          "pipe4/FixedPipe.xdl": "d884401cb0a85c13a0886702e9a6bf60426e03c71f954f7cdbe73e2d15c03866",
+          "pipe4/mul/Mul8.xdl": "6038fc0621f1437140895c15900ec22fc1e7ac82a7d32647861591c4f8003b30"
+        }
+      },
+      "simulated": 436,
+      "status": "uncovered",
+      "stimulus": "f33980ae26ec08c604f751a3504c3436308885885f425089360b21ea0c2e8596",
+      "trace": "696f2e7312e64151ab40d4045cb5bb7ac5b8ebe165e3e79dbd7be05c1d2c8e08"
+    },
+    "pipe4_internal": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 232,
+        "rows": 464
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 218,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 216,
+        "hold": 7,
+        "reference_pins": 1856,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 11,
+        "edge": 232,
+        "expected": 4,
+        "field": "y",
+        "index": 464,
+        "inputs": {
+          "a": 0,
+          "addend": 0,
+          "b": 0,
+          "clk": 1,
+          "ready_out": 1,
+          "rst": 0,
+          "seq_in": 0,
+          "valid_in": 0
+        },
+        "observed": {
+          "ready_in": 1,
+          "seq_out": 217,
+          "valid_out": 1,
+          "y": 11
+        },
+        "phase": "after",
+        "row": 464,
+        "rule": "reference"
+      },
+      "kind": "finite_trace",
+      "missing": [
+        "cancel"
+      ],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": 2,
+      "phases": {
+        "after": 232,
+        "asynchronous": 0,
+        "before": 231,
+        "between": 231
+      },
+      "prefix_sha256": "91241e9f1a9b60568ab614bc1dad56aaf8fa2e506b573df7776813376d60c86a",
+      "replayed_rows": 464,
+      "revision": {
+        "arguments": [
+          "pipe4/FixedPipe.xdl",
+          "--lib",
+          "pipe4/mul/Mul8.xdl",
+          "-P",
+          "STAGES=4"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "607c2ff158bf3aa5468924db9d79f6cb04f9a390520fa7c24d836a1e7e01bbb5",
+        "signature": "5d80317e46f9adc2b70ac276a2fb6ba734f3d2e9dd3b4bba0ce6b92b44f0399e",
+        "sources": {
+          "pipe4/FixedPipe.xdl": "d884401cb0a85c13a0886702e9a6bf60426e03c71f954f7cdbe73e2d15c03866",
+          "pipe4/mul/Mul8.xdl": "05aecf5836248409ba7fa8f8377409ff2a08f042f6fd0eeb16f562ff2faaa11e"
+        }
+      },
+      "simulated": 472,
+      "status": "failed",
+      "stimulus": "9d2211205dfebcdf324a81daba17a47669edf80783d0aadb12af4906e0055912",
+      "trace": "605725e08e02088bb35e4dfaf663ef7e337cf540d027d95456c47927f17be527"
+    },
+    "pipe4_payload": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 223,
+        "rows": 446
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 217,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 213,
+        "hold": 1,
+        "reference_pins": 1780,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 0,
+        "edge": 223,
+        "expected": 1,
+        "field": "y",
+        "index": 446,
+        "inputs": {
+          "a": 64,
+          "addend": 0,
+          "b": 22,
+          "clk": 1,
+          "ready_out": 0,
+          "rst": 0,
+          "seq_in": 218,
+          "valid_in": 1
+        },
+        "observed": {
+          "ready_in": 0,
+          "seq_out": 214,
+          "valid_out": 1,
+          "y": 0
+        },
+        "phase": "after",
+        "row": 446,
+        "rule": "hold",
+        "trigger": {
+          "edge": 223,
+          "index": 445,
+          "payload": {
+            "seq_out": 214,
+            "y": 1
+          }
+        }
+      },
+      "kind": "finite_trace",
+      "missing": [
+        "cancel"
+      ],
+      "mode": "events",
+      "open_hold": true,
+      "pending_ids": 4,
+      "phases": {
+        "after": 223,
+        "asynchronous": 0,
+        "before": 222,
+        "between": 222
+      },
+      "prefix_sha256": "a264d7efa1b5834ba7b82f70a7b8d251884eaccfbec42d8f77ef5143ea0d5440",
+      "replayed_rows": 446,
+      "revision": {
+        "arguments": [
+          "pipe4/FixedPipe.xdl",
+          "--lib",
+          "pipe4/mul/Mul8.xdl",
+          "-P",
+          "STAGES=4"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "5e69f4a83d383b5d266569ce153a6a20a9304e368aed88bf39a2a56d922a2e10",
+        "signature": "5d80317e46f9adc2b70ac276a2fb6ba734f3d2e9dd3b4bba0ce6b92b44f0399e",
+        "sources": {
+          "pipe4/FixedPipe.xdl": "d4a40062b1b2491aef95a62cda9faa4b4ff706ba20b69011b30bc8e740142c84",
+          "pipe4/mul/Mul8.xdl": "6038fc0621f1437140895c15900ec22fc1e7ac82a7d32647861591c4f8003b30"
+        }
+      },
+      "simulated": 454,
+      "status": "failed",
+      "stimulus": "75e912f618fd600435a8677870a999187dcfb142e525da4de1e85b1ca4ed5c2e",
+      "trace": "4ef3a1e02c113fd14b24985e96c12c029b14d6d9751dda873619dae3c020b024"
+    },
+    "pipe4_reset": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 263,
+        "rows": 526
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 231,
+        "cancel": 4,
+        "cancelled_ids": 10,
+        "delivered": 221,
+        "hold": 7,
+        "reference_pins": 2100,
+        "reset_checks": 5,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 1,
+        "edge": 263,
+        "expected": 0,
+        "field": "valid_out",
+        "index": 526,
+        "inputs": {
+          "a": 128,
+          "addend": 0,
+          "b": 128,
+          "clk": 1,
+          "ready_out": 0,
+          "rst": 1,
+          "seq_in": 232,
+          "valid_in": 1
+        },
+        "observed": {
+          "ready_in": 1,
+          "seq_out": 0,
+          "valid_out": 1,
+          "y": 0
+        },
+        "phase": "after",
+        "row": 526,
+        "rule": "cancel"
+      },
+      "kind": "finite_trace",
+      "missing": [],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": 0,
+      "phases": {
+        "after": 263,
+        "asynchronous": 0,
+        "before": 262,
+        "between": 262
+      },
+      "prefix_sha256": "2ff271e3f2d2d1d99128559f0ec5852954de96664e0ab121bc500d00bdd97be1",
+      "replayed_rows": 526,
+      "revision": {
+        "arguments": [
+          "pipe4/FixedPipe.xdl",
+          "--lib",
+          "pipe4/mul/Mul8.xdl",
+          "-P",
+          "STAGES=4"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "78d1a51db2d1f0a1fbd5856410f370c71f64a0fa6de9d833502623ec40f71c44",
+        "signature": "5d80317e46f9adc2b70ac276a2fb6ba734f3d2e9dd3b4bba0ce6b92b44f0399e",
+        "sources": {
+          "pipe4/FixedPipe.xdl": "f5e050f5fc76dde3d50a5e059d779ca09511eaca19a05cb7a760b048d7094ea2",
+          "pipe4/mul/Mul8.xdl": "6038fc0621f1437140895c15900ec22fc1e7ac82a7d32647861591c4f8003b30"
+        }
+      },
+      "simulated": 534,
+      "status": "failed",
+      "stimulus": "d33f62534b07e83c4e78f3a9cd7c3d863a1d2c790f1b60587b74f4f1e4a9b3a1",
+      "trace": "44b5029323b5431547b0b00d4d45966aafe88a0eb12b9daaeb943d8affd37a44"
+    },
+    "pipe4_tag": {
+      "binding": {
+        "clock": "clk",
+        "domain": "pipe",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "data",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 5,
+        "rows": 10
+      },
+      "contract": {
+        "clear": "rst",
+        "fields": [
+          "y",
+          "seq_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "seq_in",
+          "seq_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 4,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 0,
+        "hold": 0,
+        "reference_pins": 36,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 2,
+        "edge": 5,
+        "expected": 1,
+        "field": "seq_out",
+        "index": 10,
+        "inputs": {
+          "a": 252,
+          "addend": 128,
+          "b": 1,
+          "clk": 1,
+          "ready_out": 1,
+          "rst": 0,
+          "seq_in": 4,
+          "valid_in": 1
+        },
+        "observed": {
+          "ready_in": 1,
+          "seq_out": 2,
+          "valid_out": 1,
+          "y": 32
+        },
+        "phase": "after",
+        "row": 10,
+        "rule": "order"
+      },
+      "kind": "finite_trace",
+      "missing": [
+        "hold",
+        "cancel"
+      ],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": 4,
+      "phases": {
+        "after": 5,
+        "asynchronous": 0,
+        "before": 4,
+        "between": 4
+      },
+      "prefix_sha256": "2062461136df54be221ff096b1808413a319a7b0237fe0a143bc7478f6146398",
+      "replayed_rows": 10,
+      "revision": {
+        "arguments": [
+          "pipe4/FixedPipe.xdl",
+          "--lib",
+          "pipe4/mul/Mul8.xdl",
+          "-P",
+          "STAGES=4"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "52ee08b5ce313d2403014c94920e20e440d319f1a218764da975eba9f4a6d17e",
+        "signature": "5d80317e46f9adc2b70ac276a2fb6ba734f3d2e9dd3b4bba0ce6b92b44f0399e",
+        "sources": {
+          "pipe4/FixedPipe.xdl": "9383221e119fbc67cbec7a0dd6d001570dc88c335cf53e984fd3cbc60f033c0c",
+          "pipe4/mul/Mul8.xdl": "6038fc0621f1437140895c15900ec22fc1e7ac82a7d32647861591c4f8003b30"
+        }
+      },
+      "simulated": 18,
+      "status": "failed",
+      "stimulus": "269507b216b3d4e22cb90db9106cfbec5b93800e1abcfd2189b0de10d27b216f",
+      "trace": "314816e0f91b059c47e29810c7b2f9db210b9f0e3a692e6d4097aba5a88d9f4d"
+    },
+    "relay": {
+      "binding": {
+        "clock": "clk_dst",
+        "domain": "egress",
+        "edge": "falling",
+        "reset": {
+          "active_high": false,
+          "mode": "async_sync",
+          "priority": "before_update",
+          "release_stages": 2,
+          "signal": "rst_n"
+        }
+      },
+      "bound": {
+        "edges": 250,
+        "rows": 1278
+      },
+      "contract": {
+        "clear": null,
+        "fields": [
+          "data_out"
+        ],
+        "order": null,
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": null,
+        "cancel": 2,
+        "cancelled_ids": null,
+        "delivered": 37,
+        "hold": 61,
+        "reference_pins": 10224,
+        "reset_checks": 59,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": null,
+      "kind": "finite_trace",
+      "missing": [],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": null,
+      "phases": {
+        "after": 249,
+        "asynchronous": 6,
+        "before": 249,
+        "between": 1023
+      },
+      "revision": {
+        "arguments": [
+          "Relay.xdl",
+          "--lib",
+          "Producer.xdl",
+          "--lib",
+          "Consumer.xdl",
+          "--lib",
+          "async_fifo.xdl"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "33e28d8edfa68b857e8bb74188df5491496ec60a95b1142448a09cc72ff8da05",
+        "signature": "57f082444f34043e1392b6970582bbd8596e2dc5dc3e45d17003b88f0c9f9163",
+        "sources": {
+          "Consumer.xdl": "e305fbb1a5a03f586c074b3ccc2e9512b143714bd36511a457e2ef52cefa142c",
+          "Producer.xdl": "41693c128e6ab7ece1ea6acd51f9265f6399b12dec5463a18cfa6bc39ad1e425",
+          "Relay.xdl": "0e7141d3077b396e35f86e1181d1483f30e1adebd658ec64cd618af5289fbe4c",
+          "async_fifo.xdl": "282290236925da6df0ebdcdeaafdb0d2fc2d4c6ad594f6911819f576fee6efa6"
+        }
+      },
+      "simulated": 1278,
+      "status": "sampled",
+      "stimulus": "8efb49d265878ae60e6255d4f6c0c02a22b4087a6d1baa5e4d92d00ffa758a7e",
+      "trace": "ed9c777ec25dfebd770cf31702aa49d9d402d5bdb05d539fa2a5d5bef2e3ee70"
+    },
+    "replace": {
+      "binding": {
+        "clock": "clk",
+        "domain": "default",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "sync",
+          "priority": "before_update",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 3,
+        "rows": 3
+      },
+      "contract": {
+        "clear": null,
+        "fields": [
+          "data_out"
+        ],
+        "order": [
+          "valid_in",
+          "ready_in",
+          "data_in",
+          "data_out"
+        ],
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": 1,
+        "cancel": 0,
+        "cancelled_ids": 0,
+        "delivered": 0,
+        "hold": 1,
+        "reference_pins": 0,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": 22,
+        "edge": 3,
+        "expected": 17,
+        "field": "data_out",
+        "index": 3,
+        "inputs": {
+          "data_in": 22,
+          "ready_out": 0,
+          "rst": 0,
+          "valid_in": 1
+        },
+        "observed": {
+          "data_out": 22,
+          "ready_in": 0,
+          "valid_out": 1
+        },
+        "phase": "after",
+        "row": 3,
+        "rule": "hold",
+        "trigger": {
+          "edge": 3,
+          "index": 3,
+          "payload": {
+            "data_out": 17
+          }
+        }
+      },
+      "kind": "finite_trace",
+      "missing": [
+        "cancel"
+      ],
+      "mode": "sim",
+      "open_hold": true,
+      "pending_ids": 1,
+      "phases": {
+        "after": 3,
+        "asynchronous": 0,
+        "before": 2,
+        "between": 0
+      },
+      "prefix_sha256": "9263b722c412d0619c02fe0c4aef0d53ee9371588ca42e1a8d5ec3e6b616b779",
+      "replayed_rows": 3,
+      "revision": {
+        "arguments": [
+          "Elastic.xdl"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "4adc7e541f84cd580588858c96fdc7b03d8abf284fbe31799a9fb69573407b67",
+        "signature": "b69f7dd4f3b0e5eb6d7a5271d0ec8f6cfa843584e7986beff049197a0b9f70f5",
+        "sources": {
+          "Elastic.xdl": "7afa4b9dbb9633246a9b67744d414028138e9a1f6f8f1f360d84e720eb1c7a68"
+        }
+      },
+      "simulated": 8,
+      "status": "failed",
+      "stimulus": "6a848c8fb904ec5f0740e64adc1927e6427ea5b4161d2cfb1061ee338235b2dd",
+      "trace": "387af295bc435c3b939ba14c856026458a39888591ba613609afda4a32a1169c"
+    },
+    "unknown": {
+      "binding": {
+        "clock": "clk",
+        "domain": "default",
+        "edge": "rising",
+        "reset": {
+          "active_high": true,
+          "mode": "sync",
+          "priority": "before_update",
+          "release_stages": 0,
+          "signal": "rst"
+        }
+      },
+      "bound": {
+        "edges": 3,
+        "rows": 6
+      },
+      "contract": {
+        "clear": null,
+        "fields": [
+          "data_out"
+        ],
+        "order": null,
+        "ready": "ready_out",
+        "valid": "valid_out"
+      },
+      "counts": {
+        "accepted": null,
+        "cancel": 0,
+        "cancelled_ids": null,
+        "delivered": 0,
+        "hold": 0,
+        "reference_pins": 0,
+        "reset_checks": 1,
+        "unknown_inactive": 0
+      },
+      "engine": "interpreter",
+      "first": {
+        "actual": null,
+        "bits": {
+          "known": 15,
+          "value": 15
+        },
+        "edge": 3,
+        "expected": "known",
+        "field": "data_out",
+        "index": 6,
+        "inputs": {
+          "addr": 1,
+          "clk": 1,
+          "data_in": 0,
+          "mask": 0,
+          "read_en": 1,
+          "ready_out": 0,
+          "rst": 0,
+          "write_en": 0
+        },
+        "observed": {
+          "data_out": null,
+          "valid_out": 1
+        },
+        "phase": "after",
+        "row": 6,
+        "rule": "unknown"
+      },
+      "kind": "finite_trace",
+      "missing": [
+        "hold",
+        "cancel"
+      ],
+      "mode": "events",
+      "open_hold": false,
+      "pending_ids": null,
+      "phases": {
+        "after": 3,
+        "asynchronous": 0,
+        "before": 2,
+        "between": 2
+      },
+      "prefix_sha256": "6a3141839fa5b68d72da0b8c762bb042047b65598cdbced2a89130283e4da1cd",
+      "replayed_rows": 6,
+      "revision": {
+        "arguments": [
+          "UnknownRead.xdl"
+        ],
+        "checker": "6cd410048c39d09b294350c9370876c5534aa4fa21a28c6da82a629653c15a02",
+        "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+        "inventory": "f80d29ecdec85b77f2dfee854d5de6993bb0981b14497004ad8657d3d7390c20",
+        "signature": "d0072126991b8d8cd0bac4a7e3313cbabb4f48a0c117ef5804f0f41233812e7d",
+        "sources": {
+          "UnknownRead.xdl": "e702951541a462d0fe4748824760ed6efdea5455257e9c7d7c672cc8e03d6bea"
+        }
+      },
+      "simulated": 6,
+      "status": "unknown",
+      "stimulus": "79a3fb41e887b01e7c8e1c43fc09cf5013533ea387aade4611e5de5f67f84705",
+      "trace": "8c555303e9aecd6828a7b443d1d91768dabcd4c10a80f6a6c1ad52e190c572a7"
+    }
+  },
+  "refusals": {
+    "changed_child": "stale snapshot: sources",
+    "changed_witness": "did not reproduce",
+    "checker": "stale snapshot: checker",
+    "compiler": "stale snapshot: compiler",
+    "foreign_field": "domain egress",
+    "missing_setup": "stable non-clock pins",
+    "overwrite": "File exists",
+    "params": "stale snapshot: arguments",
+    "prefix": "invalid prefix",
+    "source": "stale snapshot: sources",
+    "stimulus": "stale stimulus"
+  }
+}
