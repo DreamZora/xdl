@@ -1,6 +1,7 @@
 """Layout and declaration outlines. The Rust compiler owns syntax and name checks."""
 
 import re
+from typing import NamedTuple
 
 from .text import line_range
 
@@ -18,22 +19,28 @@ def _tokens(lines):
             yield match[0], row, match.start()
 
 
-def header(text: str) -> tuple[str, str, list[str]]:
+class Header(NamedTuple):
+    kind: str
+    name: str
+    paths: list[tuple[str, int, int]]  # relative spelling, row, opening quote column
+
+
+def header(text: str) -> Header:
     """Collect dependency hints, leaving declaration checks to the compiler."""
-    tokens = (word for word, *_ in _tokens(text.split("\n")))
-    first = next(tokens, "")
+    tokens = _tokens(text.split("\n"))
+    first = next(tokens, ("",))[0]
     if first not in {"import", "library"}:
-        return first, "", []
-    words = []
-    for word in tokens:
+        return Header(first, "", [])
+    name = next(tokens, ("",))[0] if first == "library" else ""
+    paths = []
+    previous = ""
+    for word, row, start in tokens:
         if word == "module":
             break
-        words.append(word)
-    library = words[0] if first == "library" and words and re.fullmatch(IDENT, words[0]) else ""
-    paths = [word[1:-1] for i, word in enumerate(words)
-             if i and words[i - 1] == "from" and re.fullmatch(r'"[^":\\\x00-\x1f]+\.xdl"', word)
-             and not word.startswith('"/')]
-    return first, library, paths
+        if previous == "from" and re.fullmatch(r'"(?!/)[^":\\\x00-\x1f]+\.xdl"', word):
+            paths.append((word[1:-1], row, start))
+        previous = word
+    return Header(first, name if re.fullmatch(IDENT, name) else "", paths)
 
 
 def _space(left: str, right: str, ternary: bool) -> bool:

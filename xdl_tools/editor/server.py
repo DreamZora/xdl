@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-from .diagnostics import check
+from .diagnostics import Workspace
 from .syntax import format_text, symbols
 from .text import Document, apply_changes, end_position, path_of, position
 
@@ -62,7 +62,8 @@ class Server:
         self.project = project
         self.members = {project.source, *project.libs, *project.timing} if project else set()
         self.docs: dict[Path, Document] = {}
-        self.previous = None
+        self.groups = {}
+        self.issues = {}
         self.initialized = self.shutdown = False
 
     def uri(self, path):
@@ -75,25 +76,33 @@ class Server:
         send(method="textDocument/publishDiagnostics", params=params)
 
     def refresh(self, path):
-        # Keep unrelated standalone buffers independent. In project mode one
-        # compiler request covers all opened members and on-disk dependencies.
-        project = self.project if path in self.members else None
-        affected = self.members.intersection(self.docs) if project else {path}
-        issue = check(self.compiler, project, self.docs, path) if affected else None
-        if project:
-            # A closed dependency can carry a diagnostic from its disk copy.
-            if self.previous and self.previous != path:
-                affected.add(self.previous)
-            self.previous = issue[0] if issue else None
-        if issue:
-            target, diagnostic, related = issue
-            if related:
-                source, span = related
-                location = {"uri": self.uri(source), "range": span}
-                diagnostic["relatedInformation"] = [{"location": location, "message": "Related source"}]
-            affected.add(target)
+        workspace = Workspace(self.project, self.docs)
+        groups = workspace.groups()
+        affected = set()
+        for root in self.groups.keys() | groups.keys():
+            old, new = self.groups.get(root, set()), groups.get(root, set())
+            if old == new and path not in new:
+                continue
+            affected.update((old | new) & self.docs.keys())
+            previous = self.issues.pop(root, None)
+            if previous and previous[0] != path:
+                affected.add(previous[0])
+            if not new:
+                continue
+            issue = workspace.check(self.compiler, root, new)
+            if issue:
+                target, diagnostic, related = issue
+                if related:
+                    source, span = related
+                    location = {"uri": self.uri(source), "range": span}
+                    diagnostic["relatedInformation"] = [{"location": location, "message": "Related source"}]
+                self.issues[root] = target, diagnostic
+                affected.add(target)
+        self.groups = groups
+        # More than one open caller can depend on the same library file.
         for source in sorted(affected):
-            self.publish(source, [issue[1]] if issue and source == issue[0] else [])
+            items = [item for _, (target, item) in sorted(self.issues.items()) if source == target]
+            self.publish(source, items)
 
     def document(self, method, params):
         item = params["textDocument"]
@@ -114,8 +123,7 @@ class Server:
         if method == "textDocument/didClose":
             del self.docs[path]
             self.publish(path, [], uri)
-            if path in self.members:
-                self.refresh(path)
+            self.refresh(path)
         elif method == "textDocument/didChange":
             self.docs[path] = doc.changed(item["version"], params["contentChanges"])
             self.refresh(path)

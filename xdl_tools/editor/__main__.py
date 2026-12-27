@@ -14,7 +14,9 @@ def main():
     fmt = commands.add_parser("fmt", help="format source to stdout or check its layout")
     fmt.add_argument("file", nargs="?", default="-", help="source path, or - for stdin")
     fmt.add_argument("--check", action="store_true", help="exit 1 if the input needs formatting")
-    lsp = commands.add_parser("lsp", help="serve language requests on stdin/stdout")
+    lsp = commands.add_parser(
+        "lsp", help="serve trusted workspaces on stdin/stdout",
+        description="Open only trusted XDL workspaces. Imports may read relative paths including ../.")
     lsp.add_argument("--compiler", type=Path, required=True, help="trusted Rust XDL executable")
     lsp.add_argument("--project", type=Path, help="explicit xdl.toml for project checks")
     args = parser.parse_args()
