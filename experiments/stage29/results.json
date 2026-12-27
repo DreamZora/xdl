@@ -1,0 +1,2888 @@
+{
+  "base": "0c6e7f33b841ea8264e0d06bf66e3f2828c82f8cc64844d9ab3cdb298b3851e4",
+  "compiler": "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb",
+  "orders": [
+    [
+      "base_cold",
+      "trial_hot",
+      "base_hot",
+      "trial_cold"
+    ],
+    [
+      "trial_hot",
+      "trial_cold",
+      "base_cold",
+      "base_hot"
+    ],
+    [
+      "trial_cold",
+      "base_hot",
+      "trial_hot",
+      "base_cold"
+    ],
+    [
+      "base_hot",
+      "base_cold",
+      "trial_cold",
+      "trial_hot"
+    ]
+  ],
+  "platform": "Linux-x86_64",
+  "python": "3.14.4",
+  "rounds": 20,
+  "steps": {
+    "alternate": {
+      "artifacts_sha256": "fc31d6fa2690b2dac78d8626490470b3536d1e11cc31f1bdab5c9b00c0153181",
+      "hits": [],
+      "lock_sha256": "493a1cf97ca87383fbfe2872514548c75639513a4af028e4c546f4657fbf6fd4",
+      "rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "samples": [
+        {
+          "base_cold_us": 33677,
+          "base_hot_us": 35934,
+          "first": "trial_hot",
+          "trial_cold_us": 35412,
+          "trial_hot_us": 34769
+        },
+        {
+          "base_cold_us": 36082,
+          "base_hot_us": 37274,
+          "first": "trial_cold",
+          "trial_cold_us": 33793,
+          "trial_hot_us": 39979
+        },
+        {
+          "base_cold_us": 29482,
+          "base_hot_us": 33299,
+          "first": "base_hot",
+          "trial_cold_us": 28902,
+          "trial_hot_us": 29693
+        },
+        {
+          "base_cold_us": 30232,
+          "base_hot_us": 28700,
+          "first": "base_cold",
+          "trial_cold_us": 28421,
+          "trial_hot_us": 31466
+        },
+        {
+          "base_cold_us": 29911,
+          "base_hot_us": 31696,
+          "first": "trial_hot",
+          "trial_cold_us": 38445,
+          "trial_hot_us": 49208
+        },
+        {
+          "base_cold_us": 30182,
+          "base_hot_us": 31765,
+          "first": "trial_cold",
+          "trial_cold_us": 27710,
+          "trial_hot_us": 31523
+        },
+        {
+          "base_cold_us": 33796,
+          "base_hot_us": 34091,
+          "first": "base_hot",
+          "trial_cold_us": 29461,
+          "trial_hot_us": 33661
+        },
+        {
+          "base_cold_us": 41228,
+          "base_hot_us": 37604,
+          "first": "base_cold",
+          "trial_cold_us": 36980,
+          "trial_hot_us": 39517
+        },
+        {
+          "base_cold_us": 29923,
+          "base_hot_us": 29450,
+          "first": "trial_hot",
+          "trial_cold_us": 26723,
+          "trial_hot_us": 31322
+        },
+        {
+          "base_cold_us": 26532,
+          "base_hot_us": 32449,
+          "first": "trial_cold",
+          "trial_cold_us": 30144,
+          "trial_hot_us": 30235
+        },
+        {
+          "base_cold_us": 27929,
+          "base_hot_us": 28760,
+          "first": "base_hot",
+          "trial_cold_us": 25855,
+          "trial_hot_us": 27713
+        },
+        {
+          "base_cold_us": 28606,
+          "base_hot_us": 28973,
+          "first": "base_cold",
+          "trial_cold_us": 27648,
+          "trial_hot_us": 30733
+        },
+        {
+          "base_cold_us": 25981,
+          "base_hot_us": 28569,
+          "first": "trial_hot",
+          "trial_cold_us": 26220,
+          "trial_hot_us": 33261
+        },
+        {
+          "base_cold_us": 31395,
+          "base_hot_us": 31226,
+          "first": "trial_cold",
+          "trial_cold_us": 28697,
+          "trial_hot_us": 32002
+        },
+        {
+          "base_cold_us": 34639,
+          "base_hot_us": 31652,
+          "first": "base_hot",
+          "trial_cold_us": 32258,
+          "trial_hot_us": 36399
+        },
+        {
+          "base_cold_us": 36662,
+          "base_hot_us": 36463,
+          "first": "base_cold",
+          "trial_cold_us": 37030,
+          "trial_hot_us": 42063
+        },
+        {
+          "base_cold_us": 31240,
+          "base_hot_us": 33824,
+          "first": "trial_hot",
+          "trial_cold_us": 30725,
+          "trial_hot_us": 35111
+        },
+        {
+          "base_cold_us": 32051,
+          "base_hot_us": 32922,
+          "first": "trial_cold",
+          "trial_cold_us": 34659,
+          "trial_hot_us": 35266
+        },
+        {
+          "base_cold_us": 36555,
+          "base_hot_us": 35317,
+          "first": "base_hot",
+          "trial_cold_us": 32303,
+          "trial_hot_us": 35033
+        },
+        {
+          "base_cold_us": 44363,
+          "base_hot_us": 45716,
+          "first": "base_cold",
+          "trial_cold_us": 42057,
+          "trial_hot_us": 49453
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 31240,
+          "p95": 41228
+        },
+        "base_hot_us": {
+          "p50": 32449,
+          "p95": 37604
+        },
+        "faster": 7,
+        "saved_us": {
+          "p50": -1872,
+          "p95": 2214
+        },
+        "trial_cold_us": {
+          "p50": 30144,
+          "p95": 38445
+        },
+        "trial_hot_us": {
+          "p50": 33661,
+          "p95": 49208
+        }
+      },
+      "trace_sha256": "e7dd1aa1171014b1aae357034c4a9aa247e6b877fe925be51eebdd4451517231",
+      "trial_hits": [],
+      "trial_rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "unit_keys": {
+        "@root": "c8fbd4f957b64fd5ec08f921fec3dd0c433715583f39970dc65a478219ddddf2",
+        "high": "3e4e5e9062445f45e7cdd89633511d5abb003d252db4db7aaa3f79e8a6a726a8",
+        "low": "1588194750dcb77253e9dec8760da8b6b183999c007b3b2c841235753a4331aa"
+      }
+    },
+    "conflict": {
+      "code": "E_LIBRARY",
+      "lock_sha256": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "samples": [
+        {
+          "base_cold_us": 527,
+          "base_hot_us": 610,
+          "first": "base_hot",
+          "trial_cold_us": 524,
+          "trial_hot_us": 535
+        },
+        {
+          "base_cold_us": 851,
+          "base_hot_us": 706,
+          "first": "base_cold",
+          "trial_cold_us": 644,
+          "trial_hot_us": 732
+        },
+        {
+          "base_cold_us": 560,
+          "base_hot_us": 612,
+          "first": "trial_hot",
+          "trial_cold_us": 611,
+          "trial_hot_us": 717
+        },
+        {
+          "base_cold_us": 793,
+          "base_hot_us": 597,
+          "first": "trial_cold",
+          "trial_cold_us": 639,
+          "trial_hot_us": 723
+        },
+        {
+          "base_cold_us": 660,
+          "base_hot_us": 697,
+          "first": "base_hot",
+          "trial_cold_us": 634,
+          "trial_hot_us": 678
+        },
+        {
+          "base_cold_us": 580,
+          "base_hot_us": 549,
+          "first": "base_cold",
+          "trial_cold_us": 526,
+          "trial_hot_us": 784
+        },
+        {
+          "base_cold_us": 540,
+          "base_hot_us": 520,
+          "first": "trial_hot",
+          "trial_cold_us": 598,
+          "trial_hot_us": 858
+        },
+        {
+          "base_cold_us": 626,
+          "base_hot_us": 612,
+          "first": "trial_cold",
+          "trial_cold_us": 695,
+          "trial_hot_us": 687
+        },
+        {
+          "base_cold_us": 664,
+          "base_hot_us": 686,
+          "first": "base_hot",
+          "trial_cold_us": 525,
+          "trial_hot_us": 523
+        },
+        {
+          "base_cold_us": 579,
+          "base_hot_us": 564,
+          "first": "base_cold",
+          "trial_cold_us": 550,
+          "trial_hot_us": 535
+        },
+        {
+          "base_cold_us": 643,
+          "base_hot_us": 506,
+          "first": "trial_hot",
+          "trial_cold_us": 743,
+          "trial_hot_us": 599
+        },
+        {
+          "base_cold_us": 491,
+          "base_hot_us": 506,
+          "first": "trial_cold",
+          "trial_cold_us": 552,
+          "trial_hot_us": 483
+        },
+        {
+          "base_cold_us": 564,
+          "base_hot_us": 506,
+          "first": "base_hot",
+          "trial_cold_us": 497,
+          "trial_hot_us": 484
+        },
+        {
+          "base_cold_us": 593,
+          "base_hot_us": 532,
+          "first": "base_cold",
+          "trial_cold_us": 542,
+          "trial_hot_us": 542
+        },
+        {
+          "base_cold_us": 697,
+          "base_hot_us": 665,
+          "first": "trial_hot",
+          "trial_cold_us": 818,
+          "trial_hot_us": 550
+        },
+        {
+          "base_cold_us": 666,
+          "base_hot_us": 808,
+          "first": "trial_cold",
+          "trial_cold_us": 726,
+          "trial_hot_us": 749
+        },
+        {
+          "base_cold_us": 550,
+          "base_hot_us": 632,
+          "first": "base_hot",
+          "trial_cold_us": 514,
+          "trial_hot_us": 549
+        },
+        {
+          "base_cold_us": 895,
+          "base_hot_us": 615,
+          "first": "base_cold",
+          "trial_cold_us": 617,
+          "trial_hot_us": 633
+        },
+        {
+          "base_cold_us": 568,
+          "base_hot_us": 570,
+          "first": "trial_hot",
+          "trial_cold_us": 616,
+          "trial_hot_us": 637
+        },
+        {
+          "base_cold_us": 1086,
+          "base_hot_us": 1026,
+          "first": "trial_cold",
+          "trial_cold_us": 1082,
+          "trial_hot_us": 1112
+        }
+      ],
+      "stats": {
+        "base_cold_us": {
+          "p50": 593,
+          "p95": 895
+        },
+        "base_hot_us": {
+          "p50": 610,
+          "p95": 808
+        },
+        "faster": 9,
+        "saved_us": {
+          "p50": -18,
+          "p95": 115
+        },
+        "trial_cold_us": {
+          "p50": 611,
+          "p95": 818
+        },
+        "trial_hot_us": {
+          "p50": 633,
+          "p95": 858
+        }
+      }
+    },
+    "implementation": {
+      "artifacts_sha256": "5eb6e3fa6226bc1422ec4efd5bc6494a7fa95cdf7314a4fc49f2b3ac755a0cb9",
+      "hits": [],
+      "lock_sha256": "0a0aad2018c1cb1f8c304003926de97f0f822c45558082b3ef72ba281761f959",
+      "rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "samples": [
+        {
+          "base_cold_us": 75662,
+          "base_hot_us": 78138,
+          "first": "base_cold",
+          "trial_cold_us": 88998,
+          "trial_hot_us": 80349
+        },
+        {
+          "base_cold_us": 37166,
+          "base_hot_us": 39011,
+          "first": "trial_hot",
+          "trial_cold_us": 39280,
+          "trial_hot_us": 43494
+        },
+        {
+          "base_cold_us": 29585,
+          "base_hot_us": 40413,
+          "first": "trial_cold",
+          "trial_cold_us": 31041,
+          "trial_hot_us": 35307
+        },
+        {
+          "base_cold_us": 31875,
+          "base_hot_us": 29594,
+          "first": "base_hot",
+          "trial_cold_us": 31297,
+          "trial_hot_us": 30609
+        },
+        {
+          "base_cold_us": 33337,
+          "base_hot_us": 36821,
+          "first": "base_cold",
+          "trial_cold_us": 34487,
+          "trial_hot_us": 40932
+        },
+        {
+          "base_cold_us": 59054,
+          "base_hot_us": 62622,
+          "first": "trial_hot",
+          "trial_cold_us": 64427,
+          "trial_hot_us": 63948
+        },
+        {
+          "base_cold_us": 36367,
+          "base_hot_us": 34802,
+          "first": "trial_cold",
+          "trial_cold_us": 32916,
+          "trial_hot_us": 39435
+        },
+        {
+          "base_cold_us": 35486,
+          "base_hot_us": 40109,
+          "first": "base_hot",
+          "trial_cold_us": 31247,
+          "trial_hot_us": 33395
+        },
+        {
+          "base_cold_us": 32594,
+          "base_hot_us": 35879,
+          "first": "base_cold",
+          "trial_cold_us": 28265,
+          "trial_hot_us": 32825
+        },
+        {
+          "base_cold_us": 31060,
+          "base_hot_us": 29854,
+          "first": "trial_hot",
+          "trial_cold_us": 29521,
+          "trial_hot_us": 31603
+        },
+        {
+          "base_cold_us": 28119,
+          "base_hot_us": 26564,
+          "first": "trial_cold",
+          "trial_cold_us": 26492,
+          "trial_hot_us": 29161
+        },
+        {
+          "base_cold_us": 28040,
+          "base_hot_us": 28841,
+          "first": "base_hot",
+          "trial_cold_us": 28717,
+          "trial_hot_us": 28237
+        },
+        {
+          "base_cold_us": 26477,
+          "base_hot_us": 26545,
+          "first": "base_cold",
+          "trial_cold_us": 24444,
+          "trial_hot_us": 27441
+        },
+        {
+          "base_cold_us": 31252,
+          "base_hot_us": 31945,
+          "first": "trial_hot",
+          "trial_cold_us": 30587,
+          "trial_hot_us": 32508
+        },
+        {
+          "base_cold_us": 31983,
+          "base_hot_us": 34901,
+          "first": "trial_cold",
+          "trial_cold_us": 38599,
+          "trial_hot_us": 34380
+        },
+        {
+          "base_cold_us": 30417,
+          "base_hot_us": 30798,
+          "first": "base_hot",
+          "trial_cold_us": 29865,
+          "trial_hot_us": 34063
+        },
+        {
+          "base_cold_us": 31726,
+          "base_hot_us": 33142,
+          "first": "base_cold",
+          "trial_cold_us": 36108,
+          "trial_hot_us": 35598
+        },
+        {
+          "base_cold_us": 33156,
+          "base_hot_us": 35399,
+          "first": "trial_hot",
+          "trial_cold_us": 32133,
+          "trial_hot_us": 33509
+        },
+        {
+          "base_cold_us": 37109,
+          "base_hot_us": 36520,
+          "first": "trial_cold",
+          "trial_cold_us": 31296,
+          "trial_hot_us": 40474
+        },
+        {
+          "base_cold_us": 46756,
+          "base_hot_us": 40989,
+          "first": "base_hot",
+          "trial_cold_us": 49416,
+          "trial_hot_us": 48178
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 31983,
+          "p95": 59054
+        },
+        "base_hot_us": {
+          "p50": 34901,
+          "p95": 62622
+        },
+        "faster": 6,
+        "saved_us": {
+          "p50": -1749,
+          "p95": 5106
+        },
+        "trial_cold_us": {
+          "p50": 31296,
+          "p95": 64427
+        },
+        "trial_hot_us": {
+          "p50": 34063,
+          "p95": 63948
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [],
+      "trial_rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "unit_keys": {
+        "@root": "2ba56563fe7455ef8f3e394982de16c129a2db91b33959f7e564caaea5a043f3",
+        "high": "a2f31ecb4ec959fcef678a8db508ffaa48f9b995fc18a7f4dc5094e576257f79",
+        "low": "bff5d10d81ec1345867015c1535403316ea1d74cac1c85f9222dd7a1865c8477"
+      }
+    },
+    "initial": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "hits": [],
+      "lock_sha256": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "samples": [
+        {
+          "base_cold_us": 103986,
+          "base_hot_us": 105820,
+          "first": "base_cold",
+          "trial_cold_us": 83094,
+          "trial_hot_us": 100494
+        },
+        {
+          "base_cold_us": 34651,
+          "base_hot_us": 33331,
+          "first": "trial_hot",
+          "trial_cold_us": 37122,
+          "trial_hot_us": 36847
+        },
+        {
+          "base_cold_us": 38714,
+          "base_hot_us": 37062,
+          "first": "trial_cold",
+          "trial_cold_us": 35538,
+          "trial_hot_us": 42207
+        },
+        {
+          "base_cold_us": 30473,
+          "base_hot_us": 34603,
+          "first": "base_hot",
+          "trial_cold_us": 32866,
+          "trial_hot_us": 32481
+        },
+        {
+          "base_cold_us": 31789,
+          "base_hot_us": 30863,
+          "first": "base_cold",
+          "trial_cold_us": 29914,
+          "trial_hot_us": 35159
+        },
+        {
+          "base_cold_us": 33881,
+          "base_hot_us": 32231,
+          "first": "trial_hot",
+          "trial_cold_us": 32131,
+          "trial_hot_us": 38880
+        },
+        {
+          "base_cold_us": 31727,
+          "base_hot_us": 33620,
+          "first": "trial_cold",
+          "trial_cold_us": 46655,
+          "trial_hot_us": 35235
+        },
+        {
+          "base_cold_us": 29377,
+          "base_hot_us": 28432,
+          "first": "base_hot",
+          "trial_cold_us": 31728,
+          "trial_hot_us": 29564
+        },
+        {
+          "base_cold_us": 34426,
+          "base_hot_us": 41000,
+          "first": "base_cold",
+          "trial_cold_us": 32723,
+          "trial_hot_us": 46041
+        },
+        {
+          "base_cold_us": 27154,
+          "base_hot_us": 33161,
+          "first": "trial_hot",
+          "trial_cold_us": 31476,
+          "trial_hot_us": 35741
+        },
+        {
+          "base_cold_us": 29887,
+          "base_hot_us": 30046,
+          "first": "trial_cold",
+          "trial_cold_us": 27957,
+          "trial_hot_us": 29493
+        },
+        {
+          "base_cold_us": 27056,
+          "base_hot_us": 28377,
+          "first": "base_hot",
+          "trial_cold_us": 26308,
+          "trial_hot_us": 31067
+        },
+        {
+          "base_cold_us": 25577,
+          "base_hot_us": 29558,
+          "first": "base_cold",
+          "trial_cold_us": 26639,
+          "trial_hot_us": 27643
+        },
+        {
+          "base_cold_us": 30907,
+          "base_hot_us": 29590,
+          "first": "trial_hot",
+          "trial_cold_us": 27634,
+          "trial_hot_us": 29209
+        },
+        {
+          "base_cold_us": 30684,
+          "base_hot_us": 34040,
+          "first": "trial_cold",
+          "trial_cold_us": 32423,
+          "trial_hot_us": 33090
+        },
+        {
+          "base_cold_us": 31589,
+          "base_hot_us": 37616,
+          "first": "base_hot",
+          "trial_cold_us": 31130,
+          "trial_hot_us": 33617
+        },
+        {
+          "base_cold_us": 35733,
+          "base_hot_us": 32137,
+          "first": "base_cold",
+          "trial_cold_us": 30736,
+          "trial_hot_us": 36439
+        },
+        {
+          "base_cold_us": 34104,
+          "base_hot_us": 34344,
+          "first": "trial_hot",
+          "trial_cold_us": 35669,
+          "trial_hot_us": 35829
+        },
+        {
+          "base_cold_us": 30557,
+          "base_hot_us": 36560,
+          "first": "trial_cold",
+          "trial_cold_us": 32631,
+          "trial_hot_us": 34391
+        },
+        {
+          "base_cold_us": 34299,
+          "base_hot_us": 33920,
+          "first": "base_hot",
+          "trial_cold_us": 31052,
+          "trial_hot_us": 35605
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 31589,
+          "p95": 38714
+        },
+        "base_hot_us": {
+          "p50": 33331,
+          "p95": 41000
+        },
+        "faster": 8,
+        "saved_us": {
+          "p50": -1615,
+          "p95": 3999
+        },
+        "trial_cold_us": {
+          "p50": 31728,
+          "p95": 46655
+        },
+        "trial_hot_us": {
+          "p50": 35159,
+          "p95": 46041
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [],
+      "trial_rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "unit_keys": {
+        "@root": "7af2b2ee61c4bfa7cced4c35a3cb7bb03b32021e113553efb0bc586c15e2c06f",
+        "high": "9b61b1cc548ee05950b3bfb5940bb357ff1c44deb4d3686050e8f3370c6a650b",
+        "low": "9c206c2591c47569a2b81b6261f62df434e81bb184638b0f68742a938f108825"
+      }
+    },
+    "interface": {
+      "artifacts_sha256": "346abed308f3f76e105de72efec1029ed46d59b467a8bbc64da24975dd5b8ad0",
+      "hits": [
+        "high"
+      ],
+      "lock_sha256": "51e5f3eb5153ea3377a19a2ffeb6a2b7357629164f7388e0934f3c6d2b6f7633",
+      "rebuilt": [
+        "@root",
+        "low"
+      ],
+      "samples": [
+        {
+          "base_cold_us": 66671,
+          "base_hot_us": 76546,
+          "first": "trial_cold",
+          "trial_cold_us": 77836,
+          "trial_hot_us": 74116
+        },
+        {
+          "base_cold_us": 29943,
+          "base_hot_us": 31490,
+          "first": "base_hot",
+          "trial_cold_us": 33490,
+          "trial_hot_us": 33870
+        },
+        {
+          "base_cold_us": 36044,
+          "base_hot_us": 28662,
+          "first": "base_cold",
+          "trial_cold_us": 29197,
+          "trial_hot_us": 30127
+        },
+        {
+          "base_cold_us": 31469,
+          "base_hot_us": 29968,
+          "first": "trial_hot",
+          "trial_cold_us": 29055,
+          "trial_hot_us": 27978
+        },
+        {
+          "base_cold_us": 31008,
+          "base_hot_us": 32051,
+          "first": "trial_cold",
+          "trial_cold_us": 33473,
+          "trial_hot_us": 29497
+        },
+        {
+          "base_cold_us": 39988,
+          "base_hot_us": 31155,
+          "first": "base_hot",
+          "trial_cold_us": 31211,
+          "trial_hot_us": 28780
+        },
+        {
+          "base_cold_us": 31005,
+          "base_hot_us": 40246,
+          "first": "base_cold",
+          "trial_cold_us": 32573,
+          "trial_hot_us": 33319
+        },
+        {
+          "base_cold_us": 30219,
+          "base_hot_us": 31236,
+          "first": "trial_hot",
+          "trial_cold_us": 37010,
+          "trial_hot_us": 31745
+        },
+        {
+          "base_cold_us": 27892,
+          "base_hot_us": 29848,
+          "first": "trial_cold",
+          "trial_cold_us": 30412,
+          "trial_hot_us": 29640
+        },
+        {
+          "base_cold_us": 27181,
+          "base_hot_us": 31696,
+          "first": "base_hot",
+          "trial_cold_us": 28242,
+          "trial_hot_us": 29125
+        },
+        {
+          "base_cold_us": 28857,
+          "base_hot_us": 26233,
+          "first": "base_cold",
+          "trial_cold_us": 28402,
+          "trial_hot_us": 25950
+        },
+        {
+          "base_cold_us": 27473,
+          "base_hot_us": 26318,
+          "first": "trial_hot",
+          "trial_cold_us": 29531,
+          "trial_hot_us": 30919
+        },
+        {
+          "base_cold_us": 29058,
+          "base_hot_us": 25011,
+          "first": "trial_cold",
+          "trial_cold_us": 26570,
+          "trial_hot_us": 25035
+        },
+        {
+          "base_cold_us": 26325,
+          "base_hot_us": 26055,
+          "first": "base_hot",
+          "trial_cold_us": 26740,
+          "trial_hot_us": 26319
+        },
+        {
+          "base_cold_us": 35385,
+          "base_hot_us": 36292,
+          "first": "base_cold",
+          "trial_cold_us": 37923,
+          "trial_hot_us": 35304
+        },
+        {
+          "base_cold_us": 29158,
+          "base_hot_us": 27501,
+          "first": "trial_hot",
+          "trial_cold_us": 29716,
+          "trial_hot_us": 29602
+        },
+        {
+          "base_cold_us": 28993,
+          "base_hot_us": 29260,
+          "first": "trial_cold",
+          "trial_cold_us": 28011,
+          "trial_hot_us": 30055
+        },
+        {
+          "base_cold_us": 38875,
+          "base_hot_us": 34364,
+          "first": "base_hot",
+          "trial_cold_us": 32523,
+          "trial_hot_us": 31251
+        },
+        {
+          "base_cold_us": 31573,
+          "base_hot_us": 29705,
+          "first": "base_cold",
+          "trial_cold_us": 31624,
+          "trial_hot_us": 32880
+        },
+        {
+          "base_cold_us": 33698,
+          "base_hot_us": 31399,
+          "first": "trial_hot",
+          "trial_cold_us": 32113,
+          "trial_hot_us": 31767
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "38e9b7d355a05e2deedcd1fb1540348c7cf62418af96170d5f6836121b33c14a"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 30219,
+          "p95": 39988
+        },
+        "base_hot_us": {
+          "p50": 29968,
+          "p95": 40246
+        },
+        "faster": 10,
+        "saved_us": {
+          "p50": -24,
+          "p95": 3113
+        },
+        "trial_cold_us": {
+          "p50": 30412,
+          "p95": 37923
+        },
+        "trial_hot_us": {
+          "p50": 30055,
+          "p95": 35304
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [
+        "high"
+      ],
+      "trial_rebuilt": [
+        "@root",
+        "low"
+      ],
+      "unit_keys": {
+        "@root": "0981f6203c7c1bd4e2072578bb470d31bfd3ad68b97c01b771ef751de2e90a12",
+        "high": "9b61b1cc548ee05950b3bfb5940bb357ff1c44deb4d3686050e8f3370c6a650b",
+        "low": "30325a4ba1507bb4f159b6cc9af38356e395636e2fda77f508d19e1a92977f87"
+      }
+    },
+    "missing": {
+      "code": "E_IMPORT",
+      "lock_sha256": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "samples": [
+        {
+          "base_cold_us": 3368,
+          "base_hot_us": 4452,
+          "first": "trial_cold",
+          "trial_cold_us": 4782,
+          "trial_hot_us": 3629
+        },
+        {
+          "base_cold_us": 4575,
+          "base_hot_us": 3960,
+          "first": "base_hot",
+          "trial_cold_us": 4524,
+          "trial_hot_us": 5027
+        },
+        {
+          "base_cold_us": 4660,
+          "base_hot_us": 4620,
+          "first": "base_cold",
+          "trial_cold_us": 4483,
+          "trial_hot_us": 4070
+        },
+        {
+          "base_cold_us": 3412,
+          "base_hot_us": 3429,
+          "first": "trial_hot",
+          "trial_cold_us": 3938,
+          "trial_hot_us": 3952
+        },
+        {
+          "base_cold_us": 3412,
+          "base_hot_us": 4020,
+          "first": "trial_cold",
+          "trial_cold_us": 4355,
+          "trial_hot_us": 3690
+        },
+        {
+          "base_cold_us": 3305,
+          "base_hot_us": 3994,
+          "first": "base_hot",
+          "trial_cold_us": 3258,
+          "trial_hot_us": 3292
+        },
+        {
+          "base_cold_us": 3530,
+          "base_hot_us": 3268,
+          "first": "base_cold",
+          "trial_cold_us": 3165,
+          "trial_hot_us": 3294
+        },
+        {
+          "base_cold_us": 4621,
+          "base_hot_us": 4370,
+          "first": "trial_hot",
+          "trial_cold_us": 5009,
+          "trial_hot_us": 5030
+        },
+        {
+          "base_cold_us": 4296,
+          "base_hot_us": 3592,
+          "first": "trial_cold",
+          "trial_cold_us": 3698,
+          "trial_hot_us": 3305
+        },
+        {
+          "base_cold_us": 3608,
+          "base_hot_us": 4525,
+          "first": "base_hot",
+          "trial_cold_us": 3465,
+          "trial_hot_us": 3234
+        },
+        {
+          "base_cold_us": 3651,
+          "base_hot_us": 3786,
+          "first": "base_cold",
+          "trial_cold_us": 4780,
+          "trial_hot_us": 3736
+        },
+        {
+          "base_cold_us": 3015,
+          "base_hot_us": 3089,
+          "first": "trial_hot",
+          "trial_cold_us": 3166,
+          "trial_hot_us": 2913
+        },
+        {
+          "base_cold_us": 2952,
+          "base_hot_us": 3567,
+          "first": "trial_cold",
+          "trial_cold_us": 3467,
+          "trial_hot_us": 3059
+        },
+        {
+          "base_cold_us": 4541,
+          "base_hot_us": 4267,
+          "first": "base_hot",
+          "trial_cold_us": 3530,
+          "trial_hot_us": 3219
+        },
+        {
+          "base_cold_us": 3580,
+          "base_hot_us": 3231,
+          "first": "base_cold",
+          "trial_cold_us": 3352,
+          "trial_hot_us": 3319
+        },
+        {
+          "base_cold_us": 4914,
+          "base_hot_us": 4637,
+          "first": "trial_hot",
+          "trial_cold_us": 4892,
+          "trial_hot_us": 5905
+        },
+        {
+          "base_cold_us": 3349,
+          "base_hot_us": 3412,
+          "first": "trial_cold",
+          "trial_cold_us": 3827,
+          "trial_hot_us": 3319
+        },
+        {
+          "base_cold_us": 4218,
+          "base_hot_us": 3929,
+          "first": "base_hot",
+          "trial_cold_us": 3904,
+          "trial_hot_us": 4270
+        },
+        {
+          "base_cold_us": 4076,
+          "base_hot_us": 3652,
+          "first": "base_cold",
+          "trial_cold_us": 3673,
+          "trial_hot_us": 3727
+        },
+        {
+          "base_cold_us": 4947,
+          "base_hot_us": 5607,
+          "first": "trial_hot",
+          "trial_cold_us": 4744,
+          "trial_hot_us": 5374
+        }
+      ],
+      "stats": {
+        "base_cold_us": {
+          "p50": 3608,
+          "p95": 4914
+        },
+        "base_hot_us": {
+          "p50": 3929,
+          "p95": 4637
+        },
+        "faster": 12,
+        "saved_us": {
+          "p50": 93,
+          "p95": 1048
+        },
+        "trial_cold_us": {
+          "p50": 3827,
+          "p95": 4892
+        },
+        "trial_hot_us": {
+          "p50": 3629,
+          "p95": 5374
+        }
+      }
+    },
+    "private": {
+      "artifacts_sha256": "a61f7c07dc9e2749fe1709f4d002ae404e9624168bae563de3c1be6b1eb789a3",
+      "hits": [],
+      "lock_sha256": "638fca07e86890789fbcf1dbe7b9f6e85c90490423483f6d08e364d04aff0dc6",
+      "rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "samples": [
+        {
+          "base_cold_us": 71379,
+          "base_hot_us": 70110,
+          "first": "trial_cold",
+          "trial_cold_us": 77172,
+          "trial_hot_us": 75601
+        },
+        {
+          "base_cold_us": 37528,
+          "base_hot_us": 34676,
+          "first": "base_hot",
+          "trial_cold_us": 36750,
+          "trial_hot_us": 38951
+        },
+        {
+          "base_cold_us": 31078,
+          "base_hot_us": 30175,
+          "first": "base_cold",
+          "trial_cold_us": 30654,
+          "trial_hot_us": 31744
+        },
+        {
+          "base_cold_us": 27535,
+          "base_hot_us": 31081,
+          "first": "trial_hot",
+          "trial_cold_us": 29268,
+          "trial_hot_us": 30082
+        },
+        {
+          "base_cold_us": 34604,
+          "base_hot_us": 44747,
+          "first": "trial_cold",
+          "trial_cold_us": 34567,
+          "trial_hot_us": 37239
+        },
+        {
+          "base_cold_us": 31627,
+          "base_hot_us": 30306,
+          "first": "base_hot",
+          "trial_cold_us": 29945,
+          "trial_hot_us": 35601
+        },
+        {
+          "base_cold_us": 29088,
+          "base_hot_us": 32847,
+          "first": "base_cold",
+          "trial_cold_us": 32820,
+          "trial_hot_us": 35462
+        },
+        {
+          "base_cold_us": 33346,
+          "base_hot_us": 32309,
+          "first": "trial_hot",
+          "trial_cold_us": 29313,
+          "trial_hot_us": 31572
+        },
+        {
+          "base_cold_us": 27207,
+          "base_hot_us": 31239,
+          "first": "trial_cold",
+          "trial_cold_us": 29327,
+          "trial_hot_us": 29045
+        },
+        {
+          "base_cold_us": 29450,
+          "base_hot_us": 28033,
+          "first": "base_hot",
+          "trial_cold_us": 28183,
+          "trial_hot_us": 30894
+        },
+        {
+          "base_cold_us": 30585,
+          "base_hot_us": 29356,
+          "first": "base_cold",
+          "trial_cold_us": 27769,
+          "trial_hot_us": 27475
+        },
+        {
+          "base_cold_us": 29231,
+          "base_hot_us": 28729,
+          "first": "trial_hot",
+          "trial_cold_us": 27030,
+          "trial_hot_us": 31140
+        },
+        {
+          "base_cold_us": 26941,
+          "base_hot_us": 27183,
+          "first": "trial_cold",
+          "trial_cold_us": 27507,
+          "trial_hot_us": 27649
+        },
+        {
+          "base_cold_us": 30260,
+          "base_hot_us": 28561,
+          "first": "base_hot",
+          "trial_cold_us": 27062,
+          "trial_hot_us": 29988
+        },
+        {
+          "base_cold_us": 34833,
+          "base_hot_us": 33759,
+          "first": "base_cold",
+          "trial_cold_us": 31543,
+          "trial_hot_us": 34632
+        },
+        {
+          "base_cold_us": 34739,
+          "base_hot_us": 33172,
+          "first": "trial_hot",
+          "trial_cold_us": 32607,
+          "trial_hot_us": 32875
+        },
+        {
+          "base_cold_us": 32816,
+          "base_hot_us": 35710,
+          "first": "trial_cold",
+          "trial_cold_us": 33771,
+          "trial_hot_us": 38232
+        },
+        {
+          "base_cold_us": 37694,
+          "base_hot_us": 35983,
+          "first": "base_hot",
+          "trial_cold_us": 33806,
+          "trial_hot_us": 35712
+        },
+        {
+          "base_cold_us": 34051,
+          "base_hot_us": 34098,
+          "first": "base_cold",
+          "trial_cold_us": 32982,
+          "trial_hot_us": 35551
+        },
+        {
+          "base_cold_us": 39300,
+          "base_hot_us": 39723,
+          "first": "trial_hot",
+          "trial_cold_us": 36961,
+          "trial_hot_us": 40830
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 31627,
+          "p95": 39300
+        },
+        "base_hot_us": {
+          "p50": 32309,
+          "p95": 44747
+        },
+        "faster": 7,
+        "saved_us": {
+          "p50": -1427,
+          "p95": 2194
+        },
+        "trial_cold_us": {
+          "p50": 30654,
+          "p95": 36961
+        },
+        "trial_hot_us": {
+          "p50": 32875,
+          "p95": 40830
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [],
+      "trial_rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "unit_keys": {
+        "@root": "704895d7a8589d016320cbb3a4f9afb71f825f76d943e8045332bf8312384fcf",
+        "high": "5bbae2130ff7b03d40ae852dea84300421130cded9894efa335a122460549d19",
+        "low": "5c3c2885a8a3e1d29d254bb5f851d658de69f76883c774dc7af5988bdd729904"
+      }
+    },
+    "restore": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "lock_sha256": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "rebuilt": [],
+      "samples": [
+        {
+          "base_cold_us": 30883,
+          "base_hot_us": 26000,
+          "first": "trial_cold",
+          "trial_cold_us": 31385,
+          "trial_hot_us": 24448
+        },
+        {
+          "base_cold_us": 35840,
+          "base_hot_us": 26719,
+          "first": "base_hot",
+          "trial_cold_us": 37840,
+          "trial_hot_us": 30981
+        },
+        {
+          "base_cold_us": 31000,
+          "base_hot_us": 24877,
+          "first": "base_cold",
+          "trial_cold_us": 30920,
+          "trial_hot_us": 26358
+        },
+        {
+          "base_cold_us": 31204,
+          "base_hot_us": 22846,
+          "first": "trial_hot",
+          "trial_cold_us": 27966,
+          "trial_hot_us": 22106
+        },
+        {
+          "base_cold_us": 36214,
+          "base_hot_us": 22693,
+          "first": "trial_cold",
+          "trial_cold_us": 27242,
+          "trial_hot_us": 21869
+        },
+        {
+          "base_cold_us": 32343,
+          "base_hot_us": 21993,
+          "first": "base_hot",
+          "trial_cold_us": 31422,
+          "trial_hot_us": 36177
+        },
+        {
+          "base_cold_us": 28523,
+          "base_hot_us": 23590,
+          "first": "base_cold",
+          "trial_cold_us": 29324,
+          "trial_hot_us": 23460
+        },
+        {
+          "base_cold_us": 35573,
+          "base_hot_us": 26320,
+          "first": "trial_hot",
+          "trial_cold_us": 41777,
+          "trial_hot_us": 30558
+        },
+        {
+          "base_cold_us": 32090,
+          "base_hot_us": 23350,
+          "first": "trial_cold",
+          "trial_cold_us": 28537,
+          "trial_hot_us": 24191
+        },
+        {
+          "base_cold_us": 27454,
+          "base_hot_us": 21734,
+          "first": "base_hot",
+          "trial_cold_us": 27319,
+          "trial_hot_us": 22224
+        },
+        {
+          "base_cold_us": 27366,
+          "base_hot_us": 20736,
+          "first": "base_cold",
+          "trial_cold_us": 26677,
+          "trial_hot_us": 22436
+        },
+        {
+          "base_cold_us": 26374,
+          "base_hot_us": 22066,
+          "first": "trial_hot",
+          "trial_cold_us": 35245,
+          "trial_hot_us": 23812
+        },
+        {
+          "base_cold_us": 26032,
+          "base_hot_us": 23616,
+          "first": "trial_cold",
+          "trial_cold_us": 27709,
+          "trial_hot_us": 21435
+        },
+        {
+          "base_cold_us": 32839,
+          "base_hot_us": 24614,
+          "first": "base_hot",
+          "trial_cold_us": 32245,
+          "trial_hot_us": 24715
+        },
+        {
+          "base_cold_us": 31215,
+          "base_hot_us": 28491,
+          "first": "base_cold",
+          "trial_cold_us": 36292,
+          "trial_hot_us": 28913
+        },
+        {
+          "base_cold_us": 37789,
+          "base_hot_us": 30203,
+          "first": "trial_hot",
+          "trial_cold_us": 38831,
+          "trial_hot_us": 26549
+        },
+        {
+          "base_cold_us": 35587,
+          "base_hot_us": 29585,
+          "first": "trial_cold",
+          "trial_cold_us": 33569,
+          "trial_hot_us": 28041
+        },
+        {
+          "base_cold_us": 32886,
+          "base_hot_us": 24676,
+          "first": "base_hot",
+          "trial_cold_us": 32246,
+          "trial_hot_us": 26900
+        },
+        {
+          "base_cold_us": 31611,
+          "base_hot_us": 26722,
+          "first": "base_cold",
+          "trial_cold_us": 38408,
+          "trial_hot_us": 25222
+        },
+        {
+          "base_cold_us": 34280,
+          "base_hot_us": 28206,
+          "first": "trial_hot",
+          "trial_cold_us": 42183,
+          "trial_hot_us": 33252
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 31611,
+          "p95": 36214
+        },
+        "base_hot_us": {
+          "p50": 24614,
+          "p95": 29585
+        },
+        "faster": 8,
+        "saved_us": {
+          "p50": -490,
+          "p95": 2181
+        },
+        "trial_cold_us": {
+          "p50": 31422,
+          "p95": 41777
+        },
+        "trial_hot_us": {
+          "p50": 24715,
+          "p95": 33252
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "trial_rebuilt": [],
+      "unit_keys": {
+        "@root": "7af2b2ee61c4bfa7cced4c35a3cb7bb03b32021e113553efb0bc586c15e2c06f",
+        "high": "9b61b1cc548ee05950b3bfb5940bb357ff1c44deb4d3686050e8f3370c6a650b",
+        "low": "9c206c2591c47569a2b81b6261f62df434e81bb184638b0f68742a938f108825"
+      }
+    },
+    "unchanged": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "lock_sha256": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "rebuilt": [],
+      "samples": [
+        {
+          "base_cold_us": 80908,
+          "base_hot_us": 54867,
+          "first": "trial_hot",
+          "trial_cold_us": 76179,
+          "trial_hot_us": 72342
+        },
+        {
+          "base_cold_us": 31279,
+          "base_hot_us": 24818,
+          "first": "trial_cold",
+          "trial_cold_us": 35266,
+          "trial_hot_us": 23964
+        },
+        {
+          "base_cold_us": 43148,
+          "base_hot_us": 28611,
+          "first": "base_hot",
+          "trial_cold_us": 41317,
+          "trial_hot_us": 29336
+        },
+        {
+          "base_cold_us": 32907,
+          "base_hot_us": 25396,
+          "first": "base_cold",
+          "trial_cold_us": 31451,
+          "trial_hot_us": 22761
+        },
+        {
+          "base_cold_us": 27742,
+          "base_hot_us": 23610,
+          "first": "trial_hot",
+          "trial_cold_us": 32699,
+          "trial_hot_us": 23575
+        },
+        {
+          "base_cold_us": 28895,
+          "base_hot_us": 25372,
+          "first": "trial_cold",
+          "trial_cold_us": 29387,
+          "trial_hot_us": 25272
+        },
+        {
+          "base_cold_us": 32003,
+          "base_hot_us": 25399,
+          "first": "base_hot",
+          "trial_cold_us": 35811,
+          "trial_hot_us": 23739
+        },
+        {
+          "base_cold_us": 27265,
+          "base_hot_us": 24702,
+          "first": "base_cold",
+          "trial_cold_us": 30896,
+          "trial_hot_us": 23638
+        },
+        {
+          "base_cold_us": 30513,
+          "base_hot_us": 24289,
+          "first": "trial_hot",
+          "trial_cold_us": 34491,
+          "trial_hot_us": 27407
+        },
+        {
+          "base_cold_us": 29388,
+          "base_hot_us": 24336,
+          "first": "trial_cold",
+          "trial_cold_us": 31410,
+          "trial_hot_us": 22638
+        },
+        {
+          "base_cold_us": 26027,
+          "base_hot_us": 23555,
+          "first": "base_hot",
+          "trial_cold_us": 25799,
+          "trial_hot_us": 21067
+        },
+        {
+          "base_cold_us": 26307,
+          "base_hot_us": 20505,
+          "first": "base_cold",
+          "trial_cold_us": 26411,
+          "trial_hot_us": 22134
+        },
+        {
+          "base_cold_us": 25859,
+          "base_hot_us": 20257,
+          "first": "trial_hot",
+          "trial_cold_us": 25809,
+          "trial_hot_us": 20702
+        },
+        {
+          "base_cold_us": 29180,
+          "base_hot_us": 22719,
+          "first": "trial_cold",
+          "trial_cold_us": 28839,
+          "trial_hot_us": 22315
+        },
+        {
+          "base_cold_us": 35967,
+          "base_hot_us": 26023,
+          "first": "base_hot",
+          "trial_cold_us": 36223,
+          "trial_hot_us": 33031
+        },
+        {
+          "base_cold_us": 34189,
+          "base_hot_us": 27632,
+          "first": "base_cold",
+          "trial_cold_us": 33306,
+          "trial_hot_us": 28354
+        },
+        {
+          "base_cold_us": 32468,
+          "base_hot_us": 23426,
+          "first": "trial_hot",
+          "trial_cold_us": 29511,
+          "trial_hot_us": 21997
+        },
+        {
+          "base_cold_us": 32585,
+          "base_hot_us": 29282,
+          "first": "trial_cold",
+          "trial_cold_us": 33294,
+          "trial_hot_us": 26348
+        },
+        {
+          "base_cold_us": 33129,
+          "base_hot_us": 25339,
+          "first": "base_hot",
+          "trial_cold_us": 32255,
+          "trial_hot_us": 25297
+        },
+        {
+          "base_cold_us": 33436,
+          "base_hot_us": 24367,
+          "first": "base_cold",
+          "trial_cold_us": 32508,
+          "trial_hot_us": 27967
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 31279,
+          "p95": 43148
+        },
+        "base_hot_us": {
+          "p50": 24702,
+          "p95": 29282
+        },
+        "faster": 12,
+        "saved_us": {
+          "p50": 42,
+          "p95": 2635
+        },
+        "trial_cold_us": {
+          "p50": 32255,
+          "p95": 41317
+        },
+        "trial_hot_us": {
+          "p50": 23739,
+          "p95": 33031
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "trial_rebuilt": [],
+      "unit_keys": {
+        "@root": "7af2b2ee61c4bfa7cced4c35a3cb7bb03b32021e113553efb0bc586c15e2c06f",
+        "high": "9b61b1cc548ee05950b3bfb5940bb357ff1c44deb4d3686050e8f3370c6a650b",
+        "low": "9c206c2591c47569a2b81b6261f62df434e81bb184638b0f68742a938f108825"
+      }
+    },
+    "undo_implementation": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "lock_sha256": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "rebuilt": [],
+      "samples": [
+        {
+          "base_cold_us": 87979,
+          "base_hot_us": 59093,
+          "first": "trial_hot",
+          "trial_cold_us": 81074,
+          "trial_hot_us": 70887
+        },
+        {
+          "base_cold_us": 35842,
+          "base_hot_us": 28012,
+          "first": "trial_cold",
+          "trial_cold_us": 34472,
+          "trial_hot_us": 27965
+        },
+        {
+          "base_cold_us": 33779,
+          "base_hot_us": 27790,
+          "first": "base_hot",
+          "trial_cold_us": 32356,
+          "trial_hot_us": 25524
+        },
+        {
+          "base_cold_us": 29753,
+          "base_hot_us": 24259,
+          "first": "base_cold",
+          "trial_cold_us": 27789,
+          "trial_hot_us": 23233
+        },
+        {
+          "base_cold_us": 34820,
+          "base_hot_us": 24562,
+          "first": "trial_hot",
+          "trial_cold_us": 36911,
+          "trial_hot_us": 29482
+        },
+        {
+          "base_cold_us": 44689,
+          "base_hot_us": 80892,
+          "first": "trial_cold",
+          "trial_cold_us": 61407,
+          "trial_hot_us": 56200
+        },
+        {
+          "base_cold_us": 29274,
+          "base_hot_us": 24163,
+          "first": "base_hot",
+          "trial_cold_us": 29207,
+          "trial_hot_us": 22671
+        },
+        {
+          "base_cold_us": 32167,
+          "base_hot_us": 23094,
+          "first": "base_cold",
+          "trial_cold_us": 29312,
+          "trial_hot_us": 24202
+        },
+        {
+          "base_cold_us": 31755,
+          "base_hot_us": 23191,
+          "first": "trial_hot",
+          "trial_cold_us": 27396,
+          "trial_hot_us": 21290
+        },
+        {
+          "base_cold_us": 26765,
+          "base_hot_us": 22848,
+          "first": "trial_cold",
+          "trial_cold_us": 27153,
+          "trial_hot_us": 20893
+        },
+        {
+          "base_cold_us": 26098,
+          "base_hot_us": 21942,
+          "first": "base_hot",
+          "trial_cold_us": 26778,
+          "trial_hot_us": 22159
+        },
+        {
+          "base_cold_us": 26331,
+          "base_hot_us": 22010,
+          "first": "base_cold",
+          "trial_cold_us": 27713,
+          "trial_hot_us": 20219
+        },
+        {
+          "base_cold_us": 26324,
+          "base_hot_us": 22086,
+          "first": "trial_hot",
+          "trial_cold_us": 28138,
+          "trial_hot_us": 19516
+        },
+        {
+          "base_cold_us": 27952,
+          "base_hot_us": 20646,
+          "first": "trial_cold",
+          "trial_cold_us": 29047,
+          "trial_hot_us": 22124
+        },
+        {
+          "base_cold_us": 32940,
+          "base_hot_us": 25444,
+          "first": "base_hot",
+          "trial_cold_us": 33166,
+          "trial_hot_us": 25427
+        },
+        {
+          "base_cold_us": 29264,
+          "base_hot_us": 22979,
+          "first": "base_cold",
+          "trial_cold_us": 28945,
+          "trial_hot_us": 23860
+        },
+        {
+          "base_cold_us": 34527,
+          "base_hot_us": 25319,
+          "first": "trial_hot",
+          "trial_cold_us": 34168,
+          "trial_hot_us": 25969
+        },
+        {
+          "base_cold_us": 35610,
+          "base_hot_us": 24900,
+          "first": "trial_cold",
+          "trial_cold_us": 33273,
+          "trial_hot_us": 26400
+        },
+        {
+          "base_cold_us": 37415,
+          "base_hot_us": 32037,
+          "first": "base_hot",
+          "trial_cold_us": 37826,
+          "trial_hot_us": 28189
+        },
+        {
+          "base_cold_us": 41621,
+          "base_hot_us": 34226,
+          "first": "base_cold",
+          "trial_cold_us": 41169,
+          "trial_hot_us": 41181
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 32167,
+          "p95": 44689
+        },
+        "base_hot_us": {
+          "p50": 24259,
+          "p95": 59093
+        },
+        "faster": 11,
+        "saved_us": {
+          "p50": 17,
+          "p95": 3848
+        },
+        "trial_cold_us": {
+          "p50": 29312,
+          "p95": 61407
+        },
+        "trial_hot_us": {
+          "p50": 24202,
+          "p95": 56200
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "trial_rebuilt": [],
+      "unit_keys": {
+        "@root": "7af2b2ee61c4bfa7cced4c35a3cb7bb03b32021e113553efb0bc586c15e2c06f",
+        "high": "9b61b1cc548ee05950b3bfb5940bb357ff1c44deb4d3686050e8f3370c6a650b",
+        "low": "9c206c2591c47569a2b81b6261f62df434e81bb184638b0f68742a938f108825"
+      }
+    },
+    "undo_interface": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "lock_sha256": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "rebuilt": [],
+      "samples": [
+        {
+          "base_cold_us": 67819,
+          "base_hot_us": 55010,
+          "first": "base_hot",
+          "trial_cold_us": 81378,
+          "trial_hot_us": 71800
+        },
+        {
+          "base_cold_us": 33687,
+          "base_hot_us": 29081,
+          "first": "base_cold",
+          "trial_cold_us": 40312,
+          "trial_hot_us": 29634
+        },
+        {
+          "base_cold_us": 28272,
+          "base_hot_us": 22980,
+          "first": "trial_hot",
+          "trial_cold_us": 31147,
+          "trial_hot_us": 22894
+        },
+        {
+          "base_cold_us": 28472,
+          "base_hot_us": 23596,
+          "first": "trial_cold",
+          "trial_cold_us": 29535,
+          "trial_hot_us": 23657
+        },
+        {
+          "base_cold_us": 32648,
+          "base_hot_us": 28676,
+          "first": "base_hot",
+          "trial_cold_us": 36394,
+          "trial_hot_us": 29567
+        },
+        {
+          "base_cold_us": 31811,
+          "base_hot_us": 27062,
+          "first": "base_cold",
+          "trial_cold_us": 35842,
+          "trial_hot_us": 23931
+        },
+        {
+          "base_cold_us": 70927,
+          "base_hot_us": 27568,
+          "first": "trial_hot",
+          "trial_cold_us": 36515,
+          "trial_hot_us": 24158
+        },
+        {
+          "base_cold_us": 75002,
+          "base_hot_us": 24892,
+          "first": "trial_cold",
+          "trial_cold_us": 31594,
+          "trial_hot_us": 29365
+        },
+        {
+          "base_cold_us": 28359,
+          "base_hot_us": 23081,
+          "first": "base_hot",
+          "trial_cold_us": 41117,
+          "trial_hot_us": 26214
+        },
+        {
+          "base_cold_us": 31022,
+          "base_hot_us": 24374,
+          "first": "base_cold",
+          "trial_cold_us": 28649,
+          "trial_hot_us": 23788
+        },
+        {
+          "base_cold_us": 28822,
+          "base_hot_us": 20032,
+          "first": "trial_hot",
+          "trial_cold_us": 28578,
+          "trial_hot_us": 22196
+        },
+        {
+          "base_cold_us": 30996,
+          "base_hot_us": 25793,
+          "first": "trial_cold",
+          "trial_cold_us": 27740,
+          "trial_hot_us": 22859
+        },
+        {
+          "base_cold_us": 24653,
+          "base_hot_us": 20641,
+          "first": "base_hot",
+          "trial_cold_us": 24487,
+          "trial_hot_us": 19855
+        },
+        {
+          "base_cold_us": 26010,
+          "base_hot_us": 22387,
+          "first": "base_cold",
+          "trial_cold_us": 28914,
+          "trial_hot_us": 21060
+        },
+        {
+          "base_cold_us": 39908,
+          "base_hot_us": 37151,
+          "first": "trial_hot",
+          "trial_cold_us": 42184,
+          "trial_hot_us": 30813
+        },
+        {
+          "base_cold_us": 29348,
+          "base_hot_us": 21943,
+          "first": "trial_cold",
+          "trial_cold_us": 27214,
+          "trial_hot_us": 24505
+        },
+        {
+          "base_cold_us": 32776,
+          "base_hot_us": 22117,
+          "first": "base_hot",
+          "trial_cold_us": 32246,
+          "trial_hot_us": 23800
+        },
+        {
+          "base_cold_us": 32184,
+          "base_hot_us": 27382,
+          "first": "base_cold",
+          "trial_cold_us": 37143,
+          "trial_hot_us": 26092
+        },
+        {
+          "base_cold_us": 31765,
+          "base_hot_us": 25103,
+          "first": "trial_hot",
+          "trial_cold_us": 29884,
+          "trial_hot_us": 25753
+        },
+        {
+          "base_cold_us": 34303,
+          "base_hot_us": 28614,
+          "first": "trial_cold",
+          "trial_cold_us": 34013,
+          "trial_hot_us": 27565
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 31765,
+          "p95": 70927
+        },
+        "base_hot_us": {
+          "p50": 24892,
+          "p95": 37151
+        },
+        "faster": 10,
+        "saved_us": {
+          "p50": -61,
+          "p95": 3410
+        },
+        "trial_cold_us": {
+          "p50": 31594,
+          "p95": 42184
+        },
+        "trial_hot_us": {
+          "p50": 24158,
+          "p95": 30813
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "trial_rebuilt": [],
+      "unit_keys": {
+        "@root": "7af2b2ee61c4bfa7cced4c35a3cb7bb03b32021e113553efb0bc586c15e2c06f",
+        "high": "9b61b1cc548ee05950b3bfb5940bb357ff1c44deb4d3686050e8f3370c6a650b",
+        "low": "9c206c2591c47569a2b81b6261f62df434e81bb184638b0f68742a938f108825"
+      }
+    },
+    "undo_private": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "lock_sha256": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "rebuilt": [],
+      "samples": [
+        {
+          "base_cold_us": 78292,
+          "base_hot_us": 61781,
+          "first": "base_hot",
+          "trial_cold_us": 79193,
+          "trial_hot_us": 57508
+        },
+        {
+          "base_cold_us": 39067,
+          "base_hot_us": 26651,
+          "first": "base_cold",
+          "trial_cold_us": 35802,
+          "trial_hot_us": 28741
+        },
+        {
+          "base_cold_us": 30192,
+          "base_hot_us": 24737,
+          "first": "trial_hot",
+          "trial_cold_us": 28950,
+          "trial_hot_us": 24585
+        },
+        {
+          "base_cold_us": 26475,
+          "base_hot_us": 21789,
+          "first": "trial_cold",
+          "trial_cold_us": 27309,
+          "trial_hot_us": 22472
+        },
+        {
+          "base_cold_us": 32301,
+          "base_hot_us": 25296,
+          "first": "base_hot",
+          "trial_cold_us": 31633,
+          "trial_hot_us": 26558
+        },
+        {
+          "base_cold_us": 30860,
+          "base_hot_us": 24059,
+          "first": "base_cold",
+          "trial_cold_us": 27161,
+          "trial_hot_us": 25720
+        },
+        {
+          "base_cold_us": 31702,
+          "base_hot_us": 26063,
+          "first": "trial_hot",
+          "trial_cold_us": 29752,
+          "trial_hot_us": 24869
+        },
+        {
+          "base_cold_us": 75434,
+          "base_hot_us": 27355,
+          "first": "trial_cold",
+          "trial_cold_us": 31425,
+          "trial_hot_us": 25516
+        },
+        {
+          "base_cold_us": 28290,
+          "base_hot_us": 21164,
+          "first": "base_hot",
+          "trial_cold_us": 34130,
+          "trial_hot_us": 23453
+        },
+        {
+          "base_cold_us": 26529,
+          "base_hot_us": 20778,
+          "first": "base_cold",
+          "trial_cold_us": 28073,
+          "trial_hot_us": 22533
+        },
+        {
+          "base_cold_us": 30880,
+          "base_hot_us": 20170,
+          "first": "trial_hot",
+          "trial_cold_us": 27924,
+          "trial_hot_us": 19889
+        },
+        {
+          "base_cold_us": 28362,
+          "base_hot_us": 21791,
+          "first": "trial_cold",
+          "trial_cold_us": 27162,
+          "trial_hot_us": 21407
+        },
+        {
+          "base_cold_us": 26837,
+          "base_hot_us": 20325,
+          "first": "base_hot",
+          "trial_cold_us": 25761,
+          "trial_hot_us": 20901
+        },
+        {
+          "base_cold_us": 28138,
+          "base_hot_us": 22538,
+          "first": "base_cold",
+          "trial_cold_us": 28586,
+          "trial_hot_us": 24378
+        },
+        {
+          "base_cold_us": 37162,
+          "base_hot_us": 24826,
+          "first": "trial_hot",
+          "trial_cold_us": 31578,
+          "trial_hot_us": 23906
+        },
+        {
+          "base_cold_us": 46232,
+          "base_hot_us": 23306,
+          "first": "trial_cold",
+          "trial_cold_us": 30334,
+          "trial_hot_us": 27698
+        },
+        {
+          "base_cold_us": 33260,
+          "base_hot_us": 25715,
+          "first": "base_hot",
+          "trial_cold_us": 36769,
+          "trial_hot_us": 27426
+        },
+        {
+          "base_cold_us": 35345,
+          "base_hot_us": 30239,
+          "first": "base_cold",
+          "trial_cold_us": 37315,
+          "trial_hot_us": 28466
+        },
+        {
+          "base_cold_us": 32125,
+          "base_hot_us": 24485,
+          "first": "trial_hot",
+          "trial_cold_us": 30941,
+          "trial_hot_us": 22978
+        },
+        {
+          "base_cold_us": 38774,
+          "base_hot_us": 33312,
+          "first": "trial_cold",
+          "trial_cold_us": 39876,
+          "trial_hot_us": 29025
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 31702,
+          "p95": 75434
+        },
+        "base_hot_us": {
+          "p50": 24485,
+          "p95": 33312
+        },
+        "faster": 10,
+        "saved_us": {
+          "p50": -576,
+          "p95": 4273
+        },
+        "trial_cold_us": {
+          "p50": 30334,
+          "p95": 39876
+        },
+        "trial_hot_us": {
+          "p50": 24585,
+          "p95": 29025
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "trial_rebuilt": [],
+      "unit_keys": {
+        "@root": "7af2b2ee61c4bfa7cced4c35a3cb7bb03b32021e113553efb0bc586c15e2c06f",
+        "high": "9b61b1cc548ee05950b3bfb5940bb357ff1c44deb4d3686050e8f3370c6a650b",
+        "low": "9c206c2591c47569a2b81b6261f62df434e81bb184638b0f68742a938f108825"
+      }
+    },
+    "undo_unused": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "lock_sha256": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "rebuilt": [],
+      "samples": [
+        {
+          "base_cold_us": 30158,
+          "base_hot_us": 26896,
+          "first": "trial_hot",
+          "trial_cold_us": 31425,
+          "trial_hot_us": 23156
+        },
+        {
+          "base_cold_us": 31201,
+          "base_hot_us": 24854,
+          "first": "trial_cold",
+          "trial_cold_us": 30098,
+          "trial_hot_us": 24644
+        },
+        {
+          "base_cold_us": 30717,
+          "base_hot_us": 24453,
+          "first": "base_hot",
+          "trial_cold_us": 34212,
+          "trial_hot_us": 26553
+        },
+        {
+          "base_cold_us": 29654,
+          "base_hot_us": 22356,
+          "first": "base_cold",
+          "trial_cold_us": 32001,
+          "trial_hot_us": 22720
+        },
+        {
+          "base_cold_us": 32284,
+          "base_hot_us": 26082,
+          "first": "trial_hot",
+          "trial_cold_us": 38937,
+          "trial_hot_us": 25183
+        },
+        {
+          "base_cold_us": 29847,
+          "base_hot_us": 29156,
+          "first": "trial_cold",
+          "trial_cold_us": 28253,
+          "trial_hot_us": 22554
+        },
+        {
+          "base_cold_us": 30896,
+          "base_hot_us": 23179,
+          "first": "base_hot",
+          "trial_cold_us": 33440,
+          "trial_hot_us": 23150
+        },
+        {
+          "base_cold_us": 32202,
+          "base_hot_us": 26003,
+          "first": "base_cold",
+          "trial_cold_us": 36875,
+          "trial_hot_us": 35553
+        },
+        {
+          "base_cold_us": 31618,
+          "base_hot_us": 26724,
+          "first": "trial_hot",
+          "trial_cold_us": 32603,
+          "trial_hot_us": 25565
+        },
+        {
+          "base_cold_us": 34691,
+          "base_hot_us": 26779,
+          "first": "trial_cold",
+          "trial_cold_us": 41249,
+          "trial_hot_us": 26166
+        },
+        {
+          "base_cold_us": 30828,
+          "base_hot_us": 22421,
+          "first": "base_hot",
+          "trial_cold_us": 32354,
+          "trial_hot_us": 24671
+        },
+        {
+          "base_cold_us": 26710,
+          "base_hot_us": 19669,
+          "first": "base_cold",
+          "trial_cold_us": 26458,
+          "trial_hot_us": 19872
+        },
+        {
+          "base_cold_us": 25395,
+          "base_hot_us": 21818,
+          "first": "trial_hot",
+          "trial_cold_us": 29087,
+          "trial_hot_us": 21220
+        },
+        {
+          "base_cold_us": 30611,
+          "base_hot_us": 23444,
+          "first": "trial_cold",
+          "trial_cold_us": 30121,
+          "trial_hot_us": 23291
+        },
+        {
+          "base_cold_us": 27681,
+          "base_hot_us": 22024,
+          "first": "base_hot",
+          "trial_cold_us": 28880,
+          "trial_hot_us": 23763
+        },
+        {
+          "base_cold_us": 34386,
+          "base_hot_us": 25844,
+          "first": "base_cold",
+          "trial_cold_us": 39646,
+          "trial_hot_us": 26131
+        },
+        {
+          "base_cold_us": 36688,
+          "base_hot_us": 23415,
+          "first": "trial_hot",
+          "trial_cold_us": 32962,
+          "trial_hot_us": 24340
+        },
+        {
+          "base_cold_us": 35996,
+          "base_hot_us": 25403,
+          "first": "trial_cold",
+          "trial_cold_us": 37522,
+          "trial_hot_us": 28933
+        },
+        {
+          "base_cold_us": 31956,
+          "base_hot_us": 24351,
+          "first": "base_hot",
+          "trial_cold_us": 34525,
+          "trial_hot_us": 26429
+        },
+        {
+          "base_cold_us": 40886,
+          "base_hot_us": 36400,
+          "first": "base_cold",
+          "trial_cold_us": 45546,
+          "trial_hot_us": 32347
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 30896,
+          "p95": 36688
+        },
+        "base_hot_us": {
+          "p50": 24453,
+          "p95": 29156
+        },
+        "faster": 10,
+        "saved_us": {
+          "p50": -203,
+          "p95": 4053
+        },
+        "trial_cold_us": {
+          "p50": 32603,
+          "p95": 41249
+        },
+        "trial_hot_us": {
+          "p50": 24644,
+          "p95": 32347
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "trial_rebuilt": [],
+      "unit_keys": {
+        "@root": "7af2b2ee61c4bfa7cced4c35a3cb7bb03b32021e113553efb0bc586c15e2c06f",
+        "high": "9b61b1cc548ee05950b3bfb5940bb357ff1c44deb4d3686050e8f3370c6a650b",
+        "low": "9c206c2591c47569a2b81b6261f62df434e81bb184638b0f68742a938f108825"
+      }
+    },
+    "unused": {
+      "artifacts_sha256": "22a5717e936f4fe95c0ae56590549f164056a37a5dddde8d7886c465ecff0f3c",
+      "hits": [],
+      "lock_sha256": "ef52aa8516924e4fe36a42aecee1d1ab38b3a2d38ff3e96fe1b1f4421158a45c",
+      "rebuilt": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "samples": [
+        {
+          "base_cold_us": 83203,
+          "base_hot_us": 78381,
+          "first": "base_cold",
+          "trial_cold_us": 33873,
+          "trial_hot_us": 88962
+        },
+        {
+          "base_cold_us": 35500,
+          "base_hot_us": 33669,
+          "first": "trial_hot",
+          "trial_cold_us": 38385,
+          "trial_hot_us": 31148
+        },
+        {
+          "base_cold_us": 40866,
+          "base_hot_us": 34407,
+          "first": "trial_cold",
+          "trial_cold_us": 32371,
+          "trial_hot_us": 26645
+        },
+        {
+          "base_cold_us": 28215,
+          "base_hot_us": 29597,
+          "first": "base_hot",
+          "trial_cold_us": 28462,
+          "trial_hot_us": 25704
+        },
+        {
+          "base_cold_us": 31642,
+          "base_hot_us": 33225,
+          "first": "base_cold",
+          "trial_cold_us": 33075,
+          "trial_hot_us": 37251
+        },
+        {
+          "base_cold_us": 27863,
+          "base_hot_us": 30776,
+          "first": "trial_hot",
+          "trial_cold_us": 30435,
+          "trial_hot_us": 24888
+        },
+        {
+          "base_cold_us": 28618,
+          "base_hot_us": 35183,
+          "first": "trial_cold",
+          "trial_cold_us": 30349,
+          "trial_hot_us": 34539
+        },
+        {
+          "base_cold_us": 30896,
+          "base_hot_us": 31963,
+          "first": "base_hot",
+          "trial_cold_us": 29409,
+          "trial_hot_us": 25490
+        },
+        {
+          "base_cold_us": 31182,
+          "base_hot_us": 32025,
+          "first": "base_cold",
+          "trial_cold_us": 31123,
+          "trial_hot_us": 27441
+        },
+        {
+          "base_cold_us": 36664,
+          "base_hot_us": 32780,
+          "first": "trial_hot",
+          "trial_cold_us": 30486,
+          "trial_hot_us": 23768
+        },
+        {
+          "base_cold_us": 27013,
+          "base_hot_us": 25988,
+          "first": "trial_cold",
+          "trial_cold_us": 26766,
+          "trial_hot_us": 23618
+        },
+        {
+          "base_cold_us": 27550,
+          "base_hot_us": 28722,
+          "first": "base_hot",
+          "trial_cold_us": 27656,
+          "trial_hot_us": 25086
+        },
+        {
+          "base_cold_us": 26123,
+          "base_hot_us": 28185,
+          "first": "base_cold",
+          "trial_cold_us": 27939,
+          "trial_hot_us": 23985
+        },
+        {
+          "base_cold_us": 28864,
+          "base_hot_us": 29829,
+          "first": "trial_hot",
+          "trial_cold_us": 27365,
+          "trial_hot_us": 26162
+        },
+        {
+          "base_cold_us": 31390,
+          "base_hot_us": 30909,
+          "first": "trial_cold",
+          "trial_cold_us": 32020,
+          "trial_hot_us": 27001
+        },
+        {
+          "base_cold_us": 34874,
+          "base_hot_us": 37076,
+          "first": "base_hot",
+          "trial_cold_us": 34683,
+          "trial_hot_us": 35359
+        },
+        {
+          "base_cold_us": 33737,
+          "base_hot_us": 34438,
+          "first": "base_cold",
+          "trial_cold_us": 32669,
+          "trial_hot_us": 29201
+        },
+        {
+          "base_cold_us": 37641,
+          "base_hot_us": 38111,
+          "first": "trial_hot",
+          "trial_cold_us": 38316,
+          "trial_hot_us": 33791
+        },
+        {
+          "base_cold_us": 33611,
+          "base_hot_us": 34069,
+          "first": "trial_cold",
+          "trial_cold_us": 31898,
+          "trial_hot_us": 29062
+        },
+        {
+          "base_cold_us": 42570,
+          "base_hot_us": 41942,
+          "first": "base_hot",
+          "trial_cold_us": 40029,
+          "trial_hot_us": 32710
+        }
+      ],
+      "signature_sha256": {
+        "@root": "a4fd66cdeda00270f5e5dd6aa944e44689f2547915246ae5edebb31abc2568c1",
+        "high": "081ec6fa2b047aaeb1fd164976e4a95d6a7488020baaeb89cd0b46664100484a",
+        "low": "43004e3a43a440bb3371da05c84b87427cb99353a13c4a1e184d6cc421d17fc3"
+      },
+      "stats": {
+        "base_cold_us": {
+          "p50": 31390,
+          "p95": 42570
+        },
+        "base_hot_us": {
+          "p50": 32780,
+          "p95": 41942
+        },
+        "faster": 18,
+        "saved_us": {
+          "p50": 3908,
+          "p95": 9012
+        },
+        "trial_cold_us": {
+          "p50": 31123,
+          "p95": 38385
+        },
+        "trial_hot_us": {
+          "p50": 27001,
+          "p95": 37251
+        }
+      },
+      "trace_sha256": "47a5720d581ee25f3fb35bc7f4528e2531ba8244b3a295e2850b0e47acc7c37c",
+      "trial_hits": [
+        "@root",
+        "high",
+        "low"
+      ],
+      "trial_rebuilt": [],
+      "unit_keys": {
+        "@root": "392582929444083cf6cfd4ae7da3ffe69158c7e357f20ce1def97165c53e6dc7",
+        "high": "447b7b07bee077b339c851035aefd42a7df6d4d0ff77bfce6f78e7ce005cf482",
+        "low": "2e5f51381bb2dbd89b7e38290a83ee74ed43277206aa5139b66c50a73db63037"
+      }
+    },
+    "wrong_vectors": {
+      "code": "E_MISMATCH",
+      "event": {
+        "actual": 30,
+        "expected": 29,
+        "index": 4,
+        "inputs": {
+          "clk": 1,
+          "lhs": 2,
+          "rhs": 3
+        },
+        "kind": "event",
+        "phase": "after",
+        "signal": "sum"
+      },
+      "lock_sha256": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "samples": [
+        {
+          "base_cold_us": 29192,
+          "base_hot_us": 28891,
+          "first": "base_cold",
+          "trial_cold_us": 29237,
+          "trial_hot_us": 28508
+        },
+        {
+          "base_cold_us": 28149,
+          "base_hot_us": 29017,
+          "first": "trial_hot",
+          "trial_cold_us": 28018,
+          "trial_hot_us": 30752
+        },
+        {
+          "base_cold_us": 27480,
+          "base_hot_us": 30988,
+          "first": "trial_cold",
+          "trial_cold_us": 29939,
+          "trial_hot_us": 29713
+        },
+        {
+          "base_cold_us": 24425,
+          "base_hot_us": 26743,
+          "first": "base_hot",
+          "trial_cold_us": 25729,
+          "trial_hot_us": 25394
+        },
+        {
+          "base_cold_us": 23460,
+          "base_hot_us": 27280,
+          "first": "base_cold",
+          "trial_cold_us": 28915,
+          "trial_hot_us": 27371
+        },
+        {
+          "base_cold_us": 25945,
+          "base_hot_us": 24261,
+          "first": "trial_hot",
+          "trial_cold_us": 24177,
+          "trial_hot_us": 24705
+        },
+        {
+          "base_cold_us": 28189,
+          "base_hot_us": 32595,
+          "first": "trial_cold",
+          "trial_cold_us": 26971,
+          "trial_hot_us": 31811
+        },
+        {
+          "base_cold_us": 34853,
+          "base_hot_us": 35239,
+          "first": "base_hot",
+          "trial_cold_us": 29067,
+          "trial_hot_us": 31589
+        },
+        {
+          "base_cold_us": 24247,
+          "base_hot_us": 26033,
+          "first": "base_cold",
+          "trial_cold_us": 23486,
+          "trial_hot_us": 27031
+        },
+        {
+          "base_cold_us": 25487,
+          "base_hot_us": 28138,
+          "first": "trial_hot",
+          "trial_cold_us": 27092,
+          "trial_hot_us": 27784
+        },
+        {
+          "base_cold_us": 23401,
+          "base_hot_us": 24255,
+          "first": "trial_cold",
+          "trial_cold_us": 25350,
+          "trial_hot_us": 23685
+        },
+        {
+          "base_cold_us": 21545,
+          "base_hot_us": 22196,
+          "first": "base_hot",
+          "trial_cold_us": 22732,
+          "trial_hot_us": 23417
+        },
+        {
+          "base_cold_us": 23200,
+          "base_hot_us": 24140,
+          "first": "base_cold",
+          "trial_cold_us": 23238,
+          "trial_hot_us": 22426
+        },
+        {
+          "base_cold_us": 23658,
+          "base_hot_us": 25380,
+          "first": "trial_hot",
+          "trial_cold_us": 23807,
+          "trial_hot_us": 24377
+        },
+        {
+          "base_cold_us": 26983,
+          "base_hot_us": 25704,
+          "first": "trial_cold",
+          "trial_cold_us": 26364,
+          "trial_hot_us": 27642
+        },
+        {
+          "base_cold_us": 32061,
+          "base_hot_us": 33065,
+          "first": "base_hot",
+          "trial_cold_us": 29214,
+          "trial_hot_us": 32566
+        },
+        {
+          "base_cold_us": 27173,
+          "base_hot_us": 25460,
+          "first": "base_cold",
+          "trial_cold_us": 25585,
+          "trial_hot_us": 28445
+        },
+        {
+          "base_cold_us": 29821,
+          "base_hot_us": 28321,
+          "first": "trial_hot",
+          "trial_cold_us": 29987,
+          "trial_hot_us": 35757
+        },
+        {
+          "base_cold_us": 28149,
+          "base_hot_us": 26904,
+          "first": "trial_cold",
+          "trial_cold_us": 29538,
+          "trial_hot_us": 29843
+        },
+        {
+          "base_cold_us": 39395,
+          "base_hot_us": 48223,
+          "first": "base_hot",
+          "trial_cold_us": 48425,
+          "trial_hot_us": 43173
+        }
+      ],
+      "stats": {
+        "base_cold_us": {
+          "p50": 26983,
+          "p95": 34853
+        },
+        "base_hot_us": {
+          "p50": 26904,
+          "p95": 35239
+        },
+        "faster": 11,
+        "saved_us": {
+          "p50": 354,
+          "p95": 3650
+        },
+        "trial_cold_us": {
+          "p50": 26971,
+          "p95": 29987
+        },
+        "trial_hot_us": {
+          "p50": 27784,
+          "p95": 35757
+        }
+      }
+    }
+  },
+  "totals": {
+    "base_cold_us": {
+      "p50": 434250,
+      "p95": 518295
+    },
+    "base_hot_us": {
+      "p50": 393043,
+      "p95": 473670
+    },
+    "faster": 8,
+    "hits": 19,
+    "rebuilt": 17,
+    "saved_us": {
+      "p50": -3181,
+      "p95": 10888
+    },
+    "trial_cold_us": {
+      "p50": 428139,
+      "p95": 521174
+    },
+    "trial_hits": 22,
+    "trial_hot_us": {
+      "p50": 389661,
+      "p95": 479539
+    },
+    "trial_rebuilt": 14
+  }
+}

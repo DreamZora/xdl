@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from xdl_tools.project import build, ProjectError
 from xdl_tools.project import reuse
-from .__main__ import ALL, FIXTURE, cache_files, change
+from .__main__ import ALL, FIXTURE, REPO, STEPS, cache_files, change
 
 COMPILER = Path(os.getenv("XDL_COMPILER", "target/release/xdl")).resolve()
 BUILDER = importlib.import_module("xdl_tools.project.build")
@@ -142,6 +142,49 @@ class ReuseTests(unittest.TestCase):
             hint.write_bytes(clean)
         artifact.unlink()
         self.expect_rebuilt(["low"])
+
+    def test_real_compile_calls_including_failures(self):
+        for enabled in (False, True):
+            cache = self.cache.parent / f"count-{enabled}"
+            with patch.object(reuse, "_standalone", wraps=reuse._standalone) as checks:
+                for name, misses, code in STEPS:
+                    if name != "initial":
+                        change(self.root, name)
+                    with patch.object(BUILDER, "_compile", wraps=BUILDER._compile) as calls:
+                        try:
+                            build(self.manifest, COMPILER, events=True, cache=cache,
+                                  write_lock=True, reuse_unused=enabled)
+                        except ProjectError as exc:
+                            self.assertEqual(exc.code, code)
+                        else:
+                            self.assertIsNone(code)
+                    expected = ALL if name == "wrong_vectors" else (misses or [])
+                    if enabled and name == "unused":
+                        expected = []
+                    self.assertEqual(sorted(c.args[0].name for c in calls.call_args_list), expected, name)
+                self.assertEqual(checks.call_count, int(enabled))
+
+    def test_path_import_and_rom_inputs(self):
+        rom = REPO / "examples/storage"
+        self.manifest.write_text(
+            'version=1\ntop="Rom"\nsource="Rom.xdl"\n[images]\nCODE="rom.hex"\n'
+            '[tests]\nread="rom.jsonl"\n')
+        (self.root / "Rom.xdl").write_text(
+            'import Bits from "Bits.xdl"\n' + (rom / "rom.xdl").read_text())
+        (self.root / "Bits.xdl").write_text('library Bits { export Spare from "lib/Spare.xdl" }\n')
+        image, vectors = self.root / "rom.hex", self.root / "rom.jsonl"
+        shutil.copyfile(rom / image.name, image)
+        shutil.copyfile(rom / vectors.name, vectors)
+        self.expect_rebuilt(["@root"])
+        change(self.root, "unused")
+        self.expect_rebuilt([])
+        image.write_text(image.read_text().replace("0a", "0b"))
+        self.expect_failure("E_LOCK", locked=True)
+        self.expect_failure("E_MISMATCH")
+        vectors.write_text(vectors.read_text().replace('"q":10', '"q":11'))
+        self.expect_rebuilt(["@root"])
+        self.manifest.write_text(self.manifest.read_text().replace("rom.hex", "lib/Spare.xdl"))
+        self.expect_failure("E_IMAGE")
 
     def test_move_and_restore(self):
         self.root = self.root.rename(self.root.with_name("new workspace"))
