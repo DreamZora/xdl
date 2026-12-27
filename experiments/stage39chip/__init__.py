@@ -50,8 +50,8 @@ def compare(text, case, flip=False):
     require(list(lines) == [f"END {step}"], "extra or missing sample")
     require(first and first["step"] == (175 if flip else 261) and first["phase"] == "S",
             "missing or misplaced first error")
-    return dict(sha256=sha256(text.encode()).hexdigest(), compared_to=reference,
-                differences=differences, first=first)
+    return dict(sha256=sha256(text.encode()).hexdigest(), cycles=step, observations=2*step-1,
+                negative_control=dict(compared_to=reference, differences=differences, first=first))
 
 
 def prepare(work, case):
