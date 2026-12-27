@@ -9,7 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{json, value::RawValue, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, BufRead, Write};
-use std::path::PathBuf;
+use std::path::{Component, Path, PathBuf};
 use std::process::ExitCode;
 use xdl::{project::Project, Error, Span};
 
@@ -55,8 +55,22 @@ fn path<'de, D: Deserializer<'de>>(d: D) -> Result<Option<String>, D::Error> {
     String::deserialize(d).map(Some)
 }
 
+// Match the lexical paths used by import resolution. std::path::absolute
+// preserves ".." on Unix and a new editor buffer may not exist on disk.
+fn overlay_key(path: &Path) -> PathBuf {
+    debug_assert!(path.is_absolute());
+    let mut key = PathBuf::new();
+    for part in path.components() {
+        if part == Component::ParentDir {
+            key.pop();
+        } else {
+            key.push(part);
+        }
+    }
+    key
+}
+
 // Decode as a map without silently accepting duplicate editor buffers.
-// PathBuf compares components, so "./" does not create a second key.
 fn overlays<'de, D: Deserializer<'de>>(
     d: D,
 ) -> Result<Option<BTreeMap<PathBuf, String>>, D::Error> {
@@ -72,8 +86,10 @@ fn overlays<'de, D: Deserializer<'de>>(
         fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
             let mut paths = BTreeMap::new();
             while let Some((name, text)) = map.next_entry::<String, String>()? {
-                let path = PathBuf::from(&name);
-                if !path.is_absolute() || name.contains('\0') || paths.insert(path, text).is_some()
+                let path = Path::new(&name);
+                if !path.is_absolute()
+                    || name.contains('\0')
+                    || paths.insert(overlay_key(path), text).is_some()
                 {
                     return Err(A::Error::custom(format!(
                         "invalid or repeated overlay path {name:?}"
@@ -389,7 +405,7 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
             if matches!(kind, Input::Source | Input::Import(..)) {
                 if let Some(buffers) = &req.overlays {
                     let path = std::path::absolute(name).map_err(io_error)?;
-                    if let Some(buffer) = buffers.get(&path) {
+                    if let Some(buffer) = buffers.get(&overlay_key(&path)) {
                         return Ok(buffer.clone());
                     }
                 }
