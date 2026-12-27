@@ -73,3 +73,19 @@ class ScriptTests(unittest.TestCase):
             for n, phase, pin, required, injected in first(fast).values():
                 self.assertEqual(vectors[n-1][2 if phase == "before" else 1][pin], required)
                 self.assertNotEqual(required, injected)
+
+    def test_address_balance(self):
+        for fast in (False, True):
+            pending = accepted = completed = cancelled = overlaps = 0
+            for pins, _, before in rows(fast):
+                if pins["rst"]:
+                    cancelled += pending
+                    pending = 0
+                elif before["hready"]:
+                    completed += pending
+                    offer = int(pins["htrans"] != 0)
+                    overlaps += pending * offer
+                    pending = offer
+                    accepted += offer
+            self.assertEqual((accepted, completed, cancelled, pending), (135, 132, 3, 0))
+            self.assertEqual(overlaps, 36)
