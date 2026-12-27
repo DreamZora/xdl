@@ -1,4 +1,5 @@
 //! Resolve constants and checked hardware expressions before exporting any RTL.
+mod channels;
 mod clocks;
 mod expr;
 mod instances;
@@ -244,6 +245,7 @@ impl Builder {
             }
         }
         self.levels(m)?;
+        let mut channels = channels::Ports::collect(self, m)?;
         let mut memories = memory::Ports::collect(self, m)?;
         // Only ownership is visible ahead of a let. Preserve normal declaration
         // order inside the block while diagnosing crossings in either order.
@@ -262,26 +264,9 @@ impl Builder {
                 }
             }
         }
+        self.prepare_instances(m, path, children)?;
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
-            // Instance outputs are visible throughout their block. Plain
-            // lets remain lexical and are checked in declaration order.
-            for binding in &block.bindings {
-                if let Binding::Instance(call) = binding {
-                    if let Some((_, child)) = children.get(&call.name.text) {
-                        self.declare(&call.name)?;
-                        for out in &child.signals {
-                            if matches!(out.role, Role::Output { .. }) {
-                                let name = Name {
-                                    text: format!("{}.{}", call.name.text, out.name),
-                                    at: call.name.at,
-                                };
-                                self.signal(&name, out.ty, Role::InstanceOutput)?;
-                            }
-                        }
-                    }
-                }
-            }
             for binding in &block.bindings {
                 match binding {
                     Binding::Let(name, expr) => {
@@ -326,6 +311,9 @@ impl Builder {
                 memories.write(self, write)?;
             }
             memories.finish_block(&mut self.design, block)?;
+            for endpoint in &block.endpoints {
+                channels.bind(self, endpoint)?;
+            }
             for (name, expr) in &block.next {
                 self.assign(name, expr, true)?;
             }
@@ -333,6 +321,7 @@ impl Builder {
                 self.assign(name, expr, false)?;
             }
         }
+        channels.finish(self)?;
         if !self.pending.is_empty() {
             return Err(Error::new(
                 m.blocks.last().map_or(m.end, |b| b.end),
@@ -409,7 +398,9 @@ impl Builder {
         {
             return Err(Error::new(at, "E_RESET", "reset used as data"));
         }
-        self.check_owner(s, at)?;
-        Ok(self.node(at, s.ty, Op::Ref(name.to_owned())))
+        self.check_domain(name, s.domain.as_deref(), at)?;
+        // Channel fields have source aliases (link.ready) distinct from
+        // their local graph names (link$ready) and from instance outputs.
+        Ok(self.node(at, s.ty, Op::Ref(s.name.clone())))
     }
 }
