@@ -7,23 +7,23 @@ module Fabric(
 ) {
     sync rising(clk) reset high(rst) {
         inst pair = Merge(clk = clk, rst = rst,
-            left_valid = bit_at(offers, 0), left_data = a,
-            right_valid = bit_at(offers, 1), right_data = b,
+            left_valid = @offers0, left_data = a,
+            right_valid = @offers1, right_data = b,
             {{pair}})
-        let local = slice(core.packet, 11, 10) == 0
+        let local = @destination == 0
         inst core = Merge(clk = clk, rst = rst,
             {{core}},
-            right_valid = bit_at(offers, 2), right_data = c,
+            right_valid = @offers2, right_data = c,
             ready = local ? zero.space : transit.space)
         inst zero = Slot(clk = clk, rst = rst, offer = core.active & local,
-            data = core.packet, ready = bit_at(ready, 0))
+            data = core.packet, ready = @ready0)
         let east = bit_at(transit.packet, 11)
         inst transit = Slot(clk = clk, rst = rst, offer = core.active & !local,
             data = core.packet, ready = east ? two.space : one.space)
         inst one = Slot(clk = clk, rst = rst, offer = transit.active & !east,
-            data = transit.packet, ready = bit_at(ready, 1))
+            data = transit.packet, ready = @ready1)
         inst two = Slot(clk = clk, rst = rst, offer = transit.active & east,
-            data = transit.packet, ready = bit_at(ready, 2))
+            data = transit.packet, ready = @ready2)
         drive present = cat(two.active, cat(one.active, zero.active))
         drive item0 = zero.packet
         drive item1 = one.packet

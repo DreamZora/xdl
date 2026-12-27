@@ -69,6 +69,12 @@ def intent(top):
         pin("pair.ready", 1, "core.take_left")
         pin("core.left_valid", 1, "pair.active")
         pin("core.left_data", 12, "pair.packet")
+        pin("pair.left_valid", 1, ["bit_at", 0, "offers"])
+        pin("pair.right_valid", 1, ["bit_at", 1, "offers"])
+        pin("core.right_valid", 1, ["bit_at", 2, "offers"])
+        for i, slot in enumerate(("zero", "one", "two")):
+            pin(slot + ".ready", 1, ["bit_at", i, "ready"])
+        checks["Fabric.local"] = ["bind", 1, ["==", ["slice", 11, 10, "core.packet"], 0]]
     elif top == "Mac2":
         pin("second.act", 8, "first.act_out")
         pin("second.psum", 32, "first.sum_out")

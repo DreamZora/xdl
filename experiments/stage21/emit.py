@@ -2,6 +2,8 @@
 import argparse
 from pathlib import Path
 
+from xdl_tools.topology import Layout
+
 from .groups import End, Link, Shape, expand, render
 
 HERE = Path(__file__).resolve().parent
@@ -43,8 +45,15 @@ LINKS = {
 }
 
 
-def template(top):
-    return (HERE / "templates" / (top + ".xdl.in")).read_text()
+def template(top, *, order="lsb"):
+    text = (HERE / "templates" / (top + ".xdl.in")).read_text()
+    if top == "Fabric":
+        bits = Layout((1, 2), first=order)
+        for name in ("offers", "ready"):
+            for i, (row, col) in enumerate(((0, 0), (1, 0), (1, 1))):
+                text = text.replace(f"@{name}{i}", bits.at(name, row, col))
+        text = text.replace("@destination", Layout((1,), width=2, offset=10).at("core.packet", 0, 0))
+    return text
 
 
 if __name__ == "__main__":
