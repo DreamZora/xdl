@@ -1,0 +1,170 @@
+// Each batch reserves up to two read slots. No writes before both reads
+// succeed, no new batch before all responses from this one are drained.
+module DmaPair[IDS: pos = 2](
+    in clk: clock, in rst: bit,
+    in start: bit, in ack: bit, in src: uint[32], in dst: uint[32], in length: uint[32],
+    out busy: bit, out done: bit, out error: bit, out irq: bit,
+
+    out awvalid: bit, in awready: bit, out awid: bit, out awaddr: uint[32],
+    out awlen: uint[8], out awsize: uint[3], out awburst: uint[2],
+    out wvalid: bit, in wready: bit, out wdata: uint[32], out wstrb: uint[4], out wlast: bit,
+    in bvalid: bit, out bready: bit, in bid: bit, in bresp: uint[2],
+
+    out arvalid: bit, in arready: bit, out arid: bit, out araddr: uint[32],
+    out arlen: uint[8], out arsize: uint[3], out arburst: uint[2],
+    in rvalid: bit, out rready: bit, in rid: bit, in rdata: uint[32],
+    in rresp: uint[2], in rlast: bit
+) where IDS <= 2 {
+    const MULTI = IDS - 1
+    const IDLE = 0
+    const READING = 1
+    const WRITING = 2
+
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[2] = IDLE
+        reg passed: bit = 0
+        reg failed: bit = 0
+        reg fault: bit = 0
+        reg source: uint[32] = 0
+        reg destination: uint[32] = 0
+        reg remaining: uint[32] = 0
+
+        reg ar0: bit = 0
+        reg ar1: bit = 0
+        reg r0: bit = 0
+        reg r1: bit = 0
+        reg index0: uint[2] = 0
+        reg index1: uint[2] = 0
+        reg a0: uint[32] = 0
+        reg a1: uint[32] = 0
+        reg a2: uint[32] = 0
+        reg a3: uint[32] = 0
+        reg b0: uint[32] = 0
+        reg b1: uint[32] = 0
+        reg b2: uint[32] = 0
+        reg b3: uint[32] = 0
+
+        reg aw0: bit = 0
+        reg aw1: bit = 0
+        reg w0: bit = 0
+        reg w1: bit = 0
+        reg beat: uint[2] = 0
+        reg reply0: bit = 0
+        reg reply1: bit = 0
+
+        // Only command admission sees the live configuration pins.
+        inst check = DmaPlan(src = src, dst = dst, length = length)
+        let active = phase != IDLE
+        let command = start & !active & !passed & !failed
+        let launch = command & check.legal
+        let reject = command & !check.legal
+
+        inst first = DmaPlan(src = source, dst = destination, length = remaining)
+        let source1 = source +% first.count
+        let destination1 = destination +% first.count
+        let left = remaining -% first.count
+        let pair = left != 0
+        inst second = DmaPlan(src = source1, dst = destination1, length = left)
+        let more = pair & (left != second.count)
+        let len0 = cat(slice(remaining, 5, 0) & 0, first.beats_m1)
+        let len1 = cat(slice(remaining, 5, 0) & 0, second.beats_m1)
+
+        // The first response need not wait for the second AR handshake.
+        let reading = phase == READING
+        let offer_ar = reading & (!ar0 | (pair & !ar1))
+        let take_ar = offer_ar & arready
+        let open0 = ar0 & !r0
+        let open1 = ar1 & !r1
+        let ready_r = reading & (open0 | open1)
+        let take_r = ready_r & rvalid
+        let multi_id = active & MULTI
+        let read0 = take_r & open0 & !rid
+        let read1 = take_r & open1 & (multi_id ? rid : (!rid & r0))
+        let last0 = read0 & (index0 == first.beats_m1)
+        let last1 = read1 & (index1 == second.beats_m1)
+        let end_r = reading & (r0 | last0) & (!pair | r1 | last1)
+        let bad_r = take_r & ((rresp != 0) | !(read0 | read1) | (rlast != (last0 | last1)))
+
+        // AW and W can each lead by the entire batch. W has no ID.
+        let writing = phase == WRITING
+        let offer_aw = writing & (!aw0 | (pair & !aw1))
+        let take_aw = offer_aw & awready
+        let offer_w = writing & (!w0 | (pair & !w1))
+        let take_w = offer_w & wready
+        let last_w = beat == (w0 ? second.beats_m1 : first.beats_m1)
+        let mask = w0 ? second.mask : first.mask
+        let word0 = (beat == 0) ? a0 : (beat == 1) ? a1 : (beat == 2) ? a2 : a3
+        let word1 = (beat == 0) ? b0 : (beat == 1) ? b1 : (beat == 2) ? b2 : b3
+
+        // B is eligible only after that slot's AW and final W have both fired.
+        let pending0 = aw0 & w0 & !reply0
+        let pending1 = aw1 & w1 & !reply1
+        let ready_b = writing & (pending0 | pending1)
+        let take_b = ready_b & bvalid
+        let accept0 = take_b & pending0 & !bid
+        let accept1 = take_b & pending1 & (multi_id ? bid : (!bid & reply0))
+        let end_b = writing & (reply0 | accept0) & (!pair | reply1 | accept1)
+        let bad_b = take_b & ((bresp != 0) | !(accept0 | accept1))
+
+        // Include an error on the final edge before deciding to advance.
+        let problem = fault | bad_r | bad_b
+        let abort = (end_r | end_b) & problem
+        let complete = end_b & !problem & !more
+        let advance = end_b & !problem & more
+        let begin_batch = launch | advance
+        next phase = begin_batch ? READING : (abort | complete) ? IDLE :
+                     end_r ? WRITING : phase
+        next passed = complete | (passed & !ack)
+        next failed = reject | abort | (failed & !ack)
+        next fault = !begin_batch & problem
+        next source = launch ? src : advance ? source1 +% second.count : source
+        next destination = launch ? dst : advance ? destination1 +% second.count : destination
+        next remaining = launch ? length : advance ? left -% second.count : remaining
+
+        next ar0 = !begin_batch & (ar0 | take_ar)
+        next ar1 = !begin_batch & (ar1 | (ar0 & take_ar))
+        next r0 = !begin_batch & (r0 | last0)
+        next r1 = !begin_batch & (r1 | last1)
+        next index0 = begin_batch ? 0 : read0 ? index0 +% 1 : index0
+        next index1 = begin_batch ? 0 : read1 ? index1 +% 1 : index1
+        next a0 = (read0 & (index0 == 0)) ? rdata : a0
+        next a1 = (read0 & (index0 == 1)) ? rdata : a1
+        next a2 = (read0 & (index0 == 2)) ? rdata : a2
+        next a3 = (read0 & (index0 == 3)) ? rdata : a3
+        next b0 = (read1 & (index1 == 0)) ? rdata : b0
+        next b1 = (read1 & (index1 == 1)) ? rdata : b1
+        next b2 = (read1 & (index1 == 2)) ? rdata : b2
+        next b3 = (read1 & (index1 == 3)) ? rdata : b3
+
+        next aw0 = !begin_batch & (aw0 | take_aw)
+        next aw1 = !begin_batch & (aw1 | (aw0 & take_aw))
+        next w0 = !begin_batch & (w0 | (take_w & last_w))
+        next w1 = !begin_batch & (w1 | (w0 & take_w & last_w))
+        next beat = (begin_batch | (take_w & last_w)) ? 0 : take_w ? beat +% 1 : beat
+        next reply0 = !begin_batch & (reply0 | accept0)
+        next reply1 = !begin_batch & (reply1 | accept1)
+
+        drive busy = active
+        drive done = passed
+        drive error = failed
+        drive irq = passed | failed
+        drive arvalid = offer_ar
+        drive arid = offer_ar & ar0 & multi_id
+        drive araddr = offer_ar ? (ar0 ? source1 : source) : 0
+        drive arlen = offer_ar ? (ar0 ? len1 : len0) : 0
+        drive arsize = offer_ar ? 2 : 0
+        drive arburst = offer_ar ? 1 : 0
+        drive rready = ready_r
+        drive awvalid = offer_aw
+        drive awid = offer_aw & aw0 & multi_id
+        drive awaddr = offer_aw ? (aw0 ? destination1 : destination) : 0
+        drive awlen = offer_aw ? (aw0 ? len1 : len0) : 0
+        drive awsize = offer_aw ? 2 : 0
+        drive awburst = offer_aw ? 1 : 0
+        drive wvalid = offer_w
+        drive wdata = offer_w ? (w0 ? word1 : word0) : 0
+        drive wstrb = offer_w ? (last_w ? mask : 15) : 0
+        drive wlast = offer_w & last_w
+        drive bready = ready_b
+    }
+}
