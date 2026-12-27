@@ -29,7 +29,7 @@ class End:
     def resolve(self, shape):
         require(identifier(self.site), shape.name, f"invalid site {self.site!r}")
         fields = shape.forward.keys() | shape.reverse.keys()
-        pins = dict(zip(fields, fields)) if self.pins is None else self.pins
+        pins = {field: field for field in fields} if self.pins is None else self.pins
         require(pins.keys() == fields, self.site, f"missing or extra fields {sorted(pins.keys() ^ fields)}")
         require(all(identifier(pin) for pin in pins.values()), self.site, "expected data pin names")
         require(len(set(pins.values())) == len(fields), self.site, "aliased pins")
@@ -99,8 +99,9 @@ def verify_shape(wires, ir, mapping):
             pin = unit["signature"][direction].get(name)
             require(pin, label, f"missing pin in {direction} of {unit['module']}")
             pos = location(unit, pin["at"])
-            require(pin["type"] == wire.kind and pin["domain"] is not None, label,
-                    f"expected data {wire.kind} at {pos}, got {pin['type']} in {pin['domain']}")
+            role = unit["signals"][name]["port_role"]
+            require(pin["type"] == wire.kind and role == "data", label,
+                    f"expected data {wire.kind} at {pos}, got {role} {pin['type']}")
             positions[direction] = pos
             if direction == "inputs":
                 checks[f"{top}.{ref}"] = ["input", pin["width"], wire.source]

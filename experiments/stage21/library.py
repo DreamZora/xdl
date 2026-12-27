@@ -6,13 +6,12 @@ from xdl_tools.wiring.check import verify
 from ..axi_lite.replay import simulation
 from ..stage7a.runner import invoke
 from ..stage7d.measure import digest
+from .artifacts import FORMATS, emit, ignore_spans
 from .cases import intent
 from .groups import verify_shape
 
 
 def imported(work, compiler, fixture, wires, baseline):
-    from .__main__ import emit, FORMATS, ignore_spans
-
     # Keep both members unchanged. Mul8 is visible only to Mac1 in this library.
     catalog = work / "math.xdl"
     catalog.write_text('library Arithmetic {\n    export Mac1 from "Mac1.xdl"\n'

@@ -11,30 +11,12 @@ from ..axi_lite.replay import simulation
 from ..baselines.runner import check_fault, hardware, project
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
-from ..stage7a.runner import check_hierarchy, invoke, success
+from ..stage7a.runner import check_hierarchy, invoke
 from ..stage7d.measure import digest, version
+from .artifacts import FORMATS, emit, ignore_spans
 from .cases import FIRST, case, intent, noc, tx
 from .emit import HERE, LINKS, template
 from .groups import End, expand, render, verify_shape
-
-FORMATS = ("sv", "v", "rtlil", "gates")
-
-
-def emit(work, command, fmt):
-    args = ["--emit", fmt]
-    if fmt in FORMATS:
-        args.append("--no-source-comments")
-    text = success(invoke(work, command, *args))
-    return text if fmt in FORMATS else json.loads(text)
-
-
-def ignore_spans(obj):
-    if isinstance(obj, dict):
-        return {k: ignore_spans(v) for k, v in obj.items() if k != "at"}
-    if isinstance(obj, list):
-        return [ignore_spans(v) for v in obj]
-    return obj
-
 
 def signature(work, command, spec, bits, wires):
     ir = emit(work, command, "ir")
