@@ -103,17 +103,18 @@ def bus(log, features, weights, expected):
                 first=first, sha256=sha256(out).hexdigest())
 
 
-def check(root):
+def check(root, *, joined=False):
     features, weights = inputs(root)
     expected = conv(features, weights)
     if crc32(expected) != EXPECTED:
         raise ValueError("software result disagrees with the upstream criterion")
     report = dict(sha256=sha256(expected).hexdigest(), crc=f"{EXPECTED:08x}", logs={})
-    for name in ("obs", "fpga"):
+    names = ("obs", "fpga", "joined", "fpga_joined") if joined else ("obs", "fpga")
+    for name in names:
         file = root/(name+".log")
         transfers = bus(file, features, weights, expected)
         pipeline = stages(file, features, weights)
-        if name == "fpga":
+        if name.startswith("fpga"):
             if transfers["mismatches"] or pipeline["first_cacc"] or pipeline["final_mismatches"]:
                 raise ValueError(f"FPGA model disagrees: {transfers} {pipeline}")
         elif ((transfers["crc"], transfers["mismatches"], pipeline["first_cacc"]) !=
@@ -121,6 +122,10 @@ def check(root):
                                      expected=-16851, actual=13979))):
             raise ValueError(f"original failure changed: {transfers} {pipeline}")
         report["logs"][name] = dict(transfers=transfers, stages=pipeline)
+    if joined:
+        for label, updated in (("obs", "joined"), ("fpga", "fpga_joined")):
+            if report["logs"][label] != report["logs"][updated]:
+                raise ValueError(f"replacing blocks changed measurements for {label}")
     return report
 
 
@@ -128,8 +133,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("target/n5"))
     parser.add_argument("--json", type=Path)
+    parser.add_argument("--joined", action="store_true", help="also inspect both XDL substitution runs")
     args = parser.parse_args()
-    result = check(args.root)
+    result = check(args.root, joined=args.joined)
     text = json.dumps(result, sort_keys=True, indent=2)+"\n"
     if args.json:
         args.json.write_text(text)
