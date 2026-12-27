@@ -191,7 +191,7 @@ def trace(profile):
     for n in range(1, 60001):
         board.advance(pins, pre)
         post = board.observe(pins)
-        yield pins, post, pre if n > 1 else None
+        yield pins.copy(), post.copy(), pre if n > 1 else None
         if pre["trap"] and not pre["interrupt"]:
             raise ValueError(f"sample {n}: synchronous trap {pre['pc']:#x}")
         if pre["retire"] and pre["wmask"] and pre["mem_addr"] == firmware.EXIT:
