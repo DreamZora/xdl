@@ -20,6 +20,21 @@ module Align[W: pos = 8](in data: uint[W], in distance: uint[bits(W)],
 }
 ```
 
+## Rust 定宽全积
+
+`umul(a,b)` 将两个输入解释为无符号数，`smul(a,b)` 将两个输入分别按自己的最高位解释为补码。a 与 b 必须是已有宽度的硬件 `uint[A]`、`uint[B]`，A、B 可以不同。两者均返回 `uint[A+B]`，没有隐式状态。补码解释仅用于这次运算，比较和后续表达式仍按结果类型处理。例如，3 位的 7 与 5 位的 2 用 `smul` 得到 8 位的 254，即 −2 的位型。混合符号时先给无符号一侧显式补一个高位零，再用 `smul`。
+
+```xdl
+module Gain(in sample: uint[12], out product: uint[20]) {
+    let gain: uint[8] = 155
+    drive product = smul(sample, gain)
+}
+```
+
+此例系数为 −101。裸常量没有操作数宽度，`smul(sample,155)` 会报错。`*` 仍用于静态求值。两个内置名仍可用作普通标识符。见[四轮证据和目标选择](stage-50.md)以及[结合移位与标准库的完整示例](../examples/word_view/ProductView.xdl)。
+
+Rust 默认特性为 `local-types`、`word-ops` 和 `full-product`。用 `--no-default-features` 对照旧入口，分别加 `--features` 启用子集。旧开关 `experimental-local-types`、`experimental-word-ops` 和 `experimental-product` 仍可用。
+
 ## 从分频 Blink 看差别
 
 以下是[可直接编译的 next 实现](../examples/blink/next.xdl)。模块声明中的两个正整数在展开时求值，端口传输的是电路信号。
