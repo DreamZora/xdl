@@ -16,7 +16,7 @@ def span(line, start, end):
             "end": {"line": line, "character": end}}
 
 
-class Client(unittest.TestCase):
+class LspClient(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory(prefix="编辑 # % ")
         self.addCleanup(directory.cleanup)
@@ -102,6 +102,8 @@ class Client(unittest.TestCase):
     def rejected(self):
         self.assertEqual(self.receive()["method"], "window/logMessage")
 
+
+class Client(LspClient):
     def test_unsaved_utf16_and_versioned_changes(self):
         self.start()
         uri = self.uri
