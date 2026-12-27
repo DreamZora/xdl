@@ -28,11 +28,17 @@ def read_file(path, code):
         raise ProjectError(code, f"{path}: {error}") from error
 
 
+def record_checksum(record):
+    body = {k: v for k, v in record.items() if k != "record_sha256"}
+    return digest(encoded(body))
+
+
 def lock_data(path):
     raw = read_file(path, "E_VENDOR_LOCK")
     try:
         record = json.loads(raw)
-        if (set(record) != {"format", "sources", "sha256"}
+        if (set(record) != {"format", "sources", "sha256", "record_sha256"}
+                or record["record_sha256"] != record_checksum(record)
                 or record["format"] != "xdl-vendor-v1" or encoded(record) != raw
                 or not record["sha256"] or not isinstance(record["sha256"], dict)):
             raise ValueError("invalid lock encoding")
@@ -158,6 +164,7 @@ def vendor(manifest, cache, *, action="offline", ca_file=None):
             fetched.update({f"{name}/{p}": data for p, data in files.items()})
         record = dict(format="xdl-vendor-v1", sources=sources,
                       sha256={p: digest(data) for p, data in fetched.items()})
+        record["record_sha256"] = record_checksum(record)
         if action == "fetch" and record != prior:
             raise ProjectError("E_VENDOR_LOCK", "Git contents differ from vendor.lock")
     contents = blobs(cache, record["sha256"], fetched)

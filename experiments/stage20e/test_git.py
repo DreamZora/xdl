@@ -219,6 +219,34 @@ class GitTest(Fixture):
         self.cli("--write-lock", error="E_LIBRARY", PATH="")
         self.assertFalse(self.cache.exists())
 
+    def test_multiple_sources_share_only_bytes(self):
+        first, _ = repository(self.repo, "sha1")
+        other, _ = repository(self.root / "extra", "sha256")
+        (self.app / "xdl.toml").write_text(PROJECT + '"other.math" = "vendor/extra/math.xdl"\n')
+        for rev in ("f" * 64, other):
+            self.specify(entry(first), entry(rev, remote="../extra", name="extra", key="other.math"))
+            if rev == other:
+                self.assertEqual(self.cli("--write-lock")["files"], 4)
+            else:
+                self.cli("--write-lock", error="E_VENDOR_GIT")
+                self.assertFalse(self.tree.exists() or self.lock.exists() or self.cache.exists())
+        self.assertEqual(len(list(self.cache.iterdir())), 2)
+        twin = self.tree / "extra/impl/Op.xdl"
+        self.assertEqual(twin.read_bytes(), self.op.read_bytes())
+        self.assertFalse(twin.samefile(self.op))
+
+    def test_corrupt_lock_cannot_swap_two_cached_files(self):
+        first, _ = repository(self.repo, "sha1")
+        self.specify(entry(first))
+        self.cli("--write-lock")
+        self.tree.rename(self.root / "old")
+        lock = json.loads(self.lock.read_bytes())
+        checksums = lock["sha256"]
+        checksums["math/impl/Op.xdl"] = checksums["math/math.xdl"]
+        self.lock.write_text(json.dumps(lock, sort_keys=True, indent=2) + "\n")
+        self.cli(error="E_VENDOR_LOCK", PATH="")
+        self.assertFalse(self.tree.exists())
+
     def test_path_and_tree_modes(self):
         first, _ = repository(self.repo, "sha1")
         for path in ("../escaped.xdl", "/bad.xdl", "impl//bad.xdl", "impl\\bad.xdl", ".git/a.xdl",
