@@ -1,0 +1,525 @@
+{
+  "cases": [
+    {
+      "bits": 4096,
+      "boundary": {
+        "bad_enable": "expected W 264 aaaa 0737 001 001, observed W 264 aaa9 0737 001 001",
+        "bad_init": "cells.0.2 INITVAL_15[229] row 173 data bit 11",
+        "examples": {
+          "0001": "M 0001 0001 0001 000f 0001 0001 000f 000000000000xxx1 000f 000f",
+          "000f": "M 000f 000f 0001 0001 0001 0001 0001 0000000000000001 0001 0001",
+          "aaaa": "M aaaa aaaa 0220 5775 0220 0220 5775 0x0x0x1x0x1x0x0x 5775 5775",
+          "ffff": "M ffff ffff 1231 1231 1231 1231 1231 0001001000110001 1231 1231"
+        },
+        "exposed": 18,
+        "masks": 24,
+        "overlaps": {
+          "clocked_while_held": 224,
+          "enabled": 256
+        },
+        "registered_writes_checked": 1540,
+        "trace": "ff53c59c52303e88c03698b7cdff0e7322b7dca7b2fbcd8687c7a6dee06d8a18"
+      },
+      "depth": 256,
+      "distributed_extra": {
+        "cycles": 73,
+        "inputs": "cf99ae0d5e408e0d4c3e75007b975a539967d8a54529b4f1754af38071edb704",
+        "observations": 145,
+        "output": "69d2c5913ccdc141cebf0d57ff5c432255f8d7577a089075f6b2013e9910a103"
+      },
+      "fallback": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      },
+      "layout": {
+        "cells.0.0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cells.0.1": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "cells.0.2": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "cells.0.3": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "models": {
+        "v0.52": {
+          "distributed": "no_blackbox",
+          "expected": 23185,
+          "first": "2 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "b48174e6236ce888a5496d7795be3cd653728281c6101752dbd37e486e4eb2af",
+          "status": "not_verified"
+        },
+        "v0.72": {
+          "distributed": "no_blackbox",
+          "expected": 23185,
+          "first": "2 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "b48174e6236ce888a5496d7795be3cd653728281c6101752dbd37e486e4eb2af",
+          "status": "not_verified"
+        }
+      },
+      "netlist": "9798ec3be21b3f6710e14130c9c21362384520f7dc5b403e64f2d2b52490fe12",
+      "source": "85864d065c03691f82752dcc21c828b949678746d7e0e10a512703e15a7e0779",
+      "variant": "forward_il"
+    },
+    {
+      "bits": 4096,
+      "boundary": {
+        "bad_enable": "expected W 264 aaaa 0737 001 001, observed W 264 aaa9 0737 001 001",
+        "bad_init": "cells.0.2 INITVAL_15[229] row 173 data bit 11",
+        "examples": {
+          "0001": "M 0001 0001 0001 000f 0001 0001 000f 000000000000xxx1 000f 000f",
+          "000f": "M 000f 000f 0001 0001 0001 0001 0001 0000000000000001 0001 0001",
+          "aaaa": "M aaaa aaaa 0220 5775 0220 0220 5775 0x0x0x1x0x1x0x0x 5775 5775",
+          "ffff": "M ffff ffff 1231 1231 1231 1231 1231 0001001000110001 1231 1231"
+        },
+        "exposed": 18,
+        "masks": 24,
+        "overlaps": {
+          "enabled": 256,
+          "gated": 224
+        },
+        "registered_writes_checked": 1540,
+        "trace": "ff53c59c52303e88c03698b7cdff0e7322b7dca7b2fbcd8687c7a6dee06d8a18"
+      },
+      "depth": 256,
+      "distributed_extra": {
+        "cycles": 73,
+        "inputs": "cf99ae0d5e408e0d4c3e75007b975a539967d8a54529b4f1754af38071edb704",
+        "observations": 145,
+        "output": "69d2c5913ccdc141cebf0d57ff5c432255f8d7577a089075f6b2013e9910a103"
+      },
+      "fallback": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      },
+      "layout": {
+        "cells.0.0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cells.0.1": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "cells.0.2": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "cells.0.3": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "models": {
+        "v0.52": {
+          "distributed": "no_blackbox",
+          "expected": 0,
+          "first": "1 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "3120f73bb1eee4ad4fd1036c505d1bbd574492b1d52415415176b2a060ca1e41",
+          "status": "not_verified"
+        },
+        "v0.72": {
+          "distributed": "no_blackbox",
+          "expected": 0,
+          "first": "1 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "3120f73bb1eee4ad4fd1036c505d1bbd574492b1d52415415176b2a060ca1e41",
+          "status": "not_verified"
+        }
+      },
+      "netlist": "5d8e8b8f6c1581cc3e61b297adcaa1877e8853d455e9892a4242defad55f61b3",
+      "source": "8c3b8e14b74f62e2282449a0a957d8477d370d15c87634dc9ed2788136f81687",
+      "variant": "forward_sv"
+    },
+    {
+      "bits": 4096,
+      "boundary": {
+        "bad_enable": "expected W 264 aaaa 0737 001 001, observed W 264 aaa9 0737 001 001",
+        "bad_init": "cells.0.2 INITVAL_15[229] row 173 data bit 11",
+        "examples": {
+          "0001": "M 0001 0001 0001 000f 0001 0001 000f 000000000000xxx1 000f 000f",
+          "000f": "M 000f 000f 0001 0001 0001 0001 0001 0000000000000001 0001 0001",
+          "aaaa": "M aaaa aaaa 0220 5775 0220 0220 5775 0x0x0x1x0x1x0x0x 5775 5775",
+          "ffff": "M ffff ffff 1231 1231 1231 1231 1231 0001001000110001 1231 1231"
+        },
+        "exposed": 18,
+        "masks": 24,
+        "overlaps": {
+          "enabled": 256,
+          "gated": 224
+        },
+        "registered_writes_checked": 1540,
+        "trace": "ff53c59c52303e88c03698b7cdff0e7322b7dca7b2fbcd8687c7a6dee06d8a18"
+      },
+      "depth": 256,
+      "distributed_extra": {
+        "cycles": 73,
+        "inputs": "cf99ae0d5e408e0d4c3e75007b975a539967d8a54529b4f1754af38071edb704",
+        "observations": 145,
+        "output": "69d2c5913ccdc141cebf0d57ff5c432255f8d7577a089075f6b2013e9910a103"
+      },
+      "fallback": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      },
+      "layout": {
+        "cells.0.0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cells.0.1": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "cells.0.2": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "cells.0.3": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "models": {
+        "v0.52": {
+          "distributed": "no_blackbox",
+          "expected": 0,
+          "first": "1 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "3120f73bb1eee4ad4fd1036c505d1bbd574492b1d52415415176b2a060ca1e41",
+          "status": "not_verified"
+        },
+        "v0.72": {
+          "distributed": "no_blackbox",
+          "expected": 0,
+          "first": "1 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "3120f73bb1eee4ad4fd1036c505d1bbd574492b1d52415415176b2a060ca1e41",
+          "status": "not_verified"
+        }
+      },
+      "netlist": "4db6903e7404c2cbba535a0979c34261b6caf8cd918c8d09cc9ea112fc285128",
+      "source": "729afdf8ad64441b4285477236c139e66b0888756e7806ff57863784ce199f2f",
+      "variant": "manual_sv"
+    },
+    {
+      "bits": 8192,
+      "boundary": {
+        "bad_enable": "expected W 520 aaaa 0737 001 001, observed W 520 aaa9 0737 001 001",
+        "bad_init": "cells.0.2 INITVAL_15[229] row 173 data bit 11",
+        "examples": {
+          "0001": "M 0001 0001 0001 000f 0001 0001 000f 000000000000xxx1 000f 000f",
+          "000f": "M 000f 000f 0001 0001 0001 0001 0001 0000000000000001 0001 0001",
+          "aaaa": "M aaaa aaaa 0220 5775 0220 0220 5775 0x0x0x1x0x1x0x0x 5775 5775",
+          "ffff": "M ffff ffff 1231 1231 1231 1231 1231 0001001000110001 1231 1231"
+        },
+        "exposed": 18,
+        "masks": 24,
+        "overlaps": {
+          "clocked_while_held": 448,
+          "enabled": 512
+        },
+        "registered_writes_checked": 3076,
+        "trace": "49620b519346f715dd0133ed9b17e360acbbfa05e989bfe3dd9ce0a5026a33c5"
+      },
+      "depth": 512,
+      "distributed_extra": {
+        "cycles": 73,
+        "inputs": "cf99ae0d5e408e0d4c3e75007b975a539967d8a54529b4f1754af38071edb704",
+        "observations": 145,
+        "output": "69d2c5913ccdc141cebf0d57ff5c432255f8d7577a089075f6b2013e9910a103"
+      },
+      "fallback": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      },
+      "layout": {
+        "cells.0.0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cells.0.1": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "cells.0.2": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "cells.0.3": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "models": {
+        "v0.52": {
+          "distributed": "no_blackbox",
+          "expected": 23185,
+          "first": "2 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "5e0f09b90e4eaab32825aa84045d875c1a109da9fe24180356c4efa78267e8ee",
+          "status": "not_verified"
+        },
+        "v0.72": {
+          "distributed": "no_blackbox",
+          "expected": 23185,
+          "first": "2 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "5e0f09b90e4eaab32825aa84045d875c1a109da9fe24180356c4efa78267e8ee",
+          "status": "not_verified"
+        }
+      },
+      "netlist": "4ee5123946913e6da8e8c3b21afb6b88720e1ce9778f2699726a1055ca8dac0c",
+      "source": "0aa161db1bf54a7f822dc6d89b10fbc724673e8aa02af31dad956b294bdaca01",
+      "variant": "forward_il"
+    },
+    {
+      "bits": 8192,
+      "boundary": {
+        "bad_enable": "expected W 520 aaaa 0737 001 001, observed W 520 aaa9 0737 001 001",
+        "bad_init": "cells.0.2 INITVAL_15[229] row 173 data bit 11",
+        "examples": {
+          "0001": "M 0001 0001 0001 000f 0001 0001 000f 000000000000xxx1 000f 000f",
+          "000f": "M 000f 000f 0001 0001 0001 0001 0001 0000000000000001 0001 0001",
+          "aaaa": "M aaaa aaaa 0220 5775 0220 0220 5775 0x0x0x1x0x1x0x0x 5775 5775",
+          "ffff": "M ffff ffff 1231 1231 1231 1231 1231 0001001000110001 1231 1231"
+        },
+        "exposed": 18,
+        "masks": 24,
+        "overlaps": {
+          "enabled": 512,
+          "gated": 448
+        },
+        "registered_writes_checked": 3076,
+        "trace": "49620b519346f715dd0133ed9b17e360acbbfa05e989bfe3dd9ce0a5026a33c5"
+      },
+      "depth": 512,
+      "distributed_extra": {
+        "cycles": 73,
+        "inputs": "cf99ae0d5e408e0d4c3e75007b975a539967d8a54529b4f1754af38071edb704",
+        "observations": 145,
+        "output": "69d2c5913ccdc141cebf0d57ff5c432255f8d7577a089075f6b2013e9910a103"
+      },
+      "fallback": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      },
+      "layout": {
+        "cells.0.0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cells.0.1": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "cells.0.2": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "cells.0.3": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "models": {
+        "v0.52": {
+          "distributed": "no_blackbox",
+          "expected": 0,
+          "first": "1 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "8f38f938e7b1d73e7dadfb047f8fb4ac7a2fa924d5b2af41acc132a540451185",
+          "status": "not_verified"
+        },
+        "v0.72": {
+          "distributed": "no_blackbox",
+          "expected": 0,
+          "first": "1 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "8f38f938e7b1d73e7dadfb047f8fb4ac7a2fa924d5b2af41acc132a540451185",
+          "status": "not_verified"
+        }
+      },
+      "netlist": "c14e0fed026fcf5b06cd6b9fe658dc075a068474e1d18dd7825e84ed56dfb723",
+      "source": "d1816612ff4823f567dce7d4425e1eccd718e9081bd032285dc6989c40a4f9d7",
+      "variant": "forward_sv"
+    },
+    {
+      "bits": 8192,
+      "boundary": {
+        "bad_enable": "expected W 520 aaaa 0737 001 001, observed W 520 aaa9 0737 001 001",
+        "bad_init": "cells.0.2 INITVAL_15[229] row 173 data bit 11",
+        "examples": {
+          "0001": "M 0001 0001 0001 000f 0001 0001 000f 000000000000xxx1 000f 000f",
+          "000f": "M 000f 000f 0001 0001 0001 0001 0001 0000000000000001 0001 0001",
+          "aaaa": "M aaaa aaaa 0220 5775 0220 0220 5775 0x0x0x1x0x1x0x0x 5775 5775",
+          "ffff": "M ffff ffff 1231 1231 1231 1231 1231 0001001000110001 1231 1231"
+        },
+        "exposed": 18,
+        "masks": 24,
+        "overlaps": {
+          "enabled": 512,
+          "gated": 448
+        },
+        "registered_writes_checked": 3076,
+        "trace": "49620b519346f715dd0133ed9b17e360acbbfa05e989bfe3dd9ce0a5026a33c5"
+      },
+      "depth": 512,
+      "distributed_extra": {
+        "cycles": 73,
+        "inputs": "cf99ae0d5e408e0d4c3e75007b975a539967d8a54529b4f1754af38071edb704",
+        "observations": 145,
+        "output": "69d2c5913ccdc141cebf0d57ff5c432255f8d7577a089075f6b2013e9910a103"
+      },
+      "fallback": {
+        "cycles": 3076,
+        "observations": 6151,
+        "sha256": "cbed7b20f62a4f0f9079e934260d1b16a32a616d1f166cc6f5b94df26c5ce2bf"
+      },
+      "layout": {
+        "cells.0.0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cells.0.1": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "cells.0.2": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "cells.0.3": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "models": {
+        "v0.52": {
+          "distributed": "no_blackbox",
+          "expected": 0,
+          "first": "1 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "8f38f938e7b1d73e7dadfb047f8fb4ac7a2fa924d5b2af41acc132a540451185",
+          "status": "not_verified"
+        },
+        "v0.72": {
+          "distributed": "no_blackbox",
+          "expected": 0,
+          "first": "1 S xxxxxxxxxxxxxxxx 0000000000000000",
+          "native": "blackbox",
+          "sha256": "8f38f938e7b1d73e7dadfb047f8fb4ac7a2fa924d5b2af41acc132a540451185",
+          "status": "not_verified"
+        }
+      },
+      "netlist": "1791ba6db3e92867f947e180a0856f0b09e09e679db7e253a595934be9597ad3",
+      "source": "c65ba518655a1b3450b5579309935a45b31695a8ebf74f0540a6a9651935ac79",
+      "variant": "manual_sv"
+    }
+  ],
+  "tools": {
+    "chipdb": "0338131ac3694ce1a91d5ba52d1aac86a94c46c9e32a3525c20b0e8e2d6a36d4",
+    "command": [
+      "nextpnr-ecp5",
+      "--85k",
+      "--package",
+      "CABGA381",
+      "--speed",
+      "6",
+      "--seed",
+      "41",
+      "--router",
+      "router1",
+      "--placer",
+      "heap",
+      "--out-of-context",
+      "--detailed-timing-report",
+      "--freq",
+      "25"
+    ],
+    "compilers": {
+      "default": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+      "forward_il": "001777a7b130826ed9fea9d7fc625a5ff8fa4c32f6e4f5666f4d8b70c28dc8b3",
+      "forward_sv": "03e4d25de7ab621702dcf4f69122746bc2786c30a2a24b32f9cc036d9727beb3"
+    },
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "libraries": {
+      "v0.52": "23c1d1d35b5bd9ba5a07e17cf7d5c07fe7b6840e1deb6c2f746c3f430b4cec54",
+      "v0.72": "26a9e84042ec9f5ecbbe1dcacc34e610c0cadfe9a83d52193a6d2be83191f11d"
+    },
+    "model": "23c1d1d35b5bd9ba5a07e17cf7d5c07fe7b6840e1deb6c2f746c3f430b4cec54",
+    "nextpnr": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.9-3)",
+    "programs": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ecp5": "e04cb2d706765056c177e624f3acf4ca55d987faef6e3b81ce00c0eb302b5aed",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
