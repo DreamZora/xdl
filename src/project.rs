@@ -5,7 +5,7 @@ mod imports;
 use crate::elab::Builder;
 use crate::syntax::{self, Binding, Module, Name};
 use crate::{rtl, timing, Error, Result, Span};
-pub use imports::{load_imports, load_imports_at, source_manifest};
+pub use imports::{has_imports, load_imports, load_imports_at, source_manifest};
 use num_bigint::BigUint;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
@@ -167,10 +167,12 @@ impl Build {
             .flat_map(|b| b.sources.iter())
             .map(|(name, src)| (src.path.as_str(), (name, src)))
             .collect();
-        let mut index = if sources.values().all(|text| imports::ordinary(text)) {
-            imports::Catalog::default()
+        let mut index = if has_imports(sources) {
+            let catalog = imports::Catalog::index(sources)?;
+            catalog.check_top(top_path)?;
+            catalog
         } else {
-            imports::Catalog::index(sources)?
+            imports::Catalog::default()
         };
         self.library_files = Arc::new(std::mem::take(&mut index.libraries));
         for (path, text) in sources {

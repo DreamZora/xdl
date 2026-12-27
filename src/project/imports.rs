@@ -29,6 +29,12 @@ fn relative(base: &str, path: &str) -> String {
         .expect("UTF-8 source paths")
 }
 
+/// Whether a snapshot uses library declarations or imports. Callers doing I/O
+/// can use this to check file identity even when all members are preloaded.
+pub fn has_imports(sources: &Texts) -> bool {
+    sources.values().any(|text| !ordinary(text))
+}
+
 /// Add every referenced library and member to a snapshot, exactly once per
 /// logical file. Defer syntax and graph diagnostics to the project index, so
 /// the same malformed input can also be captured and replayed offline.
@@ -45,7 +51,7 @@ pub fn load_imports_at<E>(
     sources: &mut Texts,
     mut read: impl FnMut(&str, &str, crate::Span) -> std::result::Result<String, E>,
 ) -> std::result::Result<(), E> {
-    if sources.values().all(|text| ordinary(text)) {
+    if !has_imports(sources) {
         return Ok(());
     }
     let mut todo: Vec<_> = sources
@@ -148,13 +154,37 @@ fn problem(path: &str, item: &Name, code: &'static str, why: impl Into<String>) 
 }
 
 impl Catalog {
+    pub fn check_top(&self, path: &str) -> Result<()> {
+        if self.private.contains(path) {
+            return Err(problem(
+                path,
+                &self.modules[path].0,
+                "E_VISIBILITY",
+                "a private library member cannot serve as the project top",
+            ));
+        }
+        Ok(())
+    }
+
     pub fn index(sources: &Texts) -> Result<Self> {
         let mut catalog = Self::default();
         let mut headers = BTreeMap::new();
         let mut libs = BTreeMap::new();
         let mut owners = BTreeMap::new();
+        let mut paths = BTreeMap::new();
         for (path, text) in sources {
             let head = syntax::header(text).map_err(|e| locate(e, path))?;
+            // A caller can supply extra keys even without any filesystem.
+            // Do not allow a second spelling to create a global definition.
+            if let Some(first) = paths.insert(relative("", path), path) {
+                let (Header::Library { name, .. } | Header::Module { name, .. }) = &head;
+                return Err(problem(
+                    path,
+                    name,
+                    "E_LIBRARY",
+                    format!("same logical source as {first}"),
+                ));
+            }
             if let Header::Library { name, members } = &head {
                 let public: BTreeSet<String> = members
                     .iter()

@@ -209,3 +209,26 @@ fn output_must_not_overwrite_transitive_dependencies() {
     }
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn a_second_spelling_cannot_publish_a_private_member() {
+    let mut files = graph();
+    for alias in ["./库/a/In vert.xdl", "库/x/../a/In vert.xdl"] {
+        files.insert(alias.into(), files["库/a/In vert.xdl"].clone());
+        assert_eq!(source_manifest(&files).unwrap_err().code, "E_LIBRARY");
+        assert_eq!(
+            build(&mut Project::default(), &files).unwrap_err().code,
+            "E_LIBRARY"
+        );
+        files.remove(alias);
+    }
+    let mut project = Project::default();
+    let err = project
+        .build(&files, "库/a/In vert.xdl", &BTreeMap::new())
+        .unwrap_err();
+    assert_eq!(err.code, "E_VISIBILITY");
+    let public = project
+        .build(&files, "库/a/Cell.xdl", &BTreeMap::new())
+        .unwrap();
+    assert_eq!(public.order, ["A$$Invert", "A$$Cell"]);
+}
