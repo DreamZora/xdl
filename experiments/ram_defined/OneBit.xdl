@@ -1,0 +1,8 @@
+module OneBit(in clk: clock, in rst: bit, in we: bit, out q: uint[1]) {
+    sync rising(clk) reset high(rst) {
+        ram cells: uint[1] depth 1
+        port word = read_now(cells, 0)
+        write cells(0, 0, we)
+        drive q = word
+    }
+}
