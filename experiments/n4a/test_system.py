@@ -27,6 +27,30 @@ class Archive(unittest.TestCase):
             digest.update((json.dumps(dict(inputs=inputs))+"\n").encode())
         self.assertEqual(digest.hexdigest(), self.record["vectors_sha256"])
 
+    def test_result_response_cannot_be_replaced(self):
+        from .device import BASE
+        idle = dict.fromkeys(project.OUTPUTS, 0)
+        idle.update(s3_awready=1, s3_wready=1, s3_arready=1, s3_rready=1)
+        rows = [({}, idle, None)]
+
+        def upload(offset, data):
+            rows.append(({}, idle, dict(idle, s3_awvalid=1, s3_wvalid=1, s3_awaddr=BASE+offset,
+                                         s3_wdata=data)))
+
+        upload(256, 0)
+        upload(0, 1)
+        case = layout.JOBS[0]
+        for i, (total, value) in enumerate(zip(case.sums, case.quantized, strict=True)):
+            rows.append(({}, idle, dict(idle, store=1, store_index=i,
+                                         store_sum=total & 0xffffffff, store_value=value & 255)))
+        rows.append(({}, idle, idle))
+        rows.append(({}, dict(idle, s3_rdata=2), dict(idle, s3_arvalid=1, s3_araddr=BASE+4)))
+        rows.append(({}, idle, dict(idle, s3_arvalid=1, s3_araddr=BASE+1024)))
+        rows.append(({}, idle, dict(idle, s3_rvalid=1, s3_rready=0)))
+        rows.append(({}, idle, dict(idle, s3_arvalid=1, s3_araddr=BASE+1028)))
+        with self.assertRaisesRegex(ValueError, "outstanding result response"):
+            run.jobs(rows)
+
     def test_evidence(self):
         self.assertEqual(self.record["layout"], layout.report())
         self.assertEqual(self.record["orc"], "E_TARGET")

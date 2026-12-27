@@ -60,8 +60,12 @@ def jobs(rows):
     tasks = []
     active = None
     held = None
-    last_read = 0
+    response_due = False
+    last_response = None
     for n, (_, post, pre) in enumerate(rows[1:], 2):
+        if response_due and pre["s3_rvalid"] and pre["s3_rready"]:
+            last_response = n
+            response_due = False
         aw = pre["s3_awvalid"] and pre["s3_awready"]
         w = pre["s3_wvalid"] and pre["s3_wready"]
         if aw != w:
@@ -76,6 +80,7 @@ def jobs(rows):
                 active = dict(name=case.name, load=n, inputs=0, stalls=0)
                 source = beats(case)
                 stored = set()
+                last_response = None
             if offset == 0 and command == 1:
                 if not active or "start" in active:
                     raise ValueError(f"sample {n}: invalid start")
@@ -83,7 +88,9 @@ def jobs(rows):
             if offset == 0 and command == 2:
                 if not active or len(stored) != 175 or active["inputs"] != 486 or "done" not in active:
                     raise ValueError(f"sample {n}: incomplete job")
-                active.update(ack=n, last_read=last_read, results=len(stored))
+                if response_due or last_response is None or last_response >= n:
+                    raise ValueError(f"sample {n}: acknowledgement before final result response")
+                active.update(ack=n, results=len(stored))
                 tasks.append(active)
                 active = None
         if pre["s3_arvalid"] and pre["s3_arready"]:
@@ -95,7 +102,10 @@ def jobs(rows):
             if offset >= 1024:
                 if not active or "done" not in active:
                     raise ValueError(f"sample {n}: premature result")
-                last_read = n
+                if response_due:
+                    raise ValueError(f"sample {n}: outstanding result response")
+                active["last_read"] = n
+                response_due = True
         if held and (pre["beat_valid"], pre["a_word"], pre["b_word"]) != held:
             raise ValueError(f"sample {n}: input changed under stall")
         held = None
