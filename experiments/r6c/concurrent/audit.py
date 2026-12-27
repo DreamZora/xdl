@@ -176,6 +176,8 @@ def audit(rows, ids, origins=None):
             active = Ledger(ids, memory, job, n, stats)
         elif active is not None:
             tag = origins[n-1] if origins is not None else None
+            if origins is not None:
+                expect(n, "target_event", bool(pins["rvalid"] or pins["bvalid"]), tag is not None)
             if active.observe(n, pins | before, tag):
                 results[active.job.name] = active.finish(n, False)
                 terminal = (int(not active.job.fails), int(active.job.fails))

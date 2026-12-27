@@ -29,3 +29,16 @@ class Checks(unittest.TestCase):
                 self.assertEqual(jobs[key]["bytes"], n)
                 self.assertEqual(jobs[key]["outcome"], "cancelled" if key.startswith("cancel") else "error")
         self.assertEqual(reports[0], reports[1])
+
+    def test_reject_wrong_owner(self):
+        from .faults import negative
+        for ids in (1, 2):
+            rows, tags = timeline(ids)
+            failures = negative(rows, ids, tags)
+            self.assertEqual(len(failures), 9)
+            invisible = [k for k, v in failures.items() if v["invisible_to_pin_checks"]]
+            self.assertEqual(invisible, ["same_id_writes" if ids == 1 else "cross_write",
+                                         "stale_write"])
+            tags[6] = None
+            with self.assertRaisesRegex(ValueError, "sample 7 target_event"):
+                audit(rows, ids, tags)
