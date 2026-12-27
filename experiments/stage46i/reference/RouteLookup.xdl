@@ -1,0 +1,26 @@
+module RouteLookup(
+    in clk: clock, in rst: bit, in lookup: bit, in destination: uint[3],
+    in patch: bit, in slot: uint[3], in path: uint[12], in mask: uint[12],
+    out hit: bit, out route: uint[12]
+) {
+    sync rising(clk) reset high(rst) {
+        reg fallback: bit = 0
+        reg specific: bit = 0
+        ram base: uint[12] depth 1
+        ram paths: uint[12] depth 4
+        let rd_base = lookup & (destination == 0)
+        let rd_path = lookup & (destination != 0) & (destination <= 4)
+        let wr_base = patch & (slot == 0)
+        let wr_path = patch & (slot != 0) & (slot <= 4)
+        let rd_index = slice(destination -% 1, 1, 0)
+        let wr_index = slice(slot -% 1, 1, 0)
+        port entry = read_new(base, 0, rd_base)
+        port value = read_new(paths, rd_index, rd_path)
+        write base(0, path, wr_base, mask)
+        write paths(wr_index, path, wr_path, mask)
+        next fallback = lookup ? rd_base : fallback
+        next specific = lookup ? rd_path : specific
+        drive hit = fallback | specific
+        drive route = fallback ? entry : (specific ? value : 0)
+    }
+}

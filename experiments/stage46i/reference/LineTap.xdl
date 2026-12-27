@@ -1,0 +1,23 @@
+module LineTap(
+    in clk: clock, in rst: bit, in advance: bit, in column: uint[3],
+    in replace: bit, in pixel: uint[8], in mask: uint[8],
+    out hit: bit, out previous: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg active: bit = 0
+        reg border: bit = 0
+        ram line: uint[8] depth 5
+        ram edge: uint[8] depth 2
+        let take = advance & (column < 5)
+        let side = advance & (column >= 5) & (column <= 6)
+        let offset = slice(column -% 5, 0, 0)
+        port sample = read_old(line, column, take)
+        port margin = read_old(edge, offset, side)
+        write line(column, pixel, take & replace, mask)
+        write edge(offset, pixel, side & replace, mask)
+        next active = advance ? take : active
+        next border = advance ? side : border
+        drive hit = active | border
+        drive previous = active ? sample : (border ? margin : 0)
+    }
+}
