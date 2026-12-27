@@ -1,0 +1,7 @@
+{
+  "top": "Mac2",
+  "checks": {
+    "Mac2.second.act": ["input", 8, "first.act_out"],
+    "Mac2.second.psum": ["input", 32, "first.sum_out"]
+  }
+}

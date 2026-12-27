@@ -1,0 +1,26 @@
+{
+  "top": "AxiLoop",
+  "views": {
+    "Bridge": {
+      "interface": "Lite", "side": "left", "definition": "AxiBridge$CLEAR_WORD$1025",
+      "pins": {
+        "aw.valid": "awvalid", "aw.addr": "awaddr", "aw.prot": "awprot",
+        "wvalid": "wvalid", "wdata": "wdata", "wstrb": "wstrb", "bready": "bready",
+        "ar.valid": "arvalid", "ar.addr": "araddr", "ar.prot": "arprot", "rready": "rready",
+        "awready": "awready", "wready": "wready", "bvalid": "bvalid", "bresp": "bresp",
+        "arready": "arready", "rvalid": "rvalid", "rresp": "rresp", "rdata": "rdata"
+      }
+    },
+    "Device": {
+      "interface": "Lite", "side": "right", "definition": "AxiDevice",
+      "pins": {
+        "aw.valid": "awvalid", "aw.addr": "awaddr", "aw.prot": "awprot",
+        "wvalid": "wvalid", "wdata": "wdata", "wstrb": "wstrb", "bready": "bready",
+        "ar.valid": "arvalid", "ar.addr": "araddr", "ar.prot": "arprot", "rready": "rready",
+        "awready": "awready", "wready": "wready", "bvalid": "bvalid", "bresp": "bresp",
+        "arready": "arready", "rvalid": "rvalid", "rresp": "rresp", "rdata": "rdata"
+      }
+    }
+  },
+  "links": [["bridge.Bridge", "device.Device"]]
+}

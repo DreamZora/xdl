@@ -1,0 +1,24 @@
+{
+  "top": "AxiLoop",
+  "checks": {
+    "AxiLoop.device.araddr": ["input", 32, "bridge.araddr"],
+    "AxiLoop.device.arprot": ["input", 3, "bridge.arprot"],
+    "AxiLoop.device.arvalid": ["input", 1, "bridge.arvalid"],
+    "AxiLoop.device.awaddr": ["input", 32, "bridge.awaddr"],
+    "AxiLoop.device.awprot": ["input", 3, "bridge.awprot"],
+    "AxiLoop.device.awvalid": ["input", 1, "bridge.awvalid"],
+    "AxiLoop.device.bready": ["input", 1, "bridge.bready"],
+    "AxiLoop.device.rready": ["input", 1, "bridge.rready"],
+    "AxiLoop.device.wdata": ["input", 32, "bridge.wdata"],
+    "AxiLoop.device.wstrb": ["input", 4, "bridge.wstrb"],
+    "AxiLoop.device.wvalid": ["input", 1, "bridge.wvalid"],
+    "AxiLoop.bridge.arready": ["input", 1, "device.arready"],
+    "AxiLoop.bridge.awready": ["input", 1, "device.awready"],
+    "AxiLoop.bridge.bresp": ["input", 2, "device.bresp"],
+    "AxiLoop.bridge.bvalid": ["input", 1, "device.bvalid"],
+    "AxiLoop.bridge.rdata": ["input", 32, "device.rdata"],
+    "AxiLoop.bridge.rresp": ["input", 2, "device.rresp"],
+    "AxiLoop.bridge.rvalid": ["input", 1, "device.rvalid"],
+    "AxiLoop.bridge.wready": ["input", 1, "device.wready"]
+  }
+}

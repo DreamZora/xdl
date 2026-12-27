@@ -1,0 +1,14 @@
+{
+  "top": "Mac2",
+  "views": {
+    "Send": {
+      "interface": "Pair", "side": "left", "definition": "Mac1",
+      "pins": {"activation": "act_out", "partial": "sum_out"}
+    },
+    "Receive": {
+      "interface": "Pair", "side": "right", "definition": "Mac1",
+      "pins": {"activation": "act", "partial": "psum"}
+    }
+  },
+  "links": [["first.Send", "second.Receive"]]
+}

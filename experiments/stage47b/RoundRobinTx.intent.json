@@ -1,0 +1,14 @@
+{
+  "top": "RoundRobinTx",
+  "checks": {
+    "RoundRobinTx.a.ready_out": ["input", 1, "grant.take_a"],
+    "RoundRobinTx.b.ready_out": ["input", 1, "grant.take_b"],
+    "RoundRobinTx.grant.valid_a": ["input", 1, "a.valid_out"],
+    "RoundRobinTx.grant.valid_b": ["input", 1, "b.valid_out"],
+    "RoundRobinTx.grant.data_a": ["input", 8, "a.data_out"],
+    "RoundRobinTx.grant.data_b": ["input", 8, "b.data_out"],
+    "RoundRobinTx.grant.sink_ready": ["input", 1, "uart.ready_in"],
+    "RoundRobinTx.uart.valid_in": ["input", 1, "grant.offer"],
+    "RoundRobinTx.uart.data_in": ["input", 8, "grant.payload"]
+  }
+}

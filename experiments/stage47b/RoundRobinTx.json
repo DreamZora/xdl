@@ -1,0 +1,28 @@
+{
+  "top": "RoundRobinTx",
+  "views": {
+    "Queue": {
+      "interface": "Stream8", "side": "left", "definition": "Fifo2$W$8",
+      "pins": {"valid": "valid_out", "data": "data_out", "ready": "ready_out"}
+    },
+    "GrantA": {
+      "interface": "Stream8", "side": "right", "definition": "Grant",
+      "pins": {"valid": "valid_a", "data": "data_a", "ready": "take_a"}
+    },
+    "GrantB": {
+      "interface": "Stream8", "side": "right", "definition": "Grant",
+      "pins": {"valid": "valid_b", "data": "data_b", "ready": "take_b"}
+    },
+    "Offer": {
+      "interface": "Stream8", "side": "left", "definition": "Grant",
+      "pins": {"valid": "offer", "data": "payload", "ready": "sink_ready"}
+    },
+    "Sink": {
+      "interface": "Stream8", "side": "right", "definition": "UartTx$DIV$3",
+      "pins": {"valid": "valid_in", "data": "data_in", "ready": "ready_in"}
+    }
+  },
+  "links": [
+    ["a.Queue", "grant.GrantA"], ["b.Queue", "grant.GrantB"], ["grant.Offer", "uart.Sink"]
+  ]
+}
