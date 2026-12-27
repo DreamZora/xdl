@@ -1,0 +1,206 @@
+"""Read explicit local dependencies. Nothing in a manifest is executable."""
+
+from dataclasses import dataclass
+from hashlib import file_digest, sha256
+import json
+import os
+from pathlib import Path
+import re
+import tomllib
+
+
+class ProjectError(ValueError):
+    def __init__(self, code, message, **context):
+        super().__init__(message)
+        self.code = code
+        self.context = context
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
+@dataclass(frozen=True)
+class Project:
+    manifest: Path
+    name: str
+    version: str | None
+    top: str
+    source: Path
+    local_libs: tuple[Path, ...]
+    timing: tuple[Path, ...]
+    params: dict[str, int]
+    tests: dict[str, Path]
+    dependencies: dict[str, "Project"]
+    target: dict | None
+    target_files: tuple[Path, ...]
+
+    def units(self):
+        """Postorder, sharing a diamond's common dependency."""
+        ordered = {}
+
+        def visit(unit):
+            if unit.name not in ordered:
+                for dep in unit.dependencies.values():
+                    visit(dep)
+                ordered[unit.name] = unit
+
+        visit(self)
+        return ordered
+
+    def relative(self, path):
+        return Path(os.path.relpath(path, self.manifest.parent)).as_posix()
+
+    @property
+    def libs(self):
+        return tuple(sorted((path for unit in self.units().values()
+                             for path in (unit.source, *unit.local_libs)
+                             if path != self.source), key=self.relative))
+
+    def files(self):
+        return (self.manifest, self.source, *self.local_libs, *self.timing,
+                *self.tests.values(), *self.target_files)
+
+    def records(self):
+        """All declared inputs, relative to this root, including private files."""
+        return {
+            name: dict(version=unit.version, top=unit.top, path=self.relative(unit.manifest),
+                       dependencies=sorted(unit.dependencies),
+                       sha256={self.relative(p): digest(p) for p in unit.files()})
+            for name, unit in self.units().items()
+        }
+
+    def lock(self):
+        # Caller sources, tests and parameters are editable without repinning.
+        packages = self.records()
+        del packages[self.name]
+        return dict(format="xdl-lock-v1", dependencies=sorted(self.dependencies),
+                    packages=packages, target=self.target)
+
+    @property
+    def lockfile(self):
+        return self.manifest.with_suffix(".lock")
+
+    def verify_lock(self):
+        try:
+            actual = self.lockfile.read_bytes()
+        except OSError as error:
+            raise ProjectError("E_LOCK", f"{self.lockfile}: {error}") from error
+        expected = encoded(self.lock())
+        if actual != expected:
+            raise ProjectError("E_LOCK", f"{self.lockfile}: stale or invalid dependency lock",
+                               expected=sha256(expected).hexdigest(), actual=sha256(actual).hexdigest())
+
+
+def _table(data, key, path):
+    value = data.get(key, {})
+    if not isinstance(value, dict) or not all(value):
+        raise ProjectError("E_MANIFEST", f"{path}: expected [{key}] with nonempty keys")
+    return value
+
+
+def _package(name, version, path):
+    if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*", name):
+        raise ProjectError("E_PACKAGE", f"{path}: invalid package name {name!r}")
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise ProjectError("E_PACKAGE", f"{path}: expected exact version x.y.z, got {version!r}")
+
+
+def resolve(path: str | Path) -> Project:
+    """Read a project without building it or enforcing its lock (suitable for editors)."""
+    loaded, owners, names = {}, {}, {}
+
+    def load(path, chain):
+        if path in chain:
+            raise ProjectError("E_CYCLE", "package cycle: " + " -> ".join(map(str, (*chain, path))))
+        if path in loaded:
+            return loaded[path]
+        if not path.is_file():
+            raise ProjectError("E_INPUT", f"{path}: expected a manifest file")
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        fields = {"version", "top", "source", "libs", "params", "tests", "timing",
+                  "dependencies", "package", "target"}
+        extra = data.keys() - fields
+        if extra:
+            raise ProjectError("E_MANIFEST", f"{path}: unknown fields {sorted(extra)}")
+        if type(data.get("version")) is not int or data["version"] != 1:
+            raise ProjectError("E_MANIFEST", f"{path}: expected version = 1")
+
+        name, version = "@root", None
+        if chain or "package" in data:
+            package = _table(data, "package", path)
+            if set(package) != {"name", "version"}:
+                raise ProjectError("E_PACKAGE", f"{path}: expected [package] name and version")
+            name, version = package["name"], package["version"]
+            _package(name, version, path)
+        if name in names:
+            raise ProjectError("E_PACKAGE", f"duplicate package {name}: {names[name]} and {path}")
+        names[name] = path
+
+        def select(raw, suffix):
+            if (not isinstance(raw, str) or Path(raw).is_absolute()
+                    or Path(raw).suffix != suffix or "\0" in raw):
+                raise ProjectError("E_INPUT", f"{path}: expected relative {suffix} path, got {raw!r}")
+            file = (path.parent / raw).resolve(strict=True)
+            if not file.is_file():
+                raise ProjectError("E_INPUT", f"{path}: not a file: {raw}")
+            if suffix != ".toml":
+                if file in owners:
+                    raise ProjectError("E_DUPLICATE", f"duplicate file {file}: {owners[file]} and {path}")
+                owners[file] = path
+            return file
+
+        def paths(key, suffix):
+            raw = data.get(key, [])
+            if not isinstance(raw, list):
+                raise ProjectError("E_MANIFEST", f"{path}: expected an array of {key}")
+            return tuple(sorted(select(item, suffix) for item in raw))
+
+        top = data.get("top")
+        if not isinstance(top, str) or not top.isidentifier():
+            raise ProjectError("E_MANIFEST", f"{path}: expected top module name")
+        params = _table(data, "params", path)
+        for key, value in params.items():
+            if not key.isidentifier() or type(value) is not int or value < 0:
+                raise ProjectError("E_MANIFEST", f"{path}: invalid natural parameter {key}={value!r}")
+        tests = {key: select(raw, ".jsonl")
+                 for key, raw in sorted(_table(data, "tests", path).items())}
+        source = select(data.get("source"), ".xdl")
+        libs = paths("libs", ".xdl")
+        timing = paths("timing", ".xdlt")
+        target, target_files = None, ()
+        if "target" in data:
+            if chain:
+                raise ProjectError("E_TARGET", f"{path}: only the root selects a target")
+            from experiments.project_manifest.targets import resolve as target_resolver
+            selection = target_resolver(path, data)
+            target = selection.lock()
+            for pkg in selection.packages.values():
+                target_files += (pkg.path, *pkg.files.values())
+                libs += tuple(select(os.path.relpath(p, path.parent), ".xdl") for p in pkg.libs)
+
+        deps = {}
+        for dep, pin in sorted(_table(data, "dependencies", path).items()):
+            if not isinstance(pin, dict) or set(pin) != {"path", "version"}:
+                raise ProjectError("E_PACKAGE", f"{path}: {dep} needs path and version")
+            _package(dep, pin["version"], path)
+            unit = load(select(pin["path"], ".toml"), (*chain, path))
+            if (dep, pin["version"]) != (unit.name, unit.version):
+                raise ProjectError("E_PACKAGE", f"{path}: expected {dep}@{pin['version']}, "
+                                   f"got {unit.name}@{unit.version} at {unit.manifest}")
+            deps[dep] = unit
+        loaded[path] = Project(path, name, version, top, source, libs, timing, params,
+                               tests, deps, target, target_files)
+        return loaded[path]
+
+    try:
+        return load(Path(path).resolve(strict=True), ())
+    except ProjectError:
+        raise
+    except (OSError, ValueError, RuntimeError) as error:
+        raise ProjectError("E_INPUT", f"{path}: {error}") from error

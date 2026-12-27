@@ -1,0 +1,10 @@
+version = 1
+top = "UartTx"
+source = "../../examples/uart/UartTx.xdl"
+
+[package]
+name = "serial"
+version = "1.0.0"
+
+[dependencies]
+queue = { path = "queue.toml", version = "1.0.0" }

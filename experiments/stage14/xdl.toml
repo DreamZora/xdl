@@ -1,0 +1,15 @@
+version = 1
+top = "RoundRobinTx"
+source = "../../examples/round_robin/RoundRobinTx.xdl"
+timing = ["../../examples/round_robin/board.xdlt"]
+
+[params]
+DIV = 3
+
+[tests]
+first = "../../examples/round_robin/first.jsonl"
+
+[dependencies]
+queue = { path = "queue.toml", version = "1.0.0" }
+grant = { path = "grant.toml", version = "1.0.0" }
+serial = { path = "serial.toml", version = "1.0.0" }

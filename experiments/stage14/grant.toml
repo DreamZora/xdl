@@ -1,0 +1,7 @@
+version = 1
+top = "Grant"
+source = "../../examples/round_robin/Grant.xdl"
+
+[package]
+name = "grant"
+version = "1.0.0"

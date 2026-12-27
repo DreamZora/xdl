@@ -1,0 +1,7 @@
+version = 1
+top = "Fifo2"
+source = "../../examples/fifo2/next.xdl"
+
+[package]
+name = "queue"
+version = "1.0.0"
