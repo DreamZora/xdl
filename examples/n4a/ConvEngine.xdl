@@ -1,0 +1,82 @@
+// Original NHWC pixels and OHWI filters, one read of each RAM per lane.
+module ConvEngine(
+    in clk: clock, in rst: bit, in clear: bit,
+    in load: bit, in offset: uint[12], in data_in: uint[32], in index: uint[8],
+    out sum: uint[32], out value: uint[8], out finished: bit,
+    out beat_valid: bit, out beat_ready: bit, out a_word: uint[32], out b_word: uint[32],
+    out store: bit, out store_index: uint[8], out store_sum: uint[32], out store_value: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg running: bit = 0
+        reg block: uint[5] = 0
+        reg k: uint[8] = 0
+        reg lane: uint[2] = 0
+        reg a_pack: uint[24] = 0
+        reg b_pack: uint[24] = 0
+        ram pixels: uint[32] depth 48
+        ram weights: uint[32] depth 34
+        ram results: uint[40] depth 175
+
+        let loading = load & !running & !clear & (slice(offset, 1, 0) == 0)
+        let image = loading & (offset >= 256) & (offset <= 444)
+        let filter = loading & (offset >= 512) & (offset <= 644)
+        let slot = slice(offset, 7, 2)
+
+        // m = 7*y+x, k = 9*dy+3*dx+c. A physical image row has 27 bytes.
+        // Pixel address = 3*m + 6*y + k + 18*dy, filter address = 27*n + k.
+        let m = cat(slice(block, 4, 1), lane)
+        let triple = (m +& m) +& (m +& 0)
+        let origin = m >= 28 ? triple +% 24 : m >= 21 ? triple +% 18 :
+                     m >= 14 ? triple +% 12 : m >= 7 ? triple +% 6 : triple
+        let tap = k >= 18 ? k +% 36 : k >= 9 ? k +% 18 : k
+        let right = bit_at(block, 0)
+        let a_offset = origin +% tap
+        let b_offset = right ? k +% 108 : lane == 3 ? k +% 81 :
+                       lane == 2 ? k +% 54 : lane == 1 ? k +% 27 : k
+        port a_data = read_now(pixels, slice(a_offset, 7, 2))
+        port b_data = read_now(weights, slice(b_offset, 7, 2))
+        let ai = slice(a_offset, 1, 0)
+        let bi = slice(b_offset, 1, 0)
+        let a_byte = m >= 35 ? 0 : ai == 0 ? slice(a_data, 7, 0) :
+                     ai == 1 ? slice(a_data, 15, 8) : ai == 2 ? slice(a_data, 23, 16) : slice(a_data, 31, 24)
+        let b_byte = right & (lane != 0) ? 0 : bi == 0 ? slice(b_data, 7, 0) :
+                     bi == 1 ? slice(b_data, 15, 8) : bi == 2 ? slice(b_data, 23, 16) : slice(b_data, 31, 24)
+
+        // Pack lanes 0..2 in low-to-high order. Keep lane 3 and all
+        // counters stable during backpressure, including pending RAM reads.
+        let feeding = running & (block < 18)
+        let append_byte = feeding & (lane != 3)
+        let offer = feeding & (lane == 3) & !clear
+        let a = offer ? cat(a_byte, a_pack) : 0
+        let b = offer ? cat(b_byte, b_pack) : 0
+        inst layer = ReConv(clk = clk, rst = rst, clear = clear,
+                            valid_in = offer, a_in = a, b_in = b, ready_out = 1)
+        let take = offer & layer.ready_in
+        let advance = take & (k == 26)
+        let save = layer.valid_out & !clear
+        port result = read_now(results, index)
+        let visible = layer.finished & (index < 175)
+
+        write pixels(slot, offset == 444 ? data_in & 255 : data_in, image)
+        write weights(slot, offset == 644 ? data_in & 16777215 : data_in, filter)
+        write results(layer.out_addr, cat(layer.out_sum, layer.out_value), save)
+        next running = clear ? 1 : (save & layer.last) ? 0 : running
+        next block = clear ? 0 : advance ? block +% 1 : block
+        next k = clear | advance ? 0 : take ? k +% 1 : k
+        next lane = clear | take ? 0 : append_byte ? lane +% 1 : lane
+        next a_pack = clear ? 0 : append_byte ? cat(a_byte, slice(a_pack, 23, 8)) : a_pack
+        next b_pack = clear ? 0 : append_byte ? cat(b_byte, slice(b_pack, 23, 8)) : b_pack
+
+        drive sum = visible ? slice(result, 39, 8) : 0
+        drive value = visible ? slice(result, 7, 0) : 0
+        drive finished = layer.finished
+        drive beat_valid = offer
+        drive beat_ready = layer.ready_in
+        drive a_word = a
+        drive b_word = b
+        drive store = save
+        drive store_index = save ? layer.out_addr : 0
+        drive store_sum = save ? layer.out_sum : 0
+        drive store_value = save ? layer.out_value : 0
+    }
+}
