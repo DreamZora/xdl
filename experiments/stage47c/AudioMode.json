@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "module": "AudioMode",
+  "width": 2,
+  "result_width": 2,
+  "members": {"Quiet": 0, "Pass": 1, "Reverse": 2},
+  "arms": [
+    {"when": ["Quiet"], "value": 0},
+    {"when": ["Pass"], "value": 1},
+    {"when": ["Reverse"], "value": 2}
+  ],
+  "invalid": {"value": 0}
+}

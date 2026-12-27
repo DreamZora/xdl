@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "module": "QueueOp",
+  "width": 3,
+  "result_width": 2,
+  "members": {"Push": 1, "Pop": 2, "Peek": 4, "Hold": 6, "Flush": 7},
+  "arms": [
+    {"when": ["Peek", "Hold"], "value": 0},
+    {"when": ["Push"], "value": 1},
+    {"when": ["Pop"], "value": 2},
+    {"when": ["Flush"], "value": 3}
+  ],
+  "invalid": {"as": "Hold"}
+}
