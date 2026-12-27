@@ -170,6 +170,13 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 | [大型工程](docs/roadmap.md#第-20-至-28-阶段执行顺序) | 分别测 `stage26cpu`、`stage26dsp`、`stage26npu`。另按 [R8](experiments/stage26cpu/README.md)、[信号和视频](experiments/stage26dsp/README.md)、[N5](experiments/stage26npu/README.md)复跑真实负载。比较综合必须从同等状态启动，调试导出另用进程或验证无影响。保留延迟模式和碰撞反例 |
 | [编辑](docs/stage-27.md)与[交付](experiments/stage28/README.md) | `python3 -m xdl_tools assist --help`，`python3 -m experiments.stage27 --compiler "$XDL" --verify`，`python3 -m unittest discover -s experiments/stage28 -t .`。完整检查按交付说明新建报告，运行 `python3 -m experiments.stage28` 比较。离线单测不代替执行 |
 
+## 第 29 至 34 阶段的入口
+
+- **[工程](docs/stage-31b.md)** 使用 `python3 -m xdl_tools project examples/storage/xdl.toml --compiler "$XDL" --events --locked`。镜像在所属包声明，全量校验锁，按实际展开的存储核对网表。改动要覆盖 [29 复用](docs/stage-29.md)、[编辑器](docs/stage-31-editor.md)、[R8](docs/stage-31-r8.md)、资源、时序和[事件查询](docs/stage-32.md)。R8 与多故障回放分别用 `python3 -m experiments.stage31r8 --compiler "$XDL" --compare` 和 `python3 -m experiments.stage32 --compiler "$XDL" --verify`。
+- **[综合和时序](experiments/stage30d/README.md)** 把原始结构导出与正式映射放在独立进程，比较前核对命令、起止点和工艺角。按 [FIR](docs/stage-30a.md)、[选择器](docs/stage-30b.md)与[工艺映射](docs/stage-30c.md)分别测二态、未知位、深度、面积和负裕量。
+- **数字器件验收** 以具体配置的可执行模型替代实板步骤。按实际单元、模式和连接核对模型，原始工具失败与转换后的结果分别记录。缺模型或未解析黑盒不得计为通过。分别复测 [ECP5 整机](docs/stage-33a.md)和 [HX1K 位流](docs/stage-33b.md)，保留独立引脚预期与故障输入。禁止从数字功能推断电气、启动或跨域时序。
+- **合并复查** 从仓库根执行 `python3 -m experiments.stage34 --jobs 6`。按 Git 跟踪的测试清单运行，跳过和失败均报未完成。工具与器件重建命令见[路线图](docs/roadmap.md#第-29-至-34-阶段执行顺序)。
+
 ## 如何推进一次修改
 
 1. **把任务缩小到可验证的行为。** 给出最小输入、参数、期望输出或错误，以及判断成功的办法。修复缺陷时先复现。并行工作按独立用例或文件分工，共享接口和期望值的变更要说明依据。

@@ -1,5 +1,7 @@
 # 用 RISC-V SoC 检验 XDL
 
+**R8 外部接口已用器件数字仿真验收。** [ECP5](stage-33a.md)运行完整 handoff 固件，[iCE40](stage-33b.md)复核外设的位流解码和引脚故障。范围限于已用模式的数字行为。
+
 **[R0 参考环境](../experiments/rv32/README.md)、[R1 五个部件](../experiments/rv32/parts/README.md)和[本地端点](../experiments/local_bus/README.md)已验收。[R2 多周期核](stage-r2.md)已跑通两份程序。[R3](stage-r3.md)已核对 38 种成功提交指令与两种环境停止。[共用输出映射](stage-rtl-map.md)、[R4a 的 AXI4-Lite 桥和协议检查器](stage-r4a.md)、[R4b 参数化互连](stage-r4b.md)、[R4c 轮询 MCU](stage-r4c.md)、[R6a.1 机器态与同步陷阱](stage-r6a1.md)和 [R6a.2 中断驱动系统](stage-r6a2.md)已验收。[8a](stage-8a.md)已核对双 RTL 与两种直出。[8b](stage-8b.md#8b4-原生存储整机) 已通过原生 ROM、RAM 的十组整机复测。[R5](stage-r5.md) 已完成换总线与切回。[R6b 两级流水](stage-r6b.md)和 [R6c 共享 RAM](stage-r6c.md)已通过。[R7 缓存](stage-r7.md)已完成交接与失败对照。[R8](stage-r8.md)已完成三种配置、四路硬件和 [ECP5 布线](stage-r8-board.md)，外部引脚按[器件仿真](roadmap.md#第-29-至-34-阶段执行顺序)验收。保留 MCU 作控制基线，[N2](stage-n2.md) 和[数值与变长输出基线](stage-baselines.md)已完成。** 用 XDL 独立实现可运行相同程序的处理器，首个目标是复现一组固定配置下 PicoRV32 的 RV32I 可观察行为。对齐软件、访存和陷阱结果，允许指令耗时和内部状态机不同。复用现有 UART 作为存储器映射外设，让固件、总线和外部串行线互相核对。再以 CPU 作主机，驱动[开源 TPU 复刻工程](npu-plan.md)，检验控制、计算和访存能否独立验证后再组合。
 
 ## 选择哪颗核
