@@ -122,6 +122,8 @@ def _compile(unit, compiler, events):
                 timing=sorted(unit.relative(p) for p in unit.timing))
     if unit.libraries:
         base["libraries"] = unit.library_paths()
+    if unit.images:
+        base["images"] = unit.image_paths()
     requests = [dict(base, emit=EMITS)]
     mode = "events" if events else "sim"
     requests.extend({**base, mode: unit.relative(p)} for p in unit.tests.values())

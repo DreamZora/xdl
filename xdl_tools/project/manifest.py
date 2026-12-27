@@ -82,6 +82,16 @@ class Project:
     local_imports: tuple["Source", ...] = ()
     local_libraries: dict[str, Path] = field(default_factory=dict)
     bindings: tuple[dict, ...] = ()
+    local_images: dict[str, Path] = field(default_factory=dict)
+
+    @property
+    def images(self):
+        """Each build sees exactly the image bindings in its dependency closure."""
+        return {key: path for unit in self.units().values()
+                for key, path in unit.local_images.items()}
+
+    def image_paths(self):
+        return {key: self.relative(path) for key, path in sorted(self.images.items())}
 
     @property
     def libraries(self):
@@ -120,10 +130,12 @@ class Project:
                              for path in (unit.source, *unit.local_libs)
                              if path != self.source), key=self.relative))
 
+    def non_images(self):
+        return (self.manifest, self.source, *self.local_libs, *self.timing, *self.tests.values(),
+                *self.target_files, *self.local_libraries.values(), *(s.path for s in self.local_imports))
+
     def files(self):
-        paths = (self.manifest, self.source, *self.local_libs, *self.timing, *self.tests.values(),
-                 *self.target_files, *self.local_libraries.values(), *(s.path for s in self.local_imports))
-        return tuple(dict.fromkeys(paths))
+        return tuple(dict.fromkeys((*self.non_images(), *self.local_images.values())))
 
     def records(self):
         """All declared inputs, relative to this root, including private files."""
@@ -134,6 +146,11 @@ class Project:
             record = dict(version=unit.version, top=unit.top, path=self.relative(unit.manifest),
                           dependencies=sorted(unit.dependencies),
                           sha256={self.relative(p): digest(p) for p in unit.files()})
+            if unit.local_images:
+                record["images"] = {
+                    key: dict(path=self.relative(path), sha256=record["sha256"][self.relative(path)])
+                    for key, path in unit.local_images.items()
+                }
             if unit.local_libraries:
                 used = {row["key"] for row in unit.bindings}
                 record["libraries"] = {
@@ -160,6 +177,8 @@ class Project:
         root = packages.pop(self.name)
         result = dict(format="xdl-lock-v1", dependencies=sorted(self.dependencies),
                       packages=packages, target=self.target)
+        if "images" in root:
+            result["images"] = root["images"]
         if "libraries" in root:
             result["libraries"] = root["libraries"]
         if "imports" in root:
@@ -203,6 +222,31 @@ def _package(name, version, path):
         raise ProjectError("E_PACKAGE", f"{path}: expected exact version x.y.z, got {version!r}")
 
 
+def _check_images(project):
+    """Reject aliases before the isolated snapshot can separate hard links."""
+    if not project.images:
+        return
+
+    def identity(path):
+        info = path.stat()
+        return info.st_dev, info.st_ino
+
+    units = project.units().values()
+    occupied = {identity(path): path for unit in units for path in unit.non_images()}
+    names, files = {}, {}
+    for unit in units:
+        for key, path in unit.local_images.items():
+            previous = names.setdefault(key, path)
+            if previous != path:
+                raise ProjectError("E_IMAGE", f"{key} selects both {previous} and {path}")
+            file = identity(path)
+            if file in occupied:
+                raise ProjectError("E_IMAGE", f"{key}: {path} aliases input {occupied[file]}")
+            other = files.setdefault(file, key)
+            if other != key:
+                raise ProjectError("E_IMAGE", f"{path} bound as both {key} and {other}")
+
+
 def resolve(path: str | Path, *, compiler=None) -> Project:
     """Read a project without building it or enforcing its lock (suitable for editors)."""
     import tomllib
@@ -221,7 +265,7 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
         except ValueError as error:
             raise ProjectError("E_MANIFEST", f"{path}: {error}") from error
         fields = {"version", "top", "source", "libs", "params", "tests", "timing",
-                  "dependencies", "package", "target", "libraries"}
+                  "dependencies", "package", "target", "libraries", "images"}
         extra = data.keys() - fields
         if extra:
             raise ProjectError("E_MANIFEST", f"{path}: unknown fields {sorted(extra)}")
@@ -294,6 +338,17 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
                                    f"{original}, {path} selects {index}", key=key)
             libraries[key] = index
 
+        images = {}
+        for key, raw in sorted(_table(data, "images", path).items()):
+            if (not re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]*", key)
+                    or not isinstance(raw, str) or not raw or raw == "-" or Path(raw).is_absolute()
+                    or any(ord(c) < 32 or 127 <= ord(c) < 160 for c in raw)):
+                raise ProjectError("E_IMAGE", f"{path}: invalid image binding {key}={raw!r}")
+            file = (path.parent / raw).resolve(strict=True)
+            if not file.is_file():
+                raise ProjectError("E_INPUT", f"{path}: expected an image file, got {raw!r}")
+            images[key] = file
+
         deps = {}
         for dep, pin in sorted(_table(data, "dependencies", path).items()):
             if not isinstance(pin, dict) or set(pin) != {"path", "version"}:
@@ -305,14 +360,16 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
                                    f"got {unit.name}@{unit.version} at {unit.manifest}")
             deps[dep] = unit
         loaded[path] = Project(path, name, version, top, source, libs, timing, params,
-                               tests, deps, target, target_files, local_libraries=libraries)
+                               tests, deps, target, target_files, local_libraries=libraries,
+                               local_images=images)
         return loaded[path]
 
     try:
         project = load(Path(path).resolve(strict=True), ())
         if compiler is not None:
             from .sources import discover
-            return discover(project, Path(compiler).resolve(strict=True))
+            project = discover(project, Path(compiler).resolve(strict=True))
+        _check_images(project)
         return project
     except ProjectError:
         raise
