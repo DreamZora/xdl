@@ -63,8 +63,8 @@ $mux
         next send_ar = (launch & !hwrite) | (send_ar & !target_arready)
         next invalid = take & !legal
         next last_error = invalid | bad
-        next buffered = success & !bypass
-        next value = (success & !writing & !bypass) ? target_rdata : 0
+        next buffered = success & $registered
+        next value = (success & !writing & $registered) ? target_rdata : 0
 
         drive hready = ready
         drive hresp = invalid | bad | last_error

@@ -22,7 +22,7 @@ def fabric(fast=False):
     mux, drivers = leaf_routes(LEAVES)
     template = Template((AHB / "AhbFabric.xdl.in").read_text())
     return template.substitute(ports=ports(spec), mux="\n".join(mux), fast=int(fast),
-                               drivers="\n".join(drivers))
+                               registered=int(not fast), drivers="\n".join(drivers))
 
 
 def subsystem():
