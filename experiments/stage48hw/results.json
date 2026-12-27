@@ -1452,5 +1452,56 @@
     "baseline": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
     "compiler": "a385123bc86a7e56efa8045a7105b8eb898cd3746271d74be6eba70ebc1110d4",
     "orc": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449"
+  },
+  "unknown": {
+    "designs": {
+      "candidate": {
+        "hw": {
+          "gates": {
+            "mapped": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea",
+            "raw": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea"
+          },
+          "rtlil": {
+            "mapped": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea",
+            "raw": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea"
+          },
+          "sv": {
+            "mapped": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea",
+            "raw": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea"
+          },
+          "v": {
+            "mapped": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea",
+            "raw": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea"
+          }
+        },
+        "interpreter": "b6db3d2d75501cd59124162c74980c36e30a8ab8585bdd57961d08cd13defe09",
+        "source": "39af85d1e6460d497667ae707981c39ddbe16b9165c7a3d4a7bbe139f45c78e9"
+      },
+      "explicit": {
+        "hw": {
+          "gates": {
+            "mapped": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea",
+            "raw": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea"
+          },
+          "rtlil": {
+            "mapped": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea",
+            "raw": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea"
+          },
+          "sv": {
+            "mapped": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea",
+            "raw": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea"
+          },
+          "v": {
+            "mapped": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea",
+            "raw": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea"
+          }
+        },
+        "interpreter": "b6db3d2d75501cd59124162c74980c36e30a8ab8585bdd57961d08cd13defe09",
+        "source": "5838a0fa891cfb121414005c7ff3f17f868e8209e4e622c67c6d10083f36b76d"
+      }
+    },
+    "events": 2195,
+    "trace": "ace419ff0441efd7a6431080d46aee114f547a9f7f8ae8737d9e7c6cb32f9bea",
+    "x_bits": 14192
   }
 }

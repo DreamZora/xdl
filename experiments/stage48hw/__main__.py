@@ -8,6 +8,7 @@ from ..rtl_map.audit import require
 from ..stage7d.measure import digest
 from ..syntax.verify_rtl import ROOT
 from .runner import HERE, jobs, limits, run_case
+from .unknown import verify
 
 
 def main():
@@ -22,7 +23,9 @@ def main():
     args = parser.parse_args()
     tools = {name: getattr(args, name).resolve(strict=True) for name in ("compiler", "orc", "baseline")}
     result = dict(tools={k: digest(v) for k, v in tools.items()},
+                  unknown=verify(tools["compiler"], tools["baseline"], args.quick),
                   errors=limits(tools["compiler"], tools["baseline"]), cases={})
+    print("Four-state events per design", result["unknown"]["events"], flush=True)
 
     def run(job):
         case, variant = job
@@ -41,6 +44,8 @@ def main():
         if args.quick:
             for row in saved["cases"].values():
                 row["cost"] = {}
+            for row in saved["unknown"]["designs"].values():
+                row["hw"] = {}
         require(saved == result, "fixed-width evidence changed")
 
 
