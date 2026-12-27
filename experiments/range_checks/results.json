@@ -1,0 +1,2584 @@
+{
+  "compiler_sha256": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+  "designs": {
+    "counter": {
+      "first": null,
+      "hardware": {
+        "gates": {
+          "mapped_flops": 4,
+          "mapped_logic": 7,
+          "raw_flops": 4,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 4,
+          "mapped_logic": 7,
+          "raw_flops": 4,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 4,
+          "mapped_logic": 7,
+          "raw_flops": 4,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 4,
+          "mapped_logic": 7,
+          "raw_flops": 4,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": {
+        "examples/counter/next.xdl": "95fb9bd589748d6eb309652903da24bc3ffaca86af27e990a57037ac4bf21134"
+      },
+      "path": "examples/counter/next.xdl",
+      "reports": {
+        "clear": {
+          "allowed": [
+            0,
+            0
+          ],
+          "bits": 4,
+          "bound": [
+            0,
+            0
+          ],
+          "checked": 32,
+          "domains": {
+            "clear": {
+              "bits": 1,
+              "origin": "caller",
+              "role": "input",
+              "signed": false,
+              "span": [
+                1,
+                1
+              ]
+            },
+            "count": {
+              "bits": 4,
+              "origin": "type",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                15
+              ]
+            },
+            "enable": {
+              "bits": 1,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                1
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 4,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 32,
+          "signed": false,
+          "site": {
+            "column": 28,
+            "end_column": 29,
+            "file": "next.xdl",
+            "line": 7,
+            "module": "Counter",
+            "op": "mux",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "count"
+          },
+          "status": "safe"
+        },
+        "count": {
+          "allowed": [
+            0,
+            15
+          ],
+          "bits": 4,
+          "bound": [
+            0,
+            16
+          ],
+          "checked": 64,
+          "domains": {
+            "clear": {
+              "bits": 1,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                1
+              ]
+            },
+            "count": {
+              "bits": 4,
+              "origin": "type",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                15
+              ]
+            },
+            "enable": {
+              "bits": 1,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                1
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 4,
+          "limit": 262144,
+          "overflows": 1,
+          "points": 64,
+          "signed": false,
+          "site": {
+            "column": 28,
+            "end_column": 29,
+            "file": "next.xdl",
+            "line": 7,
+            "module": "Counter",
+            "op": "mux",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "count"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": 0,
+            "at": {
+              "column": 50,
+              "end_column": 52,
+              "line": 7,
+              "op": "+%"
+            },
+            "encoded": 0,
+            "exact": 16,
+            "inputs": {
+              "clear": 0,
+              "count": 15,
+              "enable": 1
+            },
+            "reason": "overflow"
+          }
+        },
+        "wrap": {
+          "allowed": [
+            0,
+            15
+          ],
+          "bits": 4,
+          "bound": [
+            0,
+            16
+          ],
+          "checked": 64,
+          "domains": {
+            "clear": {
+              "bits": 1,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                1
+              ]
+            },
+            "count": {
+              "bits": 4,
+              "origin": "type",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                15
+              ]
+            },
+            "enable": {
+              "bits": 1,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                1
+              ]
+            }
+          },
+          "intentional_wrap": true,
+          "ir_bits": 4,
+          "limit": 262144,
+          "overflows": 1,
+          "points": 64,
+          "signed": false,
+          "site": {
+            "column": 28,
+            "end_column": 29,
+            "file": "next.xdl",
+            "line": 7,
+            "module": "Counter",
+            "op": "mux",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "count"
+          },
+          "status": "intentional_wrap",
+          "witness": {
+            "actual": 0,
+            "at": {
+              "column": 50,
+              "end_column": 52,
+              "line": 7,
+              "op": "+%"
+            },
+            "encoded": 0,
+            "exact": 16,
+            "inputs": {
+              "clear": 0,
+              "count": 15,
+              "enable": 1
+            },
+            "reason": "overflow"
+          }
+        }
+      },
+      "samples": 305,
+      "sha256": {
+        "gates": "c02062dda996fdb1162c191756623478ec7624bdf59b7ec25a7e36d572aa57c8",
+        "ir": "3bfca45a9b2e86756c892c5d2251c9d67a65f3262c0178eaaac95daee0b19e66",
+        "rtlil": "c10272b4e5b5333ad8968dd6cfa368b0ee1aa488be5eff44350ae4bb6df535b5",
+        "sv": "bcebe921a199c5bacb82cfe3f9574881af3aeb7d4b502cddb9e7696651bece09",
+        "v": "b9bf4d1222ee7816f8aa215814ff813d6d1e7a0a3cd907530df3ab831f388a69"
+      }
+    },
+    "fixed": {
+      "inputs": {
+        "examples/dsp/FixedPipe.xdl": "d467a0d3ef489d853ce5d1750975701f79e3538a6088c391812190d35d1d49d4",
+        "examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      },
+      "path": "examples/dsp/FixedPipe.xdl",
+      "reports": {
+        "65471": {
+          "allowed": [
+            -512,
+            511
+          ],
+          "bits": 10,
+          "bound": [
+            511,
+            511
+          ],
+          "checked": 1,
+          "domains": {
+            "wide": {
+              "bits": 17,
+              "origin": "caller",
+              "role": "register",
+              "signed": true,
+              "span": [
+                65471,
+                65471
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 10,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 1,
+          "round_even": {
+            "fractional_bits": 7,
+            "max_abs_error": [
+              63,
+              128
+            ],
+            "max_actual_abs_error": [
+              63,
+              128
+            ],
+            "max_encoded_abs_error": [
+              63,
+              128
+            ],
+            "mismatches": 0,
+            "numerator": "wide",
+            "ties": 0
+          },
+          "signed": true,
+          "site": {
+            "column": 33,
+            "end_column": 34,
+            "file": "FixedPipe.xdl",
+            "line": 34,
+            "module": "FixedPipe",
+            "op": "mux",
+            "parameters": {},
+            "signal": "nearest"
+          },
+          "status": "safe"
+        },
+        "65472": {
+          "allowed": [
+            -512,
+            511
+          ],
+          "bits": 10,
+          "bound": [
+            512,
+            512
+          ],
+          "checked": 1,
+          "domains": {
+            "wide": {
+              "bits": 17,
+              "origin": "caller",
+              "role": "register",
+              "signed": true,
+              "span": [
+                65472,
+                65472
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 10,
+          "limit": 262144,
+          "overflows": 1,
+          "points": 1,
+          "round_even": {
+            "fractional_bits": 7,
+            "max_abs_error": [
+              64,
+              128
+            ],
+            "max_actual_abs_error": [
+              131008,
+              128
+            ],
+            "max_encoded_abs_error": [
+              131008,
+              128
+            ],
+            "mismatches": 0,
+            "numerator": "wide",
+            "ties": 1
+          },
+          "signed": true,
+          "site": {
+            "column": 33,
+            "end_column": 34,
+            "file": "FixedPipe.xdl",
+            "line": 34,
+            "module": "FixedPipe",
+            "op": "mux",
+            "parameters": {},
+            "signal": "nearest"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": -512,
+            "at": {
+              "column": 44,
+              "end_column": 46,
+              "line": 34,
+              "op": "+%"
+            },
+            "encoded": -512,
+            "exact": 512,
+            "expected": 512,
+            "inputs": {
+              "wide": 65472
+            },
+            "numerator": 65472,
+            "reason": "overflow"
+          }
+        },
+        "mac": {
+          "allowed": [
+            -512,
+            511
+          ],
+          "bits": 10,
+          "bound": [
+            -383,
+            384
+          ],
+          "checked": 98176,
+          "domains": {
+            "wide": {
+              "bits": 17,
+              "origin": "caller",
+              "role": "register",
+              "signed": true,
+              "span": [
+                -49024,
+                49151
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 10,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 98176,
+          "round_even": {
+            "fractional_bits": 7,
+            "max_abs_error": [
+              64,
+              128
+            ],
+            "max_actual_abs_error": [
+              64,
+              128
+            ],
+            "max_encoded_abs_error": [
+              64,
+              128
+            ],
+            "mismatches": 0,
+            "numerator": "wide",
+            "ties": 767
+          },
+          "signed": true,
+          "site": {
+            "column": 33,
+            "end_column": 34,
+            "file": "FixedPipe.xdl",
+            "line": 34,
+            "module": "FixedPipe",
+            "op": "mux",
+            "parameters": {},
+            "signal": "nearest"
+          },
+          "status": "safe"
+        },
+        "nearest": {
+          "allowed": [
+            -512,
+            511
+          ],
+          "bits": 10,
+          "bound": [
+            -512,
+            512
+          ],
+          "checked": 131072,
+          "domains": {
+            "wide": {
+              "bits": 17,
+              "origin": "type",
+              "role": "register",
+              "signed": true,
+              "span": [
+                -65536,
+                65535
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 10,
+          "limit": 262144,
+          "overflows": 64,
+          "points": 131072,
+          "round_even": {
+            "fractional_bits": 7,
+            "max_abs_error": [
+              64,
+              128
+            ],
+            "max_actual_abs_error": [
+              131071,
+              128
+            ],
+            "max_encoded_abs_error": [
+              131071,
+              128
+            ],
+            "mismatches": 0,
+            "numerator": "wide",
+            "ties": 1024
+          },
+          "signed": true,
+          "site": {
+            "column": 33,
+            "end_column": 34,
+            "file": "FixedPipe.xdl",
+            "line": 34,
+            "module": "FixedPipe",
+            "op": "mux",
+            "parameters": {},
+            "signal": "nearest"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": -512,
+            "at": {
+              "column": 44,
+              "end_column": 46,
+              "line": 34,
+              "op": "+%"
+            },
+            "encoded": -512,
+            "exact": 512,
+            "expected": 512,
+            "inputs": {
+              "wide": 65472
+            },
+            "numerator": 65472,
+            "reason": "overflow"
+          }
+        },
+        "total": {
+          "allowed": [
+            -65536,
+            65535
+          ],
+          "at": {
+            "column": 60,
+            "end_column": 67,
+            "line": 24,
+            "op": "ref"
+          },
+          "bits": 17,
+          "checked": 0,
+          "intentional_wrap": false,
+          "ir_bits": 17,
+          "limit": 262144,
+          "reason": "unsupported source mul.product (instance_output)",
+          "signed": true,
+          "site": {
+            "column": 33,
+            "end_column": 35,
+            "file": "FixedPipe.xdl",
+            "line": 26,
+            "module": "FixedPipe",
+            "op": "+%",
+            "parameters": {},
+            "signal": "total"
+          },
+          "status": "unknown"
+        }
+      },
+      "sha256": {
+        "gates": "5907f8152386987f0e0758282b7d8832fdf756abed7c4ac8a6e0cf9e7b5218ed",
+        "ir": "49774f87a161cc7a4038b4d925479cca83396d17c1db0fd87022ce22809c20c4",
+        "rtlil": "75749badeb90659761587a86c9ed08bde2b531c825fed475ce3e778da46768c1",
+        "sv": "8270d24a33b5e1bcfa4256286b6737a1fab05bcec5e6dd0fe7111cc55a427e5d",
+        "v": "8e07a4a29127f7f699b7c079551c5381e657524de29eb0fa2d2ce7197449d0f2"
+      }
+    },
+    "quant": {
+      "inputs": {
+        "examples/conv/Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf"
+      },
+      "path": "examples/conv/Quant.xdl",
+      "reports": {
+        "negative_tie": {
+          "allowed": [
+            -33554432,
+            33554431
+          ],
+          "bits": 26,
+          "bound": [
+            -2,
+            -2
+          ],
+          "checked": 1,
+          "domains": {
+            "lane": {
+              "bits": 3,
+              "origin": "caller",
+              "role": "input",
+              "signed": false,
+              "span": [
+                4,
+                4
+              ]
+            },
+            "value": {
+              "bits": 32,
+              "origin": "caller",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -128,
+                -128
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 26,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 1,
+          "round_even": {
+            "fractional_bits": 8,
+            "max_abs_error": [
+              128,
+              256
+            ],
+            "max_actual_abs_error": [
+              128,
+              256
+            ],
+            "max_encoded_abs_error": [
+              128,
+              256
+            ],
+            "mismatches": 0,
+            "numerator": "scaled",
+            "ties": 1
+          },
+          "signed": true,
+          "site": {
+            "column": 29,
+            "end_column": 30,
+            "file": "Quant.xdl",
+            "line": 18,
+            "module": "Quant",
+            "op": "mux",
+            "parameters": {},
+            "signal": "rounded"
+          },
+          "status": "safe"
+        },
+        "rounded": {
+          "allowed": [
+            -33554432,
+            33554431
+          ],
+          "bits": 26,
+          "checked": 0,
+          "domains": {
+            "lane": {
+              "bits": 3,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                7
+              ]
+            },
+            "value": {
+              "bits": 32,
+              "origin": "type",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -2147483648,
+                2147483647
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 26,
+          "limit": 262144,
+          "points": 34359738368,
+          "reason": "enumeration limit exceeded",
+          "round_even": {
+            "fractional_bits": 8,
+            "numerator": "scaled"
+          },
+          "signed": true,
+          "site": {
+            "column": 29,
+            "end_column": 30,
+            "file": "Quant.xdl",
+            "line": 18,
+            "module": "Quant",
+            "op": "mux",
+            "parameters": {},
+            "signal": "rounded"
+          },
+          "status": "unknown"
+        }
+      },
+      "sha256": {
+        "gates": "fa40e241b807ac94a03dde927a1559aee8fc6639305c5a669ba2545e27e18469",
+        "ir": "66b17a2cb2c3848c5b905712f53d99696a18bf27f2dde2edc7442e19e2e0bb87",
+        "rtlil": "aae9eb1e69ea5d3f092a28bd8694fa6d76256d3a85b927cad3a6df724c7686ab",
+        "sv": "c1c87dfea7564c03802171b26e7ccaa9c96699067a61582c14c34b7e1b16c7e4",
+        "v": "31942a4fafd568475c8dd20896ea2e12d817665dbdbd30ced93dabc56fd3c304"
+      }
+    },
+    "strip4": {
+      "first": null,
+      "hardware": {
+        "gates": {
+          "mapped_flops": 42,
+          "mapped_logic": 146,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 42,
+          "mapped_logic": 200,
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": {
+        "experiments/round3/scaling/Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "path": "experiments/round3/scaling/Strip.xdl",
+      "reports": {
+        "address15": {
+          "allowed": [
+            0,
+            15
+          ],
+          "bits": 4,
+          "bound": [
+            20,
+            20
+          ],
+          "checked": 1,
+          "domains": {
+            "addr": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                15,
+                15
+              ]
+            }
+          },
+          "intentional_wrap": true,
+          "ir_bits": 4,
+          "limit": 262144,
+          "overflows": 1,
+          "points": 1,
+          "signed": false,
+          "site": {
+            "column": 28,
+            "end_column": 30,
+            "file": "Strip.xdl",
+            "line": 29,
+            "module": "Strip",
+            "op": "+%",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "advance"
+          },
+          "status": "intentional_wrap",
+          "witness": {
+            "actual": 4,
+            "at": {
+              "column": 28,
+              "end_column": 30,
+              "line": 29,
+              "op": "+%"
+            },
+            "encoded": 4,
+            "exact": 20,
+            "inputs": {
+              "addr": 15
+            },
+            "reason": "overflow"
+          }
+        },
+        "advance": {
+          "allowed": [
+            0,
+            15
+          ],
+          "bits": 4,
+          "bound": [
+            5,
+            20
+          ],
+          "checked": 16,
+          "domains": {
+            "addr": {
+              "bits": 4,
+              "origin": "type",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                15
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 4,
+          "limit": 262144,
+          "overflows": 5,
+          "points": 16,
+          "signed": false,
+          "site": {
+            "column": 28,
+            "end_column": 30,
+            "file": "Strip.xdl",
+            "line": 29,
+            "module": "Strip",
+            "op": "+%",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "advance"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": 0,
+            "at": {
+              "column": 28,
+              "end_column": 30,
+              "line": 29,
+              "op": "+%"
+            },
+            "encoded": 0,
+            "exact": 16,
+            "inputs": {
+              "addr": 11
+            },
+            "reason": "overflow"
+          }
+        },
+        "clip": {
+          "allowed": [
+            -128,
+            127
+          ],
+          "bits": 8,
+          "bound": [
+            -128,
+            127
+          ],
+          "checked": 2560,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                9
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "type",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -128,
+                127
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 8,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 2560,
+          "signed": true,
+          "site": {
+            "column": 35,
+            "end_column": 36,
+            "file": "Strip.xdl",
+            "line": 27,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "clip"
+          },
+          "status": "safe"
+        },
+        "n": {
+          "allowed": [
+            -1024,
+            1023
+          ],
+          "bits": 11,
+          "bound": [
+            -510,
+            510
+          ],
+          "checked": 2560,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                9
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "type",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -128,
+                127
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 11,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 2560,
+          "signed": true,
+          "site": {
+            "column": 23,
+            "end_column": 25,
+            "file": "Strip.xdl",
+            "line": 23,
+            "module": "Strip",
+            "op": "+%",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "n"
+          },
+          "status": "safe"
+        },
+        "phase_q": {
+          "allowed": [
+            0,
+            9
+          ],
+          "bits": 4,
+          "bound": [
+            0,
+            9
+          ],
+          "checked": 20,
+          "domains": {
+            "advance_in": {
+              "bits": 1,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                1
+              ]
+            },
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                9
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 4,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 20,
+          "signed": false,
+          "site": {
+            "column": 35,
+            "end_column": 36,
+            "file": "Strip.xdl",
+            "line": 31,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "phase_q"
+          },
+          "status": "safe"
+        },
+        "rounded": {
+          "allowed": [
+            -256,
+            255
+          ],
+          "bits": 9,
+          "bound": [
+            -128,
+            128
+          ],
+          "checked": 2560,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                9
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "type",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -128,
+                127
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 9,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 2560,
+          "round_even": {
+            "fractional_bits": 2,
+            "max_abs_error": [
+              2,
+              4
+            ],
+            "max_actual_abs_error": [
+              2,
+              4
+            ],
+            "max_encoded_abs_error": [
+              2,
+              4
+            ],
+            "mismatches": 0,
+            "numerator": "n",
+            "ties": 1024
+          },
+          "signed": true,
+          "site": {
+            "column": 32,
+            "end_column": 33,
+            "file": "Strip.xdl",
+            "line": 26,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "rounded"
+          },
+          "status": "safe"
+        },
+        "tail": {
+          "allowed": [
+            -128,
+            127
+          ],
+          "bits": 8,
+          "bound": [
+            -128,
+            128
+          ],
+          "checked": 256,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                9,
+                9
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "type",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -128,
+                127
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 9,
+          "limit": 262144,
+          "overflows": 1,
+          "points": 256,
+          "round_even": {
+            "fractional_bits": 2,
+            "max_abs_error": [
+              2,
+              4
+            ],
+            "max_actual_abs_error": [
+              2,
+              4
+            ],
+            "max_encoded_abs_error": [
+              1022,
+              4
+            ],
+            "mismatches": 0,
+            "numerator": "n",
+            "ties": 256
+          },
+          "signed": true,
+          "site": {
+            "column": 32,
+            "end_column": 33,
+            "file": "Strip.xdl",
+            "line": 26,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "rounded"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": 128,
+            "at": {
+              "column": 39,
+              "end_column": 41,
+              "line": 26,
+              "op": "+%"
+            },
+            "encoded": -128,
+            "exact": 128,
+            "expected": 128,
+            "inputs": {
+              "phase_q": 9,
+              "sample": 127
+            },
+            "numerator": 510,
+            "reason": "overflow"
+          }
+        },
+        "unconstrained": {
+          "allowed": [
+            0,
+            15
+          ],
+          "bits": 4,
+          "bound": [
+            0,
+            16
+          ],
+          "checked": 32,
+          "domains": {
+            "advance_in": {
+              "bits": 1,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                1
+              ]
+            },
+            "phase_q": {
+              "bits": 4,
+              "origin": "type",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                15
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 4,
+          "limit": 262144,
+          "overflows": 1,
+          "points": 32,
+          "signed": false,
+          "site": {
+            "column": 35,
+            "end_column": 36,
+            "file": "Strip.xdl",
+            "line": 31,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "phase_q"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": 0,
+            "at": {
+              "column": 65,
+              "end_column": 67,
+              "line": 31,
+              "op": "+%"
+            },
+            "encoded": 0,
+            "exact": 16,
+            "inputs": {
+              "advance_in": 1,
+              "phase_q": 15
+            },
+            "reason": "overflow"
+          }
+        }
+      },
+      "samples": 2807,
+      "sha256": {
+        "gates": "6d3bf9aa5d9808d9baa42da233b879b8f861ba6c883e320fa7781dc9b2a95564",
+        "ir": "23087dc5e0f6c2ee30513ea8995b17e521a8d51feb195997ea0e868b8f3964b1",
+        "rtlil": "948c937df8127339f2d3c0ff62e9577ffec54a4ea44592999087352c5f614662",
+        "sv": "155101a6e585ea04d8d75c417dcf785f0290e70dd497f1b9ba75de11ddcc837d",
+        "v": "9f3f4ebe52d170564f0bd0107c8758c2a82349ac1aef9086a19ea94ca416a3f3"
+      }
+    },
+    "strip5": {
+      "first": null,
+      "hardware": {
+        "gates": {
+          "mapped_flops": 44,
+          "mapped_logic": 148,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_flops": 44,
+          "mapped_logic": 205,
+          "raw_flops": 44,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": {
+        "experiments/round3/scaling/Strip.xdl": "c23de0a4fb8e1fa8113377d639aefdcc7131ae9a07680a8bf5870aae0a94e5af"
+      },
+      "path": "experiments/round3/scaling/Strip.xdl",
+      "reports": {
+        "address15": {
+          "allowed": [
+            0,
+            31
+          ],
+          "bits": 5,
+          "bound": [
+            20,
+            20
+          ],
+          "checked": 1,
+          "domains": {
+            "addr": {
+              "bits": 5,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                15,
+                15
+              ]
+            }
+          },
+          "intentional_wrap": true,
+          "ir_bits": 5,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 1,
+          "signed": false,
+          "site": {
+            "column": 28,
+            "end_column": 30,
+            "file": "Strip.xdl",
+            "line": 29,
+            "module": "Strip",
+            "op": "+%",
+            "parameters": {
+              "W": 5
+            },
+            "signal": "advance"
+          },
+          "status": "safe"
+        },
+        "advance": {
+          "allowed": [
+            0,
+            31
+          ],
+          "bits": 5,
+          "bound": [
+            5,
+            36
+          ],
+          "checked": 32,
+          "domains": {
+            "addr": {
+              "bits": 5,
+              "origin": "type",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                31
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 5,
+          "limit": 262144,
+          "overflows": 5,
+          "points": 32,
+          "signed": false,
+          "site": {
+            "column": 28,
+            "end_column": 30,
+            "file": "Strip.xdl",
+            "line": 29,
+            "module": "Strip",
+            "op": "+%",
+            "parameters": {
+              "W": 5
+            },
+            "signal": "advance"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": 0,
+            "at": {
+              "column": 28,
+              "end_column": 30,
+              "line": 29,
+              "op": "+%"
+            },
+            "encoded": 0,
+            "exact": 32,
+            "inputs": {
+              "addr": 27
+            },
+            "reason": "overflow"
+          }
+        },
+        "clip": {
+          "allowed": [
+            -128,
+            127
+          ],
+          "bits": 8,
+          "bound": [
+            -128,
+            127
+          ],
+          "checked": 2560,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                9
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "type",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -128,
+                127
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 8,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 2560,
+          "signed": true,
+          "site": {
+            "column": 35,
+            "end_column": 36,
+            "file": "Strip.xdl",
+            "line": 27,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 5
+            },
+            "signal": "clip"
+          },
+          "status": "safe"
+        },
+        "n": {
+          "allowed": [
+            -1024,
+            1023
+          ],
+          "bits": 11,
+          "bound": [
+            -510,
+            510
+          ],
+          "checked": 2560,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                9
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "type",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -128,
+                127
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 11,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 2560,
+          "signed": true,
+          "site": {
+            "column": 23,
+            "end_column": 25,
+            "file": "Strip.xdl",
+            "line": 23,
+            "module": "Strip",
+            "op": "+%",
+            "parameters": {
+              "W": 5
+            },
+            "signal": "n"
+          },
+          "status": "safe"
+        },
+        "phase_q": {
+          "allowed": [
+            0,
+            9
+          ],
+          "bits": 4,
+          "bound": [
+            0,
+            9
+          ],
+          "checked": 20,
+          "domains": {
+            "advance_in": {
+              "bits": 1,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                1
+              ]
+            },
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                9
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 4,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 20,
+          "signed": false,
+          "site": {
+            "column": 35,
+            "end_column": 36,
+            "file": "Strip.xdl",
+            "line": 31,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 5
+            },
+            "signal": "phase_q"
+          },
+          "status": "safe"
+        },
+        "rounded": {
+          "allowed": [
+            -256,
+            255
+          ],
+          "bits": 9,
+          "bound": [
+            -128,
+            128
+          ],
+          "checked": 2560,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                9
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "type",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -128,
+                127
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 9,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 2560,
+          "round_even": {
+            "fractional_bits": 2,
+            "max_abs_error": [
+              2,
+              4
+            ],
+            "max_actual_abs_error": [
+              2,
+              4
+            ],
+            "max_encoded_abs_error": [
+              2,
+              4
+            ],
+            "mismatches": 0,
+            "numerator": "n",
+            "ties": 1024
+          },
+          "signed": true,
+          "site": {
+            "column": 32,
+            "end_column": 33,
+            "file": "Strip.xdl",
+            "line": 26,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 5
+            },
+            "signal": "rounded"
+          },
+          "status": "safe"
+        },
+        "tail": {
+          "allowed": [
+            -128,
+            127
+          ],
+          "bits": 8,
+          "bound": [
+            -128,
+            128
+          ],
+          "checked": 256,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                9,
+                9
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "type",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -128,
+                127
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 9,
+          "limit": 262144,
+          "overflows": 1,
+          "points": 256,
+          "round_even": {
+            "fractional_bits": 2,
+            "max_abs_error": [
+              2,
+              4
+            ],
+            "max_actual_abs_error": [
+              2,
+              4
+            ],
+            "max_encoded_abs_error": [
+              1022,
+              4
+            ],
+            "mismatches": 0,
+            "numerator": "n",
+            "ties": 256
+          },
+          "signed": true,
+          "site": {
+            "column": 32,
+            "end_column": 33,
+            "file": "Strip.xdl",
+            "line": 26,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 5
+            },
+            "signal": "rounded"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": 128,
+            "at": {
+              "column": 39,
+              "end_column": 41,
+              "line": 26,
+              "op": "+%"
+            },
+            "encoded": -128,
+            "exact": 128,
+            "expected": 128,
+            "inputs": {
+              "phase_q": 9,
+              "sample": 127
+            },
+            "numerator": 510,
+            "reason": "overflow"
+          }
+        },
+        "unconstrained": {
+          "allowed": [
+            0,
+            15
+          ],
+          "bits": 4,
+          "bound": [
+            0,
+            16
+          ],
+          "checked": 32,
+          "domains": {
+            "advance_in": {
+              "bits": 1,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                1
+              ]
+            },
+            "phase_q": {
+              "bits": 4,
+              "origin": "type",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                15
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 4,
+          "limit": 262144,
+          "overflows": 1,
+          "points": 32,
+          "signed": false,
+          "site": {
+            "column": 35,
+            "end_column": 36,
+            "file": "Strip.xdl",
+            "line": 31,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 5
+            },
+            "signal": "phase_q"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": 0,
+            "at": {
+              "column": 65,
+              "end_column": 67,
+              "line": 31,
+              "op": "+%"
+            },
+            "encoded": 0,
+            "exact": 16,
+            "inputs": {
+              "advance_in": 1,
+              "phase_q": 15
+            },
+            "reason": "overflow"
+          }
+        }
+      },
+      "samples": 2807,
+      "sha256": {
+        "gates": "9af2ddc8def34fb779efe46f3b3fa05fae3cb6c209f274a5193486eceb6eedb9",
+        "ir": "54c36ac3833fc6b3b49e124ddfed609dacc149117fe260f9ae5843d13b73f2b0",
+        "rtlil": "ce2c275ed92a763d44767f9d5ffbc799bf446f920781245a281487606315adf0",
+        "sv": "9e3b912f9584b4c8efe2ef5d7c5d48de8867f5ae8e8894470369e38068ce5b22",
+        "v": "d15f8099695778a34e4670d9bdc90c01de2ec8b8b3867df4c6b450aaedd6ea00"
+      }
+    },
+    "truncate": {
+      "first": [
+        11,
+        "after",
+        "code",
+        "01111111",
+        "10000000"
+      ],
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 129,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "mapped_flops": 34,
+          "mapped_logic": 183,
+          "raw_first": [
+            11,
+            "after",
+            "code",
+            "01111111",
+            "10000000"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": {
+        "experiments/round3/scaling/Strip.xdl": "3f6559f7bffea43cfaad475b0bcc8f67274067c2329cfdb902bbb6bf3b9f2825"
+      },
+      "path": "experiments/round3/scaling/Strip.xdl",
+      "reports": {
+        "clip": {
+          "allowed": [
+            127,
+            127
+          ],
+          "bits": 8,
+          "bound": [
+            -128,
+            -128
+          ],
+          "checked": 1,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                9,
+                9
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "caller",
+              "role": "input",
+              "signed": true,
+              "span": [
+                127,
+                127
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 8,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 1,
+          "signed": true,
+          "site": {
+            "column": 20,
+            "end_column": 25,
+            "file": "Strip.xdl",
+            "line": 27,
+            "module": "Strip",
+            "op": "slice",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "clip"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": -128,
+            "at": {
+              "column": 20,
+              "end_column": 25,
+              "line": 27,
+              "op": "slice"
+            },
+            "encoded": -128,
+            "exact": -128,
+            "inputs": {
+              "phase_q": 9,
+              "sample": 127
+            },
+            "reason": "outside allowed interval"
+          }
+        }
+      },
+      "samples": 11,
+      "sha256": {
+        "gates": "5390f2e6d3a66b6fbab46fe7c30a4dfdba3475c9de532d1d0cd2bedae854bc3a",
+        "ir": "9101c0cbcaebc9d3cc2cef12bbaea50cc5fdba3375d94db11d5b5bb0d4bc35d6",
+        "rtlil": "8ad6783936c7e78a40b9816a5736560865d742b1039d64ecaac1a6c4e78015ab",
+        "sv": "329451a5172398d915595933196edb6d3124fcb80ff5c0e510188fcc773da704",
+        "v": "3f0a93b66021d44b41f10e4313a9ed63de509524064a455b4a89d8b48e539539"
+      }
+    },
+    "unsigned": {
+      "first": [
+        2,
+        "after",
+        "numerator",
+        "11101111101",
+        "00001111101"
+      ],
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 150,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 207,
+          "raw_first": [
+            2,
+            "after",
+            "numerator",
+            "11101111101",
+            "00001111101"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": {
+        "experiments/round3/scaling/Strip.xdl": "2203a3e359c652a8a78203433c2519edecfed44ed867c6acc3bfa96684a609cc"
+      },
+      "path": "experiments/round3/scaling/Strip.xdl",
+      "reports": {
+        "n": {
+          "allowed": [
+            -131,
+            -131
+          ],
+          "bits": 11,
+          "bound": [
+            125,
+            125
+          ],
+          "checked": 1,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                0
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "caller",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -128,
+                -128
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 11,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 1,
+          "signed": true,
+          "site": {
+            "column": 23,
+            "end_column": 25,
+            "file": "Strip.xdl",
+            "line": 23,
+            "module": "Strip",
+            "op": "+%",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "n"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": 125,
+            "at": {
+              "column": 23,
+              "end_column": 25,
+              "line": 23,
+              "op": "+%"
+            },
+            "encoded": 125,
+            "exact": 125,
+            "inputs": {
+              "phase_q": 0,
+              "sample": -128
+            },
+            "reason": "outside allowed interval"
+          }
+        }
+      },
+      "samples": 2,
+      "sha256": {
+        "gates": "48476475ae3be3c1a81f4a18e6815c7a6524982f288f12353831c01d83f90fb2",
+        "ir": "5a7d18b5c894a23440de666917fbac5bec0348224e8b612f0c54cb713aa80211",
+        "rtlil": "5766d5c438a97dc70cdf24128b0fa153bbdba1143fde1e31c7f5a880a1e32be9",
+        "sv": "eafd600b44b8941ffd24f38a4301c9b92345782a522a55d6f8232c3fdd0c0690",
+        "v": "ef5cb3c1a4814de84d0087ac51fac316e1bb1b4e0d2a452b4d40833704e6b722"
+      }
+    },
+    "upward": {
+      "first": [
+        3,
+        "after",
+        "nearest",
+        "111111110",
+        "111111111"
+      ],
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 144,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "mapped_flops": 42,
+          "mapped_logic": 198,
+          "raw_first": [
+            3,
+            "after",
+            "nearest",
+            "111111110",
+            "111111111"
+          ],
+          "raw_flops": 42,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": {
+        "experiments/round3/scaling/Strip.xdl": "80d66622f84115a58ec616ad39e5c1b4ad1d639514fa78cce5c1a1b68d32b6ac"
+      },
+      "path": "experiments/round3/scaling/Strip.xdl",
+      "reports": {
+        "rounded": {
+          "allowed": [
+            -256,
+            255
+          ],
+          "bits": 9,
+          "bound": [
+            -1,
+            -1
+          ],
+          "checked": 1,
+          "domains": {
+            "phase_q": {
+              "bits": 4,
+              "origin": "caller",
+              "role": "register",
+              "signed": false,
+              "span": [
+                1,
+                1
+              ]
+            },
+            "sample": {
+              "bits": 8,
+              "origin": "caller",
+              "role": "input",
+              "signed": true,
+              "span": [
+                -3,
+                -3
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 9,
+          "limit": 262144,
+          "overflows": 0,
+          "points": 1,
+          "round_even": {
+            "fractional_bits": 2,
+            "max_abs_error": [
+              2,
+              4
+            ],
+            "max_actual_abs_error": [
+              2,
+              4
+            ],
+            "max_encoded_abs_error": [
+              2,
+              4
+            ],
+            "mismatches": 1,
+            "numerator": "n",
+            "ties": 1
+          },
+          "signed": true,
+          "site": {
+            "column": 32,
+            "end_column": 33,
+            "file": "Strip.xdl",
+            "line": 26,
+            "module": "Strip",
+            "op": "mux",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "rounded"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": -1,
+            "at": {
+              "column": 39,
+              "end_column": 41,
+              "line": 26,
+              "op": "+%"
+            },
+            "encoded": -1,
+            "exact": -1,
+            "expected": -2,
+            "inputs": {
+              "phase_q": 1,
+              "sample": -3
+            },
+            "numerator": -6,
+            "reason": "rounding mismatch"
+          }
+        }
+      },
+      "samples": 3,
+      "sha256": {
+        "gates": "f1e2489f5453e0a50bf5158706944e584f0be6ef9709a29415fe4a57a44ca4de",
+        "ir": "5b59d2750593e08a6284dc80810f6166931ad58e4750b899ece06d1f09e5d894",
+        "rtlil": "7a21347633861d08031a73e2ef60588698bf24c5243729d739594f77b159bbef",
+        "sv": "75c01c6a683bdb16a65cf0660e12430ec6bae4669b26cdfd55b7df7bec6a7e6b",
+        "v": "f55c10bd630da5a838282480d737dff4bf727c9d6cbd1eec8aadf399fb3eff8c"
+      }
+    },
+    "wrong_priority": {
+      "first": [
+        170,
+        "after",
+        "value",
+        "0000",
+        "0001"
+      ],
+      "hardware": {
+        "gates": {
+          "mapped_first": [
+            170,
+            "after",
+            "value",
+            "0000",
+            "0001"
+          ],
+          "mapped_flops": 4,
+          "mapped_logic": 11,
+          "raw_first": [
+            170,
+            "after",
+            "value",
+            "0000",
+            "0001"
+          ],
+          "raw_flops": 4,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "rtlil": {
+          "mapped_first": [
+            170,
+            "after",
+            "value",
+            "0000",
+            "0001"
+          ],
+          "mapped_flops": 4,
+          "mapped_logic": 11,
+          "raw_first": [
+            170,
+            "after",
+            "value",
+            "0000",
+            "0001"
+          ],
+          "raw_flops": 4,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "sv": {
+          "mapped_first": [
+            170,
+            "after",
+            "value",
+            "0000",
+            "0001"
+          ],
+          "mapped_flops": 4,
+          "mapped_logic": 11,
+          "raw_first": [
+            170,
+            "after",
+            "value",
+            "0000",
+            "0001"
+          ],
+          "raw_flops": 4,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        },
+        "v": {
+          "mapped_first": [
+            170,
+            "after",
+            "value",
+            "0000",
+            "0001"
+          ],
+          "mapped_flops": 4,
+          "mapped_logic": 11,
+          "raw_first": [
+            170,
+            "after",
+            "value",
+            "0000",
+            "0001"
+          ],
+          "raw_flops": 4,
+          "raw_memory_bits": 0,
+          "raw_read_ports": 0,
+          "raw_write_ports": 0
+        }
+      },
+      "inputs": {
+        "examples/counter/next.xdl": "e1efa00d8a63ef5308e958cb03ed191cf42fa1f4ebb80b8609f3ffb5a55d1afe"
+      },
+      "path": "examples/counter/next.xdl",
+      "reports": {
+        "count": {
+          "allowed": [
+            0,
+            0
+          ],
+          "bits": 4,
+          "bound": [
+            0,
+            16
+          ],
+          "checked": 32,
+          "domains": {
+            "clear": {
+              "bits": 1,
+              "origin": "caller",
+              "role": "input",
+              "signed": false,
+              "span": [
+                1,
+                1
+              ]
+            },
+            "count": {
+              "bits": 4,
+              "origin": "type",
+              "role": "register",
+              "signed": false,
+              "span": [
+                0,
+                15
+              ]
+            },
+            "enable": {
+              "bits": 1,
+              "origin": "type",
+              "role": "input",
+              "signed": false,
+              "span": [
+                0,
+                1
+              ]
+            }
+          },
+          "intentional_wrap": false,
+          "ir_bits": 4,
+          "limit": 262144,
+          "overflows": 1,
+          "points": 32,
+          "signed": false,
+          "site": {
+            "column": 29,
+            "end_column": 30,
+            "file": "next.xdl",
+            "line": 7,
+            "module": "Counter",
+            "op": "mux",
+            "parameters": {
+              "W": 4
+            },
+            "signal": "count"
+          },
+          "status": "counterexample",
+          "witness": {
+            "actual": 1,
+            "at": {
+              "column": 37,
+              "end_column": 39,
+              "line": 7,
+              "op": "+%"
+            },
+            "encoded": 1,
+            "exact": 1,
+            "inputs": {
+              "clear": 1,
+              "count": 0,
+              "enable": 1
+            },
+            "reason": "outside allowed interval"
+          }
+        }
+      },
+      "samples": 170,
+      "sha256": {
+        "gates": "28da5ba38eab5059aab5e635a0eb48688afefa0edb00419473127b971af39870",
+        "ir": "85beeb18c8612045f1d067de2cb838b6570545fff5ac2b76d3b354cc729b1764",
+        "rtlil": "740265240849faf5b336f08b4ea8aef35c37ddf9aab4b50c74179f8d7610e050",
+        "sv": "bf03460544ae34002d3c99e489da3e36fe81840d2d8b2bcd6408d144adf03e45",
+        "v": "93e3bff73f7468e4a3f9870aed1dfa37a6786cbd198b7f3e0bad68f13a5d5163"
+      }
+    }
+  }
+}
