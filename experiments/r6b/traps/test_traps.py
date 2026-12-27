@@ -70,3 +70,15 @@ class TrapSchedule(unittest.TestCase):
         self.assertEqual(store_offers, [(6, 0xC30000), (6, 0xFFFF0000)])
         self.assertEqual(stores, [(96, 12, 0xC30000)])
         self.assertEqual(loads, [(87, 8, 0xC3)])
+
+    def test_first_difference_contract(self):
+        from hashlib import sha256
+        from ...stage6a.oracle import vectors_text
+        from .check import FIRST, VECTORS
+        from types import SimpleNamespace
+        rows = plan().rows
+        digest = sha256(vectors_text(SimpleNamespace(vectors=rows)).encode()).hexdigest()
+        self.assertEqual(digest, VECTORS)
+        for number, phase, pin, required, injected in FIRST.values():
+            self.assertEqual(rows[number-1][1 if phase == "after" else 2][pin], required)
+            self.assertNotEqual(required, injected)
