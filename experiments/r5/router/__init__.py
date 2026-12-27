@@ -208,7 +208,8 @@ def first(fast):
         "mask": (2, "after", "s1_wstrb", 8, 4),
         "drop_w": (3, "after", "s1_wvalid", 1, 0),
         "repeat_aw": (3, "after", "s1_awvalid", 0, 1),
-        "address_on_wait": (3, "after", "s0_arvalid", 0, 1),
+        # The unaccepted ROM address also redirects a pending W, declared before AR.
+        "address_on_wait": (3, "after", "s0_wvalid", 0, 1),
         "return_cycle": (7, "before", "hready", int(fast), int(not fast)),
         "miss_overlap": (7 if fast else 8, "after", "hready", 0, 1),
         "opcode": (7 if fast else 8, "after", "s0_arprot", 4, 0),
