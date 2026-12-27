@@ -1,0 +1,17 @@
+// Single domain only. Compare enabled samples, starting from low.
+// Pulses are registered for one clock cycle even if enable goes low.
+module XEdges(
+    in clk: clock, in rst: bit, in enable: bit, in level: bit,
+    out rise: bit, out fall: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg previous: bit = 0
+        reg rose: bit = 0
+        reg fell: bit = 0
+        next previous = enable ? level : previous
+        next rose = enable & level & !previous
+        next fell = enable & !level & previous
+        drive rise = rose
+        drive fall = fell
+    }
+}

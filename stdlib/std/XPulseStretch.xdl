@@ -1,0 +1,13 @@
+// Trigger includes the accepting edge in LENGTH. Retrigger restarts the interval.
+// Synchronous cancel wins even on the final active cycle.
+module XPulseStretch[LENGTH: pos = 3](
+    in clk: clock, in rst: bit, in trigger: bit, in cancel: bit,
+    out active: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg remaining: uint[bits(LENGTH)] = 0
+        next remaining = cancel ? 0 : trigger ? LENGTH :
+                         (remaining == 0 ? 0 : remaining -% 1)
+        drive active = remaining != 0
+    }
+}

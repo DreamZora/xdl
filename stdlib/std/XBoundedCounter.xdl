@@ -1,0 +1,17 @@
+// Saturating event count. Opposite requests cancel even at zero or LIMIT.
+module XBoundedCounter[LIMIT: pos = 15](
+    in clk: clock, in rst: bit, in clear: bit, in up: bit, in down: bit,
+    out value: uint[bits(LIMIT)], out empty: bit, out full: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[bits(LIMIT)] = 0
+        let at_min = count == 0
+        let at_max = count == LIMIT
+        next count = clear ? 0 :
+                     (up & !down & !at_max) ? count +% 1 :
+                     (down & !up & !at_min) ? count -% 1 : count
+        drive value = count
+        drive empty = at_min
+        drive full = at_max
+    }
+}
