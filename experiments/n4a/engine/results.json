@@ -1,0 +1,243 @@
+{
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "faults": {
+    "advance_stalled": {
+      "diagnostic": [
+        73,
+        28
+      ],
+      "edit_line": 54,
+      "first_difference": [
+        310,
+        "after",
+        "beat_valid",
+        1,
+        0
+      ]
+    },
+    "bad_lane": {
+      "diagnostic": [
+        75,
+        24
+      ],
+      "edit_line": 40,
+      "first_difference": [
+        1971,
+        "after",
+        "a_word",
+        1562176,
+        286774848
+      ]
+    },
+    "early": {
+      "diagnostic": [
+        72,
+        41
+      ],
+      "edit_line": 72,
+      "first_difference": [
+        2250,
+        "after",
+        "finished",
+        0,
+        1
+      ]
+    },
+    "storage": {
+      "diagnostic": [
+        71,
+        31
+      ],
+      "edit_line": 62,
+      "first_difference": [
+        2251,
+        "after",
+        "value",
+        219,
+        218
+      ]
+    },
+    "stride": {
+      "diagnostic": [
+        75,
+        24
+      ],
+      "edit_line": 30,
+      "first_difference": [
+        309,
+        "after",
+        "a_word",
+        2660563527,
+        1586821703
+      ]
+    }
+  },
+  "hardware": {
+    "gates": {
+      "mapped": {
+        "cells": 34118,
+        "flops": 12710
+      },
+      "observations_per_run": 24463,
+      "raw": {
+        "definitions": 13,
+        "engine_bits": 9624,
+        "queue": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ]
+      },
+      "sha256": "dd91445dea6851f8df301c5d14bf93f25cf59a25b2b434af43a10dc196a35b02"
+    },
+    "rtlil": {
+      "mapped": {
+        "cells": 40040,
+        "flops": 12711
+      },
+      "observations_per_run": 24463,
+      "raw": {
+        "definitions": 13,
+        "engine_bits": 9624,
+        "queue": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ]
+      },
+      "sha256": "cc898b781efa9448a94b11cc5e2ea5a1bfed5c926907118aadca50d0e5b9dd12"
+    },
+    "sv": {
+      "mapped": {
+        "cells": 40058,
+        "flops": 12713
+      },
+      "observations_per_run": 24463,
+      "raw": {
+        "definitions": 13,
+        "engine_bits": 9624,
+        "queue": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ]
+      },
+      "sha256": "250d6e799016840da5216653e767f5848608147cf44ff42f7c6742410e553d98"
+    },
+    "v": {
+      "mapped": {
+        "cells": 40058,
+        "flops": 12713
+      },
+      "observations_per_run": 24463,
+      "raw": {
+        "definitions": 13,
+        "engine_bits": 9624,
+        "queue": [
+          "act0",
+          "act1",
+          "act2",
+          "act3",
+          "wt0",
+          "wt1",
+          "wt2",
+          "wt3"
+        ]
+      },
+      "sha256": "4a01308962c034c690e98ddd06e31fea6949c8fdbb9047ff7899fcae32e25804"
+    }
+  },
+  "runs": {
+    "limits": {
+      "finished": 2161,
+      "first_beat": 4,
+      "first_write": 136,
+      "last_beat": 2116,
+      "last_write": 2161,
+      "reads": 256,
+      "stalls": 172,
+      "transfers": 486,
+      "writes": 175
+    },
+    "mixed": {
+      "finished": 2161,
+      "first_beat": 4,
+      "first_write": 136,
+      "last_beat": 2116,
+      "last_write": 2161,
+      "reads": 256,
+      "stalls": 172,
+      "transfers": 486,
+      "writes": 175
+    },
+    "no_reload": {
+      "finished": 2161,
+      "first_beat": 4,
+      "first_write": 136,
+      "last_beat": 2116,
+      "last_write": 2161,
+      "reads": 256,
+      "stalls": 172,
+      "transfers": 486,
+      "writes": 175
+    },
+    "probe": {
+      "finished": 2161,
+      "first_beat": 4,
+      "first_write": 136,
+      "last_beat": 2116,
+      "last_write": 2161,
+      "reads": 256,
+      "stalls": 172,
+      "transfers": 486,
+      "writes": 175
+    }
+  },
+  "samples": 12232,
+  "sources": {
+    "Accumulate.xdl": "a37daef732958b2b438dca28215bab39ec839bff56c359ca150c888e51e50a6b",
+    "Array4.xdl": "b90282fbb56a0ec33c2250ed5216a2fe361ac2c86426d27620f68dd7cf4d0706",
+    "Controller4.xdl": "7fa3c590e27ce7fd4210508cdc9dc5079ca3b5ae47988e1141aa5bb39a91584d",
+    "ConvEngine.xdl": "98cb91394f72b76434732ad951ec6c08eb2b4073649a343b82b274b1fbf877e7",
+    "Input4.xdl": "cf3ea256667be2de7759109f00f11ebeed2548d97f1a6811e661ce5be9cc86d4",
+    "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "Pe.xdl": "91cbd2ddbf028394098883cfc79f2a4d49ff34a89749fc6a2379f3f7185ffb5d",
+    "Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+    "ReConv.xdl": "f12a419e8b3e255a8ac19bb77271b7a5fb75152b8aa4d140faf03e1b239116ca",
+    "Result4.xdl": "42ee9f1c49f63796f1a370091074fe3ae609493d5b693e06b4683f994e1e330a",
+    "TileQueue.xdl": "bb4061becf5e3cd2b47f6583994ee943a0f27c88da825c5048679847088f2bca",
+    "TinyTpu.xdl": "bb7ccbd0213d0b40c83f275da4df9b4c56f513ac124dfcc7a1d6114e1d8ad782",
+    "Writeback.xdl": "ab1a91dd47b3262ddd5aaff68a0e4376643d32a403332176fe4dfb60ad150124"
+  },
+  "starts": {
+    "during_output": 5011,
+    "during_pack": 5008,
+    "last_write": 7647,
+    "limits": 9815,
+    "mixed": 90,
+    "no_reload": 2508,
+    "probe": 5147
+  },
+  "tools": [
+    "xdl 0.6.0",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Icarus Verilog runtime version 12.0 (stable) ()"
+  ],
+  "vectors_sha256": "d48012a1c34d865cba0096a30f167ff1f2a876c1d30cdbaa99d9640321f66a81"
+}
