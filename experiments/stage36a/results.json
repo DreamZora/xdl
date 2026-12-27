@@ -1,0 +1,365 @@
+{
+  "cases": {
+    "bypass": {
+      "cycles": 5450,
+      "decoded": {
+        "sha256": {
+          "bench.sv": "3d0ae52ae4ffce0adbaa1cad110f82e68176f864a1a0d8848d60b773443240ba",
+          "chip.v": "9d7cdfdd94813bded07463b943473d29be1d32dce35b7bf6f2b33ea88a3bc475",
+          "decoded.asc": "d971186129eadfd39e0bad5a28b0b69ddfa121495908837c028e036de5c0b909",
+          "ram.bin": "58ea1890753db678677aa621048d53028db85c5283b20f9f40ec34f9b0de4070",
+          "stimulus.txt": "7f374bf004268f6b9df20a10080b4176c7bb9218bf3e9dbd57cb72cc73f6304c"
+        },
+        "site": "X3/Y3/ram",
+        "trace": {
+          "differences": 0,
+          "first": null,
+          "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+        }
+      },
+      "fmax_MHz": {
+        "achieved": 226.39801025390625,
+        "constraint": 25
+      },
+      "inference": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "init_bits": 4096,
+      "lock": "locked",
+      "mapped": {
+        "SB_DFF": 40,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 33,
+        "SB_LUT4": 134,
+        "SB_RAM40_4K": 1
+      },
+      "mapped_sim": {
+        "differences": 0,
+        "first": null,
+        "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+      },
+      "observations": 10899,
+      "phases": {
+        "all_masked": 1,
+        "boot": 1,
+        "different": 64,
+        "disabled": 1,
+        "final": 256,
+        "initial": 256,
+        "inverted": 256,
+        "next": 1,
+        "partial": 1,
+        "pre_reset": 1,
+        "reload": 256,
+        "reset": 3,
+        "retained": 256,
+        "same": 1,
+        "walk": 4096
+      },
+      "routed": {
+        "ICESTORM_LC": 193,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 4,
+        "SB_IO": 68
+      },
+      "routed_sim": {
+        "differences": 0,
+        "first": null,
+        "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+      },
+      "rtl": {
+        "differences": 0,
+        "first": null,
+        "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+      },
+      "site": "X3/Y3/ram",
+      "source_sha256": {
+        "Ram.xdl": "239db8cc5b97e7d9c3602ed2cab8a3c7bfd11ec929d2ee29b8751bdb1e93cf5b",
+        "checks.jsonl": "ba8f5a63a1c5898961038674ba5478b8aa4764032481f39f7cbea1914cfbe182",
+        "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "pins.pcf": "49663d202c6f08ab0ae6b03684516116f373c14544db802daf9dd240bb9167cf",
+        "ram.sv": "2033831135f47a5ff1d53ec11a44e229fb1feae8a2164fc3a9c748dddeed5057",
+        "xdl.lock": "5a0e61bc302ef3e729a593194d99d4ec62cb7c674b8d4e690896af0dee23e833",
+        "xdl.toml": "329ecabffa49c8e56966c2cea94ee84d8c10744644204eb3e8bbe64d8484cdff"
+      }
+    },
+    "flip": {
+      "cycles": 5450,
+      "decoded": {
+        "sha256": {
+          "bench.sv": "3d0ae52ae4ffce0adbaa1cad110f82e68176f864a1a0d8848d60b773443240ba",
+          "chip.v": "7c3fa1b645d5183843156842af94942f67f0c782e0a83fd88d7b2a6b2ba295bb",
+          "decoded.asc": "4d42e04e136671a84c5fd56c8ea6583c0b230772e637c75fde5dd4e0f14f24fe",
+          "ram.bin": "5a786c8cbea2bcfc59abdb47649433e1b73c070172f4813e13d507424058a788",
+          "stimulus.txt": "7f374bf004268f6b9df20a10080b4176c7bb9218bf3e9dbd57cb72cc73f6304c"
+        },
+        "site": "X3/Y3/ram",
+        "trace": {
+          "differences": 4,
+          "first": {
+            "actual": 19900,
+            "expected": 17852,
+            "group": "initial",
+            "phase": "S",
+            "step": 175,
+            "xor": 2048
+          },
+          "sha256": "2c4355bebc33dcf8c22e48b0d85fddbf12e5f4a79e7260913410bd44fc72edfd"
+        }
+      },
+      "fmax_MHz": {
+        "achieved": 240.9058074951172,
+        "constraint": 25
+      },
+      "inference": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "init_bits": 4096,
+      "lock": "E_LOCK, repinned in copy",
+      "mapped": {
+        "SB_DFF": 40,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 1,
+        "SB_LUT4": 75,
+        "SB_RAM40_4K": 1
+      },
+      "mapped_sim": {
+        "differences": 4,
+        "first": {
+          "actual": 19900,
+          "expected": 17852,
+          "group": "initial",
+          "phase": "S",
+          "step": 175,
+          "xor": 2048
+        },
+        "sha256": "2c4355bebc33dcf8c22e48b0d85fddbf12e5f4a79e7260913410bd44fc72edfd"
+      },
+      "observations": 10899,
+      "phases": {
+        "all_masked": 1,
+        "boot": 1,
+        "different": 64,
+        "disabled": 1,
+        "final": 256,
+        "initial": 256,
+        "inverted": 256,
+        "next": 1,
+        "partial": 1,
+        "pre_reset": 1,
+        "reload": 256,
+        "reset": 3,
+        "retained": 256,
+        "same": 1,
+        "walk": 4096
+      },
+      "routed": {
+        "ICESTORM_LC": 118,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 2,
+        "SB_IO": 68
+      },
+      "routed_sim": {
+        "differences": 4,
+        "first": {
+          "actual": 19900,
+          "expected": 17852,
+          "group": "initial",
+          "phase": "S",
+          "step": 175,
+          "xor": 2048
+        },
+        "sha256": "2c4355bebc33dcf8c22e48b0d85fddbf12e5f4a79e7260913410bd44fc72edfd"
+      },
+      "rtl": {
+        "differences": 4,
+        "first": {
+          "actual": 19900,
+          "expected": 17852,
+          "group": "initial",
+          "phase": "S",
+          "step": 175,
+          "xor": 2048
+        },
+        "sha256": "2c4355bebc33dcf8c22e48b0d85fddbf12e5f4a79e7260913410bd44fc72edfd"
+      },
+      "site": "X3/Y3/ram",
+      "source_sha256": {
+        "Ram.xdl": "a50f773a39273e7a5781640e932c8d2d43f0b825e6acdf97c14313c606f69706",
+        "checks.jsonl": "b7014e7c1c8c1b18f5ec55a71aad2fa9ebb740bf2f50a7e5cbeba93e7af562fa",
+        "data.hex": "7a4dd29dd359b0b08b7c3c8d4d8501798f0ba6f0a6c33fe6d5321b383dcc7e04",
+        "pins.pcf": "49663d202c6f08ab0ae6b03684516116f373c14544db802daf9dd240bb9167cf",
+        "ram.sv": "7c34d9711917eb26868045a9553d9b9fb42618a631f7e198073f7e84e800c5f7",
+        "xdl.lock": "3061542885f17344e022f313a190864213cadce6baf9adbe73b5890c7d7a489b",
+        "xdl.toml": "329ecabffa49c8e56966c2cea94ee84d8c10744644204eb3e8bbe64d8484cdff"
+      }
+    },
+    "new": {
+      "cycles": 5450,
+      "inference": [
+        "Checking read port `\\cells'[0] in module `\\Ram': no output FF found.",
+        "Checking read port address `\\cells'[0] in module `\\Ram': no address FF found.",
+        "using FF mapping for memory Ram.cells"
+      ],
+      "lock": "locked",
+      "mapped": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_LUT4": 8032
+      },
+      "mapped_sim": {
+        "differences": 0,
+        "first": null,
+        "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+      },
+      "observations": 10899,
+      "phases": {
+        "all_masked": 1,
+        "boot": 1,
+        "different": 64,
+        "disabled": 1,
+        "final": 256,
+        "initial": 256,
+        "inverted": 256,
+        "next": 1,
+        "partial": 1,
+        "pre_reset": 1,
+        "reload": 256,
+        "reset": 3,
+        "retained": 256,
+        "same": 1,
+        "walk": 4096
+      },
+      "placement": {
+        "available_LC": 1280,
+        "needed_LC": 12130,
+        "status": "failed"
+      },
+      "rtl": {
+        "differences": 0,
+        "first": null,
+        "sha256": "a32cd78aa6a583b9add79762c323d78260e2ce6dd9356c9c2b368f61a3d7117c"
+      },
+      "source_sha256": {
+        "Ram.xdl": "173b008fa38a90201ae8723787c29e220dd7cf35f1b209050a14b3602012b0d1",
+        "checks.jsonl": "ba8f5a63a1c5898961038674ba5478b8aa4764032481f39f7cbea1914cfbe182",
+        "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "pins.pcf": "49663d202c6f08ab0ae6b03684516116f373c14544db802daf9dd240bb9167cf",
+        "ram.sv": "5fdad5493b5c6e54676aea5d7f8d712345c3ab6c7afa5fa930a428f91bde999d",
+        "xdl.lock": "5a0e61bc302ef3e729a593194d99d4ec62cb7c674b8d4e690896af0dee23e833",
+        "xdl.toml": "329ecabffa49c8e56966c2cea94ee84d8c10744644204eb3e8bbe64d8484cdff"
+      }
+    },
+    "old": {
+      "cycles": 5450,
+      "decoded": {
+        "sha256": {
+          "bench.sv": "3d0ae52ae4ffce0adbaa1cad110f82e68176f864a1a0d8848d60b773443240ba",
+          "chip.v": "2eb5c1c73188310d599d672f81738a1f534cc1f64a59d965fcab1b8a20a421a2",
+          "decoded.asc": "91617f64cef85c025dd0e6a8eaf8184f6ca0162937988f21dcb44c15c1a1f776",
+          "ram.bin": "cbe3838b89c9b140f5fa7b35f5c3b00c74e71a8b5831295c61ef394072808eca",
+          "stimulus.txt": "7f374bf004268f6b9df20a10080b4176c7bb9218bf3e9dbd57cb72cc73f6304c"
+        },
+        "site": "X3/Y3/ram",
+        "trace": {
+          "differences": 0,
+          "first": null,
+          "sha256": "d7bf66f05ce73af666534292eb7c6977e49f819093f8a866e306c0ef5ba9d155"
+        }
+      },
+      "fmax_MHz": {
+        "achieved": 240.9058074951172,
+        "constraint": 25
+      },
+      "inference": [
+        "Checking read port `\\cells'[0] in module `\\Ram': merging output FF to cell.",
+        "mapping memory Ram.cells via $__ICE40_RAM4K_"
+      ],
+      "init_bits": 4096,
+      "lock": "locked",
+      "mapped": {
+        "SB_DFF": 40,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 1,
+        "SB_LUT4": 75,
+        "SB_RAM40_4K": 1
+      },
+      "mapped_sim": {
+        "differences": 0,
+        "first": null,
+        "sha256": "d7bf66f05ce73af666534292eb7c6977e49f819093f8a866e306c0ef5ba9d155"
+      },
+      "observations": 10899,
+      "phases": {
+        "all_masked": 1,
+        "boot": 1,
+        "different": 64,
+        "disabled": 1,
+        "final": 256,
+        "initial": 256,
+        "inverted": 256,
+        "next": 1,
+        "partial": 1,
+        "pre_reset": 1,
+        "reload": 256,
+        "reset": 3,
+        "retained": 256,
+        "same": 1,
+        "walk": 4096
+      },
+      "routed": {
+        "ICESTORM_LC": 118,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 2,
+        "SB_IO": 68
+      },
+      "routed_sim": {
+        "differences": 0,
+        "first": null,
+        "sha256": "d7bf66f05ce73af666534292eb7c6977e49f819093f8a866e306c0ef5ba9d155"
+      },
+      "rtl": {
+        "differences": 0,
+        "first": null,
+        "sha256": "d7bf66f05ce73af666534292eb7c6977e49f819093f8a866e306c0ef5ba9d155"
+      },
+      "site": "X3/Y3/ram",
+      "source_sha256": {
+        "Ram.xdl": "a50f773a39273e7a5781640e932c8d2d43f0b825e6acdf97c14313c606f69706",
+        "checks.jsonl": "b7014e7c1c8c1b18f5ec55a71aad2fa9ebb740bf2f50a7e5cbeba93e7af562fa",
+        "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "pins.pcf": "49663d202c6f08ab0ae6b03684516116f373c14544db802daf9dd240bb9167cf",
+        "ram.sv": "863aa74ca0f148efe8aab01647117e8ae2e69acdec6d3528a6bb4da150e202a7",
+        "xdl.lock": "5a0e61bc302ef3e729a593194d99d4ec62cb7c674b8d4e690896af0dee23e833",
+        "xdl.toml": "329ecabffa49c8e56966c2cea94ee84d8c10744644204eb3e8bbe64d8484cdff"
+      }
+    }
+  },
+  "physical_change": {
+    "bit": 221,
+    "field": "INIT_A"
+  },
+  "seed": 41,
+  "synth": "read_verilog -sv ram.sv; synth_ice40 -top Ram -device hx -json mapped.json; check -assert; write_verilog -noattr mapped.v",
+  "tools": {
+    "sha256": {
+      "cells_sim": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+      "compiler": "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb",
+      "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+      "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "versions": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  }
+}
