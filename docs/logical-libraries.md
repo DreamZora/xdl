@@ -1,0 +1,66 @@
+# 20b · 用名字导入 XDL 源码库
+
+调用方写库的逻辑键，工程负责指定库索引的位置。库作者仍然用普通 XDL 文件定义模块，按[源码库教程](source-libraries.md#从零创建库)决定哪些成员公开。用户库和试用库遵守同样的规则。`std` 没有自动加载或保留的含义。
+
+## 运行一个例子
+
+[调用方](../examples/std/MaskedPick.xdl)先用掩码合并两个输入，再选最低置位。以下是它的导入和两处实例。
+
+```xdl
+import std.bits as B
+
+// 在模块体内
+inst merged = B.XMaskMerge[W = W](prior = prior, replacement = replacement, mask = mask)
+inst pick = B.XFirstOne[W = W](req = merged.merged)
+```
+
+[索引](../stdlib/std/bits.xdl)决定成员的可见性和位置。成员路径相对于索引。
+
+```xdl
+library Bits {
+    export XMaskMerge from "../trial/XMaskMerge.xdl"
+    export XFirstOne from "XFirstOne.xdl"
+}
+```
+
+在仓库根用默认构建即可运行。第三条命令检查四个样本，最后一条展示实例和源码位置。
+
+```sh
+cargo build --locked --release
+target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --emit sources
+target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --sim examples/std/MaskedPick.jsonl
+target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --emit sv
+```
+
+去掉映射会在第 1 行报 `E_IMPORT`。把索引和成员按原布局整体移动时，只需改映射。单独移动成员时只改索引。已有工程可继续使用 `import Trial from "../../stdlib/trial.xdl"` 或 `--lib`。同一成员只能归属于一个库，不能同时通过两个索引纳入同一份工程。
+
+## 名字、身份与边界
+
+| 名字 | 谁决定 | 作用 |
+| --- | --- | --- |
+| `std.bits` | 工程 | 库在该次构建中的身份，区分大小写。一个或多个点分段，每段按 `[A-Za-z_][A-Za-z0-9_]*` 解析 |
+| `Bits` | 索引作者 | 库声明名，允许与键和文件名不同。旧式路径导入继续核对这个名字 |
+| `B` | 当前模块 | 文件局部简称。`import common.math` 默认使用 `math`。若末段是保留字，如 `bits`，应显式给出合法简称 |
+| `XFirstOne` | 库作者 | 公开模块，外部只能通过导入的限定名实例化。库内部可以直接引用私有模块 |
+| 包名及版本 | 工程清单 | 选择依赖和核对版本。一个包可以提供或使用多个库 |
+
+- 每个模块在 `module` 前单独导入。简称不传给子模块，不能重名或隐藏循环。不提供通配导入、自动重导出或隐式搜索。
+- 两份索引均可声明 `library Math`，只要分别绑定到不同的键。例如 `left.math` 和 `right.math` 中的 `Cell` 生成 `left$math$$Cell` 和 `right$math$$Cell`。改简称不改变模块身份。切换实际映射必须重新核对来源。
+- CLI 重复传 `--library KEY=PATH`，每个键只绑定一次。路径相对于工作目录，也可用绝对路径。两个实际使用的键不能指向同一索引。只加载可达的库，未用映射也受到输出覆盖保护。默认编译不读环境中的库路径或清单，不联网。
+- `--emit sources` 只检查声明头和导入关系，不能代替完整编译。逻辑库文件有 `key`，`bindings` 逐条列出 `source`、`line`、`column`、`key`、`local`、`path` 和 `library`。纯路径工程沿用原有报告格式。
+
+## 工程、会话和工具
+
+在[工程清单](../experiments/logical_project/workspace/low/xdl.toml)的 `[libraries]` 下写 `"common.math" = "../lib/math.xdl"`，使用引号保留点号。此处路径相对于各自的清单。每个包声明所用的库。工程工具另查未使用索引的内容、实际导入的所有成员和锁。以下命令需要 Python 3.11+。
+
+```sh
+python3 -m xdl_tools project experiments/logical_project/workspace/xdl.toml --compiler target/release/xdl --locked
+```
+
+V1 请求用 `libraries` 对象传入键到路径的映射。未保存内容用 `overlays`，故障捕获用 `capture`，两者分开使用。捕获包同时保存映射和所需源码。Rust 宿主通过 `load_mapped_imports_at` 提供读取函数，调用 `source_manifest_with_libraries` 检查头部，或用 `Project::build_with_libraries` 完成编译。内存接口按逻辑路径核对，文件系统身份由宿主检查。
+
+[方案对照](stage-20a.md)记录搬移成本和硬件回放。[编辑器](logical-editor.md)、[工程锁与增量](logical-project.md)和[可选 Git 获取](stage-20e.md)分别说明操作与限制。回归覆盖[同名及改绑](../tests/logical_libraries.rs)、[命令行与会话](../tests/logical_session.rs)。
+
+```sh
+cargo test --locked --test logical_libraries --test logical_session --test source_libraries --test import_session
+```

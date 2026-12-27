@@ -2,7 +2,7 @@
 
 **初选 `next`。** 一个寄存器只有一条下一拍方程，一个输出只有一个具名驱动。下文记录首轮单模块对照，新增的 `where`、`inst` 与 `实例名.端口名` 见[第二阶段模块规则](modules.md)。存储端口、`channel`、`send` 和 `accept` 见[第三阶段规则](storage.md)。另两套候选语法留作对照，工作量、验证条件和保留意见见[选型记录](syntax-results.md)。
 
-**[源码库](source-libraries.md)** 在 Rust 默认构建中可用。独立的 `library` 声明列出 `export` 和 `private` 模块。模块文件在 `module` 前按相对路径 `import`，然后写 `inst u = Blocks.Buffer(d = d)`。这些位置的关键字不占用原来合法的普通信号名。
+**[源码库](source-libraries.md)** 在 Rust 默认构建中可用。独立的 `library` 声明列出 `export` 和 `private` 模块。模块文件在 `module` 前可写[逻辑导入](logical-libraries.md) `import common.blocks as Blocks`，或按相对路径写 `import Blocks from "blocks.xdl"`。实例写作 `inst u = Blocks.Buffer(d = d)`。这些位置的关键字不占用原来合法的普通信号名。
 
 **局部类型仅供试验。** 默认构建的局部绑定仍写作 `let name = expr`。用 `--features experimental-local-types` 构建时，可在名字后给出目标类型，例如 `let stride: uint[W] = 5`。检查常量范围与表达式宽度，参数改窄可能报错。没有新增定宽后缀或从下游使用点反推宽度。见[完整规则和正反例](stage-12c.md)。
 

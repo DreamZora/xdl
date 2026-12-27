@@ -1,5 +1,7 @@
 # XDL 标准库试用版
 
+[六组试用库](std/README.md)支持[逻辑导入](../docs/logical-libraries.md)。原有七个模块复用同一份源码。新增三项和[调用示例](../examples/std/README.md)见[第 22 阶段实测](../docs/stage-22.md)。[验证工具](verification/README.md)单独列出。
+
 `trial/` 仅含普通 XDL。每个文件只有一个模块，文件名与模块同名，无传递依赖。可从[库声明](trial.xdl)按相对路径导入 Trial，见[最小调用方](../examples/imports/Widen.xdl)和[自定义库教程](../docs/source-libraries.md)。原来按需传入 `--lib` 的方式仍然可用。试用接口随仓库修订固定，暂不承诺兼容。源码均来自本仓库，未另附第三方库或单独的再分发许可。复用前请确认仓库授权。见[收录条件](../docs/stdlib-plan.md)和[实测范围](../docs/stage-13.md)。
 
 从仓库根运行 `cargo build --locked --release`，然后验证[带饱和标志的一级缓冲](examples/LimitStage.xdl)。

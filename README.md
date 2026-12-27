@@ -6,10 +6,11 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 **第 12 至 18 阶段本地验收**覆盖了[24 条工程反馈](docs/feedback-results.md)、[七个试用库模块](stdlib/README.md)、[五个迁移工程](docs/stage-17.md)和[第二轮性能测试](docs/stage-16.md)。默认 Rust 二进制不依赖 Python 或 LLVM。[局部类型](docs/stage-12c.md)仅在单独试验构建中可用。[本地打包及限制](docs/stage-18.md)列出已测平台、旧故障包兼容范围与未完成的外部验收。
 
-**[用 XDL 定义和导入自己的库](docs/source-libraries.md)**。在库中用 `export` 和 `private` 声明成员。调用文件开头写 `import Alerts from "alerts.xdl"`，用 `Alerts.Channel` 实例化。试用标准库和用户库共用这套规则。[示例与运行方法](docs/import-usage.md)覆盖组合逻辑、状态和同名模块。
+**[用名字导入自己的库](docs/logical-libraries.md)**。用 `export` 和 `private` 声明成员。调用方写 `import common.math as M`，用 `M.Sum` 实例化。库的位置由命令行或[工程清单](docs/logical-project.md)指定。用户库和[六组试用库](stdlib/std/README.md)共用这套规则，也支持[相对路径](docs/source-libraries.md)。[示例与运行方法](docs/import-usage.md)覆盖组合逻辑、状态和同名模块。
 
 ```sh
 cargo build --locked --release
+target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --sim examples/std/MaskedPick.jsonl
 target/release/xdl examples/imports/AudioMeter.xdl --emit sources
 target/release/xdl examples/imports/AudioMeter.xdl --sim examples/imports/AudioMeter.jsonl
 ```
@@ -20,7 +21,7 @@ target/release/xdl examples/imports/AudioMeter.xdl --sim examples/imports/AudioM
 
 ```sh
 python3 -m xdl_tools --help
-python3 -m xdl_tools project experiments/stage14/xdl.toml --locked --compiler target/release/xdl
+python3 -m xdl_tools project experiments/logical_project/workspace/xdl.toml --locked --compiler target/release/xdl
 python3 -m xdl_tools editor fmt examples/blink/next.xdl
 ```
 
