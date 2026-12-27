@@ -14,3 +14,28 @@
 ## 补充未知位对照
 
 已知输入验收与器件对照之后，取 3×3 穷举每个输入位为 0、1、X 的 729 组。四格式原始和通用综合后通过 Icarus 逐位读取。对每组穷举所有二态补全，仅在所有具体乘积的某位一致时将该位视为可知。若网表输出确定值与某个具体补全相反即报错，若输出 X 且所有补全一致则记为少保留一位。统计综合前后变化并保存首例。这是保守性审计，不能据此规定 XDL 的四态乘法。
+
+## 从仓库根复测
+
+使用 Python 3.11+、Icarus 12.0、Yosys 0.52 和同一安装下的 `share/yosys/ice40/cells_sim.v`。设备模型也可用 `--model` 指定。两份编译器采用[阶段 43](../../docs/stage-43.md#从完整历史复跑)的默认构建和启用 `llvm-orc` 的构建。在单独签出的 `abea642` 构建二者，然后回到此版本的仓库根运行下列命令。用已有构建时直接提供绝对路径。
+
+```sh
+exe=/absolute/path/default/release/xdl
+jit=/absolute/path/jit/release/xdl
+python3 -m unittest discover -s experiments/stage46h -t .
+python3 -m experiments.stage46h --compiler "$exe" --orc "$jit" --quick
+python3 -m experiments.stage46h.sweep --compiler "$exe" --orc "$jit" --compare
+python3 -m experiments.stage46h.ternary --compiler "$exe" --compare
+python3 -m experiments.stage46h.device --compiler "$exe" --compare
+python3 -m experiments.stage46h --compiler "$exe" --orc "$jit" --jobs 3 --compare
+```
+
+`--quick` 仍查所有源、网表映射、参数、故障和软件轨迹，跳过外部硬件回放。省略 `--orc` 时不测 JIT。四种报告的 `--compare` 都严格核对工具或程序摘要，换编译器时改用 `--json target/新文件.json` 另存后复核。完整矩阵使用 `synth -flatten -noabc`，65×65 的大组合网表回放最慢。设备对照另走 `synth_ice40`。
+
+示例中 `Mac2` 保留原顶层，只替换子模块 `Mac1`。直接查看四路输出之一可用以下命令。
+
+```sh
+"$exe" examples/stage46h/Products.xdl --library std.product=stdlib/std/product.xdl -P A=17 -P B=8 --emit sv
+"$exe" examples/mac/Mac2.xdl --lib examples/stage46h/Mac1.xdl --library std.product=stdlib/std/product.xdl --emit v
+"$exe" examples/stage46h/Fir5.xdl --library std.product=stdlib/std/product.xdl --emit rtlil
+```
