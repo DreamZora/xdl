@@ -1,0 +1,394 @@
+{
+  "1537": {
+    "base": "f0e1ee773e05899aad3a8ca70f620bbd6f6f3eca3ab10d9f5522bd6b06e19eb1",
+    "diagnosis": {
+      "code": "E_NAME",
+      "event": null,
+      "instance": "Fabric",
+      "message": "unknown or unreadable value bad in Fabric {}",
+      "params": {},
+      "primary": {
+        "column": 20,
+        "end_column": 23,
+        "file": "Fabric.xdl",
+        "line": 1643
+      },
+      "secondary": null
+    },
+    "edits": 1000,
+    "memory": {
+      "0": {
+        "peak": 16636,
+        "rss": 16636
+      },
+      "100": {
+        "peak": 17232,
+        "rss": 17232
+      },
+      "200": {
+        "peak": 17232,
+        "rss": 17232
+      },
+      "300": {
+        "peak": 17232,
+        "rss": 17232
+      },
+      "400": {
+        "peak": 17284,
+        "rss": 17284
+      },
+      "500": {
+        "peak": 17284,
+        "rss": 17284
+      },
+      "600": {
+        "peak": 17284,
+        "rss": 17284
+      },
+      "700": {
+        "peak": 17284,
+        "rss": 17284
+      },
+      "800": {
+        "peak": 17284,
+        "rss": 17284
+      },
+      "900": {
+        "peak": 17284,
+        "rss": 17284
+      },
+      "1000": {
+        "peak": 17284,
+        "rss": 17284
+      }
+    },
+    "p50_ns": 9697705,
+    "p95_ns": 15848805,
+    "rebuilt": 500,
+    "rejected": 250,
+    "swapped": "02a1d68849af916afc1c262558ef863baca8d795db2c3841af5647f001828faa",
+    "swapped_sim": {
+      "code": "E_TARGET",
+      "event": null,
+      "instance": "Fabric",
+      "message": "Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage",
+      "params": {},
+      "primary": {
+        "column": 8,
+        "end_column": 14,
+        "file": "Fabric.xdl",
+        "line": 1
+      },
+      "secondary": null
+    }
+  },
+  "16": {
+    "base": "199885d4ec36d21f2e0257b40899bedd1390277b84427d0293cffea14478fa41",
+    "diagnosis": {
+      "code": "E_NAME",
+      "event": null,
+      "instance": "Fabric",
+      "message": "unknown or unreadable value bad in Fabric {}",
+      "params": {},
+      "primary": {
+        "column": 20,
+        "end_column": 23,
+        "file": "Fabric.xdl",
+        "line": 26
+      },
+      "secondary": null
+    },
+    "edits": 1000,
+    "memory": {
+      "0": {
+        "peak": 43684,
+        "rss": 43684
+      },
+      "100": {
+        "peak": 43684,
+        "rss": 43684
+      },
+      "200": {
+        "peak": 43684,
+        "rss": 43684
+      },
+      "300": {
+        "peak": 43684,
+        "rss": 43684
+      },
+      "400": {
+        "peak": 43684,
+        "rss": 43684
+      },
+      "500": {
+        "peak": 43684,
+        "rss": 43684
+      },
+      "600": {
+        "peak": 43684,
+        "rss": 43684
+      },
+      "700": {
+        "peak": 43684,
+        "rss": 43684
+      },
+      "800": {
+        "peak": 43684,
+        "rss": 43684
+      },
+      "900": {
+        "peak": 43684,
+        "rss": 43684
+      },
+      "1000": {
+        "peak": 43684,
+        "rss": 43684
+      }
+    },
+    "p50_ns": 2002086,
+    "p95_ns": 2679437,
+    "rebuilt": 500,
+    "rejected": 250,
+    "swapped": "2348b6cdeb985f440b38adbad8f9ad9dfaeeedd51ba04bc203d3b8880dfdd2ce",
+    "swapped_sim": {
+      "code": "E_MISMATCH",
+      "event": {
+        "actual": 562949953421312,
+        "expected": 2306405959167115264,
+        "index": 2,
+        "inputs": {
+          "origin": 1,
+          "rst": 0,
+          "scan": 0,
+          "scan_addr": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "y0"
+      },
+      "instance": "Fabric",
+      "message": "sample 2 phase=after signal=y0 expected=2306405959167115264 actual=562949953421312 inputs={\"origin\":1,\"rst\":0,\"scan\":0,\"scan_addr\":0} in Fabric {}",
+      "params": {},
+      "primary": {
+        "column": 23,
+        "end_column": 25,
+        "file": "Fabric.xdl",
+        "line": 27
+      },
+      "secondary": {
+        "column": 1,
+        "end_column": 765,
+        "file": "vectors.jsonl",
+        "line": 2
+      }
+    }
+  },
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "simulation": [
+    {
+      "n": 88,
+      "rebuilt": [
+        "IrqCsr",
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "RegFile",
+        "IrqCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "AxiInbox",
+        "AxiApb",
+        "Fifo2$W$8",
+        "UartTx$DIV$4",
+        "ApbUart",
+        "ConvControl",
+        "DmaPlan",
+        "TileQueue",
+        "Input4",
+        "Controller4",
+        "Mul8",
+        "Pe",
+        "Array4",
+        "Result4",
+        "TinyTpu",
+        "Accumulate",
+        "Quant",
+        "Writeback",
+        "ReConv",
+        "ConvEngine",
+        "ConvDma",
+        "SharedRam",
+        "ConvDmaSoc",
+        "Bank16",
+        "Bank8",
+        "Fabric"
+      ],
+      "reused": [],
+      "sv": "b0d5228dd5ec14eb460c3b7fb4b2162eccc54a00a449d8cffba4e598b2d84062"
+    },
+    {
+      "diagnostic": {
+        "code": "E_TARGET",
+        "event": null,
+        "instance": "Fabric",
+        "message": "Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage",
+        "params": {},
+        "primary": {
+          "column": 8,
+          "end_column": 14,
+          "file": "Fabric.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "n": 89
+    },
+    {
+      "n": 88,
+      "rebuilt": [
+        "Bank8",
+        "Fabric"
+      ],
+      "reused": [
+        "IrqCsr",
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "RegFile",
+        "IrqCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "AxiInbox",
+        "AxiApb",
+        "Fifo2$W$8",
+        "UartTx$DIV$4",
+        "ApbUart",
+        "ConvControl",
+        "DmaPlan",
+        "TileQueue",
+        "Input4",
+        "Controller4",
+        "Mul8",
+        "Pe",
+        "Array4",
+        "Result4",
+        "TinyTpu",
+        "Accumulate",
+        "Quant",
+        "Writeback",
+        "ReConv",
+        "ConvEngine",
+        "ConvDma",
+        "SharedRam",
+        "ConvDmaSoc",
+        "Bank16"
+      ],
+      "sv": "b0d5228dd5ec14eb460c3b7fb4b2162eccc54a00a449d8cffba4e598b2d84062"
+    }
+  ],
+  "timing": [
+    {
+      "n": 1007,
+      "rebuilt": [
+        "IrqCsr",
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "RegFile",
+        "IrqCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "AxiInbox",
+        "AxiApb",
+        "Fifo2$W$8",
+        "UartTx$DIV$4",
+        "ApbUart",
+        "ConvControl",
+        "DmaPlan",
+        "TileQueue",
+        "Input4",
+        "Controller4",
+        "Mul8",
+        "Pe",
+        "Array4",
+        "Result4",
+        "TinyTpu",
+        "Accumulate",
+        "Quant",
+        "Writeback",
+        "ReConv",
+        "ConvEngine",
+        "ConvDma",
+        "SharedRam",
+        "ConvDmaSoc",
+        "Bank16",
+        "Bank15",
+        "Fabric"
+      ],
+      "reused": [],
+      "sv": "49974f0e3c5ae42a8ccbe32f7bd56f1699f10c72a9b7bc8f31019cfe4a026cb6"
+    },
+    {
+      "diagnostic": {
+        "code": "E_LIMIT",
+        "event": null,
+        "instance": "Fabric",
+        "message": "timing expansion exceeds 65536 instance paths or 16 MiB of path names",
+        "params": {},
+        "primary": {
+          "column": 14,
+          "end_column": 20,
+          "file": "ConvDma.xdl",
+          "line": 64
+        },
+        "secondary": null
+      },
+      "n": 1008
+    },
+    {
+      "n": 1007,
+      "rebuilt": [],
+      "reused": [
+        "IrqCsr",
+        "Decode32",
+        "Imm32",
+        "Alu32",
+        "Lane32",
+        "RegFile",
+        "IrqCore32",
+        "AxiBridge$CLEAR_WORD$1025",
+        "BootRom",
+        "AxiInbox",
+        "AxiApb",
+        "Fifo2$W$8",
+        "UartTx$DIV$4",
+        "ApbUart",
+        "ConvControl",
+        "DmaPlan",
+        "TileQueue",
+        "Input4",
+        "Controller4",
+        "Mul8",
+        "Pe",
+        "Array4",
+        "Result4",
+        "TinyTpu",
+        "Accumulate",
+        "Quant",
+        "Writeback",
+        "ReConv",
+        "ConvEngine",
+        "ConvDma",
+        "SharedRam",
+        "ConvDmaSoc",
+        "Bank16",
+        "Bank15",
+        "Fabric"
+      ],
+      "sv": "49974f0e3c5ae42a8ccbe32f7bd56f1699f10c72a9b7bc8f31019cfe4a026cb6"
+    }
+  ]
+}
