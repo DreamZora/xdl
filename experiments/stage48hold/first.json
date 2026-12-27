@@ -1,0 +1,86 @@
+{
+  "freeze": "5f6656414363980dcb426857aac57c2305f25779b459ead24fbafb6b4435b96d",
+  "runs": {
+    "1-interpreter": {
+      "compiler": "a385123bc86a7e56efa8045a7105b8eb898cd3746271d74be6eba70ebc1110d4",
+      "count": 381,
+      "engine": "interpreter",
+      "error": "Strip.xdl:13:21: E_RESET: reset used as data in Strip {\"G\": 1} (end column 24)\n",
+      "groups": 1,
+      "inputs": "2be1bc21b0cc742b30123ef90279976669ab90e8e668edae5aa19f938d815d51",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 1
+    },
+    "1-orc": {
+      "compiler": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449",
+      "count": 381,
+      "engine": "orc",
+      "error": "Strip.xdl:13:21: E_RESET: reset used as data in Strip {\"G\": 1} (end column 24)\n",
+      "groups": 1,
+      "inputs": "2be1bc21b0cc742b30123ef90279976669ab90e8e668edae5aa19f938d815d51",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 1
+    },
+    "23-interpreter": {
+      "compiler": "a385123bc86a7e56efa8045a7105b8eb898cd3746271d74be6eba70ebc1110d4",
+      "count": 3358,
+      "engine": "interpreter",
+      "error": "Strip.xdl:13:21: E_RESET: reset used as data in Strip {\"G\": 23} (end column 24)\n",
+      "groups": 23,
+      "inputs": "f251c808db3e18da00d7bf8a28134b31730cd1385b9ae92e806a51530ad5d874",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 1
+    },
+    "23-orc": {
+      "compiler": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449",
+      "count": 3358,
+      "engine": "orc",
+      "error": "Strip.xdl:13:21: E_RESET: reset used as data in Strip {\"G\": 23} (end column 24)\n",
+      "groups": 23,
+      "inputs": "f251c808db3e18da00d7bf8a28134b31730cd1385b9ae92e806a51530ad5d874",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 1
+    },
+    "5-interpreter": {
+      "compiler": "a385123bc86a7e56efa8045a7105b8eb898cd3746271d74be6eba70ebc1110d4",
+      "count": 670,
+      "engine": "interpreter",
+      "error": "Strip.xdl:13:21: E_RESET: reset used as data in Strip {\"G\": 5} (end column 24)\n",
+      "groups": 5,
+      "inputs": "d9e5fa91a90682b34b15b6527310b5c86c6ba8958f744123d9441098b85c724f",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 1
+    },
+    "5-orc": {
+      "compiler": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449",
+      "count": 670,
+      "engine": "orc",
+      "error": "Strip.xdl:13:21: E_RESET: reset used as data in Strip {\"G\": 5} (end column 24)\n",
+      "groups": 5,
+      "inputs": "d9e5fa91a90682b34b15b6527310b5c86c6ba8958f744123d9441098b85c724f",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 1
+    },
+    "8-interpreter": {
+      "compiler": "a385123bc86a7e56efa8045a7105b8eb898cd3746271d74be6eba70ebc1110d4",
+      "count": 1053,
+      "engine": "interpreter",
+      "error": "Strip.xdl:13:21: E_RESET: reset used as data in Strip {\"G\": 8} (end column 24)\n",
+      "groups": 8,
+      "inputs": "a96d01d11c33d2501faee7582214eeafdc6c3551393332aa9bc3444f38efe238",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 1
+    },
+    "8-orc": {
+      "compiler": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449",
+      "count": 1053,
+      "engine": "orc",
+      "error": "Strip.xdl:13:21: E_RESET: reset used as data in Strip {\"G\": 8} (end column 24)\n",
+      "groups": 8,
+      "inputs": "a96d01d11c33d2501faee7582214eeafdc6c3551393332aa9bc3444f38efe238",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 1
+    }
+  },
+  "source": "b62863d23c0e7e03c84d1ceb48dab639bdc72e658f8d949ab2d56c2d89fbe1f4"
+}
