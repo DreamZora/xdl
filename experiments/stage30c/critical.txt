@@ -1,0 +1,261 @@
+original-65-rtlil
+CHECK g543/Q g541/D max
+OBSERVED g543/Q g541/D
+Startpoint: g543 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g541 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g543/CLK (sg13g2_dfrbpq_1)
+   0.220821    0.220821 v g543/Q (sg13g2_dfrbpq_1)
+   0.309754    0.530575 v g238/X (sg13g2_or4_1)
+   0.257547    0.788122 v g241/X (sg13g2_or4_1)
+   0.209913    0.998036 v g244/X (sg13g2_or4_1)
+   0.238008    1.236043 v g247/X (sg13g2_or4_1)
+   0.368377    1.604420 ^ g249/Y (sg13g2_nor4_1)
+   0.463514    2.067934 v g251/Y (sg13g2_nand4_1)
+   0.543662    2.611596 ^ g253/Y (sg13g2_nor4_1)
+   0.483005    3.094602 v g255/Y (sg13g2_nand4_1)
+   0.483511    3.578112 ^ g257/Y (sg13g2_nor4_1)
+   0.480236    4.058349 v g259/Y (sg13g2_nand4_1)
+   0.483130    4.541479 ^ g261/Y (sg13g2_nor4_1)
+   0.480160    5.021638 v g263/Y (sg13g2_nand4_1)
+   0.483119    5.504758 ^ g265/Y (sg13g2_nor4_1)
+   0.480158    5.984915 v g267/Y (sg13g2_nand4_1)
+   0.483119    6.468034 ^ g269/Y (sg13g2_nor4_1)
+   0.480158    6.948192 v g271/Y (sg13g2_nand4_1)
+   0.483119    7.431311 ^ g273/Y (sg13g2_nor4_1)
+   0.480158    7.911469 v g275/Y (sg13g2_nand4_1)
+   0.483118    8.394588 ^ g277/Y (sg13g2_nor4_1)
+   0.378533    8.773120 v g279/Y (sg13g2_nand4_1)
+   0.348971    9.122091 ^ g281/Y (sg13g2_nor4_1)
+   0.155403    9.277493 ^ g282/Y (sg13g2_nand2b_1)
+   0.088308    9.365802 v g362/Y (sg13g2_nand4_1)
+   0.000198    9.366000 v g541/D (sg13g2_dfrbpq_1)
+               9.366000   data arrival time
+
+   2.000000    2.000000   clock clk (rise edge)
+   0.000000    2.000000   clock network delay (ideal)
+   0.000000    2.000000   clock reconvergence pessimism
+               2.000000 ^ g541/CLK (sg13g2_dfrbpq_1)
+  -0.139625    1.860375   library setup time
+               1.860375   data required time
+-----------------------------------------------------------------
+               1.860375   data required time
+              -9.366000   data arrival time
+-----------------------------------------------------------------
+              -7.505625   slack (VIOLATED)
+
+prefix-65-rtlil
+CHECK g428/Q g559/D max
+OBSERVED g428/Q g559/D
+Startpoint: g428 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g559 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g428/CLK (sg13g2_dfrbpq_1)
+   0.231654    0.231654 v g428/Q (sg13g2_dfrbpq_1)
+   0.333601    0.565255 v g231/X (sg13g2_or4_1)
+   0.236909    0.802164 v g234/X (sg13g2_or4_1)
+   0.278065    1.080229 v g236/X (sg13g2_or4_1)
+   0.309077    1.389306 ^ g238/Y (sg13g2_nor4_1)
+   0.440311    1.829618 v g241/Y (sg13g2_nand4_1)
+   0.399110    2.228728 ^ g243/Y (sg13g2_nor4_1)
+   0.355684    2.584411 v g247/Y (sg13g2_nand4_1)
+   0.285053    2.869465 ^ g250/Y (sg13g2_nor4_1)
+   0.419138    3.288602 v g253/Y (sg13g2_nand4_1)
+   0.309419    3.598022 ^ g255/Y (sg13g2_nor4_1)
+   0.424179    4.022201 v g258/Y (sg13g2_nand4_1)
+   0.397418    4.419619 ^ g260/Y (sg13g2_nor4_1)
+   0.489615    4.909234 v g264/Y (sg13g2_nand4_1)
+   0.682876    5.592109 ^ g266/Y (sg13g2_nor4_1)
+   0.386422    5.978531 ^ g273/X (sg13g2_and4_1)
+   0.258996    6.237526 ^ g290/X (sg13g2_and4_1)
+   0.208410    6.445936 ^ g291/X (sg13g2_and2_1)
+   0.152165    6.598102 v g296/Y (sg13g2_nand2_1)
+   0.130993    6.729095 ^ g360/Y (sg13g2_a22oi_1)
+   0.121033    6.850127 v g363/Y (sg13g2_nand4_1)
+   0.000198    6.850325 v g559/D (sg13g2_dfrbpq_1)
+               6.850325   data arrival time
+
+   2.000000    2.000000   clock clk (rise edge)
+   0.000000    2.000000   clock network delay (ideal)
+   0.000000    2.000000   clock reconvergence pessimism
+               2.000000 ^ g559/CLK (sg13g2_dfrbpq_1)
+  -0.142138    1.857862   library setup time
+               1.857862   data required time
+-----------------------------------------------------------------
+               1.857862   data required time
+              -6.850325   data arrival time
+-----------------------------------------------------------------
+              -4.992463   slack (VIOLATED)
+
+tree-65-rtlil
+CHECK g525/Q g520/D max
+OBSERVED g525/Q g520/D
+Startpoint: g525 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g520 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g525/CLK (sg13g2_dfrbpq_1)
+   0.209517    0.209517 v g525/Q (sg13g2_dfrbpq_1)
+   0.640339    0.849856 ^ g295/Y (sg13g2_nor4_1)
+   0.777174    1.627030 v g306/Y (sg13g2_nand4_1)
+   0.618152    2.245182 ^ g329/Y (sg13g2_nor4_1)
+   0.284876    2.530058 v g331/Y (sg13g2_nand3_1)
+   0.164315    2.694373 ^ g332/Y (sg13g2_nor4_1)
+   0.000190    2.694562 ^ g520/D (sg13g2_dfrbpq_1)
+               2.694562   data arrival time
+
+   2.000000    2.000000   clock clk (rise edge)
+   0.000000    2.000000   clock network delay (ideal)
+   0.000000    2.000000   clock reconvergence pessimism
+               2.000000 ^ g520/CLK (sg13g2_dfrbpq_1)
+  -0.157805    1.842195   library setup time
+               1.842195   data required time
+-----------------------------------------------------------------
+               1.842195   data required time
+              -2.694562   data arrival time
+-----------------------------------------------------------------
+              -0.852367   slack (VIOLATED)
+
+observe-original-65-rtlil
+CHECK g575/Q g573/D max
+OBSERVED g575/Q g573/D
+Startpoint: g575 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g573 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g575/CLK (sg13g2_dfrbpq_1)
+   0.220698    0.220698 v g575/Q (sg13g2_dfrbpq_1)
+   0.322669    0.543366 v g243/X (sg13g2_or4_1)
+   0.387653    0.931019 ^ g245/Y (sg13g2_nor4_1)
+   0.315113    1.246132 v g249/Y (sg13g2_nand4_1)
+   0.337239    1.583371 v g251/X (sg13g2_or4_1)
+   0.315016    1.898388 ^ g253/Y (sg13g2_nor4_1)
+   0.492047    2.390435 v g257/Y (sg13g2_nand4_1)
+   0.558670    2.949105 ^ g290/Y (sg13g2_nor4_1)
+   0.420577    3.369682 ^ g293/X (sg13g2_and4_1)
+   0.315801    3.685483 ^ g299/X (sg13g2_and4_1)
+   0.200888    3.886371 v g305/Y (sg13g2_nand4_1)
+   0.297504    4.183875 v g306/Y (sg13g2_nand2b_1)
+   0.287367    4.471241 ^ g308/Y (sg13g2_nor3_1)
+   0.234879    4.706120 v g309/Y (sg13g2_nand2b_1)
+   0.138590    4.844711 ^ g394/Y (sg13g2_a21oi_1)
+   0.129247    4.973958 v g395/Y (sg13g2_nand4_1)
+   0.000198    4.974156 v g573/D (sg13g2_dfrbpq_1)
+               4.974156   data arrival time
+
+   2.000000    2.000000   clock clk (rise edge)
+   0.000000    2.000000   clock network delay (ideal)
+   0.000000    2.000000   clock reconvergence pessimism
+               2.000000 ^ g573/CLK (sg13g2_dfrbpq_1)
+  -0.142802    1.857198   library setup time
+               1.857198   data required time
+-----------------------------------------------------------------
+               1.857198   data required time
+              -4.974156   data arrival time
+-----------------------------------------------------------------
+              -3.116958   slack (VIOLATED)
+
+observe-prefix-65-rtlil
+CHECK g428/Q g559/D max
+OBSERVED g428/Q g559/D
+Startpoint: g428 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g559 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g428/CLK (sg13g2_dfrbpq_1)
+   0.231654    0.231654 v g428/Q (sg13g2_dfrbpq_1)
+   0.333601    0.565255 v g231/X (sg13g2_or4_1)
+   0.236909    0.802164 v g234/X (sg13g2_or4_1)
+   0.278065    1.080229 v g236/X (sg13g2_or4_1)
+   0.309077    1.389306 ^ g238/Y (sg13g2_nor4_1)
+   0.440311    1.829618 v g241/Y (sg13g2_nand4_1)
+   0.399110    2.228728 ^ g243/Y (sg13g2_nor4_1)
+   0.355684    2.584411 v g247/Y (sg13g2_nand4_1)
+   0.285053    2.869465 ^ g250/Y (sg13g2_nor4_1)
+   0.419138    3.288602 v g253/Y (sg13g2_nand4_1)
+   0.309419    3.598022 ^ g255/Y (sg13g2_nor4_1)
+   0.424179    4.022201 v g258/Y (sg13g2_nand4_1)
+   0.397418    4.419619 ^ g260/Y (sg13g2_nor4_1)
+   0.489615    4.909234 v g264/Y (sg13g2_nand4_1)
+   0.682876    5.592109 ^ g266/Y (sg13g2_nor4_1)
+   0.386422    5.978531 ^ g273/X (sg13g2_and4_1)
+   0.258996    6.237526 ^ g290/X (sg13g2_and4_1)
+   0.208410    6.445936 ^ g291/X (sg13g2_and2_1)
+   0.152165    6.598102 v g296/Y (sg13g2_nand2_1)
+   0.130993    6.729095 ^ g360/Y (sg13g2_a22oi_1)
+   0.121033    6.850127 v g363/Y (sg13g2_nand4_1)
+   0.000198    6.850325 v g559/D (sg13g2_dfrbpq_1)
+               6.850325   data arrival time
+
+   2.000000    2.000000   clock clk (rise edge)
+   0.000000    2.000000   clock network delay (ideal)
+   0.000000    2.000000   clock reconvergence pessimism
+               2.000000 ^ g559/CLK (sg13g2_dfrbpq_1)
+  -0.142138    1.857862   library setup time
+               1.857862   data required time
+-----------------------------------------------------------------
+               1.857862   data required time
+              -6.850325   data arrival time
+-----------------------------------------------------------------
+              -4.992463   slack (VIOLATED)
+
+observe-tree-65-rtlil
+CHECK g545/Q g542/D max
+OBSERVED g545/Q g542/D
+Startpoint: g545 (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g542 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   0.000000    0.000000   clock network delay (ideal)
+   0.000000    0.000000 ^ g545/CLK (sg13g2_dfrbpq_1)
+   0.206447    0.206447 v g545/Q (sg13g2_dfrbpq_1)
+   0.705075    0.911523 ^ g234/Y (sg13g2_nor4_1)
+   0.894791    1.806314 v g247/Y (sg13g2_nand4_1)
+   0.591939    2.398253 ^ g321/Y (sg13g2_nor3_1)
+   0.338718    2.736971 v g352/Y (sg13g2_nand4_1)
+   0.176959    2.913930 ^ g355/Y (sg13g2_nor4_1)
+   0.000189    2.914119 ^ g542/D (sg13g2_dfrbpq_1)
+               2.914119   data arrival time
+
+   2.000000    2.000000   clock clk (rise edge)
+   0.000000    2.000000   clock network delay (ideal)
+   0.000000    2.000000   clock reconvergence pessimism
+               2.000000 ^ g542/CLK (sg13g2_dfrbpq_1)
+  -0.160666    1.839334   library setup time
+               1.839334   data required time
+-----------------------------------------------------------------
+               1.839334   data required time
+              -2.914119   data arrival time
+-----------------------------------------------------------------
+              -1.074785   slack (VIOLATED)

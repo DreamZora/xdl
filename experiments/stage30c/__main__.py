@@ -2,8 +2,8 @@
 
 import argparse
 import csv
-from decimal import Decimal
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
 from hashlib import sha256
 from itertools import product
 import json
@@ -12,7 +12,7 @@ import shutil
 from tempfile import mkdtemp
 
 from xdl_tools.project import digest, encoded
-from xdl_tools.timing import LIBRARIES, require
+from xdl_tools.timing import LIBRARIES, TYPICAL, require
 from . import FORMATS, HERE, IMPLEMENTATIONS, WIDTHS, pairs
 from .measure import measure, run
 
@@ -34,6 +34,25 @@ def compare_setup(directory, name, width, fmt, corner):
     changes = [candidate[p]-reference[p] for p in expected]
     return dict(improved=sum(d > 0 for d in changes), unchanged=changes.count(0),
                 regressed=sum(d < 0 for d in changes))
+
+
+def critical_paths(directory, report):
+    """Retain the worst typical 65-bit word-level setup reports verbatim."""
+    blocks = []
+    for section in ("rows", "observed"):
+        for row in report[section]:
+            if (row["width"], row["fmt"]) != (65, "rtlil"):
+                continue
+            label = ("observe-" if section == "observed" else "") + row["name"] + "-65-rtlil"
+            log = (directory/label/(TYPICAL+".log")).read_text()
+            slack = row["views"][TYPICAL]["max"]["slack_ns"]
+            for block in log.split("\nCHECK ")[1:]:
+                if block.splitlines()[0].endswith(" max") and f" {slack}   slack (" in block:
+                    blocks.append(label+"\nCHECK "+block.partition("\nDONE ")[0].rstrip())
+                    break
+            else:
+                raise ValueError(f"missing worst path: {label}")
+    return "\n\n".join(blocks)+"\n"
 
 
 def main():
@@ -79,7 +98,10 @@ def main():
                 view["setup_vs_original"] = compare_setup(directory, row["name"], row["width"], row["fmt"], corner)
     report = dict(format="xdl-stage30c-v1", tools=tools, rows=rows, observed=observed)
     (directory/"report.json").write_bytes(encoded(report))
+    critical = critical_paths(directory, report)
+    (directory/"critical.txt").write_text(critical)
     if args.compare:
+        require((HERE/"critical.txt").read_text() == critical, "E_DRIFT", "critical paths differ")
         recorded = json.loads((HERE/"report.json").read_bytes())
         for key in ("format", "rows", "observed"):
             require(recorded[key] == report[key], "E_DRIFT", f"{key}: resource, coverage, delay or input mismatch")
