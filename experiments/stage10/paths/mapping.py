@@ -3,6 +3,7 @@ from collections import Counter
 import json
 import re
 import shutil
+from time import perf_counter
 
 from ...stage7a.runner import invoke, success
 from ...syntax.verify_rtl import run
@@ -50,7 +51,11 @@ def synth(work, unit, library):
               "clean", "rename -enumerate -pattern g%", "write_json cells.json",
               "write_verilog -noattr -simple-lhs mapped.v"]
     (work/"map.ys").write_text("\n".join(script)+"\n")
-    (work/"map.log").write_text(run(work, "yosys", "-s", "map.ys", timeout=600))
+    start = perf_counter()
+    log = run(work, "yosys", "-s", "map.ys", timeout=600)
+    elapsed = perf_counter() - start
+    (work/"map.log").write_text(log)
+    return elapsed
 
 
 def memory_shapes(work, meta, raw):

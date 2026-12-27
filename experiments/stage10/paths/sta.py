@@ -1,6 +1,7 @@
 """Run exact path checks on real projects without assuming global I/O coverage."""
 from decimal import Decimal
 import re
+from time import perf_counter
 
 from ...project_manifest.__main__ import digest as identity
 from ...stage7d.measure import digest
@@ -96,7 +97,7 @@ def analyze(work, evidence, meta, target, registers, aliases, files):
     if unit == "TileQueue":
         gone = {k for k in expected if k[1] == "a_tile[0]"}
         cases["omit"] = ("".join(s for s in base.splitlines(keepends=True) if "{a_tile[0]}" not in s), gone)
-    scenes = {}
+    scenes, elapsed = {}, {}
     config = target.toolchain.config
     for name, (sdc, absent) in cases.items():
         if digest(work/"mapped.v") != files["mapped.v"]:
@@ -104,7 +105,9 @@ def analyze(work, evidence, meta, target, registers, aliases, files):
         (work/f"{name}.sdc").write_text(sdc)
         inputs = identity([files, config, name, sdc, digest(TCL), aliases])
         (work/f"{name}.tcl").write_text(program(unit, name, expected, inputs, config))
+        start = perf_counter()
         log = run(work, "sta", "-no_init", "-no_splash", "-exit", f"{name}.tcl", timeout=240)
+        elapsed[name] = perf_counter() - start
         (work/f"{name}.log").write_text(log)
         slacks, reports = readback(log, inputs, registers, expected)
         missing = expected.keys() - slacks.keys()
@@ -126,4 +129,4 @@ def analyze(work, evidence, meta, target, registers, aliases, files):
                 (evidence/f"{mode}.txt").write_text("CHECK "+reports[worst].rstrip()+"\n")
         elif slacks != {k: v for k, v in reference.items() if k not in absent}:
             raise ValueError(f"{name}: unexpected change on intact paths")
-    return scenes
+    return scenes, elapsed

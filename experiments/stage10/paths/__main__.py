@@ -24,7 +24,7 @@ def audit(work, evidence, target, meta):
     if {k: v for k, v in files.items() if k.endswith(".xdl")} != meta["sources"]:
         raise ValueError("source snapshot drift")
     evidence.mkdir()
-    scenes = analyze(work, evidence, meta, target, registers, aliases, files)
+    scenes, elapsed = analyze(work, evidence, meta, target, registers, aliases, files)
     for name in ("base.xdlt", "stale.log"):
         shutil.copyfile(work/name, evidence/name)
     record(evidence/"endpoints.json", aliases)
@@ -33,7 +33,7 @@ def audit(work, evidence, target, meta):
           base["min"]["slack_ns"], base["max"]["slack_ns"],
           "violations", base["min"]["violations"] + base["max"]["violations"], flush=True)
     return dict(resources=resources, files=files, scenes=scenes, stale="E_STALE_MAP",
-                unconstrained_io=meta["timing"]["unconstrained_io"])
+                unconstrained_io=meta["timing"]["unconstrained_io"]), elapsed
 
 
 def compare(evidence):
@@ -75,8 +75,9 @@ def main():
         work = root/unit
         work.mkdir()
         meta = export(work, unit, compiler)
-        synth(work, unit, library)
-        designs[unit] = audit(work, evidence/unit, target, meta)
+        mapping = synth(work, unit, library)
+        designs[unit], sta = audit(work, evidence/unit, target, meta)
+        record(work/"external_seconds.json", dict(yosys_including_abc=mapping, opensta=sta))
     if digest(compiler) != tools["compiler"]:
         raise ValueError("compiler changed during the run")
     record(evidence/"report.json", dict(schema=1, level="L2", tools=tools, corner=corner,

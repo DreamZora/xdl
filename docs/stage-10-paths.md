@@ -62,4 +62,4 @@ python3 -m unittest discover -s experiments/stage10/paths -t .
 python3 -m experiments.stage10.paths --compiler target/release/xdl --libs "$libs" --compare
 ```
 
-[入口](../experiments/stage10/paths/__main__.py)在 `target/stage10/paths/run-*/` 下按工程分别保存 XDL 快照、`design.rtlil`、`design.netmap`、`raw.json`、`cells.json`、`mapped.v` 和每次分析用的 SDC、Tcl、完整报告。仓库只存摘要、端点、逐对结果、最差路径原文和过期错误。去掉 `--compare` 可在新构建上重新测量，仍会验证约束与覆盖，违例计入结果。加上后还会逐项对照仓库归档，允许编译器自身摘要不同。
+[入口](../experiments/stage10/paths/__main__.py)在 `target/stage10/paths/run-*/` 下按工程分别保存 XDL 快照、`design.rtlil`、`design.netmap`、`raw.json`、`cells.json`、`mapped.v` 和每次分析用的 SDC、Tcl、完整报告。每项工程的 `external_seconds.json` 单列 Yosys（含 ABC）和各次 OpenSTA 进程的墙钟耗时，排除 Python 检查和 XDL 编译。耗时受机器负载影响，不参与复现比较。仓库只存摘要、端点、逐对结果、最差路径原文和过期错误。去掉 `--compare` 可在新构建上重新测量，仍会验证约束与覆盖，违例计入结果。加上后还会逐项对照仓库归档，允许编译器自身摘要不同。
