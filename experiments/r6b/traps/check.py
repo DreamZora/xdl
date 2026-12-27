@@ -61,3 +61,26 @@ def positive(engines, quick):
     if not quick:
         result.update(hardware(spec, case, engines["interpreter"]))
     return result
+
+
+def faults(engines):
+    core, csr = TOP+".xdl", "IrqCsr.xdl"
+    changes = {
+        "no_prefetch_irq": (core, "boundary = fresh | arbitrate", "boundary = fresh"),
+        "consume_old_error": (core, "let discard = killed | (arbitrate & csr.interrupt)",
+                              "let discard = killed"),
+        "wrong_vector": (core, "drain ? (csr.interrupt ? csr.mtvec : ip)", "drain ? ip"),
+        "wrong_priority": (csr, "2147483659", "2147483651"),
+        "no_return_enable": (csr, "(commit & returning) ? mpie", "(commit & returning) ? 0"),
+        "save_offered": (core, "trap_pc = ip", "trap_pc = held ? offered_pc : ip"),
+        "withdraw_on_stall": (core, "(fresh & !csr.interrupt) | held",
+                              "(fresh | held) & !csr.interrupt"),
+        "misreport_store": (core, "store ? 7 : 5", "store ? 5 : 5"),
+        "ignore_alignment": (core, "memory & !lane.aligned", "store & !lane.aligned"),
+    }
+    if changes.keys() != FIRST.keys():
+        raise ValueError("faults and expected first differences disagree")
+    spec = SimpleNamespace(SOURCES=SOURCES, GRAPH=GRAPH, INPUTS=INPUTS, OUTPUTS=OUTPUTS,
+                           FAULTS={k: (*edit, FIRST[k]) for k, edit in changes.items()})
+    case = runner.interface(spec, plan().rows)
+    return {key: runner.execute(spec, case, engines, quick=True, name=key) for key in changes}
