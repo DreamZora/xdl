@@ -8,6 +8,7 @@ publish = false
 profile-replay = []
 llvm-orc = []
 experimental-local-types = []
+experimental-ram-forwarding = []
 
 [dependencies]
 num-bigint = "0.4"

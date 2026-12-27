@@ -62,6 +62,23 @@ fn roots_are_local_in_ir_and_navigable_in_both_rtl_files() {
                 let rtl = build.rtl(target, comments, false).unwrap();
                 assert_eq!(token(&rtl, &mapped[target]), "cells");
                 assert_eq!(token(&rtl, &def["signals"]["result"][target]), "result");
+                for (reg, origin, msb) in [
+                    ("old_q", "read_new", 7),
+                    ("hit_q", "read_new", 0),
+                    ("data_q", "wdata", 7),
+                    ("mask_q", "mask", 7),
+                ] {
+                    let name = format!("xdl$cells$ram${reg}");
+                    let node = &def["generated"][&name];
+                    if cfg!(feature = "experimental-ram-forwarding") && mode == "read_new" {
+                        assert_eq!(node["role"], reg);
+                        assert_eq!(node["msb"], msb);
+                        assert_eq!(token(&text, &node["source"]), origin);
+                        assert_eq!(token(&rtl, &node[target]), name);
+                    } else {
+                        assert!(node.is_null());
+                    }
+                }
                 for (port, field, signal) in [
                     ("read", "address", "raddr"),
                     ("read", "enable", "re"),

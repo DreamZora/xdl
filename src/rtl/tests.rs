@@ -96,13 +96,69 @@ fn masked_forwarding_reuses_the_only_array_read() {
         assert!(rtl.contains("reg [7:0] cells [0:4];  // xdl:9:13"));
         assert!(!rtl.contains("initial"));
         assert_eq!(rtl.matches("always @(negedge clk)").count(), 2);
-        assert!(rtl.contains("if (!rst) result <= 8'd0;"));
         assert!(rtl.contains("rst && xdl$cells$ram$we && (xdl$cells$ram$wa < 3'd5)"));
         assert_eq!(rtl.matches("cells[").count(), 2); // one read plus one bit write
-        assert!(rtl.contains("xdl$cells$ram$word & ~xdl$cells$ram$mask"));
+        if cfg!(feature = "experimental-ram-forwarding") {
+            assert!(rtl.contains("if (!rst) begin"));
+            assert!(rtl.contains("wire [7:0] result;"));
+            let prefix = "xdl$cells$ram$";
+            let (clear, load) = rtl
+                .split_once("end else if (xdl$cells$ram$re) begin")
+                .unwrap();
+            for (reg, width, source) in [
+                ("old_q", 8, "word"),
+                ("hit_q", 1, "write && xdl$cells$ram$ra == xdl$cells$ram$wa"),
+                ("data_q", 8, "data"),
+                ("mask_q", 8, "mask"),
+            ] {
+                assert!(clear.contains(&format!("{prefix}{reg} <= {width}'d0;")));
+                assert!(load.contains(&format!("{prefix}{reg} <= {prefix}{source};")));
+            }
+            assert!(rtl.contains("assign result = xdl$cells$ram$hit_q ?"));
+            assert!(rtl.contains("xdl$cells$ram$old_q & ~xdl$cells$ram$mask_q"));
+        } else {
+            assert!(rtl.contains("if (!rst) result <= 8'd0;"));
+            assert!(rtl.contains("xdl$cells$ram$word & ~xdl$cells$ram$mask"));
+        }
         if target == "v" {
             assert!(rtl.contains("wire [2:0] cells$ra$add = (raddr + 3'd1);"));
             assert!(rtl.contains("wire [7:0] cells$wdata$sub = (wdata - 8'd1);"));
+        }
+    }
+}
+
+#[test]
+fn only_masked_new_data_uses_registered_bypass() {
+    let template = "module Tiny(in clk: clock, in bit_d: uint[1] @core, out q: uint[1] @core) {
+        domain core = rising(clk) reset none
+        sync core {
+            ram cells: uint[1] depth 1
+            port output = read_new(cells,0,1)
+            write cells(0,bit_d,1,bit_d)
+            drive q = output
+        }
+    }";
+    for (text, eligible) in [
+        (template.to_owned(), true),
+        (template.replace("read_new", "read_old"), false),
+        (
+            template.replace("read_new(cells,0,1)", "read_now(cells,0)"),
+            false,
+        ),
+        (template.replace(",1,bit_d)", ",1)"), false),
+    ] {
+        let d = design(&text);
+        for fmt in ["sv", "v", "rtlil", "gates"] {
+            let out = emit(&d, fmt, false).unwrap();
+            let forward = eligible
+                && matches!(fmt, "sv" | "v")
+                && cfg!(feature = "experimental-ram-forwarding");
+            assert_eq!(out.contains("xdl$cells$ram$hit_q"), forward);
+            if forward {
+                assert!(out.contains(r"assign \output  = xdl$cells$ram$hit_q"));
+                assert!(out.contains("if (xdl$cells$ram$re) begin"));
+                assert!(!out.contains("initial") && !out.contains("hit_q <= 1'd0;"));
+            }
         }
     }
 }

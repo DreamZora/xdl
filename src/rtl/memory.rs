@@ -39,6 +39,12 @@ pub(super) fn pins(m: &Memory) -> impl Iterator<Item = (&'static str, Id)> + '_ 
     .filter_map(|(pin, id)| id.map(|id| (pin, id)))
 }
 
+pub(super) fn registered_bypass(m: &Memory) -> bool {
+    cfg!(feature = "experimental-ram-forwarding")
+        && m.read.mode == ReadMode::New
+        && m.write.as_ref().is_some_and(|w| w.mask.is_some())
+}
+
 impl Rtl {
     pub(super) fn declare_memory(&mut self, m: &Memory) {
         // Keep even a single-bit word indexable for a bit-masked write.
@@ -167,6 +173,11 @@ impl Rtl {
             self.end_line(read.at);
             return;
         }
+        if registered_bypass(m) {
+            let active = reset.as_deref().map(|pin| condition(pin, active_high));
+            self.forwarded_read(d, m, &p, &format!("{edge} {clk}"), active.as_deref());
+            return;
+        }
         write!(self.text, "    always @({edge} {clk}) begin").unwrap();
         self.end_line(read.at);
         if let Some(pin) = &reset {
@@ -188,5 +199,65 @@ impl Rtl {
         write!(self.text, "{p}word;").unwrap();
         self.end_line(read.at);
         self.text.push_str("    end\n");
+    }
+
+    // Capture the inputs of the original merge on exactly the same edge.
+    // Only the old-word register reads the array, so a mapper can absorb it
+    // into a synchronous RAM. A disabled read must freeze the entire tuple.
+    fn forwarded_read(
+        &mut self,
+        d: &Design,
+        m: &Memory,
+        p: &str,
+        event: &str,
+        reset: Option<&str>,
+    ) {
+        let write = m.write.as_ref().expect("masked RAM write");
+        let at = m.read.at;
+        let width = m.width;
+        let fields = [
+            ("old_q", width, at),
+            ("hit_q", 1, at),
+            ("data_q", width, d.nodes[write.data].at),
+            (
+                "mask_q",
+                width,
+                d.nodes[write.mask.expect("masked write")].at,
+            ),
+        ];
+        for (name, bits, origin) in fields {
+            self.text.push_str("    reg ");
+            self.width(bits);
+            self.name(&format!("{p}{name}"), || {
+                Site::Generated(origin, bits, name)
+            });
+            self.text.push(';');
+            self.end_line(origin);
+        }
+        write!(self.text, "    always @({event}) begin").unwrap();
+        self.end_line(at);
+        if let Some(active) = reset {
+            writeln!(self.text, "        if ({active}) begin").unwrap();
+            for (name, bits, _) in fields {
+                writeln!(self.text, "            {p}{name} <= {bits}'d0;").unwrap();
+            }
+            self.text.push_str("        end else ");
+        } else {
+            self.text.push_str("        ");
+        }
+        writeln!(self.text, "if ({p}re) begin").unwrap();
+        writeln!(self.text, "            {p}old_q <= {p}word;").unwrap();
+        writeln!(
+            self.text,
+            "            {p}hit_q <= {p}write && {p}ra == {p}wa;"
+        )
+        .unwrap();
+        writeln!(self.text, "            {p}data_q <= {p}data;").unwrap();
+        writeln!(self.text, "            {p}mask_q <= {p}mask;").unwrap();
+        self.text.push_str("        end\n    end\n");
+        // Retain the four-state bitwise merge, including unknown mask bits.
+        write!(self.text, "    assign {} = {p}hit_q ? (({p}data_q & {p}mask_q) | ({p}old_q & ~{p}mask_q)) : {p}old_q;",
+               ident(&m.read.name)).unwrap();
+        self.end_line(at);
     }
 }

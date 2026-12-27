@@ -255,7 +255,12 @@ impl Rtl {
         for s in &d.signals {
             // Declare port results before lets and width-fixing wires use them.
             let kind = match s.role {
-                Role::Memory { index } if d.memories[index].read.mode == ReadMode::Now => "wire",
+                Role::Memory { index }
+                    if d.memories[index].read.mode == ReadMode::Now
+                        || memory::registered_bypass(&d.memories[index]) =>
+                {
+                    "wire"
+                }
                 Role::Reg { .. } | Role::Memory { .. } => "reg",
                 Role::InstanceOutput => "wire",
                 Role::SyncLevel { .. } => {
