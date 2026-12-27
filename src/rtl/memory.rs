@@ -1,7 +1,7 @@
 //! Emit one read and at most one independent write. Per-bit write enables
 //! keep masked writes from introducing a second array read.
 use super::{clocks::condition, ident, Rtl, Site};
-use crate::ir::{Design, Edge, Id, Memory, ReadMode};
+use crate::ir::{Design, Edge, Id, Memory, ReadMode, ResetMode};
 use crate::{Error, Result};
 use std::fmt::Write;
 
@@ -58,7 +58,14 @@ impl Rtl {
             Edge::Both => unreachable!("checked memory edge"),
         };
         let clk = ident(&domain.clock);
-        let reset = domain.reset.as_deref().map(ident);
+        let (reset, active_high) = if domain.mode == ResetMode::AsyncSync {
+            (Some(super::clocks::local_reset(&m.domain)), true)
+        } else {
+            (
+                domain.reset.as_deref().map(|s| ident(s).into_owned()),
+                domain.active_high,
+            )
+        };
         if let Some(words) = &m.initial {
             self.text.push_str("    initial begin");
             self.end_line(m.init_at.unwrap_or(m.at));
@@ -108,7 +115,7 @@ impl Rtl {
             self.name(&format!("{p}write"), || Site::Generated(w.at, 1, "write"));
             self.text.push_str(" = ");
             if let Some(pin) = &reset {
-                let enabled = condition(pin, !domain.active_high);
+                let enabled = condition(pin, !active_high);
                 write!(self.text, "{enabled} && ").unwrap();
             }
             write!(self.text, "{p}we").unwrap();
@@ -151,7 +158,7 @@ impl Rtl {
         write!(self.text, "    always @({edge} {clk}) begin").unwrap();
         self.end_line(read.at);
         if let Some(pin) = &reset {
-            let active = condition(pin, domain.active_high);
+            let active = condition(pin, active_high);
             writeln!(self.text, "        if ({active}) {result} <= {width}'d0;").unwrap();
             self.text.push_str("        else ");
         } else {

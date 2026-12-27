@@ -46,6 +46,8 @@ pub struct Definition {
     pub design: crate::ir::Design,
     pub(crate) constants: Params,
     pub(crate) forward: bool,
+    /// Local and transitive users of a shared synchronous-release chain.
+    pub(crate) release_domains: BTreeSet<String>,
     // Each new specialization starts empty. Only a reused definition with
     // unchanged transitive children carries a simulation plan across builds.
     pub(crate) simulation: OnceLock<Box<crate::sim::SimulationPlan>>,
@@ -584,12 +586,18 @@ impl Walk<'_> {
                 .map_err(|e| e.in_instance(&frame.path, &design.parameters))?;
         }
         self.active.remove(&design.module);
+        let release_domains = rtl::release_domains(&design, |call, key| {
+            self.next.definitions[&call.definition]
+                .release_domains
+                .contains(key)
+        });
         self.next.definitions.insert(
             frame.symbol.clone(),
             Arc::new(Definition {
                 design,
                 constants,
                 forward,
+                release_domains,
                 simulation: OnceLock::new(),
             }),
         );

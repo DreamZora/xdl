@@ -15,6 +15,9 @@ pub(super) fn instances(design: &Design) -> Value {
                 "controls": call.controls, "inputs": call.inputs, "outputs": call.outputs
             }),
         );
+        if call.domains.len() > 1 {
+            instances[&call.name]["domains"] = json!(call.domains);
+        }
     }
     Value::Object(instances)
 }

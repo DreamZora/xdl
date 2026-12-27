@@ -5,12 +5,57 @@ mod memory;
 mod names;
 mod verilog;
 
-use crate::ir::{Bin, Design, Edge, Id, Op, ReadMode, Role, Signal};
+use crate::ir::{Bin, Design, Edge, Id, Instance, Op, ReadMode, ResetMode, Role, Signal};
 use crate::{Error, Result, Span};
 use mapping::Site;
 use names::ident;
 pub(crate) use names::source_path;
+use std::collections::BTreeSet;
 use std::fmt::Write;
+
+// Run bottom-up once when building a definition. While emitting, the
+// generated controls carry the same dependency across instance boundaries.
+pub(crate) fn release_domains(
+    d: &Design,
+    child_needs: impl Fn(&Instance, &str) -> bool,
+) -> BTreeSet<String> {
+    if !d
+        .domains
+        .values()
+        .any(|domain| domain.mode == ResetMode::AsyncSync)
+    {
+        return BTreeSet::new();
+    }
+    let mut used = BTreeSet::new();
+    for signal in &d.signals {
+        if matches!(
+            signal.role,
+            Role::Reg { .. } | Role::SyncLevel { .. } | Role::Released
+        ) {
+            used.insert(signal.domain.as_deref().expect("state domain"));
+        }
+    }
+    for memory in &d.memories {
+        used.insert(memory.domain.as_str());
+    }
+    for call in &d.instances {
+        for (local, parent) in &call.domains {
+            if child_needs(call, local) {
+                used.insert(parent.as_str());
+            }
+        }
+    }
+    used.into_iter()
+        .filter(|key| d.domains[*key].mode == ResetMode::AsyncSync)
+        .map(str::to_owned)
+        .collect()
+}
+
+pub(crate) fn rendered_releases(d: &Design) -> BTreeSet<String> {
+    release_domains(d, |call, local| {
+        call.controls.contains_key(&clocks::local_reset(local))
+    })
+}
 
 /// Emit a standalone module. Use Build::rtl for all definitions of a project.
 pub fn emit(d: &Design, target: &str, comments: bool) -> Result<String> {
@@ -89,6 +134,7 @@ fn render(
         aliases: (target == "v").then(|| vec![None; d.nodes.len()]),
     };
     rtl.header(d, symbol, path);
+    rtl.releases(d);
     if target == "v" {
         rtl.verilog_wires(d);
     } else {

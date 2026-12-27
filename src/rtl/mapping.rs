@@ -42,6 +42,7 @@ fn references(d: &Design, root: Id) -> Vec<&str> {
 fn signal(d: &Design, s: &Signal) -> Value {
     let role = match s.role {
         Role::Input => "input",
+        Role::Released => "released",
         Role::Output { .. } => "output",
         Role::Reg { .. } => "reg",
         Role::Let { .. } => "let",
@@ -65,6 +66,9 @@ fn signal(d: &Design, s: &Signal) -> Value {
         "source":location(s.at), "role":role, "usage":usage, "domain":s.domain,
         "lsb":0, "msb":s.ty.width()-1
     });
+    if matches!(s.role, Role::Input) && s.name.contains('$') {
+        item["generated"] = json!("synchronized_reset");
+    }
     if let Role::Memory { index } = s.role {
         item["memory"] = json!(d.memories[index].name);
     }
@@ -79,7 +83,7 @@ fn signal(d: &Design, s: &Signal) -> Value {
 
 impl Build {
     fn origins(&self, symbol: &str) -> Value {
-        let d = &self.definitions[symbol].design;
+        let d = &*self.output_design(symbol);
         let parameters: Map<_, _> = d
             .parameters
             .iter()
@@ -117,6 +121,17 @@ impl Build {
                     }),
                 );
             }
+            for (port, wire) in &call.controls {
+                if !pins.contains_key(port) {
+                    pins.insert(
+                        port.clone(),
+                        json!({
+                            "source":location(call.at),"direction":"input","references":[wire],
+                            "generated":"synchronized_reset"
+                        }),
+                    );
+                }
+            }
             for (port, wire) in &call.outputs {
                 // XDL binds every return port implicitly at the call site.
                 pins.insert(
@@ -138,8 +153,16 @@ impl Build {
             "parameters":parameters, "signals":signals, "instances":instances,
             "generated":{}
         });
-        if !d.memories.is_empty() {
+        if !d.memories.is_empty()
+            || d.domains.len() > 1
+            || d.signals.iter().any(|s| {
+                matches!(s.role, Role::Released)
+                    || matches!(s.role, Role::Input) && s.name.contains('$')
+            })
+        {
             def["domains"] = domains(d);
+        }
+        if !d.memories.is_empty() {
             def["memories"] = memories(
                 d,
                 "source",
@@ -182,7 +205,7 @@ impl Build {
             let mut hash = Sha256::new();
             let mut lines = 0;
             for symbol in &self.order {
-                let d = &self.definitions[symbol].design;
+                let d = &*self.output_design(symbol);
                 let rtl = render(
                     d,
                     symbol,
@@ -244,7 +267,7 @@ impl Build {
             let mut hash = Sha256::new();
             let mut lines = 0;
             for symbol in &self.order {
-                let d = &self.definitions[symbol].design;
+                let d = &*self.output_design(symbol);
                 let text = crate::rtlil::render(
                     d,
                     symbol,

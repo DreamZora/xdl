@@ -17,7 +17,7 @@ struct WriteBus<'a> {
 }
 
 impl Writer<'_> {
-    fn port_op(&mut self, at: Span, op: Op, args: &[&Sig], width: usize) -> Sig {
+    pub(super) fn port_op(&mut self, at: Span, op: Op, args: &[&Sig], width: usize) -> Sig {
         let y = Sig {
             text: format!("$xdl$m{}", self.serial),
             width,

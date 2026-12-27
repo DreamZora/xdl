@@ -70,6 +70,7 @@ impl Writer<'_> {
 
     fn clocks(&mut self, d: &Design) -> BTreeMap<String, Clock> {
         let mut clocks = BTreeMap::new();
+        let releases = crate::rtl::rendered_releases(d);
         for (key, domain) in &d.domains {
             let mut clk = Clock {
                 input: name(&domain.clock),
@@ -78,7 +79,7 @@ impl Writer<'_> {
                 high: domain.active_high,
                 asynchronous: domain.mode != ResetMode::Sync,
             };
-            if domain.mode == ResetMode::AsyncSync {
+            if releases.contains(key) {
                 // Both stages assert immediately. Shift zero in on release.
                 let at = domain.at;
                 let chain = Sig::named(&format!("xdl${key}$release"), 2);
@@ -115,6 +116,8 @@ impl Writer<'_> {
 
     pub(super) fn drivers(&mut self, d: &Design, nodes: &[Sig]) {
         let clocks = self.clocks(d);
+        // Synthesized child reset pins may reference these release wires.
+        self.instances(d, nodes);
         let zero = BigUint::default();
         for s in &d.signals {
             let q = Sig::named(&s.name, s.ty.width());
@@ -123,8 +126,20 @@ impl Writer<'_> {
             let mut fields = &[][..];
             match &s.role {
                 Role::Input | Role::InstanceOutput => continue,
+                Role::Released => {
+                    let reset = Sig {
+                        text: clock().reset.clone().expect("release signal has reset"),
+                        width: 1,
+                    };
+                    let up = self.port_op(s.at, Op::Not(0), &[&reset], 1);
+                    self.connect(&q, &up.text);
+                    continue;
+                }
                 Role::Memory { index } => {
-                    self.memory(&d.memories[*index], nodes, clock(), &q);
+                    // A combinational result may be consumed in a different
+                    // domain. Only the array owner clocks the write port.
+                    let memory = &d.memories[*index];
+                    self.memory(memory, nodes, &clocks[&memory.domain], &q);
                     continue;
                 }
                 Role::Let { bind } => self.connect(&q, &nodes[*bind].text),
@@ -172,9 +187,15 @@ impl Writer<'_> {
                     self.flop(s.at, clock(), &q, &nodes[*next], init);
                 }
                 Role::SyncLevel { source, source_at } => {
-                    let first = Sig::named(&format!("xdl${}$meta", s.name), 1);
+                    let first = Sig::named(&format!("xdl${}$meta", s.name), q.width);
                     self.wire(&first, s.at, "", true);
-                    self.flop(*source_at, clock(), &first, &Sig::named(source, 1), &zero);
+                    self.flop(
+                        *source_at,
+                        clock(),
+                        &first,
+                        &Sig::named(source, q.width),
+                        &zero,
+                    );
                     self.flop(s.at, clock(), &q, &first, &zero);
                     continue;
                 }

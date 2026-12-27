@@ -231,6 +231,7 @@ pub fn dump(design: &Design) -> Value {
         record["port_role"] = json!(port_role);
         match &s.role {
             Role::Input => record["role"] = json!("input"),
+            Role::Released => record["role"] = json!("released"),
             Role::Memory { index } => {
                 record["role"] = json!("read_port");
                 record["memory"] = json!(design.memories[*index].name);
@@ -275,10 +276,10 @@ pub fn dump(design: &Design) -> Value {
                 {
                     if domain.reset.is_some() {
                         stage["reset_value"] = json!(nodes.len());
-                        nodes.push(node(nodes.len(), Type::Bit, s.at, &Op::Const(0u8.into())));
+                        nodes.push(node(nodes.len(), s.ty, s.at, &Op::Const(0u8.into())));
                     }
                     stage["next"] = json!(nodes.len());
-                    nodes.push(node(nodes.len(), Type::Bit, at, &Op::Ref(value.clone())));
+                    nodes.push(node(nodes.len(), s.ty, at, &Op::Ref(value.clone())));
                 }
                 signals.insert(meta, first);
             }

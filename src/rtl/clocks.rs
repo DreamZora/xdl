@@ -1,7 +1,9 @@
 //! A separate nonblocking update block per domain keeps coincident edges
 //! independent of declaration order, including the first stage of sync_level.
 use super::{ident, Rtl, Site};
-use crate::ir::{Design, Domain, Edge, Id, Latch, ResetMode, Role, Signal};
+use crate::ir::{Design, Domain, Edge, Id, Latch, ResetMode, Role, Signal, Type};
+use crate::project::Build;
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 use std::fmt::Write;
 
@@ -24,10 +26,90 @@ fn meta(s: &Signal) -> String {
     format!("xdl${}$meta", s.name)
 }
 
+pub(super) fn local_reset(name: &str) -> String {
+    format!("xdl${name}$reset")
+}
+
+// A common reset input may serve several domains. Forward a distinct
+// synchronous-release signal per domain, never resynchronize it in a child.
+// This physical interface is private to project output. Top-level ports and
+// the logical design used for elaboration and simulation stay unchanged.
+impl Build {
+    pub(crate) fn output_design(&self, symbol: &str) -> Cow<'_, Design> {
+        let definition = &self.definitions[symbol];
+        let original = &definition.design;
+        let top = symbol == self.top;
+        if (top && original.instances.is_empty()) || definition.release_domains.is_empty() {
+            return Cow::Borrowed(original);
+        }
+        let mut output = original.clone();
+        if !top {
+            for (key, domain) in &mut output.domains {
+                if definition.release_domains.contains(key) {
+                    let pin = local_reset(key);
+                    output.signals.push(Signal {
+                        name: pin.clone(),
+                        at: domain.at,
+                        ty: Type::Reset,
+                        domain: Some(key.clone()),
+                        role: Role::Input,
+                    });
+                    domain.reset = Some(pin);
+                    domain.active_high = true;
+                    domain.mode = ResetMode::Async;
+                }
+            }
+        }
+        for call in &mut output.instances {
+            for (child, parent) in &call.domains {
+                if self.definitions[&call.definition]
+                    .release_domains
+                    .contains(child)
+                {
+                    call.controls
+                        .insert(local_reset(child), local_reset(parent));
+                }
+            }
+        }
+        Cow::Owned(output)
+    }
+}
+
+fn edges(domain: &Domain) -> String {
+    let clk = ident(&domain.clock);
+    match domain.edge {
+        Edge::Rising => format!("posedge {clk}"),
+        Edge::Falling => format!("negedge {clk}"),
+        Edge::Both => format!("posedge {clk} or negedge {clk}"),
+    }
+}
+
 impl Rtl {
+    // Emit release wires before their first use, even for wrapper domains
+    // whose only sequential users live inside child instances.
+    pub(super) fn releases(&mut self, d: &Design) {
+        for name in super::rendered_releases(d) {
+            let domain = &d.domains[&name];
+            let signal = ident(domain.reset.as_deref().expect("async_sync reset"));
+            self.release(&name, domain, &edges(domain), &signal);
+        }
+        for s in &d.signals {
+            if matches!(s.role, Role::Released) {
+                let reset = local_reset(s.domain.as_deref().expect("release domain"));
+                self.text.push_str("    wire ");
+                self.declaration(s);
+                write!(self.text, " = !{reset};").unwrap();
+                self.end_line(s.at);
+            }
+        }
+    }
+
     pub(super) fn declare_level(&mut self, s: &Signal) {
         write!(self.text, "    {ASYNC_REG} ").unwrap();
-        self.name(&meta(s), || Site::Generated(s.at, 1, "sync_meta"));
+        self.width(s.ty.width());
+        self.name(&meta(s), || {
+            Site::Generated(s.at, s.ty.width(), "sync_meta")
+        });
         self.text.push(';');
         self.end_line(s.at);
         write!(self.text, "    {ASYNC_REG} ").unwrap();
@@ -69,9 +151,9 @@ impl Rtl {
 
     // External assertion sets both stages even if the clock is stopped.
     // Stage 1 is still high at the second release edge seen by the user flops.
-    fn release(&mut self, name: &str, domain: &Domain, clock: &str, signal: &str) -> String {
+    fn release(&mut self, name: &str, domain: &Domain, clock: &str, signal: &str) {
         let chain = format!("xdl${name}$release");
-        let reset = format!("xdl${name}$reset");
+        let reset = local_reset(name);
         let event = assertion(signal, domain.active_high);
         let active = condition(signal, domain.active_high);
         write!(self.text, "    {ASYNC_REG} [1:0] ").unwrap();
@@ -85,20 +167,14 @@ impl Rtl {
         self.text.push_str("    wire ");
         self.name(&reset, || Site::Generated(domain.at, 1, "reset"));
         writeln!(self.text, " = {chain}[1];").unwrap();
-        reset
     }
 
     fn domain(&mut self, d: &Design, name: &str, domain: &Domain, signals: &[&Signal]) {
-        let clk = ident(&domain.clock);
-        let mut events = match domain.edge {
-            Edge::Rising => format!("posedge {clk}"),
-            Edge::Falling => format!("negedge {clk}"),
-            Edge::Both => format!("posedge {clk} or negedge {clk}"),
-        };
+        let mut events = edges(domain);
         let reset = domain.reset.as_deref().map(|signal| {
             let signal = ident(signal);
             if domain.mode == ResetMode::AsyncSync {
-                let reset = self.release(name, domain, &events, &signal);
+                let reset = local_reset(name);
                 write!(events, " or posedge {reset}").unwrap();
                 return reset;
             }
@@ -117,9 +193,16 @@ impl Rtl {
                         reset: Some(id), ..
                     } => self.update(d, s, id, "            "),
                     Role::SyncLevel { .. } => {
-                        write!(self.text, "            {} <= 1'd0;", meta(s)).unwrap();
+                        write!(self.text, "            {} <= {}'d0;", meta(s), s.ty.width())
+                            .unwrap();
                         self.end_line(s.at);
-                        write!(self.text, "            {} <= 1'd0;", ident(&s.name)).unwrap();
+                        write!(
+                            self.text,
+                            "            {} <= {}'d0;",
+                            ident(&s.name),
+                            s.ty.width()
+                        )
+                        .unwrap();
                         self.end_line(s.at);
                     }
                     _ => unreachable!("checked reset value"),

@@ -103,8 +103,8 @@ impl Writer<'_> {
         ));
         let target = self.target();
         if let Some(def) = self.trace.as_deref_mut() {
-            // User names contain no '$'. Instance returns contain one.
-            if sig.text.starts_with('$') || sig.text.matches('$').count() == 2 {
+            // Instance returns and channel outputs contain one dollar.
+            if sig.text.starts_with('$') || sig.text.matches('$').count() >= 2 {
                 def["netlists"][target]["wires"][sig.text.trim_start_matches('\\')] = json!({
                     "source":crate::dump::location(at),"line":self.line,"msb":sig.width-1,"lsb":0
                 });
@@ -201,7 +201,6 @@ impl Writer<'_> {
         for node in &design.nodes {
             nodes.push(self.node(node, &nodes));
         }
-        self.instances(design, &nodes);
         self.drivers(design, &nodes);
         self.line(format_args!("end"));
     }
