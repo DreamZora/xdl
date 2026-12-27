@@ -42,7 +42,7 @@ def standalone(work, compiler):
 
 
 def full(work, compiler, core, profile, changed):
-    case = system.prepare(work, core, profile, compiler=compiler)
+    case = system.prepare(work, core, profile)
     cmd = [compiler, *case.args]
     baseline = simulation(work, cmd, "interpreter", case.rows)
     data = b"".join(post["probe_ram"].to_bytes(4, "little")

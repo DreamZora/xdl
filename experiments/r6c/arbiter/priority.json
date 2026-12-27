@@ -1,0 +1,59 @@
+{
+  "compiler": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+  "indistinguishable": {
+    "old/quiet": {
+      "checked": 4245,
+      "cpu_wins": 0,
+      "dma_wins": 0,
+      "execution": 3989,
+      "vectors": "1de0141f230d9483d0daa538bc28bcc34b3548fbba701887e18a5e71406d1be6"
+    },
+    "old/race": {
+      "checked": 4253,
+      "cpu_wins": 7,
+      "dma_wins": 0,
+      "execution": 3997,
+      "vectors": "c689dc68cf900cea8a6e348eb9dcee817f86898a58af6ba14825e05c34262ffc"
+    },
+    "old/retry": {
+      "checked": 4441,
+      "cpu_wins": 0,
+      "dma_wins": 0,
+      "execution": 4185,
+      "vectors": "a46203eaa77f26d26c2142b3152aa40c7f3492f2ef75783e774e0ffac1a03230"
+    },
+    "pipe/quiet": {
+      "checked": 3018,
+      "cpu_wins": 0,
+      "dma_wins": 0,
+      "execution": 2762,
+      "vectors": "dfd7bb71cb2ab385eb69138f98fabbd99bf16e0d0240ca7e60ee930b7cdf0594"
+    },
+    "pipe/race": {
+      "checked": 3031,
+      "cpu_wins": 4,
+      "dma_wins": 0,
+      "execution": 2775,
+      "vectors": "c95267ddea691981659b49d7fceadd7c2172c062d975c7809c493b0366410850"
+    },
+    "pipe/retry": {
+      "checked": 3143,
+      "cpu_wins": 0,
+      "dma_wins": 0,
+      "execution": 2887,
+      "vectors": "2d61cff4a97c45363f43d87293b607a60b348f48efc367353bfe96289f9d3f68"
+    }
+  },
+  "source": "68d4b901abda0398bcb6fa7627971b1ead5a9782801800e2e07483fcf96aec8d",
+  "standalone": {
+    "first": [
+      3,
+      "after",
+      "grant_dma",
+      1,
+      0
+    ],
+    "mutant": "e428925398fa2ca92e32e6275d622ea05af11cefff632804965521c16ca4f7d5"
+  },
+  "xdl": "xdl 0.6.0"
+}
