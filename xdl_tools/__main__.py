@@ -1,0 +1,31 @@
+"""Run one optional tool from a trusted XDL checkout."""
+import argparse
+import runpy
+import sys
+
+COMMANDS = {
+    "project": "resolve a manifest, check locks and build units",
+    "editor": "format XDL or run the stdio language server",
+    "trace": "trace possible sources of an observed mismatch",
+    "wiring": "check connections or generate named field layouts",
+    "topology": "recover template coordinates for generated lines",
+    "ranges": "check a bounded expression domain against IR",
+    "resources": "report source or synthesized resources",
+    "timing": "export constraints or check mapped static timing",
+    "process": "rerun a trusted local tool record",
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        prog="python3 -m xdl_tools", description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="\n".join(f"  {k:12}{v}" for k, v in COMMANDS.items()))
+    parser.add_argument("tool", metavar="TOOL", choices=COMMANDS)
+    tool = parser.parse_args(sys.argv[1:2]).tool
+    del sys.argv[1]
+    runpy.run_module(f"xdl_tools.{tool}", run_name="__main__", alter_sys=True)
+
+
+if __name__ == "__main__":
+    main()
