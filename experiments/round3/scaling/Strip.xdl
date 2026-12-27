@@ -1,0 +1,48 @@
+// Ten accepted samples per frame. The write ring runs across frame boundaries.
+module Strip[W: pos = 4](
+    in clk: clock, in rst: bit, in step: bit, in sample: uint[8],
+    out sent: bit, out last: bit, out position: uint[4], out cursor: uint[W],
+    out slot: uint[W], out numerator: uint[11], out nearest: uint[9], out code: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg pos: uint[4] = 0
+        reg addr: uint[W] = 0
+        reg address: uint[W] = 0
+        reg valid: bit = 0
+        reg tail: bit = 0
+        reg raw: uint[11] = 0
+        reg whole: uint[9] = 0
+        reg octet: uint[8] = 0
+
+        let sign = bit_at(sample, 7)
+        let wide = cat(cat(sign, cat(sign, sign)), sample)
+        let twice = wide +% wide
+        let scale = pos < 4 ? wide : pos < 8 ? twice +% wide : twice +% twice
+        let zero = wide & 0
+        let bias = pos < 4 ? 2045 : pos < 8 ? zero : 2
+        let n = scale +% bias
+        let base = slice(n, 10, 2)
+        let round_up = bit_at(n, 1) & (bit_at(n, 0) | bit_at(base, 0))
+        let rounded = round_up ? base +% 1 : base
+        let clip = rounded == 128 ? 127 : slice(rounded, 7, 0)
+        let stride = (addr & 0) +% 5
+        let advance = addr +% stride
+
+        next pos = step ? (pos == 9 ? 0 : pos +% 1) : pos
+        next addr = step ? advance : addr
+        next address = step ? addr : address
+        next valid = step
+        next tail = step & (pos == 9)
+        next raw = step ? n : raw
+        next whole = step ? rounded : whole
+        next octet = step ? clip : octet
+        drive sent = valid
+        drive last = tail
+        drive position = pos
+        drive cursor = addr
+        drive slot = address
+        drive numerator = raw
+        drive nearest = whole
+        drive code = octet
+    }
+}
