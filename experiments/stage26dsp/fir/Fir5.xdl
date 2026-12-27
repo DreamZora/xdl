@@ -1,0 +1,47 @@
+import dsp.multiply as M
+import std.numeric as Num
+
+// Signed Q1.7 input, Q5.14 accumulator and saturated Q1.7 output.
+module Fir5(
+    in clk: clock, in rst: bit, in clear: bit, in valid_in: bit, in data_in: uint[8],
+    out acc: uint[19], out data_out: uint[8], out valid_out: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg d1: uint[8] = 0
+        reg d2: uint[8] = 0
+        reg d3: uint[8] = 0
+        reg d4: uint[8] = 0
+        reg result: uint[19] = 0
+        reg valid: bit = 0
+
+        // Newest to oldest: 111, -101, 89, -77, 65 in units of 1/128.
+        inst m0 = M.Mul8(a = data_in, b = 111)
+        inst m1 = M.Mul8(a = d1, b = 155)
+        inst m2 = M.Mul8(a = d2, b = 89)
+        inst m3 = M.Mul8(a = d3, b = 179)
+        inst m4 = M.Mul8(a = d4, b = 65)
+
+        // Each product needs three additional sign bits before summation.
+        inst ext0 = Num.XExtend[W = 16, E = 3](data_in = m0.product)
+        inst ext1 = Num.XExtend[W = 16, E = 3](data_in = m1.product)
+        inst ext2 = Num.XExtend[W = 16, E = 3](data_in = m2.product)
+        inst ext3 = Num.XExtend[W = 16, E = 3](data_in = m3.product)
+        inst ext4 = Num.XExtend[W = 16, E = 3](data_in = m4.product)
+        let total = ((ext0.sign_ext +% ext1.sign_ext) +% (ext2.sign_ext +% ext3.sign_ext)) +% ext4.sign_ext
+
+        // Keep the rounding carry through saturation.
+        inst rounded = Num.XRoundEven[W = 19, F = 7](data_in = result)
+        inst clip = Num.XNarrow[W = 13, N = 8](data_in = rounded.rounded)
+
+        next d1 = clear ? 0 : valid_in ? data_in : d1
+        next d2 = clear ? 0 : valid_in ? d1 : d2
+        next d3 = clear ? 0 : valid_in ? d2 : d3
+        next d4 = clear ? 0 : valid_in ? d3 : d4
+        next result = clear ? 0 : valid_in ? total : result
+        next valid = !clear & valid_in
+
+        drive acc = result
+        drive data_out = clip.saturated
+        drive valid_out = valid
+    }
+}

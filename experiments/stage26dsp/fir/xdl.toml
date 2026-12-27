@@ -1,0 +1,7 @@
+version = 1
+top = "Fir5"
+source = "Fir5.xdl"
+
+[libraries]
+"dsp.multiply" = "multiply.xdl"
+"std.numeric" = "../../../stdlib/std/numeric.xdl"

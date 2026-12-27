@@ -1,0 +1,3 @@
+library Raster {
+    export Window from "../../../examples/window/Window.xdl"
+}
