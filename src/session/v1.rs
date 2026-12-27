@@ -159,16 +159,24 @@ impl Request {
 
     // Imported paths are discovered after request validation. Check both the
     // spelling and file identity, including aliases introduced between replays.
-    fn source_check(&self) -> impl Fn(&str) -> Result<(), String> + '_ {
-        let data: BTreeSet<_> = self
-            .timing
-            .iter()
-            .chain(self.stimulus())
-            .chain(self.images.values())
-            .map(String::as_str)
-            .collect();
-        let ids: BTreeSet<_> = data.iter().filter_map(|p| crate::file_id(p).ok()).collect();
-        move |path| {
+    fn import_check(&self) -> impl FnMut(&Input<'_>, &str) -> Result<(), String> + '_ {
+        // Avoid an extra metadata read per file on legacy no-import requests.
+        let mut aliases = None;
+        move |kind, path| {
+            if !matches!(kind, Input::Import(..)) {
+                return Ok(());
+            }
+            let (data, ids) = aliases.get_or_insert_with(|| {
+                let data: BTreeSet<_> = self
+                    .timing
+                    .iter()
+                    .chain(self.stimulus())
+                    .chain(self.images.values())
+                    .map(String::as_str)
+                    .collect();
+                let ids: BTreeSet<_> = data.iter().filter_map(|p| crate::file_id(p).ok()).collect();
+                (data, ids)
+            });
             if data.contains(path)
                 || (!ids.is_empty() && crate::file_id(path).is_ok_and(|id| ids.contains(&id)))
             {
@@ -383,8 +391,7 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
         let req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
         req.check_image_paths()
             .map_err(|e| failure("E_REQUEST", &e))?;
-        // Keep the no-import path free of extra metadata reads.
-        let mut check_import = None;
+        let mut check_import = req.import_check();
         let mut selected = BTreeSet::new();
         let snapshot = Snapshot::load(&req, |kind, name| {
             let constraint = matches!(kind, Input::Timing);
@@ -398,10 +405,7 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
                 }
                 reply
             };
-            if matches!(kind, Input::Import(..)) {
-                let check = check_import.get_or_insert_with(|| req.source_check());
-                check(name).map_err(|e| failure("E_REQUEST", &e))?;
-            }
+            check_import(&kind, name).map_err(|e| failure("E_REQUEST", &e))?;
             if matches!(kind, Input::Source | Input::Import(..)) {
                 if let Some(buffers) = &req.overlays {
                     let path = std::path::absolute(name).map_err(io_error)?;

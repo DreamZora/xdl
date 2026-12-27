@@ -113,15 +113,19 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
     }
     // Walk the same import graph as a live request using only embedded text.
     // Missing, repeated and unreachable files invalidate the closed snapshot.
-    let snapshot = Snapshot::load(&req, |_, name| {
+    let mut check_import = req.import_check();
+    let snapshot = Snapshot::load(&req, |kind, name| {
         let text = inputs
             .remove(name)
             .ok_or_else(|| invalid(&format!("missing input {name}")))?;
-        if verify && !std::fs::read(name).is_ok_and(|current| current == text.as_bytes()) {
-            return Err(failure(
-                "E_STALE",
-                &format!("missing or changed dependency {name}"),
-            ));
+        if verify {
+            check_import(&kind, name).map_err(|e| failure("E_STALE", &e))?;
+            if !std::fs::read(name).is_ok_and(|current| current == text.as_bytes()) {
+                return Err(failure(
+                    "E_STALE",
+                    &format!("missing or changed dependency {name}"),
+                ));
+            }
         }
         Ok(text)
     })?;
@@ -129,10 +133,6 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
         return Err(invalid("unreferenced inputs in bundle"));
     }
     if verify {
-        let check_source = req.source_check();
-        for path in snapshot.sources.keys() {
-            check_source(path).map_err(|e| failure("E_STALE", &e))?;
-        }
         req.check_image_paths()
             .map_err(|e| failure("E_STALE", &e))?;
     }
