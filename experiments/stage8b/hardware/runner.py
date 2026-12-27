@@ -36,7 +36,7 @@ def inventory(quick):
     return tasks
 
 
-def synthesize(work, case, target, text, initial=None):
+def synthesize(work, case, target, text, initial=None, *, forwarding=False):
     if target in ("v", "sv"):
         write_dut(work, text, target)
         read = yosys_read(target) + "; proc"
@@ -49,9 +49,10 @@ def synthesize(work, case, target, text, initial=None):
         inspect = "write_json raw.json; write_verilog -noattr raw.v"
         original = "raw.v"
     # Keep synthesis independent of structural inspection.
+    start = f"{read}; hierarchy -check -top {case.top}; check -assert; "
+    run(work, "yosys", "-q", "-p", start + inspect, timeout=120)
     run(work, "yosys", "-q", "-p",
-        f"{read}; hierarchy -check -top {case.top}; check -assert; design -save source; "
-        f"{inspect}; design -load source; synth -top {case.top} -flatten -noabc; "
+        start + f"synth -top {case.top} -flatten -noabc; "
         "check -assert; scc -expect 0; select -assert-none t:$mem*; "
         "write_json mapped.json; write_verilog -noattr mapped.v", timeout=120)
 
@@ -62,7 +63,7 @@ def synthesize(work, case, target, text, initial=None):
     if target in ("sv", "v"):
         shape(case, raw, initial)
     else:
-        direct(case, target, raw, initial)
+        direct(case, target, raw, initial, forwarding=forwarding)
         check_language(work, "v", "raw")
     check_language(work, "v", "mapped")
     return original, dict(raw_cells=Counter(cell["type"] for cell in raw["cells"].values()),
@@ -80,13 +81,17 @@ def replay(work, case, rows, original, expected):
             raise ValueError(f"{artifact} expected first difference {expected}, got {actual}")
 
 
-def verify(binary, name, task, target):
+def verify(binary, name, task, target, rtlil_forwarding=False):
     case, source, rows, expected = task
     with TemporaryDirectory(prefix="xdl-bank-") as tmp:
         work = Path(tmp)
         try:
             code = emit(work, binary, target, source, case.params)
-            original, costs = synthesize(work, case, target, code)
+            # A mutation may change the read policy without changing the reference case.
+            forward = target == "rtlil" and rtlil_forwarding and "read_new(" in source
+            original, costs = synthesize(work, case, target, code, forwarding=forward)
+            if forward:
+                costs["extra_state_bits"] = 3*case.width+2
             replay(work, case, rows, original, expected)
         except Exception as exc:
             raise RuntimeError(f"{name} {case.name} {target}: {exc}") from exc

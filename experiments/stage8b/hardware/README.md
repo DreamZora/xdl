@@ -56,3 +56,7 @@ print(hashlib.sha256(data).hexdigest())
 # affd6d79066ee52bbe076d3da2b14c4d25c2aa3a8a7f2d25b6128b54fc9ca1be
 PY
 ```
+
+## 第 39a 阶段的字级复查
+
+原始导出与正式综合改为独立 Yosys 进程。默认仍然要求原始字级网表的状态数等于源级位数。只有明确使用 `experimental-rtlil-forwarding` 编译的试验程序才需在验收命令后加 `--rtlil-forwarding`。该选项为实际写成 `read_new` 的字级实例逐一核对六组同步寄存器、引脚、位宽和额外 3W+2 位状态。包括把旧值故意改成新值的源代码故障。原来的四态向量、预期首差和门级检查保持不变。

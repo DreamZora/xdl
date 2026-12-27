@@ -87,3 +87,24 @@ class HardwareAudit(unittest.TestCase):
         self.assertEqual(state_bits(Case("read_old", 17, 5)), 102)
         self.assertEqual(state_bits(Case("read_new", 17, 5)), 102)
         self.assertEqual(state_bits(Case("read_now", 17, 5)), 85)
+
+    def test_forwarding_is_explicit_and_has_six_distinct_registers(self):
+        case = Case("read_new", 2, 3)
+        module = self.module
+        wires = module["netnames"] = {}
+        for i, role in enumerate(("old", "same", "data", "lanes", "previous", "re")):
+            width = 1 if role in ("same", "re") else case.width
+            pins = [20+2*i+j for j in range(width)]
+            wires[f"xdl$cells$ram${role}_q"] = dict(bits=pins)
+            module["cells"][role] = dict(type="$sdff", connections=dict(Q=pins, CLK=[5]))
+        direct(case, "rtlil", module, forwarding=True)
+        with self.assertRaisesRegex(ValueError, "before synthesis"):
+            direct(case, "rtlil", module)
+        with self.assertRaisesRegex(ValueError, "synchronous"):
+            direct(self.case, "rtlil", module, forwarding=True)
+        module["cells"]["re"]["connections"]["CLK"] = [6]
+        with self.assertRaisesRegex(ValueError, "six"):
+            direct(case, "rtlil", module, forwarding=True)
+        module["cells"]["re"]["connections"] = module["cells"]["same"]["connections"]
+        with self.assertRaisesRegex(ValueError, "register for"):
+            direct(case, "rtlil", module, forwarding=True)

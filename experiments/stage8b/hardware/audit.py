@@ -76,7 +76,7 @@ def gate_image(case, module, initial):
         raise ValueError("initialization does not cover the storage flops")
 
 
-def direct(case, target, module, initial=None):
+def direct(case, target, module, initial=None, *, forwarding=False):
     cells = module["cells"].values()
     kinds = Counter(cell["type"] for cell in cells)
     if target == "gates":
@@ -99,8 +99,26 @@ def direct(case, target, module, initial=None):
     if unexpected:
         raise ValueError(f"unexpected {target} cells {sorted(unexpected)}")
     state = flops(cells) + storage
-    if state != state_bits(case):
-        raise ValueError(f"expected {state_bits(case)} bits before synthesis, got {state}")
+    expected = state_bits(case)
+    if forwarding:
+        if target != "rtlil" or case.mode not in ("read_old", "read_new"):
+            raise ValueError("forwarding requires a synchronous word-level read")
+        expected += 3*case.width+2
+        drivers = [cell for cell in cells if cell["type"] == "$sdff"]
+        if len(drivers) != 6 or any(c["connections"]["CLK"] != module["ports"]["clk"]["bits"]
+                                    for c in drivers):
+            raise ValueError("expected six synchronous forwarding registers on clk")
+        seen = set()
+        for role in ("old", "same", "data", "lanes", "previous", "re"):
+            name = f"xdl$cells$ram${role}_q"
+            pins = module["netnames"].get(name, {}).get("bits", [])
+            if (len(pins) != (1 if role in ("same", "re") else case.width)
+                    or len(set(pins)) != len(pins) or seen.intersection(pins)
+                    or sum(c["connections"]["Q"] == pins for c in drivers) != 1):
+                raise ValueError(f"wrong register for {role}")
+            seen.update(pins)
+    if state != expected:
+        raise ValueError(f"expected {expected} bits before synthesis, got {state}")
 
 
 def mapped(module):
