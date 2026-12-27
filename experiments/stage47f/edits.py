@@ -4,10 +4,33 @@ from time import monotonic_ns
 
 from xdl_tools.project import build, digest, encoded, ProjectError
 from ..stage30c.measure import load
-from . import configure, require
+from . import configure, expression, require
 
 ALL = ["@root", "left", "right"]
 LEFT = ["@root", "left"]
+
+
+def edit_transform(work, mode):
+    """Insert a redundant zero XOR at every implementation of the transform."""
+    if mode == "inline":
+        sites = {expression(arg, w): arg for arg, w in [("x", 8), ("slice(x, 4, 0)", 5)]}
+        targets = ["left/Left.xdl", "right/Right.xdl"]
+    elif mode == "std":
+        sites = {"binary ^ slice(cat(z, binary), W, 1)": "binary"}
+        targets = ["std/XBinaryToGray.xdl"]
+    else:
+        leaf = "codec" if mode == "user" else "alt"
+        sites = {"gray.gray": "x"}
+        targets = [leaf+"/Encoder.xdl"]
+    saved, changes = {}, 0
+    for target in targets:
+        original = body = saved[target] = (work/target).read_text()
+        for text, arg in sites.items():
+            body = body.replace(text, text+f" ^ ({arg} & 0)")
+        changes += sum(a != b for a, b in zip(original.splitlines(), body.splitlines(), strict=True))
+        (work/target).write_text(body)
+    require(changes == (6 if mode == "inline" else 1), changes)
+    return saved, changes
 
 
 def content(result):
@@ -70,6 +93,15 @@ def apply_edits(work, compiler, mode, timings):
     require(cases["alias"]["stream"] == cases["prime"]["stream"], "alias changed results")
     left.write_text(source)
     restore("undo_alias")
+    saved, count = edit_transform(work, mode)
+    failure("stale_leaf", "E_LOCK", next(iter(saved)))
+    compare("edit_leaf", ALL, update=True)
+    cases["edit_leaf"].update(files=list(saved), changed_lines=count)
+    require(cases["edit_leaf"]["stream"] == cases["prime"]["stream"], "equivalent body")
+    require(cases["edit_leaf"]["ir"] != cases["prime"]["ir"], "IR unchanged")
+    for name, body in saved.items():
+        (work/name).write_text(body)
+    restore("undo_leaf")
     if mode != "user":
         return baseline, cases
 
@@ -80,15 +112,6 @@ def apply_edits(work, compiler, mode, timings):
     failure("tamper", "E_LOCK", "codec/Encoder.xdl")
     lock.write_bytes(saved)
     compare("undo_tamper", [])
-
-    leaf = work/"codec/Encoder.xdl"
-    body = leaf.read_text()
-    leaf.write_text(body.replace("= gray.gray", "= (gray.gray)"))
-    failure("stale_leaf", "E_LOCK", "codec/Encoder.xdl")
-    compare("edit_leaf", ALL, update=True)
-    require(cases["edit_leaf"]["stream"] == cases["prime"]["stream"], "equivalent body")
-    leaf.write_text(body)
-    restore("undo_leaf")
 
     path = work/"left/xdl.toml"
     path.write_text(path.read_text().replace("../codec/", "../alt/"))

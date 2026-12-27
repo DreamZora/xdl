@@ -1,0 +1,541 @@
+{
+  "cases": {
+    "inline": {
+      "checked": 649,
+      "edits": {
+        "alias": {
+          "ir": "a8c4c6f09f46093f57682c786a05ec095c4d0befd39956b6459ad594b9312c95",
+          "lock": "f3824bcc79c0ce143dca84cf431dd7cdbea479fed3265b8d65833de4ed8a4ca6",
+          "rebuilt": [
+            "@root",
+            "left"
+          ],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "edit_leaf": {
+          "changed_lines": 6,
+          "files": [
+            "left/Left.xdl",
+            "right/Right.xdl"
+          ],
+          "ir": "94e7be8532f396f23502572034bfd203ebde36a1d8506ca0351b75bf288601c9",
+          "lock": "5171fa5d7f7f8e5c53e7924ba56db755ed09f8d28e95fa97430b0e6248745146",
+          "rebuilt": [
+            "@root",
+            "left",
+            "right"
+          ],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "hit": {
+          "ir": "7a2f352d46a176690f8becc3054f2a22b956c154d25cd093207852eff146381b",
+          "lock": "7f30e8098037b6e331435e12ecf149e1cc7b84d73a99c724bc0881b3dfb59730",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "prime": {
+          "ir": "7a2f352d46a176690f8becc3054f2a22b956c154d25cd093207852eff146381b",
+          "lock": "7f30e8098037b6e331435e12ecf149e1cc7b84d73a99c724bc0881b3dfb59730",
+          "rebuilt": [
+            "@root",
+            "left",
+            "right"
+          ],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "stale_alias": {
+          "code": "E_LOCK",
+          "contains": "left"
+        },
+        "stale_leaf": {
+          "code": "E_LOCK",
+          "contains": "left/Left.xdl"
+        },
+        "undo_alias": {
+          "ir": "7a2f352d46a176690f8becc3054f2a22b956c154d25cd093207852eff146381b",
+          "lock": "7f30e8098037b6e331435e12ecf149e1cc7b84d73a99c724bc0881b3dfb59730",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "undo_leaf": {
+          "ir": "7a2f352d46a176690f8becc3054f2a22b956c154d25cd093207852eff146381b",
+          "lock": "7f30e8098037b6e331435e12ecf149e1cc7b84d73a99c724bc0881b3dfb59730",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        }
+      },
+      "graph": {
+        "aliases": [
+          [
+            "left/Left.xdl",
+            "QA",
+            "std.queues"
+          ],
+          [
+            "right/Right.xdl",
+            "QB",
+            "std.queues"
+          ]
+        ],
+        "definitions": 4,
+        "nodes": 122,
+        "pure": {},
+        "sites": 5,
+        "state": {
+          "Twin.a.hold.stages": 18,
+          "Twin.b.hold.stages": 18
+        },
+        "state_reject": {
+          "column": 13,
+          "line": 11,
+          "path": "std$queues$$XDelay$W$8$N$2",
+          "reason": "non-combinational signal",
+          "source": "std/XDelay.xdl"
+        }
+      },
+      "logs": {
+        "interpreter": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da",
+        "orc": "153942eb5332e4d8682ff5dcb760cb7ef1a81c6efbed2109ec6ddd8ed476759e"
+      },
+      "netmap": "e1083be1fd11f3850da4caf7643467f75a187c79ccdce9720a3a33409a9d35f0",
+      "oracle": "6ed7e32c96c566a07c6dcdbf2d2097a6913e0c5172ac8cd16dbd99e6cb3031bc"
+    },
+    "std": {
+      "checked": 649,
+      "edits": {
+        "alias": {
+          "ir": "182b599b6247abacd68bc663e8a1519931466cad7f4161b2ac5f6b0bc3565fb9",
+          "lock": "a562ad4c78933dfd0b86b972e45c9332cb6f6773b723fe1cd746c31844c9d1ef",
+          "rebuilt": [
+            "@root",
+            "left"
+          ],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "edit_leaf": {
+          "changed_lines": 1,
+          "files": [
+            "std/XBinaryToGray.xdl"
+          ],
+          "ir": "b1067da640876301f1767d2b1e898d25382fbbc3498c5ec82a6346018d9c3673",
+          "lock": "d4cdaeaf806e071a53fbe8693c33d3162d7aaf857ee6fef3217e097034b8928e",
+          "rebuilt": [
+            "@root",
+            "left",
+            "right"
+          ],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "hit": {
+          "ir": "da04ccc7fa7cd6aae256bdbaf1d22b59693f33df60ae38a8ae6c1cb1c55049c6",
+          "lock": "e34542a4bb192176f8822022e807d01081bf852b34d0ed19d64dcbc685a8e575",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "prime": {
+          "ir": "da04ccc7fa7cd6aae256bdbaf1d22b59693f33df60ae38a8ae6c1cb1c55049c6",
+          "lock": "e34542a4bb192176f8822022e807d01081bf852b34d0ed19d64dcbc685a8e575",
+          "rebuilt": [
+            "@root",
+            "left",
+            "right"
+          ],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "stale_alias": {
+          "code": "E_LOCK",
+          "contains": "left"
+        },
+        "stale_leaf": {
+          "code": "E_LOCK",
+          "contains": "std/XBinaryToGray.xdl"
+        },
+        "undo_alias": {
+          "ir": "da04ccc7fa7cd6aae256bdbaf1d22b59693f33df60ae38a8ae6c1cb1c55049c6",
+          "lock": "e34542a4bb192176f8822022e807d01081bf852b34d0ed19d64dcbc685a8e575",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "undo_leaf": {
+          "ir": "da04ccc7fa7cd6aae256bdbaf1d22b59693f33df60ae38a8ae6c1cb1c55049c6",
+          "lock": "e34542a4bb192176f8822022e807d01081bf852b34d0ed19d64dcbc685a8e575",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        }
+      },
+      "graph": {
+        "aliases": [
+          [
+            "left/Left.xdl",
+            "A",
+            "std.coding"
+          ],
+          [
+            "left/Left.xdl",
+            "QA",
+            "std.queues"
+          ],
+          [
+            "right/Right.xdl",
+            "B",
+            "std.coding"
+          ],
+          [
+            "right/Right.xdl",
+            "QB",
+            "std.queues"
+          ]
+        ],
+        "definitions": 6,
+        "nodes": 90,
+        "pure": {
+          "std$coding$$XBinaryToGray$W$5": [
+            "std$coding$$XBinaryToGray$W$5"
+          ],
+          "std$coding$$XBinaryToGray$W$8": [
+            "std$coding$$XBinaryToGray$W$8"
+          ]
+        },
+        "sites": 11,
+        "state": {
+          "Twin.a.hold.stages": 18,
+          "Twin.b.hold.stages": 18
+        },
+        "state_reject": {
+          "column": 13,
+          "line": 11,
+          "path": "std$queues$$XDelay$W$8$N$2",
+          "reason": "non-combinational signal",
+          "source": "std/XDelay.xdl"
+        }
+      },
+      "logs": {
+        "interpreter": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da",
+        "orc": "153942eb5332e4d8682ff5dcb760cb7ef1a81c6efbed2109ec6ddd8ed476759e"
+      },
+      "netmap": "4cd1e28c19829c74d02329138210bec5d38908b1c61fdd25530ad13c917ff248",
+      "oracle": "6ed7e32c96c566a07c6dcdbf2d2097a6913e0c5172ac8cd16dbd99e6cb3031bc"
+    },
+    "swap": {
+      "checked": 649,
+      "edits": {
+        "alias": {
+          "ir": "d085260c8240b5d1444f143e982ca3ea5d2ffa8258d77021aa1d6b1fbad0a97d",
+          "lock": "20f077fb2fd5d067a950bffce72ac8df8f127dad996a3e6ce383c88e821cb76a",
+          "rebuilt": [
+            "@root",
+            "left"
+          ],
+          "stream": "e76fb17f9ee015d72353f1795fcb1f3abc5308c2f4e7091490aef50b0ed2ab31"
+        },
+        "edit_leaf": {
+          "changed_lines": 1,
+          "files": [
+            "alt/Encoder.xdl"
+          ],
+          "ir": "a7ca547267319499b1c8d9979b493af00e4f9b684d409a56b92501d5c926b756",
+          "lock": "971756850068dc95c7631741e75ccbc97fa51d3eb2c52013268245c7b4a03f6c",
+          "rebuilt": [
+            "@root",
+            "left",
+            "right"
+          ],
+          "stream": "e76fb17f9ee015d72353f1795fcb1f3abc5308c2f4e7091490aef50b0ed2ab31"
+        },
+        "hit": {
+          "ir": "b4a470a876ea5cc95e7e90ce72be52a16708b037c110242ebbb7820f54f52e71",
+          "lock": "7a0181542a772d424811f493bffab0053d89f8a4653b5c23f464dacae555932b",
+          "rebuilt": [],
+          "stream": "e76fb17f9ee015d72353f1795fcb1f3abc5308c2f4e7091490aef50b0ed2ab31"
+        },
+        "prime": {
+          "ir": "b4a470a876ea5cc95e7e90ce72be52a16708b037c110242ebbb7820f54f52e71",
+          "lock": "7a0181542a772d424811f493bffab0053d89f8a4653b5c23f464dacae555932b",
+          "rebuilt": [
+            "@root",
+            "left",
+            "right"
+          ],
+          "stream": "e76fb17f9ee015d72353f1795fcb1f3abc5308c2f4e7091490aef50b0ed2ab31"
+        },
+        "stale_alias": {
+          "code": "E_LOCK",
+          "contains": "left"
+        },
+        "stale_leaf": {
+          "code": "E_LOCK",
+          "contains": "alt/Encoder.xdl"
+        },
+        "undo_alias": {
+          "ir": "b4a470a876ea5cc95e7e90ce72be52a16708b037c110242ebbb7820f54f52e71",
+          "lock": "7a0181542a772d424811f493bffab0053d89f8a4653b5c23f464dacae555932b",
+          "rebuilt": [],
+          "stream": "e76fb17f9ee015d72353f1795fcb1f3abc5308c2f4e7091490aef50b0ed2ab31"
+        },
+        "undo_leaf": {
+          "ir": "b4a470a876ea5cc95e7e90ce72be52a16708b037c110242ebbb7820f54f52e71",
+          "lock": "7a0181542a772d424811f493bffab0053d89f8a4653b5c23f464dacae555932b",
+          "rebuilt": [],
+          "stream": "e76fb17f9ee015d72353f1795fcb1f3abc5308c2f4e7091490aef50b0ed2ab31"
+        }
+      },
+      "graph": {
+        "aliases": [
+          [
+            "left/Left.xdl",
+            "A",
+            "acme.codec"
+          ],
+          [
+            "right/Right.xdl",
+            "B",
+            "acme.codec"
+          ]
+        ],
+        "definitions": 11,
+        "nodes": 115,
+        "pure": {
+          "acme$codec$$Encode$W$5": [
+            "acme$codec$$Encode$W$5",
+            "acme$codec$$Encoder$W$5",
+            "std$coding$$XBinaryToGray$W$5"
+          ],
+          "acme$codec$$Encode$W$8": [
+            "acme$codec$$Encode$W$8",
+            "acme$codec$$Encoder$W$8",
+            "std$coding$$XBinaryToGray$W$8"
+          ]
+        },
+        "sites": 25,
+        "state": {
+          "Twin.a.hold.delay.stages": 18,
+          "Twin.b.hold.delay.stages": 18
+        },
+        "state_reject": {
+          "column": 13,
+          "line": 11,
+          "path": "acme$codec$$Delay$W$8.delay",
+          "reason": "non-combinational signal",
+          "source": "std/XDelay.xdl"
+        }
+      },
+      "logs": {
+        "interpreter": "e76fb17f9ee015d72353f1795fcb1f3abc5308c2f4e7091490aef50b0ed2ab31",
+        "orc": "bf8374f2fd80331ffc1ae07a0534aad2e1639853f38593fa2bcfa7db16c20cd7"
+      },
+      "netmap": "1629fea685cb226f215fe0c7955047066216b21e2786d8a9bb3b678d5521f24c",
+      "oracle": "bb78bda423baaafd57c4b2218d622a9b98834c264afa93c78f3e0a3018004d49"
+    },
+    "user": {
+      "checked": 649,
+      "edits": {
+        "alias": {
+          "ir": "4869a8031fbcc477488420c431c4d80c5fb4817e0032c3f7d9f610fd5d641f5e",
+          "lock": "6da446fa4d5ca2ed0d6a16fe9389a840e66542bbbe452d0fe3ab9fe80803500b",
+          "rebuilt": [
+            "@root",
+            "left"
+          ],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "edit_leaf": {
+          "changed_lines": 1,
+          "files": [
+            "codec/Encoder.xdl"
+          ],
+          "ir": "e0ee0f1f22cc60a0ef81d0d66bcf981f3d18707d548905127c6eaef053423c42",
+          "lock": "c73d4757a0a7d16dc410fca04442b7aa38f158beeeec83a6f61e5e8cb6141676",
+          "rebuilt": [
+            "@root",
+            "left",
+            "right"
+          ],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "hit": {
+          "ir": "d222799b69d92877933424d54494d6f6287396be0624dbcc7857a2423af2502a",
+          "lock": "419767c77e149c346f55b4519b54cb01f77d1acedf926fe649309bd5602bd5dd",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "old_lock": {
+          "code": "E_LOCK",
+          "contains": "left"
+        },
+        "prime": {
+          "ir": "d222799b69d92877933424d54494d6f6287396be0624dbcc7857a2423af2502a",
+          "lock": "419767c77e149c346f55b4519b54cb01f77d1acedf926fe649309bd5602bd5dd",
+          "rebuilt": [
+            "@root",
+            "left",
+            "right"
+          ],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "return": {
+          "ir": "d222799b69d92877933424d54494d6f6287396be0624dbcc7857a2423af2502a",
+          "lock": "419767c77e149c346f55b4519b54cb01f77d1acedf926fe649309bd5602bd5dd",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "split": {
+          "code": "E_LIBRARY",
+          "contains": "conflicting library acme.codec"
+        },
+        "stale_alias": {
+          "code": "E_LOCK",
+          "contains": "left"
+        },
+        "stale_leaf": {
+          "code": "E_LOCK",
+          "contains": "codec/Encoder.xdl"
+        },
+        "swap": {
+          "ir": "b4a470a876ea5cc95e7e90ce72be52a16708b037c110242ebbb7820f54f52e71",
+          "lock": "7a0181542a772d424811f493bffab0053d89f8a4653b5c23f464dacae555932b",
+          "rebuilt": [
+            "@root",
+            "left",
+            "right"
+          ],
+          "stream": "e76fb17f9ee015d72353f1795fcb1f3abc5308c2f4e7091490aef50b0ed2ab31"
+        },
+        "tamper": {
+          "code": "E_LOCK",
+          "contains": "codec/Encoder.xdl"
+        },
+        "undo_alias": {
+          "ir": "d222799b69d92877933424d54494d6f6287396be0624dbcc7857a2423af2502a",
+          "lock": "419767c77e149c346f55b4519b54cb01f77d1acedf926fe649309bd5602bd5dd",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "undo_leaf": {
+          "ir": "d222799b69d92877933424d54494d6f6287396be0624dbcc7857a2423af2502a",
+          "lock": "419767c77e149c346f55b4519b54cb01f77d1acedf926fe649309bd5602bd5dd",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "undo_tamper": {
+          "ir": "d222799b69d92877933424d54494d6f6287396be0624dbcc7857a2423af2502a",
+          "lock": "419767c77e149c346f55b4519b54cb01f77d1acedf926fe649309bd5602bd5dd",
+          "rebuilt": [],
+          "stream": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da"
+        },
+        "wrong_reference": {
+          "code": "E_MISMATCH",
+          "contains": "sample 1 phase=after signal=codes expected=32896 actual=32639"
+        }
+      },
+      "graph": {
+        "aliases": [
+          [
+            "left/Left.xdl",
+            "A",
+            "acme.codec"
+          ],
+          [
+            "right/Right.xdl",
+            "B",
+            "acme.codec"
+          ]
+        ],
+        "definitions": 11,
+        "nodes": 103,
+        "pure": {
+          "acme$codec$$Encode$W$5": [
+            "acme$codec$$Encode$W$5",
+            "acme$codec$$Encoder$W$5",
+            "std$coding$$XBinaryToGray$W$5"
+          ],
+          "acme$codec$$Encode$W$8": [
+            "acme$codec$$Encode$W$8",
+            "acme$codec$$Encoder$W$8",
+            "std$coding$$XBinaryToGray$W$8"
+          ]
+        },
+        "sites": 25,
+        "state": {
+          "Twin.a.hold.delay.stages": 18,
+          "Twin.b.hold.delay.stages": 18
+        },
+        "state_reject": {
+          "column": 13,
+          "line": 11,
+          "path": "acme$codec$$Delay$W$8.delay",
+          "reason": "non-combinational signal",
+          "source": "std/XDelay.xdl"
+        }
+      },
+      "logs": {
+        "interpreter": "1322fddc79ae3fbb2fa071f80175fdb1d49fabc2d7283e8b374c76e793f303da",
+        "orc": "153942eb5332e4d8682ff5dcb760cb7ef1a81c6efbed2109ec6ddd8ed476759e"
+      },
+      "netmap": "ffb72b0a7e3d13abf60f664daf680d4f237fbbb1f7efeb6da3b8cf0e39ca0109",
+      "oracle": "6ed7e32c96c566a07c6dcdbf2d2097a6913e0c5172ac8cd16dbd99e6cb3031bc"
+    }
+  },
+  "example": "a1e3f3c300cc0ef15ab472446153a7628b3e0c180109f286ba08200d408e87e4",
+  "faults": {
+    "cross": {
+      "column": 8,
+      "line": 3,
+      "path": "bridge",
+      "reason": "multiple domains",
+      "source": "std/XEventBridge.xdl"
+    },
+    "cycle": {
+      "code": "E_CYCLE",
+      "column": 45,
+      "line": 1
+    },
+    "double": {
+      "code": "E_IMPORT",
+      "column": 8,
+      "line": 2
+    },
+    "function": {
+      "code": "E_CALL",
+      "column": 50,
+      "line": 1
+    },
+    "interpreter": "E_MISMATCH: sample 3 phase=after signal=ready expected=1 actual=3",
+    "orc": "E_MISMATCH: sample 3 phase=after signal=ready expected=1 actual=3",
+    "private_std": {
+      "code": "E_VISIBILITY",
+      "column": 49,
+      "line": 2
+    },
+    "private_user": {
+      "code": "E_VISIBILITY",
+      "column": 49,
+      "line": 2
+    },
+    "width_inline": {
+      "code": "E_TYPE",
+      "column": 50,
+      "line": 1
+    },
+    "width_std": {
+      "code": "E_TYPE",
+      "column": 77,
+      "line": 2
+    },
+    "width_user": {
+      "code": "E_TYPE",
+      "column": 65,
+      "line": 2
+    }
+  },
+  "source": {
+    "ir": "ea93ecdad839e728f62910736095802da95d1d0587a477f5b03d692cd08b8af3",
+    "signature": "86d8fcac11b3a4006ae9a5f8c27b634112259c6d8df81f63a50be41443bc3b42",
+    "sv": "193fe15ee995805d6f05e08046c0c9f966d75f2ff1fdc4c4febd6f4aa2cc5097",
+    "timing": "61f718181ebb590e47a13b87f353c7eecc759dee072101026ecd99fc3b714b9d",
+    "v": "3e4681f8e35d3de8fc9c7acb7aa92ea67298f2b1ad5cca3046546d3462eb213b"
+  },
+  "versions": {
+    "interpreter": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+    "orc": "3b82c9bf5a9ad16a0fd0ec769eb174aee2987915fbf584c2c7447bbeb91cc51a"
+  }
+}
