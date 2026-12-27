@@ -1,6 +1,7 @@
 """Bind ordinary library files, verify real paths and replay all observable pins."""
 from hashlib import sha256
 import json
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..axi_lite.protocol import structural_ports
@@ -18,6 +19,10 @@ from ..stage46a.projects import BIND, FILES, STD
 from ..syntax.verify_rtl import ROOT
 
 FAULTS = {
+    ("EdgeMask", "fault-limit"): ("all", "EdgeMask", "let level = limits.data_out",
+                                   "let level = threshold", (89, "after", "mask_out", 3, 2)),
+    ("EdgeMask", "fault-mask"): ("all", "EdgeMask", "ready_b = ready_mask",
+                                  "ready_b = ready_gray", (45, "after", "valid_mask", 0, 1)),
     ("AxiBridge", "fault-fork"): ("fork", "AxiBridge", "ready_b = wready", "ready_b = awready",
                   (3, "after", "wvalid", 1, 0)),
     ("AxiDevice", "fault-skid"): ("skid", "AxiDevice", "ready_out = address.valid_out", "ready_out = awvalid",
@@ -107,7 +112,7 @@ def run(suite, top, variant, binary, orc, quick):
             exe = [path, *args]
             if engine == "orc" and "VideoEdge" in graph:
                 refusal(work, [*exe, "--sim", file.name, "--engine", "orc"],
-                        "E_TARGET", "LLVM ORC does not support memory cells")
+                        "E_TARGET", "LLVM ORC does not support memory recent")
                 result[engine] = "memory_rejected"
             elif fault:
                 proc = invoke(work, exe, "--sim", file.name, "--engine", engine)
