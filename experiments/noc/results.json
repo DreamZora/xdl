@@ -127,6 +127,25 @@
         },
         "state_bits": 80
       },
+      "observed": {
+        "accepted": 229,
+        "canceled": 6,
+        "delivered": 223,
+        "peak": 6,
+        "routes": {
+          "0->0": 28,
+          "0->1": 27,
+          "0->2": 27,
+          "1->0": 24,
+          "1->1": 22,
+          "1->2": 21,
+          "2->0": 24,
+          "2->1": 25,
+          "2->2": 25
+        },
+        "samples": 296,
+        "stalled_output_cycles": 261
+      },
       "sources": {
         "Fabric.xdl": "0ebfdb8a7f797f10dcb32207b26c014d8f5c1e383357e722abaf187e22ffb85f",
         "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
@@ -281,6 +300,10 @@
     "stalled_output_cycles": 261
   },
   "orc": "c9cdfa41f0df76487c98db48e78c0f7457457b5f55fe9b1133734b72343c3a82",
+  "rejections": {
+    "E_COMB_LOOP": "Fabric.xdl:12:26: E_COMB_LOOP: combinational loop (reads from) -> Fabric.pair.ready (Fabric.xdl:12:26) -> Fabric.pair.take_left (Fabric.xdl:9:14) -> Fabric.pair.take_left (Merge.xdl:6:9) -> Fabric.pair.left (Merge.xdl:14:13) -> Fabric.pair.space (Merge.xdl:13:13) -> Fabric.pair.ready (Merge.xdl:5:54) -> Fabric.pair.ready (Fabric.xdl:12:26) (end column 35)",
+    "E_RESET": "Merge.xdl:13:22: E_RESET: reset used as data in Merge {} in instance Fabric.pair called from Fabric.xdl:9:14 (end column 25)"
+  },
   "tools": {
     "iverilog": "Icarus Verilog version 12.0 (stable) ()",
     "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",

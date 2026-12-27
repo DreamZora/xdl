@@ -41,6 +41,8 @@ def check_orc(work, command, case, fault):
                 continue
             for pin in case.outputs:
                 actual = data[phase][pin]
+                if type(actual) is not int or not 0 <= actual < (1 << case.outputs[pin]):
+                    raise ValueError(f"ORC invalid {pin} at {i} {phase}")
                 if first is None and actual != expected[pin]:
                     first = i, phase, pin, expected[pin], actual
     if first != fault:
@@ -62,6 +64,13 @@ def verify(work, compiler, orc, quick, case, vector, key):
     first = compare(vector, SPEC.OUTPUTS, raw)
     if first != bits(fault):
         raise ValueError(f"{key} interpreter first difference {first}, expected {bits(fault)}")
+    if not fault:
+        # Apply the transaction ledger directly to the observed DUT pins.
+        events = [json.loads(x)["after"] for x in raw.splitlines()[:-1]]
+        pins = [{k: w["value"] for k, w in sample.items()} for sample in events]
+        actual = [dict(inputs=row["inputs"], before=pins[2*i] if i else None, after=pins[2*i+1])
+                  for i, row in enumerate(vector)]
+        record["observed"] = audit(actual)
     if orc:
         check_orc(work, [orc, *cmd[1:]], case, fault)
     if not quick:
@@ -80,6 +89,26 @@ def verify(work, compiler, orc, quick, case, vector, key):
     return record
 
 
+def rejections(work, compiler):
+    """Compile failures are distinct from the five functioning but incorrect circuits."""
+    messages = {}
+    for file, old, new, code, location, marker in (
+        ("Merge.xdl", "let space = !full | ready", "let space = !rst & (!full | ready)",
+         "E_RESET", "13:22", "Fabric.pair"),
+        ("Fabric.xdl", "ready = core.take_left", "ready = pair.take_left",
+         "E_COMB_LOOP", "12:26", "Fabric.pair.space (Merge.xdl:13:13)"),
+    ):
+        cmd = project(work, compiler, SPEC)
+        path = work/file
+        path.write_text(edit(path.read_text(), old, new))
+        for kind in ("ir", *TARGETS):
+            p = invoke(work, cmd, "--emit", kind)
+            if (p.returncode != 1 or p.stdout or not p.stderr.startswith(f"{file}:{location}: {code}:")
+                    or marker not in p.stderr or messages.setdefault(code, p.stderr.strip()) != p.stderr.strip()):
+                raise ValueError(f"{kind}: wrong {code} rejection {p.stderr}")
+    return messages
+
+
 def run(compiler, quick, orc):
     trace = rows()
     vector = masked(trace)
@@ -91,9 +120,12 @@ def run(compiler, quick, orc):
         report["tools"] = {tool: version(tool, "-V") for tool in ("yosys", "iverilog", "vvp")}
     with TemporaryDirectory(prefix="xdl-noc-") as tmp:
         work = Path(tmp)
+        report["rejections"] = rejections(work, compiler)
         (work/"events.jsonl").write_text(stimuli(trace))
         for name in ("base", *FAULTS):
             report["cases"][name] = verify(work, compiler, orc, quick, case, vector, name)
+    if report["coverage"] != report["cases"]["base"]["observed"]:
+        raise ValueError("different accepted or delivered transactions")
     return report
 
 
