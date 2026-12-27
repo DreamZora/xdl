@@ -1,0 +1,12 @@
+{
+  "dependencies": [],
+  "format": "xdl-lock-v1",
+  "images": {
+    "DATA": {
+      "path": "data.hex",
+      "sha256": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612"
+    }
+  },
+  "packages": {},
+  "target": null
+}

@@ -1,0 +1,14 @@
+module Ram[W: pos = 16, D: pos = 256](
+    in clk: clock, in rst: bit,
+    in re: bit, in raddr: uint[bits(D - 1)],
+    in we: bit, in waddr: uint[bits(D - 1)],
+    in wdata: uint[W], in mask: uint[W],
+    out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        ram cells: uint[W] depth D init DATA
+        port result = read_old(cells, raddr, re)
+        write cells(waddr, wdata, we, mask)
+        drive q = result
+    }
+}
