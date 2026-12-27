@@ -74,6 +74,8 @@ def main():
         opts.out.mkdir(parents=True)
     report = check(opts)
     if opts.compare:
+        # Tuples in the independent models become arrays in the archive.
+        report = json.loads(json.dumps(report))
         saved = json.loads((ROOT/HERE/"results.json").read_bytes())
         saved["tools"].update(compiler=report["tools"]["compiler"], orc=report["tools"]["orc"])
         if opts.quick:
