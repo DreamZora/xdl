@@ -251,3 +251,101 @@ fn duplicate_keys_and_invalid_bindings_fail_before_loading() {
         assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
     }
 }
+
+#[test]
+fn output_does_not_overwrite_mapped_entries_or_their_dependencies() {
+    let p = Fixture::new("protect");
+    let add = [
+        "--library",
+        "other=b/entry.xdl",
+        "--library",
+        "missing=absent.xdl",
+    ];
+    #[cfg(unix)]
+    fs::hard_link(p.0.join("b/entry.xdl"), p.0.join("hardlink.xdl")).unwrap();
+    for target in ["sources", "sv"] {
+        let run = |dest: &str| {
+            p.cmd()
+                .args(CLI)
+                .args(add)
+                .args(["--emit", target, "-o", dest])
+                .output()
+                .unwrap()
+        };
+        for name in [
+            "math/entry.xdl",
+            "a/entry.xdl",
+            "a/Leaf.xdl",
+            "./b/entry.xdl",
+            #[cfg(unix)]
+            "hardlink.xdl",
+        ] {
+            let before = fs::read(p.0.join(name)).unwrap();
+            let out = run(name);
+            assert!(!out.status.success(), "{target} to {name}");
+            assert!(String::from_utf8(out.stderr)
+                .unwrap()
+                .contains("overwrite input"));
+            assert_eq!(fs::read(p.0.join(name)).unwrap(), before);
+        }
+        assert!(!run("absent.xdl").status.success());
+        assert!(!p.0.join("absent.xdl").exists());
+        // A missing, unused binding must not block an unrelated overwrite.
+        fs::write(p.0.join("result"), "").unwrap();
+        let out = run("result");
+        assert!(out.status.success(), "{out:?}");
+        assert!(!fs::read(p.0.join("result")).unwrap().is_empty());
+    }
+}
+
+#[test]
+fn mapped_inputs_cannot_double_as_data_files() {
+    let p = Fixture::new("roles");
+    let mut sim = request();
+    sim["sim"] = json!("a/entry.xdl");
+    let mut timing = request();
+    timing["timing"] = json!(["./math/entry.xdl"]);
+    let mut image = request();
+    image["images"] = json!({"ROM":"a/Leaf.xdl"});
+    for reply in p.session(&[sim, timing, image]) {
+        assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
+        assert!(reply["diagnostic"]["message"]
+            .as_str()
+            .unwrap()
+            .contains("aliases"));
+    }
+    let out = p
+        .cmd()
+        .args(CLI)
+        .args(["--image", "ROM=./math/entry.xdl"])
+        .output()
+        .unwrap();
+    assert!(!out.status.success());
+    assert!(String::from_utf8(out.stderr).unwrap().contains("E_IMAGE"));
+}
+
+#[test]
+fn a_matching_path_on_disk_does_not_substitute_for_a_binding() {
+    let p = Fixture::new("search");
+    for dir in ["common", "design/common"] {
+        let dir = p.0.join(dir);
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("math.xdl"), MATH).unwrap();
+        fs::write(dir.join("Buffer.xdl"), BUFFER).unwrap();
+    }
+    for target in ["sources", "ir"] {
+        let out = p
+            .cmd()
+            .args(&CLI[..3])
+            .args(&CLI[5..])
+            .args(["--emit", target])
+            .output()
+            .unwrap();
+        assert!(!out.status.success(), "{out:?}");
+        let msg = String::from_utf8(out.stderr).unwrap();
+        assert!(
+            msg.contains("common.math") && msg.contains("design/Top.xdl"),
+            "{msg}"
+        );
+    }
+}

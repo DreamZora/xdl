@@ -3,7 +3,7 @@ mod vectors;
 mod verify_map;
 use num_bigint::BigUint;
 use serde_json::{json, Value};
-use session::images;
+use session::{images, libraries};
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs;
@@ -19,11 +19,14 @@ const USAGE: &str =
                 [--sim-rtl] [--no-source-comments]
        xdl FILE [OPTIONS] --sim VECTORS.jsonl [--engine interpreter|orc] [--batch-size N]
        xdl FILE [OPTIONS] --events EVENTS.jsonl [--known-bits] [--batch-size N]
-       xdl FILE [--lib FILE]... [--timing FILE.xdlt]... [--image NAME=FILE]... --session
+       xdl FILE [--lib FILE]... [--library KEY=FILE]... [--timing FILE.xdlt]... [--image NAME=FILE]... --session
        xdl --session-v1
        xdl --replay-bundle FILE [--verify-files]
-OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--timing FILE.xdlt]... [--image NAME=FILE]...
+OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--library KEY=FILE]... [--timing FILE.xdlt]... [--image NAME=FILE]...
 import Blocks from \"lib/blocks.xdl\" loads an XDL library relative to the importing source.
+--library common.math=lib/math.xdl binds import common.math or import common.math as M.
+Keys are dot-separated ASCII identifiers. Entry paths are relative to the working directory
+or absolute. Only imported entries are read. No directory search is performed.
 --emit sources lists module and library headers and hashes without elaborating a design.
 --image binds init NAME to one hex word per line, in address order.
 Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
@@ -32,6 +35,7 @@ Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 --verify-sv, --verify-v, --verify-rtlil and --verify-gates also compare files.
 --session-v1 reads one complete request per line, e.g.
   {\"version\":1,\"top\":\"Top.xdl\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
+Use libraries for logical imports, e.g. {\"libraries\":{\"common.math\":\"lib/math.xdl\"}}.
 Only version and top are required. Use events instead of sim for explicit clock levels.
 stream_trace=true writes the trace array first with sim or events. Wait for the complete line.
 overlays maps source paths to unsaved XDL text and cannot be used with capture.
@@ -62,6 +66,11 @@ fn file_id(path: &str) -> io::Result<std::path::PathBuf> {
     fs::canonicalize(path)
 }
 
+// A V1 editor buffer or an unused binding can precede the physical file.
+fn source_id(path: &str) -> impl Ord {
+    file_id(path).map_err(|_| std::path::absolute(path).unwrap_or_else(|_| path.into()))
+}
+
 // A member cannot acquire another owner (or a global name) through an
 // alternate spelling, a symlink or a hard link. Check without rewriting any
 // logical names: source maps and standalone bundles depend on those names.
@@ -71,11 +80,7 @@ fn check_source_aliases(sources: &BTreeMap<String, String>) -> Result<(), String
     }
     let mut seen = BTreeMap::new();
     for path in sources.keys() {
-        // Files have already been read. A V1 editor buffer may have no
-        // physical identity yet, so preserve its absolute logical identity.
-        let key =
-            file_id(path).map_err(|_| std::path::absolute(path).unwrap_or_else(|_| path.into()));
-        if let Some(first) = seen.insert(key, path) {
+        if let Some(first) = seen.insert(source_id(path), path) {
             return Err(format!(
                 "source {path:?} aliases {first:?} in library graph"
             ));
@@ -86,7 +91,8 @@ fn check_source_aliases(sources: &BTreeMap<String, String>) -> Result<(), String
 
 struct Files {
     top: String,
-    libraries: Vec<String>,
+    libs: Vec<String>,
+    libraries: libraries::Paths,
     timing: BTreeSet<String>,
     images: images::Paths,
 }
@@ -105,7 +111,7 @@ impl Files {
     }
 
     fn sources(&self) -> impl Iterator<Item = &String> {
-        std::iter::once(&self.top).chain(&self.libraries)
+        std::iter::once(&self.top).chain(&self.libs)
     }
 
     fn load(&self) -> Result<BTreeMap<String, String>, String> {
@@ -115,7 +121,7 @@ impl Files {
                 return Err(format!("{path}: E_MODULE: duplicate source"));
             }
         }
-        xdl::project::load_imports_at(&mut sources, |path, caller, at| {
+        xdl::project::load_mapped_imports_at(&mut sources, &self.libraries, |path, caller, at| {
             read_source(path).map_err(|e| format!("{caller}:{}:{}: {e}", at.line, at.column))
         })?;
         check_source_aliases(&sources).map_err(|e| format!("E_LIBRARY: {e}"))?;
@@ -134,7 +140,7 @@ impl Files {
         )
         .map_err(|e| format!("E_IMAGE: {e}"))?;
         let sources = self.load()?;
-        if sources.len() > 1 + self.libraries.len() {
+        if sources.len() > 1 + self.libs.len() {
             images::distinct(&self.images, sources.keys()).map_err(|e| format!("E_IMAGE: {e}"))?;
         }
         let mut selected = BTreeMap::new();
@@ -156,7 +162,14 @@ impl Files {
             .map(|(name, file)| read_source(file).map(|text| (name.clone(), text)))
             .collect::<Result<_, _>>()?;
         project
-            .build_with_images(&sources, &self.top, params, &files, &images)
+            .build_with_libraries(
+                &sources,
+                &self.top,
+                params,
+                &files,
+                &images,
+                &self.libraries,
+            )
             .map_err(|e| self.diagnostic(e))
     }
 
@@ -313,7 +326,8 @@ fn run() -> Result<ExitCode, String> {
     let mut comments = true;
     let mut params = BTreeMap::new();
     let mut timing = BTreeSet::new();
-    let mut libraries = Vec::new();
+    let mut libs = Vec::new();
+    let mut libraries = libraries::Paths::new();
     let mut images = images::Paths::new();
     let mut session = false;
     while let Some(arg) = args.next() {
@@ -338,7 +352,14 @@ fn run() -> Result<ExitCode, String> {
                     return Err(format!("specify {arg} only once"));
                 }
             }
-            "--lib" => libraries.push(take()?),
+            "--lib" => libs.push(take()?),
+            "--library" => {
+                let item = take().map_err(|e| format!("E_LIBRARY: {e}"))?;
+                let (key, path) = item
+                    .split_once('=')
+                    .ok_or("E_LIBRARY: expected KEY=FILE after --library")?;
+                libraries::add(&mut libraries, key, path).map_err(|e| format!("E_LIBRARY: {e}"))?;
+            }
             "--image" => {
                 let item = take()?;
                 let (name, path) = item
@@ -424,9 +445,10 @@ fn run() -> Result<ExitCode, String> {
             );
         }
     }
-    libraries.sort();
+    libs.sort();
     let files = Files {
         top: source.ok_or(USAGE)?,
+        libs,
         libraries,
         timing,
         images,
@@ -440,7 +462,7 @@ fn run() -> Result<ExitCode, String> {
             || !params.is_empty()
         {
             return Err(
-                "--session accepts only --lib, --timing and --image. Pass params and emit in each request"
+                "--session accepts only --lib, --library, --timing and --image. Pass params and emit in each request"
                     .into(),
             );
         }
@@ -458,6 +480,14 @@ fn run() -> Result<ExitCode, String> {
     if matches!(target, "ir" | "signature" | "timing") && !comments {
         return Err("--no-source-comments requires an RTL target".into());
     }
+    // Unused entries are deliberately absent from the loaded source graph.
+    // Do not let -o overwrite them, or require them to exist to emit elsewhere.
+    if let Some(dest) = out.as_deref().filter(|_| !files.libraries.is_empty()) {
+        let output = source_id(dest);
+        if let Some(input) = files.libraries.values().find(|p| source_id(p) == output) {
+            return Err(format!("output would overwrite input {input}"));
+        }
+    }
     if target == "sources" {
         if sim_rtl
             || !comments
@@ -468,7 +498,8 @@ fn run() -> Result<ExitCode, String> {
             return Err("--emit sources accepts only source files and -o".into());
         }
         let sources = files.load()?;
-        let inventory = xdl::project::source_manifest(&sources).map_err(|e| files.diagnostic(e))?;
+        let inventory = xdl::project::source_manifest_with_libraries(&sources, &files.libraries)
+            .map_err(|e| files.diagnostic(e))?;
         return deliver(inventory, out, sources.keys().map(String::as_str));
     }
     let other_inputs = verify.values().chain(
@@ -492,14 +523,8 @@ fn run() -> Result<ExitCode, String> {
             batch.unwrap_or(NonZeroUsize::MIN),
         );
     }
-    let artifact = Files::artifact(
-        files.libraries.is_empty(),
-        &build,
-        target,
-        comments,
-        sim_rtl,
-    )
-    .map_err(|e| files.diagnostic(e))?;
+    let artifact = Files::artifact(files.libs.is_empty(), &build, target, comments, sim_rtl)
+        .map_err(|e| files.diagnostic(e))?;
     deliver(
         artifact,
         out,

@@ -1,7 +1,7 @@
 //! One complete manifest per line. Only checked definitions survive a request.
 mod bundle;
 mod stream;
-use super::{images, parameters};
+use super::{images, libraries, parameters};
 use crate::{vectors, Files};
 pub use bundle::replay;
 use num_bigint::BigUint;
@@ -30,6 +30,8 @@ struct Request {
     top: String,
     #[serde(default)]
     libs: Vec<String>,
+    #[serde(default, deserialize_with = "libraries::deserialize")]
+    libraries: libraries::Paths,
     #[serde(default, deserialize_with = "overlays")]
     overlays: Option<BTreeMap<PathBuf, String>>,
     #[serde(default)]
@@ -141,7 +143,15 @@ impl Request {
         for target in &req.emit {
             if !matches!(
                 target.as_str(),
-                "sv" | "v" | "ir" | "signature" | "timing" | "map" | "netmap" | "rtlil" | "gates"
+                "sv" | "v"
+                    | "ir"
+                    | "sources"
+                    | "signature"
+                    | "timing"
+                    | "map"
+                    | "netmap"
+                    | "rtlil"
+                    | "gates"
             ) || !targets.insert(target.as_str())
             {
                 return Err(format!("invalid or repeated artifact {target:?}"));
@@ -225,7 +235,7 @@ impl Snapshot {
             .sources()
             .map(|p| Ok((p.clone(), read(Input::Source, p)?)))
             .collect::<Result<Texts, E>>()?;
-        xdl::project::load_imports_at(&mut sources, |p, parent, at| {
+        xdl::project::load_mapped_imports_at(&mut sources, &req.libraries, |p, parent, at| {
             read(Input::Import(parent, at), p)
         })?;
         Ok(Self {
@@ -255,24 +265,29 @@ impl Snapshot {
             .iter()
             .map(|(p, t)| (p.as_str(), t.as_str()))
             .collect();
-        let build = project.build_with_images(
+        let build = project.build_with_libraries(
             &self.sources,
             &req.top,
             &req.params,
             &timing,
             &self.images,
+            &req.libraries,
         )?;
         let mut artifacts = serde_json::Map::new();
         let mut plan_reused = false;
         let result = (|| {
             for target in &req.emit {
-                let artifact = Files::artifact(
-                    self.sources.len() == 1,
-                    &build,
-                    target,
-                    !req.no_source_comments,
-                    false,
-                )?;
+                let artifact = if target == "sources" {
+                    xdl::project::source_manifest_with_libraries(&self.sources, &req.libraries)?
+                } else {
+                    Files::artifact(
+                        self.sources.len() == 1,
+                        &build,
+                        target,
+                        !req.no_source_comments,
+                        false,
+                    )?
+                };
                 artifacts.insert(target.clone(), artifact);
             }
             if let Some(text) = &self.stimulus {

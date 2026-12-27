@@ -1,6 +1,7 @@
 //! JSONL requests share the checked project, never simulation state.
 //! Each request supplies a complete override set and rereads every input.
 pub(crate) mod images;
+pub(crate) mod libraries;
 pub(crate) mod v1;
 use crate::Files;
 use num_bigint::BigUint;
@@ -88,7 +89,7 @@ fn request(project: &mut Project, files: &Files, line: &[u8]) -> Result<Value, S
     });
     if emit != "check" {
         reply[emit] = Files::artifact(
-            files.libraries.is_empty(),
+            files.libs.is_empty(),
             &build,
             emit,
             !req.no_source_comments,
