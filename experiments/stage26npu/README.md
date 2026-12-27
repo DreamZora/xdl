@@ -35,3 +35,40 @@ python3 -m experiments.stage26npu.analyze "$work" --migration
 ```
 
 在本地临时目录生成两个逻辑库入口和三个 XDL 源文件。上层显式别名 `P.N5Product`，下一层使用默认名 `mul.Mul8`。以 `--units-only` 只做向量、故障、SV 命名与实例数量检查。完整运行用当前编译器重新生成全部十个 XDL 单元，接入 N5 原有替换边界，并复查同两边沿的 RAM、整个计算流水和实际总线写回。
+
+## 独立 RAM 边界
+
+Icarus 12.0 需要在 `PATH`。使用同一份 `default/trace.log` 的每个核心时钟请求，保留空闲拍，不把停钟期间的绝对时间当成额外请求。按 10 ns 周期重新驱动。短序列先写入两行不同值，交替读，随后同址同时读写，最后回读。短序列故意碰撞，完整序列没有同址冲突。两个模拟器都在上升沿以非阻塞赋值送出下一请求。检查同一边沿下游寄存器已经采到的旧请求响应，等到下降沿再打印。
+
+```sh
+for variant in bank fpga xdl no-pulse collapsed
+do
+  python3 -m experiments.stage26npu.replay "$work" icarus "$variant" || exit 1
+done
+python3 -m experiments.stage26npu.replay "$work" notiming bank
+for variant in bank no-1ps no-10ps no-pulse collapsed
+do
+  python3 -m experiments.stage26npu.replay "$work" timed "$variant" || exit 1
+done
+```
+
+`bank` 直接实例化上游原始 RAM bank，固定功能模式，以读写使能门控时钟。省去 DFT 包装和外层控制器。其余模型只在工作目录产生。`no-1ps`、`no-10ps`、`no-pulse` 分别去掉输出开启的第二段、第一段和两段延迟，`collapsed` 去掉模型中全部 11 个连续赋值延迟。`fpga` 和 `xdl` 各自使用原上游 FPGA 仿真模型和本次导出的 N5Partial。构建和运行日志、激励、整行读回及摘要分开保存。回放保留原始失败，最后统一核对预期差异。
+
+```sh
+python3 -m experiments.stage26npu.verify "$work"
+```
+
+只核对仓库中保存的摘要和检查器反例可运行以下命令，不需要上游工程，也不会重建或运行硬件。
+
+```sh
+python3 -m experiments.stage26npu.verify
+python3 -m unittest experiments.stage26npu.test_review
+```
+
+## 搬移库与映射失效
+
+```sh
+python3 -m experiments.stage26npu.relocate --out "$work/relocate" --compiler target/p20/default/release/xdl
+```
+
+仅改 `--library math.mul=...` 所指目录，实际移动原库。两次都校验五处文件摘要和十七个实例路径，比较关闭源注释的两种 RTL 和两种 RTLIL，并用新工程拒绝旧映射。可单独运行，无需上游源码。

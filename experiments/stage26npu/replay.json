@@ -1,0 +1,156 @@
+{
+  "icarus-bank": {
+    "different_from_default": 58328,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 0,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      31,
+      52,
+      31,
+      "x",
+      78
+    ]
+  },
+  "icarus-collapsed": {
+    "different_from_default": 58328,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 0,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      31,
+      52,
+      31,
+      "x",
+      78
+    ]
+  },
+  "icarus-fpga": {
+    "different_from_default": 58328,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 0,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      31,
+      52,
+      31,
+      78,
+      78
+    ]
+  },
+  "icarus-no-pulse": {
+    "different_from_default": 58328,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 0,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      31,
+      52,
+      31,
+      "x",
+      78
+    ]
+  },
+  "icarus-xdl": {
+    "different_from_default": 58328,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 0,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      31,
+      52,
+      31,
+      52,
+      78
+    ]
+  },
+  "notiming-bank": {
+    "different_from_default": 0,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 58328,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      52,
+      31,
+      0,
+      78,
+      78
+    ]
+  },
+  "timed-bank": {
+    "different_from_default": 58328,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 0,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      31,
+      52,
+      31,
+      0,
+      78
+    ]
+  },
+  "timed-collapsed": {
+    "different_from_default": 0,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 58328,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      52,
+      31,
+      0,
+      78,
+      78
+    ]
+  },
+  "timed-no-10ps": {
+    "different_from_default": 58328,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 0,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      31,
+      52,
+      31,
+      0,
+      78
+    ]
+  },
+  "timed-no-1ps": {
+    "different_from_default": 58328,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 0,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      31,
+      52,
+      31,
+      0,
+      78
+    ]
+  },
+  "timed-no-pulse": {
+    "different_from_default": 0,
+    "inputs": "d1efb58639e823a74cf34f129178da314d3fc9a7410f70a4e2fb92ecc09ef808",
+    "read_errors": 58328,
+    "reads": 58464,
+    "requests": 78660,
+    "short": [
+      52,
+      31,
+      52,
+      78,
+      78
+    ]
+  }
+}

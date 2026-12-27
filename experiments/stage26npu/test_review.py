@@ -80,3 +80,23 @@ class TestRecord(unittest.TestCase):
         for name, line in (("legacy", 21), ("imports", 22)):
             self.assertEqual(migration[name]["checked"], 367500)
             self.assertEqual(migration[name]["fault"], dict(sample=1, line=line, pin="total"))
+
+    def test_relocation_uses_same_tool(self):
+        moved = json.loads((HERE / "relocate.json").read_text())
+        migration = json.loads((HERE / "migration.json").read_text())
+        self.assertEqual(moved["compiler"], migration["imports"]["compiler"])
+        self.assertEqual((moved["paths"], moved["sources"]), (17, 5))
+        self.assertEqual(set(moved["hardware"]), {"sv", "v", "rtlil", "gates"})
+        self.assertEqual(moved["old_map"], "E_STALE_MAP")
+
+    def test_collision_and_historical_errors_stay_visible(self):
+        from .verify import validate
+        matrix = json.loads((HERE / "replay.json").read_text())
+        validate(matrix)
+        matrix["icarus-xdl"]["short"][3] = 78
+        with self.assertRaisesRegex(ValueError, "icarus-xdl"):
+            validate(matrix)
+        matrix["icarus-xdl"]["short"][3] = 52
+        matrix["notiming-bank"]["read_errors"] = 0
+        with self.assertRaisesRegex(ValueError, "notiming-bank"):
+            validate(matrix)
