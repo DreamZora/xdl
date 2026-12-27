@@ -1,0 +1,60 @@
+import sample.codec
+module Latest(
+    in host_clk: clock, in rst_n: reset,
+    in update: bit @host, in packet: uint[21] @host,
+    in query: bit @host, in query_slot: uint[3] @host, in take: bit @host,
+    out query_ready: bit @host,
+    out applied: bit @host, out updated_slot: uint[3] @host,
+    out updated_lanes: uint[2] @host, out updated_value: uint[16] @host,
+    out reply_valid: bit @host, out reply_slot: uint[3] @host,
+    out reply_lanes: uint[2] @host, out reply_value: uint[16] @host
+) {
+    domain host = rising(host_clk) reset async_sync low(rst_n)
+    sync host {
+        reg online: bit = 0
+        reg recent: bit = 0
+        reg last_word: uint[21] = 0
+        reg seen_low: uint[8] = 0
+        reg seen_high: uint[8] = 0
+        reg pending: bit = 0
+        reg tag: uint[3] = 0
+        reg flags: uint[2] = 0
+        reg snapshot: uint[16] = 0
+        ram cells: uint[16] depth 8
+
+        inst incoming = codec.Unpack(word = packet)
+        let room = online & (!pending | take)
+        let request = query & room
+        let index = incoming.slot
+        let wr = cat(cat(cat(index == 7, index == 6), cat(index == 5, index == 4)),
+                     cat(cat(index == 3, index == 2), cat(index == 1, index == 0)))
+        let rd = cat(cat(cat(query_slot == 7, query_slot == 6), cat(query_slot == 5, query_slot == 4)),
+                     cat(cat(query_slot == 3, query_slot == 2), cat(query_slot == 1, query_slot == 0)))
+        let lo_valid = (seen_low & rd) != 0
+        let hi_valid = (seen_high & rd) != 0
+        // The register samples the old word and its old per-byte validity together.
+        port value = read_now(cells, query_slot)
+        let visible = cat(hi_valid ? slice(value, 15, 8) : 0, lo_valid ? slice(value, 7, 0) : 0)
+        write cells(index, incoming.reading, update, incoming.mask)
+
+        next online = 1
+        next recent = update
+        next last_word = update ? packet : 0
+        next seen_low = (update & bit_at(incoming.lanes, 0)) ? seen_low | wr : seen_low
+        next seen_high = (update & bit_at(incoming.lanes, 1)) ? seen_high | wr : seen_high
+        next pending = request | (pending & !take)
+        next tag = request ? query_slot : tag
+        next flags = request ? cat(hi_valid, lo_valid) : flags
+        next snapshot = request ? visible : snapshot
+
+        drive applied = recent
+        drive updated_slot = slice(last_word, 20, 18)
+        drive updated_lanes = slice(last_word, 17, 16)
+        drive updated_value = slice(last_word, 15, 0)
+        drive query_ready = room
+        drive reply_valid = pending
+        drive reply_slot = tag
+        drive reply_lanes = flags
+        drive reply_value = snapshot
+    }
+}

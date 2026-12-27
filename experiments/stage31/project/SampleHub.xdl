@@ -1,0 +1,32 @@
+module SampleHub(
+    in sensor_clk: clock, in host_clk: clock, in rst_n: reset,
+    in sample_valid: bit @sensor, in slot: uint[3] @sensor,
+    in lanes: uint[2] @sensor, in reading: uint[16] @sensor,
+    out sample_ready: bit @sensor,
+    in enable: bit @host, in query: bit @host, in query_slot: uint[3] @host, in take: bit @host,
+    out applied: bit @host, out updated_slot: uint[3] @host,
+    out updated_lanes: uint[2] @host, out updated_value: uint[16] @host,
+    out query_ready: bit @host, out reply_valid: bit @host,
+    out reply_slot: uint[3] @host, out reply_lanes: uint[2] @host, out reply_value: uint[16] @host
+) {
+    domain sensor = rising(sensor_clk) reset async_sync low(rst_n)
+    domain host = rising(host_clk) reset async_sync low(rst_n)
+    sync sensor {
+        inst ingress = Capture(sensor_clk = sensor_clk, host_clk = host_clk, rst_n = rst_n,
+            sample_valid = sample_valid, slot = slot, lanes = lanes, reading = reading, enable = enable)
+        drive sample_ready = ingress.sample_ready
+    }
+    sync host {
+        inst bank = Latest(host_clk = host_clk, rst_n = rst_n, packet = ingress.packet,
+            update = ingress.update, query = query, query_slot = query_slot, take = take)
+        drive applied = bank.applied
+        drive updated_slot = bank.updated_slot
+        drive updated_lanes = bank.updated_lanes
+        drive updated_value = bank.updated_value
+        drive query_ready = bank.query_ready
+        drive reply_valid = bank.reply_valid
+        drive reply_slot = bank.reply_slot
+        drive reply_lanes = bank.reply_lanes
+        drive reply_value = bank.reply_value
+    }
+}

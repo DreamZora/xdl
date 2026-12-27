@@ -1,0 +1,11 @@
+module Unpack(
+    in word: uint[21], out slot: uint[3], out lanes: uint[2],
+    out reading: uint[16], out mask: uint[16]
+) {
+    let selected = slice(word, 17, 16)
+    inst expand = ByteMask(lanes = selected)
+    drive slot = slice(word, 20, 18)
+    drive lanes = selected
+    drive reading = slice(word, 15, 0)
+    drive mask = expand.mask
+}

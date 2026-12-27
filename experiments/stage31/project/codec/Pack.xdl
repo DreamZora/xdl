@@ -1,0 +1,3 @@
+module Pack(in slot: uint[3], in lanes: uint[2], in reading: uint[16], out word: uint[21]) {
+    drive word = cat(slot, cat(lanes, reading))
+}

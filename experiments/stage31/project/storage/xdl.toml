@@ -1,0 +1,10 @@
+version = 1
+top = "Latest"
+source = "Latest.xdl"
+
+[package]
+name = "storage"
+version = "1.0.0"
+
+[libraries]
+"sample.codec" = "../codec/entry.xdl"

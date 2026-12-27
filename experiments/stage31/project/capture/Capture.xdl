@@ -1,0 +1,22 @@
+import sample.codec as Format
+module Capture(
+    in sensor_clk: clock, in host_clk: clock, in rst_n: reset,
+    in sample_valid: bit @sensor, in slot: uint[3] @sensor,
+    in lanes: uint[2] @sensor, in reading: uint[16] @sensor,
+    out sample_ready: bit @sensor, in enable: bit @host,
+    out update: bit @host, out packet: uint[21] @host
+) {
+    domain sensor = rising(sensor_clk) reset async_sync low(rst_n)
+    domain host = rising(host_clk) reset async_sync low(rst_n)
+    channel samples: async_fifo[21, 4] from sensor to host
+    sync sensor {
+        inst encoded = Format.Pack(slot = slot, lanes = lanes, reading = reading)
+        send samples(sample_valid, encoded.word)
+        drive sample_ready = samples.ready
+    }
+    sync host {
+        accept samples(enable)
+        drive update = samples.valid & enable
+        drive packet = samples.data
+    }
+}

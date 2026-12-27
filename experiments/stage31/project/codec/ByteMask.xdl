@@ -1,0 +1,4 @@
+module ByteMask(in lanes: uint[2], out mask: uint[16]) {
+    drive mask = bit_at(lanes, 1) ? (bit_at(lanes, 0) ? 65535 : 65280) :
+                                    (bit_at(lanes, 0) ? 255 : 0)
+}
