@@ -1,5 +1,7 @@
 # 第 36a 阶段 · iCE40 有初值的同步 RAM
 
+[结果与复测](../../docs/stage-36a.md)包含三份可重放的位流、基线读新值放置失败和[显式旁路对照](bypass/README.md)。
+
 ## 事前约定
 
 以 `97c38cb` 的普通 XDL [Ram](../../examples/storage/ram.xdl) 和 [31b 镜像工作流](../../docs/stage-31b.md) 为基线。SG13 通用触发器映射未保证存储初值。这里单独核对 HX1K 的配置内容与读写行为。目标沿用 [33b](../../docs/stage-33b.md) 的 TQ144、种子 41 和 25 MHz 时钟。无需实板。
