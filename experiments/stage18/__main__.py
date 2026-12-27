@@ -77,7 +77,7 @@ def build(root, rev):
     # Read only committed sources, including the lockfile. Do not package a
     # pre-existing local executable or pick up untracked example modifications.
     source = subprocess.check_output(["git", "archive", rev, "Cargo.toml", "Cargo.lock",
-                                      "build.rs", "src", "stdlib", BLINK, ROWS, DOC])
+                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, DOC])
     with tarfile.open(fileobj=io.BytesIO(source)) as tar:
         tar.extractall(root, filter="data")
     env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"),
