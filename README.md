@@ -4,6 +4,18 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
+**第 12 至 18 阶段本地验收**覆盖了[24 条工程反馈](docs/feedback-results.md)、[七个试用库模块](stdlib/README.md)、[五个迁移工程](docs/stage-17.md)和[第二轮性能测试](docs/stage-16.md)。默认 Rust 二进制不依赖 Python 或 LLVM。[局部类型](docs/stage-12c.md)仅在单独试验构建中可用。[本地打包及限制](docs/stage-18.md)列出已测平台、旧故障包兼容范围与未完成的外部验收。
+
+可选工程工具从仓库根运行，使用 Python 3.11+。先完成下方 Rust 构建。
+
+```sh
+python3 -m xdl_tools --help
+python3 -m xdl_tools project experiments/stage14/xdl.toml --locked --compiler target/release/xdl
+python3 -m xdl_tools editor fmt examples/blink/next.xdl
+```
+
+[接线与布局](docs/stage-12d.md)、[首差追踪](docs/stage-12b.md)、[有界范围](docs/stage-12c-ranges.md)、[静态生成](docs/stage-12e.md)、[外部进程](docs/stage-16-process.md)、[资源](docs/stage-15-resources.md)和[时序](docs/stage-15.md)各自列出复测命令与依赖。[采样检查](docs/stage-12f.md)通过 Python 库调用。
+
 [路线图与验收边界](docs/roadmap.md)汇总各阶段进度。可以从三份工程入手。
 
 | 工程 | 已验证的内容 |
@@ -49,7 +61,7 @@ target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 \
   --sim examples/blink/short.jsonl --batch-size 4
 ```
 
-编辑器和 AI 可以保持 [`--session-v1`](docs/stage-7d2e.md) 的标准输入打开，每次保存后发送一行完整请求。下面两次都从初态运行，第二次复用计划并导出双 RTL。请求加 `"capture":true` 可在失败时收到含源码和激励的[独立错误包](docs/stage-7d2e.md#捕获并复现一个首错)。
+编辑器和 AI 可以保持 [`--session-v1`](docs/stage-7d2e.md) 的标准输入打开，每次保存后发送一行完整请求。长轨迹可加 [`"stream_trace":true`](docs/stage-16-session.md)，客户端仍需检查完整响应。下面两次都从初态运行，第二次复用计划并导出双 RTL。请求加 `"capture":true` 可在失败时收到含源码和激励的[独立错误包](docs/stage-7d2e.md#捕获并复现一个首错)。
 
 ```sh
 target/release/xdl --session-v1 <<'EOF'
@@ -76,7 +88,7 @@ EOF
 
 [目标包](docs/stage-9a.md)、[可换原语](docs/stage-9b.md)、[三工艺角 STA](docs/stage-10.md)和 [iCE40 UART 布线](docs/stage-11.md)提供独立的工程入口。各例标明已核实时钟、覆盖缺项和物理验证范围。
 
-[语言反馈清单](docs/language-feedback.md)跟踪 F01～F20。[新增六项](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。按[九类电路与四轮验证](docs/circuit-validation.md)检验普适性，[N3 复核](docs/language-feedback.md#n3-的复核结果)记录数值边界、银行复制、停顿和跨帧漏检。[第三轮](docs/stage-round3.md)保留独立迁移的失败与反例。[第四轮](docs/stage-round4.md)已完成 12 份 AI 首稿，尚缺独立真人样本。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
+[语言反馈清单](docs/language-feedback.md)跟踪 F01～F24。[F15～F20](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。[F21～F24](docs/feedback-results.md)记录测试台名称、在途重启、外部工具故障和长轨迹内存。按[九类电路与四轮验证](docs/circuit-validation.md)检验普适性，[N3 复核](docs/language-feedback.md#n3-的复核结果)记录数值边界、银行复制、停顿和跨帧漏检。[第三轮](docs/stage-round3.md)保留独立迁移的失败与反例。[第四轮](docs/stage-round4.md)已完成 12 份 AI 首稿，尚缺独立真人样本。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
 
 - [RV32I 与总线](docs/rv32-plan.md)用 PicoRV32 和 Sail 对照。[Core32](examples/rv32/Core32.xdl) 已验证 38 种正常提交指令和 ECALL、EBREAK 两种外部停止行为，可[复测汇编、裸机 C 和随机程序](experiments/rv32/isa/README.md)。[XDL-SoC 计划](docs/rv32-plan.md#分步交付)覆盖机器态、外设、AHB-Lite 换总线、流水、AXI4 DMA、缓存和板级验证。
 - [CoreAxi](examples/axi_lite/CoreAxi.xdl) 用 AXI4-Lite 访问行为 RAM 和 MMIO。另可通过[九拍示例](experiments/axi_lite/README.md#从仓库根复测)观察 XDL 桥与从设备直连后的读清零与响应阻塞。

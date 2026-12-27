@@ -128,6 +128,22 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 
 独立 LLVM 实验是 `python3 experiments/llvm_bits.py`，需要 Linux、Python 3 和可链接共享库的 Clang。它只检查扩位加法和逻辑右移。新增实际构建或测试入口时，在这里补上最小可用命令和所需依赖。
 
+## 第 12 至 18 阶段的入口
+
+从仓库根运行。先用 `cargo build --locked --release` 构建默认 Rust 程序。配套工具用 Python 3.11+，`python3 -m xdl_tools --help` 列出九个命令。硬件对照需 Icarus、vvp 和 Yosys。只有明确要执行的本地记录才能用于进程重放。按[处理表](docs/stage-12a.md)和[结果](docs/feedback-results.md)区分工具、试用库、工程缺陷和候选语义。
+
+| 变更范围 | 最小复测和依赖 |
+| --- | --- |
+| [首差追踪](docs/stage-12b.md)与[测试台命名](docs/stage-12b-bench.md) | `python3 -m experiments.stage12b --verify`，`XDL_COMPILER=target/release/xdl python3 -m unittest experiments.syntax.test_bench_names`。九路验证需 Icarus 和 Yosys。记录覆盖了哪些来源及未覆盖改动 |
+| [前端](docs/stage-12c.md)与[算术](docs/stage-12c-ranges.md) | `cargo test --locked --test local_types`，另用 `--features experimental-local-types` 运行同一组。局部类型只在试验构建启用。范围检查用 `python3 -m experiments.range_checks --compiler target/release/xdl --json target/ranges.json`，含硬件对照 |
+| [接线](docs/stage-12d.md)、[展开](docs/stage-12e.md)和[采样](docs/stage-12f.md) | `python3 -m experiments.stage12d --compiler target/release/xdl`，`python3 -m experiments.stage12e --quick`，`python3 -m experiments.stage12f --verify --json target/12f.json`。改硬件时给 12d 加 `--hardware`，将 12e 的 `--quick` 换成 `--check --json target/12e.json`。采样检查为 Python 库 `xdl_tools.observe` |
+| [试用库](docs/stage-13.md)与[工程迁移](docs/stage-17.md) | `python3 -m experiments.stage13 --quick`，完整硬件回放去掉 `--quick`。用 `python3 -m experiments.stage17.compatibility --baseline "$old" --compiler target/release/xdl` 对照 `f3d6050` 的默认 release。库文件显式传给 `--lib` |
+| [清单](docs/stage-14.md)与[编辑器](docs/stage-14-editor.md) | `python3 -m xdl_tools project experiments/stage14/xdl.toml --locked --compiler target/release/xdl`，`python3 -m xdl_tools editor fmt examples/blink/next.xdl`，`XDL_EDITOR_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/editor -t .`。锁不符要报错，另查错误后恢复 |
+| [时序](docs/stage-15.md)与[资源](docs/stage-15-resources.md) | `python3 -m xdl_tools timing examples/stage10/xdl.toml --export-only --out target/sdc` 需要空输出目录。将 `--export-only` 换成 `--liberty "$libs"` 另需 SG13G2 三角库、Yosys、ABC、OpenSTA。资源用 `python3 -m xdl_tools resources examples/storage/ram.xdl -P D=3 --synth all`，需 Yosys |
+| [层次仿真](docs/stage-16.md)、[时序规模](docs/stage-16-timing.md)和[V1](docs/stage-16-session.md) | `cargo test --locked --release --test hierarchy_perf --test timing_scale --test stream_trace -- --include-ignored`，`python3 -m experiments.stage16.summary`，`python3 -m unittest discover -s experiments/timing_scale -t .`。配对测量需 Linux 和 GNU time。ORC 测试另需 LLVM 21 |
+| [外部进程](docs/stage-16-process.md)和[重启](docs/stage-17-reset.md) | Linux、procfs、GNU time、硬件工具。用 `python3 -m unittest discover -s experiments/process_review -t .` 和 `python3 -m experiments.reset_review --quick --compare experiments/reset_review/results.json`。后者去掉 `--quick` 复测硬件 |
+| [交付](docs/stage-18.md) | `python3 -m unittest discover -s experiments/stage18 -t .`，`python3 -m experiments.stage18 --out target/xdl-trial.tar.gz`。后者从 Git HEAD 构建，需 x86-64 Linux、Python 3.12+、Cargo、readelf 和未占用的文件名 |
+
 ## 如何推进一次修改
 
 1. **把任务缩小到可验证的行为。** 给出最小输入、参数、期望输出或错误，以及判断成功的办法。修复缺陷时先复现。并行工作按独立用例或文件分工，共享接口和期望值的变更要说明依据。
