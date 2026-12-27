@@ -5,7 +5,7 @@ import json
 import subprocess
 from zlib import crc32
 
-from .build import BASE, BLOB, BLOCKS, RTL, XDL, verify, digest
+from .build import BASE, BLOB, BLOCKS, OUT, RTL, XDL, verify, digest
 from .reference.__main__ import inputs, conv, bus, stages
 from .reference import FEATURE_BASE, WEIGHT_BASE, OUTPUT_BASE, OUTPUT_SIZE
 
@@ -119,8 +119,10 @@ def audit():
     data, weight = inputs(BASE)
     expected = conv(data, weight)
     require(crc32(expected) == 0x3d870ff3, 0, "independent golden CRC")
+    names = [*BLOCKS.values(), "N5Bank", "N5Partial", "N5Cursor",
+             "N5ReadData", "N5ReadWeight", "N5Feature"]
     report = dict(trace=digest(BLOB), compiler=digest(XDL),
-                  sv={n: digest(RTL/f"{n}.sv") for n in BLOCKS.values()},
+                  sv={n: digest(RTL/f"{n}.sv") for n in names},
                   verilator=subprocess.check_output(["verilator", "--version"], text=True).strip(),
                   models={})
     for model, original, joined in (("obs", "plain", "joined"),
@@ -143,6 +145,21 @@ def audit():
                     and checks["crc"] == "532dc722", 0, "macro divergence moved")
         report["models"][model] = dict(contract=checks, output=transfers, stages=intermediate,
                                         plain=digest(plain), paired=digest(path), matched=match)
+    report["integrations"] = {}
+    for name, count in (("extended", 7), ("fetched", 10)):
+        local = OUT/name
+        paired = digest(BASE/(name+".log"))
+        require(paired == report["models"]["fpga"]["paired"], 0, f"{name} altered trace")
+        manifest = (local/"VNV_nvdla__verFiles.dat").read_text().splitlines()
+        files = {line.split('"')[-2] for line in manifest if line.startswith("S ")}
+        selected = ["NV_NVDLA_CSC_wl", "NV_NVDLA_cbuf", "NV_NVDLA_CMAC_CORE_mac",
+                    "NV_NVDLA_CACC_CALC_int8", "nv_ram_rws_256x64", "nv_ram_rws_16x272"]
+        if name == "fetched":
+            selected.extend(["NV_NVDLA_CDMA_dc", "NV_NVDLA_CDMA_wt", "NV_NVDLA_CSC_dl"])
+        for path in [*(RTL/(unit+".sv") for unit in names[:count]),
+                     *(local/(module+".v") for module in selected)]:
+            require(str(path) in files, 0, f"{name} did not load {path.name}")
+        report["integrations"][name] = dict(paired=paired, modules=names[:count])
     return report
 
 

@@ -1,0 +1,41 @@
+{
+  "layout": {
+    "crc": "83e65225",
+    "first_changed_tick": {
+      "Q": 62482,
+      "R": 17356,
+      "bank": 17382,
+      "dot": 56864,
+      "sum": 56874
+    },
+    "input": "e08d4799a0779683debc7c0898c68c38ec01ebd9e4ba043f62bfc491191c9d49",
+    "log": "d685e0ca0aa8a08d6f4d4a79e393ffdb4fc65c1a70b084fc5ffeadac970cea90",
+    "original_crc_accepted": false,
+    "output": "a47e7b7bf8c5a39ebeb6c0a2dca24fed70053edbedf27863f8e66e420cce9591"
+  },
+  "padding": {
+    "crc": "3d870ff3",
+    "first_changed_tick": {
+      "R": 18508,
+      "bank": 18534
+    },
+    "input": "1194c28ad866f48faced77ff7b47158c6a9f4fdb8e984b0ad952229e12cc5989",
+    "log": "7c5576413179e1bd7e24243f26583b7a33e30d2de8bb827bc9b71916caf4db2f",
+    "original_crc_accepted": true,
+    "output": "4e155cdf0424bb240a6fd0700cde8c3a8c701dc946b507d60ce7ea313737db90"
+  },
+  "tail": {
+    "crc": "cff30518",
+    "first_changed_tick": {
+      "Q": 62536,
+      "R": 18508,
+      "bank": 18534,
+      "dot": 61664,
+      "sum": 61674
+    },
+    "input": "2ec35da3cd8f8b62b44baf5279c10dc04ba95f1a2bae49a86ee01bfc75203c59",
+    "log": "e4951e4f19a0d7d058d06379b460783320d685e58514f65ddd579827e3f394a0",
+    "original_crc_accepted": false,
+    "output": "746de11bec2cf1e98f8db90aef4741d8aecbc21a093b8732caad3ec63b4140f4"
+  }
+}

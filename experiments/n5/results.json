@@ -1,5 +1,34 @@
 {
   "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "integrations": {
+    "extended": {
+      "modules": [
+        "N5Select",
+        "N5Mask",
+        "N5Dot",
+        "N5Sum",
+        "N5Bank",
+        "N5Partial",
+        "N5Cursor"
+      ],
+      "paired": "53fc3da494f0fcc2e9c49ce04ea73cdb9c480c0aa274d9929e4340ae37b17bf7"
+    },
+    "fetched": {
+      "modules": [
+        "N5Select",
+        "N5Mask",
+        "N5Dot",
+        "N5Sum",
+        "N5Bank",
+        "N5Partial",
+        "N5Cursor",
+        "N5ReadData",
+        "N5ReadWeight",
+        "N5Feature"
+      ],
+      "paired": "53fc3da494f0fcc2e9c49ce04ea73cdb9c480c0aa274d9929e4340ae37b17bf7"
+    }
+  },
   "models": {
     "fpga": {
       "contract": {
@@ -96,8 +125,14 @@
     }
   },
   "sv": {
+    "N5Bank": "a76ecb9ee7ab4586a6a871830423b3ada524e8c2b7e8e4d6f2e4698fa1dec7b4",
+    "N5Cursor": "71f3c36b3979b63e0be31cdcadd672853306c24908bf0aa70093afdf4b3c38d8",
     "N5Dot": "e1b3f085d6814cebff7370a0ae0a0b2cae12783e0f168293a918fe3f1a4045b5",
+    "N5Feature": "52a430fb39d75b83372d37ad9e7332ff67cadc7881d2db6721e0372552622659",
     "N5Mask": "eb673b1c48f517bccb47aeed204d2634de943378650ba02e4ddb696e2c9e4abd",
+    "N5Partial": "0c28dd72e303174ab3796196de684351acaf961b21f9fba8cde0309d7720be4c",
+    "N5ReadData": "542a5f38f84e7dd0c1e2004b020080cd811b4993a45b562e515839ddd1ab71b0",
+    "N5ReadWeight": "d1e37059b09e241eb1154d0afe41fd570da00f716a27f6bc540f8cf137455275",
     "N5Select": "d0dbd3cec55d36a9970515596d290b6c65f34a97fba41b89240452672714094d",
     "N5Sum": "659525c27285eacddb8f6ac5464ddeb7447f54b8929749c51af0b6d42a1e1b26"
   },
