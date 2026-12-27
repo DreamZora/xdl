@@ -1,0 +1,9 @@
+// Shift by the full unsigned distance. A shift past the word yields all fill.
+module XWideShift[W: pos = 8, K: pos = bits(W)](
+    in data_in: uint[W], in amount: uint[K], in arithmetic: bit,
+    out left: uint[W], out right: uint[W]
+) {
+    let fill = arithmetic & bit_at(data_in, W - 1)
+    drive left = shl(data_in, amount)
+    drive right = slice(sar(cat(fill, data_in), amount), W - 1, 0)
+}

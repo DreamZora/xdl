@@ -1,0 +1,15 @@
+// The read always returns the old field. Out-of-range writes have no effect.
+module XWindow[W: pos = 8, N: pos = 1, K: pos = bits(W)](
+    in data_in: uint[W], in offset: uint[K], in replacement: uint[N],
+    out valid: bit, out extracted: uint[N], out updated: uint[W]
+) where N <= W where K >= bits(W - N) {
+    let ok = offset <= W - N
+    let zero: bit = 0
+    let one: bit = 1
+    // The extra bit keeps the padding nonempty when N equals W.
+    let patch = slice(cat(repeat(zero, W - N + 1), replacement), W - 1, 0)
+    let keep = shl(shr(repeat(one, W), W - N), offset) ^ repeat(one, W)
+    drive valid = ok
+    drive extracted = ok ? slice(shr(data_in, offset), N - 1, 0) : 0
+    drive updated = ok ? (data_in & keep) | shl(patch, offset) : data_in
+}
