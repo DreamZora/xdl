@@ -41,6 +41,8 @@ def export(args, work):
         libraries = project.library_paths()
         libs = [project.relative(file) for file in project.libs]
         command = [compiler, project.relative(project.source)]
+        for key, path in project.image_paths().items():
+            command.extend(["--image", f"{key}={path}"])
         for file in libs:
             command.extend(["--lib", file])
         for file in sorted(project.timing):
@@ -80,6 +82,9 @@ def export(args, work):
         require(meta["sources"] == {p: row.sha256 for p, row in sources.items()},
                 "E_CHANGED", "import graph differs from netmap")
     if project:
+        if project.images:
+            require(meta.get("images") == {k: digest(p) for k, p in project.images.items()},
+                    "E_CHANGED", "image data differs from netmap")
         check_boundaries(project, graph)
         require(meta["top"] == project.top, "E_TOP", f"expected {project.top}, got {meta['top']}")
     constraints = lower(meta, graph, tool)
@@ -92,6 +97,8 @@ def export(args, work):
                   sources=meta["sources"], timing_files=meta["timing_files"],
                   clock=constraints.clock, waveform_ns=constraints.waveform,
                   status="not_run", vivado="not_run")
+    if project and project.images:
+        report.update(image_files=project.image_paths(), images=meta["images"])
     if libraries:
         report.update(libraries=libraries, bindings=list(sources.bindings))
     return report, constraints, meta

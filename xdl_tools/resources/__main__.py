@@ -70,11 +70,13 @@ def inputs_for(args, compiler):
         # Check dependency visibility, lock and declared tests with the project entry point.
         project = resolve(args.source, compiler=compiler)
         records = project.records()
-        result = build(args.source, compiler)
+        result = build(args.source, compiler, events=args.events)
         return (project.manifest.parent, project.relative(project.source),
                 [project.relative(p) for p in project.libs],
-                sorted(project.relative(p) for p in project.timing), project.params, {}, result,
+                sorted(project.relative(p) for p in project.timing), project.params, project.image_paths(), result,
                 records, project.library_paths())
+    if args.events:
+        raise Failure("E_INPUT", "--events applies only to declared tests in a project manifest")
     return (Path.cwd(), args.source, sorted(args.lib), sorted(args.timing),
             assignments(args.params, int), assignments(args.image), None, None,
             library_options(args.library))
@@ -143,6 +145,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", help="top .xdl source, or xdl.toml (Python 3.11+)")
     parser.add_argument("--compiler", default="target/release/xdl")
+    parser.add_argument("--events", action="store_true",
+                        help="run declared project tests with explicit clock levels")
     parser.add_argument("--lib", action="append", default=[])
     parser.add_argument("--library", action="append", default=[], metavar="KEY=PATH")
     parser.add_argument("--timing", action="append", default=[])
