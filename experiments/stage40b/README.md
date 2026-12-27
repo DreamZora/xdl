@@ -12,3 +12,30 @@
 ## 首轮回放后的补充检查
 
 有限序列从首拍复位开始。为检查任意旧状态，在两种直接网表上增加独立的有界二态 SAT 检查。第 1 帧分别只给复位或只给取消。允许任意初始寄存器值，后续输入任意时第 1 到 L+2 帧不得出现输出或已缓存响应。然后分别检查清空后紧接高位请求的首个响应和下游挡住一拍后的保持。标签、覆盖与取消故障的对应检查必须能找到反例。预探测在两拍字级网表验证了取消后第一笔响应的帧号。
+
+## 复测
+
+从仓库根执行。基线约定 `53f94cd`，工程 `4bf2bab`，四格式 `ee11381`，有界检查 `65baa47`，实测 `101da9d`，短测 `3073340`。离线测试用 Python 3.11+，短测加 XDL 0.6.0 release。完整复测另需 Yosys 0.52 和 Icarus 12.0。两次独立回放的结果和证明摘要逐字节相同。见[阶段报告](../../docs/stage-40b.md)。
+
+```sh
+set -eu
+python3 -m unittest discover -s experiments/stage40b -t .
+cargo build --release --locked --bin xdl
+python3 -m experiments.stage40b.short --compiler target/release/xdl
+mkdir -p target/stage40b
+python3 -m experiments.stage35b.generate 65 8x9 --fused > target/stage40b/Probe.xdl
+target/release/xdl experiments/stage40b/Dispatch.xdl --lib target/stage40b/Probe.xdl \
+    --events experiments/stage40b/short.jsonl
+log=$(mktemp target/stage40b/summary.XXXXXXXX)
+python3 -m experiments.stage40b --compiler target/release/xdl --jobs 6 --compare > "$log"
+python3 -m experiments.stage40b.proof "$(head -1 "$log")" --compare
+```
+
+每次在 `target/stage40b/run-*` 新目录内保存临时文件。完整回放与形式检查分别生成 `results.json` 和 `proofs.json`。切换编译器仅允许其本身的摘要变化，网表、映射、输入、输出及硬件工具摘要仍须一致。短测用两拍核心，另验不合法的调用延迟和合法但错配的调用延迟。切到三拍时需同时将生成参数改为 `65 8 --fused`、调用参数改为 `-P L=3` 并重新计算输出预期，完整回放会自动匹配两种方案。
+
+## 错配后的工程约定
+
+[短测](short.py)中，直接给两拍核心的外层传 `-P L=3` 会编译通过，到事件 8 才检出 `present` 错误。为防止手动错配，追加一条生成工程的入口。只选归约方案，核心源码与原始内核逐字节一致，外层默认值、约束、工程参数和独立事件预期同步生成。依赖核心单独锁定。
+
+- 改外层清单到另一个合法延迟，要求编译期拒绝。仅换核心文件，要求旧锁拒绝。若绕过旧锁重建，事件预期仍须检出错配，失败后不能发布错误的锁。
+- 两种延迟分别从原始状态重放、注错、恢复确认。保留直接绕过生成器的原始失败。此项不修改编译器、清单格式或内核端口。
