@@ -99,6 +99,12 @@ class Alignment(unittest.TestCase):
             transfers(events, outputs[:-1])
         with self.assertRaisesRegex(ValueError, "pending"):
             transfers(events[:-2], outputs[:-2])
+        stall = next(i for i in range(2, len(events), 2) if outputs[i]["valid_out"] and
+                     not events[i]["inputs"]["ready_out"] and not events[i]["inputs"]["rst"])
+        blocked = outputs.copy()
+        blocked[stall+1] = dict(blocked[stall+1], valid_out=0)
+        with self.assertRaisesRegex(ValueError, "while blocked"):
+            transfers(events, blocked)
         outputs[9] = dict(outputs[9], seq_out=2)
         with self.assertRaisesRegex(ValueError, "wrong head"):
             transfers(events, outputs)

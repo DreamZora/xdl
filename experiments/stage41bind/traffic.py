@@ -122,8 +122,19 @@ def transfers(events, outputs):
     """Reconstruct accepted and cancelled sequence numbers solely from observed handshakes."""
     require(len(outputs) == len(events) and len(events) % 2 == 0, "incomplete trace")
     pending, transactions = deque(), []
+    previous = None
+
+    def view(pins):
+        return pins["valid_out"], pins["seq_out"], pins["y"]
+
     for n, (before, after) in enumerate(zip(outputs[::2], outputs[1::2], strict=True), 1):
         row = events[2*n-2]["inputs"]
+        # ready_in is combinational. The registered response may only change on an edge.
+        if previous is not None:
+            require(view(before) == view(previous), f"response changed before edge {n}")
+            if before["valid_out"] and not (row["ready_out"] or row["rst"]):
+                require(view(after) == view(before), f"response changed while blocked {n}")
+        previous = after
         if row["rst"]:
             for entry in pending:
                 entry["reset"] = n
@@ -140,5 +151,7 @@ def transfers(events, outputs):
             require(pending and (pending[0]["seq"], pending[0]["value"]) ==
                     (after["seq_out"], after["y"]), f"wrong head at cycle {n}")
             pending[0].setdefault("visible", n)
+        else:
+            require(view(after) == (0, 0, 0), f"nonzero invalid response {n}")
     require(not pending, "pending transactions")
     return transactions
