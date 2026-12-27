@@ -2,7 +2,7 @@
 import re
 
 from ..stage7a.runner import invoke
-from .bench import (CHECKOUT, CLIP, MOVED, TRIAL, TRIAL_KEY, install, migrate,
+from .bench import (CHECKOUT, CLIP, MOVED, RAISED, TRIAL, TRIAL_KEY, install, migrate,
                     observe, require)
 from .syntax import BindingError
 
@@ -76,13 +76,19 @@ def exercise(base, program, style, entry, original, keys, case, vectors, expecte
     private[entry] = files[entry].replace(library + "Channel", library + "Clip")
     reject("private", private, keys, "E_VISIBILITY", "Clip")
 
-    variant = files.copy()
-    variant[MOVED] = variant.pop(CLIP)
-    reject("stale", variant, keys, "E_IO", str(CLIP))
     catalog = keys["board.Samples"]
-    variant[catalog] = files[catalog].replace("detail/Clip.xdl", "detail/deeper/Clip.xdl")
-    if style == "file":
-        reject("internal", variant, keys, "E_IO", str(MOVED))
-        variant[MOVED] = files[CLIP].replace('from "../', 'from "../../')
-    replay("repaired", variant, keys)
-    return dict(repairs=1 + (variant[MOVED] != files[CLIP]), diagnostics=diagnostics)
+    repairs = []
+    for new_path, label in ((MOVED, ""), (RAISED, "up_")):
+        variant = files.copy()
+        variant[new_path] = variant.pop(CLIP)
+        reject(label + "stale", variant, keys, "E_IO", str(CLIP))
+        variant[catalog] = files[catalog].replace(str(CLIP.relative_to(catalog.parent)),
+                                                  str(new_path.relative_to(catalog.parent)))
+        if style == "file":
+            reject(label + "internal", variant, keys, "E_IO", str(new_path))
+            variant[new_path] = (files[CLIP].replace('from "../', 'from "../../')
+                                 if new_path == MOVED else files[CLIP].replace('from "../', 'from "'))
+        replay(label + "repaired", variant, keys)
+        repairs.append(1 + (variant[new_path] != files[CLIP]))
+    require(repairs[0] == repairs[1], "asymmetric relocation")
+    return dict(repairs=repairs[0], diagnostics=diagnostics)

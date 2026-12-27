@@ -20,6 +20,7 @@ ARCHIVE = json.loads((ROOT / "experiments/stage19/projects.json").read_bytes())
 AUDIO = "AudioMeter"
 CLIP = MODULES["Samples$$Clip"]
 MOVED = CLIP.parent / "deeper" / CLIP.name
+RAISED = CLIP.parent.parent / CLIP.name
 TRIAL_KEY = "common.math"
 CHECKOUT = Path("vendor/checkout")
 
@@ -115,7 +116,7 @@ def inventory(work, cmd, files, case):
         require(item["sha256"] == digest(files[p]), item)
         if "library" in item and item["library"] and bindings:
             require(ids[item["library"] + "$$"] == item["key"].replace(".", "$") + "$$", item)
-        if p in (CLIP, MOVED):
+        if p in (CLIP, MOVED, RAISED):
             require((item["name"], item["library"], item["public"]) ==
                     ("Clip", "Samples", False), item)
     ir = json.loads(success(invoke(work, cmd, "--emit", "ir", timeout=90)))
@@ -136,8 +137,9 @@ def observe(work, cmd, files, case, vectors, *, raw_outputs=None):
         for before, after in ids.items():
             require(after in code, f"{target}: missing library {after}")
             code = code.replace(after, before)
-        if MOVED in files or CHECKOUT / TRIAL in files:
-            old, new = ((str(MOVED), str(CLIP)) if MOVED in files else
+        clip = next((p for p in (MOVED, RAISED) if p in files), None)
+        if clip or CHECKOUT / TRIAL in files:
+            old, new = ((str(clip), str(CLIP)) if clip else
                         (str(CHECKOUT / TRIAL.parent) + "/", str(TRIAL.parent) + "/"))
             require(old in code, f"{target}: missing source path {old}")
             # Only the source path in XDL comments and RTLIL source attributes changes.
