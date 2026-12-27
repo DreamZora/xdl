@@ -15,13 +15,24 @@ ARCHIVE = Path(__file__).with_name("results.json")
 
 def inputs(work, bus, case):
     if bus == "axi":
-        return stimulus(work, case)
-    from ..system import audit
-    audit(case, case.rows)
-    if len(case.rows) != case.samples + SIZE // 4:
-        raise ValueError("incomplete AHB memory scan")
-    return dict(samples=case.samples, scan=SIZE // 4, vectors_sha256=digest(work / "vectors.jsonl"),
-                final_sha256=sha256(case.reference.final).hexdigest())
+        result = stimulus(work, case)
+    else:
+        from ..system import audit
+        audit(case, case.rows)
+        if len(case.rows) != case.samples + SIZE // 4:
+            raise ValueError("incomplete AHB memory scan")
+        result = dict(samples=case.samples, scan=SIZE // 4,
+                      vectors_sha256=digest(work / "vectors.jsonl"),
+                      final_sha256=sha256(case.reference.final).hexdigest())
+    # Retain every completed PENDING read. The bypass variant takes a
+    # different branch and cannot be treated as a latency-only change.
+    before = [pins for _, _, pins in case.rows[1:case.samples]]
+    pending = [pins["prdata"] for pins in before
+               if pins["psel"] and pins["penable"] and pins["pready"]
+               and not pins["pwrite"] and pins["paddr"] == 0x1074]
+    if pending != ([2, 2, 3, 0] if bus == "fast" else [2, 3, 0]):
+        raise ValueError(f"{bus} {case.profile}: unexpected PENDING reads {pending}")
+    return dict(result, pending=pending, retired=sum(row["retire"] for row in before))
 
 
 def costs(record):
@@ -56,7 +67,8 @@ def check_record(bus, case, target, stimulus_record, record):
     original = baseline["projects"][name][target]
     if bus == "axi":
         current = {k: v for k, v in record.items() if k != "logic"}
-        if baseline["inputs"][name] != stimulus_record or current != original:
+        original_inputs = baseline["inputs"][name]
+        if any(stimulus_record[k] != v for k, v in original_inputs.items()) or current != original:
             raise ValueError(f"{name} {target}: different AXI stimulus, export or synthesis")
     else:
         for key in ("boot", "scratch", "interrupts"):
@@ -69,7 +81,7 @@ def check_record(bus, case, target, stimulus_record, record):
 def review(report, compiler=None):
     projects = report["projects"]
     if set(projects) != set(CASES) or set(report["inputs"]) != set(CASES):
-        raise ValueError("expected both buses and both firmware profiles")
+        raise ValueError("expected three configurations and both firmware profiles")
     if len(bytes.fromhex(report["tools"]["compiler_sha256"])) != 32:
         raise ValueError("missing compiler fingerprint")
     counts = dict.fromkeys(BUSES, 0)

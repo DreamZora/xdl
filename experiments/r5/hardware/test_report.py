@@ -30,7 +30,7 @@ class Costs(unittest.TestCase):
             costs(self.record)
 
     def test_incomplete(self):
-        with self.assertRaisesRegex(ValueError, "both buses"):
+        with self.assertRaisesRegex(ValueError, "three configurations"):
             review(dict(projects={"axi/poll": {}}))
 
     def test_crossing_flop_is_forbidden(self):
