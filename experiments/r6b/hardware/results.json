@@ -1,0 +1,2260 @@
+{
+  "inputs": {
+    "ahb/irq": {
+      "after": {
+        "causes": {
+          "redirect": 14
+        },
+        "discarded": 14,
+        "ipc": 0.139145,
+        "overlap": 107,
+        "physical": 180,
+        "repeated": 91,
+        "retired": 166,
+        "rom_trace_sha256": "0e6ae426524f62cecf906887de2eccae4498529cc7c1cb2b8e773777cf72a5ff",
+        "samples": 1193
+      },
+      "before": {
+        "causes": {},
+        "discarded": 0,
+        "ipc": 0.106274,
+        "overlap": 0,
+        "physical": 166,
+        "repeated": 79,
+        "retired": 166,
+        "rom_trace_sha256": "5ac6e19297f9e1b77665ee78b5be3635fb73db4e31e218c089e81367ce6cc4cb",
+        "samples": 1562
+      },
+      "events": {
+        "counts": {
+          "apb": 21,
+          "commit": 166,
+          "interrupt": 5,
+          "store": 12,
+          "transfer": 199
+        },
+        "ordered_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+        "tx": [
+          65
+        ]
+      },
+      "pending": [
+        2,
+        3,
+        0
+      ],
+      "same_events": true,
+      "scan": 256,
+      "vectors_sha256": "f9350ec5d6aa1aef9444afad03a3de23c7aabaf66ffe29f2eeaf36923d9429e2"
+    },
+    "ahb/poll": {
+      "after": {
+        "causes": {
+          "redirect": 25
+        },
+        "discarded": 25,
+        "ipc": 0.133668,
+        "overlap": 117,
+        "physical": 185,
+        "repeated": 91,
+        "retired": 160,
+        "rom_trace_sha256": "8707e88e992db4cdaae05391acc09034fc41e4bdf76b39bbf94fb143805172e2",
+        "samples": 1197
+      },
+      "before": {
+        "causes": {},
+        "discarded": 0,
+        "ipc": 0.10603,
+        "overlap": 0,
+        "physical": 160,
+        "repeated": 69,
+        "retired": 160,
+        "rom_trace_sha256": "c92469f6556ca5823f0b7292949dd8956ad1bf675d521aeefbe377f79276fee7",
+        "samples": 1509
+      },
+      "events": {
+        "counts": {
+          "apb": 21,
+          "commit": 160,
+          "store": 12,
+          "transfer": 193
+        },
+        "ordered_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+        "tx": [
+          65
+        ]
+      },
+      "pending": [
+        2,
+        3,
+        0
+      ],
+      "same_events": true,
+      "scan": 256,
+      "vectors_sha256": "315b393128641be173463d8b38bf27a9eaf5f13602cd59f0e14634aeccea2421"
+    },
+    "axi/irq": {
+      "after": {
+        "causes": {
+          "redirect": 14
+        },
+        "discarded": 14,
+        "ipc": 0.118065,
+        "overlap": 107,
+        "physical": 180,
+        "repeated": 91,
+        "retired": 166,
+        "rom_trace_sha256": "ada2969ea4190bcfcdb3a8b945d3503956b49a0c96aba174c27777f776da0e68",
+        "samples": 1406
+      },
+      "before": {
+        "causes": {},
+        "discarded": 0,
+        "ipc": 0.094265,
+        "overlap": 0,
+        "physical": 166,
+        "repeated": 79,
+        "retired": 166,
+        "rom_trace_sha256": "a1e2a1c305bcc0558daa037ff383536eacd15fabec03e4798ae3f5e4b1be2988",
+        "samples": 1761
+      },
+      "events": {
+        "counts": {
+          "apb": 21,
+          "commit": 166,
+          "interrupt": 5,
+          "store": 12,
+          "transfer": 199
+        },
+        "ordered_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+        "tx": [
+          65
+        ]
+      },
+      "pending": [
+        2,
+        3,
+        0
+      ],
+      "same_events": true,
+      "scan": 256,
+      "vectors_sha256": "a1466998d0a36de537f5dfbe5e430385bee2c15abf334802b3e5f5adf6eba266"
+    },
+    "axi/poll": {
+      "after": {
+        "causes": {
+          "redirect": 25
+        },
+        "discarded": 25,
+        "ipc": 0.113074,
+        "overlap": 117,
+        "physical": 185,
+        "repeated": 91,
+        "retired": 160,
+        "rom_trace_sha256": "788f4cc554d3f598656f22b78fe7e4fd82c58e4512632d525c245a7aed321c74",
+        "samples": 1415
+      },
+      "before": {
+        "causes": {},
+        "discarded": 0,
+        "ipc": 0.094007,
+        "overlap": 0,
+        "physical": 160,
+        "repeated": 69,
+        "retired": 160,
+        "rom_trace_sha256": "461083687fce00f81a6875c3029f1975160c2c2eee31ff6c01ea2b636742762d",
+        "samples": 1702
+      },
+      "events": {
+        "counts": {
+          "apb": 21,
+          "commit": 160,
+          "store": 12,
+          "transfer": 193
+        },
+        "ordered_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+        "tx": [
+          65
+        ]
+      },
+      "pending": [
+        2,
+        3,
+        0
+      ],
+      "same_events": true,
+      "scan": 256,
+      "vectors_sha256": "d40a94f54c0de8cb69e174eac84a479637cd11f7612099593d8c4cd59744a222"
+    },
+    "fast/irq": {
+      "after": {
+        "causes": {
+          "redirect": 16
+        },
+        "discarded": 16,
+        "ipc": 0.167984,
+        "overlap": 110,
+        "physical": 186,
+        "repeated": 97,
+        "retired": 170,
+        "rom_trace_sha256": "2d51bd0258b1693e17f0a8734f6cd443d7bbc94110b8327d7724dd6c6801462b",
+        "samples": 1012
+      },
+      "before": {
+        "causes": {},
+        "discarded": 0,
+        "ipc": 0.121602,
+        "overlap": 0,
+        "physical": 170,
+        "repeated": 83,
+        "retired": 170,
+        "rom_trace_sha256": "6aa6c74517a4e8cbbf27c6bcf67eb1698e8421dca7c18fd47d4ed1cc971fbe8e",
+        "samples": 1398
+      },
+      "events": {
+        "counts": {
+          "apb": 22,
+          "commit": 170,
+          "interrupt": 5,
+          "store": 12,
+          "transfer": 204
+        },
+        "ordered_sha256": "4352ca34654f26da4141db9221b4303cc54243815ac12906f0a5d4d7becf0576",
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+        "tx": [
+          65
+        ]
+      },
+      "pending": [
+        2,
+        2,
+        3,
+        0
+      ],
+      "same_events": true,
+      "scan": 256,
+      "vectors_sha256": "1a58f44ac3e26d09de14c9d4fd7ddd4d56ac1b0ef44a52ead921b1541b3837b3"
+    },
+    "fast/poll": {
+      "after": {
+        "causes": {
+          "redirect": 27
+        },
+        "discarded": 27,
+        "ipc": 0.162216,
+        "overlap": 120,
+        "physical": 191,
+        "repeated": 97,
+        "retired": 164,
+        "rom_trace_sha256": "1c897f0523abf97dffcca6caaab9d117dbdc0fc4265a678445f4c4083a1e32ab",
+        "samples": 1011
+      },
+      "before": {
+        "causes": {},
+        "discarded": 0,
+        "ipc": 0.121392,
+        "overlap": 0,
+        "physical": 164,
+        "repeated": 73,
+        "retired": 164,
+        "rom_trace_sha256": "110627050abfbc06245796764e89d999b4d400be7646fe75ec6add8739fa5e3b",
+        "samples": 1351
+      },
+      "events": {
+        "counts": {
+          "apb": 22,
+          "commit": 164,
+          "store": 12,
+          "transfer": 198
+        },
+        "ordered_sha256": "2aa59852c96a29710fa88ea12290bbbfd4d1f3874f3f53640ab8839d4f6bf203",
+        "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+        "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+        "tx": [
+          65
+        ]
+      },
+      "pending": [
+        2,
+        2,
+        3,
+        0
+      ],
+      "same_events": true,
+      "scan": 256,
+      "vectors_sha256": "5048813c9a438ff74d2977d6f0491ebdb47aa077cda6d4e2487c57d129fae0e5"
+    }
+  },
+  "projects": {
+    "ahb/irq": {
+      "gates": {
+        "bytes": 15194258,
+        "delta": {
+          "cells": 217,
+          "combinational": 248,
+          "depth": 2,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 19671,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 91,
+          "kinds": {
+            "$_AND_": 2215,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14966,
+            "$_NOT_": 490,
+            "$_OR_": 1515,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 1801,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 175,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 485,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.phase[1].D",
+            "gates": {
+              "$_AND_": 12,
+              "$_MUX_": 50,
+              "$_NOT_": 8,
+              "$_OR_": 19,
+              "$_XOR_": 2
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
+          }
+        },
+        "mapped": {
+          "cells": 29979,
+          "flops": 10308
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a"
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "data_flops": 8192,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+          }
+        },
+        "sha256": "fa18ea198c6a7cf8da7842a21974a2f18a7483155c9086efc620cea4cafb546d"
+      },
+      "rtlil": {
+        "bytes": 800226,
+        "delta": {
+          "cells": 218,
+          "combinational": 249,
+          "depth": 7,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 20547,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 80,
+          "kinds": {
+            "$_AND_": 2779,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15347,
+            "$_NOT_": 616,
+            "$_OR_": 1323,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 1801,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 175,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.phase[1].D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 32,
+              "$_NOT_": 11,
+              "$_OR_": 18
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
+          }
+        },
+        "mapped": {
+          "cells": 30855,
+          "flops": 10308
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "4b07bf9e7a0ee5c12de7dabdb7e6a133361e2944036476fe42bcfc8659ef345c"
+      },
+      "sv": {
+        "bytes": 175440,
+        "delta": {
+          "cells": 236,
+          "combinational": 268,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20602,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 83,
+          "kinds": {
+            "$_AND_": 2803,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 15,
+            "$_MUX_": 15317,
+            "$_NOT_": 630,
+            "$_OR_": 1370,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 1830,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 172,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.held.D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 22
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
+          }
+        },
+        "mapped": {
+          "cells": 30918,
+          "flops": 10316
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "5ef359c5093285f7a05884279b275c6cb3d76af42b38c938520f004caf4df6a3"
+      },
+      "v": {
+        "bytes": 202895,
+        "delta": {
+          "cells": 236,
+          "combinational": 268,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20602,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 83,
+          "kinds": {
+            "$_AND_": 2803,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 15,
+            "$_MUX_": 15317,
+            "$_NOT_": 630,
+            "$_OR_": 1370,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 1830,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 172,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.held.D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 22
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
+          }
+        },
+        "mapped": {
+          "cells": 30918,
+          "flops": 10316
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "32128bd3376e767deb0b1d198148f144b57aace2f5d616ce203b59efc3c214a1"
+      }
+    },
+    "ahb/poll": {
+      "gates": {
+        "bytes": 15194258,
+        "delta": {
+          "cells": 217,
+          "combinational": 248,
+          "depth": 2,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 19669,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 91,
+          "kinds": {
+            "$_AND_": 2216,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14965,
+            "$_NOT_": 489,
+            "$_OR_": 1514,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 1801,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 175,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 485,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.phase[1].D",
+            "gates": {
+              "$_AND_": 12,
+              "$_MUX_": 50,
+              "$_NOT_": 8,
+              "$_OR_": 19,
+              "$_XOR_": 2
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
+          }
+        },
+        "mapped": {
+          "cells": 29977,
+          "flops": 10308
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9"
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "data_flops": 8192,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+          }
+        },
+        "sha256": "9f01866171fdf38d1cfffdc8f0a21f053f2da167a7e4b09c7675fc9d63102ef5"
+      },
+      "rtlil": {
+        "bytes": 800226,
+        "delta": {
+          "cells": 218,
+          "combinational": 249,
+          "depth": 7,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 20545,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 80,
+          "kinds": {
+            "$_AND_": 2779,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15346,
+            "$_NOT_": 615,
+            "$_OR_": 1323,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 1801,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 175,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.phase[1].D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 32,
+              "$_NOT_": 11,
+              "$_OR_": 18
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
+          }
+        },
+        "mapped": {
+          "cells": 30853,
+          "flops": 10308
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "989de9dee6e072162a57f0ee4717351e52673cf2db5186a3c816bda21988e22c"
+      },
+      "sv": {
+        "bytes": 175451,
+        "delta": {
+          "cells": 236,
+          "combinational": 268,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20600,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 83,
+          "kinds": {
+            "$_AND_": 2803,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 15,
+            "$_MUX_": 15316,
+            "$_NOT_": 629,
+            "$_OR_": 1370,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 1830,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 172,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.held.D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 22
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
+          }
+        },
+        "mapped": {
+          "cells": 30916,
+          "flops": 10316
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "1c9ed79ed88678e96150a348ebea01bf865f7425c85d90e9965a2b5cf701c1be"
+      },
+      "v": {
+        "bytes": 202906,
+        "delta": {
+          "cells": 236,
+          "combinational": 268,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20600,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 83,
+          "kinds": {
+            "$_AND_": 2803,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 15,
+            "$_MUX_": 15316,
+            "$_NOT_": 629,
+            "$_OR_": 1370,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 1830,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 172,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.held.D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 22
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
+          }
+        },
+        "mapped": {
+          "cells": 30916,
+          "flops": 10316
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "876846baddcc68fef67b43f4c04bafbdf01cfc034822d232226e2a095d47a05b"
+      }
+    },
+    "axi/irq": {
+      "gates": {
+        "bytes": 15276945,
+        "delta": {
+          "cells": 218,
+          "combinational": 249,
+          "depth": 2,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 19848,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 92,
+          "kinds": {
+            "$_AND_": 2369,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15007,
+            "$_NOT_": 490,
+            "$_OR_": 1498,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 2087,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 152,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 484,
+            "$scopeinfo": 31
+          },
+          "metadata": 31,
+          "path": {
+            "end": "board.soc.core.bridge.rejected.D",
+            "gates": {
+              "$_AND_": 13,
+              "$_MUX_": 49,
+              "$_NOT_": 8,
+              "$_OR_": 20,
+              "$_XOR_": 2
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 30419,
+          "flops": 10571
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a"
+          },
+          "children": 31,
+          "definitions": 30,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "data_flops": 8192,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+          }
+        },
+        "sha256": "a0c6349795c156723dd1d500056a27c828e3313f071bcd1bf145e4c41bbb27f3"
+      },
+      "rtlil": {
+        "bytes": 825957,
+        "delta": {
+          "cells": 219,
+          "combinational": 250,
+          "depth": 7,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 20838,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 2909,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15484,
+            "$_NOT_": 632,
+            "$_OR_": 1331,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 2087,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 152,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 31
+          },
+          "metadata": 31,
+          "path": {
+            "end": "board.soc.core.bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31409,
+          "flops": 10571
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 31,
+          "definitions": 30,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "b440cd2df6753a4b1f6ce001ec97bc7bd1e37c400c7a4cfd91baa10b98ba51d2"
+      },
+      "sv": {
+        "bytes": 193306,
+        "delta": {
+          "cells": 237,
+          "combinational": 269,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20869,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 2929,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 11,
+            "$_MUX_": 15458,
+            "$_NOT_": 639,
+            "$_OR_": 1361,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 2118,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 149,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 31
+          },
+          "metadata": 31,
+          "path": {
+            "end": "board.soc.core.bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31446,
+          "flops": 10577
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 31,
+          "definitions": 30,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "13bbbef1c489c9772829fbf853f0f7a6c52d25e72abf986dbe2d88c019da35b9"
+      },
+      "v": {
+        "bytes": 220423,
+        "delta": {
+          "cells": 237,
+          "combinational": 269,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20869,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 2929,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 11,
+            "$_MUX_": 15458,
+            "$_NOT_": 639,
+            "$_OR_": 1361,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 2118,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 149,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 31
+          },
+          "metadata": 31,
+          "path": {
+            "end": "board.soc.core.bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31446,
+          "flops": 10577
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 31,
+          "definitions": 30,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "f842e1b1b3883c7603c98daaf9ff0d7af54f8f590fcb38f1d9481c05ab26e59b"
+      }
+    },
+    "axi/poll": {
+      "gates": {
+        "bytes": 15276945,
+        "delta": {
+          "cells": 218,
+          "combinational": 249,
+          "depth": 2,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 19846,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 92,
+          "kinds": {
+            "$_AND_": 2370,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15006,
+            "$_NOT_": 489,
+            "$_OR_": 1497,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 2087,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 152,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 484,
+            "$scopeinfo": 31
+          },
+          "metadata": 31,
+          "path": {
+            "end": "board.soc.core.bridge.rejected.D",
+            "gates": {
+              "$_AND_": 13,
+              "$_MUX_": 49,
+              "$_NOT_": 8,
+              "$_OR_": 20,
+              "$_XOR_": 2
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 30417,
+          "flops": 10571
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9"
+          },
+          "children": 31,
+          "definitions": 30,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "data_flops": 8192,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+          }
+        },
+        "sha256": "1c44e243888e58d6867922a6058462458c3c2191b03442f22ce8ee1a38923b37"
+      },
+      "rtlil": {
+        "bytes": 825957,
+        "delta": {
+          "cells": 219,
+          "combinational": 250,
+          "depth": 7,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 20836,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 2909,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15483,
+            "$_NOT_": 631,
+            "$_OR_": 1331,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 2087,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 152,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 31
+          },
+          "metadata": 31,
+          "path": {
+            "end": "board.soc.core.bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31407,
+          "flops": 10571
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 31,
+          "definitions": 30,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "ac648c9a742b568432dc2909ca7ed479e0e9ef238e0e0a087186bdf32f8f932a"
+      },
+      "sv": {
+        "bytes": 193317,
+        "delta": {
+          "cells": 237,
+          "combinational": 269,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20867,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 2929,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 11,
+            "$_MUX_": 15457,
+            "$_NOT_": 638,
+            "$_OR_": 1361,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 2118,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 149,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 31
+          },
+          "metadata": 31,
+          "path": {
+            "end": "board.soc.core.bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31444,
+          "flops": 10577
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 31,
+          "definitions": 30,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "30c009f643c66b18ecb87df4f126ef7c28ba2f0564236a9d43628f4ff8eb5dd7"
+      },
+      "v": {
+        "bytes": 220434,
+        "delta": {
+          "cells": 237,
+          "combinational": 269,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20867,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 81,
+          "kinds": {
+            "$_AND_": 2929,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 11,
+            "$_MUX_": 15457,
+            "$_NOT_": 638,
+            "$_OR_": 1361,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 2118,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 149,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 31
+          },
+          "metadata": 31,
+          "path": {
+            "end": "board.soc.core.bridge.rejected.D",
+            "gates": {
+              "$_AND_": 20,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 19
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          }
+        },
+        "mapped": {
+          "cells": 31444,
+          "flops": 10577
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 31,
+          "definitions": 30,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "6dab4083b2a4fe0c6e724e63064279691a33e05debf92d6f8a5029851b8221cd"
+      }
+    },
+    "fast/irq": {
+      "gates": {
+        "bytes": 15194258,
+        "delta": {
+          "cells": 217,
+          "combinational": 248,
+          "depth": 2,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 19699,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 91,
+          "kinds": {
+            "$_AND_": 2246,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14966,
+            "$_NOT_": 488,
+            "$_OR_": 1514,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 1801,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 142,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 485,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.phase[1].D",
+            "gates": {
+              "$_AND_": 12,
+              "$_MUX_": 50,
+              "$_NOT_": 8,
+              "$_OR_": 19,
+              "$_XOR_": 2
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
+          }
+        },
+        "mapped": {
+          "cells": 29974,
+          "flops": 10275
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a"
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "data_flops": 8192,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+          }
+        },
+        "sha256": "893f05db990fb3a1b41c3c8bfdcb9e8463df9867089afd16bf8f0768aa7fdaf7"
+      },
+      "rtlil": {
+        "bytes": 800226,
+        "delta": {
+          "cells": 218,
+          "combinational": 249,
+          "depth": 7,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 20575,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 80,
+          "kinds": {
+            "$_AND_": 2778,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15379,
+            "$_NOT_": 614,
+            "$_OR_": 1322,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 1801,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 142,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.phase[1].D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 32,
+              "$_NOT_": 11,
+              "$_OR_": 18
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
+          }
+        },
+        "mapped": {
+          "cells": 30850,
+          "flops": 10275
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "f4c3976553823efd11220488d4e8b7c68e607e9f4d49590def665da70d221dc7"
+      },
+      "sv": {
+        "bytes": 175440,
+        "delta": {
+          "cells": 236,
+          "combinational": 268,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20630,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 83,
+          "kinds": {
+            "$_AND_": 2802,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 15,
+            "$_MUX_": 15349,
+            "$_NOT_": 628,
+            "$_OR_": 1369,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 1830,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 139,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.held.D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 22
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
+          }
+        },
+        "mapped": {
+          "cells": 30913,
+          "flops": 10283
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "b1c647797d0e831938134839bc60c8b449ec6e0468fb7abaa94716466582b849"
+      },
+      "v": {
+        "bytes": 202895,
+        "delta": {
+          "cells": 236,
+          "combinational": 268,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20630,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 83,
+          "kinds": {
+            "$_AND_": 2802,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 15,
+            "$_MUX_": 15349,
+            "$_NOT_": 628,
+            "$_OR_": 1369,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 1830,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 139,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.held.D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 22
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
+          }
+        },
+        "mapped": {
+          "cells": 30913,
+          "flops": 10283
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "f264c4b9973edefe87dc5d5d820811602ebdd89282ba0a17444234b4aeacbfcf"
+      }
+    },
+    "fast/poll": {
+      "gates": {
+        "bytes": 15194258,
+        "delta": {
+          "cells": 217,
+          "combinational": 248,
+          "depth": 2,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 19697,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 91,
+          "kinds": {
+            "$_AND_": 2247,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 14965,
+            "$_NOT_": 487,
+            "$_OR_": 1513,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 1801,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 142,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 485,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.phase[1].D",
+            "gates": {
+              "$_AND_": 12,
+              "$_MUX_": 50,
+              "$_NOT_": 8,
+              "$_OR_": 19,
+              "$_XOR_": 2
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
+          }
+        },
+        "mapped": {
+          "cells": 29972,
+          "flops": 10275
+        },
+        "raw": {
+          "boot": {
+            "constant_words": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9"
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "data_flops": 8192,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+          }
+        },
+        "sha256": "46d9c8c9a6bd357a31a7f9a276f2b09bd45db0759b1102239066081f0eb81fe4"
+      },
+      "rtlil": {
+        "bytes": 800226,
+        "delta": {
+          "cells": 218,
+          "combinational": 249,
+          "depth": 7,
+          "flops": -31
+        },
+        "logic": {
+          "combinational": 20573,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 3
+          },
+          "depth": 80,
+          "kinds": {
+            "$_AND_": 2778,
+            "$_DFFE_PP_": 8192,
+            "$_MUX_": 15378,
+            "$_NOT_": 613,
+            "$_OR_": 1322,
+            "$_SDFFE_PP0N_": 67,
+            "$_SDFFE_PP0P_": 1801,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 142,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.phase[1].D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 32,
+              "$_NOT_": 11,
+              "$_OR_": 18
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
+          }
+        },
+        "mapped": {
+          "cells": 30848,
+          "flops": 10275
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "f8677972b2ed474c5c5779bd0c9430f41fb7d93197856b09fca577269f8c62e0"
+      },
+      "sv": {
+        "bytes": 175451,
+        "delta": {
+          "cells": 236,
+          "combinational": 268,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20628,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 83,
+          "kinds": {
+            "$_AND_": 2802,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 15,
+            "$_MUX_": 15348,
+            "$_NOT_": 627,
+            "$_OR_": 1369,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 1830,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 139,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.held.D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 22
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
+          }
+        },
+        "mapped": {
+          "cells": 30911,
+          "flops": 10283
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "f722ce9dbd393c11dfd9cff3600308d831d7ac728a6abc4f0af97689061d1521"
+      },
+      "v": {
+        "bytes": 202906,
+        "delta": {
+          "cells": 236,
+          "combinational": 268,
+          "depth": 7,
+          "flops": -32
+        },
+        "logic": {
+          "combinational": 20628,
+          "cpu": {
+            "arbitrate": 1,
+            "killed": 1,
+            "offered_pc": 32,
+            "phase": 7
+          },
+          "depth": 83,
+          "kinds": {
+            "$_AND_": 2802,
+            "$_DFFE_PP_": 8192,
+            "$_DFF_P_": 15,
+            "$_MUX_": 15348,
+            "$_NOT_": 627,
+            "$_OR_": 1369,
+            "$_SDFFE_PP0N_": 34,
+            "$_SDFFE_PP0P_": 1830,
+            "$_SDFFE_PP1P_": 70,
+            "$_SDFF_PP0_": 139,
+            "$_SDFF_PP1_": 3,
+            "$_XOR_": 482,
+            "$scopeinfo": 28
+          },
+          "metadata": 28,
+          "path": {
+            "end": "board.soc.core.bridge.held.D",
+            "gates": {
+              "$_AND_": 19,
+              "$_MUX_": 31,
+              "$_NOT_": 11,
+              "$_OR_": 22
+            },
+            "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
+          }
+        },
+        "mapped": {
+          "cells": 30911,
+          "flops": 10283
+        },
+        "raw": {
+          "boot": {
+            "depth": 256,
+            "initial_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+            "reads": 1,
+            "width": 32,
+            "writes": 0
+          },
+          "children": 28,
+          "definitions": 29,
+          "interrupts": {
+            "endpoint": "Mcu.soc.core.cpu.csr",
+            "fields": [
+              "msip",
+              "mtip",
+              "meip",
+              "mcause",
+              "mtval",
+              "mepc"
+            ],
+            "source_bits": 4
+          },
+          "scratch": {
+            "depth": 256,
+            "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "reads": 1,
+            "width": 32,
+            "writes": 1
+          }
+        },
+        "sha256": "772a840a1491810a213bef5402071e429b41bfdcffbbdbcc383f566b149d83ac"
+      }
+    }
+  },
+  "r5_sha256": "ec539e0c49ab7ec9d8718e6a4a98c21deb24473e89145b2409d8ec127f092fd1",
+  "tools": {
+    "compiler_sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
