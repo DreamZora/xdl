@@ -39,6 +39,28 @@ class IntegrationTests(unittest.TestCase):
         hardware = json.loads((HERE/"hardware/results.json").read_bytes())
         self.assertEqual(REPORT["cases"]["handoff"]["pins"], hardware["observed"])
 
+    def test_routed_configuration_matches_the_pin_replay_and_boot_images(self):
+        routed = json.loads((HERE/"board/mcu.json").read_bytes())
+        replay = json.loads((HERE/"hardware/results.json").read_bytes())["project"]
+        final = json.loads((HERE/"hardware/final-map.json").read_bytes())
+        self.assertFalse(routed["before_reset_fix"])
+        self.assertEqual(routed["sv_sha256"], replay["exports"]["sv"]["sha256"])
+        self.assertEqual(routed["sv_sha256"], final["exports"]["sv"]["sha256"])
+        self.assertEqual(routed["instances"], replay["instances"] + 1)
+        self.assertEqual(routed["definitions"], len(replay["graph"]))
+        with TemporaryDirectory() as folder:
+            work = Path(folder)
+            generate.materialize(work, mode="handoff", debug=True)
+            debug = json.loads((work/"project.json").read_bytes())
+        for key, image in debug["images"].items():
+            self.assertEqual(image["sha256"], routed["images"][key])
+            self.assertEqual(image["sha256"], replay["images"][image["path"]])
+        for key, hz in debug["clocks_hz"].items():
+            self.assertEqual(hz, routed["clocks"][key]["clock_hz"])
+        tx = REPORT["cases"]["handoff"]["uart"]["bytes_hex"]
+        for model in ("firmware", "mapped"):
+            self.assertEqual(tx, routed["simulation"][model].split()[1])
+
     def test_device_stop_is_distinct_from_system_completion(self):
         for label, case in REPORT["cases"].items():
             with self.subTest(label=label):
