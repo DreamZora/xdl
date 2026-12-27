@@ -11,19 +11,23 @@ from .syntax import format_text
 def main():
     parser = argparse.ArgumentParser(description="XDL editor tools")
     commands = parser.add_subparsers(dest="command", required=True)
-    fmt = commands.add_parser("fmt", help="format source to stdout or check its layout")
+    fmt = commands.add_parser("fmt", help="format source to stdout, check it or write it back")
     fmt.add_argument("file", nargs="?", default="-", help="source path, or - for stdin")
-    fmt.add_argument("--check", action="store_true", help="exit 1 if the input needs formatting")
+    mode = fmt.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="exit 1 if the input needs formatting")
+    mode.add_argument("--write", action="store_true", help="validate and replace one named source")
+    fmt.add_argument("--compiler", type=Path, help="trusted XDL for --write (default: checkout release)")
     lsp = commands.add_parser(
         "lsp", help="serve trusted workspaces on stdin/stdout",
         description="Open only trusted XDL workspaces. Imports may read relative paths including ../.")
     lsp.add_argument("--compiler", type=Path, required=True, help="trusted Rust XDL executable")
-    lsp.add_argument("--project", type=Path, help="explicit xdl.toml for project checks")
-    lsp.add_argument("--library", metavar="KEY=PATH", action="append", default=[],
-                     help="bind a logical import relative to this directory (repeatable)")
+    for entry in (fmt, lsp):
+        entry.add_argument("--project", type=Path, help="explicit xdl.toml for LSP or --write checks")
+        entry.add_argument("--library", metavar="KEY=PATH", action="append", default=[],
+                           help="bind a logical import for LSP or --write (repeatable)")
     args = parser.parse_args()
     try:
-        if args.command == "lsp":
+        if args.command == "lsp" or args.write:
             from xdl_tools.project import ProjectError, resolve
             from xdl_tools.project.manifest import library_options
             project = resolve(args.project) if args.project else None
@@ -32,14 +36,22 @@ def main():
                 if project and key in project.libraries:
                     raise ProjectError("E_LIBRARY", f"duplicate --library {key} in project")
                 libraries[key] = Path(value).resolve()
-            return serve(args.compiler.resolve(strict=True), project, libraries)
+            compiler = args.compiler or Path(__file__).resolve().parents[2]/"target/release/xdl"
+            compiler = compiler.resolve(strict=True)
+            if args.command == "lsp":
+                return serve(compiler, project, libraries)
+            from .write import write_source
+            write_source(args.file, compiler, project, libraries)
+            return 0
+        if args.compiler or args.project or args.library:
+            parser.error("compiler, project and library options require --write")
         raw = sys.stdin.buffer.read() if args.file == "-" else Path(args.file).read_bytes()
         formatted = format_text(raw.decode("utf-8")).encode("utf-8")
         if args.check:
             return int(raw != formatted)
         sys.stdout.buffer.write(formatted)
         return 0
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, RuntimeError) as exc:
         code = f"{exc.code}: " if hasattr(exc, "code") else ""
         print(f"xdl-editor: {code}{exc}", file=sys.stderr)
         return 2

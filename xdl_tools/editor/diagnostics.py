@@ -96,7 +96,7 @@ class Workspace:
                               "range": line_range(0, "", 0, 0)}, None
             seen[key] = path
 
-    def check(self, compiler: Path, root: Path, members: set[Path]):
+    def check(self, compiler: Path, root: Path, members: set[Path], *, require_module=None):
         project = self.project if self.project and root == self.project.source else None
         try:
             if project and self.images:
@@ -152,8 +152,13 @@ class Workspace:
                                     item["message"] = f"{unit.manifest} [libraries] — {reason}"
                                 return error
                     request["libraries"] = {key: str(path) for key, path in bindings.items()}
+                # A successful root check may have read only the header of an
+                # unused module. File replacement requires an elaborated body.
+                if require_module:
+                    request["emit"] = ["ir"]
                 proc = _run(compiler, scratch, request)
-                result = self._diagnostic(proc, project, root, names, request["top"])
+                result = self._diagnostic(proc, project, root, names, request["top"],
+                                          require_module=require_module)
                 if result or not project or not self.images:
                     return result
                 # Check the linked design first so malformed words preserve the
@@ -199,15 +204,22 @@ class Workspace:
                 "libraries": {k: str(v) for k, v in local.items()},
             }
 
-    def _diagnostic(self, proc, project, root, names, top):
+    def _diagnostic(self, proc, project, root, names, top, *, require_module=None):
         if proc.returncode not in (0, 1):
             raise ValueError(f"unexpected compiler exit {proc.returncode}")
         reply = json.loads(proc.stdout)
         if reply["version"] != 1 or reply["ok"] is not (proc.returncode == 0):
             raise ValueError("invalid compiler reply")
         if reply["ok"]:
-            if not isinstance(reply["top"], str) or reply["artifacts"] != {}:
+            outputs = reply["artifacts"]
+            if (not isinstance(reply["top"], str) or not isinstance(outputs, dict)
+                    or set(outputs) != ({"ir"} if require_module else set())):
                 raise ValueError("invalid check result")
+            if require_module:
+                ir = outputs["ir"]
+                units = ir["definitions"].values() if ir["format"] == "xdl-project-v1" else (ir,)
+                if not any(unit["source"] == names[require_module] for unit in units):
+                    raise ValueError(f"{require_module}: module body not checked by this top")
             if project and reply["top"] != project.top:
                 raise ValueError(f"expected top {project.top}, got {reply['top']}")
             return None
