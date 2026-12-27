@@ -9,8 +9,9 @@ from ...conv.hardware.structure import banks, gate_banks, slots
 from ...stage7a.runner import check_hierarchy, check_ports, invoke, success
 from ...stage7d.measure import digest
 from ...stage8b.hardware.audit import mapped, shape
-from ...stage8b.system_hw.bench import replay
-from ...syntax.verify_rtl import run, yosys_read
+from ...stage8b.system_hw.bench import bench, compare
+from ...syntax.check import packed
+from ...syntax.verify_rtl import check_language, run, yosys_read
 from . import GRAPH, INPUTS, OUTPUTS
 
 BANKS = {"pixels": (48, 32), "weights": (34, 32), "results": (175, 40)}
@@ -49,10 +50,10 @@ def check_storage(module, gates):
     return sum(depth*width for depth, width in BANKS.values())
 
 
-def inventory(modules, ports, target):
-    check_hierarchy(modules, GRAPH, netlist=True)
-    engine = modules[ports.name]
-    check_ports(engine, ports.inputs, ports.outputs)
+def inventory(modules, ports, target, graph):
+    check_hierarchy(modules, graph, netlist=True)
+    check_ports(modules[ports.name], ports.inputs, ports.outputs)
+    engine = modules["ConvEngine"]
     layer = engine["cells"]["layer"]["connections"]
     for pin in ("clk", "rst", "clear"):
         if layer[pin] != engine["ports"][pin]["bits"]:
@@ -64,8 +65,21 @@ def inventory(modules, ports, target):
     return dict(engine_bits=check_storage(engine, gates), queue=names, definitions=len(modules))
 
 
-def verify(work, command, rows, jobs):
-    ports = SimpleNamespace(name="ConvEngine", inputs=dict(clk=1, **INPUTS), outputs=OUTPUTS)
+def replay(path, case):
+    """Use the full 8b comparison, allowing for large gate netlists on shared hosts."""
+    work = path.parent
+    if path.stem == "input":
+        check_language(work, path.suffix[1:], path.stem)
+    inputs, testbench = bench(case.ports, len(case.rows))
+    (work/"tb.v").write_text(testbench)
+    (work/"pins.bin").write_text("".join(packed(inputs, row[0])+"\n" for row in case.rows))
+    language = "-g2012" if path.suffix == ".sv" else "-g2001"
+    run(work, "iverilog", language, "-s", "tb", "-o", "sim", path.name, "tb.v", timeout=1200)
+    compare(case, run(work, "vvp", "sim", timeout=1800))
+
+
+def verify(work, command, rows, jobs, *, top="ConvEngine", inputs=INPUTS, outputs=OUTPUTS, graph=GRAPH):
+    ports = SimpleNamespace(name=top, inputs=dict(clk=1, **inputs), outputs=outputs)
     case = SimpleNamespace(rows=rows, ports=ports)
 
     def target(kind):
@@ -76,12 +90,12 @@ def verify(work, command, rows, jobs):
             source.write_text(success(invoke(work, command, "--emit", kind, timeout=120)))
             read = yosys_read(kind, "input") if rtl else "read_rtlil input.il"
             collect = "proc; memory_share; memory_collect; opt_clean" if rtl else "write_verilog -noattr raw.v"
-            script = (f"{read}; hierarchy -check -top ConvEngine; design -save original; {collect}; "
+            script = (f"{read}; hierarchy -check -top {top}; design -save original; {collect}; "
                       "check -assert; write_json hierarchy.json; design -load original; "
-                      "synth -top ConvEngine -flatten -noabc; check -assert; scc -expect 0; "
+                      f"synth -top {top} -flatten -noabc; check -assert; scc -expect 0; "
                       "select -assert-none t:$mem*; write_json flat.json; write_verilog -noattr mapped.v")
             run(path, "yosys", "-q", "-p", script, timeout=600)
-            raw = inventory(json.loads((path/"hierarchy.json").read_bytes())["modules"], ports, kind)
+            raw = inventory(json.loads((path/"hierarchy.json").read_bytes())["modules"], ports, kind, graph)
             flat = json.loads((path/"flat.json").read_bytes())["modules"][ports.name]
             check_ports(flat, ports.inputs, ports.outputs)
             cells = {k: c for k, c in flat["cells"].items() if c["type"] != "$scopeinfo"}
