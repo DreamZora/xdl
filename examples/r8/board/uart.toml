@@ -1,0 +1,16 @@
+version = 1
+top = "UartTx"
+source = "../../uart/UartTx.xdl"
+libs = ["../../fifo2/next.xdl"]
+timing = ["../../stage11/uart.xdlt"]
+
+[params]
+DIV = 25
+
+[tests]
+start = "../../stage11/start.jsonl"
+
+[target]
+device = "device.toml"
+primitive = "cells.toml"
+toolchain = "uart-tools.toml"

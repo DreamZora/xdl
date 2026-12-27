@@ -1,0 +1,4 @@
+timing for R8Top {
+    clock sys_clk = 40ns
+    clock io_clk = 80ns
+}

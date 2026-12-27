@@ -1,0 +1,4 @@
+[target]
+device = "device.toml"
+primitive = "cells.toml"
+toolchain = "tools.toml"
