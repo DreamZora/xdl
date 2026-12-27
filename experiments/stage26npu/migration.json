@@ -1,0 +1,29 @@
+{
+  "vectors": "3efcdf28d2e4a1ecc37012a11a8cf790a9119da54d98ac36799861784d6e941e",
+  "legacy": {
+    "compiler": "f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb",
+    "checked": 367500,
+    "fault": {
+      "line": 21,
+      "sample": 1,
+      "pin": "total"
+    }
+  },
+  "imports": {
+    "compiler": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+    "checked": 367500,
+    "fault": {
+      "line": 22,
+      "sample": 1,
+      "pin": "total"
+    }
+  },
+  "modules": [
+    "compute$product$$N5Product",
+    "math$mul$$Mul8"
+  ],
+  "instances_per_definition": [
+    8,
+    1
+  ]
+}

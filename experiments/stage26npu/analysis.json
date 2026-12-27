@@ -1,0 +1,139 @@
+{
+  "experiments": {
+    "default": {
+      "binary": "4c12c3be05aecd73fd7fbc9fc6a87fb8e96be85a33dfa55d5b81d6718d8e3e26",
+      "core": "4e04213d4f4fa1dd815bb8f470100ba9acf02d1b8bda6bffd36cfb6d71e76f6f",
+      "observations": {
+        "capture_errors": 58328,
+        "collisions": 0,
+        "falling_errors": 0,
+        "first": {
+          "actual": 13979,
+          "capture": 56902,
+          "expected": -16851,
+          "issued_to": 7,
+          "next_address": 8
+        },
+        "matched_current_read": 58328,
+        "reads": 58464,
+        "unwritten": 0,
+        "writes": 58464
+      },
+      "returncode": 1,
+      "trace": "7d19c4413ff1e8377b2b2f00d069d07729e3bf045dbfba028eceaf4988861d89"
+    },
+    "explicit": {
+      "binary": "4c12c3be05aecd73fd7fbc9fc6a87fb8e96be85a33dfa55d5b81d6718d8e3e26",
+      "core": "4e04213d4f4fa1dd815bb8f470100ba9acf02d1b8bda6bffd36cfb6d71e76f6f",
+      "observations": {
+        "capture_errors": 58328,
+        "collisions": 0,
+        "falling_errors": 0,
+        "first": {
+          "actual": 13979,
+          "capture": 56902,
+          "expected": -16851,
+          "issued_to": 7,
+          "next_address": 8
+        },
+        "matched_current_read": 58328,
+        "reads": 58464,
+        "unwritten": 0,
+        "writes": 58464
+      },
+      "returncode": 1,
+      "trace": "7d19c4413ff1e8377b2b2f00d069d07729e3bf045dbfba028eceaf4988861d89"
+    },
+    "migration": {
+      "binary": "fc9da1bad59efbb131214bfa975593f0410c3cda785646c7dd478e077e2c7be0",
+      "core": "53fc3da494f0fcc2e9c49ce04ea73cdb9c480c0aa274d9929e4340ae37b17bf7",
+      "observations": {
+        "capture_errors": 0,
+        "collisions": 0,
+        "falling_errors": 0,
+        "first": null,
+        "matched_current_read": 0,
+        "reads": 58464,
+        "unwritten": 0,
+        "writes": 58464
+      },
+      "returncode": 0,
+      "trace": "4af88475c0d0057aa56363be06f7e9c27ec50a194a59fc6d4056a353bec34981"
+    },
+    "original": {
+      "binary": "9bef5edbf1a2defdde5304c49ddd8d39c3c5d34ea4f38c7c6d6d523ee4e01169",
+      "core": "4e04213d4f4fa1dd815bb8f470100ba9acf02d1b8bda6bffd36cfb6d71e76f6f",
+      "returncode": 1,
+      "trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sample": {
+      "binary": "013ea38dad5b54f8052e7c2295c66b5658829ef8a827f15766ddd867401548c0",
+      "core": "53fc3da494f0fcc2e9c49ce04ea73cdb9c480c0aa274d9929e4340ae37b17bf7",
+      "observations": {
+        "capture_errors": 0,
+        "collisions": 0,
+        "falling_errors": 0,
+        "first": null,
+        "matched_current_read": 0,
+        "reads": 58464,
+        "unwritten": 0,
+        "writes": 58464
+      },
+      "returncode": 0,
+      "trace": "8a08b93a2404f58f5da9b8feaff149d778dd31697f7d2b5ee7d7aedc982d9f5b"
+    }
+  },
+  "models": {
+    "fpga": {
+      "output": {
+        "crc": "3d870ff3",
+        "first": null,
+        "mismatches": 0,
+        "reads": 9848,
+        "sha256": "4e155cdf0424bb240a6fd0700cde8c3a8c701dc946b507d60ce7ea313737db90",
+        "writes": 336
+      },
+      "stages": {
+        "dots": 367500,
+        "feedback_mismatches": 0,
+        "final_count": 2100,
+        "final_mismatches": 0,
+        "first_cacc": null,
+        "sums": 367500
+      }
+    },
+    "obs": {
+      "output": {
+        "crc": "532dc722",
+        "first": {
+          "actual": 128,
+          "address": "0x80000005",
+          "expected": 127
+        },
+        "mismatches": 939,
+        "reads": 9848,
+        "sha256": "77b7bf92ef4b078043386d1790550c2c0ba862377184f9112769bb9f76379ecd",
+        "writes": 336
+      },
+      "stages": {
+        "dots": 367500,
+        "feedback_mismatches": 364698,
+        "final_count": 2100,
+        "final_mismatches": 2100,
+        "first_cacc": {
+          "actual": 13979,
+          "expected": -16851,
+          "k": 0,
+          "lane": 0,
+          "signal": "in_op",
+          "tick": 56904,
+          "x": 0,
+          "y": 1
+        },
+        "sums": 367500
+      }
+    }
+  },
+  "ram": "bafe37c2f31ee6ac79296efc8676dd3f944b96efa1e86c66ac7971d83e798f1d",
+  "trace_bin": "4ed828145505542cb46d8efbd1475e9b36f5ac25076e72230101999698a56781"
+}

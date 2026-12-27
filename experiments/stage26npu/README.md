@@ -23,3 +23,15 @@ python3 -m experiments.stage26npu.analyze "$work"
 ```
 
 `original` 复跑旧可执行，`default` 用相同模型重建并记录两个边沿。仅在 `explicit` 中将 RAM 作为显式输入提前送入 Verilator，再以相同顺序在 `sample` 中将读输出锁存改为读时钟上升沿采样。还可另跑 `fpga`。离线脚本识别预期的失败只接受退出 1 且核心日志摘要与历史失败完全一致，其他异常都中止。分析脚本对每份不同的核心日志重算独立参考与总线结果，按实际写入建立 16 行整数记分板，逐个读请求比较下降沿输出及下一上升沿捕获，另核对写和读输入锁存、前三行内部阵列、延后使能及下游实取整行。没记录的阵列位置按接口行为检查。
+
+## 跨库工程
+
+使用同一个 `work`。需要 N5 已提取的 `target/n5/units/dot/vectors.jsonl`，摘要按 [units.json](../n5/units.json) 校验。缺少该向量时，可先在干净 N5 实验环境中从 `fpga.log` 以 `python3 -m experiments.n5.vectors` 重新提取。
+
+```sh
+python3 -m experiments.stage26npu.migration --out "$work/migration" --jobs 4 \
+  --compiler target/p20/default/release/xdl --baseline target/release/xdl
+python3 -m experiments.stage26npu.analyze "$work" --migration
+```
+
+在本地临时目录生成两个逻辑库入口和三个 XDL 源文件。上层显式别名 `P.N5Product`，下一层使用默认名 `mul.Mul8`。以 `--units-only` 只做向量、故障、SV 命名与实例数量检查。完整运行用当前编译器重新生成全部十个 XDL 单元，接入 N5 原有替换边界，并复查同两边沿的 RAM、整个计算流水和实际总线写回。
