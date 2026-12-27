@@ -35,7 +35,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage36d -t .
-python3 -m experiments.stage36d.bitstream "$XDL_ICE_ROOT/share/yosys/ice40/cells_sim.v"
+python3 -m experiments.stage36d.bitstream "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
 
 cargo build --release --locked --bin xdl
 cargo build --release --locked --bin xdl --features experimental-ram-forwarding --target-dir target/forward

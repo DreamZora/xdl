@@ -81,7 +81,7 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 - [10 时序](docs/stage-10.md)用 `python3 -m experiments.stage10 --libs "$libs" --compare`，需指定三角 Liberty、Yosys、ABC、Icarus 和 OpenSTA。XDC 另跑 `python3 -m experiments.stage10.xdc --compare`。核对覆盖缺失、工具诊断和实际裕量。[11 FPGA 布线](docs/stage-11.md)用 `python3 -m experiments.stage11 --check` 离线检查，实跑另需 nextpnr-ice40 与 IceStorm。
 - [工程时序与器件扩展](docs/timing.md#现在能验证什么)用 `python3 -m unittest discover -s experiments/constraints -t .` 和 `python3 -m experiments.targets7 --check` 复核。真实网表用 `python3 -m experiments.stage10.paths --libs "$libs" --compare`。P0～P2 的命令各见实测表，保留漏项、误切、违例、库和模式错配，不将外部探针计作语言支持。
 - [R7 缓存](docs/stage-r7.md)用 `python3 -m experiments.r7.run --quick`，单测用 `python3 -m unittest discover -s experiments/r7 -t .`。另测 `python3 -m experiments.r7.hardware.system --jobs 4`，需 Icarus、Yosys、GNU time。核对写回、失效、MMIO 旁路、错误和 DMA 交接。
-- [R8 双域整机](docs/stage-r8.md)用 `python3 -m experiments.r8 --compiler target/release/xdl`。另建 ORC 可加 `--orc "$jit" --verify`。离线用 `python3 -m unittest discover -s experiments/r8 -t .` 和 `python3 -m experiments.r8.board --check`。分别报告[四路硬件](experiments/r8/hardware/README.md)、[布线与管脚](docs/stage-r8-board.md)和上板证据。
+- [R8 双域整机](docs/stage-r8.md)用 `python3 -m experiments.r8 --compiler target/release/xdl`。另建 ORC 可加 `--orc "$jit" --verify`。离线用 `python3 -m unittest discover -s experiments/r8 -t .` 和 `python3 -m experiments.r8.board --check`。分别报告[四路硬件](experiments/r8/hardware/README.md)、[布线与管脚](docs/stage-r8-board.md)和[器件数字模型证据](docs/stage-34.md#没有板卡时怎样验证)。
 - [R6c 的 DMA 与共享 RAM](experiments/r6c/README.md)用 `python3 -m unittest discover -s experiments/r6c -t .` 复核，构建 release 后用 `python3 -m experiments.r6c --quick` 跑六组固件。改并发或仲裁时另跑 `python3 -m experiments.r6c.concurrent --quick` 与 `python3 -m experiments.r6c.shared --quick`。核对实际落地和响应归属，按每个主机分别统计竞争获准与受阻，保留整机未触发的定向反例。
 - [第二轮候选](docs/stage-round2.md)用 `python3 -m unittest discover -s experiments/round2 -t .` 离线检查。F15 补丁无法直接应用于 8c 之后的源码。请在历史修订复测，[完整对照](experiments/round2/README.md)要区分正式和试验版 ORC，保留已知差异和漏检。
 - [第三轮迁移](docs/stage-round3.md)与[第四轮修改](docs/stage-round4.md)分别用 `python3 -m unittest discover -s experiments/round3 -t .` 和 `python3 -m unittest discover -s experiments/round4 -t .`。先建默认 release，保留完整 Git 历史，用 `python3 -m experiments.round4.build` 在临时目录构建原版 F15，再用 `python3 -m experiments.round4` 及 `python3 -m experiments.round4.repair.score --verify` 复核。保留首次迁移失败，重放和独立作答分别计数。
@@ -176,6 +176,12 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 - **[综合和时序](experiments/stage30d/README.md)** 把原始结构导出与正式映射放在独立进程，比较前核对命令、起止点和工艺角。按 [FIR](docs/stage-30a.md)、[选择器](docs/stage-30b.md)与[工艺映射](docs/stage-30c.md)分别测二态、未知位、深度、面积和负裕量。
 - **数字器件验收** 以具体配置的可执行模型替代实板步骤。按实际单元、模式和连接核对模型，原始工具失败与转换后的结果分别记录。缺模型或未解析黑盒不得计为通过。分别复测 [ECP5 整机](docs/stage-33a.md)和 [HX1K 位流](docs/stage-33b.md)，保留独立引脚预期与故障输入。禁止从数字功能推断电气、启动或跨域时序。
 - **合并复查** 从仓库根执行 `python3 -m experiments.stage34 --jobs 6`。按 Git 跟踪的测试清单运行，跳过和失败均报未完成。工具与器件重建命令见[路线图](docs/roadmap.md#第-29-至-34-阶段执行顺序)。
+
+## 第 35 至 38 阶段的入口
+
+- **[时序](docs/stage-35a.md)** 用 `python3 -m experiments.stage35a --liberty "$XDL_LIBERTY" --compare`，再将首行目录传给 `python3 -m experiments.stage35a.paths "$run_dir" --compare`。同一网表按逻辑端点统计新增和消除的违例。[显式分拍](docs/stage-35b.md)另验首个有效响应、额外状态与排空。
+- **[存储映射](docs/stage-36c.md)** 用 `python3 -m experiments.stage36c --compiler target/release/xdl --jobs 4` 检查四格式。按[36d](docs/stage-36d.md#复跑)将 `experimental-ram-forwarding` 与默认程序分目录构建，比较原始失败、读关闭、未初始化位、来源、实际单元和沿后路径。分别核对 [HX1K 位流](docs/stage-36a.md)与 [ECP5 初值](docs/stage-36b.md)。
+- **[合并复查](docs/stage-38.md#复测入口)** 更换工具或器件模型时重跑[原语探针](docs/stage-37.md)，另用实际编译器摘要核对六份时序和器件报告。未执行的配置和额外适配单列。
 
 ## 如何推进一次修改
 
