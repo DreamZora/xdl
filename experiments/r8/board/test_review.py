@@ -99,3 +99,26 @@ class EarlyMcu(unittest.TestCase):
         del self.d["before_reset_fix"]
         with self.assertRaisesRegex(ValueError, "RAM write inhibition"):
             summarize(self.d, "mcu")
+
+
+class RepairedMcu(unittest.TestCase):
+    def test_current_and_historical(self):
+        result = verify(HERE, "mcu")
+        old = verify(HERE/"before-reset/seed41", "mcu")
+        self.assertFalse(result["before_reset_fix"])
+        self.assertEqual(result["images"], old["images"])
+        self.assertEqual(result["simulation"], old["simulation"])
+        self.assertNotEqual(result["sv_sha256"], old["sv_sha256"])
+        self.assertNotEqual(result["hashes"]["mapped.json"], old["hashes"]["mapped.json"])
+        self.assertEqual(result["clocks"]["sys_clk"]["end"]["registers"][0]["instance"],
+                         "R8Top.machine.cache.d1")
+        self.assertEqual(result["clocks"]["io_clk"]["end"]["registers"][0]["bit"], 7)
+
+    def test_missing_reset_gate(self):
+        for key in ("SharedRam", "R8Top"):
+            with self.subTest(unit=key):
+                data = json.loads(gzip.decompress((HERE/"mcu.json.gz").read_bytes()))
+                memory, = data["mapping"]["definitions"][key]["memories"].values()
+                del memory["write"]["async_assertion"]
+                with self.assertRaisesRegex(ValueError, "RAM write inhibition"):
+                    summarize(data, "mcu")

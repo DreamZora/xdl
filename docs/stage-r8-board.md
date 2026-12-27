@@ -2,6 +2,20 @@
 
 本轮用 ECP5 实现 [R8Top](../examples/r8/R8Top.xdl) 的完整 handoff 配置。**实板验收本轮跳过**。当前没有板卡，后续还要核对板卡版本、供电、复位与管脚接线，并在指定设备上测串口、GPIO、电气状态和重启。以下证据只覆盖工具处理的设计和数字模型。
 
+## 修复版布线结果
+
+[完整报告](../experiments/r8/board/mcu.json)和[可复算证据](../experiments/r8/board/mcu.json.gz)使用种子 41。共享 RAM 和异步 FIFO 的存储写口都按 rst_n 立即抑制。目标综合使用 689c2b94 开头的可执行文件摘要，随后用补全映射元数据的 86616c44 版本重新生成并校验源映射。两版 SV、输入文件和时钟约束相同，按后者的 write.async_assertion 字段与两个写条件逐项核对。这里的摘要标识编译器二进制，完整值见报告。
+
+| 同域路径 | 布局上限预估 | 布线后上限 | 互连 | 最长时间 | 约束下裕量 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 系统 25 MHz | 24.87 MHz | 34.228 MHz | 21,442 ps | 29,216 ps | +10,784 ps |
+| 外设 12.5 MHz | 179.53 MHz | 174.795 MHz | 3,831 ps | 5,721 ps | +74,279 ps |
+
+- 系统路径从 R8Top.machine.cpu.instruction[21] 到 R8Top.machine.cache.d1.word2[4]。对应生成工程 PipeCore32.xdl 第 30 行和 CacheLine.xdl 第 15 行。互连占约 73%。布局时的失败预估在实际布线后转为通过。
+- 外设路径从 R8Top.transmitter.phase[4] 到 R8Top.transmitter.queue.front[7]，对应生成工程 UartTx.xdl 第 13 行和 Fifo2.xdl 第 9 行。系统到外设最大延迟 3,021 ps，反向 1,952 ps，跨域没有签核裕量。
+- 布线使用 13,999/83,640 个 COMB、3,062/83,640 个 FF、514 个 RAMW、7 个 I/O、1 个 CLKDIVF 和 2 个 DCCA。系统域 3,011 个 FF，外设域 51 个。存储映射出 514 个 TRELLIS_DPR16X4，未用 DP16KD 块 RAM。物理网表中有 209,634 个路由开关连接。
+- 封装层和 ECP5 映射后模型各通过 6,715 拍，看门狗高 1 拍，GPIO 高 16 拍后释放，串口完成三帧。请结合[整机验证](../experiments/r8/hardware/README.md)检查固件路径。时序为静态分析，回放使用无延迟逻辑模型。
+
 ## 板级边界
 
 [预登记](../experiments/r8/board/protocol.md)采用 [ULX3S v2.x 和 v3.0.x 管脚表](https://github.com/emard/ulx3s/blob/master/doc/constraints/ulx3s_v20.lpf)，目标模型为 LFE5U-85F-6CABGA381。9a [目标选择](../examples/r8/board/target.toml)锁住器件数据库、[原语包](../examples/r8/board/cells.toml)和工具。20 个 XDL 定义、23 个实例含顶层。CODE 和 DATA 各 1 KiB，无调试扫描。生成器、固件和板级测试的输入摘要一起核对。
@@ -47,7 +61,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/r8/board -t .
-python3 -m experiments.r8.board --case uart --check
+python3 -m experiments.r8.board --check
 python3 -m experiments.r8.board --case mcu --check experiments/r8/board/before-reset/seed41
 python3 -m experiments.r8.board --case mcu --seed 67 --check experiments/r8/board/before-reset/seed67
 ```

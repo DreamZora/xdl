@@ -1,0 +1,242 @@
+{
+  "before_reset_fix": false,
+  "case": "mcu",
+  "clocks": {
+    "io_clk": {
+      "clock_hz": 12500000,
+      "delay_ps": 5721,
+      "end": {
+        "bel": "X5/Y44/SLICEB.FF0",
+        "registers": [
+          {
+            "bit": 7,
+            "file": "Fifo2.xdl",
+            "instance": "R8Top.transmitter.queue",
+            "line": 9,
+            "signal": "front",
+            "sv_line": 2650
+          }
+        ]
+      },
+      "fmax_mhz": 174.795,
+      "placed_mhz": 179.53,
+      "placed_status": "PASS",
+      "registers": 51,
+      "route_status": "PASS",
+      "slack_ps": 74279,
+      "start": {
+        "bel": "X2/Y43/SLICEB.FF1",
+        "registers": [
+          {
+            "bit": 4,
+            "file": "UartTx.xdl",
+            "instance": "R8Top.transmitter",
+            "line": 13,
+            "signal": "phase",
+            "sv_line": 2685
+          }
+        ]
+      },
+      "wire_ps": 3831
+    },
+    "sys_clk": {
+      "clock_hz": 25000000,
+      "delay_ps": 29216,
+      "end": {
+        "bel": "X38/Y43/SLICEB.FF1",
+        "registers": [
+          {
+            "bit": 4,
+            "file": "CacheLine.xdl",
+            "instance": "R8Top.machine.cache.d1",
+            "line": 15,
+            "signal": "word2",
+            "sv_line": 601
+          }
+        ]
+      },
+      "fmax_mhz": 34.228,
+      "placed_mhz": 24.87,
+      "placed_status": "FAIL",
+      "registers": 3011,
+      "route_status": "PASS",
+      "slack_ps": 10784,
+      "start": {
+        "bel": "X10/Y20/SLICED.FF0",
+        "registers": [
+          {
+            "bit": 21,
+            "file": "PipeCore32.xdl",
+            "instance": "R8Top.machine.cpu",
+            "line": 30,
+            "signal": "instruction",
+            "sv_line": 418
+          }
+        ]
+      },
+      "wire_ps": 21442
+    }
+  },
+  "definitions": 20,
+  "evidence_sha256": "7ffe30fa438ee1c74a8833e63fec5d273f845e59f86f091f3c06035edba65e06",
+  "hashes": {
+    "device.cfg": "32a298b7da93c28434fbe470c8e990de05b6747df46d2a64bad1b4e298076715",
+    "mapped.json": "a3617380334cc6f559750c664b414667b7dc3fbb79a3a6a7853649b9d75b3b35",
+    "physical.json": "c5ed7b6031c422bf857f0ef942b1c4a3bff49b3b0c23d641d746e6f562eede3c",
+    "report.json": "84c8cf1d587df646a6928834e1541818847669804fa0fd04c67520ba9aa7ea68"
+  },
+  "images": {
+    "CODE": "13c795638c06f5c97da7590f86a3b1a9b0c7f622d60253511840219ab9fac2b9",
+    "DATA": "b0b5cd8d3fc6d45834a3adcfc3edf9389aee65891c49b90da23d7b14fbb8ea50"
+  },
+  "instances": 23,
+  "io": {
+    "done": "B2",
+    "fault": "C2",
+    "gpio": "B11",
+    "rst_n": "D6",
+    "sys_clk": "G2",
+    "uart_tx": "L4",
+    "wd_reset": "C1"
+  },
+  "mapped": {
+    "$scopeinfo": 23,
+    "CCU2C": 353,
+    "CLKDIVF": 1,
+    "L6MUX21": 922,
+    "LUT4": 10075,
+    "PFUMX": 2390,
+    "TRELLIS_DPR16X4": 514,
+    "TRELLIS_FF": 3062,
+    "TRELLIS_IO": 1
+  },
+  "resources": {
+    "CLKDIVF": {
+      "available": 4,
+      "used": 1
+    },
+    "DCCA": {
+      "available": 56,
+      "used": 2
+    },
+    "DP16KD": {
+      "available": 208,
+      "used": 0
+    },
+    "MULT18X18D": {
+      "available": 156,
+      "used": 0
+    },
+    "TRELLIS_COMB": {
+      "available": 83640,
+      "used": 13999
+    },
+    "TRELLIS_FF": {
+      "available": 83640,
+      "used": 3062
+    },
+    "TRELLIS_IO": {
+      "available": 365,
+      "used": 7
+    },
+    "TRELLIS_RAMW": {
+      "available": 10455,
+      "used": 514
+    }
+  },
+  "routing_switches": 209634,
+  "simulation": {
+    "bidir": "BIDIR 7",
+    "firmware": "R8 52380a 6715 1 16",
+    "mapped": "R8 52380a 6715 1 16"
+  },
+  "sv_sha256": "75c2ae587dbf91a6c1d8fbf20aa8b558c45ec6ad52770d69568dbbc958013261",
+  "target": {
+    "device": "ulx3s-85f",
+    "primitive": "ecp5-cells",
+    "toolchain": "ecp5-board"
+  },
+  "tools": {
+    "compiler": "689c2b9407713b763f5f4afa42015790eb3a85eb5f642586f13328cb351b141b",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "map_compiler": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+    "nextpnr": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.9-3)",
+    "pnr": [
+      "nextpnr-ecp5",
+      "--85k",
+      "--package",
+      "CABGA381",
+      "--speed",
+      "6",
+      "--seed",
+      "41",
+      "--router",
+      "router1",
+      "--placer",
+      "heap",
+      "--lpf",
+      "board.lpf",
+      "--json",
+      "mapped.json",
+      "--report",
+      "report.json",
+      "--write",
+      "physical.json",
+      "--textcfg",
+      "device.cfg"
+    ],
+    "programs": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ecp5": "e04cb2d706765056c177e624f3acf4ca55d987faef6e3b81ce00c0eb302b5aed",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "synth": "read_verilog -sv design.sv board.sv; synth_ecp5 -top board -json mapped.json; check -assert",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "uart_baseline": null,
+  "unconstrained_io": [
+    "rst_n",
+    "gpio_i",
+    "uart_tx",
+    "gpio_o",
+    "gpio_oe",
+    "done",
+    "fault",
+    "wd_reset"
+  ],
+  "unmargined_paths": [
+    {
+      "delay_ps": 5113,
+      "end": "posedge $glbnet$io_clk",
+      "start": "<async>"
+    },
+    {
+      "delay_ps": 10243,
+      "end": "posedge $glbnet$sys_clk$TRELLIS_IO_IN",
+      "start": "<async>"
+    },
+    {
+      "delay_ps": 2374,
+      "end": "<async>",
+      "start": "posedge $glbnet$io_clk"
+    },
+    {
+      "delay_ps": 1952,
+      "end": "posedge $glbnet$sys_clk$TRELLIS_IO_IN",
+      "start": "posedge $glbnet$io_clk"
+    },
+    {
+      "delay_ps": 4674,
+      "end": "<async>",
+      "start": "posedge $glbnet$sys_clk$TRELLIS_IO_IN"
+    },
+    {
+      "delay_ps": 3021,
+      "end": "posedge $glbnet$io_clk",
+      "start": "posedge $glbnet$sys_clk$TRELLIS_IO_IN"
+    }
+  ],
+  "warnings": []
+}
