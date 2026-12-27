@@ -1,6 +1,6 @@
 # 第三阶段验收记录 · RAM、有限队列与跨时钟交付
 
-**Python 原型已完成。** Rust 迁移进度见 [8b 存储验收](stage-8b.md)。 [实施计划](studies/README.md#推荐实施次序和验收)要求按真实握手验收，并检查综合后的存储结构。本轮在 `next` 上增加存储端口与两种跨域协议。[同步 FIFO](../examples/storage/fifo.xdl)直接用普通寄存器方程和 RAM 写成，深度取实际容量。跨域原语把时钟、复位和握手两端保留在硬件 IR 中。
+**Python 原型已完成。** Rust 迁移进度见 [8b 存储验收](stage-8b.md)与 [8c 多钟通道验收](stage-8c.md)。[实施计划](studies/README.md#推荐实施次序和验收)要求按真实握手验收，并检查综合后的存储结构。本轮在 `next` 上增加存储端口与两种跨域协议。[同步 FIFO](../examples/storage/fifo.xdl)直接用普通寄存器方程和 RAM 写成，深度取实际容量。跨域原语把时钟、复位和握手两端保留在硬件 IR 中。
 
 | 需求 | 可运行示例 | 接口保证 |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ port value = read_now(table, addr)
 - 每个实例从镜像取得自己的初值。无镜像 RAM 上电未知，显式全零镜像上电全已知。复位阻止写入、清同步读结果、保留数组。组合读仍取当前地址。支持单上升沿或单下降沿、同步复位或无复位。无复位使用 `domain d = falling(clk) reset none`、数据口标 `@d`、主体写 `sync d`。双沿或异步复位下声明存储报 `E_RAM`。
 - 观察未知位用 `--events --known-bits`。上例首个 `after` 是 `{"q":{"known":255,"value":10}}`。`known` 的 1 表示已知，未知位置的 `value` 固定填零。`expect` 仍用整口数值或 `null`，后者表示至少一位未知。`--sim` 需要首拍同步复位并拒绝可见未知位。含存储的设计显式选 ORC 会收到 `E_TARGET`。
 
-[8b 验收](stage-8b.md)记录缓存、层次仿真、四种输出和容量边界。第三阶段原始实验使用 Python，跨域通道的 Rust 迁移另列 8c。
+[8b 验收](stage-8b.md)记录缓存、层次仿真、四种输出和容量边界。第三阶段原始实验使用 Python。Rust 已支持下文的事件桥、异步 FIFO 和多时钟层次，见 [8c 复测](stage-8c.md#复测结果)。
 
 ## RAM 端口与冲突
 
@@ -89,6 +89,8 @@ drive q = result
 这个例子中读写地址始终相同。只检查沿后队首会漏掉实际交付错误。[独立队列模型](../experiments/syntax/check_fifo.py)用 Python `deque` 按容量接收和交付，不复用 RTL 指针算法。测试包括空读、满后阻塞 16 拍、持续尝试溢出、连续同时出入超过四倍深度、随机反压、中途复位及排空。
 
 ## 两个时钟如何交付
+
+Rust 可直接编译原事件桥和异步 FIFO 示例。用 `--events` 指定所有时钟电平，必要时加 `--known-bits`。同一行内的多个有效沿都读取本次更新前的值。隐式单沿与 ORC 路径报 `E_TARGET`。[Relay](../examples/stage8c/Relay.xdl) 展示如何让生产者、队列与消费者共享顶层各自域的复位释放链。完整命令见[多时钟复测](../experiments/stage8c/README.md)。
 
 通道写在具名域声明之后、各 `sync` 块之前。下例摘自[异步 FIFO](../examples/storage/async_fifo.xdl)。两个端点各写一次，`send` 与 `accept` 放在本域局部绑定和存储写端口之后、`next` 和 `drive` 之前。
 
