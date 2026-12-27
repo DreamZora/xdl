@@ -183,6 +183,12 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 - **[存储映射](docs/stage-36c.md)** 用 `python3 -m experiments.stage36c --compiler target/release/xdl --jobs 4` 检查四格式。按[36d](docs/stage-36d.md#复跑)将 `experimental-ram-forwarding` 与默认程序分目录构建，比较原始失败、读关闭、未初始化位、来源、实际单元和沿后路径。分别核对 [HX1K 位流](docs/stage-36a.md)与 [ECP5 初值](docs/stage-36b.md)。
 - **[合并复查](docs/stage-38.md#复测入口)** 更换工具或器件模型时重跑[原语探针](docs/stage-37.md)，另用实际编译器摘要核对六份时序和器件报告。未执行的配置和额外适配单列。
 
+## 第 39、40 阶段的入口
+
+- **[同步读口](docs/stage-39a.md)** 默认、双 RTL 和 `experimental-rtlil-forwarding` 字级试验分别构建。字级试验用 `python3 -m experiments.stage8b.hardware --compiler target/word/release/xdl --rtlil-forwarding`。另验[四态控制](docs/stage-39four.md)、[器件与下游路径](docs/stage-39b.md)、[保留工程](docs/stage-39hold.md)和[迭代代价](docs/stage-39cost.md)。
+- **[调用者](docs/stage-40b.md)** 用 `python3 -m experiments.stage40b.project --radix 8x9 --full --out target/dispatch2` 生成两拍工程，三拍改用 `--radix 8` 和新目录。分开核对可见与交付。[核心时序](docs/stage-40a.md)不能代表带反压的完整路径。
+- **[联合验收](docs/stage-40.md#从仓库根复测)** 用 `python3 -m experiments.stage40.verify --help` 查看四种构建与五份报告的输入。另从干净检出运行 `python3 -m experiments.stage34 --jobs 6`。覆盖缺项保留为未测。
+
 ## 如何推进一次修改
 
 1. **把任务缩小到可验证的行为。** 给出最小输入、参数、期望输出或错误，以及判断成功的办法。修复缺陷时先复现。并行工作按独立用例或文件分工，共享接口和期望值的变更要说明依据。
