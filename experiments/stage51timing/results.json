@@ -1,0 +1,229 @@
+{
+  "cases": {
+    "smul/gates/dsp": {
+      "hashes": {
+        "dut.il": "428cdadfa912e25d7f4836ac12631720af9257d8ecc4a57411dceb83a799d3eb",
+        "expected.hex": "d8ae7a1b08403364acdb3058236c316b9298dacdb8ed292079dec8e19a955281",
+        "report.json": "3b75e6a321f769635cfff00e49dc3e82d30ca719229c4fb069c3f622603e00af",
+        "test.asc": "1c0c1cf1b684bb0b19145b6e1c5885c7f41556ca16754f1d8621e6a1e6ed4073"
+      },
+      "mapped": {
+        "SB_DFFSR": 32,
+        "SB_LUT4": 147
+      },
+      "replay": 65536,
+      "timing": {
+        "achieved_mhz": 30.39052,
+        "delay_ps": 32905,
+        "end": "p_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+        "input_registers": 16,
+        "output_registers": 16,
+        "slack_ps": -12905,
+        "start": "x_SB_DFFSR_Q_4_DFFLC",
+        "status": "fail",
+        "timed_output_registers": 16,
+        "timed_pins": 57
+      },
+      "unconstrained_io": [
+        "rst",
+        "a",
+        "b",
+        "result"
+      ],
+      "used": {
+        "ICESTORM_LC": 165,
+        "SB_GB": 2,
+        "SB_IO": 34
+      }
+    },
+    "smul/rtlil/dsp": {
+      "hashes": {
+        "dut.il": "b262a91a3accad03430dccc673f5f2df0e349c05eb2d247e5a66eb30757810c9",
+        "expected.hex": "d8ae7a1b08403364acdb3058236c316b9298dacdb8ed292079dec8e19a955281",
+        "report.json": "f7021c1a41f7a0261e3eaae908d7286a223afa755e46694576d6e10ee96c3f43",
+        "test.asc": "0fb9127458ea74d31f66e412a084815c8f11a9e6a73f7b64743517451e9caee8"
+      },
+      "mapped": {
+        "SB_DFFSR": 32,
+        "SB_MAC16": 1
+      },
+      "replay": 65536,
+      "timing": {
+        "input_registers": 16,
+        "output_registers": 16,
+        "status": "uncovered",
+        "timed_output_registers": 0,
+        "timed_pins": 0
+      },
+      "unconstrained_io": [
+        "rst",
+        "a",
+        "b",
+        "result"
+      ],
+      "used": {
+        "ICESTORM_DSP": 1,
+        "ICESTORM_LC": 33,
+        "SB_GB": 2,
+        "SB_IO": 34
+      }
+    },
+    "smul/rtlil/soft": {
+      "hashes": {
+        "dut.il": "b262a91a3accad03430dccc673f5f2df0e349c05eb2d247e5a66eb30757810c9",
+        "expected.hex": "d8ae7a1b08403364acdb3058236c316b9298dacdb8ed292079dec8e19a955281",
+        "report.json": "5a164296de6b587c20f98a72becf17487bf91941851da96eca170137a1cb0296",
+        "test.asc": "ccd6f05d0da7526cb7837a12a49022db9be5f37e13fa804f63e9cc5009b2979c"
+      },
+      "mapped": {
+        "SB_CARRY": 10,
+        "SB_DFFSR": 32,
+        "SB_LUT4": 166
+      },
+      "replay": 65536,
+      "timing": {
+        "achieved_mhz": 39.00917,
+        "delay_ps": 25635,
+        "end": "p_SB_DFFSR_Q_11_D_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_9_LC",
+        "input_registers": 16,
+        "output_registers": 16,
+        "slack_ps": -5635,
+        "start": "x_SB_DFFSR_Q_1_DFFLC",
+        "status": "fail",
+        "timed_output_registers": 16,
+        "timed_pins": 49
+      },
+      "unconstrained_io": [
+        "rst",
+        "a",
+        "b",
+        "result"
+      ],
+      "used": {
+        "ICESTORM_LC": 184,
+        "SB_GB": 2,
+        "SB_IO": 34
+      }
+    },
+    "umul/gates/dsp": {
+      "hashes": {
+        "dut.il": "966d3a1cd53549092971a2e9c5baaa27c614bc47bc10ec6caa1393ea0a740fdb",
+        "expected.hex": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0",
+        "report.json": "996c0372f9744167c8671875f05017a9251200eb220a8c30d25e538198137e37",
+        "test.asc": "98d2159d51abda499903d065b866a336616fcaad8507ffff70ca0edc7711e3d1"
+      },
+      "mapped": {
+        "SB_DFFSR": 32,
+        "SB_LUT4": 147
+      },
+      "replay": 65536,
+      "timing": {
+        "achieved_mhz": 28.57306,
+        "delay_ps": 34998,
+        "end": "p_SB_DFFSR_Q_D_SB_LUT4_O_13_LC",
+        "input_registers": 16,
+        "output_registers": 16,
+        "slack_ps": -14998,
+        "start": "y_SB_DFFSR_Q_6_DFFLC",
+        "status": "fail",
+        "timed_output_registers": 16,
+        "timed_pins": 56
+      },
+      "unconstrained_io": [
+        "rst",
+        "a",
+        "b",
+        "result"
+      ],
+      "used": {
+        "ICESTORM_LC": 165,
+        "SB_GB": 2,
+        "SB_IO": 34
+      }
+    },
+    "umul/rtlil/dsp": {
+      "hashes": {
+        "dut.il": "2a6a61c6a9d4d9d27b79ba236afa2122479806c671a341dabc3954a3b58fa150",
+        "expected.hex": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0",
+        "report.json": "d6c385edec7dc0cdaa88fe3a71a8505998afc9b7e5c81b8377cc9a47dccdbc6f",
+        "test.asc": "8e455679af851add88479d923d145ccb82082449659e0cd6c83ebe72aaa8f6df"
+      },
+      "mapped": {
+        "SB_DFFSR": 32,
+        "SB_MAC16": 1
+      },
+      "replay": 65536,
+      "timing": {
+        "input_registers": 16,
+        "output_registers": 16,
+        "status": "uncovered",
+        "timed_output_registers": 0,
+        "timed_pins": 0
+      },
+      "unconstrained_io": [
+        "rst",
+        "a",
+        "b",
+        "result"
+      ],
+      "used": {
+        "ICESTORM_DSP": 1,
+        "ICESTORM_LC": 34,
+        "SB_GB": 2,
+        "SB_IO": 34
+      }
+    },
+    "umul/rtlil/soft": {
+      "hashes": {
+        "dut.il": "2a6a61c6a9d4d9d27b79ba236afa2122479806c671a341dabc3954a3b58fa150",
+        "expected.hex": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0",
+        "report.json": "40ae2d87d3c2aa3decf92fcc9d7db6bc0572803fc749778955b49396596714ed",
+        "test.asc": "d3258a789b257128d86bff2e584fc9d390c507073ad7cab67e602974b61a067a"
+      },
+      "mapped": {
+        "SB_CARRY": 10,
+        "SB_DFFSR": 32,
+        "SB_LUT4": 143
+      },
+      "replay": 65536,
+      "timing": {
+        "achieved_mhz": 42.31013,
+        "delay_ps": 23635,
+        "end": "p_SB_DFFSR_Q_11_D_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_9_LC",
+        "input_registers": 16,
+        "output_registers": 16,
+        "slack_ps": -3635,
+        "start": "y_SB_DFFSR_Q_3_DFFLC",
+        "status": "fail",
+        "timed_output_registers": 16,
+        "timed_pins": 48
+      },
+      "unconstrained_io": [
+        "rst",
+        "a",
+        "b",
+        "result"
+      ],
+      "used": {
+        "ICESTORM_LC": 161,
+        "SB_GB": 2,
+        "SB_IO": 34
+      }
+    }
+  },
+  "device": "UP5K-SG48",
+  "seed": 41,
+  "target_mhz": 50,
+  "tools": {
+    "bench": "3602a8bf94273e2a1d868820368ab00190c3c8b436f8b9ecf6eb99fc1386502c",
+    "chipdb": "ef3d16940fad12cb3eb5104adf2fde4d2a3e43039b954e300689dfad9c2146f2",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+    "source": "ed2aa4ae3d18124678695bf72f220e1c4ab3b755f81dabc92fecfab9758590d2",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "xdl": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  }
+}
