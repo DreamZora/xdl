@@ -1,0 +1,1323 @@
+{
+  "cases": {
+    "LineTap": {
+      "faults": {
+        "boundary": {
+          "hardware": {
+            "gates": {
+              "mapped": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ],
+              "raw": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ]
+            },
+            "rtlil": {
+              "mapped": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ],
+              "raw": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ]
+            },
+            "sv": {
+              "mapped": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ],
+              "raw": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ]
+            },
+            "v": {
+              "mapped": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ],
+              "raw": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ]
+            }
+          },
+          "interpreter": [
+            5,
+            "after",
+            "hit",
+            "1",
+            "0"
+          ]
+        },
+        "mask": {
+          "hardware": {
+            "gates": {
+              "mapped": [
+                4,
+                "after",
+                "previous",
+                "x0x0x1x1",
+                "10101101"
+              ],
+              "raw": [
+                4,
+                "after",
+                "previous",
+                "x0x0x1x1",
+                "10101101"
+              ]
+            },
+            "rtlil": {
+              "mapped": [
+                4,
+                "after",
+                "previous",
+                "x0x0x1x1",
+                "10101101"
+              ],
+              "raw": [
+                4,
+                "after",
+                "previous",
+                "x0x0x1x1",
+                "10101101"
+              ]
+            },
+            "sv": {
+              "mapped": [
+                4,
+                "after",
+                "previous",
+                "x0x0x1x1",
+                "10101101"
+              ],
+              "raw": [
+                4,
+                "after",
+                "previous",
+                "x0x0x1x1",
+                "10101101"
+              ]
+            },
+            "v": {
+              "mapped": [
+                4,
+                "after",
+                "previous",
+                "x0x0x1x1",
+                "10101101"
+              ],
+              "raw": [
+                4,
+                "after",
+                "previous",
+                "x0x0x1x1",
+                "10101101"
+              ]
+            }
+          },
+          "interpreter": [
+            4,
+            "after",
+            "previous",
+            "x0x0x1x1",
+            "10101101"
+          ]
+        },
+        "policy": {
+          "hardware": {
+            "gates": {
+              "mapped": [
+                3,
+                "after",
+                "previous",
+                "xxxxxxxx",
+                "x0x0x1x1"
+              ],
+              "raw": [
+                3,
+                "after",
+                "previous",
+                "xxxxxxxx",
+                "x0x0x1x1"
+              ]
+            },
+            "rtlil": {
+              "mapped": [
+                3,
+                "after",
+                "previous",
+                "xxxxxxxx",
+                "x0x0x1x1"
+              ],
+              "raw": [
+                3,
+                "after",
+                "previous",
+                "xxxxxxxx",
+                "x0x0x1x1"
+              ]
+            },
+            "sv": {
+              "mapped": [
+                3,
+                "after",
+                "previous",
+                "xxxxxxxx",
+                "x0x0x1x1"
+              ],
+              "raw": [
+                3,
+                "after",
+                "previous",
+                "xxxxxxxx",
+                "x0x0x1x1"
+              ]
+            },
+            "v": {
+              "mapped": [
+                3,
+                "after",
+                "previous",
+                "xxxxxxxx",
+                "x0x0x1x1"
+              ],
+              "raw": [
+                3,
+                "after",
+                "previous",
+                "xxxxxxxx",
+                "x0x0x1x1"
+              ]
+            }
+          },
+          "interpreter": [
+            3,
+            "after",
+            "previous",
+            "xxxxxxxx",
+            "x0x0x1x1"
+          ]
+        }
+      },
+      "first": {
+        "build": {
+          "outputs": {
+            "gates": {
+              "lines": 2989,
+              "sha256": "99d721153582ecfd638c3d9158b59a742aac8faaaaf2bb9da562750f395ceadb"
+            },
+            "rtlil": {
+              "lines": 569,
+              "sha256": "f50eca0a89f341a0b55e7ff66a1e9116457f18202f266e030c09ca15d3881f30"
+            },
+            "sv": {
+              "lines": 114,
+              "sha256": "d926f7ac851332261d64517fae8feaf780a340a437411cd1ae36ea9fc8842fc6"
+            },
+            "v": {
+              "lines": 118,
+              "sha256": "4247871509b03993c1c54e19b60e2dd09a9f3b8c25ec850577b6fc55d6c8f5c8"
+            }
+          },
+          "paths": {
+            "LineTap": "LineTap",
+            "LineTap.col": "std$memory$$XBankSplit$L$5$H$2",
+            "LineTap.edge": "std$memory$$XMaskedReadOld$W$8$D$2",
+            "LineTap.line": "std$memory$$XMaskedReadOld$W$8$D$5"
+          },
+          "sources": {
+            "LineTap.xdl": "2e96d8170d21a3420b90dce4217152ce18583ed0781bef158986d5e1b5e188c7",
+            "stdlib/std/XBankSplit.xdl": "6ed6f567ac6aee805b4d4f78ab0a5b90fd9387800d625df46d8de74f6d5fc3c7",
+            "stdlib/std/XMaskedReadNew.xdl": "3724652b0aab866ad387f92901e379421eda58c99c6195015b211bdd6fdebd8d",
+            "stdlib/std/XMaskedReadOld.xdl": "956735ce7267da84faa6ecccdf1764889fe73dd538d1711d76b55ff27f4014f0",
+            "stdlib/std/memory.xdl": "56bc2b5b42fcca9558fd296443b1c4775f51d9b60e4e1f1b7c6b2e7014587790"
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "combinational": 175,
+              "depth": 11,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [],
+              "read_and_selector_bits": 18,
+              "storage_flops": 56
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "combinational": 162,
+              "depth": 14,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 2,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                },
+                {
+                  "depth": 5,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 18,
+              "storage_flops": 0
+            }
+          },
+          "sv": {
+            "mapped": {
+              "combinational": 162,
+              "depth": 14,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 2,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                },
+                {
+                  "depth": 5,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 18,
+              "storage_flops": 0
+            }
+          },
+          "v": {
+            "mapped": {
+              "combinational": 162,
+              "depth": 14,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 2,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                },
+                {
+                  "depth": 5,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 18,
+              "storage_flops": 0
+            }
+          }
+        },
+        "simulation": {
+          "events": 3188,
+          "implicit": "LineTap.xdl:8:23: E_UNINITIALIZED: sample 2: unknown bits on output previous, use --events to observe uninitialized data (end column 31)",
+          "orc": "stdlib/std/XMaskedReadOld.xdl:10:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)"
+        }
+      },
+      "inline": {
+        "build": {
+          "outputs": {
+            "gates": {
+              "lines": 2884,
+              "sha256": "451231dc4934debfb52f7d091779cac1dfaf66f6a807d827013393e4d7e535ca"
+            },
+            "rtlil": {
+              "lines": 464,
+              "sha256": "d705ab5ec8dbcebef79e596dd73ca81785fe02a109ea06b630835f2e4f28f81c"
+            },
+            "sv": {
+              "lines": 68,
+              "sha256": "a58281568abbdbffcc932284cae3b186e85b6b4fdd381b9b2ae925efece91e42"
+            },
+            "v": {
+              "lines": 73,
+              "sha256": "203cb90f3c71735a105eabe4cd1a8499ddc98b3d56c476ce2840567018a560b2"
+            }
+          },
+          "paths": {
+            "LineTap": "LineTap"
+          },
+          "sources": {
+            "LineTap.xdl": "6ef81ae02d68c17021efcb6bdb988936c38fbb341c16110f5ce683ea3f59295b"
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "combinational": 175,
+              "depth": 11,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [],
+              "read_and_selector_bits": 18,
+              "storage_flops": 56
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "combinational": 162,
+              "depth": 14,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 2,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                },
+                {
+                  "depth": 5,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 18,
+              "storage_flops": 0
+            }
+          },
+          "sv": {
+            "mapped": {
+              "combinational": 162,
+              "depth": 14,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 2,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                },
+                {
+                  "depth": 5,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 18,
+              "storage_flops": 0
+            }
+          },
+          "v": {
+            "mapped": {
+              "combinational": 162,
+              "depth": 14,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 2,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                },
+                {
+                  "depth": 5,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 18,
+              "storage_flops": 0
+            }
+          }
+        },
+        "simulation": {
+          "events": 3188,
+          "implicit": "LineTap.xdl:4:23: E_UNINITIALIZED: sample 2: unknown bits on output previous, use --events to observe uninitialized data (end column 31)",
+          "orc": "LineTap.xdl:9:13: E_TARGET: LLVM ORC does not support memory line. Use the interpreter (end column 17)"
+        }
+      },
+      "inputs": {
+        "collisions": 744,
+        "held": 523,
+        "invalid_read": 72,
+        "invalid_write": 35,
+        "partial": 3,
+        "partial_collisions": 731,
+        "reset": 9,
+        "samples": 1594,
+        "sha256": "e3c025c54e416e78dfced37a32a5a0465b1aa98def0054201cc123c74025c31c",
+        "unknown": 10,
+        "updates": 744,
+        "write_while_held": 0
+      },
+      "invalid": {
+        "depth": "stdlib/std/XMaskedReadOld.xdl:10:34: E_RAM: invalid memory size 0 words of 8 bits in std$memory$$XMaskedReadOld {\"D\": 5, \"W\": 8} in instance LineTap.line called from LineTap.xdl:14:14 (end column 35)",
+        "extra_read": "stdlib/std/XMaskedReadOld.xdl:12:21: E_RAM: duplicate read port for cells in std$memory$$XMaskedReadOld {\"D\": 5, \"W\": 8} in instance LineTap.line called from LineTap.xdl:14:14 (end column 29)",
+        "extra_write": "stdlib/std/XMaskedReadOld.xdl:13:15: E_RAM: duplicate write port for cells in std$memory$$XMaskedReadOld {\"D\": 5, \"W\": 8} in instance LineTap.line called from LineTap.xdl:14:14 (end column 20)",
+        "unbound": "LineTap.xdl:1:8: E_IMPORT: unbound library std.memory. Supply --library std.memory=FILE (end column 18)",
+        "width": "stdlib/std/XMaskedReadOld.xdl:12:39: E_TYPE: expected Uint(8), got Bit in std$memory$$XMaskedReadOld {\"D\": 5, \"W\": 8} in instance LineTap.line called from LineTap.xdl:14:14 (end column 41)",
+        "zero_bank": "stdlib/std/XBankSplit.xdl:3:19: E_PARAM: expected positive L, got 0 (default 4) in std$memory$$XBankSplit {} at LineTap.col (LineTap.xdl:13:14) (end column 20)"
+      },
+      "library": {
+        "build": {
+          "outputs": {
+            "gates": {
+              "lines": 3163,
+              "sha256": "c4cba76b2fed98651ed5d566d020d7c0e572aabf6d27e10058500588c756ea45"
+            },
+            "rtlil": {
+              "lines": 657,
+              "sha256": "f3ad106a9cc9413e88e7182638d0421afaf61e5867d212763658413c2fcaef1d"
+            },
+            "sv": {
+              "lines": 117,
+              "sha256": "6c5355c1bfb162175838a1bf364fea96052f2a8240ff40551eb1f33ba874fe9a"
+            },
+            "v": {
+              "lines": 124,
+              "sha256": "6423a718f3fc5bbff4125facfb12f160a358aa4b0ffa73dd94c5e40d920b0a47"
+            }
+          },
+          "paths": {
+            "LineTap": "LineTap",
+            "LineTap.col": "std$memory$$XBankSplit$L$5$H$2",
+            "LineTap.edge": "std$memory$$XMaskedReadOld$W$8$D$2",
+            "LineTap.line": "std$memory$$XMaskedReadOld$W$8$D$5"
+          },
+          "sources": {
+            "LineTap.xdl": "2e96d8170d21a3420b90dce4217152ce18583ed0781bef158986d5e1b5e188c7",
+            "stdlib/std/XBankSplit.xdl": "97d4d9b693cebdb0841971cfb68b47e91e3b5882bc18191582ae6aab96e031d7",
+            "stdlib/std/XMaskedReadNew.xdl": "3724652b0aab866ad387f92901e379421eda58c99c6195015b211bdd6fdebd8d",
+            "stdlib/std/XMaskedReadOld.xdl": "956735ce7267da84faa6ecccdf1764889fe73dd538d1711d76b55ff27f4014f0",
+            "stdlib/std/memory.xdl": "56bc2b5b42fcca9558fd296443b1c4775f51d9b60e4e1f1b7c6b2e7014587790"
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "combinational": 175,
+              "depth": 11,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [],
+              "read_and_selector_bits": 18,
+              "storage_flops": 56
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "combinational": 158,
+              "depth": 11,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 2,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                },
+                {
+                  "depth": 5,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 18,
+              "storage_flops": 0
+            }
+          },
+          "sv": {
+            "mapped": {
+              "combinational": 158,
+              "depth": 11,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 2,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                },
+                {
+                  "depth": 5,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 18,
+              "storage_flops": 0
+            }
+          },
+          "v": {
+            "mapped": {
+              "combinational": 158,
+              "depth": 11,
+              "flops": 74
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 2,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                },
+                {
+                  "depth": 5,
+                  "enables": 8,
+                  "reads": 1,
+                  "width": 8,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 18,
+              "storage_flops": 0
+            }
+          }
+        },
+        "simulation": {
+          "events": 3188,
+          "implicit": "LineTap.xdl:8:23: E_UNINITIALIZED: sample 2: unknown bits on output previous, use --events to observe uninitialized data (end column 31)",
+          "orc": "stdlib/std/XMaskedReadOld.xdl:10:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)"
+        }
+      }
+    },
+    "RouteLookup": {
+      "faults": {
+        "boundary": {
+          "hardware": {
+            "gates": {
+              "mapped": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ],
+              "raw": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ]
+            },
+            "rtlil": {
+              "mapped": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ],
+              "raw": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ]
+            },
+            "sv": {
+              "mapped": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ],
+              "raw": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ]
+            },
+            "v": {
+              "mapped": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ],
+              "raw": [
+                5,
+                "after",
+                "hit",
+                "1",
+                "0"
+              ]
+            }
+          },
+          "interpreter": [
+            5,
+            "after",
+            "hit",
+            "1",
+            "0"
+          ]
+        },
+        "mask": {
+          "hardware": {
+            "gates": {
+              "mapped": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "101110101101"
+              ],
+              "raw": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "101110101101"
+              ]
+            },
+            "rtlil": {
+              "mapped": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "101110101101"
+              ],
+              "raw": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "101110101101"
+              ]
+            },
+            "sv": {
+              "mapped": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "101110101101"
+              ],
+              "raw": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "101110101101"
+              ]
+            },
+            "v": {
+              "mapped": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "101110101101"
+              ],
+              "raw": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "101110101101"
+              ]
+            }
+          },
+          "interpreter": [
+            3,
+            "after",
+            "route",
+            "x0x1x0x0x1x1",
+            "101110101101"
+          ]
+        },
+        "policy": {
+          "hardware": {
+            "gates": {
+              "mapped": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "xxxxxxxxxxxx"
+              ],
+              "raw": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "xxxxxxxxxxxx"
+              ]
+            },
+            "rtlil": {
+              "mapped": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "xxxxxxxxxxxx"
+              ],
+              "raw": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "xxxxxxxxxxxx"
+              ]
+            },
+            "sv": {
+              "mapped": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "xxxxxxxxxxxx"
+              ],
+              "raw": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "xxxxxxxxxxxx"
+              ]
+            },
+            "v": {
+              "mapped": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "xxxxxxxxxxxx"
+              ],
+              "raw": [
+                3,
+                "after",
+                "route",
+                "x0x1x0x0x1x1",
+                "xxxxxxxxxxxx"
+              ]
+            }
+          },
+          "interpreter": [
+            3,
+            "after",
+            "route",
+            "x0x1x0x0x1x1",
+            "xxxxxxxxxxxx"
+          ]
+        }
+      },
+      "first": {
+        "build": {
+          "outputs": {
+            "gates": {
+              "lines": 4091,
+              "sha256": "09bdc63ab86c7d6717b1c7e024e55c6210f02a228db940661880fd9de181c66f"
+            },
+            "rtlil": {
+              "lines": 706,
+              "sha256": "d989ff7c6f5f00853e66bcd7e1ed9edfbf2a62865c7e0de3e13bdecc77602564"
+            },
+            "sv": {
+              "lines": 120,
+              "sha256": "a8b42d50b481ff30c2ac23f155dbc588c63514643b6845849ccfe68ba7939837"
+            },
+            "v": {
+              "lines": 124,
+              "sha256": "9efeade79d9158aec3d946c72674c3298193581ffeedd3a9f5c37dc143a53de8"
+            }
+          },
+          "paths": {
+            "RouteLookup": "RouteLookup",
+            "RouteLookup.base": "std$memory$$XMaskedReadNew$W$12$D$1",
+            "RouteLookup.paths": "std$memory$$XMaskedReadNew$W$12$D$4",
+            "RouteLookup.rd": "std$memory$$XBankSplit$L$1$H$4",
+            "RouteLookup.wr": "std$memory$$XBankSplit$L$1$H$4"
+          },
+          "sources": {
+            "RouteLookup.xdl": "42d496058f6eff15f1fd362a9d952baf571b57b1bf83f44b0d2725447768f952",
+            "stdlib/std/XBankSplit.xdl": "6ed6f567ac6aee805b4d4f78ab0a5b90fd9387800d625df46d8de74f6d5fc3c7",
+            "stdlib/std/XMaskedReadNew.xdl": "3724652b0aab866ad387f92901e379421eda58c99c6195015b211bdd6fdebd8d",
+            "stdlib/std/XMaskedReadOld.xdl": "956735ce7267da84faa6ecccdf1764889fe73dd538d1711d76b55ff27f4014f0",
+            "stdlib/std/memory.xdl": "56bc2b5b42fcca9558fd296443b1c4775f51d9b60e4e1f1b7c6b2e7014587790"
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "combinational": 326,
+              "depth": 12,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [],
+              "read_and_selector_bits": 26,
+              "storage_flops": 60
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "combinational": 328,
+              "depth": 17,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 1,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                },
+                {
+                  "depth": 4,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 26,
+              "storage_flops": 0
+            }
+          },
+          "sv": {
+            "mapped": {
+              "combinational": 296,
+              "depth": 14,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 1,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                },
+                {
+                  "depth": 4,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 26,
+              "storage_flops": 0
+            }
+          },
+          "v": {
+            "mapped": {
+              "combinational": 296,
+              "depth": 14,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 1,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                },
+                {
+                  "depth": 4,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 26,
+              "storage_flops": 0
+            }
+          }
+        },
+        "simulation": {
+          "events": 18996,
+          "implicit": "RouteLookup.xdl:8:23: E_UNINITIALIZED: sample 2: unknown bits on output route, use --events to observe uninitialized data (end column 28)",
+          "orc": "stdlib/std/XMaskedReadNew.xdl:10:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)"
+        }
+      },
+      "inline": {
+        "build": {
+          "outputs": {
+            "gates": {
+              "lines": 4221,
+              "sha256": "1aac8d207ebcb2b0af8e06f88a34c0e130bc19fefaff0a2975c1a803958d5c30"
+            },
+            "rtlil": {
+              "lines": 687,
+              "sha256": "5727aa69edc086f46094f9c8c30d9454fbb27712cace406e2fa9dc8b605e67c8"
+            },
+            "sv": {
+              "lines": 72,
+              "sha256": "4b0afb462b023af67ba6658b230fb3eb7f6318363e68279c944b458e52d585fc"
+            },
+            "v": {
+              "lines": 82,
+              "sha256": "1e0e668e700827cf29c2984e49da753e5119b25a99fb7f2921747178cf6956e7"
+            }
+          },
+          "paths": {
+            "RouteLookup": "RouteLookup"
+          },
+          "sources": {
+            "RouteLookup.xdl": "96e286eaebad8cc53cd4d77647307722176d0d3add05dc0291be7bae05959284"
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "combinational": 284,
+              "depth": 12,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [],
+              "read_and_selector_bits": 26,
+              "storage_flops": 60
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "combinational": 278,
+              "depth": 11,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 1,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                },
+                {
+                  "depth": 4,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 26,
+              "storage_flops": 0
+            }
+          },
+          "sv": {
+            "mapped": {
+              "combinational": 268,
+              "depth": 8,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 1,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                },
+                {
+                  "depth": 4,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 26,
+              "storage_flops": 0
+            }
+          },
+          "v": {
+            "mapped": {
+              "combinational": 268,
+              "depth": 8,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 1,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                },
+                {
+                  "depth": 4,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 26,
+              "storage_flops": 0
+            }
+          }
+        },
+        "simulation": {
+          "events": 18996,
+          "implicit": "RouteLookup.xdl:4:23: E_UNINITIALIZED: sample 2: unknown bits on output route, use --events to observe uninitialized data (end column 28)",
+          "orc": "RouteLookup.xdl:9:13: E_TARGET: LLVM ORC does not support memory base. Use the interpreter (end column 17)"
+        }
+      },
+      "inputs": {
+        "collisions": 8220,
+        "different_banks": 39,
+        "different_rows": 106,
+        "held": 659,
+        "invalid_read": 227,
+        "invalid_write": 246,
+        "partial": 2,
+        "partial_collisions": 8210,
+        "reset": 9,
+        "samples": 9498,
+        "sha256": "dfc8734211a13088056782b7c79b466028ddb2fb9524ff7c136a22629925a9e3",
+        "unknown": 2,
+        "updates": 8596,
+        "write_while_held": 194
+      },
+      "invalid": {
+        "depth": "stdlib/std/XMaskedReadNew.xdl:10:34: E_RAM: invalid memory size 0 words of 12 bits in std$memory$$XMaskedReadNew {\"D\": 1, \"W\": 12} in instance RouteLookup.base called from RouteLookup.xdl:15:14 (end column 35)",
+        "extra_read": "stdlib/std/XMaskedReadNew.xdl:12:21: E_RAM: duplicate read port for cells in std$memory$$XMaskedReadNew {\"D\": 1, \"W\": 12} in instance RouteLookup.base called from RouteLookup.xdl:15:14 (end column 29)",
+        "extra_write": "stdlib/std/XMaskedReadNew.xdl:13:15: E_RAM: duplicate write port for cells in std$memory$$XMaskedReadNew {\"D\": 1, \"W\": 12} in instance RouteLookup.base called from RouteLookup.xdl:15:14 (end column 20)",
+        "unbound": "RouteLookup.xdl:1:8: E_IMPORT: unbound library std.memory. Supply --library std.memory=FILE (end column 18)",
+        "width": "stdlib/std/XMaskedReadNew.xdl:12:39: E_TYPE: expected Uint(12), got Bit in std$memory$$XMaskedReadNew {\"D\": 1, \"W\": 12} in instance RouteLookup.base called from RouteLookup.xdl:15:14 (end column 41)",
+        "zero_bank": "stdlib/std/XBankSplit.xdl:3:19: E_PARAM: expected positive L, got 0 (default 4) in std$memory$$XBankSplit {} at RouteLookup.rd (RouteLookup.xdl:13:14) (end column 20)"
+      },
+      "library": {
+        "build": {
+          "outputs": {
+            "gates": {
+              "lines": 4256,
+              "sha256": "2541986219754d425da1f8f0b85b4e17082dd68599e544465d9b2de17ccb7a13"
+            },
+            "rtlil": {
+              "lines": 794,
+              "sha256": "ed8b2a82d8c1ba56f75157aec169740f372f4faeac2083d5fd853fceefed75d1"
+            },
+            "sv": {
+              "lines": 123,
+              "sha256": "ceed1f6cab60dd40338424b15eaca23e1519d6f50006da61df5d860e7a548515"
+            },
+            "v": {
+              "lines": 130,
+              "sha256": "9f3919adb5e10155131c1172117742756cfc9e0923a23dd4142806acfaf05d21"
+            }
+          },
+          "paths": {
+            "RouteLookup": "RouteLookup",
+            "RouteLookup.base": "std$memory$$XMaskedReadNew$W$12$D$1",
+            "RouteLookup.paths": "std$memory$$XMaskedReadNew$W$12$D$4",
+            "RouteLookup.rd": "std$memory$$XBankSplit$L$1$H$4",
+            "RouteLookup.wr": "std$memory$$XBankSplit$L$1$H$4"
+          },
+          "sources": {
+            "RouteLookup.xdl": "42d496058f6eff15f1fd362a9d952baf571b57b1bf83f44b0d2725447768f952",
+            "stdlib/std/XBankSplit.xdl": "97d4d9b693cebdb0841971cfb68b47e91e3b5882bc18191582ae6aab96e031d7",
+            "stdlib/std/XMaskedReadNew.xdl": "3724652b0aab866ad387f92901e379421eda58c99c6195015b211bdd6fdebd8d",
+            "stdlib/std/XMaskedReadOld.xdl": "956735ce7267da84faa6ecccdf1764889fe73dd538d1711d76b55ff27f4014f0",
+            "stdlib/std/memory.xdl": "56bc2b5b42fcca9558fd296443b1c4775f51d9b60e4e1f1b7c6b2e7014587790"
+          }
+        },
+        "hardware": {
+          "gates": {
+            "mapped": {
+              "combinational": 284,
+              "depth": 12,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [],
+              "read_and_selector_bits": 26,
+              "storage_flops": 60
+            }
+          },
+          "rtlil": {
+            "mapped": {
+              "combinational": 278,
+              "depth": 11,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 1,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                },
+                {
+                  "depth": 4,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 26,
+              "storage_flops": 0
+            }
+          },
+          "sv": {
+            "mapped": {
+              "combinational": 268,
+              "depth": 8,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 1,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                },
+                {
+                  "depth": 4,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 26,
+              "storage_flops": 0
+            }
+          },
+          "v": {
+            "mapped": {
+              "combinational": 268,
+              "depth": 8,
+              "flops": 86
+            },
+            "raw": {
+              "banks": [
+                {
+                  "depth": 1,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                },
+                {
+                  "depth": 4,
+                  "enables": 12,
+                  "reads": 1,
+                  "width": 12,
+                  "writes": 1
+                }
+              ],
+              "read_and_selector_bits": 26,
+              "storage_flops": 0
+            }
+          }
+        },
+        "simulation": {
+          "events": 18996,
+          "implicit": "RouteLookup.xdl:8:23: E_UNINITIALIZED: sample 2: unknown bits on output route, use --events to observe uninitialized data (end column 28)",
+          "orc": "stdlib/std/XMaskedReadNew.xdl:10:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)"
+        }
+      }
+    }
+  },
+  "components": {
+    "decoder_inputs": 1548,
+    "ram": {
+      "read_new_W17_D8": 123,
+      "read_new_W1_D1": 110,
+      "read_new_W8_D3": 114,
+      "read_old_W17_D8": 123,
+      "read_old_W1_D1": 110,
+      "read_old_W8_D3": 114
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "orc": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449",
+    "xdl": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
