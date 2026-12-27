@@ -13,7 +13,7 @@ fn function_names_are_not_reserved() {
     .unwrap();
 }
 
-#[cfg(not(feature = "experimental-word-ops"))]
+#[cfg(not(feature = "word-ops"))]
 #[test]
 fn earlier_builds_reject_word_calls() {
     for name in ["shr", "shl", "sar", "repeat"] {
@@ -27,7 +27,7 @@ fn earlier_builds_reject_word_calls() {
     }
 }
 
-#[cfg(feature = "experimental-word-ops")]
+#[cfg(feature = "word-ops")]
 mod enabled {
     use super::*;
     use xdl::sim::{Interpreter, Values};

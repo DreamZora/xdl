@@ -101,7 +101,7 @@ fn constraint_snapshot_outlives_project_and_includes_nonsemantic_edits() {
     );
     a.verify_rtl_map(&map, false, false).unwrap();
 }
-#[cfg(feature = "experimental-word-ops")]
+#[cfg(feature = "word-ops")]
 #[test]
 fn direct_maps_record_each_word_wire_exactly_once() {
     let build = unit(

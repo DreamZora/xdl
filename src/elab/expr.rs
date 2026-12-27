@@ -73,7 +73,7 @@ impl Builder {
                     Ok(a / b)
                 }
                 ("slice", [_, _, _]) | ("bit_at" | "cat", [_, _]) => Err(nonconstant()),
-                #[cfg(feature = "experimental-word-ops")]
+                #[cfg(feature = "word-ops")]
                 ("shl" | "shr" | "sar" | "repeat", [_, _]) => Err(nonconstant()),
                 _ => Err(invalid_call(at, name, args)),
             },
@@ -190,7 +190,7 @@ impl Builder {
 
     fn call(&mut self, name: &str, args: &[Expr], at: Span) -> Result<Value> {
         let id = match (name, args) {
-            #[cfg(feature = "experimental-word-ops")]
+            #[cfg(feature = "word-ops")]
             ("shl" | "shr" | "sar" | "repeat", [x, k]) => self.word_call(name, x, k, at)?,
             ("slice", [v, hi, _]) | ("bit_at", [v, hi]) => {
                 let id = self.expr(v, None)?.node(at)?;
