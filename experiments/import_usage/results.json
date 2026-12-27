@@ -1,0 +1,643 @@
+{
+  "cases": {
+    "AlarmPanel_W1": {
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "bytes": 6200,
+          "cells": 16,
+          "flops": 2,
+          "sha256": "f988b183a9fe40a4dea18bac6aa763fcd6d6dcc81fce4d16a6688f632338d203"
+        },
+        "rtlil": {
+          "bytes": 6381,
+          "cells": 16,
+          "flops": 2,
+          "sha256": "43546573e7fc54b83def733a1093e516ac43e2fcb75e45463831e53985736288"
+        },
+        "sv": {
+          "bytes": 2436,
+          "cells": 16,
+          "flops": 2,
+          "sha256": "c9f4789a44585b4a58a9885e64f2e6a16270eb31143a2d8b272766f6164bd295"
+        },
+        "v": {
+          "bytes": 2467,
+          "cells": 16,
+          "flops": 2,
+          "sha256": "8d64565e945c113811fb9622bc1b7b8f040788a56790380b6604130877e68f75"
+        }
+      },
+      "locations": {
+        "gates": 81,
+        "rtlil": 76,
+        "sv": 37,
+        "v": 37
+      },
+      "paths": {
+        "AlarmPanel": "AlarmPanel",
+        "AlarmPanel.heat": "Alerts$$Channel$W$1",
+        "AlarmPanel.heat.flags": "Alerts$$Flags$W$1",
+        "AlarmPanel.heat.merge": "Trial$$XMaskMerge$W$1",
+        "AlarmPanel.supply": "Alerts$$Channel$W$1",
+        "AlarmPanel.supply.flags": "Alerts$$Flags$W$1",
+        "AlarmPanel.supply.merge": "Trial$$XMaskMerge$W$1"
+      },
+      "samples": 264,
+      "sources": {
+        "examples/imports/AlarmPanel.xdl": "e3c80b2c988c9f909d4638e2cf0608c3de7dfc8b00ca3da236ac3dbddbbaf2b9",
+        "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+        "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+        "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+        "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "state_bits": 2,
+      "vectors": "a3e99a545bf345e81e5f1c9ff5dd093cf624edb9dfb1d109d09b4145e783c18c"
+    },
+    "AlarmPanel_W4": {
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "bytes": 11314,
+          "cells": 46,
+          "flops": 8,
+          "sha256": "9823489634d0206220cdeb11f66318529ddede167c25c917102ee27c7ec100df"
+        },
+        "rtlil": {
+          "bytes": 6387,
+          "cells": 46,
+          "flops": 8,
+          "sha256": "70b97c5b94308433f0a0fb727ac26b59ea3581618bbbf9c8818e8ff06bf87453"
+        },
+        "sv": {
+          "bytes": 2562,
+          "cells": 46,
+          "flops": 8,
+          "sha256": "1001c3002db06d3205fbbaa0a1b02143926e0a83940a6b750e8fa3187c1f258d"
+        },
+        "v": {
+          "bytes": 2593,
+          "cells": 46,
+          "flops": 8,
+          "sha256": "8383b6227a4aa0f441b8631c9d9aa87eed0415be99aef1a212dd9e4f172875dd"
+        }
+      },
+      "locations": {
+        "gates": 120,
+        "rtlil": 76,
+        "sv": 37,
+        "v": 37
+      },
+      "paths": {
+        "AlarmPanel": "AlarmPanel",
+        "AlarmPanel.heat": "Alerts$$Channel$W$4",
+        "AlarmPanel.heat.flags": "Alerts$$Flags$W$4",
+        "AlarmPanel.heat.merge": "Trial$$XMaskMerge$W$4",
+        "AlarmPanel.supply": "Alerts$$Channel$W$4",
+        "AlarmPanel.supply.flags": "Alerts$$Flags$W$4",
+        "AlarmPanel.supply.merge": "Trial$$XMaskMerge$W$4"
+      },
+      "samples": 264,
+      "sources": {
+        "examples/imports/AlarmPanel.xdl": "e3c80b2c988c9f909d4638e2cf0608c3de7dfc8b00ca3da236ac3dbddbbaf2b9",
+        "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+        "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+        "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+        "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "state_bits": 8,
+      "vectors": "4502ced0686f4e37abffb49bc9613ef7594e547dcc6143041a0bc7d63867725c"
+    },
+    "AlarmPanel_W4_fault": {
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first_difference": [
+        2,
+        "after",
+        "power_pending",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 11302,
+          "cells": 6,
+          "flops": 0,
+          "sha256": "dd8fda44b65af57cf60b5fdb6de9dedae65981ac429395c2b2f9abeac2e28324"
+        },
+        "rtlil": {
+          "bytes": 6384,
+          "cells": 6,
+          "flops": 0,
+          "sha256": "a280629bf537ebb60fca477167db6029ea7a9684da330565715b185924b02266"
+        },
+        "sv": {
+          "bytes": 2559,
+          "cells": 6,
+          "flops": 0,
+          "sha256": "57e432d7085b5e6c0579472248cebb70243777553c5af4548a7d7562607786b5"
+        },
+        "v": {
+          "bytes": 2590,
+          "cells": 6,
+          "flops": 0,
+          "sha256": "cedd151a86cd493a69acd7171a140fdcfd14755b0e71c0b75ad9e5c69ce19e1f"
+        }
+      },
+      "locations": {
+        "gates": 120,
+        "rtlil": 76,
+        "sv": 37,
+        "v": 37
+      },
+      "paths": {
+        "AlarmPanel": "AlarmPanel",
+        "AlarmPanel.heat": "Alerts$$Channel$W$4",
+        "AlarmPanel.heat.flags": "Alerts$$Flags$W$4",
+        "AlarmPanel.heat.merge": "Trial$$XMaskMerge$W$4",
+        "AlarmPanel.supply": "Alerts$$Channel$W$4",
+        "AlarmPanel.supply.flags": "Alerts$$Flags$W$4",
+        "AlarmPanel.supply.merge": "Trial$$XMaskMerge$W$4"
+      },
+      "samples": 264,
+      "sources": {
+        "examples/imports/AlarmPanel.xdl": "e3c80b2c988c9f909d4638e2cf0608c3de7dfc8b00ca3da236ac3dbddbbaf2b9",
+        "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+        "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+        "examples/imports/alerts/detail/Flags.xdl": "7d9c4ffa7d428011e57c6e98edd59c3671e0b306bab07604dd27fcbfb0e415f0",
+        "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "state_bits": 8,
+      "vectors": "4502ced0686f4e37abffb49bc9613ef7594e547dcc6143041a0bc7d63867725c"
+    },
+    "AlarmPanel_W9": {
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "bytes": 19804,
+          "cells": 96,
+          "flops": 18,
+          "sha256": "8300a11fcb1d59fd854b2dd9cf6b5e761afc927ba2b93dca3655b6043a8fdd97"
+        },
+        "rtlil": {
+          "bytes": 6397,
+          "cells": 96,
+          "flops": 18,
+          "sha256": "9545ba6456b71afe4a3ea83a18c08a94eccc107aa7a4d16f90cd80cb98a8b572"
+        },
+        "sv": {
+          "bytes": 2562,
+          "cells": 96,
+          "flops": 18,
+          "sha256": "1e7837656115b55867a44a92ea83274070eae5974294e773da978dc7d8c3976f"
+        },
+        "v": {
+          "bytes": 2593,
+          "cells": 96,
+          "flops": 18,
+          "sha256": "cc155e21306f6b306ad9a6e95c1ad1eea038c47d177cc262344d0c41d1707ecd"
+        }
+      },
+      "locations": {
+        "gates": 185,
+        "rtlil": 76,
+        "sv": 37,
+        "v": 37
+      },
+      "paths": {
+        "AlarmPanel": "AlarmPanel",
+        "AlarmPanel.heat": "Alerts$$Channel$W$9",
+        "AlarmPanel.heat.flags": "Alerts$$Flags$W$9",
+        "AlarmPanel.heat.merge": "Trial$$XMaskMerge$W$9",
+        "AlarmPanel.supply": "Alerts$$Channel$W$9",
+        "AlarmPanel.supply.flags": "Alerts$$Flags$W$9",
+        "AlarmPanel.supply.merge": "Trial$$XMaskMerge$W$9"
+      },
+      "samples": 264,
+      "sources": {
+        "examples/imports/AlarmPanel.xdl": "e3c80b2c988c9f909d4638e2cf0608c3de7dfc8b00ca3da236ac3dbddbbaf2b9",
+        "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+        "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+        "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+        "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "state_bits": 18,
+      "vectors": "fd54aa33981cee26b4b7ef84ec1fd5b9340d535bab9d0ec7268552fd0dcfe507"
+    },
+    "AudioMeter_W10_N8": {
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "bytes": 47586,
+          "cells": 60,
+          "flops": 12,
+          "sha256": "4254a15e9bf12fd9f715c4fedfb6f4648c46716c0524ad83d99347c0e75ca3af"
+        },
+        "rtlil": {
+          "bytes": 22998,
+          "cells": 60,
+          "flops": 12,
+          "sha256": "25d86d6a23fada96c0d090951e74d6600d5cf6c5447fd1691e3cccf1aa38a128"
+        },
+        "sv": {
+          "bytes": 6866,
+          "cells": 60,
+          "flops": 12,
+          "sha256": "15ad81abc0b9880aaf2bf8f41fa4001ba05045020780a2fd57712a4a11a944ac"
+        },
+        "v": {
+          "bytes": 7791,
+          "cells": 60,
+          "flops": 12,
+          "sha256": "88ab20c259707ebfcaeedc562d84ef4e6959347b2bb22f26e48ec2b5ad101a6c"
+        }
+      },
+      "locations": {
+        "gates": 462,
+        "rtlil": 242,
+        "sv": 94,
+        "v": 94
+      },
+      "paths": {
+        "AudioMeter": "AudioMeter",
+        "AudioMeter.audio": "Samples$$Channel$W$10$N$8",
+        "AudioMeter.audio.clip": "Samples$$Clip$W$10$N$8",
+        "AudioMeter.audio.clip.limit": "Trial$$XNarrow$W$10$N$8",
+        "AudioMeter.audio.slot": "Trial$$XStored$W$9",
+        "AudioMeter.meter": "Alerts$$Channel$W$2",
+        "AudioMeter.meter.flags": "Alerts$$Flags$W$2",
+        "AudioMeter.meter.merge": "Trial$$XMaskMerge$W$2"
+      },
+      "samples": 268,
+      "sources": {
+        "examples/imports/AudioMeter.xdl": "5adebecddf10835100861ea5dc395c069b2b03d0f6fb344b6f3ca8d40542cea4",
+        "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+        "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+        "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+        "examples/imports/samples.xdl": "6b635291d907b0b3305569bc67b7b8d60a1a455a7760b856c6b31bbebc315a7d",
+        "examples/imports/samples/Channel.xdl": "665093393d39538eb00cf93f2a0671d954d7a7e21de6e8e52313b308718a91ac",
+        "examples/imports/samples/detail/Clip.xdl": "11f5518302db8c6914c6de8c7e40d257194bdca2a3c2c9d5fa55a7976ee12a48",
+        "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "state_bits": 12,
+      "vectors": "cbc270e9b10f44dc459f705124d50808bd149ab85c2cfbbe2982277f1b2ee066"
+    },
+    "AudioMeter_W10_N8_fault": {
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first_difference": [
+        3,
+        "after",
+        "pending",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "bytes": 47218,
+          "cells": 59,
+          "flops": 12,
+          "sha256": "54c1641a6a41625ffcfd9c83ac3454afcc0cbc9babedde234f8ab957591c3d5a"
+        },
+        "rtlil": {
+          "bytes": 22621,
+          "cells": 59,
+          "flops": 12,
+          "sha256": "60f295f0267584df588baab834dca887d6b36a235a59d2dded981c4f103c33c9"
+        },
+        "sv": {
+          "bytes": 6852,
+          "cells": 59,
+          "flops": 12,
+          "sha256": "52226fdf991626616b219f8fa96a6aed43d9b68b175be0f34747054d9618ada2"
+        },
+        "v": {
+          "bytes": 7777,
+          "cells": 59,
+          "flops": 12,
+          "sha256": "9fe5a0fcaeedec6770695503aefdd8bcf72d9ceb11cb6de105363d903fe8d2ff"
+        }
+      },
+      "locations": {
+        "gates": 459,
+        "rtlil": 240,
+        "sv": 94,
+        "v": 94
+      },
+      "paths": {
+        "AudioMeter": "AudioMeter",
+        "AudioMeter.audio": "Samples$$Channel$W$10$N$8",
+        "AudioMeter.audio.clip": "Samples$$Clip$W$10$N$8",
+        "AudioMeter.audio.clip.limit": "Trial$$XNarrow$W$10$N$8",
+        "AudioMeter.audio.slot": "Trial$$XStored$W$9",
+        "AudioMeter.meter": "Alerts$$Channel$W$2",
+        "AudioMeter.meter.flags": "Alerts$$Flags$W$2",
+        "AudioMeter.meter.merge": "Trial$$XMaskMerge$W$2"
+      },
+      "samples": 268,
+      "sources": {
+        "examples/imports/AudioMeter.xdl": "3371e6e1024159999bcec72973a1df39ffb60318d2996f06848b26a103bfc7cf",
+        "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+        "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+        "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+        "examples/imports/samples.xdl": "6b635291d907b0b3305569bc67b7b8d60a1a455a7760b856c6b31bbebc315a7d",
+        "examples/imports/samples/Channel.xdl": "665093393d39538eb00cf93f2a0671d954d7a7e21de6e8e52313b308718a91ac",
+        "examples/imports/samples/detail/Clip.xdl": "11f5518302db8c6914c6de8c7e40d257194bdca2a3c2c9d5fa55a7976ee12a48",
+        "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "state_bits": 12,
+      "vectors": "cbc270e9b10f44dc459f705124d50808bd149ab85c2cfbbe2982277f1b2ee066"
+    },
+    "AudioMeter_W17_N4": {
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "bytes": 66774,
+          "cells": 81,
+          "flops": 8,
+          "sha256": "47ebf7ffeb1357edcaffb6ff418b5409b03268bf212d626c7e00184c68d25132"
+        },
+        "rtlil": {
+          "bytes": 23050,
+          "cells": 81,
+          "flops": 8,
+          "sha256": "dd3a4957bc62c8eec507937b492ef0ad15002145fa2727b401b999944d54fedd"
+        },
+        "sv": {
+          "bytes": 6881,
+          "cells": 81,
+          "flops": 8,
+          "sha256": "1361e93deaa3e5135ce4f7b98072a8e163523c21b570b28393eeaae002b40df4"
+        },
+        "v": {
+          "bytes": 7806,
+          "cells": 81,
+          "flops": 8,
+          "sha256": "6ae6fc7745e1acbe269162a0582f766f35fbd423f226f452d37e877f31dd67ce"
+        }
+      },
+      "locations": {
+        "gates": 628,
+        "rtlil": 242,
+        "sv": 94,
+        "v": 94
+      },
+      "paths": {
+        "AudioMeter": "AudioMeter",
+        "AudioMeter.audio": "Samples$$Channel$W$17$N$4",
+        "AudioMeter.audio.clip": "Samples$$Clip$W$17$N$4",
+        "AudioMeter.audio.clip.limit": "Trial$$XNarrow$W$17$N$4",
+        "AudioMeter.audio.slot": "Trial$$XStored$W$5",
+        "AudioMeter.meter": "Alerts$$Channel$W$2",
+        "AudioMeter.meter.flags": "Alerts$$Flags$W$2",
+        "AudioMeter.meter.merge": "Trial$$XMaskMerge$W$2"
+      },
+      "samples": 268,
+      "sources": {
+        "examples/imports/AudioMeter.xdl": "5adebecddf10835100861ea5dc395c069b2b03d0f6fb344b6f3ca8d40542cea4",
+        "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+        "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+        "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+        "examples/imports/samples.xdl": "6b635291d907b0b3305569bc67b7b8d60a1a455a7760b856c6b31bbebc315a7d",
+        "examples/imports/samples/Channel.xdl": "665093393d39538eb00cf93f2a0671d954d7a7e21de6e8e52313b308718a91ac",
+        "examples/imports/samples/detail/Clip.xdl": "11f5518302db8c6914c6de8c7e40d257194bdca2a3c2c9d5fa55a7976ee12a48",
+        "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "state_bits": 8,
+      "vectors": "6d3eeef630e70b9ff4917394d7fa75b29673aa4c19b8d42d7b1f41d377b6c46a"
+    },
+    "AudioMeter_W9_N8": {
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "bytes": 44954,
+          "cells": 54,
+          "flops": 12,
+          "sha256": "b834aca63d1f7c586d79c10914a0118cd6465754aa7346387604582e010bd4be"
+        },
+        "rtlil": {
+          "bytes": 22984,
+          "cells": 54,
+          "flops": 12,
+          "sha256": "71b04e0efb2703e6e7f8ae91b0622161454c1ea54fbc36a437e00b3b5bcf4be1"
+        },
+        "sv": {
+          "bytes": 6860,
+          "cells": 54,
+          "flops": 12,
+          "sha256": "9ea0658025e1db8d9f6e075387c128fd490c9cb1b75bfc5fa747346a0c93f676"
+        },
+        "v": {
+          "bytes": 7785,
+          "cells": 54,
+          "flops": 12,
+          "sha256": "61705981665cbfbf183cf6b56acec944cf1d63cae1579f0f74f23b5669ef62f5"
+        }
+      },
+      "locations": {
+        "gates": 440,
+        "rtlil": 242,
+        "sv": 94,
+        "v": 94
+      },
+      "paths": {
+        "AudioMeter": "AudioMeter",
+        "AudioMeter.audio": "Samples$$Channel$W$9$N$8",
+        "AudioMeter.audio.clip": "Samples$$Clip$W$9$N$8",
+        "AudioMeter.audio.clip.limit": "Trial$$XNarrow$W$9$N$8",
+        "AudioMeter.audio.slot": "Trial$$XStored$W$9",
+        "AudioMeter.meter": "Alerts$$Channel$W$2",
+        "AudioMeter.meter.flags": "Alerts$$Flags$W$2",
+        "AudioMeter.meter.merge": "Trial$$XMaskMerge$W$2"
+      },
+      "samples": 268,
+      "sources": {
+        "examples/imports/AudioMeter.xdl": "5adebecddf10835100861ea5dc395c069b2b03d0f6fb344b6f3ca8d40542cea4",
+        "examples/imports/alerts.xdl": "d3f48bbdd2a341772a8c86c2a4a437170597526209c3daf7240b7bddcf73494a",
+        "examples/imports/alerts/Channel.xdl": "394d74289643bcbec61f7a89d66864426fb6b0e8c1e7d8f29be113727a39befc",
+        "examples/imports/alerts/detail/Flags.xdl": "b056c92c46f9516001a5867b948d3ff841553886dc8fbfebb25d6e12d8f0a118",
+        "examples/imports/samples.xdl": "6b635291d907b0b3305569bc67b7b8d60a1a455a7760b856c6b31bbebc315a7d",
+        "examples/imports/samples/Channel.xdl": "665093393d39538eb00cf93f2a0671d954d7a7e21de6e8e52313b308718a91ac",
+        "examples/imports/samples/detail/Clip.xdl": "11f5518302db8c6914c6de8c7e40d257194bdca2a3c2c9d5fa55a7976ee12a48",
+        "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "state_bits": 12,
+      "vectors": "f855e9cd9a890b08294b85263f56491ef312f28a5e00ec992b3ce4cc68df57d3"
+    },
+    "Widen": {
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "bytes": 13310,
+          "cells": 1,
+          "flops": 0,
+          "sha256": "88c1787e3ee9ca23963c720db657b108c2144e64b0e89efa8e78104224b9cb3f"
+        },
+        "rtlil": {
+          "bytes": 2705,
+          "cells": 1,
+          "flops": 0,
+          "sha256": "dfb4eb8f5535bb64a7859dce8634d2b6a0b4c2aec6622f7a3ff36cca5406cce2"
+        },
+        "sv": {
+          "bytes": 873,
+          "cells": 1,
+          "flops": 0,
+          "sha256": "84a168d1cce11e53776b1f6edfb76f57909df4c2004183fa0c43ecc19cd55a72"
+        },
+        "v": {
+          "bytes": 1075,
+          "cells": 1,
+          "flops": 0,
+          "sha256": "b977eb12090f0a4e56aa008dd8368c7f04b55423b7be319be4bf3b780c3ceb9c"
+        }
+      },
+      "locations": {
+        "gates": 121,
+        "rtlil": 30,
+        "sv": 12,
+        "v": 12
+      },
+      "paths": {
+        "Widen": "Widen",
+        "Widen.ext": "Trial$$XExtend$W$8$E$8"
+      },
+      "samples": 4,
+      "sources": {
+        "examples/imports/Widen.xdl": "f0a0feb625ae3f9af968893ea54663377b5b2830eec18a9123cea93b5798b7d6",
+        "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "stdlib/trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "state_bits": 0,
+      "vectors": "f15fc9983718f39dea87d932655a4b4125228b0eabc796b14b33931ff0375b55"
+    }
+  },
+  "examples": {
+    "AlarmPanel": 8,
+    "AudioMeter": 10,
+    "Widen": 4
+  },
+  "inventory": {
+    "examples/imports/AlarmPanel.xdl": 12,
+    "examples/imports/AudioMeter.xdl": 15,
+    "examples/imports/Widen.xdl": 9,
+    "stdlib/trial.xdl": 8
+  },
+  "negatives": {
+    "missing": "examples/imports/alerts/Channel.xdl:9:22: E_IMPORT: library Trial is not imported in this module at AudioMeter.meter (examples/imports/AudioMeter.xdl:17:14) (end column 38)",
+    "private": "examples/imports/AlarmPanel.xdl:10:23: E_VISIBILITY: Alerts does not export Flags (end column 35)"
+  },
+  "quick": false,
+  "relocation": {
+    "from_file": "examples/imports/alerts/detail/Flags.xdl",
+    "stale": "examples/imports/AlarmPanel.xdl:3:8: E_STALE_MAP: RTL map mismatch in sources for AlarmPanel (changed input \"examples/imports/alerts/Flags.xdl\") (end column 18)",
+    "to_file": "examples/imports/alerts/Flags.xdl",
+    "unchanged": [
+      "sv",
+      "v",
+      "rtlil",
+      "gates"
+    ]
+  },
+  "tools": {
+    "compiler": "7d2cd68c56ea712f21c49499e3cb8484bb7b25c957412dfca2d89fc3a70c0cf4",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "orc": "a7036a74bbde6bbdd96d1f9d286b1b4617c0c684e889ede97cfe58e53ae75f37",
+    "version": "xdl 0.6.0",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
