@@ -59,3 +59,7 @@ cargo build --release --locked --bin xdl --features llvm-orc --target-dir target
 python3 -m experiments.n4b --orc target/n4b-orc/release/xdl --json target/n4b.json
 diff -u experiments/n4b/results.json target/n4b.json
 ```
+
+## 整机带状态复位的额外判据
+
+追加一条 `irq_retry` 连续激励，独立计数，保持源码、指令与硬件接口不变。一次解释器进程内，依次在第二个读响应可以握手、片内结果提交中、第三次物理写将落地、首笔错误 B 可交付时各给同步复位。不重新装载 RAM。每次复位后扫描全部 1,024 字，核对复位前已经落地的字节和复位沿取消的事件，下一次从 ROM 重新执行。最后允许固件完整重试并完成两任务。按已发生的物理写独立恢复 RAM，保留复位前已更新的工作字，核对最终输出、串口、中断和退出。该附加试验只覆盖解释器。
