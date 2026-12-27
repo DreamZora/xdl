@@ -1,0 +1,5 @@
+import std.coding as Gray
+module Encoder[W: pos = 8](in x: uint[W], out code: uint[W]) {
+    inst gray = Gray.XBinaryToGray[W = W](binary = x)
+    drive code = gray.gray
+}

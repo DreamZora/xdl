@@ -1,0 +1,12 @@
+version = 1
+top = "Left"
+source = "Left.xdl"
+
+[package]
+name = "left"
+version = "1.0.0"
+
+[libraries]
+"acme.codec" = "../codec/library.xdl"
+"std.coding" = "../../../stdlib/std/coding.xdl"
+"std.queues" = "../../../stdlib/std/queues.xdl"

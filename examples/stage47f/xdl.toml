@@ -1,0 +1,7 @@
+version = 1
+top = "Twin"
+source = "Twin.xdl"
+
+[dependencies]
+left = { path = "left/xdl.toml", version = "1.0.0" }
+right = { path = "right/xdl.toml", version = "1.0.0" }

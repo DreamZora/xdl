@@ -1,0 +1,18 @@
+import acme.codec as B
+module Right(
+    in clk: clock, in rst: bit, in advance: bit, in valid: bit, in x: uint[8],
+    out code: uint[8], out copy: uint[8], out prefix: uint[5],
+    out done: bit, out saved: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst first = B.Encode[W = 8](x = x)
+        inst again = B.Encode[W = 8](x = x)
+        inst small = B.Encode[W = 5](x = slice(x, 4, 0))
+        inst hold = B.Delay[W = 8](clk = clk, rst = rst, advance = advance, valid = valid, x = first.code)
+        drive code = first.code
+        drive copy = again.code
+        drive prefix = small.code
+        drive done = hold.done
+        drive saved = hold.saved
+    }
+}

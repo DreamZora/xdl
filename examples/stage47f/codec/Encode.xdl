@@ -1,0 +1,4 @@
+module Encode[W: pos = 8](in x: uint[W], out code: uint[W]) {
+    inst leaf = Encoder[W = W](x = x)
+    drive code = leaf.code
+}

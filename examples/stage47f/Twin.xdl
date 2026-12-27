@@ -1,0 +1,18 @@
+// Lane A uses the low bits. Each advance signal controls exactly one sample history.
+module Twin(
+    in clk: clock, in rst: bit, in advance: uint[2], in valid: uint[2], in words: uint[16],
+    out codes: uint[16], out mirror: uint[16], out preview: uint[10],
+    out ready: uint[2], out saved: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        inst a = Left(clk = clk, rst = rst, advance = bit_at(advance, 0),
+                      valid = bit_at(valid, 0), x = slice(words, 7, 0))
+        inst b = Right(clk = clk, rst = rst, advance = bit_at(advance, 1),
+                       valid = bit_at(valid, 1), x = slice(words, 15, 8))
+        drive codes = cat(b.code, a.code)
+        drive mirror = cat(b.copy, a.copy)
+        drive preview = cat(b.prefix, a.prefix)
+        drive ready = cat(b.done, a.done)
+        drive saved = cat(b.saved, a.saved)
+    }
+}

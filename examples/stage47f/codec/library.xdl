@@ -1,0 +1,5 @@
+library Samples {
+    export Encode from "Encode.xdl"
+    export Delay from "Delay.xdl"
+    private Encoder from "Encoder.xdl"
+}
