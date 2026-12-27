@@ -1,0 +1,122 @@
+{
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "edits": {
+    "drop_w": {
+      "diagnostic": [
+        138,
+        31
+      ],
+      "edit_line": 107,
+      "first_difference": [
+        2564,
+        "after",
+        "wdata",
+        4532,
+        4294953986
+      ]
+    },
+    "finish_on_w": {
+      "diagnostic": [
+        111,
+        28
+      ],
+      "edit_line": 87,
+      "first_difference": [
+        3456,
+        "after",
+        "busy",
+        1,
+        0
+      ]
+    },
+    "live_base": {
+      "diagnostic": [
+        133,
+        33
+      ],
+      "edit_line": 98,
+      "first_difference": [
+        2558,
+        "after",
+        "awaddr",
+        2147500544,
+        512
+      ]
+    },
+    "miss_b_error": {
+      "diagnostic": [
+        111,
+        28
+      ],
+      "edit_line": 82,
+      "first_difference": [
+        5762,
+        "after",
+        "busy",
+        0,
+        1
+      ]
+    },
+    "miss_r_error": {
+      "diagnostic": [
+        111,
+        28
+      ],
+      "edit_line": 59,
+      "first_difference": [
+        176,
+        "after",
+        "busy",
+        0,
+        1
+      ]
+    },
+    "overwrite_guard": {
+      "diagnostic": [
+        139,
+        31
+      ],
+      "edit_line": 139,
+      "first_difference": [
+        3455,
+        "after",
+        "wstrb",
+        7,
+        15
+      ]
+    },
+    "wrong_input": {
+      "diagnostic": [
+        126,
+        41
+      ],
+      "edit_line": 98,
+      "first_difference": [
+        32,
+        "after",
+        "araddr",
+        2147500096,
+        2147500100
+      ]
+    }
+  },
+  "peer": {
+    "bid": {
+      "error": "sample 5762 bid: 1 outside 1 configured IDs",
+      "samples": 5766,
+      "vectors_sha256": "a5786341575856fe81df8c830d2f91e8605d681f7324e1981f9ace1233dd4f42"
+    },
+    "rid": {
+      "error": "sample 170 rid: 1 outside 1 configured IDs",
+      "samples": 180,
+      "vectors_sha256": "72958146a71b1ecdc6b15af595784f10429eaee0aa9f12988594801a3d534715"
+    },
+    "rlast": {
+      "error": "sample 170 rlast: ID 0 has 4 beats left",
+      "samples": 180,
+      "vectors_sha256": "f2d4c748fe0c3663465378e123a25b761a4928e9272ecfe0ca4da4b24917194a"
+    }
+  },
+  "source": "86078b81f5df7c4874d4dbd3f9f59ee20aa1deb9ede5fe4ebce4a962360ceaf4",
+  "vectors_sha256": "b3ae6ed4c3025dabe171474f947ac0819a9c435409357a8b058d320b41c1a81c"
+}
