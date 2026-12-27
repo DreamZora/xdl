@@ -20,7 +20,11 @@ CASES = {
 
 def expected(name, programs):
     archive, slots = CASES[name]
-    data = json.loads((ROOT / (archive + ".json")).read_bytes())
+    return bind(ROOT / (archive + ".json"), slots, programs)
+
+
+def bind(archive, slots, programs):
+    data = json.loads(archive.read_bytes())
     for key, kind in slots.items():
         *parents, leaf = key.split(".")
         target = data
