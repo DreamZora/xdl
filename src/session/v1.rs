@@ -178,9 +178,9 @@ impl Request {
     }
 }
 
-#[derive(PartialEq)]
-enum Input {
+enum Input<'a> {
     Source,
+    Import(&'a str, Span),
     Timing,
     Data,
 }
@@ -195,13 +195,15 @@ struct Snapshot {
 impl Snapshot {
     fn load<E>(
         req: &Request,
-        mut read: impl FnMut(Input, &str) -> Result<String, E>,
+        mut read: impl FnMut(Input<'_>, &str) -> Result<String, E>,
     ) -> Result<Self, E> {
         let mut sources = req
             .sources()
             .map(|p| Ok((p.clone(), read(Input::Source, p)?)))
             .collect::<Result<Texts, E>>()?;
-        xdl::project::load_imports(&mut sources, |p| read(Input::Source, p))?;
+        xdl::project::load_imports_at(&mut sources, |p, parent, at| {
+            read(Input::Import(parent, at), p)
+        })?;
         Ok(Self {
             sources,
             timing: req
@@ -365,19 +367,26 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
         let req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
         req.check_image_paths()
             .map_err(|e| failure("E_REQUEST", &e))?;
-        let check_source = req.source_check();
+        // Keep the no-import path free of extra metadata reads.
+        let mut check_import = None;
         let mut selected = BTreeSet::new();
         let snapshot = Snapshot::load(&req, |kind, name| {
-            let constraint = kind == Input::Timing;
+            let constraint = matches!(kind, Input::Timing);
             let io_error = |e: io::Error| {
                 let code = if constraint { "E_TIMING_FILE" } else { "E_IO" };
                 let mut reply = failure(code, &format!("{name}: {e}"));
                 reply["diagnostic"]["primary"] =
                     json!({"file":name,"line":1,"column":1,"end_column":1});
+                if let Input::Import(parent, at) = kind {
+                    reply["diagnostic"]["secondary"] = location(parent, at);
+                }
                 reply
             };
-            if kind == Input::Source {
-                check_source(name).map_err(|e| failure("E_REQUEST", &e))?;
+            if matches!(kind, Input::Import(..)) {
+                let check = check_import.get_or_insert_with(|| req.source_check());
+                check(name).map_err(|e| failure("E_REQUEST", &e))?;
+            }
+            if matches!(kind, Input::Source | Input::Import(..)) {
                 if let Some(buffers) = &req.overlays {
                     let path = std::path::absolute(name).map_err(io_error)?;
                     if let Some(buffer) = buffers.get(&path) {

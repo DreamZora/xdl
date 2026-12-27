@@ -248,7 +248,23 @@ fn replayable_header_errors_and_missing_imports_are_distinct() {
     let missing = p.send(std::slice::from_ref(&request)).pop().unwrap();
     assert_eq!(missing["diagnostic"]["code"], "E_IO", "{missing}");
     assert_eq!(missing["diagnostic"]["primary"]["file"], "lib/Leaf.xdl");
+    assert_eq!(
+        missing["diagnostic"]["secondary"],
+        json!({
+            "file": "lib/blocks.xdl", "line": 3, "column": 23, "end_column": 33
+        })
+    );
     assert!(missing.get("bundle").is_none());
+    fs::remove_file(p.path("lib/blocks.xdl")).unwrap();
+    let missing = p.send(std::slice::from_ref(&request)).pop().unwrap();
+    assert_eq!(missing["diagnostic"]["code"], "E_IO");
+    assert_eq!(missing["diagnostic"]["primary"]["file"], "lib/blocks.xdl");
+    assert_eq!(
+        missing["diagnostic"]["secondary"],
+        json!({
+            "file": "Top.xdl", "line": 1, "column": 20, "end_column": 36
+        })
+    );
     fs::write(p.path("lib/blocks.xdl"), "library Blocks {}").unwrap();
     let bad = p.send(&[request]).pop().unwrap();
     assert_eq!(bad["diagnostic"]["code"], "E_LIBRARY", "{bad}");
