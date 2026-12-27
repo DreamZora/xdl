@@ -1,0 +1,34 @@
+import std.control
+
+// The Nth accepted word closes a group. Abort drops a partial group only.
+// Saturating telemetry is observational and cannot throttle a transfer.
+module BurstMonitor[N: pos = 4, LIMIT: pos = 3, LENGTH: pos = 5](
+    in clk: clock, in rst: bit, in offer: bit, in ready: bit, in abort: bit,
+    in consume: bit, in ack: uint[2], in cancel: bit,
+    out addr: uint[bits(N - 1)], out commit: bit, out stall_start: bit, out stall_end: bit,
+    out lamp: bit, out groups: uint[bits(LIMIT)], out empty: bit, out full: bit,
+    out flags: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        inst cursor = control.XModulo[N = N](
+            clk = clk, rst = rst, enable = offer & ready, clear = abort)
+        inst stall = control.XEdges(
+            clk = clk, rst = rst, enable = 1, level = offer & !ready & !abort)
+        inst light = control.XPulseStretch[LENGTH = LENGTH](
+            clk = clk, rst = rst, trigger = cursor.wrap, cancel = cancel)
+        inst tally = control.XBoundedCounter[LIMIT = LIMIT](
+            clk = clk, rst = rst, clear = 0, up = cursor.wrap, down = consume)
+        inst status = control.XStickyBits[W = 2](
+            clk = clk, rst = rst, set_bits = cat(stall.rise, cursor.wrap), clear_bits = ack)
+
+        drive addr = cursor.index
+        drive commit = cursor.wrap
+        drive stall_start = stall.rise
+        drive stall_end = stall.fall
+        drive lamp = light.active
+        drive groups = tally.value
+        drive empty = tally.empty
+        drive full = tally.full
+        drive flags = status.pending
+    }
+}

@@ -1,0 +1,38 @@
+// Sample a synchronous sensor once per N enabled cycles. Restart realigns the
+// sampling cadence and clears the tally, keeping the last valid sample.
+module SampleMeter[N: pos = 3, LIMIT: pos = 4, LENGTH: pos = 7](
+    in clk: clock, in rst: bit, in run: bit, in level: bit, in restart: bit,
+    in drain: bit, in ack: uint[2], in cancel: bit,
+    out phase: uint[bits(N - 1)], out tick: bit, out rise: bit, out fall: bit,
+    out lamp: bit, out backlog: uint[bits(LIMIT)], out empty: bit, out full: bit,
+    out flags: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg divider: uint[bits(N - 1)] = 0
+        reg sampled: bit = 0
+        reg rose: bit = 0
+        reg fell: bit = 0
+        reg hold: uint[bits(LENGTH)] = 0
+        reg count: uint[bits(LIMIT)] = 0
+        reg history: uint[2] = 0
+        let take = run & !restart & (divider == N - 1)
+        next divider = restart ? 0 : run ? (divider == N - 1 ? 0 : divider +% 1) : divider
+        next sampled = take ? level : sampled
+        next rose = take & level & !sampled
+        next fell = take & !level & sampled
+        next hold = cancel ? 0 : rose ? LENGTH : hold == 0 ? 0 : hold -% 1
+        next count = restart ? 0 :
+                     (rose & !drain & (count != LIMIT)) ? count +% 1 :
+                     (drain & !rose & (count != 0)) ? count -% 1 : count
+        next history = cat(fell, rose) | (history & (ack ^ 3))
+        drive phase = divider
+        drive tick = take
+        drive rise = rose
+        drive fall = fell
+        drive lamp = hold != 0
+        drive backlog = count
+        drive empty = count == 0
+        drive full = count == LIMIT
+        drive flags = history
+    }
+}

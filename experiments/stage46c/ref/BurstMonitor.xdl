@@ -1,0 +1,39 @@
+// The Nth accepted word closes a group. Abort drops a partial group only.
+// Saturating telemetry is observational and cannot throttle a transfer.
+module BurstMonitor[N: pos = 4, LIMIT: pos = 3, LENGTH: pos = 5](
+    in clk: clock, in rst: bit, in offer: bit, in ready: bit, in abort: bit,
+    in consume: bit, in ack: uint[2], in cancel: bit,
+    out addr: uint[bits(N - 1)], out commit: bit, out stall_start: bit, out stall_end: bit,
+    out lamp: bit, out groups: uint[bits(LIMIT)], out empty: bit, out full: bit,
+    out flags: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg slot: uint[bits(N - 1)] = 0
+        reg blocked: bit = 0
+        reg entered: bit = 0
+        reg left: bit = 0
+        reg hold: uint[bits(LENGTH)] = 0
+        reg count: uint[bits(LIMIT)] = 0
+        reg history: uint[2] = 0
+        let take = offer & ready
+        let done = !abort & take & (slot == N - 1)
+        let stalled = offer & !ready & !abort
+        next slot = abort ? 0 : take ? (slot == N - 1 ? 0 : slot +% 1) : slot
+        next blocked = stalled
+        next entered = stalled & !blocked
+        next left = !stalled & blocked
+        next hold = cancel ? 0 : done ? LENGTH : hold == 0 ? 0 : hold -% 1
+        next count = (done & !consume & (count != LIMIT)) ? count +% 1 :
+                     (consume & !done & (count != 0)) ? count -% 1 : count
+        next history = cat(entered, done) | (history & (ack ^ 3))
+        drive addr = slot
+        drive commit = done
+        drive stall_start = entered
+        drive stall_end = left
+        drive lamp = hold != 0
+        drive groups = count
+        drive empty = count == 0
+        drive full = count == LIMIT
+        drive flags = history
+    }
+}
