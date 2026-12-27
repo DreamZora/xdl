@@ -61,7 +61,8 @@ class Server:
         self.compiler = compiler
         self.project = project
         self.libraries = libraries or {}
-        self.members = {project.source, *project.libs, *project.timing} if project else set()
+        self.images = set(project.images.values()) if project else set()
+        self.members = {project.source, *project.libs, *project.timing, *self.images} if project else set()
         self.docs: dict[Path, Document] = {}
         self.groups = {}
         self.issues = {}
@@ -108,7 +109,7 @@ class Server:
     def document(self, method, params):
         item = params["textDocument"]
         uri = item["uri"]
-        path = path_of(uri)
+        path = path_of(uri, self.images)
         if method == "textDocument/didOpen":
             if path in self.docs or type(item["version"]) is not int:
                 raise ValueError("already open or invalid version")
@@ -128,6 +129,9 @@ class Server:
         elif method == "textDocument/didChange":
             self.docs[path] = doc.changed(item["version"], params["contentChanges"])
             self.refresh(path)
+        elif path in self.images:
+            # Image words are data, even if a filename happens to end in .xdl.
+            return []
         elif method == "textDocument/documentSymbol":
             return symbols(uri, doc.text)
         elif method == "textDocument/formatting":

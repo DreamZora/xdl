@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from .syntax import header
-from .text import Document, line_range
+from .text import Document, end_position, line_range
 
 
 class Workspace:
@@ -19,6 +19,7 @@ class Workspace:
         self.docs = docs
         self.libraries = libraries or {}
         self.project_libraries = project.libraries | self.libraries if project else {}
+        self.images = set(project.images.values()) if project else set()
         self.texts = {path: doc.text for path, doc in docs.items()}
         self.headers = {}
         self.references = {}
@@ -38,7 +39,7 @@ class Workspace:
             if path in seen:
                 continue
             seen.add(path)
-            if path.suffix != ".xdl":
+            if path in self.images or path.suffix != ".xdl":
                 continue
             try:
                 if path not in self.headers:
@@ -65,6 +66,7 @@ class Workspace:
         if project:
             members = self._closure((project.source, *project.libs, *project.timing),
                                     self.project_libraries)
+            members.update(self.images)
         groups = {p: self._closure([p], self.libraries) for p in sorted(self.docs.keys() - members)}
         # Closures already include indirect dependencies. A cycle still gets
         # one root so the compiler can diagnose it.
@@ -76,16 +78,47 @@ class Workspace:
             groups[project.source] = members
         return groups
 
+    def _image_alias(self, members):
+        """An edit-time rename can introduce a hard link after manifest resolution."""
+        sources = {p for unit in self.project.units().values() for p in unit.non_images()}
+        sources.update(members - self.images)
+        sources.update(member for source, member in self.references if source in members)
+        seen = {}
+        for path in [*sorted(sources), *sorted(self.images)]:
+            try:
+                info = path.stat()
+            except OSError:
+                continue  # V1 checks availability against open buffers and disk.
+            key = info.st_dev, info.st_ino
+            if path in self.images and key in seen:
+                return path, {"source": "xdl-editor", "severity": 1, "code": "E_IMAGE",
+                              "message": f"{path} aliases input {seen[key]}",
+                              "range": line_range(0, "", 0, 0)}, None
+            seen[key] = path
+
     def check(self, compiler: Path, root: Path, members: set[Path]):
         project = self.project if self.project and root == self.project.source else None
         try:
+            if project and self.images:
+                alias = self._image_alias(members)
+                if alias:
+                    return alias
             with TemporaryDirectory(prefix="xdl-editor-") as scratch:
                 request = {"version": 1}
                 names = {}
                 imports = any(p in self.headers and self.headers[p].kind in {"library", "import"}
                               for p in members)
                 for i, path in enumerate(sorted(members)):
-                    if imports and path.suffix == ".xdl":
+                    if path in self.images:
+                        # V1 ignores overlays for data. A private per-request file
+                        # holds the open buffer. Closed images keep native I/O errors.
+                        if path in self.docs:
+                            name = f"xdl-buffer-{i}.hex"
+                            (Path(scratch) / name).write_bytes(self.texts[path].encode("utf-8"))
+                            names[path] = name
+                        else:
+                            names[path] = str(path)
+                    elif (imports or (project and self.images)) and path.suffix == ".xdl":
                         # Keep nested ../ references relative to the declaring file.
                         names[path] = str(path)
                         if path in self.docs:
@@ -98,6 +131,8 @@ class Workspace:
                         names[path] = name
                 request["top"] = names[root]
                 if project:
+                    if self.images:
+                        request["images"] = {key: names[p] for key, p in project.images.items()}
                     request.update(libs=[names[p] for p in project.libs],
                                    timing=[names[p] for p in project.timing], params=project.params)
                 elif self.headers[root].kind == "library":
@@ -118,7 +153,26 @@ class Workspace:
                                 return error
                     request["libraries"] = {key: str(path) for key, path in bindings.items()}
                 proc = _run(compiler, scratch, request)
-            return self._diagnostic(proc, project, root, names, request["top"])
+                result = self._diagnostic(proc, project, root, names, request["top"])
+                if result or not project or not self.images:
+                    return result
+                # Check the linked design first so malformed words preserve the
+                # caller's real instance path. Then exclude parent/sibling images.
+                for unit in project.units().values():
+                    if unit.images == project.images:
+                        continue
+                    probe = dict(version=1, top=names[unit.source], params=unit.params,
+                                 libs=[names[p] for p in unit.libs],
+                                 libraries={k: str(v) for k, v in unit.libraries.items()},
+                                 images={k: names[p] for k, p in unit.images.items()},
+                                 overlays=request.get("overlays", {}))
+                    proc = _run(compiler, scratch, probe)
+                    result = self._diagnostic(proc, unit, unit.source, names, probe["top"])
+                    if result:
+                        item = result[1]
+                        item["message"] = f"{unit.manifest} — {item['message']}"
+                        return result
+                return None
         except (OSError, subprocess.TimeoutExpired, KeyError, TypeError, IndexError, ValueError) as exc:
             return root, {"source": "xdl-editor", "severity": 1, "code": "E_EDITOR_CHECK",
                           "message": str(exc), "range": line_range(0, "", 0, 0)}, None
@@ -165,14 +219,21 @@ class Workspace:
                 return root, line_range(0, "", 0, 0)
             file = location["file"]
             path = paths[file] if file in paths else Path(file).resolve()
+            if path in self.images and diag["code"] == "E_IMAGE":
+                self.text(path)
             if path not in self.texts:
                 return path, line_range(0, "", 0, 0)
             row = location["line"] - 1
-            line = self.texts[path].split("\n")[row].removesuffix("\r")
+            lines = self.texts[path].split("\n")
+            if row >= len(lines):
+                # A short image can report line N+1 even without a final LF.
+                end = end_position(self.texts[path])
+                return path, {"start": end, "end": end}
+            line = lines[row].removesuffix("\r")
             return path, line_range(row, line, location["column"] - 1, location["end_column"] - 1)
 
         path, span = locate(diag["primary"])
-        message = re.sub(r"\bxdl-buffer-\d+\.xdlt?\b",
+        message = re.sub(r"\bxdl-buffer-\d+\.(?:xdlt?|hex)\b",
                          lambda match: str(paths.get(match[0], match[0])), diag["message"])
         if top != names[root]:
             message = message.replace(top, str(root))

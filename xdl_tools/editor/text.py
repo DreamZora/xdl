@@ -6,16 +6,19 @@ import re
 from urllib.parse import unquote, urlsplit
 
 
-def path_of(uri: str) -> Path:
+def path_of(uri: str, images=()) -> Path:
     if not isinstance(uri, str) or re.search(r"[\x00-\x1f]|%(?![\da-fA-F]{2})", uri):
         raise ValueError("invalid file URI")
     parts = urlsplit(uri)
     path = Path(unquote(parts.path, errors="strict"))
     if (parts.scheme != "file" or parts.netloc not in ("", "localhost")
             or parts.query or parts.fragment or not path.is_absolute()
-            or "\x00" in str(path) or path.suffix not in {".xdl", ".xdlt"}):
-        raise ValueError("expected a local file URI for XDL source or timing")
-    return path.resolve()
+            or "\x00" in str(path)):
+        raise ValueError("expected a local file URI")
+    resolved = path.resolve()
+    if path.suffix not in {".xdl", ".xdlt"} and resolved not in images:
+        raise ValueError("expected XDL source, timing or a declared project image")
+    return resolved
 
 
 def units(text: str) -> int:
