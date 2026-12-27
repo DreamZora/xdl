@@ -1,0 +1,64 @@
+{
+  "all_lengths": {
+    "bursts_by_bytes": {
+      "1": 258,
+      "10": 255,
+      "11": 255,
+      "12": 255,
+      "13": 255,
+      "14": 255,
+      "15": 255,
+      "16": 520455,
+      "2": 258,
+      "3": 258,
+      "4": 8438,
+      "5": 256,
+      "6": 256,
+      "7": 256,
+      "8": 256,
+      "9": 255
+    },
+    "commands": 4096,
+    "split_sha256": "0999957235ee60636bc3c3d39ef335221cb2e63824c2e84adec1f9a402b0f875"
+  },
+  "first_errors": {
+    "cross_dst": "burst 1: expected (2147504128, 2147512316, 4), observed (2147504128, 2147512316, 16)",
+    "cross_src": "burst 0: expected (2147504124, 2147512312, 4), observed (2147504124, 2147512312, 8)",
+    "duplicate": "write 2 at 0x80006ff8: repeated or reversed write",
+    "failed_read_written": "write 3 at 0x80007000: outside permitted destination",
+    "left_guard": "guard byte 0x80006ff7: expected 0x95, got 0x94",
+    "lost_last": "missing write at 0x80007010",
+    "missing_lane": "write 7 at 0x80007010: invalid applied mask 3 for lanes 0x7",
+    "omitted_byte": "destination byte 0x80007012: expected 0x5d, got 0x5c",
+    "reset_before_acceptance": "write 4 at 0x80007004: outside permitted destination",
+    "right_guard": "guard byte 0x80007013: expected 0xa2, got 0xa3",
+    "rolled_back": "destination byte 0x80007000: expected 0x3b, got 0x37",
+    "short": "burst 2: expected (2147504132, 2147512320, 16), observed (2147504132, 2147512320, 8)",
+    "source_damage": "guard byte 0x80004ffc: expected 0xe2, got 0xe3",
+    "tail_overwrite": "write 7 at 0x80007010: invalid applied mask 15 for lanes 0x7",
+    "undrained": "burst 2: read_error after 3/4 beats",
+    "write_after_error": "write 7 at 0x80007010: outside permitted destination",
+    "wrong_data": "write 4 at 0x80007004 lane 2: expected 0xf1, got 0xf0"
+  },
+  "full_copies": {
+    "commands": 3252,
+    "final_masks": {
+      "1": 885,
+      "15": 790,
+      "3": 787,
+      "7": 790
+    },
+    "images_sha256": "f1b6c92ad981f9e3c962cf3efde555b95b94c269bbcd4d4477744dd54ec14be2",
+    "physical_writes": 21150
+  },
+  "interruptions": {
+    "read_error": 4,
+    "reset": 40,
+    "write_error": 22
+  },
+  "window": {
+    "base": 2147500032,
+    "image_sha256": "8640e62fa04f2a37134e8c758bd4b2ec838e985b0ffe7bfec49344e341f88ee3",
+    "size": 16384
+  }
+}

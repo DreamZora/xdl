@@ -15,3 +15,45 @@
 2. 写响应错误不能用来推断目标没有落地。错误段允许无写、部分写或全部写，实际生效范围由独立的目标写记录给出。逐字节检查该记录与完整末态，错误后不得启动后续段。
 3. 在途复位不能抹掉已生效的写入。按复位前目标实际落地的事件重建镜像。未生效的拍、被掩掉的尾字节、未访问的窗口和源区全部保持。
 4. 字节判据只处理命令、分段、写事件和完整镜像。通道握手、受阻保持、读错误后的排空时序、完成中断与写响应的先后由独立协议检查器验收。
+
+## 从仓库根复测
+
+仅需 Python 3.10+ 标准库。[归档](results.json)全部来自离线输入。这里的物理写是供检查器核对的模拟落地记录，不计作 XDL、RTL、网表或 AXI 通道回放。
+
+```sh
+python3 -m unittest discover -s experiments/r6c/bytespec -t .
+python3 -m experiments.r6c.bytespec --check
+python3 -m experiments.r6c.bytespec --json target/r6c-bytes.json
+diff -u experiments/r6c/bytespec/results.json target/r6c-bytes.json
+```
+
+[命令判据](__init__.py)提供 `valid(src, dst, length)`、`plan(src, dst, length)` 及 `copy(image, src, dst, length)`。规划结果是由三元组（绝对源地址、绝对目的地址、有效字节数）组成的列表。非法范围使 `valid` 返回假，其余两个入口抛出 `ValueError`。镜像必须是恰好 16,384 字节的 `bytes`，返回的新镜像包括源区、目的区和全部保护区。
+
+[落地检查器](effects.py)单独按总线字步进。检查分段时，在即将进入任一新页或第五个字之前结束旧段。写事件的三元组为绝对地址、32 位小端数据、已生效的字节掩码。单笔版本按递增地址记录，每个生效字一项。错误或复位时可只写部分字节。目标实际掩码必须是请求选通的子集，即使屏蔽的字节数据相同也不能多写。写响应本身不提供这份记录。
+
+```python
+from experiments.r6c.bytespec import BASE, SIZE, copy, plan
+from experiments.r6c.bytespec.effects import Stop, check, check_plan
+
+src, dst = BASE, BASE + 4096
+initial = bytes.fromhex("1122334455667788") + bytes(SIZE - 8)
+check_plan(src, dst, 7, plan(src, dst, 7))
+writes = [(dst, 0x44332211, 15), (dst + 4, 0x88776655, 7)]
+check(initial, src, dst, 7, writes, copy(initial, src, dst, 7))
+# 目标只落地第一个字。两拍 W 都已经接受，随后 B 报错。
+check(initial, src, dst, 7, writes[:1], copy(initial, src, dst, 4),
+      stop=Stop("write_error", 0, 2))
+```
+
+`Stop(cause, burst, beats)` 中突发从 0 编号，拍数只计该突发。`read_error` 计入出错后排空的全部 R 拍，`write_error` 计入已收的全部 W 拍，`reset` 计入至复位前已收的 W 拍。读阶段复位填 0。此接口要求调用方先核清地址、通道握手与应答来源。各次写入从 1 编号，诊断给出首个错位突发、写地址与通道或首个错误字节地址。
+
+## 实测范围
+
+| 离线输入 | 覆盖与结果 |
+| --- | --- |
+| 长度扫描 | 固定上述两个错开边界的地址，逐一规划长度 1～4,096，按字重建 532,476 段。覆盖不同有效长度 1～16 |
+| 完整复制 | 3,252 条不同命令，21,150 条模拟落地写。两个 4 KiB 边界前后各选七个起点，交叉两个方向和 1～33 字节，再补窗口端点、相邻区间及 4,095、4,096 字节。完整核对每份镜像 |
+| 中止 | 27 字节四段例子逐段停止。读错 4 例。写错枚举停止段的全部整拍落地子集共 22 例。复位再枚举各个已收 W 拍数共 40 例。单测另查稀疏字节落地 |
+| [故障首差](cases.py) | 17 项全部检出，含两端跨界、过早拆分、漏写、重复、掩码错误、错误数据、源与两侧保护区破坏、读错未排空、越过失败段写入和复位回滚 |
+
+这些样本不穷举全部地址和长度的笛卡尔积。共享目标只有窗口前 1 KiB 时，任务通过本层命令检查仍可能收到目标错误，具体边界由[共享存储配置](../contract.md#r6c3-与-r6c4)验证。
