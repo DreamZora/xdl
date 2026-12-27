@@ -1,0 +1,3 @@
+timing for PipeAdd {
+    input lhs relative falling(clk) min 0.121ns max 0.221ns
+}

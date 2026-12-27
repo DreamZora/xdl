@@ -1,0 +1,13 @@
+# Existing single-edge Timing IR is the rising-reference/rising-data baseline.
+# Values below are independent board budget offsets, in integer picoseconds.
+[reference_fall]
+input = 21
+output = 16
+
+[data_fall]
+input = 3
+output = 2
+
+[sum]
+load_ff = [10, 20, 30, 40, 50]
+skew_ps = [1000, 1]
