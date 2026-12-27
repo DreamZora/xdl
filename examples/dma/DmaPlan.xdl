@@ -1,0 +1,28 @@
+// One copy chunk, bounded by both page ends and the four-word staging area.
+module DmaPlan(
+    in src: uint[32], in dst: uint[32], in length: uint[32],
+    out legal: bit, out count: uint[32], out beats_m1: uint[2], out mask: uint[4]
+) {
+    // Establish the address prefixes and length bound before using either end.
+    // The accepted operands cannot overflow 32 bits.
+    const WINDOW = 131073
+    const LIMIT = 2147516416
+    let words = (slice(src, 1, 0) == 0) & (slice(dst, 1, 0) == 0)
+    let in_window = (slice(src, 31, 14) == WINDOW) & (slice(dst, 31, 14) == WINDOW)
+    let source_end = src +% length
+    let dest_end = dst +% length
+    let separate = (source_end <= dst) | (dest_end <= src)
+    let source_room = 4096 -% (src & 4095)
+    let dest_room = 4096 -% (dst & 4095)
+    let room = source_room < dest_room ? source_room : dest_room
+    let chunk = length < room ? length : room
+    let amount = chunk > 16 ? 16 : chunk
+    let last = amount -% 1
+    let tail = slice(last, 1, 0)
+    drive legal = words & in_window & (length != 0) & (length <= 4096)
+                & (source_end <= LIMIT) & (dest_end <= LIMIT) & separate
+
+    drive count = amount
+    drive beats_m1 = slice(last, 3, 2)
+    drive mask = tail == 0 ? 1 : tail == 1 ? 3 : tail == 2 ? 7 : 15
+}
