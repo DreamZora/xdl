@@ -4,7 +4,7 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
-**[第 29 至 34 阶段](docs/roadmap.md#第-29-至-34-阶段执行顺序)** 支持[在工程中锁定 ROM 和 RAM 镜像](docs/stage-31b.md)和[按时钟事件排查多处故障](docs/stage-32.md)。[双时钟采集工程](docs/stage-31.md)覆盖跨包、反压和同址更新。器件验证不需要开发板。[ECP5](docs/stage-33a.md)运行 R8 整机，[iCE40](docs/stage-33b.md)用归档位流重放外设和两种故障。两者都只验证已用配置的数字行为。
+**[第 29 至 34 阶段](docs/stage-34.md)** 支持[在工程中锁定 ROM 和 RAM 镜像](docs/stage-31b.md)和[按时钟事件排查多处故障](docs/stage-32.md)。[双时钟采集工程](docs/stage-31.md)覆盖跨包、反压和同址更新。器件验证不需要开发板。[ECP5](docs/stage-33a.md)运行 R8 整机，[iCE40](docs/stage-33b.md)用归档位流重放外设和两种故障。两者都只验证已用配置的数字行为。
 
 **[第 20 至 28 阶段本地候选](docs/stage-28.md)** 已接入逻辑导入、[工作区与依赖锁](docs/logical-project.md)、[离线 Git 源码](docs/stage-20e.md)、[双域时序检查](docs/stage-24.md)、[形式反例回放](docs/stage-25.md)和[编辑诊断](docs/stage-27.md)。默认解释器在[同一预算下运行了 99 套整机](docs/stage-23.md)。[处理器](docs/stage-26-cpu.md)、[加速器](docs/stage-26-npu.md)与[信号和视频](docs/stage-26-dsp.md)各自记录了工程验证的范围。仍为 0.6.0 本地试用版。
 
