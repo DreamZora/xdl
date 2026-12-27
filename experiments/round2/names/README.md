@@ -1,8 +1,8 @@
 # D · F17 保留字、上下文与改名建议
 
-按[第二轮预登记](../../../docs/round2-protocol.md)试验三种处理方式。[冻结输入](runner.py)取自 `be5cfb157fbe`，包括四份主体、一份依赖和两份旧通道工程。工具核对七个源文件的 SHA-256。输入的命名冲突在内存中构造，临时目录承载编译产物。仓库中的 Rust 前端、原工程和原型关键字表均保持不变。
+按[第二轮预登记](../../../docs/round2-protocol.md)试验三种处理方式。[冻结输入](runner.py)取自 `be5cfb157fbe`，包括四份主体、一份依赖和两份旧通道工程。工具核对七个源文件的 SHA-256。输入的命名冲突在内存中构造，临时目录承载编译产物。试验本身不修改 Rust 前端、原工程及原型关键字表。
 
-**建议保留当前保留集，先试带作用域检查的建议。** 四例均能提供冲突区间与一个可编译的新名称。通用名字只能保证在当前模块中可用，具体任务中仍以 `launch`、`pop`、`lane`、`take` 等有明确含义的名字为准。端口改名会影响调用者和工程接口，默认拒绝。两种放宽方案只在 Python 原型上运行，8c 接入 Rust 通道语句前不作兼容性结论。
+**建议保留当前保留集，先试带作用域检查的建议。** 四例均能提供冲突区间与一个可编译的新名称。通用名字只能保证在当前模块中可用，具体任务中仍以 `launch`、`pop`、`lane`、`take` 等有明确含义的名字为准。端口改名会影响调用者和工程接口，默认拒绝。两种放宽方案只在 Python 原型上运行。8c 复核 Rust 接受旧通道、拒绝重名并能编译按作用域改名后的语句。
 
 ## 从仓库根复测
 
@@ -11,12 +11,11 @@
 ```sh
 python3 -m unittest discover -s experiments/round2/names -t .
 cargo build --release --locked
-python3 -m experiments.round2.names --quick
-python3 -m experiments.round2.names --json target/round2-names.json
-diff -u experiments/round2/names/results.json target/round2-names.json
+python3 -m experiments.round2.names --quick --check
+python3 -m experiments.round2.names --check --json target/round2-names.json
 ```
 
-[归档](results.json)包含程序摘要。更换构建后分别核对该摘要与结果。两次完整运行的报告逐字节相同。短测的 `outputs` 为空，不能据此签收映射。
+[原始归档](results.json)保留第二轮的诊断和程序摘要。[8c 增量](channels-8c.json)单独记录通道与本次编译器摘要。`--check` 对四个命名冲突沿用原档，对两个通道使用增量，只排除可能随构建环境变化的编译器摘要。短测的 `outputs` 为空，不能据此签收映射。
 
 ## 观察到的差异
 
@@ -33,7 +32,13 @@ diff -u experiments/round2/names/results.json target/round2-names.json
 2. **限定上下文。** 仅在 `let` 声明与 `bit` / `uint` 数据输入声明中允许 `send`、`accept`、`channel`，相应引用通过已声明绑定解析。沿用原型的通道声明、发送和应答规则。混合用例 `let send = valid_in` 后写 `send link(send)`，只改声明和括号内的引用。错误时钟域仍报 `E_CDC`。
 3. **缩小全局保留集。** 在原型的所有名称槽位放行这三个词及 `from`、`to`、`async_fifo`、`event_bridge`。旧语句仍按原语法消费。这还允许把通道本身命名为 `send`，形成 `send send(valid_in)`。此处第一处是操作，第二处是通道。限定上下文会在第 8 行第 13 列拒绝通道重名，改名工具也拒绝把通道当作局部数据修复。对照见[单测](test_names.py)。
 
-[事件桥](../../../examples/storage/event.xdl)与[异步 FIFO](../../../examples/storage/async_fifo.xdl)的默认参数工程在两种放宽方案中都与原型的全部解析结果相同，含通道类型、方向、载荷和关键字位置。目前的 Rust 在两份原文第 8 行第 5 列均返回 `E_SYNTAX`。未将这两次拒绝算作跨域实现通过。
+[事件桥](../../../examples/storage/event.xdl)与[异步 FIFO](../../../examples/storage/async_fifo.xdl)的默认参数工程在两种放宽方案中都与原型的全部解析结果相同，含通道类型、方向、载荷和关键字位置。第二轮时 Rust 在两份原文第 8 行第 5 列均返回 `E_SYNTAX`。
+
+## 8c 通道兼容性复核
+
+Rust 现已接受两份冻结原文。核对硬件图中的五个信号，两个 `link.ready` 属于 `src`，两个 `link.valid` 和 FIFO 的 `link.data` 属于 `dst`，类型及第 8 行 [13,17) 声明位置与原型一致。原四例的诊断、改名建议、归一化硬件图和 36 份产物摘要保持不变。
+
+另在两份原文中各引入 `let send = valid_in` 并让后面的 `send` 语句引用它。Rust 在第 11 行 [13,17) 拒绝声明，工具只改声明及第 12 行 [19,23) 的操作数。修复后的 Rust 硬件图中，`send_data` 的唯一引用在第 12 行 [19,28)。把通道自身改名为 `send` 时，第 8 行第 13 列仍报 `E_NAME`。此处核对语法、归属和位置，跨时钟交付另由通道回归验证。
 
 ## 成本和适用范围
 

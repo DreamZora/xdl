@@ -1,6 +1,6 @@
 import unittest
 
-from . import parse, propose
+from . import explain, parse, propose
 from ...syntax.parser import KEYWORDS
 from ...syntax.verify_rtl import ROOT
 
@@ -81,7 +81,6 @@ class Names(unittest.TestCase):
             propose(text, "send")
 
     def test_refuse_unrelated_or_stale_diagnostic(self):
-        from . import explain
         msg = "M.xdl:1:37: E_NAME: expected an identifier, got send (end column 41)"
         self.assertEqual(explain(LOCAL, msg).suggested, "send_data")
         with self.assertRaisesRegex(ValueError, "declaration"):
@@ -92,7 +91,6 @@ class Names(unittest.TestCase):
     def test_frozen_inputs_and_archived_proposals(self):
         import json
         from pathlib import Path
-        from . import explain
         from .runner import CASES, INPUTS, TARGETS, conflict, load
         report = json.loads(Path(__file__).with_name("results.json").read_text())
         self.assertFalse(report["quick"])
@@ -124,3 +122,31 @@ class Names(unittest.TestCase):
             sites = sorted([list(t) for t in parse(load(key)).syntax], key=lambda t: t[1:])
             self.assertEqual(record["statements"], sites)
             self.assertIn("8:5: E_SYNTAX:", record["diagnostic"])
+
+    def test_channel_compatibility_archive(self):
+        import json
+        from pathlib import Path
+        from .runner import load
+        path = Path(__file__).with_name("channels-8c.json")
+        report = json.loads(path.read_text())
+        old = json.loads(path.with_name("results.json").read_text())
+        self.assertEqual(set(report["channels"]), set(old["channels"]))
+        for key, record in report["channels"].items():
+            text = load(key)
+            self.assertEqual(record["statements"], old["channels"][key]["statements"])
+            self.assertEqual(len(bytes.fromhex(record["ir_sha256"])), 32)
+            spec = parse(text).design.channels["link"]
+            fields = {
+                f"link.{name}": dict(domain=owner, type="bit" if ty == "bit" else f"uint[{ty}]",
+                                    at=dict(line=8, column=13, end_column=17))
+                for name, ty, owner in spec.outputs()
+            }
+            self.assertEqual(record["fields"], fields)
+            mixed = record["mixed"]
+            self.assertIn("8:13: E_NAME:", mixed["ambiguous"])
+            source = text.replace("send link(valid_in", "let send = valid_in\n        send link(send")
+            proposal = explain(source, mixed["diagnostic"])
+            self.assertEqual([list(x) for x in proposal.spans], mixed["spans"])
+            ref = mixed["references"][0]
+            line = proposal.repaired.splitlines()[ref["line"]-1]
+            self.assertEqual(line[ref["column"]-1:ref["end_column"]-1], "send_data")

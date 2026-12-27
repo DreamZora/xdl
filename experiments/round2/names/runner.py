@@ -144,17 +144,53 @@ def sample(work, binary, key, quick):
                 outputs=results)
 
 
+def mixed(work, binary, name, text):
+    """Compile actual repaired endpoints, including a reserved operation word."""
+    args = [binary, name]
+    source = text.replace("send link(valid_in", "let send = valid_in\n        send link(send")
+    diagnostic = reject(work, args, source,
+                        "11:13: E_NAME: expected an identifier, got send (end column 17)")
+    proposal = explain(source, diagnostic)
+    expected = text.replace("send link(valid_in", "let send_data = valid_in\n        send link(send_data")
+    if proposal.repaired != expected:
+        raise ValueError("repair changed the send statement")
+    (work / name).write_text(proposal.repaired)
+    rust = json.loads(success(invoke(work, args, "--emit", "ir")))
+    refs = [n["at"] for n in rust["nodes"] if n.get("signal") == "send_data"]
+    if refs != [dict(line=12, column=19, end_column=28)]:
+        raise ValueError("missing repaired send operand")
+    ambiguous = reject(work, args, text.replace("link", "send"),
+                       "8:13: E_NAME: expected an identifier, got send (end column 17)")
+    return dict(diagnostic=diagnostic, spans=proposal.spans, references=refs, ambiguous=ambiguous)
+
+
 def legacy(work, binary, key):
     text = load(key)
     name = Path(key).name + ".xdl"
-    diagnostic = reject(work, [binary, name], text,
-                        "8:5: E_SYNTAX: expected }, got channel (end column 12)")
+    (work / name).write_text(text)
+    raw = success(invoke(work, [binary, name], "--emit", "ir"))
+    rust = json.loads(raw)
     original = parse(text)
     for policy in ("context", "reduced"):
         p = parse(text, policy)
         if p.syntax != original.syntax or asdict(p.design) != asdict(original.design):
             raise ValueError(f"{policy}: changed old channel")
-    return dict(diagnostic=diagnostic, statements=sorted(original.syntax, key=lambda x: (x.line, x.column)))
+    # 8c lowers public fields to local graph wires. Compare their ownership
+    # and declaration spans to the original Python channel, without treating
+    # the prototype's candidate naming rules as supported Rust syntax.
+    fields = {}
+    for channel, spec in original.design.channels.items():
+        at = dict(line=spec.at.line, column=spec.at.column,
+                  end_column=spec.at.column + len(channel))
+        for field, kind, domain in spec.outputs():
+            signal = rust["signals"][f"{channel}${field}"]
+            ty = "bit" if kind == "bit" else f"uint[{kind}]"
+            if (signal["domain"], signal["type"], signal["at"]) != (domain, ty, at):
+                raise ValueError(f"{key}: wrong owner, type or source of {field}")
+            fields[f"{channel}.{field}"] = dict(domain=domain, type=ty, at=at)
+    return dict(fields=fields, ir_sha256=sha256(raw.encode()).hexdigest(),
+                mixed=mixed(work, binary, name, text),
+                statements=sorted(original.syntax, key=lambda x: (x.line, x.column)))
 
 
 def run(binary, quick):

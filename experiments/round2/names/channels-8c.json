@@ -1,0 +1,170 @@
+{
+  "channels": {
+    "storage/async_fifo": {
+      "fields": {
+        "link.data": {
+          "at": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "domain": "dst",
+          "type": "uint[8]"
+        },
+        "link.ready": {
+          "at": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "domain": "src",
+          "type": "bit"
+        },
+        "link.valid": {
+          "at": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "domain": "dst",
+          "type": "bit"
+        }
+      },
+      "ir_sha256": "b776cf93b30c0953a7c96d170c318b1fe92b891352c569debaa65a94ec9129db",
+      "mixed": {
+        "ambiguous": "async_fifo.xdl:8:13: E_NAME: expected an identifier, got send (end column 17)",
+        "diagnostic": "async_fifo.xdl:11:13: E_NAME: expected an identifier, got send (end column 17)",
+        "references": [
+          {
+            "column": 19,
+            "end_column": 28,
+            "line": 12
+          }
+        ],
+        "spans": [
+          [
+            11,
+            13,
+            17
+          ],
+          [
+            12,
+            19,
+            23
+          ]
+        ]
+      },
+      "statements": [
+        [
+          "channel",
+          8,
+          5
+        ],
+        [
+          "async_fifo",
+          8,
+          19
+        ],
+        [
+          "from",
+          8,
+          36
+        ],
+        [
+          "to",
+          8,
+          45
+        ],
+        [
+          "send",
+          11,
+          9
+        ],
+        [
+          "accept",
+          15,
+          9
+        ]
+      ]
+    },
+    "storage/event": {
+      "fields": {
+        "link.ready": {
+          "at": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "domain": "src",
+          "type": "bit"
+        },
+        "link.valid": {
+          "at": {
+            "column": 13,
+            "end_column": 17,
+            "line": 8
+          },
+          "domain": "dst",
+          "type": "bit"
+        }
+      },
+      "ir_sha256": "4c8603ddda410414b23860fbbd0d9a7a9de78dc11cccb1a86d753fe6ec919869",
+      "mixed": {
+        "ambiguous": "event.xdl:8:13: E_NAME: expected an identifier, got send (end column 17)",
+        "diagnostic": "event.xdl:11:13: E_NAME: expected an identifier, got send (end column 17)",
+        "references": [
+          {
+            "column": 19,
+            "end_column": 28,
+            "line": 12
+          }
+        ],
+        "spans": [
+          [
+            11,
+            13,
+            17
+          ],
+          [
+            12,
+            19,
+            23
+          ]
+        ]
+      },
+      "statements": [
+        [
+          "channel",
+          8,
+          5
+        ],
+        [
+          "event_bridge",
+          8,
+          19
+        ],
+        [
+          "from",
+          8,
+          32
+        ],
+        [
+          "to",
+          8,
+          41
+        ],
+        [
+          "send",
+          11,
+          9
+        ],
+        [
+          "accept",
+          15,
+          9
+        ]
+      ]
+    }
+  },
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe"
+}
