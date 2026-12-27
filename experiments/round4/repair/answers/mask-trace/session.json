@@ -1,0 +1,34 @@
+{
+  "started_ns": 1798366556262289521,
+  "feedback": "Store.xdl:11:27: E_MISMATCH: sample 3 phase=after signal=strb expected=1 actual=0 inputs={\"data\":1518063087,\"offset\":0,\"ready\":0,\"valid\":1,\"width_code\":0} in Store {} (end column 28)\n首差输出的静态驱动路径（不代表错误位置）\nStore.strb  Store.xdl:11:27\nStore.accepted  Store.xdl:8:28\nStore.request  Store.xdl:7:25\nStore.lane.legal  Mask.xdl:5:37\nStore.lane.byte_op  Mask.xdl:2:24\nStore.lane.half_op  Mask.xdl:3:31\nStore.lane.word_op  Mask.xdl:4:31\nStore.lane.select_out  Mask.xdl:6:32\n",
+  "changed_tools": [],
+  "extra_files": [],
+  "submitted": {
+    "first": {
+      "elapsed_ns": 38964063107,
+      "tool_ns": 10379798,
+      "sha256": {
+        "Store.xdl": "2901e4be1ec924c9650bc2d6ad887141c63207a5e2db4cdd18b5c71daaff3b83",
+        "Mask.xdl": "640841ca87075813bccd92b701d2fd8a6d36734a86a8ade388e53e5ac4566887",
+        "Place.xdl": "f7e3b0b1bf23ecaf8228dc7d80b5f3b5510b54d7150d1255664f2784321dc269"
+      }
+    },
+    "final": {
+      "elapsed_ns": 39099600129,
+      "tool_ns": 10379798,
+      "sha256": {
+        "Store.xdl": "2901e4be1ec924c9650bc2d6ad887141c63207a5e2db4cdd18b5c71daaff3b83",
+        "Mask.xdl": "640841ca87075813bccd92b701d2fd8a6d36734a86a8ade388e53e5ac4566887",
+        "Place.xdl": "f7e3b0b1bf23ecaf8228dc7d80b5f3b5510b54d7150d1255664f2784321dc269"
+      }
+    }
+  },
+  "checks": [
+    {
+      "phase": "before",
+      "elapsed_ns": 15729276834,
+      "tool_ns": 10379798,
+      "feedback": "公开检查通过"
+    }
+  ]
+}

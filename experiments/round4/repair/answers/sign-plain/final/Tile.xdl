@@ -1,0 +1,9 @@
+module Tile(
+    in x: uint[8], in y: uint[8], in a: uint[8], in b: uint[8], in c: uint[8], in d: uint[8],
+    out row0: uint[17], out row1: uint[17]
+) {
+    inst upper = Dot(x = x, y = y, a = a, b = b)
+    inst lower = Dot(x = x, y = y, a = c, b = d)
+    drive row0 = upper.total
+    drive row1 = lower.total
+}

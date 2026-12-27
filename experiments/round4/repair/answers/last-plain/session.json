@@ -1,0 +1,34 @@
+{
+  "started_ns": 1798366598788499731,
+  "feedback": "Readout.xdl:10:26: E_MISMATCH: sample 4 phase=after signal=last expected=0 actual=1 inputs={\"frame\":1685690307,\"ready\":1,\"rst\":0,\"start\":0} in Readout {} (end column 30)\n",
+  "changed_tools": [],
+  "extra_files": [],
+  "submitted": {
+    "first": {
+      "elapsed_ns": 15450138658,
+      "tool_ns": 10059497,
+      "sha256": {
+        "Readout.xdl": "7daf37299715de0df62f03dda3fa28038ea674238f2916f7cf833a6374c552a1",
+        "Cursor.xdl": "488112bad351f002cdbeb48396666983d3c5ebfdb360808dfe35e88d29711baf",
+        "SelectByte.xdl": "5ae80261647f81c0a2ccbc2e721190fe86b80c76682d493b819388880b2afc04"
+      }
+    },
+    "final": {
+      "elapsed_ns": 15614179467,
+      "tool_ns": 10059497,
+      "sha256": {
+        "Readout.xdl": "7daf37299715de0df62f03dda3fa28038ea674238f2916f7cf833a6374c552a1",
+        "Cursor.xdl": "488112bad351f002cdbeb48396666983d3c5ebfdb360808dfe35e88d29711baf",
+        "SelectByte.xdl": "5ae80261647f81c0a2ccbc2e721190fe86b80c76682d493b819388880b2afc04"
+      }
+    }
+  },
+  "checks": [
+    {
+      "phase": "before",
+      "elapsed_ns": 9781819337,
+      "tool_ns": 10059497,
+      "feedback": "公开检查通过"
+    }
+  ]
+}

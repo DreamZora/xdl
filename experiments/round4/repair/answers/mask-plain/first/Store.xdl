@@ -1,0 +1,13 @@
+module Store(
+    in valid: bit, in ready: bit, in width_code: uint[2], in offset: uint[2], in data: uint[32],
+    out offer: bit, out fire: bit, out strb: uint[4], out payload: uint[32]
+) {
+    inst lane = Mask(code = width_code, pos_in = offset)
+    inst pack = Place(code = width_code, pos_in = offset, value = data)
+    let request = valid & lane.legal
+    let accepted = request & ready
+    drive offer = request
+    drive fire = accepted
+    drive strb = request ? lane.select_out : 0
+    drive payload = request ? pack.word : 0
+}

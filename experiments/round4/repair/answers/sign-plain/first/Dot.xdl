@@ -1,0 +1,7 @@
+module Dot(in x: uint[8], in y: uint[8], in a: uint[8], in b: uint[8], out total: uint[17]) {
+    inst first = Mul8(a = x, b = a)
+    inst second = Mul8(a = y, b = b)
+    let left = cat(bit_at(first.product, 15), first.product)
+    let right = cat(bit_at(second.product, 15), second.product)
+    drive total = left +% right
+}

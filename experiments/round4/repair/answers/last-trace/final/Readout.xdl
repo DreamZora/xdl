@@ -1,0 +1,14 @@
+module Readout(in clk: clock, in rst: bit, in frame: uint[32], in start: bit, in ready: bit,
+    out valid: bit, out last: bit, out done: bit, out data: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg payload: uint[32] = 0
+        inst seq = Cursor(clk=clk, rst=rst, start=start, ready=ready)
+        inst mux = SelectByte(word=payload, index=seq.index)
+        next payload = (start & !seq.active) ? frame : payload
+        drive valid = seq.active
+        drive last = seq.tail
+        drive done = seq.tail & ready
+        drive data = seq.active ? mux.selected : 0
+    }
+}

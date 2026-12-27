@@ -1,0 +1,16 @@
+module Slot[W: pos = 8](
+    in clk: clock, in rst: bit, in valid_in: bit, in value: uint[W], in take: bit,
+    out ready_in: bit, out full: bit, out payload: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg valid: bit = 0
+        reg data: uint[W] = 0
+        let open_in = !valid | take
+        let put = valid_in & open_in
+        next valid = put ? 1 : take ? 0 : valid
+        next data = put ? value : data
+        drive ready_in = open_in
+        drive full = valid
+        drive payload = data
+    }
+}

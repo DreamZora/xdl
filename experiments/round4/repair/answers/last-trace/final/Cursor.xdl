@@ -1,0 +1,16 @@
+module Cursor(in clk: clock, in rst: bit, in start: bit, in ready: bit,
+    out index: uint[2], out active: bit, out tail: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg running: bit = 0
+        reg pointer: uint[2] = 0
+        let load = !running & start
+        let move = running & ready
+        let ending = pointer == 3
+        next running = load ? 1 : (move & ending) ? 0 : running
+        next pointer = load ? 0 : move ? pointer +% 1 : pointer
+        drive index = pointer
+        drive active = running
+        drive tail = running & ending
+    }
+}

@@ -1,0 +1,34 @@
+{
+  "started_ns": 1798366566861536503,
+  "feedback": "Pair.xdl:12:29: E_MISMATCH: sample 3 phase=after signal=offer expected=1 actual=0 inputs={\"addr_in\":159,\"addr_valid\":0,\"data_in\":24106,\"data_valid\":1,\"rst\":0,\"sink_ready\":0} in Pair {} (end column 34)\n",
+  "changed_tools": [],
+  "extra_files": [],
+  "submitted": {
+    "first": {
+      "elapsed_ns": 16885043846,
+      "tool_ns": 5341433,
+      "sha256": {
+        "Pair.xdl": "eebb3bf065818491833bed7b6dd93089b551451f24d2ca70167153703fc3f256",
+        "Slot.xdl": "33ec1431e1ee9dccd561ccfadccedf1954a30eae2de205c546389195bfcc7d9f",
+        "Join.xdl": "6fbb6bb88988286a7effc2649ca8207a4ef6373a7bb4d6f54a311173176ad821"
+      }
+    },
+    "final": {
+      "elapsed_ns": 17222916617,
+      "tool_ns": 5341433,
+      "sha256": {
+        "Pair.xdl": "eebb3bf065818491833bed7b6dd93089b551451f24d2ca70167153703fc3f256",
+        "Slot.xdl": "33ec1431e1ee9dccd561ccfadccedf1954a30eae2de205c546389195bfcc7d9f",
+        "Join.xdl": "6fbb6bb88988286a7effc2649ca8207a4ef6373a7bb4d6f54a311173176ad821"
+      }
+    }
+  },
+  "checks": [
+    {
+      "phase": "before",
+      "elapsed_ns": 12118044232,
+      "tool_ns": 5341433,
+      "feedback": "公开检查通过"
+    }
+  ]
+}

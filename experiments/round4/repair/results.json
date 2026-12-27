@@ -1,0 +1,293 @@
+{
+  "compiler_sha256": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "scores": {
+    "mask-plain": {
+      "first": {
+        "files": {
+          "Store.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Mask.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 1024,
+        "trace_sha256": "eada8e550d7d1b70ca39507f24b13fff171675444cb82e133beed3f141a87ade",
+        "score_wait_ns": 36477930
+      },
+      "final": {
+        "files": {
+          "Store.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Mask.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 1024,
+        "trace_sha256": "eada8e550d7d1b70ca39507f24b13fff171675444cb82e133beed3f141a87ade",
+        "score_wait_ns": 47927906
+      }
+    },
+    "bus-trace": {
+      "first": {
+        "files": {
+          "Slot.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Join.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 2048,
+        "trace_sha256": "4750f8c848145924ab650afc4a521520b52380cc1dd8b9b723a4a3d0318fecdc",
+        "score_wait_ns": 97219410
+      },
+      "final": {
+        "files": {
+          "Slot.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Join.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 2048,
+        "trace_sha256": "4750f8c848145924ab650afc4a521520b52380cc1dd8b9b723a4a3d0318fecdc",
+        "score_wait_ns": 175549365
+      }
+    },
+    "sign-plain": {
+      "first": {
+        "files": {
+          "Tile.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Dot.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 16649,
+        "trace_sha256": "944776f24cdbde5e5b584b6a36ce1dba23abbff50ec6d003cc425efc4c85483a",
+        "score_wait_ns": 444223807
+      },
+      "final": {
+        "files": {
+          "Tile.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Dot.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 16649,
+        "trace_sha256": "944776f24cdbde5e5b584b6a36ce1dba23abbff50ec6d003cc425efc4c85483a",
+        "score_wait_ns": 244569209
+      }
+    },
+    "last-trace": {
+      "first": {
+        "files": {
+          "Readout.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Cursor.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 2048,
+        "trace_sha256": "96f120d9234bde021d2fab6e80cba1f04a2d1bfcc4df8e8d22388042942b2def",
+        "score_wait_ns": 126443899
+      },
+      "final": {
+        "files": {
+          "Readout.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Cursor.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 2048,
+        "trace_sha256": "96f120d9234bde021d2fab6e80cba1f04a2d1bfcc4df8e8d22388042942b2def",
+        "score_wait_ns": 96306467
+      }
+    },
+    "mask-trace": {
+      "first": {
+        "files": {
+          "Store.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Mask.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 1024,
+        "trace_sha256": "eada8e550d7d1b70ca39507f24b13fff171675444cb82e133beed3f141a87ade",
+        "score_wait_ns": 57750638
+      },
+      "final": {
+        "files": {
+          "Store.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Mask.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 1024,
+        "trace_sha256": "eada8e550d7d1b70ca39507f24b13fff171675444cb82e133beed3f141a87ade",
+        "score_wait_ns": 38949278
+      }
+    },
+    "bus-plain": {
+      "first": {
+        "files": {
+          "Slot.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Join.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 2048,
+        "trace_sha256": "4750f8c848145924ab650afc4a521520b52380cc1dd8b9b723a4a3d0318fecdc",
+        "score_wait_ns": 101375199
+      },
+      "final": {
+        "files": {
+          "Slot.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Join.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 2048,
+        "trace_sha256": "4750f8c848145924ab650afc4a521520b52380cc1dd8b9b723a4a3d0318fecdc",
+        "score_wait_ns": 75037376
+      }
+    },
+    "sign-trace": {
+      "first": {
+        "files": {
+          "Tile.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Dot.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 16649,
+        "trace_sha256": "944776f24cdbde5e5b584b6a36ce1dba23abbff50ec6d003cc425efc4c85483a",
+        "score_wait_ns": 335740019
+      },
+      "final": {
+        "files": {
+          "Tile.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Dot.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 16649,
+        "trace_sha256": "944776f24cdbde5e5b584b6a36ce1dba23abbff50ec6d003cc425efc4c85483a",
+        "score_wait_ns": 261509707
+      }
+    },
+    "last-plain": {
+      "first": {
+        "files": {
+          "Readout.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Cursor.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 2048,
+        "trace_sha256": "96f120d9234bde021d2fab6e80cba1f04a2d1bfcc4df8e8d22388042942b2def",
+        "score_wait_ns": 98277746
+      },
+      "final": {
+        "files": {
+          "Readout.xdl": {
+            "added": 1,
+            "deleted": 1
+          },
+          "Cursor.xdl": {
+            "added": 1,
+            "deleted": 1
+          }
+        },
+        "outside": [],
+        "result": "pass",
+        "checked": 2048,
+        "trace_sha256": "96f120d9234bde021d2fab6e80cba1f04a2d1bfcc4df8e8d22388042942b2def",
+        "score_wait_ns": 87856501
+      }
+    }
+  }
+}

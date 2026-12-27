@@ -1,0 +1,34 @@
+{
+  "started_ns": 1798366534815643715,
+  "feedback": "Tile.xdl:8:24: E_MISMATCH: sample 1 phase=after signal=row1 expected=16 actual=17 inputs={\"a\":3,\"b\":4,\"c\":6,\"d\":5,\"x\":1,\"y\":2} in Tile {} (end column 29)\n",
+  "changed_tools": [],
+  "extra_files": [],
+  "submitted": {
+    "first": {
+      "elapsed_ns": 15727439617,
+      "tool_ns": 33969653,
+      "sha256": {
+        "Tile.xdl": "7df95c96aa4e358de04aebe498f15408cc090e56bbdb9a8bfbd0fca056e0281b",
+        "Dot.xdl": "f334284a3f373cb2b77b77ffa0d55226bd82fd34b41b8bfe7c26ab2aed709b7c",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      }
+    },
+    "final": {
+      "elapsed_ns": 15925653471,
+      "tool_ns": 33969653,
+      "sha256": {
+        "Tile.xdl": "7df95c96aa4e358de04aebe498f15408cc090e56bbdb9a8bfbd0fca056e0281b",
+        "Dot.xdl": "f334284a3f373cb2b77b77ffa0d55226bd82fd34b41b8bfe7c26ab2aed709b7c",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      }
+    }
+  },
+  "checks": [
+    {
+      "phase": "before",
+      "elapsed_ns": 10185716831,
+      "tool_ns": 33969653,
+      "feedback": "公开检查通过"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "started_ns": 1798366551627660257,
+  "feedback": "Readout.xdl:10:26: E_MISMATCH: sample 4 phase=after signal=last expected=0 actual=1 inputs={\"frame\":1685690307,\"ready\":1,\"rst\":0,\"start\":0} in Readout {} (end column 30)\n首差输出的静态驱动路径（不代表错误位置）\nReadout.last  Readout.xdl:10:26\nReadout.seq.tail  Cursor.xdl:14:30\nReadout.seq.running  Cursor.xdl:10:29\nReadout.seq.load  Cursor.xdl:7:29\nReadout.seq.move  Cursor.xdl:8:28\nReadout.seq.ending  Cursor.xdl:9:30\nReadout.seq.pointer  Cursor.xdl:11:29\n",
+  "changed_tools": [],
+  "extra_files": [],
+  "submitted": {
+    "first": {
+      "elapsed_ns": 37677871065,
+      "tool_ns": 8759477,
+      "sha256": {
+        "Readout.xdl": "7daf37299715de0df62f03dda3fa28038ea674238f2916f7cf833a6374c552a1",
+        "Cursor.xdl": "488112bad351f002cdbeb48396666983d3c5ebfdb360808dfe35e88d29711baf",
+        "SelectByte.xdl": "5ae80261647f81c0a2ccbc2e721190fe86b80c76682d493b819388880b2afc04"
+      }
+    },
+    "final": {
+      "elapsed_ns": 37828681788,
+      "tool_ns": 8759477,
+      "sha256": {
+        "Readout.xdl": "7daf37299715de0df62f03dda3fa28038ea674238f2916f7cf833a6374c552a1",
+        "Cursor.xdl": "488112bad351f002cdbeb48396666983d3c5ebfdb360808dfe35e88d29711baf",
+        "SelectByte.xdl": "5ae80261647f81c0a2ccbc2e721190fe86b80c76682d493b819388880b2afc04"
+      }
+    }
+  },
+  "checks": [
+    {
+      "phase": "before",
+      "elapsed_ns": 14212387704,
+      "tool_ns": 8759477,
+      "feedback": "公开检查通过"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+module Mask(in code: uint[2], in pos_in: uint[2], out legal: bit, out select_out: uint[4]) {
+    let byte_op = code == 0
+    let half_op = (code == 1) & !bit_at(pos_in, 0)
+    let word_op = (code == 2) & (pos_in == 0)
+    drive legal = byte_op | half_op | word_op
+    drive select_out = byte_op ? (pos_in == 0 ? 1 : pos_in == 1 ? 2 : pos_in == 2 ? 4 : 8) :
+                       half_op ? (pos_in == 0 ? 3 : 12) : word_op ? 15 : 0
+}

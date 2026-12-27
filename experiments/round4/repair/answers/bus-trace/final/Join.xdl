@@ -1,0 +1,10 @@
+module Join(
+    in a_ok: bit, in d_ok: bit, in addr: uint[8], in data: uint[16], in ready: bit,
+    out offer: bit, out take: bit, out address: uint[8], out word: uint[16]
+) {
+    let pair = a_ok & d_ok
+    drive offer = pair
+    drive take = pair & ready
+    drive address = pair ? addr : 0
+    drive word = pair ? data : 0
+}

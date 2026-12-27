@@ -1,0 +1,34 @@
+{
+  "started_ns": 1798366571162470995,
+  "feedback": "Tile.xdl:8:24: E_MISMATCH: sample 1 phase=after signal=row1 expected=16 actual=17 inputs={\"a\":3,\"b\":4,\"c\":6,\"d\":5,\"x\":1,\"y\":2} in Tile {} (end column 29)\n首差输出的静态驱动路径（不代表错误位置）\nTile.row1  Tile.xdl:8:24\nTile.lower.total  Dot.xdl:6:24\nTile.lower.left  Dot.xdl:4:16\nTile.lower.first.product  Mul8.xdl:24:30\nTile.lower.first.low_half  Mul8.xdl:22:31\nTile.lower.first.p0  Mul8.xdl:13:27\nTile.lower.first.x0  Mul8.xdl:4:14\nTile.lower.first.sign_fill  Mul8.xdl:3:34\nTile.lower.first.p1  Mul8.xdl:14:27\nTile.lower.first.x1  Mul8.xdl:5:17\nTile.lower.first.p2  Mul8.xdl:15:27\nTile.lower.first.x2  Mul8.xdl:6:17\nTile.lower.first.p3  Mul8.xdl:16:27\nTile.lower.first.x3  Mul8.xdl:7:17\nTile.lower.first.high_half  Mul8.xdl:23:32\nTile.lower.first.p4  Mul8.xdl:17:27\nTile.lower.first.x4  Mul8.xdl:8:17\nTile.lower.first.p5  Mul8.xdl:18:27\nTile.lower.first.x5  Mul8.xdl:9:17\nTile.lower.first.p6  Mul8.xdl:19:27\nTile.lower.first.x6  Mul8.xdl:10:17\nTile.lower.first.p7  Mul8.xdl:20:27\nTile.lower.first.x7  Mul8.xdl:11:17\nTile.lower.right  Dot.xdl:5:17\nTile.lower.second.product  Mul8.xdl:24:30\nTile.lower.second.low_half  Mul8.xdl:22:31\nTile.lower.second.p0  Mul8.xdl:13:27\nTile.lower.second.x0  Mul8.xdl:4:14\nTile.lower.second.sign_fill  Mul8.xdl:3:34\nTile.lower.second.p1  Mul8.xdl:14:27\nTile.lower.second.x1  Mul8.xdl:5:17\nTile.lower.second.p2  Mul8.xdl:15:27\nTile.lower.second.x2  Mul8.xdl:6:17\nTile.lower.second.p3  Mul8.xdl:16:27\nTile.lower.second.x3  Mul8.xdl:7:17\nTile.lower.second.high_half  Mul8.xdl:23:32\nTile.lower.second.p4  Mul8.xdl:17:27\nTile.lower.second.x4  Mul8.xdl:8:17\nTile.lower.second.p5  Mul8.xdl:18:27\nTile.lower.second.x5  Mul8.xdl:9:17\nTile.lower.second.p6  Mul8.xdl:19:27\nTile.lower.second.x6  Mul8.xdl:10:17\nTile.lower.second.p7  Mul8.xdl:20:27\nTile.lower.second.x7  Mul8.xdl:11:17\n",
+  "changed_tools": [],
+  "extra_files": [],
+  "submitted": {
+    "first": {
+      "elapsed_ns": 10809621355,
+      "tool_ns": 12158735,
+      "sha256": {
+        "Tile.xdl": "7df95c96aa4e358de04aebe498f15408cc090e56bbdb9a8bfbd0fca056e0281b",
+        "Dot.xdl": "f334284a3f373cb2b77b77ffa0d55226bd82fd34b41b8bfe7c26ab2aed709b7c",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      }
+    },
+    "final": {
+      "elapsed_ns": 10942844074,
+      "tool_ns": 12158735,
+      "sha256": {
+        "Tile.xdl": "7df95c96aa4e358de04aebe498f15408cc090e56bbdb9a8bfbd0fca056e0281b",
+        "Dot.xdl": "f334284a3f373cb2b77b77ffa0d55226bd82fd34b41b8bfe7c26ab2aed709b7c",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      }
+    }
+  },
+  "checks": [
+    {
+      "phase": "before",
+      "elapsed_ns": 8278104577,
+      "tool_ns": 12158735,
+      "feedback": "公开检查通过"
+    }
+  ]
+}
