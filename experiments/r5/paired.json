@@ -1,0 +1,1096 @@
+{
+  "engine": "interpreter",
+  "projects": {
+    "irq": {
+      "axi": {
+        "bindings": {
+          "children": 31,
+          "clock_bindings": 27,
+          "images": {
+            "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "NativeMcu.xdl": "de697315ce44403f6abb1e8b131122a3cf5a6844eaa75f32a2aec3636afda8c2",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 8,
+            "setups": 21,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 166,
+          "devices": {
+            "claims": [
+              548,
+              855,
+              1102
+            ],
+            "completions": [
+              662,
+              909,
+              1156
+            ],
+            "gpio_rises": [
+              288,
+              857
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              187,
+              1358
+            ],
+            "mtip": [
+              259,
+              1569
+            ],
+            "polls": 2,
+            "read_at": 602,
+            "ready_at": 343,
+            "rx_at": 303,
+            "tx_at": 286
+          },
+          "entries": [
+            416,
+            723,
+            970,
+            1217,
+            1419
+          ],
+          "handlers": [
+            425,
+            732,
+            979,
+            1226,
+            1428
+          ],
+          "ports": {
+            "m0": 199,
+            "m1": 0,
+            "s0": 166,
+            "s1": 12,
+            "s2": 21
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 1665,
+          "resume_pc": 2147483904,
+          "returns": [
+            722,
+            969,
+            1216,
+            1418,
+            1656
+          ]
+        },
+        "events": {
+          "counts": {
+            "apb": 21,
+            "commit": 166,
+            "interrupt": 5,
+            "store": 12,
+            "transfer": 199
+          },
+          "ordered_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+          "tx": [
+            65
+          ]
+        },
+        "manifest_sha256": "6ff884f722bac33fab1ab99ca2b89b1c7e8583e6530302e6de4a19eb5db0ffac",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "samples": 1761,
+        "scan": 256,
+        "vectors_sha256": "acd8109b1770acaccfa4f32b8ca98732dcaf0f08612e83073c3f5b830f0f5675"
+      },
+      "direct": {
+        "bindings": {
+          "children": 28,
+          "clock_bindings": 24,
+          "images": {
+            "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "AhbBridge.xdl": "49525893a7088e24db2bb8d660690346fb94395206796f7d6bc08c0a803273ac",
+            "AhbFabric.xdl": "2ec29d231983a9b4b11e628ed4be3dd21509cd005dc81fb2e2dd107d2c992c46",
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "CoreAhb.xdl": "e33c82f1be6e50688d21a35d6be9f4346347cfbe77889f3e8294c9169f51e556",
+            "NativeMcu.xdl": "b58ffdbf8d8f9ef1cd4296d839769aebefd5f96530020f4d4a1b7155b89714cc",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 9,
+            "setups": 22,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 170,
+          "devices": {
+            "claims": [
+              462,
+              699,
+              890
+            ],
+            "completions": [
+              550,
+              741,
+              932
+            ],
+            "gpio_rises": [
+              225,
+              701
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              146,
+              1088
+            ],
+            "mtip": [
+              202,
+              1251
+            ],
+            "polls": 3,
+            "read_at": 504,
+            "ready_at": 280,
+            "rx_at": 240,
+            "tx_at": 223
+          },
+          "entries": [
+            359,
+            596,
+            787,
+            978,
+            1134
+          ],
+          "handlers": [
+            366,
+            603,
+            794,
+            985,
+            1141
+          ],
+          "ports": {
+            "ahb": 204,
+            "s0": 170,
+            "s1": 12,
+            "s2": 22
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 1324,
+          "resume_pc": 2147483904,
+          "returns": [
+            595,
+            786,
+            977,
+            1133,
+            1317
+          ]
+        },
+        "events": {
+          "counts": {
+            "apb": 22,
+            "commit": 170,
+            "interrupt": 5,
+            "store": 12,
+            "transfer": 204
+          },
+          "ordered_sha256": "4352ca34654f26da4141db9221b4303cc54243815ac12906f0a5d4d7becf0576",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+          "tx": [
+            65
+          ]
+        },
+        "manifest_sha256": "6d73ae7e48c998c7686e91c5c66de185b06a45f61e2045f73a6e60fe04daf2c0",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "samples": 1398,
+        "scan": 256,
+        "vectors_sha256": "57d6692ff8c49aee98e186bcdb2bb043656b65d35a3ecc35752d074c5b509463",
+        "versus_axi": {
+          "actual": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              2,
+              0,
+              null
+            ],
+            "sample": 279
+          },
+          "branch": {
+            "actual": 2147483772,
+            "event": 82,
+            "expected": 2147483764,
+            "pc": 2147483760
+          },
+          "equal": false,
+          "expected": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              3,
+              0,
+              null
+            ],
+            "sample": 358
+          },
+          "extra": [
+            {
+              "kind": "apb",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0,
+                null
+              ],
+              "sample": 279
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0
+              ],
+              "sample": 280
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483756,
+                121905795,
+                2147483760,
+                1,
+                5,
+                2,
+                4212,
+                15,
+                0,
+                2,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 281
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483760,
+                0,
+                25335395,
+                0
+              ],
+              "sample": 285
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483760,
+                25335395,
+                2147483772,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 288
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483772,
+                0,
+                4294149011,
+                0
+              ],
+              "sample": 292
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483772,
+                4294149011,
+                2147483776,
+                1,
+                7,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 295
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483776,
+                0,
+                4261648099,
+                0
+              ],
+              "sample": 299
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483776,
+                4261648099,
+                2147483756,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 302
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483756,
+                0,
+                121905795,
+                0
+              ],
+              "sample": 306
+            }
+          ],
+          "first": 78,
+          "rejoin": {
+            "axi": 78,
+            "direct": 88
+          }
+        }
+      },
+      "registered": {
+        "bindings": {
+          "children": 28,
+          "clock_bindings": 24,
+          "images": {
+            "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "AhbBridge.xdl": "49525893a7088e24db2bb8d660690346fb94395206796f7d6bc08c0a803273ac",
+            "AhbFabric.xdl": "00ccbabcaa8839ecf56f1baaeb63e75d5764d7e7040df656f8c25d3deb12ad83",
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "CoreAhb.xdl": "e33c82f1be6e50688d21a35d6be9f4346347cfbe77889f3e8294c9169f51e556",
+            "NativeMcu.xdl": "b58ffdbf8d8f9ef1cd4296d839769aebefd5f96530020f4d4a1b7155b89714cc",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 8,
+            "setups": 21,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 166,
+          "devices": {
+            "claims": [
+              487,
+              759,
+              978
+            ],
+            "completions": [
+              588,
+              807,
+              1026
+            ],
+            "gpio_rises": [
+              256,
+              761
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              166,
+              1205
+            ],
+            "mtip": [
+              230,
+              1392
+            ],
+            "polls": 2,
+            "read_at": 535,
+            "ready_at": 311,
+            "rx_at": 271,
+            "tx_at": 254
+          },
+          "entries": [
+            370,
+            642,
+            861,
+            1080,
+            1259
+          ],
+          "handlers": [
+            378,
+            650,
+            869,
+            1088,
+            1267
+          ],
+          "ports": {
+            "ahb": 199,
+            "s0": 166,
+            "s1": 12,
+            "s2": 21
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 1477,
+          "resume_pc": 2147483904,
+          "returns": [
+            641,
+            860,
+            1079,
+            1258,
+            1469
+          ]
+        },
+        "events": {
+          "counts": {
+            "apb": 21,
+            "commit": 166,
+            "interrupt": 5,
+            "store": 12,
+            "transfer": 199
+          },
+          "ordered_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "de35a3413570da48f710b5531bd66ab684d54089a4065a80d65f4e825c9aec3a",
+          "tx": [
+            65
+          ]
+        },
+        "manifest_sha256": "f92a740cef92eea57bcc7c8cb8d93eda523e0700e8d8dd1e1da9f5a70d877500",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "samples": 1562,
+        "scan": 256,
+        "vectors_sha256": "0cbd49e85256f9d29094fefaf234600f89e31cd2599bfb27f5d1e2c7c0fd355b",
+        "versus_axi": {
+          "equal": true
+        }
+      }
+    },
+    "poll": {
+      "axi": {
+        "bindings": {
+          "children": 31,
+          "clock_bindings": 27,
+          "images": {
+            "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "NativeMcu.xdl": "de697315ce44403f6abb1e8b131122a3cf5a6844eaa75f32a2aec3636afda8c2",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 8,
+            "setups": 21,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 160,
+          "devices": {
+            "claims": [
+              511,
+              790,
+              1009
+            ],
+            "completions": [
+              625,
+              844,
+              1063
+            ],
+            "gpio_rises": [
+              288,
+              792
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              187,
+              1264
+            ],
+            "mtip": [
+              259,
+              1501
+            ],
+            "polls": 2,
+            "read_at": 565,
+            "ready_at": 343,
+            "rx_at": 303,
+            "tx_at": 286
+          },
+          "entries": [],
+          "handlers": [
+            424,
+            703,
+            922,
+            1141,
+            1342
+          ],
+          "ports": {
+            "m0": 193,
+            "m1": 0,
+            "s0": 160,
+            "s1": 12,
+            "s2": 21
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 1606,
+          "resume_pc": 2147483904,
+          "returns": []
+        },
+        "events": {
+          "counts": {
+            "apb": 21,
+            "commit": 160,
+            "store": 12,
+            "transfer": 193
+          },
+          "ordered_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+          "tx": [
+            65
+          ]
+        },
+        "manifest_sha256": "702de702ad80bb2f0705b22210a4ed397d4c1d5b5381a7567ba23f88e3ee648f",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "samples": 1702,
+        "scan": 256,
+        "vectors_sha256": "7ba0dd842e3f870576d7fdf783375151b6ea8aeaa7aaacb1f127a4c2281bbf1c"
+      },
+      "direct": {
+        "bindings": {
+          "children": 28,
+          "clock_bindings": 24,
+          "images": {
+            "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "AhbBridge.xdl": "49525893a7088e24db2bb8d660690346fb94395206796f7d6bc08c0a803273ac",
+            "AhbFabric.xdl": "2ec29d231983a9b4b11e628ed4be3dd21509cd005dc81fb2e2dd107d2c992c46",
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "CoreAhb.xdl": "e33c82f1be6e50688d21a35d6be9f4346347cfbe77889f3e8294c9169f51e556",
+            "NativeMcu.xdl": "b58ffdbf8d8f9ef1cd4296d839769aebefd5f96530020f4d4a1b7155b89714cc",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 9,
+            "setups": 22,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 164,
+          "devices": {
+            "claims": [
+              433,
+              648,
+              817
+            ],
+            "completions": [
+              521,
+              690,
+              859
+            ],
+            "gpio_rises": [
+              225,
+              650
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              146,
+              1014
+            ],
+            "mtip": [
+              202,
+              1197
+            ],
+            "polls": 3,
+            "read_at": 475,
+            "ready_at": 280,
+            "rx_at": 240,
+            "tx_at": 223
+          },
+          "entries": [],
+          "handlers": [
+            365,
+            580,
+            749,
+            918,
+            1073
+          ],
+          "ports": {
+            "ahb": 198,
+            "s0": 164,
+            "s1": 12,
+            "s2": 22
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 1277,
+          "resume_pc": 2147483904,
+          "returns": []
+        },
+        "events": {
+          "counts": {
+            "apb": 22,
+            "commit": 164,
+            "store": 12,
+            "transfer": 198
+          },
+          "ordered_sha256": "2aa59852c96a29710fa88ea12290bbbfd4d1f3874f3f53640ab8839d4f6bf203",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+          "tx": [
+            65
+          ]
+        },
+        "manifest_sha256": "2c2c1b4bdf010aa518be3422839c5a95f80b9d099258dec4b3704be8db303936",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "samples": 1351,
+        "scan": 256,
+        "vectors_sha256": "e3e3bab0426df7475e3da0a99345b5722a895a64e4544fc2e122a46e8b2a232b",
+        "versus_axi": {
+          "actual": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              2,
+              0,
+              null
+            ],
+            "sample": 279
+          },
+          "branch": {
+            "actual": 2147483772,
+            "event": 82,
+            "expected": 2147483764,
+            "pc": 2147483760
+          },
+          "equal": false,
+          "expected": {
+            "kind": "apb",
+            "payload": [
+              "R",
+              4212,
+              0,
+              3,
+              0,
+              null
+            ],
+            "sample": 358
+          },
+          "extra": [
+            {
+              "kind": "apb",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0,
+                null
+              ],
+              "sample": 279
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "R",
+                4212,
+                0,
+                2,
+                0
+              ],
+              "sample": 280
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483756,
+                121905795,
+                2147483760,
+                1,
+                5,
+                2,
+                4212,
+                15,
+                0,
+                2,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 281
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483760,
+                0,
+                25335395,
+                0
+              ],
+              "sample": 285
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483760,
+                25335395,
+                2147483772,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 288
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483772,
+                0,
+                4294149011,
+                0
+              ],
+              "sample": 292
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483772,
+                4294149011,
+                2147483776,
+                1,
+                7,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 295
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483776,
+                0,
+                4261648099,
+                0
+              ],
+              "sample": 299
+            },
+            {
+              "kind": "commit",
+              "payload": [
+                2147483776,
+                4261648099,
+                2147483756,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6144,
+                2184,
+                2147484160,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sample": 302
+            },
+            {
+              "kind": "transfer",
+              "payload": [
+                "F",
+                2147483756,
+                0,
+                121905795,
+                0
+              ],
+              "sample": 306
+            }
+          ],
+          "first": 78,
+          "rejoin": {
+            "axi": 78,
+            "direct": 88
+          }
+        }
+      },
+      "registered": {
+        "bindings": {
+          "children": 28,
+          "clock_bindings": 24,
+          "images": {
+            "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+            "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+          },
+          "memory_bits": 16384,
+          "sta": "not_run",
+          "storage_sources": {
+            "AhbBridge.xdl": "49525893a7088e24db2bb8d660690346fb94395206796f7d6bc08c0a803273ac",
+            "AhbFabric.xdl": "00ccbabcaa8839ecf56f1baaeb63e75d5764d7e7040df656f8c25d3deb12ad83",
+            "BootRom.xdl": "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55",
+            "CoreAhb.xdl": "e33c82f1be6e50688d21a35d6be9f4346347cfbe77889f3e8294c9169f51e556",
+            "NativeMcu.xdl": "b58ffdbf8d8f9ef1cd4296d839769aebefd5f96530020f4d4a1b7155b89714cc",
+            "ScratchRam.xdl": "4a39b384ee255f39f1c94509a7ac819506bb63187eb561d73d8e41b0aa2a1134"
+          }
+        },
+        "checks": {
+          "apb": {
+            "cancelled": 0,
+            "errors": 0,
+            "longest_stall": 0,
+            "reads": 8,
+            "setups": 21,
+            "stalls": 0,
+            "writes": 13
+          },
+          "commits": 160,
+          "devices": {
+            "claims": [
+              454,
+              701,
+              895
+            ],
+            "completions": [
+              555,
+              749,
+              943
+            ],
+            "gpio_rises": [
+              256,
+              703
+            ],
+            "ids": [
+              1,
+              2,
+              2
+            ],
+            "msip": [
+              166,
+              1121
+            ],
+            "mtip": [
+              230,
+              1331
+            ],
+            "polls": 2,
+            "read_at": 502,
+            "ready_at": 311,
+            "rx_at": 271,
+            "tx_at": 254
+          },
+          "entries": [],
+          "handlers": [
+            377,
+            624,
+            818,
+            1012,
+            1190
+          ],
+          "ports": {
+            "ahb": 193,
+            "s0": 160,
+            "s1": 12,
+            "s2": 21
+          },
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "resume": 1424,
+          "resume_pc": 2147483904,
+          "returns": []
+        },
+        "events": {
+          "counts": {
+            "apb": 21,
+            "commit": 160,
+            "store": 12,
+            "transfer": 193
+          },
+          "ordered_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+          "ram_sha256": "faa144385d56c826f3c3aea90d783bc0dd7c02432ba3fa4284678443a3e31bc7",
+          "rom_sha256": "87f4bc9efadbc10a82d569caab61951294ffa22490a16203654466082cbf5fe9",
+          "tx": [
+            65
+          ]
+        },
+        "manifest_sha256": "2f41f1d6fbaea686a89e59d3aaa4402f30821e73e81907d4601601c5075e23ef",
+        "orc_rejection": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+        "samples": 1509,
+        "scan": 256,
+        "vectors_sha256": "8ecc53fb62bbafaff9e931b3cbe48a70acbab5b88eb73b5f020e045260b3d9a9",
+        "versus_axi": {
+          "equal": true
+        }
+      }
+    }
+  },
+  "rebuilt": true,
+  "tools": {
+    "orc_sha256": "1dc5aefebd9bf6f18adade4c64d615ace32519954aa72e2d01c57fe27569badd",
+    "xdl": "xdl 0.6.0",
+    "xdl_sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80"
+  }
+}

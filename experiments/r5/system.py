@@ -4,8 +4,7 @@ from dataclasses import replace
 from ..interrupts.audit import boundaries
 from ..stage6a.oracle import vectors_text
 from ..stage8b import mcu, system as storage
-from . import ahb, capture
-from . import generate, model
+from . import ahb, capture, generate, model, retirement
 
 
 def prepare(work, profile, *, rebuild=False, fast=False):
@@ -33,21 +32,35 @@ def memory_events(rows):
             yield mcu.Event(n, "s1", "W", pins["s1_awaddr"], pins["s1_wstrb"], pins["s1_wdata"], 0)
 
 
+IDLE = dict(hready=1, hresp=0, htrans=0, psel=0, penable=0, retire=0, trap=0)
+IDLE.update({f"s{i}_{ch}valid": 0 for i in range(3) for ch in ("ar", "aw", "w", "r", "b")})
+
+
+def idle(sample, pins):
+    for name, value in IDLE.items():
+        if pins[name] != value:
+            raise ValueError(f"sample {sample}: expected idle {name}={value}, got {pins[name]}")
+
+
 def audit(case, rows):
     """Rebuild the memory contents and source windows independently of the DUT."""
     body, scan = rows[:case.samples], rows[case.samples:]
     if len(scan) != mcu.SIZE // 4 or any(pins["scan"] for pins, _, _ in body):
         raise ValueError("incomplete execution or scan")
+    idle(1, body[0][1])
     blocks = {key: bytearray() for key in storage.PROBES}
     for index, (pins, post, pre) in enumerate(scan):
         if pins["rst"] != 1 or pins["scan"] != 1 or pins["scan_addr"] != index:
             raise ValueError(f"invalid reset scan for word {index}")
+        idle(case.samples + index + 1, pre)
+        idle(case.samples + index + 1, post)
         for pin, block in blocks.items():
             if pre[pin] != post[pin]:
                 raise ValueError(f"reset changed {pin} word {index}")
             block.extend(post[pin].to_bytes(4, "little"))
     rom, ram = bytes(blocks["probe_rom"]), bytes(blocks["probe_ram"])
     done, stores = ahb.decode(body)
+    retirement.check(body, done, rom[:case.record["firmware"]["image_bytes"]])
     events = tuple(memory_events(body))
     if events != case.reference.events:
         raise ValueError("unexpected leaf memory schedule")
