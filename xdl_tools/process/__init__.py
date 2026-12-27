@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 from subprocess import Popen
 import sys
 from tempfile import mkdtemp
@@ -94,6 +95,7 @@ def execute(directory, *argv, records, inputs, outputs=(), timeout=30,
         raise RuntimeError("process supervision needs Linux with procfs")
     if not argv or not isfinite(timeout) or timeout <= 0:
         raise ValueError("expected command and positive finite timeout")
+    inputs, outputs = tuple(inputs), tuple(outputs)
     files = [*inputs, *outputs]
     if (any(not name or name in (".", "..") or Path(name).name != name for name in files)
             or len(set(files)) != len(files) or (time_report and time_report not in outputs)):
@@ -111,18 +113,31 @@ def execute(directory, *argv, records, inputs, outputs=(), timeout=30,
         hashes[name] = digest(saved / name)
         shutil.copyfile(saved / name, work / name)
     args = list(map(os.fspath, argv))
-    tool = shutil.which(args[0])
-    if tool:
-        args[0] = os.path.abspath(tool)
+    executables = {}
+    indices = [0]
+    if time_report and args[:5] == ["/usr/bin/time", "-f", "%M", "-o", time_report] and len(args) > 5:
+        indices.append(5)
+    for index in indices:
+        tool = shutil.which(args[index])
+        if tool:
+            args[index] = os.path.abspath(tool)
+            executables[args[index]] = digest(Path(tool))
     request = dict(argv=args, inputs=hashes, outputs=list(outputs), timeout=timeout,
-                   executable_sha256=digest(Path(tool)) if tool else None,
+                   executables=executables,
                    expected_stdout=expected_stdout, time_report=time_report, replay_of=replay_of)
     save(root / "request.json", request)
     supervisor = Path(__file__).with_name("_supervisor.py").resolve()
     proc = Popen([sys.executable, "-I", str(supervisor), str(os.getpid())],
                  cwd=root, start_new_session=True)
+    interrupted = False
     try:
         code = proc.wait()
+    except KeyboardInterrupt:
+        interrupted = True
+        proc.terminate()
+        code = proc.wait()
+        if code:
+            raise
     except BaseException:
         proc.terminate()
         proc.wait()
@@ -153,8 +168,12 @@ def execute(directory, *argv, records, inputs, outputs=(), timeout=30,
             report["missing"].append("<stdout>")
         elif text != expected_stdout:
             report["invalid_stdout"] = True
+    if interrupted:
+        report["cancelled"] = signal.SIGINT
     report["status"] = classify(report)
     save(root / "result.json", report)
+    if interrupted:
+        raise KeyboardInterrupt
     return Attempt(root, report)
 
 
@@ -164,8 +183,7 @@ def replay(record, *, timeout=None):
     request = json.loads((root / "request.json").read_bytes())
     if any(digest(root / "inputs" / name) != want for name, want in request["inputs"].items()):
         raise ValueError("recorded input changed")
-    if (request["executable_sha256"]
-            and digest(Path(request["argv"][0])) != request["executable_sha256"]):
+    if any(digest(Path(tool)) != want for tool, want in request["executables"].items()):
         raise ValueError("recorded executable changed")
     return execute(root / "inputs", *request["argv"], records=root.parent,
                    inputs=request["inputs"], outputs=request["outputs"],
@@ -176,6 +194,7 @@ def replay(record, *, timeout=None):
 
 def checked(directory, *argv, records, inputs, outputs=(), validate=None, **options):
     """Publish only validated outputs. Keep failure evidence, drop successful scratch files."""
+    outputs = tuple(outputs)
     attempt = execute(directory, *argv, records=records, inputs=inputs, outputs=outputs, **options)
     if attempt.status not in ("ok", "invalid_output"):
         raise ToolFailure(attempt)

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import signal
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -49,6 +50,8 @@ class Review(unittest.TestCase):
                               outputs=["cost"], time_report="cost")
         self.assertEqual((result.status, result.report["signal"]), ("signal", 15))
         self.assertEqual(result.report["returncode"], 143)
+        request = json.loads((result.directory / "request.json").read_bytes())
+        self.assertEqual(request["executables"].keys(), {"/usr/bin/time", sys.executable})
 
     def test_output_is_private_and_verified(self):
         old = self.work / "report"
@@ -88,6 +91,32 @@ os.read(r, 1)
             child = int(attempt.log("stdout"))
             self.assertIn(child, attempt.report["orphan_pids"])
             self.assertFalse(Path(f"/proc/{child}").exists())
+
+    def test_interrupt_stops_group_and_preserves_status(self):
+        # Interrupt only a dedicated launcher. A second child remains in the
+        # original process group, unlike the detached case above.
+        driver = """import os, signal, sys, time
+if os.fork() == 0:
+    time.sleep(60)
+else:
+    print(os.getpid(), flush=True)
+    os.kill(int(sys.argv[1]), signal.SIGINT)
+    time.sleep(60)
+"""
+        launcher = """import os, sys
+from xdl_tools.process import execute
+try:
+    execute('.', sys.executable, '-c', sys.argv[1], str(os.getpid()), records=sys.argv[2],
+            timeout=5, inputs=[])
+except KeyboardInterrupt:
+    sys.exit(0)
+sys.exit(1)
+"""
+        subprocess.run([sys.executable, "-c", launcher, driver, self.records], check=True, timeout=15)
+        record, = self.records.iterdir()
+        report = json.loads((record / "result.json").read_bytes())
+        self.assertEqual(report["status"], "cancelled")
+        self.assertFalse(Path(f"/proc/{int((record / 'stdout').read_text())}").exists())
 
     def test_same_inputs_retry_is_separate(self):
         source = self.work / "value"
