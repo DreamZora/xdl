@@ -1,0 +1,6 @@
+import common.src as First
+
+module Cell(in d: bit, out q: bit) {
+    inst leaf = First.Cell(d=d)
+    drive q = !leaf.q
+}

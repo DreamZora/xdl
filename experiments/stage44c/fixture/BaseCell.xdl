@@ -1,0 +1,3 @@
+module Cell(in d: bit, out q: bit) {
+    drive q = !d
+}

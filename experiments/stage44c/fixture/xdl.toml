@@ -1,0 +1,9 @@
+version = 1
+top = "Top"
+source = "Top.xdl"
+
+[libraries]
+"common.src" = "first.xdl"
+
+[tests]
+both = "both.jsonl"

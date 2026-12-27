@@ -1,0 +1,2 @@
+{"inputs":{"d":0},"expect":{"direct":1,"via":0}}
+{"inputs":{"d":1},"expect":{"direct":0,"via":1}}
