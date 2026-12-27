@@ -85,9 +85,8 @@ class Project(unittest.TestCase):
             ("x", ["drive", 3, ["field", "Pixel.typo", "stage.data_out"]], "bad field reference"),
         ):
             with self.subTest(name=endpoint), self.assertRaisesRegex(ValueError, marker):
-                self.setUp()
-                self.spec["checks"]["VideoEdge." + endpoint] = rule
-                self.check()
+                checks = self.spec["checks"] | {"VideoEdge." + endpoint: rule}
+                verify(dict(self.spec, checks=checks), self.layouts, self.ir, self.mapping)
 
     def test_same_slice_on_wrong_container(self):
         self.layouts["Pixel"] = layout(dict(width=16, fields=[
@@ -105,6 +104,13 @@ class Project(unittest.TestCase):
         pins = self.mapping["definitions"]["VideoEdge"]["instances"]["stage"]["pins"]
         pins["valid_in"]["references"] = ["ready_out"]
         with self.assertRaisesRegex(ValueError, "expected references"):
+            self.check()
+
+    def test_stale_expression_span(self):
+        self.mapping = deepcopy(self.mapping)
+        wire = self.mapping["definitions"]["VideoEdge"]["signals"]["tag"]
+        wire["drivers"]["bind"]["source"]["line"] += 1
+        with self.assertRaisesRegex(ValueError, "inconsistent expression position"):
             self.check()
 
     def test_single_bit_without_project(self):

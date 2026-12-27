@@ -8,6 +8,7 @@ from . import require
 
 
 def exports(compiler, top, libs=(), params=(), images=()):
+    libs = list(libs)
     command = [compiler, top]
     for option, values in (("--lib", libs), ("-P", params), ("--image", images)):
         for value in values:
@@ -77,7 +78,7 @@ class Project:
     def compare(self, scope, index, want, where, refs):
         unit, _ = self.unit(scope)
         node = unit["nodes"][index]
-        here = f"{where} at {location(unit, node['at'])}"
+        here = f"{where}, expression at {location(unit, node['at'])}"
         if isinstance(want, list) and want and want[0] in ("field", "mask"):
             mask = want[0] == "mask"
             require(len(want) == (2 if mask else 3) and isinstance(want[1], str)
@@ -113,7 +114,7 @@ class Project:
             require(isinstance(want, list) and want[:len(head)] == head
                     and all(type(v) is int for v in want[1:len(head)])
                     and len(want) == len(head) + len(node["args"]), here,
-                    f"expected {want!r}, got {head} with {len(node['args'])} operands")
+                    f"expected {want!r}, got {head} (arity {len(node['args'])})")
             for child, expr in zip(node["args"], want[len(head):]):
                 self.compare(scope, child, expr, where, refs)
 
@@ -166,6 +167,8 @@ class Project:
             owner, _ = self.unit(scope)
             report["expression"] = location(owner, position)
             if driver is not None:
+                require(owner["nodes"][driver]["at"] == position, where,
+                        f"inconsistent expression position {report['expression']}")
                 self.compare(scope, driver, expected[0], where, refs)
             require(binding["references"] == refs, where,
                     f"expected references {refs}, got {binding['references']} in RTL map")
