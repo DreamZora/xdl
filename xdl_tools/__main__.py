@@ -12,6 +12,10 @@ COMMANDS = {
     "ranges": "check a bounded expression domain against IR",
     "resources": "report source or synthesized resources",
     "timing": "export constraints or check mapped static timing",
+    "vendor": "install pinned source libraries from cached Git snapshots",
+    "assist": "query signals and replay edits against an observed failure",
+    "verify": "check assertions or equivalence with Yosys SAT",
+    "clockpaths": "check selected mapped clock crossings with OpenSTA",
     "process": "rerun a trusted local tool record",
 }
 
