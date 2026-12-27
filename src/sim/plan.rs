@@ -1,7 +1,7 @@
 //! Bind wires and widths once. The checked graph remains the source of names,
 //! port order and spans. Execution slots are private to this exact graph.
 use super::{check_width, storage, Bin, Design, Error, Id, Op, Result, Role};
-use std::collections::BTreeMap;
+use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug)]
 pub(super) enum Instruction {
@@ -49,7 +49,7 @@ impl Program {
             ));
         }
         let n = design.nodes.len();
-        let mut names = BTreeMap::new();
+        let mut names = HashMap::with_capacity(design.signals.len());
         let mut snapshot = vec![false; n];
         for signal in &design.signals {
             match signal.role {
