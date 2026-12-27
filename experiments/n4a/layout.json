@@ -1,0 +1,102 @@
+{
+  "windows": [
+    {
+      "name": "ROM",
+      "start": 2147483648,
+      "size": 1024
+    },
+    {
+      "name": "RAM",
+      "start": 2147487744,
+      "size": 4096
+    },
+    {
+      "name": "UART",
+      "start": 4096,
+      "size": 16
+    },
+    {
+      "name": "CONV",
+      "start": 1073741824,
+      "size": 4096
+    }
+  ],
+  "stride": 2048,
+  "fields": [
+    {
+      "name": "metadata",
+      "start": 16,
+      "size": 28,
+      "aligned": 28
+    },
+    {
+      "name": "pixels",
+      "start": 64,
+      "size": 189,
+      "aligned": 192
+    },
+    {
+      "name": "weights",
+      "start": 256,
+      "size": 135,
+      "aligned": 136
+    },
+    {
+      "name": "sums",
+      "start": 512,
+      "size": 700,
+      "aligned": 700
+    },
+    {
+      "name": "quantized",
+      "start": 1280,
+      "size": 175,
+      "aligned": 176
+    },
+    {
+      "name": "work",
+      "start": 1792,
+      "size": 256,
+      "aligned": 256
+    }
+  ],
+  "registers": [
+    {
+      "name": "control",
+      "start": 0,
+      "size": 20
+    },
+    {
+      "name": "pixels",
+      "start": 256,
+      "size": 189
+    },
+    {
+      "name": "weights",
+      "start": 512,
+      "size": 135
+    },
+    {
+      "name": "sums",
+      "start": 1024,
+      "size": 700
+    },
+    {
+      "name": "quantized",
+      "start": 2048,
+      "size": 700
+    }
+  ],
+  "jobs": [
+    "mixed",
+    "probe"
+  ],
+  "minimum_tensor_bytes": 1199,
+  "scratch_bytes": {
+    "inputs": 328,
+    "results": 875,
+    "banks": 64
+  },
+  "initial_sha256": "bacafbb65de7e5f25e45180a101114f3fb9a4f4e9157c47542a2f7427745b235",
+  "final_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7"
+}
