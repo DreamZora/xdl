@@ -1,0 +1,89 @@
+// One AXI4-Lite slot per direction. The engine owns status and validates the copy.
+module DmaControl(
+    in clk: clock, in rst: bit,
+    in awvalid: bit, out awready: bit, in awaddr: uint[32], in awprot: uint[3],
+    in wvalid: bit, out wready: bit, in wdata: uint[32], in wstrb: uint[4],
+    out bvalid: bit, in bready: bit, out bresp: uint[2],
+    in arvalid: bit, out arready: bit, in araddr: uint[32], in arprot: uint[3],
+    out rvalid: bit, in rready: bit, out rdata: uint[32], out rresp: uint[2],
+    out start: bit, out ack: bit, out src: uint[32], out dst: uint[32], out length: uint[32],
+    in busy: bit, in done: bit, in error: bit
+) {
+    const SOURCE = 8192
+    const DEST = 8196
+    const LENGTH = 8200
+    const COMMAND = 8204
+    const SLVERR = 2
+
+    sync rising(clk) reset high(rst) {
+        reg have_aw: bit = 0
+        reg have_w: bit = 0
+        reg saved_addr: uint[32] = 0
+        reg saved_word: uint[32] = 0
+        reg saved_full: bit = 0
+        reg pending_b: bit = 0
+        reg failed_b: bit = 0
+        reg pending_r: bit = 0
+        reg failed_r: bit = 0
+        reg reply: uint[32] = 0
+
+        reg source: uint[32] = 0
+        reg destination: uint[32] = 0
+        reg count: uint[32] = 0
+        reg launch: bit = 0
+        reg confirm: bit = 0
+
+        // The second handshake commits the pair, including on simultaneous AW/W.
+        let aw_open = !have_aw & !pending_b
+        let w_open = !have_w & !pending_b
+        let take_aw = aw_open & awvalid
+        let take_w = w_open & wvalid
+        let pair = (have_aw | take_aw) & (have_w | take_w)
+        let addr = have_aw ? saved_addr : awaddr
+        let word = have_w ? saved_word : wdata
+        let full = have_w ? saved_full : (wstrb == 15)
+        let configure = (addr == SOURCE) | (addr == DEST) | (addr == LENGTH)
+        let begin_copy = (addr == COMMAND) & (word == 1) & !done & !error
+        let clear = (addr == COMMAND) & (word == 2)
+        let allowed = full & !busy & (configure | begin_copy | clear)
+        let commit = pair & allowed
+
+        // A concurrent read sees the old configuration and the current status.
+        let take_ar = !pending_r & arvalid
+        let readable = (araddr == SOURCE) | (araddr == DEST) | (araddr == LENGTH) | (araddr == COMMAND)
+        let status = cat(slice(source, 28, 0) & 0, cat(error, cat(done, busy)))
+        let value = (araddr == SOURCE) ? source : (araddr == DEST) ? destination :
+                    (araddr == LENGTH) ? count : (araddr == COMMAND) ? status : 0
+
+        next have_aw = (have_aw | take_aw) & !pair
+        next have_w = (have_w | take_w) & !pair
+        next saved_addr = take_aw ? awaddr : saved_addr
+        next saved_word = take_w ? wdata : saved_word
+        next saved_full = take_w ? (wstrb == 15) : saved_full
+        next pending_b = pair | (pending_b & !bready)
+        next failed_b = pair ? !allowed : failed_b
+        next pending_r = take_ar | (pending_r & !rready)
+        next failed_r = take_ar ? !readable : failed_r
+        next reply = take_ar ? value : reply
+
+        next source = (commit & (addr == SOURCE)) ? word : source
+        next destination = (commit & (addr == DEST)) ? word : destination
+        next count = (commit & (addr == LENGTH)) ? word : count
+        next launch = commit & begin_copy
+        next confirm = commit & clear
+
+        drive awready = aw_open
+        drive wready = w_open
+        drive bvalid = pending_b
+        drive bresp = (pending_b & failed_b) ? SLVERR : 0
+        drive arready = !pending_r
+        drive rvalid = pending_r
+        drive rdata = pending_r ? reply : 0
+        drive rresp = (pending_r & failed_r) ? SLVERR : 0
+        drive start = launch
+        drive ack = confirm
+        drive src = source
+        drive dst = destination
+        drive length = count
+    }
+}
