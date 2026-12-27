@@ -1,0 +1,39 @@
+import std.product as P
+module Difference[W: pos = 4, S: pos = 5](
+    in clk: clock, in rst: reset, in valid: bit, in reverse: bit,
+    in reading: uint[W], in baseline: uint[W], in gain: uint[S], in tag: uint[2],
+    out done: bit, out data_out: uint[W + S + 1], out tag_out: uint[2]
+) where W <= 8 where S <= 8 {
+    sync rising(clk) reset high(rst) {
+        reg valid_q: bit = 0
+        reg reverse_q: bit = 0
+        reg reading_q: uint[W] = 0
+        reg baseline_q: uint[W] = 0
+        reg gain_q: uint[S] = 0
+        reg tag_q: uint[2] = 0
+        reg done_q: bit = 0
+        reg response: uint[W + S + 1] = 0
+        reg echo: uint[2] = 0
+
+        let sample = cat(bit_at(reading_q, W - 1), reading_q)
+        let base = cat(bit_at(baseline_q, W - 1), baseline_q)
+        let lhs = reverse_q ? base : sample
+        let rhs = reverse_q ? sample : base
+        let delta = lhs -% rhs
+        inst scale = P.XSignedProduct[A = W + 1, B = S](a = delta, b = gain_q)
+        let result = scale.product
+
+        next valid_q = valid
+        next reverse_q = reverse
+        next reading_q = reading
+        next baseline_q = baseline
+        next gain_q = gain
+        next tag_q = tag
+        next done_q = valid_q
+        next response = valid_q ? result : 0
+        next echo = valid_q ? tag_q : 0
+        drive done = done_q
+        drive data_out = response
+        drive tag_out = echo
+    }
+}

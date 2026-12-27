@@ -1,0 +1,16 @@
+module Address[W: pos = 4, S: pos = 5](
+    in clk: clock, in rst: reset, in take: bit, in swap: bit,
+    in row: uint[W], in col: uint[W], in row_step: uint[S], in col_step: uint[S],
+    out offset: uint[W + S + 1]
+) where W <= 8 where S <= 8 {
+    sync rising(clk) reset high(rst) {
+        reg offset_q: uint[W + S + 1] = 0
+
+        let row_index = swap ? col : row
+        let col_index = swap ? row : col
+        let result = umul(row_index, row_step) +& umul(col_index, col_step)
+
+        next offset_q = take ? result : offset_q
+        drive offset = offset_q
+    }
+}
