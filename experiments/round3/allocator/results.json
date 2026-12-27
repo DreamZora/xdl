@@ -1,0 +1,662 @@
+{
+  "cases": {
+    "alias": {
+      "edited_line": 20,
+      "estimate": {
+        "banks": 2,
+        "read_register_bits": 8,
+        "reads": 2,
+        "register_bits": 11,
+        "storage_bits": 28,
+        "writes": 2
+      },
+      "events": {
+        "bits": {
+          "bytes": 621398,
+          "first": {
+            "actual": {
+              "known": 3,
+              "value": 1
+            },
+            "changed": 1,
+            "event": 8,
+            "expected": {
+              "known": 3,
+              "value": 0
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "freed",
+            "sample": 4
+          }
+        },
+        "plain": {
+          "bytes": 275000,
+          "first": {
+            "actual": 1,
+            "event": 8,
+            "expected": 0,
+            "phase": "after",
+            "pin": "freed",
+            "sample": 4
+          }
+        }
+      },
+      "outputs": {
+        "gates": "4f1d5f9a1c3914f7d50e2a17a1e08c20518948e04511137031a1d6acc222517f",
+        "rtlil": "d522f78966167b5a905bd80165bde4ed1c523d9605d2fed6e243acc2d60a77ae",
+        "sv": "ac3e4ef182592c5337d45dfd551d995e6cdd696706b86f14756f01cdd4354d0f",
+        "v": "0e9e18a883088ca338d7178c31e872abbe3877d7ceac5a2bf1c13489c2f46632"
+      },
+      "synthesis": {
+        "estimated": 47,
+        "measured": {
+          "gates": {
+            "mapped_comb_cells": 176,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 290,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 180,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 102,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 180,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 115,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 180,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 108,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "module": "Allocator",
+        "path": "Allocator"
+      }
+    },
+    "base": {
+      "estimate": {
+        "banks": 2,
+        "read_register_bits": 8,
+        "reads": 2,
+        "register_bits": 11,
+        "storage_bits": 28,
+        "writes": 2
+      },
+      "events": {
+        "bits": {
+          "bytes": 621284,
+          "first": null
+        },
+        "plain": {
+          "bytes": 274886,
+          "first": null
+        }
+      },
+      "outputs": {
+        "gates": "e2ecedf05a494485f921b8317b506ebbb2743fd05dd800adb743908aadbf945e",
+        "rtlil": "02081ac41ec561438932684a2349afa848986bec158d048e0fa9a2c03522fd4f",
+        "sv": "bb27018029a3dae65da218b70eafda286bf14b753061391a1697f40c20fd7ac3",
+        "v": "b93c7a02130cf0450e0df1f7b7ce7299bb9a3a61b49d00841a0b87b1ee3a1acd"
+      },
+      "synthesis": {
+        "estimated": 47,
+        "measured": {
+          "gates": {
+            "mapped_comb_cells": 178,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 292,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 104,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 117,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 110,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "module": "Allocator",
+        "path": "Allocator"
+      }
+    },
+    "block_reissue": {
+      "edited_line": 22,
+      "estimate": {
+        "banks": 2,
+        "read_register_bits": 8,
+        "reads": 2,
+        "register_bits": 11,
+        "storage_bits": 28,
+        "writes": 2
+      },
+      "events": {
+        "bits": {
+          "bytes": 621236,
+          "first": {
+            "actual": {
+              "known": 3,
+              "value": 2
+            },
+            "changed": 1,
+            "event": 6,
+            "expected": {
+              "known": 3,
+              "value": 3
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "issued",
+            "sample": 3
+          }
+        },
+        "plain": {
+          "bytes": 274838,
+          "first": {
+            "actual": 2,
+            "event": 6,
+            "expected": 3,
+            "phase": "after",
+            "pin": "issued",
+            "sample": 3
+          }
+        }
+      },
+      "outputs": {
+        "gates": "fc99fb9a2746af19da3b6be1ec07cb91b6cf25f23389f787f22db31347557197",
+        "rtlil": "2783a69b7d885848e13f274b7ab700f10248273a9bbc1df3e3874a5c4bb2ed1d",
+        "sv": "9b3b8fbe895a1eaf3281231c9d55634d0556d688b28b3f703d3e865def55ff5c",
+        "v": "efe048f69f6b7b64e83a191909ad5ae5eb6e507e0495d4cdbbbb504c6b95bbdc"
+      },
+      "synthesis": {
+        "estimated": 47,
+        "measured": {
+          "gates": {
+            "mapped_comb_cells": 172,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 286,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 176,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 101,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 176,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 114,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 176,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 107,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "module": "Allocator",
+        "path": "Allocator"
+      }
+    },
+    "forward_new": {
+      "edited_line": 24,
+      "estimate": {
+        "banks": 2,
+        "read_register_bits": 8,
+        "reads": 2,
+        "register_bits": 11,
+        "storage_bits": 28,
+        "writes": 2
+      },
+      "events": {
+        "bits": {
+          "bytes": 621288,
+          "first": {
+            "actual": {
+              "known": 255,
+              "value": 168
+            },
+            "changed": 5,
+            "event": 6,
+            "expected": {
+              "known": 245,
+              "value": 165
+            },
+            "gained": 10,
+            "lost": 0,
+            "phase": "after",
+            "pin": "tokens",
+            "sample": 3
+          }
+        },
+        "plain": {
+          "bytes": 274888,
+          "first": {
+            "actual": 168,
+            "event": 6,
+            "expected": null,
+            "phase": "after",
+            "pin": "tokens",
+            "sample": 3
+          }
+        }
+      },
+      "outputs": {
+        "gates": "00261610d38f6315ba936532ad6c727853dc73d07fd60907f7e146abcdf3aacd",
+        "rtlil": "5f6e4ba4101d5a45bba31c9bfa79f6d6ea91e8f97697a35fcb50e1f4dba53f8c",
+        "sv": "9df4f33eb50898845103532cffc2ecfada21f8bf08aa8a4a7a28c6978e53f7c7",
+        "v": "170e8b6eb545edb9807dd716a612b2cb2af6624a556e0526e6e1d0d08dc1a404"
+      },
+      "synthesis": {
+        "estimated": 47,
+        "measured": {
+          "gates": {
+            "mapped_comb_cells": 198,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 316,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 202,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 110,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 203,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 124,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 203,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 117,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "module": "Allocator",
+        "path": "Allocator"
+      }
+    },
+    "lost_bit": {
+      "edited_line": 33,
+      "estimate": {
+        "banks": 2,
+        "read_register_bits": 8,
+        "reads": 2,
+        "register_bits": 11,
+        "storage_bits": 28,
+        "writes": 2
+      },
+      "events": {
+        "bits": {
+          "bytes": 621284,
+          "first": {
+            "actual": {
+              "known": 244,
+              "value": 164
+            },
+            "changed": 0,
+            "event": 6,
+            "expected": {
+              "known": 245,
+              "value": 165
+            },
+            "gained": 0,
+            "lost": 1,
+            "phase": "after",
+            "pin": "tokens",
+            "sample": 3
+          }
+        },
+        "plain": {
+          "bytes": 274886,
+          "first": null
+        }
+      },
+      "outputs": {
+        "gates": "4454b34114caa5a4fa240d4eff63d238a097fce7b10be5fa8fd8a5f6c0e0c762",
+        "rtlil": "251112a3b793a28307ff60bc543047a833f9ee0678c8ca751b8dfc24006e9303",
+        "sv": "47f822fc861af4c637c1bb853e46b5f4b00d5ca0838e843b5114718282d04c6e",
+        "v": "a9c9747d5f9f58bd13c7497e53639361ea540b6f17528ad1f5a62700444cabe2"
+      },
+      "synthesis": {
+        "estimated": 47,
+        "measured": {
+          "gates": {
+            "mapped_comb_cells": 187,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 304,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 191,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 106,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 191,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 119,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 191,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 112,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "module": "Allocator",
+        "path": "Allocator"
+      }
+    },
+    "other_source": {
+      "edited_line": 34,
+      "estimate": {
+        "banks": 2,
+        "read_register_bits": 8,
+        "reads": 2,
+        "register_bits": 11,
+        "storage_bits": 28,
+        "writes": 2
+      },
+      "events": {
+        "bits": {
+          "bytes": 621284,
+          "first": {
+            "actual": {
+              "known": 245,
+              "value": 85
+            },
+            "changed": 240,
+            "event": 6,
+            "expected": {
+              "known": 245,
+              "value": 165
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "tokens",
+            "sample": 3
+          }
+        },
+        "plain": {
+          "bytes": 274888,
+          "first": {
+            "actual": 133,
+            "event": 12,
+            "expected": 117,
+            "phase": "after",
+            "pin": "tokens",
+            "sample": 6
+          }
+        }
+      },
+      "outputs": {
+        "gates": "ae28771fe329ac796a87a54a65487c31f8b64fd96c888429779e160d28d6f153",
+        "rtlil": "5e3c5fd35ef12cd7a70cfbef05dec5f9657ac7fd32603cc12b3f7e4b30cf2817",
+        "sv": "5d86b187c92c22d37c88a0ca2f9a8aa506efdd591ad4649605e9ad5d87281b77",
+        "v": "350d87b8a367055764c64b591a31b4a38c17e199b4000f006f7da28c940c0fc5"
+      },
+      "synthesis": {
+        "estimated": 47,
+        "measured": {
+          "gates": {
+            "mapped_comb_cells": 178,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 292,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 104,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 117,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 182,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 110,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "module": "Allocator",
+        "path": "Allocator"
+      }
+    },
+    "tail": {
+      "edited_line": 23,
+      "estimate": {
+        "banks": 2,
+        "read_register_bits": 8,
+        "reads": 2,
+        "register_bits": 11,
+        "storage_bits": 28,
+        "writes": 2
+      },
+      "events": {
+        "bits": {
+          "bytes": 621284,
+          "first": {
+            "actual": {
+              "known": 3,
+              "value": 3
+            },
+            "changed": 2,
+            "event": 10,
+            "expected": {
+              "known": 3,
+              "value": 1
+            },
+            "gained": 0,
+            "lost": 0,
+            "phase": "after",
+            "pin": "issued",
+            "sample": 5
+          }
+        },
+        "plain": {
+          "bytes": 274886,
+          "first": {
+            "actual": 3,
+            "event": 10,
+            "expected": 1,
+            "phase": "after",
+            "pin": "issued",
+            "sample": 5
+          }
+        }
+      },
+      "outputs": {
+        "gates": "72671160fbd19603d78725a7c12ce5e1ab177dff9d62eb112ae68ab5708c941f",
+        "rtlil": "91bbf56eadbb58b4277a9c4c8de96ce4d4aa67723df2d2348e01648af8efb25d",
+        "sv": "fe44040a68c79c6b9c7ee4c56c69707a81e35319b31f9c4803268f4921511f50",
+        "v": "75549f30eb3a0964305b8cbad541d22ecee6ce46db43900ad6bf2bd648759e40"
+      },
+      "synthesis": {
+        "estimated": 47,
+        "measured": {
+          "gates": {
+            "mapped_comb_cells": 177,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 286,
+            "raw_flops": 47,
+            "raw_memory_bits": 0,
+            "raw_read_ports": 0,
+            "raw_write_ports": 0
+          },
+          "rtlil": {
+            "mapped_comb_cells": 181,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 102,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "sv": {
+            "mapped_comb_cells": 181,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 115,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          },
+          "v": {
+            "mapped_comb_cells": 181,
+            "mapped_flops": 47,
+            "post_minus_estimate": 0,
+            "raw_comb_cells": 109,
+            "raw_flops": 19,
+            "raw_memory_bits": 28,
+            "raw_read_ports": 2,
+            "raw_write_ports": 2
+          }
+        },
+        "module": "Allocator",
+        "path": "Allocator"
+      }
+    }
+  },
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "duplicate": "Allocator.xdl:26:23: E_RAM: duplicate read port for notes_b in Allocator {} (end column 31)",
+  "hardware": true,
+  "orc": "Allocator.xdl:12:13: E_TARGET: LLVM ORC does not support memory notes_a. Use the interpreter (end column 20)",
+  "samples": 2062,
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
