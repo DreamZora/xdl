@@ -112,8 +112,6 @@ fn control_and_data_types_remain_distinct() {
 
 #[test]
 fn unclocked_state_errors_point_to_the_statement_and_require_a_clock() {
-    // A malformed declaration itself still points to the illegal annotation.
-    reject("module T(in x:bit){ port y:bit = x }", "E_SYNTAX", ":");
     for (stmt, keyword, code) in [
         ("reg r:bit=0", "reg", "E_CLOCK"),
         ("next q = x", "next", "E_CLOCK"),
@@ -127,6 +125,15 @@ fn unclocked_state_errors_point_to_the_statement_and_require_a_clock() {
             assert!(!err.message.contains("Move"), "{err:?}");
         }
     }
+}
+
+#[test]
+fn memory_port_annotations_are_invalid_even_in_an_eligible_block() {
+    reject("module T(in x:bit){ port y:bit = x }", "E_SYNTAX", ":");
+    let ram = include_str!("../examples/storage/ram.xdl");
+    compile("ram", ram, &Default::default()).unwrap();
+    let annotated = ram.replace("port result =", "port result: uint[W] =");
+    reject(&annotated, "E_SYNTAX", ":");
 }
 
 #[test]
