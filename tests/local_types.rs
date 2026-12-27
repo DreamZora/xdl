@@ -69,6 +69,9 @@ fn reserved_words_keep_their_span_and_get_an_unused_name() {
     assert!(e.message.contains("channel_data") && e.message.contains("callers"));
     let e = rejected("module Q(in 123:bit) {}", "E_NAME", "123");
     assert!(!e.message.contains("reserved"));
+    let strip = include_str!("../experiments/round3/scaling/Strip.xdl");
+    let e = rejected(&strip.replace("phase_q", "pos"), "E_NAME", "pos");
+    assert!(e.message.contains("pos_data"), "{e:?}");
 }
 
 #[test]

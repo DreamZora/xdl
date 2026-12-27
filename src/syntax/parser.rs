@@ -341,7 +341,7 @@ impl<'a> Parser<'a> {
             if domain.is_none() {
                 return Err(self.expected("E_CLOCK", "a sync block around a register"));
             }
-            let name = self.name()?;
+            let name = self.binding_name(false)?;
             self.need(":")?;
             let ty = self.data_type()?;
             let init = if self.eat("=") {
