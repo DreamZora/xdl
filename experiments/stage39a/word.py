@@ -71,6 +71,11 @@ def locations(work, design, mode, writes):
         if kind == "$mem_v2":
             require(bank["rtlil"] == dict(name=name, line=line) and entry["source"] == bank["source"]
                     and origin == "cells", "lost memory declaration")
+        if kind == "$sdff":
+            port = "write" if target.endswith(("$lanes_q", "$data_q")) else "read"
+            require(entry["source"] == bank[port]["source"], "wrong register origin")
+            if target in direct["wires"]:
+                require(wires[target]["source"] == entry["source"], "wrong register wire origin")
     return dict(cells_by_token=dict(refs), wires=len(wires), netmap=digest(work/"netmap.json"))
 
 
@@ -84,7 +89,7 @@ def fanout(design, bits):
     return sorted(consumers)
 
 
-def ports(design, sync):
+def ports(design, sync, always_read=False):
     ram, = [c for c in design["cells"].values() if c["type"] == "$mem_v2"]
     p, pins = ram["parameters"], ram["connections"]
     io = {n: arg["bits"] for n, arg in design["ports"].items()}
@@ -98,13 +103,37 @@ def ports(design, sync):
             and pins["RD_ADDR"] == io["raddr"] and len(pins["RD_DATA"]) == 16
             and pins["RD_ARST"] == ["0"], "wrong memory pin")
     if sync:
+        enable = ["1"] if always_read else io["re"]
         require(pins["RD_CLK"] == io["clk"] and p["RD_CLK_POLARITY"] == "1"
-                and pins["RD_EN"] == io["re"] and pins["RD_SRST"] == io["rst"]
+                and pins["RD_EN"] == enable and pins["RD_SRST"] == io["rst"]
                 and p["RD_SRST_VALUE"] == "0"*16, "wrong synchronous read controls")
     else:
         require(pins["RD_EN"] == ["1"] and pins["RD_SRST"] == ["0"], "unexpected read control")
-    return dict(sync=sync, q_direct=pins["RD_DATA"] == io["q"],
+    return dict(sync=sync, q_direct=pins["RD_DATA"] == io["q"], enable="re" if sync and not always_read else "1",
                 fanout=fanout(design, pins["RD_DATA"]), write_enables=len(set(pins["WR_EN"])))
+
+
+def forwarding(raw):
+    """The old word is sampled unconditionally. Read hold belongs to the final mux."""
+    def pins(kind):
+        return [c["connections"] for c in raw["cells"].values() if c["type"] == kind]
+
+    def named(name):
+        return raw["netnames"][f"xdl$cells$ram${name}_q"]["bits"]
+
+    ram, = pins("$mem_v2")
+    same, = pins("$eq")
+    io = {n: arg["bits"] for n, arg in raw["ports"].items()}
+    require(same["A"] == io["raddr"] and same["B"] == io["waddr"], "wrong collision check")
+    samples = dict(old=ram["RD_DATA"], same=same["Y"], lanes=ram["WR_EN"],
+                   data=io["wdata"], re=io["re"], previous=io["q"])
+    for role, data in samples.items():
+        flop, = [p for p in pins("$sdff") if p["Q"] == named(role)]
+        require(flop["D"] == data, f"wrong {role} source")
+    final, = [p for p in pins("$mux") if p["Y"] == io["q"]]
+    collision, = [p for p in pins("$mux") if p["Y"] == final["B"]]
+    require(final["S"] == named("re") and final["A"] == named("previous")
+            and collision["S"] == named("same") and collision["A"] == named("old"), "wrong hold or bypass")
 
 
 def audit(work, mode, writes, trial):
@@ -121,21 +150,27 @@ def audit(work, mode, writes, trial):
                 and p["CLK_POLARITY"] == p["SRST_POLARITY"] == "1" and p["SRST_VALUE"] == "0"*size,
                 "wrong read flop width, clock or reset")
         widths.append(size)
-    require(sorted(widths) == ([1, 16, 16, 16] if trial else [16]), "unexpected read state")
+    require(sorted(widths) == ([1, 1, 16, 16, 16, 16] if trial else [16]), "unexpected read state")
+    if trial:
+        forwarding(raw)
     direct = ports(raw, False)
     early = ports(load(work, "early"), False)
-    coarse = ports(load(work, "coarse"), mode == "old" or trial)
+    coarse = ports(load(work, "coarse"), mode == "old" or trial, trial)
     require(direct["fanout"] == early["fanout"] and coarse["q_direct"] == (mode == "old"),
             "unexpected read fanout or output stage")
+    require(coarse["write_enables"] == (16 if writes == "mask" else 1), "wrong lane grouping")
+    if trial:
+        require(early["fanout"] == ["$sdff.D"] and coarse["fanout"] == ["$and.A", "$mux.A"],
+                "missing old word register")
     return dict(**sites, read_flops=sorted(widths), direct=direct, early=early, coarse=coarse)
 
 
-def block(work):
+def block(work, always_read=False):
     mapped = load(work, "mapped")
     ram = memory(mapped["cells"], "SB_RAM40_4K", False)
     pins = ram["connections"]
     io = {n: arg["bits"] for n, arg in mapped["ports"].items()}
-    require(pins["RCLK"] == pins["WCLK"] == io["clk"] and pins["RCLKE"] == io["re"]
+    require(pins["RCLK"] == pins["WCLK"] == io["clk"] and pins["RCLKE"] == (["1"] if always_read else io["re"])
             and pins["RADDR"] == io["raddr"] + ["0"]*3 and pins["RE"] == pins["WE"] == ["1"]
             and all(len(pins[k]) == 16 for k in ("WDATA", "RDATA", "MASK")), "wrong block pins")
     return 4096
