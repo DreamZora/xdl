@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from .diagnostics import Workspace
+from .navigation import navigate
 from .syntax import format_text, symbols
 from .text import Document, apply_changes, end_position, offset, path_of, position, units
 
@@ -15,9 +16,12 @@ CAPABILITIES = {
     "documentFormattingProvider": True,
     "documentRangeFormattingProvider": True,
     "documentSymbolProvider": True,
+    "definitionProvider": True,
+    "referencesProvider": True,
 }
 FORMATTING = {"textDocument/formatting", "textDocument/rangeFormatting"}
-REQUESTS = {"initialize", "shutdown", "textDocument/documentSymbol", *FORMATTING}
+NAVIGATION = {"textDocument/definition", "textDocument/references"}
+REQUESTS = {"initialize", "shutdown", "textDocument/documentSymbol", *FORMATTING, *NAVIGATION}
 NOTICES = {"initialized", "textDocument/didOpen", "textDocument/didChange", "textDocument/didClose"}
 
 
@@ -159,6 +163,10 @@ class Server:
         elif method == "textDocument/didChange":
             self.docs[path] = doc.changed(item["version"], params["contentChanges"])
             self.refresh(path)
+        elif method in NAVIGATION:
+            if path in self.images or path.suffix != ".xdl":
+                return None if method == "textDocument/definition" else []
+            return navigate(self, method, path, params)
         elif path in self.images:
             # Image words are data, even if a filename happens to end in .xdl.
             return []
@@ -205,7 +213,7 @@ class Server:
                 result = self.document(method, packet["params"])
             if request:
                 send(id=packet["id"], result=result)
-        except (KeyError, ValueError, TypeError, OSError, RuntimeError) as exc:
+        except (KeyError, IndexError, ValueError, TypeError, OSError, RuntimeError) as exc:
             if request:
                 error(-32602, str(exc), packet["id"])
             else:

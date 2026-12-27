@@ -96,7 +96,8 @@ class Workspace:
                               "range": line_range(0, "", 0, 0)}, None
             seen[key] = path
 
-    def check(self, compiler: Path, root: Path, members: set[Path], *, require_module=None):
+    def check(self, compiler: Path, root: Path, members: set[Path], *, require_module=None,
+              navigation=None):
         project = self.project if self.project and root == self.project.source else None
         try:
             if project and self.images:
@@ -118,7 +119,7 @@ class Workspace:
                             names[path] = name
                         else:
                             names[path] = str(path)
-                    elif (imports or (project and self.images)) and path.suffix == ".xdl":
+                    elif (imports or (project and self.images) or navigation is not None) and path.suffix == ".xdl":
                         # Keep nested ../ references relative to the declaring file.
                         names[path] = str(path)
                         if path in self.docs:
@@ -154,11 +155,13 @@ class Workspace:
                     request["libraries"] = {key: str(path) for key, path in bindings.items()}
                 # A successful root check may have read only the header of an
                 # unused module. File replacement requires an elaborated body.
-                if require_module:
+                if navigation is not None:
+                    request["emit"] = ["ir", "sources"]
+                elif require_module:
                     request["emit"] = ["ir"]
                 proc = _run(compiler, scratch, request)
                 result = self._diagnostic(proc, project, root, names, request["top"],
-                                          require_module=require_module)
+                                          require_module=require_module, navigation=navigation)
                 if result or not project or not self.images:
                     return result
                 # Check the linked design first so malformed words preserve the
@@ -204,7 +207,7 @@ class Workspace:
                 "libraries": {k: str(v) for k, v in local.items()},
             }
 
-    def _diagnostic(self, proc, project, root, names, top, *, require_module=None):
+    def _diagnostic(self, proc, project, root, names, top, *, require_module=None, navigation=None):
         if proc.returncode not in (0, 1):
             raise ValueError(f"unexpected compiler exit {proc.returncode}")
         reply = json.loads(proc.stdout)
@@ -212,9 +215,11 @@ class Workspace:
             raise ValueError("invalid compiler reply")
         if reply["ok"]:
             outputs = reply["artifacts"]
-            if (not isinstance(reply["top"], str) or not isinstance(outputs, dict)
-                    or set(outputs) != ({"ir"} if require_module else set())):
+            expected = {"ir", "sources"} if navigation is not None else {"ir"} if require_module else set()
+            if not isinstance(reply["top"], str) or not isinstance(outputs, dict) or set(outputs) != expected:
                 raise ValueError("invalid check result")
+            if navigation is not None:
+                navigation.update(outputs)
             if require_module:
                 ir = outputs["ir"]
                 units = ir["definitions"].values() if ir["format"] == "xdl-project-v1" else (ir,)
