@@ -164,6 +164,15 @@ fn product<L: Logic>(ctx: &mut L, a: &[L::Bit], b: &[L::Bit], signed: bool) -> V
 // ranges. A range starting at the first bit already knows its carry,
 // so it needs no group propagate. Fill the gaps on the way down.
 fn prefix_carries<L: Logic>(ctx: &mut L, pairs: &mut [(L::Bit, L::Bit)]) {
+    // Short chains overlap the late arrivals from the centre columns
+    // of the reduction tree. Avoid paying for a full prefix network here.
+    if pairs.len() <= 16 {
+        for i in 1..pairs.len() {
+            let (p, g) = pairs[i].clone();
+            pairs[i].1 = ctx.choose(p, pairs[i - 1].1.clone(), g);
+        }
+        return;
+    }
     let mut step = 1;
     while step * 2 <= pairs.len() {
         for i in (2 * step - 1..pairs.len()).step_by(2 * step) {
