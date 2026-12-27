@@ -12,3 +12,5 @@
 python3 -m experiments.stage30a --compiler target/release/xdl --jobs 4 --json target/fir30.json
 python3 -m unittest discover -s experiments/stage30a -t .
 ```
+
+[实测与处理决定](../../docs/stage-30a.md)及[归档](results.json)保留历史预检、独立综合、四态反例和完整二态检查。乘法器按整数位宽 W 扫描，单小数位单独检查取偶模块。复测后可用 `cmp target/fir30.json experiments/stage30a/results.json` 核对同版本结果。

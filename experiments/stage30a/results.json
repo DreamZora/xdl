@@ -1,0 +1,2709 @@
+{
+  "compiler": "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb",
+  "f1": {
+    "checked": 16,
+    "engine": "interpreter",
+    "samples": 16,
+    "status": "ok"
+  },
+  "fir": {
+    "cases": {
+      "M": {
+        "gates": {
+          "cells": 1078,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 3,
+            "$_MUX_": 379,
+            "$_NOT_": 48,
+            "$_OR_": 17,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 579
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 75,
+          "sha256": "23702ff563f0584f43d0cf687456ef4725064537c9fb4f76f1870b6acbee2367",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1477,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 582,
+            "$_MUX_": 20,
+            "$_NOT_": 41,
+            "$_OR_": 284,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 498
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 80,
+          "sha256": "073fefbe61d40323a9021ff04db1d54966cd8bb5e974e9c45bb04bb84f84ccea",
+          "taps": [
+            219,
+            254,
+            155,
+            304,
+            41
+          ]
+        },
+        "sv": {
+          "cells": 1509,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 595,
+            "$_MUX_": 20,
+            "$_NOT_": 43,
+            "$_OR_": 289,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 510
+          },
+          "levels": 38,
+          "other": 372,
+          "quant": 80,
+          "sha256": "9726914e8bf064d85935676bc28dca051accd5b0096fda260180cbf4288f0601",
+          "taps": [
+            219,
+            310,
+            155,
+            280,
+            41
+          ]
+        },
+        "v": {
+          "cells": 1476,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 579,
+            "$_MUX_": 20,
+            "$_NOT_": 45,
+            "$_OR_": 283,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 497
+          },
+          "levels": 36,
+          "other": 372,
+          "quant": 80,
+          "sha256": "23289cbfe42b4b641f3ebb5d93d412258f6639101525263f06199d15a6a986f5",
+          "taps": [
+            255,
+            276,
+            120,
+            280,
+            41
+          ]
+        }
+      },
+      "ME": {
+        "gates": {
+          "cells": 1078,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 3,
+            "$_MUX_": 379,
+            "$_NOT_": 48,
+            "$_OR_": 17,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 579
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 75,
+          "sha256": "def0c5933ac6927a183a0fdba84c83affb7649750ec8078eebbc230cfc2139c9",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1468,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 580,
+            "$_MUX_": 20,
+            "$_NOT_": 40,
+            "$_OR_": 282,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 494
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 80,
+          "sha256": "11bbd901059ed74cbf1d3357da4236a10c4e57671fe3792667913af5c97bf4d7",
+          "taps": [
+            219,
+            254,
+            155,
+            295,
+            41
+          ]
+        },
+        "sv": {
+          "cells": 1497,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 592,
+            "$_MUX_": 20,
+            "$_NOT_": 40,
+            "$_OR_": 287,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 506
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 80,
+          "sha256": "75ac3f35b7f8b4242359791e67d8784758c3b339c1c45fa6f014701f126f3799",
+          "taps": [
+            219,
+            298,
+            155,
+            280,
+            41
+          ]
+        },
+        "v": {
+          "cells": 1476,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 579,
+            "$_MUX_": 20,
+            "$_NOT_": 45,
+            "$_OR_": 283,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 497
+          },
+          "levels": 36,
+          "other": 372,
+          "quant": 80,
+          "sha256": "5fee125721e45d83e9d829573024c83ac2fbe70e6693b41f7979051a508944db",
+          "taps": [
+            255,
+            276,
+            120,
+            280,
+            41
+          ]
+        }
+      },
+      "MEN": {
+        "gates": {
+          "cells": 1076,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 4,
+            "$_MUX_": 379,
+            "$_NOT_": 46,
+            "$_OR_": 16,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 579
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 73,
+          "sha256": "88a93aaed5e6baed09cd92542be44b88cd4a6055c594460584c7ebfd82613b8e",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1466,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 581,
+            "$_MUX_": 20,
+            "$_NOT_": 38,
+            "$_OR_": 281,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 494
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 78,
+          "sha256": "ca44a3a06dd3795a72a786b5211b971abaf31da133d120e6489e7ec3375268fc",
+          "taps": [
+            219,
+            254,
+            155,
+            295,
+            41
+          ]
+        },
+        "sv": {
+          "cells": 1497,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 594,
+            "$_MUX_": 20,
+            "$_NOT_": 39,
+            "$_OR_": 286,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 506
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 78,
+          "sha256": "155e6d876fbae9d437a69b9b001b3f720d101ceaf2aa3dd3d46e4578a40f03c9",
+          "taps": [
+            219,
+            300,
+            155,
+            280,
+            41
+          ]
+        },
+        "v": {
+          "cells": 1474,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 580,
+            "$_MUX_": 20,
+            "$_NOT_": 43,
+            "$_OR_": 282,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 497
+          },
+          "levels": 36,
+          "other": 372,
+          "quant": 78,
+          "sha256": "0dc2eece321484391fb9d830286863d7be2e77e0f326ae65c710cbf9be8a7d68",
+          "taps": [
+            255,
+            276,
+            120,
+            280,
+            41
+          ]
+        }
+      },
+      "MER": {
+        "gates": {
+          "cells": 1074,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 2,
+            "$_MUX_": 375,
+            "$_NOT_": 47,
+            "$_OR_": 18,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 580
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 71,
+          "sha256": "8f2794253ca198278f845e7a8b279832cde7a94317f7a372afa51af0dcc40a9c",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1466,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 577,
+            "$_MUX_": 21,
+            "$_NOT_": 33,
+            "$_OR_": 288,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 495
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 78,
+          "sha256": "93421aa5f69cf314842f4b197437169e29634788af7ee0663c0c51c19fecaf38",
+          "taps": [
+            219,
+            254,
+            155,
+            295,
+            41
+          ]
+        },
+        "sv": {
+          "cells": 1495,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 589,
+            "$_MUX_": 21,
+            "$_NOT_": 33,
+            "$_OR_": 293,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 507
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 78,
+          "sha256": "600aea91b8e33a00f73b8848993ca6e1dd517aa6d4a91738e55757ec11b11782",
+          "taps": [
+            219,
+            298,
+            155,
+            280,
+            41
+          ]
+        },
+        "v": {
+          "cells": 1489,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 584,
+            "$_MUX_": 21,
+            "$_NOT_": 33,
+            "$_OR_": 293,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 506
+          },
+          "levels": 36,
+          "other": 372,
+          "quant": 78,
+          "sha256": "31deb0c9942b75df98a2c368350c6d934a993912cc74a150e063ff91b05e53ef",
+          "taps": [
+            255,
+            276,
+            120,
+            295,
+            41
+          ]
+        }
+      },
+      "MERN": {
+        "gates": {
+          "cells": 1072,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 3,
+            "$_MUX_": 375,
+            "$_NOT_": 45,
+            "$_OR_": 17,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 580
+          },
+          "legacy": {
+            "cells": 1072,
+            "flops": 52,
+            "kinds": {
+              "$_AND_": 3,
+              "$_MUX_": 375,
+              "$_NOT_": 45,
+              "$_OR_": 17,
+              "$_SDFFE_PP0P_": 51,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 580
+            },
+            "levels": 29,
+            "other": 217,
+            "quant": 69,
+            "taps": [
+              142,
+              161,
+              167,
+              141,
+              123
+            ]
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 69,
+          "replayed": 795,
+          "sha256": "ebafc3c46f42fe0e7658ca73c1763f6223a15c3ec73acaab5d2847613536f3df",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1464,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 578,
+            "$_MUX_": 21,
+            "$_NOT_": 31,
+            "$_OR_": 287,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 495
+          },
+          "legacy": {
+            "cells": 1449,
+            "flops": 52,
+            "kinds": {
+              "$_AND_": 570,
+              "$_MUX_": 21,
+              "$_NOT_": 36,
+              "$_OR_": 283,
+              "$_SDFFE_PP0P_": 51,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 487
+            },
+            "levels": 37,
+            "other": 372,
+            "quant": 76,
+            "taps": [
+              219,
+              254,
+              155,
+              280,
+              41
+            ]
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 76,
+          "replayed": 795,
+          "sha256": "b5140a2c936f0d17decb9779805396f1b36e9cf3d9b1f434e642ed07005c2a0b",
+          "taps": [
+            219,
+            254,
+            155,
+            295,
+            41
+          ]
+        },
+        "sv": {
+          "cells": 1493,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 590,
+            "$_MUX_": 21,
+            "$_NOT_": 31,
+            "$_OR_": 292,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 507
+          },
+          "legacy": {
+            "cells": 1449,
+            "flops": 52,
+            "kinds": {
+              "$_AND_": 570,
+              "$_MUX_": 21,
+              "$_NOT_": 36,
+              "$_OR_": 283,
+              "$_SDFFE_PP0P_": 51,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 487
+            },
+            "levels": 37,
+            "other": 372,
+            "quant": 76,
+            "taps": [
+              219,
+              254,
+              155,
+              280,
+              41
+            ]
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 76,
+          "replayed": 795,
+          "sha256": "0094371e26be35c03054c2fcfd94b0873ae8735daa3160e76eb8dc4988bdbe26",
+          "taps": [
+            219,
+            298,
+            155,
+            280,
+            41
+          ]
+        },
+        "v": {
+          "cells": 1487,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 585,
+            "$_MUX_": 21,
+            "$_NOT_": 32,
+            "$_OR_": 292,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 505
+          },
+          "legacy": {
+            "cells": 1487,
+            "flops": 52,
+            "kinds": {
+              "$_AND_": 585,
+              "$_MUX_": 21,
+              "$_NOT_": 31,
+              "$_OR_": 292,
+              "$_SDFFE_PP0P_": 51,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 506
+            },
+            "levels": 36,
+            "other": 372,
+            "quant": 76,
+            "taps": [
+              255,
+              276,
+              120,
+              295,
+              41
+            ]
+          },
+          "levels": 36,
+          "other": 372,
+          "quant": 76,
+          "replayed": 795,
+          "sha256": "f04d604eb10146bfaaeebe446d94d26eb9cc37f88346f7235e7ff83ea1309554",
+          "taps": [
+            255,
+            276,
+            120,
+            295,
+            41
+          ],
+          "trace": {
+            "end": {
+              "cells": 295,
+              "kinds": {
+                "$_AND_": 119,
+                "$_NOT_": 10,
+                "$_OR_": 59,
+                "$_XOR_": 107
+              },
+              "sha256": "c4b16ee6237423a58ce92d1ac53f8cf727e4058e220bd0949be535c651ae433e"
+            },
+            "fold": {
+              "cells": 322,
+              "kinds": {
+                "$_AND_": 122,
+                "$_NOT_": 26,
+                "$_OR_": 60,
+                "$_XOR_": 114
+              },
+              "sha256": "c4b16ee6237423a58ce92d1ac53f8cf727e4058e220bd0949be535c651ae433e"
+            },
+            "merge": {
+              "cells": 295,
+              "kinds": {
+                "$_AND_": 119,
+                "$_NOT_": 10,
+                "$_OR_": 59,
+                "$_XOR_": 107
+              },
+              "sha256": "c4b16ee6237423a58ce92d1ac53f8cf727e4058e220bd0949be535c651ae433e"
+            },
+            "pre": {
+              "cells": 7,
+              "kinds": {
+                "$alu": 6,
+                "$macc_v2": 1
+              },
+              "sha256": "53dd0cd777d5bd489d0116c995cf2e7ae6edce60960223ae56db0bf8783e4f89"
+            },
+            "techmap": {
+              "cells": 1271,
+              "kinds": {
+                "$_AND_": 442,
+                "$_MUX_": 112,
+                "$_NOT_": 144,
+                "$_OR_": 221,
+                "$_XOR_": 352
+              },
+              "sha256": "957ba93a6c5448edf210942c89f5f0d2c3b5dea383c0f123e24aec431e6eaa30"
+            }
+          }
+        }
+      },
+      "MN": {
+        "gates": {
+          "cells": 1076,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 4,
+            "$_MUX_": 379,
+            "$_NOT_": 46,
+            "$_OR_": 16,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 579
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 73,
+          "sha256": "f622273499e4261facb0644a6e491f30d59ef1d983999c096b8f6a56416f047c",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1466,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 581,
+            "$_MUX_": 20,
+            "$_NOT_": 38,
+            "$_OR_": 281,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 494
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 78,
+          "sha256": "0d6bf44fbcf7178644bdac0c1a5ea4ca7e471d189d5ff3c4aa377de3095784c3",
+          "taps": [
+            219,
+            254,
+            155,
+            295,
+            41
+          ]
+        },
+        "sv": {
+          "cells": 1495,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 593,
+            "$_MUX_": 20,
+            "$_NOT_": 38,
+            "$_OR_": 286,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 506
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 78,
+          "sha256": "0c152538d4c6b3b1ae76b6c3c48de41419c87439781f7be35cc1d46dd58d69a9",
+          "taps": [
+            219,
+            298,
+            155,
+            280,
+            41
+          ]
+        },
+        "v": {
+          "cells": 1474,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 580,
+            "$_MUX_": 20,
+            "$_NOT_": 43,
+            "$_OR_": 282,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 497
+          },
+          "levels": 36,
+          "other": 372,
+          "quant": 78,
+          "sha256": "cba21e25129611673a8fab7e3cb23972d01e4b96df2d12a0aa228c31799ba409",
+          "taps": [
+            255,
+            276,
+            120,
+            280,
+            41
+          ]
+        }
+      },
+      "MR": {
+        "gates": {
+          "cells": 1074,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 2,
+            "$_MUX_": 375,
+            "$_NOT_": 47,
+            "$_OR_": 18,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 580
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 71,
+          "sha256": "b4ecfaa27a01baada6df3241d65a06350c367018fbccf53166838564070a41b7",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1466,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 577,
+            "$_MUX_": 21,
+            "$_NOT_": 33,
+            "$_OR_": 288,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 495
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 78,
+          "sha256": "c2ae2e7ec9968af27fdf754ec5cb8dbeb53f6a51500f51ed063ba54ae6fd89e4",
+          "taps": [
+            219,
+            254,
+            155,
+            295,
+            41
+          ]
+        },
+        "sv": {
+          "cells": 1495,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 589,
+            "$_MUX_": 21,
+            "$_NOT_": 33,
+            "$_OR_": 293,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 507
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 78,
+          "sha256": "21e2f4b7be1cef1aca5fbf5542e0835ffef5e4136495c915871ce57b4854059a",
+          "taps": [
+            219,
+            298,
+            155,
+            280,
+            41
+          ]
+        },
+        "v": {
+          "cells": 1489,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 584,
+            "$_MUX_": 21,
+            "$_NOT_": 33,
+            "$_OR_": 293,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 506
+          },
+          "levels": 36,
+          "other": 372,
+          "quant": 78,
+          "sha256": "49bcb4430971d9ef0687ff65873cbfdc90c792ed80bd64795504326f59485483",
+          "taps": [
+            255,
+            276,
+            120,
+            295,
+            41
+          ]
+        }
+      },
+      "MRN": {
+        "gates": {
+          "cells": 1072,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 3,
+            "$_MUX_": 375,
+            "$_NOT_": 45,
+            "$_OR_": 17,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 580
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 69,
+          "sha256": "38f5def2f46123073e3ca694998b713f743644853141b088f2dfcb854ff3eca8",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1464,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 578,
+            "$_MUX_": 21,
+            "$_NOT_": 31,
+            "$_OR_": 287,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 495
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 76,
+          "sha256": "de83e481c1c8a399ad699b3adf67a9ff255d840b3e8e87d10f99aeb40bba7c73",
+          "taps": [
+            219,
+            254,
+            155,
+            295,
+            41
+          ]
+        },
+        "sv": {
+          "cells": 1495,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 591,
+            "$_MUX_": 21,
+            "$_NOT_": 32,
+            "$_OR_": 292,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 507
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 76,
+          "sha256": "56a9eb5af1f225ab352c8ed641649d42ebd9af93fe1b9651881e605cf2f4accb",
+          "taps": [
+            219,
+            300,
+            155,
+            280,
+            41
+          ]
+        },
+        "v": {
+          "cells": 1487,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 585,
+            "$_MUX_": 21,
+            "$_NOT_": 31,
+            "$_OR_": 292,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 506
+          },
+          "levels": 36,
+          "other": 372,
+          "quant": 76,
+          "sha256": "4d8eeb739f5c88c49062de070569af46558e505a4ce67e0d6adaa9b5b9c1feb0",
+          "taps": [
+            255,
+            276,
+            120,
+            295,
+            41
+          ]
+        }
+      },
+      "double": {
+        "gates": {
+          "cells": 1072,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 3,
+            "$_MUX_": 375,
+            "$_NOT_": 45,
+            "$_OR_": 17,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 580
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 69,
+          "sha256": "cfff315d9fdcb6954fe0467ff16e62fde1c566ca25801d1628988b772d7b2673",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1464,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 578,
+            "$_MUX_": 21,
+            "$_NOT_": 31,
+            "$_OR_": 287,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 495
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 76,
+          "sha256": "69c5bbee54ae02e19adbb6ab18bebcaaa5413bf5daeecec4910292e07633f044",
+          "taps": [
+            219,
+            254,
+            155,
+            295,
+            41
+          ]
+        },
+        "sv": {
+          "cells": 1464,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 578,
+            "$_MUX_": 21,
+            "$_NOT_": 31,
+            "$_OR_": 287,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 495
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 76,
+          "sha256": "2714b5c5684cbaea46f444e89feafd3fec54edd1e91db83466df75116c977c10",
+          "taps": [
+            219,
+            254,
+            155,
+            295,
+            41
+          ]
+        },
+        "v": {
+          "cells": 1487,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 585,
+            "$_MUX_": 21,
+            "$_NOT_": 32,
+            "$_OR_": 292,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 505
+          },
+          "levels": 36,
+          "other": 372,
+          "quant": 76,
+          "sha256": "3471389b704a53ce3ec6da08d227e3366a61be4d7f465c77685889d3604c7c0f",
+          "taps": [
+            255,
+            276,
+            120,
+            295,
+            41
+          ]
+        }
+      },
+      "old": {
+        "gates": {
+          "cells": 1078,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 3,
+            "$_MUX_": 379,
+            "$_NOT_": 48,
+            "$_OR_": 17,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 579
+          },
+          "legacy": {
+            "cells": 1078,
+            "flops": 52,
+            "kinds": {
+              "$_AND_": 3,
+              "$_MUX_": 379,
+              "$_NOT_": 48,
+              "$_OR_": 17,
+              "$_SDFFE_PP0P_": 51,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 579
+            },
+            "levels": 29,
+            "other": 217,
+            "quant": 75,
+            "taps": [
+              142,
+              161,
+              167,
+              141,
+              123
+            ]
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 75,
+          "replayed": 795,
+          "sha256": "5962371e033d7e52e304c19edbd911b66ac6aadd079443d41517ad2e0e7a83a0",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1477,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 582,
+            "$_MUX_": 20,
+            "$_NOT_": 41,
+            "$_OR_": 284,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 498
+          },
+          "legacy": {
+            "cells": 1453,
+            "flops": 52,
+            "kinds": {
+              "$_AND_": 572,
+              "$_MUX_": 20,
+              "$_NOT_": 45,
+              "$_OR_": 278,
+              "$_SDFFE_PP0P_": 51,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 486
+            },
+            "levels": 37,
+            "other": 372,
+            "quant": 80,
+            "taps": [
+              219,
+              254,
+              155,
+              280,
+              41
+            ]
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 80,
+          "replayed": 795,
+          "sha256": "bd00ab81cb464036c4578876cb92d5cd7a7475ae500136d0e2de1aa296fa18fe",
+          "taps": [
+            219,
+            254,
+            155,
+            304,
+            41
+          ]
+        },
+        "sv": {
+          "cells": 1509,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 595,
+            "$_MUX_": 20,
+            "$_NOT_": 43,
+            "$_OR_": 289,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 510
+          },
+          "legacy": {
+            "cells": 1453,
+            "flops": 52,
+            "kinds": {
+              "$_AND_": 572,
+              "$_MUX_": 20,
+              "$_NOT_": 45,
+              "$_OR_": 278,
+              "$_SDFFE_PP0P_": 51,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 486
+            },
+            "levels": 37,
+            "other": 372,
+            "quant": 80,
+            "taps": [
+              219,
+              254,
+              155,
+              280,
+              41
+            ]
+          },
+          "levels": 38,
+          "other": 372,
+          "quant": 80,
+          "replayed": 795,
+          "sha256": "99ef36061e3a7d15e8a5d254541456eee1e531dc72444256972287232f220940",
+          "taps": [
+            219,
+            310,
+            155,
+            280,
+            41
+          ]
+        },
+        "v": {
+          "cells": 1476,
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 579,
+            "$_MUX_": 20,
+            "$_NOT_": 45,
+            "$_OR_": 283,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 497
+          },
+          "legacy": {
+            "cells": 1476,
+            "flops": 52,
+            "kinds": {
+              "$_AND_": 579,
+              "$_MUX_": 20,
+              "$_NOT_": 45,
+              "$_OR_": 283,
+              "$_SDFFE_PP0P_": 51,
+              "$_SDFF_PP0_": 1,
+              "$_XOR_": 497
+            },
+            "levels": 36,
+            "other": 372,
+            "quant": 80,
+            "taps": [
+              255,
+              276,
+              120,
+              280,
+              41
+            ]
+          },
+          "levels": 36,
+          "other": 372,
+          "quant": 80,
+          "replayed": 795,
+          "sha256": "9729faeeac80a96cd2e5e08aa57ba9c5cc36325ade88a345ba49c6b9a8b84570",
+          "taps": [
+            255,
+            276,
+            120,
+            280,
+            41
+          ],
+          "trace": {
+            "end": {
+              "cells": 280,
+              "kinds": {
+                "$_AND_": 111,
+                "$_NOT_": 14,
+                "$_OR_": 55,
+                "$_XOR_": 100
+              },
+              "sha256": "2ee42dae81fdccccc106016d8b5e367ed8acd1d2595076dd4040bcdf08968884"
+            },
+            "fold": {
+              "cells": 300,
+              "kinds": {
+                "$_AND_": 112,
+                "$_NOT_": 27,
+                "$_OR_": 55,
+                "$_XOR_": 106
+              },
+              "sha256": "2ee42dae81fdccccc106016d8b5e367ed8acd1d2595076dd4040bcdf08968884"
+            },
+            "merge": {
+              "cells": 280,
+              "kinds": {
+                "$_AND_": 111,
+                "$_NOT_": 14,
+                "$_OR_": 55,
+                "$_XOR_": 100
+              },
+              "sha256": "2ee42dae81fdccccc106016d8b5e367ed8acd1d2595076dd4040bcdf08968884"
+            },
+            "pre": {
+              "cells": 7,
+              "kinds": {
+                "$alu": 6,
+                "$macc_v2": 1
+              },
+              "sha256": "53dd0cd777d5bd489d0116c995cf2e7ae6edce60960223ae56db0bf8783e4f89"
+            },
+            "techmap": {
+              "cells": 1271,
+              "kinds": {
+                "$_AND_": 442,
+                "$_MUX_": 112,
+                "$_NOT_": 144,
+                "$_OR_": 221,
+                "$_XOR_": 352
+              },
+              "sha256": "41cfa96c1cac0bf5c44d448c512648c8708f325350a0c49433923765bab52c89"
+            }
+          }
+        }
+      },
+      "wired": {
+        "gates": {
+          "cells": 1072,
+          "fault": [
+            4,
+            "after",
+            "acc",
+            "1111110011011000000",
+            "0001110011011000000"
+          ],
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 3,
+            "$_MUX_": 375,
+            "$_NOT_": 45,
+            "$_OR_": 17,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 580
+          },
+          "levels": 29,
+          "other": 217,
+          "quant": 69,
+          "replayed": 795,
+          "sha256": "b9098579434b4821b32325041bb0a3486c778d7a66f886d0b7a2c598880ce3dc",
+          "taps": [
+            142,
+            161,
+            167,
+            141,
+            123
+          ]
+        },
+        "rtlil": {
+          "cells": 1246,
+          "fault": [
+            4,
+            "after",
+            "acc",
+            "1111110011011000000",
+            "0001110011011000000"
+          ],
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 491,
+            "$_MUX_": 21,
+            "$_NOT_": 36,
+            "$_OR_": 229,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 417
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 76,
+          "replayed": 795,
+          "sha256": "f06e6da878c17f499d0c314b2e667bc96a512a353ff7b1c5f71fa2bc5683d02f",
+          "taps": [
+            175,
+            206,
+            121,
+            206,
+            38
+          ]
+        },
+        "sv": {
+          "cells": 1237,
+          "fault": [
+            4,
+            "after",
+            "acc",
+            "1111110011011000000",
+            "0001110011011000000"
+          ],
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 490,
+            "$_MUX_": 21,
+            "$_NOT_": 31,
+            "$_OR_": 227,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 416
+          },
+          "levels": 38,
+          "other": 372,
+          "quant": 76,
+          "replayed": 795,
+          "sha256": "4f6734ec4ae28a11c3d692a345566d7a3e1e90acc8f99502152726a47f08b6d8",
+          "taps": [
+            175,
+            197,
+            121,
+            206,
+            38
+          ]
+        },
+        "v": {
+          "cells": 1246,
+          "fault": [
+            4,
+            "after",
+            "acc",
+            "1111110011011000000",
+            "0001110011011000000"
+          ],
+          "flops": 52,
+          "kinds": {
+            "$_AND_": 491,
+            "$_MUX_": 21,
+            "$_NOT_": 36,
+            "$_OR_": 229,
+            "$_SDFFE_PP0P_": 51,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 417
+          },
+          "levels": 37,
+          "other": 372,
+          "quant": 76,
+          "replayed": 795,
+          "sha256": "eef1ddb33d313d47eb54f5a95815f59f90c5a2ebba22650c18753821331bc1b7",
+          "taps": [
+            175,
+            206,
+            121,
+            206,
+            38
+          ],
+          "trace": {
+            "end": {
+              "cells": 206,
+              "kinds": {
+                "$_AND_": 83,
+                "$_NOT_": 14,
+                "$_OR_": 37,
+                "$_XOR_": 72
+              },
+              "sha256": "a79891897e1cd92e11b8b1aafacd7c777a164dd1c34104391b6d9050686710b8"
+            },
+            "fold": {
+              "cells": 214,
+              "kinds": {
+                "$_AND_": 86,
+                "$_NOT_": 15,
+                "$_OR_": 37,
+                "$_XOR_": 76
+              },
+              "sha256": "a79891897e1cd92e11b8b1aafacd7c777a164dd1c34104391b6d9050686710b8"
+            },
+            "merge": {
+              "cells": 206,
+              "kinds": {
+                "$_AND_": 83,
+                "$_NOT_": 14,
+                "$_OR_": 37,
+                "$_XOR_": 72
+              },
+              "sha256": "a79891897e1cd92e11b8b1aafacd7c777a164dd1c34104391b6d9050686710b8"
+            },
+            "pre": {
+              "cells": 1,
+              "kinds": {
+                "$macc_v2": 1
+              },
+              "sha256": "9898bbce21f39a405ee19fb06a8ed6cf57247b030668da2f9f6c3057ef18d6a6"
+            },
+            "techmap": {
+              "cells": 380,
+              "kinds": {
+                "$_AND_": 136,
+                "$_MUX_": 16,
+                "$_NOT_": 32,
+                "$_OR_": 68,
+                "$_XOR_": 128
+              },
+              "sha256": "6596796fe768c141bb02ea54e9e97d6dc8d901127c789f8ac0eeaa663de31207"
+            }
+          }
+        }
+      }
+    },
+    "inputs": {
+      "coverage": {
+        "accepted": 685,
+        "clears": 4,
+        "coefficients": [
+          111,
+          -101,
+          89,
+          -77,
+          65
+        ],
+        "maximum": 56439,
+        "minimum": -56526,
+        "paused": 102,
+        "resets": 4,
+        "saturated": 118,
+        "ties": 12
+      },
+      "samples": 795,
+      "sha256": "2be9b69391dd7f1d9da60b00f0ebc9cda7e565d1564de490b84167a42f685be2"
+    }
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "sources": {
+    "M": "afe695754cbf849d27a7fc022c29acf469b5a4f45ce41fadb121c8586e1e3b52",
+    "ME": "bbaefe31e87565b693128313c29995932321ab48a5fb697e614da628d1e0bd5a",
+    "MEN": "c12e9ecb32318d302e19a9a6fb9a7cc2714daeba0bc1d1ee1e8c19cd032c50c0",
+    "MER": "29d8bf8c1f5b5a963d630521ae8cdbc12922a0057fb673d79cb3e35127b5f997",
+    "MERN": "57263da63c683f70564ee9b462f1116d18a25b2c202a71fadad8c4bb51d079d8",
+    "MN": "dd846a6f57480cdda6d3f699a9d585efba212e4484e30397c9e5b1e289323415",
+    "MR": "4dc98db07a02abcc3b7df26364900b10eaae1ccf383599677b14536ad82e0c4e",
+    "MRN": "4c039aa74cd777eb864e8a7635c82b494540f6a22a6e29db7d327a74fa3ce414",
+    "candidate": "018d0f5b022515c799346202e0e07e0f5ee08724c325f2206bbf6eb20a144af5",
+    "double": "57263da63c683f70564ee9b462f1116d18a25b2c202a71fadad8c4bb51d079d8",
+    "entry": "1cee3b7e9a8b29837d80e7f3900a85b6e55c0a05e8a9f11ab890702e6b970497",
+    "old": "f04fd7c5081ebf2843156328d69d59684cd123da8e8f9b3729fabf455f5e8584",
+    "original_multiplier": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "parameterized": "041bb97b4919343ded19f165b1088a3d4f1e015cb81e4fbd5c497924ceba0528",
+    "std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+    "std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+    "trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+    "trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+    "wired": "57263da63c683f70564ee9b462f1116d18a25b2c202a71fadad8c4bb51d079d8"
+  },
+  "units": {
+    "1": {
+      "gates": {
+        "differences": {
+          "mapped": {
+            "count": 0,
+            "first": null
+          },
+          "raw": {
+            "count": 2,
+            "first": [
+              "x00000110",
+              "xxxxxxxxx",
+              "xxxxxxxx0"
+            ]
+          }
+        },
+        "double": {
+          "cells": 105,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 8,
+            "$_MUX_": 37,
+            "$_NOT_": 1,
+            "$_XOR_": 59
+          },
+          "levels": 14
+        },
+        "known": 512,
+        "partial": 54,
+        "wired": {
+          "cells": 105,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 8,
+            "$_MUX_": 37,
+            "$_NOT_": 1,
+            "$_XOR_": 59
+          },
+          "levels": 14
+        }
+      },
+      "rtlil": {
+        "differences": {
+          "mapped": {
+            "count": 0,
+            "first": null
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 129,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 47,
+            "$_MUX_": 7,
+            "$_NOT_": 8,
+            "$_OR_": 23,
+            "$_XOR_": 44
+          },
+          "levels": 19
+        },
+        "known": 512,
+        "partial": 54,
+        "wired": {
+          "cells": 109,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 44,
+            "$_NOT_": 7,
+            "$_OR_": 20,
+            "$_XOR_": 38
+          },
+          "levels": 18
+        }
+      },
+      "sv": {
+        "differences": {
+          "interpreter": {
+            "count": 0,
+            "first": null
+          },
+          "mapped": {
+            "count": 0,
+            "first": null
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 129,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 47,
+            "$_MUX_": 7,
+            "$_NOT_": 8,
+            "$_OR_": 23,
+            "$_XOR_": 44
+          },
+          "levels": 19
+        },
+        "known": 512,
+        "partial": 54,
+        "proof": "Of those cells 187 are proven and 0 are unproven.",
+        "wired": {
+          "cells": 109,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 44,
+            "$_NOT_": 7,
+            "$_OR_": 20,
+            "$_XOR_": 38
+          },
+          "levels": 18
+        }
+      },
+      "v": {
+        "differences": {
+          "mapped": {
+            "count": 0,
+            "first": null
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 129,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 47,
+            "$_MUX_": 7,
+            "$_NOT_": 8,
+            "$_OR_": 23,
+            "$_XOR_": 44
+          },
+          "levels": 19
+        },
+        "known": 512,
+        "partial": 54,
+        "wired": {
+          "cells": 109,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 44,
+            "$_NOT_": 7,
+            "$_OR_": 20,
+            "$_XOR_": 38
+          },
+          "levels": 18
+        }
+      }
+    },
+    "12": {
+      "gates": {
+        "differences": {
+          "mapped": {
+            "count": 0,
+            "first": null
+          },
+          "raw": {
+            "count": 16,
+            "first": [
+              "x1100000111100111110",
+              "xxxxxxxxx11110100010",
+              "xxxxxxxx011110100010"
+            ]
+          }
+        },
+        "double": {
+          "cells": 435,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 96,
+            "$_MUX_": 114,
+            "$_NOT_": 12,
+            "$_XOR_": 213
+          },
+          "levels": 25
+        },
+        "known": 281,
+        "partial": 120,
+        "wired": {
+          "cells": 435,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 96,
+            "$_MUX_": 114,
+            "$_NOT_": 12,
+            "$_XOR_": 213
+          },
+          "levels": 25
+        }
+      },
+      "rtlil": {
+        "differences": {
+          "mapped": {
+            "count": 2,
+            "first": [
+              "1011101011011100110x",
+              "xxxxxxxxxxxxxxxxxxxx",
+              "xxxxxxxxxxxxxxxxxx0x"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 637,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 216,
+            "$_MUX_": 96,
+            "$_NOT_": 19,
+            "$_OR_": 108,
+            "$_XOR_": 198
+          },
+          "levels": 26
+        },
+        "known": 281,
+        "partial": 120,
+        "wired": {
+          "cells": 617,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 206,
+            "$_MUX_": 96,
+            "$_NOT_": 18,
+            "$_OR_": 105,
+            "$_XOR_": 192
+          },
+          "levels": 26
+        }
+      },
+      "sv": {
+        "differences": {
+          "interpreter": {
+            "count": 0,
+            "first": null
+          },
+          "mapped": {
+            "count": 2,
+            "first": [
+              "1011101011011100110x",
+              "xxxxxxxxxxxxxxxxxxxx",
+              "xxxxxxxxxxxxxxxxxx0x"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 637,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 216,
+            "$_MUX_": 96,
+            "$_NOT_": 19,
+            "$_OR_": 108,
+            "$_XOR_": 198
+          },
+          "levels": 26
+        },
+        "known": 281,
+        "partial": 120,
+        "proof": "Of those cells 396 are proven and 0 are unproven.",
+        "wired": {
+          "cells": 617,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 206,
+            "$_MUX_": 96,
+            "$_NOT_": 18,
+            "$_OR_": 105,
+            "$_XOR_": 192
+          },
+          "levels": 26
+        }
+      },
+      "v": {
+        "differences": {
+          "mapped": {
+            "count": 2,
+            "first": [
+              "1011101011011100110x",
+              "xxxxxxxxxxxxxxxxxxxx",
+              "xxxxxxxxxxxxxxxxxx0x"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 637,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 216,
+            "$_MUX_": 96,
+            "$_NOT_": 19,
+            "$_OR_": 108,
+            "$_XOR_": 198
+          },
+          "levels": 26
+        },
+        "known": 281,
+        "partial": 120,
+        "wired": {
+          "cells": 617,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 206,
+            "$_MUX_": 96,
+            "$_NOT_": 18,
+            "$_OR_": 105,
+            "$_XOR_": 192
+          },
+          "levels": 26
+        }
+      }
+    },
+    "19": {
+      "gates": {
+        "differences": {
+          "mapped": {
+            "count": 0,
+            "first": null
+          },
+          "raw": {
+            "count": 20,
+            "first": [
+              "z01010101001111101100011100",
+              "xxxxxxxxx010100101101110100",
+              "xxxxxxx01010100101101110100"
+            ]
+          }
+        },
+        "double": {
+          "cells": 645,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 152,
+            "$_MUX_": 163,
+            "$_NOT_": 19,
+            "$_XOR_": 311
+          },
+          "levels": 32
+        },
+        "known": 281,
+        "partial": 162,
+        "wired": {
+          "cells": 645,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 152,
+            "$_MUX_": 163,
+            "$_NOT_": 19,
+            "$_XOR_": 311
+          },
+          "levels": 32
+        }
+      },
+      "rtlil": {
+        "differences": {
+          "mapped": {
+            "count": 2,
+            "first": [
+              "01000110111111x001111110010",
+              "1111110000xxxxxxxxxxxx10110",
+              "1111110000xxxxxxxxx10x10110"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 966,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 328,
+            "$_MUX_": 152,
+            "$_NOT_": 26,
+            "$_OR_": 164,
+            "$_XOR_": 296
+          },
+          "levels": 28
+        },
+        "known": 281,
+        "partial": 162,
+        "wired": {
+          "cells": 946,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 318,
+            "$_MUX_": 152,
+            "$_NOT_": 25,
+            "$_OR_": 161,
+            "$_XOR_": 290
+          },
+          "levels": 28
+        }
+      },
+      "sv": {
+        "differences": {
+          "interpreter": {
+            "count": 0,
+            "first": null
+          },
+          "mapped": {
+            "count": 2,
+            "first": [
+              "01000110111111x001111110010",
+              "1111110000xxxxxxxxxxxx10110",
+              "1111110000xxxxxxxxx10x10110"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 966,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 328,
+            "$_MUX_": 152,
+            "$_NOT_": 26,
+            "$_OR_": 164,
+            "$_XOR_": 296
+          },
+          "levels": 28
+        },
+        "known": 281,
+        "partial": 162,
+        "proof": "Of those cells 529 are proven and 0 are unproven.",
+        "wired": {
+          "cells": 946,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 318,
+            "$_MUX_": 152,
+            "$_NOT_": 25,
+            "$_OR_": 161,
+            "$_XOR_": 290
+          },
+          "levels": 28
+        }
+      },
+      "v": {
+        "differences": {
+          "mapped": {
+            "count": 2,
+            "first": [
+              "01000110111111x001111110010",
+              "1111110000xxxxxxxxxxxx10110",
+              "1111110000xxxxxxxxx10x10110"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 966,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 328,
+            "$_MUX_": 152,
+            "$_NOT_": 26,
+            "$_OR_": 164,
+            "$_XOR_": 296
+          },
+          "levels": 28
+        },
+        "known": 281,
+        "partial": 162,
+        "wired": {
+          "cells": 946,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 318,
+            "$_MUX_": 152,
+            "$_NOT_": 25,
+            "$_OR_": 161,
+            "$_XOR_": 290
+          },
+          "levels": 28
+        }
+      }
+    },
+    "2": {
+      "gates": {
+        "differences": {
+          "mapped": {
+            "count": 0,
+            "first": null
+          },
+          "raw": {
+            "count": 3,
+            "first": [
+              "z110110100",
+              "xxxxxxxxx0",
+              "xxxxxxx100"
+            ]
+          }
+        },
+        "double": {
+          "cells": 135,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 16,
+            "$_MUX_": 44,
+            "$_NOT_": 2,
+            "$_XOR_": 73
+          },
+          "levels": 15
+        },
+        "known": 1024,
+        "partial": 60,
+        "wired": {
+          "cells": 135,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 16,
+            "$_MUX_": 44,
+            "$_NOT_": 2,
+            "$_XOR_": 73
+          },
+          "levels": 15
+        }
+      },
+      "rtlil": {
+        "differences": {
+          "mapped": {
+            "count": 3,
+            "first": [
+              "0111x11100",
+              "xxxxx11100",
+              "1111x11100"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 173,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 60,
+            "$_MUX_": 16,
+            "$_NOT_": 9,
+            "$_OR_": 30,
+            "$_XOR_": 58
+          },
+          "levels": 21
+        },
+        "known": 1024,
+        "partial": 60,
+        "wired": {
+          "cells": 153,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 50,
+            "$_MUX_": 16,
+            "$_NOT_": 8,
+            "$_OR_": 27,
+            "$_XOR_": 52
+          },
+          "levels": 20
+        }
+      },
+      "sv": {
+        "differences": {
+          "interpreter": {
+            "count": 0,
+            "first": null
+          },
+          "mapped": {
+            "count": 3,
+            "first": [
+              "0111x11100",
+              "xxxxx11100",
+              "1111x11100"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 173,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 60,
+            "$_MUX_": 16,
+            "$_NOT_": 9,
+            "$_OR_": 30,
+            "$_XOR_": 58
+          },
+          "levels": 21
+        },
+        "known": 1024,
+        "partial": 60,
+        "proof": "Of those cells 206 are proven and 0 are unproven.",
+        "wired": {
+          "cells": 153,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 50,
+            "$_MUX_": 16,
+            "$_NOT_": 8,
+            "$_OR_": 27,
+            "$_XOR_": 52
+          },
+          "levels": 20
+        }
+      },
+      "v": {
+        "differences": {
+          "mapped": {
+            "count": 3,
+            "first": [
+              "0111x11100",
+              "xxxxx11100",
+              "1111x11100"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 173,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 60,
+            "$_MUX_": 16,
+            "$_NOT_": 9,
+            "$_OR_": 30,
+            "$_XOR_": 58
+          },
+          "levels": 21
+        },
+        "known": 1024,
+        "partial": 60,
+        "wired": {
+          "cells": 153,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 50,
+            "$_MUX_": 16,
+            "$_NOT_": 8,
+            "$_OR_": 27,
+            "$_XOR_": 52
+          },
+          "levels": 20
+        }
+      }
+    },
+    "4": {
+      "gates": {
+        "differences": {
+          "mapped": {
+            "count": 0,
+            "first": null
+          },
+          "raw": {
+            "count": 5,
+            "first": [
+              "x00001110110",
+              "xxxxxxxxx000",
+              "xxxxxxxx0000"
+            ]
+          }
+        },
+        "double": {
+          "cells": 195,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 32,
+            "$_MUX_": 58,
+            "$_NOT_": 4,
+            "$_XOR_": 101
+          },
+          "levels": 17
+        },
+        "known": 4096,
+        "partial": 72,
+        "wired": {
+          "cells": 195,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 32,
+            "$_MUX_": 58,
+            "$_NOT_": 4,
+            "$_XOR_": 101
+          },
+          "levels": 17
+        }
+      },
+      "rtlil": {
+        "differences": {
+          "mapped": {
+            "count": 3,
+            "first": [
+              "01001110x110",
+              "xxxxxxx11000",
+              "1111xxx11000"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 264,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 90,
+            "$_MUX_": 32,
+            "$_NOT_": 11,
+            "$_OR_": 45,
+            "$_XOR_": 86
+          },
+          "levels": 23
+        },
+        "known": 4096,
+        "partial": 72,
+        "wired": {
+          "cells": 244,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 80,
+            "$_MUX_": 32,
+            "$_NOT_": 10,
+            "$_OR_": 42,
+            "$_XOR_": 80
+          },
+          "levels": 22
+        }
+      },
+      "sv": {
+        "differences": {
+          "interpreter": {
+            "count": 0,
+            "first": null
+          },
+          "mapped": {
+            "count": 3,
+            "first": [
+              "01001110x110",
+              "xxxxxxx11000",
+              "1111xxx11000"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 264,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 90,
+            "$_MUX_": 32,
+            "$_NOT_": 11,
+            "$_OR_": 45,
+            "$_XOR_": 86
+          },
+          "levels": 23
+        },
+        "known": 4096,
+        "partial": 72,
+        "proof": "Of those cells 244 are proven and 0 are unproven.",
+        "wired": {
+          "cells": 244,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 80,
+            "$_MUX_": 32,
+            "$_NOT_": 10,
+            "$_OR_": 42,
+            "$_XOR_": 80
+          },
+          "levels": 22
+        }
+      },
+      "v": {
+        "differences": {
+          "mapped": {
+            "count": 3,
+            "first": [
+              "01001110x110",
+              "xxxxxxx11000",
+              "1111xxx11000"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 264,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 90,
+            "$_MUX_": 32,
+            "$_NOT_": 11,
+            "$_OR_": 45,
+            "$_XOR_": 86
+          },
+          "levels": 23
+        },
+        "known": 4096,
+        "partial": 72,
+        "wired": {
+          "cells": 244,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 80,
+            "$_MUX_": 32,
+            "$_NOT_": 10,
+            "$_OR_": 42,
+            "$_XOR_": 80
+          },
+          "levels": 22
+        }
+      }
+    },
+    "65": {
+      "gates": {
+        "differences": {
+          "mapped": {
+            "count": 0,
+            "first": null
+          },
+          "raw": {
+            "count": 58,
+            "first": [
+              "z100010011011011010111011011101110000000000011101010100100100000110000000",
+              "xxxxxxxxx0010010010100010010001000111111111110001010101101101111110000000",
+              "xx01110110010010010100010010001000111111111110001010101101101111110000000"
+            ]
+          }
+        },
+        "double": {
+          "cells": 2025,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 520,
+            "$_MUX_": 485,
+            "$_NOT_": 65,
+            "$_XOR_": 955
+          },
+          "levels": 78
+        },
+        "known": 281,
+        "partial": 438,
+        "wired": {
+          "cells": 2025,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 520,
+            "$_MUX_": 485,
+            "$_NOT_": 65,
+            "$_XOR_": 955
+          },
+          "levels": 78
+        }
+      },
+      "rtlil": {
+        "differences": {
+          "mapped": {
+            "count": 4,
+            "first": [
+              "01100001101110010001001101111011100010110010110010000110011001x1010110001",
+              "111000011101011111100010111111001110000000001101010000101000xxxxxxx1xxx10",
+              "111000011101011111100010111111001110000000001101010000101000xxxxxxx10xx10"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 3125,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1062,
+            "$_MUX_": 520,
+            "$_NOT_": 72,
+            "$_OR_": 531,
+            "$_XOR_": 940
+          },
+          "levels": 34
+        },
+        "known": 281,
+        "partial": 438,
+        "wired": {
+          "cells": 3105,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1052,
+            "$_MUX_": 520,
+            "$_NOT_": 71,
+            "$_OR_": 528,
+            "$_XOR_": 934
+          },
+          "levels": 34
+        }
+      },
+      "sv": {
+        "differences": {
+          "interpreter": {
+            "count": 0,
+            "first": null
+          },
+          "mapped": {
+            "count": 4,
+            "first": [
+              "01100001101110010001001101111011100010110010110010000110011001x1010110001",
+              "111000011101011111100010111111001110000000001101010000101000xxxxxxx1xxx10",
+              "111000011101011111100010111111001110000000001101010000101000xxxxxxx10xx10"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 3125,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1062,
+            "$_MUX_": 520,
+            "$_NOT_": 72,
+            "$_OR_": 531,
+            "$_XOR_": 940
+          },
+          "levels": 34
+        },
+        "known": 281,
+        "partial": 438,
+        "proof": "Of those cells 1403 are proven and 0 are unproven.",
+        "wired": {
+          "cells": 3105,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1052,
+            "$_MUX_": 520,
+            "$_NOT_": 71,
+            "$_OR_": 528,
+            "$_XOR_": 934
+          },
+          "levels": 34
+        }
+      },
+      "v": {
+        "differences": {
+          "mapped": {
+            "count": 4,
+            "first": [
+              "01100001101110010001001101111011100010110010110010000110011001x1010110001",
+              "111000011101011111100010111111001110000000001101010000101000xxxxxxx1xxx10",
+              "111000011101011111100010111111001110000000001101010000101000xxxxxxx10xx10"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 3125,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1062,
+            "$_MUX_": 520,
+            "$_NOT_": 72,
+            "$_OR_": 531,
+            "$_XOR_": 940
+          },
+          "levels": 34
+        },
+        "known": 281,
+        "partial": 438,
+        "wired": {
+          "cells": 3105,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 1052,
+            "$_MUX_": 520,
+            "$_NOT_": 71,
+            "$_OR_": 528,
+            "$_XOR_": 934
+          },
+          "levels": 34
+        }
+      }
+    },
+    "8": {
+      "gates": {
+        "differences": {
+          "mapped": {
+            "count": 0,
+            "first": null
+          },
+          "raw": {
+            "count": 8,
+            "first": [
+              "0x01011111010110",
+              "xxxxxxxxxx111010",
+              "xxxxxxxxx0111010"
+            ]
+          }
+        },
+        "double": {
+          "cells": 315,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 64,
+            "$_MUX_": 86,
+            "$_NOT_": 8,
+            "$_XOR_": 157
+          },
+          "levels": 21
+        },
+        "known": 281,
+        "partial": 96,
+        "wired": {
+          "cells": 315,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 64,
+            "$_MUX_": 86,
+            "$_NOT_": 8,
+            "$_XOR_": 157
+          },
+          "levels": 21
+        }
+      },
+      "rtlil": {
+        "differences": {
+          "mapped": {
+            "count": 5,
+            "first": [
+              "101x101100000010",
+              "11111111xxx10110",
+              "111111110xx10110"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 449,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 152,
+            "$_MUX_": 64,
+            "$_NOT_": 15,
+            "$_OR_": 76,
+            "$_XOR_": 142
+          },
+          "levels": 25
+        },
+        "known": 281,
+        "partial": 96,
+        "wired": {
+          "cells": 429,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 142,
+            "$_MUX_": 64,
+            "$_NOT_": 14,
+            "$_OR_": 73,
+            "$_XOR_": 136
+          },
+          "levels": 24
+        }
+      },
+      "sv": {
+        "differences": {
+          "interpreter": {
+            "count": 0,
+            "first": null
+          },
+          "mapped": {
+            "count": 5,
+            "first": [
+              "101x101100000010",
+              "11111111xxx10110",
+              "111111110xx10110"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 449,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 152,
+            "$_MUX_": 64,
+            "$_NOT_": 15,
+            "$_OR_": 76,
+            "$_XOR_": 142
+          },
+          "levels": 25
+        },
+        "known": 281,
+        "partial": 96,
+        "proof": "Of those cells 312 are proven and 0 are unproven.",
+        "wired": {
+          "cells": 429,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 142,
+            "$_MUX_": 64,
+            "$_NOT_": 14,
+            "$_OR_": 73,
+            "$_XOR_": 136
+          },
+          "levels": 24
+        }
+      },
+      "v": {
+        "differences": {
+          "mapped": {
+            "count": 5,
+            "first": [
+              "101x101100000010",
+              "11111111xxx10110",
+              "111111110xx10110"
+            ]
+          },
+          "raw": {
+            "count": 0,
+            "first": null
+          }
+        },
+        "double": {
+          "cells": 449,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 152,
+            "$_MUX_": 64,
+            "$_NOT_": 15,
+            "$_OR_": 76,
+            "$_XOR_": 142
+          },
+          "levels": 25
+        },
+        "known": 281,
+        "partial": 96,
+        "wired": {
+          "cells": 429,
+          "flops": 0,
+          "kinds": {
+            "$_AND_": 142,
+            "$_MUX_": 64,
+            "$_NOT_": 14,
+            "$_OR_": 73,
+            "$_XOR_": 136
+          },
+          "levels": 24
+        }
+      }
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
