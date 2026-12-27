@@ -1,0 +1,2021 @@
+{
+  "builds": {
+    "interpreter": "a385123bc86a7e56efa8045a7105b8eb898cd3746271d74be6eba70ebc1110d4",
+    "orc": "515bf3af38b62865c9c6c92e67c2d93ad85d909e6ad38b987e273cba31521449"
+  },
+  "cases": {
+    "1": {
+      "refusals": {
+        "implicit": "Strip.xdl:10:20: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 26)",
+        "inline": "Strip.xdl:10:28: E_SYNTAX: expected high or low, got none (end column 32)",
+        "orc": "Strip.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 13)",
+        "zero": "Strip.xdl:1:14: E_PARAM: expected positive G, got 0 (default 5) in Strip {} (end column 15)"
+      },
+      "runs": {
+        "blank": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 6 signal=pins expected=2 actual=6 inputs={\"cancel\":0,\"clk\":1,\"dots\":4,\"extend\":0,\"offer\":1,\"offset\":1,\"phase\":7,\"polarity\":0,\"right\":1,\"rst\":0,\"take\":1} in Strip {\"G\": 1} (end column 31)",
+            "trace": "a479a9108012408e0f690b2ce0832da34cf91e6a988c3cf52d5b586dcf50bdb7"
+          },
+          "events": 6,
+          "fault": [
+            3,
+            "after",
+            "pins",
+            2,
+            6
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 23996,
+              "combinational": 34,
+              "depth": 6,
+              "events": 6,
+              "flops": 4,
+              "observations": "479ec9dc30eeb3d8ae97dad97c5a389c2c52e71f4fdb786d2190ed565e4d586c",
+              "sha256": "114b14275e29b013a1acc93cb157dcb1b78a20017df4c985a4b4204195655cfd"
+            },
+            "rtlil": {
+              "bytes": 14880,
+              "combinational": 34,
+              "depth": 6,
+              "events": 6,
+              "flops": 4,
+              "observations": "479ec9dc30eeb3d8ae97dad97c5a389c2c52e71f4fdb786d2190ed565e4d586c",
+              "sha256": "f692bf275083b0aba63804bfbb4c66157f8fcf67747d53c56c8bdff85a79c5b8"
+            },
+            "sv": {
+              "bytes": 2538,
+              "combinational": 34,
+              "depth": 6,
+              "events": 6,
+              "flops": 4,
+              "observations": "479ec9dc30eeb3d8ae97dad97c5a389c2c52e71f4fdb786d2190ed565e4d586c",
+              "sha256": "a7ee572102d163b66f89f9a8fa7a4ddb00c8554d6cd9f132ac0b40ab487def3b"
+            },
+            "v": {
+              "bytes": 4508,
+              "combinational": 34,
+              "depth": 6,
+              "events": 6,
+              "flops": 4,
+              "observations": "479ec9dc30eeb3d8ae97dad97c5a389c2c52e71f4fdb786d2190ed565e4d586c",
+              "sha256": "f990180b0d696c39bb54e2c54f60c90a289e7d99325a8323b9cd8257bda65eed"
+            }
+          },
+          "lines": 31,
+          "netmap": "3da6f76445220a507c96bc4e14a85c40cf0b77b07a442b3f4d64c635f5055ee2",
+          "source": "7734d642470e14168794b5580437e5254b75f2d0ad575761bbf6850cd8f03e3e"
+        },
+        "candidate": {
+          "bytes": 1237,
+          "engine": {
+            "error": "",
+            "trace": "d1e8e5bb739e027a1bc2a675e9cad26aa264b3681dc822927eae7d17b5dbe28f"
+          },
+          "events": 762,
+          "fault": null,
+          "hardware": {
+            "gates": {
+              "bytes": 23395,
+              "combinational": 44,
+              "depth": 7,
+              "events": 762,
+              "flops": 4,
+              "observations": "53b315893ea28f5f83d05ea7f502b3a5b375da6cde05dbd862602e516ec0bdb1",
+              "sha256": "77e0d970635aa9a2b5bc7afa73cd8bc0cc1b3408bf83754fa24918de9bdd95e3"
+            },
+            "rtlil": {
+              "bytes": 14313,
+              "combinational": 44,
+              "depth": 7,
+              "events": 762,
+              "flops": 4,
+              "observations": "53b315893ea28f5f83d05ea7f502b3a5b375da6cde05dbd862602e516ec0bdb1",
+              "sha256": "4f5aebfdd7acd2e3a61cb6d958211a360e4ce65263985f352059398d73449344"
+            },
+            "sv": {
+              "bytes": 2371,
+              "combinational": 44,
+              "depth": 7,
+              "events": 762,
+              "flops": 4,
+              "observations": "53b315893ea28f5f83d05ea7f502b3a5b375da6cde05dbd862602e516ec0bdb1",
+              "sha256": "4fd3dc3f4d16f306e981832e789584b6be5351b4f72923c29d4f6b5c7c78ac8f"
+            },
+            "v": {
+              "bytes": 4203,
+              "combinational": 44,
+              "depth": 7,
+              "events": 762,
+              "flops": 4,
+              "observations": "53b315893ea28f5f83d05ea7f502b3a5b375da6cde05dbd862602e516ec0bdb1",
+              "sha256": "bfb5cabb406fa0c0353e48de89080fa0368447da37c6ae0164bb517ee0bb1431"
+            }
+          },
+          "lines": 31,
+          "netmap": "fb77afab30c72483a016078bc167e3254a95801d7cbfb7591a337b2b047b9a1b",
+          "source": "5dcc9ccbf5cfcc2cb9773ae11c5b663482f4b95413bbc2081e573a8c2c60c6da"
+        },
+        "count": {
+          "bytes": 1306,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 22 signal=pins expected=0 actual=1 inputs={\"cancel\":0,\"clk\":1,\"dots\":1,\"extend\":0,\"offer\":1,\"offset\":4,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 1} (end column 31)",
+            "trace": "3d876e5b28c3690457d9603dfadcebbb19713bd94f35f22697614b252011d4bd"
+          },
+          "events": 22,
+          "fault": [
+            11,
+            "after",
+            "pins",
+            0,
+            1
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 20420,
+              "combinational": 36,
+              "depth": 6,
+              "events": 22,
+              "flops": 4,
+              "observations": "6075d2a7510f98287e8a8f4abc2e23e3966bca6eaea8cc1eb07c65621d1f1380",
+              "sha256": "19207e93517b68521231873bb0a6b70bc034bdfa4aeb82b77e23b5c93da519fc"
+            },
+            "rtlil": {
+              "bytes": 12959,
+              "combinational": 36,
+              "depth": 6,
+              "events": 22,
+              "flops": 4,
+              "observations": "6075d2a7510f98287e8a8f4abc2e23e3966bca6eaea8cc1eb07c65621d1f1380",
+              "sha256": "318433e4e3eae8fe7c3dd1a0d0da74a7e245feb6e9d7ab8d7309c03e91bc2c51"
+            },
+            "sv": {
+              "bytes": 2499,
+              "combinational": 36,
+              "depth": 6,
+              "events": 22,
+              "flops": 4,
+              "observations": "6075d2a7510f98287e8a8f4abc2e23e3966bca6eaea8cc1eb07c65621d1f1380",
+              "sha256": "592e96d81702f045c30e0fa0f348ccd87011d98fd5d14f39875d5613132a19ac"
+            },
+            "v": {
+              "bytes": 4501,
+              "combinational": 36,
+              "depth": 6,
+              "events": 22,
+              "flops": 4,
+              "observations": "6075d2a7510f98287e8a8f4abc2e23e3966bca6eaea8cc1eb07c65621d1f1380",
+              "sha256": "ce4deecd939a2178672260351037b00f1aaeaf6ee3c85177eb68ae6a8ad241e4"
+            }
+          },
+          "lines": 31,
+          "netmap": "06bff975b08b42cceff635e7edc9488f5079008d09b389436ce31da1cc71c2c6",
+          "source": "2e2628f17313e0484b8ef946d1a77be5f9ad2eec3c3208982374eacb0aa894cf"
+        },
+        "explicit": {
+          "bytes": 1950,
+          "engine": {
+            "error": "",
+            "trace": "d1e8e5bb739e027a1bc2a675e9cad26aa264b3681dc822927eae7d17b5dbe28f"
+          },
+          "events": 762,
+          "fault": null,
+          "hardware": {
+            "gates": {
+              "bytes": 23395,
+              "combinational": 44,
+              "depth": 7,
+              "events": 762,
+              "flops": 4,
+              "observations": "53b315893ea28f5f83d05ea7f502b3a5b375da6cde05dbd862602e516ec0bdb1",
+              "sha256": "9e5d2ed837d68edf041be2d74f0af94b2b577e1968f1c5bdd59a12dcd5105be6"
+            },
+            "rtlil": {
+              "bytes": 13874,
+              "combinational": 44,
+              "depth": 7,
+              "events": 762,
+              "flops": 4,
+              "observations": "53b315893ea28f5f83d05ea7f502b3a5b375da6cde05dbd862602e516ec0bdb1",
+              "sha256": "a009fd9fa71ae4be93e56ed689afa0e44fee3905ae4f3a381c8bf6baccefab7b"
+            },
+            "sv": {
+              "bytes": 2393,
+              "combinational": 44,
+              "depth": 7,
+              "events": 762,
+              "flops": 4,
+              "observations": "53b315893ea28f5f83d05ea7f502b3a5b375da6cde05dbd862602e516ec0bdb1",
+              "sha256": "1d9a5773092abd2509abb71352b56227255af6beeac59950d4182a7b3af2bd3e"
+            },
+            "v": {
+              "bytes": 4002,
+              "combinational": 44,
+              "depth": 7,
+              "events": 762,
+              "flops": 4,
+              "observations": "53b315893ea28f5f83d05ea7f502b3a5b375da6cde05dbd862602e516ec0bdb1",
+              "sha256": "c75322004898df3c11c2024e51e8e3d4c8db146138862826e2d08f9b9b36264f"
+            }
+          },
+          "lines": 40,
+          "netmap": "cbba288d5784b38dac14e59578b378c367077e03f6f6f5000fbeaa01519354c9",
+          "source": "9381e545dc782bd0291c138ae8c92157717f83000c024771353155b94a49e866"
+        },
+        "extend": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 8 signal=pins expected=7 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":4,\"extend\":1,\"offer\":1,\"offset\":3,\"phase\":7,\"polarity\":0,\"right\":1,\"rst\":0,\"take\":1} in Strip {\"G\": 1} (end column 31)",
+            "trace": "25842730fb8ddf1fd9b21b3d8f1868dfa7364151f7c8bd3301d405169b32fda4"
+          },
+          "events": 8,
+          "fault": [
+            4,
+            "after",
+            "pins",
+            7,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 22791,
+              "combinational": 37,
+              "depth": 6,
+              "events": 8,
+              "flops": 4,
+              "observations": "a721ab1a2b733de54223b915122bd8f9ea8fbdfbf8c054b482ca830a5bee60cb",
+              "sha256": "7937f21710fede7c892a60d3a96594e59844023dc3986b2c949a28a95f156bdf"
+            },
+            "rtlil": {
+              "bytes": 13743,
+              "combinational": 37,
+              "depth": 6,
+              "events": 8,
+              "flops": 4,
+              "observations": "a721ab1a2b733de54223b915122bd8f9ea8fbdfbf8c054b482ca830a5bee60cb",
+              "sha256": "3b942624f1d2de6931c4ecfab963f9835a9c257b2b53e171f5e878c164c0bc43"
+            },
+            "sv": {
+              "bytes": 2204,
+              "combinational": 37,
+              "depth": 6,
+              "events": 8,
+              "flops": 4,
+              "observations": "a721ab1a2b733de54223b915122bd8f9ea8fbdfbf8c054b482ca830a5bee60cb",
+              "sha256": "38313912ea196ab7b4dcb4637521f63ddcc2278672df933ab09bc1dfd65439ce"
+            },
+            "v": {
+              "bytes": 3898,
+              "combinational": 37,
+              "depth": 6,
+              "events": 8,
+              "flops": 4,
+              "observations": "a721ab1a2b733de54223b915122bd8f9ea8fbdfbf8c054b482ca830a5bee60cb",
+              "sha256": "bd6d2986fd32fb697224e2534327f73e8f712336ac3fdeed4d9fde984430863b"
+            }
+          },
+          "lines": 31,
+          "netmap": "2d8ce200008968c477eaca4f37b2ffc786be4d03dee361a9b8c922ceed4f8eb6",
+          "source": "c53d568d3e57603c67c87e891b282dae150df186bb1e5dc63fda2dfae3c6b5ce"
+        },
+        "left": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 4 signal=pins expected=2 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":1,\"extend\":0,\"offer\":1,\"offset\":1,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 1} (end column 31)",
+            "trace": "918d723273c226f6e973f1c4c0e67cf329da01e91acd746f136e8bba5d02ab01"
+          },
+          "events": 4,
+          "fault": [
+            2,
+            "after",
+            "pins",
+            2,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 23395,
+              "combinational": 35,
+              "depth": 7,
+              "events": 4,
+              "flops": 4,
+              "observations": "b5668672843ad8d180f65ed3130fe4331f986bd387b8ad1fe2024dc0dc85bb7b",
+              "sha256": "a34e2f1c87edbfd75f880c508dfe19950f8972edbaea7ee2f7716721cac4d108"
+            },
+            "rtlil": {
+              "bytes": 14313,
+              "combinational": 35,
+              "depth": 7,
+              "events": 4,
+              "flops": 4,
+              "observations": "b5668672843ad8d180f65ed3130fe4331f986bd387b8ad1fe2024dc0dc85bb7b",
+              "sha256": "c64a4235eeedea9eb10e2461b33d91323d6b1bc34ca8211ba163aeeac441aff3"
+            },
+            "sv": {
+              "bytes": 2371,
+              "combinational": 35,
+              "depth": 7,
+              "events": 4,
+              "flops": 4,
+              "observations": "b5668672843ad8d180f65ed3130fe4331f986bd387b8ad1fe2024dc0dc85bb7b",
+              "sha256": "37c4f8cb3ec1ae8edaae4b4b0efbcdaa2ea88a25e31835f4d3d6b8cb38746afa"
+            },
+            "v": {
+              "bytes": 4203,
+              "combinational": 35,
+              "depth": 7,
+              "events": 4,
+              "flops": 4,
+              "observations": "b5668672843ad8d180f65ed3130fe4331f986bd387b8ad1fe2024dc0dc85bb7b",
+              "sha256": "49e08c42041b327cf99c01e58b8353704207d5bd71d1a49106152942140b77f1"
+            }
+          },
+          "lines": 31,
+          "netmap": "ea27a184af44dc37c4ec80c45c96ebed7036fd791a8a065c4b77b623791d7b2d",
+          "source": "0a14904a2e015877524a3cc12da31e55f87d690dfb65d6d8da5976982b6d9fa8"
+        },
+        "phase": {
+          "bytes": 1273,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 10 signal=pins expected=3 actual=6 inputs={\"cancel\":0,\"clk\":1,\"dots\":7,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":3,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 1} (end column 31)",
+            "trace": "df7169bd1719df793df731edc3d5acaaa1fdf775830277a7369d92a0b1a85012"
+          },
+          "events": 10,
+          "fault": [
+            5,
+            "after",
+            "pins",
+            3,
+            6
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 23700,
+              "combinational": 44,
+              "depth": 7,
+              "events": 10,
+              "flops": 4,
+              "observations": "3e5816d0e237f641633a1b131321fcf68094ce10c4ea981f81b711f74e8d6f09",
+              "sha256": "1f39025d9b143415fe41b27323b06715833f8b3c7bc60e606e4645e337eded3d"
+            },
+            "rtlil": {
+              "bytes": 14616,
+              "combinational": 44,
+              "depth": 7,
+              "events": 10,
+              "flops": 4,
+              "observations": "3e5816d0e237f641633a1b131321fcf68094ce10c4ea981f81b711f74e8d6f09",
+              "sha256": "093e83d12e04844124efa130a8307f8aa06ec109ceee914b8096b9eb8eda65e1"
+            },
+            "sv": {
+              "bytes": 2398,
+              "combinational": 44,
+              "depth": 7,
+              "events": 10,
+              "flops": 4,
+              "observations": "3e5816d0e237f641633a1b131321fcf68094ce10c4ea981f81b711f74e8d6f09",
+              "sha256": "3a4ca38eb599b605c9f5082c7808ce0358ce442ee4efd2cee4cf6af3358ec98d"
+            },
+            "v": {
+              "bytes": 4352,
+              "combinational": 44,
+              "depth": 7,
+              "events": 10,
+              "flops": 4,
+              "observations": "3e5816d0e237f641633a1b131321fcf68094ce10c4ea981f81b711f74e8d6f09",
+              "sha256": "57e82f441f860079c6050c7b696783fa692b8327ae135fd77f7b20732ae33cf3"
+            }
+          },
+          "lines": 31,
+          "netmap": "b9a0eec41ae31ea7118045144a75d6b3a15a55084e8300e667f4030d51b6a9e1",
+          "source": "955300b07874cdf82ba59c450377d7fcb236ac081fbbdef6a1915d2b0c490b88"
+        },
+        "polarity": {
+          "bytes": 1226,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 12 signal=pins expected=7 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":0,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":7,\"polarity\":1,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 1} (end column 31)",
+            "trace": "6356f97dd687d258f2120481c3cc982d381b326f003a814619246b5ff1fff595"
+          },
+          "events": 12,
+          "fault": [
+            6,
+            "after",
+            "pins",
+            7,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 23904,
+              "combinational": 41,
+              "depth": 6,
+              "events": 12,
+              "flops": 4,
+              "observations": "b055b913bf6bd7fe1e8bce2b256bfc253369d3501ecb4d742c7d547ed5fda4da",
+              "sha256": "1c1f87aca931de975a8e3e18608d553c10824eae5a16de5b93b6db1cee9230d9"
+            },
+            "rtlil": {
+              "bytes": 14424,
+              "combinational": 41,
+              "depth": 6,
+              "events": 12,
+              "flops": 4,
+              "observations": "b055b913bf6bd7fe1e8bce2b256bfc253369d3501ecb4d742c7d547ed5fda4da",
+              "sha256": "44dc78e54d403e2064c99f3195f645df654bcf8d7b0285a7e8146951136ba7e3"
+            },
+            "sv": {
+              "bytes": 2352,
+              "combinational": 41,
+              "depth": 6,
+              "events": 12,
+              "flops": 4,
+              "observations": "b055b913bf6bd7fe1e8bce2b256bfc253369d3501ecb4d742c7d547ed5fda4da",
+              "sha256": "099cc81c923f8adce1b4c4a0885c9469e3c21284881f2e4be00a412a82767602"
+            },
+            "v": {
+              "bytes": 4184,
+              "combinational": 41,
+              "depth": 6,
+              "events": 12,
+              "flops": 4,
+              "observations": "b055b913bf6bd7fe1e8bce2b256bfc253369d3501ecb4d742c7d547ed5fda4da",
+              "sha256": "63b8f6b11c57234ed1cbd7b0787daa9a889f3d3a8015e4f2e8f606ef903566bd"
+            }
+          },
+          "lines": 31,
+          "netmap": "314be0eb882461d825f8f248280cbf290e84b85de5677a53751aabf11f49dc30",
+          "source": "f81a13c245e2613b72e239d896cbd1185d291e5049d9f1b0e1063a4229f0f02f"
+        },
+        "stall": {
+          "bytes": 1228,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 14 signal=pins expected=7 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":0,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":0} in Strip {\"G\": 1} (end column 31)",
+            "trace": "46fbb6500fbe9029e019e63b1eeed6d4a1d27082c3fa092b7e819b4c5a1d0caf"
+          },
+          "events": 14,
+          "fault": [
+            7,
+            "after",
+            "pins",
+            7,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 23085,
+              "combinational": 43,
+              "depth": 7,
+              "events": 14,
+              "flops": 4,
+              "observations": "9297a7ff5a2f31fbba0288cef677779f09a177532f64f2790d5c74e24eb4ec97",
+              "sha256": "a72a1168528098310199f9b3ee9fcf2655bef06d4e635f0fa800aad3d0817c0b"
+            },
+            "rtlil": {
+              "bytes": 13981,
+              "combinational": 43,
+              "depth": 7,
+              "events": 14,
+              "flops": 4,
+              "observations": "9297a7ff5a2f31fbba0288cef677779f09a177532f64f2790d5c74e24eb4ec97",
+              "sha256": "0d54821ef4f11947a51f42901a73952c2f7a98d27e1acc145f067f6a29473dcc"
+            },
+            "sv": {
+              "bytes": 2362,
+              "combinational": 43,
+              "depth": 7,
+              "events": 14,
+              "flops": 4,
+              "observations": "9297a7ff5a2f31fbba0288cef677779f09a177532f64f2790d5c74e24eb4ec97",
+              "sha256": "af139d638e1faa219e4e267843ec7a13e7c680f2c78225bbf449b9a6e82ddbc1"
+            },
+            "v": {
+              "bytes": 4194,
+              "combinational": 43,
+              "depth": 7,
+              "events": 14,
+              "flops": 4,
+              "observations": "9297a7ff5a2f31fbba0288cef677779f09a177532f64f2790d5c74e24eb4ec97",
+              "sha256": "26e919b2a046ae3806498a6cafe4aa6530a614c6c0ef83387de1c8faad95e818"
+            }
+          },
+          "lines": 31,
+          "netmap": "8ab2bdf1a4582102e50618a8c7ffc587441433da50875c4789c583406465d56d",
+          "source": "d3d05e51fc5f7410c3ab2f4c57d44b6a5eebaf46d924c8ba0b3a833760fc7694"
+        }
+      }
+    },
+    "23": {
+      "refusals": {
+        "implicit": "Strip.xdl:10:20: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 26)",
+        "inline": "Strip.xdl:10:28: E_SYNTAX: expected high or low, got none (end column 32)",
+        "orc": "Strip.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 13)",
+        "zero": "Strip.xdl:1:14: E_PARAM: expected positive G, got 0 (default 5) in Strip {} (end column 15)"
+      },
+      "runs": {
+        "blank": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 6 signal=pins expected=147573952589676412928 actual=442721857769029238784 inputs={\"cancel\":0,\"clk\":1,\"dots\":295147905179352825856,\"extend\":0,\"offer\":1,\"offset\":1,\"phase\":7,\"polarity\":0,\"right\":1,\"rst\":0,\"take\":1} in Strip {\"G\": 23} (end column 31)",
+            "trace": "a479a9108012408e0f690b2ce0832da34cf91e6a988c3cf52d5b586dcf50bdb7"
+          },
+          "events": 6,
+          "fault": [
+            3,
+            "after",
+            "pins",
+            147573952589676412928,
+            442721857769029238784
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 584504,
+              "combinational": 1379,
+              "depth": 11,
+              "events": 6,
+              "flops": 70,
+              "observations": "01114d5a0792910a079a8933b6d46d52240dbb92fbe42be98c21457e15c09c5e",
+              "sha256": "aec7881d129cdabff945683de6442275aee15e1733d434af85dcf67aa9d33ed0"
+            },
+            "rtlil": {
+              "bytes": 31796,
+              "combinational": 1379,
+              "depth": 11,
+              "events": 6,
+              "flops": 70,
+              "observations": "01114d5a0792910a079a8933b6d46d52240dbb92fbe42be98c21457e15c09c5e",
+              "sha256": "6acaec91598e68d405232f94c9e739888d369be620b07216fd486bb2537981ac"
+            },
+            "sv": {
+              "bytes": 5875,
+              "combinational": 1379,
+              "depth": 11,
+              "events": 6,
+              "flops": 70,
+              "observations": "01114d5a0792910a079a8933b6d46d52240dbb92fbe42be98c21457e15c09c5e",
+              "sha256": "f5258448ac4d57caafc4b92c49984f1d000393a315fce22e1d381b9ee287aedd"
+            },
+            "v": {
+              "bytes": 11928,
+              "combinational": 1379,
+              "depth": 11,
+              "events": 6,
+              "flops": 70,
+              "observations": "01114d5a0792910a079a8933b6d46d52240dbb92fbe42be98c21457e15c09c5e",
+              "sha256": "afeab6b18fad40be6bab323921be0dd594f304871a1d11f3e14c6124dc3bc50c"
+            }
+          },
+          "lines": 31,
+          "netmap": "87887d1aa67ed4a25be372fbf857b96d72120b1e33205c5a33d7cee1a7db2521",
+          "source": "7734d642470e14168794b5580437e5254b75f2d0ad575761bbf6850cd8f03e3e"
+        },
+        "candidate": {
+          "bytes": 1237,
+          "engine": {
+            "error": "",
+            "trace": "0e77536293caac2a7aed11a2ba1d7b6c65139d76ddab4c3bbe9936a14b895cf8"
+          },
+          "events": 6716,
+          "fault": null,
+          "hardware": {
+            "gates": {
+              "bytes": 581424,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 6716,
+              "flops": 70,
+              "observations": "f78cd269eaefd2fbde044995f78acd7b3b2309a94d0396d33ca1f19868d3905d",
+              "sha256": "2637e7f282029d4f4171a96efe368b295e46b98abcae400bcee199b4db0c4048"
+            },
+            "rtlil": {
+              "bytes": 30072,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 6716,
+              "flops": 70,
+              "observations": "f78cd269eaefd2fbde044995f78acd7b3b2309a94d0396d33ca1f19868d3905d",
+              "sha256": "49a18c74f1a5f163b3104d94b385657aee8010897aa3584de5cc44b520625388"
+            },
+            "sv": {
+              "bytes": 5275,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 6716,
+              "flops": 70,
+              "observations": "f78cd269eaefd2fbde044995f78acd7b3b2309a94d0396d33ca1f19868d3905d",
+              "sha256": "ca940b068baef98901eb9a7a0495bc2f6ab21bc9b7bcc87ddfbbd04ec5beb79a"
+            },
+            "v": {
+              "bytes": 10990,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 6716,
+              "flops": 70,
+              "observations": "f78cd269eaefd2fbde044995f78acd7b3b2309a94d0396d33ca1f19868d3905d",
+              "sha256": "d3349d6df5aeba6f138e93d9888d385e9eb1d482c92492cf8a11513476d3bb27"
+            }
+          },
+          "lines": 31,
+          "netmap": "d420924982bfee01d72f8f6ddb5d71afce1afedd7ddbd7ea02d765c2f0b3afc2",
+          "source": "5dcc9ccbf5cfcc2cb9773ae11c5b663482f4b95413bbc2081e573a8c2c60c6da"
+        },
+        "count": {
+          "bytes": 1306,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 22 signal=pins expected=0 actual=1 inputs={\"cancel\":0,\"clk\":1,\"dots\":1,\"extend\":0,\"offer\":1,\"offset\":128,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 23} (end column 31)",
+            "trace": "37583e702097fc0282903329c7420f6a1b0204662a0d9513aa883e858deb009c"
+          },
+          "events": 22,
+          "fault": [
+            11,
+            "after",
+            "pins",
+            0,
+            1
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 528209,
+              "combinational": 1500,
+              "depth": 11,
+              "events": 22,
+              "flops": 70,
+              "observations": "b56d2626cc5ad2a4965618eeeb1ae005129cfe66378baea17d156d919a9c7cc8",
+              "sha256": "eb3fab9ba7330a535ac1f2a5818caade6d083ff1bb4226a12ee1129ce502d6e8"
+            },
+            "rtlil": {
+              "bytes": 28707,
+              "combinational": 1500,
+              "depth": 11,
+              "events": 22,
+              "flops": 70,
+              "observations": "b56d2626cc5ad2a4965618eeeb1ae005129cfe66378baea17d156d919a9c7cc8",
+              "sha256": "bdc07df40d75f2660d309791e10d6ced5cbd78d0a64d4fbfe18366409e155ed5"
+            },
+            "sv": {
+              "bytes": 5536,
+              "combinational": 1500,
+              "depth": 11,
+              "events": 22,
+              "flops": 70,
+              "observations": "b56d2626cc5ad2a4965618eeeb1ae005129cfe66378baea17d156d919a9c7cc8",
+              "sha256": "35cbbbf52ad90107de2aae0d17f26284a65dd4f2c5fc223cd753daf80c73c58e"
+            },
+            "v": {
+              "bytes": 11421,
+              "combinational": 1500,
+              "depth": 11,
+              "events": 22,
+              "flops": 70,
+              "observations": "b56d2626cc5ad2a4965618eeeb1ae005129cfe66378baea17d156d919a9c7cc8",
+              "sha256": "a2e92d1aeb8f2ea1374d24b29781c10979e56ec8738e0a167d31b3924da560f0"
+            }
+          },
+          "lines": 31,
+          "netmap": "8a90008d30a8536ba6bcf6aea217435ee00c8d7ed69a147e8af50bc23da1c86e",
+          "source": "2e2628f17313e0484b8ef946d1a77be5f9ad2eec3c3208982374eacb0aa894cf"
+        },
+        "explicit": {
+          "bytes": 5283,
+          "engine": {
+            "error": "",
+            "trace": "0e77536293caac2a7aed11a2ba1d7b6c65139d76ddab4c3bbe9936a14b895cf8"
+          },
+          "events": 6716,
+          "fault": null,
+          "hardware": {
+            "gates": {
+              "bytes": 601062,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 6716,
+              "flops": 70,
+              "observations": "f78cd269eaefd2fbde044995f78acd7b3b2309a94d0396d33ca1f19868d3905d",
+              "sha256": "78ac1825e20c1fa14c99a11abfb8bb08ae4de2d4988e2147ef8415d3c432d4de"
+            },
+            "rtlil": {
+              "bytes": 42278,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 6716,
+              "flops": 70,
+              "observations": "f78cd269eaefd2fbde044995f78acd7b3b2309a94d0396d33ca1f19868d3905d",
+              "sha256": "a9d3419e585c9e8e0ea4a99586a48ade5d7eda1fbc54d338dcdf2ceefeb14f9a"
+            },
+            "sv": {
+              "bytes": 5492,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 6716,
+              "flops": 70,
+              "observations": "f78cd269eaefd2fbde044995f78acd7b3b2309a94d0396d33ca1f19868d3905d",
+              "sha256": "8fa9e32bc1d0c9cd3336bc942ac6639e58f7138dbac076dc63df1d0578cbac22"
+            },
+            "v": {
+              "bytes": 9687,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 6716,
+              "flops": 70,
+              "observations": "f78cd269eaefd2fbde044995f78acd7b3b2309a94d0396d33ca1f19868d3905d",
+              "sha256": "d70f338deaa1cbf97df9a5f2cfe47b97ba0165bd4ab7344b2e84ea7637ae6518"
+            }
+          },
+          "lines": 55,
+          "netmap": "226f282f583b9b7e9695f4d3e7833b63b8a98a760f3703fcdf8a6f48423a3e0e",
+          "source": "58f74703828cc93f91891f4699d6a4d5d4c38daeda6bf47e0e050312776f302c"
+        },
+        "extend": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 8 signal=pins expected=590295810358705651711 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":295147905179352825856,\"extend\":1,\"offer\":1,\"offset\":69,\"phase\":7,\"polarity\":0,\"right\":1,\"rst\":0,\"take\":1} in Strip {\"G\": 23} (end column 31)",
+            "trace": "abb4609b822b20bbe53558433e6a4ad8aa8ba21eb45395664e573131585ed118"
+          },
+          "events": 8,
+          "fault": [
+            4,
+            "after",
+            "pins",
+            590295810358705651711,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 578693,
+              "combinational": 1387,
+              "depth": 11,
+              "events": 8,
+              "flops": 70,
+              "observations": "05c695ce22571df59f48a054f2ecf183695ee7973955b0af80de75593dd38019",
+              "sha256": "ac04f7af71cf488af556954e86869b3b57a68d1ed7604712d64facd59ec54be7"
+            },
+            "rtlil": {
+              "bytes": 28357,
+              "combinational": 1387,
+              "depth": 11,
+              "events": 8,
+              "flops": 70,
+              "observations": "05c695ce22571df59f48a054f2ecf183695ee7973955b0af80de75593dd38019",
+              "sha256": "027c72e43d70adbffc807133b19541a978fb0860100c7c1d5ab8982ef0a06ba2"
+            },
+            "sv": {
+              "bytes": 4675,
+              "combinational": 1387,
+              "depth": 11,
+              "events": 8,
+              "flops": 70,
+              "observations": "05c695ce22571df59f48a054f2ecf183695ee7973955b0af80de75593dd38019",
+              "sha256": "c218768143ecbac6a984e6ed88eaa548b78921e5abecb668f14bb70733c3b75f"
+            },
+            "v": {
+              "bytes": 10052,
+              "combinational": 1387,
+              "depth": 11,
+              "events": 8,
+              "flops": 70,
+              "observations": "05c695ce22571df59f48a054f2ecf183695ee7973955b0af80de75593dd38019",
+              "sha256": "0d607e412520acbc9b0fc297ddaea2f23ba9e72a6819df64ebcbbacb784c7694"
+            }
+          },
+          "lines": 31,
+          "netmap": "7e77bc82cbe2f4d89186f93b4dcf873fec47602153cd14af96647c76296f78d8",
+          "source": "c53d568d3e57603c67c87e891b282dae150df186bb1e5dc63fda2dfae3c6b5ce"
+        },
+        "left": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 4 signal=pins expected=2 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":1,\"extend\":0,\"offer\":1,\"offset\":1,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 23} (end column 31)",
+            "trace": "918d723273c226f6e973f1c4c0e67cf329da01e91acd746f136e8bba5d02ab01"
+          },
+          "events": 4,
+          "fault": [
+            2,
+            "after",
+            "pins",
+            2,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 581428,
+              "combinational": 1154,
+              "depth": 12,
+              "events": 4,
+              "flops": 70,
+              "observations": "3b2e9e9170a449236fd8247dbb01c9b8cec2bf3d71157dddac74afd261bff909",
+              "sha256": "9b5f180f3e0d2b52115b2b84562c73a1494db12e81dfba3fe85910584e41fae6"
+            },
+            "rtlil": {
+              "bytes": 30076,
+              "combinational": 1154,
+              "depth": 12,
+              "events": 4,
+              "flops": 70,
+              "observations": "3b2e9e9170a449236fd8247dbb01c9b8cec2bf3d71157dddac74afd261bff909",
+              "sha256": "3d4efd87775501d138c3b65f0cdf919f49781e21265a346041208d390724c799"
+            },
+            "sv": {
+              "bytes": 5278,
+              "combinational": 1154,
+              "depth": 12,
+              "events": 4,
+              "flops": 70,
+              "observations": "3b2e9e9170a449236fd8247dbb01c9b8cec2bf3d71157dddac74afd261bff909",
+              "sha256": "6955b87346c11030bf6982a41dda2f8d221405a8241a250e5ad339819e2eb9d4"
+            },
+            "v": {
+              "bytes": 10993,
+              "combinational": 1154,
+              "depth": 12,
+              "events": 4,
+              "flops": 70,
+              "observations": "3b2e9e9170a449236fd8247dbb01c9b8cec2bf3d71157dddac74afd261bff909",
+              "sha256": "c9cb6b40e8db39fd53ede0cd9e2b6301cd811273952bc5478fc86b4b0254e60e"
+            }
+          },
+          "lines": 31,
+          "netmap": "14acdab120fba91efb4c3325a12e3f2c3900101444775c233d9fbbcdd568c3bc",
+          "source": "0a14904a2e015877524a3cc12da31e55f87d690dfb65d6d8da5976982b6d9fa8"
+        },
+        "phase": {
+          "bytes": 1273,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 10 signal=pins expected=252983918725159565019 actual=505967837450319130038 inputs={\"cancel\":0,\"clk\":1,\"dots\":590295810358705651711,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":3,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 23} (end column 31)",
+            "trace": "0f5b7a8618f22cd2d41a36ac03a849d5de2eeb672d6d4e25e123cf667cc9db59"
+          },
+          "events": 10,
+          "fault": [
+            5,
+            "after",
+            "pins",
+            252983918725159565019,
+            505967837450319130038
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 581860,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 10,
+              "flops": 70,
+              "observations": "d8fcf5545d96b715f634964fa384c1a03eeb389a9cb20eea27cac8fbd4b2d931",
+              "sha256": "fcf6b49cf3eb155ddbe2aa788489443e35f639fa89de06b54f0a9e97d3bb7981"
+            },
+            "rtlil": {
+              "bytes": 30508,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 10,
+              "flops": 70,
+              "observations": "d8fcf5545d96b715f634964fa384c1a03eeb389a9cb20eea27cac8fbd4b2d931",
+              "sha256": "d8d6fe3adcda132f93abb49cef42ee3b3255524c2a1c11ab1cadc5aea32fb873"
+            },
+            "sv": {
+              "bytes": 5378,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 10,
+              "flops": 70,
+              "observations": "d8fcf5545d96b715f634964fa384c1a03eeb389a9cb20eea27cac8fbd4b2d931",
+              "sha256": "aeb3c97273d5fac846547a59862198b68f390a2dc9775f1d5510a03a8ba74642"
+            },
+            "v": {
+              "bytes": 11263,
+              "combinational": 1706,
+              "depth": 12,
+              "events": 10,
+              "flops": 70,
+              "observations": "d8fcf5545d96b715f634964fa384c1a03eeb389a9cb20eea27cac8fbd4b2d931",
+              "sha256": "8fb23c8d6a688ff98ae643513adb0fb2b61383683e2478830eb10c546590c8e9"
+            }
+          },
+          "lines": 31,
+          "netmap": "b101d1d49f5625991fdb28071afecd61c31e01ec30ad4c617d018a0cab25be64",
+          "source": "955300b07874cdf82ba59c450377d7fcb236ac081fbbdef6a1915d2b0c490b88"
+        },
+        "polarity": {
+          "bytes": 1226,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 12 signal=pins expected=590295810358705651711 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":0,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":7,\"polarity\":1,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 23} (end column 31)",
+            "trace": "8f0ed5d7e3f82d5b502ad7c23ec724146d18ec716c26537d778a3895aa48a5ca"
+          },
+          "events": 12,
+          "fault": [
+            6,
+            "after",
+            "pins",
+            590295810358705651711,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 595283,
+              "combinational": 1637,
+              "depth": 11,
+              "events": 12,
+              "flops": 70,
+              "observations": "39d4087b3eab6e9cc2116b04e823bac8f427782dc6adc225dc2de536b19320fe",
+              "sha256": "666a0866ef04ccc8ff108ad0b740ace2b0803bbbcb860376fd58dcdc9fdc439e"
+            },
+            "rtlil": {
+              "bytes": 29000,
+              "combinational": 1637,
+              "depth": 11,
+              "events": 12,
+              "flops": 70,
+              "observations": "39d4087b3eab6e9cc2116b04e823bac8f427782dc6adc225dc2de536b19320fe",
+              "sha256": "0031163009cf54b6635c3e7c429d86a880f1f499009cfa5b30664e658306600a"
+            },
+            "sv": {
+              "bytes": 4853,
+              "combinational": 1637,
+              "depth": 11,
+              "events": 12,
+              "flops": 70,
+              "observations": "39d4087b3eab6e9cc2116b04e823bac8f427782dc6adc225dc2de536b19320fe",
+              "sha256": "5893bc4ffe48f46e468e41371f45386d98644200919a96b1b03291e2ec1f0cff"
+            },
+            "v": {
+              "bytes": 10368,
+              "combinational": 1637,
+              "depth": 11,
+              "events": 12,
+              "flops": 70,
+              "observations": "39d4087b3eab6e9cc2116b04e823bac8f427782dc6adc225dc2de536b19320fe",
+              "sha256": "198f27b65c37314a438058dc7501697b36ee1fa06393c74daa6e323cfce05c5a"
+            }
+          },
+          "lines": 31,
+          "netmap": "415cf0393c423a9b2636b02023fed22e4139406170a66126c3960f231c3bca92",
+          "source": "f81a13c245e2613b72e239d896cbd1185d291e5049d9f1b0e1063a4229f0f02f"
+        },
+        "stall": {
+          "bytes": 1228,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 14 signal=pins expected=590295810358705651711 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":0,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":0} in Strip {\"G\": 23} (end column 31)",
+            "trace": "9218855bc16611392d7f1f70ac9279ec972107229737d116f5b461bf8be4db8c"
+          },
+          "events": 14,
+          "fault": [
+            7,
+            "after",
+            "pins",
+            590295810358705651711,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 580908,
+              "combinational": 1705,
+              "depth": 12,
+              "events": 14,
+              "flops": 70,
+              "observations": "8cf8ad896a21705c15d06949e1d7e77ba8b148cf6d720efb753f70a5cba3de33",
+              "sha256": "3d3d249aa4f3209f35f2ae941c1fc9c25c69e4b4ba7636c0aa8fbd11b5a99bef"
+            },
+            "rtlil": {
+              "bytes": 29740,
+              "combinational": 1705,
+              "depth": 12,
+              "events": 14,
+              "flops": 70,
+              "observations": "8cf8ad896a21705c15d06949e1d7e77ba8b148cf6d720efb753f70a5cba3de33",
+              "sha256": "a811e10a501c7e1f5a7c1dffe750915885876790ea11ec00fdb824a9b3efaa1f"
+            },
+            "sv": {
+              "bytes": 5266,
+              "combinational": 1705,
+              "depth": 12,
+              "events": 14,
+              "flops": 70,
+              "observations": "8cf8ad896a21705c15d06949e1d7e77ba8b148cf6d720efb753f70a5cba3de33",
+              "sha256": "c53b9a43ea5d939f88822881ecbab1d3d1697324d51e51ba0e9bbac9fe8fd9c1"
+            },
+            "v": {
+              "bytes": 10981,
+              "combinational": 1705,
+              "depth": 12,
+              "events": 14,
+              "flops": 70,
+              "observations": "8cf8ad896a21705c15d06949e1d7e77ba8b148cf6d720efb753f70a5cba3de33",
+              "sha256": "52189c69b7f6fc6e43c250f616056b5803c82ba37ee6bf2f0371b635fdff5edc"
+            }
+          },
+          "lines": 31,
+          "netmap": "0aeef2ca06f9a3da4819166048b403528c168a968c3d0bf61b8f3e8c77d0ac44",
+          "source": "d3d05e51fc5f7410c3ab2f4c57d44b6a5eebaf46d924c8ba0b3a833760fc7694"
+        }
+      }
+    },
+    "5": {
+      "refusals": {
+        "implicit": "Strip.xdl:10:20: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 26)",
+        "inline": "Strip.xdl:10:28: E_SYNTAX: expected high or low, got none (end column 32)",
+        "orc": "Strip.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 13)",
+        "zero": "Strip.xdl:1:14: E_PARAM: expected positive G, got 0 (default 5) in Strip {} (end column 15)"
+      },
+      "runs": {
+        "blank": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 6 signal=pins expected=8192 actual=24576 inputs={\"cancel\":0,\"clk\":1,\"dots\":16384,\"extend\":0,\"offer\":1,\"offset\":1,\"phase\":7,\"polarity\":0,\"right\":1,\"rst\":0,\"take\":1} in Strip {\"G\": 5} (end column 31)",
+            "trace": "a479a9108012408e0f690b2ce0832da34cf91e6a988c3cf52d5b586dcf50bdb7"
+          },
+          "events": 6,
+          "fault": [
+            3,
+            "after",
+            "pins",
+            8192,
+            24576
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 102857,
+              "combinational": 212,
+              "depth": 8,
+              "events": 6,
+              "flops": 16,
+              "observations": "5cbc85475a89efda612600250824a5eec3df5de0c33aac17c270d351dcc934ee",
+              "sha256": "f54611ec6423847e4fc6a90521923cd9b5e373443d8eab3c8033533d044697c1"
+            },
+            "rtlil": {
+              "bytes": 22120,
+              "combinational": 212,
+              "depth": 8,
+              "events": 6,
+              "flops": 16,
+              "observations": "5cbc85475a89efda612600250824a5eec3df5de0c33aac17c270d351dcc934ee",
+              "sha256": "52a80c8645758d9a388d03f96dbd4e587dec7230899af2f4ec6830dc8661f300"
+            },
+            "sv": {
+              "bytes": 3942,
+              "combinational": 212,
+              "depth": 8,
+              "events": 6,
+              "flops": 16,
+              "observations": "5cbc85475a89efda612600250824a5eec3df5de0c33aac17c270d351dcc934ee",
+              "sha256": "a305210268b5b97078011b6724eecfe5fdcd38b8d362d3d59f0fe808933d8e69"
+            },
+            "v": {
+              "bytes": 7548,
+              "combinational": 212,
+              "depth": 8,
+              "events": 6,
+              "flops": 16,
+              "observations": "5cbc85475a89efda612600250824a5eec3df5de0c33aac17c270d351dcc934ee",
+              "sha256": "8cf623fb25f5ddcc21241a72446038dfb193f33b4a027294609e4c63dbcc4941"
+            }
+          },
+          "lines": 31,
+          "netmap": "056784e97f4c3d0fbb3da596099e521cc8752d1e7cc56de0edad37201bb13cbb",
+          "source": "7734d642470e14168794b5580437e5254b75f2d0ad575761bbf6850cd8f03e3e"
+        },
+        "candidate": {
+          "bytes": 1237,
+          "engine": {
+            "error": "",
+            "trace": "552438a3cb076ea5114dbe7b5c43efbde451961d693ac6c9477ba4af09fa530b"
+          },
+          "events": 1340,
+          "fault": null,
+          "hardware": {
+            "gates": {
+              "bytes": 101341,
+              "combinational": 268,
+              "depth": 9,
+              "events": 1340,
+              "flops": 16,
+              "observations": "6d1c976f0018a94cf921c062004105f6680c8371032c301fa00d93c5d2a1dead",
+              "sha256": "4b96611574ca329d41b741a239f4d2d75e7a1b398492d91c494f91c8d694e33a"
+            },
+            "rtlil": {
+              "bytes": 20852,
+              "combinational": 268,
+              "depth": 9,
+              "events": 1340,
+              "flops": 16,
+              "observations": "6d1c976f0018a94cf921c062004105f6680c8371032c301fa00d93c5d2a1dead",
+              "sha256": "e7d0e89f6e9b8f44af573cdcd4cee19224f350f2ce9ac93e74e20d7a432321ce"
+            },
+            "sv": {
+              "bytes": 3576,
+              "combinational": 268,
+              "depth": 9,
+              "events": 1340,
+              "flops": 16,
+              "observations": "6d1c976f0018a94cf921c062004105f6680c8371032c301fa00d93c5d2a1dead",
+              "sha256": "9f46bda8d3cc23f1a704ee75c2a8d0237be51a4e876bdf90f6e8a36daee2b159"
+            },
+            "v": {
+              "bytes": 6964,
+              "combinational": 268,
+              "depth": 9,
+              "events": 1340,
+              "flops": 16,
+              "observations": "6d1c976f0018a94cf921c062004105f6680c8371032c301fa00d93c5d2a1dead",
+              "sha256": "af4c03fa3a339f126a1f37c2d5ecae4cf6bc0f4f13cf6f541143bcff9a9f00ef"
+            }
+          },
+          "lines": 31,
+          "netmap": "0cc738d8bb1be88c737b1e76a3789909660f82b32ed1878b769946d6826693cd",
+          "source": "5dcc9ccbf5cfcc2cb9773ae11c5b663482f4b95413bbc2081e573a8c2c60c6da"
+        },
+        "count": {
+          "bytes": 1306,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 22 signal=pins expected=0 actual=1 inputs={\"cancel\":0,\"clk\":1,\"dots\":1,\"extend\":0,\"offer\":1,\"offset\":16,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 5} (end column 31)",
+            "trace": "fa44fd2d1959f9f8d7c8828f83fb40aa46759b46cb58da7d6193854062ba70fd"
+          },
+          "events": 22,
+          "fault": [
+            11,
+            "after",
+            "pins",
+            0,
+            1
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 89399,
+              "combinational": 224,
+              "depth": 8,
+              "events": 22,
+              "flops": 16,
+              "observations": "9912403fab3578b567389df2e2edb986648b4dfb5098d88643f7fc883f303cf4",
+              "sha256": "d59115da9bcc75d6239388ce692ffb521156d623c6aed7992d344d86b46ce056"
+            },
+            "rtlil": {
+              "bytes": 19514,
+              "combinational": 224,
+              "depth": 8,
+              "events": 22,
+              "flops": 16,
+              "observations": "9912403fab3578b567389df2e2edb986648b4dfb5098d88643f7fc883f303cf4",
+              "sha256": "7ab662f2f0f39c080bc0100b1bc538c4e9843a3b061523e807b94dd02701641d"
+            },
+            "sv": {
+              "bytes": 3756,
+              "combinational": 224,
+              "depth": 8,
+              "events": 22,
+              "flops": 16,
+              "observations": "9912403fab3578b567389df2e2edb986648b4dfb5098d88643f7fc883f303cf4",
+              "sha256": "37bec582ba3698a0de8d5c793c6f76aab99e6e5785d6e0ca91204e20884b5e3b"
+            },
+            "v": {
+              "bytes": 7314,
+              "combinational": 224,
+              "depth": 8,
+              "events": 22,
+              "flops": 16,
+              "observations": "9912403fab3578b567389df2e2edb986648b4dfb5098d88643f7fc883f303cf4",
+              "sha256": "65908fb36ce57fb04dd23c725f91f5402a058fbb7344e3ddab521a59d47912ac"
+            }
+          },
+          "lines": 31,
+          "netmap": "56b804c26e39ca86fbafcf70afebfb4da403a66cf182c4a97952f5b28e47bfd8",
+          "source": "2e2628f17313e0484b8ef946d1a77be5f9ad2eec3c3208982374eacb0aa894cf"
+        },
+        "explicit": {
+          "bytes": 2834,
+          "engine": {
+            "error": "",
+            "trace": "552438a3cb076ea5114dbe7b5c43efbde451961d693ac6c9477ba4af09fa530b"
+          },
+          "events": 1340,
+          "fault": null,
+          "hardware": {
+            "gates": {
+              "bytes": 104161,
+              "combinational": 268,
+              "depth": 9,
+              "events": 1340,
+              "flops": 16,
+              "observations": "6d1c976f0018a94cf921c062004105f6680c8371032c301fa00d93c5d2a1dead",
+              "sha256": "f380f49a27d383b5ef1b4a8827f33f38587b9c7ed1bc1e772cffd8ab3014e2c0"
+            },
+            "rtlil": {
+              "bytes": 21502,
+              "combinational": 268,
+              "depth": 9,
+              "events": 1340,
+              "flops": 16,
+              "observations": "6d1c976f0018a94cf921c062004105f6680c8371032c301fa00d93c5d2a1dead",
+              "sha256": "fd4e84c6a62cdbdb60ccda432f6c522ade4dc320e8da9af8eade91fa33ee5a61"
+            },
+            "sv": {
+              "bytes": 3272,
+              "combinational": 268,
+              "depth": 9,
+              "events": 1340,
+              "flops": 16,
+              "observations": "6d1c976f0018a94cf921c062004105f6680c8371032c301fa00d93c5d2a1dead",
+              "sha256": "09ae3774b1bd24621cfd5ad81f41d025691db7d426385af8096a245a567f9dda"
+            },
+            "v": {
+              "bytes": 5901,
+              "combinational": 268,
+              "depth": 9,
+              "events": 1340,
+              "flops": 16,
+              "observations": "6d1c976f0018a94cf921c062004105f6680c8371032c301fa00d93c5d2a1dead",
+              "sha256": "4fcbb4591a5747aef5a104d48e4be4a815f2b09845da371b26e2e5bf89e140bc"
+            }
+          },
+          "lines": 46,
+          "netmap": "90a446acae2888f7ca55d222d7177719f8bb1861ee471e121e01691d6b9e481e",
+          "source": "ca77a97e093936af04012ba1f1cf7ba2a8952ac49227815a1c38e6748d12d04c"
+        },
+        "extend": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 8 signal=pins expected=32767 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":16384,\"extend\":1,\"offer\":1,\"offset\":15,\"phase\":7,\"polarity\":0,\"right\":1,\"rst\":0,\"take\":1} in Strip {\"G\": 5} (end column 31)",
+            "trace": "83edbc7fbc5caf4317f3f58cdd7d86bf81a43ef2eafe7400f2052c9ab45c0840"
+          },
+          "events": 8,
+          "fault": [
+            4,
+            "after",
+            "pins",
+            32767,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 99811,
+              "combinational": 217,
+              "depth": 8,
+              "events": 8,
+              "flops": 16,
+              "observations": "d9a5380e8aa3db9c471b1ffb673b1e3a3b5f00d4a611bbd0a97c4231bfa3b58b",
+              "sha256": "194596d46f9607e1a629ecd4cc10faf44c5f0e4c1447b4301145c591c44dd7a8"
+            },
+            "rtlil": {
+              "bytes": 19584,
+              "combinational": 217,
+              "depth": 8,
+              "events": 8,
+              "flops": 16,
+              "observations": "d9a5380e8aa3db9c471b1ffb673b1e3a3b5f00d4a611bbd0a97c4231bfa3b58b",
+              "sha256": "f0fce40015ea55cce39be88e9aa89fa625e7d046f38e5f1069b32087908f6c8a"
+            },
+            "sv": {
+              "bytes": 3210,
+              "combinational": 217,
+              "depth": 8,
+              "events": 8,
+              "flops": 16,
+              "observations": "d9a5380e8aa3db9c471b1ffb673b1e3a3b5f00d4a611bbd0a97c4231bfa3b58b",
+              "sha256": "2dda818289f000c9cc1cb7b8f8b6aa85fda763bdd8392858fc154d5a65cbb7ac"
+            },
+            "v": {
+              "bytes": 6380,
+              "combinational": 217,
+              "depth": 8,
+              "events": 8,
+              "flops": 16,
+              "observations": "d9a5380e8aa3db9c471b1ffb673b1e3a3b5f00d4a611bbd0a97c4231bfa3b58b",
+              "sha256": "6b7cc50957a735bde718116587488bf47becab4729273e7404a150b9a06dd14f"
+            }
+          },
+          "lines": 31,
+          "netmap": "b75abb174234e3e08880995afdf7e576cdb03b4e63f85d02a027b02f00a998a8",
+          "source": "c53d568d3e57603c67c87e891b282dae150df186bb1e5dc63fda2dfae3c6b5ce"
+        },
+        "left": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 4 signal=pins expected=2 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":1,\"extend\":0,\"offer\":1,\"offset\":1,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 5} (end column 31)",
+            "trace": "918d723273c226f6e973f1c4c0e67cf329da01e91acd746f136e8bba5d02ab01"
+          },
+          "events": 4,
+          "fault": [
+            2,
+            "after",
+            "pins",
+            2,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 101342,
+              "combinational": 193,
+              "depth": 9,
+              "events": 4,
+              "flops": 16,
+              "observations": "3e19318640899b9b54496ee9dbf5e0b8036f06a1c28d2250a2389239ec467467",
+              "sha256": "c35ee8ab661e21834428da6f9fca578a01edfa75da51e7d10dae36f8d935e694"
+            },
+            "rtlil": {
+              "bytes": 20853,
+              "combinational": 193,
+              "depth": 9,
+              "events": 4,
+              "flops": 16,
+              "observations": "3e19318640899b9b54496ee9dbf5e0b8036f06a1c28d2250a2389239ec467467",
+              "sha256": "fb85d8e3f7563850d249f6dc6c92301c1da7cd67d2f8625b90777de1edb28b77"
+            },
+            "sv": {
+              "bytes": 3576,
+              "combinational": 193,
+              "depth": 9,
+              "events": 4,
+              "flops": 16,
+              "observations": "3e19318640899b9b54496ee9dbf5e0b8036f06a1c28d2250a2389239ec467467",
+              "sha256": "4b266ac91490f2c358a3432c85f94b525a554ca0d92a14594cf9437306b6ea33"
+            },
+            "v": {
+              "bytes": 6964,
+              "combinational": 193,
+              "depth": 9,
+              "events": 4,
+              "flops": 16,
+              "observations": "3e19318640899b9b54496ee9dbf5e0b8036f06a1c28d2250a2389239ec467467",
+              "sha256": "d6f9a840e4495ca353238a18f288779c071f067af53e0ee001e2487f9c3d3226"
+            }
+          },
+          "lines": 31,
+          "netmap": "e5c38a795276298ce8f2699352405e089386902490eb02193236829c3a810937",
+          "source": "0a14904a2e015877524a3cc12da31e55f87d690dfb65d6d8da5976982b6d9fa8"
+        },
+        "phase": {
+          "bytes": 1273,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 10 signal=pins expected=14043 actual=28086 inputs={\"cancel\":0,\"clk\":1,\"dots\":32767,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":3,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 5} (end column 31)",
+            "trace": "ad485b84185d0896d4984ff8a5074497968bb2f0e884f65a1f8f2b6f8ddbab78"
+          },
+          "events": 10,
+          "fault": [
+            5,
+            "after",
+            "pins",
+            14043,
+            28086
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 101777,
+              "combinational": 268,
+              "depth": 9,
+              "events": 10,
+              "flops": 16,
+              "observations": "a5e8bed37e16c7777166738a36a8f2fa06993ebfc56de69cc6cb6a9f25cb5c08",
+              "sha256": "f30f82202a81886eb2b42f4f71d2efdb5ce5bd8f4dfe44ff27fd6ae363390274"
+            },
+            "rtlil": {
+              "bytes": 21288,
+              "combinational": 268,
+              "depth": 9,
+              "events": 10,
+              "flops": 16,
+              "observations": "a5e8bed37e16c7777166738a36a8f2fa06993ebfc56de69cc6cb6a9f25cb5c08",
+              "sha256": "603e81725eb3c7fcd8fd46b89dc7ed164615866494ac1f907e282c6e34ce0b9c"
+            },
+            "sv": {
+              "bytes": 3679,
+              "combinational": 268,
+              "depth": 9,
+              "events": 10,
+              "flops": 16,
+              "observations": "a5e8bed37e16c7777166738a36a8f2fa06993ebfc56de69cc6cb6a9f25cb5c08",
+              "sha256": "425da587c7de7416acad71aa49ffe8b61ffe5bebb9b6b33db8fd5afb0322830d"
+            },
+            "v": {
+              "bytes": 7237,
+              "combinational": 268,
+              "depth": 9,
+              "events": 10,
+              "flops": 16,
+              "observations": "a5e8bed37e16c7777166738a36a8f2fa06993ebfc56de69cc6cb6a9f25cb5c08",
+              "sha256": "95a5407b4d0bb64e83813275260ad97e8b2860f06b72231e82ac29caae772f47"
+            }
+          },
+          "lines": 31,
+          "netmap": "76493966ff06a57b6e1048fb5a77cb84ad7800c12a18c23ab2702f6956b35470",
+          "source": "955300b07874cdf82ba59c450377d7fcb236ac081fbbdef6a1915d2b0c490b88"
+        },
+        "polarity": {
+          "bytes": 1226,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 12 signal=pins expected=32767 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":0,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":7,\"polarity\":1,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 5} (end column 31)",
+            "trace": "a134b0379489132502941a06540d1e1871f325241205f41e60030bfd9e267be0"
+          },
+          "events": 12,
+          "fault": [
+            6,
+            "after",
+            "pins",
+            32767,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 103774,
+              "combinational": 253,
+              "depth": 8,
+              "events": 12,
+              "flops": 16,
+              "observations": "e46c800a365627ffcde1d53481b527908e5694bfebfdee272648b1fd5030b888",
+              "sha256": "f519177e672eb4b3d26a6d31683c3494dddbdc4af56ed9fa435d83fb73a93573"
+            },
+            "rtlil": {
+              "bytes": 20294,
+              "combinational": 253,
+              "depth": 8,
+              "events": 12,
+              "flops": 16,
+              "observations": "e46c800a365627ffcde1d53481b527908e5694bfebfdee272648b1fd5030b888",
+              "sha256": "6e1e40e974af31ce07cc047d74e620e546ef09d46058463dbee6deee391efb82"
+            },
+            "sv": {
+              "bytes": 3370,
+              "combinational": 253,
+              "depth": 8,
+              "events": 12,
+              "flops": 16,
+              "observations": "e46c800a365627ffcde1d53481b527908e5694bfebfdee272648b1fd5030b888",
+              "sha256": "95cdd9a2427d7965314934e421964812f4f30d82d8a1c63d5e23c0a1b6c233f3"
+            },
+            "v": {
+              "bytes": 6678,
+              "combinational": 253,
+              "depth": 8,
+              "events": 12,
+              "flops": 16,
+              "observations": "e46c800a365627ffcde1d53481b527908e5694bfebfdee272648b1fd5030b888",
+              "sha256": "56ad81cdff595c89a096fe569bc16e5440f76fe80294d5b14f33a9b7ca83668e"
+            }
+          },
+          "lines": 31,
+          "netmap": "35e8ba426ca82a5c28094ab1bbfbd2686dae3abaf353ea3f8374581020380722",
+          "source": "f81a13c245e2613b72e239d896cbd1185d291e5049d9f1b0e1063a4229f0f02f"
+        },
+        "stall": {
+          "bytes": 1228,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 14 signal=pins expected=32767 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":0,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":0} in Strip {\"G\": 5} (end column 31)",
+            "trace": "ce303eb42519c42654c72de8797cbff8c557e1da89881d9243a24efed016c3bc"
+          },
+          "events": 14,
+          "fault": [
+            7,
+            "after",
+            "pins",
+            32767,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 100991,
+              "combinational": 267,
+              "depth": 9,
+              "events": 14,
+              "flops": 16,
+              "observations": "6f02bae0983ae195a985a32a4a041d65da3ace4058c3dad471f9625aa0d65703",
+              "sha256": "d78681745f5c177e7ed632414a30cb4967d24874cb4fb9cfe616ed42cdc8930b"
+            },
+            "rtlil": {
+              "bytes": 20520,
+              "combinational": 267,
+              "depth": 9,
+              "events": 14,
+              "flops": 16,
+              "observations": "6f02bae0983ae195a985a32a4a041d65da3ace4058c3dad471f9625aa0d65703",
+              "sha256": "e31c0fb8a66e2fe460c12f2da2f9121315e093537ab091b52fb54b94c4effad9"
+            },
+            "sv": {
+              "bytes": 3567,
+              "combinational": 267,
+              "depth": 9,
+              "events": 14,
+              "flops": 16,
+              "observations": "6f02bae0983ae195a985a32a4a041d65da3ace4058c3dad471f9625aa0d65703",
+              "sha256": "4aaebf719cb93a21ceaa777ba181796ef52ae5a4681fa1a7f852817e6cb40eee"
+            },
+            "v": {
+              "bytes": 6955,
+              "combinational": 267,
+              "depth": 9,
+              "events": 14,
+              "flops": 16,
+              "observations": "6f02bae0983ae195a985a32a4a041d65da3ace4058c3dad471f9625aa0d65703",
+              "sha256": "d6ff38574a5ae65e0caadca6250fd40251131460707a662b17eac06e00a3649c"
+            }
+          },
+          "lines": 31,
+          "netmap": "8ebbb0b98e70ceac48768c692c6bd7cf9dafa410998fa1478334bec4a18946c0",
+          "source": "d3d05e51fc5f7410c3ab2f4c57d44b6a5eebaf46d924c8ba0b3a833760fc7694"
+        }
+      }
+    },
+    "8": {
+      "refusals": {
+        "implicit": "Strip.xdl:10:20: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 26)",
+        "inline": "Strip.xdl:10:28: E_SYNTAX: expected high or low, got none (end column 32)",
+        "orc": "Strip.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 13)",
+        "zero": "Strip.xdl:1:14: E_PARAM: expected positive G, got 0 (default 5) in Strip {} (end column 15)"
+      },
+      "runs": {
+        "blank": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 6 signal=pins expected=4194304 actual=12582912 inputs={\"cancel\":0,\"clk\":1,\"dots\":8388608,\"extend\":0,\"offer\":1,\"offset\":1,\"phase\":7,\"polarity\":0,\"right\":1,\"rst\":0,\"take\":1} in Strip {\"G\": 8} (end column 31)",
+            "trace": "a479a9108012408e0f690b2ce0832da34cf91e6a988c3cf52d5b586dcf50bdb7"
+          },
+          "events": 6,
+          "fault": [
+            3,
+            "after",
+            "pins",
+            4194304,
+            12582912
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 174784,
+              "combinational": 385,
+              "depth": 9,
+              "events": 6,
+              "flops": 25,
+              "observations": "f56f4be502b0a8c46781ea4be43479a8f697dbd662d76fae2fa00cd839b0eade",
+              "sha256": "ac2f2aa4f28b60c17f7319137f148507935a325f49ae7882624f5d7918f0488e"
+            },
+            "rtlil": {
+              "bytes": 24620,
+              "combinational": 385,
+              "depth": 9,
+              "events": 6,
+              "flops": 25,
+              "observations": "f56f4be502b0a8c46781ea4be43479a8f697dbd662d76fae2fa00cd839b0eade",
+              "sha256": "6934de29d0d073c39a404482449134778695833a615d0cb67ecf5cf24ebd880e"
+            },
+            "sv": {
+              "bytes": 4510,
+              "combinational": 385,
+              "depth": 9,
+              "events": 6,
+              "flops": 25,
+              "observations": "f56f4be502b0a8c46781ea4be43479a8f697dbd662d76fae2fa00cd839b0eade",
+              "sha256": "2fa47c1d8e5f88fac2b03bd9dc0829caf4113ee147b2cf4e4e94cfd4671364f5"
+            },
+            "v": {
+              "bytes": 8945,
+              "combinational": 385,
+              "depth": 9,
+              "events": 6,
+              "flops": 25,
+              "observations": "f56f4be502b0a8c46781ea4be43479a8f697dbd662d76fae2fa00cd839b0eade",
+              "sha256": "927c45c3e873caef629b93be3782c6804a94a8b01f59d56078b9258027147cb2"
+            }
+          },
+          "lines": 31,
+          "netmap": "6a154e3601371c27552e37202473a874b6e7585a82889d398123c377cd6bc8ec",
+          "source": "7734d642470e14168794b5580437e5254b75f2d0ad575761bbf6850cd8f03e3e"
+        },
+        "candidate": {
+          "bytes": 1237,
+          "engine": {
+            "error": "",
+            "trace": "604160b9d30b3568ac61366d1d2dbd7280a0a0769002f6381c40229ab536174e"
+          },
+          "events": 2106,
+          "fault": null,
+          "hardware": {
+            "gates": {
+              "bytes": 173141,
+              "combinational": 483,
+              "depth": 10,
+              "events": 2106,
+              "flops": 25,
+              "observations": "d790d8041f5fa6d2c51f4125aaebdd1a3be05bb9f3e508b49c72eab5f9eb79ee",
+              "sha256": "34d6ab41510960b26984869f63ddf9de92024feb57515c45e3bc2eee90959455"
+            },
+            "rtlil": {
+              "bytes": 23364,
+              "combinational": 483,
+              "depth": 10,
+              "events": 2106,
+              "flops": 25,
+              "observations": "d790d8041f5fa6d2c51f4125aaebdd1a3be05bb9f3e508b49c72eab5f9eb79ee",
+              "sha256": "add539e989735f363c59fe43d67b1537436f4e740d0d1352860ee2d798d1f4cf"
+            },
+            "sv": {
+              "bytes": 4095,
+              "combinational": 483,
+              "depth": 10,
+              "events": 2106,
+              "flops": 25,
+              "observations": "d790d8041f5fa6d2c51f4125aaebdd1a3be05bb9f3e508b49c72eab5f9eb79ee",
+              "sha256": "9d2e2121128634eb9488ec317a9700cb2783fb039ac3ad7f2874f77c16f6d101"
+            },
+            "v": {
+              "bytes": 8272,
+              "combinational": 483,
+              "depth": 10,
+              "events": 2106,
+              "flops": 25,
+              "observations": "d790d8041f5fa6d2c51f4125aaebdd1a3be05bb9f3e508b49c72eab5f9eb79ee",
+              "sha256": "0a6bb91974995ceb90a241dca769ae3bff83ae9064202c31b1702e15ab09beb4"
+            }
+          },
+          "lines": 31,
+          "netmap": "9ca5980bfc0f867fb32dd6c7d912b327e5939265a4ac626bbc323e71f068bd7a",
+          "source": "5dcc9ccbf5cfcc2cb9773ae11c5b663482f4b95413bbc2081e573a8c2c60c6da"
+        },
+        "count": {
+          "bytes": 1306,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 22 signal=pins expected=0 actual=1 inputs={\"cancel\":0,\"clk\":1,\"dots\":1,\"extend\":0,\"offer\":1,\"offset\":32,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 8} (end column 31)",
+            "trace": "1378212c2adc8b51fbe52fe5e7a93216dd869af7e4616fbbec368caee3fd4f8f"
+          },
+          "events": 22,
+          "fault": [
+            11,
+            "after",
+            "pins",
+            0,
+            1
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 154485,
+              "combinational": 412,
+              "depth": 9,
+              "events": 22,
+              "flops": 25,
+              "observations": "e9affa6c3688d7ea4da0b2b262bd0b8e282dda07f53648fc24173e0b5fbb7c3d",
+              "sha256": "cb6bca09c3606ef3d59b17b47af0b5f518d0e0c5527a82f61bc977a0169e7cbf"
+            },
+            "rtlil": {
+              "bytes": 22035,
+              "combinational": 412,
+              "depth": 9,
+              "events": 22,
+              "flops": 25,
+              "observations": "e9affa6c3688d7ea4da0b2b262bd0b8e282dda07f53648fc24173e0b5fbb7c3d",
+              "sha256": "e2acf8eb310514c01e53bdee2997c33543d46189180f62c47194dda750a1b23e"
+            },
+            "sv": {
+              "bytes": 4302,
+              "combinational": 412,
+              "depth": 9,
+              "events": 22,
+              "flops": 25,
+              "observations": "e9affa6c3688d7ea4da0b2b262bd0b8e282dda07f53648fc24173e0b5fbb7c3d",
+              "sha256": "40c0de7fdc6646d5b3b5ec227da178b14e1b4c7fa59bd53b46c24b77800bb408"
+            },
+            "v": {
+              "bytes": 8649,
+              "combinational": 412,
+              "depth": 9,
+              "events": 22,
+              "flops": 25,
+              "observations": "e9affa6c3688d7ea4da0b2b262bd0b8e282dda07f53648fc24173e0b5fbb7c3d",
+              "sha256": "5afb603c039b6f8a69c3ce4b769c9023bbc0971ce15c9a66a5819a3c032c3378"
+            }
+          },
+          "lines": 31,
+          "netmap": "d266f74678a4fbd3b1af650b2f8f110da701acacea20626c18ead8bbc1cf83a5",
+          "source": "2e2628f17313e0484b8ef946d1a77be5f9ad2eec3c3208982374eacb0aa894cf"
+        },
+        "explicit": {
+          "bytes": 3378,
+          "engine": {
+            "error": "",
+            "trace": "604160b9d30b3568ac61366d1d2dbd7280a0a0769002f6381c40229ab536174e"
+          },
+          "events": 2106,
+          "fault": null,
+          "hardware": {
+            "gates": {
+              "bytes": 179015,
+              "combinational": 483,
+              "depth": 10,
+              "events": 2106,
+              "flops": 25,
+              "observations": "d790d8041f5fa6d2c51f4125aaebdd1a3be05bb9f3e508b49c72eab5f9eb79ee",
+              "sha256": "b55a1d58ff9be6757b928136b2d587bf6df6d194c34a996b630bca32e210e7cd"
+            },
+            "rtlil": {
+              "bytes": 26082,
+              "combinational": 483,
+              "depth": 10,
+              "events": 2106,
+              "flops": 25,
+              "observations": "d790d8041f5fa6d2c51f4125aaebdd1a3be05bb9f3e508b49c72eab5f9eb79ee",
+              "sha256": "f71140404aa3ee8bf39f0215d93e1377790095b17bd189bcb9ebdf3e638b7ecc"
+            },
+            "sv": {
+              "bytes": 3785,
+              "combinational": 483,
+              "depth": 10,
+              "events": 2106,
+              "flops": 25,
+              "observations": "d790d8041f5fa6d2c51f4125aaebdd1a3be05bb9f3e508b49c72eab5f9eb79ee",
+              "sha256": "59c396c73fe25a3532f2bc014c0eda88e846912c732996c795034096e7c98736"
+            },
+            "v": {
+              "bytes": 6936,
+              "combinational": 483,
+              "depth": 10,
+              "events": 2106,
+              "flops": 25,
+              "observations": "d790d8041f5fa6d2c51f4125aaebdd1a3be05bb9f3e508b49c72eab5f9eb79ee",
+              "sha256": "0d88378112b24ba8dbaf9693625cabb00f71009ac9b4044dc67f7755006903c5"
+            }
+          },
+          "lines": 49,
+          "netmap": "1636931134971fe4e0c9f590e31772bfe7f8ef102f2fab52b15ddf572741f468",
+          "source": "962ef8c808c8df34ca113ab4dfdbd0da21cf6d3eef8f035cf9ea842d4efd3145"
+        },
+        "extend": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 8 signal=pins expected=16777215 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":8388608,\"extend\":1,\"offer\":1,\"offset\":24,\"phase\":7,\"polarity\":0,\"right\":1,\"rst\":0,\"take\":1} in Strip {\"G\": 8} (end column 31)",
+            "trace": "e45bd3d4d1a98090a4a59f53bae5bf835410b5dbea31ee40aff2892dfd86e0ba"
+          },
+          "events": 8,
+          "fault": [
+            4,
+            "after",
+            "pins",
+            16777215,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 171472,
+              "combinational": 391,
+              "depth": 9,
+              "events": 8,
+              "flops": 25,
+              "observations": "e9f728ff3071581eb6f0a022311417b13b2762f92d571f1d2b019c64eb628c69",
+              "sha256": "c2e7f488ca16388a980dfc3d78b15f1f009d53317bfff9018519a905ca9b5312"
+            },
+            "rtlil": {
+              "bytes": 22105,
+              "combinational": 391,
+              "depth": 9,
+              "events": 8,
+              "flops": 25,
+              "observations": "e9f728ff3071581eb6f0a022311417b13b2762f92d571f1d2b019c64eb628c69",
+              "sha256": "01139bcb6e612b99d5542580c068b14dc5d9a682c04e2453749697ec5947ff79"
+            },
+            "sv": {
+              "bytes": 3680,
+              "combinational": 391,
+              "depth": 9,
+              "events": 8,
+              "flops": 25,
+              "observations": "e9f728ff3071581eb6f0a022311417b13b2762f92d571f1d2b019c64eb628c69",
+              "sha256": "c91ebc952ad2fb52d1fe7323afd6fbfaaea31653a73dc8eaba0ed0b98220ef44"
+            },
+            "v": {
+              "bytes": 7599,
+              "combinational": 391,
+              "depth": 9,
+              "events": 8,
+              "flops": 25,
+              "observations": "e9f728ff3071581eb6f0a022311417b13b2762f92d571f1d2b019c64eb628c69",
+              "sha256": "349d4a9ee3435a03c03cb4c170b4f7e10c27a9b883d46a868ec05b017da5ad1b"
+            }
+          },
+          "lines": 31,
+          "netmap": "ea8a979852681e565fac578a4151eeb4a77f7ceb140884edae0a07eabed65f5d",
+          "source": "c53d568d3e57603c67c87e891b282dae150df186bb1e5dc63fda2dfae3c6b5ce"
+        },
+        "left": {
+          "bytes": 1237,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 4 signal=pins expected=2 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":1,\"extend\":0,\"offer\":1,\"offset\":1,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 8} (end column 31)",
+            "trace": "918d723273c226f6e973f1c4c0e67cf329da01e91acd746f136e8bba5d02ab01"
+          },
+          "events": 4,
+          "fault": [
+            2,
+            "after",
+            "pins",
+            2,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 173143,
+              "combinational": 339,
+              "depth": 10,
+              "events": 4,
+              "flops": 25,
+              "observations": "319d52fb043811cef52881c8cd1154a3cc9595aa46c6a5bfeb501cdc7e39fac0",
+              "sha256": "94e5390b42bae89d1d7d08bf14d228a228e54d3ac623f835cc5cbdc6e23d59e3"
+            },
+            "rtlil": {
+              "bytes": 23366,
+              "combinational": 339,
+              "depth": 10,
+              "events": 4,
+              "flops": 25,
+              "observations": "319d52fb043811cef52881c8cd1154a3cc9595aa46c6a5bfeb501cdc7e39fac0",
+              "sha256": "601895d7b0929958248bafdb7f60d9998c9db2b81d5cacc7c803652c61ef65fb"
+            },
+            "sv": {
+              "bytes": 4096,
+              "combinational": 339,
+              "depth": 10,
+              "events": 4,
+              "flops": 25,
+              "observations": "319d52fb043811cef52881c8cd1154a3cc9595aa46c6a5bfeb501cdc7e39fac0",
+              "sha256": "ebf9cd5e278f890ed6244ac0d0a62672b7157bcb6914f71a865befdff8aaa8dd"
+            },
+            "v": {
+              "bytes": 8273,
+              "combinational": 339,
+              "depth": 10,
+              "events": 4,
+              "flops": 25,
+              "observations": "319d52fb043811cef52881c8cd1154a3cc9595aa46c6a5bfeb501cdc7e39fac0",
+              "sha256": "94bcfbd42fcbde456f849aebfc554c2ba66e75cbd718048e87d77a058cd5b0e6"
+            }
+          },
+          "lines": 31,
+          "netmap": "e885451e4c1247906f3c6526666761b185d687a855d899c9d32fea502f4ecd0e",
+          "source": "0a14904a2e015877524a3cc12da31e55f87d690dfb65d6d8da5976982b6d9fa8"
+        },
+        "phase": {
+          "bytes": 1273,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 10 signal=pins expected=7190235 actual=14380470 inputs={\"cancel\":0,\"clk\":1,\"dots\":16777215,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":3,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 8} (end column 31)",
+            "trace": "637f7d614b43f3f377ef4c4f52a6e8582aecdc7dc2169f6f85246a699ce94ed0"
+          },
+          "events": 10,
+          "fault": [
+            5,
+            "after",
+            "pins",
+            7190235,
+            14380470
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 173569,
+              "combinational": 483,
+              "depth": 10,
+              "events": 10,
+              "flops": 25,
+              "observations": "07f52e3500fe95ac18e2c591bd0c80fb26c6a12354570a54bb6db3ab46f06627",
+              "sha256": "9b466c8d572a91277592444e96ff63814d5535d26ac30deaa77e30001bfea2af"
+            },
+            "rtlil": {
+              "bytes": 23792,
+              "combinational": 483,
+              "depth": 10,
+              "events": 10,
+              "flops": 25,
+              "observations": "07f52e3500fe95ac18e2c591bd0c80fb26c6a12354570a54bb6db3ab46f06627",
+              "sha256": "d95d7d9e5b4e2bf4ee0861fc775dc97da8f946fbb626a6c4f7b04c888f069cb0"
+            },
+            "sv": {
+              "bytes": 4190,
+              "combinational": 483,
+              "depth": 10,
+              "events": 10,
+              "flops": 25,
+              "observations": "07f52e3500fe95ac18e2c591bd0c80fb26c6a12354570a54bb6db3ab46f06627",
+              "sha256": "af1e580f500e197ffd5b817191a0760985f4c2b3ba79e79d33bb1be367f666ca"
+            },
+            "v": {
+              "bytes": 8537,
+              "combinational": 483,
+              "depth": 10,
+              "events": 10,
+              "flops": 25,
+              "observations": "07f52e3500fe95ac18e2c591bd0c80fb26c6a12354570a54bb6db3ab46f06627",
+              "sha256": "8efb05b6b74036167814164ce2d0dc8454c1d767c536cfd1cd21b52a922c00b0"
+            }
+          },
+          "lines": 31,
+          "netmap": "0e35806aba9a2c4a23fed865be807936698de3dc668027e6f1226035295c982b",
+          "source": "955300b07874cdf82ba59c450377d7fcb236ac081fbbdef6a1915d2b0c490b88"
+        },
+        "polarity": {
+          "bytes": 1226,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 12 signal=pins expected=16777215 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":0,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":7,\"polarity\":1,\"right\":0,\"rst\":0,\"take\":1} in Strip {\"G\": 8} (end column 31)",
+            "trace": "c191ba8d139902e19f7d4589c41fd84d801adea53446867f7b8c44a4bd765329"
+          },
+          "events": 12,
+          "fault": [
+            6,
+            "after",
+            "pins",
+            16777215,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 177525,
+              "combinational": 459,
+              "depth": 9,
+              "events": 12,
+              "flops": 25,
+              "observations": "6d007538028db609185c42055f1d99c53d07017e364d07d6cfe008a6d3a00a83",
+              "sha256": "be70efe5d63d2dd4bf9a95e629dfbc28e24104287ca29ccb81b83c1e71377c64"
+            },
+            "rtlil": {
+              "bytes": 22813,
+              "combinational": 459,
+              "depth": 9,
+              "events": 12,
+              "flops": 25,
+              "observations": "6d007538028db609185c42055f1d99c53d07017e364d07d6cfe008a6d3a00a83",
+              "sha256": "106810e17dfd9ab383a780d8294a2fd52ed9ef64673d5a6c179d5ab77ae3a1f5"
+            },
+            "sv": {
+              "bytes": 3841,
+              "combinational": 459,
+              "depth": 9,
+              "events": 12,
+              "flops": 25,
+              "observations": "6d007538028db609185c42055f1d99c53d07017e364d07d6cfe008a6d3a00a83",
+              "sha256": "75c77de6dfebad41a06472e0f2a287f92800f43d72e93a5280503991f89a0564"
+            },
+            "v": {
+              "bytes": 7898,
+              "combinational": 459,
+              "depth": 9,
+              "events": 12,
+              "flops": 25,
+              "observations": "6d007538028db609185c42055f1d99c53d07017e364d07d6cfe008a6d3a00a83",
+              "sha256": "5014e857e6547c8b82b2ac3e70d9345a310dcf68224cf1fc10d7a7f141442135"
+            }
+          },
+          "lines": 31,
+          "netmap": "ee1b7025f3ea379a5102a4d84a38fdbee2812604e2ca23a30dc2e4d6b5bc72d7",
+          "source": "f81a13c245e2613b72e239d896cbd1185d291e5049d9f1b0e1063a4229f0f02f"
+        },
+        "stall": {
+          "bytes": 1228,
+          "engine": {
+            "error": "Strip.xdl:29:30: E_MISMATCH: event 14 signal=pins expected=16777215 actual=0 inputs={\"cancel\":0,\"clk\":1,\"dots\":0,\"extend\":0,\"offer\":1,\"offset\":0,\"phase\":7,\"polarity\":0,\"right\":0,\"rst\":0,\"take\":0} in Strip {\"G\": 8} (end column 31)",
+            "trace": "572033bebd38db5bfc34da2516d6169ae17e7eb7f640de5369691a2903ca42a1"
+          },
+          "events": 14,
+          "fault": [
+            7,
+            "after",
+            "pins",
+            16777215,
+            0
+          ],
+          "hardware": {
+            "gates": {
+              "bytes": 172764,
+              "combinational": 482,
+              "depth": 10,
+              "events": 14,
+              "flops": 25,
+              "observations": "99c88bdf3b4bb2a13534bdcb6c87b79fe57d4759c6eec7b6f78d638d729820e3",
+              "sha256": "e5a91f92aec04d7a25960831e53a47ab624f9c169c210c97af8b0b80a130ffc1"
+            },
+            "rtlil": {
+              "bytes": 23032,
+              "combinational": 482,
+              "depth": 10,
+              "events": 14,
+              "flops": 25,
+              "observations": "99c88bdf3b4bb2a13534bdcb6c87b79fe57d4759c6eec7b6f78d638d729820e3",
+              "sha256": "564c51d1badd6a9c633c8d8053bc106af480dcfe19341976ce7491dec7251f42"
+            },
+            "sv": {
+              "bytes": 4086,
+              "combinational": 482,
+              "depth": 10,
+              "events": 14,
+              "flops": 25,
+              "observations": "99c88bdf3b4bb2a13534bdcb6c87b79fe57d4759c6eec7b6f78d638d729820e3",
+              "sha256": "4a118c0de74b20ef0437e960377cf0e58ca056a9d26a5abd50762dfb094adc89"
+            },
+            "v": {
+              "bytes": 8263,
+              "combinational": 482,
+              "depth": 10,
+              "events": 14,
+              "flops": 25,
+              "observations": "99c88bdf3b4bb2a13534bdcb6c87b79fe57d4759c6eec7b6f78d638d729820e3",
+              "sha256": "d146e9340fd5e31ba09b93d4fc8a7e51f44c8c98bde04a0b3436e19c49957014"
+            }
+          },
+          "lines": 31,
+          "netmap": "d2580304bd25c28f6c7f21489d188a1f76798763ac636e794428fbb6d2c758b8",
+          "source": "d3d05e51fc5f7410c3ab2f4c57d44b6a5eebaf46d924c8ba0b3a833760fc7694"
+        }
+      }
+    }
+  },
+  "seal": "602dfaf519832ca37ba3b390b24c58e184630dbe7eae5a1a1dfda2b2ad23e957",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
