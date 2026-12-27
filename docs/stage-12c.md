@@ -1,5 +1,7 @@
 # 12c　缺少目标宽度与局部类型试验
 
+本文保留当时的实现与实测。后续进展见[空表与首读修正](ram-defined.md)。旧结果按[历史选项](../experiments/stage18/README.md)复测。
+
 默认编译器保留原语法，补充缺少位宽、保留字和声明错序的诊断。只有用 Cargo 特性
 `experimental-local-types` 构建时才接受局部标注。[F15、F17](language-feedback.md)
 在这里复核。[F07、F16](stage-12c-ranges.md) 的范围、舍入、反例与未知单列。

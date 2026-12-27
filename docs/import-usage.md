@@ -34,7 +34,7 @@ library Alerts {
 }
 ```
 
-[Channel.xdl](../examples/imports/alerts/Channel.xdl) 用 `inst flags = Flags[W = W](...)` 引用同库的[私有寄存器](../examples/imports/alerts/detail/Flags.xdl)。它还要调用 Trial 的掩码合并，因此在文件开头写 `import Trial from "../../../stdlib/trial.xdl"`。这个路径从 Channel 所在目录算起。每个使用其他库的模块都要自行导入。
+[Channel.xdl](../examples/imports/alerts/Channel.xdl) 用 `inst flags = Flags[W = W](clk = clk, rst = rst, updated = merge.merged)` 引用同库的[私有寄存器](../examples/imports/alerts/detail/Flags.xdl)。它还要调用 Trial 的掩码合并，因此在文件开头写 `import Trial from "../../../stdlib/trial.xdl"`。这个路径从 Channel 所在目录算起。每个使用其他库的模块都要自行导入。
 
 [AlarmPanel](../examples/imports/AlarmPanel.xdl) 用两次 `Alerts.Channel[W = W]` 分别处理电源与温度告警。每组有 W 个独立挂起位，默认 W=4。时钟上升沿采样，高有效同步复位清空全部状态。其余拍对每一位先响应确认清除，再记录新事件。同拍既确认又置位时保留告警。第 3 拍电源位 0 发生这种冲突，沿后电源、温度分别为 1 和 15。两个实例共享一个特化定义，共有 2W 位独立状态。
 

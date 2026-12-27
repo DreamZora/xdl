@@ -1,14 +1,28 @@
 # XDL 后续工作计划
 
+**当前进度见[第 19 阶段](#第-19-阶段)。** 已支持[自定义库](source-libraries.md)，复核了 RAM 初始化、饱和逻辑面积和外部仿真故障。现有条件下可复查的结果与仍缺的历史证据分开登记。
+
 **[第 12 至 18 阶段](#第-12-至-18-阶段执行顺序)已完成本轮本地验收。** [第 18 阶段](stage-18.md)给出试用包、复现与兼容边界。[24 条反馈](feedback-results.md)各有处理结果和复核条件。 上一轮主线已推进到 [N5 真实卷积](stage-n5.md)与 [R8 双时钟整机](stage-r8.md)。 [N4a 的固件轮询](stage-n4a.md)、[N4b 的 DMA 与中断](stage-n4b.md)、[R7 的缓存交接](stage-r7.md)已有独立复测。并行方向已覆盖 [8c 多域](stage-8c.md)、[9a 目标包](stage-9a.md)、[9b 原语](stage-9b.md)、[10a 时序](stage-10.md)、[11 布线](stage-11.md)、[器件切换](stage-targets7.md)和[跨工程容量](scale-plan.md#不同设计的实际边界)。
 
 **仍有三项外部验收。** [R8 实板](stage-r8-board.md)按本轮安排跳过，待有板卡再验收发、GPIO 与复位。10b 只有 [XDC 脚本及参数](stage-10.md)对照，待有 Vivado 核验真实设计对象、路径覆盖和优先级。[第四轮](stage-round4.md)的真人组暂无独立样本。首个面向复杂工程的版本仍保留这些缺项，不能把仿真、Tcl 参数核对或 AI 答案当作对应验收。
 
-[九类电路](circuit-validation.md)与[反馈清单](language-feedback.md)跟踪 F01～F24。经过[第一轮](stage-round1.md)、[第二轮](stage-round2.md)、[未见任务迁移](stage-round3.md)及[独立 AI 修改](stage-round4.md)，保留默认语法和试用库状态。领域策略放在工程，跨领域组件按[标准库计划](stdlib-plan.md)验证。局部类型与弹性级继续隔离试验。新增的[五组公开工程](circuit-validation.md#五组补充工程)补充定位和复用反例。
+[九类电路](circuit-validation.md)与[反馈清单](language-feedback.md)跟踪 F01～F25。经过[第一轮](stage-round1.md)、[第二轮](stage-round2.md)、[未见任务迁移](stage-round3.md)及[独立 AI 修改](stage-round4.md)，保留默认语法和试用库状态。领域策略放在工程，跨领域组件按[标准库计划](stdlib-plan.md)验证。局部类型与弹性级继续隔离试验。新增的[五组公开工程](circuit-validation.md#五组补充工程)补充定位和复用反例。
 
 [第五阶段](stage-5.md#第五阶段结果)、[6a 单模块短测](stage-6a.md#实测结果)、[6b 事件和复位](stage-6b.md#实测结果)与 [6c 主钟声明](stage-6c.md#实测结果)已验收。[7a 层次与增量编译](stage-7a.md#验收结果)、[7b 约束随实例绑定](stage-7b.md#验收结果)和 [7c 带队列的 UART TX](stage-7c.md#验收结果)已完成。[7d.1 性能剖析](stage-7d1.md)和 R0、N0 参考环境已完成。[7d.2 前置验收](pre-7d2.md)已通过双向接线、组合环、仲裁、R1 和 N1a。[7d.2a 交互与传输](stage-7d2a.md)、[7d.2b 采样与分配](stage-7d2b.md)、[7d.2c 定宽运算](stage-7d2c.md)、[7d.2d 执行计划](stage-7d2d.md)、[7d.2e 常驻编辑与重放](stage-7d2e.md)、[7d.2f 综合取舍](stage-7d2f.md)、[7d.3 Rust 进程内 LLVM ORC](stage-7d3.md)和 [7d.4 引擎选择与回归](stage-7d4.md)已验收。[R2 多周期核](stage-r2.md)已完成六种指令与双程序核对。
 
 [前四阶段](studies/README.md#推荐实施次序和验收)是 Python 原型记录。第五、六阶段记录 Rust 首版与单模块验收，7d 已完成第一轮系统性性能优化。[正式架构](architecture.md)已采纳，其中时序与器件扩展的 1～7 步沿用原编号，分别标在下方。先迁移选定的 `next`，`clocked`、`step` 保留作历史对照。Python 保留独立预期和旧版行为，新增语言实现集中在 Rust。
+
+## 第 19 阶段
+
+从 `986f401` 开始。先明确库依赖的归属与可见性，再串联命令行、常驻进程、工程和编辑工具。三个独立问题并行缩减，最后用合并构建复测。验收记录见[阶段报告](stage-19.md)。
+
+| 步骤 | 交付与验收 | 适用边界 |
+| --- | --- | --- |
+| 19a · F25 源码库 | [库与导入](source-libraries.md)、[工程锁与报告](import-project.md)、[编辑器](import-editor.md)已接入。两库各自声明 Channel，共享第三个库。7 组 1,600 个样本，含反例共 72 次硬件回放 | 本地显式路径，保留原有 `--lib`。接口稳定性单独评审 |
+| 19b · F11、F19 存储 | [单比特缩减与首读](ram-defined.md)找到无初值常量写入的折叠。改正空表工程，原 128 次和补充 24 次回放一致，漏写仍能检出 | 目标需建立约定初态。保留旧未初始化反例 |
+| 19c · F07、F20 饱和 | [通用 XNarrow](narrow-fix.md)在只丢一位时直接比较符号位，FFT 在四种输出各消除 48 个额外单元。N3 保留原节省 | 通用综合。未换算为器件面积或真实时序 |
+| 19d · F23 外部工具 | [现场定位](vvp-fault.md)、[失败保留与二态对照](vvp-review.md)、[四态替代路径](vvp-allocator.md)。稳定回放 10,746 拍，主动改错时必须拒绝 | 历史进程没有转储，无法查明第一次异常写入。若再发生，先固定当次运行现场再复查 |
+| 19e · 合并交付 | 从同一修订构建静态试用包，解包后直接运行。默认、ORC、局部类型和组合构建分开验证。历史参数与当前预期分别复跑 | 沿用本地试用版本。上板、Vivado 和独立真人评审仍按原条件等待 |
 
 ## 第 12 至 18 阶段执行顺序
 

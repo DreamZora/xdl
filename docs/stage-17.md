@@ -1,5 +1,7 @@
 # 第 17 阶段　五个原工程迁移与 R8 回归
 
+本文保留当时的实现与实测。后续进展见[消除 FFT 的额外 48 个单元](narrow-fix.md)。旧结果按[历史选项](../experiments/stage18/README.md)复测。
+
 **五个改写工程保持顶层签名和全部实测引脚，十个首差与预期相符。** 包网络和卷积的通用综合单元减少，FFT 增加 48 个，其余两个工程持平。R8 单列原样回归。
 
 [预登记](../experiments/stage17/README.md)见 `700e160`，独立检查见 `e02183b`，[改写文件](../experiments/stage17/trial)见 `74a1e12`。原工程取自 `f3d6050`。三组分别运行旧编译器与原工程、候选与原工程、候选与改写工程。保留[基线](../experiments/stage17/baseline.json)和[候选](../experiments/stage17/results.json)的程序摘要、每个源文件、激励、实测引脚、首差及四种导出的记录。
