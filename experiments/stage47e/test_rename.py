@@ -1,0 +1,189 @@
+import shutil
+
+from .test_navigation import Session
+from xdl_tools.editor.text import apply_changes, path_of
+from xdl_tools.project import build
+from experiments.editor import COMPILER
+
+
+class Rename(Session):
+    transactional = True
+    versioned = True
+
+    def send(self, method, params=None, **extra):
+        if method == "initialize":
+            edit = {"documentChanges": self.versioned}
+            if self.transactional:
+                edit["failureHandling"] = "textOnlyTransactional"
+            params = {"capabilities": {"workspace": {"workspaceEdit": edit},
+                                       "textDocument": {"rename": {"prepareSupport": True}}}}
+        super().send(method, params, **extra)
+
+    def start_top(self):
+        self.start("--project", self.manifest)
+        self.open(self.top.as_uri(), self.source)
+        self.clean((self.top, 1))
+        self.use = self.at(self.top, 5, 4)
+        self.alias = self.at(self.top, 4, 10)
+
+    def open_members(self):
+        self.open(self.leaf.as_uri(), self.body)
+        self.clean((self.top, 1), (self.leaf, 1))
+        self.open(self.index.as_uri(), self.index.read_text())
+        self.clean((self.top, 1), (self.leaf, 1), (self.index, 1))
+
+    def failure(self, pos, message, name=None, code=-32602):
+        method = "textDocument/prepareRename" if name is None else "textDocument/rename"
+        self.send(method, pos if name is None else dict(pos, newName=name), id=13)
+        packet = self.receive()
+        self.assertEqual((packet["id"], packet.get("error", {}).get("code")), (13, code), packet)
+        self.assertNotIn("result", packet)
+        self.assertIn(message, packet["error"]["message"])
+
+    def prepare(self, pos, word):
+        result = self.request("textDocument/prepareRename", **pos)
+        self.assertEqual(result["placeholder"], word)
+        self.assertEqual(result["range"]["start"], pos["position"])
+
+    def preview(self, pos, word, name, original):
+        self.prepare(pos, word)
+        result = self.request("textDocument/rename", **pos, newName=name)
+        self.assertEqual(result.keys(), {"documentChanges"})
+        changed = {}
+        for part in result["documentChanges"]:
+            path = path_of(part["textDocument"]["uri"])
+            version, text = original[path]
+            self.assertNotIn(path, changed)
+            self.assertEqual(part["textDocument"]["version"], version)
+            edits = []
+            for edit in part["edits"]:
+                self.assertEqual(edit["newText"], name)
+                edits.append({"range": edit["range"], "text": name})
+            changed[path] = apply_changes(text, edits)
+        return changed
+
+    def disk(self):
+        return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+
+    def test_alias_then_cross_file_member_versions_and_format(self):
+        before = self.disk()
+        self.start_top()
+        self.open_members()
+        original = {self.top: (1, self.source)}
+        alias = self.source.replace(" as A", " as Port").replace(" = A //", " = Port //")
+        self.assertEqual(self.preview(self.alias, "A", "Port", original), {self.top: alias})
+        self.change(self.top.as_uri(), 7, {"text": alias})
+        self.clean((self.top, 7), (self.leaf, 1), (self.index, 1))
+        base = {self.top: (7, alias), self.leaf: (1, self.body), self.index: (1, self.index.read_text())}
+        expected = {self.top: alias.replace(". Cell(", ". Element("),
+                    self.leaf: self.body.replace("module Cell", "module Element"),
+                    self.index: self.index.read_text().replace("export Cell", "export Element")}
+        self.assertEqual(self.preview(self.use, "Cell", "Element", base), expected)
+        # No server mutation. A second request consumes no stale ticket.
+        self.failure(self.use, "prepareRename", "Hidden", -32801)
+        self.assertEqual(self.request("textDocument/definition", **self.use), self.loc(self.leaf, 0, 7, 11))
+        versions = {self.top: 7, self.leaf: 1, self.index: 1}
+        for path, text in expected.items():
+            self.change(path.as_uri(), 8, {"text": text})
+            versions[path] = 8
+            # didChange notifications are individual and interim states may fail.
+            for item in sorted(expected):
+                issues = self.diagnostics(item.as_uri(), versions[item])
+                if path == self.index:
+                    self.assertEqual(issues, [])
+        self.assertEqual(self.request("textDocument/definition", **self.use), self.loc(self.leaf, 0, 7, 14))
+        self.shutdown()
+        self.assertEqual(self.disk(), before)
+
+    def test_conflicts_and_recovery(self):
+        self.start_top()
+        self.failure(self.use, "open all")
+        self.open_members()
+        for name, error in (("B", "shadow"), ("Cell", "shadow"), ("module", "E_"),
+                            ("bad.blah", "identifier"), ("A", "identifier")):
+            self.prepare(self.alias, "A")
+            self.failure(self.alias, error, name)
+        self.prepare(self.use, "Cell")
+        self.failure(self.use, "shadow", "Top")
+        self.prepare(self.use, "Cell")
+        self.failure(self.alias, "selection", "Another", -32801)
+        self.failure(self.at(self.top, 5, 11), "select")
+        self.assertEqual(len(self.refs(self.use)), 3)
+        self.assertEqual(len(self.preview(self.alias, "A", "Mine", {self.top: (1, self.source)})), 1)
+        self.shutdown()
+
+    def test_stale_version_close_reopen_and_disk_change(self):
+        self.start_top()
+        self.open_members()
+        self.prepare(self.use, "Cell")
+        self.change(self.leaf.as_uri(), 2, {"text": self.body})
+        self.clean((self.top, 1), (self.leaf, 2), (self.index, 1))
+        self.failure(self.use, "prepareRename", "Element", -32801)
+        self.prepare(self.use, "Cell")
+        self.close(self.leaf.as_uri())
+        self.clean((self.leaf, None))
+        self.clean((self.top, 1), (self.index, 1))
+        self.open(self.leaf.as_uri(), self.body)
+        self.clean((self.top, 1), (self.leaf, 1), (self.index, 1))
+        self.failure(self.use, "prepareRename", "Element", -32801)
+        self.prepare(self.use, "Cell")
+        stale = dict(self.use, textDocument={"uri": self.top.as_uri(), "version": 0})
+        self.failure(stale, "outdated", "Other", -32801)
+        self.failure(stale, "outdated", code=-32801)
+        self.prepare(self.use, "Cell")
+        self.right.write_text(self.body+"// new comment")
+        self.failure(self.use, "source", "Other", -32801)
+        self.assertEqual(len(self.refs(self.use)), 3)
+        self.shutdown()
+
+    def test_lock_conflict_and_root_local_alias(self):
+        build(self.manifest, COMPILER, write_lock=True)
+        lock = self.manifest.with_suffix(".lock")
+        initial = lock.read_bytes()
+        self.start_top()
+        self.open_members()
+        self.failure(self.use, "E_LOCK")
+        self.preview(self.alias, "A", "Local", {self.top: (1, self.source)})
+        self.prepare(self.alias, "A")
+        lock.write_text("{}")
+        self.failure(self.alias, "source", "Local", -32801)
+        self.failure(self.alias, "lock")
+        lock.write_bytes(initial)
+        self.change(self.leaf.as_uri(), 2, {"text": self.body+"// edit"})
+        self.clean((self.top, 1), (self.leaf, 2), (self.index, 1))
+        self.failure(self.alias, "E_LOCK")
+        self.shutdown()
+        self.assertEqual(lock.read_bytes(), initial)
+
+    def test_unsupported_transaction_and_missing_versioned_edit_capability(self):
+        self.transactional = False
+        self.start_top()
+        self.open_members()
+        self.failure(self.use, "transactional")
+        self.shutdown()
+
+    def test_client_without_document_changes(self):
+        self.versioned = False
+        self.start_top()
+        self.failure(self.alias, "documentChanges")
+        self.shutdown()
+
+    def test_unused_member_may_still_reference_renamed_export(self):
+        self.index.write_text('library Blocks { export Cell from "Cell.xdl" private Spare from "Spare.xdl" }')
+        (self.root / "Spare.xdl").write_text("module Spare(in x:bit){inst t = Cell(d=x)}")
+        self.start_top()
+        self.open_members()
+        self.failure(self.use, "unchecked potential")
+        self.shutdown()
+
+    def test_packaged_project(self):
+        folder = self.root / "move"
+        shutil.copytree("experiments/logical_project/workspace", folder)
+        self.start("--project", folder/"xdl.toml")
+        root = folder / "PipeAdd.xdl"
+        self.open(root.as_uri(), root.read_text())
+        self.clean((root, 1))
+        updated = self.preview(self.at(root, 0, 22), "Pack", "JoinLib", {root: (1, root.read_text())})
+        self.assertEqual(updated[root], root.read_text().replace("Pack", "JoinLib"))
+        self.failure(self.at(root, 14, 27), "E_LOCK")
+        self.shutdown()

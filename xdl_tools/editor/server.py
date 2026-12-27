@@ -2,10 +2,12 @@
 
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 from .diagnostics import Workspace
 from .navigation import navigate
+from .rename import Stale, rename
 from .syntax import format_text, symbols
 from .text import Document, apply_changes, end_position, offset, path_of, position, units
 
@@ -21,7 +23,8 @@ CAPABILITIES = {
 }
 FORMATTING = {"textDocument/formatting", "textDocument/rangeFormatting"}
 NAVIGATION = {"textDocument/definition", "textDocument/references"}
-REQUESTS = {"initialize", "shutdown", "textDocument/documentSymbol", *FORMATTING, *NAVIGATION}
+RENAME = {"textDocument/prepareRename", "textDocument/rename"}
+REQUESTS = {"initialize", "shutdown", "textDocument/documentSymbol", *FORMATTING, *NAVIGATION, *RENAME}
 NOTICES = {"initialized", "textDocument/didOpen", "textDocument/didChange", "textDocument/didClose"}
 
 
@@ -100,6 +103,8 @@ class Server:
         self.docs: dict[Path, Document] = {}
         self.groups = {}
         self.issues = {}
+        self.versioned = self.transactional = False
+        self.prepared = None
         self.initialized = self.shutdown = False
 
     def uri(self, path):
@@ -141,6 +146,10 @@ class Server:
             self.publish(source, items)
 
     def document(self, method, params):
+        if method in NOTICES:
+            # Also invalidate on close/reopen with the same version number
+            # or a rejected didChange notification.
+            self.prepared = None
         item = params["textDocument"]
         uri = item["uri"]
         path = path_of(uri, self.images)
@@ -163,6 +172,8 @@ class Server:
         elif method == "textDocument/didChange":
             self.docs[path] = doc.changed(item["version"], params["contentChanges"])
             self.refresh(path)
+        elif method in RENAME:
+            return rename(self, method, path, params)
         elif method in NAVIGATION:
             if path in self.images or path.suffix != ".xdl":
                 return None if method == "textDocument/definition" else []
@@ -202,8 +213,13 @@ class Server:
             return
         try:
             if method == "initialize":
+                caps = (packet.get("params") or {}).get("capabilities", {})
+                edit = caps.get("workspace", {}).get("workspaceEdit", {})
+                self.versioned = edit.get("documentChanges") is True
+                self.transactional = edit.get("failureHandling") in ("transactional", "textOnlyTransactional")
                 self.initialized = True
-                result = {"capabilities": CAPABILITIES}
+                result = {"capabilities": dict(CAPABILITIES, renameProvider=(
+                    {"prepareProvider": True} if self.versioned else False))}
             elif method == "shutdown":
                 self.shutdown = True
                 result = None
@@ -213,7 +229,10 @@ class Server:
                 result = self.document(method, packet["params"])
             if request:
                 send(id=packet["id"], result=result)
-        except (KeyError, IndexError, ValueError, TypeError, OSError, RuntimeError) as exc:
+        except Stale as exc:
+            error(-32801, str(exc), packet["id"])
+        except (KeyError, IndexError, AttributeError, ValueError, TypeError, OSError, RuntimeError,
+                subprocess.SubprocessError) as exc:
             if request:
                 error(-32602, str(exc), packet["id"])
             else:
