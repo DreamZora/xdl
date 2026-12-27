@@ -77,18 +77,26 @@ def discover(project, compiler):
     """Attach each unit's own imports, without claiming ownership of shared libraries."""
     units = project.units()
     owners = {p: unit.name for unit in units.values() for p in (unit.source, *unit.local_libs)}
+    # Check before copying. A hard link turns into an independent file in the
+    # isolated build tree, losing the alias that matters for package ownership.
+    def identity(path):
+        info = path.stat()
+        return info.st_dev, info.st_ino
+
+    declared = {identity(p): name for p, name in owners.items()}
     known, resolved = {}, {}
     for name, unit in units.items():
         graph = source_graph(compiler, unit.manifest.parent, unit.relative(unit.source),
                              [unit.relative(p) for p in unit.local_libs])
         imports = []
         for src in graph.values():
-            if src.path in owners:
-                if owners[src.path] != name or src.library is not None or src.kind != "module":
+            key = identity(src.path)
+            if key in declared:
+                if owners.get(src.path) != name or src.library is not None or src.kind != "module":
                     raise ProjectError("E_VISIBILITY", f"{name} cannot import a manifest module: "
-                                       f"{src.path}", provider=owners[src.path])
+                                       f"{src.path}", provider=declared[key])
                 continue
-            if not src.library or known.setdefault(src.path, src) != src:
+            if not src.library or known.setdefault(key, src) != src:
                 raise ProjectError("E_VISIBILITY", f"{src.path}: conflicting library declarations")
             imports.append(src)
         resolved[name] = replace(unit, local_imports=tuple(imports),
