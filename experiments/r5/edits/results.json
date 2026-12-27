@@ -1,0 +1,454 @@
+{
+  "axi_to_ahb": {
+    "added": [
+      "AhbBridge.xdl",
+      "AhbFabric.xdl",
+      "CoreAhb.xdl"
+    ],
+    "changes": {
+      "AhbBridge.xdl": {
+        "deleted": 0,
+        "inserted": 76
+      },
+      "AhbFabric.xdl": {
+        "deleted": 0,
+        "inserted": 199
+      },
+      "AxiBridge.xdl": {
+        "deleted": 75,
+        "inserted": 0
+      },
+      "BusGrant.xdl": {
+        "deleted": 16,
+        "inserted": 0
+      },
+      "CoreAhb.xdl": {
+        "deleted": 0,
+        "inserted": 100
+      },
+      "CoreAxi.xdl": {
+        "deleted": 116,
+        "inserted": 0
+      },
+      "CoreFabric.xdl": {
+        "deleted": 103,
+        "inserted": 40
+      },
+      "Fabric.xdl": {
+        "deleted": 277,
+        "inserted": 0
+      },
+      "Mcu.xdl": {
+        "deleted": 76,
+        "inserted": 22
+      },
+      "NativeMcu.xdl": {
+        "deleted": 76,
+        "inserted": 22
+      }
+    },
+    "deleted": 739,
+    "inserted": 459,
+    "modified": [
+      "CoreFabric.xdl",
+      "Mcu.xdl",
+      "NativeMcu.xdl"
+    ],
+    "removed": [
+      "AxiBridge.xdl",
+      "BusGrant.xdl",
+      "CoreAxi.xdl",
+      "Fabric.xdl"
+    ],
+    "unchanged": 23
+  },
+  "faults": {
+    "ahb-irq": {
+      "mtval": {
+        "actual": 2147483904,
+        "code": "E_MISMATCH",
+        "edited_line": 347,
+        "expected": 0,
+        "instance": "NativeMcu",
+        "primary": {
+          "column": 29,
+          "end_column": 34,
+          "file": "NativeMcu.xdl",
+          "line": 277
+        },
+        "repair_rebuilt": [
+          "Mcu",
+          "NativeMcu"
+        ],
+        "sample": 370,
+        "signal": "mtval"
+      },
+      "select": {
+        "actual": 0,
+        "code": "E_MISMATCH",
+        "edited_line": 165,
+        "expected": 1,
+        "instance": "NativeMcu",
+        "primary": {
+          "column": 26,
+          "end_column": 28,
+          "file": "NativeMcu.xdl",
+          "line": 255
+        },
+        "repair_rebuilt": [
+          "Mcu",
+          "NativeMcu"
+        ],
+        "sample": 143,
+        "signal": "tx"
+      },
+      "width": {
+        "code": "E_TYPE",
+        "edited_line": 165,
+        "instance": "NativeMcu.board.uart",
+        "primary": {
+          "column": 27,
+          "end_column": 33,
+          "file": "Mcu.xdl",
+          "line": 165
+        },
+        "repair_rebuilt": [],
+        "secondary": {
+          "column": 8,
+          "end_column": 12,
+          "file": "ApbUart.xdl",
+          "line": 4
+        }
+      }
+    },
+    "axi-irq": {
+      "mtval": {
+        "actual": 2147483904,
+        "code": "E_MISMATCH",
+        "edited_line": 385,
+        "expected": 0,
+        "instance": "NativeMcu",
+        "primary": {
+          "column": 29,
+          "end_column": 34,
+          "file": "NativeMcu.xdl",
+          "line": 342
+        },
+        "repair_rebuilt": [
+          "Mcu",
+          "NativeMcu"
+        ],
+        "sample": 416,
+        "signal": "mtval"
+      },
+      "select": {
+        "actual": 0,
+        "code": "E_MISMATCH",
+        "edited_line": 203,
+        "expected": 1,
+        "instance": "NativeMcu",
+        "primary": {
+          "column": 26,
+          "end_column": 28,
+          "file": "NativeMcu.xdl",
+          "line": 320
+        },
+        "repair_rebuilt": [
+          "Mcu",
+          "NativeMcu"
+        ],
+        "sample": 161,
+        "signal": "tx"
+      },
+      "width": {
+        "code": "E_TYPE",
+        "edited_line": 203,
+        "instance": "NativeMcu.board.uart",
+        "primary": {
+          "column": 27,
+          "end_column": 33,
+          "file": "Mcu.xdl",
+          "line": 203
+        },
+        "repair_rebuilt": [],
+        "secondary": {
+          "column": 8,
+          "end_column": 12,
+          "file": "ApbUart.xdl",
+          "line": 4
+        }
+      }
+    }
+  },
+  "projects": {
+    "ahb-irq": {
+      "events_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+      "images": {
+        "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "f92a740cef92eea57bcc7c8cb8d93eda523e0700e8d8dd1e1da9f5a70d877500",
+      "outputs": {
+        "ir": "2bcda1bac57458e3984dced43708bb8731d61cca5d2297b913d40f2dc0c23613",
+        "map": "481118f4073d325a39c7620a84199af22d698f900dd5d55ad6a49ed23d9d98d1",
+        "sv": "124a9520b9e24cedc190cd435f6d40f7d06200df6ba8539b4a260bcf6c9cb170",
+        "v": "dcf0f9611588a8eedd1e49cdae9c496ff21cf4f6f39f0f633f3d17afe805b67b"
+      },
+      "samples": 1562,
+      "structure": {
+        "board_ports": 128,
+        "control_bindings": 48,
+        "definitions": 29,
+        "files": 29,
+        "input_bindings": 267,
+        "instances": 28,
+        "ir_nodes": 5615,
+        "lines": 2620,
+        "sources_sha256": "70ecf0c52b96badb7906d33549f404e112391afe3f91cadc63ee99c77bc6c821"
+      },
+      "trace_sha256": "ea07825fbe9cb1412b51ad07c634738ddf1230e3ba625c7cd1170f4f2e601307",
+      "vectors_sha256": "0cbd49e85256f9d29094fefaf234600f89e31cd2599bfb27f5d1e2c7c0fd355b"
+    },
+    "ahb-poll": {
+      "events_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+      "images": {
+        "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "2f41f1d6fbaea686a89e59d3aaa4402f30821e73e81907d4601601c5075e23ef",
+      "outputs": {
+        "ir": "8e66f4a07751a0dc85efe453bc24d7ca2372eb7db3919ebd5fe826b9922ef7f7",
+        "map": "c065a2c3f61872c1ec39daa0ca67a7ad95b880b6182bbfa39bba3bda13956358",
+        "sv": "b2a065256bd6c5526d9c51aa627a582714d39899cc60b0ed1deb5032d8171ccc",
+        "v": "9d967b3cb603b83de14799771ec8f053381720eadd837f8983c534e93cbe7613"
+      },
+      "samples": 1509,
+      "structure": {
+        "board_ports": 128,
+        "control_bindings": 48,
+        "definitions": 29,
+        "files": 29,
+        "input_bindings": 267,
+        "instances": 28,
+        "ir_nodes": 5615,
+        "lines": 2620,
+        "sources_sha256": "70ecf0c52b96badb7906d33549f404e112391afe3f91cadc63ee99c77bc6c821"
+      },
+      "trace_sha256": "df44b9035a0e6f43a1962af1fa0956f9a348c79e1465a0cafa5dad11b94fac2d",
+      "vectors_sha256": "8ecc53fb62bbafaff9e931b3cbe48a70acbab5b88eb73b5f020e045260b3d9a9"
+    },
+    "axi-irq": {
+      "events_sha256": "f5c5825c7db28628372c7fdbfc7d883e03737d0b41df1539224cef8c27a18599",
+      "images": {
+        "CODE": "30ba1826e1b672d6e7c97e6f6eaf5c7981f6dd5fbd20fe87a1fecd2eabf34580",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "6ff884f722bac33fab1ab99ca2b89b1c7e8583e6530302e6de4a19eb5db0ffac",
+      "outputs": {
+        "ir": "eb6ade7b9fa576838a83b71878b7ffd9b561092f34c27553ae39a10a357ca6ed",
+        "map": "0bb9af1311b30955704b1b9171aa820e722c6e6984dbcccec52cd639cdd8d83a",
+        "sv": "ea9afd37aa827f3b926e5ff6ff780d9bc3bed7fc8e09911c0b42cc9968e06325",
+        "v": "67759a26781dacc342030c12a7fa7f5098ed0b766d5b6bd54e29a7346e348eb1"
+      },
+      "samples": 1761,
+      "structure": {
+        "board_ports": 155,
+        "control_bindings": 54,
+        "definitions": 30,
+        "files": 30,
+        "input_bindings": 348,
+        "instances": 31,
+        "ir_nodes": 5989,
+        "lines": 2900,
+        "sources_sha256": "ffd8dde49fd182eb3c7c6ef2d47c31c107f8c84d30b0dcdce2fd8cada08862f2"
+      },
+      "trace_sha256": "be8a8d92943ae9a3b05e7e834064bcb548aab15b46021bdff330f699d65fa920",
+      "vectors_sha256": "acd8109b1770acaccfa4f32b8ca98732dcaf0f08612e83073c3f5b830f0f5675"
+    },
+    "axi-poll": {
+      "events_sha256": "9e8a9062baea178241021d9dcd413e754e81c84ace93a96c706adcff546e10e1",
+      "images": {
+        "CODE": "df2977be070b15b5b633b75497dd2353c38f6b3678f1c1fc3509da2c53ee75b8",
+        "DATA": "1b1aa352c4cf13742ba03d735859156d2198fca632d2b8ee950e442234f5eba2"
+      },
+      "manifest_sha256": "702de702ad80bb2f0705b22210a4ed397d4c1d5b5381a7567ba23f88e3ee648f",
+      "outputs": {
+        "ir": "f7d4fa8c214c18d7f051de66cc784273a8a569d8c37f845bc857a152314eacea",
+        "map": "28a2d07e79e2586fbfb9f3329d91a5cfd2fbf8f7d5349de407a3cfda1fe56585",
+        "sv": "303734f09464819eb0878022ea65201252aaeed11d8dd98cac5760a3e44c9d9d",
+        "v": "f8711e91d6324feafdd5afd623e4a6ddd486bb75dd52a39fb18add4a0a6477c4"
+      },
+      "samples": 1702,
+      "structure": {
+        "board_ports": 155,
+        "control_bindings": 54,
+        "definitions": 30,
+        "files": 30,
+        "input_bindings": 348,
+        "instances": 31,
+        "ir_nodes": 5989,
+        "lines": 2900,
+        "sources_sha256": "ffd8dde49fd182eb3c7c6ef2d47c31c107f8c84d30b0dcdce2fd8cada08862f2"
+      },
+      "trace_sha256": "187eee8f79b6f6db97b32ceff7351e0b87583850003ce3ebddd6ccadd23f5bd7",
+      "vectors_sha256": "7ba0dd842e3f870576d7fdf783375151b6ea8aeaa7aaacb1f127a4c2281bbf1c"
+    }
+  },
+  "steps": [
+    {
+      "project": "axi-poll",
+      "rebuilt": [
+        "Alu32",
+        "ApbGpio",
+        "ApbI2c",
+        "ApbIrq",
+        "ApbMsip",
+        "ApbMtime",
+        "ApbPwm",
+        "ApbSpi",
+        "ApbTimer",
+        "ApbUart",
+        "ApbWatchdog",
+        "AxiApb",
+        "AxiBridge$CLEAR_WORD$1025",
+        "AxiInbox",
+        "BootRom",
+        "BusGrant$MODE$1",
+        "CoreAxi",
+        "CoreFabric",
+        "Decode32",
+        "Fabric",
+        "Fifo2$W$8",
+        "Imm32",
+        "IrqCore32",
+        "IrqCsr",
+        "Lane32",
+        "Mcu",
+        "NativeMcu",
+        "RegFile",
+        "ScratchRam",
+        "UartTx$DIV$4"
+      ],
+      "restored": false,
+      "reused": 0
+    },
+    {
+      "project": "ahb-poll",
+      "rebuilt": [
+        "AhbBridge",
+        "AhbFabric",
+        "CoreAhb",
+        "CoreFabric",
+        "Mcu",
+        "NativeMcu"
+      ],
+      "rejected": {
+        "map": "sources",
+        "rtl": [
+          "sv",
+          "v"
+        ]
+      },
+      "restored": false,
+      "reused": 23
+    },
+    {
+      "project": "axi-poll",
+      "rebuilt": [
+        "AxiBridge$CLEAR_WORD$1025",
+        "BusGrant$MODE$1",
+        "CoreAxi",
+        "CoreFabric",
+        "Fabric",
+        "Mcu",
+        "NativeMcu"
+      ],
+      "rejected": {
+        "map": "sources",
+        "rtl": [
+          "sv",
+          "v"
+        ]
+      },
+      "restored": true,
+      "reused": 23
+    },
+    {
+      "project": "axi-irq",
+      "rebuilt": [
+        "BootRom",
+        "NativeMcu"
+      ],
+      "rejected": {
+        "map": "CODE",
+        "rtl": [
+          "sv",
+          "v"
+        ]
+      },
+      "restored": false,
+      "reused": 28
+    },
+    {
+      "project": "ahb-irq",
+      "rebuilt": [
+        "AhbBridge",
+        "AhbFabric",
+        "CoreAhb",
+        "CoreFabric",
+        "Mcu",
+        "NativeMcu"
+      ],
+      "rejected": {
+        "map": "sources",
+        "rtl": [
+          "sv",
+          "v"
+        ]
+      },
+      "restored": false,
+      "reused": 23
+    },
+    {
+      "project": "axi-irq",
+      "rebuilt": [
+        "AxiBridge$CLEAR_WORD$1025",
+        "BusGrant$MODE$1",
+        "CoreAxi",
+        "CoreFabric",
+        "Fabric",
+        "Mcu",
+        "NativeMcu"
+      ],
+      "rejected": {
+        "map": "sources",
+        "rtl": [
+          "sv",
+          "v"
+        ]
+      },
+      "restored": true,
+      "reused": 23
+    },
+    {
+      "project": "axi-poll",
+      "rebuilt": [
+        "BootRom",
+        "NativeMcu"
+      ],
+      "rejected": {
+        "map": "CODE",
+        "rtl": [
+          "sv",
+          "v"
+        ]
+      },
+      "restored": true,
+      "reused": 28
+    }
+  ],
+  "tools": {
+    "xdl": "xdl 0.6.0",
+    "xdl_sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80"
+  }
+}
