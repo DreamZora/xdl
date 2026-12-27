@@ -20,3 +20,17 @@ python3 -m experiments.stage17 --compiler "$old" --original --json target/old17.
 python3 -m experiments.stage17 --compiler "$new" --baseline target/old17.json --json target/new17.json
 python3 -m unittest discover -s experiments/stage17 -t .
 ```
+
+## 分开复查
+
+轻量复查只需两份编译器，重建顶层签名及 60 个输出文件，逐一比对[基线](baseline.json)和[候选](results.json)中的导出摘要。以候选重建的原工程和改写工程必须与旧版原工程有相同签名。直接编译网络时可看到四处替换，无需先生成或安装库。
+
+```sh
+python3 -m experiments.stage17.compatibility --baseline "$old" --compiler "$new"
+"$new" experiments/stage17/trial/Fabric.xdl --lib examples/noc/Merge.xdl \
+  --lib stdlib/trial/XStored.xdl --emit sv
+```
+
+完整回放可加 `--jobs 1` 限制为串行。默认并行三个工程，每个 Conv 最多再并行三种格式。原工程和改写工程由各自临时目录中的文件编译。正常仿真只发输入，负例才给出预期并要求首个错误退出，静态追踪以三个历史采样间隔和 4,096 行为限。完整结果和未测项见[迁移报告](../../docs/stage-17.md)。
+
+给轻量命令加 `--fft-cost` 会额外启动 Icarus 和 Yosys。分别只换符号扩展、只换饱和、两项都换、维持原版，比较 SV 综合单元种类和数量，四种组合都核对综合前后的完整引脚轨迹。
