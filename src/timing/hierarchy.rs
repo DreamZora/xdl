@@ -1,5 +1,7 @@
 //! Resolve constraints on a concrete instance tree, without flattening the
 //! hardware. Only the top-level input creates a primary clock.
+mod budget;
+
 use super::bind::{self, hertz, in_file, ns, waveform, File, Scope};
 use super::report::source;
 use super::{Origin, Period, TimingIr, Waveform};
@@ -418,6 +420,9 @@ pub(crate) fn check_project(build: &Build, files: &[(&str, &str)]) -> Result<Tim
     {
         return Ok(ir);
     }
+    if targets.index.is_empty() {
+        budget::preflight(build)?;
+    }
     // Traverse in declaration order so the first failing path is stable
     // even when the same definition is used by several siblings.
     let roots: BTreeMap<_, _> = d
@@ -426,26 +431,12 @@ pub(crate) fn check_project(build: &Build, files: &[(&str, &str)]) -> Result<Tim
         .map(|domain| (domain.clock.as_str(), domain.clock.as_str()))
         .collect();
     let mut pending = vec![(d, build.top.clone(), roots, d.instances.iter())];
-    let mut sites = 0usize;
-    let mut name_bytes = 0usize;
+    let mut paths = budget::Paths::default();
     let mut remaining_checks = LIMIT;
     let mut layouts = BTreeMap::new();
     while let Some((parent, path, upstream, mut children)) = pending.pop() {
         if let Some(call) = children.next() {
-            sites += 1;
-            name_bytes = name_bytes.saturating_add(path.len() + 1 + call.name.len());
-            if sites > LIMIT || name_bytes > NAME_BYTES {
-                let child = &build.definitions[&call.definition].design;
-                let child_path = format!("{path}.{}", call.name);
-                return Err(in_file(
-                    Error::new(
-                        call.at,
-                        "E_LIMIT",
-                        format!("timing expansion exceeds {LIMIT} instance paths or 16 MiB of path names at {child_path} ({sites} paths, {name_bytes} bytes)"),
-                    ).in_instance(&child_path, &child.parameters),
-                    &parent.source,
-                ));
-            }
+            paths.visit(build, parent, &path, call)?;
             let layout = layouts
                 .entry(call.definition.as_str())
                 .or_insert_with(|| Layout::new(build, &call.definition));
