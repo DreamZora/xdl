@@ -1,0 +1,235 @@
+{
+  "case": "mcu",
+  "clocks": {
+    "io_clk": {
+      "clock_hz": 12500000,
+      "delay_ps": 5309,
+      "end": {
+        "bel": "X6/Y23/SLICEA.FF0",
+        "process": {
+          "file": "Fifo2.xdl",
+          "line": 5,
+          "possible_instances": [
+            "R8Top.transmitter.queue"
+          ],
+          "sv_line": 2661
+        }
+      },
+      "fmax_mhz": 188.359,
+      "placed_mhz": 165.29,
+      "placed_status": "PASS",
+      "registers": 51,
+      "route_status": "PASS",
+      "slack_ps": 74691,
+      "start": {
+        "bel": "X3/Y23/SLICEB.FF1",
+        "process": {
+          "file": "UartTx.xdl",
+          "line": 9,
+          "possible_instances": [
+            "R8Top.transmitter"
+          ],
+          "sv_line": 2700
+        }
+      },
+      "wire_ps": 3419
+    },
+    "sys_clk": {
+      "clock_hz": 25000000,
+      "delay_ps": 29630,
+      "end": {
+        "bel": "X57/Y27/SLICED.FF1",
+        "process": {
+          "file": "CacheLine.xdl",
+          "line": 8,
+          "possible_instances": [
+            "R8Top.machine.cache.d0",
+            "R8Top.machine.cache.d1",
+            "R8Top.machine.cache.i0",
+            "R8Top.machine.cache.i1"
+          ],
+          "sv_line": 607
+        }
+      },
+      "fmax_mhz": 33.75,
+      "placed_mhz": 24.57,
+      "placed_status": "FAIL",
+      "registers": 3011,
+      "route_status": "PASS",
+      "slack_ps": 10370,
+      "start": {
+        "bel": "X11/Y31/SLICEA.FF0",
+        "process": {
+          "file": "PipeCore32.xdl",
+          "line": 26,
+          "possible_instances": [
+            "R8Top.machine.cpu"
+          ],
+          "sv_line": 551
+        }
+      },
+      "wire_ps": 23023
+    }
+  },
+  "definitions": 20,
+  "evidence_sha256": "c4e6e3aafe725a7597a8bcdecf213b0704a1a0549fad18f1ca113c1ddbc47871",
+  "hashes": {
+    "device.cfg": "b8280cee5c9ac79af355b8ef51cc906da28b7a6f8451865f7a8f1139afcbf34f",
+    "mapped.json": "2348cd448e008880c6162e3e1a39fb9033ba49faf9178cd2f91d4f997b0ad689",
+    "physical.json": "bfb3643048fd306572181246b1f2f6d756ab1810394542e10f69aa5ef2f39c90",
+    "report.json": "cb350a56bffa4a6a6ad58287d92e1144a12ece16d96ef9b2aff728ff16b79c2d"
+  },
+  "images": {
+    "CODE": "13c795638c06f5c97da7590f86a3b1a9b0c7f622d60253511840219ab9fac2b9",
+    "DATA": "b0b5cd8d3fc6d45834a3adcfc3edf9389aee65891c49b90da23d7b14fbb8ea50"
+  },
+  "instances": 23,
+  "io": {
+    "done": "B2",
+    "fault": "C2",
+    "gpio": "B11",
+    "rst_n": "D6",
+    "sys_clk": "G2",
+    "uart_tx": "L4",
+    "wd_reset": "C1"
+  },
+  "mapped": {
+    "$scopeinfo": 23,
+    "CCU2C": 343,
+    "CLKDIVF": 1,
+    "L6MUX21": 1036,
+    "LUT4": 10539,
+    "PFUMX": 2618,
+    "TRELLIS_DPR16X4": 514,
+    "TRELLIS_FF": 3062,
+    "TRELLIS_IO": 1
+  },
+  "resources": {
+    "CLKDIVF": {
+      "available": 4,
+      "used": 1
+    },
+    "DCCA": {
+      "available": 56,
+      "used": 2
+    },
+    "DP16KD": {
+      "available": 208,
+      "used": 0
+    },
+    "MULT18X18D": {
+      "available": 156,
+      "used": 0
+    },
+    "TRELLIS_COMB": {
+      "available": 83640,
+      "used": 14435
+    },
+    "TRELLIS_FF": {
+      "available": 83640,
+      "used": 3062
+    },
+    "TRELLIS_IO": {
+      "available": 365,
+      "used": 7
+    },
+    "TRELLIS_RAMW": {
+      "available": 10455,
+      "used": 514
+    }
+  },
+  "routing_switches": 215782,
+  "simulation": {
+    "bidir": "BIDIR 7",
+    "firmware": "R8 52380a 6715 1 16",
+    "mapped": "R8 52380a 6715 1 16"
+  },
+  "sv_sha256": "fad2063fcb641ccf1e9872a26d0b6ed99c143c56abe9bff8657b4b27a03bc980",
+  "target": {
+    "device": "ulx3s-85f",
+    "primitive": "ecp5-cells",
+    "toolchain": "ecp5-board"
+  },
+  "tools": {
+    "compiler": "f2d7b7610a292481ce298ca21efb0b816a9177f5449e1ff3d573a0d231c98b6e",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "nextpnr": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.9-3)",
+    "pnr": [
+      "nextpnr-ecp5",
+      "--85k",
+      "--package",
+      "CABGA381",
+      "--speed",
+      "6",
+      "--seed",
+      "41",
+      "--router",
+      "router1",
+      "--placer",
+      "heap",
+      "--lpf",
+      "board.lpf",
+      "--json",
+      "mapped.json",
+      "--report",
+      "report.json",
+      "--write",
+      "physical.json",
+      "--textcfg",
+      "device.cfg"
+    ],
+    "programs": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ecp5": "e04cb2d706765056c177e624f3acf4ca55d987faef6e3b81ce00c0eb302b5aed",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "synth": "read_verilog -sv design.sv board.sv; synth_ecp5 -top board -json mapped.json; check -assert",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "uart_baseline": null,
+  "unconstrained_io": [
+    "rst_n",
+    "gpio_i",
+    "uart_tx",
+    "gpio_o",
+    "gpio_oe",
+    "done",
+    "fault",
+    "wd_reset"
+  ],
+  "unmargined_paths": [
+    {
+      "delay_ps": 2731,
+      "end": "posedge $glbnet$io_clk",
+      "start": "<async>"
+    },
+    {
+      "delay_ps": 2126,
+      "end": "posedge $glbnet$sys_clk$TRELLIS_IO_IN",
+      "start": "<async>"
+    },
+    {
+      "delay_ps": 3430,
+      "end": "<async>",
+      "start": "posedge $glbnet$io_clk"
+    },
+    {
+      "delay_ps": 2053,
+      "end": "posedge $glbnet$sys_clk$TRELLIS_IO_IN",
+      "start": "posedge $glbnet$io_clk"
+    },
+    {
+      "delay_ps": 4558,
+      "end": "<async>",
+      "start": "posedge $glbnet$sys_clk$TRELLIS_IO_IN"
+    },
+    {
+      "delay_ps": 2369,
+      "end": "posedge $glbnet$io_clk",
+      "start": "posedge $glbnet$sys_clk$TRELLIS_IO_IN"
+    }
+  ],
+  "warnings": []
+}

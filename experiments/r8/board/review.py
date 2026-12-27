@@ -61,6 +61,10 @@ def collect(data, work, mapping):
     hashes = {n: file_hash(work/n) for n in
               ("mapped.json", "physical.json", "report.json", "device.cfg")}
     routes = sum(v["attributes"].get("ROUTING", "").count("->") for v in nets.values())
+    log = (work/"run.log").read_text()
+    entries = re.findall(r"Max frequency for clock +'([^']+)': ([.\d]+) MHz "
+                         r"\((PASS|FAIL) at ([.\d]+) MHz\)", log)
+    data["frequency_log"] = [[n, float(f), state, float(t)] for n, f, state, t in entries]
     data.update(report=report, hashes=hashes, registers=dict(regs), clocks={v: k for k, v in clocks.items()},
                 mapped=counts(mapped), physical=counts(design), routing_switches=routes,
                 io=io, generators=generators, endpoints=endpoints, settings=design["settings"],
@@ -105,6 +109,12 @@ def origin(name, data, work):
     where = re.search(r"always @.+// xdl:(\d+):(\d+)", rtl[n-1])
     if not where:
         raise ValueError("missing process attribution")
+    line, column = int(where[1]), int(where[2])
+    if not any((d["at"]["line"], d["at"]["column"]) == (line, column)
+               for d in unit["domains"].values()):
+        raise ValueError("wrong domain declaration")
+    if "rising(" not in (work/unit["source"]).read_text().splitlines()[line-1]:
+        raise ValueError("wrong clock in source")
     paths = [key for key, value in mapping["paths"].items() if value == unit_name]
     return dict(bel=endpoint["bel"], process=dict(file=unit["source"], line=int(where[1]),
                 sv_line=n, possible_instances=paths))
@@ -160,7 +170,13 @@ def timing(data, names, work):
                 or pin in results or any(data["endpoints"][n]["clock"] != net for n in (start, end))):
             raise ValueError("constraint or critical path mismatch")
         wire = sum(round(a["delay"]*1000) for a in chain if a["type"] == "routing")
-        results[pin] = dict(clock_hz=rate, registers=data["registers"][net], delay_ps=delay, wire_ps=wire,
+        placed, routed = [item for item in data["frequency_log"] if item[0] == net]
+        if (abs(routed[1]-r["achieved"]) > .0051
+                or any(t != rate/1e6 or (status == "PASS") != (f >= t)
+                       for _, f, status, t in (placed, routed))):
+            raise ValueError("wrong placement or route frequency log")
+        results[pin] = dict(placed_mhz=placed[1], placed_status=placed[2], route_status=routed[2],
+                            clock_hz=rate, registers=data["registers"][net], delay_ps=delay, wire_ps=wire,
                             slack_ps=10**12//rate-delay, fmax_mhz=round(r["achieved"], 3),
                             start=origin(start, data, work), end=origin(end, data, work))
     if len(results) != len(names) or data["route"]["exit"] != int(any(r["slack_ps"] < 0 for r in results.values())):
@@ -183,7 +199,7 @@ def compare_uart(data):
                 start=prior["start"], end=prior["end"])
 
 
-def summarize(data, case):
+def summarize(data, case, seed=41):
     with TemporaryDirectory() as tmp:
         work, _, named = inputs(Path(tmp), case)
         if any(data[k] != v for k, v in named.items()):
@@ -193,7 +209,7 @@ def summarize(data, case):
         if (settings["arch.type"] != "lfe5u_85f" or settings["arch.speed"] != "6"
                 or settings["arch.package"] != "CABGA381" or settings["placer"] != "heap"
                 or settings["router"] != "router1" or int(settings["route"], 2) != 1
-                or cmd[cmd.index("--seed")+1] != "41" or "LFE5U-85F-6CABGA381" not in data["config"]
+                or cmd[cmd.index("--seed")+1] != str(seed) or "LFE5U-85F-6CABGA381" not in data["config"]
                 or not data["routing_switches"] or data["synth"]["exit"]):
             raise ValueError("wrong device, speed, seed or incomplete route")
         coverage = data["report"]["utilization"]
@@ -213,6 +229,7 @@ def summarize(data, case):
                     or project["clocks_hz"] != RATE[case] or project["uart_div"] != 25
                     or mapping["images"] != {k: v["sha256"] for k, v in project["images"].items()}
                     or data["simulation"]["bidir"] != "BIDIR 7"
+                    or data["simulation"]["mapped"] != data["simulation"]["firmware"]
                     or not re.fullmatch(r"R8 52380a \d+ 1 [1-9]\d*", data["simulation"]["firmware"])):
                 raise ValueError("wrong MCU configuration, image or pin trace")
         timed, other = timing(data, clocks(data), work)

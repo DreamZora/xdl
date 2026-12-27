@@ -1,4 +1,5 @@
 """Build the selected design under a fresh, local FPGA target configuration."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -88,6 +89,18 @@ def compile_xdl(work, args, compiler, case):
     return mapping
 
 
+def simulate_mapped(work, model):
+    """Read back the exact ECP5 netlist used for placement."""
+    cmd = ["yosys", "-qp", "read_json mapped.json; hierarchy -top board; write_verilog -noattr mapped.v"]
+    subprocess.run(cmd, cwd=work, timeout=300, check=True)
+    cmd = ["iverilog", "-g2012", "-s", "tb", "-I", model.parent, "-o", "mapped.pins",
+           "mapped.v", HERE/"pins.sv", model]
+    subprocess.run(cmd, cwd=work, timeout=300, check=True)
+    result = subprocess.run(["vvp", "mapped.pins"], cwd=work, text=True, capture_output=True,
+                            timeout=1200, check=True)
+    return result.stdout.splitlines()[0]
+
+
 def run_tool(work, log, command):
     with (work/log).open("w") as stream:
         job = subprocess.run(command, cwd=work, stdout=stream, stderr=subprocess.STDOUT, timeout=1200)
@@ -98,7 +111,7 @@ def run_tool(work, log, command):
     return dict(exit=job.returncode, warnings=[s for s in lines if s.startswith(("Warning:", "WARNING:"))])
 
 
-def flow(base, case, compiler):
+def flow(base, case, compiler, seed=41):
     from .review import collect
     work, args, data = inputs(base, case)
     model, runner, pnr, ids = setup(work, data["target"])
@@ -115,8 +128,18 @@ def flow(base, case, compiler):
     data["synth"] = run_tool(work, "yosys.log", ["yosys", "-p", synth])
     pnr += ["--lpf", "board.lpf" if case == "mcu" else "uart.lpf", "--json", "mapped.json",
             "--report", "report.json", "--write", "physical.json", "--textcfg", "device.cfg"]
+    if seed == 67 and case == "mcu":
+        pnr[pnr.index("--seed")+1] = str(seed)
+    elif seed != 41:
+        raise ValueError("only the registered MCU seed comparison is allowed")
     ids["pnr"] = pnr
-    data["route"] = run_tool(work, "run.log", runner + pnr)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        if case == "mcu":
+            sim = pool.submit(simulate_mapped, work, model)
+        data["route"] = run_tool(work, "run.log", runner + pnr)
+        if case == "mcu":
+            data["simulation"]["mapped"] = sim.result()
+        evidence = collect(data, work, mapping)
     if file_hash(compiler) != ids["compiler"]:
         raise ValueError("compiler changed while building")
-    return collect(data, work, mapping)
+    return evidence

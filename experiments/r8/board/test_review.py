@@ -45,3 +45,31 @@ class Review(unittest.TestCase):
         self.d["mapping"]["definitions"]["UartTx"]["signals"]["phase"]["source"]["line"] += 1
         with self.assertRaisesRegex(ValueError, "source"):
             summarize(self.d, "uart")
+
+
+class EarlyMcu(unittest.TestCase):
+    def setUp(self):
+        self.d = json.loads(gzip.decompress((HERE/"before-reset/seed41/mcu.json.gz").read_bytes()))
+
+    def test_early_configuration(self):
+        m = verify(HERE/"before-reset/seed41", "mcu")
+        self.assertEqual(m["clocks"]["sys_clk"]["placed_status"], "FAIL")
+        self.assertEqual(m["clocks"]["sys_clk"]["route_status"], "PASS")
+        self.assertEqual(m["simulation"]["mapped"], m["simulation"]["firmware"])
+
+    def test_wrong_seed_and_image(self):
+        with self.assertRaisesRegex(ValueError, "seed"):
+            summarize(self.d, "mcu", 67)
+        self.d["mapping"]["images"]["DATA"] = self.d["mapping"]["images"]["CODE"]
+        with self.assertRaisesRegex(ValueError, "image"):
+            summarize(self.d, "mcu")
+
+    def test_unwired_pad(self):
+        self.d["io"]["gpio"]["wires"]["O"] = []
+        with self.assertRaisesRegex(ValueError, "GPIO"):
+            summarize(self.d, "mcu")
+
+    def test_clock_source(self):
+        self.d["generators"]["half"]["wires"]["CLKI"] = [0]
+        with self.assertRaisesRegex(ValueError, "clock parent"):
+            summarize(self.d, "mcu")

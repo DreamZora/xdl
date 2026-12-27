@@ -18,7 +18,10 @@
         ]
       },
       "fmax_mhz": 213.584,
+      "placed_mhz": 206.36,
+      "placed_status": "PASS",
       "registers": 36,
+      "route_status": "PASS",
       "slack_ps": 35318,
       "start": {
         "bel": "X54/Y2/SLICED.FF0",
@@ -37,7 +40,7 @@
     }
   },
   "definitions": 2,
-  "evidence_sha256": "6bfcab2bebec600c60ec01bd46ec0950cefc3b81c01ffb79fc7f5d0f80ce0518",
+  "evidence_sha256": "e96d06924e26db374fab1d317feaaa19b3a0052ea08b0b1e5459fcfd8e17d41a",
   "hashes": {
     "device.cfg": "3e20def0d55c3db9c71349e12dde0b147cad7420753dd046eaedc03aaed19c15",
     "mapped.json": "38081fd27bf4516639e52be65a28ffa982b6de11be9b68244f595e4470d83e17",
