@@ -8,3 +8,26 @@
 2. 复用独立定点数学参考。按接收时间和容量建立预期，不从逐级使能推出预期。比较每拍的沿前、沿后和每笔的接受、首次可见、实际交付或复位清除。连续输入时第 n 拍接受，第 n+S−1 拍沿后首次可见，最早第 n+S 拍交付，S 为 3 或 4。满载反压时输入和输出各自保持。同步复位沿优先，旧值可以在沿前可见，该沿不能发生交付。覆盖满载、复位、气泡、长停顿、连续吞吐与排空。两个配置响应速度不同，反压期间须遵守源保持义务。
 3. 用已知的非零乘积和相邻不同值抓取错换同端口依赖。根参数错配须展开拒绝。换实现须旧锁拒绝，尝试重锁时独立预期仍须报首差，旧锁不变。另查寄存器停顿误更新、标签错拍和复位泄漏，恢复原工程后重跑。禁止删掉失配样本或放宽期望。
 4. 正常实现各用解释器与双 RTL、两种直接网表综合前后核对全部引脚。实际硬件首个复位沿前未初始化，不参与对比，沿后起检查每个事件。核对状态开销，交给独立时序检查复核完整路径。其它参数与更广泛的协议不计作覆盖。仅实验工具和普通 XDL，不变更语言、库或编译器。
+
+## 复测
+
+在仓库根使用 Python 3.11+。第一条仅检查已归档的交易、源文件、锁、状态和逐沿输出。全量硬件回放实测 Icarus 12.0、vvp、Yosys 0.52。每个程序在 `target/stage41bind` 下建立新目录，第一行给出路径。
+
+```sh
+set -eu
+python3 -m unittest discover -s experiments/stage41bind -t .
+cargo build --release --locked --bin xdl
+log=$(mktemp)
+python3 -m experiments.stage41bind --compiler target/release/xdl --compare > "$log"
+cat "$log"
+base=$(head -1 "$log")
+for name in pipe3 pipe4
+do
+  python3 -m xdl_tools project "$base/$name/xdl.toml" --events --locked --compiler target/release/xdl
+done
+python3 -m experiments.stage41bind.hardware --compiler target/release/xdl --compare
+```
+
+生成工程的 `transactions.json` 是从实际 XDL 事件按握手重建的逐笔记录。`events.jsonl` 保存输入与独立期望。需要单独生成时可调用 `experiments.stage41bind.project.verify(directory, stages, compiler)`，目录和编译器都用 `pathlib.Path`，目录须尚不存在。第一个参数使用独立目录，以免覆盖旧项目。级数选择 3 或 4，依赖代码与参数约束由这一次选择生成。脚本只对临时副本注错。
+
+[定点调用者报告](../../docs/stage-41bind.md)给出同组输入下的交付与清空数据、首差和硬件开销。核对时只允许编译器本身摘要变化，其他输入、依赖锁、四种硬件产物及观测必须一致。
