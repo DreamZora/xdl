@@ -1,0 +1,25 @@
+module Ram[W: pos = 16, D: pos = 256](
+    in clk: clock, in rst: bit,
+    in re: bit, in raddr: uint[bits(D - 1)],
+    in we: bit, in waddr: uint[bits(D - 1)],
+    in wdata: uint[W], in mask: uint[W],
+    out q: uint[W], out delayed: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg forwarded: uint[W] = 0
+        reg replacement: uint[W] = 0
+        reg sink: uint[W] = 0
+        ram cells: uint[W] depth D init DATA
+        port result = read_old(cells, raddr, re)
+        let hit = we & (raddr == waddr) & (raddr <= D - 1)
+        let ones = (forwarded & 0) -% 1
+        let keep = forwarded ^ ones
+        let value = (result & keep) | (replacement & forwarded)
+        write cells(waddr, wdata, we, mask)
+        next forwarded = re ? (hit ? mask : 0) : forwarded
+        next replacement = re ? wdata : replacement
+        next sink = value
+        drive q = value
+        drive delayed = sink
+    }
+}
