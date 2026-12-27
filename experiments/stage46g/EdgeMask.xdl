@@ -1,0 +1,73 @@
+// One threshold per *interior* Sobel sample. Return the original intensity
+// and a binary image with independent consumers. Both use {last, y, x}.
+module EdgeMask(
+    in clk: clock, in rst: bit,
+    in valid_pixel: bit, in pixel: uint[8],
+    in valid_limit: bit, in threshold: uint[8],
+    in ready_gray: bit, in ready_mask: bit,
+    out ready_pixel: bit, out ready_limit: bit,
+    out valid_gray: bit, out gray: uint[15],
+    out valid_mask: bit, out mask_out: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg blocked: bit = 0
+        reg spare: uint[8] = 0
+        reg got_pixel: bit = 0
+        reg got_level: bit = 0
+        reg saved_pixel: uint[15] = 0
+        reg saved_level: uint[8] = 0
+        reg send_gray: bit = 0
+        reg send_mask: bit = 0
+        reg original: uint[15] = 0
+        reg binary: uint[8] = 0
+
+        let keep_gray = send_gray & !ready_gray
+        let keep_mask = send_mask & !ready_mask
+        let space = !(keep_gray | keep_mask)
+        let point = cat(filter.last_out, cat(filter.y, cat(filter.x, filter.strength)))
+
+        // Decouple threshold ready with one bypass slot.
+        let level = blocked ? spare : threshold
+        let level_valid = blocked | valid_limit
+        let can_accept = !blocked
+
+        // Pair an interior point and a level, one independent slot per input.
+        let complete = got_pixel & got_level
+        let consume = complete & space
+        let take_pixel = !got_pixel | consume
+        let take_level = !got_level | consume
+        let gradient = saved_pixel
+        let cutoff = saved_level
+
+        inst filter = VideoEdge(clk = clk, rst = rst,
+            valid_in = valid_pixel, pixel = pixel, ready_out = take_pixel)
+
+        // Compute the packed mask from the stored pair.
+        let above = !(slice(gradient, 7, 0) < cutoff)
+        let bit_pixel = cat(slice(gradient, 14, 8), above)
+
+        // Each output may consume its own frame marker first.
+        let gray_valid = send_gray
+        let mask_valid = send_mask
+        let gray_word = send_gray ? original : 0
+        let mask_word = send_mask ? binary : 0
+
+        next blocked = level_valid & !take_level
+        next spare = (can_accept & valid_limit) ? threshold : spare
+        next got_pixel = (got_pixel & !consume) | (take_pixel & filter.valid_out)
+        next got_level = (got_level & !consume) | (take_level & level_valid)
+        next saved_pixel = (take_pixel & filter.valid_out) ? point : saved_pixel
+        next saved_level = (take_level & level_valid) ? level : saved_level
+        next send_gray = consume | keep_gray
+        next send_mask = consume | keep_mask
+        next original = consume ? gradient : original
+        next binary = consume ? bit_pixel : binary
+
+        drive ready_pixel = filter.ready_in
+        drive ready_limit = can_accept
+        drive valid_gray = gray_valid
+        drive gray = gray_word
+        drive valid_mask = mask_valid
+        drive mask_out = mask_word
+    }
+}
