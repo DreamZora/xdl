@@ -73,7 +73,11 @@ def run(base, compiler, quick, jobs, export=None):
     print(len(cases), "locked traces,", len(rows), "known events", flush=True)
     directed = cases["directed"]
     report["rejections"] = scenarios.reject(base, cmd)
-    report["unguarded"] = scenarios.unguarded(base/"unguarded", cmd, directed)
+    unguarded = directed+cases["interrupt"]
+    physical = scenarios.physical_words(unguarded)
+    probe = base/"unguarded"
+    report["unguarded"] = scenarios.unguarded(probe, cmd, unguarded, physical)
+    report["unguarded"]["outputs"] = hardware.emit(probe, cmd, probe)["outputs"]
     report["faults"], report["hardware"] = {}, {}
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         tasks = {}
@@ -104,6 +108,12 @@ def run(base, compiler, quick, jobs, export=None):
                     shutil.copyfile(work/file, folder/file)
                     tasks[pool.submit(hardware.replay, folder, target, directed if fault else rows,
                                       diff)] = f"{name}/{target}"
+        if not quick:
+            for target, file in hardware.FILES.items():
+                folder = probe/target
+                folder.mkdir()
+                shutil.copyfile(probe/file, folder/file)
+                tasks[pool.submit(hardware.replay, folder, target, unguarded, None, physical)] = f"unguarded/{target}"
         for task in as_completed(tasks):
             report["hardware"][tasks[task]] = task.result()
     if digest(compiler) != report["tools"]["compiler_sha256"]:

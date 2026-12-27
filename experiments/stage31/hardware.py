@@ -77,13 +77,21 @@ def prepare(work, rows):
     (work/"bench.v").write_text(bench())
 
 
-def compare(rows, text):
+def compare(rows, text, physical=None):
     lines = text.splitlines()
     if len(lines) != len(rows)+1 or lines[-1] != "PASS":
         raise ValueError("truncated RTL replay")
     first = None
     for i, row in enumerate(rows):
         value = lines[i]
+        if physical is not None:
+            # Only the deliberate unguarded RAM variant can have unknowns. Compare every bit.
+            if list(OUTPUTS)[-1] != "reply_value":
+                raise ValueError("expected reply_value in low bits")
+            expected = packed(OUTPUTS, row["expect"])[:-16]+physical[i]
+            if expected != value:
+                raise ValueError(f"unguarded event {i} expected {expected} got {value}")
+            continue
         if len(value) != sum(OUTPUTS.values()) or set(value)-set("01"):
             raise ValueError(f"event {i} unknown or malformed DUT output {value}")
         if first is None and value != packed(OUTPUTS, row["expect"]):
@@ -149,7 +157,7 @@ def synthesized(modules):
     return report | dict(by_clock=dict(flops))
 
 
-def replay(work, target, rows, fault=None):
+def replay(work, target, rows, fault=None, physical=None):
     """Fresh conversion and synthesis, so the raw Verilog writer cannot affect optimization."""
     file = FILES[target]
     direct = target in ("rtlil", "gates")
@@ -163,14 +171,14 @@ def replay(work, target, rows, fault=None):
     run(work, "yosys", "-q", "-p", load+f"synth -flatten -top {TOP} -noabc; check -assert; "
         "scc -expect 0; select -assert-none t:$mem*; write_json mapped.json; write_verilog -noattr mapped.v")
     result = {}
-    if fault is None:
+    if fault is None and physical is None:
         result["storage"] = raw_structure(json.loads((work/"raw.json").read_bytes())["modules"], target)
         result["mapped_cells"] = synthesized(json.loads((work/"mapped.json").read_bytes())["modules"])
     for phase, file in (("raw", raw), ("mapped", "mapped.v")):
         lang = "-g2012" if file.endswith(".sv") else "-g2001"
         run(work, "iverilog", lang, "-tnull", file)
         run(work, "iverilog", lang, "-s", "tb", "-o", phase, file, "bench.v")
-        diff = compare(rows, run(work, "vvp", phase, timeout=90))
+        diff = compare(rows, run(work, "vvp", phase, timeout=90), physical)
         if diff != fault:
             raise ValueError(f"{target}/{phase} expected {fault}, got {diff}")
         result[phase] = len(rows) if fault is None else diff

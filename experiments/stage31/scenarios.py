@@ -80,7 +80,7 @@ def stale(project, compiler):
         raise ValueError("stale lock accepted")
 
 
-def replay(work, command, rows, *, fault=False):
+def replay(work, command, rows, *, fault=False, physical=None):
     """Observe all bits explicitly. A zero data value alone cannot hide uninitialized RAM."""
     inputs = [dict(inputs=r["inputs"]) for r in rows] if fault else rows
     (work/"events.jsonl").write_text(encoded(inputs))
@@ -97,6 +97,11 @@ def replay(work, command, rows, *, fault=False):
             raise ValueError(f"event {i} incomplete")
         for key, width in OUTPUTS.items():
             observed = pins[key]
+            if physical is not None:
+                bits = physical[i] if key == "reply_value" else f'{row["expect"][key]:0{width}b}'
+                valid = "".join("0" if bit == "x" else "1" for bit in bits)
+                if observed != dict(known=int(valid, 2), value=int(bits.replace("x", "0"), 2)):
+                    raise ValueError(f"unguarded event {i} {key}: expected {bits} got {observed}")
             if observed["known"] != (1 << width)-1:
                 if unknown is None:
                     unknown = dict(event=i, pin=key, known=observed["known"])
@@ -107,10 +112,38 @@ def replay(work, command, rows, *, fault=False):
     return first, unknown
 
 
-def unguarded(work, command, rows):
+def physical_words(rows):
+    """Accumulate real writes from the reference including across resets. No validity gating."""
+    data = [["xxxxxxxx", "xxxxxxxx"] for _ in range(8)]
+    words = []
+    snapshot = "0"*16
+    prev = None
+    for row in rows:
+        p, q = row["inputs"], row["expect"]
+        if not p["rst_n"]:
+            snapshot = "0"*16
+        elif p["host_clk"] and not prev["inputs"]["host_clk"]:
+            # Drivers establish query, take and address in the preceding low-level event.
+            if any(p[k] != prev["inputs"][k] for k in ("query", "take", "query_slot")):
+                raise ValueError("unstable reference query")
+            if p["query"] and prev["expect"]["query_ready"]:
+                lo, hi = data[p["query_slot"]]
+                snapshot = hi+lo
+            if q["applied"]:
+                for lane, byte in enumerate(q["updated_value"].to_bytes(2, "little")):
+                    if q["updated_lanes"] & (1 << lane):
+                        data[q["updated_slot"]][lane] = f"{byte:08b}"
+        words.append(snapshot)
+        prev = row
+    return words
+
+
+def unguarded(work, command, rows, physical):
     Fault(LATEST, "request ? visible : snapshot", "request ? value : snapshot").inject(work)
     stale(work, command[0])
-    _, unknown = replay(work, command, rows, fault=True)
-    if unknown != dict(event=20, pin="reply_value", known=0):
-        raise ValueError(f"first unguarded read was {unknown}")
-    return unknown
+    first, unknown = replay(work, command, rows, fault=True, physical=physical)
+    if (unknown != dict(event=20, pin="reply_value", known=0) or
+            first != dict(event=183, pin="reply_value", expected=0, actual=0xbeef)):
+        raise ValueError(f"unexpected first unknown or stale read: {unknown}, {first}")
+    return dict(first_unknown=unknown, first_stale=first,
+                unknown_events=sum("x" in word for word in physical), events=len(rows))
