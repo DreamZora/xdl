@@ -77,6 +77,8 @@ drive q = result
 
 例如旧字为 `0xA5`，写入 `0x3C`，掩码为 `0x0F`。同址读取时 `read_old` 给出 `0xA5`，`read_new` 给出 `0xAC`。直接转发写数据会错误地把高四位改成 3。
 
+**目标映射**　相同延迟与读值可能对应不同硬件。在 [iCE40 对照](stage-36c.md)里，带逐位掩码的 `read_new` 默认双 RTL 展开为触发器。项目可[显式旁路](stage-36a.md)，或按[试验构建](stage-36d.md#复跑)选择 `experimental-ram-forwarding`。该开关只改带掩码的同步读新值双 RTL，新增 2W+1 位寄存器与沿后组合逻辑，默认关闭。实际容量和时序需复核目标映射。初值验证见 [HX1K 位流](stage-36a.md)与 [ECP5 调色板](stage-36b.md)。
+
 ## 同步 FIFO
 
 非复位有效沿前，`valid_in & ready_in` 接收一项，`valid_out & ready_out` 交付旧队首。发送者在阻塞期间保持有效位和载荷。沿后核对新队首与 `used`。空时 `valid_out=0` 且数据为零，首次写入要到下一有效沿才能交付。同步复位沿不计交易，沿后占用数和指针清零，旧数据由有效位隔离。
