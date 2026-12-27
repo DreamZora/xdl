@@ -17,7 +17,7 @@ from .system import audit, prepare
 ARCHIVE = Path(__file__).with_name("results.json")
 
 
-def relation(reference, actual, *, direct, physical):
+def relation(reference, actual, *, direct, physical, retry_body):
     if not direct:
         r5.compare(reference, actual)
         return dict(equal=True)
@@ -38,8 +38,13 @@ def relation(reference, actual, *, direct, physical):
             or (want.sample, got.sample, retry.sample) != (285, 202, 234)):
         raise ValueError("unexpected PENDING divergence")
     extra = actual.events[i:i+count]
-    pcs = [e.payload[0] for e in extra if e.kind == "commit"]
-    if (pcs != [0x8000006c, 0x80000070, 0x8000007c, 0x80000080]
+    expected = [(e["kind"], tuple(e["payload"])) for e in retry_body]
+    if physical:
+        # The taken BNE and the jump back each drain one sequential word.
+        for index, offset in ((5, 0x74), (10, 0x84)):
+            word = int.from_bytes(reference.rom[offset:offset+4], "little")
+            expected.insert(index, ("transfer", ("F", 0x80000000+offset, 0, word, 0)))
+    if ([e.key() for e in extra] != expected
             or [e.key() for e in reference.events[i:]] != [e.key() for e in actual.events[i+count:]]
             or (actual.tx, actual.rom, actual.ram) != (reference.tx, reference.rom, reference.ram)):
         raise ValueError("wrong retry or changed suffix")
@@ -75,6 +80,7 @@ def replay(work, case, compiler, orc):
 
 def run(profile, compiler=None, *, rebuild=False, orc=None):
     records = json.loads(paired.RESULTS.read_bytes())["projects"][profile]
+    retry_body = records["direct"]["versus_axi"]["extra"]
     results = {}
     for bus, mode in zip(BUSES, paired.MODES, strict=True):
         record = records[mode]
@@ -102,8 +108,10 @@ def run(profile, compiler=None, *, rebuild=False, orc=None):
                           manifest_sha256=digest(work/"project.json"), vectors_sha256=digest(work/"vectors.jsonl"),
                           firmware_sha256=case.record["firmware"]["image_sha256"],
                           physical=summary(raw), effective=summary(useful), checks=checks,
-                          physical_vs_axi=relation(physical_ref, raw, direct=direct, physical=True),
-                          effective_vs_axi=relation(effective_ref, useful, direct=direct, physical=False))
+                          physical_vs_axi=relation(physical_ref, raw, direct=direct, physical=True,
+                                                   retry_body=retry_body),
+                          effective_vs_axi=relation(effective_ref, useful, direct=direct, physical=False,
+                                                    retry_body=retry_body))
             results[bus] = report
     return results
 
