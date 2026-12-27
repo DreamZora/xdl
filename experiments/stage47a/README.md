@@ -15,3 +15,19 @@
   复查映射前后和状态资源。手写与生成同尺寸对照应无新增状态和延迟。
   另注入同宽接错与组合环，保留首次行为差异或编译错误，能从生成行定位回模板。
   扩维与复用节省手写工作不等于提高编译性能，不据本轮改变语言或库准入。
+
+## 复测
+
+离线检查需 Python 3.10+。全量另需 P43 默认、LLVM ORC 两份程序，Icarus 12、
+Yosys 0.52 与随包 iCE40 模型。另一个目录的二进制可用 `--compiler` 和 `--jit` 指定。
+本机外部工具环境由 `. target/p38/env.sh` 装入。
+
+```bash
+python3 -m unittest discover -s experiments/stage47a -t .
+python3 -m experiments.stage47a --jobs 4 --compare
+```
+
+`--compare` 复算所有生成源码及侧表、工具、故障首差、硬件与观察摘要，
+只允许编译器哈希在提示后变化。去掉该参数可采集新结果，目录为
+`target/stage47a/` 下的独立临时目录。实际使用命令、模板语法和未测项
+见[阶段报告](../../docs/stage-47a.md)。
