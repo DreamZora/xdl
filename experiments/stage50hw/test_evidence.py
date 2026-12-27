@@ -55,7 +55,11 @@ class Evidence(unittest.TestCase):
                     self.assertEqual(v, original[case.key+"/group"][k])
 
     def test_full_replay(self):
-        report = load("results.json")
+        for archive in ("results.json", "optimized.json"):
+            with self.subTest(archive=archive):
+                self.check_report(load(archive))
+
+    def check_report(self, report):
         self.assertEqual(report["files"], inventory())
         self.assertEqual(report["baseline"], digest(ROOT/HERE/"baseline.json"))
         positive = {case.key: case for case in cases()}
@@ -87,9 +91,14 @@ class Evidence(unittest.TestCase):
                 self.assertEqual(row["engines"]["orc"], want)
 
     def test_mapped_products(self):
+        for name, cases in (("device.json", "results.json"), ("device-optimized.json", "optimized.json")):
+            with self.subTest(archive=name):
+                device = load(name)
+                self.assertEqual(device["hashes"]["xdl"], load(cases)["tools"]["compiler"])
+                self.check_device(device)
+
+    def check_device(self, device):
         reference = json.loads((ROOT/REF/"device.json").read_bytes())
-        device = load("device.json")
-        self.assertEqual(device["hashes"]["xdl"], load("results.json")["tools"]["compiler"])
         self.assertEqual(dict(device["hashes"], xdl=reference["hashes"]["xdl"]), reference["hashes"])
         self.assertEqual(len(device["cases"]), 23)
         for label, record in reference["cases"].items():
@@ -107,3 +116,22 @@ class Evidence(unittest.TestCase):
                         self.assertGreater(item["register_flags"], 0)
                     else:
                         self.assertNotIn("SB_MAC16", item["cells"])
+
+    def test_optimized_pair_has_identical_non_gate_artifacts(self):
+        old, new = (load(name)["cases"] for name in ("results.json", "optimized.json"))
+        self.assertEqual(old.keys(), new.keys())
+        for name, a in old.items():
+            b = new[name]
+            for k in ("samples", "vectors", "engines", "nodes", "first_difference", "multipliers"):
+                self.assertEqual(a[k], b[k], (name, k))
+            for fmt in ("sv", "v", "rtlil"):
+                self.assertEqual(a["outputs"][fmt], b["outputs"][fmt], (name, fmt))
+                self.assertEqual(a["cost"][fmt], b["cost"][fmt], (name, fmt))
+        self.assertLess(new["Products_A65_B65"]["cost"]["gates"]["depth"],
+                        old["Products_A65_B65"]["cost"]["gates"]["depth"])
+        before, after = (load(name)["cases"] for name in ("device.json", "device-optimized.json"))
+        for name, a in before.items():
+            if not name.startswith("gates/"):
+                self.assertEqual(a, after[name])
+            else:
+                self.assertEqual(a["expected"], after[name]["expected"])

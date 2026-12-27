@@ -69,14 +69,18 @@ def save(path, report):
 def main():
     cli = parser(__doc__)
     cli.add_argument("--out", type=Path, help="optional fresh directory for per-case results")
+    cli.add_argument("--optimized", action="store_true", help="compare with the optimized gate archive")
     opts = cli.parse_args()
+    if opts.optimized and not opts.compare:
+        cli.error("--optimized selects the reference for --compare")
     if opts.out:
         opts.out.mkdir(parents=True)
     report = check(opts)
     if opts.compare:
         # Tuples in the independent models become arrays in the archive.
         report = json.loads(json.dumps(report))
-        saved = json.loads((ROOT/HERE/"results.json").read_bytes())
+        reference = "optimized.json" if opts.optimized else "results.json"
+        saved = json.loads((ROOT/HERE/reference).read_bytes())
         saved["tools"].update(compiler=report["tools"]["compiler"], orc=report["tools"]["orc"])
         if opts.quick:
             expected = {k: dict(row, cost={}) for k, row in saved["cases"].items()}
