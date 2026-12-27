@@ -9,6 +9,14 @@ import subprocess
 from .manifest import ProjectError, digest, library_flags
 
 
+def images_match(ir, mapped, declared):
+    """Netmaps contain the exact elaborated read set, project locks all bindings."""
+    units = ir["definitions"].values() if ir["format"] == "xdl-project-v1" else (ir,)
+    used = {bank["image"] for unit in units for bank in unit.get("memories", {}).values()
+            if bank.get("image")}
+    return used <= declared.keys() and mapped == {name: declared[name] for name in used}
+
+
 @dataclass(frozen=True)
 class Source:
     path: Path

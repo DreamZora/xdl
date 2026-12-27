@@ -10,4 +10,4 @@
 
 ## 验收记录
 
-[使用方法和边界](../../docs/stage-31b.md)列出 11 项回归、三字 ROM、资源与时序核查结果。另有[未保存修改](../../docs/stage-31-editor.md)和[R8 整机](../../docs/stage-31-r8.md)的独立验证。
+[使用方法和边界](../../docs/stage-31b.md)列出 14 项回归、三字 ROM、资源与时序核查结果。另有[未保存修改](../../docs/stage-31-editor.md)和[R8 整机](../../docs/stage-31-r8.md)的独立验证。

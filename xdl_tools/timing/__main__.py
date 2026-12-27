@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from experiments.project_manifest.targets import resolve as resolve_target
 from xdl_tools.project import check_boundaries, digest, encoded, resolve
 from xdl_tools.project.manifest import library_flags, library_options
-from xdl_tools.project.sources import source_graph
+from xdl_tools.project.sources import images_match, source_graph
 from . import LIBRARIES, TYPICAL, mapping, opensta, require, settings
 from .constraints import lower
 
@@ -82,9 +82,9 @@ def export(args, work):
         require(meta["sources"] == {p: row.sha256 for p, row in sources.items()},
                 "E_CHANGED", "import graph differs from netmap")
     if project:
-        if project.images:
-            require(meta.get("images") == {k: digest(p) for k, p in project.images.items()},
-                    "E_CHANGED", "image data differs from netmap")
+        images = {k: digest(p) for k, p in project.images.items()}
+        require(images_match(graph, meta.get("images", {}), images),
+                "E_CHANGED", "image data differs from netmap")
         check_boundaries(project, graph)
         require(meta["top"] == project.top, "E_TOP", f"expected {project.top}, got {meta['top']}")
     constraints = lower(meta, graph, tool)
@@ -97,8 +97,8 @@ def export(args, work):
                   sources=meta["sources"], timing_files=meta["timing_files"],
                   clock=constraints.clock, waveform_ns=constraints.waveform,
                   status="not_run", vivado="not_run")
-    if project and project.images:
-        report.update(image_files=project.image_paths(), images=meta["images"])
+    if project and images:
+        report.update(image_files=project.image_paths(), images=images)
     if libraries:
         report.update(libraries=libraries, bindings=list(sources.bindings))
     return report, constraints, meta

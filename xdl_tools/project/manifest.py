@@ -344,7 +344,14 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
                     or not isinstance(raw, str) or not raw or raw == "-" or Path(raw).is_absolute()
                     or any(ord(c) < 32 or 127 <= ord(c) < 160 for c in raw)):
                 raise ProjectError("E_IMAGE", f"{path}: invalid image binding {key}={raw!r}")
-            file = (path.parent / raw).resolve(strict=True)
+            # Snapshots copy regular files. A link in any component could
+            # resolve to a different target after relocation.
+            file = path.parent
+            for part in Path(raw).parts:
+                file = file / part
+                if file.is_symlink():
+                    raise ProjectError("E_IMAGE", f"{path}: symbolic link in image {key}={raw!r}")
+            file = file.resolve(strict=True)
             if not file.is_file():
                 raise ProjectError("E_INPUT", f"{path}: expected an image file, got {raw!r}")
             images[key] = file

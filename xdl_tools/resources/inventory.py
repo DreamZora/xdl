@@ -4,6 +4,8 @@ from collections import Counter
 from hashlib import sha256
 import json
 
+from xdl_tools.project.sources import images_match
+
 
 TARGETS = ("sv", "v", "rtlil", "gates")
 FORMAT = "xdl-resources-v1"
@@ -120,7 +122,7 @@ def inventory(art, files, inputs):
     units = ir["definitions"] if ir["format"] == "xdl-project-v1" else {top: ir}
     params = units[top]["parameters"]
     if (m["format"] != "xdl-netmap-v1" or m["sources"] != inputs["sources"]
-            or m.get("images", {}) != inputs["images"]
+            or not images_match(ir, m.get("images", {}), inputs["images"])
             or m["timing_files"] != inputs["timing"]
             or any(params[k] != v for k, v in inputs["params"].items())
             or outputs != {t: record["sha256"] for t, record in m["outputs"].items()}):

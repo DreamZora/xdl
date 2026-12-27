@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from xdl_tools.project import ProjectError, build, check_boundaries, digest, resolve
+from xdl_tools.project.sources import images_match
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPILER = Path(os.environ.get("XDL_COMPILER", ROOT / "target/release/xdl")).resolve()
@@ -58,6 +59,23 @@ class Fixture(unittest.TestCase):
 
 
 class InputChecks(Fixture):
+    def test_link_without_duplicate_name(self):
+        (self.root / "current").symlink_to(self.image.name)
+        (self.root / "folder").symlink_to(".", target_is_directory=True)
+        for link in ("current", "folder/rom.hex"):
+            self.manifest.write_text(MANIFEST.replace("rom.hex", link))
+            self.reject(resolve, "E_IMAGE", self.manifest)
+
+    def test_exact_map_of_elaborated_images(self):
+        bank = {"memories": {"rom": {"image": "DATA"}, "ram": {"image": None}}}
+        ir = {"format": "xdl-project-v1", "definitions": {"A": {}, "B": bank}}
+        declared = {"DATA": "one", "EXTRA": "two"}
+        active = {"DATA": "one"}
+        self.assertTrue(images_match(ir, active, declared))
+        for bad in ({}, {"DATA": "two"}, declared, {"EXTRA": "two"}):
+            self.assertFalse(images_match(ir, bad, declared))
+        self.assertFalse(images_match(ir, active, {}))
+
     def test_relative_and_exact_name(self):
         self.image.rename(self.root / "my words.mem")
         self.manifest.write_text(MANIFEST.replace("rom.hex", "my words.mem"))
@@ -172,7 +190,7 @@ class Replay(Fixture):
         report.write_text(json.dumps(data))
         self.tool("resources", "--events", "--verify-report", report, error="E_STALE_REPORT")
 
-    def test_export_only_does_not_claim_memory_mapping(self):
+    def prepare_ram(self):
         files = ROOT / "experiments/stage15"
         for name in ("Ram.xdl", "ram.xdlt"):
             shutil.copyfile(files / name, self.root / name)
@@ -181,6 +199,31 @@ class Replay(Fixture):
         self.manifest.write_text((files / "xdl.toml").read_text().split("[tests]")[0]
                                  + '[images]\nDATA = "rom.hex"\n')
         self.image.write_text("3\n0\n")
+
+    def test_unused_binding_is_locked_but_absent_from_map(self):
+        self.prepare_ram()
+        spare = self.root / "extra.mem"
+        spare.write_text("1\n0\n")
+        self.manifest.write_text(self.manifest.read_text() + 'SPARE = "extra.mem"\n')
+        self.compile(write_lock=True)
+        expected = dict(DATA=digest(self.image), SPARE=digest(spare))
+        resources = self.tool("resources")
+        self.assertEqual(resources["inputs"]["images"], expected)
+        out = self.root / "export"
+        args = ("--target", ROOT / "examples/stage10/xdl.toml", "--export-only")
+        self.tool("timing", *args, "--out", out)
+        report = out / "report.json"
+        self.assertEqual(json.loads(report.read_bytes())["images"], expected)
+        self.assertEqual(json.loads((out / "design.netmap").read_bytes())["images"],
+                         {"DATA": expected["DATA"]})
+        spare.write_text("1\n2\n")
+        self.tool("resources", error="E_LOCK")
+        self.compile(write_lock=True)
+        self.tool("timing", *args, "--verify-report", report, error="E_STALE_REPORT")
+        self.assertEqual(self.tool("resources")["outputs"], resources["outputs"])
+
+    def test_export_only_does_not_claim_memory_mapping(self):
+        self.prepare_ram()
         out = self.root / "export"
         args = ("--target", ROOT / "examples/stage10/xdl.toml", "--export-only")
         self.tool("timing", *args, "--out", out)
