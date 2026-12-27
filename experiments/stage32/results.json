@@ -1,0 +1,913 @@
+{
+  "cases": {
+    "PipeAdd": {
+      "bits": 1022,
+      "by_pin": {
+        "sum": 511
+      },
+      "differences": 511,
+      "edits": {
+        "Lower.xdl": {
+          "differences": 511,
+          "first": {
+            "actual": 16,
+            "bits": "0x10",
+            "expected": 0,
+            "phase": "after",
+            "sample": 4,
+            "signal": "sum"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 5,
+          "matching_witness": {
+            "driver_events": [
+              4
+            ],
+            "event": 4,
+            "signal": "sum",
+            "source_bits": "0x1",
+            "stops": []
+          },
+          "remaining": {
+            "bits": 511,
+            "pins": 511
+          },
+          "resolved": {
+            "bits": 511,
+            "pins": 0
+          },
+          "site": "PipeAdd.narrow.lo",
+          "trace": "3f3679363161ca1ec79d8eb4500e5ce09c8d88a336b7b117b125973fdd12aaeb"
+        },
+        "Upper.xdl": {
+          "differences": 511,
+          "first": {
+            "actual": 1,
+            "bits": "0x1",
+            "expected": 0,
+            "phase": "after",
+            "sample": 4,
+            "signal": "sum"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 5,
+          "matching_witness": {
+            "driver_events": [
+              4
+            ],
+            "event": 4,
+            "signal": "sum",
+            "source_bits": "0x1",
+            "stops": []
+          },
+          "remaining": {
+            "bits": 511,
+            "pins": 511
+          },
+          "resolved": {
+            "bits": 511,
+            "pins": 0
+          },
+          "site": "PipeAdd.carry.hi",
+          "trace": "88d64480b28546ea8834663dd3d1a5997b87bcf1d88b23ebfaff2a9204a89a33"
+        }
+      },
+      "first": {
+        "actual": 17,
+        "bits": "0x11",
+        "expected": 0,
+        "phase": "after",
+        "sample": 4,
+        "signal": "sum"
+      },
+      "first_event_differences": [
+        {
+          "actual": 17,
+          "bits": "0x11",
+          "expected": 0,
+          "phase": "after",
+          "sample": 4,
+          "signal": "sum"
+        }
+      ],
+      "merged_trace": "766c97a4ddaf644210d09274a22030b58f0f0d34cf4af48fa5d35a42b6b871ac",
+      "observations": 514,
+      "omitted_groups": 0,
+      "paired_trace": "8cda5be1df0a7a4d70ec41db917ed4ce29b09cb5b17e12fe50888f084bccb640",
+      "projected_unknown": 3,
+      "samples": 514,
+      "stimulus": "a974b686f7b146ce0d72705d1d159d22f53e8e8d8e411df3d8e59f6b663bdb01"
+    },
+    "Relay": {
+      "bits": 20459,
+      "by_pin": {
+        "data_out": 592,
+        "offered": 1163,
+        "previous": 1001,
+        "prior": 1152,
+        "recent": 1001,
+        "total": 1012
+      },
+      "differences": 5921,
+      "edits": {
+        "Consumer.xdl": {
+          "differences": 5907,
+          "first": {
+            "actual": 3,
+            "bits": "0x1",
+            "expected": 2,
+            "phase": "after",
+            "sample": 47,
+            "signal": "offered"
+          },
+          "introduced": {
+            "bits": 3439,
+            "pins": 0
+          },
+          "line": 13,
+          "matching_witness": {
+            "driver_events": [
+              65,
+              62
+            ],
+            "event": 65,
+            "signal": "total",
+            "source_bits": "0x1",
+            "stops": [
+              "history",
+              "memory",
+              "release_chain"
+            ]
+          },
+          "remaining": {
+            "bits": 15718,
+            "pins": 5907
+          },
+          "resolved": {
+            "bits": 4741,
+            "pins": 14
+          },
+          "site": "Relay.sink.sum",
+          "trace": "917ef9ba3aac7987572e3f59fe0f08e178b71847e7696dfae1a7378c671323f0"
+        },
+        "Producer.xdl": {
+          "differences": 2013,
+          "first": {
+            "actual": 0,
+            "bits": "0x1",
+            "expected": 1,
+            "phase": "after",
+            "sample": 65,
+            "signal": "total"
+          },
+          "introduced": {
+            "bits": 3349,
+            "pins": 0
+          },
+          "line": 9,
+          "matching_witness": {
+            "driver_events": [
+              47,
+              44
+            ],
+            "event": 47,
+            "signal": "offered",
+            "source_bits": "0x1",
+            "stops": [
+              "history",
+              "release_chain"
+            ]
+          },
+          "remaining": {
+            "bits": 3105,
+            "pins": 2013
+          },
+          "resolved": {
+            "bits": 17354,
+            "pins": 3908
+          },
+          "site": "Relay.source.ordinal",
+          "trace": "41945977141dc7f2110e52b779136bbf2029b0156120d52358b0263f4d6f9a09"
+        }
+      },
+      "first": {
+        "actual": 3,
+        "bits": "0x1",
+        "expected": 2,
+        "phase": "after",
+        "sample": 47,
+        "signal": "offered"
+      },
+      "first_event_differences": [
+        {
+          "actual": 3,
+          "bits": "0x1",
+          "expected": 2,
+          "phase": "after",
+          "sample": 47,
+          "signal": "offered"
+        }
+      ],
+      "merged_trace": "7b0eb1f046c9524b611097d3eb53dde52739ad74dcd11f7dc25b04d65fc38407",
+      "observations": 10224,
+      "omitted_groups": 200,
+      "paired_trace": "1747198caf943b9711ebe1f0db9497e0b058ebd792ab7bf88d893f6adb45a3c1",
+      "projected_unknown": 0,
+      "samples": 1278,
+      "stimulus": "be175ac9dfffc2dcbe7d222411151f9faa9e0bc770b2dd086376990e09030502"
+    },
+    "SampleHub/directed": {
+      "bits": 511,
+      "by_pin": {
+        "reply_slot": 63,
+        "reply_value": 46,
+        "updated_value": 10
+      },
+      "differences": 119,
+      "edits": {
+        "Latest.xdl": {
+          "differences": 56,
+          "first": {
+            "actual": 23205,
+            "bits": "0xffff",
+            "expected": 42330,
+            "phase": "after",
+            "sample": 21,
+            "signal": "updated_value"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 46,
+          "matching_witness": {
+            "driver_events": [
+              21,
+              19
+            ],
+            "event": 21,
+            "signal": "reply_slot",
+            "source_bits": "0x1",
+            "stops": [
+              "history"
+            ]
+          },
+          "remaining": {
+            "bits": 448,
+            "pins": 56
+          },
+          "resolved": {
+            "bits": 63,
+            "pins": 63
+          },
+          "site": "SampleHub.bank.tag",
+          "trace": "3dcdc35f79fcea322a7e198243ad31c2a32e0a1504bccd4ca72fff2304d46a62"
+        },
+        "Pack.xdl": {
+          "differences": 63,
+          "first": {
+            "actual": 2,
+            "bits": "0x1",
+            "expected": 3,
+            "phase": "after",
+            "sample": 21,
+            "signal": "reply_slot"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 2,
+          "matching_witness": {
+            "driver_events": [
+              null
+            ],
+            "event": 21,
+            "signal": "updated_value",
+            "source_bits": "0xffff",
+            "stops": [
+              "history",
+              "memory",
+              "release_chain"
+            ]
+          },
+          "remaining": {
+            "bits": 63,
+            "pins": 63
+          },
+          "resolved": {
+            "bits": 448,
+            "pins": 56
+          },
+          "site": "SampleHub.ingress.encoded.word",
+          "trace": "d6162d4285deaf843226302509b49afd6a62e5dea52aa026de251edfebc603d0"
+        }
+      },
+      "first": {
+        "actual": 23205,
+        "bits": "0xffff",
+        "expected": 42330,
+        "phase": "after",
+        "sample": 21,
+        "signal": "updated_value"
+      },
+      "first_event_differences": [
+        {
+          "actual": 23205,
+          "bits": "0xffff",
+          "expected": 42330,
+          "phase": "after",
+          "sample": 21,
+          "signal": "updated_value"
+        },
+        {
+          "actual": 2,
+          "bits": "0x1",
+          "expected": 3,
+          "phase": "after",
+          "sample": 21,
+          "signal": "reply_slot"
+        }
+      ],
+      "merged_trace": "59e7ee67c45634bbab87d25e4917570f034b7d83ee3c0d725fd3e37b68001b90",
+      "observations": 830,
+      "omitted_groups": 0,
+      "paired_trace": "be62a9911e610d993ce3c3399c5af3498839150a56c85cf2f96f5567764efdfe",
+      "projected_unknown": 0,
+      "samples": 83,
+      "stimulus": "0894482f6f684669a9520ad93542dfc1b7908c004f43a55a9281c18b4248d25f"
+    },
+    "SampleHub/fast_host": {
+      "bits": 13011,
+      "by_pin": {
+        "reply_slot": 1453,
+        "reply_value": 938,
+        "updated_value": 520
+      },
+      "differences": 2911,
+      "edits": {
+        "Latest.xdl": {
+          "differences": 1458,
+          "first": {
+            "actual": 63233,
+            "bits": "0xf6f6",
+            "expected": 503,
+            "phase": "after",
+            "sample": 55,
+            "signal": "updated_value"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 46,
+          "matching_witness": {
+            "driver_events": [
+              15,
+              11
+            ],
+            "event": 15,
+            "signal": "reply_slot",
+            "source_bits": "0x1",
+            "stops": []
+          },
+          "remaining": {
+            "bits": 11558,
+            "pins": 1458
+          },
+          "resolved": {
+            "bits": 1453,
+            "pins": 1453
+          },
+          "site": "SampleHub.bank.tag",
+          "trace": "ce087253ccde3a4639728b792a93d1c0407fa33d85de6c4f138e1d248a8c9e17"
+        },
+        "Pack.xdl": {
+          "differences": 1453,
+          "first": {
+            "actual": 6,
+            "bits": "0x1",
+            "expected": 7,
+            "phase": "after",
+            "sample": 15,
+            "signal": "reply_slot"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 2,
+          "matching_witness": {
+            "driver_events": [
+              null
+            ],
+            "event": 55,
+            "signal": "updated_value",
+            "source_bits": "0xf6f6",
+            "stops": [
+              "history",
+              "memory",
+              "release_chain"
+            ]
+          },
+          "remaining": {
+            "bits": 1453,
+            "pins": 1453
+          },
+          "resolved": {
+            "bits": 11558,
+            "pins": 1458
+          },
+          "site": "SampleHub.ingress.encoded.word",
+          "trace": "4fc864f2d33aae453e5dfb272c8c211415c1cbb1e8ac7182564bceb37810d607"
+        }
+      },
+      "first": {
+        "actual": 6,
+        "bits": "0x1",
+        "expected": 7,
+        "phase": "after",
+        "sample": 15,
+        "signal": "reply_slot"
+      },
+      "first_event_differences": [
+        {
+          "actual": 6,
+          "bits": "0x1",
+          "expected": 7,
+          "phase": "after",
+          "sample": 15,
+          "signal": "reply_slot"
+        }
+      ],
+      "merged_trace": "1ff285c4286f8e94ecdd6b9a0cb634ba6e86f173f4561f981feee25b91b766be",
+      "observations": 14950,
+      "omitted_groups": 126,
+      "paired_trace": "683de0574dc6ac1b56a06462d8c14a53815fc4191443806ce729a5cfb0a56f73",
+      "projected_unknown": 0,
+      "samples": 1495,
+      "stimulus": "6aa4426e9be5cde271b159d8c318084d5abc4ae8678d9e6e37d96522eee646d1"
+    },
+    "SampleHub/fast_sensor": {
+      "bits": 16715,
+      "by_pin": {
+        "reply_slot": 1385,
+        "reply_value": 855,
+        "updated_value": 1004
+      },
+      "differences": 3244,
+      "edits": {
+        "Latest.xdl": {
+          "differences": 1859,
+          "first": {
+            "actual": 43597,
+            "bits": "0xe7e7",
+            "expected": 19882,
+            "phase": "after",
+            "sample": 55,
+            "signal": "updated_value"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 46,
+          "matching_witness": {
+            "driver_events": [
+              35,
+              25
+            ],
+            "event": 35,
+            "signal": "reply_slot",
+            "source_bits": "0x1",
+            "stops": []
+          },
+          "remaining": {
+            "bits": 15330,
+            "pins": 1859
+          },
+          "resolved": {
+            "bits": 1385,
+            "pins": 1385
+          },
+          "site": "SampleHub.bank.tag",
+          "trace": "35e2565e7088afc942984efbf4f4b325d1dafa03d786d71bc1ee40cc28d99465"
+        },
+        "Pack.xdl": {
+          "differences": 1385,
+          "first": {
+            "actual": 4,
+            "bits": "0x1",
+            "expected": 5,
+            "phase": "after",
+            "sample": 35,
+            "signal": "reply_slot"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 2,
+          "matching_witness": {
+            "driver_events": [
+              null
+            ],
+            "event": 55,
+            "signal": "updated_value",
+            "source_bits": "0xe7e7",
+            "stops": [
+              "history",
+              "memory",
+              "release_chain"
+            ]
+          },
+          "remaining": {
+            "bits": 1385,
+            "pins": 1385
+          },
+          "resolved": {
+            "bits": 15330,
+            "pins": 1859
+          },
+          "site": "SampleHub.ingress.encoded.word",
+          "trace": "ca71af546a933bda87c7eeda563fedf3b1d318d572965bc7a135de3058585f42"
+        }
+      },
+      "first": {
+        "actual": 4,
+        "bits": "0x1",
+        "expected": 5,
+        "phase": "after",
+        "sample": 35,
+        "signal": "reply_slot"
+      },
+      "first_event_differences": [
+        {
+          "actual": 4,
+          "bits": "0x1",
+          "expected": 5,
+          "phase": "after",
+          "sample": 35,
+          "signal": "reply_slot"
+        }
+      ],
+      "merged_trace": "120428202f585972be93a272b17886360a49b469a27e5011a8eca230a39678c3",
+      "observations": 14950,
+      "omitted_groups": 104,
+      "paired_trace": "fe5c183403ad7f6b693a6e95f49d4f7db28b07e3c3ec250a2b019a64a9f03ce0",
+      "projected_unknown": 0,
+      "samples": 1495,
+      "stimulus": "8b933acc02764cb74adeb9784ced37ff931bd2c1bf6c322d677e4cd9a28b65f2"
+    },
+    "SampleHub/interrupt": {
+      "bits": 384,
+      "by_pin": {
+        "reply_slot": 98,
+        "reply_value": 47,
+        "updated_value": 4
+      },
+      "differences": 149,
+      "edits": {
+        "Latest.xdl": {
+          "differences": 51,
+          "first": {
+            "actual": 61374,
+            "bits": "0x5151",
+            "expected": 48879,
+            "phase": "after",
+            "sample": 36,
+            "signal": "updated_value"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 46,
+          "matching_witness": {
+            "driver_events": [
+              12,
+              10
+            ],
+            "event": 12,
+            "signal": "reply_slot",
+            "source_bits": "0x1",
+            "stops": []
+          },
+          "remaining": {
+            "bits": 286,
+            "pins": 51
+          },
+          "resolved": {
+            "bits": 98,
+            "pins": 98
+          },
+          "site": "SampleHub.bank.tag",
+          "trace": "5379720e35f99f98897876d70e168880ec299dbce8fd260a02b9c3fffb46f1c1"
+        },
+        "Pack.xdl": {
+          "differences": 98,
+          "first": {
+            "actual": 6,
+            "bits": "0x1",
+            "expected": 7,
+            "phase": "after",
+            "sample": 12,
+            "signal": "reply_slot"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 2,
+          "matching_witness": {
+            "driver_events": [
+              null
+            ],
+            "event": 36,
+            "signal": "updated_value",
+            "source_bits": "0x5151",
+            "stops": [
+              "history",
+              "memory",
+              "release_chain"
+            ]
+          },
+          "remaining": {
+            "bits": 98,
+            "pins": 98
+          },
+          "resolved": {
+            "bits": 286,
+            "pins": 51
+          },
+          "site": "SampleHub.ingress.encoded.word",
+          "trace": "9871cb8ee620a03651dd5d1c61172f5f97ed5e54d7a43f6c33281601fc934a71"
+        }
+      },
+      "first": {
+        "actual": 6,
+        "bits": "0x1",
+        "expected": 7,
+        "phase": "after",
+        "sample": 12,
+        "signal": "reply_slot"
+      },
+      "first_event_differences": [
+        {
+          "actual": 6,
+          "bits": "0x1",
+          "expected": 7,
+          "phase": "after",
+          "sample": 12,
+          "signal": "reply_slot"
+        }
+      ],
+      "merged_trace": "d1b41a8f8169af8bf12d0999668548bbe9c124a5fd48a23fb8611080ed5367c2",
+      "observations": 1690,
+      "omitted_groups": 0,
+      "paired_trace": "d7c49e27949598b32e255c9af99e8460ccfbc44e83dc8735fd688b4bc3c644da",
+      "projected_unknown": 0,
+      "samples": 169,
+      "stimulus": "4d217d26b01905f0f7246c78ce837ab0f52ee431649cedca47df70e04ba476fb"
+    },
+    "SampleHub/skew": {
+      "bits": 12954,
+      "by_pin": {
+        "reply_slot": 1343,
+        "reply_value": 803,
+        "updated_value": 770
+      },
+      "differences": 2916,
+      "edits": {
+        "Latest.xdl": {
+          "differences": 1573,
+          "first": {
+            "actual": 10530,
+            "bits": "0xb0b",
+            "expected": 8745,
+            "phase": "after",
+            "sample": 109,
+            "signal": "updated_value"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 46,
+          "matching_witness": {
+            "driver_events": [
+              53,
+              39
+            ],
+            "event": 53,
+            "signal": "reply_slot",
+            "source_bits": "0x1",
+            "stops": []
+          },
+          "remaining": {
+            "bits": 11611,
+            "pins": 1573
+          },
+          "resolved": {
+            "bits": 1343,
+            "pins": 1343
+          },
+          "site": "SampleHub.bank.tag",
+          "trace": "3bc63898a9177b2c6c5b4464aa49e36ab5f199d75bd87b44206e9288caa21598"
+        },
+        "Pack.xdl": {
+          "differences": 1343,
+          "first": {
+            "actual": 6,
+            "bits": "0x1",
+            "expected": 7,
+            "phase": "after",
+            "sample": 53,
+            "signal": "reply_slot"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 2,
+          "matching_witness": {
+            "driver_events": [
+              null
+            ],
+            "event": 109,
+            "signal": "updated_value",
+            "source_bits": "0xb0b",
+            "stops": [
+              "history",
+              "memory",
+              "release_chain"
+            ]
+          },
+          "remaining": {
+            "bits": 1343,
+            "pins": 1343
+          },
+          "resolved": {
+            "bits": 11611,
+            "pins": 1573
+          },
+          "site": "SampleHub.ingress.encoded.word",
+          "trace": "24e2e4f7861d2fe79d7242c1aef70c72795bb41ee4d7ee05e0f18a1c61810cbb"
+        }
+      },
+      "first": {
+        "actual": 6,
+        "bits": "0x1",
+        "expected": 7,
+        "phase": "after",
+        "sample": 53,
+        "signal": "reply_slot"
+      },
+      "first_event_differences": [
+        {
+          "actual": 6,
+          "bits": "0x1",
+          "expected": 7,
+          "phase": "after",
+          "sample": 53,
+          "signal": "reply_slot"
+        }
+      ],
+      "merged_trace": "8de39d4672f4bd84da7efd6fd675cf5f1c2f22a9e7c36c899318a5a664bf1a73",
+      "observations": 14950,
+      "omitted_groups": 60,
+      "paired_trace": "a46771629b7cc09848a6ad017724e237d2e2eb6dcda2b720ce1856f621e40103",
+      "projected_unknown": 0,
+      "samples": 1495,
+      "stimulus": "6046f6f0b9076c2d91c96b49f62104b76f2bf490bdc16a30049ff36b9a9d38cd"
+    },
+    "SampleHub/sweep": {
+      "bits": 6496,
+      "by_pin": {
+        "reply_slot": 896,
+        "reply_value": 552,
+        "updated_value": 512
+      },
+      "differences": 1960,
+      "edits": {
+        "Latest.xdl": {
+          "differences": 1064,
+          "first": {
+            "actual": 45074,
+            "bits": "0xa2a2",
+            "expected": 4784,
+            "phase": "after",
+            "sample": 20,
+            "signal": "updated_value"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 46,
+          "matching_witness": {
+            "driver_events": [
+              20,
+              18
+            ],
+            "event": 20,
+            "signal": "reply_slot",
+            "source_bits": "0x1",
+            "stops": [
+              "history"
+            ]
+          },
+          "remaining": {
+            "bits": 5600,
+            "pins": 1064
+          },
+          "resolved": {
+            "bits": 896,
+            "pins": 896
+          },
+          "site": "SampleHub.bank.tag",
+          "trace": "1a15207026798ab981afaab3adbec6b9241bd6780e8e3daff7d3e618eecaf6a5"
+        },
+        "Pack.xdl": {
+          "differences": 896,
+          "first": {
+            "actual": 1,
+            "bits": "0x1",
+            "expected": 0,
+            "phase": "after",
+            "sample": 20,
+            "signal": "reply_slot"
+          },
+          "introduced": {
+            "bits": 0,
+            "pins": 0
+          },
+          "line": 2,
+          "matching_witness": {
+            "driver_events": [
+              null
+            ],
+            "event": 20,
+            "signal": "updated_value",
+            "source_bits": "0xa2a2",
+            "stops": [
+              "history",
+              "memory",
+              "release_chain"
+            ]
+          },
+          "remaining": {
+            "bits": 896,
+            "pins": 896
+          },
+          "resolved": {
+            "bits": 5600,
+            "pins": 1064
+          },
+          "site": "SampleHub.ingress.encoded.word",
+          "trace": "979a6d239bf2d5bac685657a44e7c81c01eec44c71fab84ed67ea8278ce3fa4b"
+        }
+      },
+      "first": {
+        "actual": 45074,
+        "bits": "0xa2a2",
+        "expected": 4784,
+        "phase": "after",
+        "sample": 20,
+        "signal": "updated_value"
+      },
+      "first_event_differences": [
+        {
+          "actual": 45074,
+          "bits": "0xa2a2",
+          "expected": 4784,
+          "phase": "after",
+          "sample": 20,
+          "signal": "updated_value"
+        },
+        {
+          "actual": 1,
+          "bits": "0x1",
+          "expected": 0,
+          "phase": "after",
+          "sample": 20,
+          "signal": "reply_slot"
+        }
+      ],
+      "merged_trace": "4f7be104e8ada5c49259f3650f1ded26b0386a41ea861cdb1441fe4d6e4a6ea0",
+      "observations": 32010,
+      "omitted_groups": 69,
+      "paired_trace": "14eeda0e76809f65d4e5115820c50fe93fef602da58e4ecd5c4289d68a746a2e",
+      "projected_unknown": 0,
+      "samples": 3201,
+      "stimulus": "c8d4853e064c6232ff1ea2cf1a55f2e17db6f40cacc887aa46c2a032d4849536"
+    }
+  },
+  "compiler": "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb"
+}
