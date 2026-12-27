@@ -1,0 +1,1314 @@
+{
+  "bits": 1694,
+  "engine": "interpreter",
+  "outputs": 174,
+  "projects": {
+    "irq": {
+      "cpu": {
+        "exit": 1,
+        "irq_at": [
+          3105,
+          6478
+        ],
+        "irq_count": 2,
+        "local": 1262,
+        "loops": [
+          48,
+          48
+        ],
+        "mret_at": [
+          3216,
+          6589
+        ],
+        "mret_count": 2,
+        "polls": 0,
+        "retired": 944,
+        "scratch": 96,
+        "services": [
+          2,
+          2
+        ],
+        "starts": 2,
+        "uart": [
+          49,
+          50
+        ]
+      },
+      "firmware_sha256": "d45fafa8530c8e45771f2b9b44e565f91171b5549037f60e57d3242a368244e9",
+      "lite": {
+        "c_": {
+          "ar": 106,
+          "aw": 99,
+          "b": 99,
+          "r": 106,
+          "w": 99
+        },
+        "cfg_": {
+          "ar": 6,
+          "aw": 6,
+          "b": 6,
+          "r": 6,
+          "w": 6
+        },
+        "m0_": {
+          "ar": 1155,
+          "aw": 107,
+          "b": 107,
+          "r": 1155,
+          "w": 107
+        },
+        "uart_": {
+          "ar": 99,
+          "aw": 2,
+          "b": 2,
+          "r": 99,
+          "w": 2
+        }
+      },
+      "manifest_sha256": "0aefd5ffe3b51ace7c30ebf684604aae710e61aed1946ea6bbe5ef7c433ff2bc",
+      "memory": {
+        "collisions": 24,
+        "commands": [
+          {
+            "ack": 3182,
+            "base": 2147500032,
+            "clear": 339,
+            "error": 0,
+            "first_read": 153,
+            "first_write": 2503,
+            "job": 0,
+            "last_mask": 7,
+            "last_read_reply": 338,
+            "last_store": 2500,
+            "last_word": 14416142,
+            "last_write": 3100,
+            "reads": 82,
+            "response": 3101,
+            "start": 151,
+            "writes": 219
+          },
+          {
+            "ack": 6555,
+            "base": 2147502080,
+            "clear": 3712,
+            "error": 0,
+            "first_read": 3526,
+            "first_write": 5876,
+            "job": 1,
+            "last_mask": 7,
+            "last_read_reply": 3711,
+            "last_store": 5873,
+            "last_word": 10550786,
+            "last_write": 6473,
+            "reads": 82,
+            "response": 6474,
+            "start": 3524,
+            "writes": 219
+          }
+        ],
+        "contested": [
+          222,
+          284,
+          2516,
+          2578,
+          2640,
+          2656,
+          2702,
+          2764,
+          2826,
+          2888,
+          2966,
+          3028,
+          3595,
+          3657,
+          5889,
+          5951,
+          6013,
+          6029,
+          6075,
+          6137,
+          6199,
+          6261,
+          6339,
+          6401
+        ],
+        "cpu": {
+          "accepted_to_grant": {
+            "1": 205
+          },
+          "channels": {
+            "ar": {
+              "0": 106
+            },
+            "aw": {
+              "0": 99
+            },
+            "b": {
+              "0": 99
+            },
+            "r": {
+              "0": 106
+            },
+            "w": {
+              "0": 99
+            }
+          },
+          "eligible_wait": {
+            "0": 205
+          },
+          "request_to_reply": {
+            "read": {
+              "2": 106
+            },
+            "write": {
+              "2": 99
+            }
+          },
+          "wins": 24
+        },
+        "dma": {
+          "accepted_to_grant": {
+            "1": 460,
+            "2": 20,
+            "3": 42,
+            "5": 38,
+            "6": 2,
+            "7": 36,
+            "8": 4
+          },
+          "channels": {
+            "ar": {
+              "0": 42
+            },
+            "aw": {
+              "0": 110
+            },
+            "b": {
+              "0": 110
+            },
+            "r": {
+              "0": 164
+            },
+            "w": {
+              "0": 176,
+              "1": 250,
+              "2": 12
+            }
+          },
+          "eligible_wait": {
+            "0": 578,
+            "1": 24
+          },
+          "request_to_reply": {
+            "read": {
+              "4": 2,
+              "8": 36,
+              "9": 4
+            },
+            "write": {
+              "16": 2,
+              "17": 18,
+              "18": 2,
+              "6": 2,
+              "8": 70,
+              "9": 16
+            }
+          },
+          "wins": 0
+        },
+        "guards": 2334,
+        "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+        "protocol": {
+          "bypass_beats": {
+            "b": 0,
+            "r": 0
+          },
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "handshake_order": {
+            "aw_first": 22,
+            "together": 88,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 42,
+            "aw": 110,
+            "b": 110,
+            "r": 164,
+            "w": 438
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 2
+          },
+          "peak": {
+            "read": 1,
+            "write": 1
+          },
+          "resets": 1,
+          "responses": {
+            "b": {
+              "00": 110,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            },
+            "r": {
+              "00": 164,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            }
+          },
+          "samples": 7129,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 274
+          }
+        },
+        "scratch": [
+          48,
+          48
+        ]
+      },
+      "observation_faults": {
+        "early_done": "sample 3100 after.done: expected 0, got 1",
+        "feed": "sample 343 before.a_word: expected 1611170688, got 1611170689",
+        "guard": "scan at 0x800045af: expected 0x6f, got 0x6e",
+        "last_mask": "sample 3100 before.wr_strb: expected 7, got 15",
+        "owner": "sample 222 before.grant_dma: expected 0, got 1",
+        "response": "sample 2510 before.d_bresp: expected 0, got 2",
+        "store": "sample 475 before.store_sum: expected 4294932415, got 4294932414",
+        "task": "sample 151 before.base: expected 2147500032, got 2147502080"
+      },
+      "orc": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "phases": 16305,
+      "samples": 7129,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ],
+      "vectors_sha256": "bf14ab6e3331b75878ec0a5c4a77fb307693529ac2885bb0ceb5292fbdfdebb1"
+    },
+    "irq_retry": {
+      "cpu": {
+        "exit": 1,
+        "irq_at": [
+          2519,
+          5686,
+          9065
+        ],
+        "irq_count": 3,
+        "local": 1722,
+        "loops": [
+          39,
+          48,
+          48
+        ],
+        "mret_at": [
+          2630,
+          5797,
+          9176
+        ],
+        "mret_count": 3,
+        "polls": 0,
+        "retired": 1283,
+        "scratch": 135,
+        "services": [
+          4,
+          2,
+          2
+        ],
+        "starts": 3,
+        "uart": [
+          49,
+          50
+        ]
+      },
+      "firmware_sha256": "b0e055c8fe5a20210c1f3c253e7a6606da4db9961a3902e525fcee047ba63260",
+      "lite": {
+        "c_": {
+          "ar": 145,
+          "aw": 138,
+          "b": 138,
+          "r": 145,
+          "w": 138
+        },
+        "cfg_": {
+          "ar": 8,
+          "aw": 8,
+          "b": 8,
+          "r": 8,
+          "w": 8
+        },
+        "m0_": {
+          "ar": 1574,
+          "aw": 148,
+          "b": 148,
+          "r": 1574,
+          "w": 148
+        },
+        "uart_": {
+          "ar": 138,
+          "aw": 2,
+          "b": 2,
+          "r": 138,
+          "w": 2
+        }
+      },
+      "manifest_sha256": "da1fd79c1cf8abe123029fd999de106df33817a944e5cec3e41da6d0012d15ab",
+      "memory": {
+        "collisions": 26,
+        "commands": [
+          {
+            "ack": 2596,
+            "base": 2147500032,
+            "clear": 339,
+            "error": 1,
+            "first_read": 153,
+            "first_write": 2503,
+            "job": 0,
+            "last_mask": 15,
+            "last_read_reply": 338,
+            "last_store": 2500,
+            "last_word": 4294964905,
+            "last_write": 2509,
+            "reads": 82,
+            "response": 2510,
+            "start": 151,
+            "writes": 4
+          },
+          {
+            "ack": 5763,
+            "base": 2147500032,
+            "clear": 2920,
+            "error": 0,
+            "first_read": 2734,
+            "first_write": 5084,
+            "job": 0,
+            "last_mask": 7,
+            "last_read_reply": 2919,
+            "last_store": 5081,
+            "last_word": 14416142,
+            "last_write": 5681,
+            "reads": 82,
+            "response": 5682,
+            "start": 2732,
+            "writes": 219
+          },
+          {
+            "ack": 9142,
+            "base": 2147502080,
+            "clear": 6299,
+            "error": 0,
+            "first_read": 6113,
+            "first_write": 8463,
+            "job": 1,
+            "last_mask": 7,
+            "last_read_reply": 6298,
+            "last_store": 8460,
+            "last_word": 10550786,
+            "last_write": 9060,
+            "reads": 82,
+            "response": 9061,
+            "start": 6111,
+            "writes": 219
+          }
+        ],
+        "contested": [
+          222,
+          284,
+          2803,
+          2865,
+          5097,
+          5159,
+          5221,
+          5237,
+          5283,
+          5345,
+          5407,
+          5469,
+          5547,
+          5609,
+          6182,
+          6244,
+          8476,
+          8538,
+          8600,
+          8616,
+          8662,
+          8724,
+          8786,
+          8848,
+          8926,
+          8988
+        ],
+        "cpu": {
+          "accepted_to_grant": {
+            "1": 283
+          },
+          "channels": {
+            "ar": {
+              "0": 145
+            },
+            "aw": {
+              "0": 138
+            },
+            "b": {
+              "0": 138
+            },
+            "r": {
+              "0": 145
+            },
+            "w": {
+              "0": 138
+            }
+          },
+          "eligible_wait": {
+            "0": 283
+          },
+          "request_to_reply": {
+            "read": {
+              "2": 145
+            },
+            "write": {
+              "2": 138
+            }
+          },
+          "wins": 26
+        },
+        "dma": {
+          "accepted_to_grant": {
+            "1": 485,
+            "2": 20,
+            "3": 63,
+            "5": 57,
+            "6": 3,
+            "7": 54,
+            "8": 6
+          },
+          "channels": {
+            "ar": {
+              "0": 63
+            },
+            "aw": {
+              "0": 111
+            },
+            "b": {
+              "0": 111
+            },
+            "r": {
+              "0": 246
+            },
+            "w": {
+              "0": 177,
+              "1": 253,
+              "2": 12
+            }
+          },
+          "eligible_wait": {
+            "0": 662,
+            "1": 26
+          },
+          "request_to_reply": {
+            "read": {
+              "4": 3,
+              "8": 54,
+              "9": 6
+            },
+            "write": {
+              "16": 2,
+              "17": 18,
+              "18": 2,
+              "6": 2,
+              "8": 71,
+              "9": 16
+            }
+          },
+          "wins": 0
+        },
+        "guards": 2334,
+        "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+        "protocol": {
+          "bypass_beats": {
+            "b": 0,
+            "r": 0
+          },
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "handshake_order": {
+            "aw_first": 22,
+            "together": 89,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 63,
+            "aw": 111,
+            "b": 111,
+            "r": 246,
+            "w": 442
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 2
+          },
+          "peak": {
+            "read": 1,
+            "write": 1
+          },
+          "resets": 1,
+          "responses": {
+            "b": {
+              "00": 110,
+              "01": 0,
+              "10": 1,
+              "11": 0
+            },
+            "r": {
+              "00": 246,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            }
+          },
+          "samples": 9722,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 277
+          }
+        },
+        "scratch": [
+          87,
+          48
+        ]
+      },
+      "observation_faults": {
+        "early_done": "sample 5681 after.done: expected 0, got 1",
+        "feed": "sample 343 before.a_word: expected 1611170688, got 1611170689",
+        "guard": "scan at 0x800045af: expected 0x6f, got 0x6e",
+        "last_mask": "sample 5681 before.wr_strb: expected 7, got 15",
+        "owner": "sample 222 before.grant_dma: expected 0, got 1",
+        "response": "sample 2510 before.d_bresp: expected 2, got 0",
+        "store": "sample 475 before.store_sum: expected 4294932415, got 4294932414",
+        "task": "sample 151 before.base: expected 2147500032, got 2147502080"
+      },
+      "orc": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "phases": 21491,
+      "samples": 9722,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ],
+      "vectors_sha256": "ffc4b9cb31c5fea798fd3ebf590eec08ac9b40037bd4e7f1350aac7c7f8ccbbd"
+    },
+    "poll": {
+      "cpu": {
+        "exit": 1,
+        "irq_at": [],
+        "irq_count": 0,
+        "local": 1263,
+        "loops": [
+          42,
+          42
+        ],
+        "mret_at": [],
+        "mret_count": 0,
+        "polls": 84,
+        "retired": 899,
+        "scratch": 84,
+        "services": [
+          2,
+          2
+        ],
+        "starts": 2,
+        "uart": [
+          49,
+          50
+        ]
+      },
+      "firmware_sha256": "aed53c563f46f9ee58a44e319feb0fe7a29f6b7afbf6865908877552a25f7774",
+      "lite": {
+        "c_": {
+          "ar": 94,
+          "aw": 87,
+          "b": 87,
+          "r": 94,
+          "w": 87
+        },
+        "cfg_": {
+          "ar": 88,
+          "aw": 6,
+          "b": 6,
+          "r": 88,
+          "w": 6
+        },
+        "m0_": {
+          "ar": 1168,
+          "aw": 95,
+          "b": 95,
+          "r": 1168,
+          "w": 95
+        },
+        "uart_": {
+          "ar": 87,
+          "aw": 2,
+          "b": 2,
+          "r": 87,
+          "w": 2
+        }
+      },
+      "manifest_sha256": "40b694c983c35500df2ec42032780dfa136f7c13dc641d35a71ec38bab30609c",
+      "memory": {
+        "collisions": 22,
+        "commands": [
+          {
+            "ack": 3095,
+            "base": 2147500032,
+            "clear": 297,
+            "error": 0,
+            "first_read": 111,
+            "first_write": 2461,
+            "job": 0,
+            "last_mask": 7,
+            "last_read_reply": 296,
+            "last_store": 2458,
+            "last_word": 14416142,
+            "last_write": 3056,
+            "reads": 82,
+            "response": 3057,
+            "start": 109,
+            "writes": 219
+          },
+          {
+            "ack": 6393,
+            "base": 2147502080,
+            "clear": 3595,
+            "error": 0,
+            "first_read": 3409,
+            "first_write": 5759,
+            "job": 1,
+            "last_mask": 7,
+            "last_read_reply": 3594,
+            "last_store": 5756,
+            "last_word": 10550786,
+            "last_write": 6354,
+            "reads": 82,
+            "response": 6355,
+            "start": 3407,
+            "writes": 219
+          }
+        ],
+        "contested": [
+          189,
+          260,
+          2461,
+          2533,
+          2549,
+          2604,
+          2675,
+          2746,
+          2817,
+          2833,
+          2959,
+          3487,
+          3558,
+          5759,
+          5831,
+          5847,
+          5902,
+          5973,
+          6044,
+          6115,
+          6131,
+          6257
+        ],
+        "cpu": {
+          "accepted_to_grant": {
+            "1": 179,
+            "2": 2
+          },
+          "channels": {
+            "ar": {
+              "0": 94
+            },
+            "aw": {
+              "0": 87
+            },
+            "b": {
+              "0": 87
+            },
+            "r": {
+              "0": 94
+            },
+            "w": {
+              "0": 87
+            }
+          },
+          "eligible_wait": {
+            "0": 179,
+            "1": 2
+          },
+          "request_to_reply": {
+            "read": {
+              "2": 92,
+              "3": 2
+            },
+            "write": {
+              "2": 87
+            }
+          },
+          "wins": 20
+        },
+        "dma": {
+          "accepted_to_grant": {
+            "1": 464,
+            "2": 16,
+            "3": 42,
+            "5": 38,
+            "6": 2,
+            "7": 36,
+            "8": 4
+          },
+          "channels": {
+            "ar": {
+              "0": 42
+            },
+            "aw": {
+              "0": 110
+            },
+            "b": {
+              "0": 110
+            },
+            "r": {
+              "0": 164
+            },
+            "w": {
+              "0": 176,
+              "1": 254,
+              "2": 8
+            }
+          },
+          "eligible_wait": {
+            "0": 582,
+            "1": 20
+          },
+          "request_to_reply": {
+            "read": {
+              "4": 2,
+              "8": 36,
+              "9": 4
+            },
+            "write": {
+              "16": 2,
+              "17": 20,
+              "6": 2,
+              "8": 72,
+              "9": 14
+            }
+          },
+          "wins": 2
+        },
+        "guards": 2334,
+        "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+        "protocol": {
+          "bypass_beats": {
+            "b": 0,
+            "r": 0
+          },
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "handshake_order": {
+            "aw_first": 22,
+            "together": 88,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 42,
+            "aw": 110,
+            "b": 110,
+            "r": 164,
+            "w": 438
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 2
+          },
+          "peak": {
+            "read": 1,
+            "write": 1
+          },
+          "resets": 1,
+          "responses": {
+            "b": {
+              "00": 110,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            },
+            "r": {
+              "00": 164,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            }
+          },
+          "samples": 6937,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 270
+          }
+        },
+        "scratch": [
+          42,
+          42
+        ]
+      },
+      "observation_faults": {
+        "early_done": "sample 3056 after.done: expected 0, got 1",
+        "feed": "sample 301 before.a_word: expected 1611170688, got 1611170689",
+        "guard": "scan at 0x800045af: expected 0x6f, got 0x6e",
+        "last_mask": "sample 3056 before.wr_strb: expected 7, got 15",
+        "owner": "sample 189 before.grant_dma: expected 0, got 1",
+        "response": "sample 2468 before.d_bresp: expected 0, got 2",
+        "store": "sample 433 before.store_sum: expected 4294932415, got 4294932414",
+        "task": "sample 109 before.base: expected 2147500032, got 2147502080"
+      },
+      "orc": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "phases": 15921,
+      "samples": 6937,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ],
+      "vectors_sha256": "ec675d1bbcf2cd405c5a5fd545612a40e5c1e5715e03cbdb89c674cc0418791b"
+    },
+    "poll_retry": {
+      "cpu": {
+        "exit": 1,
+        "irq_at": [],
+        "irq_count": 0,
+        "local": 1722,
+        "loops": [
+          34,
+          42,
+          42
+        ],
+        "mret_at": [],
+        "mret_count": 0,
+        "polls": 118,
+        "retired": 1219,
+        "scratch": 118,
+        "services": [
+          4,
+          2,
+          2
+        ],
+        "starts": 3,
+        "uart": [
+          49,
+          50
+        ]
+      },
+      "firmware_sha256": "4e47b932e75f366d9be50c4f965de30e2c8795595e7eee06430a93b82da96280",
+      "lite": {
+        "c_": {
+          "ar": 128,
+          "aw": 121,
+          "b": 121,
+          "r": 128,
+          "w": 121
+        },
+        "cfg_": {
+          "ar": 123,
+          "aw": 8,
+          "b": 8,
+          "r": 123,
+          "w": 8
+        },
+        "m0_": {
+          "ar": 1591,
+          "aw": 131,
+          "b": 131,
+          "r": 1591,
+          "w": 131
+        },
+        "uart_": {
+          "ar": 121,
+          "aw": 2,
+          "b": 2,
+          "r": 121,
+          "w": 2
+        }
+      },
+      "manifest_sha256": "8fcf3c19fab9d15271d7a97763ad822198336636bb6b3c3c235866392b0808a9",
+      "memory": {
+        "collisions": 25,
+        "commands": [
+          {
+            "ack": 2527,
+            "base": 2147500032,
+            "clear": 297,
+            "error": 1,
+            "first_read": 111,
+            "first_write": 2461,
+            "job": 0,
+            "last_mask": 15,
+            "last_read_reply": 296,
+            "last_store": 2458,
+            "last_word": 4294964905,
+            "last_write": 2467,
+            "reads": 82,
+            "response": 2468,
+            "start": 109,
+            "writes": 4
+          },
+          {
+            "ack": 5591,
+            "base": 2147500032,
+            "clear": 2793,
+            "error": 0,
+            "first_read": 2607,
+            "first_write": 4957,
+            "job": 0,
+            "last_mask": 7,
+            "last_read_reply": 2792,
+            "last_store": 4954,
+            "last_word": 14416142,
+            "last_write": 5552,
+            "reads": 82,
+            "response": 5553,
+            "start": 2605,
+            "writes": 219
+          },
+          {
+            "ack": 8895,
+            "base": 2147502080,
+            "clear": 6097,
+            "error": 0,
+            "first_read": 5911,
+            "first_write": 8261,
+            "job": 1,
+            "last_mask": 7,
+            "last_read_reply": 6096,
+            "last_store": 8258,
+            "last_word": 10550786,
+            "last_write": 8856,
+            "reads": 82,
+            "response": 8857,
+            "start": 5909,
+            "writes": 219
+          }
+        ],
+        "contested": [
+          189,
+          260,
+          2461,
+          2685,
+          2756,
+          4957,
+          5029,
+          5045,
+          5100,
+          5171,
+          5242,
+          5313,
+          5329,
+          5455,
+          5989,
+          6060,
+          8261,
+          8333,
+          8349,
+          8404,
+          8475,
+          8546,
+          8617,
+          8633,
+          8759
+        ],
+        "cpu": {
+          "accepted_to_grant": {
+            "1": 246,
+            "2": 3
+          },
+          "channels": {
+            "ar": {
+              "0": 128
+            },
+            "aw": {
+              "0": 121
+            },
+            "b": {
+              "0": 121
+            },
+            "r": {
+              "0": 128
+            },
+            "w": {
+              "0": 121
+            }
+          },
+          "eligible_wait": {
+            "0": 246,
+            "1": 3
+          },
+          "request_to_reply": {
+            "read": {
+              "2": 125,
+              "3": 3
+            },
+            "write": {
+              "2": 121
+            }
+          },
+          "wins": 22
+        },
+        "dma": {
+          "accepted_to_grant": {
+            "1": 489,
+            "2": 16,
+            "3": 63,
+            "5": 57,
+            "6": 3,
+            "7": 54,
+            "8": 6
+          },
+          "channels": {
+            "ar": {
+              "0": 63
+            },
+            "aw": {
+              "0": 111
+            },
+            "b": {
+              "0": 111
+            },
+            "r": {
+              "0": 246
+            },
+            "w": {
+              "0": 177,
+              "1": 257,
+              "2": 8
+            }
+          },
+          "eligible_wait": {
+            "0": 666,
+            "1": 22
+          },
+          "request_to_reply": {
+            "read": {
+              "4": 3,
+              "8": 54,
+              "9": 6
+            },
+            "write": {
+              "16": 2,
+              "17": 20,
+              "6": 2,
+              "8": 73,
+              "9": 14
+            }
+          },
+          "wins": 3
+        },
+        "guards": 2334,
+        "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+        "protocol": {
+          "bypass_beats": {
+            "b": 0,
+            "r": 0
+          },
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "handshake_order": {
+            "aw_first": 22,
+            "together": 89,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 63,
+            "aw": 111,
+            "b": 111,
+            "r": 246,
+            "w": 442
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 2
+          },
+          "peak": {
+            "read": 1,
+            "write": 1
+          },
+          "resets": 1,
+          "responses": {
+            "b": {
+              "00": 110,
+              "01": 0,
+              "10": 1,
+              "11": 0
+            },
+            "r": {
+              "00": 246,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            }
+          },
+          "samples": 9445,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 273
+          }
+        },
+        "scratch": [
+          76,
+          42
+        ]
+      },
+      "observation_faults": {
+        "early_done": "sample 5552 after.done: expected 0, got 1",
+        "feed": "sample 301 before.a_word: expected 1611170688, got 1611170689",
+        "guard": "scan at 0x800045af: expected 0x6f, got 0x6e",
+        "last_mask": "sample 5552 before.wr_strb: expected 7, got 15",
+        "owner": "sample 189 before.grant_dma: expected 0, got 1",
+        "response": "sample 2468 before.d_bresp: expected 2, got 0",
+        "store": "sample 433 before.store_sum: expected 4294932415, got 4294932414",
+        "task": "sample 109 before.base: expected 2147500032, got 2147502080"
+      },
+      "orc": "BootRom.xdl:18:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "phases": 20937,
+      "samples": 9445,
+      "scan": 1024,
+      "source_faults": {
+        "early_done": {
+          "actual": 1,
+          "diagnostic": "ConvDmaSoc.xdl:372:31: E_MISMATCH: sample 2467 phase=after signal=done expected=0 actual=1 inputs={\"inject\":1,\"rst\":0,\"scan\":0,\"scan_addr\":0} in ConvDmaSoc {} (end column 32)",
+          "expected": 0,
+          "file": "ConvDmaSoc.xdl",
+          "line": 372,
+          "phase": "after",
+          "sample": 2467,
+          "sha256": "08e68387849966ffc0b5d643cbe730552639a02170b1d83b0a101b102a124c04",
+          "signal": "done"
+        },
+        "ignore_error": {
+          "actual": 0,
+          "diagnostic": "ConvDmaSoc.xdl:511:32: E_MISMATCH: sample 2467 phase=after signal=d_bresp expected=2 actual=0 inputs={\"inject\":1,\"rst\":0,\"scan\":0,\"scan_addr\":0} in ConvDmaSoc {} (end column 39)",
+          "expected": 2,
+          "file": "ConvDmaSoc.xdl",
+          "line": 340,
+          "phase": "after",
+          "sample": 2467,
+          "sha256": "eecb955a808540717973db1c833e94eb14986dbc10aca8d514f8b48ee234a74a",
+          "signal": "d_bresp"
+        },
+        "read_decode": {
+          "actual": 0,
+          "diagnostic": "ConvDmaSoc.xdl:439:44: E_MISMATCH: sample 64 phase=after signal=cfg_arvalid expected=1 actual=0 inputs={\"inject\":1,\"rst\":0,\"scan\":0,\"scan_addr\":0} in ConvDmaSoc {} (end column 45)",
+          "expected": 1,
+          "file": "ConvDmaSoc.xdl",
+          "line": 186,
+          "phase": "after",
+          "sample": 64,
+          "sha256": "965b9ad3c9a873cbf557ed4f4c4e033e260bd1134c40edf1e381b99f17f64c88",
+          "signal": "cfg_arvalid"
+        },
+        "repeat": {
+          "actual": 2147500096,
+          "diagnostic": "ConvDmaSoc.xdl:502:30: E_MISMATCH: sample 5909 phase=after signal=d_araddr expected=2147502144 actual=2147500096 inputs={\"inject\":1,\"rst\":0,\"scan\":0,\"scan_addr\":0} in ConvDmaSoc {} (end column 36)",
+          "expected": 2147502144,
+          "file": "ConvDmaSoc.xdl",
+          "line": 294,
+          "phase": "after",
+          "sample": 5909,
+          "sha256": "5e580c3e2d05afa0c06b2805dc6d1ae6def81515c265495c825897ccabcca790",
+          "signal": "d_araddr"
+        },
+        "short_scan": {
+          "actual": 1,
+          "diagnostic": "ConvDmaSoc.xdl:390:34: E_MISMATCH: sample 9958 phase=before signal=probe_ram expected=1377691570 actual=1 inputs={\"inject\":1,\"rst\":1,\"scan\":1,\"scan_addr\":512} in ConvDmaSoc {} (end column 39)",
+          "expected": 1377691570,
+          "file": "ConvDmaSoc.xdl",
+          "line": 339,
+          "phase": "before",
+          "sample": 9958,
+          "sha256": "85f9c4b658a03964ec72b8b1436d825dd80ca7a8a4cfc3b10c2533449093ecc9",
+          "signal": "probe_ram"
+        },
+        "tail": {
+          "actual": 15,
+          "diagnostic": "ConvDmaSoc.xdl:497:29: E_MISMATCH: sample 5550 phase=after signal=d_wstrb expected=7 actual=15 inputs={\"inject\":1,\"rst\":0,\"scan\":0,\"scan_addr\":0} in ConvDmaSoc {} (end column 34)",
+          "expected": 7,
+          "file": "ConvDma.xdl",
+          "line": 139,
+          "phase": "after",
+          "sample": 5550,
+          "sha256": "81061635ecdfae7e8bb2e1c1f17054b234d210f1a1bc64d5d3b02cbe5f10354a",
+          "signal": "d_wstrb"
+        },
+        "uart": {
+          "actual": 1,
+          "diagnostic": "ConvDmaSoc.xdl:400:20: E_MISMATCH: sample 5812 phase=after signal=tx expected=0 actual=1 inputs={\"inject\":1,\"rst\":0,\"scan\":0,\"scan_addr\":0} in ConvDmaSoc {} (end column 21)",
+          "expected": 0,
+          "file": "ConvDmaSoc.xdl",
+          "line": 400,
+          "phase": "after",
+          "sample": 5812,
+          "sha256": "00f85a0e794edc5f96de93a4e2bc7925cce1e7123f3972edc3ce413294ee6780",
+          "signal": "tx"
+        }
+      },
+      "uart": [
+        49,
+        50
+      ],
+      "vectors_sha256": "b85a6b54fe1678ce5f154f4749c95ed1c765e3d5b74599622a0297f77c1d47ab"
+    }
+  },
+  "rebuilt": true,
+  "tools": {
+    "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+    "linker": "Ubuntu LLD 21.1.8 (compatible with GNU linkers)",
+    "orc_sha256": "c9cdfa41f0df76487c98db48e78c0f7457457b5f55fe9b1133734b72343c3a82",
+    "xdl": "xdl 0.6.0",
+    "xdl_sha256": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe"
+  },
+  "top": "ConvDmaSoc"
+}
