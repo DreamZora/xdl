@@ -39,7 +39,7 @@ def sources(work, command, design):
     return dict(sources=hashes, netmap_sha256=digest(work / "map.json"), outputs=mapping["outputs"])
 
 
-def path(work, design, events, target, fault):
+def replay(work, design, events, target, fault=None):
     direct = target in ("rtlil", "gates")
     if direct:
         load = f"read_rtlil {FILES[target]}"
@@ -63,6 +63,10 @@ def path(work, design, events, target, fault):
     check_language(work, "v", "mapped")
     bench.replay(work, design, events, raw_file, fault)
     bench.replay(work, design, events, "mapped.v", fault)
+
+
+def path(work, design, events, target, fault):
+    replay(work, design, events, target, fault)
     if fault:
         return {"raw_first": fault, "mapped_first": fault}
     before = json.loads((work / "raw.json").read_text())["modules"]
