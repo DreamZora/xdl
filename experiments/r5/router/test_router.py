@@ -10,7 +10,7 @@ from . import IO, RAM, ROM, VECTORS, first, rows, schedule
 
 class ScriptTests(unittest.TestCase):
     def test_each_observable_channel(self):
-        for fast, count in [(False, 491), (True, 433)]:
+        for fast, count in [(False, 500), (True, 442)]:
             vectors = list(rows(fast))
             self.assertEqual(len(vectors), count)
             events = Counter()
@@ -32,7 +32,7 @@ class ScriptTests(unittest.TestCase):
                                 masks.add(before[prefix+"strb"])
             self.assertEqual(masks, {1, 2, 4, 8, 3, 12, 15})
             # One reset cancels the second error beat, another a pending RAM W.
-            self.assertEqual(events, dict(accepted=135, first=75, last=74,
+            self.assertEqual(events, dict(accepted=138, first=78, last=77,
                                           s0_ar=6, s0_aw=2, s0_w=2,
                                           s1_ar=11, s1_aw=16, s1_w=15,
                                           s2_ar=12, s2_aw=17, s2_w=17))
@@ -58,8 +58,11 @@ class ScriptTests(unittest.TestCase):
             frames = list(schedule(fast))
             data = list(rows(fast))
             rejects = [i for i, slot in enumerate(frames) if slot.phase == "error"]
-            self.assertEqual(len(rejects), 71)
+            self.assertEqual(len(rejects), 74)
             self.assertIn(IO+120, {frames[i].owner.addr for i in rejects})
+            invalid = [frames[i].owner for i in rejects]
+            for limit in (RAM, RAM+1024, IO+4096):
+                self.assertTrue(any(tx.addr < limit < tx.addr+(1 << tx.size) for tx in invalid))
             for index in rejects:
                 for i, ready in [(index, 0), (index+1, 1)]:
                     before = data[i][2]
@@ -87,5 +90,5 @@ class ScriptTests(unittest.TestCase):
                     overlaps += pending * offer
                     pending = offer
                     accepted += offer
-            self.assertEqual((accepted, completed, cancelled, pending), (135, 132, 3, 0))
+            self.assertEqual((accepted, completed, cancelled, pending), (138, 135, 3, 0))
             self.assertEqual(overlaps, 36)

@@ -151,6 +151,9 @@ def schedule(fast):
         yield from frames[:cut]
         yield replace(frames[cut], reset=True)
         yield from group(fast, Access(ROM, 0, prot=2, result=0xABC00000))
+    # Straddle the ROM/RAM boundary, the end of RAM and the 4 KiB IO page.
+    yield from group(fast, Access(ROM+1023, None, 1, 0x40414243),
+                     Access(RAM+1022, None, 2), Access(IO+4095, None, 1))
     yield Slot()
 
 
@@ -193,8 +196,8 @@ def rows(fast):
         yield pins, observe(nxt, pins, fast), observe(frame, pins, fast)
 
 
-VECTORS = ("0e539d6238ff7b4a0ed6a7991902a1df58a0e606a7dc2efdaf37444063734808",
-           "f25465e854a33f47de1be999cb4340c262a58eeeefc2e4b76e110ff7d1274173")
+VECTORS = ("577d60774e1a5b8d229ae49c90b89521091f3dc81efa363cb6d4cf6766f4ea4f",
+           "0a274ce7aea3fb2529c5a40262e2f95ce4acf12e8261c313047f7ed7b1f7021a")
 
 
 def first(fast):
