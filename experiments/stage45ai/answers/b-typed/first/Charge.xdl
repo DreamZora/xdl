@@ -1,0 +1,37 @@
+module Charge[BASE: pos = 7](
+    in clk: clock, in rst: reset, in flush: bit, in valid: bit,
+    in amount: uint[bits(BASE + 1)], in rush: bit, in special: bit, in ticket: uint[5],
+    out done: bit, out billed: uint[bits(BASE + 1) + 1], out tag: uint[5], out priority_seen: bit
+) where BASE >= 4 {
+    const RUSH_SPECIAL = BASE + 1
+    const REGULAR_SPECIAL = BASE - 1
+
+    sync rising(clk) reset high(rst) {
+        reg valid_q: bit = 0
+        reg amount_q: uint[bits(BASE + 1)] = 0
+        reg rush_q: bit = 0
+        reg special_q: bit = 0
+        reg ticket_q: uint[5] = 0
+        reg done_q: bit = 0
+        reg price_q: uint[bits(BASE + 1) + 1] = 0
+        reg tag_q: uint[5] = 0
+        reg priority_q: bit = 0
+
+        let fee: uint[bits(BASE + 1)] = rush_q ? (special_q ? RUSH_SPECIAL : BASE) : (special_q ? REGULAR_SPECIAL : 1)
+        let finish = valid_q & !flush
+
+        next valid_q = valid & !flush
+        next amount_q = amount
+        next rush_q = rush
+        next special_q = special
+        next ticket_q = ticket
+        next done_q = finish
+        next price_q = finish ? (amount_q +& fee) : 0
+        next tag_q = finish ? ticket_q : 0
+        next priority_q = finish & rush_q
+        drive done = done_q
+        drive billed = price_q
+        drive tag = tag_q
+        drive priority_seen = priority_q
+    }
+}

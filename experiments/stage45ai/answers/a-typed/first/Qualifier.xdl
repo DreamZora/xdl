@@ -1,0 +1,24 @@
+module Qualifier[HOLD: pos = 255](
+    in clk: clock, in rst: reset, in en: bit, in raw: bit, in fast: bit,
+    out stable: bit, out changed: bit, out pending: uint[bits(HOLD + 1)]
+) where HOLD >= 4 {
+    const SLOW_HIGH = HOLD + 1
+    const FAST_HIGH = HOLD - 2
+    sync rising(clk) reset high(rst) {
+        reg level_q: bit = 0
+        reg pulse_q: bit = 0
+        reg run_q: uint[bits(HOLD + 1)] = 0
+
+        let limit: uint[bits(HOLD + 1)] = fast ? (raw ? FAST_HIGH : 3) : (raw ? SLOW_HIGH : HOLD)
+        let different = raw != level_q
+        let length = run_q +% 1
+        let accept_now = en & different & (length >= limit)
+
+        next level_q = accept_now ? raw : level_q
+        next pulse_q = accept_now
+        next run_q = !en ? run_q : different & !accept_now ? length : 0
+        drive stable = level_q
+        drive changed = pulse_q
+        drive pending = run_q
+    }
+}
