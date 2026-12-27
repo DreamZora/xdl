@@ -122,12 +122,17 @@ def suite():
     engine = Engine()
     scheduled = []
     offset = None
+    discard = False
     for pre, stimulus in cycles:
         pins = QUIET | stimulus
         if pre["arvalid"] and pins["arready"]:
+            discard = False
             address = pre["araddr"] % STRIDE
             offset = address-0x40+0x100 if address < 0x100 else address+0x100
-        load = int(pre["rready"] and pins["rvalid"] and not pins["rresp"])
+        read = pre["rready"] and pins["rvalid"]
+        if read and pins["rresp"]:
+            discard = True
+        load = int(read and not discard)
         _, _, old = engine.step(dict(rst=pins["rst"], clear=pre["clear"], load=load,
                                      offset=offset or 0, data_in=pins["rdata"], index=0))
         if load:
