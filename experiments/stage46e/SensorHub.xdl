@@ -1,0 +1,38 @@
+import std.crossing as C
+
+// Samples and alarms have independent ordering and independent backpressure.
+module SensorHub(
+    in sensor_clk: clock, in host_clk: clock, in rst_n: reset,
+    in offer: bit @sensor, in sample: uint[12] @sensor,
+    in alarm: bit @sensor, out active: bit @sensor,
+    out ready: bit @sensor, out alarm_ready: bit @sensor,
+    in take: bit @host, in ack: bit @host,
+    out available: bit @host, out reading: uint[12] @host, out pending: bit @host,
+    out total: uint[12] @host, out alarms: uint[8] @host
+) {
+    domain sensor = rising(sensor_clk) reset async_sync low(rst_n)
+    domain host = rising(host_clk) reset async_sync low(rst_n)
+    sync sensor {
+        inst warm = C.XResetReady[N = 3](clk = sensor_clk, rst_n = rst_n)
+        inst log = C.XAsyncFifo[W = 12, D = 4](
+            clk_src = sensor_clk, clk_dst = host_clk, rst_n = rst_n,
+            valid_in = offer & warm.ready, data_in = sample, ready_out = take)
+        inst alerts = C.XEventBridge(
+            clk_src = sensor_clk, clk_dst = host_clk, rst_n = rst_n,
+            valid_in = alarm & warm.ready, ready_out = ack)
+        drive active = warm.ready
+        drive ready = log.ready_in & warm.ready
+        drive alarm_ready = alerts.ready_in & warm.ready
+    }
+    sync host {
+        reg sum: uint[12] = 0
+        reg count: uint[8] = 0
+        next sum = log.valid_out & take ? sum +% log.data_out : sum
+        next count = alerts.valid_out & ack ? count +% 1 : count
+        drive available = log.valid_out
+        drive reading = log.data_out
+        drive pending = alerts.valid_out
+        drive total = sum
+        drive alarms = count
+    }
+}

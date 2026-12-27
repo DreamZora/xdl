@@ -1,0 +1,37 @@
+module SensorHub(
+    in sensor_clk: clock, in host_clk: clock, in rst_n: reset,
+    in offer: bit @sensor, in sample: uint[12] @sensor,
+    in alarm: bit @sensor, out active: bit @sensor,
+    out ready: bit @sensor, out alarm_ready: bit @sensor,
+    in take: bit @host, in ack: bit @host,
+    out available: bit @host, out reading: uint[12] @host, out pending: bit @host,
+    out total: uint[12] @host, out alarms: uint[8] @host
+) {
+    domain sensor = rising(sensor_clk) reset async_sync low(rst_n)
+    domain host = rising(host_clk) reset async_sync low(rst_n)
+    channel log: async_fifo[12, 4] from sensor to host
+    channel alerts: event_bridge from sensor to host
+    sync sensor {
+        reg elapsed: uint[2] = 0
+        let up = elapsed == 3
+        send log(offer & up, sample)
+        send alerts(alarm & up)
+        next elapsed = up ? elapsed : elapsed +% 1
+        drive active = up
+        drive ready = log.ready & up
+        drive alarm_ready = alerts.ready & up
+    }
+    sync host {
+        reg sum: uint[12] = 0
+        reg count: uint[8] = 0
+        accept log(take)
+        accept alerts(ack)
+        next sum = log.valid & take ? sum +% log.data : sum
+        next count = alerts.valid & ack ? count +% 1 : count
+        drive available = log.valid
+        drive reading = log.data
+        drive pending = alerts.valid
+        drive total = sum
+        drive alarms = count
+    }
+}
