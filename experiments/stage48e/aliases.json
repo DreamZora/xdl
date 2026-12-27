@@ -1,0 +1,39 @@
+{
+  "compiler": "ddbbd09c7f1a27ebdd547a9c32876f79f0e2b164fbd78fa74083dddc5476c252",
+  "logic": {
+    "flops": 0,
+    "combinational": 3186,
+    "depth": 42
+  },
+  "timeout_s": 15,
+  "sha256": {
+    "packed": "d32f30d36fad7b245f6cc9c37e19e9f58a1a210040a4f5e493e885d0a10ddaad",
+    "split": "fd9dd1d1fcbd92448c55e3e4ae3adcc331b66d08b0fb0e757fd31b1536a3a9eb"
+  },
+  "measurements": [
+    {
+      "count": 8,
+      "names": "packed",
+      "status": "passed",
+      "seconds": 1.3052
+    },
+    {
+      "count": 8,
+      "names": "split",
+      "status": "passed",
+      "seconds": 0.2451
+    },
+    {
+      "count": 771,
+      "names": "packed",
+      "status": "timeout",
+      "seconds": 15.1899
+    },
+    {
+      "count": 771,
+      "names": "split",
+      "status": "passed",
+      "seconds": 1.9951
+    }
+  ]
+}
