@@ -59,6 +59,12 @@ def costs(record):
         raise ValueError("unexpected cell on path")
 
 
+def check_response(bus, actual):
+    expected = dict(buffered=1, value=32) if bus == "ahb" else dict(buffered=0, value=0)
+    if actual != expected:
+        raise ValueError(f"{bus}: expected {expected} response flops, got {actual}")
+
+
 def check_record(bus, case, target, stimulus_record, record):
     validate(case, target, record)
     costs(record)
@@ -71,11 +77,24 @@ def check_record(bus, case, target, stimulus_record, record):
         if any(stimulus_record[k] != v for k, v in original_inputs.items()) or current != original:
             raise ValueError(f"{name} {target}: different AXI stimulus, export or synthesis")
     else:
+        check_response(bus, record["logic"].get("response"))
         for key in ("boot", "scratch", "interrupts"):
             if original["raw"][key] != record["raw"][key]:
                 raise ValueError(f"{name} {target}: different {key} than AXI")
         if stimulus_record["final_sha256"] != baseline["inputs"][name]["final_sha256"]:
             raise ValueError(f"{name} {target}: different final RAM than AXI")
+
+
+def check_return_delta(projects):
+    """Count all flops too, in case synthesis hid a retained word under a new alias."""
+    for profile in PROFILES:
+        registered = projects.get(f"ahb/{profile}", {})
+        direct = projects.get(f"fast/{profile}", {})
+        for target in registered.keys() & direct.keys():
+            before = registered[target]["mapped"]["flops"]
+            after = direct[target]["mapped"]["flops"]
+            if before - after != 33:
+                raise ValueError(f"{profile} {target}: expected 33 fewer response flops, got {before-after}")
 
 
 def review(report, compiler=None):
@@ -102,6 +121,7 @@ def review(report, compiler=None):
                     if any(result[k] != output[k] for k in ("sha256", "bytes")):
                         raise ValueError(f"{name} {target}: changed export")
             counts[bus] += case.samples
+    check_return_delta(projects)
     exports = len(projects) * len(TARGETS)
     return dict(exports=exports, replays=2*exports, samples=counts,
                 firmware_cycles=2*len(TARGETS)*sum(counts.values()),

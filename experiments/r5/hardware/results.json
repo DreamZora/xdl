@@ -78,7 +78,7 @@
   "projects": {
     "ahb/irq": {
       "gates": {
-        "bytes": 15133213,
+        "bytes": 15132587,
         "logic": {
           "combinational": 19423,
           "depth": 89,
@@ -107,6 +107,10 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
           }
         },
         "mapped": {
@@ -137,10 +141,10 @@
             "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
           }
         },
-        "sha256": "515992b865ef970914f6bb3984078b80b073fd3f76a81dad9e92e5df3471b387"
+        "sha256": "60cd465b6c97e0f1109bfd10b55b1c245b13169b013747de09b05392a38b8e6b"
       },
       "rtlil": {
-        "bytes": 790361,
+        "bytes": 789807,
         "logic": {
           "combinational": 20298,
           "depth": 73,
@@ -169,6 +173,10 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
           }
         },
         "mapped": {
@@ -205,10 +213,10 @@
             "writes": 1
           }
         },
-        "sha256": "f2bc3f9198702eb46cc38125fb7bf1cafec1394a2e8fe1b392c187c813bd7269"
+        "sha256": "c00a3c77a681b8907358cdfbf5b7988372e131cb7ed0cfe5002e8b724f6fcd49"
       },
       "sv": {
-        "bytes": 174726,
+        "bytes": 174716,
         "logic": {
           "combinational": 20334,
           "depth": 76,
@@ -238,6 +246,10 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
           }
         },
         "mapped": {
@@ -274,10 +286,10 @@
             "writes": 1
           }
         },
-        "sha256": "124a9520b9e24cedc190cd435f6d40f7d06200df6ba8539b4a260bcf6c9cb170"
+        "sha256": "f1c7dd834f02992b84643ee4d483b2c25290bc6752c7120f697321c48e8a1028"
       },
       "v": {
-        "bytes": 201804,
+        "bytes": 201794,
         "logic": {
           "combinational": 20334,
           "depth": 76,
@@ -307,6 +319,10 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
           }
         },
         "mapped": {
@@ -343,12 +359,12 @@
             "writes": 1
           }
         },
-        "sha256": "dcf0f9611588a8eedd1e49cdae9c496ff21cf4f6f39f0f633f3d17afe805b67b"
+        "sha256": "25dabb70599d4fab9049f0f41ecabeb27111e8320720b070dd7d2472cb79ebe7"
       }
     },
     "ahb/poll": {
       "gates": {
-        "bytes": 15133213,
+        "bytes": 15132587,
         "logic": {
           "combinational": 19421,
           "depth": 89,
@@ -377,6 +393,10 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
           }
         },
         "mapped": {
@@ -407,10 +427,10 @@
             "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
           }
         },
-        "sha256": "1ee0e67c0857ac57fd41bb624fb75baecf01efad02073c6d0b42b27111a7dac8"
+        "sha256": "41600f8a6eb233e81c8e3f61e2dc0fc0869a2145689f8776d78427de9466790d"
       },
       "rtlil": {
-        "bytes": 790361,
+        "bytes": 789807,
         "logic": {
           "combinational": 20296,
           "depth": 73,
@@ -439,6 +459,10 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
           }
         },
         "mapped": {
@@ -475,10 +499,10 @@
             "writes": 1
           }
         },
-        "sha256": "b1978cd00b3efec89903a2f452d7e1a1d73b9a759530c429469a74f400623d1f"
+        "sha256": "847582550a7af47a79c5d7f09e8f9aa96ae739d80c5318c45a84478b02a452fd"
       },
       "sv": {
-        "bytes": 174737,
+        "bytes": 174727,
         "logic": {
           "combinational": 20332,
           "depth": 76,
@@ -508,6 +532,10 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
           }
         },
         "mapped": {
@@ -544,10 +572,10 @@
             "writes": 1
           }
         },
-        "sha256": "b2a065256bd6c5526d9c51aa627a582714d39899cc60b0ed1deb5032d8171ccc"
+        "sha256": "0c7983dc187f915909d08b1e6359049dcf5f3826bfb58db7a5871595468a5c7d"
       },
       "v": {
-        "bytes": 201815,
+        "bytes": 201805,
         "logic": {
           "combinational": 20332,
           "depth": 76,
@@ -577,6 +605,10 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 1,
+            "value": 32
           }
         },
         "mapped": {
@@ -613,7 +645,7 @@
             "writes": 1
           }
         },
-        "sha256": "9d967b3cb603b83de14799771ec8f053381720eadd837f8983c534e93cbe7613"
+        "sha256": "5bcf94cf7515dd700fc86afde3bb9e61e96bf7d1ebfe2fd7998e9d9eac0de88f"
       }
     },
     "axi/irq": {
@@ -1158,20 +1190,20 @@
     },
     "fast/irq": {
       "gates": {
-        "bytes": 15133213,
+        "bytes": 15132587,
         "logic": {
-          "combinational": 19455,
+          "combinational": 19451,
           "depth": 89,
           "kinds": {
-            "$_AND_": 2136,
+            "$_AND_": 2167,
             "$_DFFE_PP_": 8192,
-            "$_MUX_": 14939,
-            "$_NOT_": 479,
-            "$_OR_": 1448,
+            "$_MUX_": 14907,
+            "$_NOT_": 477,
+            "$_OR_": 1447,
             "$_SDFFE_PP0N_": 131,
             "$_SDFFE_PP0P_": 1769,
             "$_SDFFE_PP1P_": 70,
-            "$_SDFF_PP0_": 173,
+            "$_SDFF_PP0_": 141,
             "$_SDFF_PP1_": 3,
             "$_XOR_": 453,
             "$scopeinfo": 28
@@ -1187,11 +1219,15 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
           }
         },
         "mapped": {
-          "cells": 29793,
-          "flops": 10338
+          "cells": 29757,
+          "flops": 10306
         },
         "raw": {
           "boot": {
@@ -1217,23 +1253,23 @@
             "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
           }
         },
-        "sha256": "7716c1113a0b9a45a2fe74b591b5e63e4cfbab499e042916ac77279a5bd4121e"
+        "sha256": "6adeb0ccb8d6fdf5e855291ca9cdf5b5d4502380b47745b094b03cc9d1d1f17a"
       },
       "rtlil": {
-        "bytes": 790361,
+        "bytes": 789807,
         "logic": {
-          "combinational": 20330,
+          "combinational": 20326,
           "depth": 73,
           "kinds": {
-            "$_AND_": 2771,
+            "$_AND_": 2770,
             "$_DFFE_PP_": 8192,
             "$_MUX_": 15247,
-            "$_NOT_": 604,
-            "$_OR_": 1258,
+            "$_NOT_": 602,
+            "$_OR_": 1257,
             "$_SDFFE_PP0N_": 131,
             "$_SDFFE_PP0P_": 1769,
             "$_SDFFE_PP1P_": 70,
-            "$_SDFF_PP0_": 173,
+            "$_SDFF_PP0_": 141,
             "$_SDFF_PP1_": 3,
             "$_XOR_": 450,
             "$scopeinfo": 28
@@ -1249,11 +1285,15 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
           }
         },
         "mapped": {
-          "cells": 30668,
-          "flops": 10338
+          "cells": 30632,
+          "flops": 10306
         },
         "raw": {
           "boot": {
@@ -1285,24 +1325,24 @@
             "writes": 1
           }
         },
-        "sha256": "f088c0101c209c6fbfd777b9b09681e76c37197156a51ce8e8a0795440d770d0"
+        "sha256": "aff3d42fb61277594f5e597b09c6455d3aa9508dc6334a7135ef0fe0b83e2543"
       },
       "sv": {
-        "bytes": 174726,
+        "bytes": 174716,
         "logic": {
-          "combinational": 20366,
+          "combinational": 20362,
           "depth": 76,
           "kinds": {
-            "$_AND_": 2796,
+            "$_AND_": 2795,
             "$_DFFE_PP_": 8192,
             "$_DFF_P_": 16,
             "$_MUX_": 15219,
-            "$_NOT_": 615,
-            "$_OR_": 1286,
+            "$_NOT_": 613,
+            "$_OR_": 1285,
             "$_SDFFE_PP0N_": 34,
             "$_SDFFE_PP0P_": 1862,
             "$_SDFFE_PP1P_": 70,
-            "$_SDFF_PP0_": 170,
+            "$_SDFF_PP0_": 138,
             "$_SDFF_PP1_": 3,
             "$_XOR_": 450,
             "$scopeinfo": 28
@@ -1318,11 +1358,15 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
           }
         },
         "mapped": {
-          "cells": 30713,
-          "flops": 10347
+          "cells": 30677,
+          "flops": 10315
         },
         "raw": {
           "boot": {
@@ -1354,24 +1398,24 @@
             "writes": 1
           }
         },
-        "sha256": "a259e73fd3711eb28c7103abaf878242c4518c72d9bc99603a3b490393d8c4ce"
+        "sha256": "1dd0749922f7086c0f342e502d556c3513d6d8cc00f2f9a9656082442a8b9b78"
       },
       "v": {
-        "bytes": 201804,
+        "bytes": 201794,
         "logic": {
-          "combinational": 20366,
+          "combinational": 20362,
           "depth": 76,
           "kinds": {
-            "$_AND_": 2796,
+            "$_AND_": 2795,
             "$_DFFE_PP_": 8192,
             "$_DFF_P_": 16,
             "$_MUX_": 15219,
-            "$_NOT_": 615,
-            "$_OR_": 1286,
+            "$_NOT_": 613,
+            "$_OR_": 1285,
             "$_SDFFE_PP0N_": 34,
             "$_SDFFE_PP0P_": 1862,
             "$_SDFFE_PP1P_": 70,
-            "$_SDFF_PP0_": 170,
+            "$_SDFF_PP0_": 138,
             "$_SDFF_PP1_": 3,
             "$_XOR_": 450,
             "$scopeinfo": 28
@@ -1387,11 +1431,15 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
           }
         },
         "mapped": {
-          "cells": 30713,
-          "flops": 10347
+          "cells": 30677,
+          "flops": 10315
         },
         "raw": {
           "boot": {
@@ -1423,25 +1471,25 @@
             "writes": 1
           }
         },
-        "sha256": "e619fa4de8cce62e6128eeb1579bb307b65f1ef06f75f80f1e5e6a63f143564b"
+        "sha256": "9bf4df58fbfe54b75871dbcc60793282365c2e595f635ef9ef28dc36cbc35906"
       }
     },
     "fast/poll": {
       "gates": {
-        "bytes": 15133213,
+        "bytes": 15132587,
         "logic": {
-          "combinational": 19453,
+          "combinational": 19449,
           "depth": 89,
           "kinds": {
-            "$_AND_": 2137,
+            "$_AND_": 2168,
             "$_DFFE_PP_": 8192,
-            "$_MUX_": 14938,
-            "$_NOT_": 478,
-            "$_OR_": 1447,
+            "$_MUX_": 14906,
+            "$_NOT_": 476,
+            "$_OR_": 1446,
             "$_SDFFE_PP0N_": 131,
             "$_SDFFE_PP0P_": 1769,
             "$_SDFFE_PP1P_": 70,
-            "$_SDFF_PP0_": 173,
+            "$_SDFF_PP0_": 141,
             "$_SDFF_PP1_": 3,
             "$_XOR_": 453,
             "$scopeinfo": 28
@@ -1457,11 +1505,15 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
           }
         },
         "mapped": {
-          "cells": 29791,
-          "flops": 10338
+          "cells": 29755,
+          "flops": 10306
         },
         "raw": {
           "boot": {
@@ -1487,23 +1539,23 @@
             "initial_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
           }
         },
-        "sha256": "662b2f21eee3977cdda425342206e742deac81f27f31f664bb6d2d9be3c9ff90"
+        "sha256": "f4901faa77ffb1428ac2235f48ae2bb2f93b82d91c49997fa4e4e6ffa6005115"
       },
       "rtlil": {
-        "bytes": 790361,
+        "bytes": 789807,
         "logic": {
-          "combinational": 20328,
+          "combinational": 20324,
           "depth": 73,
           "kinds": {
-            "$_AND_": 2771,
+            "$_AND_": 2770,
             "$_DFFE_PP_": 8192,
             "$_MUX_": 15246,
-            "$_NOT_": 603,
-            "$_OR_": 1258,
+            "$_NOT_": 601,
+            "$_OR_": 1257,
             "$_SDFFE_PP0N_": 131,
             "$_SDFFE_PP0P_": 1769,
             "$_SDFFE_PP1P_": 70,
-            "$_SDFF_PP0_": 173,
+            "$_SDFF_PP0_": 141,
             "$_SDFF_PP1_": 3,
             "$_XOR_": 450,
             "$scopeinfo": 28
@@ -1519,11 +1571,15 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
           }
         },
         "mapped": {
-          "cells": 30666,
-          "flops": 10338
+          "cells": 30630,
+          "flops": 10306
         },
         "raw": {
           "boot": {
@@ -1555,24 +1611,24 @@
             "writes": 1
           }
         },
-        "sha256": "1803a16eb7496d12da7f8918995f0c606b4853912c8f45ed3cff2ddd4541769d"
+        "sha256": "f6a5c83f3ac81f46a353203b663e1f0c43a31f14f9448f7bc28e887b98423632"
       },
       "sv": {
-        "bytes": 174737,
+        "bytes": 174727,
         "logic": {
-          "combinational": 20364,
+          "combinational": 20360,
           "depth": 76,
           "kinds": {
-            "$_AND_": 2796,
+            "$_AND_": 2795,
             "$_DFFE_PP_": 8192,
             "$_DFF_P_": 16,
             "$_MUX_": 15218,
-            "$_NOT_": 614,
-            "$_OR_": 1286,
+            "$_NOT_": 612,
+            "$_OR_": 1285,
             "$_SDFFE_PP0N_": 34,
             "$_SDFFE_PP0P_": 1862,
             "$_SDFFE_PP1P_": 70,
-            "$_SDFF_PP0_": 170,
+            "$_SDFF_PP0_": 138,
             "$_SDFF_PP1_": 3,
             "$_XOR_": 450,
             "$scopeinfo": 28
@@ -1588,11 +1644,15 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
           }
         },
         "mapped": {
-          "cells": 30711,
-          "flops": 10347
+          "cells": 30675,
+          "flops": 10315
         },
         "raw": {
           "boot": {
@@ -1624,24 +1684,24 @@
             "writes": 1
           }
         },
-        "sha256": "da08e1566e9a7825ccc658820fc72f1dedd942ba6872f2ca53cd9c14f504af18"
+        "sha256": "14537e0220feebf6fe5a21a34afa65189c7fd73abb0bc4285784bd1834e0b8c5"
       },
       "v": {
-        "bytes": 201815,
+        "bytes": 201805,
         "logic": {
-          "combinational": 20364,
+          "combinational": 20360,
           "depth": 76,
           "kinds": {
-            "$_AND_": 2796,
+            "$_AND_": 2795,
             "$_DFFE_PP_": 8192,
             "$_DFF_P_": 16,
             "$_MUX_": 15218,
-            "$_NOT_": 614,
-            "$_OR_": 1286,
+            "$_NOT_": 612,
+            "$_OR_": 1285,
             "$_SDFFE_PP0N_": 34,
             "$_SDFFE_PP0P_": 1862,
             "$_SDFFE_PP1P_": 70,
-            "$_SDFF_PP0_": 170,
+            "$_SDFF_PP0_": 138,
             "$_SDFF_PP1_": 3,
             "$_XOR_": 450,
             "$scopeinfo": 28
@@ -1657,11 +1717,15 @@
               "$_XOR_": 2
             },
             "start": "board.soc.core.cpu.size[1].Q"
+          },
+          "response": {
+            "buffered": 0,
+            "value": 0
           }
         },
         "mapped": {
-          "cells": 30711,
-          "flops": 10347
+          "cells": 30675,
+          "flops": 10315
         },
         "raw": {
           "boot": {
@@ -1693,7 +1757,7 @@
             "writes": 1
           }
         },
-        "sha256": "d32ae011fcbcd3d144bea2524116dd7e8f5b7f8ff076a34115c205e60d2789e2"
+        "sha256": "50724f121eaa465e30244f24fa27eb97d3518ce7e9cc24d8deded247ce1e4a73"
       }
     }
   },

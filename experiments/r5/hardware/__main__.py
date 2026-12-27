@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ...stage7d.measure import digest, version
 from . import BUSES, PROFILES, TARGETS
-from .report import ARCHIVE, review
+from .report import ARCHIVE, check_return_delta, review
 from .runner import verify
 
 
@@ -32,6 +32,7 @@ def run(compiler, names, targets, jobs):
             costs[name][target] = cost
             print(name, target, "raw + mapped PASS", result["mapped"],
                   "depth", result["logic"]["depth"], flush=True)
+    check_return_delta(projects)
     if digest(compiler) != tools["compiler_sha256"]:
         raise ValueError("compiler changed during replay")
     return dict(projects=projects, inputs=vectors, tools=tools), costs

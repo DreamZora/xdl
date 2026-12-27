@@ -3,8 +3,8 @@
 from copy import deepcopy
 import unittest
 
-from .paths import longest
-from .report import costs, review
+from .paths import longest, return_flops
+from .report import check_response, check_return_delta, costs, review
 
 
 class Costs(unittest.TestCase):
@@ -54,3 +54,28 @@ class Costs(unittest.TestCase):
         path["gates"] = {"$_DFF_P_": 2}
         with self.assertRaisesRegex(ValueError, "on path"):
             costs(self.record)
+
+    def test_unneeded_word_survives_without_valid_flag(self):
+        # Prior bypass lowering folded buffered but left all data flops.
+        cells = {i: dict(type="$_DFFE_PP_", connections=dict(Q=[i])) for i in range(1, 34)}
+        nets = {"board.soc.fabric.buffered": dict(bits=["0"]),
+                "board.soc.fabric.value": dict(bits=list(range(1, 33)))}
+        top = dict(cells=cells, netnames=nets)
+        self.assertEqual(return_flops(top), dict(buffered=0, value=32))
+        with self.assertRaisesRegex(ValueError, "fast:.*response flops"):
+            check_response("fast", return_flops(top))
+        nets["board.soc.fabric.buffered"]["bits"] = [33]
+        check_response("ahb", return_flops(top))
+        nets.clear()
+        check_response("fast", return_flops(top))
+        with self.assertRaisesRegex(ValueError, "ahb:.*response flops"):
+            check_response("ahb", return_flops(top))
+
+    def test_hidden_return_register(self):
+        # A removed name alone does not show that data registers disappeared.
+        reg, direct = dict(flops=10348), dict(flops=10347)
+        projects = {"ahb/poll": {"v": dict(mapped=reg)}, "fast/poll": {"v": dict(mapped=direct)}}
+        with self.assertRaisesRegex(ValueError, "33 fewer"):
+            check_return_delta(projects)
+        direct["flops"] -= 32
+        check_return_delta(projects)

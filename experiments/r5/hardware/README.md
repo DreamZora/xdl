@@ -51,9 +51,9 @@ python3 -m experiments.r5.hardware --check target/r5-hw.json --compiler target/r
 | AHB 寄存 | SV、V | 20,332 | 10,348 | 76 |
 | AHB 寄存 | RTLIL | 20,296 | 10,339 | 73 |
 | AHB 寄存 | gates | 19,421 | 10,339 | 89 |
-| AHB 直通 | SV、V | 20,364 | 10,347 | 76 |
-| AHB 直通 | RTLIL | 20,328 | 10,338 | 73 |
-| AHB 直通 | gates | 19,453 | 10,338 | 89 |
+| AHB 直通 | SV、V | 20,360 | 10,315 | 76 |
+| AHB 直通 | RTLIL | 20,324 | 10,306 | 73 |
+| AHB 直通 | gates | 19,449 | 10,306 | 89 |
 
 全部记录的最长路径从 `board.soc.core.cpu.size[1].Q` 到同层的桥控制。AXI 终点是 `bridge.rejected.D`。AHB 两版均为双 RTL 的 `bridge.held.D` 或两种直出的 `bridge.phase[1].D`。这解释了响应直通后整机最长级数可以保持不变。
 
@@ -65,5 +65,19 @@ python3 -m experiments.r5.hardware.probe --compiler target/release/xdl --jobs 3
 
 [对照脚本](probe.py)使用同一轮询工程，核验实际导出摘要，在原 Verilog、字级 RTLIL 和 Verilog 关闭状态机优化三种条件下重新综合。按触发器 Q 的位号核对具名状态，附加的 `-nofsm` 只查结构。
 
-- 默认 Verilog 综合时，APB 桥和核的 `phase` 各占 4、8 位，AHB 主桥的 `phase` 另占 4 位。关闭状态机优化后分别变为 2、3、2 位，解释了 AXI 多 7 个、AHB 多 9 个触发器的差异。关闭后总触发器数和最长级数均与字级 RTLIL 一致。
-- [叶端响应直通](../../../examples/ahb/AhbFabric.xdl.in)使 `buffered` 的一个触发器消失。但 `board.soc.fabric.value` 的 32 位仍在，组合门还增加了 32 个。直通时 `bypass` 等于 `success`，使 `success & !writing & !bypass` 在已知输入下恒假。当前综合流程仍保留这组状态。估算收益时须检查生成电路，不能直接扣去一个数据字的存储。
+默认 Verilog 综合时，APB 桥和核的 `phase` 各占 4、8 位，AHB 主桥的 `phase` 另占 4 位。关闭状态机优化后分别变为 2、3、2 位，解释了 AXI 多 7 个、AHB 多 9 个触发器的差异。关闭后总触发器数和最长级数均与字级 RTLIL 一致。
+
+### 回归案例　直通仍保留一个数据字
+
+旧设计见 `ae05e9e` 的 [AhbFabric 模板](../../../examples/ahb/AhbFabric.xdl.in)和 `fc1472b` 的[整机生成器](../generate.py)。原始结果归档在 `c422924`，结构对照见 `03e44ca`。可用以下命令取回首版证据。
+
+```sh
+git show ae05e9e:examples/ahb/AhbFabric.xdl.in
+git show c422924:experiments/r5/hardware/results.json > target/r5-before.json
+```
+
+旧设计直通时 `bypass` 等于 `success`，因此 `success & !writing & !bypass` 在已知输入下恒假。但相同的 `synth -flatten -noabc` 只消除了 `buffered` 这一位，`board.soc.fabric.value` 的 32 位仍在。旧版直通比寄存返回少 1 个触发器，多 32 个组合门。
+
+`5d774c1` 在生成时显式选择寄存返回的使能常量。重新检查 24 份输出，全部配置的输入、沿前沿后预期、提交次数、PENDING 读值、完整 ROM 和最终 RAM 一致。两种固件及四种格式均验证了直通的响应数据和标志完全消失。AXI 的 8 份产物摘要全部不变，AHB 的 16 份产物摘要随源码改变。寄存返回的单元数不变，直通比旧直通少 32 个触发器和 4 个组合门，各配置的最长级数均不变。与同版寄存返回相比，直通少 33 个触发器、多 28 个组合门。
+
+回归检查既沿具名信号追踪触发器 Q 端，又检查直通总触发器数比寄存返回恰好少 33 个，以防更名或别名掩盖残留状态。离线反例覆盖标志消失但数据字仍在的旧故障。

@@ -10,8 +10,8 @@ from ...stage8b.system_hw.report import emit
 from ...stage8b.system_hw.structure import TOP
 from ...syntax.verify_rtl import run
 from . import BUSES, prepare
-from .paths import longest
-from .report import ARCHIVE
+from .paths import longest, return_flops
+from .report import ARCHIVE, check_response
 
 
 def probe(compiler, report, bus, mode):
@@ -40,9 +40,11 @@ def probe(compiler, report, bus, mode):
     depth = sum(longest(top)["gates"].values())
     if mode != "nofsm" and (count, depth) != (original["mapped"]["flops"], original["logic"]["depth"]):
         raise ValueError(f"{bus} {target}: changed synthesis result")
+    response = return_flops(top) if bus != "axi" else {}
+    if response:
+        check_response(bus, response)
     return dict(flops=count, depth=depth, apb=state("bridge.phase"), cpu=state("soc.core.cpu.phase"),
-                manager=state("soc.core.bridge.phase"), buffered=state("soc.fabric.buffered"),
-                value=state("soc.fabric.value"))
+                manager=state("soc.core.bridge.phase"), **response)
 
 
 def main():

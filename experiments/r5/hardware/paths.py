@@ -48,3 +48,13 @@ def longest(top):
 
     (_, first, kinds), last = max((path(b), label) for b, label in ends)
     return dict(start=first, end=last, gates=dict(Counter(kinds)))
+
+
+def return_flops(top):
+    """Follow the public response registers through aliases to actual Q pins."""
+    outputs = {b for c in top["cells"].values() if "DFF" in c["type"] for b in c["connections"]["Q"]}
+    result = {}
+    for name in ("buffered", "value"):
+        net = top["netnames"].get("board.soc.fabric." + name)
+        result[name] = len(outputs.intersection(net["bits"])) if net else 0
+    return result
