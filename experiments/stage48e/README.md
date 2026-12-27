@@ -25,3 +25,16 @@ python3 -m experiments.stage48e.aliases --compiler target/words/release/xdl
 ```
 
 加 `--quick` 省去综合和外部回放，另加 `--json target/words.json` 保存本次数据。每个特化都在独立目录使用同一组相对文件名，直接模块按源码编译，两个工程经逻辑名导入。对比时只允许更换可执行程序的 SHA-256。独立的别名实验默认每次 vvp 限时 15 秒，用 `--timeout 300` 可延长，不能把超时计作通过。见[报告](../../docs/stage-48e.md)。
+
+## 保留全距离合法性时能否缩小网络
+
+以下命令接前述两份构建。首项在副本中改写两个模块，分别保留原判断和把完整距离拆成高位、低位判断。只在合法时采用缩窄的移动结果。第二项检查原库与改写是否对所有已知输入等价。第三项通过四态硬件回放比较每一条输出，并对照全部已知补全。
+
+```sh
+python3 -m experiments.stage48e.narrow --compiler target/words/release/xdl \
+  --orc target/wordjit/release/xdl --compare
+python3 -m experiments.stage48e.proof --compiler target/words/release/xdl --compare
+python3 -m experiments.stage48e.four --compiler target/words/release/xdl --compare
+```
+
+改写生成器与证明均从实际标准库读取源码。保存的 [SAT 证据](proof.json)和[资源数据](narrow.json)按 SV 文件摘要配对。复查[四态反例](four.json)时，输入顺序按 data_in、amount 或 offset、若有 replacement，输出顺序为 valid、left 或 extracted、right 或 updated。每个字段以最高位在前书写。
