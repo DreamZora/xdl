@@ -1,15 +1,36 @@
-//! Parse one module without evaluating constants, signal widths or clock domains.
+//! Index declarations and parse modules without evaluating constants, widths or clocks.
 
 use crate::{ir::ResetMode, Span};
 
 mod lexer;
 mod parser;
-pub use parser::{module_name, parse, parse_timing};
+pub use parser::{header, module_name, parse, parse_timing};
 
 #[derive(Debug, Clone)]
 pub struct Name {
     pub text: String,
     pub at: Span,
+}
+
+/// A module index stops at the declaration name. Library files contain only members.
+#[derive(Debug, Clone)]
+pub enum Header {
+    Module { name: Name, imports: Vec<Import> },
+    Library { name: Name, members: Vec<Member> },
+}
+
+#[derive(Debug, Clone)]
+pub struct Import {
+    pub name: Name,
+    /// Unquoted path with a span covering the original quoted token.
+    pub path: Name,
+}
+
+#[derive(Debug, Clone)]
+pub struct Member {
+    pub name: Name,
+    pub path: Name,
+    pub public: bool,
 }
 
 #[derive(Debug)]

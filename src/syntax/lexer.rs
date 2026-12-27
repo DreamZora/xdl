@@ -75,18 +75,27 @@ impl Token<'_> {
 }
 
 pub(super) fn lex(source: &str) -> Vec<Token<'_>> {
-    lex_prefix::<{ usize::MAX }>(source)
+    lex_until(source, |_| false)
 }
 
-// The project index only needs the first two tokens of each source.
-pub(super) fn lex_prefix<const LIMIT: usize>(source: &str) -> Vec<Token<'_>> {
+/// Stop at the module name, even with comments between header tokens.
+/// A library has no separate body, so its whole declaration must be checked.
+pub(super) fn lex_header(source: &str) -> Vec<Token<'_>> {
+    lex_until(source, |tokens| match tokens[0].text {
+        "library" => false,
+        "import" => tokens.len() >= 2 && tokens[tokens.len() - 2].text == "module",
+        _ => tokens.len() == 2,
+    })
+}
+
+fn lex_until(source: &str, stop_after: impl Fn(&[Token<'_>]) -> bool) -> Vec<Token<'_>> {
     let mut tokens = vec![];
     let mut end = Span {
         line: 1,
         column: 1,
         end_column: 1,
     };
-    for (row, line) in source.split('\n').enumerate() {
+    'lines: for (row, line) in source.split('\n').enumerate() {
         let mut chars = line.char_indices().peekable();
         let mut column = 1;
         while let Some((start, ch)) = chars.next() {
@@ -102,7 +111,14 @@ pub(super) fn lex_prefix<const LIMIT: usize>(source: &str) -> Vec<Token<'_>> {
             // Keep adjacent digits, decimal points and units together. The
             // parser decides whether this position requires a bare integer.
             let number = ch.is_ascii_digit();
-            if number || ch.is_ascii_alphabetic() || ch == '_' {
+            if ch == '"' {
+                // Paths admit spaces and Unicode, but never escapes or newlines.
+                for (_, c) in chars.by_ref() {
+                    if c == '"' {
+                        break;
+                    }
+                }
+            } else if number || ch.is_ascii_alphabetic() || ch == '_' {
                 while chars
                     .next_if(|(_, c)| {
                         c.is_ascii_alphanumeric() || *c == '_' || (number && *c == '.')
@@ -125,8 +141,9 @@ pub(super) fn lex_prefix<const LIMIT: usize>(source: &str) -> Vec<Token<'_>> {
             };
             tokens.push(Token { text, at });
             column = end_column;
-            if tokens.len() == LIMIT {
-                break;
+            if stop_after(&tokens) {
+                end = Span { column, ..at };
+                break 'lines;
             }
         }
         end = Span {
@@ -134,9 +151,6 @@ pub(super) fn lex_prefix<const LIMIT: usize>(source: &str) -> Vec<Token<'_>> {
             column,
             end_column: column,
         };
-        if tokens.len() == LIMIT {
-            break;
-        }
     }
     tokens.push(Token { text: "", at: end });
     tokens

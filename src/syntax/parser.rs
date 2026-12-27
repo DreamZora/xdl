@@ -1,22 +1,16 @@
 mod channels;
+mod header;
+pub use header::{header, module_name};
 mod memory;
 mod timing;
 pub use timing::parse_timing;
 
-use super::lexer::{lex, lex_prefix, Token};
+use super::lexer::{lex, Token};
 use super::{
     Binding, Block, Domain, Expr, ExprKind, Instance, Latch, Module, Name, Port, Reg, Reset,
     ResetMode, Timing, Type,
 };
 use crate::{Error, Result, Span};
-
-/// Only index the declaration name. Unreachable library bodies may be incomplete.
-pub fn module_name(source: &str) -> Result<Name> {
-    let tokens = lex_prefix::<2>(source);
-    let mut p = Parser::new(&tokens);
-    p.need("module")?;
-    p.name()
-}
 
 pub fn parse(source: &str) -> Result<Module> {
     let tokens = lex(source);
@@ -116,8 +110,7 @@ impl<'a> Parser<'a> {
     }
 
     fn module(&mut self) -> Result<Module> {
-        self.need("module")?;
-        let name = self.name()?;
+        let (name, _) = self.module_header()?;
         let mut params = vec![];
         if self.eat("[") {
             loop {
