@@ -9,8 +9,13 @@ import tempfile
 
 from .frontend import compile_source
 from .ir import width as bit_width
+from .names import sv_id
 from .suite import VARIANTS, cases
 from .verify_rtl import ROOT, run, target_option, write_dut, yosys_read
+
+
+# Even a child module may be called tb. XDL source names cannot contain '$'.
+BENCH_TOP = "xdl$tb"
 
 
 def packed(ports, values):
@@ -25,9 +30,9 @@ def packed(ports, values):
     return "".join(bits)
 
 
-def run_tb(work, target="sv", *, simulation_timeout=30):
+def run_tb(work, target="sv", *, top="tb", simulation_timeout=30):
     # The independent testbench may use SystemVerilog with either DUT language.
-    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "sim", f"dut.{target}", "tb.sv")
+    run(work, "iverilog", "-g2012", "-s", top, "-o", "sim", f"dut.{target}", "tb.sv")
     trace = run(work, "vvp", "sim", timeout=simulation_timeout)
     if "PASS" not in trace.splitlines():
         raise RuntimeError(f"testbench stopped before checking all vectors\n{trace}")
@@ -59,46 +64,49 @@ def simulate(work, design, vectors, target="sv", *, simulation_timeout=30):
             raise ValueError("inconsistent sample format")
         rows.append(packed(inputs, sample[0]) + "".join(packed(outputs, v) for v in sample[1:]))
     (work / "vectors.bin").write_text("\n".join(rows) + "\n")
-    lines = ["module tb;", "integer i;"]
-    groups = [("logic", ports, ""), ("wire", outputs, ""), ("logic", outputs, "expected_")]
+    lines = [f"module {BENCH_TOP};", "integer i;"]
+    # Bind escaped public identifiers to a private signal family for each role.
+    groups = [("logic", ports, "port"), ("wire", outputs, "port"), ("logic", outputs, "expected")]
     if before:
-        groups.append(("logic", outputs, "before_"))
-    for kind, ports, prefix in groups:
-        for name, width in ports.items():
-            lines.append(f"{kind} [{width-1}:0] {prefix}{name};")
-    bindings = ", ".join(f".{name}({name})" for name in design.inputs | outputs)
-    signals = ", ".join(prefix + name for _, ports, prefix in groups
-                        if prefix for name in ports)
-    stimulus = ", ".join(inputs)
+        groups.append(("logic", outputs, "before"))
+    for kind, fields, role in groups:
+        for name, width in fields.items():
+            lines.append(f"{kind} [{width-1}:0] {role}${name};")
+    bindings = ", ".join(f".{sv_id(name)}(port${name})" for name in ports | outputs)
+    stimulus = [f"port${name}" for name in inputs]
+    signals = [f"{role}${name}" for _, fields, role in groups if role != "port" for name in fields]
+    columns = ", ".join(stimulus + signals)
     lines.extend([
-        f"{design.name} dut({bindings});",
+        f"{sv_id(design.name)} dut({bindings});",
         f"logic [{len(rows[0])-1}:0] samples [0:{len(rows)-1}];",
         "initial begin",
         '$readmemb("vectors.bin", samples);',
-        f"{clock} = {idle};" if clock else "",
+        f"port${clock} = {idle};" if clock else "",
         f"for (i = 0; i < {len(rows)}; i = i + 1) begin",
-        f"{{{stimulus}, {signals}}} = samples[i]; #1;",
+        f"{{{columns}}} = samples[i]; #1;",
     ])
 
-    def compare(prefix):
+    def compare(role):
+        fmt = "%b" if stimulus else "-"
+        args = ", {" + ", ".join(stimulus) + "}" if stimulus else ""
         for name in outputs:
             lines.append(
-                f'if ({name} !== {prefix}{name}) $fatal(1, '
-                f'"sample %0d: {name}=%b {prefix}{name}=%b inputs=%b", '
-                f'i+1, {name}, {prefix}{name}, {{{stimulus}}});'
+                f'if (port${name} !== {role}${name}) $fatal(1, '
+                f'"sample %0d: {name}=%b {role}_{name}=%b inputs={fmt}", '
+                f'i+1, port${name}, {role}${name}{args});'
             )
 
     if before:
         lines.append("if (i > 0) begin")  # No defined state until the first reset.
-        compare("before_")
+        compare("before")
         lines.append("end")
     if clock:
-        lines.append(f"{clock} = {1 - idle}; #1;")
-    compare("expected_")
-    lines.extend([f"{clock} = {idle}; #1;" if clock else "", "end", '$display("PASS");',
+        lines.append(f"port${clock} = {1 - idle}; #1;")
+    compare("expected")
+    lines.extend([f"port${clock} = {idle}; #1;" if clock else "", "end", '$display("PASS");',
                   "$finish;", "end", "endmodule"])
     (work / "tb.sv").write_text("\n".join(lines) + "\n")
-    run_tb(work, target, simulation_timeout=simulation_timeout)
+    run_tb(work, target, top=BENCH_TOP, simulation_timeout=simulation_timeout)
 
 
 def synthesize(work, name, target="sv"):

@@ -53,7 +53,8 @@ def synthesize(work, target, div):
     check_ports(hierarchy_json[TOP], DESIGN.inputs, OUTPUTS)
     cells = json.loads((work / "mapped.json").read_text())["modules"][TOP]["cells"].values()
     # Reuse the exact same testbench, including full before/after pin checks.
-    run(work, "iverilog", "-g2012", "-s", "tb", "-o", "mapped", "mapped.v", "tb.sv")
+    run(work, "iverilog", "-g2012", "-s", check.BENCH_TOP, "-o", "mapped",
+        "mapped.v", "tb.sv")
     if "PASS" not in run(work, "vvp", "mapped").splitlines():
         raise ValueError("post-synthesis replay did not complete")
     return dict(cells=len(cells), dffs=sum("DFF" in c["type"] for c in cells))

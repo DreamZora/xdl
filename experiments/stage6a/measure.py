@@ -33,7 +33,7 @@ def prepare(binary, case):
 
 def check_rtl(work, case, fault):
     try:
-        check.run_tb(work)
+        check.run_tb(work, top=check.BENCH_TOP)
     except ToolFailure as exc:
         if not fault or exc.tool != "vvp" or exc.code != 1:
             raise
