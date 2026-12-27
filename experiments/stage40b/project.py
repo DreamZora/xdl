@@ -43,7 +43,7 @@ def group(radix):
     return lag, probe
 
 
-def generate(directory, radix):
+def generate(directory, radix, *, full=False):
     lag, probe = group(radix)
     top = (HERE/"Dispatch.xdl").read_text()
     for old, new in (("L: pos = 2", f"L: pos = {lag}"),
@@ -59,9 +59,9 @@ def generate(directory, radix):
     manifest.write_text(HEADER.format(lag=lag))
     rows = schedule()
     expected, _ = reference(rows, lag)
-    # Short latency check, including all single bits and the first two-bit transitions.
+    # Default to the short check. The full trace also exercises stalls, cancellation and drain.
     with (directory/"events.jsonl").open("w") as events:
-        for i, (_, pins) in enumerate(rows[:72]):
+        for i, (_, pins) in enumerate(rows if full else rows[:72]):
             for clk in (0, 1):
                 record = dict(inputs=dict(pins, clk=clk), expect=expected[2*i+clk])
                 print(json.dumps(record, separators=(",", ":")), file=events)
@@ -77,8 +77,8 @@ def check_failure(manifest, compiler, code, *, repin=False):
     raise ValueError(f"missing {code}")
 
 
-def verify(directory, radix, compiler):
-    manifest = generate(directory, radix)
+def verify(directory, radix, compiler, *, full=False):
+    manifest = generate(directory, radix, full=full)
     normal = build(manifest, compiler, events=True, write_lock=True)
     lock = directory/"xdl.lock"
     locked = digest(lock)
@@ -88,7 +88,7 @@ def verify(directory, radix, compiler):
     require(graph["definitions"]["Dispatch"]["parameters"] == {"L": lag} and
             graph["definitions"]["Probe$W$65"]["source"] == "probe/Probe.xdl", "unbound selector")
     result = normal.report["units"]["@root"]["traces"]["latency"]
-    require(result["checked"] == 144, result)
+    require(result["checked"] == (8792 if full else 144), result)
 
     # Corrupt a private copy only. A failed rebuild must never replace the working lock.
     with TemporaryDirectory() as tmp:
@@ -110,6 +110,8 @@ def verify(directory, radix, compiler):
         probe.write_bytes((directory/"probe/Probe.xdl").read_bytes())
         restored = build(local, compiler, events=True, locked=True)
         require(restored.artifacts == normal.artifacts, "restore changed the design")
+        require(restored.report["units"]["@root"]["traces"]["latency"] == result,
+                "restore changed the checked trace")
     return dict(radix=radix, latency=lag, checked=result["checked"], wrong_lag=wrong.code,
                 stale=stale.code, repin=str(relock), lock=locked)
 
@@ -119,8 +121,9 @@ def main():
     parser.add_argument("--radix", choices=RADICES, required=True)
     parser.add_argument("--out", type=Path, required=True, help="new directory")
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--full", action="store_true", help="include all 4,396 cycles")
     args = parser.parse_args()
-    print(json.dumps(verify(args.out, args.radix, args.compiler), ensure_ascii=False))
+    print(json.dumps(verify(args.out, args.radix, args.compiler, full=args.full), ensure_ascii=False))
 
 
 if __name__ == "__main__":

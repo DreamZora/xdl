@@ -41,3 +41,5 @@ python3 -m experiments.stage40b.proof "$(head -1 "$log")" --compare
 - 两种延迟分别从原始状态重放、注错、恢复确认。保留直接绕过生成器的原始失败。此项不修改编译器、清单格式或内核端口。
 
 [绑定与反例实现](project.py)见 `aa87ea6`。运行 `python3 -m experiments.stage40b.project --radix 8x9 --out target/dispatch2`，三拍选择 `--radix 8` 并另用空缺路径。只对临时副本换错参数与文件。新目录包含可用 `python3 -m xdl_tools project target/dispatch2/xdl.toml --compiler target/release/xdl --events --locked` 再查的带锁工程。
+
+保留默认短测。加 `--full` 另建工程，在写锁和恢复后检查完整 8,792 个事件，包含停顿、取消、复位和排空。[带锁命令归档](locked.json)仅省略两套工程的签名正文，保留其摘要。离线测试从独立预期重算完整事件报告摘要。

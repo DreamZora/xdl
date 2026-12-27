@@ -1,9 +1,10 @@
 import json
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import digest, resolve
+from xdl_tools.project import digest, encoded, resolve
 
 from . import BURST, EMPTY, HERE, reference, schedule
 from .project import generate
@@ -74,3 +75,19 @@ class Transactions(unittest.TestCase):
                 self.assertEqual([e["expect"] for e in events], expected[:144])
                 with self.assertRaises(FileExistsError):
                     generate(directory, radix)
+
+    def test_locked_project_can_replay_through_the_last_drain(self):
+        records = json.loads((HERE/"locked.json").read_bytes())
+        with TemporaryDirectory() as scratch:
+            for lag, radix in ((2, "8x9"), (3, "8")):
+                project = resolve(generate(Path(scratch)/radix, radix, full=True))
+                expected, _ = self.cases[lag]
+                events = [json.loads(line) for line in project.tests["latency"].read_text().splitlines()]
+                self.assertEqual(len(events), 8792)
+                self.assertEqual([e["inputs"] for e in events],
+                                 [dict(pins, clk=c) for _, pins in self.rows for c in (0, 1)])
+                self.assertEqual([e["expect"] for e in events], expected)
+                rows = [dict(event=i, after=value) for i, value in enumerate(expected, 1)]
+                end = dict(engine="interpreter", checked=8792, events=8792, status="ok")
+                trace = records[radix]["units"]["@root"]["traces"]["latency"]
+                self.assertEqual(trace, dict(end, sha256=sha256(encoded(rows + [end])).hexdigest()))

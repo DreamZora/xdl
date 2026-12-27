@@ -15,13 +15,13 @@
 
 ## 生成绑定后的工程
 
-使用[工程生成入口](../experiments/stage40b/project.py)只选一次归约方案。以下命令分别生成到两个新目录。依赖核心保持原文，外层通过现有 `where` 将参数固定到同一个推导值，主体原样保留。`xdl.toml` 的 `[params]` 写入同一值，`xdl.lock` 绑定独立核心包。每套工程附 72 拍、144 个事件的短测，包括零、全一、所有单置位和双置位序列开头。完整四格式回放使用原始可选参数的模板，生成后的工程另验上述前缀。
+使用[工程生成入口](../experiments/stage40b/project.py)只选一次归约方案。以下命令分别生成到两个新目录。依赖核心保持原文，外层通过现有 `where` 将参数固定到同一个推导值，主体原样保留。`xdl.toml` 的 `[params]` 写入同一值，`xdl.lock` 绑定独立核心包。每套工程默认附 72 拍、144 个事件的短测，包括零、全一、所有单置位和双置位序列开头。加 `--full` 可生成完整 4,396 拍。完整四格式回放使用原始可选参数的模板。生成工程另用解释器在写锁、带锁读取和注错恢复后核对短测和全部 8,792 个事件。见[带锁结果摘要](../experiments/stage40b/locked.json)。两种长度的激励得到相同的硬件产物，测试覆盖率需另查事件数和轨迹摘要。
 
 ```sh
 mkdir -p target
 base=$(mktemp -d target/dispatch.XXXXXXXX)
-python3 -m experiments.stage40b.project --radix 8x9 --out "$base/two"
-python3 -m experiments.stage40b.project --radix 8 --out "$base/three"
+python3 -m experiments.stage40b.project --radix 8x9 --full --out "$base/two"
+python3 -m experiments.stage40b.project --radix 8 --full --out "$base/three"
 python3 -m xdl_tools project "$base/two/xdl.toml" --compiler target/release/xdl --events --locked
 python3 -m xdl_tools project "$base/three/xdl.toml" --compiler target/release/xdl --events --locked
 ```
