@@ -4,6 +4,8 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
+**[第 20 至 28 阶段本地候选](docs/stage-28.md)** 已接入逻辑导入、[工作区与依赖锁](docs/logical-project.md)、[离线 Git 源码](docs/stage-20e.md)、[双域时序检查](docs/stage-24.md)、[形式反例回放](docs/stage-25.md)和[编辑诊断](docs/stage-27.md)。默认解释器在[同一预算下运行了 99 套整机](docs/stage-23.md)。[处理器](docs/stage-26-cpu.md)、[加速器](docs/stage-26-npu.md)与[信号和视频](docs/stage-26-dsp.md)各自记录了工程验证的范围。仍为 0.6.0 本地试用版。
+
 **第 12 至 18 阶段本地验收**覆盖了[24 条工程反馈](docs/feedback-results.md)、[七个试用库模块](stdlib/README.md)、[五个迁移工程](docs/stage-17.md)和[第二轮性能测试](docs/stage-16.md)。默认 Rust 二进制不依赖 Python 或 LLVM。[局部类型](docs/stage-12c.md)仅在单独试验构建中可用。[本地打包及限制](docs/stage-18.md)列出已测平台、旧故障包兼容范围与未完成的外部验收。
 
 **[用名字导入自己的库](docs/logical-libraries.md)**。用 `export` 和 `private` 声明成员。调用方写 `import common.math as M`，用 `M.Sum` 实例化。库的位置由命令行或[工程清单](docs/logical-project.md)指定。用户库和[六组试用库](stdlib/std/README.md)共用这套规则，也支持[相对路径](docs/source-libraries.md)。[示例与运行方法](docs/import-usage.md)覆盖组合逻辑、状态和同名模块。
