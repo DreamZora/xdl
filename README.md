@@ -4,6 +4,14 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
+[路线图与验收边界](docs/roadmap.md)汇总各阶段进度。可以从三份工程入手。
+
+| 工程 | 已验证的内容 |
+| --- | --- |
+| [双时钟 RISC-V MCU](docs/stage-r8.md) | 启动、看门狗恢复、缓存、DMA、中断和 UART。[ECP5 布线](docs/stage-r8-board.md)已复核，实板待设备就绪 |
+| [卷积加速器 SoC](docs/stage-n4b.md) | 裸机固件连续执行两个任务，覆盖轮询、中断、错误重试与全量扫描。[规模测试](docs/stage-n4b-scale.md)区分原生整机与分拆回放 |
+| [NVDLA 直接卷积](docs/stage-n5.md) | 十处 XDL 实现接回原始 nv_small 工程，核对一个真实负载的地址、部分和、输出与完成。其余逻辑继续使用上游实现 |
+
 本仓库使用 Git SHA-256。早期记录中的 SHA-1 提交可按前缀查[迁移对照表](docs/commit-map.tsv)。表中 382 个提交依历史顺序排列，文档和复测命令已采用新编号。
 
 ## Rust 快速开始
@@ -68,11 +76,11 @@ EOF
 
 [目标包](docs/stage-9a.md)、[可换原语](docs/stage-9b.md)、[三工艺角 STA](docs/stage-10.md)和 [iCE40 UART 布线](docs/stage-11.md)提供独立的工程入口。各例标明已核实时钟、覆盖缺项和物理验证范围。
 
-[语言反馈清单](docs/language-feedback.md)跟踪 F01～F20。[新增六项](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。按[九类电路与两轮试验](docs/circuit-validation.md)检验普适性，[N3 复核](docs/language-feedback.md#n3-的复核结果)记录数值边界、银行复制、停顿和跨帧漏检。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
+[语言反馈清单](docs/language-feedback.md)跟踪 F01～F20。[新增六项](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。按[九类电路与四轮验证](docs/circuit-validation.md)检验普适性，[N3 复核](docs/language-feedback.md#n3-的复核结果)记录数值边界、银行复制、停顿和跨帧漏检。[第三轮](docs/stage-round3.md)保留独立迁移的失败与反例。[第四轮](docs/stage-round4.md)已完成 12 份 AI 首稿，尚缺独立真人样本。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
 
 - [RV32I 与总线](docs/rv32-plan.md)用 PicoRV32 和 Sail 对照。[Core32](examples/rv32/Core32.xdl) 已验证 38 种正常提交指令和 ECALL、EBREAK 两种外部停止行为，可[复测汇编、裸机 C 和随机程序](experiments/rv32/isa/README.md)。[XDL-SoC 计划](docs/rv32-plan.md#分步交付)覆盖机器态、外设、AHB-Lite 换总线、流水、AXI4 DMA、缓存和板级验证。
 - [CoreAxi](examples/axi_lite/CoreAxi.xdl) 用 AXI4-Lite 访问行为 RAM 和 MMIO。另可通过[九拍示例](experiments/axi_lite/README.md#从仓库根复测)观察 XDL 桥与从设备直连后的读清零与响应阻塞。
-- [TPU 与卷积](docs/npu-plan.md)已逐拍核对 [tiny-tpu 计算顶层](examples/tiny_tpu/TinyTpu.xdl)。后续由 RV32 固件驱动分块卷积和 DMA，另用 NVDLA 的直接卷积路径检验更大规模的设计。
+- [TPU 与卷积](docs/npu-plan.md)已逐拍核对 [tiny-tpu 计算顶层](examples/tiny_tpu/TinyTpu.xdl)。RV32 固件驱动[分块卷积](docs/stage-n4a.md)及 [DMA](docs/stage-n4b.md)，另用 NVDLA 的直接卷积路径检验更大规模的设计。
 
 [首个可用版本的系统验收](docs/roadmap.md#首个可用版本的系统验收)要求完整 MCU、带 DMA 的 TPU/NPU SoC 和多时钟 FPGA 实例。另按[大型工程规模计划](docs/scale-plan.md)分别检验编译、仿真、导出、时序和连续编辑成本。
 
@@ -87,7 +95,7 @@ EOF
 | 换器件和工艺如何分析 | 已采纳[器件与工具扩展、四级时序分析](docs/target-extensions.md)，附 [SG13G2 三个工艺角实测](experiments/sta_probe/ihp/README.md) |
 | 怎样接入厂商原语与自研 IP | 已采纳[自动推断、抽象原语与厂商直连](docs/primitives.md)，附 [iCE40 复位优先级实验](experiments/primitive_probe/README.md) |
 
-[时序与器件扩展路线](docs/architecture.md#时序与器件扩展路线)列出了各步验收条件。接口预算、器件分析和原语包仍待接入。
+[时序与器件扩展路线](docs/architecture.md#时序与器件扩展路线)列出了各步验收条件。[实测表](docs/timing.md#现在能验证什么)区分 Rust 内置的单沿预算、目标包、OpenSTA 工程验证与 FPGA 布线。XDC 只核验了脚本参数，仍需 Vivado 验证实际生效范围。
 
 [分频 Blink](examples/blink/next.xdl) 的核心如下。每拍所有寄存器都读取同一份旧状态，`tick` 是使能条件。
 
@@ -248,4 +256,4 @@ python3 -m experiments.syntax.measure
 | 类似语言、已有工具和踩坑记录 | [相近项目](docs/related-projects.md) · [Chisel 与 SpinalHDL 的教训](docs/hdl-lessons.md) |
 | 代理协作与编译器路线 | [工程方法](docs/ai-engineering.md) · [后端评估](docs/compiler-evaluation.md) · [协作指引](AGENTS.md) |
 
-当前 XDL 编译链覆盖原型与通用单元。STA 和原语实验独立运行，完整目标映射、实现后物理时序、四态本机仿真和跨进程缓存仍待验证或实现。
+器件映射和 STA 用外部工程入口。已测的实现后路径见[UART](docs/stage-11.md)与[双域 MCU](docs/stage-r8-board.md)。跨域和板级 I/O 未签核。完整四态本机仿真与跨进程缓存仍待验证或实现。
