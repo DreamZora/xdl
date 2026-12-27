@@ -54,13 +54,20 @@ def design(key, root, linker):
     return case, info
 
 
+def replacement(key, variant, name):
+    if variant in ("shared", "factored") and name == "Alu32":
+        name = "Shared"
+    elif variant == "factored" and name == "Lane32":
+        name = "Factored"
+    return HERE / key / (name + ".xdl")
+
+
 def prepare(work, compiler, key, variant, faulty=False):
     work.mkdir()
     command = runner.project(work, compiler, SPEC[key])
     if variant != "explicit":
         for name in LEAVES[key]:
-            source = "Shared" if variant == "shared" and name == "Alu32" else name
-            copyfile(HERE / key / (source + ".xdl"), work / (name + ".xdl"))
+            copyfile(replacement(key, variant, name), work / (name + ".xdl"))
     if faulty:
         if key == "cpu":
             file = "Alu32.xdl"

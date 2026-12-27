@@ -9,9 +9,9 @@ from xdl_tools.editor.syntax import TOKEN
 from ..stage8a.tracking import FORMATS
 from ..syntax.verify_rtl import ROOT
 from .baseline import EXPRESSIONS
-from .models import FAULTS, HERE, LEAVES, SPEC, digest, prepare
+from .models import FAULTS, HERE, LEAVES, SPEC, digest, prepare, replacement
 
-VARIANTS = {"cpu": ("explicit", "direct", "shared"), "dsp": ("explicit", "direct")}
+VARIANTS = {"cpu": ("explicit", "direct", "shared", "factored"), "dsp": ("explicit", "direct")}
 
 
 def require(condition, message):
@@ -30,8 +30,7 @@ def source(key, variant):
     for stem in LEAVES[key]:
         file = stem + ".xdl"
         if variant != "explicit":
-            new = "Shared.xdl" if variant == "shared" and stem == "Alu32" else file
-            sources[file] = HERE / key / new
+            sources[file] = replacement(key, variant, stem)
         tokens = Counter()
         lines = 0
         for line in sources[file].read_text().splitlines():
