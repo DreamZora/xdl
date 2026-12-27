@@ -1,0 +1,17 @@
+// Never write the scratch word. Select X on requested input bits.
+module Probe[W: pos = 4, N: pos = 2](
+    in clk: clock, in rst: bit, in store: bit, in bits_in: uint[W], in holes: uint[W],
+    out observed: uint[W], out low_bits: uint[N], out saturated: uint[N], out clipped: bit
+) {
+    sync rising(clk) reset high(rst) {
+        ram scratch: uint[W] depth 1
+        port untouched = read_now(scratch, 0)
+        let mixed = bits_in | (untouched & holes)
+        inst clipper = XNarrow[W = W, N = N](data_in = mixed)
+        write scratch(0, bits_in, store)
+        drive observed = mixed
+        drive low_bits = clipper.low_bits
+        drive saturated = clipper.saturated
+        drive clipped = clipper.clipped
+    }
+}

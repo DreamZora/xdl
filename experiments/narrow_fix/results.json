@@ -1,0 +1,580 @@
+{
+  "cases": {
+    "XNarrow_W10_N8": {
+      "after": {
+        "gates": {
+          "combinational": 16,
+          "depth": 5,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 16,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 16,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 16,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "before": {
+        "gates": {
+          "combinational": 16,
+          "depth": 5,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 16,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 16,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 16,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "events": "ba7cafb16843e023d1bb6f8c66fe2026dabb27218dee53a240bfb10b49e86137",
+      "expected": "d0c8005ff8faa902adea22f9c612c3fc604207225251c3944ff577dc1674e594",
+      "inputs": "869551d0b03b83c77319c39dfe78af9725e7b09527372be914b8d4927e645b4f",
+      "known": 1024,
+      "levels": 280,
+      "vectors": "9ba308fb7879a39ad348a9f513778f325eecbbcaace309908348f2ced1684bec"
+    },
+    "XNarrow_W129_N128": {
+      "after": {
+        "gates": {
+          "combinational": 130,
+          "depth": 2,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "E_TARGET",
+        "rtlil": {
+          "combinational": 130,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 130,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 130,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "before": {
+        "gates": {
+          "combinational": 133,
+          "depth": 4,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "E_TARGET",
+        "rtlil": {
+          "combinational": 133,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 133,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 133,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "events": "4a1a854df8a75ff1377400c098e2c70f3b326be298227f6bed7bc62c38fec72a",
+      "expected": "b3b8cfe8d662a9903862096f3a0eea8d1fb17833564fb0db3cd3862c63383a43",
+      "inputs": "7c4695b10af5cc29bae21dc688c90507b4e176da40faea7f1774b77eba36b8ab",
+      "known": 139,
+      "levels": 518,
+      "vectors": "113e81da06b5a9da1e4da37a168acbf16bac3743f749fdfb7f932d2d93cac51b"
+    },
+    "XNarrow_W13_N7": {
+      "after": {
+        "gates": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "before": {
+        "gates": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "events": "bfad331a66ebfee00ed37cc6fd129309934cf3266675514a5083402c90be0ef2",
+      "expected": "0cb6c043a94103a7e3fa74907a8c097f1c1b520a0d29bbacb92b47b7912ab28e",
+      "inputs": "dfa2677203a63232a6cfee8905592f1fee72b15902fa7c9daa526109283de21d",
+      "known": 138,
+      "levels": 286,
+      "vectors": "901f7d92fe526d514a120f4c00f820ed2db237c109e5789f929caa7e12828b85"
+    },
+    "XNarrow_W26_N8": {
+      "after": {
+        "gates": {
+          "combinational": 64,
+          "depth": 8,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 64,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 64,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 64,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "before": {
+        "gates": {
+          "combinational": 64,
+          "depth": 8,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 64,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 64,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 64,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "events": "90944732147638b817db1f3ae84c49160f8c5b58796b2cfe7318d83238225948",
+      "expected": "334feb978c0722993834de38f14bf538bc465514be44e4f132c2c287c833ec1a",
+      "inputs": "97a076079df877231899a647ee36141443f662da9d5d69157543b0eade126a6b",
+      "known": 139,
+      "levels": 312,
+      "vectors": "c6259238b7da2d8d7375728293043c3fc4fa75b260c58e36dce1b705b0c560d2"
+    },
+    "XNarrow_W3_N2": {
+      "after": {
+        "gates": {
+          "combinational": 4,
+          "depth": 2,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 4,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 4,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 4,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "before": {
+        "gates": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "events": "370715822a5cdf113e254b950ef76205153dba5b8b2c519db204f09e56469785",
+      "expected": "1c9415355cc860b5fbf62076054a70a725fa08912e59814dad78d49c3c28f6f2",
+      "inputs": "788e74e4665cc0bdecca9030ea3da9655ba7e7d4a0486fc6aeea4fc37e138b78",
+      "known": 8,
+      "levels": 64,
+      "vectors": "a6f2d3a551668582b49e5d0e65ab07f830d3d1e6ca4c66ae0b8d0e715283fa01"
+    },
+    "XNarrow_W4_N2": {
+      "after": {
+        "gates": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "before": {
+        "gates": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 10,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "events": "0ffee4a1f4dc59f10c87909784b1421b95c19c07aac6ed5deb8ecb89ce171cb2",
+      "expected": "995b04ff465f420685e8668ec94a685e5f7d911c20d066e99de62563b1036dd0",
+      "inputs": "2a75e635b105b9ed2523d38d0b0a16021e1dcabe764d39f2a8169cfee590c6fa",
+      "known": 16,
+      "levels": 256,
+      "vectors": "f803c19265aeeb4c49c14569da9005029d00125b8b84611b912e89dc21f2de4d"
+    },
+    "XNarrow_W5_N4": {
+      "after": {
+        "gates": {
+          "combinational": 6,
+          "depth": 2,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 6,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 6,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 6,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "before": {
+        "gates": {
+          "combinational": 9,
+          "depth": 4,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 9,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 9,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 9,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "events": "71e7f9c047ca3bfe4e6fc14111c193065ebe2915ad4874841a10a67f840ef901",
+      "expected": "a71206426eff0530177daca756f6177fdf850ff4d152ed71a2a3cc553c44498f",
+      "inputs": "5e6ef66fb8e5cfe29b9813b84192b2a08dcb9980c2404b104e5f8d0ff62f50f6",
+      "known": 32,
+      "levels": 1024,
+      "vectors": "0c70550704ea9af5195ab7ff9a3a928a75650230fc053013e6b3e1b4e5d9feb7"
+    },
+    "XNarrow_W65_N64": {
+      "after": {
+        "gates": {
+          "combinational": 66,
+          "depth": 2,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 66,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 66,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 66,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "before": {
+        "gates": {
+          "combinational": 69,
+          "depth": 4,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 69,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 69,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 69,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "events": "50050316d95e2c3086c67bc361e37ab249887bf52aab1e021dd510c162a5ec5c",
+      "expected": "308a972eaf733866761d8216d3215737300f5bc5f9ef440a79959983656efc63",
+      "inputs": "8f303fa59c0f8a776efe5cd465b94530c0f411d541c442227001e5e51a6e5a12",
+      "known": 139,
+      "levels": 390,
+      "vectors": "9fafb594dd6b1fc8f11729b936e433ee890230e65a2eb70c89d95423907c48ed"
+    },
+    "XNarrow_W7_N3": {
+      "after": {
+        "gates": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "before": {
+        "gates": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "events": "c7442be96a716d39cc0159edf02ffda1da8aa0753b355d163ba69b012bd2ad5d",
+      "expected": "c539d3ca38909ca07f2eafdc8e34bc252d0ebecbf095fe76c94612455d518d70",
+      "inputs": "a813cd4bc85d3a728b141dc9443b08ff9cb849026506cbbe8aacff837930feda",
+      "known": 128,
+      "levels": 2189,
+      "vectors": "be41dc5b8cd6eab32d7c761c401ebf3c4cd4e1f00caa8e69b5fa5ad30a1ab537"
+    },
+    "XNarrow_W9_N8": {
+      "after": {
+        "gates": {
+          "combinational": 10,
+          "depth": 2,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 10,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 10,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 10,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "before": {
+        "gates": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 0
+        },
+        "interpreter": "passed",
+        "orc": "passed",
+        "rtlil": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "events": "9e55c8a826d1a92ab08118e2df51cb066a7a61c0002e7e0588570213fc7710fb",
+      "expected": "306e8073fec2e15954f4aeb87e47c0b3d6eb80584be00ceb9b26c6a2cc7a13e3",
+      "inputs": "48603de687e260c010eade00f04331916640026c7e15730b051c26da988b54bf",
+      "known": 512,
+      "levels": 19685,
+      "vectors": "1469d06a54eb224a55f80b66e94fd64ec4a97626e93f5bbfcd33660e9fefa582"
+    }
+  },
+  "rejected": {
+    "adjacent": "x",
+    "clipped": "1",
+    "input": "0x10"
+  },
+  "sources": {
+    "after": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+    "before": "4bb9f00767e8c02cad17b9d01c48e8ee036b7a49e515796284539f0c89499a8a",
+    "probe": "a9acdd7bcac2cb1e8e702809cd380fcce8020a1a0b10c000194cbd0c425ce835"
+  },
+  "tools": {
+    "compiler": "e35db8f04960c0ca832c385a8aaf99c1ac75fd022a65008aa45ea4e27f2fa93a",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "orc": "e2af6284534f234ac4a7085014313ab82c941963dd1289bf74148a7f013e4c9e",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
