@@ -11,10 +11,12 @@
 
 用 V1 交错比较原版与候选。10 ns 与 100 MHz 等价编辑必须重新绑定，常驻版重建 0 份硬件。插入故障后撤回，核对与独立冷进程相同的诊断、完整报告和上次成功快照。检查、拒绝、恢复与完整报告分别计量。冷进程计启动，暖进程保留最近成功构建。记录保存到响应解码的时间、独立复核完整报告的时间、Linux 进程内存高水位和程序摘要。编辑 101 对，昂贵报告至少 7 对，附逐轮样本和 P50/P95。同机交错重复原版估计噪声。全程沿用 3 GiB 地址空间限制。
 
+先按[隔离构建](../experiments/stage18/README.md#隔离构建)准备 `old` 和 `exe`。
+
 ~~~sh
 cargo test --locked --test timing_scale --test timing_hierarchy
 cargo test --locked --release --test expansion_limits timing_sites_names_and_constraints -- --ignored
-python3 -m experiments.timing_scale --baseline target/next/baseline --compiler target/release/xdl --quick --json target/timing-scale.json
+python3 -m experiments.timing_scale --baseline "$old" --compiler "$exe" --quick --json target/timing-scale.json
 ~~~
 
 完整测量去掉 `--quick`，需 Linux 和 Python 3.10+。
