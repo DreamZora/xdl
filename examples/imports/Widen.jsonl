@@ -1,0 +1,4 @@
+{"inputs":{"sample_in":0},"expect":{"sample_out":0}}
+{"inputs":{"sample_in":127},"expect":{"sample_out":127}}
+{"inputs":{"sample_in":128},"expect":{"sample_out":65408}}
+{"inputs":{"sample_in":255},"expect":{"sample_out":65535}}

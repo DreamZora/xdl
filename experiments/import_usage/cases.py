@@ -122,7 +122,9 @@ class Case:
 
     @property
     def declarations(self):
-        files = {EXAMPLES / "alerts.xdl", TRIAL}
+        files = {TRIAL}
+        if self.name in ("AlarmPanel", "AudioMeter"):
+            files.add(EXAMPLES / "alerts.xdl")
         if self.name == "AudioMeter":
             files.add(EXAMPLES / "samples.xdl")
         return files
@@ -156,7 +158,17 @@ def meter(w, n):
     return Case("AudioMeter", dict(W=w, N=n), graph, n+4, interface(ports, list(audio(w, n))), 10)
 
 
+def widen():
+    kind = "Trial$$XExtend$W$8$E$8"
+    vectors = [(dict(sample_in=x), dict(sample_out=(x if x < 128 else x - 256) % 65536))
+               for x in (0, 127, 128, 255)]
+    design = SimpleNamespace(name="Widen", inputs=dict(sample_in=8), outputs=dict(sample_out=16),
+                             domains={}, latch=None, vectors=vectors)
+    return Case("Widen", {}, {"Widen": dict(ext=kind), kind: {}}, 0, design, 4)
+
+
 def plans():
+    yield widen(), False
     for default in (panel(4), meter(10, 8)):
         yield default, False
         yield default, True
