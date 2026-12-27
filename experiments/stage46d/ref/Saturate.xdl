@@ -1,0 +1,17 @@
+import std.numeric as Q
+
+// Reference composition using the previous library only.
+module Saturate[W: pos = 8](
+    in a: uint[W], in b: uint[W],
+    out sum_s: uint[W], out difference_s: uint[W],
+    out add_overflow: bit, out sub_overflow: bit
+) where W >= 2 {
+    inst x = Q.XExtend[W = W, E = 1](data_in = a)
+    inst y = Q.XExtend[W = W, E = 1](data_in = b)
+    inst plus = Q.XNarrow[W = W + 1, N = W](data_in = x.sign_ext +% y.sign_ext)
+    inst minus = Q.XNarrow[W = W + 1, N = W](data_in = x.sign_ext -% y.sign_ext)
+    drive sum_s = plus.saturated
+    drive difference_s = minus.saturated
+    drive add_overflow = plus.clipped
+    drive sub_overflow = minus.clipped
+}

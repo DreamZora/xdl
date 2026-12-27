@@ -63,6 +63,12 @@ def cases():
         yield arithmetic_case(w)
     for w, n in ((1, 1), (3, 3), (8, 2), (17, 9), (64, 64)):
         yield shift_case(w, n)
+    outputs = dict(sum_s=8, difference_s=8, add_overflow=1, sub_overflow=1)
+    rows = []
+    for a, b in product(range(256), (0, 1, 127, 128, 255)):
+        expected = arithmetic(8, a, b, 0)
+        rows.append((dict(a=a, b=b), {key: expected[key] for key in outputs}))
+    yield Case("Saturate", dict(W=8), dict(a=8, b=8), outputs, rows)
     yield Case("Alu32", {}, dict(a=32, b=32, op=4), dict(y=32), list(alu_vectors()))
     rows, _ = fft.suite()
     yield Case("Fft4", {}, dict(clk=1, **fft.INPUTS), fft.OUTPUTS, rows, 134)

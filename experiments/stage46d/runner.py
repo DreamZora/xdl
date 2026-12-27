@@ -1,0 +1,139 @@
+"""Audit mapped sources and replay the same oracle on all emitted formats."""
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from ..baselines.runner import check_fault
+from ..rtl_map.audit import require
+from ..stage5.runner import edit
+from ..stage6a.oracle import _check, _samples, vectors_text
+from ..stage7a.runner import invoke, success
+from ..stage7d.measure import digest
+from ..stage22.hardware import FORMATS, replay
+from ..stage22.project import refusal
+from ..syntax.verify_rtl import ROOT
+from . import arithmetic_case
+
+
+HERE = Path("experiments/stage46d")
+LIB = Path("stdlib/std")
+MATH = ("XAddCarry", "XSubBorrow", "XMagnitude", "XSignedOrder", "XShiftBy", "XShift")
+FFT = Path("examples/fft")
+# Each change is made in an isolated source tree. The pin values are unsigned encodings.
+FAULTS = {
+    "wrap": ("Arithmetic_W8", LIB/"XAddCarry.xdl", "over ? (sign ? low_limit : high_limit) : wrapped",
+             "wrapped", (1, "after", "sum_s", 127, 254)),
+    "borrow": ("Arithmetic_W1", LIB/"XSubBorrow.xdl", "drive borrow_out = !", "drive borrow_out = ",
+               (1, "after", "borrow", 0, 1)),
+    "order": ("Arithmetic_W3", LIB/"XSignedOrder.xdl", "drive less = lt", "drive less = a < b",
+              (9, "after", "less", 0, 1)),
+    "magnitude": ("Arithmetic_W4", LIB/"XMagnitude.xdl", "drive magnitude = sign ?", "drive magnitude = !sign ?",
+                  (33, "after", "magnitude", 1, 15)),
+    "fill": ("Shifts_W3_N3", LIB/"XShiftBy.xdl", "arithmetic & bit_at", "!arithmetic & bit_at",
+             (33, "after", "fixed_right", 0, 7)),
+    "mask": ("Shifts_W64_N64", LIB/"XShift.xdl", "drive left = bit_at(sel, 6)", "drive left = 0",
+             (385, "after", "left", 0, 1)),
+    "logical": ("Alu32", HERE/"Alu32.xdl", "arithmetic = arith", "arithmetic = 0",
+                (350, "after", "y", 4294967295, 2147483647)),
+    "fft": ("Fft4", HERE/"Butterfly8.xdl", "add_lane.signed_sat", "add_lane.sum",
+            (6, "after", "spectrum", 0x7F7F, 0xFCFC)),
+}
+
+
+def prepare(work, exe, case, variant):
+    explicit = variant == "explicit"
+    folder = HERE
+    if case.name == "Fft4":
+        folder = FFT
+    elif explicit:
+        folder = HERE/"ref" if case.name == "Saturate" else Path("examples/rv32")
+    top = folder/(case.name+".xdl")
+    cmd = [exe, str(top)]
+    paths = [top]
+    if case.name == "Fft4":
+        for child in ([FFT/"Butterfly8.xdl", FFT/"Narrow8.xdl"] if explicit else [HERE/"Butterfly8.xdl"]):
+            paths.append(child)
+            cmd += ["--lib", str(child)]
+    if (case.name == "Fft4" and not explicit) or (case.name == "Saturate" and explicit):
+        cmd += ["--library", f"std.numeric={LIB}/numeric.xdl"]
+        paths += [LIB/"numeric.xdl", LIB/"XRoundEven.xdl",
+                  LIB.parent/"trial/XNarrow.xdl", LIB.parent/"trial/XExtend.xdl"]
+    if not explicit:
+        cmd += ["--library", f"std.math={LIB}/math.xdl"]
+        paths += [LIB/(name+".xdl") for name in ("math", *MATH)]
+    for path in paths:
+        (work/path).parent.mkdir(parents=True, exist_ok=True)
+        (work/path).write_bytes((ROOT/path).read_bytes())
+    for key, value in case.params.items():
+        cmd += ["-P", f"{key}={value}"]
+    (work/"pins.jsonl").write_text(vectors_text(case))
+    if variant in FAULTS:
+        key, name, old, new, fault = FAULTS[variant]
+        require(key == case.key, "wrong fault input")
+        (work/name).write_text(edit((work/name).read_text(), old, new))
+    return cmd, {str(p): digest(work/p) for p in paths}
+
+
+def simulate(work, cmd, case, engine, fault=None):
+    result = invoke(work, cmd, "--sim", "pins.jsonl", "--engine", engine, "--batch-size", "67")
+    if fault:
+        check_fault(result, cmd, case, fault)
+        return "detected"
+    rows = success(result).splitlines()
+    n = len(case.vectors)
+    require(len(rows) == n+1, "incomplete pin trace")
+    _samples(case, rows[:-1])
+    _check(rows[-1], dict(status="ok", engine=engine, samples=n, checked=n), "completion")
+    return "passed"
+
+
+def run(exe, orc, case, variant, quick):
+    with TemporaryDirectory(prefix="xdl-math-") as tmp:
+        work = Path(tmp)
+        cmd, files = prepare(work, exe, case, variant)
+        fault = FAULTS[variant][-1] if variant in FAULTS else None
+        engines = dict(interpreter=simulate(work, cmd, case, "interpreter", fault))
+        if orc:
+            engines["orc"] = simulate(work, [orc, *cmd[1:]], case, "orc", fault)
+        meta = json.loads(success(invoke(work, cmd, "--emit", "netmap")))
+        require(meta["sources"] == files, "input list or hash mismatch")
+        graph = {name: {k: v["definition"] for k, v in node["instances"].items()}
+                 for name, node in meta["definitions"].items()}
+        used = {node["module"].removeprefix("std$math$$") for node in meta["definitions"].values()
+                if node["module"].startswith("std$math$$")}
+        required = dict(Arithmetic=set(MATH[:4]), Shifts=set(MATH[4:]),
+                        Saturate={"XAddCarry", "XSubBorrow"},
+                        Alu32={"XAddCarry", "XSubBorrow", "XShift", "XSignedOrder"},
+                        Fft4={"XAddCarry", "XSubBorrow"})
+        require(used == (set() if variant == "explicit" else required[case.name]), "missing arithmetic")
+        costs = {}
+        if not quick:
+            for target in FORMATS:
+                text = success(invoke(work, cmd, "--emit", target))
+                require(sha256(text.encode()).hexdigest() == meta["outputs"][target]["sha256"],
+                        "inconsistent export")
+                costs[target] = replay(work, case, graph, target, text, fault, case.state_bits)
+        return dict(samples=len(case.vectors), vectors=digest(work/"pins.jsonl"), engines=engines,
+                    graph=sorted(graph), cost=costs, first=list(fault) if fault else None,
+                    outputs={key: item["sha256"] for key, item in meta["outputs"].items()})
+
+
+def boundaries(exe, orc):
+    with TemporaryDirectory(prefix="xdl-math-bad-") as tmp:
+        work = Path(tmp)
+        case = arithmetic_case(127)
+        cmd, _ = prepare(work, exe, case, "library")
+        errors = {"unbound": refusal(work, cmd[:2], "E_IMPORT", "std.math"),
+                  "zero": refusal(work, [*cmd[:-1], "W=0"], "E_PARAM", "positive W")}
+        simulate(work, cmd, case, "interpreter")
+        if orc:
+            errors["orc"] = refusal(work, [orc, *cmd[1:], "--sim", "pins.jsonl", "--engine", "orc"],
+                                    "E_TARGET", "129 bits")
+        shift = HERE/"Shifts.xdl"
+        (work/shift).write_bytes((ROOT/shift).read_bytes())
+        base = [exe, str(shift), *cmd[2:4], "-P"]
+        for param, detail in [("W=65", "W <= 64 failed"), ("N=9", "N <= W failed")]:
+            errors[param] = refusal(work, [*base, param], "E_CONSTRAINT", detail)
+        errors["N=0"] = refusal(work, [*base, "N=0"], "E_PARAM", "positive N")
+        return errors

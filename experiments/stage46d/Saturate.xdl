@@ -1,0 +1,14 @@
+import std.math as M
+
+module Saturate[W: pos = 8](
+    in a: uint[W], in b: uint[W],
+    out sum_s: uint[W], out difference_s: uint[W],
+    out add_overflow: bit, out sub_overflow: bit
+) where W >= 2 {
+    inst plus = M.XAddCarry[W = W](a = a, b = b, carry_in = 0)
+    inst minus = M.XSubBorrow[W = W](a = a, b = b, borrow_in = 0)
+    drive sum_s = plus.signed_sat
+    drive difference_s = minus.signed_sat
+    drive add_overflow = plus.overflow
+    drive sub_overflow = minus.overflow
+}
