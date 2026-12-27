@@ -13,7 +13,7 @@ impl Parser<'_> {
             let read_only = self.take().text == "rom";
             let name = self.name()?;
             self.need(":")?;
-            let ty = self.data_type()?;
+            let ty = self.ty(false)?;
             self.need("depth")?;
             let depth = self.expr()?;
             let image = if self.eat("init") {

@@ -261,13 +261,7 @@ impl<'a> Parser<'a> {
         }
         let name = self.binding_name(true)?;
         self.need(":")?;
-        let ty = if input && self.eat("clock") {
-            Type::Clock
-        } else if input && self.eat("reset") {
-            Type::Reset
-        } else {
-            self.data_type()?
-        };
+        let ty = self.ty(input)?;
         let domain = self.annotations(&name, &ty, timing)?;
         Ok(Port {
             name,
@@ -277,11 +271,24 @@ impl<'a> Parser<'a> {
         })
     }
 
-    fn data_type(&mut self) -> Result<Type> {
+    fn ty(&mut self, allow_control: bool) -> Result<Type> {
+        if allow_control && self.eat("clock") {
+            return Ok(Type::Clock);
+        }
+        if allow_control && self.eat("reset") {
+            return Ok(Type::Reset);
+        }
         if self.eat("bit") {
             return Ok(Type::Bit);
         }
-        self.need("uint")?;
+        if !self.eat("uint") {
+            let choices = if allow_control {
+                "clock, reset, bit or uint[width]"
+            } else {
+                "bit or uint[width]"
+            };
+            return Err(self.expected("E_SYNTAX", choices));
+        }
         self.need("[")?;
         let width = self.expr()?;
         self.need("]")?;
@@ -350,7 +357,7 @@ impl<'a> Parser<'a> {
             }
             let name = self.binding_name(false)?;
             self.need(":")?;
-            let ty = self.data_type()?;
+            let ty = self.ty(false)?;
             let init = if self.eat("=") {
                 Some(self.expr()?)
             } else {
@@ -414,7 +421,7 @@ impl<'a> Parser<'a> {
             let name = self.binding_name(false)?;
             #[cfg(feature = "experimental-local-types")]
             if keyword.text == "let" && self.eat(":") {
-                let ty = self.data_type()?;
+                let ty = self.ty(false)?;
                 self.need("=")?;
                 bindings.push(Binding::TypedLet(name, ty, self.expr()?));
                 continue;

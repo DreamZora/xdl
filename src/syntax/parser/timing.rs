@@ -84,7 +84,19 @@ impl Parser<'_> {
                     self.name()?
                 });
             } else {
-                return Err(self.expected("E_TIMING_ATTRIBUTE", "period(duration)"));
+                return Err(match ty {
+                    Type::Clock => self.expected("E_TIMING_ATTRIBUTE", "period(duration)"),
+                    Type::Reset => Error::new(
+                        tag.at,
+                        "E_TIMING_ATTRIBUTE",
+                        format!("reset input {} cannot have an annotation", port.text),
+                    ),
+                    Type::Bit | Type::Uint(_) => Error::new(
+                        tag.at,
+                        "E_TIMING_ATTRIBUTE",
+                        format!("{} already has a domain annotation", port.text),
+                    ),
+                });
             }
         }
         Ok(domain)
