@@ -9,6 +9,7 @@ profile-replay = []
 llvm-orc = []
 experimental-local-types = []
 experimental-ram-forwarding = []
+experimental-rtlil-forwarding = []
 
 [dependencies]
 num-bigint = "0.4"

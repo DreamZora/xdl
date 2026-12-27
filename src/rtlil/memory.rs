@@ -106,19 +106,44 @@ impl Writer<'_> {
             self.connect(q, &value.text);
             return;
         }
+        let enable = &nodes[read.enable.expect("synchronous read enable")];
         if let (ReadMode::New, Some(bus)) = (read.mode, write) {
             // The addresses can match while the mask changes just part of
             // the word. Preserve uninitialized bits outside the write lanes.
             let same = self.binary(at, Bin::Eq, ra, bus.address);
-            let keep = self.port_op(at, Op::Not(0), &[&bus.enables], mem.width);
-            let old = self.binary(at, Bin::And, &value, &keep);
-            let new = self.binary(at, Bin::And, bus.data, &bus.enables);
-            let merged = self.binary(at, Bin::Or, &old, &new);
-            value = self.mux(at, &same, &merged, &value);
+            if cfg!(feature = "experimental-rtlil-forwarding") && !self.gates {
+                // Give the memory one registered consumer. The original hold
+                // mux must stay OUTSIDE the merge: with X on re, selecting
+                // each operand separately can lose a known result bit.
+                let mut sample = |role: &str, input: &Sig, origin: Span| {
+                    let reg = Sig::named(&format!("xdl${}$ram${role}", mem.name), input.width);
+                    self.wire(&reg, origin, "", false);
+                    self.flop(origin, clk, &reg, input, &BigUint::ZERO);
+                    reg
+                };
+                let word = sample("old_q", &value, at);
+                let hit = sample("same_q", &same, at);
+                let data = sample("data_q", bus.data, bus.at);
+                let lanes = sample("lanes_q", &bus.enables, bus.at);
+                let previous = sample("previous_q", q, at);
+                let re = sample("re_q", enable, at);
+                let merged = self.merge_word(at, &hit, &word, &data, &lanes);
+                let result = self.mux(at, &re, &merged, &previous);
+                self.connect(q, &result.text);
+                return;
+            }
+            value = self.merge_word(at, &same, &value, bus.data, &bus.enables);
         }
-        let enable = &nodes[read.enable.expect("synchronous read enable")];
         let data = self.mux(at, enable, &value, q);
         self.flop(at, clk, q, &data, &BigUint::ZERO);
+    }
+
+    fn merge_word(&mut self, at: Span, same: &Sig, word: &Sig, data: &Sig, lanes: &Sig) -> Sig {
+        let keep = self.port_op(at, Op::Not(0), &[lanes], word.width);
+        let old = self.binary(at, Bin::And, word, &keep);
+        let new = self.binary(at, Bin::And, data, lanes);
+        let merged = self.binary(at, Bin::Or, &old, &new);
+        self.mux(at, same, &merged, word)
     }
 
     fn word_array(

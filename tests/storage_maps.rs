@@ -212,3 +212,62 @@ fn direct_outputs_locate_the_cell_and_each_physical_word() {
         }
     }
 }
+
+#[test]
+fn word_forwarding_has_named_state_only_for_new_reads() {
+    let enabled = cfg!(feature = "experimental-rtlil-forwarding");
+    for (port, eligible) in [
+        ("read_old(cells, raddr, re)", false),
+        ("read_now(cells, raddr)", false),
+        ("read_new(cells, raddr, re)", true),
+    ] {
+        for masked in [true, false] {
+            let mut text = RAM.replace("read_old(cells, raddr, re)", port);
+            if !masked {
+                text = text.replace("we, mask)", "we)");
+            }
+            let build = unit(&text);
+            for comments in [true, false] {
+                let map = build.netmap(comments).unwrap();
+                let net = &map["definitions"]["Ram"]["netlists"];
+                let il = build.rtl("rtlil", comments, false).unwrap();
+                let gates = build.rtl("gates", comments, false).unwrap();
+                assert!(!gates.contains("$previous_q"));
+                assert_eq!(il.matches("cell $mem_v2 ").count(), 1);
+                let flops = if eligible && enabled {
+                    6
+                } else {
+                    usize::from(!port.starts_with("read_now"))
+                };
+                assert_eq!(il.matches("cell $sdff ").count(), flops);
+                for (field, origin, width) in [
+                    ("old_q", "read_new", 8),
+                    ("same_q", "read_new", 1),
+                    ("data_q", "cells", 8),
+                    ("lanes_q", "cells", 8),
+                    ("previous_q", "read_new", 8),
+                    ("re_q", "read_new", 1),
+                ] {
+                    let name = format!("xdl$cells$ram${field}");
+                    let wire = &net["rtlil"]["wires"][&name];
+                    if !(enabled && eligible) {
+                        assert!(wire.is_null());
+                        continue;
+                    }
+                    assert_eq!(token(&text, &wire["source"]), origin);
+                    assert_eq!(wire["msb"], width - 1);
+                    assert!(line(&il, wire).ends_with(&name));
+                    let driver = net["rtlil"]["cells"]
+                        .as_object()
+                        .unwrap()
+                        .values()
+                        .find(|c| c["output"] == format!("\\{name}"))
+                        .unwrap();
+                    assert_eq!(driver["type"], "$sdff");
+                    assert_eq!(driver["source"], wire["source"]);
+                }
+                build.verify_netmap(&map, comments).unwrap();
+            }
+        }
+    }
+}
