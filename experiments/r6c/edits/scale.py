@@ -14,8 +14,8 @@ def widths(children):
     # One bank and 24 active selectors per group; only the final group varies.
     banks = (children + 1) // (LANES + 1)
     last = children - (banks - 1) * (LANES + 1) - 1
-    if banks < 2 or not LANES-1 <= last <= LANES+1:
-        raise ValueError("expected a multiple of 25 plus or minus one")
+    if banks < 2 or not LANES-1 <= last < 2*LANES:
+        raise ValueError("expected at least two banks")
     return (LANES,) * (banks-1) + (last,)
 
 

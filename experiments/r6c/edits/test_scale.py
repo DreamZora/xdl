@@ -1,3 +1,4 @@
+from pathlib import Path
 import unittest
 
 from .scale import LANES, SIZES, generate, widths, workload
@@ -39,3 +40,39 @@ class TestScale(unittest.TestCase):
                                 prefer = not owner
                     identities.add(tuple(signature))
             self.assertEqual(len(identities), sum(widths(n)))
+
+
+class TestCapacity(unittest.TestCase):
+    def test_compiler_archive(self):
+        import json
+
+        from ...r5.edits import fingerprint
+        from ...stage7d.long_session import encode
+        from ...stage7d.measure import digest
+        from . import capacity
+
+        report = json.loads(capacity.ARCHIVE.read_text())
+        self.assertEqual(report["generator_sha256"], digest(Path(capacity.scale.__file__)))
+        self.assertEqual(set(report["projects"]), set(map(str, capacity.SIZES)))
+        for size in capacity.SIZES:
+            result = report["projects"][str(size)]
+            files, _, manifest, want = capacity.inputs(size)
+            self.assertEqual(result["records"], capacity.check_cost(size, result["counts"]))
+            self.assertEqual(result["manifest_sha256"], fingerprint(files["project.json"]))
+            self.assertEqual(result["sources"], manifest["sources"])
+            self.assertEqual(result["vectors_sha256"], manifest["vectors"])
+            expected = {"signature", "ir", "map", "timing", "sv", "v", "rtlil", "gates"}
+            if size != capacity.EDGE[1]:
+                expected.add("interpreter")
+                trace = "".join(encode(row)+"\n" for row in want)
+                self.assertEqual(result["cold"]["interpreter"]["sha256"], fingerprint(trace))
+                self.assertIn("sample 14 phase=before signal=dma0", result["exchanged"])
+            self.assertEqual(set(result["cold"]), expected)
+            for item in result["cold"].values():
+                self.assertTrue(all(item[k] > 0 for k in ("peak_kib", "ns", "bytes")))
+        good, error, restore = report["edge"]
+        self.assertEqual((good["children"], error["children"]), capacity.EDGE)
+        self.assertEqual(error["code"], "E_TARGET")
+        self.assertEqual(restore["children"], good["children"])
+        self.assertEqual(restore["sv_sha256"], good["sv_sha256"])
+        self.assertEqual(restore["rebuilt"], ["DmaMatrix", "GrantTail"])
