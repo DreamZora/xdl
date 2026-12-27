@@ -1,0 +1,32 @@
+module Record[W: pos = 13](
+    in clk: clock, in rst: reset, in valid: bit,
+    in reading: uint[W], in distance: uint[5], in half: bit,
+    in invert: bit, in label: uint[3],
+    out done: bit, out packet: uint[W + 9]
+) where W >= 9 where W <= 16 {
+    sync rising(clk) reset high(rst) {
+        reg valid_q: bit = 0
+        reg reading_q: uint[W] = 0
+        reg distance_q: uint[5] = 0
+        reg half_q: bit = 0
+        reg invert_q: bit = 0
+        reg label_q: uint[3] = 0
+        reg done_q: bit = 0
+        reg packet_q: uint[W + 9] = 0
+
+        let half_data = cat(bit_at(reading_q, W - 1), slice(reading_q, W - 1, 1))
+        let prefix = cat(label_q, cat(label_q, label_q))
+        let payload = half_data
+
+        next valid_q = valid
+        next reading_q = reading
+        next distance_q = distance
+        next half_q = half
+        next invert_q = invert
+        next label_q = label
+        next done_q = valid_q
+        next packet_q = valid_q ? cat(prefix, payload) : 0
+        drive done = done_q
+        drive packet = packet_q
+    }
+}
