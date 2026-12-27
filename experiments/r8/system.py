@@ -8,7 +8,7 @@ from tempfile import TemporaryFile
 
 from . import firmware
 from .firmware import check
-from .firmware.audit import counterexamples
+from .firmware.audit import counterexamples, physical_writes
 from .generate import PROBES
 from .hardware import pins
 
@@ -63,13 +63,11 @@ def words(memory):
     return b"".join(v.to_bytes(4, "little") for v in memory)
 
 
-def memory_check(pre, ram, rom):
-    """Reconstruct physical byte writes and compare every location to two independent sources."""
+def write_history(pre, *, reset_edges=()):
+    """Reconstruct physical writes from snapshots before system rising edges."""
     shadow = bytearray(firmware.data())
     enables = [0, 0]
-    for n, p in enumerate(pre):
-        if not p["wr_fire"]:
-            continue
+    for n, p in physical_writes(pre, reset_edges=reset_edges):
         offset = p["grant_addr"] - firmware.DATA
         if offset % 4 or not 0 <= offset <= len(shadow)-4 or not 1 <= p["wr_strb"] <= 15:
             raise ValueError(f"sample {n}: illegal RAM write")
@@ -77,6 +75,12 @@ def memory_check(pre, ram, rom):
             if p["wr_strb"] >> lane & 1:
                 shadow[offset+lane] = p["wr_data"] >> (8*lane) & 255
                 enables[p["grant_dma"]] += 1
+    return shadow, enables
+
+
+def memory_check(pre, ram, rom):
+    """Compare every location against the R8 boot image and independent copy."""
+    shadow, enables = write_history(pre)
     if enables[1] != firmware.LENGTH:
         raise ValueError(f"DMA wrote {enables[1]} enabled bytes")
     for label, observed, expected in (("write history", shadow, firmware.expected()),

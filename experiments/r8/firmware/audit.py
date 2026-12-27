@@ -7,8 +7,19 @@ from . import (BASE, DATA, DST, ERROR_COUNT, EXIT, FIRST, GPIO, HANDLER, IRQ_COU
                MRET_PC, RESULT, RESULT_PC, SRC, STOP, TX, UART, WATCHDOG, base, image)
 
 
+def physical_writes(samples, *, reset_edges=()):
+    """wr_fire is the grant before RAM reset gating.
+
+    The watchdog is sampled before the rising edge. When a harness also
+    asserts external reset, supply affected edges (including release).
+    """
+    for n, p in enumerate(samples):
+        if p["wr_fire"] and not p["wd_reset"] and n not in reset_edges:
+            yield n, p
+
+
 def _writes(samples):
-    selected = [(n, p) for n, p in enumerate(samples) if p["wr_fire"]]
+    selected = list(physical_writes(samples))
     first = next((i for i, (_, p) in enumerate(selected) if p["grant_dma"]), 0)
     if first not in (1, 4):
         raise ValueError("expected uncached source word or complete source line")
@@ -183,7 +194,7 @@ def counterexamples(samples):
     def first(pin):
         return next(i for i, p in enumerate(samples) if p[pin])
 
-    final = max(i for i, p in enumerate(samples) if p["wr_fire"] and p["grant_dma"])
+    final = max(i for i, p in physical_writes(samples) if p["grant_dma"])
     failures = {}
     for n, pin in ((summary["watchdog_reset"], "cause"), (first("cfg_awvalid"), "cfg_wstrb"),
                    (first("retire"), "rd_data"), (summary["irq_enter"], "pc"),
