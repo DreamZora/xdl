@@ -35,3 +35,26 @@ python3 -m experiments.vvp_allocator --source target/extend/vvp/orig.tar.gz \
 ```
 
 首条命令只验收本仓库的归档。第二条在本机产生 `control`、`ordinary`、构建日志、八次运行的记录及 `results.json`。程序或模块可能含本地绝对路径，重建时以该次冻结清单为准，两版必须使用同一个编译程序。
+
+## 在日常 N4b 入口选用本地运行时
+
+在冻结对照之外，用第 19 阶段的默认编译器从 XDL 工程重新走两遍 `irq_retry` 的 SV 导出、综合、分组、编译和四态回放。两次均用 8 MiB 栈，分别由发行版 vvp 与上面的 `ordinary` 运行。两次综合前后各通过 10,746 拍。[功能报告](../experiments/stage19/historical.json)中 `n4b/hardware` 的 SHA-256 均为 `d842cb54604a64892f7bea2816f1303b33f14d5469b6e099db7fd9417eae219b`。报告的版本字符串相同，不能用它区分这两份程序。应另外记录实际运行时摘要。本机分别为 `e0a087a4906d` 和 `59f267beee00` 开头。分段耗时另存，运行中存在并发负载，不据此推断提速。
+
+先完成上节的构建，令 `runtime` 指向自己的工作目录。下面仅在第二次调用中切换程序，不改系统配置。示例在原版失败时停止。如需独立检查，先保存原失败目录，再另选新的目录运行第二组命令。
+
+```sh
+set -eu
+runtime="$PWD/target/vvp-allocator/recheck/ordinary"
+work=$(mktemp -d "$PWD/target/local-vvp.XXXXXXXX")
+mkdir "$work/bin"
+ln -s "$runtime" "$work/bin/vvp"
+sha256sum "$(command -v vvp)" "$work/bin/vvp"
+(
+    ulimit -S -s 8192
+    python3 -m experiments.n4b.hardware --compiler target/release/xdl --profile irq_retry \
+        --target sv --json "$work/dist.json" --cost "$work/dist-cost.json"
+    PATH="$work/bin:$PATH" python3 -m experiments.n4b.hardware --compiler target/release/xdl \
+        --profile irq_retry --target sv --json "$work/local.json" --cost "$work/local-cost.json"
+)
+cmp "$work/dist.json" "$work/local.json"
+```
