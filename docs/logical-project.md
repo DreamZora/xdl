@@ -12,6 +12,8 @@
 
 ## 从工作区开始
 
+带初值的 ROM、RAM 可以在声明包中增加 [images 表](stage-31b.md)，由工程统一锁定与传递。
+
 [工作区顶层](../experiments/logical_project/workspace/xdl.toml) 通过 `[dependencies]` 选择 [low](../experiments/logical_project/workspace/low/xdl.toml) 和 [high](../experiments/logical_project/workspace/high/xdl.toml) 两个本地包。包仍按名称、版本与清单路径核对。两个包各自声明同一份算术库和底层实现。
 
 ```toml

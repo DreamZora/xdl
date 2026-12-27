@@ -29,6 +29,8 @@ python3 -m experiments.syntax.probes
 
 ## Rust 存储与镜像
 
+工程模式可用 [清单和锁绑定镜像](stage-31b.md)，包含本节 ROM 的完整示例。
+
 用 `cargo build --release --locked` 构建后，从仓库根运行[三字 ROM](../examples/storage/rom.xdl)。同一时钟电平下，改变地址就能读到新值。五个事件依次得到 10、165、255、0、165，地址 3 已越界。
 
 ```sh
