@@ -1,0 +1,5 @@
+timing for User {
+    input x relative rising(root) min 0.1ns max 0.2ns
+    input y relative rising(root) min 0.1ns max 0.2ns
+    output z relative rising(root) min -0.05ns max 0.15ns
+}

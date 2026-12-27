@@ -1,0 +1,15 @@
+module Ram[W: pos = 8, D: pos = 5](
+    in clk: clock,
+    in re: bit @app, in raddr: uint[bits(D - 1)] @app,
+    in we: bit @app, in waddr: uint[bits(D - 1)] @app,
+    in wdata: uint[W] @app, in mask: uint[W] @app,
+    out q: uint[W] @app
+) {
+    domain app = rising(clk) reset none
+    sync app {
+        ram cells: uint[W] depth D
+        port result = read_old(cells, raddr, re)
+        write cells(waddr, wdata, we, mask)
+        drive q = result
+    }
+}

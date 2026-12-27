@@ -1,0 +1,16 @@
+version = 1
+top = "Ram"
+source = "Ram.xdl"
+timing = ["ram.xdlt"]
+
+[params]
+D = 2
+W = 2
+
+[tests]
+events = "events.jsonl"
+
+[target]
+device = "../../examples/stage10/sg13g2.toml"
+primitive = "../../examples/stage10/cells.toml"
+toolchain = "../../examples/stage10/opensta.toml"

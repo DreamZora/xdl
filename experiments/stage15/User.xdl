@@ -1,0 +1,10 @@
+module User(
+    in root: clock @period(10ns), in x: uint[4] @d, in y: uint[4] @d,
+    out z: uint[5] @d
+) {
+    domain d = rising(root) reset none
+    sync d {
+        inst u = PipeAdd(clk = root, lhs = x, rhs = y)
+        drive z = u.sum
+    }
+}

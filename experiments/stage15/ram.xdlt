@@ -1,0 +1,10 @@
+timing for Ram {
+    clock clk = 10ns
+    input re relative rising(clk) min 0.2ns max 0.3ns
+    input raddr relative rising(clk) min 0.2ns max 0.3ns
+    input we relative rising(clk) min 0.2ns max 0.3ns
+    input waddr relative rising(clk) min 0.2ns max 0.3ns
+    input wdata relative rising(clk) min 0.2ns max 0.3ns
+    input mask relative rising(clk) min 0.2ns max 0.3ns
+    output q relative rising(clk) min -0.1ns max 0.2ns
+}
