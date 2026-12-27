@@ -1,0 +1,35 @@
+import std.queues as Q
+
+// Accept channels independently. Archive the raw pair and send its low
+// byte sum through two enabled stages to the downstream data formatter.
+module SampleTap(
+    in clk: clock, in rst: bit, in valid_a: bit, in data_a: uint[8],
+    in valid_b: bit, in data_b: uint[8], in ready_log: bit, in ready_sum: bit,
+    out ready_a: bit, out ready_b: bit,
+    out valid_log: bit, out data_log: uint[16],
+    out valid_sum: bit, out data_sum: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst skid = Q.XSkid[W = 8](clk = clk, rst = rst,
+            valid_in = valid_a, data_in = data_a, ready_out = pair.ready_a)
+        inst pair = Q.XJoin2[A = 8, B = 8](clk = clk, rst = rst,
+            valid_a = skid.valid_out, data_a = skid.data_out,
+            valid_b = valid_b, data_b = data_b, ready_out = queue.ready_in)
+        inst queue = Q.XSyncFifo[W = 16, D = 3](clk = clk, rst = rst,
+            valid_in = pair.valid_out, data_in = pair.data_out, ready_out = tap.ready_in)
+        let advance = !delay.valid_out | ready_sum
+        inst tap = Q.XFork2[W = 16](clk = clk, rst = rst,
+            valid_in = queue.valid_out, data_in = queue.data_out,
+            ready_a = ready_log, ready_b = advance)
+        let sum = slice(tap.data_b, 15, 8) +% slice(tap.data_b, 7, 0)
+        inst delay = Q.XDelay[W = 8, N = 2](clk = clk, rst = rst,
+            valid_in = tap.valid_b, data_in = sum, advance = advance)
+
+        drive ready_a = skid.ready_in
+        drive ready_b = pair.ready_b
+        drive valid_log = tap.valid_a
+        drive data_log = tap.data_a
+        drive valid_sum = delay.valid_out
+        drive data_sum = delay.data_out
+    }
+}
