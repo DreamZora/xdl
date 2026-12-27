@@ -1,0 +1,18 @@
+{
+  "handoff/declared": {
+    "code": "E_MANIFEST"
+  },
+  "handoff/missing": {
+    "code": "E_IMAGE",
+    "instance": "DmaSoc.boot",
+    "unit": "machine"
+  },
+  "off/declared": {
+    "code": "E_MANIFEST"
+  },
+  "off/missing": {
+    "code": "E_IMAGE",
+    "instance": "DmaSoc.boot",
+    "unit": "machine"
+  }
+}
