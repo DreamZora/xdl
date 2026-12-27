@@ -9,6 +9,7 @@ use std::env;
 use std::fs;
 use std::io::{self, Write};
 use std::num::NonZeroUsize;
+use std::path::{Component, Path, PathBuf};
 use std::process::ExitCode;
 use xdl::project::{Build, Project};
 
@@ -55,20 +56,39 @@ and allows null for unknown outputs. --known-bits reports per-bit knowledge with
 
 // Canonical paths alone do not catch multiple hard links to one input.
 #[cfg(unix)]
-fn file_id(path: &str) -> io::Result<(u64, u64)> {
+fn file_id(path: impl AsRef<Path>) -> io::Result<(u64, u64)> {
     use std::os::unix::fs::MetadataExt;
     let file = fs::metadata(path)?;
     Ok((file.dev(), file.ino()))
 }
 
 #[cfg(not(unix))]
-fn file_id(path: &str) -> io::Result<std::path::PathBuf> {
+fn file_id(path: impl AsRef<Path>) -> io::Result<std::path::PathBuf> {
     fs::canonicalize(path)
 }
 
+// Match the lexical paths used by import resolution. std::path::absolute
+// preserves ".." on Unix and a new editor buffer may not exist on disk.
+fn source_key(path: &Path) -> PathBuf {
+    debug_assert!(path.is_absolute());
+    let mut key = PathBuf::new();
+    for part in path.components() {
+        if part == Component::ParentDir {
+            key.pop();
+        } else {
+            key.push(part);
+        }
+    }
+    key
+}
+
 // A V1 editor buffer or an unused binding can precede the physical file.
-fn source_id(path: &str) -> impl Ord {
-    file_id(path).map_err(|_| std::path::absolute(path).unwrap_or_else(|_| path.into()))
+fn source_id(path: &Path) -> impl Ord {
+    file_id(path).map_err(|_| {
+        std::path::absolute(path)
+            .map(|p| source_key(&p))
+            .unwrap_or_else(|_| path.into())
+    })
 }
 
 // A member cannot acquire another owner (or a global name) through an
@@ -80,7 +100,7 @@ fn check_source_aliases(sources: &BTreeMap<String, String>) -> Result<(), String
     }
     let mut seen = BTreeMap::new();
     for path in sources.keys() {
-        if let Some(first) = seen.insert(source_id(path), path) {
+        if let Some(first) = seen.insert(source_id(Path::new(path)), path) {
             return Err(format!(
                 "source {path:?} aliases {first:?} in library graph"
             ));
@@ -483,9 +503,13 @@ fn run() -> Result<ExitCode, String> {
     // Unused entries are deliberately absent from the loaded source graph.
     // Do not let -o overwrite them, or require them to exist to emit elsewhere.
     if let Some(dest) = out.as_deref().filter(|_| !files.libraries.is_empty()) {
-        let output = source_id(dest);
-        if let Some(input) = files.libraries.values().find(|p| source_id(p) == output) {
-            return Err(format!("output would overwrite input {input}"));
+        let output = source_id(Path::new(dest));
+        for input in files.libraries.values() {
+            let path = std::path::absolute(input).map_err(|e| format!("{input}: {e}"))?;
+            let key = source_key(&path);
+            if source_id(&key) == output || (key != path && source_id(&path) == output) {
+                return Err(format!("output would overwrite input {input}"));
+            }
         }
     }
     if target == "sources" {

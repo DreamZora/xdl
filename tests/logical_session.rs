@@ -164,6 +164,17 @@ fn explicit_bindings_are_per_request_and_transitive() {
     }
     let inventory = p.emit("sources");
     assert_eq!(inventory["files"].as_array().unwrap().len(), 6);
+    let edges = inventory["bindings"].as_array().unwrap();
+    assert_eq!(edges.len(), 2);
+    for (key, local, declaration, path) in [
+        ("common.math", "M", "Arithmetic", "math/entry.xdl"),
+        ("logic.prims", "prims", "Logic", "a/entry.xdl"),
+    ] {
+        let edge = edges.iter().find(|edge| edge["key"] == key).unwrap();
+        assert_eq!(edge["local"], local);
+        assert_eq!(edge["library"], declaration);
+        assert_eq!(edge["path"], path);
+    }
     let old = p.run(&[CLI, &["--session"]].concat(), r#"{"emit":"ir"}"#);
     assert!(old.status.success(), "{old:?}");
     let answer: Value = serde_json::from_slice(&old.stdout).unwrap();
@@ -257,7 +268,7 @@ fn output_does_not_overwrite_mapped_entries_or_their_dependencies() {
     let p = Fixture::new("protect");
     let add = [
         "--library",
-        "other=b/entry.xdl",
+        "other=ghost/../b/entry.xdl",
         "--library",
         "missing=absent.xdl",
     ];
@@ -348,4 +359,46 @@ fn a_matching_path_on_disk_does_not_substitute_for_a_binding() {
             "{msg}"
         );
     }
+}
+
+#[test]
+fn an_unbound_key_is_a_replayable_import_error_even_without_any_live_inputs() {
+    let p = Fixture::new("unbound");
+    let mut q = request();
+    q["capture"] = json!(true);
+    q["libraries"]
+        .as_object_mut()
+        .unwrap()
+        .remove("logic.prims");
+    let reply = p.session(&[q]).pop().unwrap();
+    assert_eq!(reply["diagnostic"]["code"], "E_IMPORT", "{reply}");
+    let bundle = &reply["bundle"];
+    assert_eq!(bundle["files"].as_array().unwrap().len(), 5);
+    for row in bundle["files"].as_array().unwrap() {
+        fs::remove_file(p.0.join(row["path"].as_str().unwrap())).unwrap();
+    }
+    let reproduced = p.replay(bundle, false);
+    assert_eq!(reproduced["reproduced"], true, "{reproduced}");
+    assert_eq!(reproduced["diagnostic"], reply["diagnostic"]);
+}
+
+#[test]
+fn verifying_saved_maps_distinguishes_two_byte_identical_libraries() {
+    let p = Fixture::new("map");
+    fs::write(p.0.join("b/Leaf.xdl"), LEAF).unwrap();
+    let verify = |binding: &str| {
+        p.cmd()
+            .args(&CLI[..CLI.len() - 1])
+            .args([binding, "--verify-map", "map.json"])
+            .output()
+            .unwrap()
+    };
+    fs::write(p.0.join("map.json"), p.emit("map").to_string()).unwrap();
+    let old = verify("logic.prims=a/entry.xdl");
+    assert!(old.status.success(), "{old:?}");
+    let stale = verify("logic.prims=b/entry.xdl");
+    assert!(!stale.status.success(), "{stale:?}");
+    assert!(String::from_utf8(stale.stderr)
+        .unwrap()
+        .contains("E_STALE_MAP"));
 }
