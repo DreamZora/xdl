@@ -1,0 +1,62 @@
+import std.coding as C
+
+// 65536 phase ticks per turn. Accept on valid_in & ready_in outside reset.
+// 16 rotation edges, then valid_out pulses once. Outputs are signed Q2.14.
+module Cordic(
+    in clk: clock, in rst: bit, in valid_in: bit, in phase: uint[16],
+    out ready_in: bit, out valid_out: bit, out cosine: uint[16], out sine: uint[16],
+    out dbg_step: uint[5], out dbg_x: uint[22], out dbg_y: uint[22], out dbg_z: uint[24]
+) {
+    sync rising(clk) reset high(rst) {
+        reg index: uint[5] = 16
+        reg x: uint[22] = 0
+        reg y: uint[22] = 0
+        reg z: uint[24] = 0
+        reg done: bit = 0
+
+        // The quadrant selects an axis. Compensate for the gain of 16 rotations.
+        let idle = index == 16
+        let launch = idle & valid_in
+        let quadrant = slice(phase, 15, 14)
+        let zero = x & 0
+        let radius = zero | 636751
+        let opposite = zero -% radius
+        inst axis = C.XOneHotDecode[N = 4](index = quadrant)
+        let init_x = bit_at(axis.one_hot, 0) ? radius : bit_at(axis.one_hot, 2) ? opposite : 0
+        let init_y = bit_at(axis.one_hot, 1) ? radius : bit_at(axis.one_hot, 3) ? opposite : 0
+        let init_z = cat(slice(zero, 1, 0), cat(slice(phase, 13, 0), slice(zero, 7, 0)))
+
+        // Q0.24 turns. Each row packs four successive angles, earliest in the low bits.
+        let base = z & 0
+        let a0 = cat(cat(base | 332050, base | 654136), cat(base | 1238021, base | 2097152))
+        let a1 = cat(cat(base | 20860, base | 41718), cat(base | 83416, base | 166669))
+        let a2 = cat(cat(base | 1304, base | 2608), cat(base | 5215, base | 10430))
+        let a3 = cat(cat(base | 81, base | 163), cat(base | 326, base | 652))
+        inst atan = C.XMux[N = 16, W = 24](
+            words = cat(cat(a3, a2), cat(a1, a0)), index = slice(index, 3, 0))
+        let angle = atan.data_out
+
+        // Take both shifts from the same pre-edge vector.
+        let amount = slice(index, 3, 0)
+        inst sx = CordicShift(value = x, amount = amount)
+        inst sy = CordicShift(value = y, amount = amount)
+        let negative = bit_at(z, 23)
+        let rotate_x = negative ? x +% sy.shifted : x -% sy.shifted
+        let rotate_y = negative ? y -% sx.shifted : y +% sx.shifted
+        let residual = negative ? z +% angle : z -% angle
+
+        next index = launch ? 0 : idle ? index : index +% 1
+        next x = launch ? init_x : idle ? x : rotate_x
+        next y = launch ? init_y : idle ? y : rotate_y
+        next z = launch ? init_z : idle ? z : residual
+        next done = index == 15
+        drive ready_in = idle
+        drive valid_out = done
+        drive cosine = done ? slice(x, 21, 6) : 0
+        drive sine = done ? slice(y, 21, 6) : 0
+        drive dbg_step = index
+        drive dbg_x = x
+        drive dbg_y = y
+        drive dbg_z = z
+    }
+}
