@@ -3,11 +3,13 @@ from collections import deque
 from struct import unpack_from
 
 from ...interconnect.generate import FORWARD, REVERSE
+from ...interrupts.bus import retired_accesses
 from ...interrupts.core import Processor
 from ...interrupts.generate import OBSERVED
 from ...machine.local import MRET
 from ...mcu.audit import _equal
 from ...n4a import layout
+from ...r5.retirement import _commit
 from ...r6c.cpu.transfers import _done, _request, _response
 from . import CONTROL, EXIT, FINISH, RAM, UART, WORK, image
 
@@ -62,6 +64,7 @@ def _events(rows, rom):
     _equal("reset", [i for i, (ins, _, _) in enumerate(rows, 1) if ins["rst"]], [1])
     bus = _done(rows, "m0")
     core = _Core()
+    regs = [0]*32
     status = core.compare("reset", rows[0][1])
     _equal("device reset", status, 0)
     pending, events, entries, returns = [], [], [], []
@@ -90,12 +93,12 @@ def _events(rows, rom):
             events.append(("IRQ", status))
         if pre["retire"]:
             retired += 1
-            f = ("F", pre["pc"], 0, pre["insn"], 0)
-            expected = [f]
-            if pre["wmask"] or pre["rmask"]:
-                op = "W" if pre["wmask"] else "R"
-                addr, data = pre["mem_addr"], pre["mem_data"]
-                expected.append((op, addr, pre["wmask"], data, 0))
+            # Recompute writeback, branches and addresses from the retired
+            # register file separately from the cycle-by-cycle CPU model.
+            _commit(label, pre, regs)
+            expected = retired_accesses(n, pre, rom, regs)
+            if len(expected) == 2:
+                op, addr, _, data, _ = expected[-1]
                 events.append((op, addr, data))
             if pre["insn"] == MRET:
                 returns.append(n)
