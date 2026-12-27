@@ -19,3 +19,7 @@ python3 -m experiments.stage48ai --baseline "$plain" --candidate "$trial" --pref
 ```
 
 只有上述冻结修订通过前三轮后才能投放。用 `python3 -m experiments.stage48ai --packet a-short --out "$new_dir"` 创建一份全新目录。其余编号为 `b-explicit`、`b-short` 与 `a-explicit`。各臂由组织者运行 [receive](grade.py) 接收源文件、`start` 和 `end` 两个由 `date +%s%N` 生成的墙钟时间文件，保留题目外修改记录。首次公开诊断用同一程序的 `--emit ir`，记录失败后才能安排一次限时修复。
+
+## 本轮修订和预检
+
+题包和预期在 `9cf8e24`、`131c5f7`、`e285412` 冻结。发题前核对候选修订 `5f66564` 的程序 `a385123b` 与原版程序 `bee3e368`。前置材料见 `d6c4488`、`80a2646`、`5ddf249`、`c750f76`。沿用冻结程序，未将后来的网表映射修正 `e4f01ce` 换入本次作答。全部 32 组原始模板在候选版上通过原行为，且新任务均能检出不改源文件的错误。原版复核 16 组显式写法并拒绝两种候选模板。
