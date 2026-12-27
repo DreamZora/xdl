@@ -27,15 +27,25 @@ INVALID = {
     "wrong_direction": ("XAsyncFifo", "accept link(ready_out)", "accept link(valid_in)", "E_CDC"),
     "reset_polarity": ("XResetReady", "low(rst_n)", "high(rst_n)", "E_RESET"),
     "wrong_edge": ("XEventBridge", "rising(clk_dst)", "falling(clk_dst)", "E_CLOCK"),
-    "depth_one": ("XAsyncFifo", "fifo[W, D]", "fifo[W, 1]", "E_CHANNEL"),
-    "depth_three": ("XAsyncFifo", "fifo[W, D]", "fifo[W, 3]", "E_CHANNEL"),
 }
+
+
+def mistakes(case):
+    a, b = case.clocks
+    suffix = ", rst_n = rst_n,\n            valid_in = " + ("request" if case.reverse else "offer")
+    return INVALID | {
+        "depth_one": (None, f"D = {case.depth}", "D = 1", "E_CHANNEL"),
+        "depth_three": (None, f"D = {case.depth}", "D = 3", "E_CHANNEL"),
+        "width": (None, f"W = {case.width}", "W = 1", "E_TYPE"),
+        "startup_zero": (None, f"N = {case.guard}", "N = 0", "E_PARAM"),
+        "same_clock": (None, f"clk_dst = {b}"+suffix, f"clk_dst = {a}"+suffix, "E_DOMAIN"),
+    }
 
 
 def invalid(work, cmd, case):
     result = {}
-    for key, (name, old, new, code) in INVALID.items():
-        path = work/STD/(name+".xdl")
+    for key, (name, old, new, code) in mistakes(case).items():
+        path = work/STD/(name+".xdl") if name else work/cmd[1]
         orig = path.read_bytes()
         change(path, old, new)
         errors = set()
@@ -80,6 +90,7 @@ def run(case, binary):
                 report["faults"][name] = dict(simulation=first, hardware=result)
                 path.write_bytes(orig)
                 require(audit(work, cmd, case, grouped) == info, "replacement survived restore")
+                simulate(work, cmd, case, prefix)
     require(report["inline"]["simulation"]["events_sha256"] == sim["events_sha256"],
             "different inputs")
     print(case.name, counts, costs, flush=True)
