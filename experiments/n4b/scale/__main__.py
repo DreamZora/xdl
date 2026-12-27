@@ -8,19 +8,22 @@ from tempfile import TemporaryDirectory
 
 from ...stage7d.measure import digest, version
 from . import IMAGES, SIZES, project
-from .count import inventory
+from .count import inventory, simulation_records
 from .native import budget, run, simulate
 
 CASES = sorted((*SIZES, 88, 89, 1007, 1008))
 
 
-def measure(work, compiler, n):
+def measure(work, compiler, n, legacy_records=False):
     graph, args = project(work, n)
     cmd = [compiler, *args]
     costs = {}
     raw, costs["ir"] = run(work, [*cmd, "--emit", "ir"])
-    stats, paths, clocks = inventory(n, graph, json.loads(raw))
-    del raw
+    ir = json.loads(raw)
+    stats, paths, clocks = inventory(n, graph, ir)
+    if not legacy_records:
+        stats["simulation_records"] = simulation_records(stats, paths, ir)
+    del ir, raw
     beyond = stats["children"] > 65536
     raw, costs["timing"] = run(work, [*cmd, "--timing", "clock.xdlt", "--emit", "timing"],
                                "E_LIMIT" if beyond else None)
@@ -37,7 +40,7 @@ def measure(work, compiler, n):
             or mapping["paths"] != (None if beyond else paths)
             or mapping["images"] != {k: digest(work/v) for k, v in IMAGES.items()}):
         raise ValueError("incorrect mapping or stale sources")
-    refused = stats["records"] > 1 << 20 or stats["names"] > 64 << 20
+    refused = stats.get("simulation_records", stats["records"]) > 1 << 20 or stats["names"] > 64 << 20
     costs["interpreter"] = simulate(work, cmd, n, None if n in (2, 16) else 4 if refused else n+6,
                                     refuse=refused)
     for fmt in ("v", "sv", "rtlil", "gates"):
@@ -55,14 +58,17 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--quick", action="store_true")
+    cli.add_argument("--legacy-records", action="store_true",
+                     help="check the pre-stage-23 expansion guard with a historical compiler")
     cli.add_argument("--json", type=Path, required=True)
     args = cli.parse_args()
     budget()
     compiler = args.compiler.resolve(strict=True)
     result = dict(compiler=digest(compiler), version=version(compiler, "--version"), cases={})
-    for n in ([2] if args.quick else CASES):
+    sizes = CASES if args.legacy_records else sorted((*CASES, 99, 100))
+    for n in ([2] if args.quick else sizes):
         with TemporaryDirectory() as tmp:
-            item = measure(Path(tmp), compiler, n)
+            item = measure(Path(tmp), compiler, n, args.legacy_records)
             print(n, item["stats"]["children"], item["costs"]["interpreter"]["status"], flush=True)
             result["cases"][str(n)] = item
     args.json.parent.mkdir(parents=True, exist_ok=True)

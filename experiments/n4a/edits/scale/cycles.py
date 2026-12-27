@@ -36,8 +36,8 @@ def pair(work, compiler, warm, msg, expected=None):
     return cached
 
 
-def boundary(work, compiler, warm, timing):
-    low = 65536 if timing else 102292
+def boundary(work, compiler, warm, timing, legacy_records=False):
+    low = 65536 if timing else (102292 if legacy_records else 110365)
     extra = dict(timing=["clock.xdlt"]) if timing else dict(sim="run.jsonl")
     prior = {}
     records = []
@@ -112,13 +112,15 @@ def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--quick", action="store_true")
+    cli.add_argument("--legacy-records", action="store_true",
+                     help="use the pre-stage-23 unshared literal budget")
     cli.add_argument("--json", type=Path, required=True)
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     report = dict(binary=digest(compiler), projects={})
     for timing in (False, True):
         with TemporaryDirectory() as tmp, session(Path(tmp), compiler, True) as warm:
-            report["timing" if timing else "simulation"] = boundary(Path(tmp), compiler, warm, timing)
+            report["timing" if timing else "simulation"] = boundary(Path(tmp), compiler, warm, timing, args.legacy_records)
     for size in (100000, 1000000):
         for mixed in (False, True):
             with TemporaryDirectory() as tmp, session(Path(tmp), compiler, True) as warm:

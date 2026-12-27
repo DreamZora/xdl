@@ -98,12 +98,15 @@ def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--quick", action="store_true")
+    cli.add_argument("--legacy-records", action="store_true",
+                     help="check the pre-stage-23 expansion guard with a historical compiler")
     cli.add_argument("--json", type=Path, required=True)
     args = cli.parse_args()
     budget()
     compiler = args.compiler.resolve(strict=True)
     result = dict(compiler=digest(compiler))
-    for name, counts in (("simulation", [88, 89, 88]), ("timing", [1007, 1008, 1007])):
+    simulation = [88, 89, 88] if args.legacy_records else [99, 100, 99]
+    for name, counts in (("simulation", simulation), ("timing", [1007, 1008, 1007])):
         with TemporaryDirectory() as t:
             result[name] = boundary(Path(t), compiler, counts, name == "timing")
             print(name, flush=True)

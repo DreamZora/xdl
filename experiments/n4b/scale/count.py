@@ -84,3 +84,11 @@ def inventory(n, graph, ir):
     stats = dict(counts, specializations=len(units), slots=n, banks=len(sizes),
                  paths_sha256=sha256("".join(f"{k} {v}\n" for k, v in sorted(paths.items())).encode()).hexdigest())
     return stats, paths, clocked
+
+
+def simulation_records(stats, paths, ir):
+    """Retain all paths, references and ports; literals live once per specialization."""
+    copies = Counter(paths.values())
+    shared = sum((copies[name] - 1) * sum(node["op"] == "const" for node in unit["nodes"])
+                 for name, unit in ir["definitions"].items())
+    return stats["records"] - shared

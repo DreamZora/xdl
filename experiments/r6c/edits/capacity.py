@@ -13,7 +13,9 @@ from ...stage7d.long_session import apply, encode
 from . import scale
 
 LIMIT = 1 << 20
+# EDGE and SIZES also describe the archived pre-stage-23 report.
 EDGE = (24407, 24408)
+SHARED_EDGE = (24965, 24966)
 SIZES = (*scale.SIZES, *EDGE)
 TOP = scale.TOP + ".xdl"
 ARCHIVE = Path(__file__).with_name("capacity.json")
@@ -30,27 +32,31 @@ def inputs(size):
     return files, graph, manifest, want
 
 
-def check_cost(size, counts):
+def check_cost(size, counts, edge=EDGE):
     leaves = sum(scale.widths(size))
     records = 1 + size + counts["signals"] + counts["nodes"]
+    if edge == SHARED_EDGE:
+        # Each Turn has exactly one reset literal. GrantBank and DmaMatrix
+        # have no constants. Only the first Turn pays for this shared node.
+        records -= leaves - 1
     if (counts["children"] != size or counts["clock_bindings"] != size or counts["depth"] != 2
             or counts["register_bits"] != leaves or counts["copies"]["Turn"] != leaves
-            or (records <= LIMIT) != (size != EDGE[1])):
+            or (records <= LIMIT) != (size <= edge[0])):
         raise ValueError(f"unexpected state or expansion for {size}")
     return records
 
 
-def probe(work, compiler, size):
+def probe(work, compiler, size, edge=SHARED_EDGE):
     files, graph, manifest, want = inputs(size)
     apply(work, {}, files)
     result, args = build(work, compiler, [TOP, *manifest["libraries"]],
                          top=scale.TOP, graph=graph, children=size)
     stats = result["cold"]
-    result["records"] = check_cost(size, result["counts"])
+    result["records"] = check_cost(size, result["counts"], edge)
     result["vectors_sha256"] = manifest["vectors"]
     for target in ("rtlil", "gates"):
         _, stats[target] = cold(work, [compiler, *args, "--emit", target])
-    if size == EDGE[1]:
+    if size == edge[1]:
         # The separate V1 probe must reject it, including a warm retry.
         return result
     cmd = [compiler, *args, "--sim", "run.jsonl"]
@@ -68,20 +74,20 @@ def probe(work, compiler, size):
     return result
 
 
-def boundary(compiler):
+def boundary(compiler, edge=SHARED_EDGE):
     previous, report = {}, []
     with TemporaryDirectory(prefix="xdl-r6c-edge-") as tmp:
         work = Path(tmp)
         with session(work, compiler, errors=True) as warm:
-            for size in (EDGE[0], EDGE[1], EDGE[0]):
+            for size in (edge[0], edge[1], edge[0]):
                 files, _, manifest, want = inputs(size)
                 apply(work, previous, files)
                 msg = dict(version=1, top=TOP, libs=manifest["libraries"], emit=["sv"],
                            sim="run.jsonl", engine="interpreter")
-                with session(work, compiler, errors=size == EDGE[1]) as fresh:
+                with session(work, compiler, errors=size == edge[1]) as fresh:
                     cold_reply = request(fresh, msg)
                 reply = request(warm, msg)
-                if size == EDGE[1]:
+                if size == edge[1]:
                     err = reply["diagnostic"]
                     if (encode(reply) != encode(cold_reply) or reply["ok"] is not False
                             or "trace" in reply or "artifacts" in reply or err["code"] != "E_TARGET"
@@ -110,18 +116,21 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--quick", action="store_true")
+    cli.add_argument("--legacy-records", action="store_true",
+                     help="use the pre-stage-23 unshared literal budget")
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     report = environment({"interpreter": compiler}, Path(scale.__file__))
-    for size in scale.SIZES[:1] if args.quick else SIZES:
+    edge = EDGE if args.legacy_records else SHARED_EDGE
+    for size in scale.SIZES[:1] if args.quick else (*scale.SIZES, *edge):
         with TemporaryDirectory(prefix="xdl-r6c-scale-") as tmp:
-            result = probe(Path(tmp), compiler, size)
+            result = probe(Path(tmp), compiler, size, edge)
         report["projects"][str(size)] = result
         print(size, "children", result["records"], "records", result.get("samples", 0), "samples",
               flush=True)
     if not args.quick:
-        report["edge"] = boundary(compiler)
+        report["edge"] = boundary(compiler, edge)
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")
