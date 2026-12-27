@@ -1,0 +1,18 @@
+// Empty on power-up. Suppress the registered output until its first enabled read.
+module Ram[W: pos = 9, D: pos = 3](
+    in clk: clock, in rst: bit,
+    in re: bit, in raddr: uint[bits(D - 1)],
+    in we: bit, in waddr: uint[bits(D - 1)],
+    in wdata: uint[W], in mask: uint[W],
+    out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        ram cells: uint[W] depth D init EMPTY
+        ram seen: uint[1] depth 1 init COLD
+        port has_read = read_now(seen, 0)
+        port result = read_old(cells, raddr, re)
+        write seen(0, 1, re)
+        write cells(waddr, re ? 128 : 127, we, mask)
+        drive q = has_read == 1 ? result : 0
+    }
+}
