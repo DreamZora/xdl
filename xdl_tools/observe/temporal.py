@@ -6,7 +6,8 @@ from .points import Difference, bit
 class Stream:
     """Check a registered offer through a stall. Return 1 only on a pre-edge transfer."""
 
-    def __init__(self, valid, ready, fields):
+    def __init__(self, valid, ready, fields, *, reset_valid=0):
+        self.reset_valid = bit(reset_valid)
         self.valid, self.ready = valid, ready
         self.fields = (valid, *fields)
         self._held = {}
@@ -14,7 +15,7 @@ class Stream:
 
     def step(self, point):
         if point.phase == "after" and point.reset:
-            point.expect("cancel", self.valid, 0)
+            point.expect("cancel", self.valid, self.reset_valid)
             return 0
         for field, value in self._held.items():
             point.expect("hold", field, value)
@@ -48,8 +49,10 @@ class Completion:
         """Supply the causal event at 'before'. Reset overrides a simultaneous event."""
         if point.phase == "before":
             point.expect(self.mode, self.field, self.level)
-            self.level = 0 if point.reset else bit(trigger) | (self.level if self.mode == "sticky" else 0)
-            self.triggers += 0 if point.reset else trigger
+            event = 0 if point.reset else bit(trigger)
+            held = self.mode == "sticky" and not point.reset
+            self.level = event | (self.level if held else 0)
+            self.triggers += event
         else:
             if trigger:
                 raise ValueError("completion trigger must use the before phase")

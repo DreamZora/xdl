@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 
 from xdl_tools.observe import Difference
 from ..baselines.runner import project
+from ..interrupts import local
+from ..round1.monitor.cases import IRQ, control
 from ..round2.monitor import runner
 from ..stage5.runner import edit
 from ..stage7d.measure import digest, version
@@ -52,8 +54,12 @@ def replay(work, command, widths, rows, fault_rows, mutations, checks):
         for scope, hit in hits.items():
             expected = None if scope == "write" and name == "tail_k" else list(key)
             compare(f"{scope}.{name}", hit and hit["key"], expected)
-        report["faults"][name] = dict(file=filename, line=original[:original.index(old)].count("\n")+1,
-                                      pins=pins["key"], **hits)
+        if "trap" in checks:
+            legacy = runner.failure(control, observed, fault_rows)
+            compare(f"legacy.{name}", legacy and legacy["key"], list(cases.IRQ_FAULTS[name][-1]))
+            hits["legacy"] = legacy
+        line = original[:original.index(old)].count("\n") + 1
+        report["faults"][name] = dict(file=filename, line=line, pins=pins["key"], **hits)
     report["fault_inputs"] = digest(work / "vectors.jsonl")
     compare("restored sources", runner.sources(work), sources)
     return report, actual
@@ -74,6 +80,13 @@ def conv_run(work, binary):
     checks = dict(write=bindings.writeback, with_tiles=partial(bindings.writeback, tiles=True))
     report, _ = replay(work, cases.project.materialize(work, binary), cases.project.OUTPUTS,
                        cases.conv_rows(False), cases.conv_rows(True), cases.conv_mutations(), checks)
+    return report
+
+
+def irq_run(work, binary):
+    rows, _ = IRQ.suite()
+    report, _ = replay(work, project(work, binary, IRQ), local.OUTPUTS, rows, rows,
+                       cases.irq_mutations(), dict(trap=bindings.irq))
     return report
 
 
@@ -110,11 +123,13 @@ def ram_run(work, binary):
 
 def validate(report):
     """Also used offline to reject missing coverage or incomplete matrices."""
-    batch, conv, ram = (report[k] for k in ("batch", "conv", "ram"))
+    batch, conv, ram, irq = (report[k] for k in ("batch", "conv", "ram", "irq"))
     for group, samples, names in ((batch, 685, cases.batch.FAULTS),
-                                  (conv, 6770, cases.WRITEBACK), (ram, 114, cases.RAM_FAULTS)):
+                                  (conv, 6770, cases.WRITEBACK), (ram, 114, cases.RAM_FAULTS),
+                                  (irq, 767, cases.IRQ_FAULTS)):
         compare("samples", group["samples"], samples)
         compare("fault inventory", set(group["faults"]), set(names))
+    compare("trap", irq["coverage"]["trap"], dict(stalls=24, irq=12, exceptions=3, cancelled=1))
     b = batch["coverage"]["stream"]
     c = conv["coverage"]["write"]
     compare("additional operands", conv["coverage"]["with_tiles"], c)
@@ -138,7 +153,7 @@ def main():
         parser.error("report path must differ from compiler")
     report = dict(compiler=digest(binary), version=version(binary, "--version"),
                   python=platform.python_version(), engine="interpreter")
-    for group, task in (("batch", batch_run), ("conv", conv_run), ("ram", ram_run)):
+    for group, task in (("batch", batch_run), ("conv", conv_run), ("ram", ram_run), ("irq", irq_run)):
         with TemporaryDirectory() as tmp:
             result = task(Path(tmp), binary)
             report[group] = result
@@ -147,7 +162,7 @@ def main():
     validate(report)
     if args.json:
         args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print("Batch 8/8, writeback 4/5 (with operands 5/5), RAM known bits 3/3")
+    print("Batch 8/8, writeback 4/5 (with operands 5/5), RAM known bits 3/3, traps 4/4")
 
 
 if __name__ == "__main__":

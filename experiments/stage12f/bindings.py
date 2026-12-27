@@ -77,3 +77,24 @@ def ram(actual, reference):
         mask = p.observed["q"]["known"]
         counts["known" if mask == 255 else "unknown" if mask == 0 else "partial"] += 1
     return counts
+
+
+def irq(actual, reference):
+    request = Stream("req_valid", "req_ready", ("fetch", "addr", "write_en", "size_code",
+                                                "strb", "wdata"), reset_valid=1)
+    interrupts = exceptions = cancelled = 0
+    entering = False
+    for p in points(actual, reference, reset="rst"):
+        request.step(p)
+        trap = p.match("trap", ("interrupt", "pc", "insn"), valid="trap", inactive="ignore")
+        if trap:
+            p.expect("exclusive", "retire", 0)
+        if p.phase == "before":
+            entering = trap and not p.reset
+            cancelled += trap and p.reset
+            if entering:
+                interrupts += p.observed["interrupt"]
+                exceptions += 1 - p.observed["interrupt"]
+        elif entering:
+            p.match("saved", ("mepc", "mcause", "mtval"))
+    return dict(stalls=request.stalls, irq=interrupts, exceptions=exceptions, cancelled=cancelled)

@@ -56,6 +56,16 @@ class ObservationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Completion("done", "implicit")
 
+    def test_reset_can_reissue_without_a_transfer(self):
+        request = Stream("v", "ready", ("addr",), reset_valid=1)
+        self.assertEqual(request.step(point(1, "after", reset=1, ready=1, v=1, addr=3)), 0)
+        self.assertEqual(request.step(point(2, ready=1, v=1, addr=3)), 1)
+        self.assertEqual(request.delivered, 1)
+        with self.assertRaises(Difference):
+            request.step(point(3, "after", reset=1, v=0))
+        with self.assertRaises(ValueError):
+            Stream("v", "ready", ("addr",), reset_valid=None)
+
     def test_stall_lasts_through_next_pre_edge(self):
         for phase in ("after", "before"):
             stream = Stream("v", "ready", ("x",))
