@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from ...axi_lite.replay import simulation
+from ...baselines.runner import check_fault
+from ...stage5.runner import edit
 from ...stage6a.oracle import vectors_text
 from ...stage7a.runner import check_ports, invoke, success
 from ...stage7d.measure import digest, version
@@ -18,7 +20,7 @@ from ...stage8b.system import image_text
 from ...stage8b.system_hw.bench import replay
 from ...stage8b.system_hw.structure import array, gate_words
 from ...syntax.verify_rtl import ROOT, run, yosys_read
-from . import INPUTS, OUTPUTS
+from . import INPUTS, OUTPUTS, DEBUG
 from .oracle import IMAGE, rows
 
 SOURCE = ROOT / "examples/dma/SharedRam.xdl"
@@ -38,15 +40,16 @@ def isolation(module):
         return [b for p in names if p.startswith(("c_", "d_")) for b in module["ports"][p]["bits"]]
 
     sources = set(bits(INPUTS))
-    outputs = bits(OUTPUTS)
+    outputs = bits(OUTPUTS.keys() - DEBUG.keys())
+    qualifiers = bits(DEBUG)
 
     @cache
     def reached(bit):
         return bit in sources or any(reached(src) for src in drivers.get(bit, ()))
 
-    if any(reached(b) for b in outputs):
+    if any(reached(b) for b in outputs + qualifiers):
         raise ValueError("AXI combinational input-to-output path")
-    return dict(input_bits=len(sources), output_bits=len(outputs), paths=0)
+    return dict(input_bits=len(sources), output_bits=len(outputs), request_bits=len(qualifiers), paths=0)
 
 
 def hardware(work, case, cmd, target):
@@ -107,6 +110,34 @@ def coverage(trace):
                 scan=sum(p["scan"] for p, _, _ in trace))
 
 
+FAULTS = {
+    "cpu_priority": ("dma & (!cpu | prefer_dma)", "dma & !cpu", 3, "grant_dma", 1, 0),
+    "last_inverted": ("dma_r & dma_end", "dma_r & !dma_end", 4, "d_rlast", 1, 0),
+    "wait_for_bready": ("drive c_bvalid = cpu_b", "drive c_bvalid = cpu_b & c_bready",
+                        5, "c_bvalid", 1, 0),
+    "lose_low_byte": ("bit_at(mask, 0) ? 255 : zero", "zero", 12, "rd_data", 0xde34be78, 0xde34be13),
+    "ignore_inject": ("bad_write | fail_b", "bad_write", 179, "d_bresp", 2, 0),
+    "repeat_inject": ("next injected = injected | fail_b", "next injected = 0", 182, "d_bresp", 0, 2),
+}
+
+
+def mutations(work, cmd, case):
+    path = work / SOURCE.name
+    original = path.read_text()
+    report = {}
+    try:
+        for name, (old, new, n, pin, want, got) in FAULTS.items():
+            path.write_text(edit(original, old, new))
+            proc = invoke(work, cmd, "--sim", "vectors.jsonl")
+            diff = n, "after", pin, want, got
+            diagnostic = check_fault(proc, cmd, case, diff)
+            report[name] = dict(line=original[:original.index(old)].count("\n")+1,
+                                first_difference=diff, diagnostic=diagnostic)
+    finally:
+        path.write_text(original)
+    return report
+
+
 def check(compiler, orc, quick):
     trace = list(rows())
     case = SimpleNamespace(vectors=trace, rows=trace, ports=PORTS)
@@ -127,6 +158,7 @@ def check(compiler, orc, quick):
             if result.returncode != 1 or result.stdout or message not in result.stderr:
                 raise ValueError(f"expected {message}, got {result.stderr[:200]}")
             report["orc"] = "E_TARGET"
+        report["faults"] = mutations(work, cmd, case)
         if not quick:
             report["tools"].update(yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"),
                                    vvp=version("vvp", "-V"))

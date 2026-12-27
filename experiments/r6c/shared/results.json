@@ -15,12 +15,99 @@
     },
     "writes": 45
   },
+  "faults": {
+    "cpu_priority": {
+      "diagnostic": [
+        191,
+        27
+      ],
+      "first_difference": [
+        3,
+        "after",
+        "grant_dma",
+        1,
+        0
+      ],
+      "line": 91
+    },
+    "ignore_inject": {
+      "diagnostic": [
+        180,
+        45
+      ],
+      "first_difference": [
+        179,
+        "after",
+        "d_bresp",
+        2,
+        0
+      ],
+      "line": 162
+    },
+    "last_inverted": {
+      "diagnostic": [
+        183,
+        31
+      ],
+      "first_difference": [
+        4,
+        "after",
+        "d_rlast",
+        1,
+        0
+      ],
+      "line": 183
+    },
+    "lose_low_byte": {
+      "diagnostic": [
+        200,
+        30
+      ],
+      "first_difference": [
+        12,
+        "after",
+        "rd_data",
+        3727998584,
+        3727998483
+      ],
+      "line": 123
+    },
+    "repeat_inject": {
+      "diagnostic": [
+        180,
+        45
+      ],
+      "first_difference": [
+        182,
+        "after",
+        "d_bresp",
+        0,
+        2
+      ],
+      "line": 132
+    },
+    "wait_for_bready": {
+      "diagnostic": [
+        170,
+        32
+      ],
+      "first_difference": [
+        5,
+        "after",
+        "c_bvalid",
+        1,
+        0
+      ],
+      "line": 170
+    }
+  },
   "hardware": {
     "gates": {
       "isolation": {
         "input_bits": 245,
-        "output_bits": 87,
-        "paths": 0
+        "output_bits": 85,
+        "paths": 0,
+        "request_bits": 2
       },
       "mapped": {
         "cells": 18936,
@@ -35,8 +122,9 @@
     "rtlil": {
       "isolation": {
         "input_bits": 245,
-        "output_bits": 87,
-        "paths": 0
+        "output_bits": 85,
+        "paths": 0,
+        "request_bits": 2
       },
       "mapped": {
         "cells": 19004,
@@ -54,8 +142,9 @@
     "sv": {
       "isolation": {
         "input_bits": 245,
-        "output_bits": 87,
-        "paths": 0
+        "output_bits": 85,
+        "paths": 0,
+        "request_bits": 2
       },
       "mapped": {
         "cells": 19004,
@@ -73,8 +162,9 @@
     "v": {
       "isolation": {
         "input_bits": 245,
-        "output_bits": 87,
-        "paths": 0
+        "output_bits": 85,
+        "paths": 0,
+        "request_bits": 2
       },
       "mapped": {
         "cells": 19004,
