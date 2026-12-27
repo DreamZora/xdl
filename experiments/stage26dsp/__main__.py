@@ -1,6 +1,7 @@
 """Two unchanged public traces through the old sources and the shared numeric library."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -132,7 +133,8 @@ def exercise(data, compiler, migrated, tmp):
         path, = files
         original = path.read_text()
         path.write_text(edit(original, before, after))
-        if migrated and path.parent != work:
+        stale = migrated and path.parent != work
+        if stale:
             try:
                 build(manifest, compiler, locked=True, cache=tmp / "cache")
             except ProjectError as err:
@@ -140,6 +142,8 @@ def exercise(data, compiler, migrated, tmp):
             else:
                 raise ValueError("cache accepted a stale library")
         record = replay(work, cmd, data, migrated, key)
+        if stale:
+            record["stale_lock"] = "E_LOCK"
         record.update(file=str(path.relative_to(work)), line=original[:original.index(before)].count("\n")+1,
                       source_sha256=digest(path))
         result["faults"][key] = record
@@ -156,13 +160,18 @@ def exercise(data, compiler, migrated, tmp):
     return result
 
 
-def run_case(name, baseline, compiler):
+def run_case(name, baseline, compiler, workers):
     data = corpus(name)
     results = {"corpus": data.details}
-    for label, binary in (("baseline", baseline), ("original", compiler), ("migrated", compiler)):
+
+    def execute(item):
+        label, binary = item
         with TemporaryDirectory(prefix="xdl-dsp-") as tmp:
-            result = exercise(data, binary, label == "migrated", Path(tmp))
-            results[label] = result
+            return label, exercise(data, binary, label == "migrated", Path(tmp))
+
+    groups = (("baseline", baseline), ("original", compiler), ("migrated", compiler))
+    for label, result in workers.map(execute, groups):
+        results[label] = result
         for field in ("events", "sim", "signature", "register_bits"):
             equal(result[field], results["baseline"][field], f"{name}/{label}/{field}")
         if label == "original":
@@ -176,12 +185,14 @@ def main():
     parser.add_argument("--compiler", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, required=True)
     parser.add_argument("--json", type=Path)
+    parser.add_argument("--jobs", type=int, choices=(1, 2, 3), default=1)
     args = parser.parse_args()
     old, new = (p.resolve(strict=True) for p in (args.baseline, args.compiler))
     report = dict(baseline=digest(old), compiler=digest(new), yosys=version("yosys", "-V"),
                   iverilog=version("iverilog", "-V"))
-    for name in ("fir", "video"):
-        report[name] = run_case(name, old, new)
+    with ThreadPoolExecutor(max_workers=args.jobs) as workers:
+        for name in ("fir", "video"):
+            report[name] = run_case(name, old, new, workers)
     equal([digest(old), digest(new)], [report["baseline"], report["compiler"]], "compiler changed")
     if args.json:
         if args.json.resolve() in (old, new):

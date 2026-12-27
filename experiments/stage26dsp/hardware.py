@@ -50,5 +50,7 @@ def hardware(work, command, data, graph, target, mapping, expected):
     flat = module_for(case, json.loads((work / "mapped.json").read_bytes())["modules"])
     cells = {k: c for k, c in flat["cells"].items() if c["type"] != "$scopeinfo"}
     circuit = mapped(flat | dict(cells=cells))
-    replay(work, case, data.rows, artifact, expected)
-    return dict(bytes=source.stat().st_size, sha256=digest(source), **circuit)
+    # Reproduce the entire prefix through the first divergent edge on faults.
+    rows = data.rows[:expected[0]] if expected else data.rows
+    replay(work, case, rows, artifact, expected)
+    return dict(samples=len(rows), bytes=source.stat().st_size, sha256=digest(source), **circuit)
