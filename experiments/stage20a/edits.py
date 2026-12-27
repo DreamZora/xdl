@@ -2,7 +2,8 @@
 import re
 
 from ..stage7a.runner import invoke
-from .bench import CLIP, MOVED, TRIAL, TRIAL_KEY, install, migrate, observe, require
+from .bench import (CHECKOUT, CLIP, MOVED, TRIAL, TRIAL_KEY, install, migrate,
+                    observe, require)
 from .syntax import BindingError
 
 
@@ -48,6 +49,14 @@ def exercise(base, program, style, entry, original, keys, case, vectors, expecte
         names = {"audio.proc": keys["board.Samples"], "alarm.proc": keys["board.Alerts"],
                  TRIAL_KEY: TRIAL}
         replay("same_last", migrate(original, names, style), names)
+
+    if style == "native":
+        single = {"Trial" if k == TRIAL_KEY else k: v for k, v in keys.items()}
+        replay("single", migrate(original, single, style), single)
+        provider = {CHECKOUT / p if TRIAL.parent in p.parents else p: text
+                    for p, text in files.items()}
+        reject("checkout_stale", provider, keys, "E_IO", str(TRIAL))
+        replay("checkout", provider, {**keys, TRIAL_KEY: CHECKOUT / TRIAL})
 
     if style != "direct":
         collision = files.copy()

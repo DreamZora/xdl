@@ -18,3 +18,23 @@
 ## 原型完成后的原生检查补充
 
 原生构建 `de6bf6ba` 把逻辑键用于产物中的定义名。例如 `Design$$` 变为 `board$Design$$`。先导出匹配输入的精确绑定表，按既有层次推导新名字，检查无碰撞、定义和实例图完全对应。保留原始输出摘要，再仅对上述前缀做一一逆映射，比较完整输出。另把共享 Trial 入口换至独立子目录，核对文件清单和来源注解的目录变化。旧文本判据继续独立适用于三个适配原型。
+
+## 本地复查
+
+从仓库根运行，需 Git 历史、Python 3.10+、Rust。全量另需 Icarus 与 Yosys。归档来自固定旧构建，另验从 `fe1fd44` 重新编译时二进制的 SHA-256 有差异。脚本记录实际摘要，仍逐项拒绝五个既有工程与原档的源码、输入、解释器引脚或四种输出差异。去掉 `--full` 只省略综合及其前后回放。输出写入新文件。
+
+```sh
+set -eu
+mkdir -p target
+work=$(mktemp -d "$PWD/target/import-check.XXXXXXXX")
+mkdir "$work/old"
+git archive fe1fd44 Cargo.toml Cargo.lock src build.rs examples | tar -x -C "$work/old"
+cargo build --manifest-path "$work/old/Cargo.toml" --locked --release --bin xdl --target-dir "$work/base"
+cargo build --locked --release --bin xdl --target-dir "$work/new"
+old="$work/base/release/xdl"
+python3 -m experiments.stage20a --old "$old" --json "$work/prototypes.json"
+python3 -m experiments.stage20a --old "$old" --native "$work/new/release/xdl" --full --json "$work/native.json"
+python3 -m unittest discover -s experiments/stage20a -t .
+```
+
+`prototypes.json` 和 `native.json` 各自的 `projects` 可与归档逐字段比较。前者只含历史语法和适配器，后者还核验新编译器直接接受原文件入口。两份报告中的 `expected` 都是旧构建实测，`raw` 为原生导入时的未改名输出，`synthesis` 使用同一批未经替换的输出。额外改键、搬移和恢复在新的临时目录重做检查，不重复计入样本数。
