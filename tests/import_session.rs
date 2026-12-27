@@ -1,0 +1,205 @@
+//! V1 discovers imports on every request, including in-memory editor inputs.
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::fs;
+use std::io::Write;
+use std::path::PathBuf;
+use std::process::{Command, Stdio};
+
+const TOP: &str = r#"import Blocks from "lib/blocks.xdl"
+module Top(in d: bit, out y: bit) {
+    inst x = Blocks.Buffer(d = d)
+    drive y = x.y
+}"#;
+const LIB: &str = r#"library Blocks {
+    export Buffer from "Buffer.xdl"
+    private Leaf from "Leaf.xdl"
+}"#;
+const BUFFER: &str = "module Buffer(in d: bit, out y: bit) {
+    inst leaf = Leaf(d = d)
+    drive y = leaf.y
+}";
+const LEAF: &str = "module Leaf(in d: bit, out y: bit) { drive y = d }";
+const RUN: &str = r#"{"inputs":{"d":1}}"#;
+
+struct Fixture(PathBuf);
+
+impl Fixture {
+    fn new(name: &str) -> Self {
+        let dir = std::env::temp_dir().join(format!("xdl-imports-{}-{name}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        fs::create_dir(dir.join("lib")).unwrap();
+        for (file, text) in [
+            ("Top.xdl", TOP),
+            ("lib/blocks.xdl", LIB),
+            ("lib/Buffer.xdl", BUFFER),
+            ("lib/Leaf.xdl", LEAF),
+            ("run.jsonl", RUN),
+        ] {
+            fs::write(dir.join(file), text).unwrap();
+        }
+        Self(dir)
+    }
+
+    fn path(&self, name: &str) -> String {
+        self.0.join(name).to_str().unwrap().to_string()
+    }
+
+    fn command(&self) -> Command {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        command.env_clear().current_dir(&self.0);
+        command
+    }
+
+    fn send(&self, lines: &[Value]) -> Vec<Value> {
+        let mut proc = self
+            .command()
+            .arg("--session-v1")
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut input = proc.stdin.take().unwrap();
+        for line in lines {
+            writeln!(input, "{line}").unwrap();
+        }
+        drop(input);
+        let output = proc.wait_with_output().unwrap();
+        assert!(output.stderr.is_empty(), "{output:?}");
+        let replies: Vec<Value> = serde_json::Deserializer::from_slice(&output.stdout)
+            .into_iter()
+            .map(Result::unwrap)
+            .collect();
+        assert_eq!(replies.len(), lines.len());
+        assert_eq!(
+            output.status.success(),
+            replies.iter().all(|r| r["ok"] == true)
+        );
+        replies
+    }
+
+    fn replay(&self, bundle: &Value, verify: bool) -> Value {
+        fs::write(self.0.join("bundle"), bundle.to_string()).unwrap();
+        let mut cmd = self.command();
+        cmd.args(["--replay-bundle", "bundle"]);
+        if verify {
+            cmd.arg("--verify-files");
+        }
+        let output = cmd.output().unwrap();
+        assert!(output.stderr.is_empty(), "{output:?}");
+        let result: Value = serde_json::from_slice(&output.stdout).unwrap();
+        assert_eq!(output.status.success(), result["ok"] == true);
+        result
+    }
+}
+
+impl Drop for Fixture {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+#[test]
+fn imports_and_editor_inputs_are_request_local_and_restore_the_original_design() {
+    let p = Fixture::new("overlay");
+    let request = json!({"version":1,"top":"Top.xdl","emit":["ir"],"sim":"run.jsonl"});
+    let mut edit = request.clone();
+    edit["overlays"] = json!({
+        (p.path("lib/Leaf.xdl")): LEAF.replace("= d", "= !d"),
+        (p.path("unrelated.xdl")): "invalid",
+        (p.path("run.jsonl")): "not a simulation vector"
+    });
+    let replies = p.send(&[request.clone(), edit.clone(), edit, request]);
+    for (i, reply) in replies.iter().enumerate() {
+        assert_eq!(reply["ok"], true, "{reply}");
+        assert_eq!(
+            reply["artifacts"]["ir"]["definitions"]
+                .as_object()
+                .unwrap()
+                .len(),
+            3
+        );
+        assert_eq!(
+            reply["trace"][0]["after"]["y"],
+            if i == 0 || i == 3 { 1 } else { 0 }
+        );
+    }
+    assert_eq!(replies[0]["artifacts"], replies[3]["artifacts"]);
+    assert_eq!(replies[2]["rebuilt"], json!([]));
+    assert_eq!(fs::read_to_string(p.path("lib/Leaf.xdl")).unwrap(), LEAF);
+}
+
+#[test]
+fn missing_sources_can_live_in_editor_memory_but_not_in_a_capture() {
+    let p = Fixture::new("missing");
+    for name in ["Top.xdl", "lib/blocks.xdl", "lib/Leaf.xdl"] {
+        fs::remove_file(p.path(name)).unwrap();
+    }
+    let request = json!({"version":1,"top":"Top.xdl","sim":"run.jsonl","overlays":{
+        (p.path("Top.xdl")):TOP, (p.path("lib/blocks.xdl")):LIB, (p.path("lib/Leaf.xdl")):LEAF
+    }});
+    let mut capture = request.clone();
+    capture["capture"] = json!(true);
+    let results = p.send(&[request, capture, json!({"version":1,"top":"Top.xdl"})]);
+    assert_eq!(results[0]["trace"][0]["after"]["y"], 1, "{results:?}");
+    assert_eq!(results[1]["diagnostic"]["code"], "E_REQUEST");
+    assert!(results[1].get("bundle").is_none());
+    assert_eq!(results[2]["diagnostic"]["code"], "E_IO");
+}
+
+fn update_manifest_digest(bundle: &mut Value) {
+    // Test the dependency closure separately from detecting damaged metadata.
+    let inventory: Vec<_> = bundle["files"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| (&f["path"], &f["sha256"]))
+        .collect();
+    let bytes = serde_json::to_vec(&(&bundle["request"], inventory)).unwrap();
+    bundle["manifest_sha256"] = json!(Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect::<String>());
+}
+
+#[test]
+fn replay_requires_exactly_the_transitive_inputs_and_verifies_live_files_only_on_request() {
+    let p = Fixture::new("replay");
+    fs::write(
+        p.path("run.jsonl"),
+        format!("{RUN}\n{{\"inputs\":{{\"d\":0}},\"expect\":{{\"y\":1}}}}"),
+    )
+    .unwrap();
+    let request =
+        json!({"version":1,"top":"Top.xdl","sim":"run.jsonl","stream_trace":true,"capture":true});
+    let reply = p.send(&[request]).pop().unwrap();
+    assert_eq!(reply["diagnostic"]["code"], "E_MISMATCH", "{reply}");
+    let bundle = &reply["bundle"];
+    assert_eq!(bundle["files"].as_array().unwrap().len(), 5);
+    assert_eq!(p.replay(bundle, true)["reproduced"], true);
+    for path in ["lib/Leaf.xdl", "lib/blocks.xdl"] {
+        let text = fs::read(p.path(path)).unwrap();
+        fs::write(p.path(path), "changed").unwrap();
+        assert_eq!(p.replay(bundle, true)["diagnostic"]["code"], "E_STALE");
+        fs::write(p.path(path), text).unwrap();
+    }
+    fs::remove_dir_all(p.path("lib")).unwrap();
+    fs::remove_file(p.path("Top.xdl")).unwrap();
+    fs::remove_file(p.path("run.jsonl")).unwrap();
+    assert_eq!(p.replay(bundle, false)["reproduced"], true);
+    assert_eq!(p.replay(bundle, true)["diagnostic"]["code"], "E_STALE");
+    for extra in [false, true] {
+        let mut modified = bundle.clone();
+        let files = modified["files"].as_array_mut().unwrap();
+        if extra {
+            let mut unrelated = files[0].clone();
+            unrelated["path"] = json!("unused.xdl");
+            files.push(unrelated);
+        } else {
+            files.retain(|f| f["path"] != "lib/Leaf.xdl");
+        }
+        update_manifest_digest(&mut modified);
+        assert_eq!(p.replay(&modified, false)["diagnostic"]["code"], "E_BUNDLE");
+    }
+}
