@@ -1,13 +1,14 @@
 """N4b shared memory system, from CPU reset to the final ROM and RAM scans."""
 from dataclasses import dataclass
+from itertools import zip_longest
 import json
 from pathlib import Path
 from types import SimpleNamespace
 
 from ..axi_lite.live import _finish, replay
 from ..stage6a.oracle import vectors_text
-from . import control, firmware
-from .generate import materialize
+from . import board, control, firmware
+from .generate import OUTPUTS, materialize
 
 DEFAULT = Path(__file__).resolve().parents[2] / "target/release/xdl"
 
@@ -60,8 +61,32 @@ def live(work, command, profile):
     return replay(work, command, "interpreter", exchange)
 
 
+def compare(rows, profile):
+    """Fail on the first differing sample, including length and idle payloads."""
+    for n, (actual, expected) in enumerate(zip_longest(rows, board.trace(profile)), 1):
+        if actual is None or expected is None:
+            raise ValueError(f"sample {n}: length mismatch")
+        for stage, got, want in zip(("inputs", "before", "after"), (actual[0], actual[2], actual[1]),
+                                    (expected[0], expected[2], expected[1]), strict=True):
+            if want is None:
+                if got is not None:
+                    raise ValueError(f"sample {n} {stage}: expected unobserved initial state")
+                continue
+            if (stage != "inputs" and want.keys() != OUTPUTS.keys()) or (
+                    got is None or got.keys() != want.keys()):
+                raise ValueError(f"sample {n} {stage}: unexpected pin set")
+            for key, value in want.items():
+                if type(got[key]) is not int or got[key] != value:
+                    raise ValueError(f"sample {n} {stage} {key}: expected {value}, got {got[key]}")
+
+
 def prepare(work, profile, *, rebuild=False, compiler=DEFAULT):
     ports, graph, args = materialize(work, profile, rebuild=rebuild)
-    ports.vectors = live(work, [Path(compiler).resolve(), *args], profile)
+    if compiler is None:
+        ports.vectors = [(pins, dict(sorted(post.items())), dict(sorted(pre.items())) if pre else None)
+                         for pins, post, pre in board.trace(profile)]
+    else:
+        ports.vectors = live(work, [Path(compiler).resolve(), *args], profile)
+        compare(ports.vectors, profile)
     (work/"vectors.jsonl").write_text(vectors_text(ports))
     return Case(profile, ports, graph, args, len(ports.vectors)-control.SIZE//4)
