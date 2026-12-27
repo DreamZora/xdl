@@ -1,0 +1,801 @@
+{
+  "cases": {
+    "LampBank": {
+      "faults": {
+        "XAsyncFifo": {
+          "hardware": {
+            "gates": {
+              "after": [
+                109,
+                "next_pattern",
+                132,
+                133
+              ],
+              "before": [
+                109,
+                "next_pattern",
+                132,
+                133
+              ]
+            },
+            "rtlil": {
+              "after": [
+                109,
+                "next_pattern",
+                132,
+                133
+              ],
+              "before": [
+                109,
+                "next_pattern",
+                132,
+                133
+              ]
+            },
+            "sv": {
+              "after": [
+                109,
+                "next_pattern",
+                132,
+                133
+              ],
+              "before": [
+                109,
+                "next_pattern",
+                132,
+                133
+              ]
+            },
+            "v": {
+              "after": [
+                109,
+                "next_pattern",
+                132,
+                133
+              ],
+              "before": [
+                109,
+                "next_pattern",
+                132,
+                133
+              ]
+            }
+          },
+          "simulation": {
+            "first": "LampBank.xdl:35:41: E_MISMATCH: event 109 signal=next_pattern expected=132 actual=133 inputs={\"ack\":0,\"apply\":1,\"bus_clk\":1,\"button\":0,\"panel_clk\":1,\"pattern\":206,\"request\":1,\"rst_n\":1} in LampBank {} (end column 42)",
+            "inputs": {
+              "ack": 0,
+              "apply": 1,
+              "bus_clk": 1,
+              "button": 0,
+              "panel_clk": 1,
+              "pattern": 206,
+              "request": 1,
+              "rst_n": 1
+            }
+          }
+        },
+        "XEventBridge": {
+          "hardware": {
+            "gates": {
+              "after": [
+                191,
+                "pending",
+                1,
+                0
+              ],
+              "before": [
+                191,
+                "pending",
+                1,
+                0
+              ]
+            },
+            "rtlil": {
+              "after": [
+                191,
+                "pending",
+                1,
+                0
+              ],
+              "before": [
+                191,
+                "pending",
+                1,
+                0
+              ]
+            },
+            "sv": {
+              "after": [
+                191,
+                "pending",
+                1,
+                0
+              ],
+              "before": [
+                191,
+                "pending",
+                1,
+                0
+              ]
+            },
+            "v": {
+              "after": [
+                191,
+                "pending",
+                1,
+                0
+              ],
+              "before": [
+                191,
+                "pending",
+                1,
+                0
+              ]
+            }
+          },
+          "simulation": {
+            "first": "LampBank.xdl:22:36: E_MISMATCH: event 191 signal=pending expected=1 actual=0 inputs={\"ack\":0,\"apply\":0,\"bus_clk\":1,\"button\":1,\"panel_clk\":1,\"pattern\":144,\"request\":1,\"rst_n\":1} in LampBank {} (end column 45)",
+            "inputs": {
+              "ack": 0,
+              "apply": 0,
+              "bus_clk": 1,
+              "button": 1,
+              "panel_clk": 1,
+              "pattern": 144,
+              "request": 1,
+              "rst_n": 1
+            }
+          }
+        },
+        "XResetReady": {
+          "hardware": {
+            "gates": {
+              "after": [
+                68,
+                "active",
+                0,
+                1
+              ],
+              "before": [
+                68,
+                "active",
+                0,
+                1
+              ]
+            },
+            "rtlil": {
+              "after": [
+                68,
+                "active",
+                0,
+                1
+              ],
+              "before": [
+                68,
+                "active",
+                0,
+                1
+              ]
+            },
+            "sv": {
+              "after": [
+                68,
+                "active",
+                0,
+                1
+              ],
+              "before": [
+                68,
+                "active",
+                0,
+                1
+              ]
+            },
+            "v": {
+              "after": [
+                68,
+                "active",
+                0,
+                1
+              ],
+              "before": [
+                68,
+                "active",
+                0,
+                1
+              ]
+            }
+          },
+          "simulation": {
+            "first": "LampBank.xdl:32:29: E_MISMATCH: event 68 signal=active expected=0 actual=1 inputs={\"ack\":0,\"apply\":0,\"bus_clk\":0,\"button\":1,\"panel_clk\":1,\"pattern\":35,\"request\":1,\"rst_n\":1} in LampBank {} (end column 34)",
+            "inputs": {
+              "ack": 0,
+              "apply": 0,
+              "bus_clk": 0,
+              "button": 1,
+              "panel_clk": 1,
+              "pattern": 35,
+              "request": 1,
+              "rst_n": 1
+            }
+          }
+        }
+      },
+      "inline": {
+        "build": {
+          "outputs": {
+            "gates": {
+              "lines": 2243,
+              "sha256": "c88df07a150ffd8c50938b4e4b4154bdb12b5dfb6933438eacbbe73d0f66d0b0"
+            },
+            "rtlil": {
+              "lines": 1088,
+              "sha256": "69266a1b11a69a21c25791605dbcc708203175c461c6d54aac901665c717b4c7"
+            },
+            "sv": {
+              "lines": 146,
+              "sha256": "fce886209ea1d739ad1f64352c07817d32aa296f3d106bd1b85349f11ac18176"
+            },
+            "v": {
+              "lines": 160,
+              "sha256": "7aedfc3e168e14d25a49d272f0c333f015e9f70c0f0bd2760268ab7632a93cd4"
+            }
+          },
+          "paths": {
+            "LampBank": "LampBank"
+          },
+          "sources": {
+            "LampBank.xdl": "4f81fb8f713f2af74c815e2a76bf22e15d2890d2017194145dc32307b0f5cd51"
+          }
+        },
+        "hardware": {
+          "gates": {
+            "combinational": 85,
+            "depth": 8,
+            "flops": 63,
+            "mapped_async": 20,
+            "raw_async": 24
+          },
+          "rtlil": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "mapped_async": 20,
+            "raw_async": 24
+          },
+          "sv": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "mapped_async": 20,
+            "raw_async": 24
+          },
+          "v": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "mapped_async": 20,
+            "raw_async": 24
+          }
+        },
+        "simulation": {
+          "events_sha256": "cd86f34105cc55ae777bda45a5dd2408eb01f849cbcea1fa2101b855f6f62cf4",
+          "implicit": "LampBank.xdl:10:20: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 26)",
+          "initial_unknown_bits": 29,
+          "orc": "LampBank.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 16)"
+        }
+      },
+      "inputs": {
+        "application": {
+          "held_for_start": 2,
+          "joint_delivery": 48
+        },
+        "bridge": {
+          "accepted": 290,
+          "blocked_input": 2013,
+          "blocked_output": 458,
+          "both_transfers": 0,
+          "cancelled": 2,
+          "delivered": 288,
+          "reset_with_edges": 1,
+          "simultaneous": 3142
+        },
+        "events": 37447,
+        "fifo": {
+          "accepted": 1543,
+          "blocked_input": 4919,
+          "blocked_output": 1393,
+          "both_transfers": 170,
+          "cancelled": 4,
+          "delivered": 1539,
+          "reset_with_edges": 1,
+          "simultaneous": 3142
+        }
+      },
+      "invalid": {
+        "depth_one": "stdlib/std/XAsyncFifo.xdl:11:33: E_CHANNEL: expected power-of-two async_fifo depth >= 2 fitting 8-bit words, got 1 in std$crossing$$XAsyncFifo {\"D\": 1, \"W\": 8} in instance LampBank.commands called from LampBank.xdl:17:14 (end column 34)",
+        "depth_three": "stdlib/std/XAsyncFifo.xdl:11:33: E_CHANNEL: expected power-of-two async_fifo depth >= 2 fitting 8-bit words, got 3 in std$crossing$$XAsyncFifo {\"D\": 3, \"W\": 8} in instance LampBank.commands called from LampBank.xdl:17:14 (end column 34)",
+        "reset_polarity": "LampBank.xdl:27:67: E_RESET: warm.rst_n requires reset async_sync high(rst_n) on its enclosing domain binding LampBank.warm to std$crossing$$XResetReady$N$7 (stdlib/std/XResetReady.xdl:3:8) in LampBank {} (end column 72)",
+        "same_clock": "LampBank.xdl:18:23: E_DOMAIN: ambiguous or repeated domain for commands.src in LampBank {} (end column 30)",
+        "startup_zero": "stdlib/std/XResetReady.xdl:3:20: E_PARAM: expected positive N, got 0 (default 1) in std$crossing$$XResetReady {} at LampBank.warm (LampBank.xdl:27:14) (end column 21)",
+        "unbound": "LampBank.xdl:1:8: E_IMPORT: unbound library std.crossing. Supply --library std.crossing=FILE (end column 20)",
+        "width": "LampBank.xdl:19:43: E_TYPE: expected Uint(1), got Uint(8) for commands.data_in at stdlib/std/XAsyncFifo.xdl:6:31 binding LampBank.commands to std$crossing$$XAsyncFifo$W$1$D$2 (stdlib/std/XAsyncFifo.xdl:4:8) in LampBank {} (end column 50)",
+        "wrong_direction": "stdlib/std/XAsyncFifo.xdl:18:21: E_CDC: valid_in belongs to src, accessed from dst in std$crossing$$XAsyncFifo {\"D\": 2, \"W\": 8} in instance LampBank.commands called from LampBank.xdl:17:14 (end column 29)",
+        "wrong_edge": "LampBank.xdl:29:44: E_CLOCK: presses_in.clk_dst requires a Falling edge of a matching enclosing clock in LampBank {} (end column 51)"
+      },
+      "library": {
+        "build": {
+          "outputs": {
+            "gates": {
+              "lines": 2398,
+              "sha256": "5d4d39d1a1ac5738438ccd1addaf75a4a4c41c2b7f758892e36c77ca40f24ce0"
+            },
+            "rtlil": {
+              "lines": 1206,
+              "sha256": "cf2d35140d2a4454c89e0dd086c11313c966eb152121052f9c54566f6e86d3d1"
+            },
+            "sv": {
+              "lines": 218,
+              "sha256": "1f028f4c6fe99d4cd9cf780f4dcbcbfd22fa8f02afbb8dda8ee53915c29b5089"
+            },
+            "v": {
+              "lines": 231,
+              "sha256": "6567f802883c27a1ede267e5e149fa76b6c2c4e5ccbdcd95ba2ebfa0fc5e6b92"
+            }
+          },
+          "paths": {
+            "LampBank": "LampBank",
+            "LampBank.commands": "std$crossing$$XAsyncFifo$W$8$D$2",
+            "LampBank.presses_in": "std$crossing$$XEventBridge",
+            "LampBank.warm": "std$crossing$$XResetReady$N$7"
+          },
+          "sources": {
+            "LampBank.xdl": "adcd4a1e660eae967dde26012f6aabb2b3bcf67bca1aa60dbdc223496e3c6fd1",
+            "stdlib/std/XAsyncFifo.xdl": "f283030def17b00359d2bde2fbcffe0e4e0d790309a147f8cb78db9bdb1df80d",
+            "stdlib/std/XEventBridge.xdl": "4e1bc0f71d7dbccfeba010001cf642de7a3fa6284854a34df92bae00102237dc",
+            "stdlib/std/XResetReady.xdl": "220609e8e7859537c1ecc97b066f90f9e5a9fc26faaf005e1f1ce2da09005def",
+            "stdlib/std/crossing.xdl": "fc270b477cc09df600976fc59c654d75213a96d506c54ece11201b2fe80ddedd"
+          }
+        },
+        "hardware": {
+          "gates": {
+            "combinational": 85,
+            "depth": 8,
+            "flops": 63,
+            "mapped_async": 20,
+            "raw_async": 24
+          },
+          "rtlil": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "mapped_async": 20,
+            "raw_async": 24
+          },
+          "sv": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "mapped_async": 20,
+            "raw_async": 24
+          },
+          "v": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "mapped_async": 20,
+            "raw_async": 24
+          }
+        },
+        "simulation": {
+          "events_sha256": "cd86f34105cc55ae777bda45a5dd2408eb01f849cbcea1fa2101b855f6f62cf4",
+          "implicit": "LampBank.xdl:14:20: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 26)",
+          "initial_unknown_bits": 29,
+          "orc": "LampBank.xdl:5:8: E_TARGET: ORC does not support explicit clock events (end column 16)"
+        }
+      }
+    },
+    "SensorHub": {
+      "faults": {
+        "XAsyncFifo": {
+          "hardware": {
+            "gates": {
+              "after": [
+                176,
+                "reading",
+                582,
+                583
+              ],
+              "before": [
+                176,
+                "reading",
+                582,
+                583
+              ]
+            },
+            "rtlil": {
+              "after": [
+                176,
+                "reading",
+                582,
+                583
+              ],
+              "before": [
+                176,
+                "reading",
+                582,
+                583
+              ]
+            },
+            "sv": {
+              "after": [
+                176,
+                "reading",
+                582,
+                583
+              ],
+              "before": [
+                176,
+                "reading",
+                582,
+                583
+              ]
+            },
+            "v": {
+              "after": [
+                176,
+                "reading",
+                582,
+                583
+              ],
+              "before": [
+                176,
+                "reading",
+                582,
+                583
+              ]
+            }
+          },
+          "simulation": {
+            "first": "SensorHub.xdl:33:29: E_MISMATCH: event 176 signal=reading expected=582 actual=583 inputs={\"ack\":0,\"alarm\":1,\"host_clk\":1,\"offer\":1,\"rst_n\":1,\"sample\":656,\"sensor_clk\":1,\"take\":0} in SensorHub {} (end column 37)",
+            "inputs": {
+              "ack": 0,
+              "alarm": 1,
+              "host_clk": 1,
+              "offer": 1,
+              "rst_n": 1,
+              "sample": 656,
+              "sensor_clk": 1,
+              "take": 0
+            }
+          }
+        },
+        "XEventBridge": {
+          "hardware": {
+            "gates": {
+              "after": [
+                179,
+                "pending",
+                1,
+                0
+              ],
+              "before": [
+                179,
+                "pending",
+                1,
+                0
+              ]
+            },
+            "rtlil": {
+              "after": [
+                179,
+                "pending",
+                1,
+                0
+              ],
+              "before": [
+                179,
+                "pending",
+                1,
+                0
+              ]
+            },
+            "sv": {
+              "after": [
+                179,
+                "pending",
+                1,
+                0
+              ],
+              "before": [
+                179,
+                "pending",
+                1,
+                0
+              ]
+            },
+            "v": {
+              "after": [
+                179,
+                "pending",
+                1,
+                0
+              ],
+              "before": [
+                179,
+                "pending",
+                1,
+                0
+              ]
+            }
+          },
+          "simulation": {
+            "first": "SensorHub.xdl:34:32: E_MISMATCH: event 179 signal=pending expected=1 actual=0 inputs={\"ack\":0,\"alarm\":1,\"host_clk\":1,\"offer\":1,\"rst_n\":1,\"sample\":693,\"sensor_clk\":1,\"take\":0} in SensorHub {} (end column 41)",
+            "inputs": {
+              "ack": 0,
+              "alarm": 1,
+              "host_clk": 1,
+              "offer": 1,
+              "rst_n": 1,
+              "sample": 693,
+              "sensor_clk": 1,
+              "take": 0
+            }
+          }
+        },
+        "XResetReady": {
+          "hardware": {
+            "gates": {
+              "after": [
+                18,
+                "active",
+                0,
+                1
+              ],
+              "before": [
+                18,
+                "active",
+                0,
+                1
+              ]
+            },
+            "rtlil": {
+              "after": [
+                18,
+                "active",
+                0,
+                1
+              ],
+              "before": [
+                18,
+                "active",
+                0,
+                1
+              ]
+            },
+            "sv": {
+              "after": [
+                18,
+                "active",
+                0,
+                1
+              ],
+              "before": [
+                18,
+                "active",
+                0,
+                1
+              ]
+            },
+            "v": {
+              "after": [
+                18,
+                "active",
+                0,
+                1
+              ],
+              "before": [
+                18,
+                "active",
+                0,
+                1
+              ]
+            }
+          },
+          "simulation": {
+            "first": "SensorHub.xdl:23:29: E_MISMATCH: event 18 signal=active expected=0 actual=1 inputs={\"ack\":0,\"alarm\":1,\"host_clk\":0,\"offer\":1,\"rst_n\":1,\"sample\":194,\"sensor_clk\":1,\"take\":0} in SensorHub {} (end column 34)",
+            "inputs": {
+              "ack": 0,
+              "alarm": 1,
+              "host_clk": 0,
+              "offer": 1,
+              "rst_n": 1,
+              "sample": 194,
+              "sensor_clk": 1,
+              "take": 0
+            }
+          }
+        }
+      },
+      "inline": {
+        "build": {
+          "outputs": {
+            "gates": {
+              "lines": 3630,
+              "sha256": "c769ad6cf554f14d96e9e3e4680510a49e8f2a0aa5929bec8a53fea4e961644b"
+            },
+            "rtlil": {
+              "lines": 1104,
+              "sha256": "184c68ec05c93ec2a640b7d68b8f8c558f83f815353cee2294996961cd9df21e"
+            },
+            "sv": {
+              "lines": 146,
+              "sha256": "bf412cbcd885c90c4769d5218dad09c27a281a92487f4e3d9101fbefa176f208"
+            },
+            "v": {
+              "lines": 161,
+              "sha256": "99e82bd8314954082b07ee63068afe3d7218c12b73ebcb5174d353ea00121164"
+            }
+          },
+          "paths": {
+            "SensorHub": "SensorHub"
+          },
+          "sources": {
+            "SensorHub.xdl": "6817b27f1064e25806c06934e4c38cb790ffabe8f3c38cc500677ee4defd9f90"
+          }
+        },
+        "hardware": {
+          "gates": {
+            "combinational": 156,
+            "depth": 18,
+            "flops": 106,
+            "mapped_async": 24,
+            "raw_async": 28
+          },
+          "rtlil": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "mapped_async": 24,
+            "raw_async": 28
+          },
+          "sv": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "mapped_async": 24,
+            "raw_async": 28
+          },
+          "v": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "mapped_async": 24,
+            "raw_async": 28
+          }
+        },
+        "simulation": {
+          "events_sha256": "7c76c17bb1bb57dd82c1a17e7f85805ed5915a59e0d154c257223bcf1c3ff1d5",
+          "implicit": "SensorHub.xdl:10:21: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 27)",
+          "initial_unknown_bits": 37,
+          "orc": "SensorHub.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+        }
+      },
+      "inputs": {
+        "application": {
+          "held_for_start": 0,
+          "joint_delivery": 128
+        },
+        "bridge": {
+          "accepted": 291,
+          "blocked_input": 2002,
+          "blocked_output": 458,
+          "both_transfers": 0,
+          "cancelled": 3,
+          "delivered": 288,
+          "reset_with_edges": 1,
+          "simultaneous": 2007
+        },
+        "events": 23500,
+        "fifo": {
+          "accepted": 1546,
+          "blocked_input": 2442,
+          "blocked_output": 1447,
+          "both_transfers": 449,
+          "cancelled": 6,
+          "delivered": 1540,
+          "reset_with_edges": 1,
+          "simultaneous": 2007
+        }
+      },
+      "invalid": {
+        "depth_one": "stdlib/std/XAsyncFifo.xdl:11:33: E_CHANNEL: expected power-of-two async_fifo depth >= 2 fitting 12-bit words, got 1 in std$crossing$$XAsyncFifo {\"D\": 1, \"W\": 12} in instance SensorHub.log called from SensorHub.xdl:17:14 (end column 34)",
+        "depth_three": "stdlib/std/XAsyncFifo.xdl:11:33: E_CHANNEL: expected power-of-two async_fifo depth >= 2 fitting 12-bit words, got 3 in std$crossing$$XAsyncFifo {\"D\": 3, \"W\": 12} in instance SensorHub.log called from SensorHub.xdl:17:14 (end column 34)",
+        "reset_polarity": "SensorHub.xdl:16:68: E_RESET: warm.rst_n requires reset async_sync high(rst_n) on its enclosing domain binding SensorHub.warm to std$crossing$$XResetReady$N$3 (stdlib/std/XResetReady.xdl:3:8) in SensorHub {} (end column 73)",
+        "same_clock": "SensorHub.xdl:18:23: E_DOMAIN: ambiguous or repeated domain for log.src in SensorHub {} (end column 33)",
+        "startup_zero": "stdlib/std/XResetReady.xdl:3:20: E_PARAM: expected positive N, got 0 (default 1) in std$crossing$$XResetReady {} at SensorHub.warm (SensorHub.xdl:16:14) (end column 21)",
+        "unbound": "SensorHub.xdl:1:8: E_IMPORT: unbound library std.crossing. Supply --library std.crossing=FILE (end column 20)",
+        "width": "SensorHub.xdl:19:54: E_TYPE: expected Uint(1), got Uint(12) for log.data_in at stdlib/std/XAsyncFifo.xdl:6:31 binding SensorHub.log to std$crossing$$XAsyncFifo$W$1$D$4 (stdlib/std/XAsyncFifo.xdl:4:8) in SensorHub {} (end column 60)",
+        "wrong_direction": "stdlib/std/XAsyncFifo.xdl:18:21: E_CDC: valid_in belongs to src, accessed from dst in std$crossing$$XAsyncFifo {\"D\": 4, \"W\": 12} in instance SensorHub.log called from SensorHub.xdl:17:14 (end column 29)",
+        "wrong_edge": "SensorHub.xdl:21:45: E_CLOCK: alerts.clk_dst requires a Falling edge of a matching enclosing clock in SensorHub {} (end column 53)"
+      },
+      "library": {
+        "build": {
+          "outputs": {
+            "gates": {
+              "lines": 3769,
+              "sha256": "e26ca3083955b4decd5f93bd18ab25933a1f7d2375efbaf1f373b77bc68fb2c9"
+            },
+            "rtlil": {
+              "lines": 1222,
+              "sha256": "3e3a9c883b764eeae0b614d57053834b0313e1236fb24ecb0d53d10a2998a1fc"
+            },
+            "sv": {
+              "lines": 213,
+              "sha256": "4fb095677348cd63f0e13e6e52fa0bb34efa1b0ef82c19918f1a7defbc6e3098"
+            },
+            "v": {
+              "lines": 227,
+              "sha256": "9518a938c85743179161f5486cab507a7d3e570ba02217310cb0918b043877bd"
+            }
+          },
+          "paths": {
+            "SensorHub": "SensorHub",
+            "SensorHub.alerts": "std$crossing$$XEventBridge",
+            "SensorHub.log": "std$crossing$$XAsyncFifo$W$12$D$4",
+            "SensorHub.warm": "std$crossing$$XResetReady$N$3"
+          },
+          "sources": {
+            "SensorHub.xdl": "7c55c63b66440e92337a66b90581b876b3b368dd4361d9daa0bed757d038118b",
+            "stdlib/std/XAsyncFifo.xdl": "f283030def17b00359d2bde2fbcffe0e4e0d790309a147f8cb78db9bdb1df80d",
+            "stdlib/std/XEventBridge.xdl": "4e1bc0f71d7dbccfeba010001cf642de7a3fa6284854a34df92bae00102237dc",
+            "stdlib/std/XResetReady.xdl": "220609e8e7859537c1ecc97b066f90f9e5a9fc26faaf005e1f1ce2da09005def",
+            "stdlib/std/crossing.xdl": "fc270b477cc09df600976fc59c654d75213a96d506c54ece11201b2fe80ddedd"
+          }
+        },
+        "hardware": {
+          "gates": {
+            "combinational": 156,
+            "depth": 18,
+            "flops": 106,
+            "mapped_async": 24,
+            "raw_async": 28
+          },
+          "rtlil": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "mapped_async": 24,
+            "raw_async": 28
+          },
+          "sv": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "mapped_async": 24,
+            "raw_async": 28
+          },
+          "v": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "mapped_async": 24,
+            "raw_async": 28
+          }
+        },
+        "simulation": {
+          "events_sha256": "7c76c17bb1bb57dd82c1a17e7f85805ed5915a59e0d154c257223bcf1c3ff1d5",
+          "implicit": "SensorHub.xdl:13:21: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 27)",
+          "initial_unknown_bits": 37,
+          "orc": "SensorHub.xdl:4:8: E_TARGET: ORC does not support explicit clock events (end column 17)"
+        }
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "xdl": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
