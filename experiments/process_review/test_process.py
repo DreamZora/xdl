@@ -103,8 +103,10 @@ else:
     os.kill(int(sys.argv[1]), signal.SIGINT)
     time.sleep(60)
 """
-        launcher = """import os, sys
+        launcher = """import os, signal, sys
 from xdl_tools.process import execute
+# Non-interactive shells may start background jobs with SIGINT ignored.
+signal.signal(signal.SIGINT, signal.default_int_handler)
 try:
     execute('.', sys.executable, '-c', sys.argv[1], str(os.getpid()), records=sys.argv[2],
             timeout=5, inputs=[])
