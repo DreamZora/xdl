@@ -1,0 +1,34 @@
+{
+  "compiler": "f2d7b7610a292481ce298ca21efb0b816a9177f5449e1ff3d573a0d231c98b6e",
+  "gpio_low": {
+    "error": "event 687 fault: expected 0 edges, got [687]",
+    "trace_sha256": "d0ca4f3777ebb29ac29c8d59dd019e7d40e152438836a0d1384930d44c1abcf6"
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "lost_frame": {
+    "error": "event 11585 uart_tx: expected 0, got 1",
+    "trace_sha256": "28d631bc7157b0174a0b0415380e63066a08cb3198f4d321d70df89c84c252fc"
+  },
+  "reference": {
+    "bytes_hex": "52380a",
+    "done": 9577,
+    "gpio": [
+      429,
+      461
+    ],
+    "idle_half_cycles": 11616,
+    "observations": 24001,
+    "starts": [
+      9385,
+      10385,
+      11385
+    ],
+    "trace_sha256": "c22d7f1b02e48a6d7edea5e76c4b1fe090e17280f3b7fa3a69a003ee4ec4bd94",
+    "watchdog": [
+      257,
+      259
+    ]
+  },
+  "verilog": "b089d5fffb64d39cbeda68906e699730652c0cc85d3d09f5c219376760cd84f5",
+  "vvp": "Icarus Verilog runtime version 12.0 (stable) ()"
+}
