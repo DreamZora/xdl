@@ -111,7 +111,8 @@ def audit(rows):
         if pins["rst"]:
             totals["cancelled_words"] += len(pending)
             totals["unreleased_cancelled_bytes"] += len(expected)
-            totals["discarded_half"] += before["half"]
+            if n > 1:  # No defined observation precedes the first reset.
+                totals["discarded_half"] += before["half"]
             pending.clear()
             expected.clear()
             if after["done"] or after["valid_out"] or after["half"] or after["part_valid"]:
