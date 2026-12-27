@@ -9,6 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{json, value::RawValue, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, BufRead, Write};
+use std::path::PathBuf;
 use std::process::ExitCode;
 use xdl::{project::Project, Error, Span};
 
@@ -29,6 +30,8 @@ struct Request {
     top: String,
     #[serde(default)]
     libs: Vec<String>,
+    #[serde(default, deserialize_with = "overlays")]
+    overlays: Option<BTreeMap<PathBuf, String>>,
     #[serde(default)]
     timing: Vec<String>,
     #[serde(default, deserialize_with = "images::deserialize")]
@@ -52,6 +55,37 @@ fn path<'de, D: Deserializer<'de>>(d: D) -> Result<Option<String>, D::Error> {
     String::deserialize(d).map(Some)
 }
 
+// Decode as a map without silently accepting duplicate editor buffers.
+// PathBuf compares components, so "./" does not create a second key.
+fn overlays<'de, D: Deserializer<'de>>(
+    d: D,
+) -> Result<Option<BTreeMap<PathBuf, String>>, D::Error> {
+    use serde::de::{Error, MapAccess, Visitor};
+    struct Buffers;
+    impl<'de> Visitor<'de> for Buffers {
+        type Value = BTreeMap<PathBuf, String>;
+
+        fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+            f.write_str("an object mapping absolute source paths to text")
+        }
+
+        fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
+            let mut paths = BTreeMap::new();
+            while let Some((name, text)) = map.next_entry::<String, String>()? {
+                let path = PathBuf::from(&name);
+                if !path.is_absolute() || name.contains('\0') || paths.insert(path, text).is_some()
+                {
+                    return Err(A::Error::custom(format!(
+                        "invalid or repeated overlay path {name:?}"
+                    )));
+                }
+            }
+            Ok(paths)
+        }
+    }
+    d.deserialize_map(Buffers).map(Some)
+}
+
 impl Request {
     fn parse(line: &[u8]) -> Result<Self, String> {
         if line.iter().find(|c| !c.is_ascii_whitespace()) != Some(&b'{') {
@@ -60,6 +94,9 @@ impl Request {
         let req: Self = serde_json::from_slice(line).map_err(|e| e.to_string())?;
         if req.version != VERSION {
             return Err(format!("unsupported session version {}", req.version));
+        }
+        if req.capture && req.overlays.is_some() {
+            return Err("overlays and capture are mutually exclusive".into());
         }
         if req.sim.is_some() && req.events.is_some() {
             return Err("sim and events are mutually exclusive".into());
@@ -104,6 +141,27 @@ impl Request {
         Ok(req)
     }
 
+    // Imported paths are discovered after request validation. Check both the
+    // spelling and file identity, including aliases introduced between replays.
+    fn source_check(&self) -> impl Fn(&str) -> Result<(), String> + '_ {
+        let data: BTreeSet<_> = self
+            .timing
+            .iter()
+            .chain(self.stimulus())
+            .chain(self.images.values())
+            .map(String::as_str)
+            .collect();
+        let ids: BTreeSet<_> = data.iter().filter_map(|p| crate::file_id(p).ok()).collect();
+        move |path| {
+            if data.contains(path)
+                || (!ids.is_empty() && crate::file_id(path).is_ok_and(|id| ids.contains(&id)))
+            {
+                return Err(format!("source aliases another input {path:?}"));
+            }
+            Ok(())
+        }
+    }
+
     fn check_image_paths(&self) -> Result<(), String> {
         images::distinct(
             &self.images,
@@ -120,6 +178,13 @@ impl Request {
     }
 }
 
+#[derive(PartialEq)]
+enum Input {
+    Source,
+    Timing,
+    Data,
+}
+
 struct Snapshot {
     sources: Texts,
     timing: Texts,
@@ -128,17 +193,28 @@ struct Snapshot {
 }
 
 impl Snapshot {
-    fn load<E>(req: &Request, mut read: impl FnMut(&str) -> Result<String, E>) -> Result<Self, E> {
-        let mut load = |name: &String| Ok((name.clone(), read(name)?));
+    fn load<E>(
+        req: &Request,
+        mut read: impl FnMut(Input, &str) -> Result<String, E>,
+    ) -> Result<Self, E> {
+        let mut sources = req
+            .sources()
+            .map(|p| Ok((p.clone(), read(Input::Source, p)?)))
+            .collect::<Result<Texts, E>>()?;
+        xdl::project::load_imports(&mut sources, |p| read(Input::Source, p))?;
         Ok(Self {
-            sources: req.sources().map(&mut load).collect::<Result<_, E>>()?,
-            timing: req.timing.iter().map(&mut load).collect::<Result<_, E>>()?,
+            sources,
+            timing: req
+                .timing
+                .iter()
+                .map(|p| Ok((p.clone(), read(Input::Timing, p)?)))
+                .collect::<Result<_, E>>()?,
             images: req
                 .images
                 .iter()
-                .map(|(name, path)| read(path).map(|text| (name.clone(), text)))
+                .map(|(name, path)| read(Input::Data, path).map(|text| (name.clone(), text)))
                 .collect::<Result<_, E>>()?,
-            stimulus: req.stimulus().map(|p| read(p)).transpose()?,
+            stimulus: req.stimulus().map(|p| read(Input::Data, p)).transpose()?,
         })
     }
 
@@ -165,7 +241,7 @@ impl Snapshot {
         let result = (|| {
             for target in &req.emit {
                 let artifact = Files::artifact(
-                    req.libs.is_empty(),
+                    self.sources.len() == 1,
                     &build,
                     target,
                     !req.no_source_comments,
@@ -289,10 +365,10 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
         let req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
         req.check_image_paths()
             .map_err(|e| failure("E_REQUEST", &e))?;
-        let timing: BTreeSet<_> = req.timing.iter().map(String::as_str).collect();
+        let check_source = req.source_check();
         let mut selected = BTreeSet::new();
-        let snapshot = Snapshot::load(&req, |name| {
-            let constraint = timing.contains(name);
+        let snapshot = Snapshot::load(&req, |kind, name| {
+            let constraint = kind == Input::Timing;
             let io_error = |e: io::Error| {
                 let code = if constraint { "E_TIMING_FILE" } else { "E_IO" };
                 let mut reply = failure(code, &format!("{name}: {e}"));
@@ -300,6 +376,15 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
                     json!({"file":name,"line":1,"column":1,"end_column":1});
                 reply
             };
+            if kind == Input::Source {
+                check_source(name).map_err(|e| failure("E_REQUEST", &e))?;
+                if let Some(buffers) = &req.overlays {
+                    let path = std::path::absolute(name).map_err(io_error)?;
+                    if let Some(buffer) = buffers.get(&path) {
+                        return Ok(buffer.clone());
+                    }
+                }
+            }
             // A saved manifest must be unambiguous without the original filesystem.
             if constraint && !selected.insert(std::fs::canonicalize(name).map_err(io_error)?) {
                 return Err(failure(

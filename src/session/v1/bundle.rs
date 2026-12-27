@@ -111,15 +111,9 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
             return Err(invalid("repeated input"));
         }
     }
-    if inputs.len()
-        != req.sources().count()
-            + req.timing.len()
-            + req.images.len()
-            + usize::from(req.stimulus().is_some())
-    {
-        return Err(invalid("wrong number of dependencies"));
-    }
-    let snapshot = Snapshot::load(&req, |name| {
+    // Walk the same import graph as a live request using only embedded text.
+    // Missing, repeated and unreachable files invalidate the closed snapshot.
+    let snapshot = Snapshot::load(&req, |_, name| {
         let text = inputs
             .remove(name)
             .ok_or_else(|| invalid(&format!("missing input {name}")))?;
@@ -131,7 +125,14 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
         }
         Ok(text)
     })?;
+    if !inputs.is_empty() {
+        return Err(invalid("unreferenced inputs in bundle"));
+    }
     if verify {
+        let check_source = req.source_check();
+        for path in snapshot.sources.keys() {
+            check_source(path).map_err(|e| failure("E_STALE", &e))?;
+        }
         req.check_image_paths()
             .map_err(|e| failure("E_STALE", &e))?;
     }
