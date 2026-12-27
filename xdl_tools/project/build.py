@@ -162,20 +162,49 @@ def _cached(path, key):
         raise ProjectError("E_CACHE", f"{path}: invalid cached unit: {error}") from error
 
 
-def _build(project, compiler, cache, events):
+def _reuse_candidate(cache, hints, records, cache_key):
+    previous = hints.alternate(records)
+    if previous is None:
+        return None
+    key = cache_key(previous)
+    entry = cache / (key + ".json")
+    if not entry.exists():
+        return None
+    candidate = _cached(entry, key)
+    ir = candidate["artifacts"]["ir"]
+    if not hints.accepts(ir):
+        return None
+    check_boundaries(hints.unit, ir)
+    return candidate
+
+
+def _build(project, compiler, cache, events, reuse_unused):
     identity = digest(compiler)
-    results, pending = {}, {}
+    results, pending, checked = {}, {}, {}
     for name, unit in project.units().items():
-        key = _hash(["xdl-unit-v1", identity, events, name, unit.records(), unit.target])
+        def cache_key(inputs):
+            return _hash(["xdl-unit-v1", identity, events, name, inputs, unit.target])
+
+        records = unit.records()
+        key = cache_key(records)
         entry = cache / (key + ".json") if cache else None
+        value = hints = None
         if entry and entry.exists():
             value = _cached(entry, key)
-            state = "reused"
-        else:
+        elif entry and reuse_unused:
+            from .reuse import Hints
+            hints = Hints(unit, cache, compiler, checked)
+            value = _reuse_candidate(cache, hints, records, cache_key)
+        state = "reused"
+        if value is None:
             value = _compile(unit, compiler, events)
             state = "rebuilt"
+            # No synthetic entries under a new content key. Conservative
+            # clients sharing this cache only see actual compiled artifacts.
             if entry:
                 pending[entry] = encoded(dict(result=value, sha256=_hash([key, value])))
+            if hints:
+                hints.remember(value["artifacts"]["ir"], pending)
         artifacts = value["artifacts"]
         results[name] = dict(top=unit.top, state=state, key=key, traces=value["traces"],
                              signature=artifacts["signature"],
@@ -208,8 +237,12 @@ def _build(project, compiler, cache, events):
     return Build(report, artifacts)
 
 
-def build(manifest, compiler, *, cache=None, locked=False, write_lock=False, events=False, unit=None):
-    """Build a project or a single named unit. A failed build never updates the lock."""
+def build(manifest, compiler, *, cache=None, locked=False, write_lock=False, events=False, unit=None,
+          reuse_unused=False):
+    """Build a project or unit, publishing locks only on success.
+
+    reuse_unused is an opt-in experiment, with the same full cache keys and lock.
+    """
     if write_lock and (locked or unit):
         raise ProjectError("E_LOCK", "write_lock needs a complete unlocked build")
     compiler = Path(compiler).resolve(strict=True)
@@ -226,7 +259,7 @@ def build(manifest, compiler, *, cache=None, locked=False, write_lock=False, eve
         if unit and unit not in copied.units():
             raise ProjectError("E_PACKAGE", f"unknown unit {unit}")
         selected = copied.units()[unit] if unit else copied
-        result = _build(selected, compiler, Path(cache) if cache else None, events)
+        result = _build(selected, compiler, Path(cache) if cache else None, events, reuse_unused)
         if write_lock:
             _publish(project.lockfile, encoded(copied.lock()))
         return result
