@@ -36,7 +36,9 @@ pub(crate) fn release_domains(
         }
     }
     for memory in &d.memories {
-        used.insert(memory.domain.as_str());
+        if memory.clocked() {
+            used.insert(memory.domain.as_str());
+        }
     }
     for call in &d.instances {
         for (local, parent) in &call.domains {
@@ -52,9 +54,21 @@ pub(crate) fn release_domains(
 }
 
 pub(crate) fn rendered_releases(d: &Design) -> BTreeSet<String> {
-    release_domains(d, |call, local| {
+    let mut domains = release_domains(d, |call, local| {
         call.controls.contains_key(&clocks::local_reset(local))
-    })
+    });
+    // Nested definitions receive a private pin from their parent in place
+    // of another release chain. Their public reset still inhibits RAM writes.
+    if !domains.is_empty() {
+        for signal in &d.signals {
+            if let Some(key) = &signal.domain {
+                if signal.ty == crate::ir::Type::Reset && signal.name == clocks::local_reset(key) {
+                    domains.remove(key);
+                }
+            }
+        }
+    }
+    domains
 }
 
 /// Emit a standalone module. Use Build::rtl for all definitions of a project.

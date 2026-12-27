@@ -81,7 +81,7 @@ pub struct EventInterpreter<'a> {
     clocks: Vec<Clock>,
     regs: Vec<Register>,
     releases: Vec<(usize, Id)>,
-    memory_domains: Vec<usize>,
+    memory_domains: Vec<Option<usize>>,
     observed: bool,
     // The last observation is also the stored output of a closed latch.
     slots: Vec<Option<BigUint>>,
@@ -151,9 +151,11 @@ impl<'a> EventInterpreter<'a> {
             .memories
             .iter()
             .map(|m| {
-                *indices.entry(&m.domain).or_insert_with(|| {
-                    domains.push(&design.domains[&m.domain]);
-                    domains.len() - 1
+                m.clocked().then(|| {
+                    *indices.entry(&m.domain).or_insert_with(|| {
+                        domains.push(&design.domains[&m.domain]);
+                        domains.len() - 1
+                    })
                 })
             })
             .collect();
@@ -238,7 +240,7 @@ impl<'a> EventInterpreter<'a> {
         let changed = with_bank!(&mut circuit.bank, state => {
             let memory_changed = state.commit_memories(
                 circuit.design, &circuit.program,
-                |i| match actions[self.memory_domains[i]] {
+                |i| match actions[self.memory_domains[i]?] {
                     Action::Hold => None,
                     Action::Reset => Some(true),
                     Action::Capture => Some(false),

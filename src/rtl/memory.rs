@@ -124,6 +124,14 @@ impl Rtl {
             }
             self.text.push(';');
             self.end_line(w.at);
+            // The release chain observes assertion via a nonblocking update.
+            // Also sample the original pin directly on the write edge.
+            let guard = if domain.mode == ResetMode::AsyncSync {
+                let raw = ident(domain.reset.as_deref().expect("async_sync reset"));
+                format!("{} && ", condition(&raw, !domain.active_high))
+            } else {
+                String::new()
+            };
             if w.mask.is_some() {
                 writeln!(self.text, "    integer {p}i;").unwrap();
             }
@@ -135,7 +143,11 @@ impl Rtl {
                     "        for ({p}i = 0; {p}i < {width}; {p}i = {p}i + 1)"
                 )
                 .unwrap();
-                writeln!(self.text, "            if ({p}write && {p}mask[{p}i])").unwrap();
+                writeln!(
+                    self.text,
+                    "            if ({guard}{p}write && {p}mask[{p}i])"
+                )
+                .unwrap();
                 writeln!(
                     self.text,
                     "                {array}[{p}wa][{p}i] <= {p}data[{p}i];"
@@ -144,7 +156,7 @@ impl Rtl {
             } else {
                 writeln!(
                     self.text,
-                    "        if ({p}write) {array}[{p}wa] <= {p}data;"
+                    "        if ({guard}{p}write) {array}[{p}wa] <= {p}data;"
                 )
                 .unwrap();
             }

@@ -51,20 +51,23 @@ impl Writer<'_> {
             (mem.depth < 1usize << ra.width).then(|| Sig::constant(&mem.depth.into(), ra.width));
         let write = mem.write.as_ref().map(|w| {
             let address = &nodes[w.address];
-            let we = &nodes[w.enable];
-            let running = clk.reset.as_ref().map(|reset| {
+            let mut running = None;
+            let local = clk.reset.as_ref().map(|pin| (pin, clk.high));
+            let raw = clk.raw_reset.as_ref().map(|(pin, high)| (pin, *high));
+            for (reset, high) in local.into_iter().chain(raw) {
                 let rst = Sig {
                     text: reset.clone(),
                     width: 1,
                 };
-                let active = if clk.high {
+                let active = if high {
                     self.port_op(w.at, Op::Not(0), &[&rst], 1)
                 } else {
                     rst
                 };
-                self.binary(w.at, Bin::And, we, &active)
-            });
-            let we = running.as_ref().unwrap_or(we);
+                let we = running.as_ref().unwrap_or(&nodes[w.enable]);
+                running = Some(self.binary(w.at, Bin::And, we, &active));
+            }
+            let we = running.as_ref().unwrap_or(&nodes[w.enable]);
             let in_range = bound.as_ref().map(|limit| {
                 let valid = self.binary(w.at, Bin::Lt, address, limit);
                 self.binary(w.at, Bin::And, we, &valid)

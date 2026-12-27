@@ -2,7 +2,7 @@
 //! from parsing generated comments. All graph indices stay local to this pass.
 use super::render;
 use crate::dump::{domains, hex, integer, location, memories};
-use crate::ir::{Design, Id, Op, Role, Signal, Type};
+use crate::ir::{Design, Id, Op, ResetMode, Role, Signal, Type};
 use crate::project::Build;
 use crate::syntax::Binding;
 use crate::{Error, Result, Span};
@@ -83,7 +83,18 @@ fn signal(d: &Design, s: &Signal) -> Value {
 
 impl Build {
     fn origins(&self, symbol: &str) -> Value {
-        let d = &*self.output_design(symbol);
+        let mut physical = self.output_design(symbol);
+        // Domain metadata describes the reset arriving at the flops. RAM
+        // additionally samples the public assertion pin on its write edge.
+        if self.top != symbol {
+            for key in &self.definitions[symbol].release_domains {
+                let domain = physical.to_mut().domains.get_mut(key).unwrap();
+                domain.reset = Some(super::clocks::local_reset(key));
+                domain.mode = ResetMode::Async;
+                domain.active_high = true;
+            }
+        }
+        let d = &*physical;
         let parameters: Map<_, _> = d
             .parameters
             .iter()
@@ -168,6 +179,14 @@ impl Build {
                 "source",
                 |id| json!({"source":location(d.nodes[id].at), "references":references(d,id)}),
             );
+            for memory in &d.memories {
+                let domain = &self.definitions[symbol].design.domains[&memory.domain];
+                if memory.write.is_some() && domain.mode == ResetMode::AsyncSync {
+                    def["memories"][&memory.name]["write"]["async_assertion"] = json!({
+                        "signal": domain.reset, "active_high": domain.active_high
+                    });
+                }
+            }
         }
         def
     }

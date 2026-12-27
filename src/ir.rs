@@ -57,6 +57,13 @@ pub struct Memory {
     pub write: Option<WritePort>,
 }
 
+impl Memory {
+    /// A combinational ROM has no update edge and needs no reset chain.
+    pub(crate) fn clocked(&self) -> bool {
+        self.write.is_some() || self.read.mode != ReadMode::Now
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ReadMode {
     Old,

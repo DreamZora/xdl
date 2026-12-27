@@ -9,6 +9,8 @@ pub(super) struct Clock {
     pub(super) rising: bool,
     pub(super) reset: Option<String>,
     pub(super) high: bool,
+    // Original asynchronous assertion in addition to the local release.
+    pub(super) raw_reset: Option<(String, bool)>,
     asynchronous: bool,
 }
 
@@ -77,6 +79,7 @@ impl Writer<'_> {
                 rising: domain.edge == Edge::Rising,
                 reset: domain.reset.as_deref().map(name),
                 high: domain.active_high,
+                raw_reset: None,
                 asynchronous: domain.mode != ResetMode::Sync,
             };
             if releases.contains(key) {
@@ -106,7 +109,10 @@ impl Writer<'_> {
                     self.flop(at, &clk, &chain, &data, &BigUint::from(3u8));
                 }
                 self.connect(&reset, &chain.bit(1));
-                clk.reset = Some(reset.text);
+            }
+            if domain.mode == ResetMode::AsyncSync {
+                clk.raw_reset = Some((clk.reset.expect("async_sync reset"), clk.high));
+                clk.reset = Some(name(&format!("xdl${key}$reset")));
                 clk.high = true;
             }
             clocks.insert(key.clone(), clk);

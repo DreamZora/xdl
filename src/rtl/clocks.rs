@@ -44,19 +44,16 @@ impl Build {
         }
         let mut output = original.clone();
         if !top {
-            for (key, domain) in &mut output.domains {
+            for (key, domain) in &output.domains {
                 if definition.release_domains.contains(key) {
                     let pin = local_reset(key);
                     output.signals.push(Signal {
-                        name: pin.clone(),
+                        name: pin,
                         at: domain.at,
                         ty: Type::Reset,
                         domain: Some(key.clone()),
                         role: Role::Input,
                     });
-                    domain.reset = Some(pin);
-                    domain.active_high = true;
-                    domain.mode = ResetMode::Async;
                 }
             }
         }

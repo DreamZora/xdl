@@ -129,6 +129,15 @@ fn async_assertion_at_the_write_edge_has_priority_before_release_flops_update() 
                     Some((expected as u32).into())
                 );
             }
+            let map = d.netmap(false).unwrap();
+            let unit = &map["definitions"]["Store"];
+            let reset = &unit["domains"]["local"]["reset"];
+            assert_eq!(reset["signal"], if top { "r" } else { "xdl$local$reset" });
+            assert_eq!(reset["release_stages"], if top { 2 } else { 0 });
+            assert_eq!(reset["active_high"], high || !top);
+            let raw = &unit["memories"]["mem"]["write"]["async_assertion"];
+            assert_eq!(raw["signal"], "r");
+            assert_eq!(raw["active_high"], high);
             let raw = if high { "!r" } else { "r" };
             for target in ["v", "sv"] {
                 let rtl = d.rtl(target, false, false).unwrap();
