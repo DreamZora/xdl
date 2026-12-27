@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .baseline import SOURCES, copy, stages
+from . import wide
 from ..baselines.runner import replay_hw
 from ..rtl_map.audit import require, token
 from ..stage5.runner import edit
@@ -83,6 +84,8 @@ def word_hardware(work, case, text, expected, failure):
         require(all(len(bits) == p[f"{k}_WIDTH"] for k, bits in c["connections"].items()), "bad pins")
         found.append((a, b, p["A_SIGNED"]))
     require(Counter(found) == Counter(expected), f"raw multipliers {found} vs {expected}")
+    if wide.wide(case):
+        return wide.hardware(work, case, {case.name: {}}, "rtlil", text)
     run(work, "yosys", "-q", "-p", read+
         f"synth -top {top} -flatten -noabc; check -assert; scc -expect 0; "
         "write_json mapped.json; write_verilog -noattr mapped.v", timeout=120)
@@ -126,6 +129,8 @@ def execute(exe, jit, case, mutation, quick):
                 require(sha256(text.encode()).hexdigest() == outputs[fmt]["sha256"], "stale output")
                 if fmt == "rtlil":
                     cost[fmt] = word_hardware(work, case, text, expected, failure)
+                elif wide.wide(case):
+                    cost[fmt] = wide.hardware(work, case, {case.name: {}}, fmt, text)
                 else:
                     cost[fmt] = replay(work, case, {case.name: {}}, fmt, text, failure, case.state_bits)
         return dict(samples=len(case.vectors), vectors=digest(work/"vectors.jsonl"), engines=engines,

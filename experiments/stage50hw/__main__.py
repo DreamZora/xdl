@@ -22,22 +22,9 @@ def jobs():
 def check(opts):
     exe, jit = (p.resolve(strict=True) for p in (opts.compiler, opts.orc))
     inputs, files = tools(opts), inventory()
-    baseline = json.loads((ROOT/HERE/"baseline.json").read_bytes())
-    require(baseline["files"] == files, "stale baseline sources")
-    require(set(baseline["cases"]) == {c.key for c in paired()}, "incomplete library coverage")
-    if not opts.quick:
-        for tool in ("yosys", "iverilog"):
-            require(baseline["tools"][tool] == inputs[tool], f"changed {tool}")
 
     def process(name, case, mutation):
         result = execute(exe, jit, case, mutation, opts.quick)
-        if name in baseline["cases"]:
-            reference = baseline["cases"][name]
-            require(result["vectors"] == reference["vectors"], f"{name}: different stimuli")
-            # Both old and candidate build the old library. This also exercises
-            # backward compatibility with existing source before replacing calls.
-            replay = library(exe, jit, case, quick=True)
-            require(dict(reference, cost={}) == replay, f"{name}: changed existing behavior")
         print(name, result["samples"], result["engines"], flush=True)
         if opts.out:
             save(opts.out/(name.replace("/", "-")+".json"), result)
@@ -53,6 +40,24 @@ def check(opts):
             except Exception as exc:
                 print(f"FAILED {running[future]}: {exc}", flush=True)
                 raise RuntimeError(running[future]) from exc
+
+    baseline_path = ROOT/HERE/"baseline.json"
+    baseline = json.loads(baseline_path.read_bytes())
+    require(baseline["files"] == files, "stale baseline sources")
+    require(set(baseline["cases"]) == {c.key for c in paired()}, "incomplete library coverage")
+    if not opts.quick:
+        for tool in ("yosys", "iverilog"):
+            require(baseline["tools"][tool] == inputs[tool], f"changed {tool}")
+
+    for case in paired():
+        name = case.key
+        result = results[name]
+        reference = baseline["cases"][name]
+        require(result["vectors"] == reference["vectors"], f"{name}: different stimuli")
+        # Both old and candidate build the old library. This also exercises
+        # backward compatibility with existing source before replacing calls.
+        replay = library(exe, jit, case, quick=True)
+        require(dict(reference, cost={}) == replay, f"{name}: changed existing behavior")
     require(tools(opts) == inputs and inventory() == files, "changed candidate inputs")
     return dict(cases=results, files=files, tools=inputs, baseline=digest(ROOT/HERE/"baseline.json"))
 

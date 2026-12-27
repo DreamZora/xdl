@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import address, apps, products
+from . import address, apps, products, wide
 from ..rtl_map.audit import require
 from ..stage6a.oracle import vectors_text
 from ..stage7a.runner import invoke, success
@@ -83,7 +83,12 @@ def library(exe, jit, case, quick=False):
             for fmt in FORMATS:
                 text = success(invoke(work, args, "--emit", fmt))
                 require("cell $mul " not in text, "unexpected multiplier cell")
-                costs[fmt] = replay(work, case, graph, fmt, text, None, case.state_bits)
+                if wide.wide(case):
+                    costs[fmt] = wide.hardware(work, case, graph, fmt, text)
+                else:
+                    costs[fmt] = replay(work, case, graph, fmt, text, None, case.state_bits)
+                    if case.key == "Products_A8_B8":
+                        wide.packed(json.loads((work/"mapped.json").read_bytes())["modules"][case.name], case)
         return dict(samples=len(case.vectors), vectors=digest(work/"vectors.jsonl"), engines=engines,
                     cost=costs, outputs={k: row["sha256"] for k, row in meta["outputs"].items()})
 
@@ -114,11 +119,17 @@ def main():
 
     def process(case):
         result = library(exe, jit, case, opts.quick)
-        print(case.key, result["samples"], result["engines"], flush=True)
+        print(case.key, result["samples"], result["engines"], result["cost"], flush=True)
         return case.key, result
 
     with ThreadPoolExecutor(max_workers=opts.jobs) as pool:
         results = dict(pool.map(process, paired()))
+    if not opts.quick:
+        prior = json.loads((ROOT/"experiments/stage46h/results.json").read_bytes())["cases"]
+        for key, row in results.items():
+            if key != "BlockAddress":
+                require(all(prior[key+"/group"][k] == v for k, v in row.items()),
+                        f"{key}: changed 46h baseline")
     require(tools(opts) == inputs and inventory() == sources, "changed hardware inputs")
     report = dict(cases=results, rejected=rejected, tools=inputs, files=sources,
                   traffic=address()[1], fir_samples=len(APPS["Fir5"].vectors))
