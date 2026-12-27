@@ -1,0 +1,216 @@
+{
+  "compiler": "cce72bd5286352fd3922ad46910e91ba504b914b16751c460dfbcd4bfd4ce1dc",
+  "orc": "c9cdfa41f0df76487c98db48e78c0f7457457b5f55fe9b1133734b72343c3a82",
+  "units": {
+    "N5Dot": {
+      "fault": {
+        "instance": "TOP.NV_nvdla.u_partition_mb.u_NV_NVDLA_cmac.u_core.u_mac_0",
+        "line": 21,
+        "pin": "total",
+        "sample": 1,
+        "tick": 56848
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 326947,
+          "cells": 3061
+        },
+        "rtlil": {
+          "bytes": 22641,
+          "cells": 4574
+        },
+        "sv": {
+          "bytes": 3994,
+          "cells": 4578
+        },
+        "v": {
+          "bytes": 7526,
+          "cells": 4570
+        }
+      },
+      "hardware_samples": 130,
+      "samples_per_engine": 367500,
+      "vectors": "3efcdf28d2e4a1ecc37012a11a8cf790a9119da54d98ac36799861784d6e941e"
+    },
+    "N5Feature": {
+      "fault": {
+        "instance": "directed",
+        "line": 15,
+        "pin": "address",
+        "sample": 2,
+        "tick": null
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 85527,
+          "cells": 253
+        },
+        "rtlil": {
+          "bytes": 7473,
+          "cells": 310
+        },
+        "sv": {
+          "bytes": 1140,
+          "cells": 310
+        },
+        "v": {
+          "bytes": 1679,
+          "cells": 310
+        }
+      },
+      "hardware_samples": 64,
+      "samples_per_engine": 64,
+      "vectors": "5d7a9442671e124bbec730a95511c3629245710c9afc99fbf326dc41c5144166"
+    },
+    "N5Mask": {
+      "fault": {
+        "instance": "TOP.NV_nvdla.u_partition_c.u_NV_NVDLA_csc.u_wl",
+        "line": 5,
+        "pin": "lanes",
+        "sample": 1201,
+        "tick": 61584
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 40011,
+          "cells": 47
+        },
+        "rtlil": {
+          "bytes": 4052,
+          "cells": 100
+        },
+        "sv": {
+          "bytes": 391,
+          "cells": 100
+        },
+        "v": {
+          "bytes": 447,
+          "cells": 100
+        }
+      },
+      "hardware_samples": 131,
+      "samples_per_engine": 25782,
+      "vectors": "f9dcd719436f6ba35fb57c4847ffdf8103cfcec2e4ddafc55e6c759f8b2ddaa3"
+    },
+    "N5ReadData": {
+      "fault": {
+        "instance": "directed",
+        "line": 21,
+        "pin": "next_base",
+        "sample": 1,
+        "tick": null
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 346133,
+          "cells": 1050
+        },
+        "rtlil": {
+          "bytes": 8301,
+          "cells": 1797
+        },
+        "sv": {
+          "bytes": 1678,
+          "cells": 1797
+        },
+        "v": {
+          "bytes": 2307,
+          "cells": 1797
+        }
+      },
+      "hardware_samples": 64,
+      "samples_per_engine": 64,
+      "vectors": "f0f8062848494c3b3b02ea093a61202a36844c890d97cf0bcc47f4a608d80eae"
+    },
+    "N5ReadWeight": {
+      "fault": {
+        "instance": "directed",
+        "line": 5,
+        "pin": "address",
+        "sample": 7,
+        "tick": null
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 78101,
+          "cells": 175
+        },
+        "rtlil": {
+          "bytes": 2050,
+          "cells": 223
+        },
+        "sv": {
+          "bytes": 398,
+          "cells": 223
+        },
+        "v": {
+          "bytes": 583,
+          "cells": 223
+        }
+      },
+      "hardware_samples": 12,
+      "samples_per_engine": 12,
+      "vectors": "dfb61fe982b59066641820c4e6c36945e0eeb79150abb48bb171db17acc69d33"
+    },
+    "N5Select": {
+      "fault": {
+        "instance": "TOP.NV_nvdla.u_partition_c.u_NV_NVDLA_cbuf",
+        "line": 7,
+        "pin": "even",
+        "sample": 3,
+        "tick": 16
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 4678,
+          "cells": 14
+        },
+        "rtlil": {
+          "bytes": 2643,
+          "cells": 14
+        },
+        "sv": {
+          "bytes": 425,
+          "cells": 14
+        },
+        "v": {
+          "bytes": 581,
+          "cells": 14
+        }
+      },
+      "hardware_samples": 131,
+      "samples_per_engine": 52512,
+      "vectors": "80751d743fb429e5f0a8bc6cc4081b449e6438b9477f8cfca8531c6a936f1ff8"
+    },
+    "N5Sum": {
+      "fault": {
+        "instance": "TOP.NV_nvdla.u_partition_a.u_NV_NVDLA_cacc.u_calculator.u_cell_int8_0",
+        "line": 9,
+        "pin": "total",
+        "sample": 129,
+        "tick": 56890
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 52600,
+          "cells": 136
+        },
+        "rtlil": {
+          "bytes": 2954,
+          "cells": 283
+        },
+        "sv": {
+          "bytes": 554,
+          "cells": 283
+        },
+        "v": {
+          "bytes": 808,
+          "cells": 283
+        }
+      },
+      "hardware_samples": 131,
+      "samples_per_engine": 367500,
+      "vectors": "0599acb46d502a1fcce77539294127c8ca9f0ba0e01dd928b5a8135b0e1bdfb4"
+    }
+  }
+}
