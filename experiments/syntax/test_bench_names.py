@@ -9,7 +9,7 @@ import unittest
 from .check import simulate
 from .measure_backends import bench_ports
 from .project import Project
-from .verify_rtl import ToolFailure, check_language, run
+from .verify_rtl import ROOT, ToolFailure, check_language, run
 
 
 @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"), "requires Icarus")
@@ -66,6 +66,8 @@ class BenchNames(unittest.TestCase):
     def test_output_only(self):
         self.replay("Top", "module Top(out samples: bit) { drive samples = 1 }",
                     [({}, {"samples": 1})])
+        self.replay("Top", "module Top(out samples: bit) { drive samples = 0 }",
+                    [({}, {"samples": 1})], mismatch="sample 1: samples=0 expected_samples=1 inputs=-")
 
     def test_clock_and_diagnostics(self):
         source = """module Probe(in edge: clock, in rst: bit, in before_bins: bit,
@@ -85,3 +87,38 @@ class BenchNames(unittest.TestCase):
                     vectors, mismatch="sample 2: bins=0 expected_bins=1 inputs=010")
         fault = source.replace("drive bins = q", "drive bins = q | (before_bins & !expected_bins)")
         self.replay("Probe", fault, vectors, mismatch="sample 2: bins=1 before_bins=0 inputs=010")
+
+    @unittest.skipUnless(os.environ.get("XDL_COMPILER") and shutil.which("yosys"),
+                         "requires XDL_COMPILER and Yosys for nine-path FFT replay")
+    def test_original_fft_ports(self):
+        from types import SimpleNamespace
+
+        from .. import fft
+        from ..baselines.runner import execute, interface
+
+        # Restore only the pin names in a private copy. Reuse all archived input
+        # bits, expected values, source mutations and first-difference checks.
+        changes = {"in_frame": "samples", "spectrum": "bins"}
+
+        def rename(pins):
+            return {changes.get(k, k): v for k, v in pins.items()}
+
+        rows, _ = fft.suite()
+        faults = {key: (*edit, (n, phase, changes.get(pin, pin), want, got))
+                  for key, (*edit, (n, phase, pin, want, got)) in fft.FAULTS.items()}
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp).resolve() / "Fft4.xdl"
+            text = (ROOT / fft.SOURCES[0]).read_text()
+            for old, original in changes.items():
+                self.assertIn(old, text)
+                text = text.replace(old, original)
+            path.write_text(text)
+            spec = SimpleNamespace(SOURCES=(path, *fft.SOURCES[1:]), GRAPH=fft.GRAPH,
+                                   INPUTS=rename(fft.INPUTS), OUTPUTS=rename(fft.OUTPUTS),
+                                   FAULTS=faults)
+            case = interface(spec, [tuple(map(rename, row)) for row in rows])
+            compiler = Path(os.environ["XDL_COMPILER"]).resolve(strict=True)
+            for fault in (None, *faults):
+                with self.subTest(fault=fault):
+                    result = execute(spec, case, {"interpreter": compiler}, False, fault)
+                    self.assertEqual(result["hardware"].keys(), {"sv", "v", "rtlil", "gates"})
