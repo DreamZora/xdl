@@ -1,0 +1,143 @@
+// Read two raw input spans and write two result spans. ID zero throughout.
+module ConvDma(
+    in clk: clock, in rst: bit,
+    in start: bit, in ack: bit, in base: uint[32],
+    out busy: bit, out done: bit, out error: bit, out irq: bit,
+
+    out beat_valid: bit, out beat_ready: bit, out a_word: uint[32], out b_word: uint[32],
+    out store: bit, out store_index: uint[8], out store_sum: uint[32], out store_value: uint[8], out clear: bit,
+    out awvalid: bit, out awid: bit, out awaddr: uint[32], out awlen: uint[8],
+    out awsize: uint[3], out awburst: uint[2], in awready: bit,
+    out wvalid: bit, out wdata: uint[32], out wstrb: uint[4], out wlast: bit, in wready: bit,
+    in bvalid: bit, in bid: bit, in bresp: uint[2], out bready: bit,
+    out arvalid: bit, out arid: bit, out araddr: uint[32], out arlen: uint[8],
+    out arsize: uint[3], out arburst: uint[2], in arready: bit,
+    in rvalid: bit, in rid: bit, in rdata: uint[32], in rresp: uint[2], in rlast: bit, out rready: bit
+) {
+    const IDLE = 0
+    const ADDRESS = 1
+    const READ = 2
+    const START = 3
+    const COMPUTE = 4
+    const WRITE = 5
+    const RESPONSE = 6
+    const SUCCESS = 7
+    const FAILED = 8
+    const IMAGE = 0
+    const WEIGHT = 1
+    const SUMS = 2
+    const VALUES = 3
+
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[4] = IDLE
+        reg segment: uint[2] = IMAGE
+        reg home: uint[32] = 0
+        reg cursor: uint[32] = 0
+        reg remaining: uint[32] = 0
+        reg offset: uint[12] = 0
+        reg beat: uint[2] = 0
+        reg poisoned: bit = 0
+        reg address_sent: bit = 0
+        reg data_sent: bit = 0
+        reg index: uint[8] = 0
+        reg lane: uint[2] = 0
+        reg pack: uint[24] = 0
+
+        let idle = phase == IDLE
+        let outcome = (phase == SUCCESS) | (phase == FAILED)
+        let launch = idle & start
+        let legal = (base == 2147500032) | (base == 2147502080)
+        // Single external span. Mirroring the address into the other 2 KiB
+        // slot gives the same length bound and never generates a bus request.
+        inst plan = DmaPlan(src = cursor, dst = cursor ^ 2048, length = remaining)
+        let at_end = beat == plan.beats_m1
+        let last_chunk = remaining == plan.count
+        let encoded = cat(slice(cursor, 5, 0) & 0, plan.beats_m1)
+        let reading = phase == READ
+        let take_r = reading & rvalid
+        let bad = rid | (rresp != 0) | (rlast != at_end)
+        let reject = poisoned | bad
+        let complete_r = take_r & at_end
+        let next_span = complete_r & !reject & last_chunk & (segment == IMAGE)
+        let start_layer = phase == START
+        let load = take_r & !reject
+        inst engine = ConvEngine(clk = clk, rst = rst, clear = start_layer,
+                                 load = load, offset = offset, data_in = rdata, index = index)
+        let publish = (phase == COMPUTE) & engine.finished
+
+        // AW runs independently of the W packer. The final byte is element 174.
+        let words = segment == SUMS
+        let sending = phase == WRITE
+        let offer_aw = sending & !address_sent
+        let active_w = sending & !data_sent
+        let tail = index == 174
+        let offer_w = active_w & (words | (lane == 3) | tail)
+        let take_w = offer_w & wready
+        let collect = active_w & !offer_w
+        let packed_tail = cat(cat(engine.value & 0, engine.value), slice(pack, 23, 8))
+        let payload = words ? engine.sum : tail ? packed_tail : cat(engine.value, pack)
+        let sent = sending & (address_sent | awready) & (data_sent | (take_w & at_end))
+        let waiting = phase == RESPONSE
+        let response = waiting & bvalid
+        let failed = bid | (bresp != 0)
+        let convert = response & !failed & last_chunk & words
+        let advance = (complete_r & !reject) | (response & !failed)
+        let next_block = advance & !last_chunk
+
+        next phase = idle ? (start ? (legal ? ADDRESS : FAILED) : IDLE) :
+                     outcome ? (ack ? IDLE : phase) :
+                     phase == ADDRESS ? (arready ? READ : ADDRESS) :
+                     reading ? (complete_r ? (reject ? FAILED :
+                                last_chunk & (segment == WEIGHT) ? START : ADDRESS) : READ) :
+                     start_layer ? COMPUTE :
+                     phase == COMPUTE ? (publish ? WRITE : COMPUTE) :
+                     sending ? (sent ? RESPONSE : WRITE) :
+                     response ? (failed ? FAILED : (last_chunk & !words) ? SUCCESS : WRITE) : phase
+        next home = launch ? base : home
+        next segment = launch ? IMAGE : next_span ? WEIGHT : publish ? SUMS : convert ? VALUES : segment
+        next cursor = launch ? base +% 64 : next_span ? home +% 256 : publish ? home +% 512 :
+                      convert ? home +% 1280 : next_block ? cursor +% plan.count : cursor
+        next remaining = launch ? 189 : next_span ? 135 : publish ? 700 : convert ? 175 :
+                         next_block ? remaining -% plan.count : remaining
+        next offset = launch ? 256 : next_span ? 512 : take_r ? offset +% 4 : offset
+        next poisoned = launch ? 0 : poisoned | (take_r & bad)
+        next beat = launch ? 0 : (take_r | take_w) ? (at_end ? 0 : beat +% 1) : beat
+        next address_sent = sending & (address_sent | awready)
+        next data_sent = sending & (data_sent | (take_w & at_end))
+        next index = publish | convert ? 0 : (take_w | collect) ? index +% 1 : index
+        next lane = publish | take_w ? 0 : collect ? lane +% 1 : lane
+        next pack = collect ? cat(engine.value, slice(pack, 23, 8)) : pack
+
+        drive busy = !idle & !outcome
+        drive done = phase == SUCCESS
+        drive error = phase == FAILED
+        drive irq = outcome
+        drive clear = start_layer
+        drive beat_valid = engine.beat_valid
+        drive beat_ready = engine.beat_ready
+        drive a_word = engine.a_word
+        drive b_word = engine.b_word
+        drive store = engine.store
+        drive store_index = engine.store_index
+        drive store_sum = engine.store_sum
+        drive store_value = engine.store_value
+        drive arvalid = phase == ADDRESS
+        drive arid = 0
+        drive araddr = phase == ADDRESS ? cursor : 0
+        drive arlen = phase == ADDRESS ? encoded : 0
+        drive arsize = phase == ADDRESS ? 2 : 0
+        drive arburst = phase == ADDRESS ? 1 : 0
+        drive rready = reading
+        drive awvalid = offer_aw
+        drive awid = 0
+        drive awaddr = offer_aw ? cursor : 0
+        drive awlen = offer_aw ? encoded : 0
+        drive awsize = offer_aw ? 2 : 0
+        drive awburst = offer_aw ? 1 : 0
+        drive wvalid = offer_w
+        drive wdata = offer_w ? payload : 0
+        drive wstrb = offer_w ? (at_end ? plan.mask : 15) : 0
+        drive wlast = offer_w & at_end
+        drive bready = waiting
+    }
+}
