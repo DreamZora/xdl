@@ -1,0 +1,3 @@
+module Buffer(in data: bit, out y: bit) {
+    drive y = data
+}

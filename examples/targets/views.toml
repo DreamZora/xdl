@@ -1,0 +1,11 @@
+schema = 1
+kind = "support"
+name = "views"
+version = "1.0.0"
+
+[files]
+A = "slow.lib"
+B = "fast.lib"
+
+[config]
+unit = "ns"

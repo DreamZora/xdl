@@ -1,0 +1,10 @@
+schema = 1
+kind = "support"
+name = "family"
+version = "1.0.0"
+
+[requires]
+views = { path = "views.toml", version = "1.0.0" }
+
+[config]
+cells = ["BUF"]

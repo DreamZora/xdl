@@ -1,0 +1,6 @@
+module demo(in x: bit, out fast: bit, out slow: bit) {
+    inst a = Buffer(data = x)
+    inst b = Buffer(data = a.y)
+    drive fast = a.y
+    drive slow = b.y
+}

@@ -1,0 +1,2 @@
+{"inputs":{"x":0},"expect":{"fast":0,"slow":0}}
+{"inputs":{"x":1},"expect":{"fast":1,"slow":1}}

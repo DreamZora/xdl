@@ -1,0 +1,10 @@
+schema = 1
+kind = "device"
+name = "synthetic-slow"
+version = "1.0.0"
+
+[requires]
+family = { path = "family.toml", version = "1.0.0" }
+
+[config]
+speed = "A"

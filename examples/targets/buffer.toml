@@ -1,0 +1,13 @@
+schema = 1
+kind = "primitive"
+name = "demo-buffer"
+version = "1.0.0"
+libs = ["model"]
+
+[files]
+model = "Buffer.xdl"
+
+[config]
+module = "Buffer"
+cell = "BUF"
+pins = { data = "A", y = "Y" }
