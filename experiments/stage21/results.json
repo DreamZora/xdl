@@ -1,0 +1,355 @@
+{
+  "compiler": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+  "emitter_bytes": 2600,
+  "hardware": true,
+  "logical": true,
+  "projects": {
+    "AxiLoop": {
+      "bits": 231,
+      "candidate": "efaa0033691c88d63d2dcaf8ab994f8f36e2049495f15201b511af45f45a5ead",
+      "connections": 19,
+      "faults": {
+        "first": [
+          3,
+          "after",
+          "rsp_error",
+          0,
+          1
+        ],
+        "independent": "AxiLoop.device.awaddr declared at AxiDevice.xdl:4:43-49, expression at AxiLoop.xdl:27:29-34: expected AxiLoop.bridge.awaddr (AxiBridge.xdl:9:44-50), got AxiLoop.bridge.wdata (AxiBridge.xdl:10:42-47)",
+        "shape": "accepted"
+      },
+      "forms": {
+        "expanded": 1734,
+        "explicit": 1614,
+        "template": 1100
+      },
+      "groups": 1,
+      "inputs": {
+        "AxiBridge.xdl": "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3",
+        "AxiDevice.xdl": "da410f1d9024ab277517d37a970e899ce66f60720f155f1139fbe7de3a74d480",
+        "AxiLoop.xdl": "64e61aef3d9e4cd5445852dbf732faed341437c841bc757b8634845ecf3e0e6c"
+      },
+      "origin": {
+        "actual": "AxiLoop.xdl:26:30-37",
+        "field": "awvalid",
+        "group": "Lite[0]",
+        "inputs": "AxiDevice.xdl:4:8-15",
+        "outputs": "AxiBridge.xdl:9:9-16",
+        "source": "bridge.awvalid"
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 255302,
+          "cells": 918,
+          "flops": 226,
+          "sha256": "4d6afc279c40f83b89190ee2816165899dddf82943120b87f235860791d126d2"
+        },
+        "rtlil": {
+          "bytes": 54713,
+          "cells": 950,
+          "flops": 226,
+          "sha256": "df3e392b811c20b4ec19bc838d06e69cf8c11a79bf8f10bb74a113b7a2d9567d"
+        },
+        "sv": {
+          "bytes": 10115,
+          "cells": 950,
+          "flops": 226,
+          "sha256": "f94c7af6bdc2c27d66068457c8098ff37f8b4248d26db3c4248ab35ee90a9c5a"
+        },
+        "v": {
+          "bytes": 11294,
+          "cells": 950,
+          "flops": 226,
+          "sha256": "d79eee34989fff1f80463dda0ffa8de504dac2c8782897e88cdd437e42902ddb"
+        }
+      },
+      "samples": 69,
+      "vectors": "94b8ff6aed28bdf60752525eae355d5e8a1909d374b3dbe73d0fefb37fa0f002"
+    },
+    "Fabric": {
+      "audit": {
+        "accepted": 229,
+        "canceled": 6,
+        "delivered": 223,
+        "peak": 6,
+        "routes": {
+          "0->0": 28,
+          "0->1": 27,
+          "0->2": 27,
+          "1->0": 24,
+          "1->1": 22,
+          "1->2": 21,
+          "2->0": 24,
+          "2->1": 25,
+          "2->2": 25
+        },
+        "samples": 296,
+        "stalled_output_cycles": 261
+      },
+      "bits": 80,
+      "candidate": "261e48ff263148a341e8afc01e79220331d49899c5c44d74432ea3a00a747210",
+      "connections": 3,
+      "faults": {
+        "first": [
+          2,
+          "after",
+          "taken",
+          2,
+          0
+        ],
+        "independent": "Fabric.pair.ready declared at Merge.xdl:5:54-59, expression at Fabric.xdl:12:26-36: expected Fabric.core.take_left (Merge.xdl:6:9-18), got Fabric.core.take_right (Merge.xdl:6:29-39)",
+        "shape": "accepted",
+        "wrong_order": "Fabric.pair.left_valid declared at Merge.xdl:4:8-18, expression at Fabric.xdl:10:26-32: expected ['bit_at', 0, 'offers'], got ['bit_at', 2] (arity 1)"
+      },
+      "forms": {
+        "expanded": 1741,
+        "explicit": 1729,
+        "template": 1606
+      },
+      "groups": 1,
+      "inputs": {
+        "Fabric.xdl": "0ebfdb8a7f797f10dcb32207b26c014d8f5c1e383357e722abaf187e22ffb85f",
+        "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
+        "Slot.xdl": "9d18fda56811884b939af9300b98b0687cee70f1cbad98d4892a43156823dd33"
+      },
+      "origin": {
+        "actual": "Fabric.xdl:15:31-37",
+        "field": "valid",
+        "group": "Stream[0]",
+        "inputs": "Merge.xdl:4:8-18",
+        "outputs": "Merge.xdl:7:9-15",
+        "source": "pair.active"
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 23542,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "618d0d28660d3c8a124912b02c49459a6d383f6e82214bdcd09bf8ec68bc3711"
+        },
+        "rtlil": {
+          "bytes": 13237,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "ecb66cad1f323584f54eb49e8b710bc6d13d7206c2a47b5510dcf71a075faf66"
+        },
+        "sv": {
+          "bytes": 4184,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "21777314908506b8491ad6ac13c9a629c50c40a22ec146014cd38b3738dd1210"
+        },
+        "v": {
+          "bytes": 4646,
+          "cells": 232,
+          "flops": 80,
+          "sha256": "140a7cbec83ea59d9a960e0d10dd928293c5789d2ff38d4c15f8db9942202dbd"
+        }
+      },
+      "samples": 296,
+      "vectors": "0f3565f12a26fcb3548cfaf68148bd87e4d1b98cc743ba5d1bae9b944e3506c0"
+    },
+    "Mac2": {
+      "bits": 96,
+      "candidate": "cbffc1589d085ba3cf1545a89a637eb7bf6ef18c59a1c15e0a76838ff8979809",
+      "connections": 2,
+      "faults": {
+        "first": [
+          3,
+          "after",
+          "act1",
+          3,
+          255
+        ],
+        "independent": "Mac2.second.act declared at Mac1.xdl:4:8-11, expression at Mac2.xdl:12:40-46: expected Mac2.first.act_out (Mac1.xdl:5:30-37), got Mac2.first.weight (Mac1.xdl:5:9-15)",
+        "shape": "accepted"
+      },
+      "forms": {
+        "expanded": 909,
+        "explicit": 882,
+        "template": 851
+      },
+      "groups": 1,
+      "inputs": {
+        "Mac1.xdl": "802194b3035f79dc016dccc2651897cfad5ac10c2ed549864eee8098ce385395",
+        "Mac2.xdl": "bae6f6b50a522a7649b4c4b4708101acdffd09531b43bbb1d6229ee7c34e4187",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+      },
+      "library": {
+        "binding": {
+          "column": 8,
+          "key": "common.math",
+          "library": "Arithmetic",
+          "line": 1,
+          "local": "M",
+          "path": "math.xdl",
+          "source": "Mac2.xdl"
+        },
+        "key": {
+          "paths": {
+            "Mac2": "Mac2",
+            "Mac2.first": "common$math$$Mac1",
+            "Mac2.first.mul": "common$math$$Mul8",
+            "Mac2.second": "common$math$$Mac1",
+            "Mac2.second.mul": "common$math$$Mul8"
+          },
+          "samples": 4096,
+          "top": "2bea6d3afa4f916c83ca96446626ad262353acdb6b7b720103db60e3b7ad4fe5"
+        },
+        "manifest": {
+          "lock": "ebfdfbc33aa0ae6cea1bc32bd1a8ab0169c2bc72d4a47d45ff8af6d7e05f812c",
+          "trace": {
+            "checked": 4096,
+            "engine": "interpreter",
+            "samples": 4096,
+            "sha256": "c6ef5067d18ba7a949f51674e4c4a24d569aaebc390ff58ee1fa174e8412a9f0",
+            "status": "ok"
+          }
+        },
+        "path": {
+          "paths": {
+            "Mac2": "Mac2",
+            "Mac2.first": "Arithmetic$$Mac1",
+            "Mac2.first.mul": "Arithmetic$$Mul8",
+            "Mac2.second": "Arithmetic$$Mac1",
+            "Mac2.second.mul": "Arithmetic$$Mul8"
+          },
+          "samples": 4096,
+          "top": "449fa83b67fbb11f7f609e54dfb937ebb6dc1d86f5c6e3073b21c680f0fdfc10"
+        },
+        "private": "Mac2.xdl:10:22: E_VISIBILITY: M does not export Mul8 (end column 28)",
+        "unbound": "Mac2.xdl:1:8: E_IMPORT: unbound library common.math. Supply --library common.math=FILE (end column 19)"
+      },
+      "origin": {
+        "actual": "Mac2.xdl:12:40-47",
+        "field": "activation",
+        "group": "Pair[0]",
+        "inputs": "Mac1.xdl:4:8-11",
+        "outputs": "Mac1.xdl:5:30-37",
+        "source": "first.act_out"
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 150184,
+          "cells": 918,
+          "flops": 96,
+          "sha256": "b0fa5397453706a4f50933b6877680829fc44fdc9d94a46417683398c0bdcc1a"
+        },
+        "rtlil": {
+          "bytes": 11056,
+          "cells": 1490,
+          "flops": 96,
+          "sha256": "e8af08794295ca430410724272ea2b227e9a21a382bbdc24243e068258a88fec"
+        },
+        "sv": {
+          "bytes": 3081,
+          "cells": 1490,
+          "flops": 96,
+          "sha256": "87fa5af0d2fbbe935b0ee5637052f37506c233c154efd03f23dba7eb75283787"
+        },
+        "v": {
+          "bytes": 4255,
+          "cells": 1486,
+          "flops": 96,
+          "sha256": "6b191a12edaa07c6b6c0e762b77d408672c842422d302ee95817e5b9f9d7fdf5"
+        }
+      },
+      "samples": 4096,
+      "vectors": "148eeb3f9ee5868289b1ba442e47bcb8dfc29b4f49aa4414912ba65fe0baee1d"
+    },
+    "RoundRobinTx": {
+      "audit": {
+        "accepted": [
+          72,
+          71
+        ],
+        "alternations": 128,
+        "completed": [
+          68,
+          68
+        ],
+        "dropped": [
+          4,
+          3
+        ],
+        "longest_stall": 29,
+        "simultaneous": 132
+      },
+      "bits": 70,
+      "candidate": "e7b308db7ac336eb227f8ad5963d390dcb64a70792ae4ce5b6d4faef510fc939",
+      "connections": 9,
+      "faults": {
+        "first": [
+          2,
+          "after",
+          "source_b",
+          0,
+          1
+        ],
+        "independent": "RoundRobinTx.a.ready_out declared at next.xdl:2:75-84, expression at RoundRobinTx.xdl:9:42-48: expected RoundRobinTx.grant.take_a (Grant.xdl:4:29-35), got RoundRobinTx.grant.take_b (Grant.xdl:4:46-52)",
+        "shape": "accepted",
+        "uncovered_internal": [
+          6,
+          "after",
+          "offer",
+          1,
+          0
+        ]
+      },
+      "forms": {
+        "expanded": 1407,
+        "explicit": 1316,
+        "template": 1080
+      },
+      "groups": 3,
+      "inputs": {
+        "Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+        "RoundRobinTx.xdl": "b097c1dfb33a2fbf2888f5a749723fdf5f7c02f194b57455a82fee87aa48bea5",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+        "next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c"
+      },
+      "origin": {
+        "actual": "RoundRobinTx.xdl:13:40-49",
+        "field": "valid",
+        "group": "Stream[0]",
+        "inputs": "Grant.xdl:3:8-15",
+        "outputs": "next.xdl:3:28-37",
+        "source": "a.valid_out"
+      },
+      "outputs": {
+        "gates": {
+          "bytes": 33278,
+          "cells": 236,
+          "flops": 70,
+          "sha256": "66d837dc19595140a960378be61b439c27ae2f1602b0b7373b4cf21f23e742b7"
+        },
+        "rtlil": {
+          "bytes": 17832,
+          "cells": 234,
+          "flops": 70,
+          "sha256": "82c2a4e9250487bbbe1eda81aa31592c523a608672b18e6cc88ce055187a700d"
+        },
+        "sv": {
+          "bytes": 4998,
+          "cells": 234,
+          "flops": 70,
+          "sha256": "f53d4311872e2591119164f6db88e10b706b5ff311bb1740a5c13c9e20bd8716"
+        },
+        "v": {
+          "bytes": 5441,
+          "cells": 234,
+          "flops": 70,
+          "sha256": "0130fb94f515c9889a9786169be03fdd81aba1ee7ed8a34ac7af4c8c83becc71"
+        }
+      },
+      "samples": 4104,
+      "vectors": "c004d6a0a50e7abc4bed5d181efb09c2b66acf3aebc0306b7e86f65005a2d052"
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

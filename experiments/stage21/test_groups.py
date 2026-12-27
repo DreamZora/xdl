@@ -1,19 +1,45 @@
 """Check structural failures separately from topology and transaction failures."""
 from dataclasses import replace
+from hashlib import sha256
+import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from xdl_tools.wiring.check import exports, verify
-from .cases import intent
-from .emit import LINKS, End, Link, Shape, expand, render, stream, template
+from .cases import FIRST, case, intent
+from .emit import HERE, LINKS, End, Link, Shape, expand, render, stream, template
 from .groups import verify_shape
 
 COMPILER = Path(os.environ.get("XDL", "target/release/xdl"))
 
 
 class Structural(unittest.TestCase):
+    def test_archived_sources_and_shared_results(self):
+        old = json.loads((HERE / "baseline.json").read_bytes())
+        new = json.loads((HERE / "results.json").read_bytes())
+        self.assertEqual(set(new["projects"]), set(LINKS))
+        self.assertEqual(new["emitter_bytes"], (HERE / "emit.py").stat().st_size)
+        for top, row in new["projects"].items():
+            with self.subTest(top=top):
+                spec, fixture, bits = case(top)
+                self.assertEqual((row["samples"], row["bits"]), (len(fixture.vectors), bits))
+                self.assertEqual(row["inputs"], {p.name: sha256(p.read_bytes()).hexdigest()
+                                                 for p in spec.SOURCES})
+                generated = render(template(top), expand(LINKS[top]))
+                self.assertEqual(row["candidate"], sha256(generated.encode()).hexdigest())
+                self.assertEqual(row["faults"]["first"], list(FIRST[top][1]))
+                self.assertEqual(set(row["outputs"]), {"sv", "v", "rtlil", "gates"})
+                for data in row["outputs"].values():
+                    self.assertGreater(data.pop("cells"), 0)
+                    self.assertGreater(data.pop("bytes"), 0)
+                    self.assertGreater(data.pop("flops"), 0)
+                if top == "Mac2":
+                    trace = row.pop("library")["manifest"]["trace"]
+                    self.assertEqual(trace["checked"], len(fixture.vectors))
+                self.assertEqual(old["projects"][top], row)
+
     def test_static_parameters(self):
         for width in (False, True, -1, 0, "signal", 1.5):
             with self.subTest(width=width), self.assertRaisesRegex(ValueError, "static"):
