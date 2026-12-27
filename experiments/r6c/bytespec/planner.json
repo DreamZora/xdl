@@ -1,0 +1,35 @@
+{
+  "checked_outputs_sha256": "a6473f8725fc9c4f6ed3fc21d77ca9a4bf392ed05b42d604f36882d3718f64a8",
+  "compiler": "xdl 0.6.0",
+  "compiler_sha256": "5ae4977b9d694bd9bb108af4b068b9423674fa030235a6b43c2a8e949d26ec80",
+  "count_histogram": {
+    "1": 298,
+    "10": 164,
+    "11": 164,
+    "12": 939,
+    "13": 138,
+    "14": 130,
+    "15": 138,
+    "16": 10568,
+    "2": 244,
+    "3": 298,
+    "4": 1662,
+    "5": 224,
+    "6": 202,
+    "7": 224,
+    "8": 1234,
+    "9": 173
+  },
+  "engine": "interpreter",
+  "groups": {
+    "adjacent": 4096,
+    "edges": 5104,
+    "pages": 8470,
+    "reverse_end": 4096
+  },
+  "legal": 16800,
+  "rejected": 4966,
+  "samples": 21766,
+  "source_sha256": "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa",
+  "vectors_sha256": "72879aa13b51a010654cda378384c3ef5d6fde0d5368a1f7d1f292be8fd6de38"
+}
