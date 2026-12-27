@@ -1,0 +1,475 @@
+{
+  "compiler": "de6bf6ba02b08fd19013d68a423c994585e5146b51f27696ce9e9b74b8d7f92a",
+  "imports": {
+    "audio_sources": [
+      "examples/imports/AudioMeter.xdl",
+      "examples/imports/samples/Channel.xdl",
+      "examples/imports/samples/detail/Clip.xdl",
+      "stdlib/trial/XNarrow.xdl"
+    ],
+    "bindings": [
+      {
+        "column": 8,
+        "key": "audio.dsp",
+        "library": "Samples",
+        "line": 1,
+        "local": "Sd",
+        "path": "examples/imports/samples.xdl",
+        "source": "examples/imports/AudioMeter.xdl"
+      },
+      {
+        "column": 8,
+        "key": "events.notices",
+        "library": "Alerts",
+        "line": 2,
+        "local": "Alarm",
+        "path": "examples/imports/alerts.xdl",
+        "source": "examples/imports/AudioMeter.xdl"
+      },
+      {
+        "column": 8,
+        "key": "common.prims",
+        "library": "Trial",
+        "line": 1,
+        "local": "Trial",
+        "path": "stdlib/trial.xdl",
+        "source": "examples/imports/alerts/Channel.xdl"
+      },
+      {
+        "column": 8,
+        "key": "common.prims",
+        "library": "Trial",
+        "line": 1,
+        "local": "Trial",
+        "path": "stdlib/trial.xdl",
+        "source": "examples/imports/samples/Channel.xdl"
+      },
+      {
+        "column": 8,
+        "key": "common.prims",
+        "library": "Trial",
+        "line": 1,
+        "local": "Trial",
+        "path": "stdlib/trial.xdl",
+        "source": "examples/imports/samples/detail/Clip.xdl"
+      }
+    ],
+    "first": {
+      "actual": 0,
+      "bits": "0x1",
+      "expected": 1,
+      "phase": "after",
+      "sample": 4,
+      "signal": "pending"
+    },
+    "flag_sources": [
+      "examples/imports/AudioMeter.xdl",
+      "examples/imports/alerts/Channel.xdl",
+      "examples/imports/alerts/detail/Flags.xdl"
+    ],
+    "missing": "E_IMPORT",
+    "resolved": 6,
+    "stale": "E_STALE",
+    "status": {
+      "by_pin": {},
+      "differences": 0,
+      "first": null,
+      "observations": 95,
+      "omitted_groups": 0,
+      "possible_drivers": {},
+      "samples": 10,
+      "witnesses": []
+    }
+  },
+  "repairs": {
+    "bus": {
+      "differences": 101,
+      "drivers": 39,
+      "first": {
+        "actual": 0,
+        "bits": "0x1",
+        "expected": 1,
+        "phase": "after",
+        "sample": 3,
+        "signal": "offer"
+      },
+      "groups": 12,
+      "observations": 315,
+      "omitted_groups": 16,
+      "patches": {
+        "Join.xdl": {
+          "bit": 0,
+          "changed_but_wrong": 0,
+          "expression_lines": [
+            6
+          ],
+          "first_remaining_error": {
+            "actual": 0,
+            "bits": "0x1",
+            "expected": 1,
+            "phase": "after",
+            "sample": 5,
+            "signal": "offer"
+          },
+          "first_resolved": {
+            "actual": 0,
+            "bits": "0x1",
+            "expected": 1,
+            "phase": "after",
+            "sample": 3,
+            "signal": "offer"
+          },
+          "group": 0,
+          "introduced": 0,
+          "observed": {
+            "actual": 0,
+            "bits": "0x1",
+            "expected": 1,
+            "phase": "after",
+            "rows": 65,
+            "sample": 3,
+            "signal": "offer",
+            "stops": [
+              "history"
+            ]
+          },
+          "remaining": 79,
+          "resolved": 22,
+          "signal": "Pair.merge.offer"
+        },
+        "Slot.xdl": {
+          "bit": 0,
+          "changed_but_wrong": 0,
+          "expression_lines": [
+            10
+          ],
+          "first_remaining_error": {
+            "actual": 0,
+            "bits": "0x1",
+            "expected": 1,
+            "phase": "after",
+            "sample": 3,
+            "signal": "offer"
+          },
+          "first_resolved": {
+            "actual": 0,
+            "bits": "0x1",
+            "expected": 1,
+            "phase": "after",
+            "sample": 5,
+            "signal": "offer"
+          },
+          "group": 2,
+          "introduced": 0,
+          "observed": {
+            "actual": 0,
+            "bits": "0xf9",
+            "expected": 249,
+            "phase": "after",
+            "rows": 73,
+            "sample": 5,
+            "signal": "addr_out",
+            "stops": [
+              "history"
+            ]
+          },
+          "remaining": 33,
+          "resolved": 68,
+          "signal": "Pair.aw.valid"
+        }
+      },
+      "samples": 32,
+      "stimulus": "6b78178482bffe17e48956ab13a7c33f3a81d0236d956d4dd346a7e0648dc4c9"
+    },
+    "last": {
+      "differences": 92,
+      "drivers": 21,
+      "first": {
+        "actual": 1,
+        "bits": "0x1",
+        "expected": 0,
+        "phase": "after",
+        "sample": 4,
+        "signal": "last"
+      },
+      "groups": 12,
+      "observations": 252,
+      "omitted_groups": 0,
+      "patches": {
+        "Cursor.xdl": {
+          "bit": 0,
+          "changed_but_wrong": 0,
+          "expression_lines": [
+            9
+          ],
+          "first_remaining_error": {
+            "actual": 1,
+            "bits": "0x1",
+            "expected": 0,
+            "phase": "before",
+            "sample": 15,
+            "signal": "done"
+          },
+          "first_resolved": {
+            "actual": 1,
+            "bits": "0x1",
+            "expected": 0,
+            "phase": "after",
+            "sample": 4,
+            "signal": "last"
+          },
+          "group": 0,
+          "introduced": 14,
+          "observed": {
+            "actual": 1,
+            "bits": "0x1",
+            "expected": 0,
+            "phase": "after",
+            "rows": 33,
+            "sample": 4,
+            "signal": "last",
+            "stops": [
+              "history"
+            ]
+          },
+          "remaining": 0,
+          "resolved": 92,
+          "signal": "Readout.seq.ending"
+        },
+        "Readout.xdl": {
+          "bit": 0,
+          "changed_but_wrong": 0,
+          "expression_lines": [
+            11
+          ],
+          "first_remaining_error": {
+            "actual": 1,
+            "bits": "0x1",
+            "expected": 0,
+            "phase": "after",
+            "sample": 4,
+            "signal": "last"
+          },
+          "first_resolved": {
+            "actual": 1,
+            "bits": "0x1",
+            "expected": 0,
+            "phase": "before",
+            "sample": 5,
+            "signal": "done"
+          },
+          "group": 3,
+          "introduced": 0,
+          "observed": {
+            "actual": 1,
+            "bits": "0x1",
+            "expected": 0,
+            "phase": "before",
+            "rows": 20,
+            "sample": 5,
+            "signal": "done",
+            "stops": [
+              "history"
+            ]
+          },
+          "remaining": 86,
+          "resolved": 6,
+          "signal": "Readout.done"
+        }
+      },
+      "samples": 32,
+      "stimulus": "e7e5cdcd4a9e72be04de67fb58bb88f3a8957575607471802d485ab781af92f4"
+    },
+    "mask": {
+      "differences": 8,
+      "drivers": 10,
+      "first": {
+        "actual": 0,
+        "bits": "0x1",
+        "expected": 1,
+        "phase": "after",
+        "sample": 3,
+        "signal": "strb"
+      },
+      "groups": 8,
+      "observations": 256,
+      "omitted_groups": 0,
+      "patches": {
+        "Mask.xdl": {
+          "bit": 1,
+          "changed_but_wrong": 0,
+          "expression_lines": [
+            6,
+            7
+          ],
+          "first_remaining_error": {
+            "actual": 0,
+            "bits": "0x1",
+            "expected": 1,
+            "phase": "after",
+            "sample": 3,
+            "signal": "strb"
+          },
+          "first_resolved": {
+            "actual": 6,
+            "bits": "0xa",
+            "expected": 12,
+            "phase": "after",
+            "sample": 28,
+            "signal": "strb"
+          },
+          "group": 6,
+          "introduced": 0,
+          "observed": {
+            "actual": 6,
+            "bits": "0xa",
+            "expected": 12,
+            "phase": "after",
+            "rows": 14,
+            "sample": 28,
+            "signal": "strb",
+            "stops": []
+          },
+          "remaining": 7,
+          "resolved": 1,
+          "signal": "Store.lane.select_out"
+        },
+        "Store.xdl": {
+          "bit": 0,
+          "changed_but_wrong": 1,
+          "expression_lines": [
+            11
+          ],
+          "first_remaining_error": {
+            "actual": 6,
+            "bits": "0xa",
+            "expected": 12,
+            "phase": "after",
+            "sample": 27,
+            "signal": "strb"
+          },
+          "first_resolved": {
+            "actual": 0,
+            "bits": "0x1",
+            "expected": 1,
+            "phase": "after",
+            "sample": 3,
+            "signal": "strb"
+          },
+          "group": 0,
+          "introduced": 0,
+          "observed": {
+            "actual": 0,
+            "bits": "0x1",
+            "expected": 1,
+            "phase": "after",
+            "rows": 14,
+            "sample": 3,
+            "signal": "strb",
+            "stops": []
+          },
+          "remaining": 2,
+          "resolved": 6,
+          "signal": "Store.strb"
+        }
+      },
+      "samples": 64,
+      "stimulus": "b850ad57677c9698c5989406116b31bc13351752fbcb85c58e1f8be44bf39332"
+    },
+    "sign": {
+      "differences": 17,
+      "drivers": 104,
+      "first": {
+        "actual": 17,
+        "bits": "0x1",
+        "expected": 16,
+        "phase": "after",
+        "sample": 1,
+        "signal": "row1"
+      },
+      "groups": 12,
+      "observations": 28,
+      "omitted_groups": 3,
+      "patches": {
+        "Dot.xdl": {
+          "bit": 16,
+          "changed_but_wrong": 6,
+          "expression_lines": [
+            5
+          ],
+          "first_remaining_error": {
+            "actual": 17,
+            "bits": "0x1",
+            "expected": 16,
+            "phase": "after",
+            "sample": 1,
+            "signal": "row1"
+          },
+          "first_resolved": {
+            "actual": 67980,
+            "bits": "0x10000",
+            "expected": 2444,
+            "phase": "after",
+            "sample": 6,
+            "signal": "row0"
+          },
+          "group": 1,
+          "introduced": 0,
+          "observed": {
+            "actual": 67980,
+            "bits": "0x10000",
+            "expected": 2444,
+            "phase": "after",
+            "rows": 99,
+            "sample": 6,
+            "signal": "row0",
+            "stops": []
+          },
+          "remaining": 14,
+          "resolved": 3,
+          "signal": "Tile.upper.right"
+        },
+        "Tile.xdl": {
+          "bit": 0,
+          "changed_but_wrong": 6,
+          "expression_lines": [
+            6
+          ],
+          "first_remaining_error": {
+            "actual": 67986,
+            "bits": "0x10000",
+            "expected": 2450,
+            "phase": "after",
+            "sample": 3,
+            "signal": "row1"
+          },
+          "first_resolved": {
+            "actual": 17,
+            "bits": "0x1",
+            "expected": 16,
+            "phase": "after",
+            "sample": 1,
+            "signal": "row1"
+          },
+          "group": 0,
+          "introduced": 0,
+          "observed": {
+            "actual": 17,
+            "bits": "0x1",
+            "expected": 16,
+            "phase": "after",
+            "rows": 96,
+            "sample": 1,
+            "signal": "row1",
+            "stops": []
+          },
+          "remaining": 9,
+          "resolved": 8,
+          "signal": "Tile.lower.a"
+        }
+      },
+      "samples": 14,
+      "stimulus": "bc3aed4f3018bb90a7f23dd781d004882435648f67e7cd3f1f24c47ddf8f99d0"
+    }
+  }
+}
