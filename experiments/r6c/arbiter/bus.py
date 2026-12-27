@@ -100,6 +100,8 @@ class Port:
         self.wait = 0
         accepted = ticket.accepted
         if access.write:
+            # Carry a leading W offer through every beat until the final B.
+            ticket.offered = access.issued
             accepted = max(accepted, self.requests.pop("w").accepted)
         self.accepted_to_grant[access.sample - accepted] += 1
         self.previous = "w" if access.write else "r"

@@ -48,6 +48,16 @@ class Collision(unittest.TestCase):
         self.assertEqual(dma["channels"]["b"], {"1": 1})
         self.assertEqual(dma["request_to_reply"]["write"], {"6": 1})
 
+    def test_first_w_offer_starts_the_entire_burst(self):
+        rows = collision()
+        enter, pending = rows[0]
+        data = {k: v for k, v in enter.items() if k.startswith("d_w")}
+        rows[0] = enter | {k: pending[k] for k in data}, pending
+        rows[0][0]["d_wready"] = 0
+        rows.insert(0, (IDLE | data, dict(IDLE, d_wready=0)))
+        dma = run(rows).ports[1].summary()
+        self.assertEqual(dma["request_to_reply"]["write"], {"7": 1})
+
     def test_first_violation(self):
         for sample, name, value in (
             (1, "grant_dma", 1), (1, "rd_data", 0x12345678), (2, "d_wdata", 0),
