@@ -1,0 +1,1251 @@
+{
+  "cases": {
+    "Alu32/explicit": {
+      "cost": {
+        "gates": {
+          "combinational": 995,
+          "depth": 43,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1175,
+          "depth": 29,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1175,
+          "depth": 29,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1175,
+          "depth": 29,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Alu32"
+      ],
+      "outputs": {
+        "gates": "77715347440c9fab731d0799a49ba4a1db13e3b7ed7ee772cf95e85a70230a33",
+        "rtlil": "0ac117c36368163ae63c1f295e6621b139d1712f0a042933d53be7746d3edd74",
+        "sv": "8da92802b39523b7d37f449d42d52c16100d32605c74af7d67d9c8c9a111c177",
+        "v": "6d7dd08f8127173910fe45aae2cbbdd77d8b7b86d8fcff422ba570bee09c167c"
+      },
+      "samples": 4160,
+      "vectors": "ab560182c12718fc3cb06f048e79a1083471c65797f83c2218dc027e7874a48c"
+    },
+    "Alu32/library": {
+      "cost": {
+        "gates": {
+          "combinational": 983,
+          "depth": 43,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1158,
+          "depth": 29,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1158,
+          "depth": 29,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1158,
+          "depth": 29,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Alu32",
+        "std$math$$XAddCarry$W$32",
+        "std$math$$XShift$W$32",
+        "std$math$$XSignedOrder$W$32",
+        "std$math$$XSubBorrow$W$32"
+      ],
+      "outputs": {
+        "gates": "86672d9cc0417484cf9f666aa133ab8a421809a51c65b1d1f59343b1f9fa56aa",
+        "rtlil": "ac05d94a3ca87eb447ab9e2bc150bdd20ee144177d14f601eb70d0c816886881",
+        "sv": "88c05328eec031b42aec1ff0f738c9f4d486af2ff6fde2f4d62e00a9995c3bfd",
+        "v": "574a9807d5b839f03311e0f5c5540b86e2e08bc7a7f268c8a913469019d48083"
+      },
+      "samples": 4160,
+      "vectors": "ab560182c12718fc3cb06f048e79a1083471c65797f83c2218dc027e7874a48c"
+    },
+    "Alu32/logical": {
+      "cost": {
+        "gates": {
+          "combinational": 982,
+          "depth": 43,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1157,
+          "depth": 29,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1157,
+          "depth": 29,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1157,
+          "depth": 29,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        350,
+        "after",
+        "y",
+        4294967295,
+        2147483647
+      ],
+      "graph": [
+        "Alu32",
+        "std$math$$XAddCarry$W$32",
+        "std$math$$XShift$W$32",
+        "std$math$$XSignedOrder$W$32",
+        "std$math$$XSubBorrow$W$32"
+      ],
+      "outputs": {
+        "gates": "8d3ede4afbc577946253953e497ee0a27703976dd3473f465050b4bc1df7b859",
+        "rtlil": "d2585e01ef35d4a7ffc38e6a20464029cbee678895dfee009b1502348731e7a6",
+        "sv": "4677813ac514c95b44fbde3b691a003ea012ca4bf753862652b12c036b40c518",
+        "v": "286b0dbd586746269fdbaec9980ebeb7ddff904f70723d3b42ef8d7c3d4c717d"
+      },
+      "samples": 4160,
+      "vectors": "ab560182c12718fc3cb06f048e79a1083471c65797f83c2218dc027e7874a48c"
+    },
+    "Arithmetic_W1/borrow": {
+      "cost": {
+        "gates": {
+          "combinational": 22,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 26,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 26,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 26,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        1,
+        "after",
+        "borrow",
+        0,
+        1
+      ],
+      "graph": [
+        "Arithmetic",
+        "std$math$$XAddCarry$W$1",
+        "std$math$$XMagnitude$W$1",
+        "std$math$$XSignedOrder$W$1",
+        "std$math$$XSubBorrow$W$1"
+      ],
+      "outputs": {
+        "gates": "bb423030ef91c7cfcf10dde2fd6dd4dc934752ea8e9a01b03cb6c7df43e5f8fa",
+        "rtlil": "9999b790176fc0b091cf00756612966740e66259ffd813d1e2b8075e80a1fa8a",
+        "sv": "0d7357ffef6a59cc50fe4ec4ab6ae219db91be0988a78af48504273b35312232",
+        "v": "9aec0bf712720c070484a85f090bc21ca1ce65a676988851c5abd51ee188aa87"
+      },
+      "samples": 8,
+      "vectors": "3dddfd056eab6906a783df028361e1ddb46d1f1e2393140172a2018e32d23e0e"
+    },
+    "Arithmetic_W1/library": {
+      "cost": {
+        "gates": {
+          "combinational": 23,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 27,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Arithmetic",
+        "std$math$$XAddCarry$W$1",
+        "std$math$$XMagnitude$W$1",
+        "std$math$$XSignedOrder$W$1",
+        "std$math$$XSubBorrow$W$1"
+      ],
+      "outputs": {
+        "gates": "81a47daaddcbea51b572948bf729fe9f30ce489014d372cb49a05780b19316a0",
+        "rtlil": "c126c1eafd253487e40aa972b3b35ad5c0560107c8b831a357e760504a0d24bf",
+        "sv": "831858005f14203efd3a5a24f0f97130a5dc7e92e6c48c4b73584a5cc0b60023",
+        "v": "bc0f33e778dc4472f3dc2a1dffc8259dc54c19341ce8e596ba6e2532f4280390"
+      },
+      "samples": 8,
+      "vectors": "3dddfd056eab6906a783df028361e1ddb46d1f1e2393140172a2018e32d23e0e"
+    },
+    "Arithmetic_W3/library": {
+      "cost": {
+        "gates": {
+          "combinational": 61,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Arithmetic",
+        "std$math$$XAddCarry$W$3",
+        "std$math$$XMagnitude$W$3",
+        "std$math$$XSignedOrder$W$3",
+        "std$math$$XSubBorrow$W$3"
+      ],
+      "outputs": {
+        "gates": "4e5b48ec771edbf81418fd08cd8427192274f28047c0286fb4c79f1e020c17e4",
+        "rtlil": "08ff8a0d68c4401a10f069b36e4de57c6df10a80457b84fe628063e0e8ee9b0b",
+        "sv": "570d7f84e9cd8460ae20d16e553834a4c6b467690f0f73382bdded73657744c6",
+        "v": "7f5abdd329b604a228342f6bca97d9811a6001e565cbf2c7ca7d4043fff5eefe"
+      },
+      "samples": 128,
+      "vectors": "625682b4473033455cfbc7c560ec52a4e1915e002d3ae0c46fd513fe0a96bb39"
+    },
+    "Arithmetic_W3/order": {
+      "cost": {
+        "gates": {
+          "combinational": 61,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 80,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        9,
+        "after",
+        "less",
+        0,
+        1
+      ],
+      "graph": [
+        "Arithmetic",
+        "std$math$$XAddCarry$W$3",
+        "std$math$$XMagnitude$W$3",
+        "std$math$$XSignedOrder$W$3",
+        "std$math$$XSubBorrow$W$3"
+      ],
+      "outputs": {
+        "gates": "d839b338d0e33f6975ecebd417d46ae51bfbe60a3bd842bc336be18aee7c422e",
+        "rtlil": "44c53e12edb4f150edc095a399bf4f706298eb61fb5344b2d29785cdbac6298c",
+        "sv": "c6884a4482fcccfec7caa3e884685f351ccc10ff0a97aeeccffafa49925abf4c",
+        "v": "ba7897b50af5e3144fd1afa3f9ce55e9202560feb7163ae606620001786251b8"
+      },
+      "samples": 128,
+      "vectors": "625682b4473033455cfbc7c560ec52a4e1915e002d3ae0c46fd513fe0a96bb39"
+    },
+    "Arithmetic_W32/library": {
+      "cost": {
+        "gates": {
+          "combinational": 612,
+          "depth": 37,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 945,
+          "depth": 20,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 945,
+          "depth": 20,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 945,
+          "depth": 20,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Arithmetic",
+        "std$math$$XAddCarry$W$32",
+        "std$math$$XMagnitude$W$32",
+        "std$math$$XSignedOrder$W$32",
+        "std$math$$XSubBorrow$W$32"
+      ],
+      "outputs": {
+        "gates": "b2cde7a6ae1ded87fc0fa7a7f1afc556dbb643a457356501703e167105d889f8",
+        "rtlil": "514d7d89c6479b3f97453766f17abfc117fb08424ba557837ac3ae6b3d1f956a",
+        "sv": "4f59d01e56fee2f94e2689891228ddbdca56de9c53ee98fe4879bfadc06e0bf3",
+        "v": "ca4d21805b3f4fae7a0bd51d93a2a30959bba5a970fffe13fe7c5cf13089669d"
+      },
+      "samples": 226,
+      "vectors": "ba6217ea580b6f7c10c7dea3e2f639c88ce9183313b1044e8664a6102929e485"
+    },
+    "Arithmetic_W4/library": {
+      "cost": {
+        "gates": {
+          "combinational": 80,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 104,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 104,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 104,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Arithmetic",
+        "std$math$$XAddCarry$W$4",
+        "std$math$$XMagnitude$W$4",
+        "std$math$$XSignedOrder$W$4",
+        "std$math$$XSubBorrow$W$4"
+      ],
+      "outputs": {
+        "gates": "43cc8ef106dd40232f3714e3f2c2412a1e5d52880829988e5a71205920d25dd1",
+        "rtlil": "bbde672142a4aaef6186a5de1d2b8c3101c1b247fb8e1b9453f0ed40da9497e0",
+        "sv": "397aa001ca9f9eae4feb3ab84e83321346d0eb1912ca95696694748e63255929",
+        "v": "f1c5dde8301d670c1b33d0d7cee331e23928c5d48ddc5ceb93166da790975ffc"
+      },
+      "samples": 512,
+      "vectors": "cee552a22126b71b3ca7d65599654a2bfcd2e9e0cf0e4788d3da7fbae9a2a582"
+    },
+    "Arithmetic_W4/magnitude": {
+      "cost": {
+        "gates": {
+          "combinational": 80,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 104,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 104,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 104,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        33,
+        "after",
+        "magnitude",
+        1,
+        15
+      ],
+      "graph": [
+        "Arithmetic",
+        "std$math$$XAddCarry$W$4",
+        "std$math$$XMagnitude$W$4",
+        "std$math$$XSignedOrder$W$4",
+        "std$math$$XSubBorrow$W$4"
+      ],
+      "outputs": {
+        "gates": "3105b7eec4111102bfbc9eee40d76089899dd187ee7244f81059100fc2ce8ca6",
+        "rtlil": "ac8dbd2c7262d0e67e244c1fc26765d44ef68b3beb201332e812e31f4c20dac3",
+        "sv": "5ea48548470fc1f81541763a95ed844306577e8275da4f406fe9c1de363d5457",
+        "v": "5411f6a97450742aed88bcfbde51d4f45d19d6331dac9243712f07d2872a3abc"
+      },
+      "samples": 512,
+      "vectors": "cee552a22126b71b3ca7d65599654a2bfcd2e9e0cf0e4788d3da7fbae9a2a582"
+    },
+    "Arithmetic_W65/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1239,
+          "depth": 70,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1962,
+          "depth": 24,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1962,
+          "depth": 24,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1962,
+          "depth": 24,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Arithmetic",
+        "std$math$$XAddCarry$W$65",
+        "std$math$$XMagnitude$W$65",
+        "std$math$$XSignedOrder$W$65",
+        "std$math$$XSubBorrow$W$65"
+      ],
+      "outputs": {
+        "gates": "e36d8646081e618d1883f32c624c9d3daff871112dd9f66a4f6a14d579f0511a",
+        "rtlil": "e968981d7af624650e8b3102c72a5d84fab13baf0422e2cfa269801955d88c87",
+        "sv": "9bcb900b8a32f8511e8aed6a93e596270a8ce02993655f4133d36c84ed76369a",
+        "v": "c617df9e74b88b7fdd8fa2195b28214352d5c080913e04ba5ecccc102a746d12"
+      },
+      "samples": 226,
+      "vectors": "e126b964f2fa0c0c241eb8a9494c6f573dc4e7d7905d106ac66e10f847488594"
+    },
+    "Arithmetic_W8/library": {
+      "cost": {
+        "gates": {
+          "combinational": 156,
+          "depth": 13,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 219,
+          "depth": 12,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 219,
+          "depth": 12,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 219,
+          "depth": 12,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Arithmetic",
+        "std$math$$XAddCarry$W$8",
+        "std$math$$XMagnitude$W$8",
+        "std$math$$XSignedOrder$W$8",
+        "std$math$$XSubBorrow$W$8"
+      ],
+      "outputs": {
+        "gates": "ab399b05d2651f7453e737987eba855e12a115b3b8375d01668aa6ae4d7d888f",
+        "rtlil": "a8a202fb6ef76dec8e26d60ecfb1e9e371c23d25803d11d24eb9b7b04794d26f",
+        "sv": "09f517d0012d2a626865ddd4c0f92cd3b51b50138762d480b74b2e612e147622",
+        "v": "ba5f5c9a0ca4e3d114aa3e5751e93cd11837fff30a3c072b028736339281ec84"
+      },
+      "samples": 226,
+      "vectors": "ded31dc51ec49925ac9ddff7526d5f73068bdb7c0ccce9cd5599300cae2fc846"
+    },
+    "Arithmetic_W8/wrap": {
+      "cost": {
+        "gates": {
+          "combinational": 140,
+          "depth": 12,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 203,
+          "depth": 12,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 203,
+          "depth": 12,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 203,
+          "depth": 12,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        1,
+        "after",
+        "sum_s",
+        127,
+        254
+      ],
+      "graph": [
+        "Arithmetic",
+        "std$math$$XAddCarry$W$8",
+        "std$math$$XMagnitude$W$8",
+        "std$math$$XSignedOrder$W$8",
+        "std$math$$XSubBorrow$W$8"
+      ],
+      "outputs": {
+        "gates": "25dec897df93e8eb77b3ca0fd31fb5f645814f258208f9cce2b415a4cac96457",
+        "rtlil": "41eb9c0d53467c76118c955b990012649249badfb0afae56ebfd1c3264932936",
+        "sv": "660b66745a09ad2d27975c81e766d2b8ff7877e80f69abd9ac43c6fd08b7475f",
+        "v": "80550890ae1d7827a63b3e0afd448fb2ad0f4b0be660663db0c959380312a147"
+      },
+      "samples": 226,
+      "vectors": "ded31dc51ec49925ac9ddff7526d5f73068bdb7c0ccce9cd5599300cae2fc846"
+    },
+    "Fft4/explicit": {
+      "cost": {
+        "gates": {
+          "combinational": 1194,
+          "depth": 21,
+          "flops": 134
+        },
+        "rtlil": {
+          "combinational": 1682,
+          "depth": 24,
+          "flops": 134
+        },
+        "sv": {
+          "combinational": 1682,
+          "depth": 24,
+          "flops": 134
+        },
+        "v": {
+          "combinational": 1682,
+          "depth": 24,
+          "flops": 134
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Butterfly8",
+        "Fft4",
+        "Narrow8"
+      ],
+      "outputs": {
+        "gates": "4572c0b20a28ccabfe8ea9f13c0119230dd3530dcd6a4c2ff83a244eacd22fe8",
+        "rtlil": "1e8db5b4b9d1a97c864f36196ad8f62cda5649cb62cd7f50116dbc8df670c9c4",
+        "sv": "70609849fb4b48ac4a61f41978f980ab8b259b6375a1ad0115d8f7a6e86b7ae9",
+        "v": "622a86c453b845902eef6db0634722d43f6f36ac3b4031b1e6ed6a65f728b84f"
+      },
+      "samples": 1610,
+      "vectors": "2b8b53a29064317b25719d44f46682e7f83e49f79d34e8e1b6159363105144e0"
+    },
+    "Fft4/fft": {
+      "cost": {
+        "gates": {
+          "combinational": 1186,
+          "depth": 22,
+          "flops": 134
+        },
+        "rtlil": {
+          "combinational": 1530,
+          "depth": 26,
+          "flops": 134
+        },
+        "sv": {
+          "combinational": 1530,
+          "depth": 26,
+          "flops": 134
+        },
+        "v": {
+          "combinational": 1530,
+          "depth": 26,
+          "flops": 134
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        6,
+        "after",
+        "spectrum",
+        32639,
+        64764
+      ],
+      "graph": [
+        "Butterfly8",
+        "Fft4",
+        "std$math$$XAddCarry$W$8",
+        "std$math$$XSubBorrow$W$8",
+        "std$numeric$$XNarrow$W$9$N$8",
+        "std$numeric$$XRoundEven$W$9$F$1"
+      ],
+      "outputs": {
+        "gates": "a34c8e99b011385d1565831fa5316e82d366ff05926f4403bd4119dba4bd195e",
+        "rtlil": "d8c88793005e840db5126bafb3fbaead8e63d9d620511f81e16ee309411c0fdb",
+        "sv": "f2930e6b8c26e894f793116e15694fc34d93c30b763da3d73a0d1077cb57d0e1",
+        "v": "2187b9bc4220f6d0214e6fe9d8342e681decf0f2357c2c184250ee816d1246b2"
+      },
+      "samples": 1610,
+      "vectors": "2b8b53a29064317b25719d44f46682e7f83e49f79d34e8e1b6159363105144e0"
+    },
+    "Fft4/library": {
+      "cost": {
+        "gates": {
+          "combinational": 1250,
+          "depth": 22,
+          "flops": 134
+        },
+        "rtlil": {
+          "combinational": 1594,
+          "depth": 26,
+          "flops": 134
+        },
+        "sv": {
+          "combinational": 1594,
+          "depth": 26,
+          "flops": 134
+        },
+        "v": {
+          "combinational": 1594,
+          "depth": 26,
+          "flops": 134
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Butterfly8",
+        "Fft4",
+        "std$math$$XAddCarry$W$8",
+        "std$math$$XSubBorrow$W$8",
+        "std$numeric$$XNarrow$W$9$N$8",
+        "std$numeric$$XRoundEven$W$9$F$1"
+      ],
+      "outputs": {
+        "gates": "2752ec721337b1986cef067fa103cdff293e897f8b3adf6759427e4dfb4a7e69",
+        "rtlil": "0613b247efa1a1b1bbf6a3eed9cee8c30018788edf4d83ef533256a5871e7b18",
+        "sv": "6e4d03a13b7ea918e46d27b5b175cccfa17341ba5537e107c6cda4bada01fe35",
+        "v": "a31b2c92f2b94b6e212a015aa5d7b971a25c52cfa0213c659d99a819eac7c1a4"
+      },
+      "samples": 1610,
+      "vectors": "2b8b53a29064317b25719d44f46682e7f83e49f79d34e8e1b6159363105144e0"
+    },
+    "Fft4/no_round": {
+      "cost": {
+        "gates": {
+          "combinational": 634,
+          "depth": 17,
+          "flops": 133
+        },
+        "rtlil": {
+          "combinational": 1058,
+          "depth": 18,
+          "flops": 133
+        },
+        "sv": {
+          "combinational": 1058,
+          "depth": 18,
+          "flops": 133
+        },
+        "v": {
+          "combinational": 1058,
+          "depth": 18,
+          "flops": 133
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        3,
+        "after",
+        "spectrum",
+        562958543486978,
+        844437815230467
+      ],
+      "graph": [
+        "Butterfly8",
+        "Fft4",
+        "Narrow8",
+        "std$math$$XAddCarry$W$9",
+        "std$math$$XSubBorrow$W$9",
+        "std$numeric$$XExtend$W$8$E$1",
+        "std$numeric$$XNarrow$W$9$N$8",
+        "std$numeric$$XRoundEven$W$9$F$1"
+      ],
+      "outputs": {
+        "gates": "8dfecc165a9948d6189b7a01bbc67824ef083671e74d4dad64a889c6fec8957f",
+        "rtlil": "d3845df689a9023aadf3eab1adddaee086b02ea80609416c4a5ad7d448f01aa4",
+        "sv": "1bf1c167eac6f7ef28ee2a27e7ce0d68e983cb6f978fe4efc885774f4967ac8b",
+        "v": "c5c1a459d1303c6beffd2ac804de8b84764901d39a45e423d177a54dabb88a3f"
+      },
+      "samples": 1610,
+      "vectors": "2b8b53a29064317b25719d44f46682e7f83e49f79d34e8e1b6159363105144e0"
+    },
+    "Fft4/wide": {
+      "cost": {
+        "gates": {
+          "combinational": 1194,
+          "depth": 21,
+          "flops": 134
+        },
+        "rtlil": {
+          "combinational": 1682,
+          "depth": 24,
+          "flops": 134
+        },
+        "sv": {
+          "combinational": 1682,
+          "depth": 24,
+          "flops": 134
+        },
+        "v": {
+          "combinational": 1682,
+          "depth": 24,
+          "flops": 134
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Butterfly8",
+        "Fft4",
+        "Narrow8",
+        "std$math$$XAddCarry$W$9",
+        "std$math$$XSubBorrow$W$9",
+        "std$numeric$$XExtend$W$8$E$1",
+        "std$numeric$$XNarrow$W$9$N$8",
+        "std$numeric$$XRoundEven$W$9$F$1"
+      ],
+      "outputs": {
+        "gates": "54aa5e9ffde77ae99e8f596ba09f81beced3216d9fdb98ef12f31748ec873b4a",
+        "rtlil": "87fc0c719ab76f8a0431a9637a911427b8daa476fb7d6a06e7eb4d0d219d4fa4",
+        "sv": "c45c8d493161b540239ee7259d12baa4b5ad0770b828bba8e3faf51e78000688",
+        "v": "52d88c830acda73419e2ebdd7390670caa032fd47239953b6bb9973fc844f29f"
+      },
+      "samples": 1610,
+      "vectors": "2b8b53a29064317b25719d44f46682e7f83e49f79d34e8e1b6159363105144e0"
+    },
+    "Saturate_W8/explicit": {
+      "cost": {
+        "gates": {
+          "combinational": 77,
+          "depth": 13,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 130,
+          "depth": 14,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 130,
+          "depth": 14,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 130,
+          "depth": 14,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Saturate",
+        "std$numeric$$XExtend$W$8$E$1",
+        "std$numeric$$XNarrow$W$9$N$8"
+      ],
+      "outputs": {
+        "gates": "dc902b0c76c65c7c7b3f049815d068c6240626ace085576b44b4215209c14cb1",
+        "rtlil": "d193ac0ae11f7df152b847be1451d7daf9caa72409e10d6851b2341fb1de7149",
+        "sv": "e2dd048fa9a1d25f7ecb2421959c5f33f2e0082860175d0e1560e5b97e2bf738",
+        "v": "863b103e233f1096d7c1703593fe64e78e5d8a5669d8b995fa7a15c2bb8226e6"
+      },
+      "samples": 1280,
+      "vectors": "62b6f376a7d150f9805aea1f77cae09dfd574ef2cf68d10318888f69ca337ebb"
+    },
+    "Saturate_W8/library": {
+      "cost": {
+        "gates": {
+          "combinational": 76,
+          "depth": 13,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 113,
+          "depth": 15,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 113,
+          "depth": 15,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 113,
+          "depth": 15,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Saturate",
+        "std$math$$XAddCarry$W$8",
+        "std$math$$XSubBorrow$W$8"
+      ],
+      "outputs": {
+        "gates": "efe22df44cb39c20d946e6c4d58a9522fb9b13adce7b6faebe429a574d27b1f8",
+        "rtlil": "8771afe94b86bb15f81a7503eed66be8cd70bdad37202cd89e52a2ee186917f0",
+        "sv": "5deb41083d9dfa8506d5e21d90a7b1d5ac2588c89a0f6eb769f28aeb91d952b1",
+        "v": "24be39558e836d90ae142d30bfeaf1a388255cd16b4890a539255a5801f94c63"
+      },
+      "samples": 1280,
+      "vectors": "62b6f376a7d150f9805aea1f77cae09dfd574ef2cf68d10318888f69ca337ebb"
+    },
+    "Shifts_W17_N9/library": {
+      "cost": {
+        "gates": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 171,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Shifts",
+        "std$math$$XShift$W$17",
+        "std$math$$XShiftBy$W$17$N$9"
+      ],
+      "outputs": {
+        "gates": "4ec96132d6bf2971283f67ab8e3228da55b08d4501ae7f843ffe78b5ed24d75a",
+        "rtlil": "7bb5172b6f2c32901e947288f84cc531cb92fa8699d7feb4ab4634af9dfedda7",
+        "sv": "3c4cc886c4aa4e52a0682a37a9a356ff8257d55a2e99dd95f53c30b5d1f6c9a7",
+        "v": "42f0434be59f033d7e232458f59a00314e2fcadafe2fd4fc67de3a9eb7bfce6b"
+      },
+      "samples": 896,
+      "vectors": "3705a25675967e76ac873b7761adbafe875f1658085e6bcb68f101a6134f0853"
+    },
+    "Shifts_W1_N1/library": {
+      "cost": {
+        "gates": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Shifts",
+        "std$math$$XShift$W$1",
+        "std$math$$XShiftBy$W$1$N$1"
+      ],
+      "outputs": {
+        "gates": "5f0f31bfd510ee579426b91f096dc9f894db22455841a27b7929e624e42a725f",
+        "rtlil": "360f11d726c702d1a12c98cb94517473fd83f5786a70743f04a883773ea125a1",
+        "sv": "b5308c28bbb1463649ffd7573c3a0f3eb0da0b27e8d10a3f7964f9e0535d5464",
+        "v": "dcfe6c66c064fc4f6387c20033dfafdfd7591761076c2058e2b6344e8227915e"
+      },
+      "samples": 8,
+      "vectors": "de2cc6e2871b465ca77741fa92591f51da5e01fa2b34afb11e5602ddad028f37"
+    },
+    "Shifts_W3_N3/fill": {
+      "cost": {
+        "gates": {
+          "combinational": 15,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        33,
+        "after",
+        "fixed_right",
+        0,
+        7
+      ],
+      "graph": [
+        "Shifts",
+        "std$math$$XShift$W$3",
+        "std$math$$XShiftBy$W$3$N$3"
+      ],
+      "outputs": {
+        "gates": "6d76b244d34c867b1c9cdd73cf20ab0a12c39cbf77f81734bd0553d61185b74c",
+        "rtlil": "efefa582e1cb538fe4d0cab29eb57a3b32c3aaa48e19c3da7f0900bf101ee81d",
+        "sv": "19e2d376fd75546f1b35ffc023959e826dee4e6b8004bf903b5eb8e251e2e3e0",
+        "v": "e5c70afd6bd698ce1dbf2aaf2257f9a3ab5e2cba9507d35b37f9e680082d6c5a"
+      },
+      "samples": 64,
+      "vectors": "3b11afbe6eb9ab187991e0e1fd4e08ea5fb2656a76731eef2ecc29498f818b01"
+    },
+    "Shifts_W3_N3/library": {
+      "cost": {
+        "gates": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 13,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Shifts",
+        "std$math$$XShift$W$3",
+        "std$math$$XShiftBy$W$3$N$3"
+      ],
+      "outputs": {
+        "gates": "47f6c4f21bfab1e66a2b9c265a46be6533ea93d84e0bf1dec1f90e2da6bc44ed",
+        "rtlil": "0140c356eb9102efade52fbfd22d20a90485674278047050e5795472c96849fa",
+        "sv": "0ca9ea6dafbe8fc1465f41a830f80d759dd5e83e8503c4cc847beb181d57d76c",
+        "v": "d6232f8b4f8e9a292b9401b10e6442d548b7da83be846f13c6bb131899f705ed"
+      },
+      "samples": 64,
+      "vectors": "3b11afbe6eb9ab187991e0e1fd4e08ea5fb2656a76731eef2ecc29498f818b01"
+    },
+    "Shifts_W64_N64/library": {
+      "cost": {
+        "gates": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 897,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Shifts",
+        "std$math$$XShift$W$64",
+        "std$math$$XShiftBy$W$64$N$64"
+      ],
+      "outputs": {
+        "gates": "8a723f486b18401673f8d72d6c7a1f512941d34ac6ef23914c17421b81bd2425",
+        "rtlil": "41e4256ea64459a592512c54ecda2e66231bf0724dcf857c16d1dc0e91d01e32",
+        "sv": "4ec4138fde58ce95b429214b261bb8323cc93768019848fa002082fee1bff79b",
+        "v": "f1000cd9540443fcc173bdefe3133e08599591433ad71f45c4111fd9aafdbb59"
+      },
+      "samples": 3584,
+      "vectors": "f1253e3e5a6c4e15c7e2546efc778e6245607b2d83cb3beb2d940b5b3e84bf17"
+    },
+    "Shifts_W64_N64/mask": {
+      "cost": {
+        "gates": {
+          "combinational": 833,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 833,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 833,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 833,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "detected",
+        "orc": "detected"
+      },
+      "first": [
+        385,
+        "after",
+        "left",
+        0,
+        1
+      ],
+      "graph": [
+        "Shifts",
+        "std$math$$XShift$W$64",
+        "std$math$$XShiftBy$W$64$N$64"
+      ],
+      "outputs": {
+        "gates": "9b5cf9afe5cb200b8e8e45a82a49b9a0b4e8e2e2c6743689c1d5b96265217bb2",
+        "rtlil": "fe95f70da243aca9f156ec2f72835be792e8fb00f8c497c1574bb35e03b61c5a",
+        "sv": "8d7d68cadaf626d9cd881cf5a62fdcbf2c1983e65e2d36ab6527a816c457de68",
+        "v": "a6462a7ea739c504d5f96112e17cc0e4a07ecd643349f0cb87931cd8374de60e"
+      },
+      "samples": 3584,
+      "vectors": "f1253e3e5a6c4e15c7e2546efc778e6245607b2d83cb3beb2d940b5b3e84bf17"
+    },
+    "Shifts_W8_N2/library": {
+      "cost": {
+        "gates": {
+          "combinational": 65,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 65,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 65,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 65,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "graph": [
+        "Shifts",
+        "std$math$$XShift$W$8",
+        "std$math$$XShiftBy$W$8$N$2"
+      ],
+      "outputs": {
+        "gates": "8a108786caa7a0e1d3ba865afbc5c6b2d66e37f833f5aa7bd6c30d2e5e70bb72",
+        "rtlil": "b15808e9a9b343ff5694e358b342c9a5138187f73c5b8af0d3d6a2daa5ac273e",
+        "sv": "5bc2a62a51c414190c37a6267a81756efa7253d91190e7857b724d22a04b8a83",
+        "v": "7273c36839b7ec6687404f654375696e46cf68eb54bba98bc3c6dc545bd57a75"
+      },
+      "samples": 8192,
+      "vectors": "7cb1b9cb3f8be01d96fb11863c5eb7797ddebc338a6036d7a92aa917b47f4c50"
+    }
+  },
+  "errors": {
+    "N=0": "experiments/stage46d/Shifts.xdl:3:27: E_PARAM: expected positive N, got 0 (default 1) in Shifts {\"W\": 8} (end column 28)",
+    "N=9": "stdlib/std/XShiftBy.xdl:5:3: E_CONSTRAINT: N <= W failed (9 <= 8) in std$math$$XShiftBy {\"N\": 9, \"W\": 8} at Shifts.fixed (experiments/stage46d/Shifts.xdl:8:10) (end column 8)",
+    "W=65": "stdlib/std/XShift.xdl:6:3: E_CONSTRAINT: W <= 64 failed (65 <= 64) in std$math$$XShift {\"W\": 65} at Shifts.barrel (experiments/stage46d/Shifts.xdl:9:10) (end column 8)",
+    "orc": "stdlib/std/XAddCarry.xdl:9:9: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 13)",
+    "unbound": "experiments/stage46d/Arithmetic.xdl:1:8: E_IMPORT: unbound library std.math. Supply --library std.math=FILE (end column 16)",
+    "zero": "experiments/stage46d/Arithmetic.xdl:3:19: E_PARAM: expected positive W, got 0 (default 8) in Arithmetic {} (end column 20)"
+  },
+  "library": {
+    "XAddCarry": "abdc8eba951d08a2f20a184a9b4ec50bd684575a529a4cbe8e2468f6f402b3a3",
+    "XMagnitude": "e19ebe27b240b8e878c61a5c5e9453c7792ddfb8bc6cee4c6b825a4f5bd62e4d",
+    "XShift": "15c234cfe8b327a855498343d7d9760bcc1df3bd8c5e5e0e2a397bda0851620e",
+    "XShiftBy": "ade1c168e3df35f48e98bcc1a915cf5878affcc80d754f87cc8716dcdc0c8887",
+    "XSignedOrder": "6e3c703a3564deb05ba38c72218069a22cba9b2e7da5ba3413d055ab46d874e7",
+    "XSubBorrow": "52349762a12ea500c400e2a8dd995f6f46154c5b77173f9a5d4b199cfe6ac327",
+    "math": "9cc8c88140bd5f8f5e3848cdb658d46237d400899f531cb26683bbcf4425f541"
+  },
+  "tools": {
+    "compiler": "d7c506d06ac37a1e1607b5b55048da40c0c54c5a0562884e37128fecb8c11947",
+    "orc": "89af5fc97a15fba6db75641692efc9f91b3bbea85c38d2e54e01dd32b6be569f"
+  }
+}
