@@ -1,0 +1,69 @@
+{
+  "commit": "a962ea2",
+  "candidate": "abea642da5da84737009369f0b4dae80a92c6406c8713bf70352b60f2c9098cf",
+  "vectors": "deb1ad4d457c8133328140a14eae70c9e781d6dabae210391e12df312d59bd79",
+  "commands": [
+    {
+      "cmd": [
+        "target/p43/legacy/release/xdl",
+        "experiments/stage45hold/baseline/HexScan.xdl",
+        "--sim",
+        "target/stage45hold/vectors.jsonl"
+      ],
+      "binary": "947184e71bde132c08d941311013d92c38e4b9dbab2dc44cd7286086a46a88b5",
+      "source": "c2d6fad17e9122c46af30d91f01a7fe658018da168d6c790ae8b73b0a9a0f1f5",
+      "status": 0,
+      "stdout": "324d6d2a3e63c8983afcbc716b626c8c13b561e762f462e633222f26517263a2",
+      "stderr": "",
+      "summary": [
+        "{\"checked\":1812,\"engine\":\"interpreter\",\"samples\":1812,\"status\":\"ok\"}"
+      ]
+    },
+    {
+      "cmd": [
+        "target/p43/default/release/xdl",
+        "experiments/stage45hold/typed/HexScan.xdl",
+        "--sim",
+        "target/stage45hold/vectors.jsonl"
+      ],
+      "binary": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+      "source": "4d235bc508fbea5c8f0141e4884d3b9e35da0872b7d332811fb447a265fbb285",
+      "status": 0,
+      "stdout": "324d6d2a3e63c8983afcbc716b626c8c13b561e762f462e633222f26517263a2",
+      "stderr": "",
+      "summary": [
+        "{\"checked\":1812,\"engine\":\"interpreter\",\"samples\":1812,\"status\":\"ok\"}"
+      ]
+    },
+    {
+      "cmd": [
+        "target/p43/default/release/xdl",
+        "experiments/stage45hold/baseline/HexScan.xdl",
+        "--sim",
+        "target/stage45hold/vectors.jsonl"
+      ],
+      "binary": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+      "source": "c2d6fad17e9122c46af30d91f01a7fe658018da168d6c790ae8b73b0a9a0f1f5",
+      "status": 0,
+      "stdout": "324d6d2a3e63c8983afcbc716b626c8c13b561e762f462e633222f26517263a2",
+      "stderr": "",
+      "summary": [
+        "{\"checked\":1812,\"engine\":\"interpreter\",\"samples\":1812,\"status\":\"ok\"}"
+      ]
+    },
+    {
+      "cmd": [
+        "target/p43/legacy/release/xdl",
+        "experiments/stage45hold/typed/HexScan.xdl",
+        "--sim",
+        "target/stage45hold/vectors.jsonl"
+      ],
+      "binary": "947184e71bde132c08d941311013d92c38e4b9dbab2dc44cd7286086a46a88b5",
+      "source": "4d235bc508fbea5c8f0141e4884d3b9e35da0872b7d332811fb447a265fbb285",
+      "status": 1,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "experiments/stage45hold/typed/HexScan.xdl:18:18: E_SYNTAX: expected =, got : (end column 19)\n",
+      "summary": []
+    }
+  ]
+}
