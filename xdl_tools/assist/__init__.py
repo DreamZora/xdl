@@ -58,8 +58,6 @@ def source_graph(compiler, request):
     if data["format"] != "xdl-sources-v1":
         raise ValueError("unknown source manifest")
     files = {item["path"]: item for item in data["files"]}
-    if request.get("libraries") and "bindings" not in data:
-        raise ValueError("logical library bindings missing from --emit sources")
     for entry in data.get("bindings", []):
         if (entry["source"] not in files or entry["library"] != files[entry["path"]]["library"]
                 or not entry["local"] or entry["line"] < 1 or entry["column"] < 1):
@@ -85,13 +83,17 @@ def lookup(graph, ir, sources, path, **query):
                    if s["declaration"] == info["declaration"] and k != path)
     instances = path.rsplit(".", 1)[0].split(".")
     files = [definitions(ir)[graph.top]["source"]]
+    imports = []
     scope = definitions(ir)[graph.top]
     for alias in instances[1:]:
         scope = definitions(ir)[scope["instances"][alias]["definition"]]
+        library = next(f["library"] for f in sources["files"] if f["path"] == scope["source"])
+        imports.extend(b for b in sources.get("bindings", ())
+                       if b["source"] == files[-1] and b["library"] == library)
         files.append(scope["source"])
     outputs = [r for r in down["rows"] if r["role"] == "output" and r["path"].count(".") == 1]
     return dict(path=path, symbol=info, parameters=unit["parameters"], source=source,
-                instance_sources=files, other_instances=peers,
+                instance_sources=files, matching_imports=imports, other_instances=peers,
                 upstream=up, downstream=down, possible_outputs=[
                     {k: r[k] for k in ("path", "bits", "sample", "phase")} for r in outputs])
 
@@ -215,6 +217,8 @@ def assess(compiler, top, *, libs=(), libraries=None, params=None, sim=None, rep
            capture=None, path=None, sample=1, phase="after", bit=None, limit=192, history=1, witnesses=12):
     if not (path or sim) or ((replace or capture) and not sim):
         raise ValueError("provide a path or simulation, replacements and capture need --sim")
+    if not path and (bit is not None or sample != 1 or phase != "after"):
+        raise ValueError("bit, sample and phase specify a path query")
     if not (1 <= witnesses <= 32 and 1 <= limit <= 4096 and 0 <= history <= 32):
         raise ValueError("expected witnesses 1..32, limit 1..4096 and history 0..32")
     compiler = Path(compiler).resolve(strict=True)
@@ -269,6 +273,9 @@ def assess(compiler, top, *, libs=(), libraries=None, params=None, sim=None, rep
             new_ir = replies[-1]["artifacts"]["ir"]
             report["candidate"] = summary | compare(old, new) | explain(
                 Graph(new_ir), new_ir, new, witnesses, history, limit)
+            report["candidate"]["resolved_witnesses"] = [
+                i for i, item in enumerate(report["simulation"]["witnesses"])
+                if (item["sample"], item["phase"], item["signal"]) not in new]
             report["candidate"]["overlays"] = {k: sha256(v.encode()).hexdigest() for k, v in overlays.items()}
         if capture:
             report["reproduced"] = capture_bundle(compiler, replies[0], capture)
