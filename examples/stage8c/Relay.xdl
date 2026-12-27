@@ -1,0 +1,34 @@
+// Only the FIFO connects the two domains. Both parent monitors sample old state.
+module Relay(
+    in clk_src: clock, in clk_dst: clock, in rst_n: reset,
+    in valid_in: bit @ingress, in ready_out: bit @egress,
+    out ready_in: bit @ingress, out valid_out: bit @egress, out data_out: uint[8] @egress,
+    out offered: uint[8] @ingress, out prior: uint[8] @ingress,
+    out recent: uint[8] @egress, out total: uint[8] @egress, out previous: uint[8] @egress
+) {
+    domain ingress = rising(clk_src) reset async_sync low(rst_n)
+    domain egress = falling(clk_dst) reset async_sync low(rst_n)
+    sync ingress {
+        reg prev_word: uint[8] = 0
+        inst source = Producer(c = clk_src, clear_n = rst_n, run = valid_in, space = queue.ready_in)
+        inst queue = AsyncFifo[W = 8, D = 4](
+            clk_src = clk_src, clk_dst = clk_dst, rst_n = rst_n,
+            valid_in = source.offer, data_in = source.value, ready_out = sink.take
+        )
+        next prev_word = source.value
+        drive ready_in = queue.ready_in
+        drive offered = source.value
+        drive prior = prev_word
+    }
+    sync egress {
+        reg prev_sum: uint[8] = 0
+        inst sink = Consumer(c = clk_dst, clear_n = rst_n, enable = ready_out,
+                             present = queue.valid_out, value = queue.data_out)
+        next prev_sum = sink.total
+        drive valid_out = queue.valid_out
+        drive data_out = queue.data_out
+        drive recent = sink.recent
+        drive total = sink.total
+        drive previous = prev_sum
+    }
+}

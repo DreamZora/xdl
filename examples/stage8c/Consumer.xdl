@@ -1,0 +1,18 @@
+// A stopped receiver must not update either observation.
+module Consumer(
+    in c: clock, in clear_n: reset, in enable: bit @rx,
+    in present: bit @rx, in value: uint[8] @rx,
+    out take: bit @rx, out recent: uint[8] @rx, out total: uint[8] @rx
+) {
+    domain rx = falling(c) reset async_sync low(clear_n)
+    sync rx {
+        reg last_word: uint[8] = 0
+        reg sum: uint[8] = 0
+        let transfer = present & enable
+        next last_word = transfer ? value : last_word
+        next sum = transfer ? sum +% value : sum
+        drive take = enable
+        drive recent = last_word
+        drive total = sum
+    }
+}

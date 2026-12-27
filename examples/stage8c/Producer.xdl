@@ -1,0 +1,13 @@
+// The next byte is held until the channel accepts it.
+module Producer(
+    in c: clock, in clear_n: reset, in run: bit @tx, in space: bit @tx,
+    out offer: bit @tx, out value: uint[8] @tx
+) {
+    domain tx = rising(c) reset async_sync low(clear_n)
+    sync tx {
+        reg ordinal: uint[8] = 1
+        next ordinal = (run & space) ? ordinal +% 1 : ordinal
+        drive offer = run
+        drive value = ordinal
+    }
+}
