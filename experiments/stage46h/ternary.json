@@ -1,0 +1,105 @@
+{
+  "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+  "files": {
+    "examples/stage46h/Products.xdl": "655d4f97613db4eb482b77ac031c94517fe9031eb5bb2e075d79e60d8a5eaf97",
+    "stdlib/std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+    "stdlib/std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+    "stdlib/std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+    "stdlib/std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+    "stdlib/std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8"
+  },
+  "formats": {
+    "gates": {
+      "changed": 0,
+      "first": [],
+      "mapped_lost": [
+        721,
+        583
+      ],
+      "raw_lost": [
+        721,
+        583
+      ],
+      "source": "d57d3fd446a84d43acc5431ec4808df2986df25f4ba7e7a6b589c9c1c883c97c",
+      "traces": [
+        "29f6a2d4699017151d92497f3f440140624f4b234332ce6c986e4c35c5955a64",
+        "29f6a2d4699017151d92497f3f440140624f4b234332ce6c986e4c35c5955a64"
+      ]
+    },
+    "rtlil": {
+      "changed": 519,
+      "first": [
+        {
+          "consensus": "00000x00000x",
+          "inputs": "00100x",
+          "mapped": "00000x00000x",
+          "raw": "xxxxxxxxxxxx"
+        }
+      ],
+      "mapped_lost": [
+        89,
+        582
+      ],
+      "raw_lost": [
+        1609,
+        1243
+      ],
+      "source": "f2e235234d1317d2f8ee133d6298d8db9f94ed38037cb4f3bf0eb25b5bbbc19a",
+      "traces": [
+        "cb40213c7f9fab6a2f4366af4c4fe06e8d99cdede291b9a1546d31f4a8395891",
+        "a9aacf7e7bbd82378b0108b3af0ac50e1800f5672185ce67ffa5f92f4e1af29a"
+      ]
+    },
+    "sv": {
+      "changed": 519,
+      "first": [
+        {
+          "consensus": "00000x00000x",
+          "inputs": "00100x",
+          "mapped": "00000x00000x",
+          "raw": "xxxxxxxxxxxx"
+        }
+      ],
+      "mapped_lost": [
+        89,
+        582
+      ],
+      "raw_lost": [
+        1609,
+        1243
+      ],
+      "source": "bd903d47684a21f706859c51d6c888dd0311842b145508b58d116df15d23b371",
+      "traces": [
+        "cb40213c7f9fab6a2f4366af4c4fe06e8d99cdede291b9a1546d31f4a8395891",
+        "a9aacf7e7bbd82378b0108b3af0ac50e1800f5672185ce67ffa5f92f4e1af29a"
+      ]
+    },
+    "v": {
+      "changed": 519,
+      "first": [
+        {
+          "consensus": "00000x00000x",
+          "inputs": "00100x",
+          "mapped": "00000x00000x",
+          "raw": "xxxxxxxxxxxx"
+        }
+      ],
+      "mapped_lost": [
+        89,
+        582
+      ],
+      "raw_lost": [
+        1609,
+        1243
+      ],
+      "source": "29b256763268c92a9913237d01b836b9e0eb30328b7e8205ee9c669d2506bccb",
+      "traces": [
+        "cb40213c7f9fab6a2f4366af4c4fe06e8d99cdede291b9a1546d31f4a8395891",
+        "a9aacf7e7bbd82378b0108b3af0ac50e1800f5672185ce67ffa5f92f4e1af29a"
+      ]
+    }
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "samples": 729,
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
