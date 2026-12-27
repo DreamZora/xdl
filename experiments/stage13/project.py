@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
+from ..narrow_fix import library
 from ..stage5.runner import edit
 from ..stage7a.runner import invoke, success
 from ..stage7d.check_session import request
@@ -14,7 +15,7 @@ from .hardware import FORMATS
 from .replay import prepare, simulate
 
 
-def refusals(binary):
+def refusals(binary, historical=False):
     invalid = {
         "XMaskMerge": ["W=0"], "XExtend": ["W=0", "E=0", "E=9"],
         "XNarrow": ["N=1", "N=10", "N=11"], "XRoundRobin": ["W=0"],
@@ -24,7 +25,7 @@ def refusals(binary):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         for name, options in invalid.items():
-            source = LIB / "trial" / f"{name}.xdl"
+            source = library(LIB / "trial" / f"{name}.xdl", historical)
             (work / source.name).write_bytes(source.read_bytes())
             for override in options:
                 result = invoke(work, [binary, source.name], "-P", override)
@@ -50,11 +51,11 @@ def cold(work, command):
     return outputs
 
 
-def edits(binary):
+def edits(binary, historical=False):
     case = example()
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        command, _ = prepare(work, binary, case)
+        command, _ = prepare(work, binary, case, historical=historical)
         base = cold(work, command)
         unused = LIB / "trial/XFifo.xdl"
         (work / unused.name).write_bytes(unused.read_bytes())

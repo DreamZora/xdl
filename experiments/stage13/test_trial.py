@@ -13,14 +13,17 @@ from .replay import plans, prepare
 
 
 class TrialTests(unittest.TestCase):
+    historical = True
+    archive = Path(__file__).with_name("results.json")
+
     @classmethod
     def setUpClass(cls):
-        cls.report = json.loads(Path(__file__).with_name("results.json").read_text())
+        cls.report = json.loads(cls.archive.read_text())
 
     def test_sources_and_coverage(self):
         self.assertFalse(self.report["quick"])
-        self.assertEqual(self.report["files"], inventory())
-        self.assertEqual(len(inventory()), 9)
+        self.assertEqual(self.report["files"], inventory(self.historical))
+        self.assertEqual(len(inventory(self.historical)), 9)
         rows = self.report["cases"]
         self.assertEqual(len(rows), 32)
         self.assertEqual(Counter(r["interpreter"] for r in rows.values()),
@@ -38,7 +41,7 @@ class TrialTests(unittest.TestCase):
             for case, mutated in plans():
                 key = case.key + ("_fault" if mutated else "")
                 with self.subTest(key=key):
-                    command, fault = prepare(work, "unused", case, mutated)
+                    command, fault = prepare(work, "unused", case, mutated, historical=self.historical)
                     result = self.report["cases"][key]
                     self.assertEqual(result["rows"], len(case.vectors))
                     self.assertEqual(result["source"], digest(work / command[1]))
@@ -133,3 +136,8 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(steps[4]["rebuilt"], [])
         self.assertEqual(steps[2]["rebuilt"], ["LimitStage", "XStored$W$9"])
         self.assertEqual(steps[5]["rebuilt"], steps[2]["rebuilt"])
+
+
+class UpdatedTrialTests(TrialTests):
+    historical = False
+    archive = Path(__file__).resolve().parents[1] / "narrow_fix/current13.json"

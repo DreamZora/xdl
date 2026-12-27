@@ -112,7 +112,7 @@ def hardware(folder, cmd, case, ports, target):
     return dict(sha256=sha256(code).hexdigest(), bytes=len(code), **counts)
 
 
-def project(compiler, top, rewrite, workers=1):
+def project(compiler, top, rewrite, workers=1, *, historical=False):
     with TemporaryDirectory(prefix="xdl-17-") as folder:
         work = Path(folder)
         case = original(work, top)
@@ -121,7 +121,7 @@ def project(compiler, top, rewrite, workers=1):
         changes = None
         if rewrite:
             from .migrate import replace
-            changes = replace(top, work, case)
+            changes = replace(top, work, case, historical=historical)
         files = sources(work)
         main = top + ".xdl"
         cmd = [compiler, main]

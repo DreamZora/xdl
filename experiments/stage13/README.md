@@ -37,3 +37,5 @@ python3 -m experiments.stage13 --compiler target/release/xdl \
 - [执行与映射](replay.py)只在临时目录内变异库文件。核对实际引擎、诊断、所有正确前缀、输出摘要及每个实例的参数、声明和调用行。[工程检查](project.py)在六次常驻请求中对照独立进程。指定未调用的文件时，文件加入输入摘要，电路保持原样。
 - [硬件](hardware.py)在双 RTL 上直接运行原文件。两种网表以 `read_rtlil` 读入并导成 Verilog 供 Icarus 重放。四路分别经 `synth -flatten -noabc` 再重放。同步器用显式事件，其余仿真用 `--sim`。最长组合深度按单比特通用门有向图求得，止于寄存器或输入。另从下游就绪到上游就绪追踪组合路径。
 - [结果与取舍](../../docs/stage-13.md)列出实际运行的路径。省略 `--orc` 时报告为 `not_run`。测试只假设已知数据引脚，电平桥首次复位前的指定未知输出除外。
+
+[单弃位饱和修正](../../docs/narrow-fix.md)后，默认入口重放当前库，结果见[新归档](../narrow_fix/current13.json)。需要精确复查原第 13、18 阶段时，加 `--historical` 只替换为[旧版 XNarrow](../narrow_fix/before/XNarrow.xdl)。两组均保留原文件名和接口。离线单测同时检查两份归档。

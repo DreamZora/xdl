@@ -1,0 +1,1249 @@
+{
+  "baseline": "86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f",
+  "compiler": "e35db8f04960c0ca832c385a8aaf99c1ac75fd022a65008aa45ea4e27f2fa93a",
+  "original": {
+    "BufferedRle": {
+      "faults": {
+        "advance_blocked": {
+          "diagnostic": [
+            18,
+            33
+          ],
+          "file": "fifo.xdl",
+          "first": [
+            5,
+            "after",
+            "valid_out",
+            1,
+            0
+          ],
+          "line": 17,
+          "trace": {
+            "candidates": 166,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "BufferedRle.queue.pop",
+              "phase": "before",
+              "sample": 5
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        },
+        "merge_frames": {
+          "diagnostic": [
+            17,
+            34
+          ],
+          "file": "Rle.xdl",
+          "first": [
+            4078,
+            "after",
+            "ready_in",
+            0,
+            1
+          ],
+          "line": 29,
+          "trace": {
+            "candidates": 204,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "BufferedRle.encoder.extend_head",
+              "phase": "before",
+              "sample": 4078
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 136799,
+          "cells": 401,
+          "flops": 91,
+          "sha256": "b22a5e58504c78a0882ad1cb9cb0b024ebdf75fe79c03f98ff784d5d72a401f0"
+        },
+        "rtlil": {
+          "bytes": 32390,
+          "cells": 413,
+          "flops": 93,
+          "sha256": "4e75ec9c2b289c30f4cce495aeb38ea94b4e3e356aac97f94297cfb4964ebb8c"
+        },
+        "sv": {
+          "bytes": 6688,
+          "cells": 413,
+          "flops": 93,
+          "sha256": "b5d0089d739263476dabc8c202b58bb2b4bd2c563bf3e543379d80e8e7db0e96"
+        },
+        "v": {
+          "bytes": 7772,
+          "cells": 413,
+          "flops": 93,
+          "sha256": "bbaa2751e192a7ee5f20c3652ce5046754dd4bcac2941fe4e333ccca7d433ada"
+        }
+      },
+      "inputs": {
+        "clk": 1,
+        "data_in": 8,
+        "last_in": 1,
+        "ready_out": 1,
+        "rst": 1,
+        "valid_in": 1
+      },
+      "migration": null,
+      "outputs": {
+        "data_out": 8,
+        "last_out": 1,
+        "length_out": 8,
+        "ready_in": 1,
+        "valid_out": 1
+      },
+      "pins": "55049a9ed338cd121f6b2a025ff2ac7becf658a2234ae2ed919aed19941e21d8",
+      "samples": 4103,
+      "sources": {
+        "BufferedRle.xdl": "be4a2d7e8c11a41e7f645a097658d37bea52adf4faddab647fa76b1b9ce5e030",
+        "Rle.xdl": "0aab6672c81f9e84ff40691b67d993418f20ab0c4a86d661f715e1526d994e70",
+        "fifo.xdl": "3b1e86eed2cf5617c8bfacf760416f5565a5be652f6804f6d289e6294f72e5ba"
+      },
+      "vectors": "1c505f9049b818657eec4b9fc90cfd4d4ac54b4070412620f33df75cac80ec00"
+    },
+    "Conv": {
+      "faults": {
+        "early_finish": {
+          "diagnostic": [
+            56,
+            31
+          ],
+          "file": "Writeback.xdl",
+          "first": [
+            2224,
+            "after",
+            "finished",
+            0,
+            1
+          ],
+          "line": 38,
+          "trace": {
+            "candidates": 127,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "Conv.back.complete",
+              "phase": "after",
+              "sample": 2224
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        },
+        "wrap": {
+          "diagnostic": [
+            54,
+            32
+          ],
+          "file": "Quant.xdl",
+          "first": [
+            144,
+            "after",
+            "out_value",
+            127,
+            66
+          ],
+          "line": 24,
+          "trace": {
+            "candidates": 2192,
+            "driver_line": {
+              "bits": "0x3d",
+              "path": "Conv.back.convert.q",
+              "phase": "after",
+              "sample": 144
+            },
+            "stopped": [
+              "history",
+              "memory"
+            ]
+          }
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 2322206,
+          "cells": 13874,
+          "flops": 3029,
+          "sha256": "78123eb93ddc4807ad85038f35a1f69ad9ef507e65e498c9fd920ea55df43b5a"
+        },
+        "rtlil": {
+          "bytes": 196572,
+          "cells": 19823,
+          "flops": 3030,
+          "sha256": "ceae3df6c50786095ad7ab35d85e918410b3cd8163c34c202aa0cfc26d99c1ed"
+        },
+        "sv": {
+          "bytes": 42337,
+          "cells": 19912,
+          "flops": 3032,
+          "sha256": "4ea2e33fdaa8ea2117d8eebd46a0c4e143fd88530923cee265b79719e0c42a77"
+        },
+        "v": {
+          "bytes": 55381,
+          "cells": 19948,
+          "flops": 3032,
+          "sha256": "98f073f77f4e4fab31ee1b9f79da8bd82a711d8a6d879a6ede1dfee8649216a3"
+        }
+      },
+      "inputs": {
+        "a_in": 32,
+        "b_in": 32,
+        "clk": 1,
+        "ready_out": 1,
+        "rst": 1,
+        "valid_in": 1
+      },
+      "migration": null,
+      "outputs": {
+        "a_tile": 128,
+        "b_tile": 128,
+        "commit": 1,
+        "finished": 1,
+        "last": 1,
+        "launch": 1,
+        "out_addr": 8,
+        "out_sum": 32,
+        "out_value": 8,
+        "partial": 512,
+        "publish": 1,
+        "raw_done": 1,
+        "rd_mask": 4,
+        "rd_slot": 1,
+        "ready_in": 1,
+        "tag": 7,
+        "used": 2,
+        "valid_out": 1,
+        "wr_mask": 4,
+        "wr_slot": 1
+      },
+      "pins": "894cfb3e5e83d2adf4d83336a67d5ab319ebf4b81ef5e1b410903749eacf8f52",
+      "samples": 6770,
+      "sources": {
+        "Accumulate.xdl": "9824d5faf5efe5f36bab803890267a592dc30c494254750e4d89ccb506f40301",
+        "Array4.xdl": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+        "Controller4.xdl": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+        "Conv.xdl": "8f6249b40a2f13c89fc1dcbd555e71b46fe0fa400307888b3701a964ed582a7c",
+        "Input4.xdl": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+        "Pe.xdl": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+        "Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+        "Result4.xdl": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+        "TileQueue.xdl": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+        "TinyTpu.xdl": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+        "Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf"
+      },
+      "vectors": "a11b8f05f5595cc542a4c13f61a2d5b934a6f465eaad8c324c9144dfcffa31b1"
+    },
+    "Fabric": {
+      "faults": {
+        "fixed": {
+          "diagnostic": [
+            31,
+            23
+          ],
+          "file": "Merge.xdl",
+          "first": [
+            2,
+            "after",
+            "taken",
+            2,
+            1
+          ],
+          "line": 19,
+          "trace": {
+            "candidates": 211,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "Fabric.pair.prefer_right",
+              "phase": "after",
+              "sample": 2
+            },
+            "stopped": [
+              "initial_state"
+            ]
+          }
+        },
+        "stale": {
+          "diagnostic": [
+            29,
+            27
+          ],
+          "file": "Slot.xdl",
+          "first": [
+            6,
+            "after",
+            "item1",
+            0,
+            1041
+          ],
+          "line": 13,
+          "trace": {
+            "candidates": 251,
+            "driver_line": {
+              "bits": "0x411",
+              "path": "Fabric.one.packet",
+              "phase": "after",
+              "sample": 6
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 36887,
+          "cells": 226,
+          "flops": 80,
+          "sha256": "7001eccc1f6e30eab57710f1298bb8a20f2fab15eda060a90ff886676cec8723"
+        },
+        "rtlil": {
+          "bytes": 19604,
+          "cells": 226,
+          "flops": 80,
+          "sha256": "74b0ebb4821369e83c62eb5556653dcf4db23671f6a80a903911bbb4ed56a905"
+        },
+        "sv": {
+          "bytes": 5497,
+          "cells": 226,
+          "flops": 80,
+          "sha256": "6ca5954f4f343b9830f37685b4faa6c16a330f4f90061e5ada050288d975a22e"
+        },
+        "v": {
+          "bytes": 6168,
+          "cells": 226,
+          "flops": 80,
+          "sha256": "9a4e58db901580072ce339f8a713ee0652f3c52e028df720ad71d392e0c40790"
+        }
+      },
+      "inputs": {
+        "a": 12,
+        "b": 12,
+        "c": 12,
+        "clk": 1,
+        "offers": 3,
+        "ready": 3,
+        "rst": 1
+      },
+      "migration": null,
+      "outputs": {
+        "item0": 12,
+        "item1": 12,
+        "item2": 12,
+        "present": 3,
+        "taken": 3
+      },
+      "pins": "b100cc5b72c2a5d15901febb4bc3ca1e2822d59ef0578c0aa1d498e19203d130",
+      "samples": 296,
+      "sources": {
+        "Fabric.xdl": "0ebfdb8a7f797f10dcb32207b26c014d8f5c1e383357e722abaf187e22ffb85f",
+        "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
+        "Slot.xdl": "9d18fda56811884b939af9300b98b0687cee70f1cbad98d4892a43156823dd33"
+      },
+      "vectors": "0f3565f12a26fcb3548cfaf68148bd87e4d1b98cc743ba5d1bae9b944e3506c0"
+    },
+    "Fft4": {
+      "faults": {
+        "truncate": {
+          "diagnostic": [
+            53,
+            26
+          ],
+          "file": "Narrow8.xdl",
+          "first": [
+            3,
+            "after",
+            "spectrum",
+            562958543486978,
+            281479271743489
+          ],
+          "line": 9,
+          "trace": {
+            "candidates": 226,
+            "driver_line": {
+              "bits": "0x3",
+              "path": "Fft4.rr.sub_lane.rounded",
+              "phase": "before",
+              "sample": 3
+            },
+            "stopped": []
+          }
+        },
+        "wrap": {
+          "diagnostic": [
+            53,
+            26
+          ],
+          "file": "Narrow8.xdl",
+          "first": [
+            5,
+            "after",
+            "spectrum",
+            35747322050576384,
+            36028797027352576
+          ],
+          "line": 12,
+          "trace": {
+            "candidates": 82,
+            "driver_line": {
+              "bits": "0xff",
+              "path": "Fft4.rr.sub_lane.result",
+              "phase": "before",
+              "sample": 5
+            },
+            "stopped": []
+          }
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 81225,
+          "cells": 1328,
+          "flops": 134,
+          "sha256": "06fc2569e16e0fb6dccba4bcec7e51e8e031c660638a6d886fa818195012b7cd"
+        },
+        "rtlil": {
+          "bytes": 21168,
+          "cells": 1816,
+          "flops": 134,
+          "sha256": "85965c90545a52551873116cf1cf728c02f0202932db5f34f629cdceae3f5ace"
+        },
+        "sv": {
+          "bytes": 6372,
+          "cells": 1816,
+          "flops": 134,
+          "sha256": "08b11f6fe20a48e8ad2e17381685a853a1f614ee3a5cee95d5ae567893e93725"
+        },
+        "v": {
+          "bytes": 8384,
+          "cells": 1816,
+          "flops": 134,
+          "sha256": "f6694cf22cfdb264ff4dd6369ede637864c305987a9294461bbaf0e942b7e5cd"
+        }
+      },
+      "inputs": {
+        "clk": 1,
+        "in_frame": 64,
+        "rst": 1,
+        "scale": 2,
+        "valid_in": 1
+      },
+      "migration": null,
+      "outputs": {
+        "clip0": 1,
+        "clip1": 1,
+        "spectrum": 64,
+        "valid_out": 1
+      },
+      "pins": "4a9617b622e09d0e642f8a6ede24c81dc053837c1e3ab5c0e34ca72eb3b0d6d6",
+      "samples": 1610,
+      "sources": {
+        "Butterfly8.xdl": "5c87ff9986099fe4c4a381042dc075edeec8ad72ebf9bab60273e815aa6668b1",
+        "Fft4.xdl": "330d060b40c1b65dc0372fe7baa5f5f0fa55444ffe597843a7cb15a8c8848684",
+        "Narrow8.xdl": "5566cf9109c2142ee18b7445e43f320a0617ba63d008fdf179be3c1240c294cd"
+      },
+      "vectors": "2b8b53a29064317b25719d44f46682e7f83e49f79d34e8e1b6159363105144e0"
+    },
+    "RoundRobinTx": {
+      "faults": {
+        "ignored_backpressure": {
+          "diagnostic": [
+            22,
+            29
+          ],
+          "file": "Grant.xdl",
+          "first": [
+            6,
+            "after",
+            "offer",
+            1,
+            0
+          ],
+          "line": 14,
+          "trace": {
+            "candidates": 264,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "RoundRobinTx.grant.take_a",
+              "phase": "before",
+              "sample": 6
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        },
+        "late_contender": {
+          "diagnostic": [
+            23,
+            32
+          ],
+          "file": "Grant.xdl",
+          "first": [
+            9,
+            "after",
+            "source_b",
+            0,
+            1
+          ],
+          "line": 10,
+          "trace": {
+            "candidates": 268,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "RoundRobinTx.grant.choose_b",
+              "phase": "after",
+              "sample": 9
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 53003,
+          "cells": 231,
+          "flops": 70,
+          "sha256": "582fd935c4cf01f7bfeb0b796239686cad08fcdf144ded6c0163c3b0d466bf01"
+        },
+        "rtlil": {
+          "bytes": 26200,
+          "cells": 229,
+          "flops": 70,
+          "sha256": "36f76bf5462ee6cd7d5dfc692102242e28bb241f89c8b1ce0d713473455ec8de"
+        },
+        "sv": {
+          "bytes": 6717,
+          "cells": 229,
+          "flops": 70,
+          "sha256": "b92467446799368205401dbbe3f3239340c5fc104f0d452426b6cafa724f2633"
+        },
+        "v": {
+          "bytes": 7425,
+          "cells": 229,
+          "flops": 70,
+          "sha256": "cf55f99ace557171641e010c76d7d9315b806d4019cb365823cdb60e2b5f04b5"
+        }
+      },
+      "inputs": {
+        "clk": 1,
+        "data_a": 8,
+        "data_b": 8,
+        "rst": 1,
+        "valid_a": 1,
+        "valid_b": 1
+      },
+      "migration": null,
+      "outputs": {
+        "offer": 1,
+        "payload": 8,
+        "ready_a": 1,
+        "ready_b": 1,
+        "sink_ready": 1,
+        "source_b": 1,
+        "tx": 1
+      },
+      "pins": "5fed0207a266d432bebd1046fc50f0b8db087e06d4315e0b2bd9fdf15fa96a64",
+      "samples": 4104,
+      "sources": {
+        "Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+        "RoundRobinTx.xdl": "b097c1dfb33a2fbf2888f5a749723fdf5f7c02f194b57455a82fee87aa48bea5",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+        "next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c"
+      },
+      "vectors": "c004d6a0a50e7abc4bed5d181efb09c2b66acf3aebc0306b7e86f65005a2d052"
+    }
+  },
+  "r8": {
+    "edits": 8,
+    "events": {
+      "handoff": "58135b21987e66d695fadb9a275c0b0dfe31e697fa299f9fb5e01fa9e2e77113",
+      "off": "78d75dd124219ef287f93e1f52a9be2b6440fd8dd0c9f03660b124775aabe6b4",
+      "paused": "cb06d97dccf88c6f78ee26f7a1f1271811cc15f87031ba4cf4765bcc9db8be32"
+    },
+    "faults": [
+      {
+        "at": {
+          "column": 76,
+          "end_column": 81,
+          "file": "R8Top.xdl",
+          "line": 73
+        },
+        "mode": "handoff",
+        "rejected": "E_CDC"
+      },
+      {
+        "event": {
+          "actual": 111,
+          "expected": 9271,
+          "index": 32,
+          "inputs": {
+            "gpio_i": 0,
+            "io_clk": 0,
+            "rst_n": 1,
+            "scan": 0,
+            "scan_addr": 0,
+            "sys_clk": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "insn"
+        },
+        "mode": "handoff",
+        "rejected": "E_MISMATCH"
+      }
+    ],
+    "report": "12dd368241a963d3b062e01659d44de228c46f38bceb1dd260bb83291825776d"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "trial": {
+    "BufferedRle": {
+      "faults": {
+        "advance_blocked": {
+          "diagnostic": [
+            18,
+            33
+          ],
+          "file": "XFifo.xdl",
+          "first": [
+            5,
+            "after",
+            "valid_out",
+            1,
+            0
+          ],
+          "line": 17,
+          "trace": {
+            "candidates": 166,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "BufferedRle.queue.pop",
+              "phase": "before",
+              "sample": 5
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        },
+        "merge_frames": {
+          "diagnostic": [
+            17,
+            34
+          ],
+          "file": "Rle.xdl",
+          "first": [
+            4078,
+            "after",
+            "ready_in",
+            0,
+            1
+          ],
+          "line": 29,
+          "trace": {
+            "candidates": 204,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "BufferedRle.encoder.extend_head",
+              "phase": "before",
+              "sample": 4078
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 137337,
+          "cells": 401,
+          "flops": 91,
+          "sha256": "226b1a892fbb77626a8a9fc14f5a78efb35df400cef32332fe249141d7a15573"
+        },
+        "rtlil": {
+          "bytes": 32473,
+          "cells": 413,
+          "flops": 93,
+          "sha256": "decef878586abb672d5a44b79c363b23cc37d1789f144401262cc4ba3027a641"
+        },
+        "sv": {
+          "bytes": 6691,
+          "cells": 413,
+          "flops": 93,
+          "sha256": "d708e4e64e3f0533631ac82bde9f450723e3a821a88bcdf534b91ed9a3decc2b"
+        },
+        "v": {
+          "bytes": 7775,
+          "cells": 413,
+          "flops": 93,
+          "sha256": "6021ef37a7330bcb88544a44600eee7c125b33e2227918eb01887baf87e6287c"
+        }
+      },
+      "inputs": {
+        "clk": 1,
+        "data_in": 8,
+        "last_in": 1,
+        "ready_out": 1,
+        "rst": 1,
+        "valid_in": 1
+      },
+      "migration": {
+        "added": 1,
+        "deleted": 29,
+        "libraries": [
+          "XFifo"
+        ],
+        "library_lines": 28,
+        "replaced": [
+          "BufferedRle"
+        ],
+        "retired": [
+          "fifo"
+        ]
+      },
+      "outputs": {
+        "data_out": 8,
+        "last_out": 1,
+        "length_out": 8,
+        "ready_in": 1,
+        "valid_out": 1
+      },
+      "pins": "55049a9ed338cd121f6b2a025ff2ac7becf658a2234ae2ed919aed19941e21d8",
+      "samples": 4103,
+      "sources": {
+        "BufferedRle.xdl": "5d6eda0841af8cfb5905740e755a659f2b99fc31ecf7ac2e14ae0e0619164b5c",
+        "Rle.xdl": "0aab6672c81f9e84ff40691b67d993418f20ab0c4a86d661f715e1526d994e70",
+        "XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1"
+      },
+      "vectors": "1c505f9049b818657eec4b9fc90cfd4d4ac54b4070412620f33df75cac80ec00"
+    },
+    "Conv": {
+      "faults": {
+        "early_finish": {
+          "diagnostic": [
+            56,
+            31
+          ],
+          "file": "Writeback.xdl",
+          "first": [
+            2224,
+            "after",
+            "finished",
+            0,
+            1
+          ],
+          "line": 38,
+          "trace": {
+            "candidates": 127,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "Conv.back.complete",
+              "phase": "after",
+              "sample": 2224
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        },
+        "wrap": {
+          "diagnostic": [
+            54,
+            32
+          ],
+          "file": "XNarrow.xdl",
+          "first": [
+            144,
+            "after",
+            "out_value",
+            127,
+            66
+          ],
+          "line": 20,
+          "trace": {
+            "candidates": 2197,
+            "driver_line": {
+              "bits": "0x3d",
+              "path": "Conv.back.convert.clipper.saturated",
+              "phase": "after",
+              "sample": 144
+            },
+            "stopped": [
+              "history",
+              "memory"
+            ]
+          }
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 2345432,
+          "cells": 13814,
+          "flops": 3029,
+          "sha256": "be2b28e30802eae91b50897917b488db18b31309e3447e3ec8c4f8e9042dded5"
+        },
+        "rtlil": {
+          "bytes": 201794,
+          "cells": 19766,
+          "flops": 3030,
+          "sha256": "864657ca82c501a4484ce6d06a61a04f04c0107cfc7f5f10e6449d8cd21f2e3d"
+        },
+        "sv": {
+          "bytes": 43907,
+          "cells": 19855,
+          "flops": 3032,
+          "sha256": "257b94ae7993763c192e2e4e19d4fb1bc0b95703c5adffcc8294946faca87f4c"
+        },
+        "v": {
+          "bytes": 57481,
+          "cells": 19891,
+          "flops": 3032,
+          "sha256": "bf2d339f82cae132ec49cdf3591c732014b0b62534f909a7410062f8b9808faf"
+        }
+      },
+      "inputs": {
+        "a_in": 32,
+        "b_in": 32,
+        "clk": 1,
+        "ready_out": 1,
+        "rst": 1,
+        "valid_in": 1
+      },
+      "migration": {
+        "added": 4,
+        "deleted": 7,
+        "libraries": [
+          "XExtend",
+          "XNarrow"
+        ],
+        "library_lines": 31,
+        "replaced": [
+          "Quant"
+        ],
+        "retired": []
+      },
+      "outputs": {
+        "a_tile": 128,
+        "b_tile": 128,
+        "commit": 1,
+        "finished": 1,
+        "last": 1,
+        "launch": 1,
+        "out_addr": 8,
+        "out_sum": 32,
+        "out_value": 8,
+        "partial": 512,
+        "publish": 1,
+        "raw_done": 1,
+        "rd_mask": 4,
+        "rd_slot": 1,
+        "ready_in": 1,
+        "tag": 7,
+        "used": 2,
+        "valid_out": 1,
+        "wr_mask": 4,
+        "wr_slot": 1
+      },
+      "pins": "894cfb3e5e83d2adf4d83336a67d5ab319ebf4b81ef5e1b410903749eacf8f52",
+      "samples": 6770,
+      "sources": {
+        "Accumulate.xdl": "9824d5faf5efe5f36bab803890267a592dc30c494254750e4d89ccb506f40301",
+        "Array4.xdl": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+        "Controller4.xdl": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+        "Conv.xdl": "8f6249b40a2f13c89fc1dcbd555e71b46fe0fa400307888b3701a964ed582a7c",
+        "Input4.xdl": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+        "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+        "Pe.xdl": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+        "Quant.xdl": "486f8de04710081bae1eb7f5bf90748dac2fa39b15517e4e96470b15cf936e35",
+        "Result4.xdl": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+        "TileQueue.xdl": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+        "TinyTpu.xdl": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+        "Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf",
+        "XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+      },
+      "vectors": "a11b8f05f5595cc542a4c13f61a2d5b934a6f465eaad8c324c9144dfcffa31b1"
+    },
+    "Fabric": {
+      "faults": {
+        "fixed": {
+          "diagnostic": [
+            33,
+            23
+          ],
+          "file": "Merge.xdl",
+          "first": [
+            2,
+            "after",
+            "taken",
+            2,
+            1
+          ],
+          "line": 19,
+          "trace": {
+            "candidates": 211,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "Fabric.pair.prefer_right",
+              "phase": "after",
+              "sample": 2
+            },
+            "stopped": [
+              "initial_state"
+            ]
+          }
+        },
+        "stale": {
+          "diagnostic": [
+            31,
+            27
+          ],
+          "file": "Fabric.xdl",
+          "first": [
+            6,
+            "after",
+            "item1",
+            0,
+            1041
+          ],
+          "line": 31,
+          "trace": {
+            "candidates": 251,
+            "driver_line": {
+              "bits": "0x411",
+              "path": "Fabric.item1",
+              "phase": "after",
+              "sample": 6
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 43866,
+          "cells": 214,
+          "flops": 80,
+          "sha256": "2c6a30ee4a6d49f133895b4fb2eb32c54c861be2b0d7a4c164a6c2cebf96cc36"
+        },
+        "rtlil": {
+          "bytes": 20495,
+          "cells": 214,
+          "flops": 80,
+          "sha256": "980d112b71a3a7b9a72e5ff1a3721f6bb7a8a541c5804da373b2ff5350e55fe5"
+        },
+        "sv": {
+          "bytes": 5826,
+          "cells": 214,
+          "flops": 80,
+          "sha256": "0b146d044707d8ab048fae3fa5a11e303b9f0f0fdaf12724975b70827cbe3959"
+        },
+        "v": {
+          "bytes": 6522,
+          "cells": 214,
+          "flops": 80,
+          "sha256": "b22e650279cb7b10ec4add78cb2eb059f7754ccd2204ea9bdafafb0d5db94d8d"
+        }
+      },
+      "inputs": {
+        "a": 12,
+        "b": 12,
+        "c": 12,
+        "clk": 1,
+        "offers": 3,
+        "ready": 3,
+        "rst": 1
+      },
+      "migration": {
+        "added": 16,
+        "deleted": 29,
+        "libraries": [
+          "XStored"
+        ],
+        "library_lines": 17,
+        "replaced": [
+          "Fabric"
+        ],
+        "retired": [
+          "Slot"
+        ]
+      },
+      "outputs": {
+        "item0": 12,
+        "item1": 12,
+        "item2": 12,
+        "present": 3,
+        "taken": 3
+      },
+      "pins": "b100cc5b72c2a5d15901febb4bc3ca1e2822d59ef0578c0aa1d498e19203d130",
+      "samples": 296,
+      "sources": {
+        "Fabric.xdl": "fa614a4445eedd6c948a13a184957009fca7dcbe92caa085491f88af51bc3a26",
+        "Merge.xdl": "8e19779572e405f3e4d718ef822d96b7c3b23223899e487f2ae06b0b5ad23ce0",
+        "XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "vectors": "0f3565f12a26fcb3548cfaf68148bd87e4d1b98cc743ba5d1bae9b944e3506c0"
+    },
+    "Fft4": {
+      "faults": {
+        "truncate": {
+          "diagnostic": [
+            53,
+            26
+          ],
+          "file": "Narrow8.xdl",
+          "first": [
+            3,
+            "after",
+            "spectrum",
+            562958543486978,
+            281479271743489
+          ],
+          "line": 9,
+          "trace": {
+            "candidates": 294,
+            "driver_line": {
+              "bits": "0x80",
+              "path": "Fft4.rr.sub_lane.rounded",
+              "phase": "before",
+              "sample": 3
+            },
+            "stopped": []
+          }
+        },
+        "wrap": {
+          "diagnostic": [
+            53,
+            26
+          ],
+          "file": "XNarrow.xdl",
+          "first": [
+            5,
+            "after",
+            "spectrum",
+            35747322050576384,
+            36028797027352576
+          ],
+          "line": 20,
+          "trace": {
+            "candidates": 112,
+            "driver_line": {
+              "bits": "0xff",
+              "path": "Fft4.rr.sub_lane.clipper.saturated",
+              "phase": "before",
+              "sample": 5
+            },
+            "stopped": []
+          }
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 98004,
+          "cells": 1328,
+          "flops": 134,
+          "sha256": "596bca9bf6aeb3aed3c22795c643290a76b7844ff07c74e5e5a9a8d67d568c85"
+        },
+        "rtlil": {
+          "bytes": 27721,
+          "cells": 1816,
+          "flops": 134,
+          "sha256": "aa442eb2381195dca9f921749f7de80d9aa8e23d98e05247ec993e254119ecf4"
+        },
+        "sv": {
+          "bytes": 8132,
+          "cells": 1816,
+          "flops": 134,
+          "sha256": "7e99ff51c11451bc680cd949a806905f453a7ae9865475e3848fac867b647513"
+        },
+        "v": {
+          "bytes": 10585,
+          "cells": 1816,
+          "flops": 134,
+          "sha256": "c510e8d6a8611e89099826a1e3b73012e5bbd59291aa2b7fcdfe05da478694e2"
+        }
+      },
+      "inputs": {
+        "clk": 1,
+        "in_frame": 64,
+        "rst": 1,
+        "scale": 2,
+        "valid_in": 1
+      },
+      "migration": {
+        "added": 7,
+        "deleted": 8,
+        "libraries": [
+          "XExtend",
+          "XNarrow"
+        ],
+        "library_lines": 31,
+        "replaced": [
+          "Butterfly8",
+          "Narrow8"
+        ],
+        "retired": []
+      },
+      "outputs": {
+        "clip0": 1,
+        "clip1": 1,
+        "spectrum": 64,
+        "valid_out": 1
+      },
+      "pins": "4a9617b622e09d0e642f8a6ede24c81dc053837c1e3ab5c0e34ca72eb3b0d6d6",
+      "samples": 1610,
+      "sources": {
+        "Butterfly8.xdl": "971f6399447ee078392449abdf0daee54eca91c46714129b9d432d4a497fe80d",
+        "Fft4.xdl": "330d060b40c1b65dc0372fe7baa5f5f0fa55444ffe597843a7cb15a8c8848684",
+        "Narrow8.xdl": "18fe519a4101a8a670f98fbf312c69e08dfa2ddcbdc2e4be3c00e3197e6e1b4f",
+        "XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+      },
+      "vectors": "2b8b53a29064317b25719d44f46682e7f83e49f79d34e8e1b6159363105144e0"
+    },
+    "RoundRobinTx": {
+      "faults": {
+        "ignored_backpressure": {
+          "diagnostic": [
+            22,
+            29
+          ],
+          "file": "XRoundRobin.xdl",
+          "first": [
+            6,
+            "after",
+            "offer",
+            1,
+            0
+          ],
+          "line": 14,
+          "trace": {
+            "candidates": 264,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "RoundRobinTx.grant.take_a",
+              "phase": "before",
+              "sample": 6
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        },
+        "late_contender": {
+          "diagnostic": [
+            23,
+            32
+          ],
+          "file": "XRoundRobin.xdl",
+          "first": [
+            9,
+            "after",
+            "source_b",
+            0,
+            1
+          ],
+          "line": 10,
+          "trace": {
+            "candidates": 268,
+            "driver_line": {
+              "bits": "0x1",
+              "path": "RoundRobinTx.grant.choose_b",
+              "phase": "after",
+              "sample": 9
+            },
+            "stopped": [
+              "history"
+            ]
+          }
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 53407,
+          "cells": 231,
+          "flops": 70,
+          "sha256": "707c9078569d1adc7481501755c34077da08777e1ef7938963e6fcb07afd8a8f"
+        },
+        "rtlil": {
+          "bytes": 26454,
+          "cells": 229,
+          "flops": 70,
+          "sha256": "8e24afaf6280f980075f6edad7f72f845d3d1571ea34a6e7d9743abca951e4d9"
+        },
+        "sv": {
+          "bytes": 6743,
+          "cells": 229,
+          "flops": 70,
+          "sha256": "31721d8e105442baefea4885f2942387bee76abcbda48205274b17850a4cf4df"
+        },
+        "v": {
+          "bytes": 7451,
+          "cells": 229,
+          "flops": 70,
+          "sha256": "55b952756aee08d716c4cf13241f6da74b0fd9c1bcbd2aa99f13bbf2abacfa74"
+        }
+      },
+      "inputs": {
+        "clk": 1,
+        "data_a": 8,
+        "data_b": 8,
+        "rst": 1,
+        "valid_a": 1,
+        "valid_b": 1
+      },
+      "migration": {
+        "added": 1,
+        "deleted": 21,
+        "libraries": [
+          "XRoundRobin"
+        ],
+        "library_lines": 20,
+        "replaced": [
+          "RoundRobinTx"
+        ],
+        "retired": [
+          "Grant"
+        ]
+      },
+      "outputs": {
+        "offer": 1,
+        "payload": 8,
+        "ready_a": 1,
+        "ready_b": 1,
+        "sink_ready": 1,
+        "source_b": 1,
+        "tx": 1
+      },
+      "pins": "5fed0207a266d432bebd1046fc50f0b8db087e06d4315e0b2bd9fdf15fa96a64",
+      "samples": 4104,
+      "sources": {
+        "RoundRobinTx.xdl": "24cca9295cf22b5421a17a266842df9725b5d18f300385dc0618e717bf33277a",
+        "UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+        "XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c"
+      },
+      "vectors": "c004d6a0a50e7abc4bed5d181efb09c2b66acf3aebc0306b7e86f65005a2d052"
+    }
+  },
+  "version": "xdl 0.6.0"
+}

@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from ..baselines.runner import interface, replay_hw
 from .. import fft
 from ..conv.audit import digest
+from ..narrow_fix import HERE as FIX, library
 from ..stage7a.runner import invoke, success
 from ..syntax.verify_rtl import ROOT, run, write_dut
 from . import HERE, SAMPLES, TARGETS, original
@@ -16,9 +17,10 @@ from .check import sources
 from .migrate import replace
 
 
-def verify(old, new):
+def verify(old, new, *, historical=False):
     baseline = json.loads((HERE / "baseline.json").read_bytes())
-    candidate = json.loads((HERE / "results.json").read_bytes())
+    archive = HERE / "results.json" if historical else FIX / "current17.json"
+    candidate = json.loads(archive.read_bytes())
     for top in SAMPLES:
         with TemporaryDirectory(prefix="xdl-17-signature-") as tmp:
             work = Path(tmp)
@@ -27,7 +29,7 @@ def verify(old, new):
             for compiler, arm, records in [(old, "original", baseline), (new, "original", candidate),
                                            (new, "trial", candidate)]:
                 if arm == "trial":
-                    replace(top, work, case)
+                    replace(top, work, case, historical=historical)
                 entry = records[arm][top]
                 files = sources(work)
                 if files != entry["sources"]:
@@ -48,7 +50,7 @@ def verify(old, new):
             print(top, digest(reference), "12 exports verified")
 
 
-def fft_cost(compiler):
+def fft_cost(compiler, *, historical=False):
     """Post-hoc SV ablation. Keep the 1,610-edge pin contract for both hybrids."""
     case = interface(fft, fft.suite()[0])
     counts = {}
@@ -58,7 +60,7 @@ def fft_cost(compiler):
             directory = HERE / "trial" if enabled else ROOT / "examples/fft"
             cmd.extend(("--lib", directory / f"{name}.xdl"))
             if enabled:
-                cmd.extend(("--lib", ROOT / "stdlib/trial" / f"{lib}.xdl"))
+                cmd.extend(("--lib", library(ROOT / "stdlib/trial" / f"{lib}.xdl", historical)))
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
             write_dut(work, success(invoke(work, cmd, "--emit", "sv")), "sv")
@@ -75,8 +77,8 @@ def fft_cost(compiler):
         raise ValueError("extension alone changed the SV cell histogram")
     delta = counts[False, True].copy()
     delta.subtract(counts[False, False])
-    if {k: v for k, v in delta.items() if v} != {
-            "$_AND_": 16, "$_NOT_": 16, "$_OR_": 32, "$_XOR_": -16}:
+    expected = {"$_AND_": 16, "$_NOT_": 16, "$_OR_": 32, "$_XOR_": -16} if historical else {}
+    if {k: v for k, v in delta.items() if v} != expected:
         raise ValueError("review changed FFT saturation cost")
 
 
@@ -85,10 +87,11 @@ def main():
     parser.add_argument("--baseline", type=Path, required=True)
     parser.add_argument("--compiler", type=Path, required=True)
     parser.add_argument("--fft-cost", action="store_true", help="also replay SV hybrids using Icarus and Yosys")
+    parser.add_argument("--historical", action="store_true", help="reproduce the original FFT cost")
     args = parser.parse_args()
-    verify(args.baseline.resolve(strict=True), args.compiler.resolve(strict=True))
+    verify(args.baseline.resolve(strict=True), args.compiler.resolve(strict=True), historical=args.historical)
     if args.fft_cost:
-        fft_cost(args.compiler.resolve(strict=True))
+        fft_cost(args.compiler.resolve(strict=True), historical=args.historical)
 
 
 if __name__ == "__main__":

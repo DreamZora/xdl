@@ -7,6 +7,7 @@ import re
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
+from ..narrow_fix import library
 from ..baselines.runner import check_fault, project
 from ..stage5.runner import edit
 from ..stage6a.oracle import _check, _samples, vectors_text
@@ -28,8 +29,9 @@ def plans():
         raise ValueError("missing fault cases")
 
 
-def prepare(work, binary, case, mutated=False):
-    command = project(work, binary, SimpleNamespace(SOURCES=case.sources))
+def prepare(work, binary, case, mutated=False, *, historical=False):
+    files = [library(path, historical) for path in case.sources]
+    command = project(work, binary, SimpleNamespace(SOURCES=files))
     for key, value in case.params.items():
         command.extend(("-P", f"{key}={value}"))
     fault = None
@@ -106,10 +108,10 @@ def mapped_outputs(work, command, case):
     return mapping["outputs"]
 
 
-def trial(binary, orc, quick, case, mutated):
+def trial(binary, orc, quick, case, mutated, *, historical=False):
     with TemporaryDirectory(prefix="xdl-trial-") as tmp:
         work = Path(tmp)
-        command, fault = prepare(work, binary, case, mutated)
+        command, fault = prepare(work, binary, case, mutated, historical=historical)
         result = dict(rows=len(case.vectors), vectors=digest(work / "vectors.jsonl"),
                       source=digest(work / command[1]), first_difference=fault,
                       interpreter=simulate(work, command, "interpreter", case, fault),

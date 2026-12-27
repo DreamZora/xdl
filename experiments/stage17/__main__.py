@@ -31,7 +31,7 @@ def compare(original, changed, *, migrated):
                 raise ValueError(f"{top}/{target}: review changed flip-flop count")
 
 
-def run(compiler, baseline, jobs):
+def run(compiler, baseline, jobs, historical=False):
     identity = digest(compiler)
     tools = {t: version(t, "-V") for t in ("yosys", "iverilog", "vvp")}
     report = dict(compiler=identity, version=version(compiler, "--version"), tools=tools)
@@ -39,7 +39,7 @@ def run(compiler, baseline, jobs):
         pending = pool.submit(regression, compiler)
         for arm in ("original", "trial") if baseline else ("original",):
             # Start the two large array simulations early, each in its own directory.
-            tasks = {top: pool.submit(project, compiler, top, arm == "trial", jobs)
+            tasks = {top: pool.submit(project, compiler, top, arm == "trial", jobs, historical=historical)
                      for top in reversed(SAMPLES)}
             report[arm] = tasks
         report["r8"] = pending.result()
@@ -65,12 +65,13 @@ def main():
     mode.add_argument("--baseline", type=Path)
     parser.add_argument("--json", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--historical", action="store_true", help="use the original XNarrow snapshot")
     args = parser.parse_args()
     binary = args.compiler.resolve(strict=True)
     old = args.baseline.resolve(strict=True) if args.baseline else None
     if args.jobs < 1 or args.json.resolve() in (old, binary):
         parser.error("need a positive job count and distinct output")
-    report = run(binary, old, args.jobs)
+    report = run(binary, old, args.jobs, args.historical)
     args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print("Matched R8, 5 projects,", sum(SAMPLES.values()), "samples on 9 paths per arm")
 

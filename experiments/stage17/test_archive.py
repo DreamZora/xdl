@@ -14,10 +14,13 @@ from .migrate import replace
 
 
 class Archive(unittest.TestCase):
+    historical = True
+    archive = HERE / "results.json"
+
     @classmethod
     def setUpClass(cls):
         cls.old = json.loads((HERE / "baseline.json").read_text())
-        cls.new = json.loads((HERE / "results.json").read_text())
+        cls.new = json.loads(cls.archive.read_text())
 
     def test_paired_projects(self):
         self.assertEqual(self.old["compiler"], self.new["baseline"])
@@ -36,7 +39,7 @@ class Archive(unittest.TestCase):
                 text = checked_rows(case, case.rows)
                 for arm in ("original", "trial"):
                     entry = self.new[arm][top]
-                    changes = replace(top, work, case) if arm == "trial" else None
+                    changes = replace(top, work, case, historical=self.historical) if arm == "trial" else None
                     self.assertEqual(changes, entry["migration"])
                     self.assertEqual(sources(work), entry["sources"])
                     self.assertEqual(sha256(text.encode()).hexdigest(), entry["vectors"])
@@ -83,3 +86,8 @@ class Archive(unittest.TestCase):
             self.assertEqual(case.rows[5][1].pop("item1"), 0)
             with self.assertRaisesRegex(ValueError, "incomplete pin"):
                 checked_rows(case, case.rows)
+
+
+class UpdatedArchive(Archive):
+    historical = False
+    archive = HERE.parent / "narrow_fix/current17.json"
