@@ -105,7 +105,8 @@ class RuntimeIndex:
             return "1"
         return f"({self.signal} < {count})"
 
-    def select(self, entries, *, default: str | None = None) -> str:
+    def select(self, entries, *, default: str | None = None, indent: int | None = None) -> str:
+        """Optional continuation indentation produces one comparison per line."""
         values = _expressions(entries)
         full = self.valid(len(values)) == "1"
         if default is None:
@@ -114,8 +115,16 @@ class RuntimeIndex:
             values, default = values[:-1], values[-1]
         if not isinstance(default, str) or not default.strip():
             raise ValueError("E_DEFAULT: expected a nonempty XDL expression")
-        return "".join(f"{self.signal} == {i} ? {value} : "
-                       for i, value in enumerate(values)) + default
+        if indent is not None and (type(indent) is not int or indent < 0):
+            raise ValueError("E_INDENT: expected a nonnegative indentation")
+        separator = " " if indent is None else "\n" + " " * indent
+        terms = []
+        for i, value in enumerate(values):
+            test = f"{self.signal} == {i}"
+            if indent is not None:
+                test = f"({test})"
+            terms.append(f"{test} ? {value} :")
+        return separator.join([*terms, default])
 
 
 __all__ = ["Layout", "RuntimeIndex", "Source", "origin", "pack", "repeat"]

@@ -55,6 +55,8 @@ class StaticTests(unittest.TestCase):
         source = Source()
         for i in repeat(3):
             source.emit(f"// item {i}\nlet a{i} = x", "item", i)
+        with self.assertRaisesRegex(ValueError, "E_DUPLICATE"):
+            source.emit("let a2 = y", "item", 2)
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "Top.xdl"
             source.write(path)

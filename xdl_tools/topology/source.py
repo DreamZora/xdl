@@ -12,14 +12,17 @@ class Source:
     def __init__(self):
         self._lines = []
         self._spans = []
+        self._keys = set()
         self._templates = {}
 
     def emit(self, text: str, role: str, *coordinate: int):
         if any(type(i) is not int or i < 0 for i in coordinate):
             raise ValueError(f"E_INDEX: expected static coordinates, got {coordinate!r}")
         lines = text.splitlines()
-        if not lines or not role:
+        if not lines or not isinstance(role, str) or not role.strip():
             raise ValueError("E_ORIGIN: expected XDL text and origin role")
+        if (role, coordinate) in self._keys:
+            raise ValueError(f"E_DUPLICATE: already emitted {role}{coordinate}")
         frame = currentframe().f_back
         try:
             path, lineno = Path(frame.f_code.co_filename).resolve(), frame.f_lineno
@@ -28,6 +31,7 @@ class Source:
         if path not in self._templates:
             self._templates[path] = sha256(path.read_bytes()).hexdigest()
         start = len(self._lines) + 1
+        self._keys.add((role, coordinate))
         self._lines.extend(lines)
         self._spans.append(dict(start=start, end=len(self._lines), role=role,
                                 coordinate=list(coordinate), template=path, line=lineno))
