@@ -1,0 +1,44 @@
+module Allocator(
+    in clk: clock, in rst: bit, in issue: uint[2], in retire: uint[2],
+    in slot_a: uint[2], in slot_b: uint[2], in id_a: uint[3], in id_b: uint[3],
+    in tag_a: uint[4], in tag_b: uint[4], in mask_a: uint[4], in mask_b: uint[4],
+    out issued: uint[2], out freed: uint[2], out held: uint[7], out tokens: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg a: uint[4] = 0
+        reg b: uint[3] = 0
+        reg grants: uint[2] = 0
+        reg returns: uint[2] = 0
+        ram notes_a: uint[4] depth 4
+        ram notes_b: uint[4] depth 3
+        let ra = slice(id_a, 1, 0)
+        let rb = slice(id_b, 1, 0)
+        let used_a = slot_a == 0 ? bit_at(a, 0) : slot_a == 1 ? bit_at(a, 1) : slot_a == 2 ? bit_at(a, 2) : bit_at(a, 3)
+        let used_b = slot_b == 0 ? bit_at(b, 0) : slot_b == 1 ? bit_at(b, 1) : slot_b == 2 ? bit_at(b, 2) : 0
+        let was_a = ra == 0 ? bit_at(a, 0) : ra == 1 ? bit_at(a, 1) : ra == 2 ? bit_at(a, 2) : bit_at(a, 3)
+        let was_b = rb == 0 ? bit_at(b, 0) : rb == 1 ? bit_at(b, 1) : rb == 2 ? bit_at(b, 2) : 0
+        let drop_a = bit_at(retire, 0) & !bit_at(id_a, 2) & was_a
+        let drop_b = bit_at(retire, 1) & bit_at(id_b, 2) & was_b
+        let get_a = bit_at(issue, 0) & (!used_a | (drop_a & (slot_a == ra)))
+        let get_b = bit_at(issue, 1) & (slot_b < 3) & (!used_b | (drop_b & (slot_b == rb)))
+        port old_a = read_old(notes_a, ra, drop_a)
+        port old_b = read_old(notes_b, rb, drop_b)
+        let a0 = (get_a & (slot_a == 0)) | (bit_at(a, 0) & !(drop_a & (ra == 0)))
+        let a1 = (get_a & (slot_a == 1)) | (bit_at(a, 1) & !(drop_a & (ra == 1)))
+        let a2 = (get_a & (slot_a == 2)) | (bit_at(a, 2) & !(drop_a & (ra == 2)))
+        let a3 = (get_a & (slot_a == 3)) | (bit_at(a, 3) & !(drop_a & (ra == 3)))
+        let b0 = (get_b & (slot_b == 0)) | (bit_at(b, 0) & !(drop_b & (rb == 0)))
+        let b1 = (get_b & (slot_b == 1)) | (bit_at(b, 1) & !(drop_b & (rb == 1)))
+        let b2 = (get_b & (slot_b == 2)) | (bit_at(b, 2) & !(drop_b & (rb == 2)))
+        write notes_a(slot_a, tag_a, get_a, mask_a)
+        write notes_b(slot_b, tag_b, get_b, mask_b)
+        next a = cat(cat(a3, a2), cat(a1, a0))
+        next b = cat(cat(b2, b1), b0)
+        next grants = cat(get_b, get_a)
+        next returns = cat(drop_b, drop_a)
+        drive issued = grants
+        drive freed = returns
+        drive held = cat(b, a)
+        drive tokens = cat(bit_at(returns, 1) ? old_b : 0, bit_at(returns, 0) ? old_a : 0)
+    }
+}
