@@ -1,0 +1,5 @@
+module Copies[W: pos = 3, N: pos = 5](
+    in data_in: uint[W], out repeated: uint[W * N]
+) {
+    drive repeated = repeat(data_in, N)
+}

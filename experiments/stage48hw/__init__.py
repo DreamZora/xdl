@@ -56,6 +56,10 @@ def cases():
             yield distance(w, k)
     for k in (1, 65, 129, 257):
         yield distance(17, k)
+    # Nonuniform words expose incorrect block sizing even when all sign tests pass.
+    for w, n in ((3, 5), (17, 7), (17, 8), (65, 1)):
+        vectors = [(dict(data_in=x), dict(repeated=int(f"{x:0{w}b}" * n, 2))) for x in words(w)]
+        yield Case("Copies", dict(W=w, N=n), dict(data_in=w), dict(repeated=w * n), vectors)
 
 
 def paired(case):

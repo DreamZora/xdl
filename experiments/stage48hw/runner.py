@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from ..rtl_map.audit import require
 from ..stage5.runner import edit
-from ..stage6a.oracle import vectors_text
+from ..stage6a.oracle import _check, vectors_text
 from ..stage7a.runner import invoke, success
 from ..stage7d.measure import digest
 from ..stage22.hardware import FORMATS, replay
@@ -93,13 +93,13 @@ def run_case(case, variant, compiler, orc, baseline, quick):
                 text = success(invoke(work, cmd, "--emit", target))
                 require(sha256(text.encode()).hexdigest() == hashes[target], "stale output")
                 cost[target] = replay(work, case, graph, target, text, fault, 0)
-                if case.name == "Fixed" and not fault:
+                if case.name in ("Fixed", "Copies") and not fault:
                     require(cost[target]["combinational"] == 0, "static wiring added cells")
         return dict(samples=len(case.vectors), vectors=digest(work/"pins.jsonl"), nodes=nodes,
                     outputs=hashes, engines=engines, cost=cost, first=list(fault) if fault else None)
 
 
-def limits(compiler, baseline):
+def limits(compiler, orc, baseline):
     with TemporaryDirectory(prefix="xdl-range-") as tmp:
         work = Path(tmp)
         ref = next(c for c in cases() if paired(c))
@@ -127,7 +127,13 @@ def limits(compiler, baseline):
             "module Wide[N:pos = 1048577](in b:bit, out y:bit) { drive y = bit_at(repeat(b,N), N-1) }\n")
         (work/"one.jsonl").write_text('{"inputs":{"b":1},"expect":{"y":1}}\n')
         cmd = [compiler, "Wide.xdl"]
-        success(invoke(work, cmd, "-P", "N=1048576", "--sim", "one.jsonl"))
+        jit = [orc, "Wide.xdl", "--engine", "orc", "--sim", "one.jsonl", "-P"]
+        for engine, test in (("interpreter", [*cmd, "-P", "N=1048576", "--sim", "one.jsonl"]),
+                             ("orc", [*jit, "N=128"])):
+            row, end = success(invoke(work, test)).splitlines()
+            _check(row, dict(after=dict(y=1), before=None, sample=1), "maximum value width")
+            _check(end, dict(checked=1, engine=engine, samples=1, status="ok"), "engine at maximum")
+        errors["jit"] = refusal(work, [*jit, "N=129"], "E_TARGET", "up to 128 bits, got 129 bits")
         errors["sim"] = refusal(work, [*cmd, "--sim", "one.jsonl"], "E_TARGET", "limited to 1048576")
         errors["gates"] = refusal(work, [*cmd, "--emit", "gates"], "E_TARGET", "exceeds 1048576")
         return errors

@@ -1,5 +1,157 @@
 {
   "cases": {
+    "Copies_W17_N7/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 6,
+      "outputs": {
+        "gates": "b2a9783693bf772858db8c2c7ce7129acb7d752b3b7d7533b7c7dac72146295d",
+        "rtlil": "b2a9783693bf772858db8c2c7ce7129acb7d752b3b7d7533b7c7dac72146295d",
+        "sv": "ae8d555bbb39f078e983c893c5d453b08cd2a314e5b9916865367c4c812661eb",
+        "v": "709d4f1aca967b4619eefb359d948eed787113ab68a6eece7f31bb9c458e16b7"
+      },
+      "samples": 12,
+      "vectors": "06e4adc85a88cb4ee3d06f97e643eb3ccfac68f35ce01d7c808e18539ffa9a85"
+    },
+    "Copies_W17_N8/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "experiments/stage48hw/Copies.xdl:2:30: E_TARGET: LLVM ORC supports values up to 128 bits, got 136 bits (end column 38)"
+      },
+      "first": null,
+      "nodes": 6,
+      "outputs": {
+        "gates": "f944d19f39c92dc98a1ec09b9e2f54a9ae4e7a0e5e11b51e50142eeb19f5a7c8",
+        "rtlil": "f944d19f39c92dc98a1ec09b9e2f54a9ae4e7a0e5e11b51e50142eeb19f5a7c8",
+        "sv": "5644626530e81d0ee7da47b54c6a749ff9fd9d508d5d67226d733ff37751249a",
+        "v": "6be1037aa5ffa95c490ec122b74d6e8322281b5fc0fd0935bd6d1da5d14d8c01"
+      },
+      "samples": 12,
+      "vectors": "dac5aee4105df5a36f83524d783e6fd9a5ec37c944edafccf306f69ed8dc9ae3"
+    },
+    "Copies_W3_N5/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 5,
+      "outputs": {
+        "gates": "b71cd34ff2a030f76089feeaf6c886b591e8354109742f692fe020b803bed940",
+        "rtlil": "b71cd34ff2a030f76089feeaf6c886b591e8354109742f692fe020b803bed940",
+        "sv": "2fbb3178842bf88e57b181045b82f1bf5789a77750c12dcc8271cb4317b27ed2",
+        "v": "c4a41070fc578cf3b8ee1a75f3814fec1c88d9a13a484539dbd980174153b888"
+      },
+      "samples": 8,
+      "vectors": "381328aebe456c6cbb7ecf9277498205a7799ce0db26e314bd8940be22a02f13"
+    },
+    "Copies_W65_N1/candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "engines": {
+        "interpreter": "passed",
+        "orc": "passed"
+      },
+      "first": null,
+      "nodes": 1,
+      "outputs": {
+        "gates": "4b99feeda3ac45e5371922a5efe970c007586db7d6830065e87869da265f8459",
+        "rtlil": "4b99feeda3ac45e5371922a5efe970c007586db7d6830065e87869da265f8459",
+        "sv": "4a0ad4d6231b0a606ef2fc5bb5290d1015f7c423b0870b96f8b042cfe487687b",
+        "v": "4a0ad4d6231b0a606ef2fc5bb5290d1015f7c423b0870b96f8b042cfe487687b"
+      },
+      "samples": 12,
+      "vectors": "bfffd0212ca23905e0e1c37e58cf1bcfad0a43f9932a7bee9b95f459e1521cc7"
+    },
     "Distance_W129_K8/candidate": {
       "cost": {
         "gates": {
@@ -1436,6 +1588,7 @@
   "errors": {
     "disabled": "experiments/stage48hw/Distance.xdl:5:18: E_CALL: unknown function or wrong arity: shl/2 in Distance {\"K\": 4, \"W\": 8} (end column 21)",
     "gates": "Wide.xdl:1:77: E_TARGET: RTLIL bit expansion exceeds 1048576 bits per definition (end column 78)",
+    "jit": "Wide.xdl:1:70: E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits (end column 76)",
     "library": "stdlib/std/XShift.xdl:6:3: E_CONSTRAINT: W <= 64 failed (65 <= 64) in std$math$$XShift {\"W\": 65} at Distance.clear (experiments/stage48hw/library/Distance.xdl:7:10) (end column 8)",
     "repeat(b,1)": "Neg.xdl:2:15: E_TYPE: expected Uint(2), got Uint(1) in Neg {} (end column 21)",
     "repeat(x,0)": "Neg.xdl:2:24: E_RANGE: repeat needs a positive count and representable result width in Neg {} (end column 25)",

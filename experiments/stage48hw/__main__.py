@@ -24,7 +24,7 @@ def main():
     tools = {name: getattr(args, name).resolve(strict=True) for name in ("compiler", "orc", "baseline")}
     result = dict(tools={k: digest(v) for k, v in tools.items()},
                   unknown=verify(tools["compiler"], tools["baseline"], args.quick),
-                  errors=limits(tools["compiler"], tools["baseline"]), cases={})
+                  errors=limits(**tools), cases={})
     print("Four-state events per design", result["unknown"]["events"], flush=True)
 
     def run(job):
