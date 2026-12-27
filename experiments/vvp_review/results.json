@@ -1,0 +1,187 @@
+{
+  "frozen": {
+    "binaries": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+    },
+    "files": {
+      "compact.v": "08cdc66497149b9f6b4ff40ffea19c6f8a3376e74cac5fd58b428439edc89cae",
+      "sim": "530cad7e59014b82cb46aa6843fe5934ddfb107bee6495ab730a30f842080db6",
+      "sv/input.sv": "a5bce442378d5b838e54bcc36c17a71baecf43aa8cf9c3758f0d96f25e8afe87",
+      "sv/netlist.v": "e11bddedabec0086208c71b2ca6e715bad72765e328f93b5d1aab0fad5971b0c",
+      "tb.v": "49eba60c5319d3c271fa950ecb98caa017dbe674dade46aa619ba17a0afcb92e",
+      "trace.hex": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413"
+    },
+    "observed_bits": 1694,
+    "phases": 21491,
+    "samples": 10746,
+    "tools": {
+      "compiler_sha256": "e35db8f04960c0ca832c385a8aaf99c1ac75fd022a65008aa45ea4e27f2fa93a",
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    },
+    "vectors_sha256": "ffc4b9cb31c5fea798fd3ebf590eec08ac9b40037bd4e7f1350aac7c7f8ccbbd"
+  },
+  "runs": {
+    "capture8": {
+      "elapsed_seconds": 120.994,
+      "inputs": {
+        "compact.v": "08cdc66497149b9f6b4ff40ffea19c6f8a3376e74cac5fd58b428439edc89cae",
+        "sim": "530cad7e59014b82cb46aa6843fe5934ddfb107bee6495ab730a30f842080db6",
+        "tb.v": "49eba60c5319d3c271fa950ecb98caa017dbe674dade46aa619ba17a0afcb92e",
+        "trace.hex": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413"
+      },
+      "legacy_pipe": false,
+      "process": {
+        "cancelled": null,
+        "dependency_errors": [],
+        "diagnostic": null,
+        "invalid_stdout": false,
+        "missing": [],
+        "orphan_pids": [],
+        "outputs": {},
+        "resources": {
+          "max_stack_map_kib": 136,
+          "peak_rss_kib": 74628,
+          "samples": 1206,
+          "stack_soft_bytes": [
+            8388608
+          ]
+        },
+        "returncode": 0,
+        "signal": null,
+        "stack_bytes": [
+          8388608,
+          -1
+        ],
+        "status": "ok",
+        "timeout": false
+      },
+      "sampled": {
+        "limits": [
+          8388608
+        ],
+        "max_stack_map_kib": 136,
+        "samples": 1205
+      },
+      "stack_mib": 8,
+      "stderr": "",
+      "stdout": "PASS 10746\n",
+      "vvp_returncode": 0
+    },
+    "pipe8": {
+      "elapsed_seconds": 134.326,
+      "inputs": {
+        "compact.v": "08cdc66497149b9f6b4ff40ffea19c6f8a3376e74cac5fd58b428439edc89cae",
+        "sim": "530cad7e59014b82cb46aa6843fe5934ddfb107bee6495ab730a30f842080db6",
+        "tb.v": "49eba60c5319d3c271fa950ecb98caa017dbe674dade46aa619ba17a0afcb92e",
+        "trace.hex": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413"
+      },
+      "legacy_pipe": true,
+      "process": {
+        "cancelled": null,
+        "diagnostic": null,
+        "invalid_stdout": false,
+        "missing": [],
+        "orphan_pids": [],
+        "outputs": {
+          "vvp.json": "c365161d39236fe0f1d32937fbc549796b8487d8faf65ed3879b96897c78ea5d"
+        },
+        "returncode": 0,
+        "signal": null,
+        "stack_bytes": [
+          8388608,
+          -1
+        ],
+        "status": "ok",
+        "timeout": false
+      },
+      "sampled": {
+        "limits": [
+          8388608
+        ],
+        "max_stack_map_kib": 136,
+        "samples": 1337
+      },
+      "stack_mib": 8,
+      "stderr": "",
+      "stdout": "PASS 10746\n",
+      "vvp_returncode": 0
+    },
+    "run128": {
+      "elapsed_seconds": 156.04,
+      "inputs": {
+        "sim": "530cad7e59014b82cb46aa6843fe5934ddfb107bee6495ab730a30f842080db6",
+        "trace.hex": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413"
+      },
+      "process": {
+        "cancelled": null,
+        "diagnostic": null,
+        "invalid_stdout": false,
+        "missing": [],
+        "orphan_pids": [],
+        "outputs": {},
+        "returncode": 0,
+        "signal": null,
+        "stack_bytes": [
+          134217728,
+          -1
+        ],
+        "status": "ok",
+        "timeout": false
+      },
+      "sampled": {
+        "limits": [
+          134217728
+        ],
+        "max_stack_map_kib": 136,
+        "samples": 1553
+      },
+      "stack_mib": 128,
+      "stderr": "",
+      "stdout": "PASS 10746\n"
+    },
+    "run8": {
+      "elapsed_seconds": 154.58,
+      "inputs": {
+        "sim": "530cad7e59014b82cb46aa6843fe5934ddfb107bee6495ab730a30f842080db6",
+        "trace.hex": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413"
+      },
+      "process": {
+        "cancelled": null,
+        "diagnostic": null,
+        "invalid_stdout": false,
+        "missing": [],
+        "orphan_pids": [],
+        "outputs": {},
+        "returncode": 0,
+        "signal": null,
+        "stack_bytes": [
+          8388608,
+          -1
+        ],
+        "status": "ok",
+        "timeout": false
+      },
+      "sampled": {
+        "limits": [
+          8388608
+        ],
+        "max_stack_map_kib": 136,
+        "samples": 1539
+      },
+      "stack_mib": 8,
+      "stderr": "",
+      "stdout": "PASS 10746\n"
+    }
+  },
+  "vpi": {
+    "system.vpi": "82443928a2f5ab958c364c24d2a5977efbda188124edb80f88208c881ff1ce3c",
+    "v2005_math.vpi": "87061607a103ddc26e43f901a4a080719b7189a4a40224bf553c78ecf8b2ce38",
+    "va_math.vpi": "5643b9b9cdc4790add02448783e0d5c91f5d86d434f69cb163a05cc85ba7e007",
+    "vhdl_sys.vpi": "cdf7eb852430285c3d50776bc18c15dc6a18eaf794c7e81c53ba4de1d90d3e40",
+    "vhdl_textio.vpi": "04de488c0541d8092fbc57b7ea8bed58c4403de5ee1ac0a2d22e6d4ac62cf1ba"
+  }
+}
