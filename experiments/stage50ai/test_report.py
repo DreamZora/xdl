@@ -91,3 +91,31 @@ class Report(unittest.TestCase):
                     self.assertEqual(hw["trace"], delivered)
                     mul = (2 if kind == "a" else 1) if task.endswith("native") and fmt != "gates" else 0
                     self.assertEqual(hw["mul"], mul)
+
+    def test_control_pairs(self):
+        comparisons = json.loads((HERE/"control.json").read_bytes())
+        self.assertEqual(set(comparisons), set(TASKS))
+        first_count, controls = 0, 0
+        for task in TASKS:
+            samples = self.data["answers"][task]["first"]["cases"]
+            self.assertEqual(set(samples), set(comparisons[task]))
+            for label, result in samples.items():
+                evidence = comparisons[task][label]
+                self.assertEqual(set(evidence), set(FORMATS))
+                for fmt, first in result["hardware"].items():
+                    pair = evidence[fmt]
+                    first_count += 1
+                    self.assertEqual("control" in pair, task.startswith("b-"))
+                    for variant, stats in pair.items():
+                        hw = first if variant == "first" else stats
+                        self.assertEqual(hw["ff"], first["ff"])
+                        self.assertEqual(hw["trace"], first["trace"])
+                        self.assertEqual(hw["mul"], first["mul"])
+                        cells = stats["cells"]
+                        self.assertGreater(stats["depth"], 0)
+                        self.assertEqual(sum(cells.values()), hw["combinational"]+hw["ff"])
+                        self.assertEqual(sum(v for k, v in cells.items() if "DFF" in k), hw["ff"])
+                        if variant == "control":
+                            controls += 1
+                            self.assertNotEqual(first["source"], hw["source"])
+        self.assertEqual((first_count, controls), (96, 48))
