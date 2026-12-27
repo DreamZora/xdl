@@ -1,0 +1,498 @@
+{
+  "cases": {
+    "buffers/irq": {
+      "cache": {
+        "control": 12,
+        "uart": 77
+      },
+      "contested": 18,
+      "dma_grants": 602,
+      "exit": 1,
+      "first_stale": null,
+      "handoffs": [
+        {
+          "ack": 3331,
+          "cpu_first": 3499,
+          "cpu_word": 4294932415,
+          "dma_first": 272,
+          "dma_word": 2204336000,
+          "input_stores": [
+            210
+          ],
+          "job": 0,
+          "lower_reads": 1,
+          "start": 270
+        },
+        {
+          "ack": 6960,
+          "cpu_first": 7128,
+          "cpu_word": 4294958272,
+          "dma_first": 3901,
+          "dma_word": 2779030434,
+          "input_stores": [
+            3839
+          ],
+          "job": 1,
+          "lower_reads": 1,
+          "start": 3899
+        }
+      ],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "project_sha256": "910f97643157a0bbd429112a471aec7629826f945e33c66c70cc1bac72e2bab2",
+      "rom_sha256": "2f212f82b0132f78fdd390c71187d28b84518bd353ff75085d0023842c9d29de",
+      "samples": 7769,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ]
+    },
+    "buffers/irq_retry": {
+      "cache": {
+        "control": 16,
+        "uart": 106
+      },
+      "contested": 21,
+      "dma_grants": 688,
+      "exit": 1,
+      "first_stale": null,
+      "handoffs": [
+        {
+          "ack": 5988,
+          "cpu_first": 6164,
+          "cpu_word": 4294932415,
+          "dma_first": 272,
+          "dma_word": 2204336000,
+          "input_stores": [
+            210
+          ],
+          "job": 0,
+          "lower_reads": 1,
+          "start": 270
+        },
+        {
+          "ack": 9625,
+          "cpu_first": 9801,
+          "cpu_word": 4294958272,
+          "dma_first": 6566,
+          "dma_word": 2779030434,
+          "input_stores": [
+            6504
+          ],
+          "job": 1,
+          "lower_reads": 1,
+          "start": 6564
+        }
+      ],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "project_sha256": "6f9a7d12e8626fa6a6e2b3af5ddc09090f31357a8c81d5881fd5f97aa004b7d3",
+      "rom_sha256": "f6d828b80729270f7f2241d016283b24c70a8f3eba9ac9343a28be8da22b2857",
+      "samples": 10442,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ]
+    },
+    "buffers/poll": {
+      "cache": {
+        "control": 72,
+        "uart": 67
+      },
+      "contested": 10,
+      "dma_grants": 602,
+      "exit": 1,
+      "first_stale": null,
+      "handoffs": [
+        {
+          "ack": 3226,
+          "cpu_first": 3316,
+          "cpu_word": 4294932415,
+          "dma_first": 216,
+          "dma_word": 2204336000,
+          "input_stores": [
+            154
+          ],
+          "job": 0,
+          "lower_reads": 1,
+          "start": 214
+        },
+        {
+          "ack": 6728,
+          "cpu_first": 6818,
+          "cpu_word": 4294958272,
+          "dma_first": 3718,
+          "dma_word": 2779030434,
+          "input_stores": [
+            3656
+          ],
+          "job": 1,
+          "lower_reads": 1,
+          "start": 3716
+        }
+      ],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "project_sha256": "8347d31faded654b34905a7bf5fe7dff838d462757dd1e35d66438801d9af215",
+      "rom_sha256": "13d0406d377fe5f980f617b91635ac5d29b1c8b2609429b12592612b2486e468",
+      "samples": 7459,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ]
+    },
+    "buffers/poll_retry": {
+      "cache": {
+        "control": 100,
+        "uart": 92
+      },
+      "contested": 11,
+      "dma_grants": 688,
+      "exit": 1,
+      "first_stale": null,
+      "handoffs": [
+        {
+          "ack": 5762,
+          "cpu_first": 5860,
+          "cpu_word": 4294932415,
+          "dma_first": 216,
+          "dma_word": 2204336000,
+          "input_stores": [
+            154
+          ],
+          "job": 0,
+          "lower_reads": 1,
+          "start": 214
+        },
+        {
+          "ack": 9272,
+          "cpu_first": 9370,
+          "cpu_word": 4294958272,
+          "dma_first": 6262,
+          "dma_word": 2779030434,
+          "input_stores": [
+            6200
+          ],
+          "job": 1,
+          "lower_reads": 1,
+          "start": 6260
+        }
+      ],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "project_sha256": "7389bda86b911a15378affce08a4d213e3df066817e21987ae88def0596f54e2",
+      "rom_sha256": "d7dbdccd239ef890c2b56889dc50a735db78d54ca2502c9366f7a303d3cfe40d",
+      "samples": 10011,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ]
+    },
+    "handoff/irq": {
+      "cache": {
+        "clean_words": 8,
+        "control": 12,
+        "fills": 12,
+        "hits": 2,
+        "uart": 77
+      },
+      "contested": 18,
+      "dma_grants": 602,
+      "exit": 1,
+      "first_stale": null,
+      "handoffs": [
+        {
+          "ack": 3367,
+          "cpu_first": 3547,
+          "cpu_word": 4294932415,
+          "dma_first": 308,
+          "dma_word": 2204336000,
+          "input_stores": [
+            290,
+            294,
+            298,
+            302
+          ],
+          "job": 0,
+          "lower_reads": 4,
+          "start": 306
+        },
+        {
+          "ack": 7080,
+          "cpu_first": 7260,
+          "cpu_word": 4294958272,
+          "dma_first": 4021,
+          "dma_word": 2779030434,
+          "input_stores": [
+            4003,
+            4007,
+            4011,
+            4015
+          ],
+          "job": 1,
+          "lower_reads": 4,
+          "start": 4019
+        }
+      ],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "project_sha256": "ee0653f72e4522e1a2b0b9dd05f9ed5882b15bc394e11e6004567262b1a1ca88",
+      "rom_sha256": "2f212f82b0132f78fdd390c71187d28b84518bd353ff75085d0023842c9d29de",
+      "samples": 7937,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ]
+    },
+    "handoff/irq_retry": {
+      "cache": {
+        "clean_words": 8,
+        "control": 16,
+        "fills": 12,
+        "hits": 2,
+        "uart": 106
+      },
+      "contested": 21,
+      "dma_grants": 688,
+      "exit": 1,
+      "first_stale": null,
+      "handoffs": [
+        {
+          "ack": 6024,
+          "cpu_first": 6212,
+          "cpu_word": 4294932415,
+          "dma_first": 308,
+          "dma_word": 2204336000,
+          "input_stores": [
+            290,
+            294,
+            298,
+            302
+          ],
+          "job": 0,
+          "lower_reads": 4,
+          "start": 306
+        },
+        {
+          "ack": 9745,
+          "cpu_first": 9933,
+          "cpu_word": 4294958272,
+          "dma_first": 6686,
+          "dma_word": 2779030434,
+          "input_stores": [
+            6668,
+            6672,
+            6676,
+            6680
+          ],
+          "job": 1,
+          "lower_reads": 4,
+          "start": 6684
+        }
+      ],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "project_sha256": "4fb575d3803cdf9009d1f3ac577c998d7a1bdaa468bb905baca12a58a24aca96",
+      "rom_sha256": "f6d828b80729270f7f2241d016283b24c70a8f3eba9ac9343a28be8da22b2857",
+      "samples": 10610,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ]
+    },
+    "handoff/poll": {
+      "cache": {
+        "clean_words": 8,
+        "control": 72,
+        "fills": 12,
+        "hits": 2,
+        "uart": 67
+      },
+      "contested": 10,
+      "dma_grants": 602,
+      "exit": 1,
+      "first_stale": null,
+      "handoffs": [
+        {
+          "ack": 3262,
+          "cpu_first": 3364,
+          "cpu_word": 4294932415,
+          "dma_first": 252,
+          "dma_word": 2204336000,
+          "input_stores": [
+            234,
+            238,
+            242,
+            246
+          ],
+          "job": 0,
+          "lower_reads": 4,
+          "start": 250
+        },
+        {
+          "ack": 6848,
+          "cpu_first": 6950,
+          "cpu_word": 4294958272,
+          "dma_first": 3838,
+          "dma_word": 2779030434,
+          "input_stores": [
+            3820,
+            3824,
+            3828,
+            3832
+          ],
+          "job": 1,
+          "lower_reads": 4,
+          "start": 3836
+        }
+      ],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "project_sha256": "037c12f5542ce46c77796a2f1c3837e2431bbe994514732202f7ad0e70ab40f6",
+      "rom_sha256": "13d0406d377fe5f980f617b91635ac5d29b1c8b2609429b12592612b2486e468",
+      "samples": 7627,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ]
+    },
+    "handoff/poll_retry": {
+      "cache": {
+        "clean_words": 8,
+        "control": 100,
+        "fills": 12,
+        "hits": 2,
+        "uart": 92
+      },
+      "contested": 11,
+      "dma_grants": 688,
+      "exit": 1,
+      "first_stale": null,
+      "handoffs": [
+        {
+          "ack": 5798,
+          "cpu_first": 5908,
+          "cpu_word": 4294932415,
+          "dma_first": 252,
+          "dma_word": 2204336000,
+          "input_stores": [
+            234,
+            238,
+            242,
+            246
+          ],
+          "job": 0,
+          "lower_reads": 4,
+          "start": 250
+        },
+        {
+          "ack": 9392,
+          "cpu_first": 9502,
+          "cpu_word": 4294958272,
+          "dma_first": 6382,
+          "dma_word": 2779030434,
+          "input_stores": [
+            6364,
+            6368,
+            6372,
+            6376
+          ],
+          "job": 1,
+          "lower_reads": 4,
+          "start": 6380
+        }
+      ],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "project_sha256": "9f3477406515c2e1d89a01ddadb2d1c6f706dbc04043daa5315d1b2e8b00e5fc",
+      "rom_sha256": "d7dbdccd239ef890c2b56889dc50a735db78d54ca2502c9366f7a303d3cfe40d",
+      "samples": 10179,
+      "scan": 1024,
+      "uart": [
+        49,
+        50
+      ]
+    },
+    "stale-cpu/poll": {
+      "cache": {
+        "clean_words": 4,
+        "control": 36,
+        "fills": 2,
+        "hits": 2,
+        "uart": 31
+      },
+      "contested": 5,
+      "dma_grants": 301,
+      "exit": 5,
+      "first_stale": {
+        "actual": 232235629,
+        "address": 2147500544,
+        "expected": 4294932415,
+        "owner": "cpu",
+        "sample": 3348
+      },
+      "handoffs": [
+        {
+          "ack": 3262,
+          "cpu_first": 3348,
+          "cpu_word": 232235629,
+          "dma_first": 252,
+          "dma_word": 2204336000,
+          "input_stores": [
+            234,
+            238,
+            242,
+            246
+          ],
+          "job": 0,
+          "lower_reads": 0,
+          "start": 250
+        }
+      ],
+      "memory_sha256": "1c0c199afad6f5fa545818f8fc5b808aa8d0ea35567714064eff1ac5e3fcf8f1",
+      "project_sha256": "60c6c3db7ac8d9b61a57e1a4e41bf55216a1049c82f0714154522d0cd90410bd",
+      "rom_sha256": "13d0406d377fe5f980f617b91635ac5d29b1c8b2609429b12592612b2486e468",
+      "samples": 3387,
+      "scan": 1024,
+      "uart": []
+    },
+    "stale-dma/poll": {
+      "cache": {
+        "control": 36,
+        "fills": 3,
+        "hits": 1,
+        "uart": 31
+      },
+      "contested": 5,
+      "dma_grants": 301,
+      "exit": 5,
+      "first_stale": {
+        "actual": 2090631295,
+        "address": 2147500096,
+        "expected": 2204336000,
+        "owner": "dma",
+        "sample": 236
+      },
+      "handoffs": [
+        {
+          "ack": 3246,
+          "cpu_first": 3348,
+          "cpu_word": 33577,
+          "dma_first": 236,
+          "dma_word": 2090631295,
+          "input_stores": [],
+          "job": 0,
+          "lower_reads": 4,
+          "start": 234
+        }
+      ],
+      "memory_sha256": "5c18165b869d6582b58daf0aa81bd6b60940c52a3ffd1566bacb963f6e4af29a",
+      "project_sha256": "50bec361f63a96ab62c3de3bb51f2ba7f1e57b6ceeebee3bb6b380cba7d37af9",
+      "rom_sha256": "13d0406d377fe5f980f617b91635ac5d29b1c8b2609429b12592612b2486e468",
+      "samples": 3387,
+      "scan": 1024,
+      "uart": []
+    }
+  },
+  "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+  "version": "xdl 0.6.0"
+}
