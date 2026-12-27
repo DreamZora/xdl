@@ -1,0 +1,9 @@
+module Pair(in clk: clock, in rst: bit, in addr: uint[2], out code: uint[8], out data: uint[4]) {
+    sync rising(clk) reset high(rst) {
+        rom program: uint[8] depth 3 init CODE
+        port value = read_now(program, addr)
+        inst table = Table(clk = clk, rst = rst, addr = addr)
+        drive code = value
+        drive data = table.value
+    }
+}

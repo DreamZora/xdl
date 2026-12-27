@@ -1,0 +1,7 @@
+module Table(in clk: clock, in rst: bit, in addr: uint[2], out value: uint[4]) {
+    sync rising(clk) reset high(rst) {
+        rom words: uint[4] depth 3 init DATA
+        port word = read_now(words, addr)
+        drive value = word
+    }
+}

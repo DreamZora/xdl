@@ -1,0 +1,9 @@
+version = 1
+top = "Pair"
+source = "Pair.xdl"
+
+[images]
+CODE = "code.hex"
+
+[dependencies]
+table = { path = "table/xdl.toml", version = "1.0.0" }
