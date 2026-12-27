@@ -1,0 +1,792 @@
+{
+  "elapsed_ns": [
+    {
+      "cold": {
+        "bind": 20708,
+        "design": 2380595,
+        "sim": 1030923,
+        "sta": 58522371
+      },
+      "edit": "A",
+      "warm": {
+        "bind": 86452,
+        "design": 2261422,
+        "sim": 1082851,
+        "sta": 63966863
+      }
+    },
+    {
+      "cold": {
+        "bind": 17734,
+        "design": 2221207,
+        "sim": 962957,
+        "sta": 59765774
+      },
+      "edit": "B",
+      "warm": {
+        "sta": 61097231
+      }
+    },
+    {
+      "cold": {
+        "bind": 19356,
+        "design": 2349226,
+        "sim": 1154866,
+        "sta": 62593237
+      },
+      "edit": "A-again",
+      "warm": {}
+    },
+    {
+      "cold": {
+        "bind": 39695,
+        "design": 2361921,
+        "sim": 1629837,
+        "sta": 65815501
+      },
+      "edit": "speed",
+      "warm": {
+        "sta": 62977367
+      }
+    },
+    {
+      "cold": {
+        "bind": 20088,
+        "design": 2509978,
+        "sim": 1013471,
+        "sta": 61768421
+      },
+      "edit": "indirect",
+      "warm": {
+        "sta": 66300010
+      }
+    },
+    {
+      "cold": {
+        "bind": 22423,
+        "design": 3029502,
+        "sim": 1083973,
+        "sta": 61292848
+      },
+      "edit": "liberty",
+      "warm": {
+        "sta": 63504707
+      }
+    },
+    {
+      "cold": {
+        "bind": 17683,
+        "design": 2247035,
+        "sim": 958328,
+        "sta": 60174340
+      },
+      "edit": "package-version",
+      "warm": {
+        "bind": 30527,
+        "sta": 60915560
+      }
+    },
+    {
+      "cold": {
+        "bind": 33964,
+        "design": 3157442,
+        "sim": 1166007,
+        "sta": 63530215
+      },
+      "edit": "tool-option",
+      "warm": {
+        "sta": 60309203
+      }
+    },
+    {
+      "cold": {
+        "bind": 23103,
+        "design": 2436760,
+        "sim": 1041493,
+        "sta": 65214333
+      },
+      "edit": "source",
+      "warm": {
+        "bind": 37680,
+        "design": 2862499,
+        "sim": 1490646,
+        "sta": 66958556
+      }
+    },
+    {
+      "cold": {
+        "bind": 20098,
+        "design": 3796762,
+        "sim": 1061941,
+        "sta": 64595222
+      },
+      "edit": "model",
+      "warm": {
+        "bind": 23454,
+        "design": 3148125,
+        "sim": 1354049,
+        "sta": 64267347
+      }
+    },
+    {
+      "cold": {
+        "bind": 24767,
+        "design": 2443162,
+        "sim": 1011067,
+        "sta": 63027532
+      },
+      "edit": "test",
+      "warm": {
+        "sim": 1078363
+      }
+    },
+    {
+      "cold": {
+        "bind": 26119,
+        "design": 2907864,
+        "sim": 1025133,
+        "sta": 61882865
+      },
+      "edit": "restored",
+      "warm": {}
+    }
+  ],
+  "initial": {
+    "binding": {
+      "netlist": "module demo(input x, output fast, output slow);\n  BUF a(.A(x), .Y(fast));\n  BUF b(.A(fast), .Y(slow));\nendmodule\n",
+      "objects": {
+        "demo.a": {
+          "cell": "BUF",
+          "column": 10,
+          "end_column": 11,
+          "file": "demo.xdl",
+          "line": 2,
+          "package": "demo-buffer",
+          "pins": {
+            "A": "x",
+            "Y": "fast"
+          },
+          "version": "1.0.0"
+        },
+        "demo.b": {
+          "cell": "BUF",
+          "column": 10,
+          "end_column": 11,
+          "file": "demo.xdl",
+          "line": 3,
+          "package": "demo-buffer",
+          "pins": {
+            "A": "fast",
+            "Y": "slow"
+          },
+          "version": "1.0.0"
+        }
+      }
+    },
+    "cases": {
+      "cut": {
+        "matched": 2,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "2d3020c2443e4b358d88928a1a393462bcce89484bcf12cefbe03a12775c2b70",
+        "slack_ns": {
+          "fast.max": 1.0,
+          "fast.min": 2.0,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 0,
+        "worst_max_ns": 1.0
+      },
+      "fail": {
+        "matched": 2,
+        "missing": [],
+        "sha256": "ab580175186ac57dc4371830e01ad4ff82da908770a364e32e55d6d2c4d6f8ea",
+        "slack_ns": {
+          "fast.max": 1.0,
+          "fast.min": 2.0,
+          "slow.max": -1.0,
+          "slow.min": 4.0
+        },
+        "status": "violated",
+        "warnings": 0,
+        "worst_max_ns": -1.0
+      },
+      "missing": {
+        "matched": 1,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "27f798bc380152cef666320504547f772309db99f88f63aae2e9386be6dfb9a8",
+        "slack_ns": {
+          "fast.max": 1.0,
+          "fast.min": 2.0,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 2,
+        "worst_max_ns": 1.0
+      },
+      "pass": {
+        "matched": 2,
+        "missing": [],
+        "sha256": "c24b0b79b9edba6d41b85ce43ee88f50941543883645c5a232a387fbe78f56e0",
+        "slack_ns": {
+          "fast.max": 3.0,
+          "fast.min": 2.0,
+          "slow.max": 1.0,
+          "slow.min": 4.0
+        },
+        "status": "met",
+        "warnings": 0,
+        "worst_max_ns": 1.0
+      },
+      "typo": {
+        "matched": 1,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "2716db2a1f691795917eaf8ffb252fb0fa5abcd7833f2740e3651cbd6996ffac",
+        "slack_ns": {
+          "fast.max": 1.0,
+          "fast.min": 2.0,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 3,
+        "worst_max_ns": 1.0
+      }
+    },
+    "inputs": {
+      "digests": {
+        "device": "3a43b2db978ea8905bc0c5c710da501c565b8eb10f32c2b2f2c107bfc292ade2",
+        "hardware": "cd050ac43225f16e600f96f727cdc533c08bca0d3b048cf0d279a2225ad2b334",
+        "primitive": "9991ae33bfe40ff170b18b15a254c12915ae00136f5d6379f344e8257d4ab472",
+        "tests": "8e70f82b252e1546c5d050641c5e84d30b5fc4857eb385b4bbb6bedd92421b03",
+        "timing": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "toolchain": "9b1a7cf274633f379fc9cf3e39a260fceafddf64d42da0a7bb9164305f7697e8"
+      },
+      "libs": [
+        "Buffer.xdl"
+      ],
+      "params": {},
+      "sha256": {
+        "../../experiments/sta_probe/demo.tcl": "76ae09709af90289b85132a32ccce6d0206c7470635ded1e1ac93f070968032c",
+        "Buffer.xdl": "e07dfc86164dab5c062786c8dd6ba6302d173dc3d321644f516251337ed3e881",
+        "both.jsonl": "90c7a4c9bc563ca7a04df215f57073afeffe6abfa05b5137d88fe086e130dc77",
+        "buffer.toml": "1876be237a2e89b63749a9df9c83ab8df83204d6c1b205b80c6c71c7654facae",
+        "demo.xdl": "b791979e18843cfc0b2308277a7f75c0e67c24382fe5d1771434ff76fd1f4a66",
+        "family.toml": "39f512202c4989db2de49330cf2f53d115a05f038dd88f4c756d165474cf5dc2",
+        "fast.lib": "cca5498e30b79ff40f90d79a817fff625ef2358507e6603ec8669672c6aae28b",
+        "opensta.toml": "1406edac016b48d9d57c4a22061c45ab864e0cd16a6e0752c023834228764820",
+        "slow.lib": "a6d4fb9c50707ad49739861374d2f1e1c016cc297a9cad2b3654e1d76a609847",
+        "slow.toml": "3e123eb9e83cda01261aae090602a999bdb1a01087c4ed616af4074321fc8893",
+        "views.toml": "6d8314ca6ed3c902e482ec3151818fa3390918e68c0df2b43652c49933228015"
+      },
+      "source": "demo.xdl",
+      "target": {
+        "packages": {
+          "demo-buffer": {
+            "config": {
+              "cell": "BUF",
+              "module": "Buffer",
+              "pins": {
+                "data": "A",
+                "y": "Y"
+              }
+            },
+            "files": {
+              "model": {
+                "path": "Buffer.xdl",
+                "sha256": "e07dfc86164dab5c062786c8dd6ba6302d173dc3d321644f516251337ed3e881"
+              }
+            },
+            "kind": "primitive",
+            "libs": [
+              "Buffer.xdl"
+            ],
+            "path": "buffer.toml",
+            "requires": {},
+            "sha256": "1876be237a2e89b63749a9df9c83ab8df83204d6c1b205b80c6c71c7654facae",
+            "version": "1.0.0"
+          },
+          "demo-opensta": {
+            "config": {
+              "adapter": "opensta-demo-v1",
+              "timeout_s": 10,
+              "version": "2.0.17"
+            },
+            "files": {
+              "script": {
+                "path": "../../experiments/sta_probe/demo.tcl",
+                "sha256": "76ae09709af90289b85132a32ccce6d0206c7470635ded1e1ac93f070968032c"
+              }
+            },
+            "kind": "toolchain",
+            "libs": [],
+            "path": "opensta.toml",
+            "requires": {},
+            "sha256": "1406edac016b48d9d57c4a22061c45ab864e0cd16a6e0752c023834228764820",
+            "version": "1.0.0"
+          },
+          "family": {
+            "config": {
+              "cells": [
+                "BUF"
+              ]
+            },
+            "files": {},
+            "kind": "support",
+            "libs": [],
+            "path": "family.toml",
+            "requires": {
+              "views": "1.0.0"
+            },
+            "sha256": "39f512202c4989db2de49330cf2f53d115a05f038dd88f4c756d165474cf5dc2",
+            "version": "1.0.0"
+          },
+          "synthetic-slow": {
+            "config": {
+              "speed": "A"
+            },
+            "files": {},
+            "kind": "device",
+            "libs": [],
+            "path": "slow.toml",
+            "requires": {
+              "family": "1.0.0"
+            },
+            "sha256": "3e123eb9e83cda01261aae090602a999bdb1a01087c4ed616af4074321fc8893",
+            "version": "1.0.0"
+          },
+          "views": {
+            "config": {
+              "unit": "ns"
+            },
+            "files": {
+              "A": {
+                "path": "slow.lib",
+                "sha256": "a6d4fb9c50707ad49739861374d2f1e1c016cc297a9cad2b3654e1d76a609847"
+              },
+              "B": {
+                "path": "fast.lib",
+                "sha256": "cca5498e30b79ff40f90d79a817fff625ef2358507e6603ec8669672c6aae28b"
+              }
+            },
+            "kind": "support",
+            "libs": [],
+            "path": "views.toml",
+            "requires": {},
+            "sha256": "6d8314ca6ed3c902e482ec3151818fa3390918e68c0df2b43652c49933228015",
+            "version": "1.0.0"
+          }
+        },
+        "schema": 1,
+        "selected": {
+          "device": "synthetic-slow",
+          "primitive": "demo-buffer",
+          "toolchain": "demo-opensta"
+        }
+      },
+      "tests": {
+        "both": "both.jsonl"
+      },
+      "timing": [],
+      "top": "demo"
+    },
+    "ir": "6e87695bc05c9bbab74ec30b3ab9e07947010544ce1f11b8602918607317b652",
+    "keys": {
+      "bind": "4fcc6f863169b682e03890b6d7304e15e9709ecf1e2688eb5babb22f2e6eb8e4",
+      "design": "1f751eea6ded7c5e1a5a2624a1093c56339dd69f921f595674e25f6f665cbb3f",
+      "sim": "35e66f1f46f12a5e75ef29705b390e61d7e46077db0c27d1528439c88dd8d67e",
+      "sta": "20e8c818b3cae0bb03304aa974b116c721a4faec393b5228b19fbecc01a8db42"
+    },
+    "map": "e8968e4393dfa88b55fd0b26f928744687f19037aa7f57ba1a8a0d1c8ea19e7e",
+    "tools": {
+      "sta": {
+        "sha256": "7b9994f6e26be12db7285c4fdfb0a8e3dbac0a65de328dd1b448005cc9b0edd8",
+        "version": "2.0.17"
+      },
+      "xdl": {
+        "sha256": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+        "version": "xdl 0.6.0"
+      }
+    },
+    "traces": {
+      "both": {
+        "samples": 2,
+        "sha256": "96643fc5894f4ec9e22d29ae913aebf7ce3b717d444041de8f180292465c1eea"
+      }
+    }
+  },
+  "profiles": {
+    "1": {
+      "cut": {
+        "matched": 2,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "8426a899af221238d99cd4beeb3823fdf332c5e41ec9d770a074b14fd0c30b1a",
+        "slack_ns": {
+          "fast.max": 2.0,
+          "fast.min": 1.0,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 0,
+        "worst_max_ns": 2.0
+      },
+      "fail": {
+        "matched": 2,
+        "missing": [],
+        "sha256": "b43c0f1ba9274624027d9279b4bdccfc64da4cefb6aca19c07f3794019b3a6a4",
+        "slack_ns": {
+          "fast.max": 2.0,
+          "fast.min": 1.0,
+          "slow.max": 1.0,
+          "slow.min": 2.0
+        },
+        "status": "met",
+        "warnings": 0,
+        "worst_max_ns": 1.0
+      },
+      "missing": {
+        "matched": 1,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "04656c1ba847baccb7173dc3aa43d77d9f2948bd040c806dd485208dab15db14",
+        "slack_ns": {
+          "fast.max": 2.0,
+          "fast.min": 1.0,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 2,
+        "worst_max_ns": 2.0
+      },
+      "pass": {
+        "matched": 2,
+        "missing": [],
+        "sha256": "e7012fe82a20b1d1cccf9c4e1acf62b0988626cebdcc03a9702a85ad1f7543bc",
+        "slack_ns": {
+          "fast.max": 4.0,
+          "fast.min": 1.0,
+          "slow.max": 3.0,
+          "slow.min": 2.0
+        },
+        "status": "met",
+        "warnings": 0,
+        "worst_max_ns": 3.0
+      },
+      "typo": {
+        "matched": 1,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "2e734bade6af0f5b705d8dc4bc7775d180beef1cdfd9cdab56b569df5006ac44",
+        "slack_ns": {
+          "fast.max": 2.0,
+          "fast.min": 1.0,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 3,
+        "worst_max_ns": 2.0
+      }
+    },
+    "1.75": {
+      "cut": {
+        "matched": 2,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "e4ab341924ba21c94c738061b1847f55bbbfbc72d0fa378e1bcb61388a026578",
+        "slack_ns": {
+          "fast.max": 1.25,
+          "fast.min": 1.75,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 0,
+        "worst_max_ns": 1.25
+      },
+      "fail": {
+        "matched": 2,
+        "missing": [],
+        "sha256": "341593fc55068981321effd52736abcc90311d45c0c8d3610b6e3948f225cb1d",
+        "slack_ns": {
+          "fast.max": 1.25,
+          "fast.min": 1.75,
+          "slow.max": -0.5,
+          "slow.min": 3.5
+        },
+        "status": "violated",
+        "warnings": 0,
+        "worst_max_ns": -0.5
+      },
+      "missing": {
+        "matched": 1,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "7e46a375e27118b90984b9785b16eff32dea5dfb5bf9f7acd423308fe466c630",
+        "slack_ns": {
+          "fast.max": 1.25,
+          "fast.min": 1.75,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 2,
+        "worst_max_ns": 1.25
+      },
+      "pass": {
+        "matched": 2,
+        "missing": [],
+        "sha256": "9e607ffca52b058d766e179bdc6a2e0455211e7a3f6aea9873710b796bbf723d",
+        "slack_ns": {
+          "fast.max": 3.25,
+          "fast.min": 1.75,
+          "slow.max": 1.5,
+          "slow.min": 3.5
+        },
+        "status": "met",
+        "warnings": 0,
+        "worst_max_ns": 1.5
+      },
+      "typo": {
+        "matched": 1,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "b66c4865c56b6648564b1eb241ffd86baa18fbb2bb24a95f76ee9d778bbc14b1",
+        "slack_ns": {
+          "fast.max": 1.25,
+          "fast.min": 1.75,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 3,
+        "worst_max_ns": 1.25
+      }
+    },
+    "2": {
+      "cut": {
+        "matched": 2,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "2d3020c2443e4b358d88928a1a393462bcce89484bcf12cefbe03a12775c2b70",
+        "slack_ns": {
+          "fast.max": 1.0,
+          "fast.min": 2.0,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 0,
+        "worst_max_ns": 1.0
+      },
+      "fail": {
+        "matched": 2,
+        "missing": [],
+        "sha256": "ab580175186ac57dc4371830e01ad4ff82da908770a364e32e55d6d2c4d6f8ea",
+        "slack_ns": {
+          "fast.max": 1.0,
+          "fast.min": 2.0,
+          "slow.max": -1.0,
+          "slow.min": 4.0
+        },
+        "status": "violated",
+        "warnings": 0,
+        "worst_max_ns": -1.0
+      },
+      "missing": {
+        "matched": 1,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "27f798bc380152cef666320504547f772309db99f88f63aae2e9386be6dfb9a8",
+        "slack_ns": {
+          "fast.max": 1.0,
+          "fast.min": 2.0,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 2,
+        "worst_max_ns": 1.0
+      },
+      "pass": {
+        "matched": 2,
+        "missing": [],
+        "sha256": "c24b0b79b9edba6d41b85ce43ee88f50941543883645c5a232a387fbe78f56e0",
+        "slack_ns": {
+          "fast.max": 3.0,
+          "fast.min": 2.0,
+          "slow.max": 1.0,
+          "slow.min": 4.0
+        },
+        "status": "met",
+        "warnings": 0,
+        "worst_max_ns": 1.0
+      },
+      "typo": {
+        "matched": 1,
+        "missing": [
+          "slow.min",
+          "slow.max"
+        ],
+        "sha256": "2716db2a1f691795917eaf8ffb252fb0fa5abcd7833f2740e3651cbd6996ffac",
+        "slack_ns": {
+          "fast.max": 1.0,
+          "fast.min": 2.0,
+          "slow.max": null,
+          "slow.min": null
+        },
+        "status": "incomplete",
+        "warnings": 3,
+        "worst_max_ns": 1.0
+      }
+    }
+  },
+  "recovery_checks": 5,
+  "schema": 1,
+  "steps": [
+    {
+      "delay_ns": 2,
+      "edit": "A",
+      "rebuilt": [
+        "design",
+        "sim",
+        "bind",
+        "sta"
+      ],
+      "sha256": "f73941632d6ddae837e711cb5e053299ad95f91fcb3c0571ec35c81035da1aad",
+      "slow_max_ns": -1.0
+    },
+    {
+      "delay_ns": 1,
+      "edit": "B",
+      "rebuilt": [
+        "sta"
+      ],
+      "sha256": "68fb524fa9a9fa30bc96cd695a8658808f7c27910cc666f4e059908416937c2b",
+      "slow_max_ns": 1.0
+    },
+    {
+      "delay_ns": 2,
+      "edit": "A-again",
+      "rebuilt": [],
+      "sha256": "f73941632d6ddae837e711cb5e053299ad95f91fcb3c0571ec35c81035da1aad",
+      "slow_max_ns": -1.0
+    },
+    {
+      "delay_ns": 1,
+      "edit": "speed",
+      "rebuilt": [
+        "sta"
+      ],
+      "sha256": "b68e7c6e49a3959f28b22418c8e4d3dc36003259378d2463f9ab257e1593e94f",
+      "slow_max_ns": 1.0
+    },
+    {
+      "delay_ns": 1,
+      "edit": "indirect",
+      "rebuilt": [
+        "sta"
+      ],
+      "sha256": "3efb8caecdb5229efa111ba2d33961aaebc9476e7323858bcdbcb6d4e3c489c6",
+      "slow_max_ns": 1.0
+    },
+    {
+      "delay_ns": 1.75,
+      "edit": "liberty",
+      "rebuilt": [
+        "sta"
+      ],
+      "sha256": "405fb220fb2759c38d2133bb2485adbae4e2e0734d33cbb656827f08b24a0514",
+      "slow_max_ns": -0.5
+    },
+    {
+      "delay_ns": 2,
+      "edit": "package-version",
+      "rebuilt": [
+        "bind",
+        "sta"
+      ],
+      "sha256": "2c4731edca168bb61c8a6104be04ca5f616c28bacafb532eab8a9209c7fc8923",
+      "slow_max_ns": -1.0
+    },
+    {
+      "delay_ns": 2,
+      "edit": "tool-option",
+      "rebuilt": [
+        "sta"
+      ],
+      "sha256": "89ed060d45f22924ef534974ad94234b242037bf14549d037f1f49fc2f4793ca",
+      "slow_max_ns": -1.0
+    },
+    {
+      "delay_ns": 2,
+      "edit": "source",
+      "rebuilt": [
+        "design",
+        "sim",
+        "bind",
+        "sta"
+      ],
+      "sha256": "d3d179985063fa003b40e8fa38fc8f6ed0059dc523b97c67d792ef7447536a5d",
+      "slow_max_ns": -1.0
+    },
+    {
+      "delay_ns": 2,
+      "edit": "model",
+      "rebuilt": [
+        "design",
+        "sim",
+        "bind",
+        "sta"
+      ],
+      "sha256": "0115a889accda449b9c1b0321c675efca1c1cf6bffaed321a80dde44dce0ec60",
+      "slow_max_ns": -1.0
+    },
+    {
+      "delay_ns": 2,
+      "edit": "test",
+      "rebuilt": [
+        "sim"
+      ],
+      "sha256": "3cf8bcc6b5c1651966c6da45dc1a15fe9218fe2ae09db5d0cdc3d07780c74ccc",
+      "slow_max_ns": -1.0
+    },
+    {
+      "delay_ns": 2,
+      "edit": "restored",
+      "rebuilt": [],
+      "sha256": "f73941632d6ddae837e711cb5e053299ad95f91fcb3c0571ec35c81035da1aad",
+      "slow_max_ns": -1.0
+    }
+  ]
+}
