@@ -16,6 +16,8 @@
 
 ## 复测入口
 
+[工具用法与实测边界](../../docs/stage-12c-ranges.md) · [逐项记录](results.json)
+
 从仓库根运行。单测和离线工具用 Python 3.10+ 标准库。工程回归用当前 Rust release、Icarus 与 Yosys。
 
 ```sh
