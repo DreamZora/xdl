@@ -1,0 +1,126 @@
+{
+  "compiler": "a385123bc86a7e56efa8045a7105b8eb898cd3746271d74be6eba70ebc1110d4",
+  "proofs": {
+    "1-gates": {
+      "candidate": {
+        "outcome": "no model found: SUCCESS!",
+        "script": "b49697e79ea262d8421112d7e1af0755db1217e8f82f721ac34a6bdbf4b0d135",
+        "sha256": "77e0d970635aa9a2b5bc7afa73cd8bc0cc1b3408bf83754fa24918de9bdd95e3"
+      },
+      "explicit": {
+        "sha256": "9e5d2ed837d68edf041be2d74f0af94b2b577e1968f1c5bdd59a12dcd5105be6"
+      },
+      "extend": {
+        "outcome": "model found: FAIL!",
+        "script": "3d3e7a084c38d23cf9232b7c4b87b4829a28f39182346817ad5cf2cb603e0cc6",
+        "sha256": "7937f21710fede7c892a60d3a96594e59844023dc3986b2c949a28a95f156bdf"
+      }
+    },
+    "1-rtlil": {
+      "candidate": {
+        "outcome": "no model found: SUCCESS!",
+        "script": "b49697e79ea262d8421112d7e1af0755db1217e8f82f721ac34a6bdbf4b0d135",
+        "sha256": "4f5aebfdd7acd2e3a61cb6d958211a360e4ce65263985f352059398d73449344"
+      },
+      "explicit": {
+        "sha256": "a009fd9fa71ae4be93e56ed689afa0e44fee3905ae4f3a381c8bf6baccefab7b"
+      },
+      "extend": {
+        "outcome": "model found: FAIL!",
+        "script": "3d3e7a084c38d23cf9232b7c4b87b4829a28f39182346817ad5cf2cb603e0cc6",
+        "sha256": "3b942624f1d2de6931c4ecfab963f9835a9c257b2b53e171f5e878c164c0bc43"
+      }
+    },
+    "23-gates": {
+      "candidate": {
+        "outcome": "no model found: SUCCESS!",
+        "script": "b49697e79ea262d8421112d7e1af0755db1217e8f82f721ac34a6bdbf4b0d135",
+        "sha256": "2637e7f282029d4f4171a96efe368b295e46b98abcae400bcee199b4db0c4048"
+      },
+      "explicit": {
+        "sha256": "78ac1825e20c1fa14c99a11abfb8bb08ae4de2d4988e2147ef8415d3c432d4de"
+      },
+      "extend": {
+        "outcome": "model found: FAIL!",
+        "script": "3d3e7a084c38d23cf9232b7c4b87b4829a28f39182346817ad5cf2cb603e0cc6",
+        "sha256": "ac04f7af71cf488af556954e86869b3b57a68d1ed7604712d64facd59ec54be7"
+      }
+    },
+    "23-rtlil": {
+      "candidate": {
+        "outcome": "no model found: SUCCESS!",
+        "script": "b49697e79ea262d8421112d7e1af0755db1217e8f82f721ac34a6bdbf4b0d135",
+        "sha256": "49a18c74f1a5f163b3104d94b385657aee8010897aa3584de5cc44b520625388"
+      },
+      "explicit": {
+        "sha256": "a9d3419e585c9e8e0ea4a99586a48ade5d7eda1fbc54d338dcdf2ceefeb14f9a"
+      },
+      "extend": {
+        "outcome": "model found: FAIL!",
+        "script": "3d3e7a084c38d23cf9232b7c4b87b4829a28f39182346817ad5cf2cb603e0cc6",
+        "sha256": "027c72e43d70adbffc807133b19541a978fb0860100c7c1d5ab8982ef0a06ba2"
+      }
+    },
+    "5-gates": {
+      "candidate": {
+        "outcome": "no model found: SUCCESS!",
+        "script": "b49697e79ea262d8421112d7e1af0755db1217e8f82f721ac34a6bdbf4b0d135",
+        "sha256": "4b96611574ca329d41b741a239f4d2d75e7a1b398492d91c494f91c8d694e33a"
+      },
+      "explicit": {
+        "sha256": "f380f49a27d383b5ef1b4a8827f33f38587b9c7ed1bc1e772cffd8ab3014e2c0"
+      },
+      "extend": {
+        "outcome": "model found: FAIL!",
+        "script": "3d3e7a084c38d23cf9232b7c4b87b4829a28f39182346817ad5cf2cb603e0cc6",
+        "sha256": "194596d46f9607e1a629ecd4cc10faf44c5f0e4c1447b4301145c591c44dd7a8"
+      }
+    },
+    "5-rtlil": {
+      "candidate": {
+        "outcome": "no model found: SUCCESS!",
+        "script": "b49697e79ea262d8421112d7e1af0755db1217e8f82f721ac34a6bdbf4b0d135",
+        "sha256": "e7d0e89f6e9b8f44af573cdcd4cee19224f350f2ce9ac93e74e20d7a432321ce"
+      },
+      "explicit": {
+        "sha256": "fd4e84c6a62cdbdb60ccda432f6c522ade4dc320e8da9af8eade91fa33ee5a61"
+      },
+      "extend": {
+        "outcome": "model found: FAIL!",
+        "script": "3d3e7a084c38d23cf9232b7c4b87b4829a28f39182346817ad5cf2cb603e0cc6",
+        "sha256": "f0fce40015ea55cce39be88e9aa89fa625e7d046f38e5f1069b32087908f6c8a"
+      }
+    },
+    "8-gates": {
+      "candidate": {
+        "outcome": "no model found: SUCCESS!",
+        "script": "b49697e79ea262d8421112d7e1af0755db1217e8f82f721ac34a6bdbf4b0d135",
+        "sha256": "34d6ab41510960b26984869f63ddf9de92024feb57515c45e3bc2eee90959455"
+      },
+      "explicit": {
+        "sha256": "b55a1d58ff9be6757b928136b2d587bf6df6d194c34a996b630bca32e210e7cd"
+      },
+      "extend": {
+        "outcome": "model found: FAIL!",
+        "script": "3d3e7a084c38d23cf9232b7c4b87b4829a28f39182346817ad5cf2cb603e0cc6",
+        "sha256": "c2e7f488ca16388a980dfc3d78b15f1f009d53317bfff9018519a905ca9b5312"
+      }
+    },
+    "8-rtlil": {
+      "candidate": {
+        "outcome": "no model found: SUCCESS!",
+        "script": "b49697e79ea262d8421112d7e1af0755db1217e8f82f721ac34a6bdbf4b0d135",
+        "sha256": "add539e989735f363c59fe43d67b1537436f4e740d0d1352860ee2d798d1f4cf"
+      },
+      "explicit": {
+        "sha256": "f71140404aa3ee8bf39f0215d93e1377790095b17bd189bcb9ebdf3e638b7ecc"
+      },
+      "extend": {
+        "outcome": "model found: FAIL!",
+        "script": "3d3e7a084c38d23cf9232b7c4b87b4829a28f39182346817ad5cf2cb603e0cc6",
+        "sha256": "01139bcb6e612b99d5542580c068b14dc5d9a682c04e2453749697ec5947ff79"
+      }
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
