@@ -345,3 +345,95 @@ fn unused_import_still_needs_a_graph_and_has_one_ir_shape() {
     let err = xdl::compile("Top.xdl", text, &Default::default()).unwrap_err();
     assert_eq!((err.code, err.at.line), ("E_IMPORT", 2));
 }
+
+#[cfg(unix)]
+#[test]
+fn a_private_member_cannot_be_loaded_as_a_global_through_a_hard_link() {
+    let p = Fixture::new("private-alias");
+    fs::write(p.path("Top.xdl"), TOP.replace("Blocks.Buffer", "Leaf")).unwrap();
+    fs::write(p.path("Public.xdl"), LEAF).unwrap();
+    fs::write(
+        p.path("run.jsonl"),
+        r#"{"inputs":{"d":1},"expect":{"y":0}}"#,
+    )
+    .unwrap();
+    // An independent global copy with the same name and bytes is legal.
+    let request = json!({"version":1,"top":"Top.xdl","libs":["Public.xdl"],
+                         "capture":true,"sim":"run.jsonl"});
+    let original = p.send(std::slice::from_ref(&request)).pop().unwrap();
+    assert_eq!(original["diagnostic"]["code"], "E_MISMATCH", "{original}");
+    let bundle = &original["bundle"];
+    assert_eq!(p.replay(bundle, true)["reproduced"], true);
+
+    fs::remove_file(p.path("Public.xdl")).unwrap();
+    fs::hard_link(p.path("lib/Leaf.xdl"), p.path("Public.xdl")).unwrap();
+    assert_eq!(p.replay(bundle, false)["reproduced"], true);
+    assert_eq!(p.replay(bundle, true)["diagnostic"]["code"], "E_STALE");
+    let mut explicit = request.clone();
+    explicit["libs"] = json!([
+        "Public.xdl",
+        "lib/blocks.xdl",
+        "lib/Buffer.xdl",
+        "lib/Leaf.xdl"
+    ]);
+    for reply in p.send(&[request, explicit]) {
+        assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
+        assert!(reply.get("bundle").is_none());
+        let message = reply["diagnostic"]["message"].as_str().unwrap();
+        assert!(message.contains("lib/Leaf.xdl") && message.contains("Public.xdl"));
+    }
+    for target in ["ir", "sources"] {
+        let result = p
+            .command()
+            .args(["Top.xdl", "--lib", "Public.xdl", "--emit", target])
+            .output()
+            .unwrap();
+        assert!(!result.status.success() && result.stdout.is_empty());
+        let message = String::from_utf8(result.stderr).unwrap();
+        for required in ["E_LIBRARY", "Public.xdl", "lib/Leaf.xdl"] {
+            assert!(message.contains(required), "{message}");
+        }
+    }
+
+    // The legacy no-import path still reports a duplicate global module.
+    let duplicate = p
+        .command()
+        .args(["lib/Leaf.xdl", "--lib", "Public.xdl"])
+        .output()
+        .unwrap();
+    assert!(String::from_utf8(duplicate.stderr)
+        .unwrap()
+        .contains("E_MODULE"));
+}
+
+#[cfg(unix)]
+#[test]
+fn a_second_library_cannot_reexport_a_private_member_via_symlink() {
+    let p = Fixture::new("library-alias");
+    fs::write(
+        p.path("Top.xdl"),
+        format!(
+            "import More from \"More.xdl\"\n{}",
+            TOP.replace("Blocks.Buffer", "More.Leaf")
+        ),
+    )
+    .unwrap();
+    fs::write(
+        p.path("More.xdl"),
+        r#"library More { export Leaf from "Other.xdl" }"#,
+    )
+    .unwrap();
+    std::os::unix::fs::symlink("lib/Leaf.xdl", p.path("Other.xdl")).unwrap();
+    let reply = p
+        .send(&[json!({"version":1,"top":"Top.xdl"})])
+        .pop()
+        .unwrap();
+    assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
+    let out = p
+        .command()
+        .args(["Top.xdl", "--emit", "sources"])
+        .output()
+        .unwrap();
+    assert!(!out.status.success() && out.stdout.is_empty());
+    assert!(String::from_utf8(out.stderr).unwrap().contains("E_LIBRARY"));
+}
