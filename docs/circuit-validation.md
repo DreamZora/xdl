@@ -9,7 +9,7 @@
 | 领域 | 原写法和计划工程 | 必查行为与故障 |
 | --- | --- | --- |
 | CPU 与控制 | [RV32I MCU](stage-r6a2.md)的陷阱、CSR、中断，[R6b 流水化](stage-r6b.md) | 比较写意图与数据、同时到达的事件、复位和提交。打乱优先级或抹掉异常地址低位应定位到首个错误拍 |
-| 总线互连 | [AXI4-Lite 和 APB](stage-r4c.md)，[R5 换 AHB-Lite](stage-r5.md)，R6c 加 AXI4 与 DMA | 拆分握手、停顿、响应归属及最后一次写响应。交换同宽端点、重复副作用、提前完成均须检出 |
+| 总线互连 | [AXI4-Lite 和 APB](stage-r4c.md)，[R5 换 AHB-Lite](stage-r5.md)，[R6c 的 AXI4 与 DMA](stage-r6c.md) | 拆分握手、停顿、响应归属及最后一次写响应。交换同宽端点、重复副作用、提前完成均须检出 |
 | TPU/NPU 与并行计算 | [N1a 乘加](../experiments/mac/README.md)起步，[N1b.2 单元与相邻连接](stage-n1b2.md)、[N2 完整 tiny-tpu](stage-n2.md)、[N3 分块](stage-n3.md)、N4 系统、N5 NVDLA 直接卷积 | 独立整数模型查值，上游查时序。注入符号扩展错误、相邻行列互换、漏排空或少累加一块 |
 | 存储 | [RAM 和队列原型](storage.md)，[8b 原生存储](stage-8b.md)，[N3 分银行片上缓冲](../experiments/conv/hardware/README.md)，R7 Cache | 验证初始化、同址读写、端口占用、部分写、尾块和未写区。更换镜像时检测旧数据，交换两个银行时检查实际地址 |
 | DSP 与定点运算 | N2 后先做 FIR、CORDIC 和定点流水线。另留 FFT 蝶形与分级缩放工程作迁移复核 | 核对负值、精度增长、舍入、饱和和有效位。注入错误截断、反向旋转和单拍错位 |

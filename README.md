@@ -62,7 +62,9 @@ EOF
 
 **[N2 完整 4×4 计算顶层](docs/stage-n2.md)、[三组 DSP 与游程编码器](docs/stage-baselines.md)和[第一轮候选筛选](docs/stage-round1.md)已完成。** [8b 原生存储](docs/stage-8b.md)已通过 66 组元件和十组 MCU 固件复测。[N3 分块卷积](docs/stage-n3.md)已逐拍验证三组完整卷积、图像窗口和带 FIFO 的游程编码器。可[导出 12 文件工程](experiments/conv/README.md)重放。[第二轮候选筛选](docs/stage-round2.md)已完成十项公开对照，正式编译器和库接口保持不变。
 
-[R5 同核换总线](docs/stage-r5.md)已完成。原 AXI4-Lite 与 AHB-Lite 寄存返回版的 789 个有序事件一致。直通版提前读取外设，保留了额外轮询与首差。[R6b 两级流水](docs/stage-r6b.md)已通过六组整机与 48 次硬件回放。可[导出独立工程](experiments/r6b/README.md)复测。五份本地固件在长等待下出现吞吐反转。下一项是 [R6c 的 DMA 与 AXI4 对照](docs/rv32-plan.md#r6c-传输与共享存储的验收顺序)。
+[R5 同核换总线](docs/stage-r5.md)已完成。原 AXI4-Lite 与 AHB-Lite 寄存返回版的 789 个有序事件一致。直通版提前读取外设，保留了额外轮询与首差。[R6b 两级流水](docs/stage-r6b.md)已通过六组整机与 48 次硬件回放。可[导出独立工程](experiments/r6b/README.md)复测。五份本地固件在长等待下出现吞吐反转。
+
+[R6c 的 DMA 与共享 RAM](docs/stage-r6c.md)已通过两款核的三份固件，覆盖争用、错误落地后重试和中断返回。可[导出 14 文件工程](experiments/r6c/README.md)复测。并发引擎另验收同 ID 与跨 ID 两笔在途。下一项是 [N4a.1 加速器固件容量与布局](docs/npu-plan.md#n4a-容量与轮询验收)。
 
 [语言反馈清单](docs/language-feedback.md)跟踪 F01～F20。[新增六项](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。按[九类电路与两轮试验](docs/circuit-validation.md)检验普适性，[N3 复核](docs/language-feedback.md#n3-的复核结果)记录数值边界、银行复制、停顿和跨帧漏检。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
 
