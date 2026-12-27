@@ -11,3 +11,27 @@
 每组先在独立时序与事务判据上核对原版和替换版，再比较资源。沿前判握手，沿后查所有引脚。首个同步高复位前不采样。复位清除在途项，分别记录已交付与丢弃。视频逐帧按已接收像素独立卷积，阈值仅与同序号的有效内点配对，两个输出各交付一次。覆盖两种先到顺序、先后独立停顿、末项停顿、同沿进出、半项与分支在途复位。AXI 的单请求限制与视频流的满速可替换行为分别检查。
 
 默认编译器解释器逐拍回放，ORC 支持的子集独立回放，含 RAM 的明确拒绝单列。逐档检查来源与实际实例，双 RTL 和两级 RTLIL 分别回放综合前后。用相同的 Yosys 通用综合统计状态位、组合单元和逻辑深度。每个组件都保留能编译但改变事务的错误接线，固定首差。资源增加时保留手写对照，不据此改变现有库或语言。
+
+## 复测与导出
+
+从仓库根运行。默认编译器与 LLVM 21 ORC 版本分别指定。已有二进制时可省略构建。离线单测使用 Python 3.10+，全量回放使用 Icarus 12.0 与 Yosys 0.52。
+
+```sh
+cargo build --release --locked --target-dir target/p43/default
+LLVM_CONFIG=llvm-config-21 cargo build --release --locked --features llvm-orc --target-dir target/p43/jit
+compiler=target/p43/default/release/xdl
+jit=target/p43/jit/release/xdl
+python3 -m unittest discover -s experiments/stage46g -t .
+python3 -m experiments.stage46g --compiler "$compiler" --orc "$jit" --quick
+python3 -m experiments.stage46g.inbox --compiler "$compiler" --orc "$jit"
+python3 -m experiments.stage46g --compiler "$compiler" --orc "$jit" --jobs 4 --compare
+```
+
+`--quick` 只省略 HDL 工具。未传 `--orc` 时不运行或对比 ORC。`--compare` 允许重建的二进制摘要不同，核对其他归档内容。另存新结果可换成 `--json target/queues-uses.json`。输入摘要、各实例、实际引擎、资源与覆盖在[结果](results.json)。分析见[阶段报告](../../docs/stage-46g.md)。
+
+每个 `runs` 键都可导出工程。指定未使用的新目录，程序会复制完整 XDL 工程和输入，打印该目录下的独立复测命令。故障版预期在报告列明的第一处差异退出。
+
+```sh
+python3 -m experiments.stage46g --compiler "$compiler" --export EdgeMask.all target/edge-mask
+python3 -m experiments.stage46g --compiler "$compiler" --export Fabric.join target/fabric-join
+```
