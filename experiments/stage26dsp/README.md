@@ -7,9 +7,11 @@
 - 三组正常设计都查逐拍、逐事件、双 RTL 和字级、门级 RTLIL 综合前后。同一故障至少在旧工程和迁移版逐事件复现，迁移版另跑四输出综合前后。原路径不变时查产物摘要。核对源文件、实例、存储、状态位和端口。记录实际源码改动、库与清单成本、输出大小和通用综合单元。测量硬件成本，不作速度推断。
 - 故意将取偶后的接收端窄一位，或令单个像素的扩位少一位，必须拒绝。第二抽头把同宽的符号扩展换成零扩展应能编译，但第 4 拍累加由 −6,464 变为 59,072。漏掉共享数值库键必须报错。恢复后原输入和硬件输出可复查。
 
+[实测报告](../../docs/stage-26-dsp.md) · [归档](results.json)
+
 从根目录用 Python 3.11+、Icarus、Yosys 和两份默认 Rust release 复测。
 
 ```sh
-python3 -m experiments.stage26dsp --baseline target/p20/baseline --compiler target/p20/default/release/xdl --json target/p20/dsp.json
+python3 -m experiments.stage26dsp --baseline target/p20/baseline --compiler target/p20/default/release/xdl --jobs 3 --json target/p20/dsp.json
 python3 -m unittest discover -s experiments/stage26dsp -t .
 ```
