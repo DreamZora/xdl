@@ -102,6 +102,27 @@ class Ledger(unittest.TestCase):
             total = [u+v for u, v in zip(total, stats)]
         self.assertEqual(total, [5635, 4936, 4835, 4771, 101, 477, 567])
 
+    def test_product_cells_and_state(self):
+        for a, b in WIDTHS:
+            design = case(a, b)
+            for mode in MODES:
+                result = self.report["cases"][f"{design.key}/{mode}/clean"]
+                self.assertEqual((result["instances"], result["definitions"]),
+                                 (0, 1) if mode == "native" else (33, 7))
+                for target, record in result["outputs"].items():
+                    bits = design.state_bits
+                    if a == 1 and (target != "gates" or mode == "native"):
+                        bits -= 1
+                    self.assertEqual(record["flops"], bits)
+                    products = []
+                    if mode == "native" and target != "gates":
+                        widths = [a, b] if target == "rtlil" else [a+b]*2
+                        products = [widths + [a+b, sign, sign] for sign in (0, 1)]
+                    self.assertEqual(record["products"], products)
+        result = self.report["cases"]["Ledger_A13_B9/native/clean"]["outputs"]
+        self.assertEqual([(result[f]["combinational"], result[f]["depth"]) for f in FORMATS],
+                         [(1743, 29), (1743, 29), (1743, 29), (1053, 57)])
+
     def test_configuration_and_failures(self):
         cases = self.report["cases"]
         self.assertEqual(len(cases), len(MODES)*len(WIDTHS)*(1+len(FAULTS)))
