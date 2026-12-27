@@ -1,0 +1,1198 @@
+{
+  "compiler": "bee3e3681123572acba129bba876dda5c5534a4390e611976e69255b2db183b5",
+  "coverage": {
+    "AxiBridge": {
+      "cancelled": {
+        "read": 2,
+        "write": 4
+      },
+      "first_valid_order": {
+        "aw_first": 0,
+        "together": 21,
+        "w_first": 0
+      },
+      "handshake_order": {
+        "aw_first": 1,
+        "together": 18,
+        "w_first": 2
+      },
+      "handshakes": {
+        "ar": 16,
+        "aw": 22,
+        "b": 19,
+        "r": 14,
+        "w": 22
+      },
+      "longest_stall": {
+        "ar": 17,
+        "aw": 17,
+        "b": 13,
+        "r": 11,
+        "w": 7
+      },
+      "resets": 10,
+      "responses": {
+        "b": {
+          "00": 10,
+          "01": 0,
+          "10": 8,
+          "11": 1
+        },
+        "r": {
+          "00": 12,
+          "01": 0,
+          "10": 1,
+          "11": 1
+        }
+      },
+      "samples": 2260,
+      "stalls": {
+        "ar": 25,
+        "aw": 30,
+        "b": 26,
+        "r": 21,
+        "w": 15
+      }
+    },
+    "AxiDevice": {
+      "cancelled": {
+        "read": 1,
+        "write": 3
+      },
+      "first_valid_order": {
+        "aw_first": 16,
+        "together": 29,
+        "w_first": 17
+      },
+      "handshake_order": {
+        "aw_first": 16,
+        "together": 29,
+        "w_first": 17
+      },
+      "handshakes": {
+        "ar": 64,
+        "aw": 63,
+        "b": 61,
+        "r": 63,
+        "w": 63
+      },
+      "longest_stall": {
+        "ar": 4,
+        "aw": 4,
+        "b": 3,
+        "r": 3,
+        "w": 4
+      },
+      "resets": 4,
+      "responses": {
+        "b": {
+          "00": 53,
+          "01": 0,
+          "10": 4,
+          "11": 4
+        },
+        "r": {
+          "00": 57,
+          "01": 0,
+          "10": 2,
+          "11": 4
+        }
+      },
+      "samples": 281,
+      "stalls": {
+        "ar": 4,
+        "aw": 4,
+        "b": 62,
+        "r": 14,
+        "w": 4
+      }
+    },
+    "AxiLoop": {
+      "accepted": 17,
+      "delivered": 16,
+      "effects": 7
+    },
+    "EdgeMask": {
+      "drop_gray": 5,
+      "drop_levels": 1,
+      "drop_mask": 5,
+      "drop_points": 5,
+      "fork_replace": 114,
+      "frames_gray": 10,
+      "frames_mask": 10,
+      "gray": 151,
+      "join_replace_both": 103,
+      "level_wait": 260,
+      "limit": 157,
+      "mask": 151,
+      "ones": 55,
+      "pairs": 156,
+      "pixel": 409,
+      "point_wait": 25,
+      "skid_full": 298,
+      "stall_gray": 50,
+      "stall_limit": 274,
+      "stall_mask": 57,
+      "stall_pixel": 25,
+      "tail_stall_gray": 7,
+      "tail_stall_mask": 5
+    },
+    "Fabric": {
+      "m0": {
+        "cancelled": {
+          "read": 1,
+          "write": 2
+        },
+        "first_valid_order": {
+          "aw_first": 2,
+          "together": 10,
+          "w_first": 1
+        },
+        "handshake_order": {
+          "aw_first": 2,
+          "together": 10,
+          "w_first": 1
+        },
+        "handshakes": {
+          "ar": 11,
+          "aw": 14,
+          "b": 12,
+          "r": 10,
+          "w": 13
+        },
+        "longest_stall": {
+          "ar": 39,
+          "aw": 39,
+          "b": 2,
+          "r": 2,
+          "w": 39
+        },
+        "resets": 6,
+        "responses": {
+          "b": {
+            "00": 7,
+            "01": 0,
+            "10": 2,
+            "11": 3
+          },
+          "r": {
+            "00": 4,
+            "01": 0,
+            "10": 2,
+            "11": 4
+          }
+        },
+        "samples": 310,
+        "stalls": {
+          "ar": 49,
+          "aw": 69,
+          "b": 12,
+          "r": 7,
+          "w": 69
+        }
+      },
+      "m1": {
+        "cancelled": {
+          "read": 0,
+          "write": 1
+        },
+        "first_valid_order": {
+          "aw_first": 1,
+          "together": 10,
+          "w_first": 1
+        },
+        "handshake_order": {
+          "aw_first": 1,
+          "together": 10,
+          "w_first": 1
+        },
+        "handshakes": {
+          "ar": 10,
+          "aw": 12,
+          "b": 12,
+          "r": 10,
+          "w": 13
+        },
+        "longest_stall": {
+          "ar": 39,
+          "aw": 40,
+          "b": 2,
+          "r": 5,
+          "w": 40
+        },
+        "resets": 6,
+        "responses": {
+          "b": {
+            "00": 6,
+            "01": 0,
+            "10": 2,
+            "11": 4
+          },
+          "r": {
+            "00": 4,
+            "01": 0,
+            "10": 2,
+            "11": 4
+          }
+        },
+        "samples": 310,
+        "stalls": {
+          "ar": 59,
+          "aw": 79,
+          "b": 10,
+          "r": 11,
+          "w": 79
+        }
+      }
+    },
+    "VideoEdge": {
+      "blocked": 62,
+      "bubbles": 76,
+      "frames": 10,
+      "inputs": 368,
+      "lines": 30,
+      "outputs": 150,
+      "resets": 2,
+      "saturated": 7,
+      "stalls": 89,
+      "tail_stalls": 9
+    }
+  },
+  "orc": "3b82c9bf5a9ad16a0fd0ec769eb174aee2987915fbf584c2c7447bbeb91cc51a",
+  "runs": {
+    "AxiBridge.base": {
+      "edges": 2260,
+      "hardware": {
+        "gates": {
+          "combinational": 277,
+          "depth": 16,
+          "flops": 73,
+          "paths": 0
+        },
+        "rtlil": {
+          "combinational": 277,
+          "depth": 16,
+          "flops": 73,
+          "paths": 0
+        },
+        "sv": {
+          "combinational": 277,
+          "depth": 16,
+          "flops": 73,
+          "paths": 0
+        },
+        "v": {
+          "combinational": 277,
+          "depth": 16,
+          "flops": 73,
+          "paths": 0
+        }
+      },
+      "instances": {},
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "876846f0f1b7848db069ddeffc511664c9fce70f33013fd67794200cc03b7b18",
+      "vectors": "6a0729f469e2ebafe24f2d6bd0d47db41fc09e8c13b4cb624a55a4885cd4fac7"
+    },
+    "AxiBridge.fault-fork": {
+      "edges": 2260,
+      "hardware": {
+        "gates": [
+          3,
+          "after",
+          "wvalid",
+          1,
+          0
+        ],
+        "rtlil": [
+          3,
+          "after",
+          "wvalid",
+          1,
+          0
+        ],
+        "sv": [
+          3,
+          "after",
+          "wvalid",
+          1,
+          0
+        ],
+        "v": [
+          3,
+          "after",
+          "wvalid",
+          1,
+          0
+        ]
+      },
+      "instances": {
+        "AxiBridge.tx": "std$queues$$XFork2$W$36"
+      },
+      "interpreter": [
+        3,
+        "after",
+        "wvalid",
+        1,
+        0
+      ],
+      "orc": [
+        3,
+        "after",
+        "wvalid",
+        1,
+        0
+      ],
+      "project": "4a6385364dca0d7b569b829528b85910ede07221f959ba01d11c570fa4cdff54",
+      "vectors": "6a0729f469e2ebafe24f2d6bd0d47db41fc09e8c13b4cb624a55a4885cd4fac7"
+    },
+    "AxiBridge.fork": {
+      "edges": 2260,
+      "hardware": {
+        "gates": {
+          "combinational": 281,
+          "depth": 17,
+          "flops": 73,
+          "paths": 0
+        },
+        "rtlil": {
+          "combinational": 281,
+          "depth": 17,
+          "flops": 73,
+          "paths": 0
+        },
+        "sv": {
+          "combinational": 281,
+          "depth": 17,
+          "flops": 73,
+          "paths": 0
+        },
+        "v": {
+          "combinational": 281,
+          "depth": 17,
+          "flops": 73,
+          "paths": 0
+        }
+      },
+      "instances": {
+        "AxiBridge.tx": "std$queues$$XFork2$W$36"
+      },
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "87b18dd613894aa29ddcdbaad9cdd3bb800b3b83fcf00eb15e6f60791fd6fb25",
+      "vectors": "6a0729f469e2ebafe24f2d6bd0d47db41fc09e8c13b4cb624a55a4885cd4fac7"
+    },
+    "AxiBridge.packed": {
+      "edges": 2260,
+      "hardware": {
+        "gates": {
+          "combinational": 281,
+          "depth": 17,
+          "flops": 103,
+          "paths": 0
+        },
+        "rtlil": {
+          "combinational": 281,
+          "depth": 17,
+          "flops": 103,
+          "paths": 0
+        },
+        "sv": {
+          "combinational": 281,
+          "depth": 17,
+          "flops": 103,
+          "paths": 0
+        },
+        "v": {
+          "combinational": 281,
+          "depth": 17,
+          "flops": 103,
+          "paths": 0
+        }
+      },
+      "instances": {
+        "AxiBridge.tx": "std$queues$$XFork2$W$68"
+      },
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "8a034ce967af41c02ca88c3778427ef0eb9c7ee7a93150abdb4a58e765c709a7",
+      "vectors": "6a0729f469e2ebafe24f2d6bd0d47db41fc09e8c13b4cb624a55a4885cd4fac7"
+    },
+    "AxiDevice.base": {
+      "edges": 281,
+      "hardware": {
+        "gates": {
+          "combinational": 425,
+          "depth": 17,
+          "flops": 156,
+          "paths": 0
+        },
+        "rtlil": {
+          "combinational": 453,
+          "depth": 13,
+          "flops": 156,
+          "paths": 0
+        },
+        "sv": {
+          "combinational": 453,
+          "depth": 13,
+          "flops": 156,
+          "paths": 0
+        },
+        "v": {
+          "combinational": 453,
+          "depth": 13,
+          "flops": 156,
+          "paths": 0
+        }
+      },
+      "instances": {},
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "2dcc59fe98fba88df325215e0fe18dcb97389642ee99bb8a565904cad0d69ace",
+      "vectors": "3afe187c18746c13f1215088ce76ac0c01fd9eb1889c0b941a5e308fd9c43032"
+    },
+    "AxiDevice.both": {
+      "edges": 281,
+      "hardware": {
+        "gates": {
+          "combinational": 494,
+          "depth": 17,
+          "flops": 156,
+          "paths": 0
+        },
+        "rtlil": {
+          "combinational": 522,
+          "depth": 16,
+          "flops": 156,
+          "paths": 0
+        },
+        "sv": {
+          "combinational": 522,
+          "depth": 16,
+          "flops": 156,
+          "paths": 0
+        },
+        "v": {
+          "combinational": 522,
+          "depth": 16,
+          "flops": 156,
+          "paths": 0
+        }
+      },
+      "instances": {
+        "AxiDevice.ack": "std$queues$$XDelay$W$2$N$1",
+        "AxiDevice.address": "std$queues$$XSkid$W$32",
+        "AxiDevice.payload": "std$queues$$XSkid$W$36",
+        "AxiDevice.result": "std$queues$$XDelay$W$34$N$1"
+      },
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "3de39e9c40032402acb64266ecb1e29bbb53d9ef0bee82a1157fd35fcaa91d58",
+      "vectors": "3afe187c18746c13f1215088ce76ac0c01fd9eb1889c0b941a5e308fd9c43032"
+    },
+    "AxiDevice.delay": {
+      "edges": 281,
+      "hardware": {
+        "gates": {
+          "combinational": 421,
+          "depth": 17,
+          "flops": 156,
+          "paths": 0
+        },
+        "rtlil": {
+          "combinational": 449,
+          "depth": 13,
+          "flops": 156,
+          "paths": 0
+        },
+        "sv": {
+          "combinational": 449,
+          "depth": 13,
+          "flops": 156,
+          "paths": 0
+        },
+        "v": {
+          "combinational": 449,
+          "depth": 13,
+          "flops": 156,
+          "paths": 0
+        }
+      },
+      "instances": {
+        "AxiDevice.ack": "std$queues$$XDelay$W$2$N$1",
+        "AxiDevice.result": "std$queues$$XDelay$W$34$N$1"
+      },
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "627f99b06ead1480d0b0919eb0f5370a5405b7bf927cd287efe8b782ed0c7a93",
+      "vectors": "3afe187c18746c13f1215088ce76ac0c01fd9eb1889c0b941a5e308fd9c43032"
+    },
+    "AxiDevice.fault-delay": {
+      "edges": 281,
+      "hardware": {
+        "gates": [
+          4,
+          "after",
+          "awready",
+          0,
+          1
+        ],
+        "rtlil": [
+          4,
+          "after",
+          "awready",
+          0,
+          1
+        ],
+        "sv": [
+          4,
+          "after",
+          "awready",
+          0,
+          1
+        ],
+        "v": [
+          4,
+          "after",
+          "awready",
+          0,
+          1
+        ]
+      },
+      "instances": {
+        "AxiDevice.ack": "std$queues$$XDelay$W$2$N$1",
+        "AxiDevice.result": "std$queues$$XDelay$W$34$N$1"
+      },
+      "interpreter": [
+        4,
+        "after",
+        "awready",
+        0,
+        1
+      ],
+      "orc": [
+        4,
+        "after",
+        "awready",
+        0,
+        1
+      ],
+      "project": "7a51f1961adaba6bcbc6be67e46247bcee81d7860b67074f3cdbca494d286bef",
+      "vectors": "3afe187c18746c13f1215088ce76ac0c01fd9eb1889c0b941a5e308fd9c43032"
+    },
+    "AxiDevice.fault-skid": {
+      "edges": 281,
+      "hardware": {
+        "gates": [
+          68,
+          "after",
+          "wready",
+          1,
+          0
+        ],
+        "rtlil": [
+          68,
+          "after",
+          "wready",
+          1,
+          0
+        ],
+        "sv": [
+          68,
+          "after",
+          "wready",
+          1,
+          0
+        ],
+        "v": [
+          68,
+          "after",
+          "wready",
+          1,
+          0
+        ]
+      },
+      "instances": {
+        "AxiDevice.address": "std$queues$$XSkid$W$32",
+        "AxiDevice.payload": "std$queues$$XSkid$W$36"
+      },
+      "interpreter": [
+        68,
+        "after",
+        "wready",
+        1,
+        0
+      ],
+      "orc": [
+        68,
+        "after",
+        "wready",
+        1,
+        0
+      ],
+      "project": "f62d147665a583c23b0576c1d3884c42e5ef6a35e33c540ebf27976daf5dcc3c",
+      "vectors": "3afe187c18746c13f1215088ce76ac0c01fd9eb1889c0b941a5e308fd9c43032"
+    },
+    "AxiDevice.skid": {
+      "edges": 281,
+      "hardware": {
+        "gates": {
+          "combinational": 498,
+          "depth": 17,
+          "flops": 156,
+          "paths": 0
+        },
+        "rtlil": {
+          "combinational": 526,
+          "depth": 16,
+          "flops": 156,
+          "paths": 0
+        },
+        "sv": {
+          "combinational": 526,
+          "depth": 16,
+          "flops": 156,
+          "paths": 0
+        },
+        "v": {
+          "combinational": 526,
+          "depth": 16,
+          "flops": 156,
+          "paths": 0
+        }
+      },
+      "instances": {
+        "AxiDevice.address": "std$queues$$XSkid$W$32",
+        "AxiDevice.payload": "std$queues$$XSkid$W$36"
+      },
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "f10b6e78488acc514f65811dc93bfec9e4896f206c4ac8502eeff1139562a709",
+      "vectors": "3afe187c18746c13f1215088ce76ac0c01fd9eb1889c0b941a5e308fd9c43032"
+    },
+    "AxiLoop.base": {
+      "edges": 69,
+      "hardware": {
+        "gates": {
+          "combinational": 690,
+          "depth": 17,
+          "flops": 226
+        },
+        "rtlil": {
+          "combinational": 722,
+          "depth": 16,
+          "flops": 226
+        },
+        "sv": {
+          "combinational": 722,
+          "depth": 16,
+          "flops": 226
+        },
+        "v": {
+          "combinational": 722,
+          "depth": 16,
+          "flops": 226
+        }
+      },
+      "instances": {},
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "139cebefeb62b13b43887d479bb2c79594d2dbaa1fe597297c01b90fb5987f21",
+      "vectors": "94b8ff6aed28bdf60752525eae355d5e8a1909d374b3dbe73d0fefb37fa0f002"
+    },
+    "AxiLoop.combined": {
+      "edges": 69,
+      "hardware": {
+        "gates": {
+          "combinational": 761,
+          "depth": 17,
+          "flops": 226
+        },
+        "rtlil": {
+          "combinational": 793,
+          "depth": 17,
+          "flops": 226
+        },
+        "sv": {
+          "combinational": 793,
+          "depth": 17,
+          "flops": 226
+        },
+        "v": {
+          "combinational": 793,
+          "depth": 17,
+          "flops": 226
+        }
+      },
+      "instances": {
+        "AxiLoop.bridge.tx": "std$queues$$XFork2$W$36",
+        "AxiLoop.device.ack": "std$queues$$XDelay$W$2$N$1",
+        "AxiLoop.device.address": "std$queues$$XSkid$W$32",
+        "AxiLoop.device.payload": "std$queues$$XSkid$W$36",
+        "AxiLoop.device.result": "std$queues$$XDelay$W$34$N$1"
+      },
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "d0ec05ca4d04831391d4664062cf51609c50454dc73c8ee919f48f9ec18040f2",
+      "vectors": "94b8ff6aed28bdf60752525eae355d5e8a1909d374b3dbe73d0fefb37fa0f002"
+    },
+    "EdgeMask.all": {
+      "edges": 530,
+      "hardware": {
+        "gates": {
+          "combinational": 926,
+          "depth": 38,
+          "flops": 306
+        },
+        "rtlil": {
+          "combinational": 1261,
+          "depth": 47,
+          "flops": 309
+        },
+        "sv": {
+          "combinational": 1261,
+          "depth": 47,
+          "flops": 309
+        },
+        "v": {
+          "combinational": 1261,
+          "depth": 47,
+          "flops": 309
+        }
+      },
+      "instances": {
+        "EdgeMask.display": "std$queues$$XFork2$W$16",
+        "EdgeMask.filter.stage": "std$queues$$XDelay$W$15$N$1",
+        "EdgeMask.limits": "std$queues$$XSkid$W$8",
+        "EdgeMask.match": "std$queues$$XJoin2$A$15$B$8"
+      },
+      "interpreter": "passed",
+      "orc": "memory_rejected",
+      "project": "71f321c3889fc9626287aa5a673e7377ab0015a6b74e84d8e6f2bfce7ff3791e",
+      "vectors": "5e97a82ae0cf83c7e81776c1e1790e74ba2e64cbc6837f9d76a3b0154601ae64"
+    },
+    "EdgeMask.base": {
+      "edges": 530,
+      "hardware": {
+        "gates": {
+          "combinational": 899,
+          "depth": 38,
+          "flops": 306
+        },
+        "rtlil": {
+          "combinational": 1234,
+          "depth": 47,
+          "flops": 309
+        },
+        "sv": {
+          "combinational": 1234,
+          "depth": 47,
+          "flops": 309
+        },
+        "v": {
+          "combinational": 1234,
+          "depth": 47,
+          "flops": 309
+        }
+      },
+      "instances": {},
+      "interpreter": "passed",
+      "orc": "memory_rejected",
+      "project": "bbfdc57b21bc8f9af10e1116523fa52e51f6b68607ca54004443fa855c2192eb",
+      "vectors": "5e97a82ae0cf83c7e81776c1e1790e74ba2e64cbc6837f9d76a3b0154601ae64"
+    },
+    "EdgeMask.fault-limit": {
+      "edges": 530,
+      "hardware": {
+        "gates": [
+          89,
+          "after",
+          "mask_out",
+          3,
+          2
+        ],
+        "rtlil": [
+          89,
+          "after",
+          "mask_out",
+          3,
+          2
+        ],
+        "sv": [
+          89,
+          "after",
+          "mask_out",
+          3,
+          2
+        ],
+        "v": [
+          89,
+          "after",
+          "mask_out",
+          3,
+          2
+        ]
+      },
+      "instances": {
+        "EdgeMask.display": "std$queues$$XFork2$W$16",
+        "EdgeMask.filter.stage": "std$queues$$XDelay$W$15$N$1",
+        "EdgeMask.limits": "std$queues$$XSkid$W$8",
+        "EdgeMask.match": "std$queues$$XJoin2$A$15$B$8"
+      },
+      "interpreter": [
+        89,
+        "after",
+        "mask_out",
+        3,
+        2
+      ],
+      "orc": "memory_rejected",
+      "project": "b4529596294a18bfd943018a77bfb2753cf5cdda5dfe9f00fefb8a8592da101b",
+      "vectors": "5e97a82ae0cf83c7e81776c1e1790e74ba2e64cbc6837f9d76a3b0154601ae64"
+    },
+    "EdgeMask.fault-mask": {
+      "edges": 530,
+      "hardware": {
+        "gates": [
+          45,
+          "after",
+          "valid_mask",
+          0,
+          1
+        ],
+        "rtlil": [
+          45,
+          "after",
+          "valid_mask",
+          0,
+          1
+        ],
+        "sv": [
+          45,
+          "after",
+          "valid_mask",
+          0,
+          1
+        ],
+        "v": [
+          45,
+          "after",
+          "valid_mask",
+          0,
+          1
+        ]
+      },
+      "instances": {
+        "EdgeMask.display": "std$queues$$XFork2$W$16",
+        "EdgeMask.filter.stage": "std$queues$$XDelay$W$15$N$1",
+        "EdgeMask.limits": "std$queues$$XSkid$W$8",
+        "EdgeMask.match": "std$queues$$XJoin2$A$15$B$8"
+      },
+      "interpreter": [
+        45,
+        "after",
+        "valid_mask",
+        0,
+        1
+      ],
+      "orc": "memory_rejected",
+      "project": "8e283f2762f7653b67e9f6f023c0189f18dadf404a481d6e83433aa89ecaa3e8",
+      "vectors": "5e97a82ae0cf83c7e81776c1e1790e74ba2e64cbc6837f9d76a3b0154601ae64"
+    },
+    "EdgeMask.fork": {
+      "edges": 530,
+      "hardware": {
+        "gates": {
+          "combinational": 900,
+          "depth": 38,
+          "flops": 306
+        },
+        "rtlil": {
+          "combinational": 1235,
+          "depth": 47,
+          "flops": 309
+        },
+        "sv": {
+          "combinational": 1235,
+          "depth": 47,
+          "flops": 309
+        },
+        "v": {
+          "combinational": 1235,
+          "depth": 47,
+          "flops": 309
+        }
+      },
+      "instances": {
+        "EdgeMask.display": "std$queues$$XFork2$W$16"
+      },
+      "interpreter": "passed",
+      "orc": "memory_rejected",
+      "project": "08b6359b7ef6982596d0a1aeff3b65713d8bdf57089edeeb4c7abc90f39a969a",
+      "vectors": "5e97a82ae0cf83c7e81776c1e1790e74ba2e64cbc6837f9d76a3b0154601ae64"
+    },
+    "EdgeMask.join": {
+      "edges": 530,
+      "hardware": {
+        "gates": {
+          "combinational": 917,
+          "depth": 38,
+          "flops": 306
+        },
+        "rtlil": {
+          "combinational": 1252,
+          "depth": 47,
+          "flops": 309
+        },
+        "sv": {
+          "combinational": 1252,
+          "depth": 47,
+          "flops": 309
+        },
+        "v": {
+          "combinational": 1252,
+          "depth": 47,
+          "flops": 309
+        }
+      },
+      "instances": {
+        "EdgeMask.match": "std$queues$$XJoin2$A$15$B$8"
+      },
+      "interpreter": "passed",
+      "orc": "memory_rejected",
+      "project": "17b41c2d8e3922074dfd1ba5f487e47e6b594ea9aa98d94dce0759f1ac1cabed",
+      "vectors": "5e97a82ae0cf83c7e81776c1e1790e74ba2e64cbc6837f9d76a3b0154601ae64"
+    },
+    "EdgeMask.skid": {
+      "edges": 530,
+      "hardware": {
+        "gates": {
+          "combinational": 908,
+          "depth": 38,
+          "flops": 306
+        },
+        "rtlil": {
+          "combinational": 1243,
+          "depth": 47,
+          "flops": 309
+        },
+        "sv": {
+          "combinational": 1243,
+          "depth": 47,
+          "flops": 309
+        },
+        "v": {
+          "combinational": 1243,
+          "depth": 47,
+          "flops": 309
+        }
+      },
+      "instances": {
+        "EdgeMask.limits": "std$queues$$XSkid$W$8"
+      },
+      "interpreter": "passed",
+      "orc": "memory_rejected",
+      "project": "e2e8e422f2f67944f9084044a5a472350c07144454ef48d0b2415a791be57362",
+      "vectors": "5e97a82ae0cf83c7e81776c1e1790e74ba2e64cbc6837f9d76a3b0154601ae64"
+    },
+    "Fabric.base": {
+      "edges": 310,
+      "hardware": {
+        "gates": {
+          "combinational": 867,
+          "depth": 21,
+          "flops": 336,
+          "paths": 0
+        },
+        "rtlil": {
+          "combinational": 968,
+          "depth": 28,
+          "flops": 336,
+          "paths": 0
+        },
+        "sv": {
+          "combinational": 968,
+          "depth": 28,
+          "flops": 336,
+          "paths": 0
+        },
+        "v": {
+          "combinational": 968,
+          "depth": 28,
+          "flops": 336,
+          "paths": 0
+        }
+      },
+      "instances": {},
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "d8c36e8524899a9f1e95edb9ca277e515359d517d067043ff7a6603f8ca6ec5a",
+      "vectors": "c86534703a7bce7353a9072d8ffe66eba260c7ae92002ca50ec882a0ada363ac"
+    },
+    "Fabric.fault-join": {
+      "edges": 310,
+      "hardware": {
+        "gates": [
+          6,
+          "after",
+          "s2_awprot",
+          1,
+          0
+        ],
+        "rtlil": [
+          6,
+          "after",
+          "s2_awprot",
+          1,
+          0
+        ],
+        "sv": [
+          6,
+          "after",
+          "s2_awprot",
+          1,
+          0
+        ],
+        "v": [
+          6,
+          "after",
+          "s2_awprot",
+          1,
+          0
+        ]
+      },
+      "instances": {
+        "Fabric.box0.pair_slot": "std$queues$$XJoin2$A$35$B$36",
+        "Fabric.box1.pair_slot": "std$queues$$XJoin2$A$35$B$36"
+      },
+      "interpreter": [
+        6,
+        "after",
+        "s2_awprot",
+        1,
+        0
+      ],
+      "orc": [
+        6,
+        "after",
+        "s2_awprot",
+        1,
+        0
+      ],
+      "project": "42d3494d08aca112844b2ca3f104fe0a0c21bb840c34dd928aa276c406da27f1",
+      "vectors": "c86534703a7bce7353a9072d8ffe66eba260c7ae92002ca50ec882a0ada363ac"
+    },
+    "Fabric.join": {
+      "edges": 310,
+      "hardware": {
+        "gates": {
+          "combinational": 1023,
+          "depth": 21,
+          "flops": 340,
+          "paths": 0
+        },
+        "rtlil": {
+          "combinational": 1124,
+          "depth": 28,
+          "flops": 340,
+          "paths": 0
+        },
+        "sv": {
+          "combinational": 1124,
+          "depth": 28,
+          "flops": 340,
+          "paths": 0
+        },
+        "v": {
+          "combinational": 1124,
+          "depth": 28,
+          "flops": 340,
+          "paths": 0
+        }
+      },
+      "instances": {
+        "Fabric.box0.pair_slot": "std$queues$$XJoin2$A$35$B$36",
+        "Fabric.box1.pair_slot": "std$queues$$XJoin2$A$35$B$36"
+      },
+      "interpreter": "passed",
+      "orc": "passed",
+      "project": "7f74546329499548774a4dec5ade20b80f903c2be1c9e4c5cee90098a360aa36",
+      "vectors": "c86534703a7bce7353a9072d8ffe66eba260c7ae92002ca50ec882a0ada363ac"
+    },
+    "VideoEdge.base": {
+      "edges": 508,
+      "hardware": {
+        "gates": {
+          "combinational": 830,
+          "depth": 38,
+          "flops": 254,
+          "ready_depth": 2
+        },
+        "rtlil": {
+          "combinational": 1097,
+          "depth": 44,
+          "flops": 257,
+          "ready_depth": 2
+        },
+        "sv": {
+          "combinational": 1097,
+          "depth": 44,
+          "flops": 257,
+          "ready_depth": 2
+        },
+        "v": {
+          "combinational": 1097,
+          "depth": 44,
+          "flops": 257,
+          "ready_depth": 2
+        }
+      },
+      "instances": {},
+      "interpreter": "passed",
+      "orc": "memory_rejected",
+      "project": "57b1f5788411c9292b5cfb1cf64c7cd36688910c8d2e23e85ca0bbaf9e493e58",
+      "vectors": "79caba89506bc173159a0dcdd715dfda8177a72d0f7d7080f8de851c2d258244"
+    },
+    "VideoEdge.delay": {
+      "edges": 508,
+      "hardware": {
+        "gates": {
+          "combinational": 829,
+          "depth": 38,
+          "flops": 254,
+          "ready_depth": 2
+        },
+        "rtlil": {
+          "combinational": 1096,
+          "depth": 44,
+          "flops": 257,
+          "ready_depth": 2
+        },
+        "sv": {
+          "combinational": 1096,
+          "depth": 44,
+          "flops": 257,
+          "ready_depth": 2
+        },
+        "v": {
+          "combinational": 1096,
+          "depth": 44,
+          "flops": 257,
+          "ready_depth": 2
+        }
+      },
+      "instances": {
+        "VideoEdge.stage": "std$queues$$XDelay$W$15$N$1"
+      },
+      "interpreter": "passed",
+      "orc": "memory_rejected",
+      "project": "eea96a5604f345808b5bcd254cbcf4e2e8a880efa387459e5f81e995beda48ff",
+      "vectors": "79caba89506bc173159a0dcdd715dfda8177a72d0f7d7080f8de851c2d258244"
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
