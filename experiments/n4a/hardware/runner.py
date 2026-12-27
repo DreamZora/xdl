@@ -12,7 +12,7 @@ from .build import build, gate_replay
 from .report import provenance, validate, versions
 
 
-def verify(root, compiler, prepare, inspect, jobs, targets):
+def verify(root, compiler, prepare, inspect, jobs, targets, *, guard=True):
     stage = root/"stage"
     ports, args, expected = prepare(stage, compiler)
     top = ports.name
@@ -33,7 +33,7 @@ def verify(root, compiler, prepare, inspect, jobs, targets):
             if step == "raw" and name != "gates":
                 costs[step] = branch(root, name, step, trace)
             else:
-                packed[step], costs[step] = gate_replay(root, name, step, trace, top=top)
+                packed[step], costs[step] = gate_replay(root, name, step, trace, top=top, guard=guard)
         return dict(**report, export=export, roundtrip=packed,
                     replayed=dict.fromkeys(("raw", "mapped"), trace["samples"])), costs
 
@@ -59,6 +59,8 @@ def run(profiles, setup, archive):
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     parser.add_argument("--target", choices=TARGETS)
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
+    parser.add_argument("--per-bit-enables", action="store_true",
+                        help="keep one always per storage bit in the raw gates replay")
     parser.add_argument("--json", type=Path)
     parser.add_argument("--cost", type=Path)
     parser.add_argument("--check", action="store_true", help="only check the saved full report offline")
@@ -66,7 +68,7 @@ def run(profiles, setup, archive):
         parser.add_argument("--profile", choices=profiles)
     options = parser.parse_args()
     if options.check:
-        if options.target or getattr(options, "profile", None) or options.cost:
+        if options.target or getattr(options, "profile", None) or options.cost or options.per_bit_enables:
             parser.error("--check requires a full report")
         data = json.loads((options.json or archive).read_bytes())
         if data["profiles"].keys() != set(profiles):
@@ -84,7 +86,8 @@ def run(profiles, setup, archive):
     for profile in profiles:
         prepare, inspect = setup(profile)
         with TemporaryDirectory(prefix=f"xdl-{profile}-") as tmp:
-            record, costs[profile] = verify(Path(tmp), compiler, prepare, inspect, options.jobs, targets)
+            record, costs[profile] = verify(Path(tmp), compiler, prepare, inspect, options.jobs, targets,
+                                            guard=not options.per_bit_enables)
             data["profiles"][profile] = record
     if versions(compiler) != data["tools"]:
         raise ValueError("tool changed during a replay")

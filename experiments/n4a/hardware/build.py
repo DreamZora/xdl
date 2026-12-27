@@ -49,9 +49,9 @@ def build(project: Path, folder: Path, compiler: Path, args, target, *, top=TOP,
     return result, cost
 
 
-def gate_replay(root, target, stage, trace, *, top=TOP):
+def gate_replay(root, target, stage, trace, *, top=TOP, guard=True):
     """Replay an unchanged single-bit graph using verified parallel lane packing."""
-    from .pack import compact
+    from .pack import compact, guarded
     from .bench import replay
     folder = root / target / (stage+"_packed")
     folder.mkdir()
@@ -68,9 +68,15 @@ def gate_replay(root, target, stage, trace, *, top=TOP):
     else:
         raise ValueError("expected a single-bit design")
     verified = compact(folder, top, source_graph, banked=stage == "raw")
+    file = "compact.v"
+    if stage == "raw" and guard:
+        file = "guarded.v"
+        (folder/file).write_text(guarded((folder/"compact.v").read_text()))
+        verified["ungrouped_enables_sha256"] = verified["sha256"]
+        verified["sha256"] = digest(folder/file)
     written = perf_counter_ns()
-    run(folder, "iverilog", "-g2001", "-tnull", "-s", top, "compact.v", timeout=900)
+    run(folder, "iverilog", "-g2001", "-tnull", "-s", top, file, timeout=900)
     parsed = perf_counter_ns()
-    cost = replay(folder, "compact.v", trace)
+    cost = replay(folder, file, trace)
     cost.update(pack_ns=written-start, parse_ns=parsed-written)
     return verified, cost

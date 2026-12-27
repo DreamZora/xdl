@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 
-from .pack import pack, verify
+from .pack import guarded, pack, verify
 from .structure import instances, memory_map
 
 
@@ -48,6 +48,19 @@ class Repack(unittest.TestCase):
             item[path[-1]] = replacement
             with self.assertRaises(ValueError):
                 verify(self.unit, self.grouped, restored)
+
+    def test_guard(self):
+        source = ("module XdlDffe2_x(C, D, E, Q);\n"
+                  "  always @(posedge C)\n    if (E[1]) Q[1] <= D[1];\n"
+                  "  always @(posedge C)\n    if (E[0]) Q[0] <= D[0];\nendmodule")
+        result = guarded(source)
+        self.assertEqual(result.count("always @(posedge C) if (|E) begin"), 1)
+        self.assertIn("if (E[1]) Q[1] <= D[1];", result)
+        self.assertIn("if (E[0]) Q[0] <= D[0];", result)
+        for old, new in (("D[1]", "D[0]"), ("E[1]", "E[0]"), ("posedge", "negedge"),
+                         ("<=", "="), ("2_x", "3_x")):
+            with self.assertRaises(ValueError):
+                guarded(source.replace(old, new, 1))
 
     def test_copies(self):
         graph = {"Top": {"a": "Leaf", "b": "Leaf"}, "Leaf": {}}

@@ -179,3 +179,25 @@ def compact(folder, top, source, *, banked=False):
     restored = json.loads((folder/"restored.json").read_bytes())["modules"][top]
     stats = verify(unit, grouped, restored)
     return dict(**stats, sha256=digest(folder/"compact.v"))
+
+
+def guarded(text):
+    """Skip an idle block of independent enables without changing four-state IF."""
+    module = re.compile(r"(?P<header>module XdlDffe(?P<width>\d+)_[01x]\(C, D, E, Q\);\n)"
+                        r"(?P<body>.*?)endmodule", re.DOTALL)
+
+    def rewrite(match):
+        width = int(match["width"])
+        head, *updates = match["body"].split("  always @(posedge C)\n")
+        expected = {f"    if (E[{i}]) Q[{i}] <= D[{i}];\n" for i in range(width)}
+        if len(updates) != width or set(updates) != expected:
+            raise ValueError("unexpected DFFE clock, assignment or enable")
+        # |E is true iff at least one enable is 1. With no known 1, every
+        # original if(E[i]) skips its NBA, including X and Z enables.
+        return (match["header"]+head+"  always @(posedge C) if (|E) begin\n"
+                +"".join(updates)+"  end\nendmodule")
+
+    result, count = module.subn(rewrite, text)
+    if not count or count != text.count("module XdlDffe"):
+        raise ValueError("expected all bank definitions to be rewritten")
+    return result
