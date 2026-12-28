@@ -8,6 +8,7 @@ import shutil
 from tempfile import TemporaryDirectory
 
 from . import HERE, MODES, SEEDS, SOURCE, TEMPERATURE, script
+from .replay import packed
 from ..rtl_map.audit import require
 from ..stage7d.measure import digest
 from ..stage52pipe.__main__ import evidence
@@ -96,7 +97,9 @@ def route(root, share, plan):
         (work/"sites.json").write_text(json.dumps(sites, sort_keys=True))
     report["logic_sites"] = sites
     used = {k: v["used"] for k, v in report["utilization"].items() if v["used"]}
-    return dict(timing=stats, strict=strict, used=used, asc=digest(work/"test.asc")), report
+    run(work, "yosys", "-qp", "read_json routed.json; rename top Product; write_verilog -noattr routed.v")
+    row = dict(timing=stats, strict=strict, used=used, asc=digest(work/"test.asc"), packed_v=digest(work/"routed.v"))
+    return row, report
 
 
 def run_all(exe, jobs):
@@ -107,7 +110,7 @@ def run_all(exe, jobs):
     known = json.loads(BASE.read_bytes())["tools"]
     require(all(known[k] == value for k, value in tools.items()), "unverified tool, database or model")
     tools["xdl"] = digest(exe)
-    mapped_rows, rows, reports = {}, {}, {}
+    mapped_rows, rows, reports, circuits = {}, {}, {}, {}
     with TemporaryDirectory() as tmp, ThreadPoolExecutor(jobs) as pool:
         root = Path(tmp)
         cases = [(op, s) for op in MODES for s in ("baseline", "abc", "builtin", "mapped")]
@@ -124,6 +127,10 @@ def run_all(exe, jobs):
             for (op, stage, seed), (row, report) in zip(group, results):
                 key = f"{op}/{stage}/{seed}"
                 rows[key], reports[key] = row, report
+                circuits.setdefault(row["packed_v"], (root/f"{op}-{stage}-{seed}", op))
                 print(key, row["timing"]["achieved_mhz"], row["timing"]["status"], flush=True)
-    return dict(tools=tools, device="UP5K-SG48", target_mhz=50, latency=1,
+        sims = {h: pool.submit(packed, work, model, op) for h, (work, op) in circuits.items()}
+        verified = {h: task.result() for h, task in sims.items()}
+        print(len(verified), "distinct packed Verilog files", flush=True)
+    return dict(packed=verified, tools=tools, device="UP5K-SG48", target_mhz=50, latency=1,
                 temperatures=TEMPERATURE, mappings=mapped_rows, routes=rows), reports
