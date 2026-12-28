@@ -1,0 +1,26 @@
+schema = 1
+name = "xilinx.xc7"
+version = "1.0.0"
+
+[files]
+index = "Logic.xdl"
+mux = "Mux4.xdl"
+
+[libraries]
+logic = "index"
+
+[bindings.mux]
+logical = "xilinx.xc7.logic.Mux4"
+device = "xc7"
+cell = "LUT6"
+model_sha256 = "10f8afc61bf708949ebf238294327dce95eaa68919bb0ab5938d40f24e39d15e"
+parameters = {}
+inputs = { data = 4, sel = 2 }
+outputs = { y = 1 }
+latency = 0
+state_bits = 0
+behavior = { kind = "combinational", dependencies = { y = ["data", "sel"] } }
+input_pins = { I0 = "data[0]", I1 = "data[1]", I2 = "data[2]", I3 = "data[3]", I4 = "sel[0]", I5 = "sel[1]" }
+output_pins = { O = "y" }
+# Each group of 16 entries selects one of the four data bits.
+cell_parameters = { INIT = "64'hFF00F0F0CCCCAAAA" }

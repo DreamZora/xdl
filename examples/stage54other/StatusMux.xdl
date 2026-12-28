@@ -1,0 +1,6 @@
+import xilinx.xc7.logic as Gates
+
+module StatusMux(in flags: uint[4], in index: uint[2], out active: bit) {
+    inst pick = Gates.Mux4(data = flags, sel = index)
+    drive active = pick.y
+}

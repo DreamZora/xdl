@@ -1,0 +1,5 @@
+module Mux4(in data: uint[4], in sel: uint[2], out y: bit) {
+    drive y = sel == 0 ? bit_at(data, 0) :
+              sel == 1 ? bit_at(data, 1) :
+              sel == 2 ? bit_at(data, 2) : bit_at(data, 3)
+}
