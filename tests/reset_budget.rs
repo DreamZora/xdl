@@ -1,4 +1,4 @@
-#![cfg(feature = "experimental-reset-budgets")]
+#![cfg(feature = "reset-budgets")]
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use xdl::{compile_with_timing, dump, project::Project};
@@ -113,7 +113,7 @@ fn propagate_through_aliases_and_recount_shared_children_after_edits() {
         .replace("high(rst)", "high(flush)")
         .replace("= rst", "= flush");
     let mut sources = BTreeMap::from([
-        ("pair".into(), src),
+        ("pair".into(), src.clone()),
         (
             "child".into(),
             include_str!("../examples/hierarchy/Lane.xdl").into(),
@@ -128,9 +128,7 @@ fn propagate_through_aliases_and_recount_shared_children_after_edits() {
     for width in [8, 4, 8] {
         sources.insert(
             "pair".into(),
-            sources["pair"]
-                .replace("pos = 8", "pos = 4")
-                .replace("pos = 4", &format!("pos = {width}")),
+            src.replace("pos = 8", &format!("pos = {width}")),
         );
         let cold = check(&mut Project::default(), &sources, &file).unwrap();
         let warm = check(&mut project, &sources, &file).unwrap();

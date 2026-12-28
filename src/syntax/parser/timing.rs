@@ -148,11 +148,16 @@ impl Parser<'_> {
             self.timing_need(")")?;
             Ok(Timing::Require { at, hz, port })
         } else if matches!(self.here().text, "input" | "output")
-            || (cfg!(feature = "experimental-reset-budgets") && self.here().text == "reset")
+            || (cfg!(feature = "reset-budgets") && self.here().text == "reset")
         {
             self.io_spec()
         } else {
-            Err(self.expected("E_TIMING_UNSUPPORTED", "clock, require, input or output"))
+            let supported = if cfg!(feature = "reset-budgets") {
+                "clock, require, input, reset or output"
+            } else {
+                "clock, require, input or output"
+            };
+            Err(self.expected("E_TIMING_UNSUPPORTED", supported))
         }
     }
 

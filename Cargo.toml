@@ -5,7 +5,8 @@ edition = "2021"
 publish = false
 
 [features]
-default = ["local-types", "word-ops", "full-product", "native"]
+default = ["local-types", "word-ops", "full-product", "native", "reset-budgets"]
+reset-budgets = []
 local-types = []
 word-ops = []
 full-product = []
@@ -25,7 +26,7 @@ experimental-native = ["native"]
 experimental-product = ["full-product"]
 experimental-data = ["named-data"]
 experimental-functions = ["pure-functions"]
-experimental-reset-budgets = []
+experimental-reset-budgets = ["reset-budgets"]
 experimental-ram-forwarding = []
 experimental-rtlil-forwarding = []
 
