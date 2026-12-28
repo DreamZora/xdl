@@ -39,4 +39,4 @@ cargo build --release --locked
 python3 -m experiments.stage64ram --compare
 ```
 
-第一条仅用 Python 3.11+ 重建参考和核对归档。实跑还需 Yosys、Icarus、`XDL_ICE_ROOT` 下固定的 `share/yosys/ice40/cells_sim.v` 和 `XDL_LIBERTY` 指向的 SG13G2 库目录。默认程序为 `target/release/xdl`，可加 `--compiler` 指定其他候选。`--compare` 输出程序摘要的变化，其他归档字段必须一致。网表对比沿用 52m 的 Yosys 安装前缀归一化。归档程序摘要以 `693db195` 开头，正式版 `73b3cd21` 的程序摘要以 `cab4da59` 开头，两次完整回放通过。
+第一条仅用 Python 3.11+ 重建参考和核对归档。实跑还需 Yosys、Icarus、`XDL_ICE_ROOT` 下固定的 `share/yosys/ice40/cells_sim.v` 和 `XDL_LIBERTY` 指向的 SG13G2 库目录。默认程序为 `target/release/xdl`，可加 `--compiler` 指定其他候选。`--compare` 输出程序摘要的变化，其他归档字段必须一致。网表对比沿用 52m 的 Yosys 安装前缀归一化。首次归档的程序摘要以 `693db195` 开头。第 66 阶段用正式版 `73b3cd21`（程序摘要 `cab4da59`）和 `ice40.ram` 1.1.0 重新归档，两种映射的网表、逐事件回放、读地址错接和时序诊断均与首次结果一致。
