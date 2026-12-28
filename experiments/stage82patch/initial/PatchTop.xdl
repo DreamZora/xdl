@@ -13,7 +13,7 @@ module PatchTop(
         inst bank = PatchBank(
             clk = clk, rst = rst, wr_valid = wr_valid, wr_addr = wr_addr,
             wr_data = wr_data, wr_mask = wr_mask,
-            rd_addr = rd_addr, rd_enable = flow.accept
+            rd_addr = rd_addr, rd_enable = flow.rd_fire
         )
 
         drive wr_ready = !rst
