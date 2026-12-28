@@ -1,6 +1,8 @@
 """Check xdl in a fresh mount namespace with no project tool, interpreter or SDK."""
 import argparse
+from contextlib import chdir, redirect_stdout
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
 from shutil import copy2, copytree
@@ -8,6 +10,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from xdl_tools.extensions import resolve
+from xdl_tools.extensions.__main__ import command
 from ..stage54bind import EXAMPLE, ICE, LOCAL, predict, stimuli
 from ..stage54perf.fixture import LIBS, LONG, PACKAGES, expected, line, require, sources
 
@@ -32,13 +35,15 @@ def isolated(work, exe, paths):
         prefix += ["--ro-bind", path, path]
     prefix += ["--chdir", "/work", "/xdl"]
 
-    def invoke(*args, error=None):
+    def invoke(*args, error=None, model_notice=False):
         run = subprocess.run([*prefix, *args], capture_output=True, timeout=60)
         if error:
             require(run.returncode != 0 and error.encode() in run.stderr and not run.stdout,
                     (error, args, run.returncode, run.stderr[:500]))
         else:
-            require(run.returncode == 0 and run.stdout and not run.stderr,
+            expected = (b"XDL behavior" in run.stderr and b"Physical verification not run" in run.stderr
+                        if model_notice else not run.stderr)
+            require(run.returncode == 0 and run.stdout and expected,
                     (args, run.returncode, run.stderr[:500]))
         return run.stdout
     return invoke
@@ -47,7 +52,7 @@ def isolated(work, exe, paths):
 def bank(work):
     copy2(EXAMPLE / "Bank.xdl", work)
     copytree(LOCAL, work / "local cells")
-    copytree(ICE, work / "external")
+    copytree(ICE, work / "器件 𠀀")
     vectors = stimuli()
     rows = predict(vectors)
     sim = [dict(inputs=v, expect=r["after"]) for v, r in zip(vectors, rows)]
@@ -61,7 +66,7 @@ def bank(work):
     rows.append(dict(checked=48, engine="interpreter", samples=48, status="ok"))
     edges = [dict(after=e["expect"], event=i) for i, e in enumerate(events, 1)]
     edges.append(dict(checked=96, engine="interpreter", events=96, status="ok"))
-    return "Bank.xdl", ["local cells", "external"], {"local.cells.logic": "local cells/Logic.xdl"}, {
+    return "Bank.xdl", ["local cells", "器件 𠀀"], {"local.cells.logic": "local cells/Logic.xdl"}, {
         "sim": rows, "events": edges}, work / "local cells/LabReg.v"
 
 
@@ -83,6 +88,12 @@ def exercise(work, compiler, paths, prepare, jit):
     invoke(top, "--emit", "sv", error="E_IMPORT")
     exported = invoke(top, *packages, "--emit", "extension-lock")
     require(json.loads(exported) == json.loads(content), "external lock differs")
+    # Reverse the roles. The old Python CLI must also consume the actual Rust bytes,
+    # even for non-ASCII directories, without an intermediate parse and rewrite.
+    (work / "rust.lock").write_bytes(exported)
+    with chdir(work), redirect_stdout(io.StringIO()) as output:
+        status = command([*packages, "--locked", "rust.lock"])
+    require(status == 0 and output.getvalue() == content, "Python CLI rejected Rust lock")
     locked = [s for folder in reversed(roots) for s in ("--extension", "/work/" + folder)]
     locked.extend(["--extension-lock", lock.name])
     modes = {kind: ["--emit", kind] for kind in ("v", "sv", "rtlil", "gates")}
@@ -92,7 +103,7 @@ def exercise(work, compiler, paths, prepare, jit):
         traces["orc"] = [*traces["sim"][:-1], dict(traces["sim"][-1], engine="orc")]
     else:
         invoke(top, *locked, *modes["sim"], "--engine", "orc", error="E_TARGET")
-    record = dict(lock=digest(content.encode()), outputs={}, physical={})
+    record = dict(lock=digest(content.encode()), outputs={}, physical={}, checked_models=[])
     for key, mode in modes.items():
         model = invoke(top, *exact, *mode)
         require(invoke(top, *packages, *mode) == model == invoke(top, *locked, *mode), (top, key))
@@ -100,6 +111,12 @@ def exercise(work, compiler, paths, prepare, jit):
             actual = [json.loads(row) for row in model.splitlines()]
             require(json.dumps(actual, sort_keys=True) == json.dumps(traces[key], sort_keys=True),
                     f"{top} {key}: independent trace mismatch")
+            if top == "Bank.xdl":
+                invoke(top, *locked, "--device", "missing", *mode, error="E_SELECT")
+                for device in ("lab", "ice40"):
+                    requested = invoke(top, *locked, "--device", device, *mode, model_notice=True)
+                    require(requested == model, f"{device}: XDL model drift")
+                    record["checked_models"].append([device, key])
         if top == "Bank.xdl" and key in ("v", "sv"):
             physical = invoke(top, *locked, "--device", "lab", *mode)
             for cell in (b"LabReg", b"LabGate"):
