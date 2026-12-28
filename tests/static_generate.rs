@@ -165,12 +165,58 @@ mod enabled {
             inst b=Gate[W=N](d=a.q)
             drive q=b.q
         }";
+        // Both the first and the last specialization can be a cache hit.
+        for source in [
+            top.to_owned(),
+            top.replace("W=1", "W=N")
+                .replace("inst b=Gate[W=N]", "inst b=Gate[W=1]"),
+        ] {
+            let mut p = Project::default();
+            build(&mut p, &source, gate, 1).unwrap();
+            let hot = build(&mut p, &source, gate, 2).unwrap_err();
+            let cold = build(&mut Project::default(), &source, gate, 2).unwrap_err();
+            assert_eq!(hot.code, "E_LIMIT");
+            assert_eq!(format!("{hot:?}"), format!("{cold:?}"));
+            assert!(build(&mut p, &source, gate, 1).unwrap().rebuilt.is_empty());
+        }
+    }
+
+    #[test]
+    fn a_cached_subtree_reports_the_same_overflowing_leaf_as_a_fresh_walk() {
+        let sources = BTreeMap::from([
+            (
+                "Top.xdl".into(),
+                "module Top[N:pos=1](in x:bit,out q:bit){
+                for i in N*16000 {}
+                inst gate=Gate(x=x)
+                drive q=gate.q
+            }"
+                .into(),
+            ),
+            (
+                "Gate.xdl".into(),
+                "module Gate(in x:bit,out q:bit){
+                for i in 20000 {}
+                inst leaf=Leaf(x=x)
+                drive q=leaf.q
+            }"
+                .into(),
+            ),
+            (
+                "Leaf.xdl".into(),
+                "module Leaf(in x:bit,out q:bit){for i in 20000 {} drive q=x}".into(),
+            ),
+        ]);
         let mut p = Project::default();
-        build(&mut p, top, gate, 1).unwrap();
-        let hot = build(&mut p, top, gate, 2).unwrap_err();
-        let cold = build(&mut Project::default(), top, gate, 2).unwrap_err();
+        p.build(&sources, "Top.xdl", &Default::default()).unwrap();
+        let n = BTreeMap::from([("N".into(), 2u32.into())]);
+        let hot = p.build(&sources, "Top.xdl", &n).unwrap_err();
+        let cold = Project::default()
+            .build(&sources, "Top.xdl", &n)
+            .unwrap_err();
         assert_eq!(hot.code, "E_LIMIT");
+        assert_eq!(hot.source.as_deref(), Some("Leaf.xdl"));
+        assert!(hot.message.contains("Top.gate.leaf"));
         assert_eq!(format!("{hot:?}"), format!("{cold:?}"));
-        assert!(build(&mut p, top, gate, 1).unwrap().rebuilt.is_empty());
     }
 }

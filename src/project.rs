@@ -576,6 +576,34 @@ impl Walk<'_> {
         Ok(())
     }
 
+    fn try_reuse(&mut self, old: &Build, previous: &str, symbol: &str) -> bool {
+        #[cfg(feature = "experimental-generate")]
+        let start = self.next.order.len();
+        self.next.import(old, previous, symbol);
+        #[cfg(feature = "experimental-generate")]
+        {
+            // Cached children are imported in postorder, whereas elaboration
+            // charges parents first. On overflow, retry only this subtree in
+            // source order to reproduce the exact cold-build error and path.
+            let mut budget = self.budget;
+            for key in &self.next.order[start..] {
+                let def = &self.next.definitions[key];
+                if let Some(expanded) = &def.expanded {
+                    if budget.charge(expanded.used, def.design.at).is_err() {
+                        for symbol in self.next.order.drain(start..) {
+                            self.next.reused.pop();
+                            self.next.definitions.remove(&symbol);
+                            self.next.rendered.remove(&symbol);
+                        }
+                        return false;
+                    }
+                }
+            }
+            self.budget = budget;
+        }
+        true
+    }
+
     fn enter(
         &mut self,
         source: Arc<Source>,
@@ -617,24 +645,8 @@ impl Walk<'_> {
             };
             if self.clean.contains(previous)
                 && old.definitions[previous].design.parameters == builder.design.parameters
+                && self.try_reuse(old, previous, &symbol)
             {
-                #[cfg(feature = "experimental-generate")]
-                let start = self.next.order.len();
-                self.next.import(old, previous, &symbol);
-                // Charge each imported specialization exactly once, including
-                // the children reused transitively through this definition.
-                #[cfg(feature = "experimental-generate")]
-                for key in &self.next.order[start..] {
-                    let def = &self.next.definitions[key];
-                    if let Some(expanded) = &def.expanded {
-                        self.budget
-                            .charge(expanded.used, def.design.at)
-                            .map_err(|e| {
-                                locate(e, &def.design.source)
-                                    .in_instance(&path, &def.design.parameters)
-                            })?;
-                    }
-                }
                 return Ok(symbol);
             }
         }
