@@ -1,0 +1,19 @@
+module Detect[W: pos = 5](
+    in clk: clock, in rst: reset, in valid: bit, in symbol: bit,
+    in value: uint[W], out report: uint[W + 1]
+) {
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[2] = 0
+        reg saved: uint[W + 1] = 0
+
+        let after_zero: uint[2] = phase == 1 ? 2 : 0
+        let advance: uint[2] = symbol ? 1 : after_zero
+        let hit = cat(phase, symbol) == 5
+        let increment: uint[W] = hit ? 1 : 0
+        let result = cat(hit, value +% increment)
+
+        next phase = valid ? advance : phase
+        next saved = valid ? result : 0
+        drive report = saved
+    }
+}
