@@ -163,4 +163,4 @@ def replay(root: Path, artifacts: dict, rows: list[dict], ivl: Path | None, *, s
             if i == 2:
                 second[phase] = {k: v for k, v in actual.items() if k not in inputs and k != "Capture.clk"}
     return dict(samples=len(rows), phases=phases, sha256=sha256(encoded(observed)).hexdigest(),
-                sample2=second)
+                reset_hit=observed[0][comparator+"hit"], sample2=second)
