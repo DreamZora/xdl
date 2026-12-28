@@ -9,7 +9,7 @@ import tomllib
 from . import EXAMPLE, HERE, ICE, LOCAL, ROOT, controls, predict, require, run, stimuli
 from .faults import MUTATIONS, faults
 from .mapping import check
-from .trials import design, digest
+from .trials import design, digest, same_name
 
 
 def sources():
@@ -31,6 +31,9 @@ def audit(report):
     require(report["rejected"] == expected and report["Bank"]["direct"]["verification_error"] == "E_SIM",
             "missing negative test")
     golden = controls(predict(stimuli()))
+    require(report["same_name"] == dict(untouched="other$cells$logic$$SampleReg",
+                                        selected="local$cells$logic$$SampleReg",
+                                        original=golden, bound=golden), "same-name collision")
     for top, lanes in (("Bank", ("left", "right")), ("Rewired", ("first", "second"))):
         result = report[top]
         require(result["interpreter"] == dict(engine="interpreter", checked=48, samples=48, status="ok")
@@ -89,11 +92,12 @@ def main():
             work = Path(tmp)
             report["Bank"] = design(work/"original", compiler, model)
             report["Rewired"] = design(work/"renamed", compiler, model, renamed=True)
+            report["same_name"] = same_name(work/"collision", compiler)
             report["rejected"] = faults(work/"faults", compiler, model)
     audit(report)
     if args.json:
         args.json.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")
-    print(f"2 hierarchies x 48 edges, each lane 16/16, direct 14/16, {len(report['rejected']) + 1} rejections")
+    print(f"2 hierarchies x 48 edges + same-name test, each lane 16/16, direct 14/16, {len(report['rejected']) + 1} rejections")
 
 
 if __name__ == "__main__":

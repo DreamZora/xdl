@@ -552,6 +552,30 @@
     "wrong_digest": "E_MODEL",
     "wrong_edge": "E_CONTRACT"
   },
+  "same_name": {
+    "bound": {
+      "l": {
+        "matched": 16,
+        "mismatches": []
+      },
+      "r": {
+        "matched": 16,
+        "mismatches": []
+      }
+    },
+    "original": {
+      "l": {
+        "matched": 16,
+        "mismatches": []
+      },
+      "r": {
+        "matched": 16,
+        "mismatches": []
+      }
+    },
+    "selected": "local$cells$logic$$SampleReg",
+    "untouched": "other$cells$logic$$SampleReg"
+  },
   "sources": {
     "examples/stage54bind/Bank.xdl": "00e7366e71db8db8d85db44c180b7d534a5328511e73aa6a788aeab05a7c4bcb",
     "examples/stage54bind/local/Gate.xdl": "85842128453284c0ba25a73eea7ca08df941ca47966c0f1e7845bfc4ed969650",

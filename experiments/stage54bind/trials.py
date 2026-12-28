@@ -136,3 +136,45 @@ def edit(path, old, new):
     original = path.read_text()
     require(original.count(old) == 1, f"{path}: edit no longer targets one occurrence of {old}")
     path.write_text(original.replace(old, new))
+
+
+def same_name(work, compiler):
+    """A second SampleReg negates data internally. Only the logical member matches."""
+    other = work/"other package"
+    other.mkdir(parents=True)
+    (other/"package.toml").write_text("""schema = 1
+name = "other.cells"
+version = "1.0.0"
+[files]
+index = "Logic.xdl"
+sample = "SampleReg.xdl"
+[libraries]
+logic = "index"
+""")
+    index = other/"Logic.xdl"
+    index.write_text('library Logic { export SampleReg from "SampleReg.xdl" }\n')
+    register = (LOCAL/"SampleReg.xdl").read_text()
+    (other/"SampleReg.xdl").write_text(register.replace("enable ? data", "enable ? !data"))
+
+    source = work/"Contrast.xdl"
+    top = (EXAMPLE/"Bank.xdl").read_text().replace("module Bank(", "module Contrast(")
+    source.write_text("import other.cells.logic as Other\n" + top.replace(
+        "drive q_l =", "inst guard = Other.SampleReg(clk = clk, rst = rst, enable = en_r, data = !d_r)\n"
+        "        drive q_l =").replace("drive q_r = right.q", "drive q_r = guard.q"))
+    command = (compiler, source, "--library", f"local.cells.logic={LOCAL/'Logic.xdl'}",
+               "--library", f"other.cells.logic={index}")
+    mapping = json.loads(run(*command, "--emit", "map"))
+    out = work/"bound"
+    report = bind(compiler, source, out, "lab", [other, LOCAL])
+    origins(report, out, source, ("left", "right"), LOCAL, LOCAL, None, mapping, False)
+    ident = mapping["paths"]["Contrast.guard"]
+    require(ident != mapping["paths"]["Contrast.right.stage"] and ident not in report["definitions"],
+            "same-name collision")
+    module = mapping["definitions"][ident]["v"]["name"]
+    original = (out/"model.v").read_text()
+    start = original.index(f"module {module}(")
+    body = original[start:original.index("endmodule", start)+len("endmodule")]
+    require(body in (out/"bound.v").read_text(), "unbound same-name module was modified")
+    return dict(untouched=ident, selected=mapping["paths"]["Contrast.right.stage"],
+                original=simulate(out, "Contrast", "model.v"),
+                bound=simulate(out, "Contrast", "bound.v", LOCAL/"LabReg.v", LOCAL/"LabGate.v"))

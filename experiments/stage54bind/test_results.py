@@ -31,6 +31,12 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "mapped replay"):
             audit(self.result)
 
+    def test_same_name_alias(self):
+        result = self.result["same_name"]
+        result["selected"] = result["untouched"]
+        with self.assertRaisesRegex(ValueError, "same-name collision"):
+            audit(self.result)
+
     def test_stale_location(self):
         self.result["Rewired"]["lab"]["sites"]["Rewired.first.stage"]["call"]["column"] += 1
         with self.assertRaisesRegex(ValueError, "stale site"):
