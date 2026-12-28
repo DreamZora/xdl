@@ -29,3 +29,13 @@ class Capture(TestCase):
             self.assertEqual([r["inputs"] for r in traces[0]], [r["inputs"] for r in trace])
         self.assertEqual([sum(r["expect"]["valid_out"] for r in t[9:-1]) for t in traces],
                          [610, 606, 609, 610])
+
+    def test_cache_scope(self):
+        from .__main__ import check_reuse
+        valid = dict(rebuilt=["measure", "@root"], definitions=["Measure", "Capture"],
+                     plan_reused=False, timing_rebound=True)
+        check_reuse("image", valid)
+        for change in (dict(definitions=["Capture"]), dict(rebuilt=["events", "@root"]),
+                       dict(timing_rebound=False), dict(plan_reused=True)):
+            with self.assertRaises(ValueError):
+                check_reuse("image", valid | change)

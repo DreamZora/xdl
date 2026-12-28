@@ -31,7 +31,7 @@ def oracle(*, strict=False, image=False, invert=False):
     bounds = (0, 33 if image else 32, 127, 255)
     pending = []
     position = 0
-    for rst, valid, profile, value, ready in stimulus():
+    for i, (rst, valid, profile, value, ready) in enumerate(stimulus()):
         hit = value > bounds[profile] if strict else value >= bounds[profile]
 
         def outputs():
@@ -41,11 +41,12 @@ def oracle(*, strict=False, image=False, invert=False):
 
         row = dict(inputs=dict(rst=rst, valid_in=valid, profile=profile,
                                sample=value, ready_out=ready))
+        if i:
+            row["before"] = outputs()
         if rst:
             pending.clear()
             position = 0
         else:
-            row["before"] = outputs()
             if pending and ready:
                 pending.pop()
             if valid and (not pending or not hit):
