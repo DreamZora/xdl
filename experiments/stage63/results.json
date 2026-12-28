@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "loads": {
+        "rx_rst": 6,
+        "tx_rst": 6
+      },
+      "mapped": "c146f2078b34c9dbc8d0ea1320e9469e45ea54706e41819d6058b1f38369f34b",
+      "pairs": 62,
+      "points": {
+        "fast_1p32V_m40C": "b9819fff8a4c9b73fb7978e3278e854dce0b2ebb6da77ce46f2afdc5525a22ec",
+        "slow_1p08V_125C": "b6db50d01362c27c1dda6d10737562a6a504162d16e90f3512d7c7ad87912200",
+        "typ_1p20V_25C": "d6fa63b7c46636b8752d57aff2ecb82bb8c6dbeddff08afe6ae0eb2fb8721f93"
+      },
+      "rejected": {
+        "active_high": "E_RESET",
+        "clocked_memories": "E_RESET",
+        "missing": "E_BUDGET",
+        "overlap": "E_BUDGET",
+        "register_bits": "E_RESET",
+        "reset": "E_BUDGET"
+      },
+      "scenario": "related",
+      "sdc": "ae2a4dc3c241241ad455f6e6a32f1adc356ce789891bc451edf4829746ca772b",
+      "status": {
+        "MET": 372
+      },
+      "top": "EventMeter"
+    },
+    {
+      "loads": {
+        "rx_rst": 6,
+        "tx_rst": 6
+      },
+      "mapped": "c146f2078b34c9dbc8d0ea1320e9469e45ea54706e41819d6058b1f38369f34b",
+      "pairs": 62,
+      "points": {
+        "fast_1p32V_m40C": "25df6268e588d61be96cb78d4f3636fea0cc539eecfe623d939419760bffce04",
+        "slow_1p08V_125C": "be0df7e9cce58dc66ffd7d8d6ccfe8e1c2eb9e45129be8a7946337c07de4706c",
+        "typ_1p20V_25C": "1f51a2a37a07e44251a3c33f822b3b4d2703c64aeb991c10bba28ced95278320"
+      },
+      "rejected": {},
+      "scenario": "reviewed",
+      "sdc": "1bf39669edee5d9494f6074c73bc54e47bfc2d8cc08ad67abf4377e1d7218140",
+      "status": {
+        "MET": 360,
+        "waived": 12
+      },
+      "top": "EventMeter"
+    },
+    {
+      "loads": {
+        "rx_rst": 6,
+        "tx_rst": 6
+      },
+      "mapped": "c146f2078b34c9dbc8d0ea1320e9469e45ea54706e41819d6058b1f38369f34b",
+      "pairs": 62,
+      "points": {
+        "fast_1p32V_m40C": "53f7188dd1bd7342764936a1607143b42414393e0f786a4e7de4a545d71fccc0",
+        "slow_1p08V_125C": "2befcd51aae0fcf3a81140877e7f6a424ab0ddbe85280b4c0ceb37e30342ad2c",
+        "typ_1p20V_25C": "0e3a9ee99f4203a5c58696ade516b6216fb6d6b9289501cb9c73d78def02c440"
+      },
+      "rejected": {},
+      "scenario": "late",
+      "sdc": "cd6b006dfda5dc8b9896f0c0201a14919b32cfd42e31145ea17e399c38d5afaa",
+      "status": {
+        "MET": 354,
+        "VIOLATED": 18
+      },
+      "top": "EventMeter"
+    },
+    {
+      "loads": {
+        "rx_rst": 6,
+        "tx_rst": 8
+      },
+      "mapped": "73c96c5ebc4d23f7b2392e8560f7e6610fad1828f0ce52e50d4a196d1a602bfd",
+      "pairs": 77,
+      "points": {
+        "fast_1p32V_m40C": "7c0fc2b40d26e0ac92073792adc60e59b7a11ed96b58cd64fbdcc1b23176c592",
+        "slow_1p08V_125C": "de31da66503f4e8ad3f13ae32db988fa801290ce699aa60abd95a734f131bbaf",
+        "typ_1p20V_25C": "714ac21106e11c82383dc5eb55ecc4b768e985905bc174ba52f9e7381ee76440"
+      },
+      "rejected": {
+        "active_high": "E_RESET",
+        "clocked_memories": "E_RESET",
+        "missing": "E_BUDGET",
+        "overlap": "E_BUDGET",
+        "register_bits": "E_RESET",
+        "reset": "E_BUDGET"
+      },
+      "scenario": "related",
+      "sdc": "a4e052603e20d7daa24f2506936ce4b8ed31411ac387fb9e070c167a3eb678a7",
+      "status": {
+        "MET": 462
+      },
+      "top": "BufferedMeter"
+    },
+    {
+      "loads": {
+        "rx_rst": 6,
+        "tx_rst": 8
+      },
+      "mapped": "73c96c5ebc4d23f7b2392e8560f7e6610fad1828f0ce52e50d4a196d1a602bfd",
+      "pairs": 77,
+      "points": {
+        "fast_1p32V_m40C": "c896a9eb2398b813af01a0a511c0fe76aed8774c45a5a2def4986c213d79e059",
+        "slow_1p08V_125C": "330626270561f2b304345c29a1004ca6e91f89e4c0db73d2f203f9e5a1f5a752",
+        "typ_1p20V_25C": "a10cd00fbe1710647bf02dade842ecae76608fca9efb62f0a7118a9f43bde4cd"
+      },
+      "rejected": {},
+      "scenario": "reviewed",
+      "sdc": "a7347f4f38247a17fc881309aaf69302853358cb0e8db529ef675c03b125dded",
+      "status": {
+        "MET": 450,
+        "waived": 12
+      },
+      "top": "BufferedMeter"
+    },
+    {
+      "loads": {
+        "rx_rst": 6,
+        "tx_rst": 8
+      },
+      "mapped": "73c96c5ebc4d23f7b2392e8560f7e6610fad1828f0ce52e50d4a196d1a602bfd",
+      "pairs": 77,
+      "points": {
+        "fast_1p32V_m40C": "cbe56b4f375764306ec973223bdca4f883f57b64ea9a369757fd55794e33b246",
+        "slow_1p08V_125C": "85370fbe2b2a9b3f7543220c480c1765a9ccc14a09f520ee2bf2958dc992ce0c",
+        "typ_1p20V_25C": "7242a9473a3ba717d33c28d951efe628c6a89f78799effd9fafa6a80824a6f32"
+      },
+      "rejected": {},
+      "scenario": "late",
+      "sdc": "72b0aa7274bda8476f657583576f379d24b65b49f09c9bb4c8c7880c61c57d2f",
+      "status": {
+        "MET": 438,
+        "VIOLATED": 24
+      },
+      "top": "BufferedMeter"
+    }
+  ],
+  "package": "279364b4aaab41681381d46b1e43e4fc2e8c8f2925e087171e972c9a268fde91"
+}
