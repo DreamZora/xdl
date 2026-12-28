@@ -1,0 +1,4 @@
+timing for FaultLog {
+    reset clear_n relative rising(sense) min -25ps max 375ps
+    reset blank relative rising(display) min 125ps max 250ps
+}

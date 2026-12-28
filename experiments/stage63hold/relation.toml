@@ -1,0 +1,4 @@
+kind = "related"
+source = "sense"
+target = "display"
+reason = "The fixture drives both clocks from the same phase reference."
