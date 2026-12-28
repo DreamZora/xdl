@@ -1,0 +1,47 @@
+{
+  "eligible": false,
+  "windows": [
+    {
+      "excluded": [
+        "core-occupancy",
+        "host-load"
+      ],
+      "group": [
+        10,
+        26
+      ],
+      "live_load": [
+        8.3955078125,
+        8.974609375
+      ],
+      "pre_busy": 0.20934959349593496,
+      "pre_load": [
+        8.3955078125,
+        9.03857421875
+      ],
+      "sibling_busy": 0.2991967871485943,
+      "tools": []
+    },
+    {
+      "excluded": [
+        "core-occupancy",
+        "host-load"
+      ],
+      "group": [
+        10,
+        26
+      ],
+      "live_load": [
+        6.62451171875,
+        8.40380859375
+      ],
+      "pre_busy": 0.21572580645161288,
+      "pre_load": [
+        8.40380859375,
+        8.87451171875
+      ],
+      "sibling_busy": 0.08548707753479123,
+      "tools": []
+    }
+  ]
+}
