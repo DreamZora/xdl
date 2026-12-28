@@ -102,7 +102,7 @@ def route(root, share, plan):
     return row, report
 
 
-def run_all(exe, jobs):
+def environment(exe):
     share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve()/"share"
     model = Path(shutil.which("yosys")).resolve().parents[1]/"share/yosys/ice40/cells_sim.v"
     tools = {k: digest(Path(shutil.which(k))) for k in ("yosys", "yosys-abc", "nextpnr-ice40", "iverilog", "vvp")}
@@ -110,6 +110,11 @@ def run_all(exe, jobs):
     known = json.loads(BASE.read_bytes())["tools"]
     require(all(known[k] == value for k, value in tools.items()), "unverified tool, database or model")
     tools["xdl"] = digest(exe)
+    return share, model, tools
+
+
+def run_all(exe, jobs):
+    share, model, tools = environment(exe)
     mapped_rows, rows, reports, circuits = {}, {}, {}, {}
     with TemporaryDirectory() as tmp, ThreadPoolExecutor(jobs) as pool:
         root = Path(tmp)

@@ -52,3 +52,13 @@ python3 -m experiments.stage53place --compiler target/release/xdl --jobs 6
 ```
 
 `--out 新目录` 单独导出本次检查通过的证据。九个负例覆盖隐藏违例种子、交换位置、重复 ASC、混入 DSP、截短回放、遗漏引脚、放宽时钟、篡改路径和关闭严格判定。
+## 单独保留一次实现
+
+用已验证的种子 41 内部位置，可单独复现任一固定组样本。以下两条使用种子 71，分别得到 +98、+375 ps。输出目录须为新目录。先核对所用模型和工具，重新编译、逐拍回放、严格布局布线，按归档核对全部报告、ASC 和打包网表，再回放两种语言模式。全部相符才写顶层 `verified.json`。
+
+```sh
+python3 -m experiments.stage53place.export --op umul --seed 71 --out target/soft-u
+python3 -m experiments.stage53place.export --op smul --seed 71 --out target/soft-s
+```
+
+以无符号为例，`umul-mapped/` 含原始 XDL、RTLIL 和技术映射结果。`umul-fixed-71/` 含实际 `routed.json`、`routed.v`、`report.json` 和 `test.asc`。自动分配的引脚仅用于数字实验，勿直接烧录。
