@@ -1,0 +1,11 @@
+import std.numeric as Q
+
+module WidthAudit[W: pos = 9](
+    in data_in: uint[W],
+    out raw: uint[8], out limited: uint[8], out exceeded: bit
+) {
+    inst narrow = Q.XNarrow[W = W, N = 8](data_in = data_in)
+    drive raw = narrow.low_bits
+    drive limited = narrow.saturated
+    drive exceeded = narrow.clipped
+}
