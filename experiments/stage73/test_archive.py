@@ -80,3 +80,20 @@ class Check(unittest.TestCase):
             self.assertIsNone(older["trace"]["coordinates"][lang]["bound"])
             self.assertEqual(newer["trace"]["coordinates"][lang],
                              dict(logical=26, bound=18, physical=8))
+
+    def test_release_candidate_reconstructs_exact_report(self):
+        # The only fields that changed in the final run were binary identity
+        # and replay elapsed time. Reconstruct the original canonical bytes.
+        delta = json.loads((HERE/"rc1.json").read_text())
+        self.assertEqual(sha256((HERE/"results.json").read_bytes()).hexdigest(),
+                         delta["original_sha256"])
+        programs = {key: row["compiler"] for key, row in delta["packages"].items()}
+        self.assertEqual(programs["baseline"], self.report["programs"]["baseline"])
+        self.assertEqual(delta["packages"]["candidate"]["version"], "1.0.0-rc.1")
+        self.assertEqual(set(delta["replay_ns"]), set(TOP))
+        for times in delta["replay_ns"].values():
+            self.assertEqual(set(times), {"baseline", "candidate"})
+            self.assertTrue(all(t > 0 for t in times.values()))
+        report = dict(self.report, programs=programs, replay_ns=delta["replay_ns"])
+        raw = (json.dumps(report, sort_keys=True, indent=2)+"\n").encode()
+        self.assertEqual(sha256(raw).hexdigest(), delta["report_sha256"])

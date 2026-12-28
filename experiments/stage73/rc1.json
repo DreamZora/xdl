@@ -1,0 +1,36 @@
+{
+  "original_sha256": "985bc8854fdecf03c5fd66a385151b1cbaaf6f2943b44f12f2900951e4939afe",
+  "packages": {
+    "baseline": {
+      "commit": "508d14f1f0411e7ba4eda838d2d4b9884f62a10586a9c2a0792fd8484342d937",
+      "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+      "sha256": "9ac621d53679a5b001895cfde014990b5823346fcbf04bfcc8071e16a6d562f1",
+      "version": "0.6.0"
+    },
+    "candidate": {
+      "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+      "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+      "sha256": "f6b23ced0a4b92ebcce795ae4a98530486a2e3d0b1d59f021c083339f1322b42",
+      "version": "1.0.0-rc.1"
+    }
+  },
+  "replay_ns": {
+    "A": {
+      "baseline": 8976098865,
+      "candidate": 9652267263
+    },
+    "B": {
+      "baseline": 5238286093,
+      "candidate": 5215533612
+    },
+    "C": {
+      "baseline": 8419601546,
+      "candidate": 8413522014
+    },
+    "D": {
+      "baseline": 4488856247,
+      "candidate": 3850665432
+    }
+  },
+  "report_sha256": "c13b5748c068dd4e1af25b92975ca264a4b59584a75be9a0bb0b130e62f83ef3"
+}
