@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-**当前可从源码试用，已完成至第 68 阶段。** [第 69～77 阶段路线图](docs/roadmap.md#第-69-至-77-阶段)先处理时序端点与部分写入，再按[交付验收单](docs/release-checklist.md)准备 Linux x86-64 工程预览。静态包自检已通过，旧跨构建验收器仍会拒绝当前默认特性，见 [F45](docs/language-feedback.md#f45-试用包验收器误拒当前默认特性)。
+**当前本地候选为 [1.0.0-rc.1](docs/stage-77.md)，平台为 Linux x86-64。** [从源码开始](#rust-快速开始)或[独立打包](experiments/stage77/README.md)。使用 [0.6.0 工程预览](docs/stage-72.md)的项目先看[升级与回退](docs/stage-76.md)。[支持范围](docs/stage-71.md#支持表)、[标准库兼容范围](docs/stage-75.md)和[路线图](docs/roadmap.md#第-69-至-77-阶段)分别说明可依赖的行为和已知限制。
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
@@ -143,7 +143,7 @@ EOF
 
 [目标包](docs/stage-9a.md)、[可换原语](docs/stage-9b.md)、[三工艺角 STA](docs/stage-10.md)和 [iCE40 UART 布线](docs/stage-11.md)提供独立的工程入口。各例标明已核实时钟、覆盖缺项和物理验证范围。
 
-[语言反馈清单](docs/language-feedback.md)跟踪 F01～F45，按[复核分工](docs/feedback-results.md#第-69-至-77-阶段的复核分工)查看各项后续决定。[F15～F20](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。[F21～F24](docs/feedback-results.md)记录测试台名称、在途重启、外部工具故障和长轨迹内存。按[九类电路与四轮验证](docs/circuit-validation.md)检验普适性，[N3 复核](docs/language-feedback.md#n3-的复核结果)记录数值边界、银行复制、停顿和跨帧漏检。[第三轮](docs/stage-round3.md)保留独立迁移的失败与反例。[第四轮](docs/stage-round4.md)已完成 12 份 AI 首稿，独立真人评审暂不考虑。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
+[语言反馈清单](docs/language-feedback.md)跟踪 F01～F46，按[逐项复核](docs/feedback-rc1.md)查看各项决定。[F15～F20](docs/language-feedback.md#补充反馈的验证边界)覆盖常量和局部类型、范围分析、关键字、硬件资源变化、逐位已知性及弹性组件。[F21～F24](docs/feedback-results.md)记录测试台名称、在途重启、外部工具故障和长轨迹内存。按[九类电路与四轮验证](docs/circuit-validation.md)检验普适性，[N3 复核](docs/language-feedback.md#n3-的复核结果)记录数值边界、银行复制、停顿和跨帧漏检。[第三轮](docs/stage-round3.md)保留独立迁移的失败与反例。[第四轮](docs/stage-round4.md)已完成 12 份 AI 首稿，独立真人评审暂不考虑。[标准库计划](docs/stdlib-plan.md)列出可复用组件和收录条件。具体协议、算法和设备行为留在领域库、工程或目标包。
 
 - [RV32I 与总线](docs/rv32-plan.md)用 PicoRV32 和 Sail 对照。[Core32](examples/rv32/Core32.xdl) 已验证 38 种正常提交指令和 ECALL、EBREAK 两种外部停止行为，可[复测汇编、裸机 C 和随机程序](experiments/rv32/isa/README.md)。[XDL-SoC 计划](docs/rv32-plan.md#分步交付)覆盖机器态、外设、AHB-Lite 换总线、流水、AXI4 DMA、缓存和板级验证。
 - [CoreAxi](examples/axi_lite/CoreAxi.xdl) 用 AXI4-Lite 访问行为 RAM 和 MMIO。另可通过[九拍示例](experiments/axi_lite/README.md#从仓库根复测)观察 XDL 桥与从设备直连后的读清零与响应阻塞。
