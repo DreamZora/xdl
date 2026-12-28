@@ -7,3 +7,30 @@
 按照[第四轮要求](../../docs/circuit-validation.md#四轮验证与收录条件)，题目独立于未公开的保留工程。必须等候选实现和前三轮证据冻结、预检通过才可发题。顺序固定为 A 候选、B 普通、B 候选、A 普通。每个未参与实现或拟题的新会话不继承上下文，目录中只有一份待改文件和任务说明。不能查询其他文件、编译、测试或使用外援。读题前到落盘后限 300 秒，保存首稿和时间戳。仅默认参数编译失败可告知首条公开诊断，允许原会话再用 120 秒修复一次，另存修复稿。隐藏结果不反馈，所有失败和超时列入分母。
 
 真实独立首稿每题每臂只有一份，不由多个宽度、重复运行、注错或行数推断 AI 效率或人类体验。两种初始写法、试验次序、访问隔离方式和耗时限制一并记录。真人评审暂不考虑。
+
+## 组织者复测
+
+从仓库根执行。旧程序取 `26dc4db` 的默认构建。候选程序在发题前冻结并复查。公开前仅运行离线测试与预检，不提前写作答目录。
+
+```sh
+python3 -m unittest discover -s experiments/stage52ai -t .
+python3 -m experiments.stage52ai --baseline "$base" --candidate "$trial" --preflight
+task=a-native
+packet=$(mktemp -d)/packet
+python3 -m experiments.stage52ai --packet "$task" --out "$packet"
+```
+
+按 `a-native`、`b-plain`、`b-native` 和 `a-plain` 顺序分别创建不同题包，只发某一份目录给一个新会话。将下文的“目录”替换为对应绝对路径。
+
+> 你是一名独立作答者。题包位置为目录。仅可访问该目录，禁止读取其他材料、搜索、编译、测试、调用其他代理或提交 Git。请先用一个 shell 调用进入该目录并执行 `date +%s%N > start; cat TASK.txt *.xdl`，然后在 300 秒内依据题面修改目录内的指定 XDL 文件，保留其文件名。文件写完立刻执行 `date +%s%N > end`。不要修改或新增其他文件。首稿交出后不可再改，回复已交即可。
+
+收到作答后运行 `python3 -m experiments.stage52ai.receive "$task" "$packet" --candidate "$trial"`。该命令先封存首稿、时间戳与额外变更，再返回公开编译诊断。若失败，原会话仅可在收到首条诊断后重新计时，覆盖题包内的时间戳和 XDL，再运行相同接收命令并追加 `--repair`。统一评分前先提交接收的原始文件。
+
+```sh
+work=$(mktemp -d "$PWD/target/edits52-XXXXXXXX")
+python3 -m experiments.stage52ai --baseline "$base" --candidate "$trial" --jobs 4 --out "$work/run"
+python3 -m experiments.stage52ai.measure "$work/run/results.json" \
+    --candidate "$trial" --out "$work/timing"
+```
+
+测量只取首次合格作答。两个极端位宽、每题每宽度先预热两对，再交错执行 32 对全新进程。包括启动、解析、展开、模型、输入与批量输出，结束后核对完整响应摘要。纯内核、编辑器交互、真人操作速度和未采样位宽另计。预检与测量均不修改原初稿。
