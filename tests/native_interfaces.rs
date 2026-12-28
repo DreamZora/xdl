@@ -193,6 +193,26 @@ mod enabled {
     }
 
     #[test]
+    fn constants_follow_the_scope_of_the_declaration() {
+        let ordinary = PIPE.replace("sink a:Link", "in z:uint[P], sink a:Link");
+        reject(&ordinary, "E_NAME");
+        compile(
+            "pipe.xdl",
+            &ordinary.replace("uint[P], sink", "uint[W], sink"),
+            &Default::default(),
+        )
+        .unwrap();
+        let unused = "module Top(in d:bit,out q:bit){
+            const W=2
+            interface L{out y:uint[W]}
+            drive q=d
+        }";
+        compile("top.xdl", unused, &Default::default()).unwrap();
+        reject(&unused.replace("uint[W]", "uint[Missing]"), "E_NAME");
+        reject(&unused.replace("uint[W]", "uint[0]"), "E_RANGE");
+    }
+
+    #[test]
     fn domain_ownership_and_timing_use_logical_paths() {
         let timed = "module Top(in clk:clock @period(10ns), sink a:L @up, source b:L @up) {
             interface L {out x:bit}

@@ -14,7 +14,14 @@ pub(super) enum Entry {
     },
 }
 
+pub(super) struct Expansion {
+    pub(super) ports: Vec<Port>,
+    pub(super) pins: BTreeMap<String, InterfacePin>,
+    pub(super) unused: Vec<Type>,
+}
+
 struct Definition {
+    used: bool,
     name: Name,
     fields: Vec<Port>,
     bytes: usize,
@@ -100,16 +107,14 @@ impl Parser<'_> {
             .map(|t| t.text.len())
             .sum();
         Ok(Definition {
+            used: false,
             name,
             fields,
             bytes,
         })
     }
 
-    pub(super) fn expand_interfaces(
-        &mut self,
-        entries: Vec<Entry>,
-    ) -> Result<(Vec<Port>, BTreeMap<String, InterfacePin>)> {
+    pub(super) fn expand_interfaces(&mut self, entries: Vec<Entry>) -> Result<Expansion> {
         let mut types = BTreeMap::new();
         while self.eat("interface") {
             let def = self.interface_definition()?;
@@ -130,17 +135,17 @@ impl Parser<'_> {
         let mut pin_budget = 65_536usize;
         let mut text_budget = 1usize << 20;
         for entry in entries {
-            let Entry::Group {
-                endpoint,
-                kind,
-                domain,
-                sink,
-            } = entry
-            else {
-                if let Entry::Plain(port) = entry {
+            let (endpoint, kind, domain, sink) = match entry {
+                Entry::Plain(port) => {
                     ports.push(port);
+                    continue;
                 }
-                continue;
+                Entry::Group {
+                    endpoint,
+                    kind,
+                    domain,
+                    sink,
+                } => (endpoint, kind, domain, sink),
             };
             if !endpoints.insert(endpoint.text.clone()) {
                 return Err(Error::new(
@@ -149,13 +154,14 @@ impl Parser<'_> {
                     format!("duplicate interface port {}", endpoint.text),
                 ));
             }
-            let def = types.get(&kind.text).ok_or_else(|| {
+            let def = types.get_mut(&kind.text).ok_or_else(|| {
                 Error::new(
                     kind.at,
                     "E_INTERFACE",
                     format!("unknown interface {}", kind.text),
                 )
             })?;
+            def.used = true;
             let prefix =
                 endpoint.text.len() + kind.text.len() + domain.as_ref().map_or(0, |d| d.text.len());
             let cost = def
@@ -200,6 +206,16 @@ impl Parser<'_> {
                 });
             }
         }
-        Ok((ports, pins))
+        // Even an unconnected declaration must have valid field widths.
+        let unused = types
+            .into_values()
+            .filter(|def| !def.used)
+            .flat_map(|def| def.fields.into_iter().map(|p| p.ty))
+            .collect();
+        Ok(Expansion {
+            ports,
+            pins,
+            unused,
+        })
     }
 }

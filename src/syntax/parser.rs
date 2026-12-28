@@ -169,7 +169,11 @@ impl<'a> Parser<'a> {
         #[cfg(feature = "experimental-data")]
         let data = self.data_types()?;
         #[cfg(feature = "experimental-interfaces")]
-        let (ports, interface_pins) = self.expand_interfaces(ports)?;
+        let interfaces::Expansion {
+            ports,
+            pins: interface_pins,
+            unused: unused_interface_types,
+        } = self.expand_interfaces(ports)?;
         #[cfg(feature = "experimental-functions")]
         let functions = self.functions()?;
         self.timing_declarations(&mut timing)?;
@@ -235,6 +239,8 @@ impl<'a> Parser<'a> {
             ports,
             #[cfg(feature = "experimental-interfaces")]
             interface_pins,
+            #[cfg(feature = "experimental-interfaces")]
+            unused_interface_types,
             constraints,
             constants,
             #[cfg(feature = "experimental-functions")]

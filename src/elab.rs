@@ -190,12 +190,28 @@ impl Builder {
         for constraint in &m.constraints {
             self.constraint(constraint)?;
         }
+        // Header widths see parameters only. Layout and interface fields
+        // are declared in the body and can additionally use local constants.
         #[cfg(feature = "experimental-interfaces")]
-        let grouped = !m.interface_pins.is_empty();
+        let groups = !m.interface_pins.is_empty();
         #[cfg(not(feature = "experimental-interfaces"))]
-        let grouped = false;
+        let groups = false;
+        #[cfg(feature = "experimental-data")]
+        let groups = groups || !m.data.is_empty();
+        let grouped = groups && !m.constants.is_empty();
+        let mut header_types = BTreeMap::new();
         if grouped {
-            // Local interface declarations follow const declarations.
+            for p in &m.ports {
+                #[cfg(feature = "experimental-interfaces")]
+                if m.interface_pins.contains_key(&p.name.text) {
+                    continue;
+                }
+                #[cfg(feature = "experimental-data")]
+                if matches!(p.ty, syntax::Type::Named(_)) {
+                    continue;
+                }
+                header_types.insert(&p.name.text, self.ty(&p.ty)?);
+            }
             self.local_constants(m)?;
         }
         #[cfg(feature = "experimental-data")]
@@ -215,7 +231,11 @@ impl Builder {
             }
             #[cfg(feature = "experimental-data")]
             self.tag(&port.name, &port.ty)?;
-            let ty = self.ty(&port.ty)?;
+            let ty = match header_types.get(&port.name.text) {
+                Some(&ty) => ty,
+                None => self.ty(&port.ty)?,
+            };
+
             if let Some(owner) = port.domain.as_ref().filter(|_| !m.named) {
                 return Err(Error::new(
                     owner.at,
@@ -241,6 +261,10 @@ impl Builder {
         }
         #[cfg(feature = "experimental-functions")]
         self.check_functions(&m.functions)?;
+        #[cfg(feature = "experimental-interfaces")]
+        for ty in &m.unused_interface_types {
+            self.ty(ty)?;
+        }
         self.clocks(m)
     }
 
