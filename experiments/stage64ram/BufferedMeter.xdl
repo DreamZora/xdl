@@ -1,0 +1,42 @@
+// Flush both domains together. A transfer always uses the previous queue state.
+module BufferedMeter(
+    in tx_clk: clock, in rx_clk: clock, in tx_rst: reset, in rx_rst: reset,
+    in offer: bit @tx, in take: bit @rx,
+    in sample: uint[16] @rx, in read_en: bit @rx, in address: uint[8] @rx,
+    out observed: uint[16] @rx, out cursor: uint[8] @rx,
+    out ready: bit @tx, out pending: bit @rx,
+    out sent: uint[3] @tx, out received: uint[3] @rx, out queued: uint[2] @tx
+) {
+    domain tx = rising(tx_clk) reset sync high(tx_rst)
+    domain rx = rising(rx_clk) reset sync high(rx_rst)
+    sync tx {
+        reg accepted: uint[3] = 0
+        inst queue = EventQueue(
+            clk = tx_clk, rst = tx_rst,
+            offer = offer, consume = link.ready
+        )
+        inst link = Toggle(
+            tx_clk = tx_clk, rx_clk = rx_clk, tx_rst = tx_rst, rx_rst = rx_rst,
+            offer = queue.valid, take = take
+        )
+        next accepted = (offer & queue.ready) ? accepted +% 1 : accepted
+        drive ready = queue.ready
+        drive queued = queue.used
+        drive sent = accepted
+    }
+    sync rx {
+        reg delivered: uint[3] = 0
+        // Only the notification crosses domains. Capture data local to rx.
+        reg head: uint[8] = 255
+        ram history: uint[16] depth 256
+        port value = read_old(history, address, read_en)
+        let commit = take & link.pending
+        write history(head, sample, commit)
+        next head = commit ? head +% 1 : head
+        next delivered = commit ? delivered +% 1 : delivered
+        drive observed = value
+        drive cursor = head
+        drive pending = link.pending
+        drive received = delivered
+    }
+}
