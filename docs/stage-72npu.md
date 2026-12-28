@@ -1,4 +1,4 @@
-# 72 计算阵列 SoC 复测
+# 72 与 77 计算阵列 SoC 复测
 
 [验收范围和固定输入](../experiments/stage72npu/README.md)沿用 [N4b](stage-n4b.md) 的单时钟 `ConvDmaSoc`，同步高复位、两个 2 KiB 槽共享单口 RAM，DMA 同时最多一个突发。本次重建固件并实跑解释器和四份综合前的 SystemVerilog。原生整机与[重复系统上限和切回](../experiments/stage72scale/)分开统计。
 
@@ -7,6 +7,7 @@
 | 记录 | 交付物源码修订 | 解包后 xdl 的 SHA-256 |
 | --- | --- | --- |
 | [72 工程预览](../experiments/stage72npu/preview.json) | `508d14f1f0411e7ba4eda838d2d4b9884f62a10586a9c2a0792fd8484342d937` | `5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616` |
+| [77 1.0.0-rc.1](../experiments/stage72npu/rc.json) | `ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007` | `3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a` |
 
 在 Linux x86-64 验证静态程序。记录中的 `runner_revision` 是运行外部验收脚本的仓库修订。脚本、固件、工具、工程清单、激励和输出分别留摘要。按表中对应行设置 `sha`，`exe` 指向同一解包程序，`out` 为新目录。本机用 Python 3.14.4、LLVM 21.1.8、GNU time、readelf 与 Icarus 12。
 
@@ -18,6 +19,8 @@ python3 -m experiments.stage72npu --compiler "$exe" --static --sha256 "$sha" --o
 加 `--quick` 只测固定 ROM 的轮询。全量先执行这个短测，再独立重建四份 ROM。查 `results.json` 看结果，`board.json` 有逐项故障首差，`cache.json` 和 `recovery.json` 有交接和复位细节。各子命令与日志留在输出目录，`projects/<固件>/` 保留重建工程、镜像、逐拍输入、导出 RTL、测试平台和外部仿真记录。
 
 ## 整机与故障
+
+两份程序分别通过全量复测。第 77 阶段用候选源码副本中的脚本重建。[离线对照](../experiments/stage72npu/test_archive.py)核对两份归档，四份固件、IR、综合前 SV、参考激励和回放摘要相同，缓存交接、复位、编辑时的首差与切回结果一致。下列数量按单个候选统计。
 
 | 固件 | 执行拍 | 退休指令 | 中断 / 返回 | 竞争时 CPU / DMA 获准 | 各次任务最后物理写 / B 握手 |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -39,6 +42,7 @@ python3 -m experiments.stage72npu --compiler "$exe" --static --sha256 "$sha" --o
 | 程序 | 冷导出 SV 毫秒 / 峰值 KiB | 常驻等价编辑 / 修复 / 切回毫秒 | 批量拍每秒 / 峰值 KiB |
 | --- | ---: | ---: | ---: |
 | 72 | 46.31 / 8,228 | 37.95 / 48.51 / 40.75 | 3,835.53 / 8,996 |
+| 77 | 77.54 / 8,244 | 214.31 / 97.60 / 172.69 | 1,727.02 / 9,012 |
 
 冷导出和批量使用新进程，包含启动、编译和读取标准输出。批量大小 256，重放含扫描的 10,469 拍，逐拍比对在计时外，峰值取 GNU time。常驻 V1 计时从写入顶层到拿到完整 SV 和 96 拍已检查结果，另用新进程核对。改坏读译码时在第 64 拍沿后 `cfg_arvalid` 报 `E_MISMATCH`，修复后与干净结果一致，切回后恢复初始 SV。
 
