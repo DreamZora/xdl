@@ -1,0 +1,490 @@
+//! Check an explicit physical binding against an elaborated leaf and its RTL map.
+//! This never runs a model, and cannot infer its behavior from pin names.
+use serde_json::{json, Map, Value};
+use std::collections::{BTreeMap, BTreeSet};
+
+fn text<'a>(row: &'a Value, key: &str) -> Result<&'a str, String> {
+    row[key]
+        .as_str()
+        .ok_or_else(|| format!("E_CONTRACT: missing {key}"))
+}
+
+fn table<'a>(row: &'a Value, key: &str) -> Result<&'a Map<String, Value>, String> {
+    row[key]
+        .as_object()
+        .ok_or_else(|| format!("E_CONTRACT: missing {key} table"))
+}
+
+fn node<'a>(block: &'a Value, id: &Value) -> Result<&'a Value, String> {
+    id.as_u64()
+        .and_then(|i| usize::try_from(i).ok())
+        .and_then(|i| block["nodes"].get(i))
+        .ok_or_else(|| format!("E_CONTRACT: invalid IR node {id}"))
+}
+
+// Follow wires as well as expression arguments. Shared subexpressions and
+// repeated references each contribute once to the output's dependency set.
+fn dependencies<'a>(block: &'a Value, drive: &'a Value) -> Result<BTreeSet<&'a str>, String> {
+    let mut inputs = BTreeSet::new();
+    let mut seen = BTreeSet::new();
+    let mut todo = vec![drive];
+    while let Some(index) = todo.pop() {
+        if !seen.insert(index.as_u64()) {
+            continue;
+        }
+        let term = node(block, index)?;
+        if term["op"] == "ref" {
+            let name = text(term, "signal")?;
+            let signal = &block["signals"][name];
+            if signal["role"] == "wire" {
+                todo.push(&signal["bind"]);
+            } else {
+                inputs.insert(name);
+            }
+        }
+        todo.extend(
+            term["args"]
+                .as_array()
+                .ok_or("E_CONTRACT: missing IR arguments")?,
+        );
+    }
+    Ok(inputs)
+}
+
+fn register(block: &Value, binding: &Value, states: &[&str]) -> Result<(), String> {
+    let b = &binding["behavior"];
+    let data = text(b, "data")?;
+    let width = &binding["inputs"][data];
+    let [name] = states else {
+        return Err("E_CONTRACT: expected one register".into());
+    };
+    let stored = &block["signals"][name];
+    if binding["state_bits"] != *width || binding["latency"] != 1 || stored["width"] != *width {
+        return Err(format!(
+            "E_CONTRACT: expected {width} state bits and latency 1"
+        ));
+    }
+    let domains = table(block, "domains")?;
+    let domain = domains
+        .get(text(stored, "domain")?)
+        .filter(|_| domains.len() == 1)
+        .ok_or("E_CONTRACT: expected a single register domain")?;
+    if domain["clock"] != b["clock"] || domain["edge"] != b["edge"] {
+        return Err(format!(
+            "E_CONTRACT: clock or edge mismatch, IR uses {} {}",
+            domain["clock"], domain["edge"]
+        ));
+    }
+    let reset = json!({"mode":"sync", "signal":b["reset"], "active_high":b["polarity"] == "high",
+                       "priority":"before_update", "release_stages":0});
+    if domain["reset"] != reset {
+        return Err(
+            "E_CONTRACT: expected synchronous reset with declared polarity and reset priority"
+                .into(),
+        );
+    }
+    // A zero here is a valid node index, not an absent reset.
+    let init = node(
+        block,
+        stored
+            .get("reset_value")
+            .ok_or("E_CONTRACT: missing reset value")?,
+    )?;
+    if init["op"] != "const" || init["value"] != b["reset_value"] {
+        return Err("E_CONTRACT: wrong reset value".into());
+    }
+
+    let matches_ref = |id: &Value, expected: &str| -> Result<bool, String> {
+        let term = node(block, id)?;
+        Ok(term["op"] == "ref" && term["signal"] == expected)
+    };
+    let output = &block["signals"][text(b, "output")?];
+    if !matches_ref(&output["drive"], name)? {
+        return Err("E_CONTRACT: output must be the register value".into());
+    }
+    if b.get("enable").is_some() {
+        let update = node(block, &stored["next"])?;
+        let args = &update["args"];
+        if update["op"] != "mux"
+            || !args.as_array().is_some_and(|a| a.len() == 3)
+            || !matches_ref(&args[0], text(b, "enable")?)?
+            || !matches_ref(&args[1], data)?
+            || !matches_ref(&args[2], name)?
+        {
+            return Err(
+                "E_CONTRACT: expected active-high enable, new data and old-state hold".into(),
+            );
+        }
+    } else if !matches_ref(&stored["next"], data)? {
+        return Err("E_CONTRACT: expected unconditional data update".into());
+    }
+    Ok(())
+}
+
+pub(super) fn contract(
+    block: &Value,
+    mapping: &Value,
+    binding: &Value,
+    lang: &str,
+) -> Result<Value, String> {
+    if block["format"] != "xdl-ir-v1"
+        || ["source", "module", "parameters", "at"]
+            .iter()
+            .any(|&k| block[k].is_null() || block[k] != mapping[k])
+    {
+        return Err("E_CONTRACT: IR and map disagree".into());
+    }
+    if ["instances", "memories", "sync_level", "latch"]
+        .iter()
+        .any(|&k| !block[k].is_null() && !block[k].as_object().is_some_and(Map::is_empty))
+        || !table(mapping, "instances")?.is_empty()
+    {
+        return Err("E_CONTRACT: expected a leaf without storage macros or latches".into());
+    }
+
+    let behavior = &binding["behavior"];
+    let mut ports = Map::new();
+    let mut states = Vec::new();
+    let inputs = table(binding, "inputs")?;
+    let outputs = table(binding, "outputs")?;
+    for (name, signal) in table(block, "signals")? {
+        let direction = text(signal, "role")?;
+        let expected = match direction {
+            "input" => inputs,
+            "output" => outputs,
+            "register" => {
+                states.push(name.as_str());
+                continue;
+            }
+            "wire" => continue,
+            _ => {
+                return Err(format!(
+                    "E_CONTRACT: {name}: unsupported signal role {direction}"
+                ))
+            }
+        };
+        let width = signal["width"]
+            .as_u64()
+            .filter(|&w| w > 0)
+            .ok_or_else(|| format!("E_CONTRACT: {name}: invalid IR width"))?;
+        if expected.get(name).and_then(Value::as_u64) != Some(width) {
+            return Err(format!(
+                "E_CONTRACT: {name}: IR requires {width}-bit {direction}"
+            ));
+        }
+        let pin = &mapping["signals"][name];
+        if signal["bits"] != json!({"low":0, "high":width-1})
+            || pin["lsb"] != 0
+            || pin["msb"] != width - 1
+        {
+            return Err(format!("E_CONTRACT: {name}: unexpected bit order"));
+        }
+        let role = if behavior["clock"] == name.as_str() {
+            "clock"
+        } else if behavior["reset"] == name.as_str() {
+            "reset"
+        } else {
+            "data"
+        };
+        if signal["port_role"] != role || pin["usage"] != role || pin["role"] != direction {
+            return Err(format!("E_CONTRACT: {name}: expected {role} {direction}"));
+        }
+        let rtl = text(&pin[lang], "name")?;
+        if rtl == "physical" {
+            return Err("E_CONTRACT: reserved physical instance name conflicts with a port".into());
+        }
+        ports.insert(name.clone(), Value::from(rtl));
+    }
+    if ports.len() != inputs.len() + outputs.len() {
+        return Err("E_CONTRACT: binding declares ports missing from IR".into());
+    }
+    match text(behavior, "kind")? {
+        "register" => register(block, binding, &states)?,
+        "combinational" => {
+            if !table(block, "domains")?.is_empty()
+                || !states.is_empty()
+                || binding["state_bits"] != 0
+                || binding["latency"] != 0
+            {
+                return Err("E_CONTRACT: combinational leaf requires zero state bits, zero latency and no clock".into());
+            }
+            for name in outputs.keys() {
+                let expected = behavior["dependencies"][name]
+                    .as_array()
+                    .ok_or_else(|| format!("E_CONTRACT: missing dependencies for {name}"))?;
+                let actual = dependencies(block, &block["signals"][name]["drive"])?;
+                if expected.len() != actual.len()
+                    || expected
+                        .iter()
+                        .any(|d| !d.as_str().is_some_and(|n| actual.contains(n)))
+                {
+                    return Err(format!(
+                        "E_CONTRACT: {name}: IR dependencies are {actual:?}"
+                    ));
+                }
+            }
+        }
+        _ => return Err("E_CONTRACT: unsupported behavior".into()),
+    }
+    Ok(Value::Object(ports))
+}
+
+// A shared definition may have thousands of distinct callers. Resolve timing
+// records once for the whole design and keep duplicates visible to the checker.
+pub(super) fn clocks(mapping: &Value) -> BTreeMap<&str, Vec<&Value>> {
+    let mut by_instance = BTreeMap::<&str, Vec<&Value>>::new();
+    if let Some(entries) = mapping["timing"]["clock_bindings"].as_array() {
+        for event in entries {
+            if let Some(path) = event["instance"].as_str() {
+                by_instance.entry(path).or_default().push(event);
+            }
+        }
+    }
+    by_instance
+}
+
+pub(super) fn instance(
+    path: &str,
+    definition: &str,
+    mapping: &Value,
+    binding: &Value,
+    lang: &str,
+    clocks: &BTreeMap<&str, Vec<&Value>>,
+) -> Result<Value, String> {
+    let (root, rest) = path
+        .split_once('.')
+        .ok_or("E_CONTRACT: root is not a library instance")?;
+    let mut current = root.to_owned();
+    let paths = &mapping["paths"];
+    let defs = &mapping["definitions"];
+    let mut parent = &defs[text(paths, root)?];
+    let mut rtl = vec![text(&parent[lang], "name")?];
+    let mut chain = Vec::new();
+    for name in rest.split('.') {
+        let call = &parent["instances"][name];
+        current.push('.');
+        current.push_str(name);
+        if text(call, "definition")? != text(paths, &current)? {
+            return Err(format!("E_CONTRACT: {current}: inconsistent instance"));
+        }
+        rtl.push(text(&call[lang], "name")?);
+        chain.push((parent, call));
+        parent = &defs[text(call, "definition")?];
+    }
+    if paths[path] != definition {
+        return Err(format!("E_CONTRACT: {path}: inconsistent definition"));
+    }
+    rtl.push("physical");
+    let (caller, call) = *chain.last().ok_or("E_CONTRACT: empty instance path")?;
+    let pins = table(call, "pins")?;
+    for (role, key) in [("input", "inputs"), ("output", "outputs")] {
+        let expected = table(binding, key)?;
+        if pins.values().filter(|p| p["direction"] == role).count() != expected.len()
+            || expected
+                .keys()
+                .any(|k| call["pins"][k]["direction"] != role)
+        {
+            return Err(format!("E_CONTRACT: {path}: missing {role} connections"));
+        }
+    }
+
+    // The timing report lists constrained clocks only. Trace actual input pins
+    // independently so that missing constraints never erase the clock source.
+    let events = clocks.get(path).map_or(&[][..], Vec::as_slice);
+    let trace = if let Some(port) = binding["behavior"]["clock"].as_str() {
+        let mut net = port;
+        for (ancestor, link) in chain.iter().rev() {
+            let pin = &link["pins"][net];
+            let reference = pin["references"]
+                .as_array()
+                .filter(|refs| refs.len() == 1)
+                .and_then(|refs| refs[0].as_str());
+            net = reference
+                .filter(|&n| {
+                    pin["direction"] == "input" && ancestor["signals"][n]["usage"] == "clock"
+                })
+                .ok_or_else(|| {
+                    format!("E_CONTRACT: {path}: expected direct clock connection to {net}")
+                })?;
+        }
+        match events {
+            [event]
+                if event["port"] == port
+                    && event["definition"] == definition
+                    && event["root_port"] == net =>
+            {
+                (*event).clone()
+            }
+            [] if mapping["timing"]["unconstrained_clocks"]
+                .as_array()
+                .is_some_and(|nets| nets.iter().any(|n| n == net)) =>
+            {
+                json!({"instance":path, "definition":definition, "port":port, "root_port":net,
+                        "status":"unconstrained", "sources":[]})
+            }
+            [] => return Err(format!("E_CONTRACT: {path}: missing clock status")),
+            _ => {
+                return Err(format!(
+                    "E_CONTRACT: {path}: timing and clock connection disagree"
+                ))
+            }
+        }
+    } else {
+        if !events.is_empty() {
+            return Err(format!("E_CONTRACT: {path}: unexpected clock"));
+        }
+        Value::Null
+    };
+    Ok(json!({
+        "definition":definition, "physical":rtl.join("."),
+        "source":caller["source"], "call":call["source"],
+        "connections":call["pins"], "clock":trace,
+    }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use xdl::project::{Build, Project};
+
+    fn design(sources: &[(&str, &str)]) -> Build {
+        let files = sources
+            .iter()
+            .map(|&(k, code)| (k.to_owned(), code.to_owned()))
+            .collect();
+        Project::default()
+            .build(&files, sources[0].0, &Default::default())
+            .unwrap()
+    }
+
+    #[test]
+    fn check_dependencies_through_wires_and_shared_references() {
+        let build = design(&[(
+            "logic.xdl",
+            "module Pair(in a: bit, in b: bit, out x: bit, out y: bit) {
+            let mixed: bit = a ^ b
+            drive x = mixed | a
+            drive y = !b
+        }",
+        )]);
+        let mut block = xdl::dump(&build.root().design);
+        let map = build.rtl_map(true, false).unwrap();
+        let mapping = &map["definitions"]["Pair"];
+        let mut spec = json!({"inputs":{"a":1,"b":1},"outputs":{"x":1,"y":1},"latency":0,
+            "state_bits":0,"behavior":{"kind":"combinational","dependencies":{"x":["b","a"],"y":["b"]}}});
+        for lang in ["v", "sv"] {
+            let ports = contract(&block, mapping, &spec, lang).unwrap();
+            assert_eq!(ports, json!({"a":"a","b":"b","x":"x","y":"y"}));
+        }
+        spec["behavior"]["dependencies"]["y"] = json!(["a"]);
+        assert!(contract(&block, mapping, &spec, "v")
+            .unwrap_err()
+            .contains("y: IR dependencies"));
+        spec["behavior"]["dependencies"]["y"] = json!(["b"]);
+        block["signals"]["mixed"]["bind"] = json!(999999);
+        assert!(contract(&block, mapping, &spec, "v")
+            .unwrap_err()
+            .contains("invalid IR node"));
+    }
+
+    fn enabled() -> Value {
+        json!({"inputs":{"clk":1,"data":1,"enable":1,"rst":1},"outputs":{"q":1},
+          "latency":1,"state_bits":1,"behavior":{"kind":"register","data":"data","clock":"clk",
+            "output":"q","enable":"enable","edge":"rising","reset":"rst","reset_value":0,"polarity":"high"}})
+    }
+
+    const REGISTER: &str = include_str!("../../examples/stage54bind/local/SampleReg.xdl");
+
+    #[test]
+    fn check_reset_priority_edge_and_actual_mux_operands() {
+        let spec = enabled();
+        let check = |code: &str, spec: &Value| {
+            let build = design(&[("reg.xdl", code)]);
+            let map = build.rtl_map(true, false).unwrap();
+            contract(
+                &xdl::dump(&build.root().design),
+                &map["definitions"]["SampleReg"],
+                spec,
+                "v",
+            )
+        };
+        check(REGISTER, &spec).unwrap();
+        let flipped = REGISTER.replace("enable ? data : stored", "enable ? stored : data");
+        assert!(check(&flipped, &spec)
+            .unwrap_err()
+            .contains("old-state hold"));
+        for (key, value) in [
+            ("reset_value", json!(1)),
+            ("polarity", json!("low")),
+            ("edge", json!("falling")),
+        ] {
+            let mut wrong = spec.clone();
+            wrong["behavior"][key] = value;
+            assert!(check(REGISTER, &wrong).unwrap_err().contains("E_CONTRACT"));
+        }
+    }
+
+    #[test]
+    fn verify_falling_low_multibit_register_without_enable() {
+        let build = design(&[(
+            "d.xdl",
+            "module D(in ck: clock, in clear: bit, in d: uint[2], out q: uint[2]) {
+            sync falling(ck) reset low(clear) {
+                reg saved: uint[2] = 3
+                next saved = d
+                drive q = saved
+            }
+        }",
+        )]);
+        let block = xdl::dump(&build.root().design);
+        let map = build.rtl_map(false, false).unwrap();
+        let spec = json!({"inputs":{"ck":1,"clear":1,"d":2},"outputs":{"q":2},"latency":1,
+            "state_bits":2,"behavior":{"kind":"register","data":"d","clock":"ck","edge":"falling",
+             "reset":"clear","polarity":"low","reset_value":3,"output":"q"}});
+        contract(&block, &map["definitions"]["D"], &spec, "sv").unwrap();
+    }
+
+    #[test]
+    fn verify_physical_path_and_clock_trace_even_without_a_period() {
+        for period in ["", " @period(20ns)"] {
+            let top = format!(
+                "module Top(in tick: clock{period}, in rst: bit, in a: bit, out q: bit) {{
+                sync rising(tick) reset high(rst) {{
+                    inst lane = Lane(clk = tick, rst = rst, enable = a, data = a)
+                    drive q = lane.q
+                }}
+            }}"
+            );
+            let build = design(&[
+                ("top.xdl", &top),
+                (
+                    "lane.xdl",
+                    include_str!("../../examples/stage54bind/local/Lane.xdl"),
+                ),
+                ("reg.xdl", REGISTER),
+            ]);
+            let mut map = build.rtl_map(true, false).unwrap();
+            let check = |m: &Value| {
+                instance(
+                    "Top.lane.stage",
+                    "SampleReg",
+                    m,
+                    &enabled(),
+                    "sv",
+                    &clocks(m),
+                )
+            };
+            let site = check(&map).unwrap();
+            assert_eq!(site["physical"], "Top.lane.stage.physical");
+            assert_eq!(site["source"], "lane.xdl");
+            assert_eq!(site["clock"]["root_port"], "tick");
+            assert_eq!(
+                site["clock"]["status"] == "unconstrained",
+                period.is_empty()
+            );
+            map["definitions"]["Top"]["instances"]["lane"]["pins"]["clk"]["references"] =
+                json!(["a"]);
+            assert!(check(&map).unwrap_err().contains("direct clock"));
+        }
+    }
+}
