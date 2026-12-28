@@ -41,3 +41,23 @@ class CounterReport(unittest.TestCase):
                 else:
                     probe[change] -= 1
                 audit(data)
+
+
+class CrossReport(unittest.TestCase):
+    def test_swap_and_negative_controls(self):
+        from .cross import check
+        data = read(HERE / "cross.json.gz")
+        results = check(data)
+        self.assertEqual(len(results["10"]), 3)
+        for change in ("core", "identity", "swap", "order"):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                bad = copy.deepcopy(data)
+                if change == "core":
+                    bad["samples"][0]["core"] = 12
+                elif change == "identity":
+                    bad["tools"]["base-base"]["compiler"] = bad["tools"]["test-test"]["compiler"]
+                elif change == "swap":
+                    bad["tools"]["base-test"]["files"] = bad["tools"]["base-base"]["files"]
+                else:
+                    bad["samples"].reverse()
+                check(bad)
