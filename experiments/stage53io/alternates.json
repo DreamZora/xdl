@@ -1,0 +1,28 @@
+{
+  "candidate": "7ad132685c7055fa57f624a8c727eb4b8ec04ce58364bcb679d0aef62723e34b",
+  "cvc": {
+    "cvc": "x x x x 628d",
+    "errors": [
+      1052,
+      995
+    ],
+    "first": "2 S xxxxxxxxxxxxxxxx 0000000000000000",
+    "icarus": "z 0 1 1 628d",
+    "pin": [
+      "1 0 0 0",
+      "11 0 0 0",
+      "21 1 1 1",
+      "31 0 0 0",
+      "41 x x x",
+      "51 z z z",
+      "61 0 0 0"
+    ],
+    "status": "not_verified",
+    "trace": "471a5cda853b66a37203a09e58ab62403f4098e0d7de2b2f723748b63fadcf5d",
+    "unknown": 3073
+  },
+  "matches_probe": [
+    "verilog-2005",
+    "systemverilog-2012"
+  ]
+}
