@@ -1,0 +1,11 @@
+schema = 1
+name = "lab.pll"
+version = "1.0.0"
+
+[files]
+adapter = "adapter.py"
+model = "LabPll.sv"
+primitive = "primitive.toml"
+
+[tools]
+verify = "adapter"

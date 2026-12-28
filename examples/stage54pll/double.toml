@@ -1,0 +1,29 @@
+schema = 1
+device = "lab.synthetic"
+
+[source]
+file = "Slow.xdl"
+libs = []
+clock = "reference"
+inputs = { clear = "reset" }
+
+[sink]
+file = "Delay.xdl"
+libs = []
+clock = "pulse"
+inputs = { clear = "reset", d = 1 }
+probe = "valid"
+
+[[derived]]
+instance = "multiply_clock"
+relation = "multiply"
+input_hz = 40000000
+output_hz = 80000000
+multiply = 2
+phase_deg = 0
+clock_owner = "adapter"
+
+[simulation]
+reference_edges = [4, 7]
+gap_cycles = 5
+samples = ["0011", "0011111111"]

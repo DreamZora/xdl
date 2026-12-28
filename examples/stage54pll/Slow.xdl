@@ -1,0 +1,7 @@
+module Slow(in reference: clock @period(25ns), in clear: bit, out ready: bit) {
+    sync rising(reference) reset high(clear) {
+        reg seen: bit = 0
+        next seen = 1
+        drive ready = seen
+    }
+}

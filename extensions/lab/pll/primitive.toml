@@ -1,0 +1,11 @@
+device = "lab.synthetic"
+cell = "LabPll"
+source_pin = "REF"
+output_pin = "FAST"
+lock_pin = "LOCK"
+relation = "multiply"
+multiply_max = 8
+phase_deg = 0
+clock_owner = "adapter"
+lock_edges = 3
+timeout_ps = 1

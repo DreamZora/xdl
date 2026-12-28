@@ -1,0 +1,9 @@
+module Delay(in pulse: clock @period(12.5ns), in clear: bit, in d: bit, out valid: bit) {
+    sync rising(pulse) reset high(clear) {
+        reg first: bit = 0
+        reg second: bit = 0
+        next first = d
+        next second = first
+        drive valid = second
+    }
+}
