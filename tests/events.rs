@@ -176,3 +176,62 @@ fn purely_combinational_domain_does_not_create_a_release_chain() {
         );
     }
 }
+#[test]
+fn clock_only_replay_tracks_mask_changes_and_input_edits_without_edges() {
+    for width in [1, 64, 129] {
+        let d = design(&format!(
+            "module Probe(in clk:clock,in d:uint[{width}] @p,out y:uint[{width}] @p){{
+                domain p = rising(clk) reset none
+                sync p {{ reg saved:uint[{width}] next saved=d drive y=saved ^ d }}
+            }}"
+        ));
+        let mut sim = EventInterpreter::new(&d).unwrap();
+        for (input, expected) in [
+            ("00", "x"),
+            ("00", "x"),
+            ("10", "0"), // Only the unknown mask changes on the first edge.
+            ("11", "1"),
+            ("01", "1"),
+            ("01", "1"),
+            ("11", "0"),
+            ("10", "1"),
+            ("00", "1"),
+            ("10", "0"),
+        ] {
+            assert_eq!(
+                sim.event(&pins("clk d", input)).unwrap(),
+                outputs("y", expected),
+                "width {width}, input {input}"
+            );
+        }
+    }
+}
+
+#[test]
+fn repeated_clock_only_events_snapshot_all_sources_before_swapping() {
+    let d = design(
+        "module Swap(in c:clock,in rst:reset,out x:bit @p,out y:bit @p){
+            domain p = rising(c) reset sync high(rst)
+            sync p { reg a:bit=0 reg b:bit=1 next a=b next b=a drive x=a drive y=b }
+        }",
+    );
+    let mut sim = EventInterpreter::new(&d).unwrap();
+    for (input, expected) in [
+        ("01", "xx"),
+        ("11", "01"),
+        ("00", "01"),
+        ("10", "10"),
+        ("10", "10"),
+        ("00", "10"),
+        ("10", "01"),
+        ("00", "01"),
+        ("10", "10"),
+        ("01", "10"),
+        ("11", "01"),
+    ] {
+        assert_eq!(
+            sim.event(&pins("c rst", input)).unwrap(),
+            outputs("x y", expected)
+        );
+    }
+}
