@@ -1,0 +1,20 @@
+// Tentative byte and range check for a signed short PC-relative displacement.
+// pc_after and destination are already byte addresses in a 4 KiB page.
+module Relocate(
+    in clk: clock, in rst: bit, in issue: bit,
+    in pc_after: uint[12], in destination: uint[12],
+    out encoded: uint[8], out short_ok: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg field: uint[8] = 0
+        reg fits: bit = 0
+        let zero = bit_at(destination, 0) & 0
+        let delta = cat(zero, destination) -% cat(zero, pc_after)
+        let head = slice(delta, 12, 7)
+        let legal = (head == 0) | (head == 63)
+        next field = issue ? slice(delta, 7, 0) : field
+        next fits = issue ? legal : fits
+        drive encoded = field
+        drive short_ok = fits
+    }
+}
