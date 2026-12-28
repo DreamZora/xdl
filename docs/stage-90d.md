@@ -25,3 +25,21 @@
 - 第四组单独用 `tracemalloc` 跟踪打开文档后的 808 轮。第 303、505 轮可见存活分配分别为 4,316,048 和 2,336,407 字节。其中历史 `manifest.py` 第 119 行定义遍历函数的分配从 952,672 降至 66,288 字节，第 707 轮又回升到 930,392 字节。首次错误后还可见导入器的约 1.28 MB 分配。追踪器自身也分配内存，行级来源和驻留页不能直接互换。
 
 实验在隔离进程中替换方法，[候选补丁](../experiments/stage90memory/project-units.patch)把同序递归移至模块级，仍为每次调用新建结果字典，按依赖顺序后序访问并按名称去重。没有新增跨编辑缓存。这里只核对了 Capture 的行为及对象生命周期，其他工程的解析、菱形依赖、锁、编辑器回归与实际开发版两窗须独立验收。复算与六项检查见[运行方法](../experiments/stage90memory/README.md#采集与复算)。
+
+## 开发工具中的实际改动
+
+[工程遍历](../xdl_tools/project/manifest.py)已在 `91c4fac9` 移至模块级，沿用原来的依赖访问顺序和每次独立的新字典。旧归档使用 `60998739` 的实验程序。开发版工具源码摘要为 `d8922735`，RC2 编译器与随附工具均未重打包。
+
+[最小回归](../experiments/logical_project/test_unit_lifetime.py)在 CPython 中暂时禁用循环垃圾回收，用弱引用检查函数返回后工程是否仍被遍历持有。修复前该断言失败，修复后通过。另查菱形依赖只输出一次、依赖按输入顺序先于使用方、清空返回值不影响下一次调用。生产代码不修改 GC 设置。
+
+实际跑完以下七组共 78 个测试，并重新执行 [Capture](stage-90c.md) 和 [SerialPort](stage-86accept.md)。前者含跨文件修改、错误恢复和波形，后者包含 10,101 拍的三条轨迹和四格式综合前后 24 次回放。两组与原版行为和产物记录相符。后者仅允许另一个明确登记的源码摘要，原答卷、旧工具身份与结果保持不变。长期内存另按[开发版登记](../experiments/stage90active/README.md)核对。
+
+```sh
+for group in logical_project editor stage81editor stage86accept stage90debug stage90resident stage90memory
+do
+  python3 -m unittest discover -s "experiments/$group" -t . || exit 1
+done
+rc=target/p83build/one/dist/kit/xdl
+python3 -m experiments.stage90debug --compiler "$rc" --check
+python3 -m experiments.stage86accept --compiler "$rc" --check
+```
