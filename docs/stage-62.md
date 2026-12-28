@@ -57,3 +57,9 @@ for pass in first second; do
     python3 -m experiments.stage62.measure --cpu 8 --out "$work/$pass.json"
 done
 ```
+
+## 第 60 至 62 阶段联合回归
+
+在修订 `fd9d316a` 的[干净副本](../experiments/stage60/python.json)中，用默认 release（SHA-256 前缀 `83e5c88a`）运行 `python3 -m experiments.stage34 --jobs 6`。580 个模块共 2,392 项通过，无跳过。首次检查 `06d2a175` 时发现 F36、F37 的后续结果混入首批反馈编号。`12fe3387` 将它们链接回原条目，保留历史验收条件。映射工具另在 `ca7bad50` 修复新增回放选项对 `--r`、`--re` 缩写诊断的影响，仍按 `E_PROFILE` 拒绝覆盖包策略。
+
+默认与 LLVM 21 ORC 构建分别通过 473、492 项常规 Rust 测试，另各执行并通过 10 项默认忽略的测试。两版均通过 Clippy，`cargo fmt --check` 通过。复跑[扩展隔离](stage-55.md#55d-验收与复测)、[时序包](stage-57.md)、[多路流水](stage-58.md)、[外部流水](stage-59.md)和本轮三个阶段。保留早期 30 份布线中 10 份自动布局的违例。[映射回放](stage-60.md)只判定指定轨迹的数字行为，[双主钟分析](stage-61.md)单列故障场景的负裕量和未覆盖路径。
