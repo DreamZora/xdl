@@ -60,6 +60,7 @@ pub(crate) struct Expanded {
 struct Expansion<'a> {
     builder: &'a Builder,
     active: BTreeMap<String, usize>,
+    visible: BTreeSet<String>,
     used: Budget,
 }
 
@@ -78,7 +79,17 @@ impl Builder {
         {
             return Ok(None);
         }
+        // Hardware declarations are registered later by body(). Reserve
+        // their names now so a loop cannot silently capture a signal use.
+        let mut visible: BTreeSet<_> = self.names.keys().cloned().collect();
+        visible.extend(module.channels.iter().map(|c| c.name.text.clone()));
+        for block in &module.blocks {
+            visible.extend(block.regs.iter().map(|r| r.name.text.clone()));
+            visible.extend(block.memories.iter().map(|m| m.name.text.clone()));
+            visible.extend(block.levels.iter().map(|(name, _)| name.text.clone()));
+        }
         let mut generated = Expansion {
+            visible,
             builder: self,
             active: BTreeMap::new(),
             used: Budget::default(),
@@ -200,7 +211,7 @@ impl Expansion<'_> {
             if let Binding::Generate(control) = item {
                 match &**control {
                     Generate::For(index, bound, body) => {
-                        if self.builder.names.contains_key(&index.text)
+                        if self.visible.contains(&index.text)
                             || self.active.contains_key(&index.text)
                         {
                             return Err(Error::new(
@@ -222,8 +233,9 @@ impl Expansion<'_> {
                             },
                             bound.at,
                         )?;
+                        self.active.insert(index.text.clone(), 0);
                         for i in 0..count {
-                            self.active.insert(index.text.clone(), i);
+                            *self.active.get_mut(&index.text).unwrap() = i;
                             self.bindings(body, result, true).map_err(|mut e| {
                                 e.message.push_str(&format!(" at {}={i}", index.text));
                                 e
@@ -266,6 +278,13 @@ impl Expansion<'_> {
             } else if generated {
                 result.push(self.binding(item, &[])?);
             } else {
+                let name = match item {
+                    Binding::Let(name, _) | Binding::TypedLet(name, ..) => name,
+                    Binding::Instance(call) => &call.name,
+                    Binding::Read(read) => &read.name,
+                    Binding::Generate(_) => unreachable!(),
+                };
+                self.visible.insert(name.text.clone());
                 result.push(item.clone());
             }
         }
@@ -310,6 +329,7 @@ impl Expansion<'_> {
                 format!("binding shadows loop index {}", name.text),
             ));
         }
+        self.visible.insert(name.text.clone());
         if !indices.is_empty() {
             let indices = indices
                 .iter()

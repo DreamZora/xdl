@@ -129,6 +129,8 @@ mod enabled {
             ("for i in 2 {let v[0]=x}", "E_DUP"),
             ("for i in 2 {let v=x}", "E_DUP"),
             ("for x in 1 {}", "E_DUP"),
+            ("let i=x for i in 1 {let v[i]:bit=i}", "E_DUP"),
+            ("if 1==1 {let i=x} for i in 1 {}", "E_DUP"),
             ("for i in 2 {for i in 1 {}}", "E_DUP"),
             ("for i in 2 {let i=x}", "E_DUP"),
             ("for i in 1 {} let v=i", "E_NAME"),
@@ -139,6 +141,26 @@ mod enabled {
             let e = compile("P.xdl", &module(body), &Default::default()).unwrap_err();
             assert_eq!((e.code, e.at.line), (code, 2), "{body}: {e:?}");
         }
+    }
+
+    #[test]
+    fn iterations_cannot_capture_registers_or_leak_across_disjoint_loops() {
+        let src = "module R(in clk:clock, in rst:reset, out q:bit) {
+            sync rising(clk) reset high(rst) {
+                reg i:bit=0
+                for i in 1 {let step_q[i]:bit=i}
+                next i=step_q[0]
+                drive q=i
+            }
+        }";
+        let error = compile("R.xdl", src, &Default::default()).unwrap_err();
+        assert_eq!(error.code, "E_DUP", "{error:?}");
+        compile(
+            "P.xdl",
+            &module("if 0==1 {let i=x} for i in 2 {let a[i]=x} for i in 2 {let b[i]=a[i]}"),
+            &Default::default(),
+        )
+        .unwrap();
     }
 
     #[test]
