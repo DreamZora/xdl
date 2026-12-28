@@ -60,11 +60,13 @@ def samples(width):
     mask = (1 << width) - 1
     # Reset under load, fill, stall, replace, drain, idle, refill, reset a full slot.
     for index, (reset, valid, take) in enumerate((
-            (1, 1, 0), (0, 1, 0), (0, 1, 0), (0, 0, 0), (0, 1, 1), (0, 0, 1),
+            (1, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1),
             (0, 0, 0), (0, 1, 1), (1, 1, 1), (0, 1, 0), (0, 0, 1), (0, 0, 1))):
         address = index % 4
         tag = (10, 165, 255, 0)[address]
-        data = (index * 137 + 0xA55A) & mask
+        # Hold the same offered word from the first stalled edge until replacement.
+        word = 2 if 2 <= index <= 4 else index
+        data = (word * 137 + 0xA55A) & mask
         row = dict(inputs=dict(rst=reset, valid=valid, take=take, address=address, data=data))
         if index:
             row["before"] = dict(ready=int(not full or take), full=full, payload=payload, tag=tag)

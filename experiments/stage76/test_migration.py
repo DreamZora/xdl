@@ -14,6 +14,11 @@ class Contract(unittest.TestCase):
             self.assertEqual(len(rows), 12)
             first = rows[1]["inputs"]["data"]
             self.assertNotEqual(first, rows[2]["inputs"]["data"])
+            for stalled, later in zip(rows, rows[1:]):
+                if (stalled["inputs"]["valid"] and not stalled["inputs"]["rst"]
+                        and not stalled["before"]["ready"]):
+                    self.assertTrue(later["inputs"]["valid"])
+                    self.assertEqual(later["inputs"]["data"], stalled["inputs"]["data"])
             self.assertTrue(all(0 <= r["inputs"]["data"] < 1 << width for r in rows))
             self.assertEqual([r["expect"]["payload"] for r in rows[1:4]], [first] * 3)
             self.assertEqual(rows[4]["before"]["payload"], first)
