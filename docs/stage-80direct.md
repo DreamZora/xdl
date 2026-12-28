@@ -1,5 +1,7 @@
 # F54　直接修正选择器和译码器的有效位
 
+**生成目录已更新。** [修复第二个导出键](../experiments/stage80direct/catalog/README.md)后，可单独使用 `std.coding` 或 `native.coding`。下文的历史实验原样复算，旧目录不会自动更新。已有旧目录时请向另一个空路径生成。
+
 **可以显式试用单一库目录。** 保留 `import std.coding`、接口、数据和独热输出的生成方式，仅替换 `XMux` 与 `XOneHotDecode` 的 `valid` 驱动。RC2 的程序与库、现有工程锁和正式兼容范围不变。需要当前已承诺行为的工程仍用原发行目录。
 
 ## 为什么做两次实现

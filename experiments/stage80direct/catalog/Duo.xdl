@@ -1,0 +1,11 @@
+import native.coding as C
+
+module Duo(in addr: uint[2], in words: uint[6],
+           out data: uint[2], out hot: uint[3], out selected: bit, out decoded: bit) {
+    inst a = C.XMux[N = 3, W = 2](words = words, index = addr)
+    inst b = C.XOneHotDecode[N = 3](index = addr)
+    drive data = a.data_out
+    drive hot = b.one_hot
+    drive selected = a.valid
+    drive decoded = b.valid
+}

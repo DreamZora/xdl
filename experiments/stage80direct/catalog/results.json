@@ -1,0 +1,88 @@
+{
+  "after": "28b109ec6696ee320db0e0f7eed6699a5ce1e41739a288bc20a98bff385c170f",
+  "before": "2c8315f4281454a06b89a403d27c9974e9cdbb3a7e9f2fc0a5267d8ff305c25c",
+  "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "results": {
+    "native": {
+      "conflict": "stdlib/std/coding.xdl:2:31: E_LIBRARY: stdlib/std/XBinaryToGray.xdl already belongs to library native.coding (end column 50)",
+      "lock": "454a7c3c0a679d4a939c2057220e7af4a99a3072711c540ff20b05b528be7bb2",
+      "prior": "stdlib/std/XMux.xdl:33:18: E_MODULE: unknown module native$coding$$XIndexValid at Duo.a.check, supply it with --lib (end column 29)",
+      "private": {
+        "key": "native.coding",
+        "kind": "module",
+        "library": "Coding",
+        "name": "XIndexValid",
+        "public": false,
+        "sha256": "8a419e0b35930bd4c8b7a15a5154f3714d8d9d2a00c50493cc2d8889df1c64c2"
+      },
+      "stale": {
+        "changed": [
+          "imports",
+          "stdlib/std/XIndexValid.xdl",
+          "sha256"
+        ],
+        "modes": {
+          "default-cold": "E_LOCK",
+          "default-hot": "E_LOCK",
+          "locked-cold": "E_LOCK",
+          "locked-hot": "E_LOCK"
+        }
+      },
+      "trace": {
+        "checked": 256,
+        "engine": "interpreter",
+        "samples": 256,
+        "sha256": "4dd168fab2c0af95528125d32fd6df8db03a262e17d4f6c15fae77540e5ef433",
+        "status": "ok"
+      },
+      "units": [
+        "Duo",
+        "native$coding$$XIndexValid$N$3",
+        "native$coding$$XMux$N$3$W$2",
+        "native$coding$$XOneHotDecode$N$3",
+        "native$coding$$XPad64$W$2"
+      ]
+    },
+    "std": {
+      "conflict": "stdlib/std/coding.xdl:2:31: E_LIBRARY: stdlib/std/XBinaryToGray.xdl already belongs to library native.coding (end column 50)",
+      "lock": "99c3025b69dcac68909ed57dd35b2ed7e53b8b13290f25d7dbeb029ae29f4612",
+      "prior": "same IR",
+      "private": {
+        "key": "std.coding",
+        "kind": "module",
+        "library": "Coding",
+        "name": "XIndexValid",
+        "public": false,
+        "sha256": "8a419e0b35930bd4c8b7a15a5154f3714d8d9d2a00c50493cc2d8889df1c64c2"
+      },
+      "stale": {
+        "changed": [
+          "imports",
+          "stdlib/std/XIndexValid.xdl",
+          "sha256"
+        ],
+        "modes": {
+          "default-cold": "E_LOCK",
+          "default-hot": "E_LOCK",
+          "locked-cold": "E_LOCK",
+          "locked-hot": "E_LOCK"
+        }
+      },
+      "trace": {
+        "checked": 256,
+        "engine": "interpreter",
+        "samples": 256,
+        "sha256": "4dd168fab2c0af95528125d32fd6df8db03a262e17d4f6c15fae77540e5ef433",
+        "status": "ok"
+      },
+      "units": [
+        "Duo",
+        "std$coding$$XIndexValid$N$3",
+        "std$coding$$XMux$N$3$W$2",
+        "std$coding$$XOneHotDecode$N$3",
+        "std$coding$$XPad64$W$2"
+      ]
+    }
+  },
+  "source": "5d110dae35dc0dff3bc857a8ad61078d7b531a8c1241c27417e6cd316ff66514"
+}
