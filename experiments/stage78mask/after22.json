@@ -1,0 +1,1846 @@
+{
+  "cases": {
+    "GrantPair_W1/group": {
+      "clocks": {
+        "default": [
+          "clk",
+          "rising",
+          "rst",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "monitor": {
+            "cancelled_holds": 2,
+            "delivered": 135,
+            "stalls": 122
+          },
+          "status": "passed"
+        },
+        "orc": {
+          "monitor": {
+            "cancelled_holds": 2,
+            "delivered": 135,
+            "stalls": 122
+          },
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 28,
+          "depth": 7,
+          "flops": 7,
+          "ready_depth": null
+        },
+        "rtlil": {
+          "combinational": 28,
+          "depth": 7,
+          "flops": 7,
+          "ready_depth": null
+        },
+        "sv": {
+          "combinational": 28,
+          "depth": 7,
+          "flops": 7,
+          "ready_depth": null
+        },
+        "v": {
+          "combinational": 28,
+          "depth": 7,
+          "flops": 7,
+          "ready_depth": null
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 593,
+          "sha256": "96d5e7cac2461fff568ab90303c21f3e8e7160ec0839b08e98d2edbbdfc4a91c"
+        },
+        "rtlil": {
+          "lines": 581,
+          "sha256": "b568b25a141e64e61f2cf9250094989960b00700cf95279f253ec11166d0df86"
+        },
+        "sv": {
+          "lines": 97,
+          "sha256": "3e0940925d9dbce2104ed2cdaf7a3d81f0573d24def9a7d178228adb0ea0752a"
+        },
+        "v": {
+          "lines": 105,
+          "sha256": "8f8dee0aae472bb2a181688bdb367b919ec549b4942271c243e575bf2fd43620"
+        }
+      },
+      "paths": {
+        "GrantPair": "GrantPair",
+        "GrantPair.grant": "std$arb$$XRoundRobin$W$1",
+        "GrantPair.queue": "std$flow$$XCutReady$W$2"
+      },
+      "samples": 270,
+      "source_bits": 7,
+      "sources": {
+        "examples/std/GrantPair.xdl": "b8bcdbe928ab0c4e5db52be889d543db529e6bde460a19af6c57f8a8ef385dca",
+        "stdlib/std/XCutReady.xdl": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+        "stdlib/std/arb.xdl": "5ae77ab02a495063a4d9c5e959c3b9732d9713c91945442a029450a01b00e2fb",
+        "stdlib/std/flow.xdl": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "variant": "group",
+      "vectors": "1689add927ded17b916333a2a629be0d9d64bde0156c9a6a611d519922efbbc9"
+    },
+    "GrantPair_W17/group": {
+      "clocks": {
+        "default": [
+          "clk",
+          "rising",
+          "rst",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "monitor": {
+            "cancelled_holds": 2,
+            "delivered": 135,
+            "stalls": 122
+          },
+          "status": "passed"
+        },
+        "orc": {
+          "monitor": {
+            "cancelled_holds": 2,
+            "delivered": 135,
+            "stalls": 122
+          },
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 76,
+          "depth": 7,
+          "flops": 39,
+          "ready_depth": null
+        },
+        "rtlil": {
+          "combinational": 76,
+          "depth": 7,
+          "flops": 39,
+          "ready_depth": null
+        },
+        "sv": {
+          "combinational": 76,
+          "depth": 7,
+          "flops": 39,
+          "ready_depth": null
+        },
+        "v": {
+          "combinational": 76,
+          "depth": 7,
+          "flops": 39,
+          "ready_depth": null
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1537,
+          "sha256": "09c7616e0d9541f587f733b9c9aa2222f3d917ac02b049565eb3dab3c949e440"
+        },
+        "rtlil": {
+          "lines": 581,
+          "sha256": "c1a02cfd5f9742aac2c8a8ce92e33d38ff52879ac763330f0723e445b8db8a44"
+        },
+        "sv": {
+          "lines": 97,
+          "sha256": "d654cf62f2542b83db85e1d37302af8bae12d2f5261752796b37bfcde68f7ddd"
+        },
+        "v": {
+          "lines": 105,
+          "sha256": "8cf756635b240898c26eb417bd3958ddd0eca1d46b94661ae7971ffe1f1ce105"
+        }
+      },
+      "paths": {
+        "GrantPair": "GrantPair",
+        "GrantPair.grant": "std$arb$$XRoundRobin$W$17",
+        "GrantPair.queue": "std$flow$$XCutReady$W$18"
+      },
+      "samples": 270,
+      "source_bits": 39,
+      "sources": {
+        "examples/std/GrantPair.xdl": "b8bcdbe928ab0c4e5db52be889d543db529e6bde460a19af6c57f8a8ef385dca",
+        "stdlib/std/XCutReady.xdl": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+        "stdlib/std/arb.xdl": "5ae77ab02a495063a4d9c5e959c3b9732d9713c91945442a029450a01b00e2fb",
+        "stdlib/std/flow.xdl": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "variant": "group",
+      "vectors": "723aee5e3129cf9d041187e225e74c60d5dcb16db5c5e1374b6bcfa5f3a14b0b"
+    },
+    "GrantPair_W8/explicit": {
+      "clocks": {
+        "default": [
+          "clk",
+          "rising",
+          "rst",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "monitor": {
+            "cancelled_holds": 2,
+            "delivered": 135,
+            "stalls": 122
+          },
+          "status": "passed"
+        },
+        "orc": {
+          "monitor": {
+            "cancelled_holds": 2,
+            "delivered": 135,
+            "stalls": 122
+          },
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 52,
+          "depth": 6,
+          "flops": 22,
+          "ready_depth": null
+        },
+        "rtlil": {
+          "combinational": 53,
+          "depth": 7,
+          "flops": 22,
+          "ready_depth": null
+        },
+        "sv": {
+          "combinational": 53,
+          "depth": 7,
+          "flops": 22,
+          "ready_depth": null
+        },
+        "v": {
+          "combinational": 53,
+          "depth": 7,
+          "flops": 22,
+          "ready_depth": null
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1087,
+          "sha256": "39a84627927af68cd5d351fabf8821d654feec4ca64c4bc3c6f71d0facac629f"
+        },
+        "rtlil": {
+          "lines": 530,
+          "sha256": "54057721a52c08a72a18aff8c6a0033ee8821820dfe3c0b3102475cbafd5c7ae"
+        },
+        "sv": {
+          "lines": 51,
+          "sha256": "87ecb4af77377babe2edf0e322d93f8256c38cf4c24a80dc504a5f1e7d3bb7e8"
+        },
+        "v": {
+          "lines": 65,
+          "sha256": "3b6b8828621c5a898efd889419c4ffc778556f9300e39bf4bb888021b4053185"
+        }
+      },
+      "paths": {
+        "GrantPair": "GrantPair"
+      },
+      "samples": 270,
+      "source_bits": 22,
+      "sources": {
+        "experiments/stage22/ref/GrantPair.xdl": "85fbb9da1134685616769cf640bc3441d244c8a1993e07c49ccc7c867c0f5cdd"
+      },
+      "variant": "explicit",
+      "vectors": "108d819c2adc1825420d90d60d2c68f68c43a5c59f04af55d8378ea21a691491"
+    },
+    "GrantPair_W8/fault": {
+      "clocks": {
+        "default": [
+          "clk",
+          "rising",
+          "rst",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "status": "detected"
+        },
+        "orc": {
+          "status": "detected"
+        }
+      },
+      "first_difference": [
+        4,
+        "before",
+        "ready_in",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 50,
+          "depth": 8,
+          "flops": 21,
+          "ready_depth": 1
+        },
+        "rtlil": {
+          "combinational": 50,
+          "depth": 8,
+          "flops": 21,
+          "ready_depth": 1
+        },
+        "sv": {
+          "combinational": 50,
+          "depth": 8,
+          "flops": 21,
+          "ready_depth": 1
+        },
+        "v": {
+          "combinational": 50,
+          "depth": 8,
+          "flops": 21,
+          "ready_depth": 1
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1017,
+          "sha256": "3d65ada8b6086c808441d88acae5ad5dce9af894369d2672b0d349b7d10f6421"
+        },
+        "rtlil": {
+          "lines": 594,
+          "sha256": "8b8c35917239f51401c6992c5dfb74b3f6d9b8f0310ff8608cbfeae1523d9bd3"
+        },
+        "sv": {
+          "lines": 97,
+          "sha256": "cef3eee4c445c73544a9d872e817a1c04de9bbb1bce0047f47277f69b9814adf"
+        },
+        "v": {
+          "lines": 105,
+          "sha256": "b4514ae6931b4ae142d1ccac3bc96cc2006000490ecc9d1e406ea5b8389144e6"
+        }
+      },
+      "paths": {
+        "GrantPair": "GrantPair",
+        "GrantPair.grant": "std$arb$$XRoundRobin$W$8",
+        "GrantPair.queue": "std$flow$$XCutReady$W$9"
+      },
+      "samples": 270,
+      "source_bits": 21,
+      "sources": {
+        "examples/std/GrantPair.xdl": "b8bcdbe928ab0c4e5db52be889d543db529e6bde460a19af6c57f8a8ef385dca",
+        "stdlib/std/XCutReady.xdl": "0823ced105c2e39f8be8494260da018d84eeb14166732594ecc7dd2360631a1e",
+        "stdlib/std/arb.xdl": "5ae77ab02a495063a4d9c5e959c3b9732d9713c91945442a029450a01b00e2fb",
+        "stdlib/std/flow.xdl": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "variant": "fault",
+      "vectors": "108d819c2adc1825420d90d60d2c68f68c43a5c59f04af55d8378ea21a691491"
+    },
+    "GrantPair_W8/group": {
+      "clocks": {
+        "default": [
+          "clk",
+          "rising",
+          "rst",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "monitor": {
+            "cancelled_holds": 2,
+            "delivered": 135,
+            "stalls": 122
+          },
+          "status": "passed"
+        },
+        "orc": {
+          "monitor": {
+            "cancelled_holds": 2,
+            "delivered": 135,
+            "stalls": 122
+          },
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 49,
+          "depth": 7,
+          "flops": 21,
+          "ready_depth": null
+        },
+        "rtlil": {
+          "combinational": 49,
+          "depth": 7,
+          "flops": 21,
+          "ready_depth": null
+        },
+        "sv": {
+          "combinational": 49,
+          "depth": 7,
+          "flops": 21,
+          "ready_depth": null
+        },
+        "v": {
+          "combinational": 49,
+          "depth": 7,
+          "flops": 21,
+          "ready_depth": null
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1006,
+          "sha256": "358199f53a39cbf67cce443cde633d57d08ac3bb020f5a7dcf34b6f6d6e909f3"
+        },
+        "rtlil": {
+          "lines": 581,
+          "sha256": "e449e1700ea95773cd58e105fc5702124ce1939e0078c273ef805577622723b0"
+        },
+        "sv": {
+          "lines": 97,
+          "sha256": "f23e2b73e30f4953ecd32a0bb76edf171288a9d229056c33b23969944f2f76f8"
+        },
+        "v": {
+          "lines": 105,
+          "sha256": "57320ec66388db602c32a92d00b3d8b0631d5d00510cb9492e346340734024a8"
+        }
+      },
+      "paths": {
+        "GrantPair": "GrantPair",
+        "GrantPair.grant": "std$arb$$XRoundRobin$W$8",
+        "GrantPair.queue": "std$flow$$XCutReady$W$9"
+      },
+      "samples": 270,
+      "source_bits": 21,
+      "sources": {
+        "examples/std/GrantPair.xdl": "b8bcdbe928ab0c4e5db52be889d543db529e6bde460a19af6c57f8a8ef385dca",
+        "stdlib/std/XCutReady.xdl": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+        "stdlib/std/arb.xdl": "5ae77ab02a495063a4d9c5e959c3b9732d9713c91945442a029450a01b00e2fb",
+        "stdlib/std/flow.xdl": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b",
+        "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "variant": "group",
+      "vectors": "108d819c2adc1825420d90d60d2c68f68c43a5c59f04af55d8378ea21a691491"
+    },
+    "LevelMonitor/fault": {
+      "clocks": {
+        "dst": [
+          "clk_dst",
+          "falling",
+          "rst_dst_n",
+          "async_sync",
+          false,
+          2
+        ],
+        "src": [
+          "clk_src",
+          "rising",
+          "rst_src",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "status": "detected"
+        },
+        "orc": {
+          "reason": "explicit clock events",
+          "status": "E_TARGET"
+        }
+      },
+      "first_difference": [
+        6,
+        "event",
+        "held_out",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 5
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 5
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 5
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 5
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 114,
+          "sha256": "5c8e43d49ddb2533aaaf59353a6a02cfbaeb623e311266c0bc46078cbdaebe42"
+        },
+        "rtlil": {
+          "lines": 123,
+          "sha256": "a4355724358b2b2d46ee32a91710128ef8f43f7bbaa2fbf39abbde461472cab0"
+        },
+        "sv": {
+          "lines": 53,
+          "sha256": "ec010ae8520961ade21eb9707e6468e0dbcc2ebc611e8f093cd513fd5208d390"
+        },
+        "v": {
+          "lines": 53,
+          "sha256": "ec010ae8520961ade21eb9707e6468e0dbcc2ebc611e8f093cd513fd5208d390"
+        }
+      },
+      "paths": {
+        "LevelMonitor": "LevelMonitor",
+        "LevelMonitor.bridge": "std$cdc$$XLevelSync"
+      },
+      "samples": 59,
+      "source_bits": 5,
+      "sources": {
+        "examples/std/LevelMonitor.xdl": "fc2a4001648524ba866f18a0ca28608ae6110db44d9bc5c5ae208c476bfafc2c",
+        "stdlib/std/cdc.xdl": "9492a60ace1beb52e146ef66fa903944071ada4207e3fffb459baa8b14002388",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67"
+      },
+      "variant": "fault",
+      "vectors": "b8851bf16524fcb2ab35ce37bad3b263c5272158a32e1acdb5af62f128957853"
+    },
+    "LevelMonitor/group": {
+      "clocks": {
+        "dst": [
+          "clk_dst",
+          "falling",
+          "rst_dst_n",
+          "async_sync",
+          false,
+          2
+        ],
+        "src": [
+          "clk_src",
+          "rising",
+          "rst_src",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "reason": "explicit clock events",
+          "status": "E_TARGET"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 5
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 5
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 5
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 5
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 104,
+          "sha256": "a0638d2368c2d04b40919f58eaa2b61bf91a67c7a3194c8b8a0ad44a5d3d6087"
+        },
+        "rtlil": {
+          "lines": 113,
+          "sha256": "e57627a5c3b8317c818f5ef09eb0b65fa43759d23ba267e84c117987d5b7d16d"
+        },
+        "sv": {
+          "lines": 53,
+          "sha256": "f47a0255544dc11389e4edc0f2fea7278240a2b02fe81d8d3daf0510b1cf30d6"
+        },
+        "v": {
+          "lines": 53,
+          "sha256": "f47a0255544dc11389e4edc0f2fea7278240a2b02fe81d8d3daf0510b1cf30d6"
+        }
+      },
+      "paths": {
+        "LevelMonitor": "LevelMonitor",
+        "LevelMonitor.bridge": "std$cdc$$XLevelSync"
+      },
+      "samples": 59,
+      "source_bits": 5,
+      "sources": {
+        "examples/std/LevelMonitor.xdl": "3865680f65d33743f58f2637340ff89ff2f16d867a06efbbee9f800e0314e02e",
+        "stdlib/std/cdc.xdl": "9492a60ace1beb52e146ef66fa903944071ada4207e3fffb459baa8b14002388",
+        "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67"
+      },
+      "variant": "group",
+      "vectors": "b8851bf16524fcb2ab35ce37bad3b263c5272158a32e1acdb5af62f128957853"
+    },
+    "MaskedPick_W1/group": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 279,
+          "sha256": "5c8b62345dbd2e4c64952f11b5c3dd9ddf9e3f979774b67e7c09e7c7fa332451"
+        },
+        "rtlil": {
+          "lines": 279,
+          "sha256": "25d6fb9ed37b8035c093ed44b11b5f29040e7dbbfdfed58271959e9e73db65f1"
+        },
+        "sv": {
+          "lines": 44,
+          "sha256": "0fd956e78ccc6615632f562ca0f55d8ce1bf5eb0bef14fcc06a0a4efb5337edf"
+        },
+        "v": {
+          "lines": 49,
+          "sha256": "b591a770d85a2841c8c7061299ce012031dde52403bec56aa9ddcad5a486fef6"
+        }
+      },
+      "paths": {
+        "MaskedPick": "MaskedPick",
+        "MaskedPick.merged": "std$bits$$XMaskMerge$W$1",
+        "MaskedPick.pick": "std$bits$$XFirstOne$W$1"
+      },
+      "samples": 12,
+      "source_bits": 0,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf"
+      },
+      "variant": "group",
+      "vectors": "b23935eb069fa98e0f0ce33d2cf7bdfadb3d30aaa246b6bccfb2a02713b976cd"
+    },
+    "MaskedPick_W3/group": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 35,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 36,
+          "depth": 10,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 36,
+          "depth": 10,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 36,
+          "depth": 10,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 663,
+          "sha256": "606c484994eb1fe0d7db5a0fdc3291cf1248ec4a6e72dc0df319be72977c86f8"
+        },
+        "rtlil": {
+          "lines": 279,
+          "sha256": "095ac11c7e8880d0fe54b0d39d4da276344e293d8a0c9636e7af9b1bdd286f7d"
+        },
+        "sv": {
+          "lines": 44,
+          "sha256": "a4892d4d3f383de6eaf0097bf09a839ff03ed23b8aa36e78d5fb379ab4e2d20c"
+        },
+        "v": {
+          "lines": 49,
+          "sha256": "022ff1669c0807924beb2655f4afb6ecedd9c9b32560bbff2c1b1026e29794f2"
+        }
+      },
+      "paths": {
+        "MaskedPick": "MaskedPick",
+        "MaskedPick.merged": "std$bits$$XMaskMerge$W$3",
+        "MaskedPick.pick": "std$bits$$XFirstOne$W$3"
+      },
+      "samples": 516,
+      "source_bits": 0,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf"
+      },
+      "variant": "group",
+      "vectors": "843718da0e40a51746c89b6df519d24eaeff149701b8651a16a50af3ad572cbb"
+    },
+    "MaskedPick_W65/group": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 965,
+          "depth": 76,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1199,
+          "depth": 34,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1199,
+          "depth": 34,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1199,
+          "depth": 34,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 12567,
+          "sha256": "84d7f38f7297afe0439d1a7b5f80e4da480f6c77fd96d9f883fd3b69d4cac582"
+        },
+        "rtlil": {
+          "lines": 279,
+          "sha256": "abe05a83b76739904938e8feb8bc76565b686eac15c1de823ffa205cdea10cc9"
+        },
+        "sv": {
+          "lines": 44,
+          "sha256": "427558a84946523076901e0e8303d5d0ed7834b642270c8ce1bf3c774adceaf1"
+        },
+        "v": {
+          "lines": 49,
+          "sha256": "9bf64af4a75f94a2cbb42f65ab62fc9e842c108e9e9e30c6b32528b287d31dc7"
+        }
+      },
+      "paths": {
+        "MaskedPick": "MaskedPick",
+        "MaskedPick.merged": "std$bits$$XMaskMerge$W$65",
+        "MaskedPick.pick": "std$bits$$XFirstOne$W$65"
+      },
+      "samples": 260,
+      "source_bits": 0,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf"
+      },
+      "variant": "group",
+      "vectors": "b59badf3c4ed8d357c7fd1f4cf2c713ebcfb891dae98c337d24fb830b8f82e3d"
+    },
+    "MaskedPick_W8/explicit": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 95,
+          "depth": 14,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 95,
+          "depth": 14,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 95,
+          "depth": 14,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 95,
+          "depth": 14,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1277,
+          "sha256": "2965722436ac00263c4ba85a5698530d6bc1a6651db540a662e43315cfba52b5"
+        },
+        "rtlil": {
+          "lines": 222,
+          "sha256": "6e321f9d4f194fc2006608980bf717df6ea496f68dc8aae45cb2fb5ad3897b50"
+        },
+        "sv": {
+          "lines": 16,
+          "sha256": "b76598462199a7a5527d417df31e75b1160f81145d14c952e106c16b3353e741"
+        },
+        "v": {
+          "lines": 25,
+          "sha256": "7f1b90fb9a97a7f551526d6c875101bd173d54cfd3d5baac960e8fd0c8f5ca13"
+        }
+      },
+      "paths": {
+        "MaskedPick": "MaskedPick"
+      },
+      "samples": 260,
+      "source_bits": 0,
+      "sources": {
+        "experiments/stage22/ref/MaskedPick.xdl": "dbf420c786ceedae7c55d43ba12ec42a3420ccab142a88219feca6e190cf778c"
+      },
+      "variant": "explicit",
+      "vectors": "a1b000057c7e3f361a02d1029512f7ea29118a0dc6801e1eeca96947d359a276"
+    },
+    "MaskedPick_W8/fault": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "detected"
+        },
+        "orc": {
+          "status": "detected"
+        }
+      },
+      "first_difference": [
+        1,
+        "after",
+        "selected",
+        1,
+        3
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 103,
+          "depth": 15,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 115,
+          "depth": 18,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 115,
+          "depth": 18,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 115,
+          "depth": 18,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1556,
+          "sha256": "f971ec1cfa7d449c613e54aaa360313e1b2ef86729027779ad30edb62f162b99"
+        },
+        "rtlil": {
+          "lines": 266,
+          "sha256": "69824b6ad3e62bc9088e8f4fbfb003ca9335d757f9127f140094e528e6b5751b"
+        },
+        "sv": {
+          "lines": 44,
+          "sha256": "48a628e96b2138817449e87c2981d775145d7c0d8bc6ee4193ad2fb1b32d2c99"
+        },
+        "v": {
+          "lines": 49,
+          "sha256": "c9ba4738723ec323d7de50a0e14602babd9eeb5b2c5abf059fcda671a2ed9592"
+        }
+      },
+      "paths": {
+        "MaskedPick": "MaskedPick",
+        "MaskedPick.merged": "std$bits$$XMaskMerge$W$8",
+        "MaskedPick.pick": "std$bits$$XFirstOne$W$8"
+      },
+      "samples": 260,
+      "source_bits": 0,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "03b34955177df48c1cc31910f87f50900848cfaa604f578a45463ed75666252f",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf"
+      },
+      "variant": "fault",
+      "vectors": "a1b000057c7e3f361a02d1029512f7ea29118a0dc6801e1eeca96947d359a276"
+    },
+    "MaskedPick_W8/group": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 110,
+          "depth": 15,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 122,
+          "depth": 18,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 122,
+          "depth": 18,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 122,
+          "depth": 18,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1623,
+          "sha256": "4a5c713052e009ee6f86f6a612e6cc888c7ff034b816c8630220734377da5f0f"
+        },
+        "rtlil": {
+          "lines": 279,
+          "sha256": "d466bb0abf2ff76d27e4978418a0a5c87ea4c691b7364e643b6877f0906f58e2"
+        },
+        "sv": {
+          "lines": 44,
+          "sha256": "8d7f28db0acc6eba5b822a67c8f2ebfa2b7576a849c26e3162960dca4804ab41"
+        },
+        "v": {
+          "lines": 49,
+          "sha256": "ef350c81a99176e46a806a3c2964d0fb950cf773ebe274ec038cad7a0951f092"
+        }
+      },
+      "paths": {
+        "MaskedPick": "MaskedPick",
+        "MaskedPick.merged": "std$bits$$XMaskMerge$W$8",
+        "MaskedPick.pick": "std$bits$$XFirstOne$W$8"
+      },
+      "samples": 260,
+      "source_bits": 0,
+      "sources": {
+        "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+        "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "stdlib/trial/XMaskMerge.xdl": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf"
+      },
+      "variant": "group",
+      "vectors": "a1b000057c7e3f361a02d1029512f7ea29118a0dc6801e1eeca96947d359a276"
+    },
+    "Quantize_W10_F3_N5/explicit": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 121,
+          "depth": 27,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 142,
+          "depth": 30,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 142,
+          "depth": 30,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 142,
+          "depth": 30,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1728,
+          "sha256": "7eadc1e841c8a476063bb225e36f6de88fc0d2a570e585f104ddcfcadc4a9aee"
+        },
+        "rtlil": {
+          "lines": 271,
+          "sha256": "9b1c983fc593d35970fa4c77dcdcce09c4e23be528213708a2a4167c45b767ae"
+        },
+        "sv": {
+          "lines": 21,
+          "sha256": "0336ca78953bcf38b5d63d1e5946a5a9ece12893b36fcbdf5ebd718336c4a48c"
+        },
+        "v": {
+          "lines": 35,
+          "sha256": "d7b5020bcb8e83915faa7262aa403105fe2a58eb070aaca7f830435a929d6239"
+        }
+      },
+      "paths": {
+        "Quantize": "Quantize"
+      },
+      "samples": 1030,
+      "source_bits": 0,
+      "sources": {
+        "experiments/stage22/ref/Quantize.xdl": "2638443ef1b3728bffbbcc4bfc7cf3a2a2e9f237806edbdeb8eb302527ab6e69"
+      },
+      "variant": "explicit",
+      "vectors": "69153c0e7c2f32a77a1a0a8ec799de684466a37b36d0c37ef3cffb1b22dbbb53"
+    },
+    "Quantize_W10_F3_N5/fault": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "detected"
+        },
+        "orc": {
+          "status": "detected"
+        }
+      },
+      "first_difference": [
+        1,
+        "after",
+        "rounded",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 68,
+          "depth": 23,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 89,
+          "depth": 23,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 89,
+          "depth": 23,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 89,
+          "depth": 23,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1622,
+          "sha256": "50ffa76cd38af5bfab7d1def1b538c91b4f340c66a8fc179d4e6511eafe1c9f6"
+        },
+        "rtlil": {
+          "lines": 440,
+          "sha256": "79d2b40eea1c31490e3f28d4d73856580ad913309d311d4b4a180eb2081aa6f2"
+        },
+        "sv": {
+          "lines": 66,
+          "sha256": "52d05a09c549c839bd507d96793c634da91ff3dc1d8b4e867680abe4d5a52f1d"
+        },
+        "v": {
+          "lines": 99,
+          "sha256": "3f8c07ff4a85b00083c8b47445ab629a192e9eee5e47aa56c4ba54a964ddf3a4"
+        }
+      },
+      "paths": {
+        "Quantize": "Quantize",
+        "Quantize.clip": "std$numeric$$XNarrow$W$8$N$5",
+        "Quantize.quant": "std$numeric$$XRoundEven$W$10$F$3",
+        "Quantize.widen": "std$numeric$$XExtend$W$5$E$3"
+      },
+      "samples": 1030,
+      "source_bits": 0,
+      "sources": {
+        "examples/std/Quantize.xdl": "dfa726882bc383a4abb860f1487ef8dac0fa58b44341dde3133a9fcb868c2023",
+        "stdlib/std/XRoundEven.xdl": "41e431b2219e77c824e00999ab9d92de743b9b107b8c87a1524341aa5f67cf3f",
+        "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+      },
+      "variant": "fault",
+      "vectors": "69153c0e7c2f32a77a1a0a8ec799de684466a37b36d0c37ef3cffb1b22dbbb53"
+    },
+    "Quantize_W10_F3_N5/group": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 71,
+          "depth": 23,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 91,
+          "depth": 23,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 91,
+          "depth": 23,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 91,
+          "depth": 23,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1647,
+          "sha256": "992440bd18e5f5ad4f86fae1cdd7cf9f8f52df583b356af639eca1712f2d7396"
+        },
+        "rtlil": {
+          "lines": 469,
+          "sha256": "987f4c3782ed35d336b780b9d1a2bae649113e63a03a25c675dfd26bd9bae4a5"
+        },
+        "sv": {
+          "lines": 66,
+          "sha256": "abbf1d56bed55f22c135dd8e0ab5ce2412c0d03a9ff491f75b8ba3af7ff4edc9"
+        },
+        "v": {
+          "lines": 100,
+          "sha256": "8d6acba96dbb2298a04aba7d61cc777c5ee5a2a172db28d44b01a9f0170dfa39"
+        }
+      },
+      "paths": {
+        "Quantize": "Quantize",
+        "Quantize.clip": "std$numeric$$XNarrow$W$8$N$5",
+        "Quantize.quant": "std$numeric$$XRoundEven$W$10$F$3",
+        "Quantize.widen": "std$numeric$$XExtend$W$5$E$3"
+      },
+      "samples": 1030,
+      "source_bits": 0,
+      "sources": {
+        "examples/std/Quantize.xdl": "dfa726882bc383a4abb860f1487ef8dac0fa58b44341dde3133a9fcb868c2023",
+        "stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+      },
+      "variant": "group",
+      "vectors": "69153c0e7c2f32a77a1a0a8ec799de684466a37b36d0c37ef3cffb1b22dbbb53"
+    },
+    "Quantize_W17_F7_N8/group": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 103,
+          "depth": 29,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 142,
+          "depth": 23,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 142,
+          "depth": 23,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 142,
+          "depth": 23,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 2247,
+          "sha256": "f33ec7bc220543e38147cb69bdeef8627110ddae2ef53a6ec32b4b1c9f2e748a"
+        },
+        "rtlil": {
+          "lines": 469,
+          "sha256": "444dd0848da04707831e948b1743b94c702960ba9753c5e2b99e1e0972d24e8a"
+        },
+        "sv": {
+          "lines": 66,
+          "sha256": "1f955f0e55c8cd87dd46feee51110e4321e5d8163f9ea06efece92ee869050ab"
+        },
+        "v": {
+          "lines": 100,
+          "sha256": "cc72968a2313088c45e7e02271848393fa1afaf15797868a5662590d396f383c"
+        }
+      },
+      "paths": {
+        "Quantize": "Quantize",
+        "Quantize.clip": "std$numeric$$XNarrow$W$11$N$8",
+        "Quantize.quant": "std$numeric$$XRoundEven$W$17$F$7",
+        "Quantize.widen": "std$numeric$$XExtend$W$8$E$3"
+      },
+      "samples": 280,
+      "source_bits": 0,
+      "sources": {
+        "examples/std/Quantize.xdl": "dfa726882bc383a4abb860f1487ef8dac0fa58b44341dde3133a9fcb868c2023",
+        "stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+      },
+      "variant": "group",
+      "vectors": "44b575c5af52e983e269e6684db9e3e3dc6de2d5643d3b68b12cd0e22521b8f2"
+    },
+    "Quantize_W4_F1_N2/group": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 34,
+          "depth": 15,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 39,
+          "depth": 16,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 39,
+          "depth": 16,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 39,
+          "depth": 16,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 958,
+          "sha256": "089e4e2deed944af6ffb6b14a661757f11a933f585ba9268cc9df90b40a8839f"
+        },
+        "rtlil": {
+          "lines": 469,
+          "sha256": "ebcb688a432e3e8bd7bd7c64c6db416c876bc872a43f13eb38fef9e76a430188"
+        },
+        "sv": {
+          "lines": 66,
+          "sha256": "f3b749f00af647601d6069bbe6bcc4f77ed7507ba6af3ed95da883fc70b82a94"
+        },
+        "v": {
+          "lines": 100,
+          "sha256": "1f72baf1a54c4ce984f0ea66bbfddc66811094e36ae6430ebab12fc4731fd2f0"
+        }
+      },
+      "paths": {
+        "Quantize": "Quantize",
+        "Quantize.clip": "std$numeric$$XNarrow$W$4$N$2",
+        "Quantize.quant": "std$numeric$$XRoundEven$W$4$F$1",
+        "Quantize.widen": "std$numeric$$XExtend$W$2$E$2"
+      },
+      "samples": 22,
+      "source_bits": 0,
+      "sources": {
+        "examples/std/Quantize.xdl": "dfa726882bc383a4abb860f1487ef8dac0fa58b44341dde3133a9fcb868c2023",
+        "stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+      },
+      "variant": "group",
+      "vectors": "ad3de16fb0a76a32d4e456b3ef348d84598226137bf7f17a60dbde3dcbd12d51"
+    },
+    "Quantize_W65_F17_N33/group": {
+      "clocks": {},
+      "engines": {
+        "interpreter": {
+          "status": "passed"
+        },
+        "orc": {
+          "status": "passed"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 440,
+          "depth": 108,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 699,
+          "depth": 41,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 699,
+          "depth": 41,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 699,
+          "depth": 41,
+          "flops": 0
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 8556,
+          "sha256": "97b075117b585ffc10daf8c7427dfecf51d89a58baba60ddde98b3ee0fe231b1"
+        },
+        "rtlil": {
+          "lines": 469,
+          "sha256": "c3dc499c958de267d1319af6407d381e8dcc23c7bea9cd814f4f8a54ea61801f"
+        },
+        "sv": {
+          "lines": 66,
+          "sha256": "70ad810cb836bddf9a8f2ca10d33c4bcbec85d5ebc371880e4a44e4cf600951e"
+        },
+        "v": {
+          "lines": 100,
+          "sha256": "93ff08259f259bb9f00e36e45b4ca10bea574bbf33557952b1a90936f3914bbd"
+        }
+      },
+      "paths": {
+        "Quantize": "Quantize",
+        "Quantize.clip": "std$numeric$$XNarrow$W$49$N$33",
+        "Quantize.quant": "std$numeric$$XRoundEven$W$65$F$17",
+        "Quantize.widen": "std$numeric$$XExtend$W$33$E$16"
+      },
+      "samples": 280,
+      "source_bits": 0,
+      "sources": {
+        "examples/std/Quantize.xdl": "dfa726882bc383a4abb860f1487ef8dac0fa58b44341dde3133a9fcb868c2023",
+        "stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+      },
+      "variant": "group",
+      "vectors": "865d84ded51d7b902a9e09b5db74c426498c35be8e9433129595ad70942763c3"
+    },
+    "StoredFifo_W17_D5/group": {
+      "clocks": {
+        "default": [
+          "clk",
+          "rising",
+          "rst",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "monitor": {
+            "cancelled_holds": 1,
+            "delivered": 141,
+            "stalls": 117
+          },
+          "status": "passed"
+        },
+        "orc": {
+          "reason": "memory cells",
+          "status": "E_TARGET"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 182,
+          "depth": 8,
+          "flops": 112,
+          "ready_depth": 2
+        },
+        "rtlil": {
+          "combinational": 175,
+          "depth": 11,
+          "flops": 115,
+          "ready_depth": 2
+        },
+        "sv": {
+          "combinational": 175,
+          "depth": 11,
+          "flops": 115,
+          "ready_depth": 2
+        },
+        "v": {
+          "combinational": 175,
+          "depth": 11,
+          "flops": 115,
+          "ready_depth": 2
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 4251,
+          "sha256": "382927a39159de0106d697f583c3cb92eaa21bafd2df9fa4e170a724092e5472"
+        },
+        "rtlil": {
+          "lines": 628,
+          "sha256": "043ebb5f477cbd3774cd1a332d838b0039579becb00d348258fec093bfe704b4"
+        },
+        "sv": {
+          "lines": 99,
+          "sha256": "79a061f3faa69286a1f65fc087e73f684170dfc10bdd8dbeb53767a1088f9118"
+        },
+        "v": {
+          "lines": 108,
+          "sha256": "56b6fb82a5fb939f098466c5cac0d4cb15c741e9af478e18f8f0a019dc49aa24"
+        }
+      },
+      "paths": {
+        "StoredFifo": "StoredFifo",
+        "StoredFifo.queue": "std$storage$$XFifo$W$17$D$5",
+        "StoredFifo.slot": "std$flow$$XStored$W$17"
+      },
+      "samples": 300,
+      "source_bits": 112,
+      "sources": {
+        "examples/std/StoredFifo.xdl": "e960f986b797953a220025041a80a2688f4ca59d693c8ad5688e829cac5aeb07",
+        "stdlib/std/XCutReady.xdl": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+        "stdlib/std/flow.xdl": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b",
+        "stdlib/std/storage.xdl": "b18fb88e5eddc960748a5d98f73d5e94182cbdeeebff604f2967dd06e521bba3",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "variant": "group",
+      "vectors": "e8ce1e4f1591a876083c1a1fe8257723e2849f9232fc3bb8b9b0fa00db2837b3"
+    },
+    "StoredFifo_W1_D1/group": {
+      "clocks": {
+        "default": [
+          "clk",
+          "rising",
+          "rst",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "monitor": {
+            "cancelled_holds": 1,
+            "delivered": 113,
+            "stalls": 98
+          },
+          "status": "passed"
+        },
+        "orc": {
+          "reason": "memory cells",
+          "status": "E_TARGET"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 15,
+          "depth": 6,
+          "flops": 4,
+          "ready_depth": 2
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 6,
+          "flops": 4,
+          "ready_depth": 2
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 6,
+          "flops": 4,
+          "ready_depth": 2
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 6,
+          "flops": 4,
+          "ready_depth": 2
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 645,
+          "sha256": "9af59888deca78c85549c551de148f16c4ec4da1f056c0a6295304f3e529e026"
+        },
+        "rtlil": {
+          "lines": 628,
+          "sha256": "644de8333493924778c57b4962eb79ec0f360ec5af9636307791157f78f7335a"
+        },
+        "sv": {
+          "lines": 99,
+          "sha256": "6e4ee091810ca37f45ce857b02029c181efec1a9a3b04d6b16b538ac4379d28f"
+        },
+        "v": {
+          "lines": 108,
+          "sha256": "c761489a623f956887b4f7ba7bed4817f21103825b508d26dc40b558d1174a93"
+        }
+      },
+      "paths": {
+        "StoredFifo": "StoredFifo",
+        "StoredFifo.queue": "std$storage$$XFifo$W$1$D$1",
+        "StoredFifo.slot": "std$flow$$XStored$W$1"
+      },
+      "samples": 276,
+      "source_bits": 6,
+      "sources": {
+        "examples/std/StoredFifo.xdl": "e960f986b797953a220025041a80a2688f4ca59d693c8ad5688e829cac5aeb07",
+        "stdlib/std/XCutReady.xdl": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+        "stdlib/std/flow.xdl": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b",
+        "stdlib/std/storage.xdl": "b18fb88e5eddc960748a5d98f73d5e94182cbdeeebff604f2967dd06e521bba3",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "variant": "group",
+      "vectors": "60475a1973376603f7c923fd1d93db39906d4f235d5a3445604dff44d13f4484"
+    },
+    "StoredFifo_W8_D3/fault": {
+      "clocks": {
+        "default": [
+          "clk",
+          "rising",
+          "rst",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "status": "detected"
+        },
+        "orc": {
+          "reason": "memory cells",
+          "status": "E_TARGET"
+        }
+      },
+      "first_difference": [
+        2,
+        "after",
+        "ready_in",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 70,
+          "depth": 7,
+          "flops": 39,
+          "ready_depth": 1
+        },
+        "rtlil": {
+          "combinational": 76,
+          "depth": 8,
+          "flops": 41,
+          "ready_depth": 1
+        },
+        "sv": {
+          "combinational": 76,
+          "depth": 8,
+          "flops": 41,
+          "ready_depth": 1
+        },
+        "v": {
+          "combinational": 76,
+          "depth": 8,
+          "flops": 41,
+          "ready_depth": 1
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1829,
+          "sha256": "14d1f00186751649c3be54d452b292fdc41f3229d54ff849f6c0c819b79fec03"
+        },
+        "rtlil": {
+          "lines": 628,
+          "sha256": "c543f8ef4c088ec35bebbf64d31c96fa8fe631651031665deb068cfc9da934ae"
+        },
+        "sv": {
+          "lines": 99,
+          "sha256": "1fefa358c3ce6298e7587f7e210ed24be0015faf4f7f6bef21df4a3db394648c"
+        },
+        "v": {
+          "lines": 108,
+          "sha256": "bd759b7bd7519c8d6fc814a97e3a1ba1562a56b090cbecb95b044fc8ec6d6930"
+        }
+      },
+      "paths": {
+        "StoredFifo": "StoredFifo",
+        "StoredFifo.queue": "std$storage$$XFifo$W$8$D$3",
+        "StoredFifo.slot": "std$flow$$XStored$W$8"
+      },
+      "samples": 288,
+      "source_bits": 39,
+      "sources": {
+        "examples/std/StoredFifo.xdl": "1769493d4abf1e66940deaa8b0e12a706f7548e9e3638d838cf0692147872cb2",
+        "stdlib/std/XCutReady.xdl": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+        "stdlib/std/flow.xdl": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b",
+        "stdlib/std/storage.xdl": "b18fb88e5eddc960748a5d98f73d5e94182cbdeeebff604f2967dd06e521bba3",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "variant": "fault",
+      "vectors": "3eacd0454c9591eb7b774151a9b8425c4f646334bd239d089123920088bdb8e5"
+    },
+    "StoredFifo_W8_D3/group": {
+      "clocks": {
+        "default": [
+          "clk",
+          "rising",
+          "rst",
+          "sync",
+          true,
+          0
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "monitor": {
+            "cancelled_holds": 1,
+            "delivered": 130,
+            "stalls": 111
+          },
+          "status": "passed"
+        },
+        "orc": {
+          "reason": "memory cells",
+          "status": "E_TARGET"
+        }
+      },
+      "first_difference": null,
+      "hardware": {
+        "gates": {
+          "combinational": 70,
+          "depth": 7,
+          "flops": 39,
+          "ready_depth": 2
+        },
+        "rtlil": {
+          "combinational": 76,
+          "depth": 8,
+          "flops": 41,
+          "ready_depth": 2
+        },
+        "sv": {
+          "combinational": 76,
+          "depth": 8,
+          "flops": 41,
+          "ready_depth": 2
+        },
+        "v": {
+          "combinational": 76,
+          "depth": 8,
+          "flops": 41,
+          "ready_depth": 2
+        }
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1829,
+          "sha256": "92ad32e42b52ba6cebf0e3bb2e0f5ca3f2cdef88da6af1dddc955327423460d7"
+        },
+        "rtlil": {
+          "lines": 628,
+          "sha256": "987c798c75926179269bfa17954620062886f3c7d4c66dd5f933c10cf5ce800d"
+        },
+        "sv": {
+          "lines": 99,
+          "sha256": "34fa8ec3f6cea0c67964123bb9236a2e0cb7ed6d64f8b4edcdcbc9ef275d88dc"
+        },
+        "v": {
+          "lines": 108,
+          "sha256": "79fb0883067f008594fb7b15f6d171698cedbe47a97256171d1b9b85e9959d05"
+        }
+      },
+      "paths": {
+        "StoredFifo": "StoredFifo",
+        "StoredFifo.queue": "std$storage$$XFifo$W$8$D$3",
+        "StoredFifo.slot": "std$flow$$XStored$W$8"
+      },
+      "samples": 288,
+      "source_bits": 39,
+      "sources": {
+        "examples/std/StoredFifo.xdl": "e960f986b797953a220025041a80a2688f4ca59d693c8ad5688e829cac5aeb07",
+        "stdlib/std/XCutReady.xdl": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+        "stdlib/std/flow.xdl": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b",
+        "stdlib/std/storage.xdl": "b18fb88e5eddc960748a5d98f73d5e94182cbdeeebff604f2967dd06e521bba3",
+        "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "variant": "group",
+      "vectors": "3eacd0454c9591eb7b774151a9b8425c4f646334bd239d089123920088bdb8e5"
+    }
+  },
+  "files": {
+    "examples/clocks/level.jsonl": "1e6555346542f0c961d4401e262329580025675caf495198eb2a4da1f12cfe75",
+    "examples/std/GrantPair.jsonl": "331b876c03961908a4236f01fdadd8ccd22460e95fd6fbbbad988601b635390b",
+    "examples/std/GrantPair.xdl": "b8bcdbe928ab0c4e5db52be889d543db529e6bde460a19af6c57f8a8ef385dca",
+    "examples/std/LevelMonitor.xdl": "3865680f65d33743f58f2637340ff89ff2f16d867a06efbbee9f800e0314e02e",
+    "examples/std/MaskedPick.jsonl": "2c18f0e1a4138e73eaac28ebccc610d5782af55badf5b0fe738d335a824f3a66",
+    "examples/std/MaskedPick.xdl": "5ccf7b8c666d52290cd7e7f89f5d9527556459d87b6bfaef2e260ecd8a382b36",
+    "examples/std/Quantize.jsonl": "c7f3dfa1cd567fd17926de6f344475d06cc781d9456cfd44e4598d0c16422047",
+    "examples/std/Quantize.xdl": "dfa726882bc383a4abb860f1487ef8dac0fa58b44341dde3133a9fcb868c2023",
+    "examples/std/StoredFifo.jsonl": "2a800740b904b9a5a955593b9f09a1c3b6ccaf295b338dd57c6d881a88c610bf",
+    "examples/std/StoredFifo.xdl": "e960f986b797953a220025041a80a2688f4ca59d693c8ad5688e829cac5aeb07",
+    "experiments/stage22/ref/GrantPair.xdl": "85fbb9da1134685616769cf640bc3441d244c8a1993e07c49ccc7c867c0f5cdd",
+    "experiments/stage22/ref/MaskedPick.xdl": "dbf420c786ceedae7c55d43ba12ec42a3420ccab142a88219feca6e190cf778c",
+    "experiments/stage22/ref/Quantize.xdl": "2638443ef1b3728bffbbcc4bfc7cf3a2a2e9f237806edbdeb8eb302527ab6e69",
+    "stdlib/std/XCutReady.xdl": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+    "stdlib/std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+    "stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+    "stdlib/std/arb.xdl": "5ae77ab02a495063a4d9c5e959c3b9732d9713c91945442a029450a01b00e2fb",
+    "stdlib/std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+    "stdlib/std/cdc.xdl": "9492a60ace1beb52e146ef66fa903944071ada4207e3fffb459baa8b14002388",
+    "stdlib/std/flow.xdl": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b",
+    "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+    "stdlib/std/storage.xdl": "b18fb88e5eddc960748a5d98f73d5e94182cbdeeebff604f2967dd06e521bba3",
+    "stdlib/trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+    "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+    "stdlib/trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+    "stdlib/trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+    "stdlib/trial/XMaskMerge.xdl": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf",
+    "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+    "stdlib/trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+    "stdlib/trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+  },
+  "quick": false,
+  "refusals": {
+    "D=0": "examples/std/StoredFifo.xdl:5:31: E_PARAM: expected positive D, got 0 (default 3) in StoredFifo {\"W\": 8} (end column 32)",
+    "F=0": "examples/std/Quantize.xdl:4:30: E_PARAM: expected positive F, got 0 (default 3) in Quantize {\"W\": 10} (end column 31)",
+    "F=10": "examples/std/Quantize.xdl:7:3: E_CONSTRAINT: F < W failed (10 < 10) in Quantize {\"F\": 10, \"N\": 5, \"W\": 10} (end column 8)",
+    "N=1": "examples/std/Quantize.xdl:7:15: E_CONSTRAINT: N >= 2 failed (1 >= 2) in Quantize {\"F\": 3, \"N\": 1, \"W\": 10} (end column 20)",
+    "N=2": "examples/std/Quantize.xdl:7:48: E_CONSTRAINT: (W - F) + 1 <= N * 2 failed (8 <= 4) in Quantize {\"F\": 3, \"N\": 2, \"W\": 10} (end column 53)",
+    "N=8": "examples/std/Quantize.xdl:7:28: E_CONSTRAINT: N < (W - F) + 1 failed (8 < 8) in Quantize {\"F\": 3, \"N\": 8, \"W\": 10} (end column 33)",
+    "overlap": "stdlib/trial.xdl:2:28: E_LIBRARY: stdlib/trial/XMaskMerge.xdl already belongs to library std.bits (end column 50)",
+    "stale": "examples/std/MaskedPick.xdl:3:8: E_STALE_MAP: RTL map mismatch in sources for MaskedPick (changed input \"stdlib/std/bits.xdl\") (end column 18)",
+    "unbound": "examples/std/MaskedPick.xdl:1:8: E_IMPORT: unbound library std.bits. Supply --library std.bits=FILE (end column 16)"
+  },
+  "tools": {
+    "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "orc": "a9244e8b0b4c1a43a30b35a80f3a1d1e5ddd0bb5eeca3d612388ee8cd645c50b",
+    "python": "3.14.4",
+    "version": "xdl 1.0.0-rc.1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

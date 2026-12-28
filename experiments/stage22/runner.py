@@ -73,10 +73,10 @@ def simulate(work, cmd, case, engine, fault):
     return stats
 
 
-def trial(binary, orc, quick, case, variant):
+def trial(binary, orc, quick, case, variant, *, rc1=False):
     with TemporaryDirectory(prefix="xdl-std-") as tmp:
         work = Path(tmp)
-        cmd, sources, fault = prepare(work, binary, case, variant)
+        cmd, sources, fault = prepare(work, binary, case, variant, rc1=rc1)
         result = audit(work, cmd, case, variant, sources)
         vectors = (events.vectors(event_case(case), True) if case.name == "LevelMonitor"
                    else vectors_text(case))

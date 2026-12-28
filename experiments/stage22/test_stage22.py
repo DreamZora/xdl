@@ -62,19 +62,22 @@ class Contracts(unittest.TestCase):
 
 
 class Archive(unittest.TestCase):
+    snapshot = Path(__file__).with_name("results.json")
+    rc1 = True
+
     @classmethod
     def setUpClass(cls):
-        cls.report = json.loads(Path(__file__).with_name("results.json").read_text())
+        cls.report = json.loads(cls.snapshot.read_text())
         cls.rows = cls.report["cases"]
 
     def test_inputs(self):
         self.assertFalse(self.report["quick"])
-        self.assertEqual(self.report["files"], inventory())
+        self.assertEqual(self.report["files"], inventory(self.rc1))
         self.assertEqual(set(self.rows), {f"{c.key}/{v}" for c, v in plans()})
         for case, variant in plans():
             key = f"{case.key}/{variant}"
             with self.subTest(key=key), TemporaryDirectory() as tmp:
-                _, sources, fault = prepare(Path(tmp), None, case, variant)
+                _, sources, fault = prepare(Path(tmp), None, case, variant, rc1=self.rc1)
                 row = self.rows[key]
                 self.assertEqual(row["sources"], sources)
                 self.assertEqual(row["first_difference"], list(fault) if fault else None)
@@ -110,3 +113,22 @@ class Archive(unittest.TestCase):
         self.assertEqual(len(self.report["refusals"]), 9)
         for key, code in dict(stale="E_STALE_MAP", unbound="E_IMPORT", overlap="E_LIBRARY").items():
             self.assertIn(code, self.report["refusals"][key])
+
+
+class Corrected(Archive):
+    snapshot = Path(__file__).resolve().parents[1] / "stage78mask/after22.json"
+    rc1 = False
+
+    def test_only_merge_clients_changed(self):
+        old = json.loads(Archive.snapshot.read_bytes())
+        self.assertEqual(self.report["refusals"], old["refusals"])
+        self.assertEqual({k for k, v in self.report["files"].items() if v != old["files"][k]},
+                         {"stdlib/trial/XMaskMerge.xdl"})
+        for key, row in self.rows.items():
+            before = old["cases"][key]
+            affected = key.startswith("MaskedPick_") and row["variant"] != "explicit"
+            self.assertEqual(set(before), set(row))
+            self.assertEqual({k for k, value in row.items() if value != before[k]},
+                             {"sources", "hardware", "outputs"} if affected else set(), key)
+        self.assertEqual(sha256(self.snapshot.read_bytes()).hexdigest(),
+                         "b50b5ddc6e0814a8404d64de7099d8f08030183d1d63664941788db5218b5c44")

@@ -5,6 +5,7 @@ from ..rtl_map.audit import require, token
 from ..stage5.runner import edit
 from ..stage7a.runner import check_hierarchy, invoke, success
 from ..stage7d.measure import digest
+from ..stage13 import library
 from ..syntax.verify_rtl import ROOT
 from .cases import EXAMPLES, FAULTS, GROUPS, IMPORTS, LIB, NEW, REF
 
@@ -47,7 +48,7 @@ def graph(case, variant):
     return {case.name: children, **{kind: {} for kind in children.values()}}
 
 
-def prepare(work, binary, case, variant):
+def prepare(work, binary, case, variant, *, rc1=False):
     source = (REF if variant == "explicit" else EXAMPLES) / (case.name + ".xdl")
     inputs = [source]
     cmd = [binary, str(source)]
@@ -60,7 +61,7 @@ def prepare(work, binary, case, variant):
             cmd.extend(["-P", f"{key}={value}"])
     for path in inputs:
         (work / path).parent.mkdir(parents=True, exist_ok=True)
-        (work / path).write_bytes((ROOT / path).read_bytes())
+        (work / path).write_bytes(library(ROOT / path, "rc1" if rc1 else False).read_bytes())
     fault = None
     if variant == "fault":
         path, old, new, fault = FAULTS[case.name]
@@ -157,10 +158,10 @@ def refusal(work, cmd, code, detail):
     return result.stderr.strip()
 
 
-def boundaries(work, binary, cases):
+def boundaries(work, binary, cases, *, rc1=False):
     results = {}
     for case in cases:
-        cmd, _, _ = prepare(work, binary, case, "group")
+        cmd, _, _ = prepare(work, binary, case, "group", rc1=rc1)
         # Exercise installed defaults without parameter overrides.
         base = cmd[:cmd.index("-P")] if "-P" in cmd else cmd
         if case.name == "LevelMonitor":
