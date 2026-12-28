@@ -52,8 +52,9 @@ def analyze(args, package, work):
         log = run("sta", "-no_init", "-no_splash", "-exit", f"{corner}.tcl", cwd=work)
         (work/f"{corner}.log").write_text(log)
         effective = (work/"effective.sdc").rename(work/f"{corner}.sdc")
-        views[corner] = report.parse(log, effective.read_text(), record, corner, token)
-        for suffix in ("tcl", "sdc", "log"):
+        precise = (work/"precise.sdc").rename(work/f"{corner}.precise.sdc")
+        views[corner] = report.parse(log, effective.read_text(), record, corner, token, precise.read_text())
+        for suffix in ("tcl", "sdc", "precise.sdc", "log"):
             key = f"{corner}.{suffix}"
             files[key] = digest(work/key)
     unresolved = [] if spec["kind"] == "related" else [row["first"] for row in chains if not row["waived"]]

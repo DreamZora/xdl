@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 from ..clockpaths import sta
-from ..timing.common import fs, identifier, identity, ns, require
+from ..timing.common import binary32, fs, identifier, identity, ns, require
 from ..timing.constraints import Constraints
 from ..timing.opensta import observation
 from ..timing.sg13g2 import LIBRARY_PREFIX
@@ -53,7 +53,31 @@ def check_effective(text, report):
             f"different effective constraints: {sorted(set(actual) ^ set(expected))[:3]}")
 
 
-def parse(log, effective, report, corner, token):
+def precise_field(value, scale):
+    """OpenSTA 2.0.17 scales the decimal input to a float in SI, then back for SDC."""
+    unit = binary32(scale)
+    stored = binary32(float(ns(value)) * unit)
+    return format(binary32(stored / unit), ".12f")
+
+
+def check_environment(text, report):
+    # A six-place readback can alias physically different float inputs.
+    # Check the actual transition and capacitance of every port independently.
+    lines = [line for line in text.splitlines()
+             if line.startswith(("set_input_transition ", "set_load "))]
+    expected = []
+    settings = report["settings"]
+    transition = precise_field(settings["input_transition_ns"], 1e-9)
+    load = precise_field(settings["output_load_pf"], 1e-12)
+    for name, port in report["ports"].items():
+        command = (f"set_input_transition {transition}" if port["direction"] == "input"
+                   else f"set_load -pin_load {load}")
+        expected.append(f"{command} [get_ports {{{name}}}]")
+    require(sorted(lines) == sorted(expected), "E_SDC",
+            f"wrong high-precision I/O environment: {sorted(set(lines) ^ set(expected))[:3]}")
+
+
+def parse(log, effective, report, corner, token, precise):
     require(log.startswith(f"BEGIN {token}\n") and log.endswith(f"DONE {token}\n"),
             "E_STALE", f"{corner}: old or truncated STA run")
     header, *blocks = re.split("^CHECK ", log.removesuffix(f"DONE {token}\n"), flags=re.M)
@@ -96,6 +120,7 @@ def parse(log, effective, report, corner, token):
             points.append(point)
     require(not re.search(r"^(Warning|Error):", log, re.M), "E_STA", "OpenSTA diagnostic")
     check_effective(effective, report)
+    check_environment(precise, report)
     observed = [p for p in points if p["status"] != "waived"]
     worst = {mode: min((p for p in observed if p["mode"] == mode), key=lambda p: fs(p["slack_ns"]))
              for mode in ("min", "max")}
