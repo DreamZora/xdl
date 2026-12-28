@@ -1,0 +1,1122 @@
+{
+  "budgets": "ebf239d5358d1362758d221b210013d0119191a131798fa547223251bdb80983",
+  "extension": "279364b4aaab41681381d46b1e43e4fc2e8c8f2925e087171e972c9a268fde91",
+  "libraries": {
+    "fast_1p32V_m40C": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+    "slow_1p08V_125C": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+    "typ_1p20V_25C": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396"
+  },
+  "modes": {
+    "1": {
+      "cells": {
+        "sg13g2_a21oi_1": 3,
+        "sg13g2_a22oi_1": 1,
+        "sg13g2_and2_1": 1,
+        "sg13g2_and3_1": 2,
+        "sg13g2_dfrbpq_1": 14,
+        "sg13g2_inv_1": 5,
+        "sg13g2_nand2_1": 2,
+        "sg13g2_nand4_1": 2,
+        "sg13g2_nor2_1": 6,
+        "sg13g2_nor2b_1": 9,
+        "sg13g2_nor3_1": 5,
+        "sg13g2_o21ai_1": 3,
+        "sg13g2_or3_1": 1,
+        "sg13g2_xor2_1": 1
+      },
+      "cost": {
+        "gates": 41,
+        "liberty_area": "1046.8710",
+        "registers": 14,
+        "slack_ns": {
+          "fast_1p32V_m40C": {
+            "max": "8.865921",
+            "min": "0.134101"
+          },
+          "slow_1p08V_125C": {
+            "max": "7.279809",
+            "min": "0.233965"
+          },
+          "typ_1p20V_25C": {
+            "max": "8.319892",
+            "min": "0.192339"
+          }
+        },
+        "total": 55
+      },
+      "endpoints": "7d09685ccd39556bea31332b0d562c4abf35f4031cbe2f51d97c9a69aedd0c90",
+      "mapped": {
+        "cells.json": "2b15652be1e251080c5073f5232133339ce0d2c0686afba737e4f79bc85ea6e8",
+        "design.rtlil": "b3f9fbebfb269ef2e9b5fb42eba06d03bd253ec6679c3cf4ea9a496ae51b98e7",
+        "map.ys": "4b3673d28ede7f64493d33809fa8998307e85783cc5cacd6598089bbf9feef4c",
+        "mapped.v": "94e4e6ad0b4640629c1376ee59032906c6125128ae97f3bf0e397b28527889fb"
+      },
+      "pairs": 98,
+      "partition": {
+        "cells": {
+          "answer[0]": "g83",
+          "committed[0]": "g85",
+          "confirmed[0]": "g90",
+          "effects[0]": "g79",
+          "effects[1]": "g80",
+          "effects[2]": "g81",
+          "issued[0]": "g86",
+          "issued[1]": "g87",
+          "issued[2]": "g88",
+          "prepared[0]": "g84",
+          "request[0]": "g82",
+          "visible[0]": "g92",
+          "xdl$confirmed$meta[0]": "g89",
+          "xdl$visible$meta[0]": "g91"
+        },
+        "inactive": {
+          "abandoned": "constant_zero",
+          "give_up": "unused_input",
+          "uncertain": "after_reset_zero"
+        },
+        "rejections": {
+          "merged_alias": "E_STATE: Recovery.prepared[0]: missing or shared Q",
+          "wrong_constant": "not zero: abandoned"
+        },
+        "roles": {
+          "answer[0]": "survives_lost",
+          "committed[0]": "survives_lost",
+          "confirmed[0]": "sender",
+          "effects[0]": "observer",
+          "effects[1]": "observer",
+          "effects[2]": "observer",
+          "issued[0]": "sender",
+          "issued[1]": "sender",
+          "issued[2]": "sender",
+          "prepared[0]": "service",
+          "request[0]": "sender",
+          "visible[0]": "survives_lost",
+          "xdl$confirmed$meta[0]": "sender",
+          "xdl$visible$meta[0]": "survives_lost"
+        }
+      },
+      "public": "E_PORT: uncertain",
+      "scenarios": {
+        "related": {
+          "relation": "b38858fd77e41e480b4dfc83694b9b3d2a0eebd0a3eae2193b30ba9af056e94e",
+          "sdc": "648080a2dc55a1319ce4c1001273aba98218937d9b528485e477988ccd008061",
+          "views": {
+            "fast_1p32V_m40C": {
+              "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain",
+              "observed": 196,
+              "points": "31e13615ef2fcd9be479cb0090fbd347ebce141a814ce5a49877b1ea3b06a102",
+              "rx_setup": {
+                "arrival_fs": 749806,
+                "capture": "rx_clk",
+                "end": "g81/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19914276,
+                "slack_ns": "19.164471",
+                "start": "lost",
+                "status": "MET"
+              },
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1050755,
+                  "capture": "tx_clk",
+                  "end": "g88/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9916676,
+                  "slack_ns": "8.865921",
+                  "start": "freeze",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 184101,
+                  "capture": "rx_clk",
+                  "end": "total[1]",
+                  "launch": "rx_clk",
+                  "mode": "min",
+                  "required_fs": 50000,
+                  "slack_ns": "0.134101",
+                  "start": "g80/Q",
+                  "status": "MET"
+                }
+              }
+            },
+            "slow_1p08V_125C": {
+              "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain",
+              "observed": 196,
+              "points": "724191ac31a5aff96bda409d9ff546a21fddcdc4ce75f1ae7a31e269c479082d",
+              "rx_setup": {
+                "arrival_fs": 1625569,
+                "capture": "rx_clk",
+                "end": "g81/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19775362,
+                "slack_ns": "18.149794",
+                "start": "g83/Q",
+                "status": "MET"
+              },
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 2495448,
+                  "capture": "tx_clk",
+                  "end": "g88/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9775256,
+                  "slack_ns": "7.279809",
+                  "start": "g82/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 171671,
+                  "capture": "rx_clk",
+                  "end": "g92/D",
+                  "launch": "rx_clk",
+                  "mode": "min",
+                  "required_fs": -62294,
+                  "slack_ns": "0.233965",
+                  "start": "rx_rst",
+                  "status": "MET"
+                }
+              }
+            },
+            "typ_1p20V_25C": {
+              "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain",
+              "observed": 196,
+              "points": "c319d1e2e7b982d065761b5963d8c16c1b0135a04292d05e624fddd998f587cf",
+              "rx_setup": {
+                "arrival_fs": 1030288,
+                "capture": "rx_clk",
+                "end": "g81/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19868883,
+                "slack_ns": "18.838594",
+                "start": "g83/Q",
+                "status": "MET"
+              },
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1551404,
+                  "capture": "tx_clk",
+                  "end": "g88/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9871296,
+                  "slack_ns": "8.319892",
+                  "start": "g82/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 152409,
+                  "capture": "rx_clk",
+                  "end": "g92/D",
+                  "launch": "rx_clk",
+                  "mode": "min",
+                  "required_fs": -39930,
+                  "slack_ns": "0.192339",
+                  "start": "rx_rst",
+                  "status": "MET"
+                }
+              }
+            }
+          }
+        },
+        "reviewed": {
+          "relation": "f581e3d260d8f849f71f3124397ad440c55719b4bab54bccbc25b5c7f5791954",
+          "sdc": "d8e06d10c5d44336242edb03b137fc3987c857b1cb71ce3076b791bbbec26a0a",
+          "views": {
+            "fast_1p32V_m40C": {
+              "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain",
+              "observed": 192,
+              "points": "7394d9ee34f778ba05d1d55d37e79e118ee213eeb31228e75b51671965c47a5d",
+              "rx_setup": {
+                "arrival_fs": 749806,
+                "capture": "rx_clk",
+                "end": "g81/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19914276,
+                "slack_ns": "19.164471",
+                "start": "lost",
+                "status": "MET"
+              },
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1050755,
+                  "capture": "tx_clk",
+                  "end": "g88/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9916676,
+                  "slack_ns": "8.865921",
+                  "start": "freeze",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 184101,
+                  "capture": "rx_clk",
+                  "end": "total[1]",
+                  "launch": "rx_clk",
+                  "mode": "min",
+                  "required_fs": 50000,
+                  "slack_ns": "0.134101",
+                  "start": "g80/Q",
+                  "status": "MET"
+                }
+              }
+            },
+            "slow_1p08V_125C": {
+              "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain",
+              "observed": 192,
+              "points": "3b6e8a7a17cc7c319c66e7358aa51780aef829ed15245dd17539f22374807cd9",
+              "rx_setup": {
+                "arrival_fs": 1625569,
+                "capture": "rx_clk",
+                "end": "g81/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19775362,
+                "slack_ns": "18.149794",
+                "start": "g83/Q",
+                "status": "MET"
+              },
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 2495448,
+                  "capture": "tx_clk",
+                  "end": "g88/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9775256,
+                  "slack_ns": "7.279809",
+                  "start": "g82/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 171671,
+                  "capture": "rx_clk",
+                  "end": "g92/D",
+                  "launch": "rx_clk",
+                  "mode": "min",
+                  "required_fs": -62294,
+                  "slack_ns": "0.233965",
+                  "start": "rx_rst",
+                  "status": "MET"
+                }
+              }
+            },
+            "typ_1p20V_25C": {
+              "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain",
+              "observed": 192,
+              "points": "3f9b9c61096e4c180b8d5225a0af364c8138215f95c128f717bda88fc0864f6b",
+              "rx_setup": {
+                "arrival_fs": 1030288,
+                "capture": "rx_clk",
+                "end": "g81/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19868883,
+                "slack_ns": "18.838594",
+                "start": "g83/Q",
+                "status": "MET"
+              },
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1551404,
+                  "capture": "tx_clk",
+                  "end": "g88/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9871296,
+                  "slack_ns": "8.319892",
+                  "start": "g82/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 152409,
+                  "capture": "rx_clk",
+                  "end": "g92/D",
+                  "launch": "rx_clk",
+                  "mode": "min",
+                  "required_fs": -39930,
+                  "slack_ns": "0.192339",
+                  "start": "rx_rst",
+                  "status": "MET"
+                }
+              }
+            }
+          }
+        }
+      },
+      "truth": {
+        "faults": {
+          "committed": "committed[0] row 147456",
+          "effects": "effects[0] row 16384"
+        },
+        "outputs": 11,
+        "registers": 14,
+        "rows": 2097152,
+        "truth_sha256": "3bfe99d70a0dd256bbc1101a7268c8e034a01529c986b141314aa6d57a400f29"
+      }
+    },
+    "2": {
+      "cells": {
+        "sg13g2_a21oi_1": 4,
+        "sg13g2_a22oi_1": 1,
+        "sg13g2_and2_1": 1,
+        "sg13g2_and3_1": 2,
+        "sg13g2_dfrbpq_1": 15,
+        "sg13g2_inv_1": 6,
+        "sg13g2_nand2_1": 1,
+        "sg13g2_nand3_1": 1,
+        "sg13g2_nand4_1": 2,
+        "sg13g2_nor2_1": 7,
+        "sg13g2_nor2b_1": 8,
+        "sg13g2_nor3_1": 6,
+        "sg13g2_o21ai_1": 3,
+        "sg13g2_or3_1": 1,
+        "sg13g2_xor2_1": 1
+      },
+      "cost": {
+        "gates": 44,
+        "liberty_area": "1119.4470",
+        "registers": 15,
+        "slack_ns": {
+          "fast_1p32V_m40C": {
+            "max": "8.865921",
+            "min": "0.134101"
+          },
+          "slow_1p08V_125C": {
+            "max": "7.279809",
+            "min": "0.233965"
+          },
+          "typ_1p20V_25C": {
+            "max": "8.319892",
+            "min": "0.192339"
+          }
+        },
+        "total": 59
+      },
+      "endpoints": "75fa79cab8bbf3fe1f4009a7cb537878af7d611aaa629104a197efefb242809c",
+      "mapped": {
+        "cells.json": "0c6f7f5fd31c7832f5ce7660af8d7fa19e6ed0c4b95ef39a3a1ddf5e7d6f6d35",
+        "design.rtlil": "031f351cce85d20cbb998d5b390ce5ae4435e38dc2e48542ca32ff9574e152a6",
+        "map.ys": "4b3673d28ede7f64493d33809fa8998307e85783cc5cacd6598089bbf9feef4c",
+        "mapped.v": "449bce65b629da46b69568bdd723918a5e9383c164a44eb92ce32ae2fcf0a41d"
+      },
+      "pairs": 110,
+      "partition": {
+        "cells": {
+          "answer[0]": "g86",
+          "committed[0]": "g88",
+          "confirmed[0]": "g94",
+          "effects[0]": "g97",
+          "effects[1]": "g98",
+          "effects[2]": "g99",
+          "issued[0]": "g90",
+          "issued[1]": "g91",
+          "issued[2]": "g92",
+          "prepared[0]": "g87",
+          "request[0]": "g85",
+          "unknown_result[0]": "g89",
+          "visible[0]": "g96",
+          "xdl$confirmed$meta[0]": "g93",
+          "xdl$visible$meta[0]": "g95"
+        },
+        "inactive": {
+          "abandoned": "constant_zero",
+          "give_up": "unused_input"
+        },
+        "rejections": {
+          "merged_alias": "E_STATE: Recovery.prepared[0]: missing or shared Q",
+          "wrong_constant": "not zero: abandoned"
+        },
+        "roles": {
+          "answer[0]": "survives_lost",
+          "committed[0]": "service",
+          "confirmed[0]": "sender",
+          "effects[0]": "observer",
+          "effects[1]": "observer",
+          "effects[2]": "observer",
+          "issued[0]": "sender",
+          "issued[1]": "sender",
+          "issued[2]": "sender",
+          "prepared[0]": "service",
+          "request[0]": "sender",
+          "unknown_result[0]": "survives_lost",
+          "visible[0]": "survives_lost",
+          "xdl$confirmed$meta[0]": "sender",
+          "xdl$visible$meta[0]": "survives_lost"
+        }
+      },
+      "public": "E_PORT: abandoned",
+      "scenarios": {
+        "related": {
+          "relation": "b38858fd77e41e480b4dfc83694b9b3d2a0eebd0a3eae2193b30ba9af056e94e",
+          "sdc": "648080a2dc55a1319ce4c1001273aba98218937d9b528485e477988ccd008061",
+          "views": {
+            "fast_1p32V_m40C": {
+              "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned",
+              "observed": 220,
+              "points": "dbbf62d9b8f54f5a3376615c727b502a8898403d24f659258c748f1933d2e537",
+              "rx_setup": {
+                "arrival_fs": 820908,
+                "capture": "rx_clk",
+                "end": "g99/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19914276,
+                "slack_ns": "19.093369",
+                "start": "g89/Q",
+                "status": "MET"
+              },
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1050755,
+                  "capture": "tx_clk",
+                  "end": "g92/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9916676,
+                  "slack_ns": "8.865921",
+                  "start": "freeze",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 184101,
+                  "capture": "rx_clk",
+                  "end": "total[1]",
+                  "launch": "rx_clk",
+                  "mode": "min",
+                  "required_fs": 50000,
+                  "slack_ns": "0.134101",
+                  "start": "g98/Q",
+                  "status": "MET"
+                }
+              }
+            },
+            "slow_1p08V_125C": {
+              "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned",
+              "observed": 220,
+              "points": "368e4ae7fd4a1a6659920e4a337ed271d91c9d1543bbc4912f63c878ffbaef50",
+              "rx_setup": {
+                "arrival_fs": 1996146,
+                "capture": "rx_clk",
+                "end": "g99/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19775362,
+                "slack_ns": "17.779217",
+                "start": "g89/Q",
+                "status": "MET"
+              },
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 2495448,
+                  "capture": "tx_clk",
+                  "end": "g92/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9775256,
+                  "slack_ns": "7.279809",
+                  "start": "g85/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 171671,
+                  "capture": "tx_clk",
+                  "end": "g94/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -62294,
+                  "slack_ns": "0.233965",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            },
+            "typ_1p20V_25C": {
+              "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned",
+              "observed": 220,
+              "points": "ae8aef9100aa16cc49e897605d702ebfd8f1609ddd0cd6019f917dba4cd1883d",
+              "rx_setup": {
+                "arrival_fs": 1247977,
+                "capture": "rx_clk",
+                "end": "g99/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19868883,
+                "slack_ns": "18.620905",
+                "start": "g89/Q",
+                "status": "MET"
+              },
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1551404,
+                  "capture": "tx_clk",
+                  "end": "g92/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9871296,
+                  "slack_ns": "8.319892",
+                  "start": "g85/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 152409,
+                  "capture": "tx_clk",
+                  "end": "g94/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -39930,
+                  "slack_ns": "0.192339",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            }
+          }
+        },
+        "reviewed": {
+          "relation": "f581e3d260d8f849f71f3124397ad440c55719b4bab54bccbc25b5c7f5791954",
+          "sdc": "2daf353b3ce797769100de32b872fc2c1a4c231dde7da6a56319e8e340a5d763",
+          "views": {
+            "fast_1p32V_m40C": {
+              "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned",
+              "observed": 216,
+              "points": "b084397ed7fcbbf3fd68af676732fffe71c01244b53e8c78da1056d105f22201",
+              "rx_setup": {
+                "arrival_fs": 820908,
+                "capture": "rx_clk",
+                "end": "g99/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19914276,
+                "slack_ns": "19.093369",
+                "start": "g89/Q",
+                "status": "MET"
+              },
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1050755,
+                  "capture": "tx_clk",
+                  "end": "g92/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9916676,
+                  "slack_ns": "8.865921",
+                  "start": "freeze",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 184101,
+                  "capture": "rx_clk",
+                  "end": "total[1]",
+                  "launch": "rx_clk",
+                  "mode": "min",
+                  "required_fs": 50000,
+                  "slack_ns": "0.134101",
+                  "start": "g98/Q",
+                  "status": "MET"
+                }
+              }
+            },
+            "slow_1p08V_125C": {
+              "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned",
+              "observed": 216,
+              "points": "ef10ab89d4c6fe86aaa1639cbec31ba04b23338206a9c71bb98964bdf8fc6aa3",
+              "rx_setup": {
+                "arrival_fs": 1996146,
+                "capture": "rx_clk",
+                "end": "g99/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19775362,
+                "slack_ns": "17.779217",
+                "start": "g89/Q",
+                "status": "MET"
+              },
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 2495448,
+                  "capture": "tx_clk",
+                  "end": "g92/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9775256,
+                  "slack_ns": "7.279809",
+                  "start": "g85/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 171671,
+                  "capture": "tx_clk",
+                  "end": "g94/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -62294,
+                  "slack_ns": "0.233965",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            },
+            "typ_1p20V_25C": {
+              "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned",
+              "observed": 216,
+              "points": "81f7ef8d847fb3358ba52fa5c28930f17106d510dc19a41c893155c886289229",
+              "rx_setup": {
+                "arrival_fs": 1247977,
+                "capture": "rx_clk",
+                "end": "g99/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19868883,
+                "slack_ns": "18.620905",
+                "start": "g89/Q",
+                "status": "MET"
+              },
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1551404,
+                  "capture": "tx_clk",
+                  "end": "g92/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9871296,
+                  "slack_ns": "8.319892",
+                  "start": "g85/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 152409,
+                  "capture": "tx_clk",
+                  "end": "g94/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -39930,
+                  "slack_ns": "0.192339",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            }
+          }
+        }
+      },
+      "truth": {
+        "faults": {
+          "committed": "committed[0] row 147456",
+          "effects": "effects[0] row 16384"
+        },
+        "outputs": 11,
+        "registers": 15,
+        "rows": 4194304,
+        "truth_sha256": "cb5a5b822fc418f83c4826d845ce61e3a44e41f56110f14540a00e0daeb4ab93"
+      }
+    },
+    "3": {
+      "cells": {
+        "sg13g2_a21oi_1": 3,
+        "sg13g2_a22oi_1": 1,
+        "sg13g2_and2_1": 1,
+        "sg13g2_and3_1": 2,
+        "sg13g2_dfrbpq_1": 15,
+        "sg13g2_inv_1": 5,
+        "sg13g2_nand2_1": 2,
+        "sg13g2_nand3_1": 1,
+        "sg13g2_nand4_1": 2,
+        "sg13g2_nor2_1": 8,
+        "sg13g2_nor2b_1": 9,
+        "sg13g2_nor3_1": 6,
+        "sg13g2_nor4_1": 1,
+        "sg13g2_o21ai_1": 3,
+        "sg13g2_or3_1": 1,
+        "sg13g2_xor2_1": 1
+      },
+      "cost": {
+        "gates": 46,
+        "liberty_area": "1139.4054",
+        "registers": 15,
+        "slack_ns": {
+          "fast_1p32V_m40C": {
+            "max": "8.865921",
+            "min": "0.134101"
+          },
+          "slow_1p08V_125C": {
+            "max": "7.279809",
+            "min": "0.233965"
+          },
+          "typ_1p20V_25C": {
+            "max": "8.319892",
+            "min": "0.192339"
+          }
+        },
+        "total": 61
+      },
+      "endpoints": "30dc92ebd79cdda63d87b903f8b8426a8ac59fd38707c757cb7091255863acb1",
+      "mapped": {
+        "cells.json": "397e3f667eb00409fe67057e30b9941e27aa27a3fea08dcbea717f717db544af",
+        "design.rtlil": "0c770b5f39e6ba7868a7528afcae40fd4cf86aff089de270ec5fa2f94cdd9be2",
+        "map.ys": "4b3673d28ede7f64493d33809fa8998307e85783cc5cacd6598089bbf9feef4c",
+        "mapped.v": "cbb89c749acbfb55c3bbdf9d5492f35b5798cf131c248e04d0945e4e94dfa243"
+      },
+      "pairs": 116,
+      "partition": {
+        "cells": {
+          "answer[0]": "g89",
+          "committed[0]": "g91",
+          "confirmed[0]": "g97",
+          "effects[0]": "g100",
+          "effects[1]": "g101",
+          "effects[2]": "g102",
+          "issued[0]": "g93",
+          "issued[1]": "g94",
+          "issued[2]": "g95",
+          "prepared[0]": "g90",
+          "request[0]": "g88",
+          "unknown_result[0]": "g92",
+          "visible[0]": "g99",
+          "xdl$confirmed$meta[0]": "g96",
+          "xdl$visible$meta[0]": "g98"
+        },
+        "inactive": {},
+        "rejections": {
+          "merged_alias": "E_STATE: Recovery.prepared[0]: missing or shared Q"
+        },
+        "roles": {
+          "answer[0]": "survives_lost",
+          "committed[0]": "service",
+          "confirmed[0]": "sender",
+          "effects[0]": "observer",
+          "effects[1]": "observer",
+          "effects[2]": "observer",
+          "issued[0]": "sender",
+          "issued[1]": "sender",
+          "issued[2]": "sender",
+          "prepared[0]": "service",
+          "request[0]": "sender",
+          "unknown_result[0]": "survives_lost",
+          "visible[0]": "survives_lost",
+          "xdl$confirmed$meta[0]": "sender",
+          "xdl$visible$meta[0]": "survives_lost"
+        }
+      },
+      "public": "met",
+      "scenarios": {
+        "related": {
+          "relation": "b38858fd77e41e480b4dfc83694b9b3d2a0eebd0a3eae2193b30ba9af056e94e",
+          "sdc": "648080a2dc55a1319ce4c1001273aba98218937d9b528485e477988ccd008061",
+          "views": {
+            "fast_1p32V_m40C": {
+              "diagnostic": "",
+              "observed": 232,
+              "points": "d6661eb39a7a8f47b194825832e157d8cd55e3a247f78bedd6fde5939dda62cc",
+              "rx_setup": {
+                "arrival_fs": 834618,
+                "capture": "rx_clk",
+                "end": "g102/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19914276,
+                "slack_ns": "19.079659",
+                "start": "g92/Q",
+                "status": "MET"
+              },
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1050755,
+                  "capture": "tx_clk",
+                  "end": "g95/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9916676,
+                  "slack_ns": "8.865921",
+                  "start": "freeze",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 184101,
+                  "capture": "rx_clk",
+                  "end": "total[1]",
+                  "launch": "rx_clk",
+                  "mode": "min",
+                  "required_fs": 50000,
+                  "slack_ns": "0.134101",
+                  "start": "g101/Q",
+                  "status": "MET"
+                }
+              }
+            },
+            "slow_1p08V_125C": {
+              "diagnostic": "",
+              "observed": 232,
+              "points": "f6b391ac28e55cc83d5e7dedb94eccf8333b19443b53f0f98ea29a1d9364ec97",
+              "rx_setup": {
+                "arrival_fs": 2027407,
+                "capture": "rx_clk",
+                "end": "g102/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19775362,
+                "slack_ns": "17.747955",
+                "start": "g92/Q",
+                "status": "MET"
+              },
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 2495448,
+                  "capture": "tx_clk",
+                  "end": "g95/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9775256,
+                  "slack_ns": "7.279809",
+                  "start": "g88/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 171671,
+                  "capture": "tx_clk",
+                  "end": "g97/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -62294,
+                  "slack_ns": "0.233965",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            },
+            "typ_1p20V_25C": {
+              "diagnostic": "",
+              "observed": 232,
+              "points": "3ba0fc75b71bdf1d8e138c458937379a8109cde8426fce93983dccef9084cd53",
+              "rx_setup": {
+                "arrival_fs": 1267451,
+                "capture": "rx_clk",
+                "end": "g102/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19868883,
+                "slack_ns": "18.601433",
+                "start": "g92/Q",
+                "status": "MET"
+              },
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1551404,
+                  "capture": "tx_clk",
+                  "end": "g95/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9871296,
+                  "slack_ns": "8.319892",
+                  "start": "g88/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 152409,
+                  "capture": "tx_clk",
+                  "end": "g97/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -39930,
+                  "slack_ns": "0.192339",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            }
+          }
+        },
+        "reviewed": {
+          "relation": "f581e3d260d8f849f71f3124397ad440c55719b4bab54bccbc25b5c7f5791954",
+          "sdc": "d60d45b3cd504971cbdf48d50ebf0779447fa40d20e0e32e88d9aa74c2fdaacb",
+          "views": {
+            "fast_1p32V_m40C": {
+              "diagnostic": "",
+              "observed": 228,
+              "points": "c47662a7e15dd83af09e69e68548a2704716f02df8eefe0803dbb2757b761e6e",
+              "rx_setup": {
+                "arrival_fs": 834618,
+                "capture": "rx_clk",
+                "end": "g102/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19914276,
+                "slack_ns": "19.079659",
+                "start": "g92/Q",
+                "status": "MET"
+              },
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1050755,
+                  "capture": "tx_clk",
+                  "end": "g95/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9916676,
+                  "slack_ns": "8.865921",
+                  "start": "freeze",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 184101,
+                  "capture": "rx_clk",
+                  "end": "total[1]",
+                  "launch": "rx_clk",
+                  "mode": "min",
+                  "required_fs": 50000,
+                  "slack_ns": "0.134101",
+                  "start": "g101/Q",
+                  "status": "MET"
+                }
+              }
+            },
+            "slow_1p08V_125C": {
+              "diagnostic": "",
+              "observed": 228,
+              "points": "529950c8fbddf4853650026101c6291906c92be87c3915e59b28287f49810d78",
+              "rx_setup": {
+                "arrival_fs": 2027407,
+                "capture": "rx_clk",
+                "end": "g102/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19775362,
+                "slack_ns": "17.747955",
+                "start": "g92/Q",
+                "status": "MET"
+              },
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 2495448,
+                  "capture": "tx_clk",
+                  "end": "g95/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9775256,
+                  "slack_ns": "7.279809",
+                  "start": "g88/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 171671,
+                  "capture": "tx_clk",
+                  "end": "g97/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -62294,
+                  "slack_ns": "0.233965",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            },
+            "typ_1p20V_25C": {
+              "diagnostic": "",
+              "observed": 228,
+              "points": "a7e94cc537dbc49669bb827676694e2315eb4b8cedc7df7865213e3bec223e25",
+              "rx_setup": {
+                "arrival_fs": 1267451,
+                "capture": "rx_clk",
+                "end": "g102/D",
+                "launch": "rx_clk",
+                "mode": "max",
+                "required_fs": 19868883,
+                "slack_ns": "18.601433",
+                "start": "g92/Q",
+                "status": "MET"
+              },
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1551404,
+                  "capture": "tx_clk",
+                  "end": "g95/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9871296,
+                  "slack_ns": "8.319892",
+                  "start": "g88/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 152409,
+                  "capture": "tx_clk",
+                  "end": "g97/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -39930,
+                  "slack_ns": "0.192339",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            }
+          }
+        }
+      },
+      "truth": {
+        "faults": {
+          "committed": "committed[0] row 147456",
+          "effects": "effects[0] row 16384"
+        },
+        "outputs": 11,
+        "registers": 15,
+        "rows": 4194304,
+        "truth_sha256": "1a7f738f48d0d1ab868557047a6aa60f92a575fd76878b5b97d9b748e40443eb"
+      }
+    }
+  },
+  "sources": {
+    "files": [
+      {
+        "kind": "module",
+        "library": null,
+        "name": "Recovery",
+        "path": "examples/stage67/Recovery.xdl",
+        "public": true,
+        "sha256": "cc8d4d1746ecae6293ad753c8e185f67bfaa42bcbb576588fab4081efe5763fc"
+      }
+    ],
+    "format": "xdl-sources-v1"
+  },
+  "tools": {
+    "sta": {
+      "sha256": "7b9994f6e26be12db7285c4fdfb0a8e3dbac0a65de328dd1b448005cc9b0edd8",
+      "version": "2.0.17"
+    },
+    "xdl": {
+      "sha256": "cab4da59f52072c733d63b70cc670df08a5e39f9da3b82b55984eb01bd546ac2",
+      "version": "xdl 0.6.0"
+    },
+    "yosys": {
+      "sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    },
+    "yosys-abc": {
+      "sha256": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    }
+  }
+}

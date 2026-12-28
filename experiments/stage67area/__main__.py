@@ -1,6 +1,7 @@
 """Rebuild three specializations and time the unedited SG13G2 netlists."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 from decimal import Decimal
 import json
 from pathlib import Path
@@ -17,6 +18,7 @@ from ..stage57sta.reference import CORNERS, digest, fingerprint, require
 from ..stage61.__main__ import PKG, invoke
 from ..stage65sta.timing import cost
 from . import HERE, SOURCE, TOP, resources
+from . import state
 
 
 def constant_warning(log, classification):
@@ -31,6 +33,30 @@ def constant_warning(log, classification):
     require([s.rstrip("\n") for s in lines[2:end]] == expected and lines[end].startswith("Clock "),
             "unexpected STA diagnostic or endpoint list")
     return "\n".join(expected), "".join(lines[:2]+lines[end:])
+
+
+def rejected_changes(mode, netlist, meta, graph, data):
+    failures = {}
+    bad = deepcopy(netlist)
+    bad["netnames"]["prepared"]["bits"] = bad["netnames"]["committed"]["bits"]
+    try:
+        resources(mode, bad, graph, meta, deepcopy(data))
+    except ValueError as error:
+        require("E_STATE" in str(error), error)
+        failures["merged_alias"] = str(error)
+    else:
+        raise AssertionError("shared Q not detected")
+    if mode < 3:
+        bad = deepcopy(netlist)
+        bad["ports"]["abandoned"]["bits"] = ["1"]
+        try:
+            resources(mode, bad, graph, meta, deepcopy(data))
+        except ValueError as error:
+            require("not zero: abandoned" == str(error), error)
+            failures["wrong_constant"] = str(error)
+        else:
+            raise AssertionError("constant change not detected")
+    return failures
 
 
 def trial(args, mode, key):
@@ -67,6 +93,7 @@ def trial(args, mode, key):
     run("yosys", "-s", "map.ys", cwd=folder)
     netlist = json.loads((folder/"cells.json").read_bytes())["modules"][TOP]
     work, partition = resources(mode, netlist, graph, meta, data)
+    partition["rejections"] = rejected_changes(mode, netlist, meta, graph, data)
     data["resources"] = work
     (folder/"design.sdc").write_text(intent.sdc(data))
     files = {k: digest(folder/k) for k in ("design.sdc", "cells.json", "mapped.v", "map.ys", "design.rtlil")}
@@ -125,13 +152,18 @@ def exercise(args):
                         require(key == "reviewed" and q["launch"] != q["capture"], "wrong cut")
                     else:
                         require(p == q and Decimal(p["slack_ns"]) >= 0, p)
+                rx = min((p for p in view["points"] if p["mode"] == "max"
+                          and p["launch"] == p["capture"] == "rx_clk"), key=lambda p: Decimal(p["slack_ns"]))
                 views[c] = dict(observed=view["observed"], waived=view["waived"], diagnostic=view["diagnostic"],
+                                rx_setup=rx,
                                 worst=view["worst"], points=fingerprint(view["points"]))
             scenarios[key] = dict(relation=digest(HERE/f"{key}.toml"), views=views,
                                   sdc=row["files"]["design.sdc"])
         work = data["resources"]
+        module = json.loads((args.out/f"m{m}-related/cells.json").read_bytes())["modules"][TOP]
+        truth = state.exercise(m, module, ref["partition"]["cells"], args.liberty)
         result["modes"][str(m)] = dict(public=ref["public"], partition=ref["partition"], cost=ref["cost"],
-                                      mapped=mapped, cells=work["cells"], pairs=len(work["pairs"]),
+                                      mapped=mapped, truth=truth, cells=work["cells"], pairs=len(work["pairs"]),
                                       endpoints=fingerprint(work["pairs"]), scenarios=scenarios)
     return result
 
