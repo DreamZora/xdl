@@ -90,7 +90,14 @@ def extension(t, create):
         refusal = json.loads(t.run("stale-bank-v1", "--session-v1", stdin=lines([request]), code=1))
         require(refusal["diagnostic"]["code"] == "E_LOCK" and digest(lock) == frozen, "stale extension")
     require(t.run("bank-again", *command) == trace, "extension recovery")
-    return dict(lock=frozen, binding=fingerprint(binding), trace=fingerprint(trace), stale="E_LOCK")
+    # The binding report records absolute physical sources. Verify every spelling and
+    # content before rebasing just those exact strings, including source-table keys.
+    sources = {str(path): digest(path) for path in (t.app / "bank/local").glob("*.xdl")}
+    require(binding["sources"] == (sources | {args[0]: digest(t.app / args[0])}), "wrong bank sources")
+    normalized = json.dumps(binding, sort_keys=True)
+    for path in sources:
+        normalized = normalized.replace(json.dumps(path), json.dumps(path.removeprefix(str(t.app) + "/")))
+    return dict(lock=frozen, binding=fingerprint(json.loads(normalized)), trace=fingerprint(trace), stale="E_LOCK")
 
 
 def processes(t):
