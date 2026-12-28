@@ -1,10 +1,12 @@
 """Check per-edit evidence, including failure modes of the measurement."""
 from collections import Counter
 from itertools import permutations
+import json
 import unittest
 
 from ..stage86edits import STEPS
-from . import CPUS, LABELS, schedule
+from . import CPUS, HERE, LABELS, schedule
+from .count import verify
 from .report import contrast, reduce_step, FIELDS
 
 
@@ -26,3 +28,17 @@ class Reuse(unittest.TestCase):
         step = reduce_step(rows)
         self.assertEqual(step["wall"]["status"], "faster")
         self.assertTrue(step["tail_risk"])
+
+    def test_actual_summary_constructions(self):
+        data = json.loads((HERE/"counts.json").read_bytes())
+        verify(data)
+        rows = data["systems"]["r6c"]["B"]
+        rows["image"]["markers"].remove("+BootRom")
+        with self.assertRaisesRegex(ValueError, "wrong reuse"):
+            verify(data)
+
+    def test_missing_parent_check(self):
+        data = json.loads((HERE/"counts.json").read_bytes())
+        data["systems"]["n4b"]["B"]["port"]["markers"].clear()
+        with self.assertRaisesRegex(ValueError, "wrong reuse"):
+            verify(data)

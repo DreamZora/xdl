@@ -1,0 +1,640 @@
+{
+  "base": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+  "patch": "943763266644557ffade9068a6dd5da7563ceac402c62fabe45f38af92ac24ab",
+  "systems": {
+    "n4b": {
+      "A": {
+        "check": {
+          "markers": [],
+          "response": "c4bb02b73dba5e56caa89f346c4e9cc58dac0a7969d65f15d6592aa11cf7fe54"
+        },
+        "error": {
+          "markers": [],
+          "response": "f1a6a5141a3b595cd38f0514fa5572bf9410fe98a60d25602bbe9b21d5655531"
+        },
+        "image": {
+          "markers": [
+            "+SharedRam",
+            "+Quant",
+            "+Writeback",
+            "+Accumulate",
+            "+Result4",
+            "+Mul8",
+            "+Pe",
+            "+Array4",
+            "+Controller4",
+            "+Input4",
+            "+TinyTpu",
+            "+TileQueue",
+            "+ReConv",
+            "+ConvEngine",
+            "+DmaPlan",
+            "+ConvDma",
+            "+ConvControl",
+            "+Fifo2$W$8",
+            "+UartTx$DIV$4",
+            "+ApbUart",
+            "+AxiInbox",
+            "+AxiApb",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+IrqCsr",
+            "+IrqCore32",
+            "?ConvDmaSoc"
+          ],
+          "response": "573a5a79dd614fe8ebc3d8c922f7b5286dc14dfed33f4c9c73af6efa43770176"
+        },
+        "image_back": {
+          "markers": [
+            "+SharedRam",
+            "+Quant",
+            "+Writeback",
+            "+Accumulate",
+            "+Result4",
+            "+Mul8",
+            "+Pe",
+            "+Array4",
+            "+Controller4",
+            "+Input4",
+            "+TinyTpu",
+            "+TileQueue",
+            "+ReConv",
+            "+ConvEngine",
+            "+DmaPlan",
+            "+ConvDma",
+            "+ConvControl",
+            "+Fifo2$W$8",
+            "+UartTx$DIV$4",
+            "+ApbUart",
+            "+AxiInbox",
+            "+AxiApb",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+IrqCsr",
+            "+IrqCore32",
+            "?ConvDmaSoc"
+          ],
+          "response": "02f550e66a4ff12be6773d33f2dcf1efb69aa79232d23fd59ca21cc35cbfe110"
+        },
+        "initial": {
+          "markers": [
+            "+AxiInbox",
+            "?ConvDmaSoc.apb",
+            "+Quant",
+            "+Writeback",
+            "+Accumulate",
+            "+Result4",
+            "+Mul8",
+            "+Pe",
+            "+Array4",
+            "+Controller4",
+            "+Input4",
+            "+TinyTpu",
+            "+TileQueue",
+            "?ConvDmaSoc.dma.engine.layer",
+            "+SharedRam",
+            "+ReConv",
+            "+ConvEngine",
+            "+DmaPlan",
+            "+ConvDma",
+            "+ConvControl",
+            "+Fifo2$W$8",
+            "+UartTx$DIV$4",
+            "+ApbUart",
+            "+AxiApb",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+IrqCsr",
+            "+IrqCore32",
+            "?ConvDmaSoc"
+          ],
+          "response": "f4947f659e1468855aa87770cfc091cb8caab8f431b24b56c4ec08e2ee9fa55a"
+        },
+        "leaf": {
+          "markers": [
+            "+SharedRam",
+            "+Quant",
+            "+Writeback",
+            "+Accumulate",
+            "+Result4",
+            "+Mul8",
+            "+Pe",
+            "+Array4",
+            "+Controller4",
+            "+Input4",
+            "+TinyTpu",
+            "+TileQueue",
+            "+ReConv",
+            "+ConvEngine",
+            "+DmaPlan",
+            "+ConvDma",
+            "+ConvControl",
+            "+Fifo2$W$8",
+            "+UartTx$DIV$4",
+            "+ApbUart",
+            "+AxiInbox",
+            "+AxiApb",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+IrqCsr",
+            "+IrqCore32",
+            "?ConvDmaSoc"
+          ],
+          "response": "647d94569adbdbfdce3028ca77de9b8ac48334e170a0b485d24c737798a635e6"
+        },
+        "leaf_back": {
+          "markers": [
+            "+SharedRam",
+            "+Quant",
+            "+Writeback",
+            "+Accumulate",
+            "+Result4",
+            "+Mul8",
+            "+Pe",
+            "+Array4",
+            "+Controller4",
+            "+Input4",
+            "+TinyTpu",
+            "+TileQueue",
+            "+ReConv",
+            "+ConvEngine",
+            "+DmaPlan",
+            "+ConvDma",
+            "+ConvControl",
+            "+Fifo2$W$8",
+            "+UartTx$DIV$4",
+            "+ApbUart",
+            "+AxiInbox",
+            "+AxiApb",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+IrqCsr",
+            "+IrqCore32",
+            "?ConvDmaSoc"
+          ],
+          "response": "2097258e81131ccbf4eba942bec9604550bd7b5d944fbcb0fb7bee536d536a21"
+        },
+        "port": {
+          "markers": [
+            "+SharedRam",
+            "+Quant",
+            "+Writeback",
+            "+Accumulate",
+            "+Result4",
+            "+Mul8",
+            "+Pe",
+            "+Array4",
+            "+Controller4",
+            "+Input4",
+            "+TinyTpu",
+            "+TileQueue",
+            "+ReConv",
+            "+ConvEngine",
+            "+DmaPlan",
+            "+ConvDma",
+            "+ConvControl",
+            "+Fifo2$W$8",
+            "+UartTx$DIV$4",
+            "+ApbUart",
+            "+AxiInbox",
+            "+AxiApb",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+IrqCsr",
+            "+IrqCore32",
+            "?ConvDmaSoc"
+          ],
+          "response": "f60944a6ca3991e9b516694e7793375e19ba49bb55a7ae860a46ee9b5959bd80"
+        },
+        "port_back": {
+          "markers": [
+            "+SharedRam",
+            "+Quant",
+            "+Writeback",
+            "+Accumulate",
+            "+Result4",
+            "+Mul8",
+            "+Pe",
+            "+Array4",
+            "+Controller4",
+            "+Input4",
+            "+TinyTpu",
+            "+TileQueue",
+            "+ReConv",
+            "+ConvEngine",
+            "+DmaPlan",
+            "+ConvDma",
+            "+ConvControl",
+            "+Fifo2$W$8",
+            "+UartTx$DIV$4",
+            "+ApbUart",
+            "+AxiInbox",
+            "+AxiApb",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+IrqCsr",
+            "+IrqCore32",
+            "?ConvDmaSoc"
+          ],
+          "response": "0fcf622b2042741b5fd3c739917539cc6fb77e7e78565fa982527ed77348df97"
+        },
+        "repair": {
+          "markers": [],
+          "response": "f59ac694b2f03b6bee90374f0c3a9297146b1c66814cd5da8542497f13883868"
+        },
+        "repeat": {
+          "markers": [],
+          "response": "f59ac694b2f03b6bee90374f0c3a9297146b1c66814cd5da8542497f13883868"
+        },
+        "sources": {
+          "markers": [],
+          "response": "480dbf681a252bb4498df2923fbaff36d02c644c5a29ed1467d3a0f11f030636"
+        }
+      },
+      "B": {
+        "check": {
+          "markers": [],
+          "response": "c4bb02b73dba5e56caa89f346c4e9cc58dac0a7969d65f15d6592aa11cf7fe54"
+        },
+        "error": {
+          "markers": [],
+          "response": "f1a6a5141a3b595cd38f0514fa5572bf9410fe98a60d25602bbe9b21d5655531"
+        },
+        "image": {
+          "markers": [
+            "+BootRom",
+            "?ConvDmaSoc"
+          ],
+          "response": "573a5a79dd614fe8ebc3d8c922f7b5286dc14dfed33f4c9c73af6efa43770176"
+        },
+        "image_back": {
+          "markers": [
+            "+BootRom",
+            "?ConvDmaSoc"
+          ],
+          "response": "02f550e66a4ff12be6773d33f2dcf1efb69aa79232d23fd59ca21cc35cbfe110"
+        },
+        "initial": {
+          "markers": [
+            "+AxiInbox",
+            "?ConvDmaSoc.apb",
+            "+Quant",
+            "+Writeback",
+            "+Accumulate",
+            "+Result4",
+            "+Mul8",
+            "+Pe",
+            "+Array4",
+            "+Controller4",
+            "+Input4",
+            "+TinyTpu",
+            "+TileQueue",
+            "?ConvDmaSoc.dma.engine.layer",
+            "+SharedRam",
+            "+ReConv",
+            "+ConvEngine",
+            "+DmaPlan",
+            "+ConvDma",
+            "+ConvControl",
+            "+Fifo2$W$8",
+            "+UartTx$DIV$4",
+            "+ApbUart",
+            "+AxiApb",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+IrqCsr",
+            "+IrqCore32",
+            "?ConvDmaSoc"
+          ],
+          "response": "f4947f659e1468855aa87770cfc091cb8caab8f431b24b56c4ec08e2ee9fa55a"
+        },
+        "leaf": {
+          "markers": [
+            "+Imm32",
+            "+IrqCore32",
+            "?ConvDmaSoc"
+          ],
+          "response": "647d94569adbdbfdce3028ca77de9b8ac48334e170a0b485d24c737798a635e6"
+        },
+        "leaf_back": {
+          "markers": [
+            "+Imm32",
+            "+IrqCore32",
+            "?ConvDmaSoc"
+          ],
+          "response": "2097258e81131ccbf4eba942bec9604550bd7b5d944fbcb0fb7bee536d536a21"
+        },
+        "port": {
+          "markers": [
+            "?ConvDmaSoc"
+          ],
+          "response": "f60944a6ca3991e9b516694e7793375e19ba49bb55a7ae860a46ee9b5959bd80"
+        },
+        "port_back": {
+          "markers": [
+            "?ConvDmaSoc"
+          ],
+          "response": "0fcf622b2042741b5fd3c739917539cc6fb77e7e78565fa982527ed77348df97"
+        },
+        "repair": {
+          "markers": [],
+          "response": "f59ac694b2f03b6bee90374f0c3a9297146b1c66814cd5da8542497f13883868"
+        },
+        "repeat": {
+          "markers": [],
+          "response": "f59ac694b2f03b6bee90374f0c3a9297146b1c66814cd5da8542497f13883868"
+        },
+        "sources": {
+          "markers": [],
+          "response": "480dbf681a252bb4498df2923fbaff36d02c644c5a29ed1467d3a0f11f030636"
+        }
+      }
+    },
+    "r6c": {
+      "A": {
+        "check": {
+          "markers": [],
+          "response": "e5de5d3a299c9f68aeeb5667d64c83b8889913f249c3d5601e5ccb1c0effc7f9"
+        },
+        "error": {
+          "markers": [],
+          "response": "43ec3aa45ea793f0923e8586fa284b4825be6d98131a45988e3cf46d268bd9fd"
+        },
+        "image": {
+          "markers": [
+            "+SharedRam",
+            "+DmaPlan",
+            "+DmaCopy",
+            "+DmaControl",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+IrqCsr",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+PipeCore32",
+            "?DmaSoc"
+          ],
+          "response": "c04acfd1da0302aa8be608c04afd99d5b8a1062dd6cc6ea71d896a64707b0aa4"
+        },
+        "image_back": {
+          "markers": [
+            "+SharedRam",
+            "+DmaPlan",
+            "+DmaCopy",
+            "+DmaControl",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+IrqCsr",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+PipeCore32",
+            "?DmaSoc"
+          ],
+          "response": "d0097c496ddf7d9a0d709766aec2b8dc4916616546e15ef6d70f779edc91def8"
+        },
+        "initial": {
+          "markers": [
+            "+RegFile",
+            "+IrqCsr",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "?DmaSoc.cpu",
+            "+SharedRam",
+            "+DmaPlan",
+            "+DmaCopy",
+            "+DmaControl",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+PipeCore32",
+            "?DmaSoc"
+          ],
+          "response": "a253478e5ee4ff9281d2ea7035d8822c700b6348ca04cfe465f7f16fd5c82f73"
+        },
+        "leaf": {
+          "markers": [
+            "+RegFile",
+            "+IrqCsr",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "?DmaSoc.cpu",
+            "+SharedRam",
+            "+DmaPlan",
+            "+DmaCopy",
+            "+DmaControl",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+PipeCore32",
+            "?DmaSoc"
+          ],
+          "response": "dff096f3ebfc148c832896a57729ddc2be6e07abf8cbc6042a331817fc5e1668"
+        },
+        "leaf_back": {
+          "markers": [
+            "+RegFile",
+            "+IrqCsr",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "?DmaSoc.cpu",
+            "+SharedRam",
+            "+DmaPlan",
+            "+DmaCopy",
+            "+DmaControl",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+PipeCore32",
+            "?DmaSoc"
+          ],
+          "response": "e4703fea21810e4dd939eb802a3c9ac9ebec07b21570eaee49093bfbe2715e94"
+        },
+        "port": {
+          "markers": [
+            "+SharedRam",
+            "+DmaPlan",
+            "+DmaCopy",
+            "+DmaControl",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+IrqCsr",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+PipeCore32",
+            "?DmaSoc"
+          ],
+          "response": "c851c51ed329c263da9455d4c63ea3898f49f71b95b1164cdad4466b23f7b8f3"
+        },
+        "port_back": {
+          "markers": [
+            "+SharedRam",
+            "+DmaPlan",
+            "+DmaCopy",
+            "+DmaControl",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+RegFile",
+            "+IrqCsr",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "+PipeCore32",
+            "?DmaSoc"
+          ],
+          "response": "2241b2ab644db22c410c8a968e5edf81ec7bd04b147c8faffa37e8e5b88e8412"
+        },
+        "repair": {
+          "markers": [],
+          "response": "a1145409c2d871760bfbde433fbc19b2ede526fa349ac45bc7b841374ba1d7c4"
+        },
+        "repeat": {
+          "markers": [],
+          "response": "a1145409c2d871760bfbde433fbc19b2ede526fa349ac45bc7b841374ba1d7c4"
+        },
+        "sources": {
+          "markers": [],
+          "response": "681b56bd4f17517b12b73ca6334d2c1b103166cb5f364b077ad6330cb389ca9c"
+        }
+      },
+      "B": {
+        "check": {
+          "markers": [],
+          "response": "e5de5d3a299c9f68aeeb5667d64c83b8889913f249c3d5601e5ccb1c0effc7f9"
+        },
+        "error": {
+          "markers": [],
+          "response": "43ec3aa45ea793f0923e8586fa284b4825be6d98131a45988e3cf46d268bd9fd"
+        },
+        "image": {
+          "markers": [
+            "+BootRom",
+            "?DmaSoc"
+          ],
+          "response": "c04acfd1da0302aa8be608c04afd99d5b8a1062dd6cc6ea71d896a64707b0aa4"
+        },
+        "image_back": {
+          "markers": [
+            "+BootRom",
+            "?DmaSoc"
+          ],
+          "response": "d0097c496ddf7d9a0d709766aec2b8dc4916616546e15ef6d70f779edc91def8"
+        },
+        "initial": {
+          "markers": [
+            "+RegFile",
+            "+IrqCsr",
+            "+Lane32",
+            "+Alu32",
+            "+Imm32",
+            "+Decode32",
+            "?DmaSoc.cpu",
+            "+SharedRam",
+            "+DmaPlan",
+            "+DmaCopy",
+            "+DmaControl",
+            "+BootRom",
+            "+AxiBridge$CLEAR_WORD$1025",
+            "+PipeCore32",
+            "?DmaSoc"
+          ],
+          "response": "a253478e5ee4ff9281d2ea7035d8822c700b6348ca04cfe465f7f16fd5c82f73"
+        },
+        "leaf": {
+          "markers": [
+            "+Imm32",
+            "?DmaSoc.cpu",
+            "+PipeCore32",
+            "?DmaSoc"
+          ],
+          "response": "dff096f3ebfc148c832896a57729ddc2be6e07abf8cbc6042a331817fc5e1668"
+        },
+        "leaf_back": {
+          "markers": [
+            "+Imm32",
+            "?DmaSoc.cpu",
+            "+PipeCore32",
+            "?DmaSoc"
+          ],
+          "response": "e4703fea21810e4dd939eb802a3c9ac9ebec07b21570eaee49093bfbe2715e94"
+        },
+        "port": {
+          "markers": [
+            "?DmaSoc"
+          ],
+          "response": "c851c51ed329c263da9455d4c63ea3898f49f71b95b1164cdad4466b23f7b8f3"
+        },
+        "port_back": {
+          "markers": [
+            "?DmaSoc"
+          ],
+          "response": "2241b2ab644db22c410c8a968e5edf81ec7bd04b147c8faffa37e8e5b88e8412"
+        },
+        "repair": {
+          "markers": [],
+          "response": "a1145409c2d871760bfbde433fbc19b2ede526fa349ac45bc7b841374ba1d7c4"
+        },
+        "repeat": {
+          "markers": [],
+          "response": "a1145409c2d871760bfbde433fbc19b2ede526fa349ac45bc7b841374ba1d7c4"
+        },
+        "sources": {
+          "markers": [],
+          "response": "681b56bd4f17517b12b73ca6334d2c1b103166cb5f364b077ad6330cb389ca9c"
+        }
+      }
+    }
+  }
+}
