@@ -10,7 +10,7 @@ NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 def contract(raw):
     plan = decode(raw)
     require(isinstance(plan, dict), "expected a replay contract")
-    fields = "format top inputs outputs cells links events warmup"
+    fields = "format top inputs outputs cells links clocks events warmup"
     table(plan, fields + (" model" if "model" in plan else ""), "replay contract")
     require(plan["format"] == "xdl-replay-v1", "unsupported replay format")
     require(isinstance(plan["top"], str) and NAME.fullmatch(plan["top"]), "invalid top")
@@ -22,6 +22,9 @@ def contract(raw):
         require(isinstance(ports, dict) and ports and all(NAME.fullmatch(k)
                 and type(w) is int and 0 < w <= 65536 for k, w in ports.items()), f"invalid {key}")
     require(not plan["inputs"].keys() & plan["outputs"].keys(), "duplicate port")
+    clocks = plan["clocks"]
+    require(isinstance(clocks, dict) and all(plan["inputs"].get(k) == 1
+                and e in ("rising", "falling") for k, e in clocks.items()), "invalid clock declaration")
     require(type(plan["events"]) is int and type(plan["warmup"]) is int
             and 0 <= plan["warmup"] < plan["events"] <= 2**31-1, "invalid event coverage")
     require(isinstance(plan["links"], list), "expected links")
@@ -47,7 +50,7 @@ def endpoint(module, name):
     if index is not None:
         require(int(index) < len(bits), f"invalid position {name}")
         bits = [bits[int(index)]]
-    return (parent, pin), bits
+    return (parent, pin), (int(index) if index else 0), bits
 
 
 def inspect(plan, raw):
@@ -65,14 +68,15 @@ def inspect(plan, raw):
     for pair in plan["links"]:
         require(isinstance(pair, list) and len(pair) == 2 and all(isinstance(v, str) for v in pair),
                 "expected two pin names")
-        key = tuple(sorted(pair))
-        require(key not in seen, f"duplicate link {pair}")
-        seen.add(key)
-        (p, lhs), (q, rhs) = (endpoint(mod, name) for name in pair)
+        (p, i, lhs), (q, j, rhs) = (endpoint(mod, name) for name in pair)
         require(p != q and len(lhs) == len(rhs), f"invalid or unequal endpoints {pair}")
+        for offset in range(len(lhs)):
+            key = tuple(sorted(((p, i + offset), (q, j + offset))))
+            require(key not in seen, f"duplicate link {pair}")
+            seen.add(key)
         if lhs != rhs or any(type(bit) is not int for bit in lhs):
             wrong.append(pair)
-    return dict(checked=len(seen), mismatches=wrong,
+    return dict(checked=len(plan["links"]), mismatches=wrong,
                 status="failed" if wrong else "passed" if seen else "not_run")
 
 
@@ -95,14 +99,29 @@ def pack(values, ports, output=False):
 
 def prepare(plan, events, stimuli, oracle):
     count = 0
+    clocks = {k: dict(edge=edge, checked=0) for k, edge in plan["clocks"].items()}
+    data = plan["inputs"].keys() - clocks.keys()
+    prior = None
     for count, line in enumerate(events, 1):
         try:
             row = decode(line)
             check = count > plan["warmup"]
             table(row, "inputs expect" if check else "inputs", "event")
-            print(pack(row["inputs"], plan["inputs"]), file=stimuli)
+            inputs = row["inputs"]
+            print(pack(inputs, plan["inputs"]), file=stimuli)
+            for name, clock in clocks.items():
+                if inputs[name] == int(clock["edge"] == "rising"):
+                    require(prior is not None, f"initial clock level must be inactive: {name}")
+                    if prior[name] != inputs[name]:
+                        require(all(prior[k] == inputs[k] for k in data),
+                                f"data changed on active edge: {name}")
+                        clock["checked"] += int(check)
+            prior = inputs
             if check:
                 print(pack(row["expect"], plan["outputs"], True), file=oracle)
         except ValueError as exc:
             raise ValueError(f"event {count}: {exc}") from exc
     require(count == plan["events"], f"expected {plan['events']} events, got {count}")
+    for name, clock in clocks.items():
+        require(clock["checked"], f"no checked edge: {name}")
+    return clocks

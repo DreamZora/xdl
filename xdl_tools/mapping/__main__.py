@@ -104,6 +104,16 @@ def build(args, work, *, adapter=None):
     matches = inspect(raw, mapped, rows, caps)
     if adapter is not None:
         adapter.verify(mapped, matches)
+    evidence = None
+    if args.replay is not None:
+        from ..replay.runner import replay
+        evidence = replay(contract_path=args.replay, netlist=work/"mapped.json",
+                          vectors=args.vectors, model_root=args.model_root, receipt=args.receipt)
+        require(evidence["top"] == top, "replay selected a different top")
+        require(evidence["status"] == "passed",
+                f"replay failed: first={evidence['first']}, links={evidence['pins']['mismatches']}")
+        require(evidence["inputs"]["netlist"] == digest(work/"mapped.json"), "replayed netlist changed")
+        (work/"replay.json").write_bytes(encoded(evidence))
     for row in art["sources"]["files"]:
         require(row["sha256"] == digest(row["path"]), f"source changed: {row['path']}")
     require(config == args.target.read_bytes()
@@ -116,6 +126,10 @@ def build(args, work, *, adapter=None):
                   cells=Counter(c["type"] for c in mapped["cells"].values()),
                   artifacts={p.name: digest(p) for p in work.iterdir()},
                   status="mapped", timing="not_run", functional_replay="not_run")
+    if evidence is not None:
+        report["functional_replay"] = evidence["functional_replay"]
+        report["replay"] = dict(events=evidence["events"], checked=evidence["checked"],
+                                pins=evidence["pins"], binding=evidence["binding"])
     (work/"report.json").write_bytes(encoded(report))
     return report
 
@@ -151,9 +165,17 @@ def main(*, target: Path | None = None, required: str | None = None, adapter=Non
         mode = cli
         cli.add_argument("--require", help=argparse.SUPPRESS)
     mode.add_argument("--logic", action="store_true", help="use ordinary direct gates")
+    cli.add_argument("--replay", type=Path, metavar="CONTRACT", help="require independent mapped replay")
+    cli.add_argument("--vectors", type=Path, help="complete replay events (JSONL)")
+    cli.add_argument("--model-root", type=Path, help="trusted directory of pinned simulation models")
+    cli.add_argument("--receipt", type=Path, help="independent replay digests")
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--check", action="store_true", help="rebuild and compare, without writing")
     args = cli.parse_args()
+    if args.replay is not None and args.vectors is None:
+        cli.error("--replay requires --vectors")
+    if not args.replay and any((args.vectors, args.model_root, args.receipt)):
+        cli.error("--vectors, --model-root and --receipt require --replay")
     if target is not None:
         if args.target is not None or args.require is not None:
             cli.error("E_PROFILE: --target and --require are fixed by the adapter")

@@ -1,4 +1,5 @@
 """Run trusted Verilog models and compare every requested output bit."""
+from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -50,6 +51,26 @@ def run(work, *args, stdout=None):
             f"port mismatch: {error[-1024:]}")
 
 
+def check_interfaces(top, mapped, expanded):
+    """Compare the declared module, including unused pins, to each specialization."""
+    def interface(body):
+        return {k: (p["direction"], len(p["bits"]), p.get("offset", 0), p.get("upto", 0))
+                for k, p in body["ports"].items()}
+
+    expected = Counter(c["type"] for c in mapped[top]["cells"].values() if c["type"] in mapped)
+    observed = Counter()
+    for c in expanded[top]["cells"].values():
+        kind = c["type"]
+        if kind not in expanded:
+            continue
+        model = expanded[kind]
+        original = model["attributes"].get("hdlname", kind)
+        require(original in expected and interface(mapped[original]) == interface(model),
+                f"model interface mismatch: {original}")
+        observed[original] += 1
+    require(expected == observed, "model instance inventory changed")
+
+
 def simulate(work, plan, model_root):
     require(("model" in plan) == (model_root is not None), "specify --model-root exactly for model contracts")
     sources = []
@@ -69,7 +90,9 @@ def simulate(work, plan, model_root):
     run(work, "yosys", "-qp", f"read_json net.json; check -assert {top}; write_verilog -noattr dut.v")
     sources.append("dut.v")
     run(work, "yosys", "-qp", "read_verilog -defer " + " ".join(sources)
-        + f"; hierarchy -simcheck -top {top}; proc; check -assert {top}")
+        + f"; hierarchy -simcheck -top {top}; proc; check -assert; write_json elaborated.json")
+    check_interfaces(top, decode((work/"net.json").read_bytes())["modules"],
+                     decode((work/"elaborated.json").read_bytes())["modules"])
     (work/"bench.v").write_text(bench(plan))
     run(work, "iverilog", "-g2005", "-s", "xdl_replay_bench", "-o", "sim", *sources, "bench.v")
     with (work/"trace").open("wb") as stream:
@@ -119,7 +142,7 @@ def replay(*, contract_path, netlist, vectors, model_root=None, receipt=None):
     with TemporaryDirectory(prefix="xdl-replay-") as tmp:
         work = Path(tmp)
         with (work/"inputs.txt").open("w") as inputs, (work/"oracle").open("w") as oracle:
-            prepare(plan, events(), inputs, oracle)
+            clocks = prepare(plan, events(), inputs, oracle)
         hashes = dict(contract=sha256(raw).hexdigest(), netlist=sha256(net).hexdigest(),
                       vectors=vector_hash.hexdigest())
         if receipt is not None:
@@ -132,6 +155,6 @@ def replay(*, contract_path, netlist, vectors, model_root=None, receipt=None):
     return dict(format="xdl-replay-v1", top=plan["top"], status="passed" if ok else "failed",
                 inputs=hashes, binding="checked" if receipt is not None else "unchecked",
                 model=plan.get("model"), cells=plan["cells"], pins=pins, timing="not_run",
-                warmup=plan["warmup"], outputs=plan["outputs"],
+                clocks=clocks, warmup=plan["warmup"], outputs=plan["outputs"],
                 tools={tool: sha256(Path(shutil.which(tool)).read_bytes()).hexdigest()
                        for tool in ("yosys", "iverilog", "vvp")}, **result)
