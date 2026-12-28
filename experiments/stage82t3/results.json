@@ -1,0 +1,334 @@
+{
+  "bundle": "bc7f4bc1f02ba22aff29b662fe38910cc12af5baec694fb5955126f4a1bb0976",
+  "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+  "evidence": "114ee9b013edb1d29a731ac1550ee9d657892137ca661e68ef47d0c9483f40b1",
+  "phases": {
+    "initial": {
+      "area_um2": 10952,
+      "clock_sinks": 89,
+      "final_drc": 0,
+      "hashes": {
+        "mapped.v": "a653002f72d8ffd4f518da1b391c9671a8e28b4dba519f972b4a294e849b3e10",
+        "routed.def": "f4101b085821cb38ec75ca0499e0a04355d86f65f7741eff8fbd58dad7816eb1",
+        "routed.spef": "99abdc4cd36f66b1c8bbc7b331ed3322f29afa7627131673652efb6889a7a0fd",
+        "routed.v": "de535cc0a935a18da05fbcf7fdf4eb49bafc80c11da2f13cce6d3e0b3da3d960"
+      },
+      "nets": 617,
+      "traces": [
+        "9b3ad9b92b860a5feafa82f1014228e8b74a177eeb4e5d3aa1edc23ed7b93c39"
+      ],
+      "unsupported": [
+        "Cont",
+        "Via1",
+        "Via1",
+        "Via2",
+        "Via3",
+        "Via4",
+        "TopVia1",
+        "TopVia1",
+        "TopVia2",
+        "TopVia2"
+      ],
+      "vias": 3281,
+      "views": {
+        "fast": {
+          "max": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "rd_addr[2]",
+              "g549/D"
+            ],
+            "worst_ns": "8.562853"
+          },
+          "min": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "wr_addr[0]",
+              "g579/D"
+            ],
+            "worst_ns": "0.134913"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 0
+        },
+        "omitted": {
+          "max": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "rd_addr[2]",
+              "g549/D"
+            ],
+            "worst_ns": "8.176784"
+          },
+          "min": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "rd_addr[1]",
+              "g626/D"
+            ],
+            "worst_ns": "0.082782"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 617
+        },
+        "partial": {
+          "max": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "rd_addr[2]",
+              "g549/D"
+            ],
+            "worst_ns": "7.938324"
+          },
+          "min": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "wr_addr[0]",
+              "g579/D"
+            ],
+            "worst_ns": "0.181002"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 1
+        },
+        "slow": {
+          "max": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "rd_addr[2]",
+              "g549/D"
+            ],
+            "worst_ns": "6.839963"
+          },
+          "min": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "wr_addr[0]",
+              "g579/D"
+            ],
+            "worst_ns": "0.224925"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 0
+        },
+        "tight": {
+          "max": {
+            "endpoints": 108,
+            "negative": 84,
+            "path": [
+              "rd_addr[2]",
+              "g549/D"
+            ],
+            "worst_ns": "-1.059460"
+          },
+          "min": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "wr_addr[0]",
+              "g579/D"
+            ],
+            "worst_ns": "0.178588"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 0
+        },
+        "typ": {
+          "max": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "rd_addr[2]",
+              "g549/D"
+            ],
+            "worst_ns": "7.940540"
+          },
+          "min": {
+            "endpoints": 108,
+            "negative": 0,
+            "path": [
+              "wr_addr[0]",
+              "g579/D"
+            ],
+            "worst_ns": "0.178588"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 0
+        }
+      },
+      "wire_um": 18446
+    },
+    "modified": {
+      "area_um2": 11404,
+      "clock_sinks": 90,
+      "final_drc": 0,
+      "hashes": {
+        "mapped.v": "1392f63b42826267b7cbb2a8f1346cfc385096d2ad24d2454b2fe730625a3855",
+        "routed.def": "1e16f427e3b7cb5761019e743f45b1a84c7be5a45ff69fffff88c0a8d1e18660",
+        "routed.spef": "30c346da94ce7d39440583a164d453607166d7a98a14de95a59e9221ba8d13a7",
+        "routed.v": "f1f4f2e21ab2686c24480368b64e188428c85ea689f969a2487040c797649387"
+      },
+      "nets": 641,
+      "traces": [
+        "d88ba515eac9c9e536d69cfde2af400cb71e549a33d6e341d3a83f6d0e0fc40e",
+        "b87d8d4feabd19dc9a149a0480139ac3bf77ec9883022cc353f6efd4f8b9779b"
+      ],
+      "unsupported": [
+        "Cont",
+        "Via1",
+        "Via1",
+        "Via2",
+        "Via3",
+        "Via4",
+        "TopVia1",
+        "TopVia1",
+        "TopVia2",
+        "TopVia2"
+      ],
+      "vias": 3619,
+      "views": {
+        "fast": {
+          "max": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "rst",
+              "g681/D"
+            ],
+            "worst_ns": "8.605525"
+          },
+          "min": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "rd_addr[0]",
+              "g678/D"
+            ],
+            "worst_ns": "0.134065"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 0
+        },
+        "omitted": {
+          "max": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "rd_addr[2]",
+              "g681/D"
+            ],
+            "worst_ns": "8.360583"
+          },
+          "min": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "wr_addr[0]",
+              "g666/D"
+            ],
+            "worst_ns": "0.087558"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 641
+        },
+        "partial": {
+          "max": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "rst",
+              "g681/D"
+            ],
+            "worst_ns": "7.964806"
+          },
+          "min": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "rd_addr[0]",
+              "g678/D"
+            ],
+            "worst_ns": "0.175259"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 1
+        },
+        "slow": {
+          "max": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "rst",
+              "g681/D"
+            ],
+            "worst_ns": "6.879434"
+          },
+          "min": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "rd_addr[0]",
+              "g678/D"
+            ],
+            "worst_ns": "0.214899"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 0
+        },
+        "tight": {
+          "max": {
+            "endpoints": 110,
+            "negative": 97,
+            "path": [
+              "rst",
+              "g681/D"
+            ],
+            "worst_ns": "-1.032125"
+          },
+          "min": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "rd_addr[0]",
+              "g678/D"
+            ],
+            "worst_ns": "0.171910"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 0
+        },
+        "typ": {
+          "max": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "rst",
+              "g681/D"
+            ],
+            "worst_ns": "7.967875"
+          },
+          "min": {
+            "endpoints": 110,
+            "negative": 0,
+            "path": [
+              "rd_addr[0]",
+              "g678/D"
+            ],
+            "worst_ns": "0.171910"
+          },
+          "partially_unannotated": 0,
+          "unannotated": 0
+        }
+      },
+      "wire_um": 20356
+    }
+  }
+}
