@@ -17,7 +17,14 @@ class Evidence(TestCase):
         self.assertIs(report["short"], False)
         self.assertEqual(set(report["programs"]), {"compiler", "baseline", "orc"})
         self.assertTrue(all(len(h) == 64 for h in report["programs"].values()))
-        self.assertEqual(report["public"]["headers"], fingerprint(contracts()))
+        # RC1 predates F47. Bind both implementations to separate evidence.
+        headers = contracts()
+        key = "std.bits.XMaskMerge"
+        fixed = json.loads((HERE.parent / "stage78mask/after13.json").read_bytes())
+        self.assertEqual(headers[key], ("stage13", fixed["files"]["trial/XMaskMerge.xdl"]))
+        legacy = HERE.parent / "stage78mask/before/XMaskMerge.xdl"
+        headers[key] = ("stage13", recheck.digest(legacy))
+        self.assertEqual(report["public"]["headers"], fingerprint(headers))
         self.assertEqual(set(report["public"]["signatures"]), set(contracts()))
         self.assertEqual(set(report["suites"]), set(recheck.ALL))
         for name, summary in report["suites"].items():
