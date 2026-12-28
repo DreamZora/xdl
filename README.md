@@ -4,6 +4,8 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
+**[第 53 阶段](docs/stage-53.md)** 支持用[未修改的 iCE40 引脚模型](docs/stage-53io.md)从首拍回放。UP5K 的 8×8 全积在 50 MHz 保留一拍，可选[近邻 DSP 布局](docs/stage-53dsp.md)或[固定位置的纯逻辑实现](docs/stage-53place.md)。[独立时序复核](docs/stage-53db.md)覆盖组合 DSP 路径，内部带寄存器的模式只报告可见边界。
+
 **[第 52 阶段](docs/stage-52.md)** 默认支持[记录、枚举、组合函数、静态生成、索引和方向接口](docs/syntax.md#rust-具名数据与参数化结构)。[计数树](stdlib/native/README.md)提供可选的原生实现。块 RAM 采用 [HX1K 数字验证](docs/stage-52ram.md)，另列[冷启动差异](docs/stage-52cold.md)。[UP5K 三拍逻辑乘法](docs/stage-52pipe.md)满足 50 MHz。
 
 **[第 41 至 51 阶段](docs/stage-51.md)** 修复了注释吞掉驱动、合法嵌套条件被拒绝和库导入顺序改变绑定结果等问题。默认支持[局部类型、定宽移位、位串重复与全积](docs/syntax.md)。[标准库](stdlib/std/README.md)含 14 组 45 个公开组件。配套工具支持[静态生成](docs/stage-47a.md)、[记录与接线](docs/stage-47b.md)、[枚举译码](docs/stage-47c.md)、[事务检查](docs/stage-47d.md)和[跨文件编辑](docs/stage-47e.md)。

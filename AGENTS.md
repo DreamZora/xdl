@@ -30,6 +30,8 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
+复核 [iCE40 引脚、UP5K 一拍乘法或 DSP 路径](docs/stage-53.md)用[统一复测](docs/stage-53.md#统一复测)。先区分仿真语言模式和实际硬件，再按原语精确配置、寄存器边界和布线检查。原工具缺失的频率与独立器件库计算分列，禁止由外部延迟推断内部最小周期。改变网表或引脚须重新布局布线。
+
 Rust 默认支持[记录、枚举、组合函数、静态生成与方向接口](docs/syntax.md#rust-具名数据与参数化结构)。修改这些语义时按[第 52 阶段](docs/stage-52.md)复核源位置、类型身份、展开预算、缓存和实际端口。用 `cargo test --locked --test named_data --test pure_functions --test static_generate --test native_interfaces --test native_system` 短测。块 RAM 的主验证目标为 [HX1K-TQ144](docs/stage-52ram.md)。分别报告模型是否能执行、[原始引脚冷启动](docs/stage-52cold.md)、位流回放和[时序覆盖](docs/stage-52coverage.md)。
 
 Rust 默认启用[局部类型、定宽位操作与全积](docs/syntax.md)。使用[标准库索引](stdlib/std/README.md)查找组件，与用户库共用显式导入规则。模板、记录、枚举译码与协议监测在[配套工具](docs/stage-51.md#按工程问题查能力)层实现，生成或检查普通 XDL。变更时按实际层次保留原始输入、来源和端点。
