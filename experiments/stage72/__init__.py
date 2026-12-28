@@ -8,7 +8,8 @@ import tomllib
 
 from ..stage18.__main__ import TARGET, archive, digest, require
 
-CHANNEL = {"0.6.0": "engineering-preview", "1.0.0-rc.1": "release-candidate"}
+CHANNEL = {"0.6.0": "engineering-preview", "1.0.0-rc.1": "release-candidate",
+           "1.0.0-rc.2": "release-candidate"}
 EXTRA = ["examples/stage54bind", "examples/stage61", "examples/stage63/budgets.xdlt"]
 
 
@@ -60,7 +61,8 @@ def compose(trial, rev):
     if CHANNEL[manifest["version"]] == "release-candidate":
         docs.extend(("LIBRARIES.md", "CHANGES.md"))
     for name in docs:
-        files[name] = subprocess.check_output(["git", "show", f"{rev}:experiments/stage72/{name}"])
+        folder = "stage83build" if manifest["version"] == "1.0.0-rc.2" and name != "START.md" else "stage72"
+        files[name] = subprocess.check_output(["git", "show", f"{rev}:experiments/{folder}/{name}"])
     files["dependencies.json"] = encode(dependencies())
     version = manifest["version"]
     release = dict(schema=1, commit=rev, version=version, target=TARGET, channel=CHANNEL[version],
