@@ -17,3 +17,21 @@
 - 逻辑 CPU 10、12 分两窗先后执行，只取第一组完整运行，不与其他正式计时重叠。保留所有样本、起止负载、系统和运行输入摘要。inotify 检查每步启动与结束，计时外核对服务及常驻子进程身份、亲和性和回收。意外退出或功能差异阻断。正常负载结束后空闲 60 秒，唤醒再做一轮。另对 P 在错误后杀死专有编译器，下一次修复必须报 `E_EDITOR_CHECK`，重新送入错误、修复和切回必须由新进程处理。唤醒与故障不混入常规分位数。
 - 开文档后及每 101 轮后，另在空闲 1、10、60 秒后读服务及当前子进程的 Linux `smaps_rollup`（RSS、PSS、私有干净和脏页、Swap，KiB）、CPU 时钟滴答与文件描述符数量。A/R 空闲无子进程。PSS 作为近似同时驻留比较，随共享页分摊变化。记录空闲增量、相对多占的 PSS 及比例，单列子进程。不以峰值相加估算空闲成本。第 404 轮比第 101 轮私有页增长超过 10%、空闲 CPU 有新增滴答或描述符增长均提示复核。两窗同项重复则保留风险，不将短时平稳外推到无限期。
 - 逐窗分别看首错、修复与切回首次执行。按 [90b 配对判据](../stage90reuse/README.md#停止线)复算全部 404 对及首末两组，最近秩 P95。超过 1.10 的同版噪声、配对中位数未越过收益线、快过两份基线少于 80%（404 对至少 324 对，101 对至少 81 对）、换任一分母方向不一致或双窗重复超出 P95 线，均不推荐该项提速。不能以提速抵消常驻成本或改变默认。
+
+## 从仓库根复核
+
+离线复算只需 Python 3.11+ 和两窗压缩原始记录。新采集使用 Linux、可读的 procfs、inotify、pidfd、可执行的临时目录和逻辑 CPU 10、12。静态程序摘要必须与 [RC2 实包](../stage83build/rc2/results.json)一致。正式采集使用空闲机器上的新目录。程序会对自建工作区中真实 LSP 的专有检查进程注入一次故障，保留实测进程号及回复。短测走两个完整编辑轮次、唤醒和崩溃恢复，无采样和等待。
+
+```sh
+python3 -m unittest discover -s experiments/stage90resident -t .
+python3 -m experiments.stage90resident.review
+
+compiler=target/p83build/one/dist/kit/xdl
+python3 -m experiments.stage90resident.run --compiler "$compiler" --quick
+python3 -m experiments.stage90resident.run --compiler "$compiler" --out target/p90-new
+python3 -m experiments.stage90resident.review target/p90-new
+```
+
+每份 `window*.json.gz` 的 `samples` 行依次为身份、编辑、首条非空诊断、核完全部诊断、首次执行核对完成、实际轨迹的 SHA-256。三个时点单位 ns，均相对本次编辑起点，无此步骤记 `null`。`wake` 同格式，`fault` 只对 P 执行，省略身份。进程级 `sessions` 保留每次打开和修改的程序打开关闭事件及 PID。诊断摘要按版本和原始顺序累计，归一化临时目录前缀。故障进程消息文本随管道状态变化，检查错误码、来源、严重性、区间及消息非空，保留实测文本。
+
+`memory` 各点按 A/R/P 保存服务及当前子进程。`ns` 从全部打开后开始，空闲开始以最后一个常规轮次后的采样点为准。`ticks` 为该 PID 的用户态与内核态之和，频率看 `hz`。空闲额外 PSS 取 P 合计扣除 A、R 中较大者。`switch` 另存同进程工程切换、首差前缀和正确回放摘要。离线检查重建独立预期并核对记录，采集时对照原始冷、热请求与来源图。
