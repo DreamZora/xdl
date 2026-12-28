@@ -1,0 +1,21 @@
+import std.bits as B
+
+module Masked[W: pos = 1](
+    in clk: clock, in rst: bit,
+    in data: uint[W], in mask: uint[W],
+    out prior: uint[W], out direct: uint[W],
+    out library_value: uint[W], out changed: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[W] = 0
+        let zero: uint[W] = 0
+        let keep = mask ^ (zero -% 1)
+        let update = (held & keep) | (data & mask)
+        inst merge = B.XMaskMerge[W = W](prior = held, replacement = data, mask = mask)
+        next held = update
+        drive prior = held
+        drive direct = update
+        drive library_value = merge.merged
+        drive changed = merge.changed
+    }
+}

@@ -1,0 +1,34 @@
+module Compose[W: pos = 3](
+    in clk: clock, in rst: bit,
+    in data: uint[W], in mask: uint[W],
+    in distance: uint[8], in factor: uint[3], in incoming: Mode,
+    out prior: uint[W], out shifted: uint[W], out packed_word: uint[W + 3],
+    out approved: bit, out first_mode: bit, out product: uint[W + 3],
+    out wrapped: uint[W]
+) {
+    enum Mode { First, Next, Final }
+    struct Record { mode: Mode, selected: bit, payload: uint[W] }
+    fn select(use_new: bit, m: Mode) -> Mode {
+        return use_new ? m : Mode.Final
+    }
+    fn record(x: uint[W], k: uint[8], m: Mode) -> Record {
+        let picked: Mode = select(bit_at(x, 0), m)
+        let head = picked == Mode.First
+        let moved: uint[W] = sar(x, k)
+        return Record(payload = moved, selected = head, mode = picked)
+    }
+    sync rising(clk) reset high(rst) {
+        reg held: uint[W] = 0
+        let zero: uint[W] = 0
+        let keep = mask ^ (zero -% 1)
+        let out_word: Record = record(held, distance, incoming)
+        next held = (held & keep) | (data & mask)
+        drive prior = held
+        drive shifted = out_word.payload
+        drive packed_word = pack(out_word)
+        drive approved = enum_valid(out_word.mode)
+        drive first_mode = out_word.selected
+        drive product = smul(out_word.payload, factor)
+        drive wrapped = out_word.payload +% 1
+    }
+}
