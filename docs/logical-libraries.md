@@ -50,6 +50,28 @@ target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bit
 - CLI 重复传 `--library KEY=PATH`，每个键只绑定一次。路径相对于工作目录，也可用绝对路径。两个实际使用的键不能指向同一索引。只加载可达的库，未用映射也受到输出覆盖保护。默认编译不读环境中的库路径或清单，不联网。
 - `--emit sources` 只检查声明头和导入关系，不能代替完整编译。逻辑库文件有 `key`，`bindings` 逐条列出 `source`、`line`、`column`、`key`、`local`、`path` 和 `library`。纯路径工程沿用原有报告格式。
 
+## 外部构建工具直接调用
+
+构建系统可以直接传参，编译和解释共用同一份绑定。这里从仓库根取得路径，再进入临时目录调用 `xdl`，不依赖当前目录中的工程清单或包管理器。调用者传入 [Lower](../experiments/logical_project/workspace/low/Lower.xdl) 直接导入的 `common.math`，以及 [Leaf](../experiments/logical_project/workspace/lib/Leaf.xdl) 导入的 `basic.ops`。每个参数是一个独立的字符串，路径中可以有空格。
+
+```sh
+set -eu
+xdl="$PWD/target/release/xdl"
+src="$PWD/experiments/logical_project/workspace"
+out=$(mktemp -d)
+cd "$out"
+printf '%s\n' '{"inputs":{"a":12,"b":7},"expect":{"lo":3}}' > inputs.jsonl
+set -- "$src/low/Lower.xdl" --library "common.math=$src/lib/math.xdl" \
+    --library "basic.ops=$src/normal/ops.xdl"
+"$xdl" "$@" --emit sources > sources.json
+"$xdl" "$@" --emit sv > Lower.sv
+"$xdl" "$@" --sim inputs.jsonl
+```
+
+实测 `lo=3`，解释器检查 1 个样本。切换为 `alternate/ops.xdl` 且把预期值同步改为 4，得到 4。省略 `basic.ops` 映射时，即使工作目录里有 `xdl.toml` 和 `basic/ops.xdl`，编译和解释都在 `Leaf.xdl:1:8` 返回 `E_IMPORT`。构建工具可以通过 `sources.json` 收集实际导入的源码和绑定，另外跟踪本身提供的清单、模型、配置与工具版本。
+
+单模块用 `--lib FILE`，逻辑库用可重复的 `--library KEY=FILE`。它们都不接受扩展包清单。[第 54 阶段](stage-54.md#外部工具集成)将在工程层定义显式扩展包入口，核心只消费解析后的输入。
+
 ## 工程、会话和工具
 
 在[工程清单](../experiments/logical_project/workspace/low/xdl.toml)的 `[libraries]` 下写 `"common.math" = "../lib/math.xdl"`，使用引号保留点号。此处路径相对于各自的清单。每个包声明所用的库。工程工具另查未使用索引的内容、实际导入的所有成员和锁。以下命令需要 Python 3.11+。
