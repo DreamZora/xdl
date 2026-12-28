@@ -4,6 +4,8 @@
 
 ## 如何使用
 
+[第 60 阶段](stage-60.md)起可给本页映射命令另加 `--replay CONTRACT --vectors EVENTS --model-root DIR`，在发布映射产物前核对独立的事件预期。下文命令只运行原有结构检查。
+
 更新至 [ice40.product 1.1.0](../extensions/ice40/product/package.toml) 后重新制锁。从仓库根运行，需要 Rust release、Python 3.11+ 和验证过的 Yosys 0.52。下面选择补码乘法和三个额外中间级。
 
 ```sh
