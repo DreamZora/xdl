@@ -26,6 +26,8 @@
 
 16×16 的 IM_BYPASS 与 ALL_PIPELINE 分别增加 2、3 拍，8×8 的 ALL_PIPELINE 增加 2 拍。每种分别测无符号与补码。每个有效数据输入取两种变化方向的最差 SETUP 和 HOLD 并向上取整，保留负建立时间。逐脚核对导出的 SETUPHOLD 和 CLK 到 O。原布线的最差外部边界为 6,158 ps 或 6,305 ps。六组均缺内部寄存器间路径和最小周期，补丁显式警告，归档标为 `boundary_only`。不得用这个边界数字判断整颗 DSP 能否工作在 50 MHz。
 
+[厂商数据手册第 4.20 节表 4.17](https://www.latticesemi.com/api/document/download?id=51968#page=35)对有符号 8×8 和 16×16 旁路乘法给出了 50 MHz 上限。[技术库配置表 7.21](https://www.latticesemi.com/-/media/LatticeSemi/Documents/TechnicalBriefs/FPGA-TN-02026-3-3-iCE40-Technology-Library.ashx?document_id=52206#page=131)定义不同寄存器组合。频率表没有按这些配置逐项给出内部寄存器之间的延迟，也没有列无符号配置。不得从该表反推内部弧，或把典型电路性能作为最小周期。后续 [53d](stage-53dsp.md) 对有符号组合旁路另查手册上限。
+
 十个配置各用 Icarus 与固定 Yosys 模型对照 65,536 对输入。16×16 组合模式使用原 XDL 直出字级 RTLIL 的映射，另外八组是为检验器件模式而修改的目标网表。注册试验内部使能常开、保持与复位控制固定，按新增延迟填充、排空。该数字回放验证映射后乘积和流水延迟，不代表已在 XDL 增加自动流水、复位时清空在途数据或厂商原语语义。
 
 [预登记](../experiments/stage53db/README.md) `ca0f080`，隔离构建 `e66c428`，[十组结果与五项反例](../experiments/stage53db/results.json) `0872660`。两次完整运行的归档一致。
