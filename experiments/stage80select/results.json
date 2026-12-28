@@ -1,0 +1,1328 @@
+{
+  "cases": {
+    "Decode-1": {
+      "events": {
+        "lost": {},
+        "source": "987d32940f5133c61749321e1736bcf3da71d98b80d7ef6cbe26b79af30032d0",
+        "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 1,
+      "known": 2,
+      "max_node_width": 65,
+      "orc": "checked",
+      "rows": 3,
+      "source": "4718b9457d817cec07cc241ab794c1cb51f81031efcd1c06c711bfa60ec3b3fe",
+      "vectors": "ad5ffd7dea43dd9466eb82d687c8dcc48b1d60397a3c49e778074c4479532d84"
+    },
+    "Decode-3": {
+      "events": {
+        "lost": {
+          "valid": {
+            "bits": 2,
+            "first": [
+              "0x",
+              "1",
+              "x"
+            ],
+            "rows": 2
+          }
+        },
+        "source": "987d32940f5133c61749321e1736bcf3da71d98b80d7ef6cbe26b79af30032d0",
+        "trace": "52c975054afe256bf21dd0b594e56277e20a68a0a289681206e14ca32a58de64"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 2,
+                "first": [
+                  "0x",
+                  "1",
+                  "x"
+                ],
+                "rows": 2
+              }
+            },
+            "trace": "52c975054afe256bf21dd0b594e56277e20a68a0a289681206e14ca32a58de64"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 2,
+                "first": [
+                  "0x",
+                  "1",
+                  "x"
+                ],
+                "rows": 2
+              }
+            },
+            "trace": "52c975054afe256bf21dd0b594e56277e20a68a0a289681206e14ca32a58de64"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 2,
+                "first": [
+                  "0x",
+                  "1",
+                  "x"
+                ],
+                "rows": 2
+              }
+            },
+            "trace": "52c975054afe256bf21dd0b594e56277e20a68a0a289681206e14ca32a58de64"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 1,
+      "known": 4,
+      "max_node_width": 66,
+      "orc": "checked",
+      "rows": 9,
+      "source": "4718b9457d817cec07cc241ab794c1cb51f81031efcd1c06c711bfa60ec3b3fe",
+      "vectors": "c2ae65f7c1c0b7365ad64b306b08166f0c23ed036b0d71d2586de16fcaa79df4"
+    },
+    "Decode-4": {
+      "events": {
+        "lost": {
+          "valid": {
+            "bits": 5,
+            "first": [
+              "0x",
+              "1",
+              "x"
+            ],
+            "rows": 5
+          }
+        },
+        "source": "987d32940f5133c61749321e1736bcf3da71d98b80d7ef6cbe26b79af30032d0",
+        "trace": "f48d898114ed1e006ab51b1509c8f9dc9d2a820537d9a32f89d70ac43733fbda"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 5,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 5,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 5,
+                "first": [
+                  "0x",
+                  "1",
+                  "x"
+                ],
+                "rows": 5
+              }
+            },
+            "trace": "f48d898114ed1e006ab51b1509c8f9dc9d2a820537d9a32f89d70ac43733fbda"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 5,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 5,
+                "first": [
+                  "0x",
+                  "1",
+                  "x"
+                ],
+                "rows": 5
+              }
+            },
+            "trace": "f48d898114ed1e006ab51b1509c8f9dc9d2a820537d9a32f89d70ac43733fbda"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 5,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 5,
+                "first": [
+                  "0x",
+                  "1",
+                  "x"
+                ],
+                "rows": 5
+              }
+            },
+            "trace": "f48d898114ed1e006ab51b1509c8f9dc9d2a820537d9a32f89d70ac43733fbda"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 4,
+      "max_node_width": 66,
+      "orc": "checked",
+      "rows": 9,
+      "source": "4718b9457d817cec07cc241ab794c1cb51f81031efcd1c06c711bfa60ec3b3fe",
+      "vectors": "e4f1467588b4e14a9725b3156786b12fa598739740eeb49ca1f0159edafcf726"
+    },
+    "Decode-64": {
+      "events": {
+        "lost": {
+          "valid": {
+            "bits": 665,
+            "first": [
+              "00000x",
+              "1",
+              "x"
+            ],
+            "rows": 665
+          }
+        },
+        "source": "987d32940f5133c61749321e1736bcf3da71d98b80d7ef6cbe26b79af30032d0",
+        "trace": "72de3b0a5e5a2e09285e9ba73a7f2995aa220367d659b12c7b1d3801e3f0fc25"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 125,
+            "depth": 6,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 125,
+            "depth": 6,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 665,
+                "first": [
+                  "00000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 665
+              }
+            },
+            "trace": "72de3b0a5e5a2e09285e9ba73a7f2995aa220367d659b12c7b1d3801e3f0fc25"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 125,
+            "depth": 6,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 665,
+                "first": [
+                  "00000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 665
+              }
+            },
+            "trace": "72de3b0a5e5a2e09285e9ba73a7f2995aa220367d659b12c7b1d3801e3f0fc25"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 125,
+            "depth": 6,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 665,
+                "first": [
+                  "00000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 665
+              }
+            },
+            "trace": "72de3b0a5e5a2e09285e9ba73a7f2995aa220367d659b12c7b1d3801e3f0fc25"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 64,
+      "max_node_width": 70,
+      "orc": "checked",
+      "rows": 729,
+      "source": "4718b9457d817cec07cc241ab794c1cb51f81031efcd1c06c711bfa60ec3b3fe",
+      "vectors": "990fc26ae2fdd0b413e8241c322dbbf611de633ffe3ab645fcc68dea9669877d"
+    },
+    "Select-16x65": {
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 48,
+      "max_node_width": 1105,
+      "orc": "E_TARGET/1040",
+      "rows": 48,
+      "source": "87fd289dc56040e7664f04b74762d46d6185744430a7bff9d230c8f3e0907350",
+      "vectors": "3d36b23a5f22885789c38bcb97c72cfe3127fda39f1b905b26ce4e3b8ced05ad"
+    },
+    "Select-16x8": {
+      "events": {
+        "lost": {
+          "valid": {
+            "bits": 195,
+            "first": [
+              "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000x",
+              "1",
+              "x"
+            ],
+            "rows": 195
+          }
+        },
+        "source": "31662af57c1fbd94b38134a841113c5b63ad7d770f5282ae4101e538c1479ae3",
+        "trace": "b4e5a4e7c5b6eadcc67cad6ad3c0f848509a56990321d46c9543f2cb11efa0e9"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 132,
+            "depth": 5,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 120,
+                "first": [
+                  "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111x",
+                  "1",
+                  "x"
+                ],
+                "rows": 120
+              }
+            },
+            "trace": "2caa98a673244ce26b1481ace426ebf82c068f54663b5af282235d0178c13199"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 120,
+                "first": [
+                  "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111x",
+                  "1",
+                  "x"
+                ],
+                "rows": 120
+              }
+            },
+            "trace": "2caa98a673244ce26b1481ace426ebf82c068f54663b5af282235d0178c13199"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 125,
+            "depth": 4,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 45,
+                "first": [
+                  "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111x",
+                  "1",
+                  "x"
+                ],
+                "rows": 45
+              }
+            },
+            "trace": "4c6ebeeafe9ce86b101e0242b0de3817dc82ab7d61057b7af4219095d9335e23"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 195,
+                "first": [
+                  "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 195
+              }
+            },
+            "trace": "b4e5a4e7c5b6eadcc67cad6ad3c0f848509a56990321d46c9543f2cb11efa0e9"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 125,
+            "depth": 4,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 45,
+                "first": [
+                  "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111x",
+                  "1",
+                  "x"
+                ],
+                "rows": 45
+              }
+            },
+            "trace": "4c6ebeeafe9ce86b101e0242b0de3817dc82ab7d61057b7af4219095d9335e23"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 195,
+                "first": [
+                  "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 195
+              }
+            },
+            "trace": "b4e5a4e7c5b6eadcc67cad6ad3c0f848509a56990321d46c9543f2cb11efa0e9"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 125,
+            "depth": 4,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 45,
+                "first": [
+                  "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111x",
+                  "1",
+                  "x"
+                ],
+                "rows": 45
+              }
+            },
+            "trace": "4c6ebeeafe9ce86b101e0242b0de3817dc82ab7d61057b7af4219095d9335e23"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 195,
+                "first": [
+                  "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 195
+              }
+            },
+            "trace": "b4e5a4e7c5b6eadcc67cad6ad3c0f848509a56990321d46c9543f2cb11efa0e9"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 48,
+      "max_node_width": 136,
+      "orc": "E_TARGET/136",
+      "rows": 243,
+      "source": "87fd289dc56040e7664f04b74762d46d6185744430a7bff9d230c8f3e0907350",
+      "vectors": "d14b16b7a23e4ff1bfacc06826f59afe54d0f4ad07706be069d8d135836cd818"
+    },
+    "Select-1x1": {
+      "events": {
+        "lost": {},
+        "source": "31662af57c1fbd94b38134a841113c5b63ad7d770f5282ae4101e538c1479ae3",
+        "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 2,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 2,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 2,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 2,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 2,
+      "known": 4,
+      "max_node_width": 4,
+      "orc": "checked",
+      "rows": 9,
+      "source": "87fd289dc56040e7664f04b74762d46d6185744430a7bff9d230c8f3e0907350",
+      "vectors": "2c54fa2ffd70445adcc1742565f7a41637e6eccf8dc275b432011d75cfd429e6"
+    },
+    "Select-2x16": {
+      "events": {
+        "lost": {
+          "valid": {
+            "bits": 3,
+            "first": [
+              "00000000000000000000000000000000x",
+              "1",
+              "x"
+            ],
+            "rows": 3
+          }
+        },
+        "source": "31662af57c1fbd94b38134a841113c5b63ad7d770f5282ae4101e538c1479ae3",
+        "trace": "994a9eef2e573a5040fea2b12b923eaf719485899c9bd07255b939c5b3fc50de"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 16,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 16,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 3,
+                "first": [
+                  "00000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 3
+              }
+            },
+            "trace": "994a9eef2e573a5040fea2b12b923eaf719485899c9bd07255b939c5b3fc50de"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 16,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 3,
+                "first": [
+                  "00000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 3
+              }
+            },
+            "trace": "994a9eef2e573a5040fea2b12b923eaf719485899c9bd07255b939c5b3fc50de"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 16,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 3,
+                "first": [
+                  "00000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 3
+              }
+            },
+            "trace": "994a9eef2e573a5040fea2b12b923eaf719485899c9bd07255b939c5b3fc50de"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 6,
+      "max_node_width": 48,
+      "orc": "checked",
+      "rows": 9,
+      "source": "87fd289dc56040e7664f04b74762d46d6185744430a7bff9d230c8f3e0907350",
+      "vectors": "bedfe794ba299f88ce81d324753189d4f3ac96057706cac7cb63ab29410df34e"
+    },
+    "Select-3x2": {
+      "events": {
+        "lost": {
+          "valid": {
+            "bits": 1458,
+            "first": [
+              "0000000x",
+              "1",
+              "x"
+            ],
+            "rows": 1458
+          }
+        },
+        "source": "31662af57c1fbd94b38134a841113c5b63ad7d770f5282ae4101e538c1479ae3",
+        "trace": "76c2817ff7ac6400f5d0dc8334a26f82cf7cc9e3a3eb00a5741758f2f15fe492"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 11,
+            "depth": 4,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 729,
+                "first": [
+                  "000000x0",
+                  "1",
+                  "x"
+                ],
+                "rows": 729
+              }
+            },
+            "trace": "a444133353085496ffb7e5aa2a43f5cf8bc0ca2227abf2c08215c5517a40c172"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 729,
+                "first": [
+                  "000000x0",
+                  "1",
+                  "x"
+                ],
+                "rows": 729
+              }
+            },
+            "trace": "a444133353085496ffb7e5aa2a43f5cf8bc0ca2227abf2c08215c5517a40c172"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 10,
+            "depth": 3,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 729,
+                "first": [
+                  "000000x0",
+                  "1",
+                  "x"
+                ],
+                "rows": 729
+              }
+            },
+            "trace": "a444133353085496ffb7e5aa2a43f5cf8bc0ca2227abf2c08215c5517a40c172"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 1458,
+                "first": [
+                  "0000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 1458
+              }
+            },
+            "trace": "76c2817ff7ac6400f5d0dc8334a26f82cf7cc9e3a3eb00a5741758f2f15fe492"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 10,
+            "depth": 3,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 729,
+                "first": [
+                  "000000x0",
+                  "1",
+                  "x"
+                ],
+                "rows": 729
+              }
+            },
+            "trace": "a444133353085496ffb7e5aa2a43f5cf8bc0ca2227abf2c08215c5517a40c172"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 1458,
+                "first": [
+                  "0000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 1458
+              }
+            },
+            "trace": "76c2817ff7ac6400f5d0dc8334a26f82cf7cc9e3a3eb00a5741758f2f15fe492"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 10,
+            "depth": 3,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 729,
+                "first": [
+                  "000000x0",
+                  "1",
+                  "x"
+                ],
+                "rows": 729
+              }
+            },
+            "trace": "a444133353085496ffb7e5aa2a43f5cf8bc0ca2227abf2c08215c5517a40c172"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 1458,
+                "first": [
+                  "0000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 1458
+              }
+            },
+            "trace": "76c2817ff7ac6400f5d0dc8334a26f82cf7cc9e3a3eb00a5741758f2f15fe492"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 64,
+      "known": 256,
+      "max_node_width": 8,
+      "orc": "checked",
+      "rows": 6561,
+      "source": "87fd289dc56040e7664f04b74762d46d6185744430a7bff9d230c8f3e0907350",
+      "vectors": "c058a82bd05c6947002d0c250545d3093692fcf7b701ce8d9a9c4325ed936513"
+    },
+    "Select-4x24": {
+      "events": {
+        "lost": {
+          "valid": {
+            "bits": 15,
+            "first": [
+              "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000x",
+              "1",
+              "x"
+            ],
+            "rows": 15
+          }
+        },
+        "source": "31662af57c1fbd94b38134a841113c5b63ad7d770f5282ae4101e538c1479ae3",
+        "trace": "a0bbf3ff8cb99aa3f991f7da590e14d7a4b2be25b2cb1ae65f9e6c70421ce54c"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 78,
+            "depth": 4,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 12,
+                "first": [
+                  "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001x",
+                  "1",
+                  "x"
+                ],
+                "rows": 12
+              }
+            },
+            "trace": "3f35f0208a162d4210c36ae7e9e0d5e5684d183ad1890bef3b7fcaac2331c3ce"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 12,
+                "first": [
+                  "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001x",
+                  "1",
+                  "x"
+                ],
+                "rows": 12
+              }
+            },
+            "trace": "3f35f0208a162d4210c36ae7e9e0d5e5684d183ad1890bef3b7fcaac2331c3ce"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 75,
+            "depth": 3,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 9,
+                "first": [
+                  "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001x",
+                  "1",
+                  "x"
+                ],
+                "rows": 9
+              }
+            },
+            "trace": "b29830e5459179a98191e4a41bc21b87580fb003ad039cefa4327941b869523f"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 15,
+                "first": [
+                  "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 15
+              }
+            },
+            "trace": "a0bbf3ff8cb99aa3f991f7da590e14d7a4b2be25b2cb1ae65f9e6c70421ce54c"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 75,
+            "depth": 3,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 9,
+                "first": [
+                  "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001x",
+                  "1",
+                  "x"
+                ],
+                "rows": 9
+              }
+            },
+            "trace": "b29830e5459179a98191e4a41bc21b87580fb003ad039cefa4327941b869523f"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 15,
+                "first": [
+                  "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 15
+              }
+            },
+            "trace": "a0bbf3ff8cb99aa3f991f7da590e14d7a4b2be25b2cb1ae65f9e6c70421ce54c"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 75,
+            "depth": 3,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 9,
+                "first": [
+                  "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001x",
+                  "1",
+                  "x"
+                ],
+                "rows": 9
+              }
+            },
+            "trace": "b29830e5459179a98191e4a41bc21b87580fb003ad039cefa4327941b869523f"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 15,
+                "first": [
+                  "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 15
+              }
+            },
+            "trace": "a0bbf3ff8cb99aa3f991f7da590e14d7a4b2be25b2cb1ae65f9e6c70421ce54c"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 12,
+      "max_node_width": 120,
+      "orc": "checked",
+      "rows": 27,
+      "source": "87fd289dc56040e7664f04b74762d46d6185744430a7bff9d230c8f3e0907350",
+      "vectors": "8d1f7fd10318d6b74516a1b41d02109faeba473acc417694890d0e40391e5f66"
+    },
+    "Select-4x8": {
+      "events": {
+        "lost": {
+          "valid": {
+            "bits": 15,
+            "first": [
+              "000000000000000000000000000000000x",
+              "1",
+              "x"
+            ],
+            "rows": 15
+          }
+        },
+        "source": "31662af57c1fbd94b38134a841113c5b63ad7d770f5282ae4101e538c1479ae3",
+        "trace": "1e2b4bbedbe1a0ef03e18452faae00e45d120b5b7b05ed1bb201a03b09869a3a"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 30,
+            "depth": 4,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 12,
+                "first": [
+                  "000000000000000000000000000000001x",
+                  "1",
+                  "x"
+                ],
+                "rows": 12
+              }
+            },
+            "trace": "27c1dc81086d7e8c8f583ed703631b5e3f713a92400f3534595c8e7d3c724156"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 12,
+                "first": [
+                  "000000000000000000000000000000001x",
+                  "1",
+                  "x"
+                ],
+                "rows": 12
+              }
+            },
+            "trace": "27c1dc81086d7e8c8f583ed703631b5e3f713a92400f3534595c8e7d3c724156"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 27,
+            "depth": 3,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 9,
+                "first": [
+                  "000000000000000000000000000000001x",
+                  "1",
+                  "x"
+                ],
+                "rows": 9
+              }
+            },
+            "trace": "d7402a45b1bf008062473a320c8e6dd0a35ba44b5708481dd5ff902d668d3853"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 15,
+                "first": [
+                  "000000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 15
+              }
+            },
+            "trace": "1e2b4bbedbe1a0ef03e18452faae00e45d120b5b7b05ed1bb201a03b09869a3a"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 27,
+            "depth": 3,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 9,
+                "first": [
+                  "000000000000000000000000000000001x",
+                  "1",
+                  "x"
+                ],
+                "rows": 9
+              }
+            },
+            "trace": "d7402a45b1bf008062473a320c8e6dd0a35ba44b5708481dd5ff902d668d3853"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 15,
+                "first": [
+                  "000000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 15
+              }
+            },
+            "trace": "1e2b4bbedbe1a0ef03e18452faae00e45d120b5b7b05ed1bb201a03b09869a3a"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 27,
+            "depth": 3,
+            "flops": 0
+          },
+          "post": {
+            "lost": {
+              "valid": {
+                "bits": 9,
+                "first": [
+                  "000000000000000000000000000000001x",
+                  "1",
+                  "x"
+                ],
+                "rows": 9
+              }
+            },
+            "trace": "d7402a45b1bf008062473a320c8e6dd0a35ba44b5708481dd5ff902d668d3853"
+          },
+          "pre": {
+            "lost": {
+              "valid": {
+                "bits": 15,
+                "first": [
+                  "000000000000000000000000000000000x",
+                  "1",
+                  "x"
+                ],
+                "rows": 15
+              }
+            },
+            "trace": "1e2b4bbedbe1a0ef03e18452faae00e45d120b5b7b05ed1bb201a03b09869a3a"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 12,
+      "max_node_width": 40,
+      "orc": "checked",
+      "rows": 27,
+      "source": "87fd289dc56040e7664f04b74762d46d6185744430a7bff9d230c8f3e0907350",
+      "vectors": "c45f3e32d9f9e2b4704a4a06ce06480c9348cbe19c9c1bf30bd01e6ff127bf15"
+    }
+  },
+  "errors": {
+    "Decode/N=0": "Decode.xdl:3:15: E_PARAM: expected positive N, got 0 (default 4) in Decode {} (end column 16)",
+    "Decode/N=65": "stdlib/std/XOneHotDecode.xdl:4:3: E_CONSTRAINT: N <= 64 failed (65 <= 64) in std$coding$$XOneHotDecode {\"N\": 65} at Decode.pick (Decode.xdl:7:10) (end column 8)",
+    "Select/N=0": "Select.xdl:3:15: E_PARAM: expected positive N, got 0 (default 4) in Select {} (end column 16)",
+    "Select/N=17": "stdlib/std/XMux.xdl:6:3: E_CONSTRAINT: N <= 16 failed (17 <= 16) in std$coding$$XMux {\"N\": 17, \"W\": 8} at Select.pick (Select.xdl:7:10) (end column 8)",
+    "Select/W=0": "Select.xdl:3:27: E_PARAM: expected positive W, got 0 (default 8) in Select {\"N\": 4} (end column 28)"
+  },
+  "faults": {
+    "Decode/invalid": "E_MISMATCH: sample 4 phase=after signal=valid expected=0 actual=1",
+    "Decode/reverse": "E_MISMATCH: sample 2 phase=after signal=one_hot expected=1 actual=4",
+    "Select/invalid": "E_MISMATCH: sample 4 phase=after signal=valid expected=0 actual=1",
+    "Select/reverse": "E_MISMATCH: sample 2 phase=after signal=data_out expected=2 actual=3"
+  },
+  "identity": {
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "libraries": "2e1fc3a447c954c6adc2e0a1f7d6294f7c0ba25b6fa9b2ab49600f4cb022254b",
+    "orc": "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b",
+    "revision": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

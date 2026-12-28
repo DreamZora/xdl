@@ -1,0 +1,10 @@
+import std.coding as C
+
+module Decode[N: pos = 4](
+    in index: uint[bits(N - 1)],
+    out one_hot: uint[N], out valid: bit
+) {
+    inst pick = C.XOneHotDecode[N = N](index = index)
+    drive one_hot = pick.one_hot
+    drive valid = pick.valid
+}

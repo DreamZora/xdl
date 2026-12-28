@@ -17,3 +17,17 @@
 3. **独立 AI 修改。** 每个候选分别安排显式和库两组，交错顺序，公开资料、工具和预算一致。修改应改变选择规模并保留无效编码，比较首稿、首次诊断、修复次数、误改范围、归属位置、软硬件回放及实际成本。保留超时与失败，无法取得的时间或 token 数标为未测。真人评审暂停。
 
 按[四轮验证](../../docs/circuit-validation.md#四轮验证与收录条件)逐组件、逐参数点作决定。错算、错版绑定、错误引擎、不能回退、引入寄存器或遗漏必测项均阻断该项。新增资源或精度损失需解释并保留显式对照。常用参数点与边界探针分开，不从少数成功例推及连续区间。
+
+## 从仓库根复核
+
+离线重算独立预期并核对归档完整性用 `python3 -m unittest discover -s experiments/stage80select -t .`。重跑需要 Python 3.14、Icarus 12.0、Yosys 0.52、LLVM 21 与 [RC2 的静态包及同版 ORC](../stage83build/README.md)。把三个 EDA 命令 `iverilog`、`vvp`、`yosys` 放在 PATH 中。所有编译、注错和复原在临时目录进行。仅在工具版本相同时作逐字节对照。
+
+```sh
+set -eu
+build=target/p83build/one
+python3 -m experiments.stage80select --compiler "$build/dist/kit/xdl" \
+  --orc "$build/jit/release/xdl" > target/stage80select.json
+cmp experiments/stage80select/results.json target/stage80select.json
+```
+
+`known` 和 `invalid` 分别为全已知输入行数及其中非法地址行数，`rows` 包括全已知和含 X 的行。`lost` 只记录独立预期能确定、实测为 X 的位，首例依次给出拼接输入、预期和实测。相同轨迹的解释器与各硬件视图用 `trace` 摘要比较。错误确定位、全已知输入产生 X、缺行、缺脚或出错后偷偷切换引擎均拒绝。

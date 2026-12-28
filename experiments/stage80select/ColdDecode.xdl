@@ -1,0 +1,15 @@
+import std.coding as C
+
+module ColdDecode[N: pos = 4](
+    in clk: clock, in rst: bit,
+    in payload: uint[bits(N - 1)], in mask: uint[bits(N - 1)],
+    out one_hot: uint[N], out valid: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg cold: uint[bits(N - 1)] = 0
+        inst pick = C.XOneHotDecode[N = N](index = payload | (cold & mask))
+        next cold = cold
+        drive one_hot = pick.one_hot
+        drive valid = pick.valid
+    }
+}
