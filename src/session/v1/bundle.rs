@@ -41,6 +41,8 @@ struct Bundle {
     command: Vec<String>,
     request: Box<RawValue>,
     files: Vec<Input>,
+    #[serde(default)]
+    library_candidates: Vec<(String, bool)>,
     diagnostic: Value,
     prefix_sha256: Option<String>,
     manifest_sha256: String,
@@ -48,9 +50,15 @@ struct Bundle {
 
 // Hash the canonical request (including overrides and seed) and an ordered
 // inventory of logical paths. The file digests cover the original UTF-8 bytes.
-fn manifest(request: &Value, files: &[Input]) -> String {
+fn manifest(request: &Value, files: &[Input], candidates: &[(String, bool)]) -> String {
     let entries: Vec<_> = files.iter().map(|f| (&f.path, &f.sha256)).collect();
-    digest(serde_json::to_vec(&(request, entries)).expect("serializable manifest"))
+    // Preserve the original digest for requests without directory lookups.
+    let bytes = if candidates.is_empty() {
+        serde_json::to_vec(&(request, entries))
+    } else {
+        serde_json::to_vec(&(request, entries, candidates))
+    };
+    digest(bytes.expect("serializable manifest"))
 }
 
 pub(super) fn capture(
@@ -79,9 +87,14 @@ pub(super) fn capture(
             text,
         })
         .collect();
-    json!({"version":VERSION,"compiler":COMPILER,"command":COMMAND,
-        "request":request,"files":files,"manifest_sha256":manifest(&request,&files),
-        "diagnostic":diagnostic,"prefix_sha256":prefix_sha256})
+    let candidates: Vec<_> = snapshot.selection.candidates.into_iter().collect();
+    let mut bundle = json!({"version":VERSION,"compiler":COMPILER,"command":COMMAND,
+        "request":request,"files":files,"manifest_sha256":manifest(&request,&files,&candidates),
+        "diagnostic":diagnostic,"prefix_sha256":prefix_sha256});
+    if !candidates.is_empty() {
+        bundle["library_candidates"] = json!(candidates);
+    }
+    bundle
 }
 
 fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
@@ -96,7 +109,9 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
     let bytes = bundle.request.get().as_bytes();
     let req = Request::parse(bytes).map_err(|e| invalid(&e))?;
     let request = serde_json::from_slice(bytes).map_err(|e| invalid(&e.to_string()))?;
-    if !req.capture || manifest(&request, &bundle.files) != bundle.manifest_sha256 {
+    if !req.capture
+        || manifest(&request, &bundle.files, &bundle.library_candidates) != bundle.manifest_sha256
+    {
         return Err(invalid("changed request or dependency inventory"));
     }
     let mut inputs = BTreeMap::new();
@@ -114,22 +129,45 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
     // Walk the same import graph as a live request using only embedded text.
     // Missing, repeated and unreachable files invalidate the closed snapshot.
     let mut check_import = req.import_check();
-    let snapshot = Snapshot::load(&req, |kind, name| {
-        let text = inputs
-            .remove(name)
-            .ok_or_else(|| invalid(&format!("missing input {name}")))?;
-        if verify {
-            check_import(&kind, name).map_err(|e| failure("E_STALE", &e))?;
-            if !std::fs::read(name).is_ok_and(|current| current == text.as_bytes()) {
+    // Probe results include negative dependencies, such as the absence of
+    // a second candidate. Never re-run filesystem lookup in offline replay.
+    let mut candidates = BTreeMap::new();
+    for (path, present) in bundle.library_candidates {
+        if candidates.insert(path, present).is_some() {
+            return Err(invalid("repeated library candidate"));
+        }
+    }
+    let snapshot = Snapshot::load(
+        &req,
+        |name, _, _| {
+            let present = candidates
+                .remove(name)
+                .ok_or_else(|| invalid("missing library candidate"))?;
+            if verify && super::libraries::probe(name).ok() != Some(present) {
                 return Err(failure(
                     "E_STALE",
-                    &format!("missing or changed dependency {name}"),
+                    &format!("changed library candidate {name}"),
                 ));
             }
-        }
-        Ok(text)
-    })?;
-    if !inputs.is_empty() {
+            Ok(present)
+        },
+        |kind, name| {
+            let text = inputs
+                .remove(name)
+                .ok_or_else(|| invalid(&format!("missing input {name}")))?;
+            if verify {
+                check_import(&kind, name).map_err(|e| failure("E_STALE", &e))?;
+                if !std::fs::read(name).is_ok_and(|current| current == text.as_bytes()) {
+                    return Err(failure(
+                        "E_STALE",
+                        &format!("missing or changed dependency {name}"),
+                    ));
+                }
+            }
+            Ok(text)
+        },
+    )?;
+    if !inputs.is_empty() || !candidates.is_empty() {
         return Err(invalid("unreferenced inputs in bundle"));
     }
     if verify {

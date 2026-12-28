@@ -32,6 +32,8 @@ struct Request {
     libs: Vec<String>,
     #[serde(default, deserialize_with = "libraries::deserialize")]
     libraries: libraries::Paths,
+    #[serde(default)]
+    library_roots: Vec<String>,
     #[serde(default, deserialize_with = "overlays")]
     overlays: Option<BTreeMap<PathBuf, String>>,
     #[serde(default)]
@@ -108,6 +110,9 @@ impl Request {
             return Err("stream_trace requires sim or events".into());
         }
         vectors::select_engine(req.engine.as_deref(), req.stimulus().is_some())?;
+        for root in &req.library_roots {
+            libraries::validate_root(root)?;
+        }
         for name in req.params.keys() {
             if !super::identifier(name) {
                 return Err(format!("invalid parameter name {name:?}"));
@@ -189,6 +194,13 @@ impl Request {
         )
     }
 
+    fn overlay(&self, name: &str) -> io::Result<Option<&String>> {
+        let Some(buffers) = &self.overlays else {
+            return Ok(None);
+        };
+        Ok(buffers.get(&source_key(&std::path::absolute(name)?)))
+    }
+
     fn sources(&self) -> impl Iterator<Item = &String> {
         std::iter::once(&self.top).chain(&self.libs)
     }
@@ -205,26 +217,33 @@ enum Input<'a> {
     Data,
 }
 
-struct Snapshot {
+struct Snapshot<'a> {
+    selection: libraries::Selection<'a>,
     sources: Texts,
     timing: Texts,
     images: Texts,
     stimulus: Option<String>,
 }
 
-impl Snapshot {
+impl<'a> Snapshot<'a> {
     fn load<E>(
-        req: &Request,
+        req: &'a Request,
+        exists: impl FnMut(&str, &str, Span) -> Result<bool, E>,
         mut read: impl FnMut(Input<'_>, &str) -> Result<String, E>,
     ) -> Result<Self, E> {
         let mut sources = req
             .sources()
             .map(|p| Ok((p.clone(), read(Input::Source, p)?)))
             .collect::<Result<Texts, E>>()?;
-        xdl::project::load_mapped_imports_at(&mut sources, &req.libraries, |p, parent, at| {
-            read(Input::Import(parent, at), p)
-        })?;
+        let selection = libraries::Selection::load(
+            &mut sources,
+            &req.libraries,
+            &req.library_roots,
+            exists,
+            |p, parent, at| read(Input::Import(parent, at), p),
+        )?;
         Ok(Self {
+            selection,
             sources,
             timing: req
                 .timing
@@ -246,6 +265,9 @@ impl Snapshot {
         req: &Request,
         begin: impl FnOnce() -> W,
     ) -> xdl::Result<Value> {
+        if let Some(err) = &self.selection.error {
+            return Err(err.clone());
+        }
         let timing: Vec<_> = self
             .timing
             .iter()
@@ -257,14 +279,17 @@ impl Snapshot {
             &req.params,
             &timing,
             &self.images,
-            &req.libraries,
+            &self.selection.bindings,
         )?;
         let mut artifacts = serde_json::Map::new();
         let mut plan_reused = false;
         let result = (|| {
             for target in &req.emit {
                 let artifact = if target == "sources" {
-                    xdl::project::source_manifest_with_libraries(&self.sources, &req.libraries)?
+                    xdl::project::source_manifest_with_libraries(
+                        &self.sources,
+                        &self.selection.bindings,
+                    )?
                 } else {
                     Files::artifact(
                         self.sources.len() == 1,
@@ -394,36 +419,51 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
             .map_err(|e| failure("E_REQUEST", &e))?;
         let mut check_import = req.import_check();
         let mut selected = BTreeSet::new();
-        let snapshot = Snapshot::load(&req, |kind, name| {
-            let constraint = matches!(kind, Input::Timing);
-            let io_error = |e: io::Error| {
-                let code = if constraint { "E_TIMING_FILE" } else { "E_IO" };
-                let mut reply = failure(code, &format!("{name}: {e}"));
-                reply["diagnostic"]["primary"] =
-                    json!({"file":name,"line":1,"column":1,"end_column":1});
-                if let Input::Import(parent, at) = kind {
-                    reply["diagnostic"]["secondary"] = location(parent, at);
-                }
-                reply
-            };
-            check_import(&kind, name).map_err(|e| failure("E_REQUEST", &e))?;
-            if matches!(kind, Input::Source | Input::Import(..)) {
-                if let Some(buffers) = &req.overlays {
-                    let path = std::path::absolute(name).map_err(io_error)?;
-                    if let Some(buffer) = buffers.get(&source_key(&path)) {
+        let snapshot = Snapshot::load(
+            &req,
+            |name, caller, at| {
+                req.overlay(name)
+                    .and_then(|buffer| {
+                        if buffer.is_some() {
+                            Ok(true)
+                        } else {
+                            libraries::probe(name)
+                        }
+                    })
+                    .map_err(|e| {
+                        let mut reply = failure("E_IO", &format!("{name}: {e}"));
+                        reply["diagnostic"]["primary"] = location(caller, at);
+                        reply
+                    })
+            },
+            |kind, name| {
+                let constraint = matches!(kind, Input::Timing);
+                let io_error = |e: io::Error| {
+                    let code = if constraint { "E_TIMING_FILE" } else { "E_IO" };
+                    let mut reply = failure(code, &format!("{name}: {e}"));
+                    reply["diagnostic"]["primary"] =
+                        json!({"file":name,"line":1,"column":1,"end_column":1});
+                    if let Input::Import(parent, at) = kind {
+                        reply["diagnostic"]["secondary"] = location(parent, at);
+                    }
+                    reply
+                };
+                check_import(&kind, name).map_err(|e| failure("E_REQUEST", &e))?;
+                if matches!(kind, Input::Source | Input::Import(..)) {
+                    if let Some(buffer) = req.overlay(name).map_err(io_error)? {
                         return Ok(buffer.clone());
                     }
                 }
-            }
-            // A saved manifest must be unambiguous without the original filesystem.
-            if constraint && !selected.insert(std::fs::canonicalize(name).map_err(io_error)?) {
-                return Err(failure(
-                    "E_REQUEST",
-                    &format!("duplicate timing file {name}"),
-                ));
-            }
-            std::fs::read_to_string(name).map_err(io_error)
-        })?;
+                // A saved manifest must be unambiguous without the original filesystem.
+                if constraint && !selected.insert(std::fs::canonicalize(name).map_err(io_error)?) {
+                    return Err(failure(
+                        "E_REQUEST",
+                        &format!("duplicate timing file {name}"),
+                    ));
+                }
+                std::fs::read_to_string(name).map_err(io_error)
+            },
+        )?;
         if snapshot.sources.len() == 1 + req.libs.len() {
             crate::check_source_aliases(&snapshot.sources).map_err(|e| failure("E_REQUEST", &e))?;
         }

@@ -1,4 +1,4 @@
-//! The library key is resolved by the caller, never by probing the filesystem.
+//! Logical imports use only the bindings and roots supplied by each caller.
 use serde_json::{json, Value};
 use std::fs;
 use std::io::Write;
@@ -401,4 +401,151 @@ fn verifying_saved_maps_distinguishes_two_byte_identical_libraries() {
     assert!(String::from_utf8(stale.stderr)
         .unwrap()
         .contains("E_STALE_MAP"));
+}
+
+fn roots_fixture(label: &str) -> (Fixture, Value) {
+    let p = Fixture::new(label);
+    for (file, text) in [
+        ("src/common/math.xdl", MATH),
+        ("src/common/Buffer.xdl", BUFFER),
+        ("src/logic/prims.xdl", PRIMS),
+        ("src/logic/Leaf.xdl", LEAF),
+    ] {
+        let path = p.0.join(file);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    }
+    let mut req = request();
+    req.as_object_mut().unwrap().remove("libraries");
+    req["library_roots"] = json!(["src", "overlay"]);
+    (p, req)
+}
+
+#[test]
+fn root_selection_is_per_request_and_includes_unsaved_candidates() {
+    let (p, req) = roots_fixture("root-overlay");
+    let mut conflict = req.clone();
+    conflict["overlays"] = json!({
+        (p.0.join("overlay/logic/prims.xdl").to_str().unwrap()):PRIMS,
+        (p.0.join("overlay/logic/Leaf.xdl").to_str().unwrap()):LEAF.replace("= d","= !d")
+    });
+    let mut inverted = conflict.clone();
+    inverted["libraries"] = json!({"logic.prims":"overlay/logic/prims.xdl"});
+    let mut unsaved = conflict.clone();
+    unsaved["libraries"] = json!({"common.math":"src/common/math.xdl"});
+    unsaved["library_roots"] = json!(["overlay"]);
+    let mut reverse = req.clone();
+    reverse["library_roots"] = json!(["overlay", "./src", "src"]);
+    let replies = p.session(&[
+        req.clone(),
+        conflict,
+        reverse,
+        inverted,
+        unsaved.clone(),
+        req.clone(),
+    ]);
+    let d = &replies[1]["diagnostic"];
+    assert_eq!(d["code"], "E_LIBRARY", "{d}");
+    assert_eq!(d["primary"]["file"], "src/common/Buffer.xdl");
+    for path in ["src/logic/prims.xdl", "overlay/logic/prims.xdl"] {
+        assert!(d["message"].as_str().unwrap().contains(path));
+    }
+    for (i, y) in [(0, 1), (2, 1), (3, 0), (4, 0), (5, 1)] {
+        assert_eq!(replies[i]["trace"][0]["after"]["y"], y, "{i}");
+    }
+    assert_eq!(replies[2]["rebuilt"], json!([]));
+    assert_eq!(replies[4]["rebuilt"], json!([]));
+    for (i, q) in [(4, unsaved), (5, req)] {
+        assert_eq!(replies[i]["artifacts"], p.session(&[q])[0]["artifacts"]);
+    }
+    assert_eq!(replies[0]["artifacts"], replies[2]["artifacts"]);
+    assert_eq!(replies[0]["artifacts"], replies[5]["artifacts"]);
+    let cli = p
+        .cmd()
+        .args(&CLI[..3])
+        .args(["--library-root", "src", "--emit", "sources"])
+        .output()
+        .unwrap();
+    assert!(cli.status.success());
+    assert_eq!(
+        replies[0]["artifacts"]["sources"],
+        serde_json::from_slice::<Value>(&cli.stdout).unwrap()
+    );
+}
+
+#[test]
+fn replay_checks_negative_dependencies_only_when_asked() {
+    let (p, mut req) = roots_fixture("root-bundle");
+    fs::write(
+        p.0.join("run.jsonl"),
+        r#"{"inputs":{"d":1},"expect":{"y":0}}"#,
+    )
+    .unwrap();
+    req["capture"] = json!(true);
+    req["stream_trace"] = json!(true);
+    let snapshot = || p.session(std::slice::from_ref(&req)).pop().unwrap();
+    let mismatch = snapshot();
+    assert_eq!(mismatch["diagnostic"]["code"], "E_MISMATCH", "{mismatch}");
+    let saved = &mismatch["bundle"];
+    assert_eq!(saved["request"], req);
+    assert_eq!(saved["library_candidates"].as_array().unwrap().len(), 4);
+    assert_eq!(p.replay(saved, true)["reproduced"], true);
+    let mut tampered = saved.clone();
+    tampered["library_candidates"][0][1] = json!(true);
+    assert_eq!(p.replay(&tampered, false)["diagnostic"]["code"], "E_BUNDLE");
+    let extra = p.0.join("overlay/logic/prims.xdl");
+    fs::create_dir_all(extra.parent().unwrap()).unwrap();
+    fs::write(&extra, PRIMS).unwrap();
+    assert_eq!(p.replay(saved, false)["reproduced"], true);
+    assert_eq!(p.replay(saved, true)["diagnostic"]["code"], "E_STALE");
+    let ambiguity = snapshot();
+    assert_eq!(ambiguity["diagnostic"]["code"], "E_LIBRARY");
+    assert_eq!(p.replay(&ambiguity["bundle"], true)["reproduced"], true);
+    fs::remove_file(extra).unwrap();
+    assert_eq!(p.replay(saved, true)["reproduced"], true);
+    assert_eq!(
+        p.replay(&ambiguity["bundle"], true)["diagnostic"]["code"],
+        "E_STALE"
+    );
+    fs::remove_dir_all(p.0.join("src/logic")).unwrap();
+    let missing = snapshot();
+    assert_eq!(missing["diagnostic"]["code"], "E_IMPORT");
+    assert_eq!(
+        missing["diagnostic"]["primary"]["file"],
+        "src/common/Buffer.xdl"
+    );
+    for file in saved["files"].as_array().unwrap() {
+        let _ = fs::remove_file(p.0.join(file["path"].as_str().unwrap()));
+    }
+    for reply in [mismatch, ambiguity, missing] {
+        let replay = p.replay(&reply["bundle"], false);
+        assert_eq!(replay["reproduced"], true, "{replay}");
+        assert_eq!(replay["diagnostic"], reply["diagnostic"]);
+    }
+}
+
+#[test]
+fn bad_source_root_requests_do_not_inherit_an_earlier_binding() {
+    let (p, req) = roots_fixture("bad-roots");
+    let mut requests = vec![req.clone()];
+    for invalid in [
+        json!([""]),
+        json!(["-"]),
+        json!(["a\nb"]),
+        json!("src"),
+        json!(null),
+    ] {
+        let mut bad = req.clone();
+        bad["library_roots"] = invalid;
+        requests.push(bad);
+    }
+    let mut empty = req;
+    empty["library_roots"] = json!([]);
+    requests.push(empty);
+    let replies = p.session(&requests);
+    assert_eq!(replies[0]["ok"], true);
+    for reply in &replies[1..6] {
+        assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
+    }
+    assert_eq!(replies[6]["diagnostic"]["code"], "E_IMPORT");
 }
