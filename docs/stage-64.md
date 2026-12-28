@@ -36,3 +36,11 @@ python3 -m experiments.stage64guard "$work/flow/vectors.jsonl" \
 ```
 
 这一检查只验证工程输入约定、输出及与可信回放结果的关联。它不会修改硬件以支持独立重启。需要单侧重启时必须先规定撤销、交付和恢复的责任，见 [F41](language-feedback.md#f41-单侧复位与在途交付)。
+
+## 第 63 至 64 阶段联合回归
+
+修订 `76d85ebb` 的[干净 Git 副本](../experiments/stage63/python.json)运行 `python3 -m experiments.stage34 --jobs 6`。597 个模块共 2,444 项测试通过，无跳过。使用 Linux x86-64、默认 release、三个固定 SG13G2 工艺角与 iCE40 数字模型。
+
+- 默认与 LLVM 21 ORC 构建分别通过 480、499 项常规 Rust 测试。另各执行并通过 10 项默认忽略的规模、存储与性能探针，合计 490、509 项。两版均通过 Clippy，`cargo fmt --check` 通过。两份 release 的 SHA-256 前缀分别为 `cab4da59` 和 `92439d7d`。
+- 关闭默认特性后通过核心构建检查，单独启用 `reset-budgets` 时 7 项复位预算回归也通过。[第五阶段](stage-5.md)的 52 项候选检查和[扩展隔离验收](stage-55.md#55d-验收与复测)通过。
+- [联合复测脚本](../experiments/stage63/recheck.sh)在默认版通过 11 组共 52 项单测，重建时序、数字回放与复位故障。另复跑 [57](stage-57sta.md)、[61](stage-61.md)、[CDC](stage-61cdc.md) 和 [63 的三组编译器](stage-63cross.md)对照。独立首稿只作回放，未新增独立样本。重现预期的违例与拒绝也属于回归测试成功，验收范围以各表为准。
