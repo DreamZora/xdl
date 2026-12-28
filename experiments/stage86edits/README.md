@@ -27,3 +27,11 @@ python3 -m experiments.stage86edits --check target/p86/new
 临时验证可加 `--rounds 2`，正式 `--check` 将拒绝不足 101 轮的记录。每次通过标准输出从 CLI 取得源图、签名、SV 和 Verilog，源图不带数据镜像参数。离线复核按产物摘要检查变化范围、故障一致性和切回，另从去重的完整会话回复复核激励预期与重建集合。
 
 每轮保留 `/proc/<pid>/schedstat` 的该任务执行和调度等待差值，不含客户端，也不扣除墙钟中的等待。VmRSS 和 VmHWM 在收到回复后读取，常驻进程高水位跨请求累计，均未覆盖退出时刻。
+
+[首窗](rc2/)使用逻辑 CPU 10，[复测](repeat/)使用逻辑 CPU 12。各自保留完整原始样本。进程身份及复用按请求验证，VmHWM 取最大观测，不能用相邻读数下降直接判定重启。
+
+```sh
+python3 -m experiments.stage86edits --check experiments/stage86edits/rc2
+python3 -m experiments.stage86edits --check experiments/stage86edits/repeat
+python3 -m unittest discover -s experiments/stage86edits -t .
+```

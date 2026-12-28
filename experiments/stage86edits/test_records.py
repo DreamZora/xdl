@@ -25,6 +25,18 @@ class Records(unittest.TestCase):
         self.assertEqual(sha(self.raw), summary["sha256"])
         self.assertEqual(summarize(self.data), summary["results"])
 
+    def test_repeat_window(self):
+        root = self.path.parent / "repeat"
+        raw = (root / "samples.json.gz").read_bytes()
+        repeat = json.loads(gzip.decompress(raw))
+        summary = json.loads((root / "summary.json").read_text())
+        self.assertEqual(sha(raw), summary["sha256"])
+        self.assertEqual(summarize(repeat), summary["results"])
+        self.assertEqual((self.data["host"]["cpu"], repeat["host"]["cpu"]), (10, 12))
+        for name, record in repeat["systems"].items():
+            for field in ("manifest", "outputs", "replies"):
+                self.assertEqual(record[field], self.data["systems"][name][field])
+
     def test_partial_or_wrong_program(self):
         for key, value in [("rounds", 2), ("compiler", "f"*64)]:
             with self.assertRaises(ValueError):
