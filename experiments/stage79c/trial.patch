@@ -1,0 +1,77 @@
+diff --git a/src/verify_map.rs b/src/verify_map.rs
+index 380c4311..514251b0 100644
+--- a/src/verify_map.rs
++++ b/src/verify_map.rs
+@@ -4,7 +4,71 @@ use serde_json::{value::RawValue, Map, Value};
+ use std::fmt;
+
+ pub fn parse(text: &str) -> serde_json::Result<Value> {
+-    decode(serde_json::from_str(text)?, 0)
++    let raw: &RawValue = serde_json::from_str(text)?;
++    let mut de = serde_json::Deserializer::from_str(raw.get());
++    de.deserialize_any(Single).or_else(|_| decode(raw, 0))
++}
++
++// Trial only. Build ordinary values without rereading every nested subtree.
++// The outer RawValue already validated the entire input and trailing bytes.
++#[derive(Clone, Copy)]
++struct Single;
++
++impl<'de> serde::de::DeserializeSeed<'de> for Single {
++    type Value = Value;
++
++    fn deserialize<D: Deserializer<'de>>(self, de: D) -> Result<Value, D::Error> {
++        de.deserialize_any(self)
++    }
++}
++
++impl<'de> Visitor<'de> for Single {
++    type Value = Value;
++
++    fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
++        f.write_str("ordinary map value")
++    }
++
++    fn visit_unit<E: Error>(self) -> Result<Value, E> {
++        Ok(Value::Null)
++    }
++
++    fn visit_bool<E: Error>(self, x: bool) -> Result<Value, E> {
++        Ok(x.into())
++    }
++
++    fn visit_u64<E: Error>(self, x: u64) -> Result<Value, E> {
++        Ok(x.into())
++    }
++
++    fn visit_i64<E: Error>(self, x: i64) -> Result<Value, E> {
++        Ok(x.into())
++    }
++
++    fn visit_str<E: Error>(self, x: &str) -> Result<Value, E> {
++        Ok(x.into())
++    }
++
++    fn visit_seq<A: serde::de::SeqAccess<'de>>(self, mut a: A) -> Result<Value, A::Error> {
++        let mut items = Vec::new();
++        while let Some(item) = a.next_element_seed(self)? {
++            items.push(item);
++        }
++        Ok(Value::Array(items))
++    }
++
++    fn visit_map<A: MapAccess<'de>>(self, mut a: A) -> Result<Value, A::Error> {
++        let mut object = Map::new();
++        while let Some(key) = a.next_key::<String>()? {
++            // serde_json 1.0.157 presents arbitrary-precision tokens as
++            // synthetic maps. Defer both these and actual $ keys to decode.
++            if key.starts_with('$') || object.contains_key(&key) {
++                return Err(A::Error::custom("use original decoder"));
++            }
++            object.insert(key, a.next_value_seed(self)?);
++        }
++        Ok(Value::Object(object))
++    }
+ }
+
+ // RawValue keeps the exact scalar spelling for serde_json (including wide
