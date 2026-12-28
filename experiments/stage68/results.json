@@ -1,0 +1,272 @@
+{
+  "configurations": {
+    "hard": {
+      "ledger": "037392a94b32637bb14dbef9c4480e0c72467b4f1898f7fb4145acd7e64237f3",
+      "runs": {
+        "drop": {
+          "accepted": 405,
+          "at_reset": [],
+          "differences": 1,
+          "edges": 3088,
+          "first": {
+            "accepted_at": 390,
+            "event": 398,
+            "expected": [
+              255,
+              23163
+            ],
+            "kind": "missing",
+            "observed": null
+          },
+          "first_output": 402,
+          "latency": 1,
+          "observed": 404,
+          "status": "failed"
+        },
+        "normal": {
+          "accepted": 405,
+          "at_reset": [
+            [
+              398,
+              255,
+              23163
+            ]
+          ],
+          "differences": 0,
+          "edges": 3088,
+          "first": null,
+          "first_output": null,
+          "latency": 1,
+          "observed": 405,
+          "status": "matched"
+        },
+        "repeat": {
+          "accepted": 405,
+          "at_reset": [
+            [
+              398,
+              255,
+              23163
+            ],
+            [
+              454,
+              255,
+              44751
+            ]
+          ],
+          "differences": 405,
+          "edges": 3088,
+          "first": {
+            "accepted_at": null,
+            "event": 86,
+            "expected": null,
+            "kind": "unexpected",
+            "observed": [
+              255,
+              33959
+            ]
+          },
+          "first_output": null,
+          "latency": 1,
+          "observed": 810,
+          "status": "failed"
+        },
+        "reset": {
+          "accepted": 405,
+          "at_reset": [
+            [
+              346,
+              255,
+              3117
+            ],
+            [
+              398,
+              255,
+              23163
+            ]
+          ],
+          "differences": 1,
+          "edges": 3088,
+          "first": {
+            "accepted_at": null,
+            "event": 346,
+            "expected": null,
+            "kind": "unexpected",
+            "observed": [
+              255,
+              3117
+            ]
+          },
+          "first_output": 390,
+          "latency": 1,
+          "observed": 406,
+          "status": "failed"
+        }
+      },
+      "wrong_latency": {
+        "accepted": 405,
+        "differences": 810,
+        "edges": 3088,
+        "first": {
+          "accepted_at": 78,
+          "event": 78,
+          "expected": [
+            255,
+            33959
+          ],
+          "kind": "missing",
+          "observed": null
+        },
+        "latency": 0,
+        "observed": 405,
+        "status": "failed"
+      }
+    },
+    "soft": {
+      "ledger": "a6d35b5284bdaec60cb8ef8b7c4fe5ad7bb73800f6f1a38052d32f9a3518bcf1",
+      "runs": {
+        "drop": {
+          "accepted": 405,
+          "at_reset": [],
+          "differences": 1,
+          "edges": 3088,
+          "first": {
+            "accepted_at": 390,
+            "event": 390,
+            "expected": [
+              255,
+              23163
+            ],
+            "kind": "missing",
+            "observed": null
+          },
+          "first_output": 402,
+          "latency": 0,
+          "observed": 404,
+          "status": "failed"
+        },
+        "normal": {
+          "accepted": 405,
+          "at_reset": [],
+          "differences": 0,
+          "edges": 3088,
+          "first": null,
+          "first_output": null,
+          "latency": 0,
+          "observed": 405,
+          "status": "matched"
+        },
+        "repeat": {
+          "accepted": 405,
+          "at_reset": [
+            [
+              398,
+              255,
+              23163
+            ]
+          ],
+          "differences": 1,
+          "edges": 3088,
+          "first": {
+            "accepted_at": null,
+            "event": 398,
+            "expected": null,
+            "kind": "unexpected",
+            "observed": [
+              255,
+              23163
+            ]
+          },
+          "first_output": null,
+          "latency": 0,
+          "observed": 406,
+          "status": "failed"
+        },
+        "reset": {
+          "accepted": 405,
+          "at_reset": [
+            [
+              338,
+              255,
+              3117
+            ]
+          ],
+          "differences": 1,
+          "edges": 3088,
+          "first": {
+            "accepted_at": null,
+            "event": 338,
+            "expected": null,
+            "kind": "unexpected",
+            "observed": [
+              255,
+              3117
+            ]
+          },
+          "first_output": 390,
+          "latency": 0,
+          "observed": 406,
+          "status": "failed"
+        }
+      },
+      "wrong_latency": {
+        "accepted": 405,
+        "differences": 810,
+        "edges": 3088,
+        "first": {
+          "accepted_at": null,
+          "event": 78,
+          "expected": null,
+          "kind": "unexpected",
+          "observed": [
+            255,
+            33959
+          ]
+        },
+        "latency": 1,
+        "observed": 405,
+        "status": "failed"
+      }
+    }
+  },
+  "counts": {
+    "collisions": 149,
+    "events": 21248,
+    "fill_writes": 256,
+    "holds": 498,
+    "normal_events": 13052,
+    "normal_writes": 149,
+    "reads": 2577,
+    "reset_edges": 13,
+    "reset_write_requests": 1,
+    "retained_reads": 8,
+    "stopped_slots": 2224,
+    "stopped_write_requests": 398,
+    "sweep": 256,
+    "wraps": 6
+  },
+  "edges": 3088,
+  "forbidden": [
+    [
+      338,
+      255,
+      3117
+    ]
+  ],
+  "input_sha256": "2e0af36e5add9d0191ba2889be1e931ccdf5ff549e6e988057ff3a742c79a65d",
+  "reset_edges": [
+    6,
+    10,
+    198,
+    238,
+    246,
+    290,
+    338,
+    346,
+    398,
+    454,
+    462,
+    522,
+    20222
+  ]
+}
