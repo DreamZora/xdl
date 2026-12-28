@@ -4,7 +4,7 @@ import json
 import unittest
 
 from . import CASES, EXAMPLE, HERE, LINKS, STAGE58, TOP, contract, digest, vectors
-from .__main__ import verdict
+from .__main__ import model_variants, verdict
 
 
 class Pipeline(unittest.TestCase):
@@ -56,6 +56,14 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(views["leaf"]["functional_replay"], "passed")
         self.assertEqual(views["leaf"]["status"], "failed")
         self.assertEqual(views["leaf"]["pins"], dict(status="failed", checked=7, mismatches=LINKS[3:]))
+
+    def test_rejections(self):
         self.assertEqual(set(self.evidence["rejected"]),
                          {"truncated", "omitted_output", "changed_model", "lost_register",
-                          "stale_receipt", "sampling_race", "initial_high", "no_clock"})
+                          "stale_receipt", "sampling_race", "initial_high", "no_clock",
+                          "extra_output", "floating_internal"})
+        source = (EXAMPLE / "local/LabTagged.v").read_text()
+        for name, variant, reason in model_variants(source):
+            self.assertNotEqual(source, variant)
+            self.assertEqual(self.evidence["bad_models"][name], sha256(variant.encode()).hexdigest())
+            self.assertEqual(self.evidence["rejected"][name], reason)

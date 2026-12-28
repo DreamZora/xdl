@@ -1,6 +1,12 @@
 {
+  "bad_models": {
+    "extra_output": "d84ac8228dd7f32ad92d9f006da6a3f2831063c551d55bbd25ac4ab9f94b2343",
+    "floating_internal": "81416cd4f47a5f647e2d49b20590299142ae10252f863cdacd202cd40ac44ad5"
+  },
   "rejected": {
     "changed_model": "model mismatch: LabTagged.v",
+    "extra_output": "model interface mismatch: LabTagged",
+    "floating_internal": "LabTagged.\\floating is used but has no driver",
     "initial_high": "initial clock level",
     "lost_register": "mapped cell inventory mismatch",
     "no_clock": "no checked edge",

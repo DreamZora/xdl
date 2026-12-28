@@ -49,6 +49,18 @@ def verify(folder, case, view):
                 netlist=hashes["netlist"], contract=hashes["contract"])
 
 
+def model_variants(source):
+    # The extra output is driven and otherwise unused. The second model
+    # keeps every port unchanged but reads a floating internal wire.
+    yield ("extra_output",
+           source.replace("TAG_Q);", "TAG_Q, extra);", 1).replace("endmodule", "assign extra = 0;\nendmodule"),
+           "model interface mismatch: LabTagged")
+    yield ("floating_internal",
+           source.replace("assign {TAG_Q, Q} = tail;",
+                          "wire floating;\n    assign {TAG_Q, Q} = {tail[1], tail[0] ^ floating};"),
+           r"LabTagged.\floating is used but has no driver")
+
+
 def rejected(root):
     """Tamper outside the successful deliveries and keep the original plan intact."""
     def reject(name, args, reason):
@@ -83,6 +95,19 @@ def rejected(root):
     gap.write_text("".join(rows))
     reject("omitted_output", command(base, "leaf", trace=gap), "event 142")
     reject("changed_model", command(base, "leaf", model=root / "early/local"), "model mismatch: LabTagged.v")
+    # Deliberately pin each variant so it reaches elaboration. Keep the real
+    # mapped instance, all seven expected connections, and the trace intact.
+    bad_models = {}
+    for name, content, reason in model_variants((base / "local/LabTagged.v").read_text()):
+        folder = root / name
+        folder.mkdir()
+        model = folder / "LabTagged.v"
+        model.write_text(content)
+        bad_models[name] = digest(model)
+        plan = json.loads((base / "leaf.plan.json").read_bytes())
+        plan["model"]["files"][model.name] = bad_models[name]
+        (folder / "leaf.plan.json").write_text(json.dumps(plan))
+        reject(name, command(folder, "leaf", netlist=base / "leaf.json", model=folder), reason)
     data = json.loads((base / "flat.json").read_bytes())
     data["modules"][TOP]["cells"].popitem()
     missing = root / "missing.json"
@@ -91,7 +116,7 @@ def rejected(root):
     # Both flattened designs replay correctly and have the same declared cell inventory.
     reject("stale_receipt", [*command(base, "flat", netlist=root / "rerouted/flat.json"),
                              "--receipt", base / "flat.receipt.json"], "receipt does not match")
-    return reasons
+    return reasons, bad_models
 
 
 def exercise(compiler, root):
@@ -107,10 +132,10 @@ def exercise(compiler, root):
         row = views["leaf"]
         print(case, row["mismatches"], "wrong events,", len(row["pins"]["mismatches"]), "wrong links")
         results[case] = views
-    reasons = rejected(root)
+    reasons, bad_models = rejected(root)
     require(tools["compiler"] == digest(compiler), "compiler changed during run")
     return dict(tools=tools, results=results, trace=digest(trace), source=digest(EXAMPLE / "Tagged.xdl"),
-                rejected=reasons)
+                rejected=reasons, bad_models=bad_models)
 
 
 def main():
