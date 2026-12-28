@@ -17,11 +17,11 @@ class Contracts(TestCase):
         source = (HERE / "contracts.md").read_text()
         row, = (line for line in source.splitlines() if line.startswith("| `std.flow.XStored`"))
         for changed in ("", row+"\n"+row, row.replace("W: pos = 8", "W: pos = 9"),
-                        row.replace("候选", "试用")):
+                        row.replace("稳定", "试用")):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 contracts(source.replace(row, changed))
         with self.assertRaises(ValueError):
-            contracts(source.replace("试用，补", "候选，补", 1))
+            contracts(source.replace("试用，补", "稳定，补", 1))
 
     def test_implementation_identity(self):
         text = stored.material("queue-lib")["Stored.xdl"]

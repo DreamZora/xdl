@@ -51,7 +51,7 @@ def contracts(source=None):
         require(header == f"`{expected}`", f"stale declaration {key}")
         require(timing in ("C", "S", "L", "A") and behavior and status, f"empty contract {key}")
         require(suite in SUITES and suite not in ("stage46g", "stage62flow"), f"no suite {key}")
-        require(status.startswith("候选" if key == "std.flow.XStored" else "试用"), key)
+        require(status.startswith("稳定" if key == "std.flow.XStored" else "试用"), key)
         rows[key] = (suite, sha256(path.read_bytes()).hexdigest())
     require(set(inventory) == set(rows) and len(rows) == 45, "incomplete contracts")
     require(len({key.rsplit(".", 1)[0] for key in rows}) == 14, "unexpected library count")

@@ -1,4 +1,6 @@
-# 按用途导入 XDL 试用组件
+# 按用途导入 XDL 标准库组件
+
+[第 75 阶段兼容范围](../../docs/stage-75.md)只覆盖 `std.flow.XStored` 在 W=1…16、首次同步复位后、已知输入下的接口与行为。其他组件和更宽的单槽仍试用。查阅[逐项合同](../../experiments/stage75/contracts.md)和[迁移方法](../../docs/stage-75.md#使用和回退)。
 
 在工程里显式绑定逻辑键，文件内写 `import`，实例按局部名选模块。以下从仓库根构建并运行[掩码选择例](../../examples/std/MaskedPick.xdl)。
 
@@ -65,4 +67,4 @@ python3 -m xdl_tools catalog check --std
 
 ## 版本与证据
 
-分组与新增模块见 `18e3432`，均为仓库内实现，无额外第三方库。使用与再分发前请核对仓库授权。[调用命令](../../examples/std/README.md)、[输入摘要](../../experiments/stage22/results.json)和[综合对照](../../docs/stage-22.md)按修订固定。这些接口仍处于试用阶段，缺少独立保留工程、人工与 AI 修改对照和稳定迁移保证。
+分组与新增模块见 `18e3432`，均为仓库内实现，无额外第三方库。使用与再分发前请核对仓库授权。[调用命令](../../examples/std/README.md)、[输入摘要](../../experiments/stage22/results.json)和[综合对照](../../docs/stage-22.md)按修订固定。该轮的三项新增接口仍试用。后续单槽兼容结论见页首。
