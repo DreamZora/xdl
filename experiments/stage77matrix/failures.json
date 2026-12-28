@@ -1,0 +1,48 @@
+{
+  "revision": "ec38de31ddb671f916886bd1a6afe9457b88f1cf2cd26bab4872514ac592d3be",
+  "command": "cargo test -j 6 --locked --release --no-default-features --all-targets --no-fail-fast",
+  "exit": 101,
+  "log_sha256": "b1629c1b77a48b2d6850b9f5549c29ea8446f8d79046f8056cef9d65f330ad97",
+  "counts": {
+    "passed": 432,
+    "failed": 8,
+    "ignored": 10
+  },
+  "failures": [
+    {
+      "target": "bin xdl",
+      "cases": [
+        "extensions::contract::tests::check_dependencies_through_wires_and_shared_references",
+        "extensions::contract::tests::trace_enabled_lanes_backwards_without_sharing_or_skipping_state"
+      ],
+      "code": "E_SYNTAX",
+      "detail": "expected =, got :",
+      "inputs": [
+        "logic.xdl:2:22",
+        "pair.xdl:8:24"
+      ]
+    },
+    {
+      "target": "test extension_binding",
+      "cases": [
+        "ambiguity_requires_an_explicit_applicable_choice",
+        "declarations_cannot_override_elaborated_behavior_or_silently_emit_generic_gates",
+        "dormant_inputs_and_lock_are_never_writable_outputs",
+        "logical_and_bound_connections_locate_each_port_in_each_rendering",
+        "opt_in_physical_views_match_report_and_share_the_logical_state_machine"
+      ],
+      "code": "E_CALL",
+      "detail": "unknown function or wrong arity: umul/2",
+      "input": "Multiply.xdl:3:19"
+    },
+    {
+      "target": "test extension_session",
+      "cases": [
+        "cli_lock_and_stateful_models_replay_in_both_clock_modes"
+      ],
+      "code": "E_CALL",
+      "detail": "unknown function or wrong arity: umul/2",
+      "input": "Multiply.xdl:3:19"
+    }
+  ]
+}
