@@ -35,6 +35,8 @@ def irq(n, compact):
 
 
 def source(case, variant):
+    if variant == "native-compact":
+        return (HERE/"ClaimCompact.xdl").read_text()
     if variant == "native":
         return (HERE/f"{case.name}.xdl").read_text()
     n = case.params["N"]

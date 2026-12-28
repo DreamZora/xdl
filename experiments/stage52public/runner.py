@@ -21,10 +21,10 @@ from .plain import source
 
 def matrix(legacy):
     for case, counts in (*cases(), *library.cases()):
-        for variant in ("plain", "compact", "native"):
-            if variant == "native" and legacy:
+        for variant in ("plain", "compact", "native", "native-compact"):
+            if variant.startswith("native") and legacy:
                 continue
-            if variant == "compact" and case.name != "ClaimSet":
+            if variant.endswith("compact") and case.name != "ClaimSet":
                 continue
             if case.name in TOPS:
                 faults = mutations(case, variant)

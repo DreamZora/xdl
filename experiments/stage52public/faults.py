@@ -2,7 +2,7 @@
 
 
 def mutations(case, variant):
-    native = variant == "native"
+    native = variant.startswith("native")
     top = case.name+".xdl"
     src = "src.valid" if native else "src_valid"
     saved = f"next status_q = (ready & {src})"
@@ -18,7 +18,7 @@ def mutations(case, variant):
         updates["classification"] = (top, "Load.Single : Load.Contended" if native else "0 ? 1 : 2",
                                      "Load.Single : Load.Single" if native else "0 ? 1 : 1",
                                      (2, "after", "dst_status", 2, 1))
-        if variant != "compact":
+        if not variant.endswith("compact"):
             updates["priority"] = (top, "prefer(first[i - 1], active[i])" if native else
                                    "first6 != 0 ? first6 : active7",
                                    "prefer(active[i], first[i - 1])" if native else
@@ -29,6 +29,7 @@ def mutations(case, variant):
 
 
 INVALID = {
+    "same-width": ("PatchRange", "reg status_q: Contrast", "reg status_q: uint[2]"),
     "missing": ("PatchRange", ", bright = hi[N - 1]", ""),
     "unpacked": ("PatchRange", "pack(span)", "span"),
     "variant": ("PatchRange", "Contrast.Gentle", "Contrast.Gradual"),
