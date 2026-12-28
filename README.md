@@ -4,6 +4,8 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
+**[第 65～66 阶段](docs/roadmap.md#第-65-至-66-阶段)** [双域热重启](docs/stage-65.md)在保留队列和链路状态时允许任一侧清零本地业务。显式扩展 [`ice40.ram` 1.1.0](docs/stage-66.md) 支持逐脚核对 RAM 时序，更新包后需重新制锁。三份 HX1K 位流的已知输出符合预期，保持、偏斜和板级时序仍缺证据。
+
 **[第 63～64 阶段](docs/roadmap.md#第-63-至-64-阶段)** 同步复位预算可以写成 `reset tx_rst relative rising(tx_clk) min 100ps max 0.2ns`，见[完整示例](docs/stage-63.md)。[双时钟缓冲工程](docs/stage-64.md)对照停钟、反压、复位时的取消和两种 RAM 映射。当前翻转位握手要求联合复位，单独复位一侧可能导致虚假交付。
 
 **[第 60～62 阶段](docs/roadmap.md#第-60-至-62-阶段)** 新增[映射后数字回放](docs/stage-60.md)和[双时钟工程的三角静态时序检查](docs/stage-61.md)。[参数化状态对照](docs/stage-62.md)说明何时选择移位、静态生成或现有的 `std.queues.XDelay`，列出了逻辑成本和修改后重建时间。

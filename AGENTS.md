@@ -32,6 +32,8 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
+改[单侧热重启](docs/stage-65.md)时分清本地业务、队列与在途确认的保留范围，分别核对交付和恢复。改[物理 RAM 时序或回放](docs/stage-66.md)时逐脚区分原始工具值、器件表与估计，分开检查写入接受和物理落地。从根运行 `sh experiments/stage65/recheck.sh target/release/xdl`，依赖和返回码见[联合复测](docs/stage-66.md#从仓库根复测)。
+
 改[同步复位预算](docs/stage-63.md)先跑 `cargo test --locked --test reset_budget --test io_budget --test timing_hierarchy`。按控制接线检查使用域和沿，分清逻辑负载、物理路径和异步恢复移除。改[双时钟缓冲与重启](docs/stage-64.md)另查停钟、同时沿、排空后的奇偶相位和取消归属。按[复测入口](docs/stage-64.md#从仓库根复测)运行 `sh experiments/stage63/recheck.sh target/release/xdl`，分别核对数字模型、未建模项和时序结论。
 
 改[时序包](docs/stage-57.md)复跑长周期、真实负裕量和漏路径反例，按原始路径时间与报告逐项核对。[双主钟覆盖](docs/stage-61.md)另查每个域、同步复位预算和有效例外。改[多路流水绑定](docs/stage-58.md)须覆盖暂停、复位和逐级移出。改[器件映射](docs/stage-59.md)须对照逐级声明和移位写法。外部工具成功退出、末尾结构检查通过仍可能产生恒零输出，须核对真实驱动和[独立回放](docs/stage-60.md)。评估[参数化状态](docs/stage-62.md)时核对初始未知位、推进沿和中间级的额外逻辑。
