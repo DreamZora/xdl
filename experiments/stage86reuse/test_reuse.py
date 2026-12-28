@@ -52,3 +52,31 @@ class Reuse(unittest.TestCase):
         data["cases"]["512"]["replies"]["loop"] = data["cases"]["256"]["replies"]["loop"]
         with self.assertRaisesRegex(ValueError, "incomplete cycle"):
             check(data)
+
+    def test_raw_windows(self):
+        from .__main__ import verify as verify_windows
+
+        report = verify_windows(HERE/"results")
+        self.assertEqual([w["host"]["cpu"] for w in report["windows"]], list(CPUS))
+
+    def test_session_guards(self):
+        import gzip
+        from ..stage86edits import Design
+        from .report import audit
+
+        base = json.loads(gzip.decompress((HERE.parent/"stage86phases/first/samples.json.gz").read_bytes()))
+        first = json.loads(gzip.decompress((HERE/"results/cpu10.json.gz").read_bytes()))
+        series = first["systems"]["n4b"]
+        old = base["systems"]["n4b"]
+        design = Design("n4b")
+        row = series["rows"][-1]
+        for key, value, message in (("label", "x", "order"), ("response", "bad", "behavior"),
+                                    ("pid", row["pid"]+1, "restarted"), ("wait_ns", -1, "clock")):
+            with self.subTest(key=key):
+                original, row[key] = row[key], value
+                with self.assertRaisesRegex(ValueError, message):
+                    audit(series, old, design, 10)
+                row[key] = original
+        series["outputs"]["B"]["image"] = series["outputs"]["A"]["initial"]
+        with self.assertRaisesRegex(ValueError, "CLI or cold"):
+            audit(series, old, design, 10)
