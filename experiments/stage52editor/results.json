@@ -1,0 +1,121 @@
+{
+  "cases": {
+    "ClaimSet_N1": {
+      "artifacts": {
+        "gates": "60da8955555e5c43a21d2c1964729b17743002669b2818f84d992e22a12bea03",
+        "ir": "a385119bae93e136d56d1cfa41d808529ff23bd52a9fe748aea1162d14e546a2",
+        "rtlil": "1a1a736925ac04a80a9aae7ae29b69c8830575a4027723fa8dfcb701160f8a3e",
+        "sv": "c0183524cd816155abe7e2bccd1648c9cd3f35895b612d894122de9f7237631b",
+        "timing": "9792aa8026baf2a6dfac3e6c97f73e8607910fc77acc8b5fb1490a30ca318cd9",
+        "trace": "47a55cd38aefc0a57a32ca57b13640a02d33acf1c5206ba4bea10e352c3a402f",
+        "v": "6b5fd692b79e4006b2a6a2181207ee8adcceae65ab1a1f64afc6ef1083b331fa"
+      },
+      "formatted": "d37e134199ac6fba2799dd6a458735b3e73198d9a1b05e4ac207c48fa77e682d",
+      "inputs": "912a2605fc88d1e1d6c1c2d8c5c9e37a062b3943792ef3ce449eec13a9e11f30",
+      "samples": 331
+    },
+    "ClaimSet_N32": {
+      "artifacts": {
+        "gates": "36fcf49a1481b6d53b135a217fdce4e53f23a51211033017c89a4a5cc917456e",
+        "ir": "8462ae676f229888322b38d5048b544c8fb641bf3f433b4e3c719b0099b87513",
+        "rtlil": "c81bcfec3eb914b435036958986ad5ca24563d7de5e9de4d1e66cca833521d02",
+        "sv": "ff723d90e78d886d59376e96bb6a6e09484b38cdd87c681dd41d2879d87a91bc",
+        "timing": "c48bb3589b325b804adb1edc56460cf364b6a9345f4ec1374d0bdc0456db6f46",
+        "trace": "c6cf80677671a6441fd8e7fc8fcbb8b3cb8e7e2bd653dbd46e3f0ac22839b376",
+        "v": "1dbd65ab965396ac4ffc7889dfb746821749eb8453a021b59cd53c41bc601c4c"
+      },
+      "formatted": "d37e134199ac6fba2799dd6a458735b3e73198d9a1b05e4ac207c48fa77e682d",
+      "inputs": "6765a69d57224c911f2e67d944e0b7a05c56067cd7f848acd18d55f7ef8e0709",
+      "samples": 439
+    },
+    "ClaimSet_N8": {
+      "artifacts": {
+        "gates": "631118678a94c5c97af435961c5b79914314f0717c68e9c9e86f1ca65e661ca3",
+        "ir": "4475496016cc4704974237fd4d73addc733f652b78c1f52dce62f0aaef2322c3",
+        "rtlil": "eadf89371098afad04a74e16b4772379982bfdb749973b592acef71c642702e3",
+        "sv": "2247ccd4e3a68ad1271108d2cac84ce6ca9cb4477c0ef1a1421df6ef030930e3",
+        "timing": "2bc61b25dfd4a7e7b5bfc6ba359f5968ed625c3dc398f2dc85691430c042382f",
+        "trace": "09f447faca0682c01af58c8badd010edfe531fee63b513121c2385da2a25dd75",
+        "v": "0125e69107b2306eec3e1a1f762b125f5fc310afb11da2bfe2c53107bc39ed26"
+      },
+      "formatted": "d37e134199ac6fba2799dd6a458735b3e73198d9a1b05e4ac207c48fa77e682d",
+      "inputs": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0",
+      "samples": 345
+    },
+    "PatchRange_N1": {
+      "artifacts": {
+        "gates": "b703da6cb2df69eccdfdcfaa1cfdd0a4898cda8560a5e08f960d1fd432beb906",
+        "ir": "3a5ef707cbd26a5fe5a1dd0b161b6e9a4bf275e48fa22d3db6018e1f6e0d6693",
+        "rtlil": "3fe55955d42e15a157d420014c8f014cbb56288eb6745ab9eb9db4a1613d9b0e",
+        "sv": "900ba52f7ed44dad87a54c22ee4fc06a2ccf519c893ec2ce28968457111d40f4",
+        "timing": "6439285d28c873a0e83f4aa8acb5c5b9b1d81aa16d28496e18f07cdc0b1bf9ad",
+        "trace": "f2523d41964286c480c615ec1b96f7f147aeb68a95af4bab78d3df06b8ca5694",
+        "v": "63013416fe79ab5e0303eb030c20380b573dae6ac8d3ab3bb3c4cfab433b6474"
+      },
+      "formatted": "c1e6d012402fede26b0e3d2ec57e9ee546f3c38d92be40feea1fb6f02bb87ee6",
+      "inputs": "03123e59bc87ddc9b8cccd9891ed806eeb7cc2d70d3797a8365aa8afa484caf7",
+      "samples": 269
+    },
+    "PatchRange_N3": {
+      "artifacts": {
+        "gates": "285f736d98c6cd93db81df517d7f1e7c4d2335160baadf16bf9dd7a8abb8ae44",
+        "ir": "c0859de8ac099efe5f600f58ac5c56d6a5defe1d880527535c936c58dce008a8",
+        "rtlil": "241b750a8e05e5eddc2c629a6ae9b5f97fdfd669aa70f752912ad520d473e2d6",
+        "sv": "358d9457bc93653681cc0449d6f5ae66a44664572fcf1d97817d2879e6950c29",
+        "timing": "d0df0cbb9909c97e4ab059b29eb46d63d82ef941dae3ff8c3296b7df250dd95a",
+        "trace": "22e9bc3b5ce2706f00f1aae5d5b76aab4660c725f538ca9a8455d4756e310322",
+        "v": "9eed5540dd262e9883bda1cf185780c49d7fd010530c11aa20ae5d96d9bf40d1"
+      },
+      "formatted": "c1e6d012402fede26b0e3d2ec57e9ee546f3c38d92be40feea1fb6f02bb87ee6",
+      "inputs": "bd658491dfd9652a473770b2b2e66358b6df9b0474ab097d0bc60095a1642ddc",
+      "samples": 250
+    },
+    "PatchRange_N9": {
+      "artifacts": {
+        "gates": "ef2a5790b806dceaa1388da1c5fe841e45a7e267e34a5ed2966185da89853894",
+        "ir": "c937a6dc645b0e5ef0aa4f43a48dc3a7c7d7add08a8877d17042cb08b0b6f669",
+        "rtlil": "a2b26e0b7e9597ecf6b3f6cfcdc1dd196bc179ab5465ba5ef7487a66557b05b9",
+        "sv": "3252ff2f7ab647f44d0b65f7bd9967b689bba15d7a185a15ee6abd19f6edcf21",
+        "timing": "671df8062b6e7ecb9d7ebd809ae5fb6c8bc141b596287dcbde94ed7035bfd9f2",
+        "trace": "1a09d2b85f95e33c76d48b3ccf7b17394f14ba8ab1f314ece8cbae8d9e93b431",
+        "v": "3fd42f920da4ffb7c559fc4f1571c5b460092b7db3e225c22db2422b2bbc1c7a"
+      },
+      "formatted": "c1e6d012402fede26b0e3d2ec57e9ee546f3c38d92be40feea1fb6f02bb87ee6",
+      "inputs": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7",
+      "samples": 272
+    },
+    "Pick": {
+      "artifacts": {
+        "gates": "15f2a15088327027149502529e5fc3c63242e70fa8dc39cba56fa8190873f068",
+        "ir": "ec3a44c9d053136cd5c3b5dd979bf772cb8bdfae56d00b7654e1c77b4a697459",
+        "rtlil": "c2464be7216993bfe588c5d4022029ef5f364af9bb7399d04de8478667ebc2fc",
+        "sv": "f15fc16640983c6a321fdf24689cc6d073641490e2f22756f2aa3425a02b9d1f",
+        "timing": "9b6f506163243f31ae36da6392b12915823bf36cef51f711921e8233a54c2964",
+        "trace": "e8db806d540664e4f767c9cafe12df8d7315539cfc310aa3812469fd872f603a",
+        "v": "e918192265fcc8e268855cb7266c23ff199d014735a409d859692da7334cd95e"
+      },
+      "formatted": "9c2d0206b9569ae8e03b51092ff4dfd4e64e324b03304c0b452a95cbb67d3829",
+      "inputs": "dd21ae33f40578eed5a8a6e7925159d4044316693a491a1bafe9d36599844f90",
+      "samples": 64
+    }
+  },
+  "compiler": "ec93a3af39083d7a8a3b42e5259354d015c37ca97f49244678470d649fe274b4",
+  "templates": {
+    "active": {
+      "A": 2,
+      "Cell": 3
+    },
+    "branch": {
+      "A": "unchecked",
+      "Cell": "unchecked"
+    },
+    "capture": {
+      "A": "unchecked",
+      "Cell": "unchecked"
+    },
+    "empty": {
+      "A": "unchecked",
+      "Cell": "unchecked"
+    }
+  }
+}
