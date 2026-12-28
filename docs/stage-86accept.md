@@ -48,3 +48,7 @@
 python3 -B -m unittest discover -s experiments/stage86accept -t .
 python3 -B -m experiments.stage86accept --compiler target/p83build/one/dist/kit/xdl --check
 ```
+
+## 异常导航回复修复后的重放
+
+`f57eb3a3` 另修复了异常编译器回复的恢复。在工具摘要 `ac22a269` 下再执行上面的完整 `--check`。按两份已登记的工具摘要分别核对身份，其余记录须与 `291db998` 完全一致。三套编辑模式、10,101 拍的三份轨迹、错例与 24 次硬件回放均复现。此处为同一首稿重放，未重新计时。

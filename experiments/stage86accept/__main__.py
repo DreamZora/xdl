@@ -17,6 +17,8 @@ MODES = ("process", "snapshot", "persistent")
 SEAL = "fee06857513452cf52caa8eb09c188cc39c19926eb78bf5b85e16766552609d2"
 RC2 = "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
 TOOLS = "bf08fc42b2481f85dfdb14b91332ca61fca76818e1ae82366e34e876ebf32168"
+# Navigation recovery fix f57eb3a3 is a separate replay, never a new answer.
+RECOVERY = "ac22a269e4552e9e8472aa4d1def3037d36b29373305ba6514ed8ca5cc205cb2"
 FIRST = "9a20f234d9eb8c11564e411afdd483aac0eb4e47ad3588927e7dbebb5cb708fe"
 
 
@@ -54,10 +56,12 @@ def circuits(exe, initial, work, records):
 
 def run(exe, *, skip_hardware=False):
     seal()
-    require(digest(exe) == RC2 and tools() == TOOLS, "expected RC2 and 291db998 tools")
+    observed = tools()
+    require(digest(exe) == RC2 and observed in (TOOLS, RECOVERY),
+            "expected RC2 and 291db998 or f57eb3a3 tools")
     with TemporaryDirectory(prefix="holdout ") as tmp:
         work = Path(tmp)
-        result = dict(seal=SEAL, first=FIRST, compiler=RC2, tools=TOOLS)
+        result = dict(seal=SEAL, first=FIRST, compiler=RC2, tools=observed)
         result["sequence"] = replay.run(exe, work)
         initial = shutil.copytree(HOLDOUT / "project", work / "initial")
         result["lsp"] = {mode: lsp.check(exe, initial, mode) for mode in MODES}
@@ -66,7 +70,7 @@ def run(exe, *, skip_hardware=False):
         if not skip_hardware:
             result["hardware"] = circuits(exe, initial, work, result["sequence"])
     seal()
-    require(digest(exe) == RC2 and tools() == TOOLS, "compiler or project tools changed")
+    require(digest(exe) == RC2 and tools() == observed, "compiler or project tools changed")
     return result
 
 
@@ -79,6 +83,8 @@ if __name__ == "__main__":
     report = run(args.compiler.resolve(strict=True), skip_hardware=args.skip_hardware)
     if args.check:
         recorded = json.loads((HERE / "results.json").read_bytes())
+        require(recorded["tools"] == TOOLS, "wrong original editor")
+        recorded["tools"] = report["tools"]
         if args.skip_hardware:
             del recorded["hardware"]
         require(report == recorded, "different SerialPort acceptance results")
