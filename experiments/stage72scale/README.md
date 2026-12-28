@@ -21,3 +21,5 @@ python3 -m experiments.stage72scale --compiler "$xdl" --json "$output"
 python3 -m experiments.stage72scale.compare experiments/stage72scale/preview.json "$output"
 python3 -m unittest discover -s experiments/stage72scale -t .
 ```
+
+[工程预览原始报告](preview.json)与 [1.0.0-rc.1 原始报告](rc.json)独立生成。离线单测分别核对程序 SHA-256，并执行同样的跨版本比较。复跑时需另核本次程序摘要是否符合交付清单。仅比较结果相同无法证明所运行的程序身份。

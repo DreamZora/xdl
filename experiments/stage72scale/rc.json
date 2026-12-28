@@ -1,0 +1,1603 @@
+{
+  "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "native": {
+    "n4b": {
+      "checked": {
+        "bytes": 38107867,
+        "ns": 3320747288,
+        "peak_kib": 9012,
+        "per_second": 2397.35,
+        "samples": 7961,
+        "sha256": "253838a6a8c1be26afaf3162e8a155c4db5f4e18fc48d9b427da4a0304026a58"
+      },
+      "edits": {
+        "fault": {
+          "code": "E_MISMATCH",
+          "cold_ns": 26568906,
+          "difference": {
+            "actual": 1,
+            "expected": 0,
+            "index": 1,
+            "kind": "sample",
+            "phase": "after",
+            "signal": "retire"
+          },
+          "peak": 10556,
+          "primary": {
+            "column": 24,
+            "end_column": 25,
+            "file": "ConvDmaSoc.xdl",
+            "line": 344
+          },
+          "rss": 10556,
+          "warm_ns": 25176802
+        },
+        "initial": {
+          "cold_ns": 59943628,
+          "first_sha256": "fdc411916322a1519d8cfb301a7a6f0fe174988711ce47beeb61feaa69d0fa83",
+          "peak": 9724,
+          "plan_reused": false,
+          "rebuilt": [
+            "IrqCsr",
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "RegFile",
+            "IrqCore32",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "AxiInbox",
+            "AxiApb",
+            "Fifo2$W$8",
+            "UartTx$DIV$4",
+            "ApbUart",
+            "ConvControl",
+            "DmaPlan",
+            "TileQueue",
+            "Input4",
+            "Controller4",
+            "Mul8",
+            "Pe",
+            "Array4",
+            "Result4",
+            "TinyTpu",
+            "Accumulate",
+            "Quant",
+            "Writeback",
+            "ReConv",
+            "ConvEngine",
+            "ConvDma",
+            "SharedRam",
+            "ConvDmaSoc"
+          ],
+          "reused": [],
+          "rss": 9724,
+          "sv_sha256": "3806d3dd102c947bf1b25026cf26bed28d82b3cc79c889de7872340ecfe53354",
+          "warm_ns": 47791655
+        },
+        "repair": {
+          "cold_ns": 36098495,
+          "first_sha256": "fdc411916322a1519d8cfb301a7a6f0fe174988711ce47beeb61feaa69d0fa83",
+          "peak": 10720,
+          "plan_reused": false,
+          "rebuilt": [
+            "ConvDmaSoc"
+          ],
+          "reused": [
+            "IrqCsr",
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "RegFile",
+            "IrqCore32",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "AxiInbox",
+            "AxiApb",
+            "Fifo2$W$8",
+            "UartTx$DIV$4",
+            "ApbUart",
+            "ConvControl",
+            "DmaPlan",
+            "TileQueue",
+            "Input4",
+            "Controller4",
+            "Mul8",
+            "Pe",
+            "Array4",
+            "Result4",
+            "TinyTpu",
+            "Accumulate",
+            "Quant",
+            "Writeback",
+            "ReConv",
+            "ConvEngine",
+            "ConvDma",
+            "SharedRam"
+          ],
+          "rss": 10720,
+          "sv_sha256": "3806d3dd102c947bf1b25026cf26bed28d82b3cc79c889de7872340ecfe53354",
+          "warm_ns": 18845998
+        }
+      },
+      "input": {
+        "project": "7c3de197861459ece20f2b9f648b61e93232f7b2e9019656c29699a884cc233a",
+        "request": {
+          "images": {
+            "CODE": "code.hex",
+            "DATA": "data.hex"
+          },
+          "libs": [
+            "Accumulate.xdl",
+            "Alu32.xdl",
+            "ApbUart.xdl",
+            "Array4.xdl",
+            "AxiApb.xdl",
+            "AxiBridge.xdl",
+            "AxiInbox.xdl",
+            "BootRom.xdl",
+            "Controller4.xdl",
+            "ConvControl.xdl",
+            "ConvDma.xdl",
+            "ConvEngine.xdl",
+            "Decode32.xdl",
+            "DmaPlan.xdl",
+            "Fifo2.xdl",
+            "Imm32.xdl",
+            "Input4.xdl",
+            "IrqCore32.xdl",
+            "IrqCsr.xdl",
+            "Lane32.xdl",
+            "Mul8.xdl",
+            "Pe.xdl",
+            "Quant.xdl",
+            "ReConv.xdl",
+            "RegFile.xdl",
+            "Result4.xdl",
+            "SharedRam.xdl",
+            "TileQueue.xdl",
+            "TinyTpu.xdl",
+            "UartTx.xdl",
+            "Writeback.xdl"
+          ],
+          "sim": "run.jsonl",
+          "top": "ConvDmaSoc.xdl",
+          "version": 1
+        },
+        "vectors": "6f88e435ac54ef36c0bc3ecec196748867031c64a6f5b6775006199af62c3aa3"
+      },
+      "ir": {
+        "bytes": 3059490,
+        "ns": 89185571,
+        "peak_kib": 33844,
+        "sha256": "9583cc545e52d54242a798dba6b15018e5ac0051a326894d3261f24baef5dc81"
+      },
+      "shape": {
+        "charged": 11269,
+        "children": 64,
+        "definitions": 32,
+        "depth": 7,
+        "memories": 13,
+        "memory_bits": 51096,
+        "naive_export_charge": 11269,
+        "names": 236790,
+        "nodes": 9052,
+        "records": 11545,
+        "register_bits": 5079,
+        "signals": 2415,
+        "specializations": 32
+      }
+    },
+    "r6c": {
+      "checked": {
+        "bytes": 11201802,
+        "ns": 671679831,
+        "peak_kib": 6452,
+        "per_second": 4131.43,
+        "samples": 2775,
+        "sha256": "1143103fb3698dd4f979e680f16ff6685499df4ddf8d4983c721be5107bfc5de"
+      },
+      "edits": {
+        "fault": {
+          "code": "E_MISMATCH",
+          "cold_ns": 12289089,
+          "difference": {
+            "actual": 1,
+            "expected": 0,
+            "index": 1,
+            "kind": "sample",
+            "phase": "after",
+            "signal": "retire"
+          },
+          "peak": 7828,
+          "primary": {
+            "column": 24,
+            "end_column": 25,
+            "file": "DmaSoc.xdl",
+            "line": 286
+          },
+          "rss": 7828,
+          "warm_ns": 9819624
+        },
+        "initial": {
+          "cold_ns": 14331303,
+          "first_sha256": "033ccbeb458bb66abb798680cf20638e84c37c4f5a400e254bf2688315e122ed",
+          "peak": 7324,
+          "plan_reused": false,
+          "rebuilt": [
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "IrqCsr",
+            "RegFile",
+            "PipeCore32",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "DmaControl",
+            "DmaPlan",
+            "DmaCopy",
+            "SharedRam",
+            "DmaSoc"
+          ],
+          "reused": [],
+          "rss": 7324,
+          "sv_sha256": "c1d4211f6940c4be94411aafcf8f7a6b0c243c77523ee2bb43e2bf1c8cfe395e",
+          "warm_ns": 13202144
+        },
+        "repair": {
+          "cold_ns": 14716286,
+          "first_sha256": "033ccbeb458bb66abb798680cf20638e84c37c4f5a400e254bf2688315e122ed",
+          "peak": 7852,
+          "plan_reused": false,
+          "rebuilt": [
+            "DmaSoc"
+          ],
+          "reused": [
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "IrqCsr",
+            "RegFile",
+            "PipeCore32",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "DmaControl",
+            "DmaPlan",
+            "DmaCopy",
+            "SharedRam"
+          ],
+          "rss": 7852,
+          "sv_sha256": "c1d4211f6940c4be94411aafcf8f7a6b0c243c77523ee2bb43e2bf1c8cfe395e",
+          "warm_ns": 9012939
+        }
+      },
+      "input": {
+        "project": "636856033b857ddaa4ee3ed9b3d18a4321a5944bd3c9dc8a489a7814a20291a2",
+        "request": {
+          "images": {
+            "CODE": "code.hex",
+            "DATA": "data.hex"
+          },
+          "libs": [
+            "Alu32.xdl",
+            "AxiBridge.xdl",
+            "BootRom.xdl",
+            "Decode32.xdl",
+            "DmaControl.xdl",
+            "DmaCopy.xdl",
+            "DmaPlan.xdl",
+            "Imm32.xdl",
+            "IrqCsr.xdl",
+            "Lane32.xdl",
+            "PipeCore32.xdl",
+            "RegFile.xdl",
+            "SharedRam.xdl"
+          ],
+          "sim": "run.jsonl",
+          "top": "DmaSoc.xdl",
+          "version": 1
+        },
+        "vectors": "c4c297c9d53c3d35f4ff53c76f7d5afc29d646a1e6cb864f80e1413881148325"
+      },
+      "ir": {
+        "bytes": 1801261,
+        "ns": 83143750,
+        "peak_kib": 21556,
+        "sha256": "f54d8ca1fc69abd6779b09b57969f07ebbb8a5bae94c7d86da0f1be6bf80d489"
+      },
+      "shape": {
+        "charged": 5280,
+        "children": 13,
+        "definitions": 14,
+        "depth": 2,
+        "memories": 2,
+        "memory_bits": 16384,
+        "naive_export_charge": 5280,
+        "names": 52883,
+        "nodes": 4202,
+        "records": 5280,
+        "register_bits": 2270,
+        "signals": 1062,
+        "specializations": 14
+      }
+    },
+    "r8": {
+      "checked": {
+        "bytes": 2221057,
+        "ns": 1832232115,
+        "peak_kib": 7732,
+        "per_second": 13099.32,
+        "samples": 24001,
+        "sha256": "9bd18fee5488a55e002c00c05590cab7fe153df784f1567074ae6adcc7bf686f"
+      },
+      "edits": {
+        "fault": {
+          "code": "E_MISMATCH",
+          "cold_ns": 13749802,
+          "difference": {
+            "actual": 1,
+            "expected": 0,
+            "index": 1,
+            "kind": "event",
+            "phase": "after",
+            "signal": "gpio_o"
+          },
+          "peak": 8636,
+          "primary": {
+            "column": 24,
+            "end_column": 25,
+            "file": "R8Top.xdl",
+            "line": 19
+          },
+          "rss": 8636,
+          "warm_ns": 3505560
+        },
+        "initial": {
+          "cold_ns": 21115669,
+          "first_sha256": "1dce6b86131cec7c79c120d8c067ebdac9cbe249e5912b2cdc6a42e8071b5906",
+          "peak": 8316,
+          "plan_reused": false,
+          "rebuilt": [
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "IrqCsr",
+            "RegFile",
+            "PipeCore32",
+            "CacheLine",
+            "WordCache",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "BoardIo",
+            "DmaControl",
+            "DmaPlan",
+            "DmaCopy",
+            "SharedRam",
+            "DmaSoc",
+            "Fifo2$W$8",
+            "UartTx$DIV$25",
+            "R8Top"
+          ],
+          "reused": [],
+          "rss": 8316,
+          "sv_sha256": "75c2ae587dbf91a6c1d8fbf20aa8b558c45ec6ad52770d69568dbbc958013261",
+          "warm_ns": 17833668
+        },
+        "repair": {
+          "cold_ns": 15663103,
+          "first_sha256": "1dce6b86131cec7c79c120d8c067ebdac9cbe249e5912b2cdc6a42e8071b5906",
+          "peak": 8776,
+          "plan_reused": false,
+          "rebuilt": [
+            "R8Top"
+          ],
+          "reused": [
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "IrqCsr",
+            "RegFile",
+            "PipeCore32",
+            "CacheLine",
+            "WordCache",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "BoardIo",
+            "DmaControl",
+            "DmaPlan",
+            "DmaCopy",
+            "SharedRam",
+            "DmaSoc",
+            "Fifo2$W$8",
+            "UartTx$DIV$25"
+          ],
+          "rss": 8776,
+          "sv_sha256": "75c2ae587dbf91a6c1d8fbf20aa8b558c45ec6ad52770d69568dbbc958013261",
+          "warm_ns": 5235689
+        }
+      },
+      "input": {
+        "project": "37b27ae776137fedd40dc9f2002c6aeea46b30d72130159126c0514b2550868b",
+        "request": {
+          "events": "run.jsonl",
+          "images": {
+            "CODE": "code.hex",
+            "DATA": "data.hex"
+          },
+          "libs": [
+            "Alu32.xdl",
+            "AxiBridge.xdl",
+            "BoardIo.xdl",
+            "BootRom.xdl",
+            "CacheLine.xdl",
+            "Decode32.xdl",
+            "DmaControl.xdl",
+            "DmaCopy.xdl",
+            "DmaPlan.xdl",
+            "DmaSoc.xdl",
+            "Fifo2.xdl",
+            "Imm32.xdl",
+            "IrqCsr.xdl",
+            "Lane32.xdl",
+            "PipeCore32.xdl",
+            "RegFile.xdl",
+            "SharedRam.xdl",
+            "UartTx.xdl",
+            "WordCache.xdl"
+          ],
+          "top": "R8Top.xdl",
+          "version": 1
+        },
+        "vectors": "0477202abe4d0c18a2820181373e873730a94ed016a15811c103f21ac8f95c43"
+      },
+      "ir": {
+        "bytes": 2496318,
+        "ns": 100932723,
+        "peak_kib": 28212,
+        "sha256": "08e4bacea2dff7d1c45902fe733efa5aa1129305d23c31fce9ba7baf18427b6f"
+      },
+      "shape": {
+        "charged": 7638,
+        "children": 22,
+        "definitions": 20,
+        "depth": 3,
+        "memories": 3,
+        "memory_bits": 16416,
+        "naive_export_charge": 7663,
+        "names": 142046,
+        "nodes": 6083,
+        "records": 7701,
+        "register_bits": 3184,
+        "signals": 1592,
+        "specializations": 20
+      }
+    }
+  },
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "quick": false,
+  "scale": {
+    "n4b_poll": {
+      "edits": {
+        "fault": {
+          "code": "E_MISMATCH",
+          "cold_ns": 709112160,
+          "difference": {
+            "actual": 562949953421312,
+            "expected": 2306405959167115264,
+            "index": 2,
+            "kind": "sample",
+            "phase": "after",
+            "signal": "y0"
+          },
+          "peak": 148016,
+          "primary": {
+            "column": 23,
+            "end_column": 25,
+            "file": "Fabric.xdl",
+            "line": 116
+          },
+          "rss": 148016,
+          "warm_ns": 615547679
+        },
+        "initial": {
+          "cold_ns": 599016166,
+          "first_sha256": "c2c982101effd3a2973d0da619fb3f13d5c2c0cf578be3bb33de3cff98ea7a1f",
+          "peak": 145084,
+          "plan_reused": false,
+          "rebuilt": [
+            "IrqCsr",
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "RegFile",
+            "IrqCore32",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "AxiInbox",
+            "AxiApb",
+            "Fifo2$W$8",
+            "UartTx$DIV$4",
+            "ApbUart",
+            "ConvControl",
+            "DmaPlan",
+            "TileQueue",
+            "Input4",
+            "Controller4",
+            "Mul8",
+            "Pe",
+            "Array4",
+            "Result4",
+            "TinyTpu",
+            "Accumulate",
+            "Quant",
+            "Writeback",
+            "ReConv",
+            "ConvEngine",
+            "ConvDma",
+            "SharedRam",
+            "ConvDmaSoc",
+            "Bank16",
+            "Bank3",
+            "Fabric"
+          ],
+          "reused": [],
+          "rss": 128648,
+          "sv_sha256": "ae9df4af6b664d50db9503afd3df8f0d7faccc06a9341f20c3c865563c66dda6",
+          "warm_ns": 660727211
+        },
+        "overflow": {
+          "code": "E_TARGET",
+          "cold_ns": 50999217,
+          "peak": 149296,
+          "primary": {
+            "column": 8,
+            "end_column": 14,
+            "file": "Fabric.xdl",
+            "line": 1
+          },
+          "rss": 53508,
+          "warm_ns": 44367898
+        },
+        "repair": {
+          "cold_ns": 537964539,
+          "first_sha256": "c2c982101effd3a2973d0da619fb3f13d5c2c0cf578be3bb33de3cff98ea7a1f",
+          "peak": 150192,
+          "plan_reused": false,
+          "rebuilt": [
+            "Fabric"
+          ],
+          "reused": [
+            "IrqCsr",
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "RegFile",
+            "IrqCore32",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "AxiInbox",
+            "AxiApb",
+            "Fifo2$W$8",
+            "UartTx$DIV$4",
+            "ApbUart",
+            "ConvControl",
+            "DmaPlan",
+            "TileQueue",
+            "Input4",
+            "Controller4",
+            "Mul8",
+            "Pe",
+            "Array4",
+            "Result4",
+            "TinyTpu",
+            "Accumulate",
+            "Quant",
+            "Writeback",
+            "ReConv",
+            "ConvEngine",
+            "ConvDma",
+            "SharedRam",
+            "ConvDmaSoc",
+            "Bank16",
+            "Bank3"
+          ],
+          "rss": 150192,
+          "sv_sha256": "ae9df4af6b664d50db9503afd3df8f0d7faccc06a9341f20c3c865563c66dda6",
+          "warm_ns": 534662540
+        },
+        "restore": {
+          "cold_ns": 530648946,
+          "first_sha256": "c2c982101effd3a2973d0da619fb3f13d5c2c0cf578be3bb33de3cff98ea7a1f",
+          "peak": 151028,
+          "plan_reused": false,
+          "rebuilt": [
+            "Bank3",
+            "Fabric"
+          ],
+          "reused": [
+            "IrqCsr",
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "RegFile",
+            "IrqCore32",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "AxiInbox",
+            "AxiApb",
+            "Fifo2$W$8",
+            "UartTx$DIV$4",
+            "ApbUart",
+            "ConvControl",
+            "DmaPlan",
+            "TileQueue",
+            "Input4",
+            "Controller4",
+            "Mul8",
+            "Pe",
+            "Array4",
+            "Result4",
+            "TinyTpu",
+            "Accumulate",
+            "Quant",
+            "Writeback",
+            "ReConv",
+            "ConvEngine",
+            "ConvDma",
+            "SharedRam",
+            "ConvDmaSoc",
+            "Bank16"
+          ],
+          "rss": 151028,
+          "sv_sha256": "ae9df4af6b664d50db9503afd3df8f0d7faccc06a9341f20c3c865563c66dda6",
+          "warm_ns": 542435272
+        }
+      },
+      "full": {
+        "bytes": 35850228,
+        "full": true,
+        "input": {
+          "samples": 8059,
+          "sha256": "5d7c64eeeb0facd1f85b5e30fa6d7bdbae00d7997db0e35ef4cb558e0c521504"
+        },
+        "ns": 169594948217,
+        "peak_kib": 144324,
+        "per_second": 47.52,
+        "samples": 8059,
+        "sha256": "8fe164a2c70c2abe3145b1eade6537aec20098b8a4a0b3e294b3809ae7611c6d",
+        "status": "pass"
+      },
+      "guard": {
+        "input": {
+          "project": "114e4bd586b6393ccbfaa9bae5ff535ab777c6b4b6b1b69f8c801719b59a757f",
+          "request": {
+            "images": {
+              "CODE": "code.hex",
+              "DATA": "data.hex"
+            },
+            "libs": [
+              "Accumulate.xdl",
+              "Alu32.xdl",
+              "ApbUart.xdl",
+              "Array4.xdl",
+              "AxiApb.xdl",
+              "AxiBridge.xdl",
+              "AxiInbox.xdl",
+              "Bank16.xdl",
+              "Bank4.xdl",
+              "BootRom.xdl",
+              "Controller4.xdl",
+              "ConvControl.xdl",
+              "ConvDma.xdl",
+              "ConvDmaSoc.xdl",
+              "ConvEngine.xdl",
+              "Decode32.xdl",
+              "DmaPlan.xdl",
+              "Fifo2.xdl",
+              "Imm32.xdl",
+              "Input4.xdl",
+              "IrqCore32.xdl",
+              "IrqCsr.xdl",
+              "Lane32.xdl",
+              "Mul8.xdl",
+              "Pe.xdl",
+              "Quant.xdl",
+              "ReConv.xdl",
+              "RegFile.xdl",
+              "Result4.xdl",
+              "SharedRam.xdl",
+              "TileQueue.xdl",
+              "TinyTpu.xdl",
+              "UartTx.xdl",
+              "Writeback.xdl"
+            ],
+            "sim": "vectors.jsonl",
+            "top": "Fabric.xdl",
+            "version": 1
+          },
+          "vectors": "6ea1a804bfcd56998b060cc8ecc8151d0090ae419d9cde49356784aaca8b431e"
+        },
+        "ir": {
+          "bytes": 5014244,
+          "ns": 193032424,
+          "peak_kib": 50996,
+          "sha256": "e92139318dc54664684a85258c0349349a79991ae582b86774837296d4609450"
+        },
+        "refused": {
+          "diagnostic": "Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)",
+          "ns": 26571601,
+          "peak_kib": 9780
+        },
+        "shape": {
+          "charged": 1049580,
+          "children": 6507,
+          "definitions": 35,
+          "depth": 9,
+          "memories": 1300,
+          "memory_bits": 5109600,
+          "naive_export_charge": 1049580,
+          "names": 31395635,
+          "nodes": 915219,
+          "records": 1183067,
+          "register_bits": 509100,
+          "signals": 260040,
+          "specializations": 35
+        }
+      },
+      "largest": 99,
+      "rejected": 100,
+      "success": {
+        "checked": {
+          "bytes": 470968,
+          "ns": 2355209350,
+          "peak_kib": 143704,
+          "per_second": 44.58,
+          "samples": 105,
+          "sha256": "31d026a6e0ff500490545238923e9d509daa2f87e23fd813689080f8c29474c7"
+        },
+        "input": {
+          "project": "f423a769e8c52966dd373ddef843a923974e1d302e00b742f6a3797de0490695",
+          "request": {
+            "images": {
+              "CODE": "code.hex",
+              "DATA": "data.hex"
+            },
+            "libs": [
+              "Accumulate.xdl",
+              "Alu32.xdl",
+              "ApbUart.xdl",
+              "Array4.xdl",
+              "AxiApb.xdl",
+              "AxiBridge.xdl",
+              "AxiInbox.xdl",
+              "Bank16.xdl",
+              "Bank3.xdl",
+              "BootRom.xdl",
+              "Controller4.xdl",
+              "ConvControl.xdl",
+              "ConvDma.xdl",
+              "ConvDmaSoc.xdl",
+              "ConvEngine.xdl",
+              "Decode32.xdl",
+              "DmaPlan.xdl",
+              "Fifo2.xdl",
+              "Imm32.xdl",
+              "Input4.xdl",
+              "IrqCore32.xdl",
+              "IrqCsr.xdl",
+              "Lane32.xdl",
+              "Mul8.xdl",
+              "Pe.xdl",
+              "Quant.xdl",
+              "ReConv.xdl",
+              "RegFile.xdl",
+              "Result4.xdl",
+              "SharedRam.xdl",
+              "TileQueue.xdl",
+              "TinyTpu.xdl",
+              "UartTx.xdl",
+              "Writeback.xdl"
+            ],
+            "sim": "vectors.jsonl",
+            "top": "Fabric.xdl",
+            "version": 1
+          },
+          "vectors": "c87f21e07361127a918ed43f7c952c8890a874da01387e0cf1e242706a28f78d"
+        },
+        "ir": {
+          "bytes": 4925315,
+          "ns": 280253508,
+          "peak_kib": 50228,
+          "sha256": "c770fda98541c8749ea6ac2822b09b921c04292c1ba9b52068a5076b89ef54c6"
+        },
+        "shape": {
+          "charged": 1039094,
+          "children": 6442,
+          "definitions": 35,
+          "depth": 9,
+          "memories": 1287,
+          "memory_bits": 5058504,
+          "naive_export_charge": 1039094,
+          "names": 31085939,
+          "nodes": 906067,
+          "records": 1171237,
+          "register_bits": 504009,
+          "signals": 257440,
+          "specializations": 35
+        }
+      }
+    },
+    "r6c_matrix": {
+      "edits": {
+        "fault": {
+          "code": "E_MISMATCH",
+          "cold_ns": 842688593,
+          "difference": {
+            "actual": 8355967,
+            "expected": 8421248,
+            "index": 14,
+            "kind": "sample",
+            "phase": "before",
+            "signal": "dma0"
+          },
+          "peak": 123352,
+          "primary": {
+            "column": 25,
+            "end_column": 33,
+            "file": "DmaMatrix.xdl",
+            "line": 6993
+          },
+          "rss": 123352,
+          "warm_ns": 690720685
+        },
+        "initial": {
+          "cold_ns": 736901487,
+          "first_sha256": "ed9ebe1d34305c5c34e88e024fa8430003c2d28611587c0c35d3eb83ac138246",
+          "peak": 123056,
+          "plan_reused": false,
+          "rebuilt": [
+            "Turn",
+            "GrantBank",
+            "GrantTail",
+            "DmaMatrix"
+          ],
+          "reused": [],
+          "rss": 117556,
+          "sv_sha256": "e02d2a34e1b6986e3cc58867ff226d233458fd484df8a836a7b17694c7042d34",
+          "warm_ns": 941000486
+        },
+        "overflow": {
+          "code": "E_TARGET",
+          "cold_ns": 131793646,
+          "peak": 126760,
+          "primary": {
+            "column": 8,
+            "end_column": 17,
+            "file": "DmaMatrix.xdl",
+            "line": 1
+          },
+          "rss": 62836,
+          "warm_ns": 153769360
+        },
+        "repair": {
+          "cold_ns": 476106557,
+          "first_sha256": "ed9ebe1d34305c5c34e88e024fa8430003c2d28611587c0c35d3eb83ac138246",
+          "peak": 127124,
+          "plan_reused": false,
+          "rebuilt": [
+            "DmaMatrix"
+          ],
+          "reused": [
+            "Turn",
+            "GrantBank",
+            "GrantTail"
+          ],
+          "rss": 127124,
+          "sv_sha256": "e02d2a34e1b6986e3cc58867ff226d233458fd484df8a836a7b17694c7042d34",
+          "warm_ns": 442850729
+        },
+        "restore": {
+          "cold_ns": 856687622,
+          "first_sha256": "ed9ebe1d34305c5c34e88e024fa8430003c2d28611587c0c35d3eb83ac138246",
+          "peak": 129532,
+          "plan_reused": false,
+          "rebuilt": [
+            "GrantTail",
+            "DmaMatrix"
+          ],
+          "reused": [
+            "Turn",
+            "GrantBank"
+          ],
+          "rss": 129532,
+          "sv_sha256": "e02d2a34e1b6986e3cc58867ff226d233458fd484df8a836a7b17694c7042d34",
+          "warm_ns": 413175522
+        }
+      },
+      "guard": {
+        "input": {
+          "project": "011a0573ba51112cd0aefc6e9c232e4d6d9f8f1f50dffedd07f6172a7fb571f8",
+          "request": {
+            "images": {},
+            "libs": [
+              "GrantBank.xdl",
+              "GrantTail.xdl",
+              "Turn.xdl"
+            ],
+            "sim": "run.jsonl",
+            "top": "DmaMatrix.xdl",
+            "version": 1
+          },
+          "vectors": "d0462b8678f30bb77d794b631be51e7a039cf8ab5b58d5d71778b6f3ef3c2240"
+        },
+        "ir": {
+          "bytes": 6564376,
+          "ns": 387329463,
+          "peak_kib": 73368,
+          "sha256": "02a15e02104dcafc58c7344945e56ea38b24a0d31de40a1e1c364d5a4097eebc"
+        },
+        "refused": {
+          "diagnostic": "DmaMatrix.xdl:1:8: E_TARGET: DmaMatrix: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 17)",
+          "ns": 178389627,
+          "peak_kib": 14752
+        },
+        "shape": {
+          "charged": 1048592,
+          "children": 24966,
+          "definitions": 4,
+          "depth": 2,
+          "memories": 0,
+          "memory_bits": 0,
+          "naive_export_charge": 1048592,
+          "names": 11961882,
+          "nodes": 746002,
+          "records": 1072559,
+          "register_bits": 23968,
+          "signals": 301590,
+          "specializations": 4
+        }
+      },
+      "largest": 24965,
+      "rejected": 24966,
+      "success": {
+        "checked": {
+          "bytes": 3905724,
+          "ns": 1588860282,
+          "peak_kib": 119960,
+          "per_second": 38.39,
+          "samples": 61,
+          "sha256": "441b83c034808a63e84ab194c7f62cbaf670f2c88b9d3383df0b94f1d9656149"
+        },
+        "input": {
+          "project": "b06263cfe4609d8e6ce90ab222cf8df3ac32dd93bfb2578a0f6bff641c69017d",
+          "request": {
+            "images": {},
+            "libs": [
+              "GrantBank.xdl",
+              "GrantTail.xdl",
+              "Turn.xdl"
+            ],
+            "sim": "run.jsonl",
+            "top": "DmaMatrix.xdl",
+            "version": 1
+          },
+          "vectors": "97b815ea6d3e9fea7a4213c6511ee448117b5b8b8bb2f4de488bcfed760722dc"
+        },
+        "ir": {
+          "bytes": 6560126,
+          "ns": 609789790,
+          "peak_kib": 73368,
+          "sha256": "d7893b6dfe6195c56ece46e138229faf625e745b3a6489eae1107271c089ce08"
+        },
+        "shape": {
+          "charged": 1048549,
+          "children": 24965,
+          "definitions": 4,
+          "depth": 2,
+          "memories": 0,
+          "memory_bits": 0,
+          "naive_export_charge": 1048549,
+          "names": 11961369,
+          "nodes": 745971,
+          "records": 1072515,
+          "register_bits": 23967,
+          "signals": 301578,
+          "specializations": 4
+        }
+      }
+    },
+    "r8_handoff": {
+      "edits": {
+        "fault": {
+          "code": "E_MISMATCH",
+          "cold_ns": 527430353,
+          "difference": {
+            "actual": 666894447,
+            "expected": 9271,
+            "index": 1,
+            "kind": "event",
+            "phase": "after",
+            "signal": "rom0"
+          },
+          "peak": 129668,
+          "primary": {
+            "column": 27,
+            "end_column": 28,
+            "file": "Boards.xdl",
+            "line": 1408
+          },
+          "rss": 129668,
+          "warm_ns": 623595908
+        },
+        "initial": {
+          "cold_ns": 456292532,
+          "first_sha256": "fa9f12d6f3f65a718166367df6bdb505f965cb51865dd82fc1a7f286bbc65198",
+          "peak": 129152,
+          "plan_reused": false,
+          "rebuilt": [
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "IrqCsr",
+            "RegFile",
+            "PipeCore32",
+            "CacheLine",
+            "WordCache",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "BoardIo",
+            "DmaControl",
+            "DmaPlan",
+            "DmaCopy",
+            "SharedRam",
+            "DmaSoc",
+            "Fifo2$W$8",
+            "UartTx$DIV$25",
+            "R8Top$DIV$25",
+            "Boards"
+          ],
+          "reused": [],
+          "rss": 129152,
+          "sv_sha256": "846f47e5c20ee2b34bf803c139899aae1199f15cbe4e5f3df0279d278f0cc3f6",
+          "warm_ns": 632875898
+        },
+        "overflow": {
+          "code": "E_TARGET",
+          "cold_ns": 30762718,
+          "peak": 129280,
+          "primary": {
+            "column": 8,
+            "end_column": 14,
+            "file": "Boards.xdl",
+            "line": 1
+          },
+          "rss": 67604,
+          "warm_ns": 69432581
+        },
+        "repair": {
+          "cold_ns": 607375188,
+          "first_sha256": "fa9f12d6f3f65a718166367df6bdb505f965cb51865dd82fc1a7f286bbc65198",
+          "peak": 129788,
+          "plan_reused": false,
+          "rebuilt": [
+            "Boards"
+          ],
+          "reused": [
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "IrqCsr",
+            "RegFile",
+            "PipeCore32",
+            "CacheLine",
+            "WordCache",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "BoardIo",
+            "DmaControl",
+            "DmaPlan",
+            "DmaCopy",
+            "SharedRam",
+            "DmaSoc",
+            "Fifo2$W$8",
+            "UartTx$DIV$25",
+            "R8Top$DIV$25"
+          ],
+          "rss": 129788,
+          "sv_sha256": "846f47e5c20ee2b34bf803c139899aae1199f15cbe4e5f3df0279d278f0cc3f6",
+          "warm_ns": 557322327
+        },
+        "restore": {
+          "cold_ns": 557185821,
+          "first_sha256": "fa9f12d6f3f65a718166367df6bdb505f965cb51865dd82fc1a7f286bbc65198",
+          "peak": 136544,
+          "plan_reused": false,
+          "rebuilt": [
+            "Boards"
+          ],
+          "reused": [
+            "Decode32",
+            "Imm32",
+            "Alu32",
+            "Lane32",
+            "IrqCsr",
+            "RegFile",
+            "PipeCore32",
+            "CacheLine",
+            "WordCache",
+            "AxiBridge$CLEAR_WORD$1025",
+            "BootRom",
+            "BoardIo",
+            "DmaControl",
+            "DmaPlan",
+            "DmaCopy",
+            "SharedRam",
+            "DmaSoc",
+            "Fifo2$W$8",
+            "UartTx$DIV$25",
+            "R8Top$DIV$25"
+          ],
+          "rss": 136544,
+          "sv_sha256": "846f47e5c20ee2b34bf803c139899aae1199f15cbe4e5f3df0279d278f0cc3f6",
+          "warm_ns": 529262433
+        }
+      },
+      "guard": {
+        "input": {
+          "project": "6a38160a22f29ba0e4542119177c0c73ceff1cd84dd8f86264a7503b98f1ae01",
+          "request": {
+            "events": "run.jsonl",
+            "images": {
+              "CODE": "code.hex",
+              "DATA": "data.hex"
+            },
+            "libs": [
+              "Alu32.xdl",
+              "AxiBridge.xdl",
+              "BoardIo.xdl",
+              "BootRom.xdl",
+              "CacheLine.xdl",
+              "Decode32.xdl",
+              "DmaControl.xdl",
+              "DmaCopy.xdl",
+              "DmaPlan.xdl",
+              "DmaSoc.xdl",
+              "Fifo2.xdl",
+              "Imm32.xdl",
+              "IrqCsr.xdl",
+              "Lane32.xdl",
+              "PipeCore32.xdl",
+              "R8Top.xdl",
+              "RegFile.xdl",
+              "SharedRam.xdl",
+              "UartTx.xdl",
+              "WordCache.xdl"
+            ],
+            "top": "Boards.xdl",
+            "version": 1
+          },
+          "vectors": "7813acfe74949e1c25ff65b3701d1daa6939da15023d1290cd09c08b37f56564"
+        },
+        "ir": {
+          "bytes": 4933421,
+          "ns": 165931570,
+          "peak_kib": 51848,
+          "sha256": "57c112c8c4bcb96e23fdb1e6d8f085986fe97904d232a53e9bf137688f105f06"
+        },
+        "refused": {
+          "diagnostic": "Boards.xdl:1:8: E_TARGET: Boards: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 14)",
+          "ns": 36529734,
+          "peak_kib": 9864
+        },
+        "shape": {
+          "charged": 1053930,
+          "children": 3588,
+          "definitions": 21,
+          "depth": 4,
+          "memories": 468,
+          "memory_bits": 2560896,
+          "naive_export_charge": 1056590,
+          "names": 32188228,
+          "nodes": 951600,
+          "records": 1207133,
+          "register_bits": 496704,
+          "signals": 251476,
+          "specializations": 21
+        }
+      },
+      "largest": 155,
+      "rejected": 156,
+      "success": {
+        "checked": {
+          "bytes": 6275746,
+          "ns": 7923592067,
+          "peak_kib": 127624,
+          "per_second": 93.01,
+          "samples": 737,
+          "sha256": "cf8c1008bfffa62be1ce86a8d7e14419ea3c64d9ea4e0465546bc83e2d6b32fa"
+        },
+        "input": {
+          "project": "2d2da49f1ff167d85fd03cfa25ed66e94da5164671640d3584685093dd3aafd2",
+          "request": {
+            "events": "run.jsonl",
+            "images": {
+              "CODE": "code.hex",
+              "DATA": "data.hex"
+            },
+            "libs": [
+              "Alu32.xdl",
+              "AxiBridge.xdl",
+              "BoardIo.xdl",
+              "BootRom.xdl",
+              "CacheLine.xdl",
+              "Decode32.xdl",
+              "DmaControl.xdl",
+              "DmaCopy.xdl",
+              "DmaPlan.xdl",
+              "DmaSoc.xdl",
+              "Fifo2.xdl",
+              "Imm32.xdl",
+              "IrqCsr.xdl",
+              "Lane32.xdl",
+              "PipeCore32.xdl",
+              "R8Top.xdl",
+              "RegFile.xdl",
+              "SharedRam.xdl",
+              "UartTx.xdl",
+              "WordCache.xdl"
+            ],
+            "top": "Boards.xdl",
+            "version": 1
+          },
+          "vectors": "a7daf7dbe5a9d5c4ccd19b470a901382e85efcd3c7897ef004d8a769abc5781b"
+        },
+        "ir": {
+          "bytes": 4917769,
+          "ns": 169485101,
+          "peak_kib": 51584,
+          "sha256": "aa4271e9afc86f8fbe8551c76db68dbc7e8a235d9118aa85431b8cdf35a39958"
+        },
+        "shape": {
+          "charged": 1047180,
+          "children": 3565,
+          "definitions": 21,
+          "depth": 4,
+          "memories": 465,
+          "memory_bits": 2544480,
+          "naive_export_charge": 1049823,
+          "names": 31976442,
+          "nodes": 945500,
+          "records": 1199395,
+          "register_bits": 493520,
+          "signals": 249864,
+          "specializations": 21
+        }
+      }
+    },
+    "tree": {
+      "edits": {
+        "fault": {
+          "code": "E_MISMATCH",
+          "cold_ns": 714101757,
+          "difference": {
+            "actual": 1,
+            "expected": 0,
+            "index": 2,
+            "kind": "sample",
+            "phase": "after",
+            "signal": "y0"
+          },
+          "peak": 138652,
+          "primary": {
+            "column": 23,
+            "end_column": 24,
+            "file": "Tree.xdl",
+            "line": 69
+          },
+          "rss": 138652,
+          "warm_ns": 798971947
+        },
+        "initial": {
+          "cold_ns": 800451756,
+          "first_sha256": "693ddb9727d568355d16eb03afc053dc9bac1a7968d2de6ecc965e1b35a915fd",
+          "peak": 136940,
+          "plan_reused": false,
+          "rebuilt": [
+            "Node0$W$8",
+            "Relay1$W$8",
+            "Node1$W$8",
+            "Relay2$W$8",
+            "Node2$W$8",
+            "Relay3$W$8",
+            "Node3$W$8",
+            "Relay4$W$8",
+            "Node4$W$8",
+            "Relay5$W$8",
+            "Node5$W$8",
+            "Relay6$W$8",
+            "Node6$W$8",
+            "Relay7$W$8",
+            "Node7$W$8",
+            "Relay8$W$8",
+            "Node8$W$8",
+            "Relay9$W$8",
+            "Node9$W$8",
+            "Relay10$W$8",
+            "Node10$W$8",
+            "Relay11$W$8",
+            "Node11$W$8",
+            "Tree"
+          ],
+          "reused": [],
+          "rss": 126216,
+          "sv_sha256": "5749569d672ce479bbd5950307a1b1dc63d329cb9838f58f8fd79193ab1596a1",
+          "warm_ns": 663466133
+        },
+        "overflow": {
+          "code": "E_TARGET",
+          "cold_ns": 6390557,
+          "peak": 137968,
+          "primary": {
+            "column": 8,
+            "end_column": 12,
+            "file": "Tree.xdl",
+            "line": 1
+          },
+          "rss": 82376,
+          "warm_ns": 115310724
+        },
+        "repair": {
+          "cold_ns": 454914094,
+          "first_sha256": "693ddb9727d568355d16eb03afc053dc9bac1a7968d2de6ecc965e1b35a915fd",
+          "peak": 138652,
+          "plan_reused": false,
+          "rebuilt": [
+            "Tree"
+          ],
+          "reused": [
+            "Node0$W$8",
+            "Relay1$W$8",
+            "Node1$W$8",
+            "Relay2$W$8",
+            "Node2$W$8",
+            "Relay3$W$8",
+            "Node3$W$8",
+            "Relay4$W$8",
+            "Node4$W$8",
+            "Relay5$W$8",
+            "Node5$W$8",
+            "Relay6$W$8",
+            "Node6$W$8",
+            "Relay7$W$8",
+            "Node7$W$8",
+            "Relay8$W$8",
+            "Node8$W$8",
+            "Relay9$W$8",
+            "Node9$W$8",
+            "Relay10$W$8",
+            "Node10$W$8",
+            "Relay11$W$8",
+            "Node11$W$8"
+          ],
+          "rss": 138652,
+          "sv_sha256": "5749569d672ce479bbd5950307a1b1dc63d329cb9838f58f8fd79193ab1596a1",
+          "warm_ns": 729702012
+        },
+        "restore": {
+          "cold_ns": 1105770907,
+          "first_sha256": "693ddb9727d568355d16eb03afc053dc9bac1a7968d2de6ecc965e1b35a915fd",
+          "peak": 138656,
+          "plan_reused": false,
+          "rebuilt": [
+            "Tree"
+          ],
+          "reused": [
+            "Node0$W$8",
+            "Relay1$W$8",
+            "Node1$W$8",
+            "Relay2$W$8",
+            "Node2$W$8",
+            "Relay3$W$8",
+            "Node3$W$8",
+            "Relay4$W$8",
+            "Node4$W$8",
+            "Relay5$W$8",
+            "Node5$W$8",
+            "Relay6$W$8",
+            "Node6$W$8",
+            "Relay7$W$8",
+            "Node7$W$8",
+            "Relay8$W$8",
+            "Node8$W$8",
+            "Relay9$W$8",
+            "Node9$W$8",
+            "Relay10$W$8",
+            "Node10$W$8",
+            "Relay11$W$8",
+            "Node11$W$8"
+          ],
+          "rss": 138656,
+          "sv_sha256": "5749569d672ce479bbd5950307a1b1dc63d329cb9838f58f8fd79193ab1596a1",
+          "warm_ns": 319857463
+        }
+      },
+      "guard": {
+        "input": {
+          "project": "443713ac614520bff2705fcdb109e3ec87658ad035f7d93cfefb67e63ca5fcaa",
+          "request": {
+            "images": {},
+            "libs": [
+              "Node0.xdl",
+              "Node1.xdl",
+              "Node10.xdl",
+              "Node11.xdl",
+              "Node2.xdl",
+              "Node3.xdl",
+              "Node4.xdl",
+              "Node5.xdl",
+              "Node6.xdl",
+              "Node7.xdl",
+              "Node8.xdl",
+              "Node9.xdl",
+              "Relay1.xdl",
+              "Relay10.xdl",
+              "Relay11.xdl",
+              "Relay2.xdl",
+              "Relay3.xdl",
+              "Relay4.xdl",
+              "Relay5.xdl",
+              "Relay6.xdl",
+              "Relay7.xdl",
+              "Relay8.xdl",
+              "Relay9.xdl"
+            ],
+            "sim": "run.jsonl",
+            "top": "Tree.xdl",
+            "version": 1
+          },
+          "vectors": "5192ef10614c1e9f071f739c23f20c59bfb9b47472b6b1d6102d60c0bb78eec7"
+        },
+        "ir": {
+          "bytes": 220416,
+          "ns": 30848440,
+          "peak_kib": 6708,
+          "sha256": "847ef77c7e05b4ca39042e617e98b10eb75398622ca31b621229c4fdd823f77c"
+        },
+        "refused": {
+          "diagnostic": "Tree.xdl:1:8: E_TARGET: Tree: simulation expansion exceeds 1048576 records or 64 MiB of name storage (end column 12)",
+          "ns": 11623991,
+          "peak_kib": 4660
+        },
+        "shape": {
+          "charged": 1048580,
+          "children": 110366,
+          "definitions": 24,
+          "depth": 23,
+          "memories": 0,
+          "memory_bits": 0,
+          "naive_export_charge": 1048580,
+          "names": 48588142,
+          "nodes": 441486,
+          "records": 1131337,
+          "register_bits": 220864,
+          "signals": 579484,
+          "specializations": 24
+        }
+      },
+      "largest": 110365,
+      "rejected": 110366,
+      "success": {
+        "checked": {
+          "bytes": 3537,
+          "ns": 1086280509,
+          "peak_kib": 136024,
+          "per_second": 9.21,
+          "samples": 10,
+          "sha256": "8efea553b7e3b02aae280788e225eb76d143603079ccad38e9eec2dd70ec40c7"
+        },
+        "input": {
+          "project": "29fc2307ca8666a4c37c7269b9280bf004a77b5630bb4723a5db86155bdd0486",
+          "request": {
+            "images": {},
+            "libs": [
+              "Node0.xdl",
+              "Node1.xdl",
+              "Node10.xdl",
+              "Node11.xdl",
+              "Node2.xdl",
+              "Node3.xdl",
+              "Node4.xdl",
+              "Node5.xdl",
+              "Node6.xdl",
+              "Node7.xdl",
+              "Node8.xdl",
+              "Node9.xdl",
+              "Relay1.xdl",
+              "Relay10.xdl",
+              "Relay11.xdl",
+              "Relay2.xdl",
+              "Relay3.xdl",
+              "Relay4.xdl",
+              "Relay5.xdl",
+              "Relay6.xdl",
+              "Relay7.xdl",
+              "Relay8.xdl",
+              "Relay9.xdl"
+            ],
+            "sim": "run.jsonl",
+            "top": "Tree.xdl",
+            "version": 1
+          },
+          "vectors": "5ba9d934dd3d69f75727f9e71c4637d53ddb676f29e4cf22cde1b449206c4c95"
+        },
+        "ir": {
+          "bytes": 217688,
+          "ns": 54506039,
+          "peak_kib": 6708,
+          "sha256": "724f914cbab82b695c905bc62b03546e72cabfac24642062308494be500820f7"
+        },
+        "shape": {
+          "charged": 1048567,
+          "children": 110365,
+          "definitions": 24,
+          "depth": 23,
+          "memories": 0,
+          "memory_bits": 0,
+          "naive_export_charge": 1048567,
+          "names": 48588076,
+          "nodes": 441481,
+          "records": 1131323,
+          "register_bits": 220856,
+          "signals": 579476,
+          "specializations": 24
+        }
+      }
+    }
+  }
+}
