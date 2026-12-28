@@ -6,3 +6,15 @@
 - 本次读写地址各八位、写数据十六位、掩码十六位及四个控制脚。RE 和 WE 接高，MASK 由写时钟使能的反相驱动，不能因同网而漏计其他位。核对 16 个 RDATA 引脚的全部实际使用者。按相同主钟从顶层端口逐段核对物理钟路，只在共同插入延迟可抵消的模型下计算建立估计。
 - 逐项比较布线工具原始时序和替换实际 RAM 时序弧后的结果。保留工具的原始周期、负裕量与数值来源。寄存器控制脚缺精确模型时列作估算。单值延迟和保持时间占位不能算保持通过。没有焊盘时序弧的路径只报片内部分，不据此断言板级时序。异步或未声明关系的跨域路径不默认豁免。
 - 故障至少包括错接、缺线、缺单元弧、遗漏检查、漏报跨域、时钟错误和预算收紧。对照时钟域最差路径及实际引脚清单，保留能通过计数却给出错误延迟的反例。
+
+## 复测
+
+从仓库根按 [66a](../../docs/stage-66route.md#从仓库根复测) 先重建三份布线，保留同一终端的 `work` 和 `XDL_ICE_ROOT`。
+
+```sh
+python3 -m unittest discover -s experiments/stage66paths -t .
+python3 -m experiments.stage66paths --routes "$work" \
+  --library "$XDL_ICE_ROOT/share/fpga-icestorm/chipdb/timings_hx1k.txt" --compare
+```
+
+[逐脚核对](./__init__.py)限定于本工程。通用的 [HX1K 路径计算](../../extensions/ice40/ram/paths.py)只按连接与模式识别时钟和数据。去掉 `--compare` 会向标准输出写入可与[归档](results.json)对照的结果。详见[计算与限制](../../docs/stage-66paths.md)。

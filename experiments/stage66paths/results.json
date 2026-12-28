@@ -1,0 +1,371 @@
+{
+  "41": {
+    "matched": {
+      "arrivals": 248,
+      "critical": 8,
+      "endpoints": 226
+    },
+    "paths_sha256": "175938336fa5cc123571cf89f91d4fdedcb95565cbcf4bbb8b33734fa64ab54a",
+    "ram_maxima": {
+      "MASK": {
+        "end": "history.0.0_RAM/MASK_0",
+        "model_ps": "2304.525",
+        "pairs": 16,
+        "sdf_ps": 2131,
+        "slack_ps": "17695.475",
+        "start": "take_SB_LUT4_I1_1_LC/O"
+      },
+      "RADDR": {
+        "end": "history.0.0_RAM/RADDR_2",
+        "model_ps": "2163.39",
+        "pairs": 8,
+        "sdf_ps": 2060,
+        "slack_ps": null,
+        "start": "address[2]$sb_io/D_IN_0"
+      },
+      "RCLKE": {
+        "end": "history.0.0_RAM/RCLKE",
+        "model_ps": "2843.511",
+        "pairs": 1,
+        "sdf_ps": 2677,
+        "slack_ps": null,
+        "start": "read_en$sb_io/D_IN_0"
+      },
+      "RDATA": {
+        "end": "observed[2]$sb_io/D_OUT_0",
+        "model_ps": "5639.12",
+        "pairs": 16,
+        "sdf_ps": 5639,
+        "slack_ps": null,
+        "start": "history.0.0_RAM/RDATA_4"
+      },
+      "WADDR": {
+        "end": "history.0.0_RAM/WADDR_3",
+        "model_ps": "2094.431",
+        "pairs": 8,
+        "sdf_ps": 1970,
+        "slack_ps": "17905.569",
+        "start": "history.0.0_WADDR_1_SB_DFF_Q_DFFLC/O"
+      },
+      "WCLKE": {
+        "end": "history.0.0_RAM/WCLKE",
+        "model_ps": "2424.511",
+        "pairs": 1,
+        "sdf_ps": 2258,
+        "slack_ps": "17575.489",
+        "start": "take_SB_LUT4_I1_1_LC/O"
+      },
+      "WDATA": {
+        "end": "history.0.0_RAM/WDATA_14",
+        "model_ps": "1982.31",
+        "pairs": 16,
+        "sdf_ps": 1921,
+        "slack_ps": "18017.69",
+        "start": "history.0.0_WDATA_8_SB_DFF_Q_DFFLC/O"
+      }
+    },
+    "rejected": [
+      "address_wire",
+      "asymmetric",
+      "carry_delay",
+      "clock_missing",
+      "clock_skew",
+      "crossing",
+      "ff_setup",
+      "gb_delay",
+      "global_delay",
+      "lc_setup",
+      "staged_data_swap",
+      "wire_delay",
+      "wire_duplicate",
+      "wire_swap"
+    ],
+    "summary": {
+      "by_kind": {
+        "cross": 2,
+        "input": 117,
+        "internal": 181,
+        "output": 84
+      },
+      "clock_pins": 67,
+      "constants": 3,
+      "control_estimates": 119,
+      "ends": 229,
+      "hold": "unverified",
+      "pad_delay": "unverified",
+      "pairs": 384,
+      "per_clock": {
+        "rx_clk": {
+          "count": 148,
+          "min_slack_ps": "16559",
+          "model_max_ps": "3441",
+          "negative": 0,
+          "period_ps": "20000",
+          "sdf_max_ps": 3441
+        },
+        "tx_clk": {
+          "count": 33,
+          "min_slack_ps": "5586",
+          "model_max_ps": "4414",
+          "negative": 0,
+          "period_ps": "10000",
+          "sdf_max_ps": 4414
+        }
+      },
+      "skew": "unverified",
+      "starts": 114,
+      "wires": 426
+    },
+    "wclke_probe": {
+      "model_slack_ps": "-165.511",
+      "period_ps": 2259,
+      "sdf_slack_ps": 1
+    }
+  },
+  "42": {
+    "matched": {
+      "arrivals": 248,
+      "critical": 8,
+      "endpoints": 226
+    },
+    "paths_sha256": "631accfb3965cfac919036ab69c21cfb480c46200b34ec4ff39d661ca29b73fb",
+    "ram_maxima": {
+      "MASK": {
+        "end": "history.0.0_RAM/MASK_0",
+        "model_ps": "2304.525",
+        "pairs": 16,
+        "sdf_ps": 2131,
+        "slack_ps": "17695.475",
+        "start": "take_SB_LUT4_I1_1_LC/O"
+      },
+      "RADDR": {
+        "end": "history.0.0_RAM/RADDR_2",
+        "model_ps": "2163.39",
+        "pairs": 8,
+        "sdf_ps": 2060,
+        "slack_ps": null,
+        "start": "address[2]$sb_io/D_IN_0"
+      },
+      "RCLKE": {
+        "end": "history.0.0_RAM/RCLKE",
+        "model_ps": "3214.511",
+        "pairs": 1,
+        "sdf_ps": 3048,
+        "slack_ps": null,
+        "start": "read_en$sb_io/D_IN_0"
+      },
+      "RDATA": {
+        "end": "observed[15]$sb_io/D_OUT_0",
+        "model_ps": "5403.12",
+        "pairs": 16,
+        "sdf_ps": 5403,
+        "slack_ps": null,
+        "start": "history.0.0_RAM/RDATA_15"
+      },
+      "WADDR": {
+        "end": "history.0.0_RAM/WADDR_1",
+        "model_ps": "2045.431",
+        "pairs": 8,
+        "sdf_ps": 1921,
+        "slack_ps": "17954.569",
+        "start": "history.0.0_WADDR_SB_DFF_Q_1_DFFLC/O"
+      },
+      "WCLKE": {
+        "end": "history.0.0_RAM/WCLKE",
+        "model_ps": "2802.511",
+        "pairs": 1,
+        "sdf_ps": 2636,
+        "slack_ps": "17197.489",
+        "start": "take_SB_LUT4_I1_1_LC/O"
+      },
+      "WDATA": {
+        "end": "history.0.0_RAM/WDATA_3",
+        "model_ps": "2192.31",
+        "pairs": 16,
+        "sdf_ps": 2131,
+        "slack_ps": "17807.69",
+        "start": "history.0.0_WDATA_3_SB_DFF_Q_DFFLC/O"
+      }
+    },
+    "rejected": [
+      "address_wire",
+      "asymmetric",
+      "carry_delay",
+      "clock_missing",
+      "clock_skew",
+      "crossing",
+      "ff_setup",
+      "gb_delay",
+      "global_delay",
+      "lc_setup",
+      "staged_data_swap",
+      "wire_delay",
+      "wire_duplicate",
+      "wire_swap"
+    ],
+    "summary": {
+      "by_kind": {
+        "cross": 2,
+        "input": 117,
+        "internal": 181,
+        "output": 84
+      },
+      "clock_pins": 67,
+      "constants": 3,
+      "control_estimates": 119,
+      "ends": 229,
+      "hold": "unverified",
+      "pad_delay": "unverified",
+      "pairs": 384,
+      "per_clock": {
+        "rx_clk": {
+          "count": 148,
+          "min_slack_ps": "15656",
+          "model_max_ps": "4344",
+          "negative": 0,
+          "period_ps": "20000",
+          "sdf_max_ps": 4344
+        },
+        "tx_clk": {
+          "count": 33,
+          "min_slack_ps": "5558",
+          "model_max_ps": "4442",
+          "negative": 0,
+          "period_ps": "10000",
+          "sdf_max_ps": 4442
+        }
+      },
+      "skew": "unverified",
+      "starts": 114,
+      "wires": 426
+    },
+    "wclke_probe": {
+      "model_slack_ps": "-165.511",
+      "period_ps": 2637,
+      "sdf_slack_ps": 1
+    }
+  },
+  "43": {
+    "matched": {
+      "arrivals": 248,
+      "critical": 8,
+      "endpoints": 226
+    },
+    "paths_sha256": "763e4a57cc9f6d326b7efcac0878462a66a2180406204f05e643d7c792dd6a65",
+    "ram_maxima": {
+      "MASK": {
+        "end": "history.0.0_RAM/MASK_0",
+        "model_ps": "2304.525",
+        "pairs": 16,
+        "sdf_ps": 2131,
+        "slack_ps": "17695.475",
+        "start": "take_SB_LUT4_I1_1_LC/O"
+      },
+      "RADDR": {
+        "end": "history.0.0_RAM/RADDR_2",
+        "model_ps": "2177.39",
+        "pairs": 8,
+        "sdf_ps": 2074,
+        "slack_ps": null,
+        "start": "address[2]$sb_io/D_IN_0"
+      },
+      "RCLKE": {
+        "end": "history.0.0_RAM/RCLKE",
+        "model_ps": "2892.511",
+        "pairs": 1,
+        "sdf_ps": 2726,
+        "slack_ps": null,
+        "start": "read_en$sb_io/D_IN_0"
+      },
+      "RDATA": {
+        "end": "observed[2]$sb_io/D_OUT_0",
+        "model_ps": "5695.12",
+        "pairs": 16,
+        "sdf_ps": 5695,
+        "slack_ps": null,
+        "start": "history.0.0_RAM/RDATA_4"
+      },
+      "WADDR": {
+        "end": "history.0.0_RAM/WADDR_0",
+        "model_ps": "2038.431",
+        "pairs": 8,
+        "sdf_ps": 1914,
+        "slack_ps": "17961.569",
+        "start": "history.0.0_WADDR_3_SB_DFF_Q_1_DFFLC/O"
+      },
+      "WCLKE": {
+        "end": "history.0.0_RAM/WCLKE",
+        "model_ps": "2424.511",
+        "pairs": 1,
+        "sdf_ps": 2258,
+        "slack_ps": "17575.489",
+        "start": "take_SB_LUT4_I1_1_LC/O"
+      },
+      "WDATA": {
+        "end": "history.0.0_RAM/WDATA_14",
+        "model_ps": "1982.31",
+        "pairs": 16,
+        "sdf_ps": 1921,
+        "slack_ps": "18017.69",
+        "start": "history.0.0_WDATA_8_SB_DFF_Q_DFFLC/O"
+      }
+    },
+    "rejected": [
+      "address_wire",
+      "asymmetric",
+      "carry_delay",
+      "clock_missing",
+      "clock_skew",
+      "crossing",
+      "ff_setup",
+      "gb_delay",
+      "global_delay",
+      "lc_setup",
+      "staged_data_swap",
+      "wire_delay",
+      "wire_duplicate",
+      "wire_swap"
+    ],
+    "summary": {
+      "by_kind": {
+        "cross": 2,
+        "input": 117,
+        "internal": 181,
+        "output": 84
+      },
+      "clock_pins": 67,
+      "constants": 3,
+      "control_estimates": 119,
+      "ends": 229,
+      "hold": "unverified",
+      "pad_delay": "unverified",
+      "pairs": 384,
+      "per_clock": {
+        "rx_clk": {
+          "count": 148,
+          "min_slack_ps": "16559",
+          "model_max_ps": "3441",
+          "negative": 0,
+          "period_ps": "20000",
+          "sdf_max_ps": 3441
+        },
+        "tx_clk": {
+          "count": 33,
+          "min_slack_ps": "5558",
+          "model_max_ps": "4442",
+          "negative": 0,
+          "period_ps": "10000",
+          "sdf_max_ps": 4442
+        }
+      },
+      "skew": "unverified",
+      "starts": 114,
+      "wires": 426
+    },
+    "wclke_probe": {
+      "model_slack_ps": "-165.511",
+      "period_ps": 2259,
+      "sdf_slack_ps": 1
+    }
+  }
+}
