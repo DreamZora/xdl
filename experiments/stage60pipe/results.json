@@ -1,8 +1,11 @@
 {
   "rejected": {
     "changed_model": "model mismatch: LabTagged.v",
+    "initial_high": "initial clock level",
     "lost_register": "mapped cell inventory mismatch",
+    "no_clock": "no checked edge",
     "omitted_output": "event 142",
+    "sampling_race": "data changed on active edge",
     "stale_receipt": "receipt does not match",
     "truncated": "expected 4100 events, got 4099"
   },
@@ -11,7 +14,13 @@
       "flat": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "f3cc0cec6721fa7b44902c3d206430be4afa5a4492e7dd0e39baf10167b778e9",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "0e36b08730b357827d7e98f5d964e7047aa3af64366fab92e3673815dd1c94ec",
         "events": 4100,
         "first": {
           "actual": "0",
@@ -33,7 +42,13 @@
       "leaf": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "5fb373e14d197309e155ca9c5aa670cd2b56369a06fb26354dd877427d77fc36",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "6f07fb36f8ac9cca3486b4113b77445b095aa3b0aa855dfc2995ce65e46a51f9",
         "events": 4100,
         "first": {
           "actual": "0",
@@ -57,7 +72,13 @@
       "flat": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "ca17749fa0316d4661564a9d2cb60a73b3348c0136e07af4718ae251992c36b1",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "77ad292d60d4a6df02314ec62d6b7d886d15d7674dd61c7e1e43cf30584bd5c1",
         "events": 4100,
         "first": {
           "actual": "0",
@@ -79,7 +100,13 @@
       "leaf": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "274e03ce72ebd8d0a9d3fb7c915af91eef9391594464fd71c22dc7247c61f0bd",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "96c49e176b946e05993e0930ec8bb70281131d96718bba6ff5b9706ce35bdc33",
         "events": 4100,
         "first": {
           "actual": "0",
@@ -103,7 +130,13 @@
       "flat": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "a29000ff3b1e48572cd717b604970b0178c98309499df9c31ecd011307a83eef",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "30bf692c2cb77de6ddeeb7326c2de35483366a4166a9bf33f7f0c9e8eb6105b5",
         "events": 4100,
         "first": {
           "actual": "1",
@@ -125,7 +158,13 @@
       "leaf": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "aefaa66653220a879a1912878bd31ee3d2b30fc666275f7a4db1de6ebd0e2475",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "d37c604405c76f18e5de4c66e3e9bc316b5dd69137c6f1b465941bec9591e66b",
         "events": 4100,
         "first": {
           "actual": "1",
@@ -149,7 +188,13 @@
       "flat": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "050a7abb3efdd39a61086b56254d0995afefc97fa22771fd5c3e9d7f4f70ac14",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "f45da72d27740d8c88996ee600aa1d83bb044525b09616ae9682797bbd3dc3f5",
         "events": 4100,
         "first": null,
         "functional_replay": "passed",
@@ -166,7 +211,13 @@
       "leaf": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "0209b896c8b1110f35f6c1398b48c1f1c2f04066fb016e25d17fe4a15b121691",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "f2ce40680a0a82d85657700c9522b6a596f5a133a0c6a98139f0fa5d32184279",
         "events": 4100,
         "first": null,
         "functional_replay": "passed",
@@ -185,7 +236,13 @@
       "flat": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "050a7abb3efdd39a61086b56254d0995afefc97fa22771fd5c3e9d7f4f70ac14",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "f45da72d27740d8c88996ee600aa1d83bb044525b09616ae9682797bbd3dc3f5",
         "events": 4100,
         "first": null,
         "functional_replay": "passed",
@@ -202,7 +259,13 @@
       "leaf": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "0dd8edf19d99a946258f1211c834582eb4e7f07823bb3c9262f450ae537f5640",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "f677c42158ae12565f81f6429bf5233be82ae178a21023979f88bceb49802dff",
         "events": 4100,
         "first": null,
         "functional_replay": "passed",
@@ -238,7 +301,13 @@
       "flat": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "050a7abb3efdd39a61086b56254d0995afefc97fa22771fd5c3e9d7f4f70ac14",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "f45da72d27740d8c88996ee600aa1d83bb044525b09616ae9682797bbd3dc3f5",
         "events": 4100,
         "first": {
           "actual": "0",
@@ -260,7 +329,13 @@
       "leaf": {
         "binding": "checked",
         "checked": 4100,
-        "contract": "0209b896c8b1110f35f6c1398b48c1f1c2f04066fb016e25d17fe4a15b121691",
+        "clocks": {
+          "clk": {
+            "checked": 1025,
+            "edge": "rising"
+          }
+        },
+        "contract": "f2ce40680a0a82d85657700c9522b6a596f5a133a0c6a98139f0fa5d32184279",
         "events": 4100,
         "first": {
           "actual": "0",

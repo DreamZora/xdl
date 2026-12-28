@@ -26,7 +26,8 @@ def verdict(case, view):
                 status="failed" if wrong else "passed" if links else "not_run")
     return dict(status="failed" if misses or wrong else "passed",
                 functional_replay="failed" if misses else "passed",
-                events=EVENTS, checked=EVENTS, mismatches=misses, first=first, pins=pins)
+                events=EVENTS, checked=EVENTS, mismatches=misses, first=first, pins=pins,
+                clocks=dict(clk=dict(edge="rising", checked=1025)))
 
 
 def verify(folder, case, view):
@@ -62,6 +63,19 @@ def rejected(root):
     short = root / "short.jsonl"
     short.write_text("".join(rows[:-1]))
     reject("truncated", command(base, "flat", trace=short), "expected 4100 events, got 4099")
+    for key, field, index, reason in (
+            ("initial_high", "clk", 0, "initial clock level"),
+            ("sampling_race", "d", 1, "data changed on active edge")):
+        trial = rows.copy()
+        changed = json.loads(trial[index])
+        changed["inputs"][field] ^= 1
+        trial[index] = json.dumps(changed) + "\n"
+        path = root / (key + ".jsonl")
+        path.write_text("".join(trial))
+        reject(key, command(base, "flat", trace=path), reason)
+    idle = root / "idle.jsonl"
+    idle.write_text(rows[0] * EVENTS)
+    reject("no_clock", command(base, "flat", trace=idle), "no checked edge")
     row = json.loads(rows[141])
     del row["expect"]["tag_q"]
     rows[141] = json.dumps(row) + "\n"

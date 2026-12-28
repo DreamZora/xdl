@@ -39,6 +39,16 @@ class Pipeline(unittest.TestCase):
                 self.assertEqual([row["first"]["event"]] if row["first"] else [], prior["first"])
                 self.assertEqual({k: row[k] for k in actual}, actual)
 
+    def test_sampled_inputs(self):
+        rows = [json.loads(line)["inputs"] for line in vectors().splitlines()]
+        self.assertEqual(rows[0]["clk"], 0)
+        edges = [b for a, b in zip(rows, rows[1:]) if a["clk"] < b["clk"]]
+        self.assertEqual(len(edges), 1025)
+        self.assertTrue(any(v["rst"] and not v["ce"] for v in edges))
+        for a, b in zip(rows, rows[1:]):
+            if b["clk"] > a["clk"]:
+                self.assertEqual(b, dict(a, clk=1))
+
     def test_effect_of_pins(self):
         views = self.evidence["results"]["rerouted"]
         self.assertEqual(views["flat"]["status"], "passed")
@@ -47,4 +57,5 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(views["leaf"]["status"], "failed")
         self.assertEqual(views["leaf"]["pins"], dict(status="failed", checked=7, mismatches=LINKS[3:]))
         self.assertEqual(set(self.evidence["rejected"]),
-                         {"truncated", "omitted_output", "changed_model", "lost_register", "stale_receipt"})
+                         {"truncated", "omitted_output", "changed_model", "lost_register",
+                          "stale_receipt", "sampling_race", "initial_high", "no_clock"})

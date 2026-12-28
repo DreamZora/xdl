@@ -54,7 +54,8 @@ def inventory(case):
 
 def contract(case, view, model_digest):
     result = dict(format="xdl-replay-v1", top=TOP, inputs=dict(clk=1, rst=1, ce=1, d=1, tag=1),
-                  outputs=dict(q=1, tag_q=1), events=EVENTS, warmup=0, links=[], cells=inventory(case))
+                  outputs=dict(q=1, tag_q=1), clocks=dict(clk="rising"), events=EVENTS, warmup=0,
+                  links=[], cells=inventory(case))
     if view == "leaf":
         model = dict(sources=["LabTagged.v"], defines=[], files={"LabTagged.v": model_digest})
         result.update(links=LINKS, cells=dict(LabTagged=1), model=model)
