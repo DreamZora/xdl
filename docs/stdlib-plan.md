@@ -6,7 +6,7 @@
 
 ## 当前收录范围
 
-[XMux 与 XOneHotDecode 的首轮评估](stage-80select.md)发现下标含未知位时可能损失有效位精度。两项仍试用，按 [F54](language-feedback.md#f54-下标部分未知时的有效位)验证参数化普通 XDL、跨用途替换、保留工程和独立修改。
+[XMux 与 XOneHotDecode 的首轮评估](stage-80select.md)发现下标含未知位时可能损失有效位精度。两项仍试用。[F54](language-feedback.md#f54-下标部分未知时的有效位) 的[单根候选](stage-80direct.md)保留原导入键，在 87 档验证普通 XDL 实现。保留工程的有效位只做过事后补测。扩大兼容范围前需独立预登记实际读取有效位的任务。
 
 [第 80 阶段](stage-80.md)新增四个全已知输入的兼容参数点，已用[第二候选的实际程序与标准库](stage-83mig.md)重验。XExtend 的 (W,E) 限 (8,3)、(16,3)，XNarrow 的 (W,N) 限 (9,8)、(13,8)。默认参数均在新增范围之外。RC1 的兼容声明保持不变。
 
