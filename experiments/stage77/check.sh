@@ -11,7 +11,7 @@ case "$1" in
 build)
     rev=$(git rev-parse --verify "${3:-HEAD}^{commit}")
     mkdir "$d"
-    git clone -q --local . "$d/tree"
+    git clone -q --local --no-hardlinks . "$d/tree"
     cd "$d/tree"
     git checkout -q --detach "$rev"
     git diff --exit-code
@@ -23,7 +23,7 @@ build)
         --compare --json "$d/f45.json"
     exit 0 ;;
 matrix)
-    git clone -q --local . "$d"
+    git clone -q --local --no-hardlinks . "$d"
     rev=$(git rev-parse --verify "${3:-HEAD}^{commit}")
     cd "$d"
     git checkout -q --detach "$rev"

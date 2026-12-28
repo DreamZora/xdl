@@ -10,7 +10,7 @@ dist=$(cd "$2" && pwd)
 mkdir "$3"
 base=$(cd "$3" && pwd)
 for name in rc-src installed; do
-    git clone --local --quiet --no-checkout . "$base/$name"
+    git clone --local --no-hardlinks --quiet --no-checkout . "$base/$name"
     git -C "$base/$name" checkout --quiet --detach "$rev"
     test -z "$(git -C "$base/$name" status --porcelain)"
 done
