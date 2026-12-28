@@ -2,11 +2,13 @@
 
 from dataclasses import dataclass, replace
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 
 from .manifest import ProjectError, digest, library_flags, validate_library_key
+from .scopes import library_bindings, validate_sources
 
 
 def images_match(ir, mapped, declared):
@@ -84,13 +86,22 @@ def has_import(path):
     return False
 
 
-def source_graph(compiler, directory, top, libs, libraries=None, *, roots=()):
+def source_graph(compiler, directory, top, libs, libraries=None, *, roots=(),
+                 selection=None, expose=True):
     """Return all records by compiler spelling, or {} for non-importing designs."""
     explicit = [directory / p for p in [top, *libs]]
-    if not any(has_import(p) for p in explicit):
+    if not selection and not any(has_import(p) for p in explicit):
         return SourceGraph({})
-    libraries = libraries or {}
-    command = [compiler, top, "--emit", "sources", *library_flags(libraries)]
+    libraries = dict(libraries or {})
+    if selection and expose:
+        # Make declared dependencies resolvable while the compiler reads
+        # headers. Check the exact caller of each edge before accepting any.
+        for key, path in library_bindings(selection).items():
+            if key in libraries and (directory / libraries[key]).resolve() != path:
+                raise ProjectError("E_LIBRARY", f"conflicting extension library {key}")
+            libraries[key] = Path(os.path.relpath(path, directory)).as_posix()
+    emit = "source-graph" if selection else "sources"
+    command = [compiler, top, "--emit", emit, *library_flags(libraries)]
     for root in roots:
         command.extend(["--library-root", root])
     for path in libs:
@@ -100,10 +111,12 @@ def source_graph(compiler, directory, top, libs, libraries=None, *, roots=()):
         message = result.stderr.decode(errors="replace").strip()
         code = re.search(r"\bE_[A-Z0-9_]+\b", message)
         raise ProjectError(code.group() if code else "E_SOURCES",
-                           f"{top}: --emit sources failed: {message}")
+                           f"{top}: --emit {emit} failed: {message}")
     try:
         graph = json.loads(result.stdout)
-        if graph["format"] != "xdl-sources-v1" or not isinstance(graph["files"], list):
+        if selection:
+            validate_sources(selection, graph, directory, expose=expose)
+        elif graph["format"] != "xdl-sources-v1" or not isinstance(graph["files"], list):
             raise ValueError("expected xdl-sources-v1")
         files, actual = {}, set()
         for row in graph["files"]:
@@ -119,15 +132,15 @@ def source_graph(compiler, directory, top, libs, libraries=None, *, roots=()):
                 raise ProjectError("E_CHANGED", f"{key}: SHA-256 differs from --emit sources")
             files[key] = src
             actual.add(path)
-        if not {p.resolve() for p in explicit} <= actual or not any(
-                src.kind == "library" for src in files.values()):
+        if not {p.resolve() for p in explicit} <= actual or not (selection or any(
+                src.kind == "library" for src in files.values())):
             raise ValueError("missing explicit source or library index")
         bindings = _checked_bindings(graph.get("bindings", []), files, directory, libraries, roots)
         return SourceGraph(files, bindings)
     except (TypeError, KeyError, ValueError) as error:
         if isinstance(error, ProjectError):
             raise
-        raise ProjectError("E_SOURCES", f"{top}: invalid --emit sources: {error}") from error
+        raise ProjectError("E_SOURCES", f"{top}: invalid --emit {emit}: {error}") from error
 
 
 def discover(project, compiler):
@@ -148,19 +161,8 @@ def discover(project, compiler):
         # when all package sources are later passed to the root compiler.
         graph = source_graph(compiler, unit.manifest.parent, unit.relative(unit.source),
                              [unit.relative(p) for p in unit.local_libs], unit.library_paths(local=True),
-                             roots=[unit.relative(p) for p in unit.library_roots])
-        if unit.extensions:
-            # The extension lock must cover each selected index and all its
-            # members, including private or uninstantiated modules.
-            declared_files = {}
-            for prefix, package in unit.extensions.packages.items():
-                files = set(package.files.values())
-                for short in package.libraries:
-                    declared_files[f"{prefix}.{short}"] = files
-            for src in graph.values():
-                if src.key in declared_files and src.path not in declared_files[src.key]:
-                    raise ProjectError("E_EXTENSION",
-                                       f"{src.key}: missing [files] entry for {src.path}")
+                             roots=[unit.relative(p) for p in unit.library_roots],
+                             selection=project.extensions, expose=unit is project)
         # The package-specific discovery phase produces exact identities for
         # linking, including transitive imports. Never merge search roots.
         libraries = dict(unit.local_libraries)
