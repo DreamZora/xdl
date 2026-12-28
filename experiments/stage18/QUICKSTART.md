@@ -1,10 +1,12 @@
 # XDL 本地试用包
 
-供 x86-64 Linux 本机验收。解包后从本目录执行。编译器可单独复制使用，默认使用解释器。所用修订、构建工具与文件摘要见 `manifest.json`。默认启用局部类型、定宽移位、位串重复和全积。未包含 LLVM ORC、工程工具、外部综合器和时序库。
+供 x86-64 Linux 本机验收。解包后从本目录执行。编译器可单独复制使用，默认使用解释器。所用修订、构建工具与文件摘要见 `manifest.json`。默认启用局部类型、定宽移位、位串重复、全积、记录、枚举、组合函数、静态生成和方向接口。未包含 LLVM ORC、工程工具、外部综合器和时序库。
 
 ```sh
 ./xdl examples/blink/next.xdl -P CLK_HZ=6 --sim examples/blink/short.jsonl
 ./xdl examples/blink/next.xdl --emit sv
+./xdl examples/native/BlockFold.xdl --sim examples/native/short.jsonl
+./xdl examples/native/CountTop.xdl --library std.coding=stdlib/native/coding.xdl --sim examples/native/count.jsonl
 ./xdl examples/imports/Widen.xdl --sim examples/imports/Widen.jsonl
 ./xdl examples/imports/AudioMeter.xdl --emit sources
 ./xdl examples/imports/AudioMeter.xdl --sim examples/imports/AudioMeter.jsonl

@@ -57,7 +57,22 @@ def validate(root, kit, compiler, jit):
     require(len(sources) == 63, "unexpected library inventory")
     for path in sources | {TOP}:
         require(digest(root/path) == digest(ROOT/path), path)
-    require(meta["features"] == ["local-types", "word-ops", "full-product"], "kit features")
+    legacy = ["local-types", "word-ops", "full-product"]
+    if meta["features"] == legacy + ["native"]:
+        extras = {str(p.relative_to(ROOT)) for folder in ("stdlib/native", "examples/native")
+                  for p in (ROOT/folder).iterdir() if p.suffix in (".xdl", ".jsonl")}
+        require(len(extras) == 7, "alternate library and examples")
+        for path in extras:
+            require(digest(root/path) == meta["sha256"][path] == digest(ROOT/path), path)
+        block = "examples/native/BlockFold.xdl"
+        for fmt in ("signature", "ir", "netmap", "sv", "v", "rtlil", "gates"):
+            cmd = [block, "--emit", fmt]
+            outputs = [subprocess.check_output([exe, *cmd], cwd=root, timeout=20)
+                       for exe in (compiler, jit, root/"xdl")]
+            require(len(set(outputs)) == 1, (block, fmt))
+    else:
+        require(meta["features"] == legacy and "examples/native/BlockFold.xdl" not in meta["sha256"],
+                "kit features")
     vectors(root)
     binaries = {"default": compiler, "orc": jit, "static": root/"xdl"}
 

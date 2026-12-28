@@ -40,6 +40,13 @@ cargo test --locked --test word_ops --no-default-features --features experimenta
 if [ -f tests/full_product.rs ]; then
   cargo test --locked --test full_product --no-default-features --features experimental-product
 fi
+if [ -f tests/native_system.rs ]; then
+  cargo test --locked --test named_data --no-default-features --features experimental-data
+  cargo test --locked --test static_generate --no-default-features --features experimental-generate
+  cargo test --locked --test pure_functions --no-default-features --features experimental-functions
+  cargo test --locked --test native_interfaces --no-default-features --features experimental-interfaces
+  cargo test --locked --test native_system --no-default-features --features experimental-native
+fi
 unset CARGO_TARGET_DIR
 mkdir -p target/release
 cp "$exe" target/release/xdl

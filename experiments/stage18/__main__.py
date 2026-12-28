@@ -17,6 +17,7 @@ ROWS = "examples/blink/short.jsonl"
 IMPORTS = "examples/imports"
 STD = "examples/std"
 WORDS = "examples/word_view"
+NATIVE = "examples/native"
 DOC = "experiments/stage18/QUICKSTART.md"
 
 
@@ -79,6 +80,16 @@ def check_default(root):
     for kind in ("sv", "v", "rtlil", "gates"):
         out = run(*view, "--emit", kind)
         require(b"ProductView" in out and b"XWindow" in out, f"{kind} incomplete library view")
+    block = f"{NATIVE}/BlockFold.xdl"
+    observations = [json.loads(row) for row in run(block, "--sim", f"{NATIVE}/short.jsonl").splitlines()]
+    require([row["after"]["dst_data"] for row in observations[:-1]] == [2, 12, 12, 9, 16, 0]
+            and observations[-1]["checked"] == 6, "typed fold or illegal mode")
+    for kind in ("sv", "v", "rtlil", "gates"):
+        require(b"BlockFold" in run(block, "--emit", kind), f"{kind} missing fold")
+    for impl in ("std", "native"):
+        count = run(f"{NATIVE}/CountTop.xdl", "--library", f"std.coding=stdlib/{impl}/coding.xdl",
+                    "--sim", f"{NATIVE}/count.jsonl")
+        require(json.loads(count.splitlines()[-1])["checked"] == 5, impl)
     trial = root / "Local.xdl"
     trial.write_text("module T(in a:bit, out q:bit) { let v: bit = a ? 2 : 0 drive q = v }")
     run(trial.name, error=b"E_RANGE")
@@ -111,7 +122,7 @@ def build(root, rev):
     # Read only committed sources, including the lockfile. Do not package a
     # pre-existing local executable or pick up untracked example modifications.
     source = subprocess.check_output(["git", "archive", rev, "Cargo.toml", "Cargo.lock",
-                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, IMPORTS, STD, WORDS, DOC])
+                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, IMPORTS, STD, WORDS, NATIVE, DOC])
     with tarfile.open(fileobj=io.BytesIO(source)) as tar:
         tar.extractall(root, filter="data")
     env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"),
@@ -126,6 +137,8 @@ def build(root, rev):
              root / "stdlib/examples/short.jsonl", root / "stdlib/trial.xdl",
              *(root / "stdlib/trial").glob("*.xdl"),
              *(root / "stdlib/std").glob("*.xdl"),
+             *(root / "stdlib/native").glob("*.xdl"),
+             *(root / NATIVE).glob("*.xdl"), *(root / NATIVE).glob("*.jsonl"),
              *(root / STD).glob("*.xdl"), *(root / STD).glob("*.jsonl"),
              *(root / IMPORTS).rglob("*.xdl"), *(root / IMPORTS).glob("*.jsonl")]
     files = {str(path.relative_to(root)): path.read_bytes() for path in paths}
