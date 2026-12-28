@@ -45,3 +45,14 @@ class Candidate(unittest.TestCase):
         data["runs"]["r8"].pop()
         with self.assertRaises(ValueError):
             review(table, data["runs"])
+
+    def test_dual_and_v1_cpu(self):
+        from .pair import summarize as cpu_pair
+        raw = json.loads(gzip.decompress((RC / "runs.json.gz").read_bytes()))
+        info = json.loads((RC / "pair.json").read_bytes())
+        self.assertEqual(info["tools"], {k: v["compiler"] for k, v in raw["tools"].items()})
+        self.assertEqual(info["vectors"], raw["cases"]["r8"]["input"]["checked"])
+        self.assertEqual(info["summary"], cpu_pair(info["runs"]))
+        info["runs"]["n4b"][0]["ns"]["total"][0] += 1
+        with self.assertRaises(ValueError):
+            cpu_pair(info["runs"])
