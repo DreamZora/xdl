@@ -14,8 +14,14 @@ exe="$work/dist/kit/xdl"
 rev=$(git -C "$work/tree" rev-parse HEAD)
 python3 -m experiments.stage77 "$work" --replica "$replica" > "$work/systems.json"
 python3 -m experiments.stage73 --baseline "$ref" --compiler "$exe" --out "$work/edits" --compare
-python3 -m experiments.stage75 --baseline "$ref" --compiler "$exe" --orc "$work/jit/release/xdl" \
-    --candidate-version 1.0.0-rc.1 --compare --out "$work/stdlib"
+# The 75 runner reads library sources relative to its checkout.
+git clone -q --local --no-hardlinks --no-checkout . "$work/check75"
+(
+    cd "$work/check75"
+    git checkout -q --detach 67380794d95c453756cbf033dc91a3fe249012adfc59f443ba480bac567080b1
+    python3 -m experiments.stage75 --baseline "$ref" --compiler "$exe" --orc "$work/jit/release/xdl" \
+        --candidate-version 1.0.0-rc.1 --compare --out "$work/stdlib"
+)
 python3 -m experiments.stage76 --old "$ref" --compiler "$exe" --out "$work/upgrade"
 python3 -m experiments.stage76.audit "$work/upgrade"
 sh experiments/stage77matrix/recheck.sh "$rev" "$work/dist" "$matrix"

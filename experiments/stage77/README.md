@@ -28,6 +28,8 @@ python3 -m experiments.stage77 "$work/one" --replica "$work/two"
 
 ## 复核 1.0.0-rc.1
 
+此节仅复现冻结的 RC1。[第 78 阶段](../stage78mask/README.md)已修改 XMaskMerge。重跑 75 时请在 `67380794` 的干净副本中执行并传入绝对路径。该修订包含候选的原库与完整验收工具。第 77 阶段脚本已为 75 自动检出该副本，继续按包内源码逐文件核对。修正后的行为与成本单独复测。
+
 先用上述 build 命令在 `"$work/preview"` 生成 `508d14f1`。然后以 `ef9672ee` 为 `rev` 执行本页两次候选构建、quick、systems 和 device。用当前验收脚本对照早期交付，保留目录下的 tree、dist、default 和 jit。建议等待其他负载退出后再跑容量和硬件复测。下方脚本另建配置矩阵，串行执行各层，可根据本机的物理核指定 MAP_CPU、REPLAY_CPUS 与 EDIT_CPU。性能试验和日常反馈不要与全仓并行构建混测。
 
 ```sh
