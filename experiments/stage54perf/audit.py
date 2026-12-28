@@ -7,9 +7,9 @@ import subprocess
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from xdl_tools.project import digest, resolve
+from xdl_tools.project import ProjectError, digest, resolve
 from .__main__ import prepare
-from .fixture import LIBS, line, requests, require
+from .fixture import LIBS, PACKAGES, line, requests, require
 
 
 def reads(manifest, compiler):
@@ -47,9 +47,44 @@ def probes(compiler, directory, leaf, mode):
     return dict(opens=opened, probes=len(checked), missing=sum(" ENOENT " in r for r in checked))
 
 
+def scopes(compiler, ctx):
+    # Observe the actual Rust operation, without adding this instrumentation
+    # to the process-latency measurements.
+    calls = {}
+    for name in ("pinned", "extension"):
+        with patch.object(subprocess, "run", wraps=subprocess.run) as probe:
+            p = resolve(ctx[name], compiler=compiler)
+            p.verify_lock()
+        commands = [call.args[0] for call in probe.call_args_list]
+        calls[name] = [cmd[cmd.index("--emit")+1] for cmd in commands]
+    require(calls == dict(pinned=["sources"], extension=["source-graph"]), calls)
+    manifest = ctx["extension"]
+    root = manifest.parent
+    configuration = root / PACKAGES[0] / "package.toml"
+    member = root / PACKAGES[1] / "Multiply.xdl"
+    failures = {}
+    for path, changed, expected in [
+            (configuration, configuration.read_text().partition("[dependencies]")[0], "E_EXTENSION"),
+            (member, member.read_text()+"// modified\n", "E_LOCK")]:
+        saved = path.read_bytes()
+        path.write_text(changed)
+        try:
+            resolve(manifest, compiler=compiler).verify_lock()
+        except ProjectError as exc:
+            require(exc.code == expected, str(exc))
+            failures[path.name] = exc.code
+        else:
+            raise ValueError(f"unnoticed dependency change: {path}")
+        finally:
+            path.write_bytes(saved)
+        resolve(manifest, compiler=compiler).verify_lock()
+    return dict(calls=calls, failures=failures)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, required=True)
+    parser.add_argument("--scopes", action="store_true", help="exercise the source-graph permission checks")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     with TemporaryDirectory() as tmp:
@@ -57,6 +92,8 @@ def main():
         result = dict(compiler=digest(compiler),
                       python={k: reads(ctx[k], compiler) for k in ("pinned", "extension")},
                       session={k: probes(compiler, *ctx["roots"], k) for k in ("exact", "roots", "override")})
+        if args.scopes:
+            result["scopes"] = scopes(compiler, ctx)
     print(json.dumps(result, indent=2, sort_keys=True))
 
 
