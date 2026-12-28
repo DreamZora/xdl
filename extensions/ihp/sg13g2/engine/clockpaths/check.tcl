@@ -22,6 +22,7 @@ foreach {start end} $pairs {
             if {[llength $matches] != 1} {error "nonunique path $start $end"}
             set p [lindex $matches 0]
             puts "OBSERVED [get_full_name [get_property $p startpoint]] [get_full_name [get_property $p endpoint]]"
+            puts "PATH_SECONDS [$p data_arrival_time] [$p data_required_time] [$p slack]"
             report_checks {*}$args -digits 6 -no_line_splits
         }
     }

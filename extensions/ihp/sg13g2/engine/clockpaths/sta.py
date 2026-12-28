@@ -1,6 +1,7 @@
 """SDC emission and independent checks on the clock domain, phase and exact path."""
 
-from math import gcd
+from math import gcd, isfinite
+import struct
 from pathlib import Path
 import re
 
@@ -68,6 +69,29 @@ def read_constraints(effective, clocks, chains):
     require(sorted(expected) == sorted(actual), "E_SDC", f"unexpected effective constraints: {actual}")
 
 
+def binary32(value):
+    return struct.unpack("=f", struct.pack("=f", value))[0]
+
+
+def check_times(text, reported, mode, status, where):
+    """Check seconds before OpenSTA's separate single-precision ns conversions."""
+    rows = re.findall(r"^PATH_SECONDS(?: (.*))?$", text, re.M)
+    require(len(rows) == 1 and len(rows[0].split()) == 3, "E_SLACK", where)
+    try:
+        values = tuple(map(float, rows[0].split()))
+        require(all(isfinite(x) and binary32(x) == x for x in values), "E_SLACK", where)
+        # OpenSTA 2.0.17 converts each time separately, with a float ns scale.
+        for value, field in zip(values, reported, strict=True):
+            rendered = format(binary32(value / binary32(1e-9)), ".6f")
+            require(field == rendered, "E_SLACK", f"{where}: expected {rendered}, got {field}")
+    except (ValueError, OverflowError) as exc:
+        raise ValueError(f"E_SLACK: {where}: inconsistent path times") from exc
+    arrival, required, slack = values
+    delta = required - arrival if mode == "max" else arrival - required
+    require(abs(slack - delta) <= 2e-15 and status == ("VIOLATED" if slack < 0 else "MET")
+            and (fs(reported[2]) < 0) == (slack < 0), "E_SLACK", where)
+
+
 def observation(text, chain, i, start, end, mode, clocks):
     where = f"{chain['key']} stage {i+1} {mode}"
     require(text.startswith(f"OBSERVED {start} {end}\n") and
@@ -98,9 +122,7 @@ def observation(text, chain, i, start, end, mode, clocks):
                          for field in ("arrival", "required"))
     require(len(arrival) == len(required) == 2 and fs(arrival[0]) == -fs(arrival[1])
             and required[0] == required[1], "E_SLACK", where)
-    delta = fs(required[0])-fs(arrival[0])
-    require(abs(fs(slack)-(delta if mode == "max" else -delta)) <= 2
-            and status == ("VIOLATED" if fs(slack) < 0 else "MET"), "E_SLACK", where)
+    check_times(text, (arrival[0], required[0], slack), mode, status, where)
     return dict(launch_ns=edges[0][0], capture_ns=edges[1][0], interval_fs=interval,
                 slack_ns=slack, status=status)
 
