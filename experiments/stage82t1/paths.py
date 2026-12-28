@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 
 from extensions.ice40.ram import arcs, paths
+from .qualify import qualify
 
 EDGES = {"sample_clk": "posedge", "log_clk": "negedge"}
 SUFFIX = "$SB_IO_IN_$glb_clk"
@@ -191,6 +192,7 @@ def analyze(out: Path, periods: dict[str, int]):
     matched = verify(result, report, periods)
     coverage = enrich(result, packed, timing, async_pins)
     summary = result["summary"]
+    summary["components"] = qualify(result, periods)
     summary["raw_nextpnr_groups"] = summary.pop("by_kind")
     summary["raw_nextpnr_clocks"] = summary.pop("per_clock")
     summary["per_clock"] = {clk: summarize([p for p in result["paths"] if p["class"] == "internal"
