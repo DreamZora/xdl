@@ -1,0 +1,81 @@
+{
+  "normal": {
+    "accepted": 168,
+    "canceled": 19,
+    "delivered": 149,
+    "edges": {
+      "rx": 1039,
+      "tx": 1230
+    },
+    "events": 13052,
+    "masked_rx": 1,
+    "masked_tx": 3,
+    "outstanding": 0,
+    "resets": 8,
+    "staggered": 8,
+    "vectors": "34283cd7f99a7d3d8fc1c256f7a450e2fb832238e6ac50b551fe81df160e615a"
+  },
+  "probes": {
+    "both-1.jsonl": {
+      "events": 66,
+      "phantom_delivery": null,
+      "status": "passed",
+      "vectors": "dc900829b65186bab11eb9fdd6bda358c8306cf1aa04c1e472916b002596a6c1"
+    },
+    "both-2.jsonl": {
+      "events": 96,
+      "phantom_delivery": null,
+      "status": "passed",
+      "vectors": "a558e710a492f723d0fb0b38ad29a17fa9e66a3b98128acb814e3178a73c8d61"
+    },
+    "rx-1.jsonl": {
+      "code": "E_UNPAIRED",
+      "event": 34,
+      "events": 66,
+      "phantom_delivery": 44,
+      "status": "failed",
+      "vectors": "e5148aa055dc6af65742e7de1eced5ba629c4a586675a374bd6980fd74277fed"
+    },
+    "rx-2.jsonl": {
+      "code": "E_UNPAIRED",
+      "event": 64,
+      "events": 96,
+      "phantom_delivery": null,
+      "status": "failed",
+      "vectors": "315e0a4382535797993844f9d96636fb7e9dbba3649e433118949054e7c134ba"
+    },
+    "tx-1.jsonl": {
+      "code": "E_UNPAIRED",
+      "event": 34,
+      "events": 66,
+      "phantom_delivery": 44,
+      "status": "failed",
+      "vectors": "a07077f72738a5aa25f9e29af1c97cdb5308abd770a83ca0fdb176cdabfcbe08"
+    },
+    "tx-2.jsonl": {
+      "code": "E_UNPAIRED",
+      "event": 64,
+      "events": 96,
+      "phantom_delivery": null,
+      "status": "failed",
+      "vectors": "9768be51a77999bc3da7f956b8c441a5cab4483d68bd821adc4c37d9af3a0f10"
+    }
+  },
+  "views": {
+    "fast_1p32V_m40C": {
+      "contract": "da5f5193f844083d4240446bca6a0cf0135f90b57bcf5cbf50df2e99ccbc0c9c",
+      "netlist": "c154088714d79f4d646749202548ba3e84b6ab409fa31b937b53cf8929600dfd",
+      "vectors": "34283cd7f99a7d3d8fc1c256f7a450e2fb832238e6ac50b551fe81df160e615a"
+    },
+    "slow_1p08V_125C": {
+      "contract": "da5f5193f844083d4240446bca6a0cf0135f90b57bcf5cbf50df2e99ccbc0c9c",
+      "netlist": "c154088714d79f4d646749202548ba3e84b6ab409fa31b937b53cf8929600dfd",
+      "vectors": "34283cd7f99a7d3d8fc1c256f7a450e2fb832238e6ac50b551fe81df160e615a"
+    },
+    "typ_1p20V_25C": {
+      "contract": "da5f5193f844083d4240446bca6a0cf0135f90b57bcf5cbf50df2e99ccbc0c9c",
+      "netlist": "c154088714d79f4d646749202548ba3e84b6ab409fa31b937b53cf8929600dfd",
+      "vectors": "34283cd7f99a7d3d8fc1c256f7a450e2fb832238e6ac50b551fe81df160e615a"
+    }
+  }
+}
