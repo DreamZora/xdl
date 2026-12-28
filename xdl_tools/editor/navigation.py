@@ -19,6 +19,30 @@ class Site:
         return line_range(self.row, lines[self.path][self.row], self.column, self.column + len(self.name))
 
 
+def instance_type(tokens, i):
+    """Read the source spelling after inst name[index]... =, never infer an index value."""
+    cursor = i + 1
+    rank = 0
+    while cursor < len(tokens) and tokens[cursor].name == "[":
+        rank += 1
+        cursor += 1
+        depth = 1
+        while depth and cursor < len(tokens):
+            name = tokens[cursor].name
+            cursor += 1
+            depth += (name == "[") - (name == "]")
+    if cursor + 1 >= len(tokens) or tokens[cursor].name != "=":
+        raise ValueError("unknown instance syntax")
+    cursor += 1
+    qualifier = None
+    if cursor + 1 < len(tokens) and tokens[cursor+1].name == ".":
+        if cursor + 2 >= len(tokens):
+            raise ValueError("incomplete qualified module name")
+        qualifier = tokens[cursor]
+        cursor += 2
+    return rank, qualifier, tokens[cursor]
+
+
 class Index:
     """Token positions supply ranges. Rust supplies declaring files and actual call edges."""
 
@@ -27,7 +51,6 @@ class Index:
         self.lines = {}
         self.tokens = {}
         self.files = {}
-        self.active = set()
         self.roles = {}
         self.targets = {}
         self.edges = {}
@@ -100,7 +123,6 @@ class Index:
 
             declaration = module(unit)
             locate(unit["at"], declaration.name, "module")
-            self.active.add(path)
             self.roles[declaration] = "module"
             self._unique(self.targets, declaration, declaration)
             aliases = {}
@@ -115,19 +137,19 @@ class Index:
                 self._unique(self.targets, site, site)
 
             for instance, edge in unit.get("instances", {}).items():
-                i = locate(edge["at"], instance, "inst")
+                base, generated, suffix = instance.partition("$gen$")
+                indices = suffix.split("$") if generated else []
+                i = locate(edge["at"], base, "inst")
+                rank, qualifier, callee = instance_type(tokens, i)
+                if rank != len(indices) or not all(idx.isascii() and idx.isdigit() for idx in indices):
+                    raise ValueError("instance indices differ from compiler binding")
                 child = definitions[edge["definition"]]
                 target = module(child)
-                if tokens[i+1].name != "=":
-                    raise ValueError("unknown instance syntax")
-                start = i+2
-                if tokens[start+1].name == ".":
-                    qualifier = tokens[start]
+                if qualifier:
                     self._unique(self.targets, qualifier, aliases[qualifier.name])
-                    start += 2
-                if tokens[start].name != target.name:
+                if callee.name != target.name:
                     raise ValueError("module spelling differs from compiler binding")
-                self._unique(self.targets, tokens[start], target)
+                self._unique(self.targets, callee, target)
                 # Preserve the instance identity across specialization names changing.
                 key = (root, path, tuple(sorted(unit["parameters"].items())), instance)
                 value = (target.path, child["parameters"], edge["inputs"], edge["outputs"],

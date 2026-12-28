@@ -4,7 +4,7 @@ from dataclasses import replace
 import re
 
 from ..project import digest, resolve
-from .navigation import Index
+from .navigation import Index, instance_type
 from .syntax import IDENT, symbols
 from .text import path_of
 
@@ -62,6 +62,26 @@ def _guard_project(server, index, paths):
             raise ValueError(f"E_LOCK: conflicting overlay for {path}")
 
 
+def _guard_unchecked(index, target, name):
+    # A checked module may contain an unchecked branch or a zero-trip
+    # loop. Do not leave matching references there after a preview.
+    module = index.roles[target] == "module"
+    sources = index.files if module else (target.path,)
+    for source in sources:
+        if index.files[source]["kind"] != "module":
+            continue
+        tokens = index.tokens[source]
+        in_body = False
+        for i, word in enumerate(tokens):
+            in_body |= word.name == "{"
+            if not in_body or word.name != "inst":
+                continue
+            _, qualifier, callee = instance_type(tokens, i+1)
+            potential = callee if module else qualifier
+            if potential and potential.name == name and potential not in index.targets:
+                raise ValueError(f"unchecked potential reference in {source}")
+
+
 def _prepare(server, path, params):
     if not server.versioned:
         raise ValueError("rename requires workspaceEdit.documentChanges")
@@ -69,18 +89,10 @@ def _prepare(server, path, params):
     site, target = index.find(path, params["position"])
     if not target or index.roles[target] == "import":
         raise ValueError("select an elaborated module or an explicit logical import alias")
-    if index.roles[target] == "module":
-        if target.path in index.roots:
-            raise ValueError("cannot rename the top of a compilation group")
-        # Rust skips unused bodies. Even a potential call there prevents a
-        # complete rename, so decline instead of guessing its meaning.
-        for source in index.files.keys() - index.active:
-            if index.files[source]["kind"] != "module":
-                continue
-            words = [s.name for s in index.tokens[source]]
-            for i, word in enumerate(words):
-                if word == "inst" and target.name in words[i+3:i+6]:
-                    raise ValueError(f"unchecked potential reference in {source}")
+    module = index.roles[target] == "module"
+    if module and target.path in index.roots:
+        raise ValueError("cannot rename the top of a compilation group")
+    _guard_unchecked(index, target, target.name)
     paths = {s.path for s in index.uses(target)}
     snapshot = _snapshot(server, index)
     _guard_project(server, index, paths)
@@ -96,6 +108,7 @@ def _prepare(server, path, params):
 def _preview(server, before, target, name, limit):
     if not isinstance(name, str) or not re.fullmatch(IDENT, name) or name == target.name:
         raise ValueError("expected a different identifier")
+    _guard_unchecked(before, target, name)
     by_file = defaultdict(list)
     for site in before.uses(target):
         by_file[site.path].append(site)
