@@ -8,7 +8,6 @@ HERE = Path(__file__).resolve().parent
 WIDTHS = (1, 3, 63, 64, 65, 127, 128, 129)
 FROZEN = "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007"
 OLD = "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
-PORTS = ("clk", "rst", "data", "mask")
 
 
 def require(ok, detail):
