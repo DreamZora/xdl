@@ -10,7 +10,8 @@ module CreditDelta(
         let delta = cat(zero, returned) -% cat(zero, used)
         let negative = bit_at(balance, 8)
         let excess = negative ^ bit_at(balance, 7)
-        let update = excess ? (negative ? 128 : 127) : slice(balance, 7, 0)
+        let bound: uint[8] = negative ? 128 : 127
+        let update = excess ? bound : slice(balance, 7, 0)
         let sent = cat(bit_at(update, 7), update)
 
         next active = active ? (!ready_out | excess) : valid_in
