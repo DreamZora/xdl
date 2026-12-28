@@ -1,0 +1,85 @@
+{
+  "compiler": "9078f48ce924d5e114022fc49b3306da47f8672c94588b3d9a9b95bd9ecd2d92",
+  "contract": "32ef8b46eb7eebd842352b615ba430f9dfb65a6aeeae5a7a543427a121734141",
+  "files": {
+    "adapter.py": "9ad98bba1624d10b80c20d7e0a745ebedc49351829bec96da63901c382a25fb0",
+    "build.py": "a0a85e243d2c62c137825aabd4d7ef81ed98382575bdbef2851a818705879227",
+    "engine/__init__.py": "f057ec32edac43b513ad114322b513ff4c54f88383639a27b9b88895cff08478",
+    "engine/driver.py": "6c32ac3d4ab4b558a6d8abbd86fa77e2d8955322d1514a9a3d6767b3d7b65517",
+    "engine/timing.py": "8992a72c89dcba1854086214b85d7e2619d67c73e14ed728663bacacce9fbc23",
+    "map_product.py": "b6454a18e6984b2d46c1ab8b7365305089d6f92a37a97b130d8ec89c9ed35ae0",
+    "nextpnr/__init__.py": "cb9fff5acb23156f83e70d1fd780805f2c393cc1f63b6ac3b443e618a7bf9a6d",
+    "nextpnr/build.py": "7587110f2ab04a86063a439a673fc39153a8065f408563b0f89ea7181b003184",
+    "nextpnr/library.py": "6da283e12996bf5343bdda0d4186555a1d7e86950d46bd0bfedccab146628eaf",
+    "nextpnr/up5k.patch": "19a2b0f012707d6e168cbd605b7200d155a51f422c84089ab1d0d04bded3e26d",
+    "package.toml": "a749ce34186bd116b9892d8c763bd3cc0b0091513b57794b5363dc66eb173dec",
+    "policy.toml": "15fa82f6eb0a085fc55fe7eba1df1f244b232cb93e308fa3ec70c3b4cbd84f59",
+    "up5k.toml": "7da688ddd9634c892b3d044a07b1ad216f3e45a9b19a854fd64bf32ef3ca9cf4"
+  },
+  "mapped": {
+    "smul-hard": {
+      "backend": "rtlil",
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_MAC16": 1
+      },
+      "netlist": "72aa06dba72630752b14a32f9c3accee01e57022baf8f7a9d61d9f995c28c06e"
+    },
+    "smul-logic": {
+      "backend": "gates",
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_LUT4": 147
+      },
+      "netlist": "6905b008f4bdb10e4bf15110d43a25a64192f733418a3e32a2c2d582676f5cbc"
+    },
+    "umul-hard": {
+      "backend": "rtlil",
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_MAC16": 1
+      },
+      "netlist": "6c31b31bc7fba6147aec1c6f72b4725ac20414cc45398d49dcabe144dd603300"
+    },
+    "umul-logic": {
+      "backend": "gates",
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_LUT4": 147
+      },
+      "netlist": "a54e962e1d1b37b5dd7af05aec5116e71a1e01b369586549d0a130ed029c7b45"
+    }
+  },
+  "routes": {
+    "smul/auto-1": "8b0d5768e49bb62eb2d7aeb9cf4b7c14c6b7770750b394d63da61a9cc4984cc7",
+    "smul/auto-19": "b2256b8e18bed37e6339ca7e63d481e7764dd1f8eb470e82f22745954c11f18f",
+    "smul/auto-41": "a3c7d6a512eb4935df7b27c5588a3924d0aa8a7bbfa2d62c3dd48f11e8cab43d",
+    "smul/auto-7": "883b7aa3fb90add1732e66726a569ed74f205cfc81eaec61fc75c86b624824cb",
+    "smul/auto-83": "26a0054f670f50a7f9e8bf773d4bc57c8db924ecc19658d2bc1c6b0488009893",
+    "smul/cluster-1": "1a185d92d35bf44cc53d62cbc58578e772747c6ec232daf30593161de1e6da22",
+    "smul/cluster-19": "db8a75691ca6db3cd5bdd6989de03eefabc558adb40f994029ee4551a1b1f067",
+    "smul/cluster-41": "8146d75d4c7997e174b7149c45881f754624d66d8e6d1f5b42f087ebe09de504",
+    "smul/cluster-7": "28bf40aa7fee185a2de7d559d67da53f6d021b2504296dc661f8f3e178c88f09",
+    "smul/cluster-83": "1163339656d5ed59e1ded72fa0e79e76d25a83d2a709c3993c95537b19926fc4",
+    "smul/dual-1": "0fd3374690145c1de54a2cc92f79a85b2ae96552d1596866b4287af0af949224",
+    "smul/dual-19": "bbecd030939417a24568f614098cd40302d25880687986194d03aee3fa644766",
+    "smul/dual-41": "724085d62bb1d90b01361ea25847ae9deddd5aed1128bd2c35c5650f0b6b8257",
+    "smul/dual-7": "7de598fdd09b8369045519ea53ba3b8a6ec1f6cfca4a3de6ecde21decef379fa",
+    "smul/dual-83": "ca87148417c648f65c84a4d9b64212a3e28bb7aff891f41a3de1c972f788d119",
+    "umul/auto-1": "e39d90a9eeb79daaccea5075b16436126b86bd7c1d66ab5eeb783226f12530dc",
+    "umul/auto-19": "bea75a49acdf24d2335ec3df884d74ec05ce53b391288b97b9c2031f9953f298",
+    "umul/auto-41": "44d1fc5aeb78f36a2771e8cba47d0ec87d550b9ad0456701b1ac1906aeb95e42",
+    "umul/auto-7": "4b816aa62e9e6734c4e4056375f61cfe58ab362a304dd17fdab7366f497cfdb9",
+    "umul/auto-83": "5a953d5389985b1bf65e2e31518083e5e77ddf26f0758b2426d3711ccf2e7f9c",
+    "umul/cluster-1": "752cc4dcc96ffdbac49498fe9174c986a04c1d435de98e44365ebd6ae8b39cc0",
+    "umul/cluster-19": "4166ce5bb37f4d0a0e91cc05b265626d519044840802dec8b5989b02b1bccf5e",
+    "umul/cluster-41": "c99f622a9f3fb86379548412e4eccab523030bc4d098530aa06469fc4807db10",
+    "umul/cluster-7": "9f09619bbd88002755cb485cbf630cb8f1918d3ddb0f0c9fc1356560da8f3c20",
+    "umul/cluster-83": "9299ea2792125c69cb44ea70e05265f3474349f255e79aaa3202a42dafd8b9c8",
+    "umul/dual-1": "56fa742cd8d0bb5fa7c3d24ef415d366b48afa4f5267d71d8fceafb0fdf1d6bc",
+    "umul/dual-19": "d69fcfa9bab81e4dd63b1e3710c2b440e7a6269e2fd42b0eb57b981c5766b81e",
+    "umul/dual-41": "7098fff360e422c52f94bb4a36fb83d9f372a109fc10e61d5395a2d86b0c06f0",
+    "umul/dual-7": "ab562ce7c12dfc7e474f0a1f0bdb6d88324666319e16f4ca648e54f5652596aa",
+    "umul/dual-83": "5951e06f5630e616ab6fc3c46981dbd7ced6ecc1707c039c7de41b64981b641e"
+  }
+}
