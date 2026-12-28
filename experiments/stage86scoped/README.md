@@ -7,3 +7,17 @@
 ## 追加反例
 
 原宽图在换叶之前有一次故障，可能提前释放缓存。追加两个无错误序列。先删除故障与撤销，保持其余输入不变。再把叶定义参数化，用同一份叶源码，改变父级的实参，然后切回。所有数据、端口与组合依赖保持不变。两组各自从空进程开始，仍测五档、三顺序和同一峰值线。另在接连两次系统修改序列中检查故障后的第一笔有效编辑会不会失去复用。前一项结果不覆盖这两种情况。
+
+## 复测
+
+沿用[首版环境](../stage86reuse/README.md#从仓库根复测)。不带参数的两项功能核验只读取归档。新测量的入口如下，目录均应不存在。
+
+```sh
+rc=target/p83build/one/dist/kit/xdl
+python3 -m experiments.stage86scoped.build target/scoped
+python3 -m experiments.stage86scoped.check --compiler "$rc" --work target/scoped --out target/scoped-check
+python3 -m experiments.stage86scoped.continuous --compiler "$rc" \
+  --trial target/scoped/target/x86_64-unknown-linux-gnu/release/xdl --out target/scoped-more.json.gz
+python3 -m experiments.stage86scoped --compiler "$rc" --work target/scoped --out target/scoped-pairs
+python3 -m experiments.stage86scoped --check target/scoped-pairs
+```

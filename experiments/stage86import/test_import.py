@@ -1,0 +1,30 @@
+"""Protect exact coverage, provenance and the measured cache boundaries."""
+import gzip
+import json
+import unittest
+
+from . import HERE
+from .check import verify
+
+
+class Import(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads(gzip.decompress((HERE/"checks.json.gz").read_bytes()))
+
+    def test_complete(self):
+        result = verify(self.data)
+        self.assertEqual(sum(map(len, result.values())), 15)
+        self.assertFalse(any(row["risk"] for group in result.values() for row in group.values()))
+
+    def test_no_skipped_parent(self):
+        self.data["counts"]["imported"]["r6c"]["again_leaf"]["markers"].pop()
+        with self.assertRaises(ValueError):
+            verify(self.data)
+
+    def test_no_missing_peak_or_recovery(self):
+        self.data["continuous"]["cases"]["parameter/512"]["runs"].pop()
+        with self.assertRaisesRegex(ValueError, "incomplete runs"):
+            verify(self.data)
+        self.data["edges"]["history"].pop()
+        with self.assertRaisesRegex(ValueError, "diagnostic"):
+            verify(self.data)

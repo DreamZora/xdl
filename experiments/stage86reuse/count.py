@@ -49,11 +49,12 @@ def compile_probe(root, trial, patch=PATCH):
     return root/"target/debug/xdl"
 
 
-def record(binary, folder, design):
+def record(binary, folder, design, repeat=False):
     populate(folder, design)
     rows = {}
     with launch(binary, folder) as proc:
-        for step in ("initial", *STEPS):
+        steps = ["initial", *STEPS] + (list(STEPS) if repeat else [])
+        for i, step in enumerate(steps):
             save(folder, design, step)
             raw = exchange(proc, design.payloads[step])
             design.validate(raw, step, "hot")
@@ -65,7 +66,8 @@ def record(binary, folder, design):
                     markers.append(line.decode().strip())
             finally:
                 signal.alarm(0)
-            rows[step] = dict(response=sha(raw), markers=markers)
+            key = "again_" + step if i > len(STEPS) else step
+            rows[key] = dict(response=sha(raw), markers=markers)
         finish(proc, True)
     return rows
 

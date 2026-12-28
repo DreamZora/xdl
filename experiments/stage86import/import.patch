@@ -1,0 +1,54 @@
+diff --git a/src/project.rs b/src/project.rs
+index c9847f15..34bedf89 100644
+--- a/src/project.rs
++++ b/src/project.rs
+@@ -53,0 +54,2 @@ pub struct Project {
++    // Only the session keeps summaries. Older snapshots can outlive it.
++    cones: BTreeMap<String, connections::Summary>,
+@@ -427,0 +430 @@ impl Project {
++            prior: &mut self.cones,
+@@ -437,0 +441 @@ impl Project {
++        walk.import_cones();
+@@ -477,0 +482 @@ impl Project {
++        self.cones = walk.cones;
+@@ -501,0 +507 @@ struct Walk<'a> {
++    prior: &'a mut BTreeMap<String, connections::Summary>,
+@@ -512,0 +519,25 @@ impl Walk<'_> {
++    // Transfer once, before the first new graph. A source can be unchanged
++    // while the requested specialization is different. Keep only complete
++    // imported subtrees, in postorder, so nested cycle routes always exist.
++    fn import_cones(&mut self) {
++        if self.prior.is_empty() {
++            return;
++        }
++        let mut prior = std::mem::take(self.prior);
++        let Some(old) = self.old else { return };
++        for name in &self.next.order {
++            if let Some(summary) = prior.remove(name) {
++                let def = &self.next.definitions[name];
++                if Arc::ptr_eq(def, &old.definitions[name])
++                    && def
++                        .design
++                        .instances
++                        .iter()
++                        .all(|call| self.cones.contains_key(&call.definition))
++                {
++                    self.cones.insert(name.clone(), summary);
++                }
++            }
++        }
++    }
++
+@@ -721,0 +753 @@ impl Walk<'_> {
++            self.import_cones();
+diff --git a/src/project/connections.rs b/src/project/connections.rs
+index d8a0e544..c12778c8 100644
+--- a/src/project/connections.rs
++++ b/src/project/connections.rs
+@@ -26,0 +27 @@ pub(super) fn has_forward(d: &Design) -> bool {
++#[derive(Debug)]
+@@ -34 +35 @@ struct Pin {
+-#[derive(Default)]
++#[derive(Debug, Default)]
+@@ -39,0 +41 @@ struct Cone {
++#[derive(Debug)]
