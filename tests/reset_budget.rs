@@ -143,3 +143,73 @@ fn propagate_through_aliases_and_recount_shared_children_after_edits() {
         assert!(edited.rebuilt.is_empty() && edited.timing_rebound);
     }
 }
+
+#[test]
+fn oversized_loads_fail_at_the_budget_without_hiding_other_pins() {
+    let width = 1usize << (usize::BITS - 1);
+    let src = format!(
+        "module Huge(in clk: clock, in rst: reset, in slow: clock,
+        in other: reset, out alive: bit @core, out visible: bit @aux) {{
+        domain core = rising(clk) reset sync high(rst)
+        domain aux = rising(slow) reset sync low(other)
+        sync core {{
+            reg a: uint[{width}] = 0
+            reg b: uint[{width}] = 0
+            next a = a
+            next b = b
+            drive alive = 1
+        }}
+        sync aux {{
+            reg bit0: bit = 0
+            next bit0 = !bit0
+            drive visible = bit0
+        }}
+    }}"
+    );
+    let error = report(&src, &board("Huge", RESET)).unwrap_err();
+    assert_eq!(
+        (error.code, error.source.as_deref(), error.at.line),
+        ("E_LIMIT", Some("board"), 2)
+    );
+    assert!(error.message.contains("Huge.rst"));
+    let other =
+        "timing for Huge { clock slow=15ns reset other relative rising(slow) min 0ns max 2ns }";
+    assert_eq!(
+        report(&src, other).unwrap()["io_budgets"][0]["register_bits"],
+        1
+    );
+}
+
+#[test]
+fn repeated_children_cannot_wrap_the_parent_load_count() {
+    let width = 1usize << (usize::BITS - 1);
+    let child = format!(
+        "module Wide(in clk: clock, in rst: reset, out q: bit) {{
+        sync rising(clk) reset high(rst) {{
+            reg held: uint[{width}] = 0
+            next held = held
+            drive q = 1
+        }}
+    }}"
+    );
+    let src = "module Double(in clk: clock, in rst: reset, out q: bit) {
+        sync rising(clk) reset high(rst) {
+            inst lhs = Wide(clk = clk, rst = rst)
+            inst rhs = Wide(clk = clk, rst = rst)
+            drive q = lhs.q & rhs.q
+        }
+    }";
+    let files = BTreeMap::from([("top".into(), src.into()), ("wide".into(), child)]);
+    let mut project = Project::default();
+    let error = project
+        .build_with_timing(
+            &files,
+            "top",
+            &Default::default(),
+            &[("load.xdlt", &board("Double", RESET))],
+        )
+        .unwrap_err();
+    assert_eq!(error.code, "E_LIMIT");
+    assert_eq!(error.source.as_deref(), Some("load.xdlt"));
+    assert!(error.message.contains("Double.rst"));
+}

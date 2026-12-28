@@ -65,10 +65,28 @@ pub(super) fn resolve(
     })
 }
 
-#[derive(Default, Copy, Clone)]
+// None marks an overflow local to this pin. Keep propagating other pins:
+// only top-level ports with an actual budget require representable totals.
+#[derive(Copy, Clone)]
 struct Loads {
-    bits: usize,
-    memories: usize,
+    bits: Option<usize>,
+    memories: Option<usize>,
+}
+
+impl Default for Loads {
+    fn default() -> Self {
+        Self {
+            bits: Some(0),
+            memories: Some(0),
+        }
+    }
+}
+
+impl Loads {
+    fn add(&mut self, other: Self) {
+        self.bits = self.bits.and_then(|n| n.checked_add(other.bits?));
+        self.memories = self.memories.and_then(|n| n.checked_add(other.memories?));
+    }
 }
 
 type Counts<'a> = BTreeMap<&'a str, Loads>;
@@ -79,27 +97,31 @@ fn count<'a>(design: &'a Design, children: &BTreeMap<&str, Counts<'a>>) -> Count
     let mut counts = Counts::new();
     for signal in &design.signals {
         let bits = match signal.role {
-            Role::Reg { reset: Some(_), .. } => signal.ty.width(),
-            Role::SyncLevel { .. } => 2 * signal.ty.width(),
+            Role::Reg { reset: Some(_), .. } => Some(signal.ty.width()),
+            Role::SyncLevel { .. } => signal.ty.width().checked_mul(2),
             _ => continue,
         };
         let domain = &design.domains[signal.domain.as_ref().expect("state domain")];
         if let Some(pin) = &domain.reset {
-            counts.entry(pin).or_default().bits += bits;
+            counts.entry(pin).or_default().add(Loads {
+                bits,
+                ..Loads::default()
+            });
         }
     }
     for memory in &design.memories {
         if memory.clocked() {
             if let Some(pin) = &design.domains[&memory.domain].reset {
-                counts.entry(pin).or_default().memories += 1;
+                counts.entry(pin).or_default().add(Loads {
+                    memories: Some(1),
+                    ..Loads::default()
+                });
             }
         }
     }
     for call in &design.instances {
         for (&pin, loads) in &children[call.definition.as_str()] {
-            let root = counts.entry(&call.controls[pin]).or_default();
-            root.bits += loads.bits;
-            root.memories += loads.memories;
+            counts.entry(&call.controls[pin]).or_default().add(*loads);
         }
     }
     counts
@@ -138,8 +160,24 @@ pub(super) fn check_loads(ir: &mut TimingIr, top: &Design, build: Option<&Build>
                 &origin.file,
             ));
         };
-        load.register_bits = counts.bits;
-        load.clocked_memories = counts.memories;
+        let Some((bits, memories)) = counts.bits.zip(counts.memories) else {
+            let origin = &budget.sources[0];
+            return Err(in_file(
+                Error::new(
+                    origin.at,
+                    "E_LIMIT",
+                    format!(
+                        "{}.{}: reset load count exceeds {}",
+                        top.module,
+                        pin,
+                        usize::MAX
+                    ),
+                ),
+                &origin.file,
+            ));
+        };
+        load.register_bits = bits;
+        load.clocked_memories = memories;
     }
     Ok(())
 }
