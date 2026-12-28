@@ -174,3 +174,31 @@ fn named_values_cross_fn_scope_without_picking_up_outer_inputs() {
     reject(&src.replace("A.Busy", "B.Busy"), "E_TYPE");
     reject(&src.replace("-> A", "-> B"), "E_TYPE");
 }
+#[cfg(feature = "experimental-generate")]
+#[test]
+fn generated_values_cannot_lose_their_named_type() {
+    let source = "module T[W:pos=4](in a:uint[W],out q:P){
+        const N=W
+        struct P { bits_in:uint[N] }
+        for i in 2 { let part[i]=P(bits_in=a) }
+        drive q=part[1]
+    }";
+    let d = compile("t", source, &Default::default()).unwrap();
+    assert_eq!(
+        xdl::dump(&d)["signals"]["q"]["layout"]["fields"][0]["width"],
+        4
+    );
+    reject(&source.replace("out q:P", "out q:uint[W]"), "E_TYPE");
+    reject(&source.replace("in a:uint[W]", "in a:uint[N]"), "E_NAME");
+    let err = compile(
+        "t",
+        &source.replace("part[1]", "part[2]"),
+        &Default::default(),
+    )
+    .unwrap_err();
+    assert!(err.message.contains("part[2]"), "{err:?}");
+    let bad = "module M(in c:clock,in rst:bit,out y:uint[1]){
+        enum Mode{A,B} sync rising(c) reset high(rst){reg r:uint[1]=Mode.B next r=r drive y=r}
+    }";
+    reject(bad, "E_TYPE");
+}

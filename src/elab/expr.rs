@@ -43,6 +43,18 @@ impl Builder {
             ExprKind::Number(raw) => raw
                 .parse()
                 .map_err(|_| Error::new(at, "E_CONST", "invalid number")),
+            #[cfg(feature = "experimental-data")]
+            ExprKind::Ref(name)
+                if name
+                    .split_once('.')
+                    .is_some_and(|(kind, _)| self.types.contains_key(kind)) =>
+            {
+                Err(Error::new(
+                    at,
+                    "E_TYPE",
+                    format!("{name} is a named variant, use the enum type for this destination"),
+                ))
+            }
             ExprKind::Ref(name) => self.constants.get(name).cloned().ok_or_else(|| {
                 if self.index.contains_key(name) {
                     Error::new(

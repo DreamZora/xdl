@@ -144,7 +144,19 @@ impl Builder {
         if let Some(value) = self.data_reference(&name, at)? {
             return Ok(value);
         }
-        self.reference(&name, at).map(expr::Value::Hardware)
+        self.reference(&name, at)
+            .map(expr::Value::Hardware)
+            .map_err(|mut e| {
+                if let Some((base, tail)) = name.split_once("$gen$") {
+                    let (coords, field) = tail
+                        .split_once('.')
+                        .map_or((tail, ""), |(c, _)| (c, &tail[c.len()..]));
+                    let coords = coords.replace('$', "][");
+                    e.message
+                        .push_str(&format!(" (source {base}[{coords}]{field})"));
+                }
+                e
+            })
     }
 }
 
