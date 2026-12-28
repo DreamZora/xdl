@@ -14,7 +14,16 @@ REPLACEMENTS = {
 
 
 def prepare(base, destination):
-    """Read a complete, matching baseline before creating a fresh library root."""
+    """Build the current single-root trial, including both exporting catalogs."""
+    return _prepare(base, destination, include_native=True)
+
+
+def prepare_snapshot(base, destination):
+    """Recreate the historical std-only fix for replay of the archived trials."""
+    return _prepare(base, destination, include_native=False)
+
+
+def _prepare(base, destination, *, include_native):
     data = {}
     for name, expected in BASE.items():
         data[name] = (base / name).read_bytes()
@@ -27,9 +36,13 @@ def prepare(base, destination):
         data[key] = data[key].replace(b"    drive ",
                                       b"    inst check = XIndexValid[N = N](index = index)\n"
                                       b"    drive ", 1)
-    key = "std/coding.xdl"
-    require(data[key].count(b"}") == 1, key)
-    data[key] = data[key].replace(b"}", b'    private XIndexValid from "XIndexValid.xdl"\n}')
+    catalogs = {"std/coding.xdl": "XIndexValid.xdl"}
+    if include_native:
+        catalogs["native/coding.xdl"] = "../std/XIndexValid.xdl"
+    for key, source in catalogs.items():
+        require(data[key].count(b"}") == 1, key)
+        member = f'    private XIndexValid from "{source}"\n'.encode()
+        data[key] = data[key].replace(b"}", member + b"}")
     data["std/XIndexValid.xdl"] = (HERE / "XIndexValid.xdl").read_bytes()
     destination.mkdir()
     for name, content in data.items():

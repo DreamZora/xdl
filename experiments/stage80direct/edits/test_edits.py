@@ -8,7 +8,7 @@ from ...stage78lang.replay import digest, fingerprint
 from ...stage80fourth.__main__ import fault_message
 from ...stage80fourth.test_fourth import split
 from ...stage80select import HERE as ROUND1, unpack
-from .. import prepare
+from .. import prepare_snapshot
 from . import HERE, ORDER, STAGES
 
 
@@ -20,7 +20,7 @@ class DirectEdits(unittest.TestCase):
 
     def test_source_and_kit(self):
         with TemporaryDirectory() as tmp:
-            library = prepare(Path("stdlib"), Path(tmp)/"trial")
+            library = prepare_snapshot(Path("stdlib"), Path(tmp)/"trial")
         self.assertEqual(self.report["candidate"], fingerprint(library))
         self.assertEqual(self.report["task"], digest(HERE/"TASK.md"))
         kit = json.loads((ROUND1/"results.json").read_bytes())

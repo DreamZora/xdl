@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from ...stage78lang.replay import call, digest, fingerprint, require
 from ...stage80fourth.__main__ import software
 from ...stage80select.__main__ import hardware, identify, tools
-from .. import prepare
+from .. import prepare_snapshot
 from . import HERE, ORDER, STAGES
 
 
@@ -78,7 +78,7 @@ def main():
     report = dict(identity=identify(compiler, orc), task=digest(HERE/"TASK.md"), tools=tools(), cases={})
     with TemporaryDirectory() as tmp:
         library = Path(tmp)/"trial"
-        hashes = prepare(Path("stdlib"), library)
+        hashes = prepare_snapshot(Path("stdlib"), library)
         report["candidate"] = fingerprint(hashes)
         for stage, cases in STAGES.items():
             for name, style in ORDER:

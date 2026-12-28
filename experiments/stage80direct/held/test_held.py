@@ -10,7 +10,7 @@ import unittest
 
 from ...stage78lang.replay import fingerprint
 from ...stage80extend import FORMATS
-from .. import prepare, BASE
+from .. import prepare_snapshot, BASE
 from . import EDGES, HERE, MANIFEST, ORACLE, ROWS, compare, drafts, judge, measure
 from .__main__ import bench, follow_up, validate
 
@@ -27,7 +27,7 @@ class TestExposure(unittest.TestCase):
         cls.cost = load("cost")
         cls.sources = drafts()
         with TemporaryDirectory() as tmp:
-            cls.hashes = prepare(Path("stdlib"), Path(tmp)/"lib")
+            cls.hashes = prepare_snapshot(Path("stdlib"), Path(tmp)/"lib")
 
     def test_seal_and_binding(self):
         self.assertEqual(len(ROWS), 48)

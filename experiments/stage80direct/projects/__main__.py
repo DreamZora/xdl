@@ -15,7 +15,7 @@ from ...stage78lang.replay import digest, fingerprint, require
 from ...stage80second import cases
 from ...stage80second.__main__ import audit, prepare as install_rc2
 from ...stage80select.__main__ import identify, tools
-from .. import prepare
+from .. import prepare_snapshot
 from . import ARMS, PREVIOUS, graph
 
 
@@ -78,7 +78,7 @@ def main():
         require(report[key] == baseline[key], key)
     with TemporaryDirectory() as tmp:
         root = Path(tmp)/"candidate"
-        report["library"] = fingerprint(prepare(Path("stdlib"), root))
+        report["library"] = fingerprint(prepare_snapshot(Path("stdlib"), root))
 
         def execute(job):
             case, arm = job
