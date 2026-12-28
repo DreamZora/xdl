@@ -8,7 +8,7 @@
 
 [Yosys 的逻辑单元](https://github.com/YosysHQ/yosys/blob/v0.52/techlibs/ice40/cells_sim.v#L2172-L2188)在声明时把输出寄存器初始化为零。[输出脚](https://github.com/YosysHQ/yosys/blob/v0.52/techlibs/ice40/cells_sim.v#L75-L87)用 `always @*` 选择输出。初始化先完成时，输入保持为零可以不触发已经开始等待的过程。`-g2012` 生成的 VVP 每个逻辑单元有一个 `$init` 线程，六份电路各 207～258 个。`-g2005` 在这些电路上均为零个，初始化过程仍执行，首次零值能到达输出脚。
 
-[工具内置探针](../xdl_tools/iceio/pin.v)同时观察直接输入和 `ICESTORM_LC` 寄存输出，两个引脚模式均为 `011001`。1 ns 和 11 ns 内部寄存值都为 0，`-g2012` 下两脚均为 X，`-g2005` 下均为 0。21 ns 直接输入拉高，31 ns 寄存输出也拉高。61、71 ns 的直接输入 X、Z 均在两种模式原样输出。上游 Yosys 固定修订 [af1f8ac 的 SB_IO](https://github.com/YosysHQ/yosys/blob/af1f8ac0d64f77b60b09d7a601bcbd9be7da8296/techlibs/ice40/cells_sim.v#L75-L87)仍有相同选择过程。使用该文件实跑探针，两种模式分别与 0.52 一致，未将该修订纳入正式工具的模型清单。
+[现随 I/O 包交付的探针](../extensions/ice40/io/pin.v)同时观察直接输入和 `ICESTORM_LC` 寄存输出，两个引脚模式均为 `011001`。1 ns 和 11 ns 内部寄存值都为 0，`-g2012` 下两脚均为 X，`-g2005` 下均为 0。21 ns 直接输入拉高，31 ns 寄存输出也拉高。61、71 ns 的直接输入 X、Z 均在两种模式原样输出。上游 Yosys 固定修订 [af1f8ac 的 SB_IO](https://github.com/YosysHQ/yosys/blob/af1f8ac0d64f77b60b09d7a601bcbd9be7da8296/techlibs/ice40/cells_sim.v#L75-L87)仍有相同选择过程。使用该文件实跑探针，两种模式分别与 0.52 一致，未将该修订纳入正式工具的模型清单。
 
 ## 直接使用
 
