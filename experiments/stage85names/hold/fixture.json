@@ -1,0 +1,22 @@
+{
+  "top": "examples/round_robin/RoundRobinTx.xdl",
+  "libs": [
+    "examples/round_robin/Grant.xdl",
+    "examples/fifo2/next.xdl",
+    "examples/uart/UartTx.xdl"
+  ],
+  "owner": "Grant",
+  "original": "offer",
+  "reserved": "send",
+  "uses": {
+    "examples/round_robin/Grant.xdl": [[5, 9], [16, 15]],
+    "examples/round_robin/RoundRobinTx.xdl": [[17, 55], [22, 29]]
+  },
+  "sha256": {
+    "examples/round_robin/RoundRobinTx.xdl": "b097c1dfb33a2fbf2888f5a749723fdf5f7c02f194b57455a82fee87aa48bea5",
+    "examples/round_robin/Grant.xdl": "66b3e0aa8a48c5621787098f4d967173742acd76ddc157132841422674f65258",
+    "examples/fifo2/next.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+    "examples/uart/UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+  },
+  "error": "examples/round_robin/RoundRobinTx.xdl:17:55: E_NAME: expected an identifier, got send (reserved word) (end column 59)"
+}
