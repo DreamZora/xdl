@@ -11,6 +11,18 @@
 
 `artifacts` 里 host 表示有宿主产物，例如构建脚本或过程宏。target 表示有目标产物。两者可能同时出现。`sections` 是 LLD 输出中能归到这个输入的非空段数。零个可归属段不能排除泛型实例化、内联、代码生成或合并产生的贡献。该计数也不能用来划分二进制字节数或裁减需要复核的依赖。工具链里的同名库与项目直接使用的 crate 分开计数。
 
+## RC2 的独立复核
+
+以[两份构建回执](../experiments/stage83build/rc2/results.json)相同的修订和外包为输入，在新临时目录离线编译并取图。重建的静态程序与第一份解包程序逐字节相同。[RC2 物料表](../experiments/stage84bom/rc2.json)与两份回执、交叉报告、全部文件哈希及本地材料一致。这是在候选程序上完成的发布准备项，正式版尚未签收。
+
+| 对象 | SHA-256 |
+| --- | --- |
+| 静态程序 | `d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168` |
+| 规范化链接图 | `0f90bbe80771e2674e2195d8c904c998fa8d81699ae1e3e49e7bca88317334d8` |
+| 物料表 | `606086c7a6e3ea8a58ad9812879aa99b05412740dfe6080ee35a425ebcd35a4b` |
+
+两个候选的 124 个交付路径相同。变化的 8 份是程序、XMaskMerge、内外两份清单和 START、SUPPORT、CHANGES、LIBRARIES 四份说明。37 个第三方 Cargo 条目、13 份 Rust 运行库和 8 个系统输入的来源与身份均未变。94 份本地材料逐件摘要相同。链接图中 xdl 的非空输入段由 7,739 增至 7,778，serde_json 由 436 增至 441，libstd 由 1,181 增至 1,185。须按各自程序复核链接结果，即使依赖版本相同。
+
 ## RC1 参照
 
 [实际清单](../experiments/stage84bom/rc1.json)的 SHA-256 为 `2fb3b11315513cf6434904e2a0b7798b2bef7736bb52190d74b97514fff4ae27`。核对[原始交付记录](stage-77.md)的 124 个文件。首次试验在冻结源码副本取图，随后正式脚本在独立临时目录从 Git 归档取图。两次静态程序均与原包相同，规范化链接图摘要均为 `743db8ddb995185ab10817d6f9950eaabcb0c218c5cbae8360666f358210e195`。
@@ -25,6 +37,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage84bom -t .
+python3 -m experiments.stage84bom.review experiments/stage84bom/rc2.json experiments/stage83build/rc2
 python3 -m experiments.stage84bom.review experiments/stage84bom/rc1.json experiments/stage77/rc1
 ```
 
@@ -32,6 +45,15 @@ python3 -m experiments.stage84bom.review experiments/stage84bom/rc1.json experim
 
 ```sh
 set -eu
+out=$(mktemp -d)/rc2
+python3 -m experiments.stage84bom \
+  --dist target/p83build/one/dist \
+  --revision 4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11 \
+  --archive-sha256 ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641 \
+  --out "$out" --compare experiments/stage84bom/rc2.json
+python3 -m experiments.stage84bom.review experiments/stage84bom/rc2.json \
+  experiments/stage83build/rc2 --materials "$out/materials"
+
 out=$(mktemp -d)/rc1
 python3 -m experiments.stage84bom \
   --dist target/deliver/rc/dist \
@@ -44,6 +66,6 @@ python3 -m experiments.stage84bom.review experiments/stage84bom/rc1.json \
 
 ## 公开分发前需另行确认
 
-- 项目整体许可及其对程序、标准库、说明、示例与扩展的适用范围。RC1 根目录及 Cargo 清单没有给出整体许可。仓库其他目录的上游许可证只在相应范围内单列。
+- 项目整体许可及其对程序、标准库、说明、示例与扩展的适用范围。两个候选的源码根目录及 Cargo 清单均没有给出整体许可。仓库其他目录的上游许可证只在相应范围内单列。
 - 结合实际分发形式逐项复核第三方声明、告知材料、源码来源、静态运行库和重新链接等安排。此次只保留审查输入，未替项目选择许可或裁定所需条款，也没有把这些材料加入候选包。
 - 若决定将其他工具、器件数据或验证样例随包提供，要重新确认其来源、版本及分发范围。新增材料后外包摘要会变化，须按实际发布修订再验。项目发布决定仍需单独确认。
