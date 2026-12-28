@@ -1,0 +1,61 @@
+"""Rebuild simulation programs in an isolated directory from checked HX artifacts."""
+import json
+from shutil import copyfile
+
+from ..stage33b.__main__ import digest, run
+from ..stage33b.audit import coverage
+from ..stage39b import flow
+from ..stage39b.shared import require
+from ..stage42ecp.boundary import targeted
+from . import hash_text, vectors
+
+
+def compare(trace, expected, label):
+    if trace == expected:
+        return hash_text(trace)
+    for a, b in zip(trace.splitlines(), expected.splitlines(), strict=True):
+        require(a == b, f"{label} received {a} instead of {b}")
+    raise ValueError(f"{label}: trailing bytes")
+
+
+def execute(work, sub, depth, variant, compiler, model, row):
+    sub.mkdir()
+    fmt = variant.split("_")[-1]
+    source = "ram."+fmt
+    for path, checksum in row["sha256"].items():
+        require(digest(work / path) == checksum, f"{path} changed before replay")
+        copyfile(work / path, sub / path)
+    for path in ("socket.sv", "chip.v", "routed.v", "mapped.v", "internal.sv"):
+        copyfile(work / path, sub / path)
+    if fmt == "il":
+        run(sub, "yosys", "-qp", "read_rtlil ram.il; hierarchy -top Ram; check -assert; write_verilog -noattr il.v")
+    require(digest(sub/source) == row["sha256"][source], "source mismatch")
+    cells = json.loads((work / "mapped.json").read_bytes())["modules"]["Ram"]["cells"]
+    require(coverage(cells, model.read_text()) == row["mapped"], "unexpected model coverage")
+    inputs, expected, checks = vectors(depth)
+    (sub/"stimulus.txt").write_text(inputs)
+    (sub/"checks.jsonl").write_text(checks)
+    n = len(inputs.splitlines())
+    cmd = [compiler, "Ram.xdl", "--image", "DATA=data.hex", "--sim", "checks.jsonl", "--batch-size", "67"]
+    log = run(sub, *cmd)
+    lines = log.splitlines()
+    require(len(lines) == n+1 and json.loads(lines[-1]) ==
+            dict(samples=n, checked=n, engine="interpreter", status="ok"), "incomplete simulation")
+    for i, (given, want) in enumerate(zip(lines[:-1], checks.splitlines(), strict=True), 1):
+        req = json.loads(want)
+        require(json.loads(given) == dict(sample=i, after=req["expect"], before=req.get("before")),
+                f"bad XDL sample {i}")
+    blocks = row["mapped"]["SB_RAM40_4K"]
+    active = dict(row["physical"], SB_RAM40_4K=blocks)
+    require(active["ICESTORM_RAM"] == blocks == depth//256, "RAM count")
+    records = {}
+    for label, counts in [(fmt, {}), ("mapped", row["mapped"]), ("internal", active),
+                          ("chip", {"SB_RAM40_4K": blocks})]:
+        records[label] = compare(flow.simulate(sub, label, model, counts), expected, label)
+    # Keep the unmodified SB_IO model and check every non-initial bit.
+    initial = flow.initial_output(sub, model, active)
+    probe, response = targeted()
+    return dict(cycles=n, observations=2*n-1, inputs=hash_text(inputs), expected=hash_text(expected),
+                trace=records, interpreter=hash_text(log), raw_io=initial, bits=16*depth,
+                original_masks=dict(inputs=hash_text(probe), output=hash_text(response),
+                                    cycles=73, observations=145))
