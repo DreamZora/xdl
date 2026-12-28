@@ -100,6 +100,53 @@ mod enabled {
         assert_eq!(hot.netmap(true).unwrap(), cold.netmap(true).unwrap());
     }
 
+    #[test]
+    fn generated_feedback_requires_a_real_register_and_the_same_clock_edge() {
+        let top = "module Top[N:pos=3](in c:clock,in r:reset,in load:bit,out q:bit) {
+            sync falling(c) reset high(r) {
+                for i in N {
+                    if i==0 { let d[i]=load | tap[N-1].q }
+                    else { let d[i]=tap[i-1].q }
+                    inst tap[i]=Gate(c=c,r=r,d=d[i])
+                }
+                drive q=tap[N-1].q
+            }
+        }";
+        let gate = "module Gate(in c:clock,in r:reset,in d:bit,out q:bit) {
+            sync falling(c) reset high(r) {
+                reg saved:bit=0
+                next saved=d
+                drive q=saved
+            }
+        }";
+        let mut p = Project::default();
+        for n in [1, 3, 8] {
+            let b = build(&mut p, top, gate, n).unwrap();
+            assert_eq!(b.definitions.len(), 2);
+            let plan = b.simulation_plan().unwrap();
+            let mut sim = plan.interpreter().unwrap();
+            #[cfg(feature = "llvm-orc")]
+            let mut orc = plan.orc().unwrap();
+            let mut before = None;
+            for t in 0..(3 * n + 1) {
+                let r = u32::from(t == 0 || t > 2 * n);
+                let load = u32::from(t == 1);
+                let inputs = Values::from([("r".into(), r.into()), ("load".into(), load.into())]);
+                let sample = sim.step(&inputs).unwrap();
+                let expected = u32::from(t == n || t == 2 * n);
+                assert_eq!(sample.before, before);
+                assert_eq!(sample.after["q"], expected.into());
+                #[cfg(feature = "llvm-orc")]
+                assert_eq!(orc.step(&inputs).unwrap(), sample);
+                before = Some(sample.after);
+            }
+        }
+        let edge = build(&mut p, top, &gate.replace("falling", "rising"), 3).unwrap_err();
+        assert_eq!(edge.code, "E_CLOCK", "{edge:?}");
+        let direct = build(&mut p, top, &gate.replace("q=saved", "q=d"), 3).unwrap_err();
+        assert_eq!(direct.code, "E_COMB_LOOP", "{direct:?}");
+    }
+
     fn module(body: &str) -> String {
         format!("module P(in x:bit,out q:bit){{\n {body}\n drive q=x }}")
     }
@@ -112,7 +159,9 @@ mod enabled {
                 ">" => (3, 2),
                 _ => (1, 2),
             };
-            let body=format!("if {a} {op} {b} {{for i in 4 {{ let n[i]:uint[i+1]=i }} }} else {{let bad=missing}}");
+            let body = format!(
+                "if {a} {op} {b} {{for i in 4 {{ let n[i]:uint[i+1]=i }} }} else {{let bad=missing}}"
+            );
             compile("P.xdl", &module(&body), &Default::default()).unwrap();
         }
     }
