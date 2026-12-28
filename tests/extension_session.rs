@@ -308,3 +308,61 @@ fn explicit_top_and_libs_cannot_launder_package_sources() {
     assert_eq!(live.send(&request())["ok"], true);
     live.finish();
 }
+
+#[test]
+fn cli_lock_and_stateful_models_replay_in_both_clock_modes() {
+    let files = Files::new("edges");
+    let sample = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("examples/stage54bind");
+    let extension = sample.join("local");
+    let issued = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        .current_dir(&files.0)
+        .env_clear()
+        .arg("--extension")
+        .arg(&extension)
+        .args(["--emit", "extension-lock", "-o", "bank.lock"])
+        .output()
+        .unwrap();
+    assert!(issued.status.success(), "{issued:?}");
+    let mut events = String::new();
+    let mut steps = String::new();
+    for rst in [1, 0] {
+        let mut row = json!({"inputs":{"rst":rst,"en_l":1,"en_r":0,"d_l":1,"d_r":1,"a":7,"b":5}});
+        steps.push_str(&format!("{row}\n"));
+        for clk in [0, 1] {
+            row["inputs"]["clk"] = json!(clk);
+            events.push_str(&format!("{row}\n"));
+        }
+    }
+    fs::write(files.0.join("events.jsonl"), events).unwrap();
+    fs::write(files.0.join("sim.jsonl"), steps).unwrap();
+    let mut live = files.start();
+    let mut req = json!({"version":1, "top":sample.join("Bank.xdl"),
+        "extensions":[extension],"extension_lock":"bank.lock","events":"events.jsonl"});
+    let first = live.send(&req);
+    assert_eq!(first["ok"], true, "{first}");
+    let unknown = json!({"q_l":null,"q_r":null,"grant":null,"product":35});
+    let reset = json!({"q_l":0,"q_r":0,"grant":0,"product":35});
+    let loaded = json!({"q_l":1,"q_r":0,"grant":1,"product":35});
+    for (i, expected) in [&unknown, &reset, &reset, &loaded].into_iter().enumerate() {
+        assert_eq!(&first["trace"][i]["after"], expected);
+    }
+    let again = live.send(&req);
+    assert_eq!(again["plan_reused"], true);
+    assert_eq!(first["trace"], again["trace"]);
+    req.as_object_mut().unwrap().remove("events");
+    req["sim"] = json!("sim.jsonl");
+    let steps = live.send(&req);
+    assert_eq!(steps["trace"][0]["after"], reset);
+    assert_eq!(steps["trace"][1]["after"], loaded);
+    #[cfg(feature = "llvm-orc")]
+    {
+        req["engine"] = json!("orc");
+        let jit = live.send(&req);
+        assert_eq!(jit["ok"], true, "{jit}");
+        assert_eq!(jit["trace"][2]["engine"], "orc");
+        assert_eq!(jit["trace"][0], steps["trace"][0]);
+        assert_eq!(jit["trace"][1], steps["trace"][1]);
+        assert_eq!(live.send(&req)["plan_reused"], true);
+    }
+    live.finish();
+}
