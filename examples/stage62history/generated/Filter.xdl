@@ -1,0 +1,21 @@
+// Change only on the Nth consecutive equal sample. The input is already synchronous.
+module Filter[N: pos = 3](
+    in clk: clock, in rst_n: bit, in sample: bit, in raw: bit, out stable: bit
+) where N >= 2 where N <= 5 {
+    sync falling(clk) reset low(rst_n) {
+        reg held: bit = 0
+        for i in N - 1 {
+            if i == 0 {
+                inst tap[i] = Tap(clk = clk, rst_n = rst_n, sample = sample, d = raw)
+                let prefix[i] = repeat(tap[i].q, 1)
+            } else {
+                inst tap[i] = Tap(clk = clk, rst_n = rst_n, sample = sample, d = tap[i - 1].q)
+                let prefix[i] = cat(tap[i].q, prefix[i - 1])
+            }
+        }
+        let recent = prefix[N - 2]
+        let agreed = recent == repeat(raw, N - 1)
+        next held = sample & agreed ? raw : held
+        drive stable = held
+    }
+}
