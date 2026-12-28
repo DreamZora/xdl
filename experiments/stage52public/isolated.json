@@ -1,0 +1,1352 @@
+{
+  "cases": {
+    "ClaimSet_N8/enum/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "7d594b8b48b790be17369776a72a8d28c10aec858c00a2b595fd5ca3381b2a5a"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "8edc893ce6eadf8deae31898f7880b212fe2153d1ddafa235b0c6ed5631137a3"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "644c1b422a5eac2789fde269b8d9a2d3a648e598d3da723942506f4f163526df"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "432f04376b72bc533d5a12d98116260958295cbb3845b1d0444807d6e99863e3"
+        }
+      },
+      "lines": 34,
+      "netmap": "a2417610e596c9784171b3f2ba4499ce4b62c968a998a8c40bce05ca6f5bc474",
+      "nodes": 174,
+      "samples": 345,
+      "source": "75b80b6639025d7e3255dfda0255bbb27d30459bfb0d009204ac86fec9436642",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/enum/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            33,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            33,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "ab2239d376648403fcb001fe307eebf97d65763776b1a75e1e27d6c6056312bf"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "8bace33c5d3690b8edd6220542fd2ede57935381ddb3f8f6a74632df2e1d1bd1"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "056285143521b4f8adc137493e97d4d2d4a561395351f1244e97f887de6c185e"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "aced8b1198dbf707effc6b350715a157f88542cbf57ef08c004d7dcc26e6d5cd"
+        }
+      },
+      "lines": 34,
+      "netmap": "d50277ea14cdab1c72943c8acd6f671d91585fd919fdc97395760a789323766d",
+      "nodes": 172,
+      "samples": 345,
+      "source": "90ac54b51b7bcc5fbb0157d3d0b681a04b8f6cf5c168f54411f985984c5e29d1",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/fn/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "4bffc2cb2fa572f7e37e061e7c54170c4f3d6c0495637e46fcadde1840782453"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "1b642cc394ecd02dc7208b7f156a13a9c8692c6852d499d0945d6b30f558abed"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "2a81cf8717536f382897625a45071800aa9ed69fe2356b802d353cea3701dc60"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "28862ae0c10f4c3c3fd3597e6900fc83929badd06761af6258b865daa44e2cd4"
+        }
+      },
+      "lines": 34,
+      "netmap": "1e2f2b494fbdee09fe442b0ff331572baa6921311f97bf2de67720d895c77ac2",
+      "nodes": 153,
+      "samples": 345,
+      "source": "8c52117ea6d1d49769b6038e819c4da222f99657c88ca17a15e6d92a072ff402",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/fn/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            33,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            33,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "bfb94427f1e37af0a2f417d66b9b06c6aa3fcb7def3f997fe02f7a7757ee17ec"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "de1409b4bc68f4acf3a99f362cf9148a9ff8ed4e402676e65a52c6b2a64f31c2"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "e5ef2ce92eb8c747b3ff5a965f641905ebc1252748c75cd5f151bf6c28e12cea"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "50ad67d227d42fc27ed205e30eb3fd51d9c3ef1794e58675b1450ee769c64d67"
+        }
+      },
+      "lines": 34,
+      "netmap": "27fbd30a1331be8fe3b7b688575431800ddffb8239e0820b0564c5d81de0494e",
+      "nodes": 151,
+      "samples": 345,
+      "source": "426c8872baa676713ff6f0b44bd298db364ac00f204ccaf3945874162e1ab3bb",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/generate/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "4851ed722c82d029059e83a6a05fdee15c92c5c50b1d072f889b29f1031b913d"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "8d1a7ac177c94806d996c77ebb6f4b546c6bdeb0f41ff68d2220a8ca7ef81733"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "aa933ad7ff6e27f986e83cefeac0736aacb99c61f64f0b38467a486e782ce63d"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "609b08ffca4fe7270a49274b0f61bc4a6418604d408612839b2f087ae9ad2d1f"
+        }
+      },
+      "lines": 43,
+      "netmap": "c8d1d10974d7a71495cc8ce4829139da0707437ae7c59fb160eb38422e9cfaab",
+      "nodes": 174,
+      "samples": 345,
+      "source": "a6ffcf1224cd4848889d4d5c15181b3076af762714c60947a06cc79d4530cab5",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/generate/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            42,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            42,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "4709d9f97ee4c72068179f074a90dcf82ac8cef4dabb4d8aaab70f0d6b78310e"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "da3178024ca8468fd0828e37d596b00e37598e1c54a5fe8db8836e05dfcdabe8"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "b488a450e8106f0b1e86ab09cc124b33f864864a75bbe228b2e6328e8237bce0"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "85a99c3b7ff4244757a654196c5b385cfc7bace3088db8a0ec8138010835f6cd"
+        }
+      },
+      "lines": 43,
+      "netmap": "4d4733610bbef4b1bcbf3b616ca08560e9cf0b9060ff08380221fa5aeefd0fcb",
+      "nodes": 172,
+      "samples": 345,
+      "source": "3d4d28319e3d298c261d0dfdbe676fb2ba2a4cd4b5d16d3aed0c75f3ecfc4cbf",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/interface/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "a59eb16a58a09342fce6a859897a53a8ceb6c27aabf988d330bde5430cf3e6af"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "2f067f50a0622fb421d5679602f0b4e87134d83387e56ea0911c98e33e7a84da"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "cf634a5d18f57b89eb5e51e100263fd1dce367ef9199ccfd4adb7918afe2c234"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "867c34f604661b276e21f2d4e72ca07e103732c22ef80c1f8c2881bd982750dc"
+        }
+      },
+      "lines": 35,
+      "netmap": "25609fd0f392a31b2f3988fc419f1f85cf3328df476cb0c5bb05168f0113571a",
+      "nodes": 174,
+      "samples": 345,
+      "source": "57c12d0103c5ddda299b2e10adc0fa43ca46c9ace95d27817f61d22238cae631",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/interface/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            34,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            34,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "c062f978ac25314aa29282d34e3f6cff0d76dc796fdd46d873253fc42e699086"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "84a45aaf252aea37859663e81a78257731dc850b24f2ae0b59567ac0214b293b"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "ecd7491505fc4ba73392709e193b2e525e9bf2d58d97e2e01cfa908d014e1217"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "bcb8a07188950611e41170201ae1ac41aff085f9286be90facee47b14478507c"
+        }
+      },
+      "lines": 35,
+      "netmap": "53237f32828d01b367bd34b6a2bf1a826040ca91f23e89a8fe9c175ba2d44605",
+      "nodes": 172,
+      "samples": 345,
+      "source": "58a36abed455d4a0bea2c67cd12173e1ae273883280e32834b3b0a79b9479146",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/native/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "503ac86cd5d62c73d034bff9f154999db09e6a266276ab3e5911803969be9297"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "5914672c10c83e96cb2db73f9f391c0000ffbc3153379398f4eb0a28b7c643b8"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "1c1889559298ce151922fd359f111530f49a6c6204507862766a5d18a8a03143"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "e1ae6b10b9cda41303a798f9c348b91d5aac5a15dfebfec46678f7ebcfec5758"
+        }
+      },
+      "lines": 35,
+      "netmap": "79fffee07946d00f96c7af1cd5525d9e4f613f6f717c5c652ce3a00959ecf780",
+      "nodes": 174,
+      "samples": 345,
+      "source": "d37e134199ac6fba2799dd6a458735b3e73198d9a1b05e4ac207c48fa77e682d",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/native/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            34,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            34,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "222d137bd6737a247dbdf26bb670026caa6fa0e9dfe7cfaea7aedf2e612036a5"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "f8689879b45ff5f127265553fd3e9e233d109a89bda5707f7e9375fe83f978a3"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "9f768cd6d7ef251bd1bcece3d62c62a210b0e487f8ea7d9556b6edb983caf642"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "89ee85cdeba4e6ba6519c274c94a69cc64226429f5839ec39167da1815f7a49c"
+        }
+      },
+      "lines": 35,
+      "netmap": "7566ff0963956ba44838f5d949873cb7ccdda247f67182d6dfc1b826c838c15b",
+      "nodes": 172,
+      "samples": 345,
+      "source": "499855783180f42ccf564a801bdfc15ba8e705a7dfcfa847380e05e7cd6af45b",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/struct/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "9cd2058f602abfe147329967a482559d88790db758c43dd72f9b42af1f7bb1f1"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "30333b6ef5df1f8d63b26c3ef213d40bb1017884e5926b5743a5fef05442f1fc"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "4a98b08dc763ec2f1da03acf4d1872c62d4bb9de83f3d0bb2dcad17ed9347d35"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "05b3495318b2d352e9eeb7c8f805b4c6f018ee24da6fbadc880e7987411fd977"
+        }
+      },
+      "lines": 34,
+      "netmap": "efc475d0a6fa722e9e9a32ff5294ae25394aca4f337f9049ae80b99dae752f12",
+      "nodes": 174,
+      "samples": 345,
+      "source": "c4910d753e6b6d4f85bd3dc667d350f4762c6f8ae601b140cb070e862999ea4f",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/struct/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            33,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            33,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "ee5f83ea8d2d19995689d8a8090cf3e437b21e97e415c3c1b636ef82aa612059"
+        },
+        "rtlil": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "575caa50471c57dcb5ae7904d0411c03157b976b12baf44b0256da427bae7cd3"
+        },
+        "sv": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "ec630f016cd879999a84d219b368a996c4154a46d570b881e9a933d163a5e4c1"
+        },
+        "v": {
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "a0bd87fb24dc4d4d6fd6c959701d911dad19006e2e385d2c40530c742bdb8b3c"
+        }
+      },
+      "lines": 34,
+      "netmap": "bc0e7a4867e7aeb8bf162e8ef84f39c99b4ab2cf7ea43fa999a24dd3fd200cce",
+      "nodes": 172,
+      "samples": 345,
+      "source": "14c028f8acfa0bb79af88ebcd5d44934653556631da559d2d341414cccb000c0",
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "PatchRange_N9/enum/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "82ba47b4cacd016b0b3344578a36d2b535afaffff70151d127a67bf63d1d40b0"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "39d4eab07c46e592c23c5079149336cbf009ff183936c19b1c34be426567749b"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "f0772ea3fbbea29a6eff9f3e5e0d28ed026d0edc30adb024b25d99f7fff55756"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "e5cafc1e4b3c56290da1356f2c08771166a7fea2f72c0e8943c1661b76a957f1"
+        }
+      },
+      "lines": 35,
+      "netmap": "508644666fbba7473e3700684b042829fc6e419343a20045522b06d2e912ea74",
+      "nodes": 216,
+      "samples": 272,
+      "source": "f51590ebcc4cf43f69043de004ce4b78e0ff5d0a75aa76de114b91061ba2c3ed",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/enum/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            34,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            34,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "4a82262391a01bf5ecbc950107d1d0668537310f8cfde7159a75f36104cfd7c2"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "4963c259e44579bcb2246329e1d1993a26230f3642b8990b7626fd362f6c0c2e"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "38dde1cab2b5478fa80e39754270d39079499eb6c239e773a3ed48e39bd1ca5f"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "7c4dc683dd43401d576c1b464b934ab7efc4e371f5f855424856168f4837db78"
+        }
+      },
+      "lines": 35,
+      "netmap": "028e0ccf5e6df6b753d4a0293c5914e81fea546967a904eefc853a9bf3498395",
+      "nodes": 214,
+      "samples": 272,
+      "source": "b0506270c1146d1a455ab116fe00cfbba2f60c58141f870c6b103f1d6393f73d",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/fn/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "54ee2b0c47e4abd944f4b91728c7277dfdc828c92016870339059b0e7ee7c026"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "9a6434189829a604f8d433bf177e719783556d71a8d6af4911e58d17c1387998"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "6a46538753e1fa37a49ea6af7c9316b45ff5c535f7b0132c890deba295e2c69a"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "02273f87a57a074ed19bfd91236d38adf54b72a5d47e0997a8129f41288e0ef2"
+        }
+      },
+      "lines": 34,
+      "netmap": "18ca864d1211a7f0237f7fbcaaa51056935134e8bad7579ac1ce64b91a965e6b",
+      "nodes": 168,
+      "samples": 272,
+      "source": "c6034083d66185fcc104b612796890511ff4bfeaeb92440a431512a6ee234c2e",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/fn/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            33,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            33,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "ac83ec30d1878824fdba2e60871179c33eba07c03c2cb2d21fab84dcae461cb0"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "8c3334bb26503bc76c769cbe821c2cd780fc8f5bb06882c6b201c91b527c9447"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "f4a628a972d48d9998999204d61e5ad45fb4f2095f51625d2828925b60d6a484"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "ed66ad1a341dca1efec9187c7890d47be1ff412f48fb6068dfdd0e8ca67753a7"
+        }
+      },
+      "lines": 34,
+      "netmap": "75c0f4dc18f40367b1546e9e77203689267df2fb1a6a3f26fe0c8775d1d70189",
+      "nodes": 166,
+      "samples": 272,
+      "source": "5ea4fff702c9c11264a5f3d3ccac36c93f72d674e34d689703c1d85d0ee63ba5",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/generate/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "aaddeed1524a2627c59965c8f1611ff0ad04aa93121b85fa90b6adc83c77a05a"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "c9cd16c582685e6b17ec5bef62a84afe97440fc471b002ad3e93e13890542e67"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "f0a59dff1a7340459c2e2d9203d483285afb952e4be4a61fc1ae31da2c990475"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "db62d076b825f8fb8c2c6dce34ecca3947017d0d8c34877ac8a63439245c2552"
+        }
+      },
+      "lines": 53,
+      "netmap": "28b9a1f1139b3ad277aacc9208fa7a1e40115fc76b14c2da396520114a86953e",
+      "nodes": 216,
+      "samples": 272,
+      "source": "feb5a53e2e52b77df36f3ee9ff912cb4b5490577327d02fa0ed7fa105b19d7ff",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/generate/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            52,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            52,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "dff853ea7a433d6a3292c57a731730f55fe4615e28736aa209403ebe758b73e3"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "fad3ee0a0fdf49e11902e5daf5efadbf4d97db43867c803d0a873ae417f7f28c"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "63e5a023a07cd3a3a7399bdc5bcecfb7d0e5e12357566c24155cec1c8dada7df"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "e779d438f20914619542fe3d6e539aa3dc908db528ffb3126542853351deb382"
+        }
+      },
+      "lines": 53,
+      "netmap": "f15505d6e3843d1acbc80eb326aeef79eadb8029cfb41be4163fa6181f59a2d2",
+      "nodes": 214,
+      "samples": 272,
+      "source": "68f6367fb8bb7356fb5f422331f67a374cbcdf72bfb7210839580889a0796d1c",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/interface/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "b3dcd5f6cb4f94a808238f1eb5303401e0987624e7039bbe085b083a785773cd"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "9e9f81467c0d3c375c9d4979d232eab76a6ec0fcc60cd4723d81a05367ec18c5"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "f1540c9b50c3f3e4d9759ab9b6aac1d50fc81f08fd43fef0da19abc78eead7e6"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "839d202a271b6ea121ef0463823dbe4f8f5ffaf6c63a2eae1a08e8592a035fb0"
+        }
+      },
+      "lines": 36,
+      "netmap": "0a86e12c0e3e5b632751216a05a0d569664eabe7c9e8794f660f9de141b795e9",
+      "nodes": 216,
+      "samples": 272,
+      "source": "0e668bc462e0bf1965253473ee3de8ef9da59380cc1b3ed75bad4f7606b5b11f",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/interface/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            35,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            35,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "c0673630235f016d6c6f15580d0575ea541fd645a56450531992ff8141cc3991"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "3ed155b81bb2f40cf48448155df711f93968485c1521e2a749e0bb48c635c40c"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "cf0e72d285acb8b9848df3a920d212b5fa0bb67a8b84a2618138725c433f3efc"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "ba8f8f96db1ec1a87ee1887dbc0e08328da028b84d6baf691faa59b365a095c0"
+        }
+      },
+      "lines": 36,
+      "netmap": "ccff1ffdb5d7b8f61f01f3a75326e332e2dcf8458556da662e22721074b7b66c",
+      "nodes": 214,
+      "samples": 272,
+      "source": "63babe8334bfe351bef00c0eea5b33fa42f4b651df21dc9b356d97935fe34887",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/native/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "d55164fb791fc41013557dc59c56fda640b71c89fdb001a9e823ce1222f49bd7"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "2e6038c1912a50154d1c31986dd92136de20ca3afd83b210b26755cf8411fa01"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "0daece8aa3e4490e4aa697e25a10287932422244139b9bfa5407b919f9a83db2"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "c9db708a0c286904dce13e399b7fdebe3ace58d4dde5767a0c078a5bed42ed68"
+        }
+      },
+      "lines": 36,
+      "netmap": "f184d60f582cb78e33114b47bbbad4db0928c15629db070515bd35dee614e15c",
+      "nodes": 216,
+      "samples": 272,
+      "source": "c1e6d012402fede26b0e3d2ec57e9ee546f3c38d92be40feea1fb6f02bb87ee6",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/native/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            35,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            35,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "d0a17d1771bf2c3bb62981b4f4b5eb4d90d677d9f1a42414b6ee4a11e010bbd1"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "a9ec2f63295d4c2ef5cab59f79c90d2f2395aa8d1fa0e584bc4928c55ee43e4b"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "d6efe3dda9c395c5a1fb74bdb154e8cdfdb9a03a588b99a9165e9e98f2d0b32b"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "0996e4146de8519fc34898ab923be2329501c7d68d7cea2add401f1337acb585"
+        }
+      },
+      "lines": 36,
+      "netmap": "16a010ab21cfc3301dc6855a61491855bd2edb8103b52cd6c71686beec36aec8",
+      "nodes": 214,
+      "samples": 272,
+      "source": "a96f47b6f0bd9aaab5dd994289d98ae0f7bb02c4e80ac1324e9daccab1f0bf67",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/struct/correct": {
+      "engines": {
+        "interpreter": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        }
+      },
+      "fault": null,
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "1a61ddf45655776bb1e5c72336ecbe2199b7b71b87efd7eda5add9a1dbe096cc"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "0b8f405a06ed87c1fd3042e9a4c92a145f09ea8d6a87f5a2c9bd1b4d0fe5b3aa"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "1e7577a0ed804d468e8585b41561ec6e4fba57a338b392ce86ccd5dd94dff641"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "9e4fe8dcf1c6597982e1c0f8381e30fabc3874120939b60cb53a2872dd247562"
+        }
+      },
+      "lines": 35,
+      "netmap": "54ba309b077ff2c3a285e17047211c9de13fcdd5d34d8019f38a52c6191832f8",
+      "nodes": 216,
+      "samples": 272,
+      "source": "7fabfff7728cc0a7140be7d2a061e8178c0fa134c45f716224c566a80529e6c2",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/struct/stall": {
+      "engines": {
+        "interpreter": {
+          "driver": [
+            34,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            34,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "fault": [
+        3,
+        "after",
+        "dst_status",
+        2,
+        1
+      ],
+      "hardware": {
+        "gates": {
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "e17c16e8cb05b12846aabbac72d535c594859d8c18c6ba60b620892e3294cebb"
+        },
+        "rtlil": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "41c999d4aa5ee00addb9aae859a941d0a7bfb12f5e64bd438902c51d0bff8ba2"
+        },
+        "sv": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "372e68c67b3dfdfdba0e9b9216a7f299904e00337af6dc1bb16f529d973d4aef"
+        },
+        "v": {
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "ready_depth": 1,
+          "sha256": "3f1c0b6c10b839e383d32d7aed7f184c3393527b636e33f6f04995fa4c81d3de"
+        }
+      },
+      "lines": 35,
+      "netmap": "bad01c51aee0d3515c10706c9a2d55fad31ac166347b3dd25721c75a9fe3b19a",
+      "nodes": 214,
+      "samples": 272,
+      "source": "4f1913be3e3c0419eed0295addffdba0385b03d439c8caf083baef3ec619d8cb",
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    }
+  },
+  "programs": {
+    "compiler": "59d1a94ab596e454ec3a5c8ac0a5f599a286e247a41b47f7fa0a2a46e91b1bb8",
+    "orc": "8f49cc1e54938e539d3b1f4977f040f2705514eb148401d33547a14e2dc92405"
+  }
+}
