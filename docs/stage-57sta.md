@@ -4,7 +4,7 @@
 
 ## 如何保证对照独立
 
-[验收程序](../experiments/stage57sta/__main__.py)从 `git archive 2ffba66c xdl_tools` 取旧命令，在另一个新建目录只装通用工具，去掉 `timing`、`clockpaths`、`iceio`、`iceproduct` 和 `legacy.py`。只复制包清单及其列出的 20 份普通文件。两边明确指定同一份 XDL 二进制和三角 Liberty，均以典型角映射，使用 Yosys 0.52、ABC 和 OpenSTA 2.0.17。旧命令使用原目标配置。新单钟命令直接输入源码和约束，不提供 `[target]`。XDL 生成包锁，通用工具验锁后才运行指定任务。
+[验收程序](../experiments/stage57sta/__main__.py)从 `git archive 2ffba66c xdl_tools` 取旧命令，在另一个新建目录只装通用工具，去掉 `timing`、`clockpaths`、`iceio`、`iceproduct` 和 `legacy.py`。只复制包清单及其列出的普通文件，首版 20 份。[第 61 阶段](stage-61.md)在 1.1.0 版的 27 份登记文件上重跑，归档更新包锁和编译器摘要，观测与结论不变。两边明确指定同一份 XDL 二进制和三角 Liberty，均以典型角映射，使用 Yosys 0.52、ABC 和 OpenSTA 2.0.17。旧命令使用原目标配置。新单钟命令直接输入源码和约束，不提供 `[target]`。XDL 生成包锁，通用工具验锁后才运行指定任务。
 
 先验每件产物的原始摘要和新报告的包身份，再逐角核对时钟、例外、网表、SDC、引脚、每个 min/max 观测与日志。比较时将两种来源的目标配置按角色对齐，替换各次运行的身份令牌。新包额外记录的路径秒值由适配器核验，确认每项实际观测恰有一行后才从旧日志对照中去掉新增行。[归档](../experiments/stage57sta/results.json)保留真正的工具、模型和包文件摘要。
 
