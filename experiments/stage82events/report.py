@@ -62,7 +62,7 @@ def summarize(row):
 
 
 def verdict(windows, name):
-    if any(w["excluded"] for w in windows):
+    if len(windows) != 2 or any(w["excluded"] for w in windows):
         return "uncertain"
     stages = [w["stats"][name] for w in windows]
     if any(all(s[k]["direction"] == "slower" for s in stages) for k in PRIMARY):
@@ -81,6 +81,12 @@ def report(folder):
     with TemporaryDirectory() as tmp:
         require(raw[0]["cases"] == raw[1]["cases"] == prepare(Path(tmp)), "changed fixture")
     windows = [summarize(r) for r in raw]
+    if raw[0]["policy"] != raw[1]["policy"]:
+        for window in windows:
+            window["excluded"].append("different-window-policy")
+            for phases in window["stats"].values():
+                for stats in phases.values():
+                    stats["direction"] = "uncertain"
     return dict(windows=windows, verdict={name: verdict(windows, name) for name in LENGTHS})
 
 
