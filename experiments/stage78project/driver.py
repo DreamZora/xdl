@@ -45,11 +45,16 @@ def session(compiler, work):
     proc = subprocess.Popen([compiler, "--session-v1"], cwd=work, env=ENV,
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     with proc:
+        failed = False
+
         def send(row):
+            nonlocal failed
             proc.stdin.write((json.dumps(row)+"\n").encode())
             proc.stdin.flush()
             require(select.select([proc.stdout], [], [], 20)[0], "session timeout")
-            return json.loads(proc.stdout.readline())
+            result = json.loads(proc.stdout.readline())
+            failed |= not result["ok"]
+            return result
 
         try:
             yield send
@@ -60,5 +65,5 @@ def session(compiler, work):
             except subprocess.TimeoutExpired:
                 proc.kill()
                 raise
-        require(proc.returncode == 0 and proc.stdout.read() == b"" and proc.stderr.read() == b"",
+        require(proc.returncode == int(failed) and proc.stdout.read() == b"" and proc.stderr.read() == b"",
                 "unexpected session output")
