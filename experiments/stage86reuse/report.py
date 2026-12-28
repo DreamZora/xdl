@@ -83,11 +83,11 @@ def audit(data, baseline, design, cpu):
                 passed=not tail and not risk and len(gain) == len(EDITS))
 
 
-def summarize(windows):
+def summarize(windows, patch=PATCH):
     old = HERE.parent / "stage86phases/first/samples.json.gz"
     reference = json.loads(gzip.decompress(old.read_bytes()))
-    info = json.loads((HERE / "build.json").read_bytes())
-    require(info["patch"] == digest(PATCH) and info["commit"] == COMMIT and
+    info = json.loads(patch.with_name("build.json").read_bytes())
+    require(info["patch"] == digest(patch) and info["commit"] == COMMIT and
             reference["compilers"]["rc2"] == RC2, "wrong source or reference")
     results = []
     designs = {name: Design(name) for name in SYSTEMS}

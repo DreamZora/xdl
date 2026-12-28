@@ -20,14 +20,14 @@ from .verify import DIFF, check_pair
 RESULTS = Path(__file__).with_name("results.json")
 
 
-def compilers():
-    build = decode(PATCH.with_name("build.json").read_bytes())
-    require(digest(PATCH) == build["patch"] and build["compiler"] != RC2, "wrong patch or build")
+def compilers(patch=PATCH):
+    build = decode(patch.with_name("build.json").read_bytes())
+    require(digest(patch) == build["patch"] and build["compiler"] != RC2, "wrong patch or build")
     return {"rc2": RC2, "candidate": build["compiler"]}
 
 
-def run(binaries, work):
-    identity = compilers()
+def run(binaries, work, patch=PATCH):
+    identity = compilers(patch)
     require({k: digest(p) for k, p in binaries.items()} == identity, "compiler mismatch")
     outputs, issues, history = {}, {}, []
     previous = {}

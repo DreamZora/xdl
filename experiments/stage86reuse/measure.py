@@ -16,7 +16,7 @@ from ..stage86edits import RC2, SYSTEMS, Design
 from ..stage86edits.measure import compare, populate
 from ..stage86phases.build import binary
 from ..stage86phases.measure import sample
-from . import HERE, CHANGES, LABELS, PATCH, schedule
+from . import CHANGES, LABELS, PATCH, schedule
 
 
 def collect(folder, design, tools, cpu, guard):
@@ -40,14 +40,14 @@ def collect(folder, design, tools, cpu, guard):
     return dict(grouping=grouping, manifest=design.manifest(), outputs=outputs, replies=replies, rows=rows)
 
 
-def measure(compiler, work, cpu):
+def measure(compiler, work, cpu, patch=PATCH):
     tools = dict(A=compiler, R=compiler, B=binary(work))
-    info = json.loads((HERE / "build.json").read_bytes())
+    info = json.loads(patch.with_name("build.json").read_bytes())
     ids = dict(A=RC2, R=RC2, B=info["compiler"])
 
     def verify():
         require({k: digest(v) for k, v in tools.items()} == ids, "wrong program")
-        require(digest(PATCH) == info["patch"] and
+        require(digest(patch) == info["patch"] and
                 {p: digest(work/p) for p in CHANGES} == info["changed"], "wrong sources")
 
     verify()

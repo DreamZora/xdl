@@ -21,19 +21,19 @@ from ..stage86phases import COMMIT
 from . import HERE, PATCH
 
 
-def compile_probe(root, trial):
+def compile_probe(root, trial, patch=PATCH):
     root.mkdir()
     source = subprocess.check_output(["git", "archive", COMMIT, "Cargo.toml", "Cargo.lock",
                                       "build.rs", "src", "examples/*.rs"])
     with tarfile.open(fileobj=io.BytesIO(source)) as tar:
         tar.extractall(root, filter="data")
     if trial:
-        subprocess.run(["patch", "--batch", "--fuzz=0", "-p1"], input=PATCH.read_bytes(), cwd=root, check=True)
-        changed = json.loads((HERE/"build.json").read_bytes())["changed"]
+        subprocess.run(["patch", "--batch", "--fuzz=0", "-p1"], input=patch.read_bytes(), cwd=root, check=True)
+        changed = json.loads(patch.with_name("build.json").read_bytes())["changed"]
         require(all(digest(root/k) == v for k, v in changed.items()), "wrong trial")
     graph = root/"src/project/connections.rs"
     marker = 'eprintln!("+{name}"); '
-    if trial:
+    if trial and "get_or_init" in graph.read_text():
         expr = "Graph::build(child, build).summary()"
         text = replace_once(graph.read_text(), expr, "{ " + marker + expr + " }")
     else:
@@ -70,9 +70,9 @@ def record(binary, folder, design):
     return rows
 
 
-def verify(data):
+def verify(data, patch=PATCH):
     ref = json.loads(gzip.decompress((HERE.parent/"stage86phases/first/samples.json.gz").read_bytes()))
-    require(data["patch"] == digest(PATCH) and data["base"] == COMMIT, "wrong inputs")
+    require(data["patch"] == digest(patch) and data["base"] == COMMIT, "wrong inputs")
     require(set(data["systems"]) == set(SYSTEMS), "missing design")
     for name, pair in data["systems"].items():
         system = ref["systems"][name]
@@ -97,8 +97,8 @@ def verify(data):
                     "wrong reuse or check sequence")
 
 
-def run(binaries):
-    output = dict(patch=digest(PATCH), base=COMMIT, systems={})
+def run(binaries, patch=PATCH):
+    output = dict(patch=digest(patch), base=COMMIT, systems={})
     prior = signal.signal(signal.SIGALRM, timeout)
     try:
         with TemporaryDirectory() as tmp:
@@ -108,7 +108,7 @@ def run(binaries):
                                            for k, exe in binaries.items()}
     finally:
         signal.signal(signal.SIGALRM, prior)
-    verify(output)
+    verify(output, patch)
     return output
 
 
