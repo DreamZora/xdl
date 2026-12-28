@@ -117,9 +117,12 @@ def assess(exe, jit, ref, c, arm, faulty):
         ir = json.loads(success(invoke(path, cmd, "--emit", "ir")))
         bits = sum(s["width"] for s in ir["signals"].values() if s["role"] == "register")
         require(bits == c.state_bits, "changed state")
+        for fmt in FORMATS:
+            for metric in ("flops", "combinational", "depth", "ready_depth"):
+                require(hw[fmt][metric] == ref["hardware"][fmt][metric], (c.key, arm, fmt, metric))
         return dict(source=digest(path/name), vectors=ref["vectors"], samples=len(c.vectors),
                     lines=meta["lines"][name], nodes=len(ir["nodes"]), state=bits,
-                    engines=runs, fault=fault, hardware=hw, netmap=meta["netmap"])
+                    engines=runs, fault=list(fault) if fault else None, hardware=hw, netmap=meta["netmap"])
 
 
 def main():
