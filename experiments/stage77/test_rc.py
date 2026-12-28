@@ -105,7 +105,7 @@ class CandidateReports(unittest.TestCase):
             check_matrix(self.meta, self.record["reports"]["f45"], matrix)
 
     def test_rehashed_cross_report(self):
-        for group in ("manifest", "binaries", "summaries", "hardware"):
+        for group in ("manifest", "binaries", "summaries", "hardware", "quick"):
             with self.subTest(group=group):
                 matrix = json.loads(self.matrix.read_bytes())
                 cross = json.loads((ARCHIVE / "f45.json").read_bytes())
@@ -115,8 +115,10 @@ class CandidateReports(unittest.TestCase):
                     cross[group]["orc"] = "1"*64
                 elif group == "summaries":
                     cross[group]["orc"]["checked"] -= 1
-                else:
+                elif group == "hardware":
                     del cross[group]["rtlil/synth"]
+                else:
+                    cross["quick"] = True
                 raw = encode(cross)
                 matrix["cross"] = digest(raw)
                 with self.assertRaisesRegex(ValueError, "F45"):

@@ -59,7 +59,8 @@ def validate(meta, cross, matrix, raw, record, baseline, reference):
     require(profiles.keys() == hashes.keys() == baseline["profiles"].keys()
             and all(re.fullmatch("[0-9a-f]{64}", h) and h != "0"*64 for h in hashes.values()),
             "build identities")
-    require(proof["commit"] == manifest["commit"] == meta["commit"]
+    require(not any(proof.get(k) for k in ("quick", "partial", "preflight"))
+            and proof["commit"] == manifest["commit"] == meta["commit"]
             and manifest["version"] == meta["version"] and proof["kit"] == meta["trial"]
             and proof["binaries"] == dict(static=meta["compiler"], default=hashes["default"],
                                           orc=hashes["jit"])
@@ -86,13 +87,15 @@ def validate(meta, cross, matrix, raw, record, baseline, reference):
             and len(set(rerun)) == len(rerun) and set(rerun).issuperset(baseline["rerun"]),
             "long tests inventory")
     for name, row in profiles.items():
-        require(count(row["passed"], baseline["profiles"][name]["passed"])
+        require(row.keys() == baseline["profiles"][name].keys()
+                and count(row["passed"], baseline["profiles"][name]["passed"])
                 and row["rerun"] == row["ignored"] == len(rerun) and row["clippy"] == "ok",
                 f"{name}: missing long tests or clippy")
     for name, exe in (("python", hashes["default"]), ("installed_python", meta["compiler"])):
         suite = matrix[name]
         groups = suite["groups"]
-        require(suite["compiler"] == exe and suite["modules"] == modules
+        require(suite.keys() == baseline[name].keys()
+                and suite["compiler"] == exe and suite["modules"] == modules
                 and suite["module_list_sha256"] == module_hash
                 and isinstance(groups, list) and groups and all(count(n) for n in groups)
                 and count(suite["passed"], baseline[name]["passed"]) and sum(groups) == suite["passed"],
