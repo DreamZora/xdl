@@ -1,0 +1,76 @@
+{
+  "ClaimSet_N1/native-compact/correct": {
+    "calls": 1,
+    "pins": 7,
+    "signals": 19
+  },
+  "ClaimSet_N1/native/correct": {
+    "generated": 2,
+    "pins": 7,
+    "signals": 20
+  },
+  "ClaimSet_N32/native-compact/correct": {
+    "calls": 1,
+    "pins": 7,
+    "signals": 19
+  },
+  "ClaimSet_N32/native/correct": {
+    "calls": 31,
+    "generated": 64,
+    "pins": 7,
+    "signals": 175
+  },
+  "ClaimSet_N8/native-compact/correct": {
+    "calls": 1,
+    "pins": 7,
+    "signals": 19
+  },
+  "ClaimSet_N8/native/correct": {
+    "calls": 7,
+    "generated": 16,
+    "pins": 7,
+    "signals": 55
+  },
+  "CountTop_W1/native/correct": {
+    "generated": 12,
+    "signals": 31
+  },
+  "CountTop_W17/native/correct": {
+    "generated": 12,
+    "signals": 31
+  },
+  "CountTop_W64/native/correct": {
+    "generated": 12,
+    "signals": 31
+  },
+  "CountTop_W8/native/correct": {
+    "generated": 12,
+    "signals": 31
+  },
+  "DelayTop_W13_N3/native/correct": {
+    "signals": 20
+  },
+  "DelayTop_W1_N1/native/correct": {
+    "signals": 20
+  },
+  "DelayTop_W8_N2/native/correct": {
+    "signals": 20
+  },
+  "PatchRange_N1/native/correct": {
+    "generated": 3,
+    "pins": 7,
+    "signals": 19
+  },
+  "PatchRange_N3/native/correct": {
+    "calls": 4,
+    "generated": 9,
+    "pins": 7,
+    "signals": 37
+  },
+  "PatchRange_N9/native/correct": {
+    "calls": 16,
+    "generated": 27,
+    "pins": 7,
+    "signals": 91
+  }
+}
