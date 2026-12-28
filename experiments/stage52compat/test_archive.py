@@ -6,11 +6,24 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from xdl_tools.project import digest
-from .__main__ import HERE, INPUTS, ROOT
+from .__main__ import HERE, INPUTS, MASK_CHANGES, ROOT
 from .names import FORMS, RESERVED, WORDS, prepare
 
 
 class Coverage(unittest.TestCase):
+    def test_mask_snapshots(self):
+        self.assertEqual(digest(MASK_CHANGES),
+                         "e975fbfdf15f7422e5650a6a355ec77438bb5f9e4199609c9bc11a80f11fe4e3")
+        changes = json.loads(MASK_CHANGES.read_bytes())
+        sources = {key[7:] for key in changes if key.startswith("source/")}
+        outputs = {key[7:] for key in changes if key.startswith("output/")}
+        self.assertEqual((len(sources), len(outputs)), (8, 5))
+        self.assertEqual(sources-outputs, {"examples/imports/Widen.xdl",
+                                         "examples/imports/samples/Channel.xdl",
+                                         "examples/imports/samples/detail/Clip.xdl"})
+        for old, new in changes.values():
+            self.assertNotEqual(old, new)
+
     def test_archived_inputs(self):
         result = json.loads((HERE / "results.json").read_text())["result"]
         self.assertEqual(result["inputs"], digest(INPUTS))

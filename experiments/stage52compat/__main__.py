@@ -4,15 +4,18 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
 from xdl_tools.project import digest, resolve
+from ..stage13 import MASK_BEFORE
 from .names import FORMS, RESERVED, WORDS, prepare
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 INPUTS = HERE / "inputs.txt"
+MASK_CHANGES = HERE / "mask78.json"
 FRONT = ["ir", "signature", "timing", "sources"]
 OUTPUT = ["sv", "v", "rtlil", "gates"]
 FULL = FRONT + OUTPUT + ["map", "netmap"]
@@ -70,13 +73,28 @@ def run(compiler, cwd, request, error, label):
     return raw.stdout
 
 
-def replay(compiler, baseline=None):
+def replay(compiler, baseline=None, *, compare=False):
     counts = Counter()
     hashes = defaultdict(sha256)
+    changes = {}
     with TemporaryDirectory() as tmp:
+        # Run each affected request against both libraries at identical relative
+        # paths. The pre-52 group checksums still come from the original bytes.
+        if compare:
+            rc1 = Path(tmp) / "rc1"
+            expected = json.loads(MASK_CHANGES.read_bytes())
+            clients = {label.split("/", 1)[1] for label in expected}
+            for folder in ("examples/imports", "examples/std", "stdlib"):
+                shutil.copytree(ROOT / folder, rc1 / folder)
+            shutil.copyfile(MASK_BEFORE, rc1 / "stdlib/trial/XMaskMerge.xdl")
         for group, key, cwd, request, error in requests(compiler, Path(tmp)):
             label = f"{group}/{key}"
             reply = run(compiler, cwd, request, error, label)
+            if compare and key in clients and group in ("source", "output"):
+                current, cwd = reply, rc1
+                reply = run(compiler, cwd, request, error, label)
+                if reply != current:
+                    changes[label] = [sha256(r).hexdigest() for r in (reply, current)]
             if baseline:
                 # The old clocked drafts already failed before static if existed.
                 old = run(baseline, cwd, request, "E_SYNTAX" if group == "clocked" else error, label)
@@ -84,6 +102,9 @@ def replay(compiler, baseline=None):
                     raise ValueError(f"{label}: differs from baseline")
             hashes[group].update(key.encode() + b"\0" + sha256(reply).digest())
             counts[group] += 1
+        if compare and changes != expected:
+            bad = [k for k in changes.keys() | expected.keys() if changes.get(k) != expected.get(k)]
+            raise ValueError(f"unexpected XMaskMerge differences: {sorted(bad)}")
     return dict(inputs=digest(INPUTS), counts=counts, hashes={k: h.hexdigest() for k, h in hashes.items()})
 
 
@@ -91,11 +112,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     parser.add_argument("--baseline", type=Path, help="optional pre-52 binary for byte-level comparisons")
-    parser.add_argument("--compare", action="store_true", help="check the archived group digests")
+    parser.add_argument("--compare", action="store_true", help="check archived groups and F47 source/output changes")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     baseline = args.baseline.resolve(strict=True) if args.baseline else None
-    result = replay(compiler, baseline)
+    result = replay(compiler, baseline, compare=args.compare)
     if args.compare:
         expected = json.loads((HERE / "results.json").read_text())["result"]
         if result != expected:

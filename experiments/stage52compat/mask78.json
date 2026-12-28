@@ -1,0 +1,54 @@
+{
+  "output/examples/imports/AlarmPanel.xdl": [
+    "5137ef9d9adae0ad5857bcd8ec464297fefe94d4ee9f873e4e7a648a1506bb5e",
+    "b3b51607324e64daa0932d056c9048dfea7730fc7b6b7d584061f9dfb1d7b15b"
+  ],
+  "output/examples/imports/AudioMeter.xdl": [
+    "9d43e3ec25cce0721a0e27f8701cb9b743822d12d39ae8c51717b2cb1430f5d8",
+    "b2fa4dc75540be51df105449ad25718f65b1511b4068c3dc29e52b2bf9b5a2ff"
+  ],
+  "output/examples/imports/alerts/Channel.xdl": [
+    "4253cf805545fe85825d6105c1d45fcf426caae5a6be4e2600b66d2e4847a6a1",
+    "f5120fa096754fa0cf5480a845df7db393f0d26e4ba73da9382493d6a16476f1"
+  ],
+  "output/examples/std/MaskedPick.xdl": [
+    "4b643db81e437b090256165e53026b3f8c3045931a69f6c93148bb278993cc2f",
+    "42f2ff49e4255d319b29992069266f5df8cef9ba6b475e939aa687bef2627de9"
+  ],
+  "output/stdlib/trial/XMaskMerge.xdl": [
+    "bf3542ad11ebbd13abf892d6077b37029f284a6328061f9851f66c1ac981cb6b",
+    "a2aff9d9aa066b4c5a2ad46e3d88bf35459c8c15bada716ced32fb07da05aeaf"
+  ],
+  "source/examples/imports/AlarmPanel.xdl": [
+    "36332d7d6543aabfd8415ec26afff3cc46c9eb208805397f8c63e59d7f95fee2",
+    "ee03d731c8c523203e322415ac33d9a2ca3231cd3e4545e2526e417c5fac2ce2"
+  ],
+  "source/examples/imports/AudioMeter.xdl": [
+    "2584915846aa82ccbfdf52e413eabdf3ccce42b73b1d07906a2df77a5ee7d7d1",
+    "d1d33ffc47c094334c1a3fe5602b7b72b43abb3cae491ea8d98049a66c618025"
+  ],
+  "source/examples/imports/Widen.xdl": [
+    "8d5addf0a38b27b113ce3b5d01c4094b8fcb1698c49dc0dc54f8bac217ddb829",
+    "b27d5f37e9040b9a0e80f651bcc8dabeb122767347f57aec8e7bc32c6b8a7e97"
+  ],
+  "source/examples/imports/alerts/Channel.xdl": [
+    "50c9534d27c7641f10cb3bbd67cf625f2973ae2b978addaf3daa7796e821a212",
+    "6ead3fcabcc6e8ccfcbb7fae9bad93bb51e3ae6ac8eeee833586861add69c365"
+  ],
+  "source/examples/imports/samples/Channel.xdl": [
+    "92f6c6a166ad7657dd6e0bc7ebdebfa7823e2bb9af833c555c5859726cb84cf0",
+    "cc33d9fb9646d1007f4107a9f5c947a4fe7299e9c390a647ce4a030f47ea3c8c"
+  ],
+  "source/examples/imports/samples/detail/Clip.xdl": [
+    "cc149d0bf369002f3abacbcc7c9d2890964d919ab195a1160c35c08b3cf13fcb",
+    "1dfcd68bc9b70e446c6208c5f2dd2598b61377ed220cf4eca35090034d61198d"
+  ],
+  "source/examples/std/MaskedPick.xdl": [
+    "3be6fb4cc3e6268ba25198a5a1f12ba7d78d3bc2117e0f68eb6511d7b031e889",
+    "14f0fc5478ea34719ccc4a6ac332474a385f64f5564eb7a14110f150a4692802"
+  ],
+  "source/stdlib/trial/XMaskMerge.xdl": [
+    "065d3ec869f463fb7a111311f15d6c4509399ffe84b1b4ca6c4ff2c5ae75ad95",
+    "355e4703398c93a5f731ab4d8ba7f0e8a831077d921e3afe6b378a945989185f"
+  ]
+}
