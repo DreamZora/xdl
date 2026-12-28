@@ -1,0 +1,211 @@
+{
+  "bypass": "E_CDC",
+  "cases": {
+    "busy": {
+      "errors": 11080,
+      "files": {
+        "gates": {
+          "output": "46b1da7c99fa394c774942ef02fce9b5879e32061a0d2d937f55283e1818f7d4",
+          "synthesized": "52e1d4c342f807bc752636e185f1aeab7ca3b92dbba1744fc601645282bfcd5b"
+        },
+        "rtlil": {
+          "output": "0a56951f5da6d9655aa84102799775cf9e80822254d33619c7bbe75f069114aa",
+          "synthesized": "dd3c50ddfa78607da07e576608116149e6c70ef1b16c6b8e8e702d3340837937"
+        },
+        "sv": {
+          "output": "335e4496dd71314e20d995247223454246597f2313a560f4af41a91943b41077",
+          "synthesized": "bee06e5358d403a8a5958793f5a674194a9816f27d48385faa9cec6b2260adf6"
+        },
+        "v": {
+          "output": "6847edfdfe40543749ed205a13338da848de11aa1c454e3983de2a6f7b564234",
+          "synthesized": "ea3e79a5d72808fbdb8f5354dc2169083259bcf1df7d0a3b72d395ecb74a3687"
+        }
+      },
+      "first": {
+        "actual": "10001000",
+        "event": 10,
+        "expected": "00001000"
+      },
+      "sources": {
+        "EventMeter.xdl": "a1321a3aa37d3cf30ec659e9b33e68b7cc96dc62647338512b63e9e8c436f695",
+        "Toggle.xdl": "df7d302df7d314074eb4bc5c524212886e7653fbca8f18a734ed17e8d8594084"
+      },
+      "stimuli": "c4d964344e7dcd790cd3a184c96c4e5651fd2fdf8898c703202c8bc1147e9135"
+    },
+    "count": {
+      "errors": 10140,
+      "files": {
+        "gates": {
+          "output": "e50cc91a3e066814d4968425fbed3716d8875aba279fb5cf64d1bbdef60af0d9",
+          "synthesized": "f51d93087405ea481082167e1564400caa6d7b18a8edb088cd8573a68d2ac5a9"
+        },
+        "rtlil": {
+          "output": "3e9352db58fde9bcf1d9e982594cb1da20c7c34c9d872405512398ab7c603516",
+          "synthesized": "210f8ccedb4d4a813246890698844060d99e4452e6bf2bd8ff1d26ae51c775c3"
+        },
+        "sv": {
+          "output": "c37d740eee2955e1a48fcf5dc66f5382bf9f1e257a37741d5b17fbb3f4131293",
+          "synthesized": "5a5c6c48dd6e1cd01dd4c45018bf5dd828779251a99f83a12ae42f223b00c52c"
+        },
+        "v": {
+          "output": "82737aa8c5e8625aeeb82b01aa8da5d4f412fcf5543ed1ab10953eb964a0f322",
+          "synthesized": "97508b87a12ce9e5c207e9143bfccb9fdb33ee97e6c5f52447a50f6607f66800"
+        }
+      },
+      "first": {
+        "actual": "01001001",
+        "event": 54,
+        "expected": "01001000"
+      },
+      "sources": {
+        "EventMeter.xdl": "454560d1f2e5a0d7aec19cd754a5355d9490d1ebd83ebf70b0d2be24eca82fac",
+        "Toggle.xdl": "0807411b34184a4b16f3bd6cc2327205980a408c9bcfedad858ddf9ea8bae803"
+      },
+      "stimuli": "c4d964344e7dcd790cd3a184c96c4e5651fd2fdf8898c703202c8bc1147e9135"
+    },
+    "drop": {
+      "errors": 12424,
+      "files": {
+        "gates": {
+          "output": "58be262f3af95fcc7486e26d4059baab2c1f93e898a5e312256ad83ec849c3c5",
+          "synthesized": "4d1e4fea4572f8cbbd906e70d619e1190f76af0ca03858ef00b5425c8405dd40"
+        },
+        "rtlil": {
+          "output": "d41cd5c4e6b218e40f8921f5f6834faab95263f0e4fc79105593da3645f883aa",
+          "synthesized": "9b6f0ddbda6948f7551476890b0f553b57a8af0a1898dfd0e2ac9f0f7c6f96b7"
+        },
+        "sv": {
+          "output": "1f1a2715cc6cfc5a55d569419053bdcf7e154d57c3dbad752fabc2174d0a84dd",
+          "synthesized": "0aa823e7c91daa72c2f14f23de4dd61954a3f819b7bbb3560ad85d45180fefe8"
+        },
+        "v": {
+          "output": "a161db119a9590d422d18de7276dc75bed9cafce68c40d159a17fb40f4788175",
+          "synthesized": "c7caa79750bf20331f38568e93b200c01cd101b472dc3ebf13ddf1b2d29ff2f0"
+        }
+      },
+      "first": {
+        "actual": "00001000",
+        "event": 54,
+        "expected": "01001000"
+      },
+      "sources": {
+        "EventMeter.xdl": "a1321a3aa37d3cf30ec659e9b33e68b7cc96dc62647338512b63e9e8c436f695",
+        "Toggle.xdl": "e5a1ca2676aa2a590afb71d1113a9049471d327c506563115905e178b04a19a3"
+      },
+      "stimuli": "c4d964344e7dcd790cd3a184c96c4e5651fd2fdf8898c703202c8bc1147e9135"
+    },
+    "original": {
+      "errors": 0,
+      "files": {
+        "gates": {
+          "output": "ddf91dbded1cd61b5b239fbfc5f9c07fd4b1f7b8a2e48884138459238a81e69b",
+          "synthesized": "998608038b99fb10f696fa743ae27b7a0cabdb0e8ce335dbe7df47049deb73ef"
+        },
+        "rtlil": {
+          "output": "b013159e8f11f8aed1364d8e178812ebe8fd5f2adf1eaca72d1b9df8f363a5e8",
+          "synthesized": "2387f68ba9eab4b9cefff357eda3ecec37d2c7c6f6bb9e88063770e339f6e12a"
+        },
+        "sv": {
+          "output": "01d3c89b5dc716aa0c9257db5eeeadd06d68829dadd94472c12d0ce4ae88a0d9",
+          "synthesized": "9c747fbd293569783067d56d18f7bd8b51a4ebc8a2cac9cf0fe5db9770b252e5"
+        },
+        "v": {
+          "output": "fe5d881c22c8784bd03fa8eaaf3b8d34ec661c9c38a3141792828d005420eb9f",
+          "synthesized": "d8f4158069bd3995e314430fd77ba9aabd41827af59f3a29390cbd90c89b0ee5"
+        }
+      },
+      "first": null,
+      "sources": {
+        "EventMeter.xdl": "a1321a3aa37d3cf30ec659e9b33e68b7cc96dc62647338512b63e9e8c436f695",
+        "Toggle.xdl": "0807411b34184a4b16f3bd6cc2327205980a408c9bcfedad858ddf9ea8bae803"
+      },
+      "stimuli": "c4d964344e7dcd790cd3a184c96c4e5651fd2fdf8898c703202c8bc1147e9135"
+    }
+  },
+  "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+  "device": {
+    "netlist": "c146f2078b34c9dbc8d0ea1320e9469e45ea54706e41819d6058b1f38369f34b",
+    "views": {
+      "fast_1p32V_m40C": {
+        "instances": {
+          "EventMeter": 1,
+          "sg13g2_a21oi_1": 4,
+          "sg13g2_and3_1": 2,
+          "sg13g2_dfrbpq_1": 12,
+          "sg13g2_inv_1": 2,
+          "sg13g2_nand2_1": 1,
+          "sg13g2_nand2b_1": 1,
+          "sg13g2_nand4_1": 2,
+          "sg13g2_nor2_1": 2,
+          "sg13g2_nor2b_1": 6,
+          "sg13g2_nor3_1": 2,
+          "sg13g2_o21ai_1": 3,
+          "sg13g2_xnor2_1": 1,
+          "sg13g2_xor2_1": 3,
+          "tb": 1
+        },
+        "library": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+        "model": "a3957fd5d35ae3cb2e079956dc4f6d0f5d6185f59b13194094e2fb9235928e8b"
+      },
+      "slow_1p08V_125C": {
+        "instances": {
+          "EventMeter": 1,
+          "sg13g2_a21oi_1": 4,
+          "sg13g2_and3_1": 2,
+          "sg13g2_dfrbpq_1": 12,
+          "sg13g2_inv_1": 2,
+          "sg13g2_nand2_1": 1,
+          "sg13g2_nand2b_1": 1,
+          "sg13g2_nand4_1": 2,
+          "sg13g2_nor2_1": 2,
+          "sg13g2_nor2b_1": 6,
+          "sg13g2_nor3_1": 2,
+          "sg13g2_o21ai_1": 3,
+          "sg13g2_xnor2_1": 1,
+          "sg13g2_xor2_1": 3,
+          "tb": 1
+        },
+        "library": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+        "model": "a3957fd5d35ae3cb2e079956dc4f6d0f5d6185f59b13194094e2fb9235928e8b"
+      },
+      "typ_1p20V_25C": {
+        "instances": {
+          "EventMeter": 1,
+          "sg13g2_a21oi_1": 4,
+          "sg13g2_and3_1": 2,
+          "sg13g2_dfrbpq_1": 12,
+          "sg13g2_inv_1": 2,
+          "sg13g2_nand2_1": 1,
+          "sg13g2_nand2b_1": 1,
+          "sg13g2_nand4_1": 2,
+          "sg13g2_nor2_1": 2,
+          "sg13g2_nor2b_1": 6,
+          "sg13g2_nor3_1": 2,
+          "sg13g2_o21ai_1": 3,
+          "sg13g2_xnor2_1": 1,
+          "sg13g2_xor2_1": 3,
+          "tb": 1
+        },
+        "library": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+        "model": "a3957fd5d35ae3cb2e079956dc4f6d0f5d6185f59b13194094e2fb9235928e8b"
+      }
+    }
+  },
+  "events": 12484,
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  },
+  "transfers": {
+    "accepted": 134,
+    "blocked": 27,
+    "both": 278,
+    "busy": 700,
+    "credits": 134,
+    "delivered": 134,
+    "simultaneous_accept": 72,
+    "simultaneous_delivery": 54
+  }
+}
