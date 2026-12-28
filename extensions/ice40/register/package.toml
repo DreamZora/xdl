@@ -1,0 +1,33 @@
+schema = 1
+name = "ice40.register"
+version = "1.0.0"
+
+[bindings.reg]
+logical = "local.cells.logic.SampleReg"
+device = "ice40"
+cell = "SB_DFFESR"
+model_sha256 = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+parameters = {}
+inputs = { clk = 1, rst = 1, enable = 1, data = 1 }
+outputs = { q = 1 }
+latency = 1
+state_bits = 1
+behavior = { kind = "register", clock = "clk", data = "data", enable = "enable", output = "q", edge = "rising", reset = "rst", polarity = "high", reset_value = 0, priority = "reset" }
+# Reset must open the physical enable before the synchronous clear is sampled.
+input_pins = { C = "clk", R = "rst", E = "enable | rst", D = "data" }
+output_pins = { Q = "q" }
+
+[bindings.gate]
+logical = "local.cells.logic.Gate"
+device = "ice40"
+cell = "SB_LUT4"
+model_sha256 = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+parameters = { W = 2 }
+inputs = { flags = 2 }
+outputs = { y = 1 }
+latency = 0
+state_bits = 0
+behavior = { kind = "combinational", dependencies = { y = ["flags"] } }
+input_pins = { I0 = "flags[0]", I1 = "flags[1]", I2 = "0", I3 = "0" }
+output_pins = { O = "y" }
+cell_parameters = { LUT_INIT = "16'h4444" }

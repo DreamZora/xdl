@@ -1,0 +1,19 @@
+import local.cells.logic as Cells
+
+module Bank(
+    in clk: clock @period(20ns), in rst: bit,
+    in en_l: bit, in en_r: bit, in d_l: bit, in d_r: bit,
+    in a: uint[8], in b: uint[8],
+    out q_l: bit, out q_r: bit, out grant: bit, out product: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        inst left = Cells.Lane(clk = clk, rst = rst, enable = en_l, data = d_l)
+        inst right = Cells.Lane(clk = clk, rst = rst, enable = en_r, data = d_r)
+        inst choose = Cells.Gate[W = 2](flags = cat(left.q, right.q))
+        inst scale = Cells.Multiply(a = a, b = b)
+        drive q_l = left.q
+        drive q_r = right.q
+        drive grant = choose.y
+        drive product = scale.value
+    }
+}

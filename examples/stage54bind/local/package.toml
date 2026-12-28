@@ -1,0 +1,43 @@
+schema = 1
+name = "local.cells"
+version = "1.0.0"
+
+[files]
+index = "Logic.xdl"
+lane = "Lane.xdl"
+register = "SampleReg.xdl"
+grant = "Gate.xdl"
+multiply = "Multiply.xdl"
+reg_model = "LabReg.v"
+gate_model = "LabGate.v"
+
+[libraries]
+logic = "index"
+
+[bindings.reg]
+logical = "local.cells.logic.SampleReg"
+device = "lab"
+cell = "LabReg"
+model = "reg_model"
+parameters = {}
+inputs = { clk = 1, rst = 1, enable = 1, data = 1 }
+outputs = { q = 1 }
+latency = 1
+state_bits = 1
+behavior = { kind = "register", clock = "clk", data = "data", enable = "enable", output = "q", edge = "rising", reset = "rst", polarity = "high", reset_value = 0, priority = "reset" }
+input_pins = { CK = "clk", CLR = "rst", EN = "enable", D = "data" }
+output_pins = { Q = "q" }
+
+[bindings.gate]
+logical = "local.cells.logic.Gate"
+device = "lab"
+cell = "LabGate"
+model = "gate_model"
+parameters = { W = 2 }
+inputs = { flags = 2 }
+outputs = { y = 1 }
+latency = 0
+state_bits = 0
+behavior = { kind = "combinational", dependencies = { y = ["flags"] } }
+input_pins = { F = ["flags[0]", "flags[1]"] }
+output_pins = { Y = "y" }

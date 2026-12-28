@@ -1,0 +1,10 @@
+// Logical contract. Reset has priority even when the register is disabled.
+module SampleReg(
+    in clk: clock, in rst: bit, in enable: bit, in data: bit, out q: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg stored: bit = 0
+        next stored = enable ? data : stored
+        drive q = stored
+    }
+}

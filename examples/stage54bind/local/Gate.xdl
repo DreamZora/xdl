@@ -1,0 +1,4 @@
+// Only a request on the most significant bit grants the left lane.
+module Gate[W: pos = 2](in flags: uint[W], out y: bit) where W >= 2 {
+    drive y = bit_at(flags, W - 1) & !bit_at(flags, 0)
+}

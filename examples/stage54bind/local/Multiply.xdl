@@ -1,0 +1,4 @@
+// No binding. The project keeps the ordinary combinational implementation.
+module Multiply(in a: uint[8], in b: uint[8], out value: uint[16]) {
+    drive value = umul(a, b)
+}

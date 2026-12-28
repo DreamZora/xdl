@@ -1,0 +1,8 @@
+module Lane(
+    in clk: clock, in rst: bit, in enable: bit, in data: bit, out q: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst stage = SampleReg(clk = clk, rst = rst, enable = enable, data = data)
+        drive q = stage.q
+    }
+}
