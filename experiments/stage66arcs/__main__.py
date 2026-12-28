@@ -5,9 +5,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from extensions.ice40.ram import arcs
-from xdl_tools.coverage import require
+from xdl_tools.coverage import decode, require
 from xdl_tools.project.manifest import digest
 from ..stage66route import SEEDS
+from ..stage66route.__main__ import portable
 
 ARCHIVE = Path(__file__).with_name("results.json")
 
@@ -99,12 +100,12 @@ def check(routes, library):
     for seed in SEEDS:
         folder = routes / f"seed{seed}"
         design, delays = folder / "routed.json", folder / "design.sdf"
-        module = json.loads(design.read_text())["modules"]["top"]
+        module = decode(design.read_bytes())["modules"]["top"]
         sdf = delays.read_text()
         current = arcs.verify(module, sdf, library)
         require(model is None or model == current, f"model mismatch on seed {seed}")
         model = current
-        seeds[str(seed)] = dict(routed_sha256=digest(design), sdf_sha256=digest(delays),
+        seeds[str(seed)] = dict(routed_portable_sha256=portable(design), sdf_sha256=digest(delays),
                                 rejected=probes(module, sdf, library, current))
     for field in ("inputs", "outputs"):
         model[field] = grouped(model[field])

@@ -41,9 +41,13 @@ class TimingArchive(unittest.TestCase):
     def test_independent_routes_and_negative_probes(self):
         seeds = self.data["seeds"]
         self.assertEqual(set(seeds), {"41", "42", "43"})
-        for key in ("routed_sha256", "sdf_sha256"):
+        routes = json.loads((ARCHIVE.parents[1] / "stage66route/results.json").read_text())["seeds"]
+        for key in ("routed_portable_sha256", "sdf_sha256"):
             self.assertEqual(len({row[key] for row in seeds.values()}), 3)
-        for row in seeds.values():
+        for seed, row in seeds.items():
+            files = routes["seed" + seed]["files"]
+            self.assertEqual(row["sdf_sha256"], files["design.sdf"])
+            self.assertEqual(row["routed_portable_sha256"], files["routed.json@YOSYS"])
             rejected = row["rejected"]
             self.assertEqual(rejected["deleted"], 120)
             names = set(rejected["mutations"])
