@@ -61,3 +61,26 @@ class Archive(unittest.TestCase):
                 else:
                     system["files"]["gates"]["sha256"] = "0" * 64
                 validate(copy)
+
+    def test_archive(self):
+        inspect(self.root)
+
+    def test_incomplete_series(self):
+        series = self.root / "series"
+        pair = [read(series / f"{i}.json.gz") for i in (1, 2)]
+        rss = read(series / "rss.json.gz")
+        for key in ("missing", "order", "identity", "affinity", "peak"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                windows, memory = deepcopy((pair, rss))
+                row = windows[0]["runs"]["r8/netmap"][0]
+                if key == "missing":
+                    del row["values"]["A"]["tables"]
+                elif key == "order":
+                    row["order"] = "BRA"
+                elif key == "identity":
+                    windows[1]["controls"] = "wrong"
+                elif key == "affinity":
+                    row["values"]["B"]["broken-gates"]["private_core"] = False
+                else:
+                    memory["runs"]["n4b/map"][0]["values"]["R"]["verify"] = 0
+                summarize(windows, memory, rss["controls"])
