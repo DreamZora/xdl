@@ -3,6 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
+from time import perf_counter_ns
 
 from ..oracle import ports, require
 
@@ -10,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 TOP = "PatchTop"
 FILES = ("PatchTop.xdl", "PatchBank.xdl", "PatchFlow.xdl")
 FORMATS = ("sv", "v", "rtlil", "gates")
+SEAL = "9488370021bc3ffa06958f5c248d715eceb306b8ce49ef2224e8231babc9cb3b"
 
 
 def digest(path):
@@ -21,10 +23,18 @@ def write(path, obj):
 
 
 def run(folder, label, *args, code=0):
+    profile = label in ("events", *("emit-"+fmt for fmt in FORMATS))
+    if profile:
+        rss = folder/(label+".rss")
+        args = ["/usr/bin/time", "-q", "-f", "%M", "-o", rss, *args]
+    start = perf_counter_ns()
     proc = subprocess.run(args, cwd=folder, capture_output=True, timeout=120)
+    elapsed = perf_counter_ns()-start
     (folder/(label+".stdout")).write_bytes(proc.stdout)
     (folder/(label+".stderr")).write_bytes(proc.stderr)
     require(proc.returncode == code, (folder, label, proc.returncode, proc.stderr[-700:]))
+    if profile:
+        write(folder/(label+".profile"), dict(ns=elapsed, peak_kib=int(rss.read_text())))
     return proc.stdout.decode(), proc.stderr.decode()
 
 

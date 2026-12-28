@@ -5,7 +5,7 @@ from pathlib import Path
 from shutil import copyfile, which
 
 from ..oracle import fingerprint, replay, report
-from . import HERE, FILES, digest, implicit, interpret, require, stimuli, write
+from . import HERE, FILES, SEAL, digest, implicit, interpret, require, stimuli, write
 
 
 def sources(phase):
@@ -33,11 +33,23 @@ def phase_check(phase, exe, orc, out, short):
         if not short:
             from .hardware import hardware
             record["hardware"] = hardware(work, exe, modified, rows)
+        record["observations"] = {p.stem: json.loads(p.read_bytes()) for p in work.glob("*.profile")}
         result["modes"][mode] = record
         write(work/"summary.json", record)
         print(phase, mode, len(rows), "cycles checked", flush=True)
     require(sources(phase) == original, f"{phase}: submission changed")
     return result
+
+
+def stable(data):
+    doc = json.loads(json.dumps(data))
+    for program in ("compiler", "orc"):
+        doc["identity"].pop(program, None)
+    for phase in doc["phases"].values():
+        for mode in phase["modes"].values():
+            for observation in mode["observations"].values():
+                del observation["peak_kib"], observation["ns"]
+    return doc
 
 
 def main():
@@ -48,13 +60,16 @@ def main():
     parser.add_argument("--phase", choices=("initial", "modified", "both"), default="both")
     parser.add_argument("--interpreter-only", action="store_true")
     parser.add_argument("--faults", action="store_true", help="inject source faults and restore")
+    parser.add_argument("--compare", action="store_true", help="compare full replay with archive")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
     seal = HERE.parent/"expected.json"
     refs = report()
-    require(refs == json.loads(seal.read_bytes()), "changed independent baseline")
+    require(digest(seal) == SEAL and refs == json.loads(seal.read_bytes()), "changed independent baseline")
     require(not (args.interpreter_only and args.faults), "--faults requires hardware replay")
+    if args.compare:
+        require(orc and args.faults and args.phase == "both", "--compare requires --orc --faults and both phases")
     out = args.out.resolve()
     out.mkdir(parents=True)
     tools = {"compiler": exe, "reference": seal}
@@ -73,7 +88,14 @@ def main():
             ref = refs["modified" if changed else "original"]["first"]
             record["faults"] = exercise(out/phase/"normal", exe, changed, ref)
     require(identity == {k: digest(v) for k, v in tools.items()}, "input changed")
-    write(out/"results.json", dict(identity=identity, short=args.interpreter_only, phases=data))
+    for phase, record in data.items():
+        require(record["sources"] == sources(phase), f"{phase} changed during replay")
+    result = dict(identity=identity, short=args.interpreter_only, phases=data)
+    write(out/"results.json", result)
+    if args.compare:
+        archived = json.loads((HERE/"results.json").read_bytes())
+        require(stable(archived) == stable(result), "archive differs beyond compiler identities and timings")
+        print("archive agrees", identity)
 
 
 if __name__ == "__main__":
