@@ -1,0 +1,41 @@
+diff --git a/src/project.rs b/src/project.rs
+index c9847f15..72f8d6e9 100644
+--- a/src/project.rs
++++ b/src/project.rs
+@@ -53,0 +54,3 @@ pub struct Project {
++    // Optional acceleration only. Externally held Build values do not retain
++    // these tables, and a failed walk may discard them without publishing.
++    cones: BTreeMap<String, connections::Summary>,
+@@ -426,0 +430,3 @@ impl Project {
++        // Drop invalid tables before constructing any replacements.
++        let mut prior = std::mem::take(&mut self.cones);
++        prior.retain(|key, _| clean.contains(key));
+@@ -427,0 +434 @@ impl Project {
++            prior,
+@@ -477,0 +485 @@ impl Project {
++        self.cones = walk.cones;
+@@ -501,0 +510 @@ struct Walk<'a> {
++    prior: BTreeMap<String, connections::Summary>,
+@@ -581 +589,0 @@ impl Walk<'_> {
+-        #[cfg(feature = "static-generate")]
+@@ -604,0 +613,9 @@ impl Walk<'_> {
++        // Transfer tables only after a successful import, including its
++        // generation budget. A symbol by itself is not an identity.
++        for name in &self.next.order[start..] {
++            if let Some(summary) = self.prior.remove(name) {
++                if Arc::ptr_eq(&old.definitions[name], &self.next.definitions[name]) {
++                    self.cones.insert(name.clone(), summary);
++                }
++            }
++        }
+diff --git a/src/project/connections.rs b/src/project/connections.rs
+index d8a0e544..c12778c8 100644
+--- a/src/project/connections.rs
++++ b/src/project/connections.rs
+@@ -26,0 +27 @@ pub(super) fn has_forward(d: &Design) -> bool {
++#[derive(Debug)]
+@@ -34 +35 @@ struct Pin {
+-#[derive(Default)]
++#[derive(Debug, Default)]
+@@ -39,0 +41 @@ struct Cone {
++#[derive(Debug)]

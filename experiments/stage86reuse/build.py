@@ -14,7 +14,7 @@ from ..stage86phases.build import binary
 from . import HERE, CHANGES, PATCH
 
 
-def build(root):
+def build(root, patch=PATCH):
     target = (HERE.parents[1] / "target").resolve()
     require(target in root.parents, "use a fresh subdirectory of target/")
     root.mkdir(parents=True)
@@ -22,13 +22,13 @@ def build(root):
                                        "build.rs", "src", "examples/*.rs"])
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         tar.extractall(root, filter="data")
-    subprocess.run(["patch", "--batch", "--fuzz=0", "-p1"], input=PATCH.read_bytes(), cwd=root, check=True)
+    subprocess.run(["patch", "--batch", "--fuzz=0", "-p1"], input=patch.read_bytes(), cwd=root, check=True)
     env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"),
                RUSTFLAGS=f"-C target-feature=+crt-static --remap-path-prefix={root}=.")
     env.pop("CARGO_ENCODED_RUSTFLAGS", None)
     subprocess.run(["cargo", "build", "--offline", "--release", "--locked", "--bin", "xdl",
                     "--target", TARGET, "-j4"], cwd=root, env=env, check=True)
-    info = dict(commit=COMMIT, patch=digest(PATCH), changed={p: digest(root/p) for p in CHANGES},
+    info = dict(commit=COMMIT, patch=digest(patch), changed={p: digest(root/p) for p in CHANGES},
                 compiler=digest(binary(root)), rustc=subprocess.check_output(["rustc", "-Vv"], text=True))
     (root / "build.json").write_bytes(encode(info))
     print(info)
