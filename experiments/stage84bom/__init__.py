@@ -39,11 +39,12 @@ def check_tree(root, files):
             require(path.is_dir(), str(path))
 
 
-def source_path(name):
+def source_path(name, version):
     if name == "README.md":
         return "experiments/stage18/QUICKSTART.md"
     if name.endswith(".md") and "/" not in name:
-        return f"experiments/stage72/{name}"
+        folder = "stage83build" if version == "1.0.0-rc.2" and name != "START.md" else "stage72"
+        return f"experiments/{folder}/{name}"
     return name
 
 
@@ -58,7 +59,7 @@ def kit(dist, rev, expected, tree):
     require(digest((dist / "trial.tar.gz").read_bytes()) == release["trial_sha256"], "trial")
     check_tree(dist / "kit", files)
 
-    paths = {name: source_path(name) for name in files
+    paths = {name: source_path(name, manifest["version"]) for name in files
              if name not in {"xdl", "manifest.json", "dependencies.json", "release.json"}}
     snapshot = subprocess.check_output(["git", "archive", rev, "Cargo.toml", "Cargo.lock",
                                         "build.rs", "src", "examples/*.rs", "stdlib",
