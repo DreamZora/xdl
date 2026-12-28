@@ -36,3 +36,12 @@ taskset -c 2-5 python3 -m experiments.stage88stream --base "$work/base/target/re
 ```
 
 [采集程序](__main__.py)复用 [88a 两组边界的输入、采样与实体故障](../stage88map/limits.py)、[83 的控制和独立峰值](../stage83perf/__main__.py)。[带镜像 RAM 子模块](ram.py)分别开启和关闭注释，用生成的 `$mem_v2` 实体核对追踪坐标。每种模式核对 5 份产物、1 次通过和 34 次拒绝。
+
+## 离线复核
+
+```sh
+python3 -m experiments.stage88stream.review
+python3 -m unittest discover -s experiments/stage88stream -t .
+```
+
+[复核程序](review.py)默认读取[原始记录](results.json.gz)。追加 `"$work/results.json.gz"` 可复核新结果。逐项检查产物、变更计数、完整回执、样本顺序、监测和阈值，列表 `risks` 只对应本轮预登记的峰值条件。对照 88a 的两个正式窗口组及其风险请另运行 `python3 -m experiments.stage88map.recheck`。
