@@ -1,0 +1,35 @@
+{
+  "format": "xdl-replay-v1",
+  "top": "Product",
+  "inputs": {
+    "clk": 1,
+    "rst": 1,
+    "a": 8,
+    "b": 8
+  },
+  "outputs": {
+    "result": 16
+  },
+  "events": 22,
+  "warmup": 1,
+  "clocks": {
+    "clk": "rising"
+  },
+  "cells": {
+    "SB_DFFSR": 32,
+    "SB_DFF": 32,
+    "SB_MAC16": 1
+  },
+  "links": [],
+  "model": {
+    "sources": [
+      "cells_sim.v"
+    ],
+    "defines": [
+      "NO_ICE40_DEFAULT_ASSIGNMENTS"
+    ],
+    "files": {
+      "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+    }
+  }
+}
