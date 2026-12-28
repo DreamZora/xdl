@@ -9,3 +9,18 @@
 - 每版分别在调用处注入三个能编译的故障，在双引擎上检查完整已知输入的首差和撤销后恢复。[表中](__init__.py)每项依次为原文、替换、已知行号（从 1 起）、输出名、应得、实得。交换首尾字或轮转独热位只破坏数据，放行越界只破坏有效性。另用合法零值或屏蔽状态误判非法，防止从数据是否非零推导有效性。故障不算独立硬件回放。
 
 同一组输入在各路径和各版本重放只计一次。结果仅适用于两个离散参数点。独立 AI 修改仍需另行成对安排。
+
+## 从仓库根复测
+
+实际复测复用[第一轮的环境](../stage80select/README.md#从仓库根复核)与硬件驱动。需要 Python 3.14、同版解包静态程序、ORC、LLVM 21、Yosys 0.52 和 Icarus 12.0。硬件部分按 SV、Verilog、字级 RTLIL、直接门级 RTLIL 分别读入，两个 RTLIL 先转写 Verilog，四路分别执行 Yosys `synth -flatten -noabc` 前后回放。另加 `--software` 可跳过硬件短测，此时不做整表比较。离线检查只需 Python 和仓库。
+
+```sh
+set -eu
+python3 -m unittest discover -s experiments/stage80third -t .
+build=target/p83build/one
+python3 -m experiments.stage80third --compiler "$build/dist/kit/xdl" \
+  --orc "$build/jit/release/xdl" > target/stage80third.json
+cmp experiments/stage80third/results.json target/stage80third.json
+```
+
+[运行器](__main__.py)仅在临时目录中替换显式计算和注错。每个版本都核对端口类型、宽度和没有时钟，按 IR 实例追到实际源路径、实参和私有实现。全已知流按引擎逐行核对，注错后确认首差诊断含实际输入、错值和对应输出的源区间，再还原重放完整已知流。停钟寄存器只在额外的解释器测试台中出现，硬件直接驱动被测顶层。归档里的 `rows` 包含 `known`，`invalid` 只计已知流中的非法编号。`nodes` 汇总不同定义中的 IR 节点，组合单元与级数另从通用综合网表统计。
