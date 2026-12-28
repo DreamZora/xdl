@@ -103,10 +103,12 @@ class Packages(LspClient):
     def test_same_key_different_origins_even_with_identical_bytes(self):
         shutil.copytree(self.index.parent, self.root / "other/basic")
         self.scope("low", "other")
+        # The diagnostic covers the source spelling, including spaces around the dot.
+        self.leaf.write_text(self.leaf.read_text().replace("basic.ops", "basic . ops"))
         self.build_rejected("E_LIBRARY")
         self.begin()
-        issue, = [d for p in self.refresh().values() for d in p["diagnostics"]]
-        self.assertEqual(issue["code"], "E_LIBRARY")
+        issue, = self.refresh()[self.leaf.as_uri()]["diagnostics"]
+        self.assertEqual((issue["code"], issue["range"]), ("E_LIBRARY", span(0, 7, 18)))
         self.assertIn("basic.ops", issue["message"])
         self.shutdown()
 
