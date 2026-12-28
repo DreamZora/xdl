@@ -15,3 +15,21 @@
 - 同版噪声为 `exp(median(abs(log(R/A))))`，门槛 T 为噪声与 1.05 的较大者。任一窗任一项噪声超过 1.10 就保留原默认。候选 B 的 `median(B/√(AR))` 须低于 `1/T`，至少 81/101 次快过两份基线，分别改用 A、R 作分母后配对中位数仍须低于 1。上述条件在两窗四项均通过才计为有重复收益。配对中位比高于 T 记回退风险。
 - P95 超过较慢基线的 `max(1.10, 同版噪声)` 倍，或服务、编译器、两者峰值之和任一超过对应两份基线较大者的 1.10 倍，单窗提示，双窗同项重复则停止推荐。首错、修复和两个文件分别判断。不能以一项收益抵消另一项回退。
 - 本任务最多支持某模式在 Capture 中继续评估。更改通用默认还要有独立工程和异常恢复、作用域、未保存编辑、旧选择失效等功能验收，不能从这一个工程或两个候选对同一基线的差距推断通用默认。
+
+## 从仓库根复测
+
+Linux、Python 3.14、GNU time、可执行的临时目录和两颗指定逻辑 CPU。完整执行使用新目录。短测仅检查两轮以及独立内存回放，不生成正式记录。
+
+```sh
+compiler=target/p83build/one/dist/kit/xdl
+python3 -m experiments.stage90reuse --compiler "$compiler" --quick
+python3 -m experiments.stage90reuse --compiler "$compiler" --out target/p90/new
+python3 -m experiments.stage90reuse.review target/p90/new
+```
+
+`window1.json.gz`、`window2.json.gz` 各存一窗。每条 `samples` 依次记录身份、编辑名、写完、收齐和核对完成时距起点的纳秒数。收齐含 JSON 解码、通知类型、文件和版本检查。每次核对全部诊断后将随机工作区路径归一化，按实际顺序、版本和诊断内容累计 SHA-256。每个服务的 `events` 从三次打开开始，逐项记录二进制打开 `+`、关闭 `-` 和常驻编译器 PID。S 可能在发布诊断后才清理子进程，计时外等关闭。最后的关闭单独记入 `shutdown`。独立内存回放的 `kib_exit` 逐次记录编译器峰值和退出码。跨修改进程聚合历史故障，即使末条修复正确，进程最终也应返回 1。
+
+```sh
+python3 -m experiments.stage90reuse.review
+python3 -m unittest discover -s experiments/stage90reuse -t .
+```
