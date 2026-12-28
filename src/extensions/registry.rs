@@ -291,3 +291,168 @@ pub(super) fn load(dirs: &[String]) -> Result<Registry, String> {
     let base = fs::canonicalize(".").map_err(|e| format!("E_EXTENSION: current directory: {e}"))?;
     resolve(&base, dirs).map_err(|e| format!("E_EXTENSION: {e}"))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    struct Fixture(PathBuf);
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+    impl Fixture {
+        fn new() -> Self {
+            static NEXT: AtomicUsize = AtomicUsize::new(0);
+            let dir = std::env::temp_dir().join(format!(
+                "xdl registry {} {}",
+                std::process::id(),
+                NEXT.fetch_add(1, Ordering::Relaxed)
+            ));
+            fs::create_dir(&dir).unwrap();
+            Self(dir.canonicalize().unwrap())
+        }
+        fn write(&self, dir: &str, name: &str, dependencies: &str) -> PathBuf {
+            let package = self.0.join(dir);
+            fs::create_dir_all(package.join("src")).unwrap();
+            fs::write(package.join("src/L.xdl"), "library L {}\n").unwrap();
+            fs::write(
+                package.join("tool.py"),
+                "raise Exception('must never run')\n",
+            )
+            .unwrap();
+            let path = package.join("package.toml");
+            fs::write(
+                &path,
+                format!(
+                    r#"schema = 1
+name = "{name}"
+version = "1.2.3"
+[files]
+index = "src/L.xdl"
+script = "tool.py"
+[libraries]
+logic = "index"
+[tools]
+run = "script"
+[dependencies]
+{dependencies}
+"#
+                ),
+            )
+            .unwrap();
+            path
+        }
+        fn load(&self, dirs: &[&str]) -> Result<Registry, String> {
+            let dirs = dirs.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+            resolve(&self.0, &dirs)
+        }
+    }
+
+    #[test]
+    fn roots_and_private_diamond_have_one_relocatable_lock() {
+        let tmp = Fixture::new();
+        let dependency = r#""leaf.ops" = "../shared""#;
+        tmp.write("shared", "leaf.ops", "");
+        tmp.write("my logic", "lab.a", dependency);
+        tmp.write("用户", "lab.b", dependency);
+        let selected = tmp.load(&["用户", "my logic"]).unwrap();
+        assert_eq!(
+            selected.lock["roots"],
+            json!({"lab.a":"lab.a","lab.b":"lab.b"})
+        );
+        assert_eq!(selected.packages.len(), 3);
+        let locked = &selected.lock["packages"]["lab.a"];
+        assert_eq!(locked["dependencies"], json!(["leaf.ops"]));
+        assert_eq!(locked["path"], "my logic");
+        assert_eq!(locked["files"]["src/L.xdl"], hash("library L {}\n"));
+        assert!(!selected.lock.to_string().contains(tmp.0.to_str().unwrap()));
+        let moved = Fixture::new();
+        for dir in ["my logic", "用户", "shared"] {
+            fs::rename(tmp.0.join(dir), moved.0.join(dir)).unwrap();
+        }
+        let dirs = ["x/../my logic", "用户"];
+        assert_eq!(moved.load(&dirs).unwrap().lock, selected.lock);
+        fs::write(moved.0.join("shared/tool.py"), "updated").unwrap();
+        assert_ne!(moved.load(&dirs).unwrap().lock, selected.lock);
+    }
+
+    #[test]
+    fn rejects_ambiguous_identities_and_bad_dependencies() {
+        let tmp = Fixture::new();
+        tmp.write("a", "same", "");
+        tmp.write("b", "same", "");
+        assert!(tmp
+            .load(&["a", "b"])
+            .err()
+            .unwrap()
+            .contains("conflicting extension"));
+        assert!(tmp
+            .load(&["a", "b/../a"])
+            .err()
+            .unwrap()
+            .contains("duplicate extension"));
+        tmp.write("b", "other", "missing = '../a'");
+        assert!(tmp
+            .load(&["b"])
+            .err()
+            .unwrap()
+            .contains("expected dependency missing"));
+        tmp.write("b", "other", "same = '../a'");
+        tmp.write("a", "same", "other = '../b'");
+        assert!(tmp.load(&["b"]).err().unwrap().contains("extension cycle"));
+        tmp.write("a", "same", "");
+        assert!(tmp.load(&["b"]).is_ok());
+    }
+
+    #[test]
+    fn refuses_invalid_types_paths_and_file_roles() {
+        let tmp = Fixture::new();
+        let manifest = tmp.write("a", "test", "");
+        let original = fs::read_to_string(&manifest).unwrap();
+        for (old, new) in [
+            ("schema = 1", "schema = true"),
+            ("schema = 1", "schema = 2"),
+            ("test", "test."),
+            ("1.2.3", "1.2.*"),
+            ("[files]", "unknown = 1\n[files]"),
+            ("src/L.xdl", "../a/src/L.xdl"),
+            ("src/L.xdl", "/absolute"),
+            ("src/L.xdl", "src"),
+            ("src/L.xdl", "missing"),
+            ("logic = \"index\"", "logic = \"script\""),
+            ("run = \"script\"", "run = \"index\""),
+            ("run = \"script\"", "run = \"undeclared\""),
+            ("[dependencies]", "[bindings.x]\ncell = 1"),
+        ] {
+            fs::write(&manifest, original.replace(old, new)).unwrap();
+            assert!(tmp.load(&["a"]).is_err(), "{new}");
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn rejects_linked_members_but_normalizes_directory_arguments_first() {
+        use std::os::unix::fs::symlink;
+        let tmp = Fixture::new();
+        tmp.write("a", "root", "other = 'link/../../b'");
+        tmp.write("b", "other", "");
+        symlink(&tmp.0, tmp.0.join("a/link")).unwrap();
+        let source = tmp.0.join("a/src/L.xdl");
+        let member = tmp.0.join("b/src/L.xdl");
+        let dirs = ["a/link/../..//a"];
+        assert!(tmp.load(&dirs).is_ok());
+        fs::remove_file(&member).unwrap();
+        symlink(&source, &member).unwrap();
+        assert!(tmp.load(&dirs).err().unwrap().contains("indirect"));
+        fs::remove_file(&member).unwrap();
+        fs::hard_link(source, member).unwrap();
+        assert!(tmp
+            .load(&dirs)
+            .err()
+            .unwrap()
+            .contains("duplicate package input"));
+    }
+}
