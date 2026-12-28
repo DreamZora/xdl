@@ -109,22 +109,34 @@ def compare(actual, expected):
                 f"different file: {p.name}")
 
 
-def main():
+def main(*, target: Path | None = None, required: str | None = None):
+    """An explicit adapter can pin a profile and its default hard operation."""
     cli = argparse.ArgumentParser(description=__doc__)
+    if (target is None) != (required is None):
+        cli.error("E_PROFILE: an adapter must specify both target and operation")
     cli.add_argument("source", help="top .xdl source")
-    cli.add_argument("--target", type=Path, required=True, help="trusted target TOML")
+    cli.add_argument("--target", type=Path, required=target is None,
+                     help="trusted target TOML" if target is None else argparse.SUPPRESS)
     cli.add_argument("--compiler", default="target/release/xdl")
     cli.add_argument("--lib", action="append", default=[])
     cli.add_argument("--library", action="append", default=[])
     cli.add_argument("--image", action="append", default=[])
     cli.add_argument("-P", dest="params", action="append", default=[])
-    mode = cli.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--require", action="append", choices=("product", "ram"),
-                      help="require one hard block per selected operation")
+    if target is None:
+        mode = cli.add_mutually_exclusive_group(required=True)
+        mode.add_argument("--require", action="append", choices=("product", "ram"),
+                          help="require one hard block per selected operation")
+    else:
+        mode = cli
+        cli.add_argument("--require", help=argparse.SUPPRESS)
     mode.add_argument("--logic", action="store_true", help="use ordinary direct gates")
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--check", action="store_true", help="rebuild and compare, without writing")
     args = cli.parse_args()
+    if target is not None:
+        if args.target is not None or args.require is not None:
+            cli.error("E_PROFILE: --target and --require are fixed by the adapter")
+        args.target, args.require = target, [] if args.logic else [required]
     try:
         if not args.check:
             require(not args.out.exists() and not args.out.is_symlink(), "output already exists")
