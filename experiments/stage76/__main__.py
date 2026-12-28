@@ -11,7 +11,8 @@ from . import HERE, PHASES, ROOT, Trial, fingerprint, inventory, stimulus
 from .protocol import artifacts, capture, catalog, replay, simulation
 from .recovery import edit, extension, processes, project, readonly
 
-VERSIONS = {"0.6.0": "engineering-preview", "1.0.0-rc.1": "release-candidate"}
+VERSIONS = {"0.6.0": "engineering-preview", "1.0.0-rc.1": "release-candidate",
+            "1.0.0-rc.2": "release-candidate"}
 
 
 def identify(exe, expected, preflight):
@@ -56,7 +57,7 @@ def trial(t, kit, cache, old_project, previous, preflight):
     before = inventory(t.app)
     create = old_project is None
     built, state, faults = project(t, cache, create)
-    binding, added = extension(t, create, None if preflight else kit["version"] == "xdl 1.0.0-rc.1")
+    binding, added = extension(t, create, None if preflight else kit["version"] != "xdl 0.6.0")
     signals = artifacts(t, built)
     behavior = simulation(t, events)
     current = capture(t, kit["version"])

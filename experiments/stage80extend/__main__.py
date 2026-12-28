@@ -89,13 +89,8 @@ def upgrade(tmp, old, compiler):
     return result
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("compiler", "baseline", "orc"):
-        parser.add_argument("--"+name, type=Path, required=True)
-    args = parser.parse_args()
-    c, b, o = (p.resolve(strict=True) for p in (args.compiler, args.baseline, args.orc))
-    require(digest(c) == NEW and digest(b) == OLD, "wrong compiler pair")
+def run(c, b, o):
+    """Run the same vectors on an independently identified compiler pair."""
     result = dict(compiler=digest(c), baseline=digest(b), orc=digest(o))
     with TemporaryDirectory() as d:
         result["upgrade"] = upgrade(Path(d), b, c)
@@ -110,8 +105,19 @@ def main():
         keys = [f"{w}+{e}" for w, e in CASES] + ["initial", "edited"]
         result["checks"] = dict(zip(keys, pool.map(isolated, [*CASES, False, True]), strict=True))
     result["projects"] = apps.run(c, o)
-    require(digest(c) == NEW and digest(b) == OLD and digest(o) == result["orc"], "compiler changed")
-    print(json.dumps(result, sort_keys=True, indent=2))
+    require(digest(c) == result["compiler"] and digest(b) == result["baseline"]
+            and digest(o) == result["orc"], "compiler changed")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("compiler", "baseline", "orc"):
+        parser.add_argument("--"+name, type=Path, required=True)
+    args = parser.parse_args()
+    c, b, o = (p.resolve(strict=True) for p in (args.compiler, args.baseline, args.orc))
+    require(digest(c) == NEW and digest(b) == OLD, "wrong compiler pair")
+    print(json.dumps(run(c, b, o), sort_keys=True, indent=2))
 
 
 if __name__ == "__main__":
