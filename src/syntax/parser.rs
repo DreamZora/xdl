@@ -44,6 +44,10 @@ struct Parser<'a> {
     tokens: &'a [Token<'a>],
     // Retain the start of the input for rename suggestions on the error path.
     all: &'a [Token<'a>],
+    // Header ports can refer to types declared later in the module. Only
+    // build the lookahead index if a non-builtin type is actually parsed.
+    #[cfg(feature = "experimental-data")]
+    type_names: std::cell::OnceCell<std::collections::BTreeSet<&'a str>>,
 }
 
 impl<'a> Parser<'a> {
@@ -51,6 +55,8 @@ impl<'a> Parser<'a> {
         Self {
             tokens,
             all: tokens,
+            #[cfg(feature = "experimental-data")]
+            type_names: Default::default(),
         }
     }
 
@@ -316,11 +322,16 @@ impl<'a> Parser<'a> {
         #[cfg(feature = "experimental-data")]
         if self.here().identifier()
             && !self.here().reserved()
-            && self.all.windows(3).any(|t| {
-                matches!(t[0].text, "struct" | "enum")
-                    && t[1].text == self.here().text
-                    && t[2].text == "{"
-            })
+            && self
+                .type_names
+                .get_or_init(|| {
+                    self.all
+                        .windows(3)
+                        .filter(|t| matches!(t[0].text, "struct" | "enum") && t[2].text == "{")
+                        .map(|t| t[1].text)
+                        .collect()
+                })
+                .contains(self.here().text)
         {
             return Ok(Type::Named(self.name()?));
         }

@@ -1,0 +1,185 @@
+{
+  "binaries": {
+    "baseline": "59d1a94ab596e454ec3a5c8ac0a5f599a286e247a41b47f7fa0a2a46e91b1bb8",
+    "candidate": "455649529b959d9002e0fa542bc50dd6b092313992249731169015b05d93efb8"
+  },
+  "results": [
+    {
+      "declarations": 31,
+      "bindings": 60,
+      "signature": "2493c2dda899557e3d9ae1b8ee1d3f14e8dad7137f55f265a7700792fe70f6ea",
+      "median_ns": {
+        "baseline": 981551.5,
+        "candidate": 937739.5
+      },
+      "pairs_ns": [
+        {
+          "baseline": 1212716,
+          "candidate": 1153113
+        },
+        {
+          "candidate": 979768,
+          "baseline": 1070538
+        },
+        {
+          "baseline": 1202136,
+          "candidate": 933802
+        },
+        {
+          "candidate": 928352,
+          "baseline": 1205211
+        },
+        {
+          "baseline": 1154486,
+          "candidate": 1081650
+        },
+        {
+          "candidate": 968678,
+          "baseline": 1003753
+        },
+        {
+          "baseline": 906581,
+          "candidate": 929665
+        },
+        {
+          "candidate": 933582,
+          "baseline": 935535
+        },
+        {
+          "baseline": 883497,
+          "candidate": 941677
+        },
+        {
+          "candidate": 923332,
+          "baseline": 959350
+        },
+        {
+          "baseline": 912402,
+          "candidate": 911700
+        },
+        {
+          "candidate": 2013528,
+          "baseline": 926478
+        }
+      ]
+    },
+    {
+      "declarations": 301,
+      "bindings": 600,
+      "signature": "2493c2dda899557e3d9ae1b8ee1d3f14e8dad7137f55f265a7700792fe70f6ea",
+      "median_ns": {
+        "baseline": 2535757.5,
+        "candidate": 2039987.5
+      },
+      "pairs_ns": [
+        {
+          "baseline": 2590871,
+          "candidate": 3048610
+        },
+        {
+          "candidate": 2014510,
+          "baseline": 2501273
+        },
+        {
+          "baseline": 2568479,
+          "candidate": 2056808
+        },
+        {
+          "candidate": 1970497,
+          "baseline": 2539304
+        },
+        {
+          "baseline": 2452511,
+          "candidate": 1989894
+        },
+        {
+          "candidate": 2296028,
+          "baseline": 2532211
+        },
+        {
+          "baseline": 2518966,
+          "candidate": 2045237
+        },
+        {
+          "candidate": 1986367,
+          "baseline": 2654420
+        },
+        {
+          "baseline": 2478721,
+          "candidate": 2055967
+        },
+        {
+          "candidate": 2017586,
+          "baseline": 2435430
+        },
+        {
+          "baseline": 2771721,
+          "candidate": 2054635
+        },
+        {
+          "candidate": 2034738,
+          "baseline": 2627980
+        }
+      ]
+    },
+    {
+      "declarations": 3001,
+      "bindings": 6000,
+      "signature": "2493c2dda899557e3d9ae1b8ee1d3f14e8dad7137f55f265a7700792fe70f6ea",
+      "median_ns": {
+        "baseline": 69869143.0,
+        "candidate": 13384722.0
+      },
+      "pairs_ns": [
+        {
+          "baseline": 71422673,
+          "candidate": 12515672
+        },
+        {
+          "candidate": 14078404,
+          "baseline": 71124673
+        },
+        {
+          "baseline": 72504753,
+          "candidate": 14568063
+        },
+        {
+          "candidate": 13921399,
+          "baseline": 69430945
+        },
+        {
+          "baseline": 69889496,
+          "candidate": 12450240
+        },
+        {
+          "candidate": 13403077,
+          "baseline": 69420737
+        },
+        {
+          "baseline": 68837401,
+          "candidate": 15038816
+        },
+        {
+          "candidate": 12849318,
+          "baseline": 69011478
+        },
+        {
+          "baseline": 70647358,
+          "candidate": 12995682
+        },
+        {
+          "candidate": 13369794,
+          "baseline": 68765076
+        },
+        {
+          "baseline": 69848790,
+          "candidate": 13399650
+        },
+        {
+          "candidate": 13351039,
+          "baseline": 71023043
+        }
+      ]
+    }
+  ]
+}
