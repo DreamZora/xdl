@@ -1,0 +1,17 @@
+module Stamp(
+    in clk: clock, in rst_n: reset,
+    in received: bit @src, in amplitude: uint[8] @src,
+    out next_id: uint[4] @src, out crossed: bit @src
+) {
+    domain src = rising(clk) reset async_sync low(rst_n)
+    sync src {
+        reg ordinal: uint[4] = 0
+        reg armed: bit = 1
+        let above = amplitude >= 160
+        let rearm = amplitude <= 96
+        next ordinal = received ? ordinal +% 1 : ordinal
+        next armed = received ? (rearm | (armed & !above)) : armed
+        drive next_id = ordinal
+        drive crossed = above & armed
+    }
+}
