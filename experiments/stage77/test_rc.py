@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from ..stage72 import digest, encode
 from .rc import check_matrix, reconcile
@@ -31,7 +32,8 @@ class CandidateReports(unittest.TestCase):
         self.meta = self.record["package"]
         self.matrix = ROOT / "stage77matrix/results.json"
 
-    def test_archive(self):
+    @patch("subprocess.check_output", side_effect=AssertionError("archive invoked a tool"))
+    def test_archive(self, _):
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
             for path, source in FILES.items():
@@ -119,3 +121,28 @@ class CandidateReports(unittest.TestCase):
                 matrix["cross"] = digest(raw)
                 with self.assertRaisesRegex(ValueError, "F45"):
                     check_matrix(self.meta, digest(raw), matrix, f45=raw)
+
+    def test_later_candidate_can_add_coverage(self):
+        matrix = json.loads(self.matrix.read_bytes())
+        cross = json.loads((ARCHIVE / "f45.json").read_bytes())
+        meta = dict(self.meta, commit="a"*64, version="1.0.0-rc.2")
+        matrix.update(revision=meta["commit"], version=meta["version"])
+        cross["commit"] = meta["commit"]
+        cross["manifest"].update(commit=meta["commit"], version=meta["version"])
+        raw = encode(cross)
+        matrix["cross"] = digest(raw)
+        matrix["profiles"]["legacy"]["passed"] += 1
+        matrix["aliases"]["product"] += 1
+        matrix["acceptance"] += 1
+        for key in ("python", "installed_python"):
+            matrix[key]["passed"] += 1
+            matrix[key]["groups"][0] += 1
+        suite = matrix["python"]
+        evidence = (set(matrix["aliases"]), suite["modules"], suite["module_list_sha256"],
+                    matrix["product"]["sources"])
+        with patch("experiments.stage77.matrix.inventory", return_value=evidence) as resolve:
+            check_matrix(meta, digest(raw), matrix, f45=raw)
+            self.assertEqual(resolve.call_args.args[0], meta["commit"])
+            matrix["product"]["sources"] = {}
+            with self.assertRaisesRegex(ValueError, "product"):
+                check_matrix(meta, digest(raw), matrix, f45=raw)

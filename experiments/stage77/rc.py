@@ -5,24 +5,8 @@ import json
 from pathlib import Path
 
 from .__main__ import package, collect, exact
+from .matrix import check_matrix
 from ..stage72 import digest, encode, require
-
-
-def check_matrix(meta, cross, matrix):
-    require(matrix["revision"] == meta["commit"] and matrix["version"] == meta["version"]
-            and matrix["static"] == meta["compiler"] and matrix["delivery"] == meta["sha256"]
-            and matrix["trial"] == meta["trial"] and matrix["cross"] == cross, "matrix identity")
-    exact(matrix["profiles"], "default legacy forward word combined jit", "configurations")
-    for row in matrix["profiles"].values():
-        require(row["passed"] and row["rerun"] == row["ignored"] == 10 and row["clippy"] == "ok",
-                "missing long tests or clippy")
-    require(len(matrix["aliases"]) == 9 and matrix["acceptance"] > 0, "feature checks")
-    plain = matrix["python"]
-    kit = matrix["installed_python"]
-    require(plain["passed"] > 0 and plain["compiler"] == matrix["hashes"]["default"]
-            and kit["compiler"] == matrix["static"] and
-            all(plain[k] == kit[k] for k in ("passed", "module_list_sha256", "modules")),
-            "inconsistent Python coverage")
 
 
 def join(work, replica, baseline, matrix_path):
@@ -46,7 +30,7 @@ def reconcile(work, meta, old, matrix_path):
         return json.loads(gzip.decompress(raw) if path.suffix == ".gz" else raw)
 
     matrix = read("matrix", matrix_path)
-    check_matrix(meta, hashes["f45"], matrix)
+    check_matrix(meta, hashes["f45"], matrix, f45=(work / "f45.json").read_bytes())
     answers = read("edit_trials", work / "edits/results.json")
     require(answers["programs"] == dict(baseline=ref, candidate=sha), "edit identity")
     exact(answers["cases"], "A B C D", "independent edit tasks")
