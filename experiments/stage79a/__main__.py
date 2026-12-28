@@ -18,7 +18,7 @@ from ..stage78perf import preflight, choose, sample, ticks, load
 from . import issues, summarize, PHASES, ORDERS
 
 
-def measured(work, args):
+def measured(work, args, *, audit=None):
     # Use wait4 for this child only. Read schedstat before reaping the zombie.
     with TemporaryFile() as buf, TemporaryFile() as err:
         start = monotonic_ns()
@@ -34,12 +34,15 @@ def measured(work, args):
                 path = Path("/proc") / str(child.pid)
                 cpu = int((path / "stat").read_text().split(") ")[1].split()[36])
                 wait = int((path / "schedstat").read_text().split()[1])
+                # Audit the exited child after stopping the wall clock, but
+                # before wait4 releases its PID and scheduling attributes.
+                extra = audit(child.pid) if audit is not None else {}
                 _, status, usage = os.wait4(child.pid, 0)
                 child.returncode = os.waitstatus_to_exitcode(status)
                 err.seek(0)
                 buf.seek(0)
                 require(child.returncode == 0 and not err.read(), args[-2:])
-                return dict(wall=wall, cpu=cpu, wait=wait, rss=usage.ru_maxrss,
+                return dict(**extra, wall=wall, cpu=cpu, wait=wait, rss=usage.ru_maxrss,
                             cpu_ns=round(1e9*(usage.ru_utime+usage.ru_stime))), buf.read()
             finally:
                 os.close(fd)
@@ -60,7 +63,7 @@ def prepare(base, exe):
     return data
 
 
-def deliver(item, name, binary, controls=False):
+def deliver(item, name, binary, controls=False, *, audit=None):
     folder, args, meta = item
     files = meta["artifacts"]
     cmd = [binary, *args]
@@ -70,12 +73,12 @@ def deliver(item, name, binary, controls=False):
     for kind in (*outputs, mapping):
         target = folder/kind
         target.unlink(missing_ok=True)
-        stats[kind], out = measured(folder, [*cmd, "--emit", kind, "-o", kind])
+        stats[kind], out = measured(folder, [*cmd, "--emit", kind, "-o", kind], audit=audit)
         info = dict(bytes=target.stat().st_size, sha256=digest(target))
         require(not out and info["bytes"] and files.setdefault(kind, info) == info, kind)
     for fmt in sorted(outputs):
         flags.extend(["--verify-"+fmt, fmt])
-    stats["verify"], raw = measured(folder, cmd+flags)
+    stats["verify"], raw = measured(folder, cmd+flags, audit=audit)
     result = json.loads(raw)
     require(result.get("ok") and result["verified"] == ["map", *sorted(outputs)], "verification")
     require(meta.setdefault("reply", sha256(raw).hexdigest()) == sha256(raw).hexdigest(), "reply")
@@ -107,9 +110,11 @@ def negative_controls(folder, cmd, flags, observed):
             path.write_bytes(original)
 
 
-def watch(group, available, done):
+def watch(group, available, done, *, record=None):
     os.sched_setaffinity(0, {min(available-set(group))})
     result = []
+    if record is not None:
+        record["monitor"] = sorted(os.sched_getaffinity(0))
     prior, start = ticks(), monotonic()
     while True:
         row = sample()
@@ -131,7 +136,7 @@ def policy(cpu):
             ("scaling_governor", "scaling_driver", "scaling_max_freq", "scaling_min_freq")}
 
 
-def measure(data, binaries):
+def measure(data, binaries, *, audit=None):
     env = preflight()
     row = dict(preflight=env)
     decision = choose(env)
@@ -142,13 +147,14 @@ def measure(data, binaries):
     row.update(cpu=cpu, policy=policy(cpu), runs={})
     done = Event()
     with ThreadPoolExecutor(1) as pool:
-        task = pool.submit(watch, decision["best_group"], allowed, done)
+        task = pool.submit(watch, decision["best_group"], allowed, done,
+                           record=row if audit is not None else None)
         try:
             os.sched_setaffinity(0, {cpu})
             for name, item in data.items():
                 runs = row["runs"][name] = []
                 for order in ORDERS:
-                    values = {k: deliver(item, name, binaries[k]) for k in order}
+                    values = {k: deliver(item, name, binaries[k], audit=audit) for k in order}
                     runs.append(dict(order=order, values=values))
         finally:
             done.set()

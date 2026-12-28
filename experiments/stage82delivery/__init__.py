@@ -48,8 +48,8 @@ def table(row):
     return dict(excluded=issues(row), cpu=row.get("cpu"), observations=output)
 
 
-def decide(groups):
-    require(0 < len(groups) <= LIMIT, "missing or extra group")
+def decide(groups, *, limit=LIMIT):
+    require(0 < len(groups) <= limit, "missing or extra group")
     history = []
     seen = set()
     for pair in groups:
@@ -72,5 +72,5 @@ def decide(groups):
             result[name] = dict(direction=direction, equivalent=x["within"] and y["within"],
                                 repeated_tail=x["tail"] and y["tail"])
         return dict(groups=history, selected=len(history), results=result)
-    require(len(groups) == LIMIT, "retry required")
+    require(len(groups) == limit, "retry required")
     return dict(groups=history, selected=None, results={})
