@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from ..stage57sta.reference import require
+from .mapped import exercise
 from .timing import HERE, build
 
 
@@ -30,6 +31,8 @@ def main():
     for key, scenario in evidence["cases"].items():
         print(key, scenario["status"], [(v["observed"], v["waived"], len(v["failed_max"]))
                                        for v in scenario["views"].values()])
+    mapped = exercise(args.out, args.liberty, evidence, netlist, cells, links)
+    archive(args, "mapped.json", mapped)
 
 
 if __name__ == "__main__":

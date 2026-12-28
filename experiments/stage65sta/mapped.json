@@ -1,0 +1,320 @@
+{
+  "corners": [
+    "fast_1p32V_m40C",
+    "typ_1p20V_25C",
+    "slow_1p08V_125C"
+  ],
+  "links": [
+    [
+      "tx_clk",
+      "g142.CLK"
+    ],
+    [
+      "g142.Q",
+      "sent[0]"
+    ],
+    [
+      "tx_clk",
+      "g143.CLK"
+    ],
+    [
+      "g143.Q",
+      "sent[1]"
+    ],
+    [
+      "tx_clk",
+      "g144.CLK"
+    ],
+    [
+      "g144.Q",
+      "sent[2]"
+    ],
+    [
+      "rx_clk",
+      "g145.CLK"
+    ],
+    [
+      "g145.Q",
+      "received[0]"
+    ],
+    [
+      "rx_clk",
+      "g146.CLK"
+    ],
+    [
+      "g146.Q",
+      "received[1]"
+    ],
+    [
+      "rx_clk",
+      "g147.CLK"
+    ],
+    [
+      "g147.Q",
+      "received[2]"
+    ],
+    [
+      "tx_clk",
+      "g148.CLK"
+    ],
+    [
+      "g148.Q",
+      "queued[0]"
+    ],
+    [
+      "tx_clk",
+      "g149.CLK"
+    ],
+    [
+      "g149.Q",
+      "queued[1]"
+    ],
+    [
+      "rx_clk",
+      "g150.CLK"
+    ],
+    [
+      "rx_clk",
+      "g151.CLK"
+    ],
+    [
+      "rx_clk",
+      "g152.CLK"
+    ],
+    [
+      "rx_clk",
+      "g153.CLK"
+    ],
+    [
+      "tx_clk",
+      "g154.CLK"
+    ],
+    [
+      "tx_clk",
+      "g155.CLK"
+    ],
+    [
+      "tx_clk",
+      "g156.CLK"
+    ],
+    [
+      "tx_clk",
+      "g157.CLK"
+    ],
+    [
+      "rx_clk",
+      "g158.CLK"
+    ],
+    [
+      "rx_clk",
+      "g159.CLK"
+    ],
+    [
+      "rx_clk",
+      "g160.CLK"
+    ],
+    [
+      "tx_clk",
+      "g161.CLK"
+    ],
+    [
+      "tx_clk",
+      "g162.CLK"
+    ],
+    [
+      "tx_clk",
+      "g163.CLK"
+    ],
+    [
+      "rx_clk",
+      "g164.CLK"
+    ],
+    [
+      "rx_clk",
+      "g165.CLK"
+    ],
+    [
+      "rx_clk",
+      "g166.CLK"
+    ],
+    [
+      "tx_clk",
+      "g167.CLK"
+    ],
+    [
+      "tx_clk",
+      "g168.CLK"
+    ],
+    [
+      "tx_clk",
+      "g169.CLK"
+    ]
+  ],
+  "mutations": {
+    "clock": {
+      "first": {
+        "actual": "x",
+        "event": 2,
+        "expected": "1",
+        "port": "ready"
+      },
+      "inputs": {
+        "contract": "a89f2a634b3a859889aa50120bece0854ab308c5b5a738d2f2754615d656cc2d",
+        "netlist": "4eecf488c2254b6318c47505666dc5189ff2f788265cef57f865968e8b6a09cf",
+        "vectors": "4d13ee73ae36c53c75eb760cf833b27b5f8422c7f8581f5425d0811cad10662a"
+      },
+      "mismatches": 4,
+      "pins": {
+        "checked": 36,
+        "mismatches": [
+          [
+            "tx_clk",
+            "g162.CLK"
+          ]
+        ],
+        "status": "failed"
+      }
+    },
+    "drop": {
+      "first": {
+        "actual": "1",
+        "event": 3114,
+        "expected": "0",
+        "port": "ready"
+      },
+      "inputs": {
+        "contract": "a89f2a634b3a859889aa50120bece0854ab308c5b5a738d2f2754615d656cc2d",
+        "netlist": "fc35d6f86a0427c79cf6b30edc8fa7ac04dfc0a3a9fd599c6cfbc67eeae8e2e2",
+        "vectors": "4d13ee73ae36c53c75eb760cf833b27b5f8422c7f8581f5425d0811cad10662a"
+      },
+      "mismatches": 4501,
+      "pins": {
+        "checked": 36,
+        "mismatches": [],
+        "status": "passed"
+      }
+    },
+    "swap": {
+      "first": {
+        "actual": "1",
+        "event": 86,
+        "expected": "0",
+        "port": "rx_busy"
+      },
+      "inputs": {
+        "contract": "a89f2a634b3a859889aa50120bece0854ab308c5b5a738d2f2754615d656cc2d",
+        "netlist": "4e6012be6e32124e2a4c632f4910f741fb7c7d314eb2af202f99a4aac3cb8ba2",
+        "vectors": "4d13ee73ae36c53c75eb760cf833b27b5f8422c7f8581f5425d0811cad10662a"
+      },
+      "mismatches": 31811,
+      "pins": {
+        "checked": 36,
+        "mismatches": [],
+        "status": "passed"
+      }
+    }
+  },
+  "rejected": "receipt does not match artifacts",
+  "streams": {
+    "legacy": {
+      "binding": "checked",
+      "checked": 13052,
+      "clocks": {
+        "rx_clk": {
+          "checked": 1039,
+          "edge": "rising"
+        },
+        "tx_clk": {
+          "checked": 1230,
+          "edge": "rising"
+        }
+      },
+      "inputs": {
+        "contract": "0f138a191056a07286bb31682c64f86b5bec667cf6be477b66ebce249b1fd35d",
+        "netlist": "894bce787de6ef402982ba2dd4c96094976629a225981f70ba01b593f6305e61",
+        "vectors": "869aef74d3d1ff810028a1f7bad1080879278799506f3f58d64cdaef1d2895de"
+      },
+      "model": {
+        "defines": [],
+        "files": {
+          "model.v": "97c22826d8382a9e4d9be01dc7224acdbafa51e2f21c709b7b18a9d096642c54"
+        },
+        "sources": [
+          "model.v"
+        ]
+      },
+      "outputs": {
+        "pending": 1,
+        "queued": 2,
+        "ready": 1,
+        "received": 3,
+        "rx_busy": 1,
+        "sent": 3,
+        "tx_busy": 1
+      },
+      "pins": {
+        "checked": 36,
+        "mismatches": [],
+        "status": "passed"
+      },
+      "status": "passed",
+      "timing": "not_run",
+      "tools": {
+        "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+        "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+        "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+      },
+      "warmup": 0
+    },
+    "restart": {
+      "binding": "checked",
+      "checked": 33132,
+      "clocks": {
+        "rx_clk": {
+          "checked": 3845,
+          "edge": "rising"
+        },
+        "tx_clk": {
+          "checked": 4235,
+          "edge": "rising"
+        }
+      },
+      "inputs": {
+        "contract": "a89f2a634b3a859889aa50120bece0854ab308c5b5a738d2f2754615d656cc2d",
+        "netlist": "894bce787de6ef402982ba2dd4c96094976629a225981f70ba01b593f6305e61",
+        "vectors": "4d13ee73ae36c53c75eb760cf833b27b5f8422c7f8581f5425d0811cad10662a"
+      },
+      "model": {
+        "defines": [],
+        "files": {
+          "model.v": "97c22826d8382a9e4d9be01dc7224acdbafa51e2f21c709b7b18a9d096642c54"
+        },
+        "sources": [
+          "model.v"
+        ]
+      },
+      "outputs": {
+        "pending": 1,
+        "queued": 2,
+        "ready": 1,
+        "received": 3,
+        "rx_busy": 1,
+        "sent": 3,
+        "tx_busy": 1
+      },
+      "pins": {
+        "checked": 36,
+        "mismatches": [],
+        "status": "passed"
+      },
+      "status": "passed",
+      "timing": "not_run",
+      "tools": {
+        "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+        "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+        "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+      },
+      "warmup": 0
+    }
+  }
+}
