@@ -66,6 +66,14 @@ def library_flags(libraries):
             for item in ("--library", f"{key}={path}")]
 
 
+def _visit_unit(unit, ordered):
+    # A recursive local function would retain each traversal until cyclic GC.
+    if unit.name not in ordered:
+        for dep in unit.dependencies.values():
+            _visit_unit(dep, ordered)
+        ordered[unit.name] = unit
+
+
 @dataclass(frozen=True)
 class Project:
     manifest: Path
@@ -115,14 +123,7 @@ class Project:
     def units(self):
         """Postorder, sharing a diamond's common dependency."""
         ordered = {}
-
-        def visit(unit):
-            if unit.name not in ordered:
-                for dep in unit.dependencies.values():
-                    visit(dep)
-                ordered[unit.name] = unit
-
-        visit(self)
+        _visit_unit(self, ordered)
         return ordered
 
     def relative(self, path):

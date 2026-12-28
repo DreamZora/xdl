@@ -19,6 +19,7 @@ RC2 = "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
 TOOLS = "bf08fc42b2481f85dfdb14b91332ca61fca76818e1ae82366e34e876ebf32168"
 # Navigation recovery fix f57eb3a3 is a separate replay, never a new answer.
 RECOVERY = "ac22a269e4552e9e8472aa4d1def3037d36b29373305ba6514ed8ca5cc205cb2"
+UNIT_TRAVERSAL = "d8922735b007514b90d97378b4ff8a2ee3693d40f5c3cd10134ac1cde87844f1"
 FIRST = "9a20f234d9eb8c11564e411afdd483aac0eb4e47ad3588927e7dbebb5cb708fe"
 
 
@@ -57,8 +58,8 @@ def circuits(exe, initial, work, records):
 def run(exe, *, skip_hardware=False):
     seal()
     observed = tools()
-    require(digest(exe) == RC2 and observed in (TOOLS, RECOVERY),
-            "expected RC2 and 291db998 or f57eb3a3 tools")
+    require(digest(exe) == RC2 and observed in (TOOLS, RECOVERY, UNIT_TRAVERSAL),
+            "expected RC2 and a recorded editor revision")
     with TemporaryDirectory(prefix="holdout ") as tmp:
         work = Path(tmp)
         result = dict(seal=SEAL, first=FIRST, compiler=RC2, tools=observed)
