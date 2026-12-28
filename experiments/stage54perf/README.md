@@ -41,3 +41,5 @@ python3 -m experiments.stage54perf \
 ```
 
 归档的 `rows` 记录纳秒和 KiB。`proof` 绑定逐项完整回复摘要，激励与源码摘要在 `inputs`。汇总时间单位为 µs，`replay` 为每秒样本数，`rss` 为 KiB。协议首错是编辑提交到 `E_NAME` 返回。首个正确结果分别测 CLI 第 1 个复位样本和第 3 个非零输出，均读完整行。修复结果另看 `edit`，包含 SV 和全部 8 个短样本。长轨迹走 `stream_trace=true`，要求 `plan_reused` 为真。
+
+`python3 -m experiments.stage54perf.audit --compiler "$work/0623d246/target/release/xdl"` 用 Linux strace 独立检查两次 V1 请求和 Python 层文件打开次数，需支持 `AT_SYMLINK_NOFOLLOW` 的追踪输出。计时运行不加载探针。初次数据来自 `17f1f288` 的工程工具和 `a7ccb7fc` 的计时入口。复现历史工程层可在单独目录取出相应修订的 `xdl_tools` 与当前的测试目录及 `experiments/stage51timing/Product.xdl`。Python 打开次数只计算工作区中通过 `Path.open` 读取的文件，不含 Rust 子进程。

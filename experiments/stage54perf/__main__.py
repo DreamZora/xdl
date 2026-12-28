@@ -105,6 +105,14 @@ def measure(binaries, cpu, rounds):
                 inputs=inputs, proof=proof, rows=records, summary=summarize(records))
 
 
+def save(path, result):
+    # Keep the raw observations legible, one pair per line.
+    body = json.dumps({k: v for k, v in result.items() if k != "rows"}, sort_keys=True, indent=2)
+    pairs = ",\n".join("    " + json.dumps(pair, sort_keys=True, separators=(",", ":"))
+                       for pair in result["rows"])
+    path.write_text(body.removesuffix("\n}") + ',\n  "rows": [\n' + pairs + "\n  ]\n}\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--old", type=Path, required=True)
@@ -116,7 +124,7 @@ def main():
     require(args.rounds >= 2 and args.rounds % 2 == 0, "use a positive even number of pairs")
     compilers = dict(old=args.old.resolve(strict=True), new=args.candidate.resolve(strict=True))
     result = measure(compilers, args.cpu, args.rounds)
-    args.out.write_text(json.dumps(result, sort_keys=True, indent=2)+"\n")
+    save(args.out, result)
     print(json.dumps(result["summary"], indent=2))
 
 

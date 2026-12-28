@@ -1,0 +1,64 @@
+{
+  "compiler": "a3d660f4b5bfb0e6a8a45c5bc79ebdc0837aeb702bfec9aff0bd3fe9e1c61f12",
+  "python": {
+    "extension": {
+      "resolve": {
+        "Product.xdl": 2,
+        "first root/bench/exec/Calculate.xdl": 2,
+        "first root/bench/exec/ops.xdl": 2,
+        "first root/bench/exec/package.toml": 1,
+        "second root/bench/base/Multiply.xdl": 2,
+        "second root/bench/base/ops.xdl": 2,
+        "second root/bench/base/package.toml": 1,
+        "xdl.toml": 1
+      },
+      "verify": {
+        "Product.xdl": 1,
+        "first root/bench/exec/Calculate.xdl": 1,
+        "first root/bench/exec/ops.xdl": 1,
+        "first root/bench/exec/package.toml": 1,
+        "second root/bench/base/Multiply.xdl": 1,
+        "second root/bench/base/ops.xdl": 1,
+        "second root/bench/base/package.toml": 1,
+        "xdl.lock": 1,
+        "xdl.toml": 1
+      }
+    },
+    "pinned": {
+      "resolve": {
+        "Product.xdl": 2,
+        "first root/bench/exec/Calculate.xdl": 1,
+        "first root/bench/exec/ops.xdl": 1,
+        "second root/bench/base/Multiply.xdl": 1,
+        "second root/bench/base/ops.xdl": 1,
+        "xdl.toml": 1
+      },
+      "verify": {
+        "Product.xdl": 1,
+        "first root/bench/exec/Calculate.xdl": 1,
+        "first root/bench/exec/ops.xdl": 1,
+        "second root/bench/base/Multiply.xdl": 1,
+        "second root/bench/base/ops.xdl": 1,
+        "xdl.lock": 1,
+        "xdl.toml": 1
+      }
+    }
+  },
+  "session": {
+    "exact": {
+      "missing": 0,
+      "opens": 4,
+      "probes": 0
+    },
+    "override": {
+      "missing": 0,
+      "opens": 4,
+      "probes": 0
+    },
+    "roots": {
+      "missing": 4,
+      "opens": 4,
+      "probes": 8
+    }
+  }
+}
