@@ -1,0 +1,167 @@
+[
+  {
+    "run": "missing-eda",
+    "revision": "a7ed81c138d9b3940ee43603225b0f7651f1010fd7782a9f0c95385c7e093f00",
+    "modules_sha256": "039809cd0f654150164c82f2bfd13948616c1abd84f7726c3362f02ba25d2553",
+    "result": {
+      "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+      "modules": 716,
+      "tests": 2914,
+      "complete": false,
+      "groups": [
+        {
+          "log": "0.log",
+          "modules": 120,
+          "exit": 1,
+          "tests": 495,
+          "complete": false
+        },
+        {
+          "log": "1.log",
+          "modules": 120,
+          "exit": 0,
+          "tests": 480,
+          "complete": false
+        },
+        {
+          "log": "2.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 502,
+          "complete": false
+        },
+        {
+          "log": "3.log",
+          "modules": 119,
+          "exit": 1,
+          "tests": 489,
+          "complete": false
+        },
+        {
+          "log": "4.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 434,
+          "complete": false
+        },
+        {
+          "log": "5.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 514,
+          "complete": false
+        }
+      ]
+    }
+  },
+  {
+    "run": "configured",
+    "revision": "a7ed81c138d9b3940ee43603225b0f7651f1010fd7782a9f0c95385c7e093f00",
+    "modules_sha256": "039809cd0f654150164c82f2bfd13948616c1abd84f7726c3362f02ba25d2553",
+    "result": {
+      "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+      "modules": 716,
+      "tests": 2914,
+      "complete": true,
+      "groups": [
+        {
+          "log": "0.log",
+          "modules": 120,
+          "exit": 0,
+          "tests": 495,
+          "complete": true
+        },
+        {
+          "log": "1.log",
+          "modules": 120,
+          "exit": 0,
+          "tests": 480,
+          "complete": true
+        },
+        {
+          "log": "2.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 502,
+          "complete": true
+        },
+        {
+          "log": "3.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 489,
+          "complete": true
+        },
+        {
+          "log": "4.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 434,
+          "complete": true
+        },
+        {
+          "log": "5.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 514,
+          "complete": true
+        }
+      ]
+    }
+  },
+  {
+    "run": "dual",
+    "revision": "4d8257c614c1402ebf77704a919645a7f21ae08f3e31216fa2460c711e82101f",
+    "modules_sha256": "039809cd0f654150164c82f2bfd13948616c1abd84f7726c3362f02ba25d2553",
+    "result": {
+      "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+      "modules": 716,
+      "tests": 2915,
+      "complete": true,
+      "groups": [
+        {
+          "log": "0.log",
+          "modules": 120,
+          "exit": 0,
+          "tests": 495,
+          "complete": true
+        },
+        {
+          "log": "1.log",
+          "modules": 120,
+          "exit": 0,
+          "tests": 480,
+          "complete": true
+        },
+        {
+          "log": "2.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 502,
+          "complete": true
+        },
+        {
+          "log": "3.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 489,
+          "complete": true
+        },
+        {
+          "log": "4.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 435,
+          "complete": true
+        },
+        {
+          "log": "5.log",
+          "modules": 119,
+          "exit": 0,
+          "tests": 514,
+          "complete": true
+        }
+      ]
+    }
+  }
+]

@@ -39,3 +39,13 @@ done
 ```sh
 python3 -m experiments.stage90editor.latency target/p83build/one/dist/kit/xdl target/editor-new.json --cpu 12
 ```
+
+## 合并后的全仓回归
+
+三个干净副本均使用 Python 3.14.4 与同一份 RC2 静态程序。参见[六组执行摘要](../experiments/stage90editor/regression.json)。每次记录源码修订、程序摘要和全部测试模块名排序后每行一个的 SHA-256。
+
+- `a7ed81c1` 首次未加载 EDA 工具与库路径，5 项失败、1 项执行错误、64 项跳过。资源综合找不到 Yosys，计为不完整。
+- 按[原系统环境](../experiments/stage77/README.md)启用 Icarus、Yosys 0.52、OpenSTA 2.0.17 与 SG13G2 三角库后，另一个副本的 2,914 项全部通过。
+- `4d8257c6` 包含新增[参数化有效位对照](stage-80select.md#参数化库补验)。716 个测试模块、2,915 项均通过，无跳过。RC2 归档六组联合复核和 88a 隔离试验复算也通过，后者仍报告六项噪声风险。
+
+复测时在干净副本准备相同的工具和库路径，把已验证的静态程序复制到 `target/release/xdl`，运行 `python3 -m experiments.stage34 --compiler "$PWD/target/release/xdl" --jobs 6`，再运行 `python3 -m experiments.stage83 --check` 及 `python3 -m experiments.stage88map.review`。这里的全仓回归指 Python 实验测试，未重新签收发行包或扩大物理时序覆盖。
