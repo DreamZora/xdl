@@ -1,0 +1,45 @@
+{
+  "n4b": {
+    "first_dollar": null,
+    "rss_kib": {
+      "base": {
+        "duplicate": 28568,
+        "emit": 31468,
+        "verify": 43948
+      },
+      "probe": {
+        "duplicate": 29088,
+        "emit": 31156,
+        "verify": 43156
+      },
+      "trial": {
+        "duplicate": 28552,
+        "emit": 31364,
+        "verify": 43936
+      }
+    }
+  },
+  "r6c": {
+    "first_dollar": [
+      468,
+      "$xdl$c0"
+    ],
+    "rss_kib": {
+      "base": {
+        "duplicate": 247436,
+        "emit": 285180,
+        "verify": 432236
+      },
+      "probe": {
+        "duplicate": 248012,
+        "emit": 284504,
+        "verify": 431400
+      },
+      "trial": {
+        "duplicate": 247464,
+        "emit": 285956,
+        "verify": 432720
+      }
+    }
+  }
+}

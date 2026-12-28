@@ -27,3 +27,4 @@ git clone --local --no-hardlinks --no-checkout . "$work/src"
 python3 -m experiments.stage79c --base "$work/base" --trial "$work/trial" \
     --cpu 12 --out "$work/trial.json.gz"
 ```
+内存补测另需 GNU time。将 [79b 的构建](../stage79b/README.md)产出的 `probe` 复制到上述 `$work` 目录，与 `base` 和 `trial` 并列。运行 `python3 -m experiments.stage79c.memory --build "$work"`，核验三份程序身份，再用小进程分别启动它们。该步骤独立于归档中的进程计时。
