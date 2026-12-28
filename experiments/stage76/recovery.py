@@ -1,0 +1,137 @@
+"""Challenge both locks and the public process supervisor without changing a user's files."""
+from contextlib import contextmanager
+from hashlib import sha256
+import json
+import shutil
+import signal
+import sys
+
+from xdl_tools.coverage import require
+from xdl_tools.process import execute, replay
+from xdl_tools.project import ProjectError, build, digest, encoded
+from . import fingerprint, lines
+
+
+@contextmanager
+def edit(path, data):
+    previous = path.read_bytes() if path.is_file() else None
+    try:
+        path.write_bytes(data)
+        yield
+    finally:
+        if previous is None:
+            path.unlink()
+        else:
+            path.write_bytes(previous)
+
+
+def project(t, cache, create):
+    manifest = t.app / "xdl.toml"
+    lock = t.app / "xdl.lock"
+    if create:
+        build(manifest, t.exe, write_lock=True)
+    frozen = digest(lock)
+    first = build(manifest, t.exe, cache=cache, locked=True)
+    require(first.report["compiler_sha256"] == digest(t.exe), "different project compiler")
+    (t.out / "project.json").write_bytes(encoded(first.report))
+    faults = {}
+    conflict = t.app / "stdlib/user/lookup.xdl"
+    conflict.parent.mkdir()
+    for source, data, code in (
+        ("code.hex", b"0a\na4\nff\n", "E_LOCK"),
+        ("lib/user/Lookup.xdl", (t.app / "lib/user/Lookup.xdl").read_bytes() + b"\n", "E_LOCK"),
+        ("stdlib/trial/XStored.xdl", (t.app / "stdlib/trial/XStored.xdl").read_bytes() + b"\n", "E_LOCK"),
+        ("stdlib/user/lookup.xdl", (t.app / "lib/user/lookup.xdl").read_bytes(), "E_LIBRARY"),
+    ):
+        with edit(t.app / source, data):
+            try:
+                build(manifest, t.exe, cache=cache, locked=True)
+            except ProjectError as error:
+                require(error.code == code, (source, error))
+                faults[source] = dict(code=error.code, error=str(error))
+            else:
+                raise ValueError(f"accepted stale project: {source}")
+            require(digest(lock) == frozen, "changed project lock")
+    conflict.parent.rmdir()
+    (t.out / "refusals.json").write_bytes(encoded(faults))
+    restored = build(manifest, t.exe, cache=cache, locked=True)
+    clean = build(manifest, t.exe, locked=True)
+    require(first.artifacts == restored.artifacts == clean.artifacts
+            and restored.report["units"]["@root"]["state"] == "reused", "cache did not recover")
+    return first.artifacts, first.report["units"]["@root"]["state"], {k: v["code"] for k, v in faults.items()}
+
+
+def extension(t, create):
+    ext = ("--extension", "bank/local")
+    lock = t.app / "bank.lock"
+    if create:
+        t.run("lock", *ext, "--emit", "extension-lock", "-o", lock)
+    require(t.run("relock", *ext, "--emit", "extension-lock") == lock.read_text(), "changed extension lock")
+    args = ("bank/Bank.xdl", *ext, "--extension-lock", "bank.lock")
+    command = (*args, "--sim", "bank/short.jsonl")
+    trace = t.run("bank", *command)
+    require(json.loads(trace.splitlines()[-1])["checked"] == 4, "short extension trace")
+    request = dict(version=1, top=args[0], extensions=["bank/local"], extension_lock="bank.lock",
+                   sim="bank/short.jsonl")
+    reply = json.loads(t.run("bank-v1", "--session-v1", stdin=lines([request])))
+    require(reply["ok"] and reply["trace"] == [json.loads(s) for s in trace.splitlines()], "extension V1")
+    binding = json.loads(t.run("binding", *args, "--device", "lab", "--emit", "binding"))
+    require(binding["physical_verification"] == "not_run" and binding["device"] == "lab"
+            and {k: v["binding"] for k, v in binding["instances"].items()}
+            == {"Bank.choose": "local.cells.gate", "Bank.left.stage": "local.cells.reg",
+                "Bank.right.stage": "local.cells.reg"}, "extension bindings")
+    for fmt in ("sv", "v"):
+        rtl = t.run(f"bank-{fmt}", *args, "--device", "lab", "--emit", fmt)
+        require(sha256(rtl.encode()).hexdigest() == binding["sha256"]["bound." + fmt], "different bound RTL")
+    model = t.app / "bank/local/LabReg.v"
+    frozen = digest(lock)
+    with edit(model, model.read_bytes() + b"\n"):
+        t.run("stale-bank", *command, code=1, error="E_LOCK:")
+        refusal = json.loads(t.run("stale-bank-v1", "--session-v1", stdin=lines([request]), code=1))
+        require(refusal["diagnostic"]["code"] == "E_LOCK" and digest(lock) == frozen, "stale extension")
+    require(t.run("bank-again", *command) == trace, "extension recovery")
+    return dict(lock=frozen, binding=fingerprint(binding), trace=fingerprint(trace), stale="E_LOCK")
+
+
+def processes(t):
+    """Inject controlled faults in separate trusted child processes. No real crash is inferred."""
+    base = t.out / "process"
+    base.mkdir()
+    source = "XStored.xdl"
+    shutil.copyfile(t.app / "stdlib/trial" / source, base / source)
+    denied = base / "no-permission"
+    denied.write_text("#!/bin/sh\nexit 0\n")
+    denied.chmod(0o600)
+    py = (sys.executable, "-I", "-c")
+    faults = (
+        ("missing", (base / "no-such-tool",), "launch_error"),
+        ("permission", (denied,), "launch_error"),
+        ("timeout", (*py, "import time; time.sleep(30)"), "timeout"),
+        ("signal", (*py, "import resource, os, signal; resource.setrlimit(resource.RLIMIT_CORE,(0,0)); "
+                         "os.kill(os.getpid(),signal.SIGSEGV)"), "signal"),
+        ("exit", (*py, "raise SystemExit(139)"), "exit_error"),
+        ("empty", (*py, "open('report.json','w').close()"), "missing_output"),
+        ("diagnostic", (*py, "print('ERROR: simulated tool error')"), "diagnostic"),
+    )
+    summary = {}
+    args = (source, "--emit", "signature", "-o", "report.json")
+    for name, tool, status in faults:
+        params = dict(records=base / name, inputs=(source,), outputs=("report.json",))
+        cmd = execute(base, *tool, *args, timeout=0.1 if name == "timeout" else 10, **params)
+        repeated = replay(cmd.directory)
+        fixed = execute(base, t.exe, *args, **params)
+        for trial in (cmd, repeated, fixed):
+            require(digest(trial.directory / "inputs" / source) == digest(base / source), "changed retry input")
+        require(cmd.status == repeated.status == status and fixed.status == "ok", (name, cmd.report))
+        if name in ("permission", "missing"):
+            errno = 13 if name == "permission" else 2
+            require(f"Errno {errno}" in cmd.report["launch_error"], cmd.report)
+        if name == "signal":
+            require(cmd.report["signal"] == signal.SIGSEGV, "wrong signal")
+        if name == "exit":
+            require(cmd.report["returncode"] == 139 and cmd.report["signal"] is None, "false signal")
+        report = fixed.directory / "work/report.json"
+        signature = json.loads(report.read_bytes())
+        require(signature["module"] == "XStored" and signature["parameters"] == {"W": 8}, "bad recovery")
+        summary[name] = dict(status=status, replay=repeated.status, recovered=fixed.status, report=digest(report))
+    return summary
