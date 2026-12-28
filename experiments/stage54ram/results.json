@@ -1,0 +1,124 @@
+{
+  "extensions": {
+    "format": "xdl-extensions-v1",
+    "packages": {
+      "ice40.io": {
+        "dependencies": [],
+        "files": {
+          "adapter.py": "b94457ce04e89242cc992e45c102340c1bb47d9e9a0aaf96a5e8bd623ac67fa0",
+          "package.toml": "68dbe6454a0fb0b3f69ee72c76e2da04484b6a87cab4fee2060d9c406ca95ac9",
+          "pin.v": "5d1df9bf0d6a7b73c290596606d0aae69f1f531fa7669f912010d0c6557c8559"
+        },
+        "path": "devices/pin adapter",
+        "version": "1.0.0"
+      },
+      "ice40.ram": {
+        "dependencies": [],
+        "files": {
+          "adapter.py": "8048d2a1e80490151b2c185b5cdb36c8001596262758c46f9e275edb01398f6d",
+          "audit.py": "e48133d4902796bcd01e4b016699c7989d9f618579bb4a7cac52faab1acc68ad",
+          "hx1k.toml": "994aeb6a80409a394468a6bdffee48975a22089cdcf4e4eb7630198a1778e792",
+          "package.toml": "d4f9dd1d3e734a116cd040135ab2181a43984877a5d5d66fc7f2008b78535eec"
+        },
+        "path": "vendor files/memory",
+        "version": "1.0.0"
+      }
+    },
+    "roots": {
+      "ice40.io": "ice40.io",
+      "ice40.ram": "ice40.ram"
+    }
+  },
+  "io": {
+    "256_forward_il": {
+      "base/systemverilog-2012": "2dd8490cff4691be32ebefcc7f512cd74d1c02d32ff73d38b4a7b08bc655aedb",
+      "base/verilog-2005": "3dcf9030762ae024701a41678ab8b7e09ba2dc4a1239815c12a719900b2a7182",
+      "extra/systemverilog-2012": "028213b749fb83057a80ad623dc3f62b5a02c62b19036299146939d97df2f38b",
+      "extra/verilog-2005": "cfc9057a650e0a8887158b37c07cbe0c5e4632bfc070a7d720171d1d196b2110",
+      "fault/verilog-2005": "ad5edcd5db74ba488f338203c2374e70017a60745b3bcb1e4dca30eed20963a7"
+    },
+    "256_forward_sv": {
+      "base/systemverilog-2012": "e8c719d0e73961b2f393b593a9f65caac816454b6c708e99b8e59d0e5f100114",
+      "base/verilog-2005": "d8a54f273fa9e62fad1359a3a456051a66b4a0df082c01ced5c288ea9c7af0a4",
+      "extra/systemverilog-2012": "e7372e4307f0c784a4f0bc7047b0f0f184a31651ff450144919dbfd2a8cafaf7",
+      "extra/verilog-2005": "029f0acec1b0ea3bcd567ac86d1c0952b2f052f10731f3e3dd07170e845e6136",
+      "fault/verilog-2005": "ff684ddca1eda1440430f156df9fcc89db591a1324f230ebe303082ee53e92fa"
+    },
+    "256_manual_sv": {
+      "base/systemverilog-2012": "b1fef21bef4a56d166d66c4f8f461c55c98184f813b4cd609cc187796ba42723",
+      "base/verilog-2005": "16e507d75c3607210f504154999ff51329fbb609aba84f0d7e34554a758e7d7a",
+      "extra/systemverilog-2012": "012e230cdeb8470af4f6ef7f134f511661fb7895a9ee34362340648d643182cd",
+      "extra/verilog-2005": "fc99377a854ad3f6304be82375f67d47bf0c4ad4ce1c25945e83e42111998176",
+      "fault/verilog-2005": "64b811f9615bfcd0136870b69ec33596c7fa2a70e819ca43104ae1b949792cd0"
+    },
+    "512_forward_il": {
+      "base/systemverilog-2012": "ebf32713debc828de2b3d85ed4de28e076769bc160269ccdfce067d128ee426b",
+      "base/verilog-2005": "6a5d288d46075a42764c0a4e55a151d335dcdf8399b22fa9e3e0b249b53b1e08",
+      "extra/systemverilog-2012": "b0c25ab8747821f2359e909d003736829a6b1811e081dcaf464ec6b676bca689",
+      "extra/verilog-2005": "8bd23cae6098a673656bddfbb9056fe345fc7428094134377682cb9d4e5b6c48",
+      "fault/verilog-2005": "28c06735d154fd533022e0180831501a93a76aeffe84fd9f52b8e24304312d7f"
+    },
+    "512_forward_sv": {
+      "base/systemverilog-2012": "97cbdcf238f0ed15602dc918f026ccd6c969d848466d55981f8e53df31b701f3",
+      "base/verilog-2005": "38128084095b411694e7d3de3ad8730e5a2ba6edc1975bf8522da6b98850cc48",
+      "extra/systemverilog-2012": "426a041fd6ab0ae3f929f6ce505d7e4d20a976e18860417cf2cf04b1738c3ffa",
+      "extra/verilog-2005": "f2ee5033c515f6ca249c7045848788d7d219b7b2cf64609c6cb109995efdad88",
+      "fault/verilog-2005": "132349e16820f48cace1d68638f473b2c922cdecf7de8ded865a9afb935ae98a"
+    },
+    "512_manual_sv": {
+      "base/systemverilog-2012": "11eb20c5e2b9c07ed2fdc4d8dc67908d46ee454cd6b4370cd6143b48ce537b1a",
+      "base/verilog-2005": "44bdeda65739ac105d79e79ee6f428631c31d0c7adc98a131b3cb04c9ac22589",
+      "extra/systemverilog-2012": "91951bebc63559c1b470ca976b744f08fd452e2c76561e5ceed04cbc32ffc33f",
+      "extra/verilog-2005": "cd3be2757d11680b582dfb3d3da38beee350abb0722ac6d7b0b279aff37f92cb",
+      "fault/verilog-2005": "f65913d14bb8579e6864cebb3e29c403144962121bde708a31acba538d718860"
+    }
+  },
+  "mapping": {
+    "audit": {
+      "cell": "SB_RAM40_4K",
+      "depth": 256,
+      "functional_replay": "not_run",
+      "image": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+      "image_checked": true,
+      "instance": "cells.0.0",
+      "known_bits": 4096,
+      "source_binding": "not_checked",
+      "status": "inspected",
+      "target": "ice40-hx1k-tq144",
+      "timing": "not_run",
+      "top": "Ram",
+      "width": 16
+    },
+    "ram-hard": {
+      "netlist": "785c112c79d619789bfc79562386ccc7f8590b737e91c82715eddbebb5aa7d73",
+      "trace": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+    },
+    "ram-logic": {
+      "netlist": "0f89933af8798bd17258bec850b68cbc964043cf72e6259e30200bcb1e4acd9f",
+      "trace": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+    },
+    "rejected": {
+      "--req": "E_PROFILE",
+      "--target": "E_PROFILE",
+      "256_forward_sv": "unsupported ram read_new [16, 256]",
+      "512_manual_sv": "unsupported ram read_old [16, 512]",
+      "logic": "expected one memory block",
+      "probe": "changed extension lock",
+      "profile": "changed extension lock",
+      "wrong_init": "INIT_A[221] row=173 bit=11"
+    }
+  },
+  "ram": {
+    "256_forward_il": 4096,
+    "256_forward_sv": 4096,
+    "256_manual_sv": 4096,
+    "512_forward_il": "expected one memory block",
+    "512_forward_sv": "expected one memory block",
+    "512_manual_sv": "expected one memory block"
+  },
+  "sources": {
+    "stage52mapping": "583c0cbb637b64d9b4e354b1040e693964cd51d93f16f6c279eec359809f5363",
+    "stage52ram": "a10e0de97425fe039813fc018755d38b0368da5224d0b1e8105cc769285e95e6",
+    "stage53io": "0c849315982e993813e3fb75a7489eeef2ea1014ab4d6097a13f7da09e0152c1"
+  }
+}
