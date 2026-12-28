@@ -1,0 +1,11 @@
+module Arithmetic(
+    in a: uint[3], in b: uint[5], in k: uint[4],
+    out full_unsigned: uint[8], out full_signed: uint[8],
+    out shifted: uint[8], out mask: uint[8]
+) {
+    let product: uint[8] = smul(a, b)
+    drive full_unsigned = umul(a, b)
+    drive full_signed = product
+    drive shifted = sar(product, k)
+    drive mask = repeat(bit_at(product, 7), 8)
+}
