@@ -1,0 +1,1444 @@
+{
+  "identity": {
+    "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+    "libraries": {
+      "fast_1p32V_m40C": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+      "slow_1p08V_125C": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+      "typ_1p20V_25C": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396"
+    },
+    "tools": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "sta": "7b9994f6e26be12db7285c4fdfb0a8e3dbac0a65de328dd1b448005cc9b0edd8",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    }
+  },
+  "phases": {
+    "initial": {
+      "cells": {
+        "sg13g2_a21oi_1": 14,
+        "sg13g2_and2_1": 18,
+        "sg13g2_dfrbpq_1": 89,
+        "sg13g2_inv_1": 15,
+        "sg13g2_mux2_1": 75,
+        "sg13g2_mux4_1": 12,
+        "sg13g2_nand2_1": 16,
+        "sg13g2_nand2b_1": 9,
+        "sg13g2_nand3_1": 19,
+        "sg13g2_nor2_1": 62,
+        "sg13g2_nor2b_1": 5,
+        "sg13g2_nor3_1": 1,
+        "sg13g2_nor4_1": 1,
+        "sg13g2_o21ai_1": 36
+      },
+      "graph": "068186f18e981afa24a4fd1bc0684fd8190961b5232b754d65273a391d64dfc8",
+      "inputs": 37,
+      "mapped": "a653002f72d8ffd4f518da1b391c9671a8e28b4dba519f972b4a294e849b3e10",
+      "outputs": 19,
+      "pairs": 827,
+      "registers": 89,
+      "scenarios": {
+        "fast_1p32V_m40C-base": {
+          "expected": 1654,
+          "groups": {
+            "Q_D": {
+              "max": {
+                "negative": 0,
+                "slack": "8.866152",
+                "worst": [
+                  "g631/Q",
+                  "g547/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.197488",
+                "worst": [
+                  "g547/Q",
+                  "g547/D"
+                ]
+              },
+              "pairs": 177
+            },
+            "Q_out": {
+              "max": {
+                "negative": 0,
+                "slack": "9.161903",
+                "worst": [
+                  "g631/Q",
+                  "rsp_data[0]"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.124586",
+                "worst": [
+                  "g628/Q",
+                  "rsp_tag[0]"
+                ]
+              },
+              "pairs": 34
+            },
+            "in_D": {
+              "max": {
+                "negative": 0,
+                "slack": "8.801614",
+                "worst": [
+                  "rd_valid",
+                  "g547/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.152830",
+                "worst": [
+                  "rst",
+                  "g631/D"
+                ]
+              },
+              "pairs": 596
+            },
+            "in_out": {
+              "max": {
+                "negative": 0,
+                "slack": "9.110359",
+                "worst": [
+                  "rst",
+                  "rsp_data[0]"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.098383",
+                "worst": [
+                  "rst",
+                  "rd_ready"
+                ]
+              },
+              "pairs": 20
+            },
+            "reset_D": {
+              "max": {
+                "negative": 0,
+                "slack": "8.844898",
+                "worst": [
+                  "rst",
+                  "g547/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.152830",
+                "worst": [
+                  "rst",
+                  "g631/D"
+                ]
+              },
+              "pairs": 89
+            },
+            "reset_out": {
+              "max": {
+                "negative": 0,
+                "slack": "9.110359",
+                "worst": [
+                  "rst",
+                  "rsp_data[0]"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.098383",
+                "worst": [
+                  "rst",
+                  "rd_ready"
+                ]
+              },
+              "pairs": 19
+            }
+          },
+          "hashes": {
+            "check.tcl": "e83ec33147cab0fbe0f9b2577a05f7270035a8279437a7e194bad789d53ec805",
+            "design.sdc": "644a8552b576d88e3f4f76f241d86d0dd0eea04655eb226778526f235e7dcd1e",
+            "effective.sdc": "d28e099b3bdaa3a640c2d280fe621e662d469ca8f506b3f48655555aa8ffb609",
+            "sta.log": "8875c1918e822e2cfa32efb3c3da0c0cd754f09f1971bcc90b1e53b37fbbb166"
+          },
+          "max": {
+            "negative": 0,
+            "slack": "8.801614",
+            "worst": [
+              "rd_valid",
+              "g547/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.098383",
+            "worst": [
+              "rst",
+              "rd_ready"
+            ]
+          },
+          "missing": [],
+          "observed": 1654,
+          "pairs": 827,
+          "slacks": "c98513f4c66a32ae83d09bec3645767cc0582b0dda4a2efae4077e8da2328562",
+          "status": "met",
+          "warnings": []
+        },
+        "slow_1p08V_125C-base": {
+          "expected": 1654,
+          "groups": {
+            "Q_D": {
+              "max": {
+                "negative": 0,
+                "slack": "7.290013",
+                "worst": [
+                  "g631/Q",
+                  "g547/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.472476",
+                "worst": [
+                  "g547/Q",
+                  "g547/D"
+                ]
+              },
+              "pairs": 177
+            },
+            "Q_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.168279",
+                "worst": [
+                  "g631/Q",
+                  "rsp_data[0]"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.364266",
+                "worst": [
+                  "g547/Q",
+                  "rsp_data[0]"
+                ]
+              },
+              "pairs": 34
+            },
+            "in_D": {
+              "max": {
+                "negative": 0,
+                "slack": "7.432600",
+                "worst": [
+                  "rd_valid",
+                  "g547/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.212449",
+                "worst": [
+                  "rst",
+                  "g631/D"
+                ]
+              },
+              "pairs": 596
+            },
+            "in_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.352500",
+                "worst": [
+                  "rst",
+                  "rsp_data[0]"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.143849",
+                "worst": [
+                  "rst",
+                  "rd_ready"
+                ]
+              },
+              "pairs": 20
+            },
+            "reset_D": {
+              "max": {
+                "negative": 0,
+                "slack": "7.529979",
+                "worst": [
+                  "rst",
+                  "g547/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.212449",
+                "worst": [
+                  "rst",
+                  "g631/D"
+                ]
+              },
+              "pairs": 89
+            },
+            "reset_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.352500",
+                "worst": [
+                  "rst",
+                  "rsp_data[0]"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.143849",
+                "worst": [
+                  "rst",
+                  "rd_ready"
+                ]
+              },
+              "pairs": 19
+            }
+          },
+          "hashes": {
+            "check.tcl": "e83ec33147cab0fbe0f9b2577a05f7270035a8279437a7e194bad789d53ec805",
+            "design.sdc": "644a8552b576d88e3f4f76f241d86d0dd0eea04655eb226778526f235e7dcd1e",
+            "effective.sdc": "d28e099b3bdaa3a640c2d280fe621e662d469ca8f506b3f48655555aa8ffb609",
+            "sta.log": "feac365f604fab868d5dd113730ab89dd57bf9038324c95153c8a9786edd052e"
+          },
+          "max": {
+            "negative": 0,
+            "slack": "7.290013",
+            "worst": [
+              "g631/Q",
+              "g547/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.143849",
+            "worst": [
+              "rst",
+              "rd_ready"
+            ]
+          },
+          "missing": [],
+          "observed": 1654,
+          "pairs": 827,
+          "slacks": "d450b19988b3235326c02f3d4d19583788da895fea3b0a050fecaabafba5e7c0",
+          "status": "met",
+          "warnings": []
+        },
+        "typ_1p20V_25C-base": {
+          "expected": 1654,
+          "groups": {
+            "Q_D": {
+              "max": {
+                "negative": 0,
+                "slack": "8.269630",
+                "worst": [
+                  "g631/Q",
+                  "g547/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.294959",
+                "worst": [
+                  "g547/Q",
+                  "g547/D"
+                ]
+              },
+              "pairs": 177
+            },
+            "Q_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.785237",
+                "worst": [
+                  "g631/Q",
+                  "rsp_data[0]"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.208832",
+                "worst": [
+                  "g547/Q",
+                  "rsp_data[0]"
+                ]
+              },
+              "pairs": 34
+            },
+            "in_D": {
+              "max": {
+                "negative": 0,
+                "slack": "8.274755",
+                "worst": [
+                  "rd_valid",
+                  "g547/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.177265",
+                "worst": [
+                  "rst",
+                  "g631/D"
+                ]
+              },
+              "pairs": 596
+            },
+            "in_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.820400",
+                "worst": [
+                  "rst",
+                  "rsp_data[0]"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.115211",
+                "worst": [
+                  "rst",
+                  "rd_ready"
+                ]
+              },
+              "pairs": 20
+            },
+            "reset_D": {
+              "max": {
+                "negative": 0,
+                "slack": "8.337254",
+                "worst": [
+                  "rst",
+                  "g547/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.177265",
+                "worst": [
+                  "rst",
+                  "g631/D"
+                ]
+              },
+              "pairs": 89
+            },
+            "reset_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.820400",
+                "worst": [
+                  "rst",
+                  "rsp_data[0]"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.115211",
+                "worst": [
+                  "rst",
+                  "rd_ready"
+                ]
+              },
+              "pairs": 19
+            }
+          },
+          "hashes": {
+            "check.tcl": "e83ec33147cab0fbe0f9b2577a05f7270035a8279437a7e194bad789d53ec805",
+            "design.sdc": "644a8552b576d88e3f4f76f241d86d0dd0eea04655eb226778526f235e7dcd1e",
+            "effective.sdc": "d28e099b3bdaa3a640c2d280fe621e662d469ca8f506b3f48655555aa8ffb609",
+            "sta.log": "34f0d5511eec987a299de0171aca664119872ab06f62a2250cbd849a5c6a0f9c"
+          },
+          "max": {
+            "negative": 0,
+            "slack": "8.269630",
+            "worst": [
+              "g631/Q",
+              "g547/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.115211",
+            "worst": [
+              "rst",
+              "rd_ready"
+            ]
+          },
+          "missing": [],
+          "observed": 1654,
+          "pairs": 827,
+          "slacks": "ad16ea0de15f0dd83d967f3caedc111fad0f80430d1e742e4e70b9820396add4",
+          "status": "met",
+          "warnings": []
+        },
+        "typ_1p20V_25C-cut": {
+          "expected": 1654,
+          "hashes": {
+            "check.tcl": "e83ec33147cab0fbe0f9b2577a05f7270035a8279437a7e194bad789d53ec805",
+            "design.sdc": "63a6000804b03c35db8b28eaa46ade5a02c04f201d6714663a4f8e72df7c2c46",
+            "effective.sdc": "b9d8267ed0214e9ec1dd5a3080d74f0144020fcca312f5484484fff424f9f97d",
+            "sta.log": "f14f420655bda8f084b06a03a65e70da80fba7481d6834c55090268aaeff7099"
+          },
+          "max": {
+            "negative": 0,
+            "slack": "8.269630",
+            "worst": [
+              "g631/Q",
+              "g547/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.115211",
+            "worst": [
+              "rst",
+              "rd_ready"
+            ]
+          },
+          "missing": [
+            [
+              "rst",
+              "wr_ready",
+              "min"
+            ],
+            [
+              "rst",
+              "wr_ready",
+              "max"
+            ]
+          ],
+          "observed": 1652,
+          "pairs": 826,
+          "slacks": "7bb6a46b655d915c7a9ddcf722fd71cfa91b7b22fefaaec5e0b7ca0de0c3fa07",
+          "status": "incomplete",
+          "warnings": []
+        },
+        "typ_1p20V_25C-missing": {
+          "expected": 1654,
+          "hashes": {
+            "check.tcl": "e83ec33147cab0fbe0f9b2577a05f7270035a8279437a7e194bad789d53ec805",
+            "design.sdc": "0442c342b544f1829b57c15502b612f55a78fbd3e936bca567dfa5320e1b44ec",
+            "effective.sdc": "98a8e866e20ddd6fb14fdf952c5057c84b028bfc736d0d239ba36bf7c7026502",
+            "sta.log": "48d5bbc12b1ead0a4a1856d606360dc2cdd7d8e57e83f2f626cb98231f27bacf"
+          },
+          "max": {
+            "negative": 0,
+            "slack": "8.269630",
+            "worst": [
+              "g631/Q",
+              "g547/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.115211",
+            "worst": [
+              "rst",
+              "rd_ready"
+            ]
+          },
+          "missing": [
+            [
+              "rst",
+              "wr_ready",
+              "min"
+            ],
+            [
+              "rst",
+              "wr_ready",
+              "max"
+            ]
+          ],
+          "observed": 1652,
+          "pairs": 826,
+          "slacks": "7bb6a46b655d915c7a9ddcf722fd71cfa91b7b22fefaaec5e0b7ca0de0c3fa07",
+          "status": "incomplete",
+          "warnings": [
+            "There is 1 output port missing set_output_delay.",
+            "There is 1 unconstrained endpoint."
+          ]
+        },
+        "typ_1p20V_25C-tight": {
+          "expected": 1654,
+          "hashes": {
+            "check.tcl": "e83ec33147cab0fbe0f9b2577a05f7270035a8279437a7e194bad789d53ec805",
+            "design.sdc": "d689a30ee501d000f3d602375df3eaa89f5cb30badcf770c08adca75dbd483d1",
+            "effective.sdc": "8fb63581448c6f390510a26bc0ded87c93f5862cb5c574899bed6e19fb352afb",
+            "sta.log": "e610d1b93e0d019d9631feb4804c15445601190b7c9e90483925a0210238829a"
+          },
+          "max": {
+            "negative": 463,
+            "slack": "-0.730370",
+            "worst": [
+              "g631/Q",
+              "g547/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.115211",
+            "worst": [
+              "rst",
+              "rd_ready"
+            ]
+          },
+          "missing": [],
+          "observed": 1654,
+          "pairs": 827,
+          "slacks": "4a24082416e413729bbde9285053c69c4f0246d3faf244f8d22fbad65865e368",
+          "status": "violated",
+          "warnings": []
+        }
+      },
+      "source": "2fc1ea83b4d9c065346c727b4253f57bc28ff58b3be571746f82183fc99d05e6",
+      "state": {
+        "g547": "bank.snapshot[0]",
+        "g548": "bank.snapshot[1]",
+        "g549": "bank.snapshot[2]",
+        "g550": "bank.snapshot[3]",
+        "g551": "bank.snapshot[4]",
+        "g552": "bank.snapshot[5]",
+        "g553": "bank.snapshot[6]",
+        "g554": "bank.snapshot[7]",
+        "g555": "bank.snapshot[8]",
+        "g556": "bank.snapshot[9]",
+        "g557": "bank.snapshot[10]",
+        "g558": "bank.snapshot[11]",
+        "g559": "bank.cells[4][8]",
+        "g560": "bank.cells[3][10]",
+        "g561": "bank.cells[4][7]",
+        "g562": "bank.cells[2][11]",
+        "g563": "bank.cells[4][6]",
+        "g564": "bank.cells[1][11]",
+        "g565": "bank.cells[4][5]",
+        "g566": "bank.cells[0][2]",
+        "g567": "bank.cells[5][4]",
+        "g568": "bank.cells[5][1]",
+        "g569": "bank.cells[4][0]",
+        "g570": "bank.cells[5][3]",
+        "g571": "bank.cells[4][1]",
+        "g572": "bank.cells[5][11]",
+        "g573": "bank.cells[5][10]",
+        "g574": "bank.cells[4][3]",
+        "g575": "bank.cells[5][9]",
+        "g576": "bank.cells[5][8]",
+        "g577": "bank.cells[5][7]",
+        "g578": "bank.cells[5][6]",
+        "g579": "bank.cells[5][5]",
+        "g580": "bank.cells[5][0]",
+        "g581": "bank.cells[4][10]",
+        "g582": "bank.cells[4][4]",
+        "g583": "bank.cells[0][10]",
+        "g584": "bank.cells[0][3]",
+        "g585": "bank.cells[0][4]",
+        "g586": "bank.cells[0][5]",
+        "g587": "bank.cells[0][7]",
+        "g588": "bank.cells[0][6]",
+        "g589": "bank.cells[0][9]",
+        "g590": "bank.cells[0][8]",
+        "g591": "bank.cells[0][11]",
+        "g592": "bank.cells[0][0]",
+        "g593": "bank.cells[0][1]",
+        "g594": "bank.cells[1][0]",
+        "g595": "bank.cells[1][1]",
+        "g596": "bank.cells[1][2]",
+        "g597": "bank.cells[1][3]",
+        "g598": "bank.cells[1][4]",
+        "g599": "bank.cells[1][5]",
+        "g600": "bank.cells[1][6]",
+        "g601": "bank.cells[1][7]",
+        "g602": "bank.cells[1][8]",
+        "g603": "bank.cells[1][9]",
+        "g604": "bank.cells[1][10]",
+        "g605": "bank.cells[2][0]",
+        "g606": "bank.cells[2][1]",
+        "g607": "bank.cells[2][2]",
+        "g608": "bank.cells[2][3]",
+        "g609": "bank.cells[2][4]",
+        "g610": "bank.cells[2][5]",
+        "g611": "bank.cells[2][6]",
+        "g612": "bank.cells[2][7]",
+        "g613": "bank.cells[2][8]",
+        "g614": "bank.cells[2][9]",
+        "g615": "bank.cells[2][10]",
+        "g616": "bank.cells[3][11]",
+        "g617": "bank.cells[3][0]",
+        "g618": "bank.cells[3][1]",
+        "g619": "bank.cells[3][2]",
+        "g620": "bank.cells[3][3]",
+        "g621": "bank.cells[3][4]",
+        "g622": "bank.cells[3][5]",
+        "g623": "bank.cells[3][7]",
+        "g624": "bank.cells[3][6]",
+        "g625": "bank.cells[3][8]",
+        "g626": "flow.error",
+        "g627": "bank.cells[3][9]",
+        "g628": "flow.tag[0]",
+        "g629": "flow.tag[1]",
+        "g630": "flow.tag[2]",
+        "g631": "flow.full",
+        "g632": "bank.cells[4][9]",
+        "g633": "bank.cells[4][11]",
+        "g634": "bank.cells[5][2]",
+        "g635": "bank.cells[4][2]"
+      },
+      "trace": [
+        "9b3ad9b92b860a5feafa82f1014228e8b74a177eeb4e5d3aa1edc23ed7b93c39"
+      ]
+    },
+    "modified": {
+      "cells": {
+        "sg13g2_a21oi_1": 3,
+        "sg13g2_a221oi_1": 6,
+        "sg13g2_a22oi_1": 7,
+        "sg13g2_and2_1": 18,
+        "sg13g2_and3_1": 1,
+        "sg13g2_dfrbpq_1": 90,
+        "sg13g2_inv_1": 4,
+        "sg13g2_mux2_1": 95,
+        "sg13g2_mux4_1": 12,
+        "sg13g2_nand2_1": 31,
+        "sg13g2_nand2b_1": 2,
+        "sg13g2_nand3_1": 13,
+        "sg13g2_nand4_1": 12,
+        "sg13g2_nor2_1": 61,
+        "sg13g2_nor2b_1": 11,
+        "sg13g2_nor3_1": 1,
+        "sg13g2_nor4_1": 4,
+        "sg13g2_o21ai_1": 25,
+        "sg13g2_or3_1": 1,
+        "sg13g2_xor2_1": 1
+      },
+      "graph": "4b3f5de174d66165293cb8b2205cc5c2f391b0a90eebc2248899fd4ddb84790d",
+      "inputs": 38,
+      "mapped": "1392f63b42826267b7cbb2a8f1346cfc385096d2ad24d2454b2fe730625a3855",
+      "outputs": 20,
+      "pairs": 1071,
+      "registers": 90,
+      "scenarios": {
+        "fast_1p32V_m40C-base": {
+          "expected": 2142,
+          "groups": {
+            "Q_D": {
+              "max": {
+                "negative": 0,
+                "slack": "9.224937",
+                "worst": [
+                  "g685/Q",
+                  "g674/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.197488",
+                "worst": [
+                  "g669/Q",
+                  "g669/D"
+                ]
+              },
+              "pairs": 179
+            },
+            "Q_out": {
+              "max": {
+                "negative": 0,
+                "slack": "9.139017",
+                "worst": [
+                  "g685/Q",
+                  "rsp_bypass"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.124338",
+                "worst": [
+                  "g667/Q",
+                  "rsp_bypass"
+                ]
+              },
+              "pairs": 36
+            },
+            "bypass": {
+              "max": {
+                "negative": 0,
+                "slack": "8.532765",
+                "worst": [
+                  "rd_post",
+                  "g674/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.472883",
+                "worst": [
+                  "rd_post",
+                  "g673/D"
+                ]
+              },
+              "pairs": 13
+            },
+            "in_D": {
+              "max": {
+                "negative": 0,
+                "slack": "8.469806",
+                "worst": [
+                  "rst",
+                  "g674/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.156473",
+                "worst": [
+                  "rst",
+                  "g685/D"
+                ]
+              },
+              "pairs": 835
+            },
+            "in_out": {
+              "max": {
+                "negative": 0,
+                "slack": "9.088769",
+                "worst": [
+                  "rst",
+                  "rsp_bypass"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.093246",
+                "worst": [
+                  "rst",
+                  "wr_ready"
+                ]
+              },
+              "pairs": 21
+            },
+            "reset_D": {
+              "max": {
+                "negative": 0,
+                "slack": "8.469806",
+                "worst": [
+                  "rst",
+                  "g674/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.156473",
+                "worst": [
+                  "rst",
+                  "g685/D"
+                ]
+              },
+              "pairs": 90
+            },
+            "reset_out": {
+              "max": {
+                "negative": 0,
+                "slack": "9.088769",
+                "worst": [
+                  "rst",
+                  "rsp_bypass"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.093246",
+                "worst": [
+                  "rst",
+                  "wr_ready"
+                ]
+              },
+              "pairs": 20
+            }
+          },
+          "hashes": {
+            "check.tcl": "f19eb5acdf32408d240b167dbbf4c0f53cd59e995357d21817857f5f53b2556a",
+            "design.sdc": "702d61d4bf4e7f6b20ef9c6832091f609050db17e45bad62ffbe442cfa16282e",
+            "effective.sdc": "487e8ad32f7ddab3ac9a24285039c6eaf68716b01df80bb8fda2ace1909cb22b",
+            "sta.log": "effa76dd38e83c20ed23faa765c136c152727b0c95407bd54d33ce5460164aac"
+          },
+          "max": {
+            "negative": 0,
+            "slack": "8.469806",
+            "worst": [
+              "rst",
+              "g674/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.093246",
+            "worst": [
+              "rst",
+              "wr_ready"
+            ]
+          },
+          "missing": [],
+          "observed": 2142,
+          "pairs": 1071,
+          "slacks": "8726f7d7853ccd87f2bcedb88ee03c01e466c93872993b784b879f441af935ae",
+          "status": "met",
+          "warnings": []
+        },
+        "slow_1p08V_125C-base": {
+          "expected": 2142,
+          "groups": {
+            "Q_D": {
+              "max": {
+                "negative": 0,
+                "slack": "8.117452",
+                "worst": [
+                  "g685/Q",
+                  "g667/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.472476",
+                "worst": [
+                  "g669/Q",
+                  "g669/D"
+                ]
+              },
+              "pairs": 179
+            },
+            "Q_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.112956",
+                "worst": [
+                  "g685/Q",
+                  "rsp_bypass"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.364014",
+                "worst": [
+                  "g667/Q",
+                  "rsp_bypass"
+                ]
+              },
+              "pairs": 36
+            },
+            "bypass": {
+              "max": {
+                "negative": 0,
+                "slack": "6.714770",
+                "worst": [
+                  "rd_post",
+                  "g674/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.991542",
+                "worst": [
+                  "rd_post",
+                  "g673/D"
+                ]
+              },
+              "pairs": 13
+            },
+            "in_D": {
+              "max": {
+                "negative": 0,
+                "slack": "6.566053",
+                "worst": [
+                  "rst",
+                  "g674/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.220416",
+                "worst": [
+                  "rst",
+                  "g685/D"
+                ]
+              },
+              "pairs": 835
+            },
+            "in_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.300639",
+                "worst": [
+                  "rst",
+                  "rsp_bypass"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.134872",
+                "worst": [
+                  "rst",
+                  "wr_ready"
+                ]
+              },
+              "pairs": 21
+            },
+            "reset_D": {
+              "max": {
+                "negative": 0,
+                "slack": "6.566053",
+                "worst": [
+                  "rst",
+                  "g674/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.220416",
+                "worst": [
+                  "rst",
+                  "g685/D"
+                ]
+              },
+              "pairs": 90
+            },
+            "reset_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.300639",
+                "worst": [
+                  "rst",
+                  "rsp_bypass"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.134872",
+                "worst": [
+                  "rst",
+                  "wr_ready"
+                ]
+              },
+              "pairs": 20
+            }
+          },
+          "hashes": {
+            "check.tcl": "f19eb5acdf32408d240b167dbbf4c0f53cd59e995357d21817857f5f53b2556a",
+            "design.sdc": "702d61d4bf4e7f6b20ef9c6832091f609050db17e45bad62ffbe442cfa16282e",
+            "effective.sdc": "487e8ad32f7ddab3ac9a24285039c6eaf68716b01df80bb8fda2ace1909cb22b",
+            "sta.log": "86e5beed0a78ba669610d725f3809d2fbb4a4b582581a866ec0b532146682ad9"
+          },
+          "max": {
+            "negative": 0,
+            "slack": "6.566053",
+            "worst": [
+              "rst",
+              "g674/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.134872",
+            "worst": [
+              "rst",
+              "wr_ready"
+            ]
+          },
+          "missing": [],
+          "observed": 2142,
+          "pairs": 1071,
+          "slacks": "c7bcf888ac9613818b4e2d88d329dbf364c97b5654d498b714d310a6dd188cb1",
+          "status": "met",
+          "warnings": []
+        },
+        "typ_1p20V_25C-base": {
+          "expected": 2142,
+          "groups": {
+            "Q_D": {
+              "max": {
+                "negative": 0,
+                "slack": "8.809680",
+                "worst": [
+                  "g685/Q",
+                  "g667/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.294959",
+                "worst": [
+                  "g669/Q",
+                  "g669/D"
+                ]
+              },
+              "pairs": 179
+            },
+            "Q_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.750457",
+                "worst": [
+                  "g685/Q",
+                  "rsp_bypass"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.208573",
+                "worst": [
+                  "g667/Q",
+                  "rsp_bypass"
+                ]
+              },
+              "pairs": 36
+            },
+            "bypass": {
+              "max": {
+                "negative": 0,
+                "slack": "7.828875",
+                "worst": [
+                  "rd_post",
+                  "g674/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.653739",
+                "worst": [
+                  "rd_post",
+                  "g673/D"
+                ]
+              },
+              "pairs": 13
+            },
+            "in_D": {
+              "max": {
+                "negative": 0,
+                "slack": "7.735570",
+                "worst": [
+                  "rst",
+                  "g674/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.182195",
+                "worst": [
+                  "rst",
+                  "g685/D"
+                ]
+              },
+              "pairs": 835
+            },
+            "in_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.788003",
+                "worst": [
+                  "rst",
+                  "rsp_bypass"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.108776",
+                "worst": [
+                  "rst",
+                  "wr_ready"
+                ]
+              },
+              "pairs": 21
+            },
+            "reset_D": {
+              "max": {
+                "negative": 0,
+                "slack": "7.735570",
+                "worst": [
+                  "rst",
+                  "g674/D"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.182195",
+                "worst": [
+                  "rst",
+                  "g685/D"
+                ]
+              },
+              "pairs": 90
+            },
+            "reset_out": {
+              "max": {
+                "negative": 0,
+                "slack": "8.788003",
+                "worst": [
+                  "rst",
+                  "rsp_bypass"
+                ]
+              },
+              "min": {
+                "negative": 0,
+                "slack": "0.108776",
+                "worst": [
+                  "rst",
+                  "wr_ready"
+                ]
+              },
+              "pairs": 20
+            }
+          },
+          "hashes": {
+            "check.tcl": "f19eb5acdf32408d240b167dbbf4c0f53cd59e995357d21817857f5f53b2556a",
+            "design.sdc": "702d61d4bf4e7f6b20ef9c6832091f609050db17e45bad62ffbe442cfa16282e",
+            "effective.sdc": "487e8ad32f7ddab3ac9a24285039c6eaf68716b01df80bb8fda2ace1909cb22b",
+            "sta.log": "3aa78a5efb6d748aaf1021ee5a3e10ea7449ceff58528d451026f5d24e89a058"
+          },
+          "max": {
+            "negative": 0,
+            "slack": "7.735570",
+            "worst": [
+              "rst",
+              "g674/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.108776",
+            "worst": [
+              "rst",
+              "wr_ready"
+            ]
+          },
+          "missing": [],
+          "observed": 2142,
+          "pairs": 1071,
+          "slacks": "8d2322deeeae1be85d3c024f4300f3f771c255d300b3ba192b7a365c65c02fc8",
+          "status": "met",
+          "warnings": []
+        },
+        "typ_1p20V_25C-cut": {
+          "expected": 2142,
+          "hashes": {
+            "check.tcl": "f19eb5acdf32408d240b167dbbf4c0f53cd59e995357d21817857f5f53b2556a",
+            "design.sdc": "c7c8ff0b8e8dc379d21c609b26c45815d4f43f7b6173aed1346dfa3ffb762410",
+            "effective.sdc": "ce077f6244d2e5af0c27db5dfd96d54d9e18a866812e6df3b84025888d663992",
+            "sta.log": "6ae9ab8625b2f57c01d8880ac32030777f599ad97ad82675fd005dc1adabb291"
+          },
+          "max": {
+            "negative": 0,
+            "slack": "7.735570",
+            "worst": [
+              "rst",
+              "g674/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.138216",
+            "worst": [
+              "rst",
+              "rd_ready"
+            ]
+          },
+          "missing": [
+            [
+              "rst",
+              "wr_ready",
+              "min"
+            ],
+            [
+              "rst",
+              "wr_ready",
+              "max"
+            ]
+          ],
+          "observed": 2140,
+          "pairs": 1070,
+          "slacks": "ce4526a8a8611a6b50075db3b2341bce5f55f8ce4e0ced688915e548f6829c50",
+          "status": "incomplete",
+          "warnings": []
+        },
+        "typ_1p20V_25C-missing": {
+          "expected": 2142,
+          "hashes": {
+            "check.tcl": "f19eb5acdf32408d240b167dbbf4c0f53cd59e995357d21817857f5f53b2556a",
+            "design.sdc": "5de19b056ef5119ab4aa1e90bc847f5e11f07a8b31be301995c8fa2d1f24fc07",
+            "effective.sdc": "2af9b1c92b4e944545d551fd7328283fff5317d9d4d788cfb350b9f0661d1726",
+            "sta.log": "cd69a948074587cf5abe6821836de7501ae56d40d040cdd2a41fe5e0ef362732"
+          },
+          "max": {
+            "negative": 0,
+            "slack": "7.735570",
+            "worst": [
+              "rst",
+              "g674/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.138216",
+            "worst": [
+              "rst",
+              "rd_ready"
+            ]
+          },
+          "missing": [
+            [
+              "rst",
+              "wr_ready",
+              "min"
+            ],
+            [
+              "rst",
+              "wr_ready",
+              "max"
+            ]
+          ],
+          "observed": 2140,
+          "pairs": 1070,
+          "slacks": "ce4526a8a8611a6b50075db3b2341bce5f55f8ce4e0ced688915e548f6829c50",
+          "status": "incomplete",
+          "warnings": [
+            "There is 1 output port missing set_output_delay.",
+            "There is 1 unconstrained endpoint."
+          ]
+        },
+        "typ_1p20V_25C-tight": {
+          "expected": 2142,
+          "hashes": {
+            "check.tcl": "f19eb5acdf32408d240b167dbbf4c0f53cd59e995357d21817857f5f53b2556a",
+            "design.sdc": "59c5323d05b6bc24a65702e4cc5fb501c5d50c4195863af28e3cbd2f50bcb115",
+            "effective.sdc": "71ab3b65dfa801d07d40187a9af116153b7e823d545d1fb67d17697650145443",
+            "sta.log": "fcb658476d94215ac2423d1b24a7d812838b45cc5c5ce25fad0f623b35c6966c"
+          },
+          "max": {
+            "negative": 705,
+            "slack": "-1.264430",
+            "worst": [
+              "rst",
+              "g674/D"
+            ]
+          },
+          "min": {
+            "negative": 0,
+            "slack": "0.108776",
+            "worst": [
+              "rst",
+              "wr_ready"
+            ]
+          },
+          "missing": [],
+          "observed": 2142,
+          "pairs": 1071,
+          "slacks": "404b52c14a69306c0d3498c9e3db94c0f9cc2f219c462166bb7a9bf2d36a4663",
+          "status": "violated",
+          "warnings": []
+        }
+      },
+      "source": "5a6b22d0ca8120b39e3da0f3ccc74d37d03d40ef3ff9d50aea16cf50b31329b2",
+      "state": {
+        "g596": "bank.cells[4][9]",
+        "g597": "bank.cells[4][11]",
+        "g598": "bank.cells[5][0]",
+        "g599": "bank.cells[4][2]",
+        "g600": "bank.cells[5][2]",
+        "g601": "bank.cells[4][8]",
+        "g602": "bank.cells[3][11]",
+        "g603": "bank.cells[4][7]",
+        "g604": "bank.cells[2][11]",
+        "g605": "bank.cells[4][6]",
+        "g606": "bank.cells[1][11]",
+        "g607": "bank.cells[4][5]",
+        "g608": "bank.cells[0][2]",
+        "g609": "bank.cells[4][10]",
+        "g610": "bank.cells[5][7]",
+        "g611": "bank.cells[4][0]",
+        "g612": "bank.cells[5][6]",
+        "g613": "bank.cells[5][5]",
+        "g614": "bank.cells[4][3]",
+        "g615": "bank.cells[5][4]",
+        "g616": "bank.cells[5][11]",
+        "g617": "bank.cells[5][10]",
+        "g618": "bank.cells[5][9]",
+        "g619": "bank.cells[5][8]",
+        "g620": "bank.cells[5][3]",
+        "g621": "bank.cells[4][4]",
+        "g622": "bank.cells[5][1]",
+        "g623": "bank.cells[4][1]",
+        "g624": "bank.cells[0][3]",
+        "g625": "bank.cells[0][4]",
+        "g626": "bank.cells[0][5]",
+        "g627": "bank.cells[0][0]",
+        "g628": "bank.cells[0][8]",
+        "g629": "bank.cells[0][7]",
+        "g630": "bank.cells[0][6]",
+        "g631": "bank.cells[0][10]",
+        "g632": "bank.cells[0][11]",
+        "g633": "bank.cells[0][9]",
+        "g634": "bank.cells[0][1]",
+        "g635": "bank.cells[1][0]",
+        "g636": "bank.cells[1][1]",
+        "g637": "bank.cells[1][2]",
+        "g638": "bank.cells[1][3]",
+        "g639": "bank.cells[1][4]",
+        "g640": "bank.cells[1][5]",
+        "g641": "bank.cells[1][6]",
+        "g642": "bank.cells[1][7]",
+        "g643": "bank.cells[1][8]",
+        "g644": "bank.cells[1][9]",
+        "g645": "bank.cells[1][10]",
+        "g646": "bank.cells[2][0]",
+        "g647": "bank.cells[2][1]",
+        "g648": "bank.cells[2][2]",
+        "g649": "bank.cells[2][3]",
+        "g650": "bank.cells[2][4]",
+        "g651": "bank.cells[2][5]",
+        "g652": "bank.cells[2][6]",
+        "g653": "bank.cells[2][7]",
+        "g654": "bank.cells[2][8]",
+        "g655": "bank.cells[2][9]",
+        "g656": "bank.cells[2][10]",
+        "g657": "bank.cells[3][0]",
+        "g658": "bank.cells[3][1]",
+        "g659": "bank.cells[3][2]",
+        "g660": "bank.cells[3][3]",
+        "g661": "bank.cells[3][4]",
+        "g662": "bank.cells[3][5]",
+        "g663": "bank.cells[3][8]",
+        "g664": "bank.cells[3][7]",
+        "g665": "bank.cells[3][6]",
+        "g666": "bank.cells[3][9]",
+        "g667": "flow.bypass",
+        "g668": "bank.cells[3][10]",
+        "g669": "flow.error",
+        "g670": "flow.tag[0]",
+        "g671": "flow.tag[1]",
+        "g672": "flow.tag[2]",
+        "g673": "bank.snapshot[0]",
+        "g674": "bank.snapshot[1]",
+        "g675": "bank.snapshot[2]",
+        "g676": "bank.snapshot[3]",
+        "g677": "bank.snapshot[4]",
+        "g678": "bank.snapshot[5]",
+        "g679": "bank.snapshot[6]",
+        "g680": "bank.snapshot[7]",
+        "g681": "bank.snapshot[8]",
+        "g682": "bank.snapshot[9]",
+        "g683": "bank.snapshot[10]",
+        "g684": "bank.snapshot[11]",
+        "g685": "flow.full"
+      },
+      "trace": [
+        "d88ba515eac9c9e536d69cfde2af400cb71e549a33d6e341d3a83f6d0e0fc40e",
+        "b87d8d4feabd19dc9a149a0480139ac3bf77ec9883022cc353f6efd4f8b9779b"
+      ]
+    }
+  }
+}
