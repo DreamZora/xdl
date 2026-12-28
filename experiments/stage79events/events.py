@@ -104,7 +104,8 @@ def channel(proc, pair, reused, clock):
             and bool(reply["rebuilt"]) != reused and bool(reply["reused"]) == reused, "R8 plan reuse")
     validated = now()
     cpu_end, wait_end = scheduling(proc)
-    require(cpu == cpu_end, "V1 migrated")
+    if len(os.sched_getaffinity(0)) == 1:  # Exclude unpinned page warm-up.
+        require(cpu == cpu_end, "V1 migrated")
     return dict(cpu=cpu, wall_ns=end-start, send_ns=sent-start, initial_ns=received-sent,
                 receive_ns=end-received, validate_ns=validated-end, checked_ns=validated-start,
                 wait_ns=wait_end-wait, cpu_ns=t1-t0, rss=memory(proc)[1],
