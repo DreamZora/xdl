@@ -140,7 +140,9 @@ def render(original, mapping, definitions, instances, check):
         pins = pin_connections(entry, entry["ports"])
         params = named(entry["cell_parameters"])
         cell = entry["cell"] + (f" #({params})" if params else "")
-        physical = f"    {cell} physical({named(pins)});  // xdl: {entry['logical']}\n"
+        at = entry["at"]
+        location = f"xdl:{at['line']}:{at['column']}"
+        physical = f"    {cell} physical({named(pins)});  // {location} {entry['logical']}\n"
         result.extend(lines[cursor:body])
         entry.update(rtl_line=len(result)+1, pins=pins)
         result.extend([physical, lines[last-1]])

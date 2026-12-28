@@ -56,6 +56,8 @@ endmodule
     entry, = report["definitions"].values()
     site = report["instances"]["Top.stage"]
     require(entry["verification"] == dict(status="passed", cases=32), "missing two-bit transition")
+    line = (work/"falling"/"bound.v").read_text().splitlines()[site["rtl_line"]-1]
+    require("// xdl:1:8 local.cells.logic.SampleReg" in line, "lost source declaration")
     require(site["clock"]["root_port"] == "clk" and site["clock"]["status"] == "unconstrained",
             "missing unconstrained clock")
     edit(local/"LabReg.v", "negedge", "posedge")
