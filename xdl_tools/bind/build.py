@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 
 from xdl_tools.extensions import file_digest
+from xdl_tools.project import ProjectError
+from xdl_tools.project.scopes import library_bindings, validate_sources
 from .contract import contract, instance
 from .schema import require, pin_connections
 from .verify import elaborate, verify
@@ -17,11 +19,7 @@ def read_project(args, selection):
         command.extend(["--lib", path])
     for pair in args.param:
         command.extend(["-P", pair])
-    owners = {}
-    for prefix, pkg in selection.packages.items():
-        for name in pkg.libraries:
-            owners[f"{prefix}.{name}"] = pkg
-    for key, path in sorted(selection.libraries.items()):
+    for key, path in sorted(library_bindings(selection).items()):
         command.extend(["--library", f"{key}={path}"])
 
     def emit(kind):
@@ -32,21 +30,19 @@ def read_project(args, selection):
         require(run.returncode == 0, run.stderr.decode(errors="replace"), "E_COMPILE")
         return run.stdout if kind == "v" else json.loads(run.stdout)
 
-    inventory = emit("sources")
-    require(inventory["format"] == "xdl-sources-v1", "unsupported source inventory", "E_COMPILE")
+    inventory = emit("source-graph")
+    try:
+        validate_sources(selection, inventory)
+    except ProjectError as exc:
+        raise ValueError(f"{exc.code}: {exc}") from exc
     files, members = {}, {}
     for row in inventory["files"]:
         path = row["path"]
         files[path] = row["sha256"]
         key = row.get("key")
-        if not key:
-            continue
-        resolved = Path(path).resolve()
-        require(key in owners and resolved in owners[key].files.values(),
-                f"{key}: undeclared library input {path}", "E_CONTRACT")
-        if row["kind"] == "library":
-            require(resolved == selection.libraries[key], f"{key}: wrong library {path}", "E_CONTRACT")
-        elif row["kind"] == "module" and row["public"]:
+        if key in selection.libraries and row["kind"] == "module" and row["public"]:
+            require(Path(row["owner"]).resolve() == selection.libraries[key],
+                    f"{key}: wrong library {path}", "E_CONTRACT")
             members[path] = key + "." + row["name"]
     ir, mapping, rtl = emit("ir"), emit("map"), emit("v")
     require(ir.get("format") == "xdl-project-v1", "no library instance in project", "E_SELECT")
