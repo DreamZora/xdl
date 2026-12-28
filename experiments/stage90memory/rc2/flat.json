@@ -1,0 +1,1667 @@
+{
+  "cpu": 5,
+  "diagnostics": "49bb6f733aa52f252a701d3afd0b7ecab6d1ae4b41fb9a3067143548513ddbc1",
+  "executions": "91e80f13d31b51763a03840869e5bae5b6f2fdfd66a55f779cc0c87d6de022ec",
+  "log": [
+    {
+      "calls": {
+        "edits": 0,
+        "units": 0,
+        "workspaces": 0
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        1,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 0,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 303,
+        "units": 4343,
+        "workspaces": 303
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 101,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 606,
+        "units": 8686,
+        "workspaces": 606
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 202,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 909,
+        "units": 13029,
+        "workspaces": 909
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 303,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 1212,
+        "units": 17372,
+        "workspaces": 1212
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 404,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 1515,
+        "units": 21715,
+        "workspaces": 1515
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 505,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 1818,
+        "units": 26058,
+        "workspaces": 1818
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 606,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 2121,
+        "units": 30401,
+        "workspaces": 2121
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 707,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 2424,
+        "units": 34744,
+        "workspaces": 2424
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 808,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 2727,
+        "units": 39087,
+        "workspaces": 2727
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 909,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 3030,
+        "units": 43430,
+        "workspaces": 3030
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 1010,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 3333,
+        "units": 47773,
+        "workspaces": 3333
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 1111,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 3636,
+        "units": 52116,
+        "workspaces": 3636
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 1212,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 3939,
+        "units": 56459,
+        "workspaces": 3939
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 1313,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 4242,
+        "units": 60802,
+        "workspaces": 4242
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 1414,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 4545,
+        "units": 65145,
+        "workspaces": 4545
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 1515,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 4848,
+        "units": 69488,
+        "workspaces": 4848
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 1616,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 5151,
+        "units": 73831,
+        "workspaces": 5151
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 1717,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 5454,
+        "units": 78174,
+        "workspaces": 5454
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 1818,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 5757,
+        "units": 82517,
+        "workspaces": 5757
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 1919,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 6060,
+        "units": 86860,
+        "workspaces": 6060
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 2020,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 6363,
+        "units": 91203,
+        "workspaces": 6363
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 2121,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 6666,
+        "units": 95546,
+        "workspaces": 6666
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 2222,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 6969,
+        "units": 99889,
+        "workspaces": 6969
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 2323,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 7272,
+        "units": 104232,
+        "workspaces": 7272
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 2424,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 7575,
+        "units": 108575,
+        "workspaces": 7575
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 2525,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 7878,
+        "units": 112918,
+        "workspaces": 7878
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 2626,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 8181,
+        "units": 117261,
+        "workspaces": 8181
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 2727,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 8484,
+        "units": 121604,
+        "workspaces": 8484
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 2828,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 8787,
+        "units": 125947,
+        "workspaces": 8787
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 2929,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 9090,
+        "units": 130290,
+        "workspaces": 9090
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 3030,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 9393,
+        "units": 134633,
+        "workspaces": 9393
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 3131,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 9696,
+        "units": 138976,
+        "workspaces": 9696
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 3232,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 9999,
+        "units": 143319,
+        "workspaces": 9999
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 3333,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 10302,
+        "units": 147662,
+        "workspaces": 10302
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 3434,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 10605,
+        "units": 152005,
+        "workspaces": 10605
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 3535,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 10908,
+        "units": 156348,
+        "workspaces": 10908
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 3636,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 11211,
+        "units": 160691,
+        "workspaces": 11211
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 3737,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 11514,
+        "units": 165034,
+        "workspaces": 11514
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 3838,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 11817,
+        "units": 169377,
+        "workspaces": 11817
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 3939,
+      "visits": 0,
+      "workspaces": 0
+    },
+    {
+      "calls": {
+        "edits": 12120,
+        "units": 173720,
+        "workspaces": 12120
+      },
+      "documents": 3,
+      "failures": 0,
+      "gc": [
+        0,
+        2,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "projects": 3,
+      "remaining": 0,
+      "round": 4040,
+      "visits": 0,
+      "workspaces": 0
+    }
+  ],
+  "mode": "flat",
+  "program": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "python": "3.14.4",
+  "rounds": 4040,
+  "samples": [
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4520,
+        "pss": 4520,
+        "rss": 4524,
+        "swap": 0
+      },
+      "round": 0,
+      "server": {
+        "pid": 3904519,
+        "private": 11720,
+        "pss": 13018,
+        "rss": 24148,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4620,
+        "pss": 4620,
+        "rss": 4624,
+        "swap": 0
+      },
+      "round": 101,
+      "server": {
+        "pid": 3904519,
+        "private": 13940,
+        "pss": 15330,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4640,
+        "pss": 4640,
+        "rss": 4644,
+        "swap": 0
+      },
+      "round": 202,
+      "server": {
+        "pid": 3904519,
+        "private": 13944,
+        "pss": 15333,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4640,
+        "pss": 4640,
+        "rss": 4644,
+        "swap": 0
+      },
+      "round": 303,
+      "server": {
+        "pid": 3904519,
+        "private": 13944,
+        "pss": 15333,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4640,
+        "pss": 4640,
+        "rss": 4644,
+        "swap": 0
+      },
+      "round": 404,
+      "server": {
+        "pid": 3904519,
+        "private": 13948,
+        "pss": 15320,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4644,
+        "pss": 4644,
+        "rss": 4648,
+        "swap": 0
+      },
+      "round": 505,
+      "server": {
+        "pid": 3904519,
+        "private": 13948,
+        "pss": 15319,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4644,
+        "pss": 4644,
+        "rss": 4648,
+        "swap": 0
+      },
+      "round": 606,
+      "server": {
+        "pid": 3904519,
+        "private": 13948,
+        "pss": 15316,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4644,
+        "pss": 4644,
+        "rss": 4648,
+        "swap": 0
+      },
+      "round": 707,
+      "server": {
+        "pid": 3904519,
+        "private": 13948,
+        "pss": 15316,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 808,
+      "server": {
+        "pid": 3904519,
+        "private": 13948,
+        "pss": 15316,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 909,
+      "server": {
+        "pid": 3904519,
+        "private": 13948,
+        "pss": 15316,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 1010,
+      "server": {
+        "pid": 3904519,
+        "private": 13948,
+        "pss": 15316,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 1111,
+      "server": {
+        "pid": 3904519,
+        "private": 13948,
+        "pss": 15316,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 1212,
+      "server": {
+        "pid": 3904519,
+        "private": 13952,
+        "pss": 15403,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 1313,
+      "server": {
+        "pid": 3904519,
+        "private": 13952,
+        "pss": 15403,
+        "rss": 26824,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 1414,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15407,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 1515,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15425,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 1616,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15425,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 1717,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15421,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 1818,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15421,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 1919,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15421,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 2020,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15421,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 2121,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15234,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 2222,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15422,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 2323,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15422,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 2424,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15422,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 2525,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15405,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 2626,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15404,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 2727,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15404,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 2828,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15404,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 2929,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15404,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 3030,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15404,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 3131,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15404,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 3232,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15404,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 3333,
+      "server": {
+        "pid": 3904519,
+        "private": 13956,
+        "pss": 15405,
+        "rss": 26828,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 3434,
+      "server": {
+        "pid": 3904519,
+        "private": 13964,
+        "pss": 15411,
+        "rss": 26836,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 3535,
+      "server": {
+        "pid": 3904519,
+        "private": 13964,
+        "pss": 15411,
+        "rss": 26836,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 3636,
+      "server": {
+        "pid": 3904519,
+        "private": 13964,
+        "pss": 15429,
+        "rss": 26836,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 3737,
+      "server": {
+        "pid": 3904519,
+        "private": 13964,
+        "pss": 15421,
+        "rss": 26836,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 3838,
+      "server": {
+        "pid": 3904519,
+        "private": 13964,
+        "pss": 15426,
+        "rss": 26836,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 3939,
+      "server": {
+        "pid": 3904519,
+        "private": 13964,
+        "pss": 15426,
+        "rss": 26836,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3904530,
+        "private": 4648,
+        "pss": 4648,
+        "rss": 4652,
+        "swap": 0
+      },
+      "round": 4040,
+      "server": {
+        "pid": 3904519,
+        "private": 13964,
+        "pss": 15252,
+        "rss": 26836,
+        "swap": 0
+      }
+    }
+  ],
+  "sources": {
+    "experiments/stage90resident": {
+      "__init__.py": "00d7cb65b490109368f8682e43127368c445833457452796d09f9620d45c21fd",
+      "replay.py": "0fdb59368c2dd043976015997188580978ccd76cdd812e366a395657df4dc70f",
+      "review.py": "6bd958a45f85eea43435adc0f2c37cf37480e172376435099a07ec8a137240aa",
+      "run.py": "c207150ca5837b7843073b54d3ab9772c4afca99a1332dbf76a1f60f685a6914",
+      "test_resident.py": "824905fc3d3b7a47398683d161ed297a7af1e7f64ca73eb1b0f53ae1e1b8fbb7"
+    },
+    "experiments/stage90reuse": {
+      "__init__.py": "c89bfc73654d5c275901f23e8ea964209b01dd9f82c60a2b453d175dd0633009",
+      "__main__.py": "9fe42aff718e357c92c03a42f38de04d80f822fb6508dca8f90caa5e40a7e74a",
+      "review.py": "c1dffdf118141bd8b8dd07e0f16a3862fc4e2708a8f25622b917c7f39beae941",
+      "test_review.py": "4e031e08098f8f7675c241dec6c17b16fa9b5ef3d516d3b2d4f055b4afb48ebd"
+    },
+    "xdl_tools/editor": {
+      "__init__.py": "0b04e611dad6f5b15fe6e4508337c93a5738ae8320a7113a140565e879d30627",
+      "__main__.py": "c8203a320bdfe5d148592e735095f134387d70f9ff7784429f0d2d41e82277a3",
+      "diagnostics.py": "e468c7c0c14a78851625b62afd9f1d69f287cff1b26ec1ab80785cbcea23e27b",
+      "navigation.py": "647e5f27419e7540f58659e51bf34af6934202f8336a9199f7f7e306f32c689d",
+      "rename.py": "209c08fb5a13907811d74f2709562dbd3efbf4447af914696946a71acef30913",
+      "server.py": "4e8b579c039a14fd9aa52f2aa2b8f582ab3d4bfd430fdf3260e5527192ee1608",
+      "session.py": "ab19a1430839c54b8fa2a3b134bac21f38c121770e53ff4b1135bed4b0156d10",
+      "syntax.py": "2dec0f43fefc46b3a4f780c852ec55564426af089cbcc936623eee41ec105fd5",
+      "text.py": "739126c6eb606aeccef3e2b48bf819f55480d98007f15bb3969535c51712c58c",
+      "write.py": "df82841f9c63780e0d762e94231abc2a6279fc6fc4087e448280b89ea8966ae7"
+    },
+    "xdl_tools/project": {
+      "__init__.py": "cc0b65f598332f8832967b1691fc760b2eff1316d13c5579bc03182873881f0a",
+      "__main__.py": "5f3504a88e407d7e972c2449960dfff90ed48fb6dac49df24688d5e7fdf06ec4",
+      "build.py": "2d74febcf95b25cb9ad3eb15327ba89fd4eff27b81988042463a044bd47c9457",
+      "manifest.py": "00db7826cdfaabd553a8ce3e555a3918acd866d2256aee9ce7a41cb2e8949392",
+      "reuse.py": "c74c2154d3579f3ed5b9e8464b3021fce40564f1b8be85ae55c6050e2a8518b1",
+      "scopes.py": "b7597483c4e835ebb62023f1a65150a72e0c1ca857c91349945de5961052b757",
+      "sources.py": "928889ed58d7ad1d45e2ccd9376bc7726e62be3273f023faef53fe6985bc436b",
+      "targets.py": "e66ec50b090de55bf489aa9471fd1860913f9f333aa42beb495d494b12f99045"
+    }
+  },
+  "system": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "workspace": {
+    "Capture.xdl": "884cba44b45c747a3cb55d136735c3f0383394c1dd4adedadd796ff00b93e7d9",
+    "budget.xdlt": "be04c2a4aaa2b29d0aa3bc13db5d33e985003ba4832c07ce58577db59c244aec",
+    "events/Events.xdl": "e557a3641e4edc8f2a15518a7282ac84e3c9cdb98b08cdecc6fe532cc3d8bc0c",
+    "events/extra/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "events/lib/stream/Buffer.xdl": "3b6c9a063bb7d8967e6fac9fc123cf30b74286a6e3eb353c5be9d4162704240f",
+    "events/lib/stream/slot.xdl": "3bd673e7356fe298aceab97b9e9c2173d57b660bc6546763989dab6d9d4e6b49",
+    "events/xdl.toml": "7617c852bf89973387b2fa86b94717ddd88c757a936f430ababfd57887ede158",
+    "measure/Measure.xdl": "6cbec6769592d1717259baa9995081edb1d8ebd7163f3af77b5f88010bcb11bb",
+    "measure/extra/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measure/lib/signal/Threshold.xdl": "3e406a0de9222e17488a0daa924359bf5f30f204fa088e545161f7cbcd17f54a",
+    "measure/lib/signal/level.xdl": "a77ab1ffc493ad04469f4bfa8928b6556200f8287b5b5537ae2f5e7057eac3c6",
+    "measure/limits.hex": "30e46aecbeeee6c4f9ece8bbcdacfc608599d117fe7238098ef4e2d6d350aa0c",
+    "measure/xdl.toml": "2f79d4edb2cb2e38d460dcf1fc2d915b6ca33b0a0ff3eb3e71c7c490c7f394bd",
+    "xdl.lock": "a20d6428e3c8e6c4cac8789aa44ac30887acbaa68a5fd2e23f4a658ac670a71a",
+    "xdl.toml": "360490423baee8d1e695ed24a41607800d333585585e442c099b6c7455dcd195"
+  }
+}

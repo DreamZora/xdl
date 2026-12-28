@@ -1,0 +1,1007 @@
+{
+  "cpu": 5,
+  "diagnostics": "6442dc169d98882f26983f0e6d5c8826669c45bd49cff1b90574d313bba8f586",
+  "executions": "c31d7b4d287438583cdd05886a3c8dffd6c849cda69dcf98bf2da40dc0a7d7a6",
+  "log": [
+    {
+      "calls": {
+        "edits": 0,
+        "units": 0,
+        "workspaces": 0
+      },
+      "current": 304,
+      "failures": 0,
+      "gc": [
+        0,
+        1,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "peak": 532,
+      "remaining": 0,
+      "round": 0,
+      "top": [
+        [
+          "stage90memory/probe.py",
+          85,
+          2,
+          272
+        ],
+        [
+          "stage90memory/probe.py",
+          87,
+          1,
+          32
+        ]
+      ]
+    },
+    {
+      "calls": {
+        "edits": 303,
+        "units": 4343,
+        "workspaces": 303
+      },
+      "current": 2420240,
+      "failures": 0,
+      "gc": [
+        0,
+        6,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "peak": 2758646,
+      "remaining": 0,
+      "round": 101,
+      "top": [
+        [
+          "<frozen importlib._bootstrap_external>",
+          511,
+          7279,
+          872201
+        ],
+        [
+          "<frozen importlib._bootstrap>",
+          491,
+          4887,
+          410566
+        ],
+        [
+          "project/manifest.py",
+          119,
+          1850,
+          190888
+        ],
+        [
+          "stage90memory/probe.py",
+          74,
+          1394,
+          55760
+        ],
+        [
+          "python3.14/enum.py",
+          1875,
+          294,
+          51864
+        ],
+        [
+          "project/manifest.py",
+          117,
+          691,
+          44224
+        ],
+        [
+          "python3.14/enum.py",
+          487,
+          113,
+          37114
+        ],
+        [
+          "editor/syntax.py",
+          16,
+          591,
+          27810
+        ],
+        [
+          "editor/diagnostics.py",
+          220,
+          218,
+          26160
+        ],
+        [
+          "http/__init__.py",
+          28,
+          124,
+          21328
+        ],
+        [
+          "editor/diagnostics.py",
+          275,
+          118,
+          14160
+        ],
+        [
+          "python3.14/enum.py",
+          822,
+          12,
+          13968
+        ]
+      ]
+    },
+    {
+      "calls": {
+        "edits": 606,
+        "units": 8686,
+        "workspaces": 606
+      },
+      "current": 4288500,
+      "failures": 0,
+      "gc": [
+        0,
+        9,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "peak": 4429752,
+      "remaining": 0,
+      "round": 202,
+      "top": [
+        [
+          "project/manifest.py",
+          119,
+          7818,
+          952440
+        ],
+        [
+          "<frozen importlib._bootstrap_external>",
+          511,
+          7275,
+          871865
+        ],
+        [
+          "<frozen importlib._bootstrap>",
+          491,
+          4886,
+          410521
+        ],
+        [
+          "stage90memory/probe.py",
+          74,
+          8694,
+          347760
+        ],
+        [
+          "project/manifest.py",
+          117,
+          4343,
+          277952
+        ],
+        [
+          "editor/diagnostics.py",
+          220,
+          1238,
+          148560
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          67,
+          1109,
+          79848
+        ],
+        [
+          "editor/diagnostics.py",
+          275,
+          628,
+          75360
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          193,
+          1120,
+          62720
+        ],
+        [
+          "python3.14/enum.py",
+          1875,
+          294,
+          51864
+        ],
+        [
+          "json/decoder.py",
+          361,
+          425,
+          49120
+        ],
+        [
+          "project/manifest.py",
+          94,
+          402,
+          48128
+        ]
+      ]
+    },
+    {
+      "calls": {
+        "edits": 909,
+        "units": 13029,
+        "workspaces": 909
+      },
+      "current": 4316048,
+      "failures": 0,
+      "gc": [
+        0,
+        10,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "peak": 4457300,
+      "remaining": 0,
+      "round": 303,
+      "top": [
+        [
+          "project/manifest.py",
+          119,
+          7820,
+          952672
+        ],
+        [
+          "<frozen importlib._bootstrap_external>",
+          511,
+          7275,
+          871865
+        ],
+        [
+          "<frozen importlib._bootstrap>",
+          491,
+          4886,
+          410521
+        ],
+        [
+          "stage90memory/probe.py",
+          74,
+          8696,
+          347840
+        ],
+        [
+          "project/manifest.py",
+          117,
+          4346,
+          278144
+        ],
+        [
+          "editor/diagnostics.py",
+          220,
+          1239,
+          148680
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          193,
+          1590,
+          89040
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          67,
+          1112,
+          80064
+        ],
+        [
+          "editor/diagnostics.py",
+          275,
+          631,
+          75720
+        ],
+        [
+          "python3.14/enum.py",
+          1875,
+          294,
+          51864
+        ],
+        [
+          "json/decoder.py",
+          361,
+          425,
+          49120
+        ],
+        [
+          "project/manifest.py",
+          94,
+          402,
+          48128
+        ]
+      ]
+    },
+    {
+      "calls": {
+        "edits": 1212,
+        "units": 17372,
+        "workspaces": 1212
+      },
+      "current": 3023786,
+      "failures": 0,
+      "gc": [
+        0,
+        12,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "peak": 4457300,
+      "remaining": 0,
+      "round": 404,
+      "top": [
+        [
+          "<frozen importlib._bootstrap_external>",
+          511,
+          7275,
+          871865
+        ],
+        [
+          "<frozen importlib._bootstrap>",
+          491,
+          4886,
+          410521
+        ],
+        [
+          "project/manifest.py",
+          119,
+          2772,
+          348488
+        ],
+        [
+          "stage90memory/probe.py",
+          74,
+          3290,
+          131600
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          193,
+          1985,
+          111160
+        ],
+        [
+          "project/manifest.py",
+          117,
+          1644,
+          105216
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          67,
+          1112,
+          80064
+        ],
+        [
+          "editor/diagnostics.py",
+          220,
+          490,
+          58800
+        ],
+        [
+          "python3.14/enum.py",
+          1875,
+          294,
+          51864
+        ],
+        [
+          "python3.14/enum.py",
+          487,
+          113,
+          37114
+        ],
+        [
+          "editor/diagnostics.py",
+          275,
+          254,
+          30480
+        ],
+        [
+          "editor/syntax.py",
+          16,
+          602,
+          28327
+        ]
+      ]
+    },
+    {
+      "calls": {
+        "edits": 1515,
+        "units": 21715,
+        "workspaces": 1515
+      },
+      "current": 2336407,
+      "failures": 0,
+      "gc": [
+        0,
+        18,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "peak": 4457300,
+      "remaining": 0,
+      "round": 505,
+      "top": [
+        [
+          "<frozen importlib._bootstrap_external>",
+          511,
+          7275,
+          871865
+        ],
+        [
+          "<frozen importlib._bootstrap>",
+          491,
+          4886,
+          410521
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          193,
+          1985,
+          111160
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          67,
+          1118,
+          80496
+        ],
+        [
+          "project/manifest.py",
+          119,
+          870,
+          66288
+        ],
+        [
+          "python3.14/enum.py",
+          1875,
+          294,
+          51864
+        ],
+        [
+          "python3.14/enum.py",
+          487,
+          113,
+          37114
+        ],
+        [
+          "editor/syntax.py",
+          16,
+          612,
+          28797
+        ],
+        [
+          "http/__init__.py",
+          28,
+          124,
+          21328
+        ],
+        [
+          "python3.14/enum.py",
+          822,
+          12,
+          13968
+        ],
+        [
+          "email/quoprimime.py",
+          55,
+          258,
+          13464
+        ],
+        [
+          "python3.14/enum.py",
+          1818,
+          65,
+          13448
+        ]
+      ]
+    },
+    {
+      "calls": {
+        "edits": 1818,
+        "units": 26058,
+        "workspaces": 1818
+      },
+      "current": 4317507,
+      "failures": 0,
+      "gc": [
+        0,
+        21,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "peak": 4458759,
+      "remaining": 0,
+      "round": 606,
+      "top": [
+        [
+          "project/manifest.py",
+          119,
+          7465,
+          930160
+        ],
+        [
+          "<frozen importlib._bootstrap_external>",
+          511,
+          7275,
+          871865
+        ],
+        [
+          "<frozen importlib._bootstrap>",
+          491,
+          4886,
+          410521
+        ],
+        [
+          "stage90memory/probe.py",
+          74,
+          8700,
+          348000
+        ],
+        [
+          "project/manifest.py",
+          117,
+          4350,
+          278400
+        ],
+        [
+          "editor/diagnostics.py",
+          220,
+          1239,
+          148680
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          193,
+          1985,
+          111160
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          67,
+          1118,
+          80496
+        ],
+        [
+          "editor/diagnostics.py",
+          275,
+          635,
+          76200
+        ],
+        [
+          "python3.14/enum.py",
+          1875,
+          294,
+          51864
+        ],
+        [
+          "json/decoder.py",
+          361,
+          424,
+          49000
+        ],
+        [
+          "project/manifest.py",
+          94,
+          402,
+          48128
+        ]
+      ]
+    },
+    {
+      "calls": {
+        "edits": 2121,
+        "units": 30401,
+        "workspaces": 2121
+      },
+      "current": 4318143,
+      "failures": 0,
+      "gc": [
+        0,
+        22,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "peak": 4459395,
+      "remaining": 0,
+      "round": 707,
+      "top": [
+        [
+          "project/manifest.py",
+          119,
+          7467,
+          930392
+        ],
+        [
+          "<frozen importlib._bootstrap_external>",
+          511,
+          7275,
+          871865
+        ],
+        [
+          "<frozen importlib._bootstrap>",
+          491,
+          4886,
+          410521
+        ],
+        [
+          "stage90memory/probe.py",
+          74,
+          8702,
+          348080
+        ],
+        [
+          "project/manifest.py",
+          117,
+          4351,
+          278464
+        ],
+        [
+          "editor/diagnostics.py",
+          220,
+          1242,
+          149040
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          193,
+          1985,
+          111160
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          67,
+          1118,
+          80496
+        ],
+        [
+          "editor/diagnostics.py",
+          275,
+          637,
+          76440
+        ],
+        [
+          "python3.14/enum.py",
+          1875,
+          294,
+          51864
+        ],
+        [
+          "json/decoder.py",
+          361,
+          425,
+          49120
+        ],
+        [
+          "project/manifest.py",
+          94,
+          402,
+          48128
+        ]
+      ]
+    },
+    {
+      "calls": {
+        "edits": 2424,
+        "units": 34744,
+        "workspaces": 2424
+      },
+      "current": 3000857,
+      "failures": 0,
+      "gc": [
+        0,
+        24,
+        0
+      ],
+      "groups": 1,
+      "old": 0,
+      "open": 3,
+      "peak": 4459395,
+      "remaining": 0,
+      "round": 808,
+      "top": [
+        [
+          "<frozen importlib._bootstrap_external>",
+          511,
+          7275,
+          871865
+        ],
+        [
+          "<frozen importlib._bootstrap>",
+          491,
+          4886,
+          410521
+        ],
+        [
+          "project/manifest.py",
+          119,
+          2428,
+          326784
+        ],
+        [
+          "stage90memory/probe.py",
+          74,
+          3296,
+          131840
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          193,
+          1985,
+          111160
+        ],
+        [
+          "project/manifest.py",
+          117,
+          1648,
+          105472
+        ],
+        [
+          "python3.14/tracemalloc.py",
+          67,
+          1118,
+          80496
+        ],
+        [
+          "editor/diagnostics.py",
+          220,
+          493,
+          59160
+        ],
+        [
+          "python3.14/enum.py",
+          1875,
+          294,
+          51864
+        ],
+        [
+          "python3.14/enum.py",
+          487,
+          113,
+          37114
+        ],
+        [
+          "editor/diagnostics.py",
+          275,
+          256,
+          30720
+        ],
+        [
+          "editor/syntax.py",
+          16,
+          605,
+          28468
+        ]
+      ]
+    }
+  ],
+  "mode": "trace",
+  "program": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "python": "3.14.4",
+  "rounds": 808,
+  "samples": [
+    {
+      "compiler": {
+        "pid": 3898352,
+        "private": 4696,
+        "pss": 4696,
+        "rss": 4700,
+        "swap": 0
+      },
+      "round": 0,
+      "server": {
+        "pid": 3898322,
+        "private": 11792,
+        "pss": 13226,
+        "rss": 24340,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3898352,
+        "private": 4796,
+        "pss": 4796,
+        "rss": 4800,
+        "swap": 0
+      },
+      "round": 101,
+      "server": {
+        "pid": 3898322,
+        "private": 18480,
+        "pss": 19999,
+        "rss": 31484,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3898352,
+        "private": 4816,
+        "pss": 4816,
+        "rss": 4820,
+        "swap": 0
+      },
+      "round": 202,
+      "server": {
+        "pid": 3898322,
+        "private": 23024,
+        "pss": 24542,
+        "rss": 36024,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3898352,
+        "private": 4816,
+        "pss": 4816,
+        "rss": 4820,
+        "swap": 0
+      },
+      "round": 303,
+      "server": {
+        "pid": 3898322,
+        "private": 26752,
+        "pss": 28270,
+        "rss": 39752,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3898352,
+        "private": 4816,
+        "pss": 4816,
+        "rss": 4820,
+        "swap": 0
+      },
+      "round": 404,
+      "server": {
+        "pid": 3898322,
+        "private": 28968,
+        "pss": 30485,
+        "rss": 41964,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3898352,
+        "private": 4820,
+        "pss": 4820,
+        "rss": 4824,
+        "swap": 0
+      },
+      "round": 505,
+      "server": {
+        "pid": 3898322,
+        "private": 29748,
+        "pss": 31175,
+        "rss": 42744,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3898352,
+        "private": 4820,
+        "pss": 4820,
+        "rss": 4824,
+        "swap": 0
+      },
+      "round": 606,
+      "server": {
+        "pid": 3898322,
+        "private": 29748,
+        "pss": 31105,
+        "rss": 42744,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3898352,
+        "private": 4820,
+        "pss": 4820,
+        "rss": 4824,
+        "swap": 0
+      },
+      "round": 707,
+      "server": {
+        "pid": 3898322,
+        "private": 28632,
+        "pss": 29989,
+        "rss": 41628,
+        "swap": 0
+      }
+    },
+    {
+      "compiler": {
+        "pid": 3898352,
+        "private": 4824,
+        "pss": 4824,
+        "rss": 4828,
+        "swap": 0
+      },
+      "round": 808,
+      "server": {
+        "pid": 3898322,
+        "private": 30816,
+        "pss": 32173,
+        "rss": 43812,
+        "swap": 0
+      }
+    }
+  ],
+  "sources": {
+    "experiments/stage90resident": {
+      "__init__.py": "00d7cb65b490109368f8682e43127368c445833457452796d09f9620d45c21fd",
+      "replay.py": "0fdb59368c2dd043976015997188580978ccd76cdd812e366a395657df4dc70f",
+      "review.py": "6bd958a45f85eea43435adc0f2c37cf37480e172376435099a07ec8a137240aa",
+      "run.py": "c207150ca5837b7843073b54d3ab9772c4afca99a1332dbf76a1f60f685a6914",
+      "test_resident.py": "824905fc3d3b7a47398683d161ed297a7af1e7f64ca73eb1b0f53ae1e1b8fbb7"
+    },
+    "experiments/stage90reuse": {
+      "__init__.py": "c89bfc73654d5c275901f23e8ea964209b01dd9f82c60a2b453d175dd0633009",
+      "__main__.py": "9fe42aff718e357c92c03a42f38de04d80f822fb6508dca8f90caa5e40a7e74a",
+      "review.py": "c1dffdf118141bd8b8dd07e0f16a3862fc4e2708a8f25622b917c7f39beae941",
+      "test_review.py": "4e031e08098f8f7675c241dec6c17b16fa9b5ef3d516d3b2d4f055b4afb48ebd"
+    },
+    "xdl_tools/editor": {
+      "__init__.py": "0b04e611dad6f5b15fe6e4508337c93a5738ae8320a7113a140565e879d30627",
+      "__main__.py": "c8203a320bdfe5d148592e735095f134387d70f9ff7784429f0d2d41e82277a3",
+      "diagnostics.py": "e468c7c0c14a78851625b62afd9f1d69f287cff1b26ec1ab80785cbcea23e27b",
+      "navigation.py": "647e5f27419e7540f58659e51bf34af6934202f8336a9199f7f7e306f32c689d",
+      "rename.py": "209c08fb5a13907811d74f2709562dbd3efbf4447af914696946a71acef30913",
+      "server.py": "4e8b579c039a14fd9aa52f2aa2b8f582ab3d4bfd430fdf3260e5527192ee1608",
+      "session.py": "ab19a1430839c54b8fa2a3b134bac21f38c121770e53ff4b1135bed4b0156d10",
+      "syntax.py": "2dec0f43fefc46b3a4f780c852ec55564426af089cbcc936623eee41ec105fd5",
+      "text.py": "739126c6eb606aeccef3e2b48bf819f55480d98007f15bb3969535c51712c58c",
+      "write.py": "df82841f9c63780e0d762e94231abc2a6279fc6fc4087e448280b89ea8966ae7"
+    },
+    "xdl_tools/project": {
+      "__init__.py": "cc0b65f598332f8832967b1691fc760b2eff1316d13c5579bc03182873881f0a",
+      "__main__.py": "5f3504a88e407d7e972c2449960dfff90ed48fb6dac49df24688d5e7fdf06ec4",
+      "build.py": "2d74febcf95b25cb9ad3eb15327ba89fd4eff27b81988042463a044bd47c9457",
+      "manifest.py": "00db7826cdfaabd553a8ce3e555a3918acd866d2256aee9ce7a41cb2e8949392",
+      "reuse.py": "c74c2154d3579f3ed5b9e8464b3021fce40564f1b8be85ae55c6050e2a8518b1",
+      "scopes.py": "b7597483c4e835ebb62023f1a65150a72e0c1ca857c91349945de5961052b757",
+      "sources.py": "928889ed58d7ad1d45e2ccd9376bc7726e62be3273f023faef53fe6985bc436b",
+      "targets.py": "e66ec50b090de55bf489aa9471fd1860913f9f333aa42beb495d494b12f99045"
+    }
+  },
+  "system": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "workspace": {
+    "Capture.xdl": "884cba44b45c747a3cb55d136735c3f0383394c1dd4adedadd796ff00b93e7d9",
+    "budget.xdlt": "be04c2a4aaa2b29d0aa3bc13db5d33e985003ba4832c07ce58577db59c244aec",
+    "events/Events.xdl": "e557a3641e4edc8f2a15518a7282ac84e3c9cdb98b08cdecc6fe532cc3d8bc0c",
+    "events/extra/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "events/lib/stream/Buffer.xdl": "3b6c9a063bb7d8967e6fac9fc123cf30b74286a6e3eb353c5be9d4162704240f",
+    "events/lib/stream/slot.xdl": "3bd673e7356fe298aceab97b9e9c2173d57b660bc6546763989dab6d9d4e6b49",
+    "events/xdl.toml": "7617c852bf89973387b2fa86b94717ddd88c757a936f430ababfd57887ede158",
+    "measure/Measure.xdl": "6cbec6769592d1717259baa9995081edb1d8ebd7163f3af77b5f88010bcb11bb",
+    "measure/extra/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "measure/lib/signal/Threshold.xdl": "3e406a0de9222e17488a0daa924359bf5f30f204fa088e545161f7cbcd17f54a",
+    "measure/lib/signal/level.xdl": "a77ab1ffc493ad04469f4bfa8928b6556200f8287b5b5537ae2f5e7057eac3c6",
+    "measure/limits.hex": "30e46aecbeeee6c4f9ece8bbcdacfc608599d117fe7238098ef4e2d6d350aa0c",
+    "measure/xdl.toml": "2f79d4edb2cb2e38d460dcf1fc2d915b6ca33b0a0ff3eb3e71c7c490c7f394bd",
+    "xdl.lock": "a20d6428e3c8e6c4cac8789aa44ac30887acbaa68a5fd2e23f4a658ac670a71a",
+    "xdl.toml": "360490423baee8d1e695ed24a41607800d333585585e442c099b6c7455dcd195"
+  }
+}
