@@ -40,7 +40,11 @@ case "$job" in
 matrix)
     # The stage 51 and installed runs each choose their own executable.
     unset XDL XDL_COMPILER XDL_EDITOR_COMPILER
-    sh experiments/stage77matrix/recheck.sh "$(git rev-parse HEAD)" "$dist" "$work/matrix" ;;
+    case ${XDL_SYSTEMS_PARALLEL:-0} in
+        0) sh experiments/stage77matrix/recheck.sh "$(git rev-parse HEAD)" "$dist" "$work/matrix" ;;
+        1) sh experiments/stage83systems/matrix.sh "$dist" "$work/matrix" ;;
+        *) echo 'XDL_SYSTEMS_PARALLEL must be 0 or 1' >&2; exit 2 ;;
+    esac ;;
 language)
     : "${XDL_UPDATED_YOSYS:?specify YoWASP Yosys 0.72}"
     python3 -m experiments.stage71 --compiler "$exe" --orc "$jit" --receipt "$work/f45.json" \

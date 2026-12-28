@@ -29,6 +29,6 @@ sh "$run" archive "$work"
 python3 -m experiments.stage83systems audit "$work/evidence"
 ```
 
-[运行器](../experiments/stage83systems/check.sh)在工作目录保留四个指向原构建的符号链接。每层重读交付物并核对程序，所有系统均使用固定修订的独立克隆。矩阵另开两个干净副本，允许设置 `XDL_MATRIX_JOBS=3` 和 `RUST_TEST_THREADS=4`。各层可独立并行运行，避免和版本性能对照同时执行。遇时限失败时保留首次记录，换空输出目录按原时限复测。汇总前需逐项确认退出值及工具错误。
+[运行器](../experiments/stage83systems/check.sh)在工作目录保留四个指向原构建的符号链接。每层重读交付物并核对程序，所有系统均使用固定修订的独立克隆。矩阵另开两个干净副本，允许设置 `XDL_MATRIX_JOBS=3` 和 `RUST_TEST_THREADS=4`。另设 `XDL_SYSTEMS_PARALLEL=1` 可[同时启动](../experiments/stage83systems/matrix.sh)矩阵和静态程序的全仓 Python 回归，并在空缓存提前编译别名。预编译不计入测试，仍需由原入口逐项执行。各层可独立并行运行，避免和版本性能对照同时执行。遇时限失败时保留首次记录，换空输出目录按原时限复测。汇总前需逐项确认退出值及工具错误。
 
 离线检查仍需包含候选修订的完整 Git 历史，用于核对源码清单和 Cargo 特性。它重读联合摘要、系统原始记录、各项判据和两次配对编辑结果，不运行硬件工具。库迁移、工程补验、交付性能以及对外发布决定分别判定。
