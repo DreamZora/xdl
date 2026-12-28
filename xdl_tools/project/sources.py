@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from .manifest import ProjectError, digest, library_flags
+from .manifest import ProjectError, digest, library_flags, validate_library_key
 
 
 def images_match(ir, mapped, declared):
@@ -42,16 +42,26 @@ class SourceGraph(dict[str, Source]):
         self.bindings = tuple(bindings)
 
 
-def _checked_bindings(rows, files, directory, libraries):
+def _checked_bindings(rows, files, directory, libraries, roots):
     if not isinstance(rows, list):
         raise ValueError("expected a bindings array")
     seen, names = set(), {}
+    selected = {key: (directory / file).resolve() for key, file in libraries.items()}
     for row in rows:
         key, caller, path = row["key"], row["source"], row["path"]
-        if (key not in libraries or files[caller].kind != "module"
+        if key not in selected and roots:
+            # Validate the compiler's actual choice. Never scan roots for keys.
+            validate_library_key(key)
+            suffix = Path(*key.split(".")).with_suffix(".xdl")
+            candidates = {(directory / root / suffix).resolve() for root in roots
+                          if (directory / root / suffix).is_file()}
+            if candidates != {files[path].path}:
+                raise ValueError(f"{key}: inconsistent root selection {path}")
+            selected[key] = files[path].path
+        if (key not in selected or files[caller].kind != "module"
                 or files[path].kind != "library" or files[path].key != key
                 or row["library"] != files[path].name
-                or files[path].path != (directory / libraries[key]).resolve()
+                or files[path].path != selected[key]
                 or not isinstance(row["local"], str) or not row["local"]
                 or any(type(row[k]) is not int or row[k] < 1 for k in ("line", "column"))
                 or (caller, key) in seen):
@@ -74,13 +84,15 @@ def has_import(path):
     return False
 
 
-def source_graph(compiler, directory, top, libs, libraries=None):
+def source_graph(compiler, directory, top, libs, libraries=None, *, roots=()):
     """Return all records by compiler spelling, or {} for non-importing designs."""
     explicit = [directory / p for p in [top, *libs]]
     if not any(has_import(p) for p in explicit):
         return SourceGraph({})
     libraries = libraries or {}
     command = [compiler, top, "--emit", "sources", *library_flags(libraries)]
+    for root in roots:
+        command.extend(["--library-root", root])
     for path in libs:
         command.extend(["--lib", path])
     result = subprocess.run(command, capture_output=True, cwd=directory, timeout=90)
@@ -110,7 +122,7 @@ def source_graph(compiler, directory, top, libs, libraries=None):
         if not {p.resolve() for p in explicit} <= actual or not any(
                 src.kind == "library" for src in files.values()):
             raise ValueError("missing explicit source or library index")
-        bindings = _checked_bindings(graph.get("bindings", []), files, directory, libraries)
+        bindings = _checked_bindings(graph.get("bindings", []), files, directory, libraries, roots)
         return SourceGraph(files, bindings)
     except (TypeError, KeyError, ValueError) as error:
         if isinstance(error, ProjectError):
@@ -130,11 +142,23 @@ def discover(project, compiler):
 
     declared = {identity(p): name for p, name in owners.items()}
     known, resolved = {}, {}
+    selections = {}
     for name, unit in units.items():
         # Do not let a missing import quietly bind against a sibling's table
         # when all package sources are later passed to the root compiler.
         graph = source_graph(compiler, unit.manifest.parent, unit.relative(unit.source),
-                             [unit.relative(p) for p in unit.local_libs], unit.library_paths(local=True))
+                             [unit.relative(p) for p in unit.local_libs], unit.library_paths(local=True),
+                             roots=[unit.relative(p) for p in unit.library_roots])
+        # The package-specific discovery phase produces exact identities for
+        # linking, including transitive imports. Never merge search roots.
+        libraries = dict(unit.local_libraries)
+        for row in graph.bindings:
+            libraries[row["key"]] = graph[row["path"]].path
+        for key, index in libraries.items():
+            other, original = selections.setdefault(key, (name, index))
+            if original != index:
+                raise ProjectError("E_LIBRARY", f"conflicting library {key}: {other} selects "
+                                   f"{original}, {name} selects {index}", key=key)
         imports = []
         for src in graph.values():
             key = identity(src.path)
@@ -151,5 +175,6 @@ def discover(project, compiler):
                 raise ProjectError("E_VISIBILITY", f"{src.path}: conflicting library declarations")
             imports.append(src)
         resolved[name] = replace(unit, local_imports=tuple(imports), bindings=graph.bindings,
+                                 local_libraries=libraries,
                                  dependencies={dep: resolved[dep] for dep in unit.dependencies})
     return resolved[project.name]

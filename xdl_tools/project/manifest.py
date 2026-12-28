@@ -83,6 +83,7 @@ class Project:
     local_libraries: dict[str, Path] = field(default_factory=dict)
     bindings: tuple[dict, ...] = ()
     local_images: dict[str, Path] = field(default_factory=dict)
+    library_roots: tuple[Path, ...] = ()
 
     @property
     def images(self):
@@ -146,6 +147,8 @@ class Project:
             record = dict(version=unit.version, top=unit.top, path=self.relative(unit.manifest),
                           dependencies=sorted(unit.dependencies),
                           sha256={self.relative(p): digest(p) for p in unit.files()})
+            if unit.library_roots:
+                record["library_roots"] = sorted(self.relative(p) for p in unit.library_roots)
             if unit.local_images:
                 record["images"] = {
                     key: dict(path=self.relative(path), sha256=record["sha256"][self.relative(path)])
@@ -181,6 +184,8 @@ class Project:
             result["images"] = root["images"]
         if "libraries" in root:
             result["libraries"] = root["libraries"]
+        if "library_roots" in root:
+            result["library_roots"] = root["library_roots"]
         if "imports" in root:
             result["imports"] = {p: dict(meta, sha256=root["sha256"][p])
                                  for p, meta in root["imports"].items()}
@@ -247,6 +252,16 @@ def _check_images(project):
                 raise ProjectError("E_IMAGE", f"{path} bound as both {key} and {other}")
 
 
+def _directory(manifest, raw):
+    if (not isinstance(raw, str) or not raw or Path(raw).is_absolute()
+            or any(ord(c) < 32 or 127 <= ord(c) < 160 for c in raw)):
+        raise ProjectError("E_INPUT", f"{manifest}: expected a relative directory, got {raw!r}")
+    directory = (manifest.parent / raw).resolve(strict=True)
+    if not directory.is_dir():
+        raise ProjectError("E_INPUT", f"{manifest}: not a directory: {raw}")
+    return directory
+
+
 def resolve(path: str | Path, *, compiler=None) -> Project:
     """Read a project without building it or enforcing its lock (suitable for editors)."""
     import tomllib
@@ -265,7 +280,7 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
         except ValueError as error:
             raise ProjectError("E_MANIFEST", f"{path}: {error}") from error
         fields = {"version", "top", "source", "libs", "params", "tests", "timing",
-                  "dependencies", "package", "target", "libraries", "images"}
+                  "dependencies", "package", "target", "libraries", "images", "library_roots"}
         extra = data.keys() - fields
         if extra:
             raise ProjectError("E_MANIFEST", f"{path}: unknown fields {sorted(extra)}")
@@ -325,6 +340,10 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
                 target_files += (pkg.path, *pkg.files.values())
                 libs += tuple(select(os.path.relpath(p, path.parent), ".xdl") for p in pkg.libs)
 
+        roots = data.get("library_roots", [])
+        if not isinstance(roots, list):
+            raise ProjectError("E_MANIFEST", f"{path}: expected an array of library_roots")
+        library_roots = tuple(sorted({_directory(path, item) for item in roots}))
         libraries = {}
         for key, value in sorted(_table(data, "libraries", path).items()):
             validate_library_key(key)
@@ -368,7 +387,7 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
             deps[dep] = unit
         loaded[path] = Project(path, name, version, top, source, libs, timing, params,
                                tests, deps, target, target_files, local_libraries=libraries,
-                               local_images=images)
+                               local_images=images, library_roots=library_roots)
         return loaded[path]
 
     try:

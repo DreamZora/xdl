@@ -37,11 +37,15 @@ def _publish(path, contents):
 
 def _snapshot(project, directory, compiler):
     files = {p for unit in project.units().values() for p in unit.files()}
-    root = Path(os.path.commonpath(list(files)))
+    roots = {p for unit in project.units().values() for p in unit.library_roots}
+    root = Path(os.path.commonpath(list(files | roots)))
 
     def dest(path):
         return directory / path.relative_to(root)
 
+    # Even roots without candidates must exist in the isolated build.
+    for path in roots:
+        dest(path).mkdir(parents=True, exist_ok=True)
     for path in files:
         dest(path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, dest(path))
