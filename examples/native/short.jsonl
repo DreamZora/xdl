@@ -1,0 +1,6 @@
+{"inputs":{"mode":0,"src_valid":1,"src_data":3186,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":2}}
+{"inputs":{"mode":1,"src_valid":1,"src_data":3186,"dst_ready":0},"expect":{"src_ready":0,"dst_valid":1,"dst_data":12}}
+{"inputs":{"mode":1,"src_valid":1,"src_data":3186,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":12}}
+{"inputs":{"mode":2,"src_valid":1,"src_data":3186,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":9}}
+{"inputs":{"mode":3,"src_valid":1,"src_data":3186,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":16}}
+{"inputs":{"mode":3,"src_valid":0,"src_data":3186,"dst_ready":0},"expect":{"src_ready":0,"dst_valid":0,"dst_data":0}}

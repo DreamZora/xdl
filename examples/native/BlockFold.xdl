@@ -1,0 +1,33 @@
+// Mode codes 0, 1, 2 select minimum, maximum, xor. Code 3 reports a fault.
+// The low W bits contain lane 0. The high result bit carries the fault.
+module BlockFold[N: pos = 3, W: pos = 4](
+    sink src: Block, in mode: Mode, source dst: Reply
+) where N <= 16 {
+    enum Mode { Minimum, Maximum, Xor }
+    struct Result { fault: bit, value: uint[W] }
+    interface Block { out valid: bit, out data: uint[W * N], in ready: bit }
+    interface Reply { out valid: bit, out data: uint[W + 1], in ready: bit }
+
+    fn combine(a: uint[W], b: uint[W], op: Mode) -> uint[W] {
+        let lo = a < b ? a : b
+        let hi = a > b ? a : b
+        return op == Mode.Minimum ? lo : (op == Mode.Maximum ? hi : a ^ b)
+    }
+    fn checked(v: uint[W], op: Mode) -> Result {
+        let ok = enum_valid(op)
+        return Result(fault = !ok, value = ok ? v : 0)
+    }
+
+    for i in N {
+        let lane[i] = slice(src.data, W * (i + 1) - 1, W * i)
+        if i == 0 {
+            let acc[i] = lane[i]
+        } else {
+            let acc[i] = combine(acc[i - 1], lane[i], mode)
+        }
+    }
+    let result: Result = checked(acc[N - 1], mode)
+    drive src.ready = dst.ready
+    drive dst.valid = src.valid
+    drive dst.data = src.valid ? pack(result) : 0
+}
