@@ -1,0 +1,18 @@
+module Probe(
+    in clk: clock, in rst: bit, in payload: uint[43], in mask: uint[43],
+    out dots: uint[6], out cursor: uint[5],
+    out store_en: bit, out need_glyph: bit, out need_cell: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg cold: uint[43] = 0
+        let pins = payload | (mask & cold)
+        inst dut = Task(sheet = slice(pins, 42, 7), glyph = slice(pins, 6, 4),
+                        column = slice(pins, 3, 1), put = bit_at(pins, 0))
+        next cold = cold
+        drive dots = dut.dots
+        drive cursor = dut.cursor
+        drive store_en = dut.store_en
+        drive need_glyph = dut.need_glyph
+        drive need_cell = dut.need_cell
+    }
+}
