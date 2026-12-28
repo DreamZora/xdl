@@ -34,6 +34,7 @@ def pair(rows, rounds):
         old, new = [result[v][metric] for v in VERSIONS]
         band = max(0.05, 3*old["mad"]/old["p50"])
         result[metric] = dict(paired_median_ratio=round(median(ratios), 6),
+                              paired_median_abs_change=round(median(abs(r-1) for r in ratios), 6),
                               candidate_slower=sum(r > 1 for r in ratios),
                               tail_ratio=round(new["p95"]/old["p95"], 6),
                               review_threshold=round(1+band, 6),
