@@ -1,0 +1,38 @@
+// MODE 1 unsigned, 2 two's complement. Emit input n on edge n+3.
+module Product[MODE: pos = 1](
+    in clk: clock @period(20ns), in rst: bit,
+    in a: uint[8], in b: uint[8], out result: uint[16]
+) where MODE <= 2 {
+    sync rising(clk) reset high(rst) {
+        reg x: uint[8] = 0
+        reg y: uint[8] = 0
+        reg ll: uint[8] = 0
+        reg hh: uint[8] = 0
+        reg lh: uint[10] = 0
+        reg hl: uint[10] = 0
+        reg diagonal: uint[16] = 0
+        reg middle: uint[10] = 0
+        reg p: uint[16] = 0
+
+        let mode: uint[2] = MODE
+        let signed_mode = bit_at(mode, 1)
+        let zero: bit = 0
+        let x0 = slice(x, 3, 0)
+        let y0 = slice(y, 3, 0)
+        let x1 = cat(signed_mode & bit_at(x, 7), slice(x, 7, 4))
+        let y1 = cat(signed_mode & bit_at(y, 7), slice(y, 7, 4))
+        let extended = cat(repeat(bit_at(middle, 9), 2), middle)
+
+        next x = a
+        next y = b
+        next ll = umul(x0, y0)
+        next hh = slice(smul(x1, y1), 7, 0)
+        next lh = smul(cat(zero, x0), y1)
+        next hl = smul(x1, cat(zero, y0))
+        next diagonal = cat(hh, ll)
+        next middle = lh +% hl
+        next p = cat(slice(diagonal, 15, 4) +% extended, slice(diagonal, 3, 0))
+
+        drive result = p
+    }
+}
