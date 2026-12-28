@@ -1,0 +1,7 @@
+module Lookup(in clk: clock, in rst: bit, in address: uint[2], out value: uint[8]) {
+    sync rising(clk) reset high(rst) {
+        rom table: uint[8] depth 3 init CODE
+        port result = read_now(table, address)
+        drive value = result
+    }
+}

@@ -1,0 +1,19 @@
+import std.flow
+import user.lookup as User
+
+module Slot[W: pos = 8](
+    in clk: clock @period(10ns), in rst: bit,
+    in valid: bit, in data: uint[W], in take: bit, in address: uint[2],
+    out ready: bit, out full: bit, out payload: uint[W], out tag: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst queue = flow.XStored[W = W](
+            clk = clk, rst = rst, valid_in = valid, data_in = data, ready_out = take
+        )
+        inst table = User.Lookup(clk = clk, rst = rst, address = address)
+        drive ready = queue.ready_in
+        drive full = queue.valid_out
+        drive payload = queue.data_out
+        drive tag = table.value
+    }
+}
