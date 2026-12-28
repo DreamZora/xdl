@@ -1,0 +1,106 @@
+{
+  "dependencies": [],
+  "format": "xdl-lock-v1",
+  "imports": {
+    "stdlib/std/XBinaryToGray.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XBinaryToGray",
+      "public": true,
+      "sha256": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4"
+    },
+    "stdlib/std/XCount8.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XCount8",
+      "public": false,
+      "sha256": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7"
+    },
+    "stdlib/std/XGrayToBinary.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XGrayToBinary",
+      "public": true,
+      "sha256": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5"
+    },
+    "stdlib/std/XMux.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XMux",
+      "public": true,
+      "sha256": "9eb28e64a523a2e19eacdbd91c8cc89d1121997768decbb9b55f5e1a4efcf872"
+    },
+    "stdlib/std/XOneHotDecode.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XOneHotDecode",
+      "public": true,
+      "sha256": "801790730ff6321b091eb0cfdeb1b3bf5d27bc473f2c7d534b42585aa3b1fc4c"
+    },
+    "stdlib/std/XOneHotEncode.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XOneHotEncode",
+      "public": true,
+      "sha256": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e"
+    },
+    "stdlib/std/XPad64.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XPad64",
+      "public": false,
+      "sha256": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1"
+    },
+    "stdlib/std/XPopCount.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XPopCount",
+      "public": true,
+      "sha256": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb"
+    },
+    "stdlib/std/XReduce.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XReduce",
+      "public": true,
+      "sha256": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430"
+    },
+    "stdlib/std/XZeroCount.xdl": {
+      "key": "std.coding",
+      "kind": "module",
+      "library": "Coding",
+      "name": "XZeroCount",
+      "public": true,
+      "sha256": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a"
+    },
+    "stdlib/std/coding.xdl": {
+      "key": "std.coding",
+      "kind": "library",
+      "library": "Coding",
+      "name": "Coding",
+      "public": true,
+      "sha256": "be25baeb572e61a322665bc4d03d74f7920c3acd3459cc96435ab35610d3733d"
+    }
+  },
+  "libraries": {
+    "std.coding": {
+      "path": "stdlib/std/coding.xdl",
+      "sha256": "be25baeb572e61a322665bc4d03d74f7920c3acd3459cc96435ab35610d3733d",
+      "used": true
+    }
+  },
+  "library_roots": [
+    "stdlib"
+  ],
+  "packages": {},
+  "target": null
+}

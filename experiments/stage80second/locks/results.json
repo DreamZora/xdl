@@ -1,0 +1,670 @@
+{
+  "cases": {
+    "Decode-3": {
+      "broken": {
+        "artifacts": {
+          "ir": "57fd6aff77b58a18cf38a278f1f11816a189ff283991b8f6dd8064f5bdd801ce",
+          "signature": "2896873f15a1b076805c9a9b4538931641ef13fbd5d63d952b9e0190c26a675d",
+          "sv": "6535dce6e28a4c6501a1a2448bee3985ed4f533da22a5137f7e5684b625bb91a",
+          "timing": "74c2572a49b488ae84db5ac20d0823f1fce5054bb9d3938d5a79fceaa53e8508",
+          "v": "400e0473b4bd8853bd70ace5e47f31e9013d06649b9fba8ce5aa1789ecdf5f2f"
+        },
+        "events": 9,
+        "inputs": "d5baf6cc1496228838d8594a57a051944b420bc515ec8ac4d02eea7fde064e72",
+        "key": "002f2459f652be5bea8ee9bd736144cd94d4f111bbaa1072c6d2e72dfce17b2a",
+        "legal": "f573350a677dba528800a5b206f95426ee2f28b68119ee442d49306c4e112df8",
+        "lock": "86f9cb5e5307b4ec8db5bf4707e78869a4183a7ac85e0bdbc7778f6a2a44ad32",
+        "top": "94e46bf54671c5ccf750038b7505b07d63c0cd843e6b55d752f0b9dfa57ab2a2",
+        "trace": "c2b9b1aed53b13d8b61e91c07abcd3044a8403437d4c5217009c8c231d58095d",
+        "valid": "111111111"
+      },
+      "dual": {
+        "artifacts": {
+          "ir": "4d478a9c6ba511cdba23153a36b49ed8779add61870c2600e4c9c0bbfd44aff5",
+          "signature": "2896873f15a1b076805c9a9b4538931641ef13fbd5d63d952b9e0190c26a675d",
+          "sv": "a5c24f392013f1ee83100dfaeb39593145cf0d381cca572852e2cc8a96f4a5c3",
+          "timing": "74c2572a49b488ae84db5ac20d0823f1fce5054bb9d3938d5a79fceaa53e8508",
+          "v": "3464a236e009daf900fb180f7f766c87e659ec00d51b03b94d327e7f15a23a6b"
+        },
+        "events": 9,
+        "inputs": "d5baf6cc1496228838d8594a57a051944b420bc515ec8ac4d02eea7fde064e72",
+        "key": "8841081003250469e0cd6f06efcdb4023ae2a4cd72aaa4e38131388f796ca4e7",
+        "legal": "f573350a677dba528800a5b206f95426ee2f28b68119ee442d49306c4e112df8",
+        "lock": "ad17608ee2db4600a766a111c1e0d74d5d0b14b27def22bc7dff598fd0d1cebf",
+        "top": "94e46bf54671c5ccf750038b7505b07d63c0cd843e6b55d752f0b9dfa57ab2a2",
+        "trace": "76415f49018e599dd3627a472c576e20e2dd71edb4c67604c1b93a55744ebfeb",
+        "valid": "11110x1xx"
+      },
+      "rc1": {
+        "artifacts": {
+          "ir": "ad1aa883b21622c6e0cf31ee0965105af53a4de2691e3b702ae7596fe699c957",
+          "signature": "2896873f15a1b076805c9a9b4538931641ef13fbd5d63d952b9e0190c26a675d",
+          "sv": "ba09f89895e1fd5d7d748c67ed9884194c78aeaf49822e9bc7fdaa90038b473e",
+          "timing": "74c2572a49b488ae84db5ac20d0823f1fce5054bb9d3938d5a79fceaa53e8508",
+          "v": "b76b9bb161385342d7bdfaace332d6ffccd4163d31fe6cf165558d0c8f197842"
+        },
+        "events": 9,
+        "inputs": "d5baf6cc1496228838d8594a57a051944b420bc515ec8ac4d02eea7fde064e72",
+        "key": "55006aefc2a62bd5638213dcbacb35f9ecbf48d557af63254713f63ecb41b7ea",
+        "legal": "f573350a677dba528800a5b206f95426ee2f28b68119ee442d49306c4e112df8",
+        "lock": "08c318b8542a0c139a808b1fd8baca399d54db86ace8ae6b9a70c7a776a182ab",
+        "top": "987d32940f5133c61749321e1736bcf3da71d98b80d7ef6cbe26b79af30032d0",
+        "trace": "f99c052b698d640f904f08177af75fdc50f17953c43dfa29364698f335b277f9",
+        "valid": "11x10xxxx"
+      },
+      "rc2_key": "8ef76d259f6dd9a410b1bbd2ae2b6539be67adce27065e822c877058b13246a3",
+      "refusals": {
+        "active": {
+          "changed": [
+            "imports",
+            "extra/checked/XOneHotDecode.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "broken": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "declaration": {
+          "changed": [
+            "imports",
+            "extra/checked/select.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "downgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "equivalent": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "reverse": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "transitive": {
+          "changed": [
+            "imports",
+            "stdlib/std/XOneHotDecode.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "unused": {
+          "changed": [
+            "imports",
+            "extra/checked/XMux.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "upgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        }
+      },
+      "states": {
+        "compiler": "rebuilt",
+        "fresh": "reused",
+        "migrate": "rebuilt",
+        "rc1": "rebuilt",
+        "rc1_again": "reused",
+        "revert": "reused",
+        "stdlib": "reused"
+      }
+    },
+    "Decode-4": {
+      "dual": {
+        "artifacts": {
+          "ir": "40cf51815afb65b08c58adb5a462e2eda0df2bfc84fe7e2d3628eb4d26203899",
+          "signature": "f990a6dd5345746df2d9107077106aa316f8912166ac584215c46254147534d7",
+          "sv": "289a1361bc1e6f8fa1db4b0d571e6c772a0d43f351c307c582440a029311a583",
+          "timing": "5a5c81adbacf9f400028582fe46c6e3bcc4e6e7cb22c348b9149428821248d41",
+          "v": "a5a91e863e948520ef518af6904a06ebea2fd1652caed193c6c82b566e0f140e"
+        },
+        "events": 9,
+        "inputs": "d5baf6cc1496228838d8594a57a051944b420bc515ec8ac4d02eea7fde064e72",
+        "key": "098b930049442dd92ae59b43dc2440d2f158796a77f7b8e28d984525b12f1526",
+        "legal": "7f930a75ed12feb53dab96db3a7136e2d9c6c667eb685b8c271a7f96f36c6b4e",
+        "lock": "ad17608ee2db4600a766a111c1e0d74d5d0b14b27def22bc7dff598fd0d1cebf",
+        "top": "94e46bf54671c5ccf750038b7505b07d63c0cd843e6b55d752f0b9dfa57ab2a2",
+        "trace": "55e7a08de93dc87cf70297a5104d184b953447f0b0289868b0c836f6d03fb94b",
+        "valid": "111111111"
+      },
+      "rc1": {
+        "artifacts": {
+          "ir": "a243f8ed843d37fdeff45c6aacaf4e086430b1c92ee4eba827417ab05faf564c",
+          "signature": "f990a6dd5345746df2d9107077106aa316f8912166ac584215c46254147534d7",
+          "sv": "99defaaa09853fecd21e785564f503c0cd717a9c71565543e46ed5e02c024d2c",
+          "timing": "5a5c81adbacf9f400028582fe46c6e3bcc4e6e7cb22c348b9149428821248d41",
+          "v": "e83184ea5c2b19d2f22920c5944532f6e6d32dd3bd24b877e3b295c8eabeb89e"
+        },
+        "events": 9,
+        "inputs": "d5baf6cc1496228838d8594a57a051944b420bc515ec8ac4d02eea7fde064e72",
+        "key": "beae47713b683918db2b2268a17dda3aa766322d9c48a84bf7f9e42cc52afb6b",
+        "legal": "7f930a75ed12feb53dab96db3a7136e2d9c6c667eb685b8c271a7f96f36c6b4e",
+        "lock": "08c318b8542a0c139a808b1fd8baca399d54db86ace8ae6b9a70c7a776a182ab",
+        "top": "987d32940f5133c61749321e1736bcf3da71d98b80d7ef6cbe26b79af30032d0",
+        "trace": "6b9c28ff1cb1a9d83b43ceefc2735e353312d10199c5bd2e1071fd16ef12dd44",
+        "valid": "11x11xxxx"
+      },
+      "rc2_key": "faf8452c8f1472efe06e7c46fcfb4458568f89e2782de83eaf7462c942bd834c",
+      "refusals": {
+        "downgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "upgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        }
+      },
+      "states": {
+        "compiler": "rebuilt",
+        "fresh": "reused",
+        "migrate": "rebuilt",
+        "rc1": "rebuilt",
+        "rc1_again": "reused",
+        "revert": "reused",
+        "stdlib": "reused"
+      }
+    },
+    "Select-2x16": {
+      "dual": {
+        "artifacts": {
+          "ir": "3c60a3dfadab35f6b0bd69c969889c2ea75b82c686bc67e442d66cb315083673",
+          "signature": "e8a9f28a2ec31edb462120589a7e62081b5c36dbe19bcf48f7149c0e7d4d15dd",
+          "sv": "4095fac1a2828b6150ee6a5ad7b8929b1d0ab3dc8a8d795b4de6261be6a64675",
+          "timing": "8ae0bca1e35e328c07e8bd25415afe2827020d5fdf9e740d40bae61f586d1637",
+          "v": "093694625c7a6392686650e405e5c81335e175a5011a540a30f9bf6372fa01c4"
+        },
+        "events": 3,
+        "inputs": "9b829012b0ab546aeadc83a9938e08ccb0115938cb1df54b480814bd51c04f9e",
+        "key": "11fec3adf34ddd82234738ebb9049763117375357a0bc8efb556c76d105f3ee3",
+        "legal": "86efaaeeee81e9111d06b35c12d5b76a8267ea1c1e0b733f2e01fd7fd8500d13",
+        "lock": "ad17608ee2db4600a766a111c1e0d74d5d0b14b27def22bc7dff598fd0d1cebf",
+        "top": "41d2f5b6d47691550cfc1e357d98ef7be8338c30cdaa7923ac88bcd13ebba4d1",
+        "trace": "9c4a1786cc3b5592861612c77390f7015c8f6bae39a547ba0a625cdbe3c6b7a9",
+        "valid": "111"
+      },
+      "rc1": {
+        "artifacts": {
+          "ir": "4e4bb15f26e047b60b6b98a70f1a5f19535f0a98c1d85741576db32ab37e501d",
+          "signature": "e8a9f28a2ec31edb462120589a7e62081b5c36dbe19bcf48f7149c0e7d4d15dd",
+          "sv": "768c715cf36e33bdbd989bbeba2cf8bb163289abe4b1451a10131f587e1026c3",
+          "timing": "8ae0bca1e35e328c07e8bd25415afe2827020d5fdf9e740d40bae61f586d1637",
+          "v": "d11a4d1b5f51d55fc008b702bf666f2d1eb9ab6d7cfc8f0d84ba51d043c9516b"
+        },
+        "events": 3,
+        "inputs": "9b829012b0ab546aeadc83a9938e08ccb0115938cb1df54b480814bd51c04f9e",
+        "key": "4d9eaa8da4ed3a21ca6a8ec9cbecc6c43829163472e34542dc998f30905cd109",
+        "legal": "86efaaeeee81e9111d06b35c12d5b76a8267ea1c1e0b733f2e01fd7fd8500d13",
+        "lock": "08c318b8542a0c139a808b1fd8baca399d54db86ace8ae6b9a70c7a776a182ab",
+        "top": "31662af57c1fbd94b38134a841113c5b63ad7d770f5282ae4101e538c1479ae3",
+        "trace": "61cf8d8102f5d416e7a2a4cbe75478298adce5e46c17aa09ca53467cde186eae",
+        "valid": "11x"
+      },
+      "rc2_key": "8100b8698678508a9d013a783f81763998351676512a6f429a8878a3cfa7efa2",
+      "refusals": {
+        "downgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "upgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        }
+      },
+      "states": {
+        "compiler": "rebuilt",
+        "fresh": "reused",
+        "migrate": "rebuilt",
+        "rc1": "rebuilt",
+        "rc1_again": "reused",
+        "revert": "reused",
+        "stdlib": "reused"
+      }
+    },
+    "Select-3x2": {
+      "broken": {
+        "artifacts": {
+          "ir": "e989ec49886d3f8e19b1b3f9a5258d588df930578a53cbfbf6f2d653d5b2eaef",
+          "signature": "d29f9002e974c5c4d3f218688d99523587ff868462e859002ba16247d7147bb8",
+          "sv": "39d56213d7e671824c74af2517af4bb839acdf1be2973b36811aafdccd833175",
+          "timing": "3e02922d810c96aff8756c1a4b453755bdae81fb8b2ffa2ba662dd0109cd557c",
+          "v": "fe02db028d39c17c34382431bd7d125964515151aabf28b1fd8680dedf203e07"
+        },
+        "events": 9,
+        "inputs": "330d748d4b99ede2b3c0850ff7ed8f212a544c1b2f217062a2d754db41442344",
+        "key": "436b5f32c75661fc7ff0f78470ae2fb3f773dd60731b0424fcab8a1bb927f044",
+        "legal": "6ab0204aa4c9da1193030e11101ee171fcb27a896d4a04767d026c8bc4bce28b",
+        "lock": "86f9cb5e5307b4ec8db5bf4707e78869a4183a7ac85e0bdbc7778f6a2a44ad32",
+        "top": "41d2f5b6d47691550cfc1e357d98ef7be8338c30cdaa7923ac88bcd13ebba4d1",
+        "trace": "e1ffa2673e7affc9dde8d2b2b41508110805b9b1fb74e43c484242253e942454",
+        "valid": "111111111"
+      },
+      "dual": {
+        "artifacts": {
+          "ir": "2c1a3a65b540179730297d5e039851bfdea8f66247698f87a58542db926cc80a",
+          "signature": "d29f9002e974c5c4d3f218688d99523587ff868462e859002ba16247d7147bb8",
+          "sv": "cbab86f98685fc2ae3f5e9a2da2f1da8d33c6b9b39eb97b6b5de1b41459b1207",
+          "timing": "3e02922d810c96aff8756c1a4b453755bdae81fb8b2ffa2ba662dd0109cd557c",
+          "v": "6952af6b0e6aff1d2f134cfe179af43934971c78435a4f41ca7d66e21a5c09f6"
+        },
+        "events": 9,
+        "inputs": "330d748d4b99ede2b3c0850ff7ed8f212a544c1b2f217062a2d754db41442344",
+        "key": "bac3d5c386c7df767b2e783c06b35855adbeeb49a2640c75975d5c39b72d040e",
+        "legal": "6ab0204aa4c9da1193030e11101ee171fcb27a896d4a04767d026c8bc4bce28b",
+        "lock": "ad17608ee2db4600a766a111c1e0d74d5d0b14b27def22bc7dff598fd0d1cebf",
+        "top": "41d2f5b6d47691550cfc1e357d98ef7be8338c30cdaa7923ac88bcd13ebba4d1",
+        "trace": "cabfa5f68bc83393473a3f5a7c0ace18e5937ad47889e71ca44ad071fa0f712d",
+        "valid": "11110x1xx"
+      },
+      "rc1": {
+        "artifacts": {
+          "ir": "942f3f3d52a696a52a3ea856adda6f07ed5ec63ee812242cebf5c3616e36a492",
+          "signature": "d29f9002e974c5c4d3f218688d99523587ff868462e859002ba16247d7147bb8",
+          "sv": "106d6bc2dcf4c41860817872dfcb2c23e6480369a3f8aaf1fd18469413fcab79",
+          "timing": "3e02922d810c96aff8756c1a4b453755bdae81fb8b2ffa2ba662dd0109cd557c",
+          "v": "8ac532e4bfa1fb7dd270d0a2ddb4238f4b334fd2476f11c03f8f5dc93d2e150f"
+        },
+        "events": 9,
+        "inputs": "330d748d4b99ede2b3c0850ff7ed8f212a544c1b2f217062a2d754db41442344",
+        "key": "06d253d6c24a06c421d2992b6e577d6b1ac805fcfc1858a8f23bb0d74388368b",
+        "legal": "6ab0204aa4c9da1193030e11101ee171fcb27a896d4a04767d026c8bc4bce28b",
+        "lock": "08c318b8542a0c139a808b1fd8baca399d54db86ace8ae6b9a70c7a776a182ab",
+        "top": "31662af57c1fbd94b38134a841113c5b63ad7d770f5282ae4101e538c1479ae3",
+        "trace": "0d4ba1c914c26d6c29b65785b71ca873c93e1331e565551c1f08c30fc1e30ecf",
+        "valid": "11x10xxxx"
+      },
+      "rc2_key": "d0bb43e59c78a377b5dad52ecd2ed2cfa3347916feb6f0c9acf5110ffae90cd2",
+      "refusals": {
+        "active": {
+          "changed": [
+            "imports",
+            "extra/checked/XMux.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "broken": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "declaration": {
+          "changed": [
+            "imports",
+            "extra/checked/select.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "downgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "equivalent": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "reverse": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "transitive": {
+          "changed": [
+            "imports",
+            "stdlib/std/XMux.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "unused": {
+          "changed": [
+            "imports",
+            "extra/checked/XOneHotDecode.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "upgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        }
+      },
+      "states": {
+        "compiler": "rebuilt",
+        "fresh": "reused",
+        "migrate": "rebuilt",
+        "rc1": "rebuilt",
+        "rc1_again": "reused",
+        "revert": "reused",
+        "stdlib": "reused"
+      }
+    },
+    "Select-4x24": {
+      "dual": {
+        "artifacts": {
+          "ir": "91e67cbb7b80c3042129e8e6eefba1a9421c347068d5c8336855fe7731895f2d",
+          "signature": "36459f9c99e77b5b0c95042793a122de9cfc11d83457b389b6c9a19d1d8b9077",
+          "sv": "1b44f775758ce41e98069fba8e19662cb2c345e180e5cc551c44ef2ae1d9eee9",
+          "timing": "445faa56f2f3918435cda836a01dcf37388f007a4cd3cffc32e7e7fff078134f",
+          "v": "e394e2407d205e5bb832a72516fc8be195504dda72cefc516b20232e5c849bd1"
+        },
+        "events": 9,
+        "inputs": "65b68eed7e7d374b1734bfa18c019b54a6548f291daf58ee1db5a5ad621d34c1",
+        "key": "b8b9e446dd8aafe741ddbe4c38183711c893a33c54a1d890a82a5aac15003bf9",
+        "legal": "826f58d03eb96fc4a9b715ec7a722ff8e02b529e0cfc857421b184c523eb6c76",
+        "lock": "ad17608ee2db4600a766a111c1e0d74d5d0b14b27def22bc7dff598fd0d1cebf",
+        "top": "41d2f5b6d47691550cfc1e357d98ef7be8338c30cdaa7923ac88bcd13ebba4d1",
+        "trace": "6040f359c48401ea4700699a2313dca518169fcd93a23f42c21f1512c22b4999",
+        "valid": "111111111"
+      },
+      "rc1": {
+        "artifacts": {
+          "ir": "bdd56061fde6068b7e95f4136c696ef3dcef57594fba50c37d632e0e40515ec0",
+          "signature": "36459f9c99e77b5b0c95042793a122de9cfc11d83457b389b6c9a19d1d8b9077",
+          "sv": "6e0c941f35f3219e334092aeabbbf2a26aa324158740322aba79aed9500f8bc3",
+          "timing": "445faa56f2f3918435cda836a01dcf37388f007a4cd3cffc32e7e7fff078134f",
+          "v": "b7da7246c02d2fad0254432b9b4bf6c9d7657b5182a01a1982ae4e4ce021bcf7"
+        },
+        "events": 9,
+        "inputs": "65b68eed7e7d374b1734bfa18c019b54a6548f291daf58ee1db5a5ad621d34c1",
+        "key": "19c462156888cc33641b712fcae847a9d093bc529130ec340ce97a393ef73e76",
+        "legal": "826f58d03eb96fc4a9b715ec7a722ff8e02b529e0cfc857421b184c523eb6c76",
+        "lock": "08c318b8542a0c139a808b1fd8baca399d54db86ace8ae6b9a70c7a776a182ab",
+        "top": "31662af57c1fbd94b38134a841113c5b63ad7d770f5282ae4101e538c1479ae3",
+        "trace": "ac0f95fd4295721c83370d5c81606e51ceb8396316a5afcb5b425b6dcbcf4668",
+        "valid": "11x11xxxx"
+      },
+      "rc2_key": "79782a193f105628207bef87d35ca92becaacbd1e88df74bfa8c46593832bb9a",
+      "refusals": {
+        "downgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "upgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        }
+      },
+      "states": {
+        "compiler": "rebuilt",
+        "fresh": "reused",
+        "migrate": "rebuilt",
+        "rc1": "rebuilt",
+        "rc1_again": "reused",
+        "revert": "reused",
+        "stdlib": "reused"
+      }
+    },
+    "Select-4x8": {
+      "dual": {
+        "artifacts": {
+          "ir": "ae4673a31fcdc82e15c8a917c08cee2c6034e65edd09182c429e3c360c0eba92",
+          "signature": "e4339fad6505f96b21ac8b2959a1f6356aaa501caf4715b3ca9133f2ca439f40",
+          "sv": "8e19205005034fee3d10d7a4c2c68fbf525ede01d3fcd5b891af41be1719d751",
+          "timing": "2c992ae9ff49ee75ecdbb0d8946c8756fc4cde8401982b3a23277447f409cec7",
+          "v": "2cd285d1591e3e082d9757a5efeb70f9656b7a3efaef85951f64c180a8db1251"
+        },
+        "events": 9,
+        "inputs": "e15d8e9aa91c5d01713048dd0f2fd05042df1b85bd53ac93243054885d5915f8",
+        "key": "66d6b37ac5dd9517941bac4bb76c0ecf56a4fc7ce590fbbd7b743f23710808d5",
+        "legal": "826f58d03eb96fc4a9b715ec7a722ff8e02b529e0cfc857421b184c523eb6c76",
+        "lock": "ad17608ee2db4600a766a111c1e0d74d5d0b14b27def22bc7dff598fd0d1cebf",
+        "top": "41d2f5b6d47691550cfc1e357d98ef7be8338c30cdaa7923ac88bcd13ebba4d1",
+        "trace": "73f0491e2f9ed2ed883a40bf638d99bf58e82b9d694465b10005325cc7810d9c",
+        "valid": "111111111"
+      },
+      "rc1": {
+        "artifacts": {
+          "ir": "a76511039acca692c1bf1dbb2e609b98e594095c1b610090b526556a9f394889",
+          "signature": "e4339fad6505f96b21ac8b2959a1f6356aaa501caf4715b3ca9133f2ca439f40",
+          "sv": "d9a343f7c45df11bdb5767bb15181b3681440236824864481eb78c0873afafb6",
+          "timing": "2c992ae9ff49ee75ecdbb0d8946c8756fc4cde8401982b3a23277447f409cec7",
+          "v": "3a578fd182fd2896753a6f63b04cf7b3b875c2fe4bd58d86b95cfde2b855b826"
+        },
+        "events": 9,
+        "inputs": "e15d8e9aa91c5d01713048dd0f2fd05042df1b85bd53ac93243054885d5915f8",
+        "key": "02383978d99e4379499cf5da2f4855a1e7f649525a28decd0079cdede54a8a86",
+        "legal": "826f58d03eb96fc4a9b715ec7a722ff8e02b529e0cfc857421b184c523eb6c76",
+        "lock": "08c318b8542a0c139a808b1fd8baca399d54db86ace8ae6b9a70c7a776a182ab",
+        "top": "31662af57c1fbd94b38134a841113c5b63ad7d770f5282ae4101e538c1479ae3",
+        "trace": "1db577af38df36bb5e1d48a41a27538efcd063274b323a2a81c60480e3f62174",
+        "valid": "11x11xxxx"
+      },
+      "rc2_key": "61e91f71683a5a9e784379f443c0ef75338e3f871299e524dae527db95d59b49",
+      "refusals": {
+        "downgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "upgrade": {
+          "changed": [
+            "imports",
+            "extra/checked/IndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        }
+      },
+      "states": {
+        "compiler": "rebuilt",
+        "fresh": "reused",
+        "migrate": "rebuilt",
+        "rc1": "rebuilt",
+        "rc1_again": "reused",
+        "revert": "reused",
+        "stdlib": "reused"
+      }
+    }
+  },
+  "kits": {
+    "rc1": {
+      "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+      "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+      "release": "27c95f515c62c9ac2503f5277ab4d200690da4cee8f35e48cefa23739ab971a8",
+      "stdlib": "b409d4769f6d5b6342d21c0bfa0ceaf86117d918914641aaf32bf189a351c656",
+      "trial": "0e6a3e3d8674688f0f04910546d758dc0a33621fde74abac48c5dc5400aa73f0",
+      "version": "xdl 1.0.0-rc.1"
+    },
+    "rc2": {
+      "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+      "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+      "release": "1dbab96bbc80757e3288929ddd753f955c87943fc5367f436c4ac4fe4eb44a4d",
+      "stdlib": "3fe08bd1e46ad64b211f22757751870ccac409916e2dcddf0c813323f6dd208d",
+      "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+      "version": "xdl 1.0.0-rc.2"
+    }
+  }
+}
