@@ -92,14 +92,22 @@ def validate(raw, step, mode):
     require(reply["ok"] is True and reply["top"] == "Probe" and reply["trace"] == expected
             and all(type(x) is int for x in reply["trace"][0]["after"].values()), "stale sample")
     report = reply["artifacts"]["timing"]
+    counter = f"Counter$W${width}"
+    pins = [("Probe.timer", counter), ("Probe.lookup", "Table")]
+    require([(b["instance"], b["definition"]) for b in report["clock_bindings"]] == pins
+            and all(b["port"] == b["root_port"] == "clk" for b in report["clock_bindings"]),
+            "stale clock bindings")
     budgets = {row["port"]: row for row in report["io_budgets"]}
+    limits = {"rst": (1, "1/10", "1/5"), "addr": (2, "1/10", "3/10"), "run": (1, "1/10", "3/10"),
+              "count": (width, "0", "2" if step == "budget" else "1"), "data": (4, "0", "1")}
     require(report["parameters"] == dict(W=width) and report["sta"] == "not_run"
             and not report["unconstrained_io"] and not report["unconstrained_clocks"]
-            and report["clocks"][0]["period_ns"] == "10" and len(report["clocks"]) == 1
-            and budgets.keys() == {"rst", "count", "data", "addr", "run"}
-            and budgets["rst"]["register_bits"] == budgets["count"]["width"] == width
-            and budgets["count"]["max_ns"] == ("2" if step == "budget" else "1"), "stale timing")
-    counter = f"Counter$W${width}"
+            and [(c["port"], c["period_ns"]) for c in report["clocks"]] == [("clk", "10")]
+            and len(report["io_budgets"]) == len(limits)
+            and {p: (b["width"], b["min_ns"], b["max_ns"]) for p, b in budgets.items()} == limits
+            and all(b["clock"] == "clk" and b["edge"] == "rising" for b in budgets.values())
+            and budgets["rst"]["active_high"] is True and budgets["rst"]["register_bits"] == width,
+            "stale timing")
     all_defs = [counter, "Table", "Probe"]
     if mode == "fresh" or step == "initial":
         built = all_defs
