@@ -1,0 +1,28 @@
+// Join a tagged data stream with independently arriving timestamps, in order.
+module Pairing[W: pos = 129](
+    in clk: clock, in rst: bit,
+    in push: bit, in word: uint[W], in tag: uint[11],
+    in mark: bit, in stamp: uint[64], in take: bit,
+    out space: bit, out mark_space: bit, out offer: bit,
+    out payload: uint[W], out id: uint[11], out time_out: uint[64],
+    out delivered: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[8] = 0
+        inst data = Fifo2[W = W](clk = clk, rst = rst, valid_in = push,
+            data_in = word, ready_out = times.valid_out & take)
+        inst tags = Fifo2[W = 11](clk = clk, rst = rst, valid_in = push,
+            data_in = tag, ready_out = times.valid_out & take)
+        inst times = Fifo2[W = 64](clk = clk, rst = rst, valid_in = mark,
+            data_in = stamp, ready_out = data.valid_out & take)
+        let pair = data.valid_out & times.valid_out
+        next count = (pair & take) ? count +% 1 : count
+        drive space = data.ready_in
+        drive mark_space = times.ready_in
+        drive offer = pair
+        drive payload = data.data_out
+        drive id = tags.data_out
+        drive time_out = times.data_out
+        drive delivered = count
+    }
+}
