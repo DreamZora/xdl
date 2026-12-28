@@ -1,0 +1,22 @@
+module Decode[W: pos = 5](
+    in clk: clock, in rst: reset, sink src: Block, source dst: Result
+) {
+    interface Block { out valid: bit, out data: uint[4 * W], out heads: uint[4], out seed: uint[W], in ready: bit }
+    interface Result { out valid: bit, out data: uint[4 * W], in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg held: uint[4 * W] = 0
+        let free = !full | dst.ready
+
+        for i in 4 {
+            let lane[i] = slice(src.data, (i + 1) * W - 1, i * W)
+        }
+        let decoded = cat(lane[3], cat(lane[2], cat(lane[1], lane[0])))
+
+        next full = free ? src.valid : full
+        next held = free & src.valid ? decoded : held
+        drive src.ready = free
+        drive dst.valid = full
+        drive dst.data = full ? held : 0
+    }
+}

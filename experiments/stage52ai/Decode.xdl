@@ -1,0 +1,23 @@
+module Decode[W: pos = 5](
+    in clk: clock, in rst: reset,
+    in src_valid: bit, in src_data: uint[4 * W], in src_heads: uint[4], in src_seed: uint[W],
+    out src_ready: bit, out dst_valid: bit, out dst_data: uint[4 * W], in dst_ready: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg held: uint[4 * W] = 0
+        let free = !full | dst_ready
+
+        let a = slice(src_data, W - 1, 0)
+        let b = slice(src_data, 2 * W - 1, W)
+        let c = slice(src_data, 3 * W - 1, 2 * W)
+        let d = slice(src_data, 4 * W - 1, 3 * W)
+        let decoded = cat(d, cat(c, cat(b, a)))
+
+        next full = free ? src_valid : full
+        next held = free & src_valid ? decoded : held
+        drive src_ready = free
+        drive dst_valid = full
+        drive dst_data = full ? held : 0
+    }
+}

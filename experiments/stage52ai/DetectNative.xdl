@@ -1,0 +1,21 @@
+module Detect[W: pos = 5](
+    in clk: clock, in rst: reset, in valid: bit, in symbol: bit,
+    in value: uint[W], out report: uint[W + 1]
+) {
+    struct Mark { hit: bit, points: uint[W] }
+    enum Phase { Idle, One, Prefix }
+    fn score(x: uint[W], ok: bit) -> uint[W] { return x }
+    sync rising(clk) reset high(rst) {
+        reg phase: Phase = Phase.Idle
+        reg saved: uint[W + 1] = 0
+
+        let advance: Phase = symbol ? Phase.One : Phase.Idle
+        let hit = symbol
+        let mark: Mark = Mark(hit = hit, points = score(value, hit))
+        let result = pack(mark)
+
+        next phase = valid ? advance : phase
+        next saved = valid ? result : 0
+        drive report = saved
+    }
+}
