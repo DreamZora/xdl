@@ -1,4 +1,6 @@
 //! Direct RTL output for one checked hardware definition, including its child instances.
+mod cells;
+pub use cells::{CellInstance, CellRtl};
 mod clocks;
 mod mapping;
 mod memory;
@@ -221,7 +223,7 @@ impl Rtl {
         self.text.push('\n');
     }
 
-    fn header(&mut self, d: &Design, symbol: &str, path: Option<&str>) {
+    fn ports(&mut self, d: &Design, symbol: &str, path: Option<&str>) {
         self.text.push_str("module ");
         self.name(symbol, || Site::Module);
         self.text.push('(');
@@ -249,6 +251,10 @@ impl Rtl {
             self.end_line(s.at);
         }
         self.text.push_str(");\n");
+    }
+
+    fn header(&mut self, d: &Design, symbol: &str, path: Option<&str>) {
+        self.ports(d, symbol, path);
         for m in &d.memories {
             self.declare_memory(m);
         }
