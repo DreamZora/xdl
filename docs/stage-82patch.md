@@ -54,10 +54,9 @@
 
 ## 从仓库根复测
 
-需 Python 3.11+、Linux、GNU time、Icarus、Yosys 和两份指定程序。归档使用仓库本地的 `target/p38/env.sh` 设置工具路径。输出目录须为新目录。
+需 Python 3.11+、Linux、GNU time、Icarus、Yosys 和两份指定程序。测量机使用本地的 `target/p38/env.sh` 设置工具路径，仓库不分发该文件。复测时先把工具加入 PATH。输出目录须为新目录。
 
 ```sh
-. target/p38/env.sh
 python3 -m unittest discover -s experiments/stage82patch -t .
 exe=target/release/xdl
 jit=target/deliver/rc/jit/release/xdl
