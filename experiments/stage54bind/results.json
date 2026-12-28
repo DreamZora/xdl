@@ -1,0 +1,572 @@
+{
+  "Bank": {
+    "direct": {
+      "bound": {
+        "l": {
+          "matched": 14,
+          "mismatches": [
+            12,
+            13
+          ]
+        },
+        "r": {
+          "matched": 14,
+          "mismatches": [
+            12,
+            13
+          ]
+        }
+      },
+      "mapped": {
+        "l": {
+          "matched": 14,
+          "mismatches": [
+            12,
+            13
+          ]
+        },
+        "r": {
+          "matched": 14,
+          "mismatches": [
+            12,
+            13
+          ]
+        }
+      },
+      "net": {
+        "cells": {
+          "choose.physical": {
+            "init": 17476,
+            "kind": "SB_LUT4",
+            "pins": {
+              "I0": 25,
+              "I1": 24,
+              "I2": "0",
+              "I3": "0",
+              "O": 26
+            }
+          },
+          "left.stage.physical": {
+            "kind": "SB_DFFESR",
+            "pins": {
+              "C": 2,
+              "D": 6,
+              "E": 4,
+              "Q": 24,
+              "R": 3
+            }
+          },
+          "right.stage.physical": {
+            "kind": "SB_DFFESR",
+            "pins": {
+              "C": 2,
+              "D": 7,
+              "E": 5,
+              "Q": 25,
+              "R": 3
+            }
+          }
+        },
+        "counts": {
+          "SB_CARRY": 10,
+          "SB_DFFESR": 2,
+          "SB_LUT4": 219
+        },
+        "ports": {
+          "clk": 2,
+          "d_l": 6,
+          "d_r": 7,
+          "en_l": 4,
+          "en_r": 5,
+          "grant": 26,
+          "q_l": 24,
+          "q_r": 25,
+          "rst": 3
+        }
+      },
+      "sites": {
+        "Bank.choose": {
+          "binding": "ice40.register.gate",
+          "call": {
+            "column": 14,
+            "end_column": 20,
+            "line": 12
+          },
+          "cases": 0,
+          "cell": "SB_LUT4",
+          "physical": "Bank.choose.physical",
+          "source": "Bank.xdl"
+        },
+        "Bank.left.stage": {
+          "binding": "ice40.register.reg",
+          "call": {
+            "column": 14,
+            "end_column": 19,
+            "line": 5
+          },
+          "cases": 0,
+          "cell": "SB_DFFESR",
+          "physical": "Bank.left.stage.physical",
+          "source": "Lane.xdl"
+        },
+        "Bank.right.stage": {
+          "binding": "ice40.register.reg",
+          "call": {
+            "column": 14,
+            "end_column": 19,
+            "line": 5
+          },
+          "cases": 0,
+          "cell": "SB_DFFESR",
+          "physical": "Bank.right.stage.physical",
+          "source": "Lane.xdl"
+        }
+      },
+      "verification_error": "E_SIM"
+    },
+    "ice40": {
+      "bound": {
+        "l": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "r": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "mapped": {
+        "l": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "r": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "net": {
+        "cells": {
+          "choose.physical": {
+            "init": 17476,
+            "kind": "SB_LUT4",
+            "pins": {
+              "I0": 25,
+              "I1": 24,
+              "I2": "0",
+              "I3": "0",
+              "O": 26
+            }
+          },
+          "en_l_SB_LUT4_I0": {
+            "init": 14,
+            "kind": "SB_LUT4",
+            "pins": {
+              "I0": 4,
+              "I1": 3,
+              "I2": "0",
+              "I3": "0",
+              "O": 43
+            }
+          },
+          "en_r_SB_LUT4_I0": {
+            "init": 14,
+            "kind": "SB_LUT4",
+            "pins": {
+              "I0": 5,
+              "I1": 3,
+              "I2": "0",
+              "I3": "0",
+              "O": 44
+            }
+          },
+          "left.stage.physical": {
+            "kind": "SB_DFFESR",
+            "pins": {
+              "C": 2,
+              "D": 6,
+              "E": 43,
+              "Q": 24,
+              "R": 3
+            }
+          },
+          "right.stage.physical": {
+            "kind": "SB_DFFESR",
+            "pins": {
+              "C": 2,
+              "D": 7,
+              "E": 44,
+              "Q": 25,
+              "R": 3
+            }
+          }
+        },
+        "counts": {
+          "SB_CARRY": 10,
+          "SB_DFFESR": 2,
+          "SB_LUT4": 221
+        },
+        "ports": {
+          "clk": 2,
+          "d_l": 6,
+          "d_r": 7,
+          "en_l": 4,
+          "en_r": 5,
+          "grant": 26,
+          "q_l": 24,
+          "q_r": 25,
+          "rst": 3
+        }
+      },
+      "sites": {
+        "Bank.choose": {
+          "binding": "ice40.register.gate",
+          "call": {
+            "column": 14,
+            "end_column": 20,
+            "line": 12
+          },
+          "cases": 4,
+          "cell": "SB_LUT4",
+          "physical": "Bank.choose.physical",
+          "source": "Bank.xdl"
+        },
+        "Bank.left.stage": {
+          "binding": "ice40.register.reg",
+          "call": {
+            "column": 14,
+            "end_column": 19,
+            "line": 5
+          },
+          "cases": 16,
+          "cell": "SB_DFFESR",
+          "physical": "Bank.left.stage.physical",
+          "source": "Lane.xdl"
+        },
+        "Bank.right.stage": {
+          "binding": "ice40.register.reg",
+          "call": {
+            "column": 14,
+            "end_column": 19,
+            "line": 5
+          },
+          "cases": 16,
+          "cell": "SB_DFFESR",
+          "physical": "Bank.right.stage.physical",
+          "source": "Lane.xdl"
+        }
+      }
+    },
+    "interpreter": {
+      "checked": 48,
+      "engine": "interpreter",
+      "samples": 48,
+      "status": "ok"
+    },
+    "lab": {
+      "bound": {
+        "l": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "r": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "sites": {
+        "Bank.choose": {
+          "binding": "local.cells.gate",
+          "call": {
+            "column": 14,
+            "end_column": 20,
+            "line": 12
+          },
+          "cases": 4,
+          "cell": "LabGate",
+          "physical": "Bank.choose.physical",
+          "source": "Bank.xdl"
+        },
+        "Bank.left.stage": {
+          "binding": "local.cells.reg",
+          "call": {
+            "column": 14,
+            "end_column": 19,
+            "line": 5
+          },
+          "cases": 16,
+          "cell": "LabReg",
+          "physical": "Bank.left.stage.physical",
+          "source": "Lane.xdl"
+        },
+        "Bank.right.stage": {
+          "binding": "local.cells.reg",
+          "call": {
+            "column": 14,
+            "end_column": 19,
+            "line": 5
+          },
+          "cases": 16,
+          "cell": "LabReg",
+          "physical": "Bank.right.stage.physical",
+          "source": "Lane.xdl"
+        }
+      }
+    },
+    "original": {
+      "l": {
+        "matched": 16,
+        "mismatches": []
+      },
+      "r": {
+        "matched": 16,
+        "mismatches": []
+      }
+    }
+  },
+  "Rewired": {
+    "ice40": {
+      "bound": {
+        "l": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "r": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "mapped": {
+        "l": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "r": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "net": {
+        "cells": {
+          "choose.physical": {
+            "init": 17476,
+            "kind": "SB_LUT4",
+            "pins": {
+              "I0": 25,
+              "I1": 24,
+              "I2": "0",
+              "I3": "0",
+              "O": 26
+            }
+          },
+          "en_l_SB_LUT4_I0": {
+            "init": 14,
+            "kind": "SB_LUT4",
+            "pins": {
+              "I0": 4,
+              "I1": 3,
+              "I2": "0",
+              "I3": "0",
+              "O": 43
+            }
+          },
+          "en_r_SB_LUT4_I0": {
+            "init": 14,
+            "kind": "SB_LUT4",
+            "pins": {
+              "I0": 5,
+              "I1": 3,
+              "I2": "0",
+              "I3": "0",
+              "O": 44
+            }
+          },
+          "first.stage.physical": {
+            "kind": "SB_DFFESR",
+            "pins": {
+              "C": 2,
+              "D": 6,
+              "E": 43,
+              "Q": 24,
+              "R": 3
+            }
+          },
+          "second.stage.physical": {
+            "kind": "SB_DFFESR",
+            "pins": {
+              "C": 2,
+              "D": 7,
+              "E": 44,
+              "Q": 25,
+              "R": 3
+            }
+          }
+        },
+        "counts": {
+          "SB_CARRY": 10,
+          "SB_DFFESR": 2,
+          "SB_LUT4": 221
+        },
+        "ports": {
+          "clk": 2,
+          "d_l": 6,
+          "d_r": 7,
+          "en_l": 4,
+          "en_r": 5,
+          "grant": 26,
+          "q_l": 24,
+          "q_r": 25,
+          "rst": 3
+        }
+      },
+      "sites": {
+        "Rewired.choose": {
+          "binding": "ice40.register.gate",
+          "call": {
+            "column": 14,
+            "end_column": 20,
+            "line": 12
+          },
+          "cases": 4,
+          "cell": "SB_LUT4",
+          "physical": "Rewired.choose.physical",
+          "source": "Rewired.xdl"
+        },
+        "Rewired.first.stage": {
+          "binding": "ice40.register.reg",
+          "call": {
+            "column": 14,
+            "end_column": 19,
+            "line": 5
+          },
+          "cases": 16,
+          "cell": "SB_DFFESR",
+          "physical": "Rewired.first.stage.physical",
+          "source": "Lane.xdl"
+        },
+        "Rewired.second.stage": {
+          "binding": "ice40.register.reg",
+          "call": {
+            "column": 14,
+            "end_column": 19,
+            "line": 5
+          },
+          "cases": 16,
+          "cell": "SB_DFFESR",
+          "physical": "Rewired.second.stage.physical",
+          "source": "Lane.xdl"
+        }
+      }
+    },
+    "interpreter": {
+      "checked": 48,
+      "engine": "interpreter",
+      "samples": 48,
+      "status": "ok"
+    },
+    "lab": {
+      "bound": {
+        "l": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "r": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "sites": {
+        "Rewired.choose": {
+          "binding": "local.cells.gate",
+          "call": {
+            "column": 14,
+            "end_column": 20,
+            "line": 12
+          },
+          "cases": 4,
+          "cell": "LabGate",
+          "physical": "Rewired.choose.physical",
+          "source": "Rewired.xdl"
+        },
+        "Rewired.first.stage": {
+          "binding": "local.cells.reg",
+          "call": {
+            "column": 14,
+            "end_column": 19,
+            "line": 5
+          },
+          "cases": 16,
+          "cell": "LabReg",
+          "physical": "Rewired.first.stage.physical",
+          "source": "Lane.xdl"
+        },
+        "Rewired.second.stage": {
+          "binding": "local.cells.reg",
+          "call": {
+            "column": 14,
+            "end_column": 19,
+            "line": 5
+          },
+          "cases": 16,
+          "cell": "LabReg",
+          "physical": "Rewired.second.stage.physical",
+          "source": "Lane.xdl"
+        }
+      }
+    },
+    "original": {
+      "l": {
+        "matched": 16,
+        "mismatches": []
+      },
+      "r": {
+        "matched": 16,
+        "mismatches": []
+      }
+    }
+  },
+  "compiler": "a3d660f4b5bfb0e6a8a45c5bc79ebdc0837aeb702bfec9aff0bd3fe9e1c61f12",
+  "ice40": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+  "rejected": {
+    "ambiguous": "E_SELECT",
+    "bad_pin": "E_PIN",
+    "bad_source": "E_COMPILE",
+    "bit_order": "E_SIM",
+    "clock_role": "E_CONTRACT",
+    "dependencies": "E_CONTRACT",
+    "extra_cycle": "E_SIM",
+    "inverted_enable": "E_CONTRACT",
+    "latency": "E_CONTRACT",
+    "missing_model": "E_MODEL",
+    "model_pin": "E_PIN",
+    "parameters": "E_SELECT",
+    "polarity": "E_CONTRACT",
+    "reset_priority": "E_BIND",
+    "reset_value": "E_CONTRACT",
+    "second_state": "E_CONTRACT",
+    "state_bits": "E_CONTRACT",
+    "unknown_binding": "E_SELECT",
+    "unknown_field": "E_BIND",
+    "width": "E_PIN",
+    "wrong_device": "E_SELECT",
+    "wrong_digest": "E_MODEL",
+    "wrong_edge": "E_CONTRACT"
+  },
+  "sources": {
+    "examples/stage54bind/Bank.xdl": "00e7366e71db8db8d85db44c180b7d534a5328511e73aa6a788aeab05a7c4bcb",
+    "examples/stage54bind/local/Gate.xdl": "85842128453284c0ba25a73eea7ca08df941ca47966c0f1e7845bfc4ed969650",
+    "examples/stage54bind/local/LabGate.v": "ee94b1614a46916e0ff92db7333cb7384a6c7fa83bf55c49f2ad516fdaca821e",
+    "examples/stage54bind/local/LabReg.v": "1c6af5cfd602168191258784e2e4262e638f83c0cbfa59254e8806f3d5f31ca8",
+    "examples/stage54bind/local/Lane.xdl": "80abd4f1bf7eb56ad2f346734a67f0d525a51706bbe8f8e9cdc99f6f6a578f7b",
+    "examples/stage54bind/local/Logic.xdl": "f381eadb102cce5170f1e0ecf9275d936f39b4c307bf02c3dbb9598851cccc7a",
+    "examples/stage54bind/local/Multiply.xdl": "c1374870655718f4988791d059a70569b48acdfc11a9166819f7ec1184617597",
+    "examples/stage54bind/local/SampleReg.xdl": "b44605f806283731c90648faa52f87a4b9f12b3fcfeb0c3f368b52a6bb088259",
+    "examples/stage54bind/local/package.toml": "c2a8d3589307a69719195ae077f025138a0107448ea9a0bf1b2a7cb1a54a89b0",
+    "experiments/stage54bind/bench.sv": "1861823c22905ca761a51138366ba3e41442cdd9a05be9ea00625a62e96342f2",
+    "extensions/ice40/register/package.toml": "72153d03c812f98872de98e7b321f82aa8cbbeb4f59a9d59044f5483af89b8ac"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

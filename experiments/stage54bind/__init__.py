@@ -20,6 +20,7 @@ def run(*command, cwd=ROOT, error=None):
     if error:
         require(child.returncode and error in child.stderr and "Traceback" not in child.stderr,
                 f"expected {error}, got {child.returncode} {child.stderr}")
+        return child.stderr
     else:
         require(not child.returncode, f"{command} returned {child.returncode}\n{child.stderr}")
     return child.stdout
