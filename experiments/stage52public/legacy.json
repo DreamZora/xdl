@@ -1,0 +1,3196 @@
+{
+  "programs": {
+    "compiler": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+    "orc": "4ba1ecbfcc09066d3670b30e54444a17154f3872ef32051e64a21795b29fcfdc"
+  },
+  "rejected": {},
+  "rows": {
+    "ClaimSet_N1/compact/correct": {
+      "coverage": {
+        "accepted": 193,
+        "blocked": 86,
+        "bubbles": 48,
+        "cancelled": 3,
+        "categories": [
+          144,
+          49,
+          0
+        ],
+        "delivered": 190,
+        "replaced": 164,
+        "requests": 193
+      },
+      "drivers": {
+        "dst_data": [
+          20,
+          35
+        ],
+        "dst_status": [
+          21,
+          37
+        ],
+        "dst_valid": [
+          19,
+          27
+        ],
+        "src_ready": [
+          18,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "4b0777d51338f2e1c51fb41c7ed525c504b96103ba2dbff587121c284f690f3b",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "4b0777d51338f2e1c51fb41c7ed525c504b96103ba2dbff587121c284f690f3b",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 10841,
+          "combinational": 5,
+          "depth": 3,
+          "flops": 2,
+          "mapped": "1478468485cd9727f45daf58221515301e4e7cc082dbecaea8e4c4ce9dec3059",
+          "ready_depth": 1,
+          "sha256": "701f866ad91c2f5a4e690afae424728d519d0f7f5e2f5fe95963080ac2bb7f34"
+        },
+        "rtlil": {
+          "bytes": 8262,
+          "combinational": 5,
+          "depth": 3,
+          "flops": 2,
+          "mapped": "4a7d7f3cc168af3d85bffda28e2fa8c5121e07ffa7a4a0e5bfba42f2daf94cee",
+          "ready_depth": 1,
+          "sha256": "d2e35984efd2dccabe68319d1cbb2132b0bf89a6cbfbe18d1a798f65341966f5"
+        },
+        "sv": {
+          "bytes": 1591,
+          "combinational": 5,
+          "depth": 3,
+          "flops": 2,
+          "mapped": "bcc5c913c403d74a87463c5dcc471364eb932bad73951d813730da67a7c1bf4f",
+          "ready_depth": 1,
+          "sha256": "080c352995f716d2883e93c36054846260b74bda979382a06ef9345b442b4d2a"
+        },
+        "v": {
+          "bytes": 2006,
+          "combinational": 5,
+          "depth": 3,
+          "flops": 2,
+          "mapped": "ef4a788f5a10f5448d517e53e3514cf16fcc7c22ac870a1433a9a2488b30405b",
+          "ready_depth": 1,
+          "sha256": "f85d9a9dacff9e681ea59407f97a0852b5c9990635df07307545a512c7e61edb"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 23
+      },
+      "mutation": null,
+      "netmap": "32135526ef98834263dee634f9a6de2108e112bc5d84c1944a228ab8830fec30",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 331,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[2]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[2]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "6f013d3a31a40925278c3802d75f8b6df844d37d3ddedb60697d370076c161d7"
+      },
+      "state": 5,
+      "vectors": "912a2605fc88d1e1d6c1c2d8c5c9e37a062b3943792ef3ce449eec13a9e11f30"
+    },
+    "ClaimSet_N1/plain/correct": {
+      "coverage": {
+        "accepted": 193,
+        "blocked": 86,
+        "bubbles": 48,
+        "cancelled": 3,
+        "categories": [
+          144,
+          49,
+          0
+        ],
+        "delivered": 190,
+        "replaced": 164,
+        "requests": 193
+      },
+      "drivers": {
+        "dst_data": [
+          23,
+          35
+        ],
+        "dst_status": [
+          24,
+          37
+        ],
+        "dst_valid": [
+          22,
+          27
+        ],
+        "src_ready": [
+          21,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "4b0777d51338f2e1c51fb41c7ed525c504b96103ba2dbff587121c284f690f3b",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "4b0777d51338f2e1c51fb41c7ed525c504b96103ba2dbff587121c284f690f3b",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 10092,
+          "combinational": 5,
+          "depth": 3,
+          "flops": 2,
+          "mapped": "613ff8b3b47140945bb4b6b643ad1cd316e1f178b2556e21c47cc2ec0e14bd6f",
+          "ready_depth": 1,
+          "sha256": "a74c3e1da38114fbd7380985ec7b365a46e681fe750d964233960cdf0b9e212c"
+        },
+        "rtlil": {
+          "bytes": 7860,
+          "combinational": 5,
+          "depth": 3,
+          "flops": 2,
+          "mapped": "e434fc956f7976c83151eb15602c99ca57e6d10deace552f306cc89e5912b193",
+          "ready_depth": 1,
+          "sha256": "97a7017a4921b05ead9ba5a3cea999fce82ed58b05d295d056bfc748e8c646e1"
+        },
+        "sv": {
+          "bytes": 1681,
+          "combinational": 5,
+          "depth": 3,
+          "flops": 2,
+          "mapped": "0d58fd40249353674a037ec9e8e86094e71fb24781aca8ecf14da9c75a2d8c1e",
+          "ready_depth": 1,
+          "sha256": "8b82aa1e7571954cecedc7bc46e9d789bf047d7b02e9d776299ad8eb7cbf0273"
+        },
+        "v": {
+          "bytes": 2148,
+          "combinational": 5,
+          "depth": 3,
+          "flops": 2,
+          "mapped": "0f835a93f6d03beb71da56d0279ba12ac51d38f0fe61bf26d6760354b5ac4bda",
+          "ready_depth": 1,
+          "sha256": "ef43c55325507a3defd365a29639687f5cf2eaecaba70a17206e0d68799184c9"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 26
+      },
+      "mutation": null,
+      "netmap": "5d85cd68d9f209c3bbb1a8d001b4a901ab483763a7cfb5c7d41ecb802840a58d",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 331,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[2]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[2]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "ce81556a91feb120e2df8ff74d494fade20470bf6fcd5fcf98e283052ad4fbb5"
+      },
+      "state": 5,
+      "vectors": "912a2605fc88d1e1d6c1c2d8c5c9e37a062b3943792ef3ce449eec13a9e11f30"
+    },
+    "ClaimSet_N32/compact/correct": {
+      "coverage": {
+        "accepted": 255,
+        "blocked": 126,
+        "bubbles": 54,
+        "cancelled": 3,
+        "categories": [
+          23,
+          72,
+          160
+        ],
+        "delivered": 252,
+        "replaced": 224,
+        "requests": 255
+      },
+      "drivers": {
+        "dst_data": [
+          20,
+          35
+        ],
+        "dst_status": [
+          21,
+          37
+        ],
+        "dst_valid": [
+          19,
+          27
+        ],
+        "src_ready": [
+          18,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "d2e47fd7dc5bdd7a4637861d89820fb1e80ca0e240bf0eb65c709aa6008f5af6",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "d2e47fd7dc5bdd7a4637861d89820fb1e80ca0e240bf0eb65c709aa6008f5af6",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 136089,
+          "combinational": 349,
+          "depth": 42,
+          "flops": 66,
+          "mapped": "747a4cdc73645cde1969de44be41cfb35b9b425a305b846b952c309d07da23a0",
+          "ready_depth": 1,
+          "sha256": "de510c941fd67a3fae301b8317aabafd4cd30e4b7c33fe12500acef73ea62a85"
+        },
+        "rtlil": {
+          "bytes": 8538,
+          "combinational": 445,
+          "depth": 29,
+          "flops": 66,
+          "mapped": "b6a259d73d72b477dceacf0654755c2847e0576cb8f2179f57157997cf95482b",
+          "ready_depth": 1,
+          "sha256": "2c6fd1418f32526ba70340619be48f38f42cf485232549f72c0a8e6406f9a7e0"
+        },
+        "sv": {
+          "bytes": 1622,
+          "combinational": 445,
+          "depth": 29,
+          "flops": 66,
+          "mapped": "a085e873c8c913348997be58d03f6b3340c3a39aa72f91362afcb56fa48c9544",
+          "ready_depth": 1,
+          "sha256": "5fc6c142218e942f6a0eea7973dc8b7da2a64024bed4f75a8b14bfa4a6ce5f59"
+        },
+        "v": {
+          "bytes": 2066,
+          "combinational": 445,
+          "depth": 29,
+          "flops": 66,
+          "mapped": "052cc1d0c0fd50f18bbdc68c471c5fd2e7b4d9e5a7925595dd78c0ccd9f62427",
+          "ready_depth": 1,
+          "sha256": "69ee147dd111916bb973bb33eb2e303e57b5e92a7859c305dd01f9da213cca96"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 23
+      },
+      "mutation": null,
+      "netmap": "85685b4f16d90311aeafaa90ef763c5224dafbbf21b311d5af1b5cfdf4055ca0",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 439,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[64]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[64]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "c1c27fbda555af79cbfa61eb8449e15f26c2595e7b0c09c046800998c0e6e88b"
+      },
+      "state": 67,
+      "vectors": "6765a69d57224c911f2e67d944e0b7a05c56067cd7f848acd18d55f7ef8e0709"
+    },
+    "ClaimSet_N32/plain/correct": {
+      "coverage": {
+        "accepted": 255,
+        "blocked": 126,
+        "bubbles": 54,
+        "cancelled": 3,
+        "categories": [
+          23,
+          72,
+          160
+        ],
+        "delivered": 252,
+        "replaced": 224,
+        "requests": 255
+      },
+      "drivers": {
+        "dst_data": [
+          85,
+          35
+        ],
+        "dst_status": [
+          86,
+          37
+        ],
+        "dst_valid": [
+          84,
+          27
+        ],
+        "src_ready": [
+          83,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "d2e47fd7dc5bdd7a4637861d89820fb1e80ca0e240bf0eb65c709aa6008f5af6",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "d2e47fd7dc5bdd7a4637861d89820fb1e80ca0e240bf0eb65c709aa6008f5af6",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 1055095,
+          "combinational": 1189,
+          "depth": 164,
+          "flops": 67,
+          "mapped": "e2a86c08bdeae08cc747a7f4f49b2c8e4a1f23f4edec2abbf441cf7a039835a8",
+          "ready_depth": 1,
+          "sha256": "8a8fc1a66d26c653db200644f41ee091dc2a7c331232a25606c396bb6a730ed6"
+        },
+        "rtlil": {
+          "bytes": 54564,
+          "combinational": 1189,
+          "depth": 164,
+          "flops": 67,
+          "mapped": "7a29f1f6a5d49b35eb528e1960398ab082fa97932378f95b8c46180ac2bb2409",
+          "ready_depth": 1,
+          "sha256": "0536c9db46c28d85692bdf82a90b5def2e9d97b154263ba77755a2cf2449066b"
+        },
+        "sv": {
+          "bytes": 7000,
+          "combinational": 1189,
+          "depth": 164,
+          "flops": 67,
+          "mapped": "816a73c2f877508e3858d9e245c90ce9b4e2dfdb5a91332c4e98f9ad91c1b7bb",
+          "ready_depth": 1,
+          "sha256": "1d6d4e5ba5b744c493aeb26aac74f5197baa0fab76f652d801409150f9ddd7f5"
+        },
+        "v": {
+          "bytes": 13405,
+          "combinational": 1189,
+          "depth": 164,
+          "flops": 67,
+          "mapped": "5a31a96bd8226c818434bfff2b392d54d29fe19e7274481f3e090670865d64d1",
+          "ready_depth": 1,
+          "sha256": "2171cd1b4f480c9a75c634aaf0a2d5612234cc418bbae73487176f5b151dc93a"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 88
+      },
+      "mutation": null,
+      "netmap": "236ca4075a8df1dd5bc2bd8c8c17a4678c11abb7daaaff3283fd20ebfdfd5242",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 439,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[64]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[64]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "0896fa96ecf75e4a875beb4b56ead9c5a62cec9b1d31ee1ac988dcdb9e643770"
+      },
+      "state": 67,
+      "vectors": "6765a69d57224c911f2e67d944e0b7a05c56067cd7f848acd18d55f7ef8e0709"
+    },
+    "ClaimSet_N8/compact/classification": {
+      "coverage": {
+        "accepted": 207,
+        "blocked": 76,
+        "bubbles": 58,
+        "cancelled": 2,
+        "categories": [
+          58,
+          59,
+          90
+        ],
+        "delivered": 205,
+        "replaced": 175,
+        "requests": 207
+      },
+      "drivers": {
+        "dst_data": [
+          20,
+          35
+        ],
+        "dst_status": [
+          21,
+          37
+        ],
+        "dst_valid": [
+          19,
+          27
+        ],
+        "src_ready": [
+          18,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            21,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            21,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 38847,
+          "combinational": 75,
+          "depth": 13,
+          "flops": 17,
+          "mapped": "315ca7c7d0cb650bebf9d6d74ea28e8ec1a73a027a4333122c6a1fe57ff1c546",
+          "ready_depth": 1,
+          "sha256": "a510bd88749126e2b6c76414f837888ade76b64ace05005d29c65b432d8917c2"
+        },
+        "rtlil": {
+          "bytes": 8333,
+          "combinational": 87,
+          "depth": 16,
+          "flops": 17,
+          "mapped": "94c6eedd156e6c7c6e2f70c17cc15e40816b658c76d5e9a045cd925a36872568",
+          "ready_depth": 1,
+          "sha256": "b66ad132293e9907f3d29fae57679bf24faf53ef69e5ec0b170916053e5c2499"
+        },
+        "sv": {
+          "bytes": 1609,
+          "combinational": 87,
+          "depth": 16,
+          "flops": 17,
+          "mapped": "965ed65a64c57f4b212a6e4287c80259c2271bbb392f23efcb9cf1e57527d9ab",
+          "ready_depth": 1,
+          "sha256": "0c863b2c0e7294aada0275ae3180d27d79221fa4ae1a0c7e7807907dfc220247"
+        },
+        "v": {
+          "bytes": 2054,
+          "combinational": 87,
+          "depth": 16,
+          "flops": 17,
+          "mapped": "d5554acf3785100a68389bb480ad6ff4e424ff5600b0226740b50ad1e7b4ffcd",
+          "ready_depth": 1,
+          "sha256": "f2c1e9b2a0c6c52afd6589ff7169e0e7e2a887327ee16fd604162d2a4ef86180"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 23
+      },
+      "mutation": {
+        "first_difference": [
+          2,
+          "after",
+          "dst_status",
+          2,
+          1
+        ],
+        "line": 14,
+        "source": "ClaimSet.xdl"
+      },
+      "netmap": "a837708ab14697202d3f5301e9a89bcdc6bf6832212cda8429a7b7eea92fac66",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 345,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[16]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "a74899f26f30b38fed8147e9ea61df60a26fac08d3583275bca26a93ae5e28d9"
+      },
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/compact/correct": {
+      "coverage": {
+        "accepted": 207,
+        "blocked": 76,
+        "bubbles": 58,
+        "cancelled": 2,
+        "categories": [
+          58,
+          59,
+          90
+        ],
+        "delivered": 205,
+        "replaced": 175,
+        "requests": 207
+      },
+      "drivers": {
+        "dst_data": [
+          20,
+          35
+        ],
+        "dst_status": [
+          21,
+          37
+        ],
+        "dst_valid": [
+          19,
+          27
+        ],
+        "src_ready": [
+          18,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 38847,
+          "combinational": 85,
+          "depth": 16,
+          "flops": 18,
+          "mapped": "4c2358bf12d17d3f2f5219fcea9a82d699d99ffca77f9d7c7aa91743878c9c7c",
+          "ready_depth": 1,
+          "sha256": "036f574050357cec2a2d205627222607f728d58807c0afab00e233e6962e9474"
+        },
+        "rtlil": {
+          "bytes": 8333,
+          "combinational": 97,
+          "depth": 19,
+          "flops": 18,
+          "mapped": "302eb1649c551b6215545d0922e2a6767f8cc4c34801b2e0e6300844711065ae",
+          "ready_depth": 1,
+          "sha256": "9d24f8c3a919bf57bca97dc2cd878bec4eee7bd1b082d0dd7f5be5eeba986a76"
+        },
+        "sv": {
+          "bytes": 1609,
+          "combinational": 97,
+          "depth": 19,
+          "flops": 18,
+          "mapped": "f3387253e6356d3e7295d7aecee73d05547c5a479740da31e105fb935af86120",
+          "ready_depth": 1,
+          "sha256": "aaa2d1c9ad4751c3b9291644aded7f1270aa02446ebb33bbc5233c03e7be6b5b"
+        },
+        "v": {
+          "bytes": 2054,
+          "combinational": 97,
+          "depth": 19,
+          "flops": 18,
+          "mapped": "868dd480e5e62e554078c5c42300bce440a34bdf1f6b86a0d1ffefb35ae68f36",
+          "ready_depth": 1,
+          "sha256": "16728493c629da3950baaa5589db77cb0d8936892637bf1c7cf4cf364066a50d"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 23
+      },
+      "mutation": null,
+      "netmap": "ce48b0d25154f1bca3081f409e08225855abb1a01b1430adaceeaddc2e2d24a1",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 345,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[16]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "bf233451591ff0ae0bf186840ea79b194caadf00f68b3a4f3f3b1354bba929a6"
+      },
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/compact/stall": {
+      "coverage": {
+        "accepted": 207,
+        "blocked": 76,
+        "bubbles": 58,
+        "cancelled": 2,
+        "categories": [
+          58,
+          59,
+          90
+        ],
+        "delivered": 205,
+        "replaced": 175,
+        "requests": 207
+      },
+      "drivers": {
+        "dst_data": [
+          20,
+          35
+        ],
+        "dst_status": [
+          21,
+          37
+        ],
+        "dst_valid": [
+          19,
+          27
+        ],
+        "src_ready": [
+          18,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            21,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            21,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 38534,
+          "combinational": 85,
+          "depth": 16,
+          "flops": 18,
+          "mapped": "e4b60cf6b46a3e4158be7df48ad5e9124871a037ec30af8f6dfa1a97bfd0fe5e",
+          "ready_depth": 1,
+          "sha256": "c6c3570ec1c9fff853b8323eee66d6775df15860d2479ce77b6514f6f0c16d29"
+        },
+        "rtlil": {
+          "bytes": 7997,
+          "combinational": 97,
+          "depth": 19,
+          "flops": 18,
+          "mapped": "19146a8da808e0531ecfeedff9429fbeb44744c15764c2265aea9cf8b2c20187",
+          "ready_depth": 1,
+          "sha256": "28d14a6b320f6d7b2d628d9b53c78c31855b172d7be0efe3bb819bd119efedb8"
+        },
+        "sv": {
+          "bytes": 1599,
+          "combinational": 97,
+          "depth": 19,
+          "flops": 18,
+          "mapped": "9871cf1f12268b7795cf0c9fed1c9137f1c035e30286d04d923b1befd2d9fa34",
+          "ready_depth": 1,
+          "sha256": "2313b7f1240604b2d5dfa7c7ba6725f310c4ec293f67a383e23955276e84cce8"
+        },
+        "v": {
+          "bytes": 2044,
+          "combinational": 97,
+          "depth": 19,
+          "flops": 18,
+          "mapped": "abf3248c462919800a048f8458541885abb3596406a665885bb1724c4c94f54b",
+          "ready_depth": 1,
+          "sha256": "e63d65e8ec28f42b7b631b0c1b3dbe810de5e308ff44d07ef7557c620a359c3a"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 23
+      },
+      "mutation": {
+        "first_difference": [
+          3,
+          "after",
+          "dst_status",
+          2,
+          1
+        ],
+        "line": 17,
+        "source": "ClaimSet.xdl"
+      },
+      "netmap": "0abcf1e089df8fcc6fcb3bed2b76279ee42fe59162659d4e0e7628ad3d57eb35",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 345,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[16]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "893fa5b810b6eafd8f8731aaa4be527e5fddd4d75aa8396ae3e3e1e231c518e5"
+      },
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/plain/classification": {
+      "coverage": {
+        "accepted": 207,
+        "blocked": 76,
+        "bubbles": 58,
+        "cancelled": 2,
+        "categories": [
+          58,
+          59,
+          90
+        ],
+        "delivered": 205,
+        "replaced": 175,
+        "requests": 207
+      },
+      "drivers": {
+        "dst_data": [
+          37,
+          35
+        ],
+        "dst_status": [
+          38,
+          37
+        ],
+        "dst_valid": [
+          36,
+          27
+        ],
+        "src_ready": [
+          35,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            38,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            38,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 85954,
+          "combinational": 98,
+          "depth": 25,
+          "flops": 18,
+          "mapped": "abee5827928c7a971d9ca0c4b8b1e23356165a793fa391378c02467d6c74b249",
+          "ready_depth": 1,
+          "sha256": "f3104a66dadfe1564d16d9d766427099ee4ca3a3ea29a6ec629362a3406dd408"
+        },
+        "rtlil": {
+          "bytes": 17968,
+          "combinational": 98,
+          "depth": 25,
+          "flops": 18,
+          "mapped": "c0f439174e3479eb1dc6f0b999510f6b4d37b6f715d3088e2bde7ffe2fc8482a",
+          "ready_depth": 1,
+          "sha256": "1b11938b565f6e58f30f08a4e295186d9eac73372340c0a7d1e6da171f00cd58"
+        },
+        "sv": {
+          "bytes": 2844,
+          "combinational": 98,
+          "depth": 25,
+          "flops": 18,
+          "mapped": "26dce6c9958fe522a61327702a0dd0d29995c21ab3281b7f1ade4a0e210813f8",
+          "ready_depth": 1,
+          "sha256": "142b991e8b0285430d47b394009f828b2ec56efa389d49c7ef1b22cf367869d4"
+        },
+        "v": {
+          "bytes": 4632,
+          "combinational": 98,
+          "depth": 25,
+          "flops": 18,
+          "mapped": "79df7b611523388b4a92f4859fd6459a2bcf9283c6373746c3e8e9ea4f17b188",
+          "ready_depth": 1,
+          "sha256": "318bc8c6547531b744ac5fd2b33b4619d37fe0ee6a72140df9a447ba550f5e9f"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 40
+      },
+      "mutation": {
+        "first_difference": [
+          2,
+          "after",
+          "dst_status",
+          2,
+          1
+        ],
+        "line": 31,
+        "source": "ClaimSet.xdl"
+      },
+      "netmap": "e1a50bc0f3b6582892aa07608e3fecbc337063c181c95af3f77e91015561831a",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 345,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[16]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "072154205928146abc0befe366c75d23a5ced4612bc67407dd5a7886024d3b98"
+      },
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/plain/correct": {
+      "coverage": {
+        "accepted": 207,
+        "blocked": 76,
+        "bubbles": 58,
+        "cancelled": 2,
+        "categories": [
+          58,
+          59,
+          90
+        ],
+        "delivered": 205,
+        "replaced": 175,
+        "requests": 207
+      },
+      "drivers": {
+        "dst_data": [
+          37,
+          35
+        ],
+        "dst_status": [
+          38,
+          37
+        ],
+        "dst_valid": [
+          36,
+          27
+        ],
+        "src_ready": [
+          35,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "bb88011f33536d2f0c1c68611b53b46d51077e0317004f132f558d58fbde0426",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 85954,
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "mapped": "d0f5e91c167bdf05df73cfb6a47bf2f9125ce42efde4c01f2e03aa6e362a9e90",
+          "ready_depth": 1,
+          "sha256": "e5186deb7e66f7b599f5aa0c2a2a617e0d96e780ad6ea619d3f1d76d2b168b87"
+        },
+        "rtlil": {
+          "bytes": 17968,
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "mapped": "a960f71fef100ec2e0dc0d6933e0532e066da33f8b78d09d8b6e86a2332977ed",
+          "ready_depth": 1,
+          "sha256": "99099ecefa0b04358a05d8ace191a2ec14c87e0713138bb61dcddd59170d8161"
+        },
+        "sv": {
+          "bytes": 2844,
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "mapped": "774f92232ccddd0fc37d42281c52fcf35fe908eb987122d43a3b06244196d81d",
+          "ready_depth": 1,
+          "sha256": "8d0072a093a4bf480867cb89b36266693d4ff7f581df8c859698d3fe8e65ad99"
+        },
+        "v": {
+          "bytes": 4632,
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "mapped": "853e9d359751263e4f4c5e823f46a40772af3c8691e81707dc5fd91d1a50c511",
+          "ready_depth": 1,
+          "sha256": "0189ea9b806883b83e4ff349d9259135263ada52a60a9180f4bfa932ec1b38a2"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 40
+      },
+      "mutation": null,
+      "netmap": "e4d4c69f23dfcab48167922e86368b426466e9f1f34d5c40e013320bd9da97cc",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 345,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[16]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "2f5dd335a045d25c1455242d42d5c59ca0383601438acd344cafa924a10b5845"
+      },
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/plain/priority": {
+      "coverage": {
+        "accepted": 207,
+        "blocked": 76,
+        "bubbles": 58,
+        "cancelled": 2,
+        "categories": [
+          58,
+          59,
+          90
+        ],
+        "delivered": 205,
+        "replaced": 175,
+        "requests": 207
+      },
+      "drivers": {
+        "dst_data": [
+          37,
+          35
+        ],
+        "dst_status": [
+          38,
+          37
+        ],
+        "dst_valid": [
+          36,
+          27
+        ],
+        "src_ready": [
+          35,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            37,
+            35
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            37,
+            35
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 85962,
+          "combinational": 99,
+          "depth": 25,
+          "flops": 18,
+          "mapped": "e722f8bf5b8270d9787e0f27178fd6f282d02b4fe47328b890501a6c645441d4",
+          "ready_depth": 1,
+          "sha256": "8114d92e34e163377569e5a32fa820611f838fb324f5ab984d3f92a2cfb40908"
+        },
+        "rtlil": {
+          "bytes": 17969,
+          "combinational": 99,
+          "depth": 25,
+          "flops": 18,
+          "mapped": "34a94ee0616a7e32dac77bed4bb85df8a2ea96be2e1ec9392c5f4d8e1e3f873d",
+          "ready_depth": 1,
+          "sha256": "3c3bd0709c0295c91c3c4a9887d450a11e4b9075878ff6fdaeb1314daa3a7adc"
+        },
+        "sv": {
+          "bytes": 2845,
+          "combinational": 99,
+          "depth": 25,
+          "flops": 18,
+          "mapped": "7ec36980c160e7d3074af338031fb42e1d5bbbe0cb7a887d860ce23b4cbca961",
+          "ready_depth": 1,
+          "sha256": "f291272897e1c6444ace51bfa628c5769e49e07b8fe3c1f5711b7606687e5942"
+        },
+        "v": {
+          "bytes": 4633,
+          "combinational": 99,
+          "depth": 25,
+          "flops": 18,
+          "mapped": "e31c860e4a0d40ab12fa1ac3773fb993984e01e6d1d128c731254af8f522cec7",
+          "ready_depth": 1,
+          "sha256": "b70a4a5e6a71770083c59bd401632a23dd82f6a8b62b7fda028f6fbd87bb2935"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 40
+      },
+      "mutation": {
+        "first_difference": [
+          2,
+          "after",
+          "dst_data",
+          510,
+          32895
+        ],
+        "line": 28,
+        "source": "ClaimSet.xdl"
+      },
+      "netmap": "c7f12dc23a66dbac5ae03ebd7ee4f2c60a4a85e46b2510238dfadab30bf7d12a",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 345,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[16]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "4185d5e7eed691b416c8f0f77d8c3d4702cdd68f3a52692c9193de119a96f952"
+      },
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "ClaimSet_N8/plain/stall": {
+      "coverage": {
+        "accepted": 207,
+        "blocked": 76,
+        "bubbles": 58,
+        "cancelled": 2,
+        "categories": [
+          58,
+          59,
+          90
+        ],
+        "delivered": 205,
+        "replaced": 175,
+        "requests": 207
+      },
+      "drivers": {
+        "dst_data": [
+          37,
+          35
+        ],
+        "dst_status": [
+          38,
+          37
+        ],
+        "dst_valid": [
+          36,
+          27
+        ],
+        "src_ready": [
+          35,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            38,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            38,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 85637,
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "mapped": "dba20b69177271b4cbfd4cb3333685d0ed0dbe3b5b5617bd3d927e74ad52903a",
+          "ready_depth": 1,
+          "sha256": "8925506c21ce5b59a94db0f1e3efb33b5beedd2f033021ec48f517955803c50b"
+        },
+        "rtlil": {
+          "bytes": 17629,
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "mapped": "1cf1edbd066815dc4816f7c853e7132a6629a7f61a6ef2e4250999df70f1daea",
+          "ready_depth": 1,
+          "sha256": "109766b063c86a6d9909695143a8f3c395070027b43d728e12d423b5e1ab69d4"
+        },
+        "sv": {
+          "bytes": 2834,
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "mapped": "ae619f60a50dbef143435d0efb1fd3b826f5bbb7a522b988cea9175b3e49d94d",
+          "ready_depth": 1,
+          "sha256": "e11aa6cd493b50e242f2baf998a366e593c7f1a536070b2c65bc790dcc923dae"
+        },
+        "v": {
+          "bytes": 4622,
+          "combinational": 109,
+          "depth": 28,
+          "flops": 19,
+          "mapped": "c87c4fa8911b97954d8bfc1f5a9dc1000727f3455c59d5d6b070694e424672db",
+          "ready_depth": 1,
+          "sha256": "a020e237f14903a19d0f71b2d49dd43600750605b17076f310d9ef79d419575b"
+        }
+      },
+      "lines": {
+        "ClaimSet.xdl": 40
+      },
+      "mutation": {
+        "first_difference": [
+          3,
+          "after",
+          "dst_status",
+          2,
+          1
+        ],
+        "line": 34,
+        "source": "ClaimSet.xdl"
+      },
+      "netmap": "4c17465b378f06e3d8706037b2f7d241cee62052ed24d3a28d87f3ffef89ab36",
+      "paths": {
+        "ClaimSet": "ClaimSet"
+      },
+      "samples": 345,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[16]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "ClaimSet.xdl": "429701d6c7cc4ab617f17e3f5b8b0c8235f63756d9930de700c98f27b87690c3"
+      },
+      "state": 19,
+      "vectors": "3b3178fc457b035f525a11a5932cff1e2914514d81febdf8a91f2844fe6383c0"
+    },
+    "CountTop_W1/plain/correct": {
+      "coverage": {
+        "highest": 1,
+        "single": 1,
+        "zero": 1
+      },
+      "drivers": {
+        "count": [
+          7,
+          24
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "3ad5b44cb4ca7e29596b1eec19564a4ab8103dacd6e45e8d85d2899813b4d5a5",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "3ad5b44cb4ca7e29596b1eec19564a4ab8103dacd6e45e8d85d2899813b4d5a5",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 41057,
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "mapped": "ee541d778544bdeeb83f9800835d878317ac27220c34d4fb8102a3431a948dd2",
+          "sha256": "735852472c568de0fec56c1465782e34775cacd70271cfcd0ed7a828dc14fd8d"
+        },
+        "rtlil": {
+          "bytes": 12701,
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "mapped": "b85cb59ba0fd92273eb85e74acbd5237da95c912270526b900fc65ffd7c04c19",
+          "sha256": "ee01c079f5059ece7ff47aaa15f91768d83bfe87287fe370860ce4607c3d8bab"
+        },
+        "sv": {
+          "bytes": 2821,
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "mapped": "b85cb59ba0fd92273eb85e74acbd5237da95c912270526b900fc65ffd7c04c19",
+          "sha256": "3e6b9e922b19245198b6887366d7f14c78e3e6e663033502aa9a8dea5b8a79c3"
+        },
+        "v": {
+          "bytes": 4899,
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "mapped": "582a23986d2e510ce03927f6953feb2668847f8572e2a0d9d930b0bb657331e4",
+          "sha256": "7277b214c08c13ca0b328a240acb80910cac4c8504a4368b10601a9e23e6f826"
+        }
+      },
+      "lines": {
+        "CountTop.xdl": 7,
+        "stdlib/std/XCount8.xdl": 7,
+        "stdlib/std/XPad64.xdl": 10,
+        "stdlib/std/XPopCount.xdl": 14
+      },
+      "mutation": null,
+      "netmap": "d6b5f682b0dabb6bca57e7c58ebb577acd97ee883736c1d58def9f469b61d6ac",
+      "paths": {
+        "CountTop": "CountTop",
+        "CountTop.unit": "std$coding$$XPopCount$W$1",
+        "CountTop.unit.a": "std$coding$$XCount8",
+        "CountTop.unit.b": "std$coding$$XCount8",
+        "CountTop.unit.c": "std$coding$$XCount8",
+        "CountTop.unit.d": "std$coding$$XCount8",
+        "CountTop.unit.e": "std$coding$$XCount8",
+        "CountTop.unit.f": "std$coding$$XCount8",
+        "CountTop.unit.g": "std$coding$$XCount8",
+        "CountTop.unit.h": "std$coding$$XCount8",
+        "CountTop.unit.word": "std$coding$$XPad64$W$1"
+      },
+      "samples": 2,
+      "signature": {
+        "inputs": {
+          "data_in": "uint[1]"
+        },
+        "outputs": {
+          "count": "uint[1]"
+        }
+      },
+      "sources": {
+        "CountTop.xdl": "9670cdcebe7b70b53b044c7f2ec64110769bb7a1b1cfd7dd230bcf84fcf3a1f7",
+        "stdlib/std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+        "stdlib/std/XCount8.xdl": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7",
+        "stdlib/std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+        "stdlib/std/XMux.xdl": "9eb28e64a523a2e19eacdbd91c8cc89d1121997768decbb9b55f5e1a4efcf872",
+        "stdlib/std/XOneHotDecode.xdl": "801790730ff6321b091eb0cfdeb1b3bf5d27bc473f2c7d534b42585aa3b1fc4c",
+        "stdlib/std/XOneHotEncode.xdl": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
+        "stdlib/std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
+        "stdlib/std/XPopCount.xdl": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
+        "stdlib/std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+        "stdlib/std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
+        "stdlib/std/coding.xdl": "be25baeb572e61a322665bc4d03d74f7920c3acd3459cc96435ab35610d3733d"
+      },
+      "state": 0,
+      "vectors": "66853578a31011d9909c6513b3c82946279bd4a82ac7955aba93bccd8218b114"
+    },
+    "CountTop_W17/plain/correct": {
+      "coverage": {
+        "highest": 1,
+        "single": 17,
+        "zero": 1
+      },
+      "drivers": {
+        "count": [
+          7,
+          24
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "67e351d9d0b0d2b058ca6ebb3026e61316b14f9489ae2c5d665e68074470548c",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "67e351d9d0b0d2b058ca6ebb3026e61316b14f9489ae2c5d665e68074470548c",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 41070,
+          "combinational": 86,
+          "depth": 14,
+          "flops": 0,
+          "mapped": "3844dfb41e52727de9a681f170a7765c3bf35bfea444d578407c02968a17f0f2",
+          "sha256": "df9a664f91328a4801d88e1ccc4c67357671ace4f8e1c269552b1ac9f9456bb0"
+        },
+        "rtlil": {
+          "bytes": 12714,
+          "combinational": 69,
+          "depth": 16,
+          "flops": 0,
+          "mapped": "7fd8b63c922461c6f67e3ee3a6a772bd2bb6673f2df279fa708049d394cfaa70",
+          "sha256": "3fc911020bb7fd22eb47d6b14f8a688e31d72b892415f531de6c81069267d5cd"
+        },
+        "sv": {
+          "bytes": 2864,
+          "combinational": 69,
+          "depth": 16,
+          "flops": 0,
+          "mapped": "f4fabb2f509114d44b3c2d56401f4ddb4cf4852d94916d254e4373dc28c44253",
+          "sha256": "8081f8157d5ddddc01f668e4d63d144c1366fd5d6ad2c1e9db5d13cdd112a6a1"
+        },
+        "v": {
+          "bytes": 4948,
+          "combinational": 69,
+          "depth": 16,
+          "flops": 0,
+          "mapped": "41c357f7cd4b89a84fa02ea3dda8fb9d7217ebf2a91f0a481afd100e4e661172",
+          "sha256": "a02b747d815a4c83248eab35862a577bca9b037bb0427b83acd654fdda712687"
+        }
+      },
+      "lines": {
+        "CountTop.xdl": 7,
+        "stdlib/std/XCount8.xdl": 7,
+        "stdlib/std/XPad64.xdl": 10,
+        "stdlib/std/XPopCount.xdl": 14
+      },
+      "mutation": null,
+      "netmap": "578f307406d2d08e4618d1be04fe4acedd5989265669fb7ab3aaf15cfd46b4e7",
+      "paths": {
+        "CountTop": "CountTop",
+        "CountTop.unit": "std$coding$$XPopCount$W$17",
+        "CountTop.unit.a": "std$coding$$XCount8",
+        "CountTop.unit.b": "std$coding$$XCount8",
+        "CountTop.unit.c": "std$coding$$XCount8",
+        "CountTop.unit.d": "std$coding$$XCount8",
+        "CountTop.unit.e": "std$coding$$XCount8",
+        "CountTop.unit.f": "std$coding$$XCount8",
+        "CountTop.unit.g": "std$coding$$XCount8",
+        "CountTop.unit.h": "std$coding$$XCount8",
+        "CountTop.unit.word": "std$coding$$XPad64$W$17"
+      },
+      "samples": 132,
+      "signature": {
+        "inputs": {
+          "data_in": "uint[17]"
+        },
+        "outputs": {
+          "count": "uint[5]"
+        }
+      },
+      "sources": {
+        "CountTop.xdl": "9670cdcebe7b70b53b044c7f2ec64110769bb7a1b1cfd7dd230bcf84fcf3a1f7",
+        "stdlib/std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+        "stdlib/std/XCount8.xdl": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7",
+        "stdlib/std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+        "stdlib/std/XMux.xdl": "9eb28e64a523a2e19eacdbd91c8cc89d1121997768decbb9b55f5e1a4efcf872",
+        "stdlib/std/XOneHotDecode.xdl": "801790730ff6321b091eb0cfdeb1b3bf5d27bc473f2c7d534b42585aa3b1fc4c",
+        "stdlib/std/XOneHotEncode.xdl": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
+        "stdlib/std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
+        "stdlib/std/XPopCount.xdl": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
+        "stdlib/std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+        "stdlib/std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
+        "stdlib/std/coding.xdl": "be25baeb572e61a322665bc4d03d74f7920c3acd3459cc96435ab35610d3733d"
+      },
+      "state": 0,
+      "vectors": "764558a96765d1ab07598d9f29bbe454ec3eebfc5b32fa97fcedd6cfa5587802"
+    },
+    "CountTop_W64/plain/correct": {
+      "coverage": {
+        "highest": 1,
+        "single": 64,
+        "zero": 1
+      },
+      "drivers": {
+        "count": [
+          7,
+          24
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "51f8e0b4010bde482b0f18cbacde73a17a34192124ad7ce18a07a1499edbcec4",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "51f8e0b4010bde482b0f18cbacde73a17a34192124ad7ce18a07a1499edbcec4",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 41065,
+          "combinational": 297,
+          "depth": 16,
+          "flops": 0,
+          "mapped": "bf58d5619e5f92cb13fa79c08c0052bd773d08aeae13650e6aa94110d71677ae",
+          "sha256": "6152e3d75046d0cb34400f1ef2be8e48cd050bf5802c8cb7ca3e6e198bd2a984"
+        },
+        "rtlil": {
+          "bytes": 12709,
+          "combinational": 311,
+          "depth": 26,
+          "flops": 0,
+          "mapped": "98d3f955132aaefa156f0f57b7177fae05e93913ce418d74491d52dfe5cd3dbe",
+          "sha256": "40043cf044fd24a88f8caef2ebe4bdd3c618deb618a030f949c0f0ca50d6175c"
+        },
+        "sv": {
+          "bytes": 2864,
+          "combinational": 311,
+          "depth": 26,
+          "flops": 0,
+          "mapped": "ef1539ef83222f80051bd1303e8e984bfb3a5de9d3a94259e9f81baa030f5394",
+          "sha256": "f10aed0c31923a24629babf817fe904f9adc97ff7927abbd33fa283da326e826"
+        },
+        "v": {
+          "bytes": 4948,
+          "combinational": 311,
+          "depth": 26,
+          "flops": 0,
+          "mapped": "efb2c1a4d170ecfd7129bcce5f591d82a8fc6115823c65e873680b49fff118a0",
+          "sha256": "8b5956d6481f641e0edbd88991ffb0f06d3e743ef9e474383be93d215310314c"
+        }
+      },
+      "lines": {
+        "CountTop.xdl": 7,
+        "stdlib/std/XCount8.xdl": 7,
+        "stdlib/std/XPad64.xdl": 10,
+        "stdlib/std/XPopCount.xdl": 14
+      },
+      "mutation": null,
+      "netmap": "92c95db12739bcaa79aef41018e4782829e82e920f8ca40987d16a17ea612177",
+      "paths": {
+        "CountTop": "CountTop",
+        "CountTop.unit": "std$coding$$XPopCount$W$64",
+        "CountTop.unit.a": "std$coding$$XCount8",
+        "CountTop.unit.b": "std$coding$$XCount8",
+        "CountTop.unit.c": "std$coding$$XCount8",
+        "CountTop.unit.d": "std$coding$$XCount8",
+        "CountTop.unit.e": "std$coding$$XCount8",
+        "CountTop.unit.f": "std$coding$$XCount8",
+        "CountTop.unit.g": "std$coding$$XCount8",
+        "CountTop.unit.h": "std$coding$$XCount8",
+        "CountTop.unit.word": "std$coding$$XPad64$W$64"
+      },
+      "samples": 226,
+      "signature": {
+        "inputs": {
+          "data_in": "uint[64]"
+        },
+        "outputs": {
+          "count": "uint[7]"
+        }
+      },
+      "sources": {
+        "CountTop.xdl": "9670cdcebe7b70b53b044c7f2ec64110769bb7a1b1cfd7dd230bcf84fcf3a1f7",
+        "stdlib/std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+        "stdlib/std/XCount8.xdl": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7",
+        "stdlib/std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+        "stdlib/std/XMux.xdl": "9eb28e64a523a2e19eacdbd91c8cc89d1121997768decbb9b55f5e1a4efcf872",
+        "stdlib/std/XOneHotDecode.xdl": "801790730ff6321b091eb0cfdeb1b3bf5d27bc473f2c7d534b42585aa3b1fc4c",
+        "stdlib/std/XOneHotEncode.xdl": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
+        "stdlib/std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
+        "stdlib/std/XPopCount.xdl": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
+        "stdlib/std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+        "stdlib/std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
+        "stdlib/std/coding.xdl": "be25baeb572e61a322665bc4d03d74f7920c3acd3459cc96435ab35610d3733d"
+      },
+      "state": 0,
+      "vectors": "cc1ea5b688f868a6ae1c52ecc24b31bccab786da8a5ef56254dea69d1229bc10"
+    },
+    "CountTop_W64/plain/duplicate": {
+      "coverage": {
+        "highest": 1,
+        "single": 64,
+        "zero": 1
+      },
+      "drivers": {
+        "count": [
+          7,
+          24
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            7,
+            24
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            7,
+            24
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 41065,
+          "combinational": 259,
+          "depth": 16,
+          "flops": 0,
+          "mapped": "c47576bc26b5cd48e7e781e74806857e0d2a5214d07403ab7032bf7585464e70",
+          "sha256": "b8875e61f2d8fc4e72bd6c130f472d5e9a741bfb1c4f5fce3f8cbec7c56c17f9"
+        },
+        "rtlil": {
+          "bytes": 12709,
+          "combinational": 279,
+          "depth": 27,
+          "flops": 0,
+          "mapped": "bf3c52651b8edfde9dbb33db6bd54012ccb776bae3889695a3c2615dde1ab5db",
+          "sha256": "cfb52e4e26e60c65b141a1ff141d7429fd4a79aba1dfedbdfc70c7fa1c1c9fa7"
+        },
+        "sv": {
+          "bytes": 2864,
+          "combinational": 279,
+          "depth": 27,
+          "flops": 0,
+          "mapped": "679025b6bfc19b8694e7f4965b08689b74563e7cfad2ffeb851f8d75dd5d69bb",
+          "sha256": "03f221dcf8df11c63bc973c6a2964997418df766886f2380ec6eb5d5debc0673"
+        },
+        "v": {
+          "bytes": 4948,
+          "combinational": 279,
+          "depth": 27,
+          "flops": 0,
+          "mapped": "bd93d7798b5d3bc6f894a00153da40efc886e0762c8237e78c330885eeef2a71",
+          "sha256": "87758333c7c4376f28629ce53fd99d0f48d3f033fdf276bb60d271e8341d328a"
+        }
+      },
+      "lines": {
+        "CountTop.xdl": 7,
+        "stdlib/std/XCount8.xdl": 7,
+        "stdlib/std/XPad64.xdl": 10,
+        "stdlib/std/XPopCount.xdl": 14
+      },
+      "mutation": {
+        "first_difference": [
+          99,
+          "after",
+          "count",
+          1,
+          2
+        ],
+        "line": 13,
+        "source": "stdlib/std/XPopCount.xdl"
+      },
+      "netmap": "12435593db31b91095674488f02fc45db0bce079365380670a3b3e3ad98b6aab",
+      "paths": {
+        "CountTop": "CountTop",
+        "CountTop.unit": "std$coding$$XPopCount$W$64",
+        "CountTop.unit.a": "std$coding$$XCount8",
+        "CountTop.unit.b": "std$coding$$XCount8",
+        "CountTop.unit.c": "std$coding$$XCount8",
+        "CountTop.unit.d": "std$coding$$XCount8",
+        "CountTop.unit.e": "std$coding$$XCount8",
+        "CountTop.unit.f": "std$coding$$XCount8",
+        "CountTop.unit.g": "std$coding$$XCount8",
+        "CountTop.unit.h": "std$coding$$XCount8",
+        "CountTop.unit.word": "std$coding$$XPad64$W$64"
+      },
+      "samples": 226,
+      "signature": {
+        "inputs": {
+          "data_in": "uint[64]"
+        },
+        "outputs": {
+          "count": "uint[7]"
+        }
+      },
+      "sources": {
+        "CountTop.xdl": "9670cdcebe7b70b53b044c7f2ec64110769bb7a1b1cfd7dd230bcf84fcf3a1f7",
+        "stdlib/std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+        "stdlib/std/XCount8.xdl": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7",
+        "stdlib/std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+        "stdlib/std/XMux.xdl": "9eb28e64a523a2e19eacdbd91c8cc89d1121997768decbb9b55f5e1a4efcf872",
+        "stdlib/std/XOneHotDecode.xdl": "801790730ff6321b091eb0cfdeb1b3bf5d27bc473f2c7d534b42585aa3b1fc4c",
+        "stdlib/std/XOneHotEncode.xdl": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
+        "stdlib/std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
+        "stdlib/std/XPopCount.xdl": "105d4cd61e028c3d1937225d190a5d5289b4a1fbf945f7703838bfe7f3154f51",
+        "stdlib/std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+        "stdlib/std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
+        "stdlib/std/coding.xdl": "be25baeb572e61a322665bc4d03d74f7920c3acd3459cc96435ab35610d3733d"
+      },
+      "state": 0,
+      "vectors": "cc1ea5b688f868a6ae1c52ecc24b31bccab786da8a5ef56254dea69d1229bc10"
+    },
+    "CountTop_W8/plain/correct": {
+      "coverage": {
+        "highest": 1,
+        "single": 8,
+        "zero": 1
+      },
+      "drivers": {
+        "count": [
+          7,
+          24
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "1de2febe206723641b264c5664f0c19170fe3756576918aa9e78aaba3027a8c4",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "1de2febe206723641b264c5664f0c19170fe3756576918aa9e78aaba3027a8c4",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 41063,
+          "combinational": 42,
+          "depth": 11,
+          "flops": 0,
+          "mapped": "14d7410b2be842a16bcb063dd8d14848d085985c836f0397084b287bc450c345",
+          "sha256": "167ee7423676c57a910ea5116ae58014422bdf85ea48f503429abd4ed5ddf375"
+        },
+        "rtlil": {
+          "bytes": 12707,
+          "combinational": 26,
+          "depth": 11,
+          "flops": 0,
+          "mapped": "d0394bb13570c90834b875850e3f0288ee1af3ad407a3c67606bdc64334d8d88",
+          "sha256": "5048bdb7b48a11b82a6474a16dc0af2befe5dd98c518469fa74356583473d985"
+        },
+        "sv": {
+          "bytes": 2857,
+          "combinational": 26,
+          "depth": 11,
+          "flops": 0,
+          "mapped": "679e0d663199c48bc517b127d6bdeb8cafc73895d47e4430e02a79c395045c54",
+          "sha256": "b0312142dc1ddebd245edd5d3b2b4749d7a5a731b77887f9c0019fa9dd3e5d24"
+        },
+        "v": {
+          "bytes": 4941,
+          "combinational": 26,
+          "depth": 11,
+          "flops": 0,
+          "mapped": "3027ae3dfeaa758c070a16fc22f762287c83a4e63fa6e5953b795e310492a705",
+          "sha256": "57ed8bbf9f87c87abfbfa1356d00a2c73f999cc6c62043e4ac16297c7270fbc1"
+        }
+      },
+      "lines": {
+        "CountTop.xdl": 7,
+        "stdlib/std/XCount8.xdl": 7,
+        "stdlib/std/XPad64.xdl": 10,
+        "stdlib/std/XPopCount.xdl": 14
+      },
+      "mutation": null,
+      "netmap": "a63d1c4a8c44481c668ea3b34b213a7fb05946872a25fb8caaf11c7db1466ed4",
+      "paths": {
+        "CountTop": "CountTop",
+        "CountTop.unit": "std$coding$$XPopCount$W$8",
+        "CountTop.unit.a": "std$coding$$XCount8",
+        "CountTop.unit.b": "std$coding$$XCount8",
+        "CountTop.unit.c": "std$coding$$XCount8",
+        "CountTop.unit.d": "std$coding$$XCount8",
+        "CountTop.unit.e": "std$coding$$XCount8",
+        "CountTop.unit.f": "std$coding$$XCount8",
+        "CountTop.unit.g": "std$coding$$XCount8",
+        "CountTop.unit.h": "std$coding$$XCount8",
+        "CountTop.unit.word": "std$coding$$XPad64$W$8"
+      },
+      "samples": 256,
+      "signature": {
+        "inputs": {
+          "data_in": "uint[8]"
+        },
+        "outputs": {
+          "count": "uint[4]"
+        }
+      },
+      "sources": {
+        "CountTop.xdl": "9670cdcebe7b70b53b044c7f2ec64110769bb7a1b1cfd7dd230bcf84fcf3a1f7",
+        "stdlib/std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+        "stdlib/std/XCount8.xdl": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7",
+        "stdlib/std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+        "stdlib/std/XMux.xdl": "9eb28e64a523a2e19eacdbd91c8cc89d1121997768decbb9b55f5e1a4efcf872",
+        "stdlib/std/XOneHotDecode.xdl": "801790730ff6321b091eb0cfdeb1b3bf5d27bc473f2c7d534b42585aa3b1fc4c",
+        "stdlib/std/XOneHotEncode.xdl": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
+        "stdlib/std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
+        "stdlib/std/XPopCount.xdl": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
+        "stdlib/std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+        "stdlib/std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
+        "stdlib/std/coding.xdl": "be25baeb572e61a322665bc4d03d74f7920c3acd3459cc96435ab35610d3733d"
+      },
+      "state": 0,
+      "vectors": "ed34a1e72d2444aa523250d6b21f5124df8dd1a105627d80d1b8a26649e90d5a"
+    },
+    "CountTop_W8/plain/pair": {
+      "coverage": {
+        "highest": 1,
+        "single": 8,
+        "zero": 1
+      },
+      "drivers": {
+        "count": [
+          7,
+          24
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            7,
+            24
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            7,
+            24
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 41063,
+          "combinational": 32,
+          "depth": 11,
+          "flops": 0,
+          "mapped": "1b8188aea34589fcf59ae077c5c84d74c368c8cfed879d74381135a961ab6740",
+          "sha256": "75b302520f912edd76e7b144a375638cb35cb7fa43bd2289109ff2a78e4ed61f"
+        },
+        "rtlil": {
+          "bytes": 12707,
+          "combinational": 16,
+          "depth": 7,
+          "flops": 0,
+          "mapped": "94d8b9d8aa4b99b165088ca16213455e6c1536da284952f67d18e669c5382260",
+          "sha256": "e55f720236fac5acd4587b31b9d782dabbf1920eaf07980ece30ff61f2cbf000"
+        },
+        "sv": {
+          "bytes": 2857,
+          "combinational": 16,
+          "depth": 7,
+          "flops": 0,
+          "mapped": "9a6880139ade0e671ff9932c5db63d4b472fb2f5024da770709afd2fd84eba8b",
+          "sha256": "7f46a188a1cbb1d4bd67872d597200d50a472180c09fd248b86de07a07d78b1d"
+        },
+        "v": {
+          "bytes": 4941,
+          "combinational": 16,
+          "depth": 7,
+          "flops": 0,
+          "mapped": "9dd2eb1c5bc8e0be6e5ffd3b18733f3c118882672529412adb9567f7fce4d695",
+          "sha256": "eb8862d93bc3fb41fc5bac145404b4501ecd5e95c700b1668a28d480b219e658"
+        }
+      },
+      "lines": {
+        "CountTop.xdl": 7,
+        "stdlib/std/XCount8.xdl": 7,
+        "stdlib/std/XPad64.xdl": 10,
+        "stdlib/std/XPopCount.xdl": 14
+      },
+      "mutation": {
+        "first_difference": [
+          2,
+          "after",
+          "count",
+          1,
+          2
+        ],
+        "line": 7,
+        "source": "stdlib/std/XCount8.xdl"
+      },
+      "netmap": "b94b6ed18ffa67a100554d7d1822c58a01363fed497307b224d31ee043879d9a",
+      "paths": {
+        "CountTop": "CountTop",
+        "CountTop.unit": "std$coding$$XPopCount$W$8",
+        "CountTop.unit.a": "std$coding$$XCount8",
+        "CountTop.unit.b": "std$coding$$XCount8",
+        "CountTop.unit.c": "std$coding$$XCount8",
+        "CountTop.unit.d": "std$coding$$XCount8",
+        "CountTop.unit.e": "std$coding$$XCount8",
+        "CountTop.unit.f": "std$coding$$XCount8",
+        "CountTop.unit.g": "std$coding$$XCount8",
+        "CountTop.unit.h": "std$coding$$XCount8",
+        "CountTop.unit.word": "std$coding$$XPad64$W$8"
+      },
+      "samples": 256,
+      "signature": {
+        "inputs": {
+          "data_in": "uint[8]"
+        },
+        "outputs": {
+          "count": "uint[4]"
+        }
+      },
+      "sources": {
+        "CountTop.xdl": "9670cdcebe7b70b53b044c7f2ec64110769bb7a1b1cfd7dd230bcf84fcf3a1f7",
+        "stdlib/std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+        "stdlib/std/XCount8.xdl": "fa30f3cecc5e3229d27a0a479655002902aa415acd154e93743bf4ea0b5c77d8",
+        "stdlib/std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+        "stdlib/std/XMux.xdl": "9eb28e64a523a2e19eacdbd91c8cc89d1121997768decbb9b55f5e1a4efcf872",
+        "stdlib/std/XOneHotDecode.xdl": "801790730ff6321b091eb0cfdeb1b3bf5d27bc473f2c7d534b42585aa3b1fc4c",
+        "stdlib/std/XOneHotEncode.xdl": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
+        "stdlib/std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
+        "stdlib/std/XPopCount.xdl": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
+        "stdlib/std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+        "stdlib/std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
+        "stdlib/std/coding.xdl": "be25baeb572e61a322665bc4d03d74f7920c3acd3459cc96435ab35610d3733d"
+      },
+      "state": 0,
+      "vectors": "ed34a1e72d2444aa523250d6b21f5124df8dd1a105627d80d1b8a26649e90d5a"
+    },
+    "DelayTop_W13_N3/plain/correct": {
+      "coverage": {
+        "bubbles": 108,
+        "cleared": 2,
+        "held": 56,
+        "received": 194
+      },
+      "drivers": {
+        "data_out": [
+          11,
+          31
+        ],
+        "valid_out": [
+          10,
+          32
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "3ef8c36a319ea46214131b55da3e6123f3ea4fcfc614fa87038df04e83f521fa",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "3ef8c36a319ea46214131b55da3e6123f3ea4fcfc614fa87038df04e83f521fa",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 25383,
+          "combinational": 13,
+          "depth": 1,
+          "flops": 42,
+          "mapped": "53438f95b7f24b8d1742187b245bdd3fe070108f9d65a20c65b81256c9929b2f",
+          "sha256": "989668fb814b3a7bb8beee34954780e009c223be42d675b675b612d5b1bea95e"
+        },
+        "rtlil": {
+          "bytes": 3563,
+          "combinational": 13,
+          "depth": 1,
+          "flops": 42,
+          "mapped": "bf330d0a319ac9cc714798cb058012ffa0f2872a208a92ccccbb38eaa4100402",
+          "sha256": "09b9566fae11c925ca579a1db39464ef9df3ec533976ea5fcf665d0885861070"
+        },
+        "sv": {
+          "bytes": 1550,
+          "combinational": 13,
+          "depth": 1,
+          "flops": 42,
+          "mapped": "316173db8854ee5fbfe4f7f405f0c2d8664218fbd146c5c217b8b8cc7f4306b6",
+          "sha256": "96bbdacacdb3e2ab1fc9c88fe5f7119f3bd31242d9233c239b148f5c247cf3a8"
+        },
+        "v": {
+          "bytes": 1776,
+          "combinational": 13,
+          "depth": 1,
+          "flops": 42,
+          "mapped": "2ea251ed854a08860894b0806f26fb586e4377eee6ca15937ade984db1089bad",
+          "sha256": "775c0a708d455258f6fdd2806f75576ef8ad01ba642ecc56ee42a9878a9e7a0f"
+        }
+      },
+      "lines": {
+        "DelayTop.xdl": 12,
+        "stdlib/std/XDelay.xdl": 16
+      },
+      "mutation": null,
+      "netmap": "23d859d7cf87aa9101e3fb3249ae53d228309f160e1a659536ec7bb8bc94008b",
+      "paths": {
+        "DelayTop": "DelayTop",
+        "DelayTop.unit": "std$queues$$XDelay$W$13$N$3"
+      },
+      "samples": 400,
+      "signature": {
+        "inputs": {
+          "advance": "bit",
+          "clk": "clock",
+          "data_in": "uint[13]",
+          "rst": "bit",
+          "valid_in": "bit"
+        },
+        "outputs": {
+          "data_out": "uint[13]",
+          "valid_out": "bit"
+        }
+      },
+      "sources": {
+        "DelayTop.xdl": "7e38d4fd238fafd6fe6f755833dfc13f769a6fc219719176108ce44b5617accb",
+        "stdlib/std/XDelay.xdl": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6",
+        "stdlib/std/XFork2.xdl": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
+        "stdlib/std/XJoin2.xdl": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
+        "stdlib/std/XSkid.xdl": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+        "stdlib/std/XSyncFifo.xdl": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
+        "stdlib/std/queues.xdl": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716"
+      },
+      "state": 42,
+      "vectors": "c1f0cf148ec62b40a12dd438b868a7ae1b7674d70353de5407d3ee27beabdef6"
+    },
+    "DelayTop_W13_N3/plain/payload": {
+      "coverage": {
+        "bubbles": 108,
+        "cleared": 2,
+        "held": 56,
+        "received": 194
+      },
+      "drivers": {
+        "data_out": [
+          11,
+          31
+        ],
+        "valid_out": [
+          10,
+          32
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            11,
+            31
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            11,
+            31
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 28601,
+          "combinational": 14,
+          "depth": 1,
+          "flops": 42,
+          "mapped": "970a56dfedb032235804472187d4a812b621ce6551ed8bd047e60ce452a0d626",
+          "sha256": "4a61af296d31384838cd3e25eca60d2fc734569302972842281fb07a7dd7b5de"
+        },
+        "rtlil": {
+          "bytes": 3927,
+          "combinational": 14,
+          "depth": 1,
+          "flops": 42,
+          "mapped": "101901b77abda89d40bde6c85663c5b06398c35cf560f1329887d89c028d7d47",
+          "sha256": "a2083a0f011437db39dbb4a503da5e9dd36490a3ffcafe7148b68c3508df5175"
+        },
+        "sv": {
+          "bytes": 1563,
+          "combinational": 14,
+          "depth": 1,
+          "flops": 42,
+          "mapped": "ba8cd9b717cfebf5d420376a949762b94ac831af0358e58f2dca51880e0cc778",
+          "sha256": "f38a94562fb26e30b5db8c06810600bd7e315bd814ca0fe63166a26facbebd89"
+        },
+        "v": {
+          "bytes": 1786,
+          "combinational": 14,
+          "depth": 1,
+          "flops": 42,
+          "mapped": "ca13962f8a37eb06b05728d48ab7ee9557b2ce944a2768b605d0e051fb1d7a07",
+          "sha256": "bfa629bc6fa514894d24d561c43077e96ccb408af8d3131b7d7f6b1b95eb0623"
+        }
+      },
+      "lines": {
+        "DelayTop.xdl": 12,
+        "stdlib/std/XDelay.xdl": 16
+      },
+      "mutation": {
+        "first_difference": [
+          5,
+          "after",
+          "data_out",
+          1,
+          0
+        ],
+        "line": 12,
+        "source": "stdlib/std/XDelay.xdl"
+      },
+      "netmap": "c7bb761482efc86815d9e115ce21da6aa01a0276b949d2081028b7de0403e011",
+      "paths": {
+        "DelayTop": "DelayTop",
+        "DelayTop.unit": "std$queues$$XDelay$W$13$N$3"
+      },
+      "samples": 400,
+      "signature": {
+        "inputs": {
+          "advance": "bit",
+          "clk": "clock",
+          "data_in": "uint[13]",
+          "rst": "bit",
+          "valid_in": "bit"
+        },
+        "outputs": {
+          "data_out": "uint[13]",
+          "valid_out": "bit"
+        }
+      },
+      "sources": {
+        "DelayTop.xdl": "7e38d4fd238fafd6fe6f755833dfc13f769a6fc219719176108ce44b5617accb",
+        "stdlib/std/XDelay.xdl": "8c7939aee4c14b3c592ed25603ebbce6de721b5e90e587104100be168ffa72cb",
+        "stdlib/std/XFork2.xdl": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
+        "stdlib/std/XJoin2.xdl": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
+        "stdlib/std/XSkid.xdl": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+        "stdlib/std/XSyncFifo.xdl": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
+        "stdlib/std/queues.xdl": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716"
+      },
+      "state": 42,
+      "vectors": "c1f0cf148ec62b40a12dd438b868a7ae1b7674d70353de5407d3ee27beabdef6"
+    },
+    "DelayTop_W1_N1/plain/correct": {
+      "coverage": {
+        "bubbles": 108,
+        "cleared": 3,
+        "held": 64,
+        "received": 194
+      },
+      "drivers": {
+        "data_out": [
+          11,
+          31
+        ],
+        "valid_out": [
+          10,
+          32
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "f84ab15264bf2dbda8aa6f1d80043d0dc5414cfab4543986645d5834aa3be957",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "f84ab15264bf2dbda8aa6f1d80043d0dc5414cfab4543986645d5834aa3be957",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 4001,
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2,
+          "mapped": "cbf1577ee5b2bb0efbc3a47e1524ab37e2f84127d40a9129cef677942b3f130b",
+          "sha256": "d00d35b9ad7152573c1e90d96303cf3da9f999ad35f28bcad016aac6b03ea99f"
+        },
+        "rtlil": {
+          "bytes": 3485,
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2,
+          "mapped": "e783dbf1752a646c5bf8232bfeb62bd097efed15027283f953c69b844d2c79ab",
+          "sha256": "10adb78f6c772aa0ce386aeff14f0934fc5f55175242bce8f6b4fbbe27f5d3b5"
+        },
+        "sv": {
+          "bytes": 1505,
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2,
+          "mapped": "e783dbf1752a646c5bf8232bfeb62bd097efed15027283f953c69b844d2c79ab",
+          "sha256": "d3ea977d9744e9a67d599bb65adf0c5d5a3453cce580a73d371f7d59da58d3a2"
+        },
+        "v": {
+          "bytes": 1725,
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2,
+          "mapped": "01e573ea00aab1a1eb8ca375cadef24acb50298cd1e8bee9867957d9f97a6a1d",
+          "sha256": "d3f9331669f1a206412825ecb13bff358dbf9078f47a432ea5d3d367e65ce08a"
+        }
+      },
+      "lines": {
+        "DelayTop.xdl": 12,
+        "stdlib/std/XDelay.xdl": 16
+      },
+      "mutation": null,
+      "netmap": "7c49fbb14cc5bbb64afedd60a9abb3739c318a825b0c3a7b02ca5ad24185df30",
+      "paths": {
+        "DelayTop": "DelayTop",
+        "DelayTop.unit": "std$queues$$XDelay$W$1$N$1"
+      },
+      "samples": 400,
+      "signature": {
+        "inputs": {
+          "advance": "bit",
+          "clk": "clock",
+          "data_in": "uint[1]",
+          "rst": "bit",
+          "valid_in": "bit"
+        },
+        "outputs": {
+          "data_out": "uint[1]",
+          "valid_out": "bit"
+        }
+      },
+      "sources": {
+        "DelayTop.xdl": "7e38d4fd238fafd6fe6f755833dfc13f769a6fc219719176108ce44b5617accb",
+        "stdlib/std/XDelay.xdl": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6",
+        "stdlib/std/XFork2.xdl": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
+        "stdlib/std/XJoin2.xdl": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
+        "stdlib/std/XSkid.xdl": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+        "stdlib/std/XSyncFifo.xdl": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
+        "stdlib/std/queues.xdl": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716"
+      },
+      "state": 2,
+      "vectors": "caeaa787e94f3f0ce9a0f7154e027d44d0c08c587aea2f3c082c8cdc0437356c"
+    },
+    "DelayTop_W1_N1/plain/pause": {
+      "coverage": {
+        "bubbles": 108,
+        "cleared": 3,
+        "held": 64,
+        "received": 194
+      },
+      "drivers": {
+        "data_out": [
+          11,
+          31
+        ],
+        "valid_out": [
+          10,
+          32
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            11,
+            31
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            11,
+            31
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 3991,
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2,
+          "mapped": "ee373c54b40197a0712914b533c3e700a9336e8d893a902b7c2595edf0fab7a4",
+          "sha256": "971419250e9af550a7021c3f28b00b90ee7b66dd0e477cce24d9cf1f83d135b0"
+        },
+        "rtlil": {
+          "bytes": 3480,
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2,
+          "mapped": "d8b0e2503f610ec82c60c7f46705b3b8a3a3b6323eca000680ff31d7321acb4f",
+          "sha256": "9bc484d49d315fceab3bce19735b55f0c07d6549bf369a18e50126f405c4c5d7"
+        },
+        "sv": {
+          "bytes": 1502,
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2,
+          "mapped": "d8b0e2503f610ec82c60c7f46705b3b8a3a3b6323eca000680ff31d7321acb4f",
+          "sha256": "4217fef21f1000ae25815b9776840e87d34bd6f70f5c425de2c9c77d3baf54ed"
+        },
+        "v": {
+          "bytes": 1722,
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2,
+          "mapped": "f0568d06c91be81db4495ef73cf23120f27cd453b95c49c0d317e871f8154654",
+          "sha256": "7e2dec36b658c6f240938e50d2419c425a6928d1362c0c1cb58bc8d1aed9d87b"
+        }
+      },
+      "lines": {
+        "DelayTop.xdl": 12,
+        "stdlib/std/XDelay.xdl": 16
+      },
+      "mutation": {
+        "first_difference": [
+          3,
+          "after",
+          "data_out",
+          1,
+          0
+        ],
+        "line": 14,
+        "source": "stdlib/std/XDelay.xdl"
+      },
+      "netmap": "7f006cc37526271be97be6bd87dc182fc35a154448b6f6d6f21962e3ebf40075",
+      "paths": {
+        "DelayTop": "DelayTop",
+        "DelayTop.unit": "std$queues$$XDelay$W$1$N$1"
+      },
+      "samples": 400,
+      "signature": {
+        "inputs": {
+          "advance": "bit",
+          "clk": "clock",
+          "data_in": "uint[1]",
+          "rst": "bit",
+          "valid_in": "bit"
+        },
+        "outputs": {
+          "data_out": "uint[1]",
+          "valid_out": "bit"
+        }
+      },
+      "sources": {
+        "DelayTop.xdl": "7e38d4fd238fafd6fe6f755833dfc13f769a6fc219719176108ce44b5617accb",
+        "stdlib/std/XDelay.xdl": "c44d7a430b93f1812e73cff66624784043a3564c7375f36abe5d74bcbec97c74",
+        "stdlib/std/XFork2.xdl": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
+        "stdlib/std/XJoin2.xdl": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
+        "stdlib/std/XSkid.xdl": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+        "stdlib/std/XSyncFifo.xdl": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
+        "stdlib/std/queues.xdl": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716"
+      },
+      "state": 2,
+      "vectors": "caeaa787e94f3f0ce9a0f7154e027d44d0c08c587aea2f3c082c8cdc0437356c"
+    },
+    "DelayTop_W8_N2/plain/correct": {
+      "coverage": {
+        "bubbles": 108,
+        "cleared": 2,
+        "held": 66,
+        "received": 194
+      },
+      "drivers": {
+        "data_out": [
+          11,
+          31
+        ],
+        "valid_out": [
+          10,
+          32
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "e1e49c39263016877f47152b569fef976632ac0fcc46571c2477ea4af47f3414",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "e1e49c39263016877f47152b569fef976632ac0fcc46571c2477ea4af47f3414",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 13096,
+          "combinational": 8,
+          "depth": 1,
+          "flops": 18,
+          "mapped": "bb8384f17403a1daa4304daf8378a8e4c6adb7a1955c1d537783ed1cbc170d8b",
+          "sha256": "717a8e0fe9f40ac7c13b8cd089245ebbf25c9a0530ee1fde69b5e1675e07b650"
+        },
+        "rtlil": {
+          "bytes": 3521,
+          "combinational": 8,
+          "depth": 1,
+          "flops": 18,
+          "mapped": "c6b6c63b237502388a13b67325e2115e803970b047b4624e46e38c378e0c4dbd",
+          "sha256": "a5c88de02a858c3293a4896647de6f25b6e51da1ed824a7394e28ccfee71deed"
+        },
+        "sv": {
+          "bytes": 1540,
+          "combinational": 8,
+          "depth": 1,
+          "flops": 18,
+          "mapped": "3955d598f34603af2801297f37a8bf35f66a30bbb2519c6ae0aa65afc4af246e",
+          "sha256": "85d49dda104f8f9c65701649b2689274fb5bfe7011ef02fa032218547c4ae7b4"
+        },
+        "v": {
+          "bytes": 1766,
+          "combinational": 8,
+          "depth": 1,
+          "flops": 18,
+          "mapped": "25610bc4cc8f7e1853a7bd18de5d05331e33562c25e3b8e377003e5a5df7ad2e",
+          "sha256": "2d82ee718116fd4fe563234bdbd64dc38564f50480c0d88a6a1b6b5bb06356c3"
+        }
+      },
+      "lines": {
+        "DelayTop.xdl": 12,
+        "stdlib/std/XDelay.xdl": 16
+      },
+      "mutation": null,
+      "netmap": "82ddb55f9bdf56b4895f21019e3e1ffe2d30aecbf65e9e2a61bef096d9047605",
+      "paths": {
+        "DelayTop": "DelayTop",
+        "DelayTop.unit": "std$queues$$XDelay$W$8$N$2"
+      },
+      "samples": 400,
+      "signature": {
+        "inputs": {
+          "advance": "bit",
+          "clk": "clock",
+          "data_in": "uint[8]",
+          "rst": "bit",
+          "valid_in": "bit"
+        },
+        "outputs": {
+          "data_out": "uint[8]",
+          "valid_out": "bit"
+        }
+      },
+      "sources": {
+        "DelayTop.xdl": "7e38d4fd238fafd6fe6f755833dfc13f769a6fc219719176108ce44b5617accb",
+        "stdlib/std/XDelay.xdl": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6",
+        "stdlib/std/XFork2.xdl": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
+        "stdlib/std/XJoin2.xdl": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
+        "stdlib/std/XSkid.xdl": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+        "stdlib/std/XSyncFifo.xdl": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
+        "stdlib/std/queues.xdl": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716"
+      },
+      "state": 18,
+      "vectors": "dc0a01b90732f35b00e1df3012f759171080d3fcb43098a57df0335a5e79607b"
+    },
+    "PatchRange_N1/plain/correct": {
+      "coverage": {
+        "accepted": 156,
+        "blocked": 68,
+        "bubbles": 41,
+        "cancelled": 3,
+        "categories": [
+          156,
+          0,
+          0
+        ],
+        "delivered": 153,
+        "replaced": 131,
+        "requests": 156
+      },
+      "drivers": {
+        "dst_data": [
+          22,
+          35
+        ],
+        "dst_status": [
+          23,
+          37
+        ],
+        "dst_valid": [
+          21,
+          27
+        ],
+        "src_ready": [
+          20,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "18a7509f279de47ba0eeecc90b0f3c4cf2927fca3348aea8b64b11034578f008",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "18a7509f279de47ba0eeecc90b0f3c4cf2927fca3348aea8b64b11034578f008",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 33288,
+          "combinational": 61,
+          "depth": 16,
+          "flops": 11,
+          "mapped": "2e3a1f0a9c63af80d85cd2aba5a28b4776c4577050aad284167977050bec5d88",
+          "ready_depth": 1,
+          "sha256": "fd9aeffc5c8800460efd72de907137a39288f2af395c0ed8aef04e145fdd4e74"
+        },
+        "rtlil": {
+          "bytes": 7132,
+          "combinational": 61,
+          "depth": 13,
+          "flops": 11,
+          "mapped": "31c6cb3fdde2c2101157bb9952b4cdc7cf797fd95a70ff60934a4fd812f0b2d8",
+          "ready_depth": 1,
+          "sha256": "c45af6f7c87f9df9d86760cf8929f11e8637405f58146a0f1e52eaf3c5d3a9f8"
+        },
+        "sv": {
+          "bytes": 1622,
+          "combinational": 61,
+          "depth": 13,
+          "flops": 11,
+          "mapped": "835a573e3d0dcdc9ee44d1e1ab0a2b62ef81edc21e068719f7a9676d57a4853b",
+          "ready_depth": 1,
+          "sha256": "55c47f9f02d421b1f8ae7ca870578e1dc4a5bab488de434071214e8de75eb82d"
+        },
+        "v": {
+          "bytes": 2060,
+          "combinational": 61,
+          "depth": 13,
+          "flops": 11,
+          "mapped": "7affa63e5cc529491628dbba8de66be5d1b90a7aa3a8696d4dd4751535f42a87",
+          "ready_depth": 1,
+          "sha256": "4aa4dbfd967f91fff2ebd68f2477a4f871cc5ce985babf700bbb4076c558fc5e"
+        }
+      },
+      "lines": {
+        "PatchRange.xdl": 25
+      },
+      "mutation": null,
+      "netmap": "fedcef4152551cf4a892e331e711a52084cd1fe7bf77257d5fde4c2416755d0f",
+      "paths": {
+        "PatchRange": "PatchRange"
+      },
+      "samples": 269,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[8]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "PatchRange.xdl": "da2b630b17bf10866d9563e17015d48abf05a9ee2a294df70a019c54f02329cf"
+      },
+      "state": 19,
+      "vectors": "03123e59bc87ddc9b8cccd9891ed806eeb7cc2d70d3797a8365aa8afa484caf7"
+    },
+    "PatchRange_N3/plain/correct": {
+      "coverage": {
+        "accepted": 156,
+        "blocked": 58,
+        "bubbles": 32,
+        "cancelled": 3,
+        "categories": [
+          26,
+          21,
+          109
+        ],
+        "delivered": 153,
+        "replaced": 135,
+        "requests": 156
+      },
+      "drivers": {
+        "dst_data": [
+          28,
+          35
+        ],
+        "dst_status": [
+          29,
+          37
+        ],
+        "dst_valid": [
+          27,
+          27
+        ],
+        "src_ready": [
+          26,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "86ea6c8e7ad0936a0d0a5384235a2eff19b4a14a2382bcf92b9d0423e4790e3e",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "86ea6c8e7ad0936a0d0a5384235a2eff19b4a14a2382bcf92b9d0423e4790e3e",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 64211,
+          "combinational": 178,
+          "depth": 28,
+          "flops": 19,
+          "mapped": "96954c2aa93e629a30d85a6fba99fdbb0c714abd2731a08c5e5cfc72aa7e93e9",
+          "ready_depth": 1,
+          "sha256": "8336e00769f3965701a1618757425eccfded4f2ca48ca5690c16ad0b799593c1"
+        },
+        "rtlil": {
+          "bytes": 10276,
+          "combinational": 250,
+          "depth": 39,
+          "flops": 19,
+          "mapped": "236a6ce25c67c1c877faef9a87cce4f724ddac74cfc62a220d9df21801ac3d80",
+          "ready_depth": 1,
+          "sha256": "9dc83cb7984a67925f5b2fb311500d6fef9c0b315b75848faa69b2697c4f6fbc"
+        },
+        "sv": {
+          "bytes": 2010,
+          "combinational": 250,
+          "depth": 39,
+          "flops": 19,
+          "mapped": "9f466c0e0be1b8479b8dff338a4796a27c6b9f9d79578ff35532d6599234bca3",
+          "ready_depth": 1,
+          "sha256": "05f927e87cd18892892c0218efe5eddba1354af86236b5436c8f01ddac9e25b6"
+        },
+        "v": {
+          "bytes": 2746,
+          "combinational": 250,
+          "depth": 39,
+          "flops": 19,
+          "mapped": "0c6c9644ebd88a50ef508aa638f9cf3a4e93713e62e397742c843d0f11ddf105",
+          "ready_depth": 1,
+          "sha256": "00c8658bb4ae156d48698311aaea8d7c63daa5dc071f9ba6d3b4f19d0b3c4648"
+        }
+      },
+      "lines": {
+        "PatchRange.xdl": 31
+      },
+      "mutation": null,
+      "netmap": "474d5166209d6f49a98cd77cf683e2785da4d05e594409ad98f0793b1a350be7",
+      "paths": {
+        "PatchRange": "PatchRange"
+      },
+      "samples": 250,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[24]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "PatchRange.xdl": "c1e650dd60ca5d3f567eb3e1fcb73cbb014197df730b309ac3c67222be353869"
+      },
+      "state": 19,
+      "vectors": "bd658491dfd9652a473770b2b2e66358b6df9b0474ab097d0bc60095a1642ddc"
+    },
+    "PatchRange_N9/plain/correct": {
+      "coverage": {
+        "accepted": 156,
+        "blocked": 76,
+        "bubbles": 36,
+        "cancelled": 2,
+        "categories": [
+          26,
+          16,
+          114
+        ],
+        "delivered": 154,
+        "replaced": 134,
+        "requests": 156
+      },
+      "drivers": {
+        "dst_data": [
+          46,
+          35
+        ],
+        "dst_status": [
+          47,
+          37
+        ],
+        "dst_valid": [
+          45,
+          27
+        ],
+        "src_ready": [
+          44,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "154fb3db56cec72daa48e4f9a73a7c8aee12105bf337e6b8c0b2bd8051e8acf4",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 157111,
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "mapped": "53aa75cd018d7983f3990aa63c3a7861e7c30a75882c0a107386ce75fd1494f6",
+          "ready_depth": 1,
+          "sha256": "7d66e31594f6a1873d0e324ff44dfdcfa5b326a663808224757467f7ab4dec16"
+        },
+        "rtlil": {
+          "bytes": 19759,
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "mapped": "b5fa29ee517ea34b9691e7e302c153aa9b18b3934e047a8e66a8339daae5029e",
+          "ready_depth": 1,
+          "sha256": "89b7a36ca3cf09f401f296d8892e9bae8ce4733cc4933541fc4f5c09bd274e60"
+        },
+        "sv": {
+          "bytes": 3174,
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "mapped": "3208f0ad0ed3d5c8770fcf7dbf17c3df5b4947d8de7dc0e90bb62dc16aa6f990",
+          "ready_depth": 1,
+          "sha256": "4ad841ed2fde877b18119b28f0e3fa51af3cf26cf041cdfe30df6219d0f13fea"
+        },
+        "v": {
+          "bytes": 4804,
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "mapped": "1404cef811b1e9c2c3a2bdc5bae514a20a98095db028e7bec51474c418b4f4d2",
+          "ready_depth": 1,
+          "sha256": "ee5c0e866039d68d099879da1e8dfc42e3049ba26fd05ddd9068e95262ded1ab"
+        }
+      },
+      "lines": {
+        "PatchRange.xdl": 49
+      },
+      "mutation": null,
+      "netmap": "cf92fa3e03f5f3b72af4a056cc9a1ef1be42cd7ce69e59985adb579521c93c0f",
+      "paths": {
+        "PatchRange": "PatchRange"
+      },
+      "samples": 272,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[72]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "PatchRange.xdl": "9be003622cdb6a137ce9402e4bef7d64d31842cd73ebf383f85695a53b5ba171"
+      },
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/plain/layout": {
+      "coverage": {
+        "accepted": 156,
+        "blocked": 76,
+        "bubbles": 36,
+        "cancelled": 2,
+        "categories": [
+          26,
+          16,
+          114
+        ],
+        "delivered": 154,
+        "replaced": 134,
+        "requests": 156
+      },
+      "drivers": {
+        "dst_data": [
+          46,
+          35
+        ],
+        "dst_status": [
+          47,
+          37
+        ],
+        "dst_valid": [
+          45,
+          27
+        ],
+        "src_ready": [
+          44,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            46,
+            35
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            46,
+            35
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 157111,
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "mapped": "c7c4084a06e9dbeb59248f87e778adc0f3ee57088a4cd4cbb3a338446977f13e",
+          "ready_depth": 1,
+          "sha256": "7e96ab8d215bedc078ef64df7baa75235c0c97f36866fd7e632cbb5912022afc"
+        },
+        "rtlil": {
+          "bytes": 19759,
+          "combinational": 844,
+          "depth": 106,
+          "flops": 19,
+          "mapped": "8b0f2e7481f63881f3989a6daec00a8ac0a506288b982708fb68852afb83fe8c",
+          "ready_depth": 1,
+          "sha256": "8d86a7159b3b2486376fc25b6d79735c3290f523c3f7f0bc2ceb87ec44a2f599"
+        },
+        "sv": {
+          "bytes": 3174,
+          "combinational": 844,
+          "depth": 106,
+          "flops": 19,
+          "mapped": "7783a8ca9b263a77dddb6622fa308ba333f02c722ffda6a5c21b45b0f1d50aa4",
+          "ready_depth": 1,
+          "sha256": "4259cd0c4f6d114f5c41682a25e0810a40fee1e0fd59f191fe63e6561f8ff8ce"
+        },
+        "v": {
+          "bytes": 4804,
+          "combinational": 844,
+          "depth": 106,
+          "flops": 19,
+          "mapped": "45f4066e399f3f9806f45a406267264ae0023649958f0b2e8884d1ad512bdb2e",
+          "ready_depth": 1,
+          "sha256": "8d03297c290aa4f67d132ff400460e58e1eab2117229029ee1a3a2835370fcfa"
+        }
+      },
+      "lines": {
+        "PatchRange.xdl": 49
+      },
+      "mutation": {
+        "first_difference": [
+          2,
+          "after",
+          "dst_data",
+          255,
+          65280
+        ],
+        "line": 38,
+        "source": "PatchRange.xdl"
+      },
+      "netmap": "463a8096acc9d97cb3920c93d8bb7ba8c30b96773f8de8c94eddb88adbdde82a",
+      "paths": {
+        "PatchRange": "PatchRange"
+      },
+      "samples": 272,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[72]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "PatchRange.xdl": "871b4cf70fb1291c2e3232265998ead6fdbae08d22b54f821769b624e88e75db"
+      },
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/plain/stall": {
+      "coverage": {
+        "accepted": 156,
+        "blocked": 76,
+        "bubbles": 36,
+        "cancelled": 2,
+        "categories": [
+          26,
+          16,
+          114
+        ],
+        "delivered": 154,
+        "replaced": 134,
+        "requests": 156
+      },
+      "drivers": {
+        "dst_data": [
+          46,
+          35
+        ],
+        "dst_status": [
+          47,
+          37
+        ],
+        "dst_valid": [
+          45,
+          27
+        ],
+        "src_ready": [
+          44,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            47,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            47,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 156788,
+          "combinational": 550,
+          "depth": 64,
+          "flops": 19,
+          "mapped": "e622339b0c37472435106a472953cafed57433cc16a744ef9ebd4eb8af6de5af",
+          "ready_depth": 1,
+          "sha256": "bd07e6eb692d9f3babe03dc43d8206a387d26d02009a93f48fc57ff7a257fcd2"
+        },
+        "rtlil": {
+          "bytes": 19416,
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "mapped": "08ac1c089212c0604a856af097efa78b60d99814c605cfa68436c702c2630254",
+          "ready_depth": 1,
+          "sha256": "b987d157f59df01d943d6cbfbeedc399694018ae21bc84419d15199b1da56de2"
+        },
+        "sv": {
+          "bytes": 3164,
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "mapped": "ce6444b9bc64458255a4f467803840d6c78acc6a254455e28f5671bcc1b89c19",
+          "ready_depth": 1,
+          "sha256": "82aa30ebf1f190c22d6412bed26bcf616d1d59f31f031cb43ccb2fc14806b2d3"
+        },
+        "v": {
+          "bytes": 4794,
+          "combinational": 844,
+          "depth": 105,
+          "flops": 19,
+          "mapped": "b9c542e5df2fd3d133f0f16151340113b50fe28638df2a13ca5aaf9e15c3efb0",
+          "ready_depth": 1,
+          "sha256": "565eb71f7e6c1766bb03dbb02f66973f81f3fe2fb1ce2103491396d50b730d3b"
+        }
+      },
+      "lines": {
+        "PatchRange.xdl": 49
+      },
+      "mutation": {
+        "first_difference": [
+          3,
+          "after",
+          "dst_status",
+          2,
+          1
+        ],
+        "line": 43,
+        "source": "PatchRange.xdl"
+      },
+      "netmap": "f4d91b6b9cca191454020ee994bb0d6f33975c60d13a969ab4ff1be73c36786e",
+      "paths": {
+        "PatchRange": "PatchRange"
+      },
+      "samples": 272,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[72]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "PatchRange.xdl": "a9463f3eccf630a74e9f532d6c0f3f9d6a172b7ad02e2470b8d8ec43ce2c1b83"
+      },
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    },
+    "PatchRange_N9/plain/threshold": {
+      "coverage": {
+        "accepted": 156,
+        "blocked": 76,
+        "bubbles": 36,
+        "cancelled": 2,
+        "categories": [
+          26,
+          16,
+          114
+        ],
+        "delivered": 154,
+        "replaced": 134,
+        "requests": 156
+      },
+      "drivers": {
+        "dst_data": [
+          46,
+          35
+        ],
+        "dst_status": [
+          47,
+          37
+        ],
+        "dst_valid": [
+          45,
+          27
+        ],
+        "src_ready": [
+          44,
+          27
+        ]
+      },
+      "engines": {
+        "interpreter": {
+          "driver": [
+            47,
+            37
+          ],
+          "status": "detected"
+        },
+        "orc": {
+          "driver": [
+            47,
+            37
+          ],
+          "status": "detected"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 157364,
+          "combinational": 555,
+          "depth": 64,
+          "flops": 19,
+          "mapped": "d0a9d70954c686f5f18c5f10dd82acde09c9b3e400b8dc8ba5f9c9c3efe66c8f",
+          "ready_depth": 1,
+          "sha256": "3682c50b946fff4b37965334a55e7b62594ed45af19e612d5b2749c0d2d40703"
+        },
+        "rtlil": {
+          "bytes": 19759,
+          "combinational": 857,
+          "depth": 107,
+          "flops": 19,
+          "mapped": "3fea99dc73f2fb3076d8f18a23a922c15eba55c7d00afe3eeaf1c90164513bb0",
+          "ready_depth": 1,
+          "sha256": "0a1bab19588af67737a2f99c4b2c7c12a4b403265f58b165b380fa89214a5c94"
+        },
+        "sv": {
+          "bytes": 3175,
+          "combinational": 857,
+          "depth": 107,
+          "flops": 19,
+          "mapped": "70be9b4318b884d2cc1f876abaaeaad0ee9926fcaf2af428c4b8e6927dee1079",
+          "ready_depth": 1,
+          "sha256": "f31699ad28b46babfa8319a69d70027c6b18b776550dd90fc51db200859f10b0"
+        },
+        "v": {
+          "bytes": 4805,
+          "combinational": 857,
+          "depth": 107,
+          "flops": 19,
+          "mapped": "5b133dcc34ee9bac41eb810a08c75d4b6b08971f7da81923906ff23488dd1372",
+          "ready_depth": 1,
+          "sha256": "d42bd1e6b9419db64393f87d9d749d57678926f1b6a38b49cc3f280ebd4403df"
+        }
+      },
+      "lines": {
+        "PatchRange.xdl": 49
+      },
+      "mutation": {
+        "first_difference": [
+          6,
+          "after",
+          "dst_status",
+          2,
+          1
+        ],
+        "line": 40,
+        "source": "PatchRange.xdl"
+      },
+      "netmap": "8708f3d03b19d8d17f66746888be8c10d07a79c51a22dd4dfdeddbae48ac4c6c",
+      "paths": {
+        "PatchRange": "PatchRange"
+      },
+      "samples": 272,
+      "signature": {
+        "inputs": {
+          "clk": "clock",
+          "dst_ready": "bit",
+          "rst": "bit",
+          "src_data": "uint[72]",
+          "src_valid": "bit"
+        },
+        "outputs": {
+          "dst_data": "uint[16]",
+          "dst_status": "uint[2]",
+          "dst_valid": "bit",
+          "src_ready": "bit"
+        }
+      },
+      "sources": {
+        "PatchRange.xdl": "fb51acda4d1ec6365cb3588cfc5c3db052d6b4507af40771c00480c46ecf06c8"
+      },
+      "state": 19,
+      "vectors": "9a7dc684aba1bc072df157b24da2e1c3991abebbb162ae381e36d32410e17fa7"
+    }
+  },
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
