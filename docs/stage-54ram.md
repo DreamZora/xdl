@@ -37,7 +37,7 @@ tools=(python3 -m xdl_tools extensions --extension extensions/ice40/io \
 
 ## 重放与验收
 
-在[52R 的重建步骤](../experiments/stage52ram/README.md#从仓库根复现)之后，复用同一个 `$p`、三份已构建编译器以及 `rebuild`、`check` 目录。52R 比对历史归档时单列编译器摘要差异，当前复测使用的默认、SV 转发与字级转发程序分别为 `9078f48c`、`87039a38`、`2d3f5c5e` 开头。各步均需新输出目录。模型为原始 `cells_sim.v`。
+在[52R 的重建步骤](../experiments/stage52ram/README.md#从仓库根复现)之后，复用同一个 `$p`、三份已构建编译器以及 `rebuild`、`check` 目录。52R 比对历史归档时单列编译器摘要差异，54d 首次复测使用的默认、SV 转发与字级转发程序分别为 `9078f48c`、`87039a38`、`2d3f5c5e` 开头。[54f](stage-54.md#合并复测)用 `d5135836`、`a8341516`、`8ea5633b` 重建 39b 并完整复跑，扩展报告逐字节一致。各步均需新输出目录。模型为原始 `cells_sim.v`。
 
 ```bash
 model="${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
