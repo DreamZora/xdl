@@ -44,11 +44,13 @@ def prove(work, exe):
     return {k: digest(work/f"{k}.il") for k in ("rtlil", "gates")}
 
 
-def route(work, prefix, seed, temp):
+def route(work, prefix, seed, temp, *, fixed=False):
     placer = [] if temp is None else ["--placer", "sa", "--starttemp", str(temp)]
     cmd = [*prefix, "nextpnr-ice40", "--up5k", "--package", "sg48", "--seed", str(seed),
            "--freq", "50", "--json", "net.json", "--asc", "test.asc", "--report", "report.json",
            "--detailed-timing-report", "--write", "routed.json", *placer]
+    if fixed:
+        cmd.extend(["--pre-place", "place.py"])
     for f in ("test.asc", "report.json", "routed.json"):
         (work/f).unlink(missing_ok=True)
     p = subprocess.run(cmd, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=60)
@@ -73,7 +75,7 @@ def locations(key):
     return result
 
 
-def trial(work, key, exe, model, share):
+def synth(work, key, exe):
     name, mode, kind = key.split("/")
     shutil.copyfile(SOURCES[name], work/"Product.xdl")
     cmd = [exe, "Product.xdl", "-P", f"MODE={mode}"]
@@ -98,7 +100,12 @@ def trial(work, key, exe, model, share):
         if c["type"] == "SB_DFFSR":
             require(c["connections"]["C"] == net["ports"]["clk"]["bits"] and
                     c["connections"]["R"] == net["ports"]["rst"]["bits"], "clock or reset mismatch")
-    vectors = mapped(work, model, int(mode))
+    return cells, proofs
+
+
+def trial(work, key, exe, model, share):
+    cells, proofs = synth(work, key, exe)
+    vectors = mapped(work, model, int(key.split("/")[1]))
     prefix = []
     if "XDL_ICE_ROOT" in os.environ:
         prefix = ["bwrap", "--ro-bind", "/", "/", "--bind", work, work, "--ro-bind", share, "/usr/share"]
