@@ -8,3 +8,34 @@
 - 要求打断启动、停止任意一侧时钟、填满、上下游分别阻塞、两个有效沿同时出现和同时成交。至少一次满队列复位取消、一次两钟停住期间复位。至少分别越过编号、标记计数和总和的回绕点。必须区分 95、96、97、159、160、161。最后彻底排空，核对接受数等于交付数加复位取消数。
 - 每轮核对全部事件、可见引脚、交易顺序和无效载荷的零值。封存解释器激励和独立于 XDL 的 Icarus 测试台生成器，后续实现者交付后才分别运行解释、两种 RTL 与适用的网表。控制变化先稳定，复位先于时钟一个调度步骤，两个时钟一次更新，沿后取样。保留隐式多钟仿真的拒绝，复位电气行为、亚稳性和物理时序不在本题范围内。
 - 须检出同宽编号与幅度位错误、越限阈值取错、阻塞时重复计数、漏复位和末尾截断。修改后还要检出门限回差错误与旧求和规则。离线可先对期望轨迹注错。实际工程另在初版、修改版中各注入至少两个可运行的源级故障，复测恢复并核对首差。分开报告首稿、修复、独立修改、行为、映射和代价。
+
+## 离线复核
+
+```sh
+python3 -m unittest discover -s experiments/stage82capture -t .
+work="$(mktemp -d)"
+python3 -m experiments.stage82capture --out "$work"
+```
+
+[封存清单](seal.json)固定两份题面、测试台、引脚、两组预期、独立统计和故障首差。复测入口拒绝非空目录及任一摘要变化。单次共 2,544 个明确电平事件，196 次接收，复位取消 4 项，交付 192 项，同时收发 65 次。首轮和修改版的标记计数分别回绕 4、3 次，累计值回绕 7、2 次。两轮事件相同。故障证据来自独立参考故障或期望轨迹注错，不计作实现验收。
+
+## 完成封存后的实际验收
+
+只在保留原始作答后使用以下入口。将 `src` 设为作答目录的绝对路径，`xdl` 设为指定的绝对程序路径，`mode` 取 `initial` 或 `modified`。两个版本分开重建。以下命令需先按上节生成对应 `work`，从仓库根运行。必须核对完整解释器事件、终行和返回码，并分别保存每轮原始命令、错误、摘要与成本。RTL 重放从 `pins.txt` 读取引脚，用 `cmp` 核对事件号和全部输出，包括无效期间。语法或工具失败单列。
+
+```sh
+(
+  set -e
+  cd "$work"
+  "$xdl" "$src/Capture.xdl" --lib "$src/Stamp.xdl" --lib "$src/Ledger.xdl" --events "$mode.jsonl" > "$mode.trace"
+  for format in v sv; do
+    "$xdl" "$src/Capture.xdl" --lib "$src/Stamp.xdl" --lib "$src/Ledger.xdl" --emit "$format" > "$mode.$format"
+    if test "$format" = v; then dialect=-g2005; else dialect=-g2012; fi
+    iverilog "$dialect" -s tb -o "$mode.$format.sim" "$mode.$format" tb.v
+    vvp "$mode.$format.sim" > "$mode.$format.actual"
+    cmp "$mode.txt" "$mode.$format.actual"
+  done
+)
+```
+
+跨钟启动和进度以观察端第二近的有效沿为界，占用只参考严格早于该沿的对端交易。独立模型用完整接收历史反向查最近决定性幅度，离线自测用前向扫描再验一遍。取消的四项不进入最终交付统计。
