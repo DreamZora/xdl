@@ -19,3 +19,25 @@
 
 - 每窗墙钟和 CPU 各算六组 B/√(AR) 的中位比与 [79a](../stage79a/) 同版噪声。噪声超过 1.10 或中位比超过 max(1.05, 噪声) 即停。按上表，加速还须中位比小于 1/max(1.05, 噪声)，至少五组快于两个基线，对各基线的配对比中位数均小于 1。等效要求六个配对比的第 2 至第 5 小值全部在 (0.95, 1.05) 内。双窗及两种时间均须达到相应判据。单独实体生成仅保留原始值，纳入整套交付。
 - P95 取各组六次的最大值。B 超过较高基线的 max(1.10, 噪声) 倍要保留，双窗重复即停。独立峰值高于较高基线的 110% 即停，三工程 netmap 原图、重排、仅旧表还须较较低基线下降至少 20%。任一风险或未达目标都停止推荐，不用另一工程的收益抵消。即使全部满足，六组只能作为探索，仍需更长的独立复测。
+
+## 从仓库根复测
+
+准备上述环境、完整 Git 历史、离线 Cargo 依赖、GNU time、patch、readelf、Python 3.14、[74 的镜像生成工具](../stage74/README.md)与 [82 的主机拓扑](../stage82cpu/README.md)。以普通账号使用新目录，传入已独立核对的 RC2 解包程序。静态程序按[发行标志](build.py)在两棵源码树内构建。准备阶段保留独立工作目录，离线归档只收摘要、覆盖和回执，不复制大映射。
+
+```sh
+set -eu
+work=target/p88c-fresh
+python3 -m experiments.stage88release.build "$work" "$installed"
+python3 -m experiments.stage88release.prepare "$work"
+python3 -m experiments.stage88release "$work"
+python3 -m experiments.stage88release.review "$work" --save
+```
+
+[功能入口](prepare.py)另复验 83 的严格解码差分、88a 多定义和 88b RAM 反例。[采集](__main__.py)使用 [79a 的 wait4](../stage79a/__main__.py) 采集 CPU 和调度等待，计时含启动和退出。每次生成前删除旧文件，按长度和 SHA-256 核对每个文件。截断后恢复最后一字节，按原始退出值和完整回复核对。每窗前有三段五秒预检，测量期间逐秒监测。墙钟保留全部等待。独立峰值另起进程。重测时使用全新 work，保留各组完整结果。
+
+[离线复核](review.py)无需运行编译器。按次序检查程序、工程、命令、亲和性、调度等待和峰值，重算两窗判据及全部风险。每种输出的 CLI 样本独立，交付按同轮命令相加。四格式、双 RTL 和两窗均不可合并。
+
+```sh
+python3 -m experiments.stage88release.review
+python3 -m unittest discover -s experiments/stage88release -t .
+```
