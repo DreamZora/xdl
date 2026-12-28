@@ -1,6 +1,8 @@
 # 按用途导入 XDL 标准库组件
+[第 80 阶段开发分支](../../docs/stage-80.md)新增四个全已知输入的兼容参数点。XExtend 的 (W,E) 限 (8,3)、(16,3)，XNarrow 的 (W,N) 限 (9,8)、(13,8)。默认参数均在新增范围之外。RC1 的兼容声明保持不变。
 
-[第 75 阶段兼容范围](../../docs/stage-75.md)只覆盖 `std.flow.XStored` 在 W=1…16、首次同步复位后、已知输入下的接口与行为。其他组件和更宽的单槽仍试用。查阅[逐项合同](../../experiments/stage75/contracts.md)和[迁移方法](../../docs/stage-75.md#使用和回退)。
+
+[第 75 阶段兼容范围](../../docs/stage-75.md)只覆盖 `std.flow.XStored` 在 W=1…16、首次同步复位后、已知输入下的接口与行为。该候选包内其他组件和更宽的单槽仍试用。查阅[逐项合同](../../experiments/stage75/contracts.md)和[迁移方法](../../docs/stage-75.md#使用和回退)。
 
 在工程里显式绑定逻辑键，文件内写 `import`，实例按局部名选模块。以下从仓库根构建并运行[掩码选择例](../../examples/std/MaskedPick.xdl)。
 
