@@ -27,7 +27,7 @@ def trial(compiler, work, top, fault):
     local = copytree(EXAMPLE / "local", work / "local")
     source = EXAMPLE / (top + ".xdl")
     args = [compiler, source, "--extension", local]
-    lock = work / "bank.lock"
+    lock = work / "pipeline.lock"
     lock.write_text(native(args, "--emit", "extension-lock"))
     command = [*args, "--extension-lock", lock]
     selected = [*command, "--device", "lab"]

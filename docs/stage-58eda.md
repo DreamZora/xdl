@@ -20,7 +20,7 @@ EOF
 "$xdl" "$@" --emit binding
 ```
 
-[包](../examples/stage58/local/package.toml)另有 [Falling](../examples/stage58/Falling.xdl)。它每个下降沿移动一个两位字，经过三个下降沿交付。同步复位为低有效，两位初值为 2。外部单元使用高有效清零引脚，绑定把复位取反。Falling 的时钟没有周期约束，报告保留 `unconstrained`。
+[包](../examples/stage58/local/package.toml)另有 [Falling](../examples/stage58/Falling.xdl)。它每个下降沿移动一个两位字，经过三个下降沿交付。同步复位为低有效，两位初值为 2。外部单元使用高有效同步复位引脚，绑定把复位取反。Falling 的时钟没有周期约束，报告保留 `unconstrained`。
 
 ## 核对方法
 
