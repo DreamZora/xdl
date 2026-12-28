@@ -18,3 +18,26 @@
 - 工程层不偷换成编译时间。预先生成锁，随后按相同库成员测 `resolve(..., compiler=...)` 与 `verify_lock()` 总耗时。扩展包清单由工程工具读取，Rust 仍只接收源码入口。锁的字节不同，绑定与实际消费成员应一致。
 
 每组先做一对预热，随后 12 对，奇偶交替 AB、BA，各轮轮换组顺序。固定同一允许的逻辑 CPU，记录主机负载，保留全部样本。报告双方中位数、逐对比值中位数、绝对中位差和方向计数。以时间或内存的 B/A 为成本比，吞吐用 A/B。若配对成本比中位数大于 1.15，偏离 1 超过两倍比值绝对中位差，且至少 10/12 对变差，先检查阶段和输入，再独立复测。小样本只用于定位，不能声称等速或推断所有工程。物理实现、面积、时序、JIT 及大工程容量不在本次延迟对照内。
+
+## 复测
+
+从仓库根执行，需 Linux、Python 3.11 以上、Rust、Cargo、Git 与 tar。下面在临时目录仅取出两个修订的构建输入。若为当前实现复测，将 `0623d246` 换成相应提交。可用 `--cpu N` 选择允许的逻辑核，`--rounds 2` 仅作冒烟。
+
+```sh
+set -eu
+python3 -m unittest discover -s experiments/stage54perf -t .
+work=$(mktemp -d)
+for rev in c960e7b 0623d246; do
+    mkdir "$work/$rev"
+    git archive "$rev" Cargo.toml Cargo.lock build.rs src \
+        examples/orc_edits.rs examples/orc_replay.rs examples/engine_reuse.rs |
+        tar -x -C "$work/$rev"
+    (cd "$work/$rev" && cargo build --release --locked --bin xdl)
+done
+python3 -m experiments.stage54perf \
+    --old "$work/c960e7b/target/release/xdl" \
+    --candidate "$work/0623d246/target/release/xdl" \
+    --out "$work/perf.json"
+```
+
+归档的 `rows` 记录纳秒和 KiB。`proof` 绑定逐项完整回复摘要，激励与源码摘要在 `inputs`。汇总时间单位为 µs，`replay` 为每秒样本数，`rss` 为 KiB。协议首错是编辑提交到 `E_NAME` 返回。首个正确结果分别测 CLI 第 1 个复位样本和第 3 个非零输出，均读完整行。修复结果另看 `edit`，包含 SV 和全部 8 个短样本。长轨迹走 `stream_trace=true`，要求 `plan_reused` 为真。
