@@ -62,3 +62,11 @@ python3 -m experiments.stage68hard --compiler target/release/xdl --out "$work/ha
 python3 -m experiments.stage68 --soft "$work/soft" --hard "$work/hard" --compare
 python3 -m experiments.stage68models --compiler target/release/xdl --compare
 ```
+
+## 第 67 至 68 阶段联合回归
+
+在修订 `fe04e1df` 的[干净 Git 副本](../experiments/stage68/python.json)执行 `python3 -m experiments.stage34 --jobs 6`，619 个模块的 2,537 项测试全部通过，无跳过。另从该副本重新生成三组恢复策略和五个错误版本的四种输出，独立重建 HX1K 位流回放，再与原工作区的触发器监测结果配对，逐项一致。
+
+- [联合脚本](../experiments/stage67/recheck.sh)通过 8 组共 48 项单测，并从源文件重建 67 的历史、策略、门图与映射，68 的两种写入采集、联合检查和时序来源对照。两项预期的公开任务拒绝和缺失的时序模型仍未计为时序通过。
+- [65～66 联合复测](stage-66.md#从仓库根复测)通过 8 组 45 项单测和实际重建。另在新布局上以 `--sources` 核对 7 个原始文件及手册表格。两次脚本的单测已包含在全量计数内。
+- Rust 默认和 LLVM 21 ORC 两版分别通过 480、499 项常规测试，各另跑 10 项长测，共 490、509 项。格式、两版 Clippy、关闭默认特性的核心构建及[隔离交付](stage-55.md#55d-验收与复测)通过。两版 release 的 SHA-256 前缀为 `cab4da59` 和 `92439d7d`。本轮没有修改 Rust 核心。
