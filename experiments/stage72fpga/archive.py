@@ -67,14 +67,40 @@ def audit(folder):
     return result
 
 
+def compare(a, b):
+    """Compare all deterministic observables. Timing measurements remain per run."""
+    for group in ("firmware", "rejected", "unsupported", "edits", "references", "ecp", "ice"):
+        require(a[group] == b[group], f"different {group} result")
+    for key in ("images", "assets", "control", "firmware", "code", "data"):
+        require(a["short"][key] == b["short"][key], f"different firmware {key}")
+    for name in ("handoff", "off", "paused"):
+        left, right = (r["machine"]["measurements"][name] for r in (a, b))
+        for key in ("events", "expanded", "stimulus", "output"):
+            require(left[key] == right[key], f"different {name} {key}")
+    for key in ("links", "gpio", "lost", "pins"):
+        require(a["hardware"][key] == b["hardware"][key], f"different hardware {key}")
+    for name in ("sv", "v", "rtlil", "gates"):
+        old, new = (r["hardware"] for r in (a, b))
+        require(old["exports"][name]["sha256"] == new["exports"][name]["sha256"],
+                f"different {name} output")
+        for key in ("clocks", "guards", "flops", "combinational", "cells"):
+            require(old["targets"][name][key] == new["targets"][name][key], f"different {name} {key}")
+    return dict(netmap_changed=a["hardware"]["netmap"] != b["hardware"]["netmap"])
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--archive", type=Path, required=True)
     cli.add_argument("--from-run", type=Path)
+    cli.add_argument("--against", type=Path, help="compare against another full archive")
     args = cli.parse_args()
     if args.from_run:
         pack(args.from_run, args.archive)
-    print(audit(args.archive)["package"])
+    result = audit(args.archive)
+    print(result["package"])
+    if args.against:
+        baseline = audit(args.against)
+        print(baseline["package"], compare(baseline, result))
 
 
 if __name__ == "__main__":

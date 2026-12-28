@@ -3,7 +3,7 @@ from copy import deepcopy
 import unittest
 
 from . import HERE, digest
-from .archive import audit
+from .archive import audit, compare
 from .evidence import validate
 
 
@@ -17,6 +17,12 @@ class Candidates(unittest.TestCase):
         self.assertEqual(record["machine"]["edits"]["differing_pins"], ["cfg_araddr", "cfg_arprot"])
         self.assertEqual(record["ecp"]["expanded"]["register_bits"], 3188)
         self.assertEqual(record["machine"]["measurements"]["off"]["expanded"]["register_bits"], 2353)
+        changed = deepcopy(record)
+        changed["machine"]["measurements"]["off"]["checked"]["elapsed_ns"] += 1
+        self.assertFalse(compare(record, changed)["netmap_changed"])
+        changed["machine"]["measurements"]["off"]["events"] -= 1
+        with self.assertRaisesRegex(ValueError, "different off events"):
+            compare(record, changed)
         changed = deepcopy(record)
         changed["hardware"]["targets"]["gates"]["guards"]["ram"] -= 1
         with self.assertRaisesRegex(ValueError, "incomplete gates"):
