@@ -365,14 +365,14 @@ impl Builder {
                 if let Some(domain) = &port.domain {
                     self.owner = Some(domains[domain].clone());
                 }
-                let input = (|| {
-                    #[cfg(feature = "experimental-data")]
-                    if let Some(layout) = child.layouts.get(p) {
-                        return self.packed_operand(expr, layout);
-                    }
-                    self.operand(expr, port.ty)
-                })()
-                .map_err(|mut e| {
+                #[cfg(feature = "experimental-data")]
+                let input = match child.layouts.get(p) {
+                    Some(layout) => self.packed_operand(expr, layout),
+                    None => self.operand(expr, port.ty),
+                };
+                #[cfg(not(feature = "experimental-data"))]
+                let input = self.operand(expr, port.ty);
+                let input = input.map_err(|mut e| {
                     e.message.push_str(&format!(
                         " for {name}.{p} at {}:{}:{}",
                         child.source, port.at.line, port.at.column
