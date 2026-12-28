@@ -1,0 +1,17 @@
+{
+  "files": "8e2f690b6e31396a90cfeb0dff8e0c4d5dea9f449904261df831392df9e4ade3",
+  "inventory": "606086c7a6e3ea8a58ad9812879aa99b05412740dfe6080ee35a425ebcd35a4b",
+  "package": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "files": 124,
+    "isolation": "238bc1e4b83d1fd9a0e1593b47e591accfd988450ee99eafba486b37ce83c440",
+    "rejected": 8,
+    "sha256": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+    "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+    "version": "1.0.0-rc.2"
+  },
+  "scope": "local-rc-only"
+}
