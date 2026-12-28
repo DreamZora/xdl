@@ -1,0 +1,13 @@
+module NegBank(
+    in clk: clock, in rst_n: reset, in addr: uint[2] @store,
+    in data: uint[9] @store, in we: bit @store, in mask: uint[9] @store,
+    out value: uint[9] @store
+) {
+    domain store = falling(clk) reset async_sync low(rst_n)
+    sync store {
+        ram cells: uint[9] depth 3
+        port live = read_now(cells, addr)
+        write cells(addr, data, we, mask)
+        drive value = live
+    }
+}

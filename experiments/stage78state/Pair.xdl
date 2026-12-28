@@ -1,0 +1,29 @@
+module Pair(
+    in nclk: clock, in rst_n: reset, in naddr: uint[2] @n,
+    in ndata: uint[9] @n, in nwe: bit @n, in nmask: uint[9] @n,
+    in pclk: clock, in rst: reset, in paddr: uint[2] @p,
+    in pdata: uint[9] @p, in pwe: bit @p, in pmask: uint[9] @p, in pread: bit @p,
+    out now_q: uint[9] @n, out saved_q: uint[9] @n,
+    out old_q: uint[9] @p, out new_q: uint[9] @p
+) {
+    domain n = falling(nclk) reset async_sync low(rst_n)
+    domain p = rising(pclk) reset sync high(rst)
+    sync n {
+        reg captured: uint[9] = 0
+        inst journal = NegBank(clk = nclk, rst_n = rst_n, addr = naddr,
+                               data = ndata, we = nwe, mask = nmask)
+        next captured = journal.value
+        drive saved_q = captured
+        drive now_q = journal.value
+    }
+    sync p {
+        ram prior: uint[9] depth 3
+        ram merged: uint[9] depth 3
+        port previous = read_old(prior, paddr, pread)
+        port updated = read_new(merged, paddr, pread)
+        write prior(paddr, pdata, pwe, pmask)
+        write merged(paddr, pdata, pwe, pmask)
+        drive old_q = previous
+        drive new_q = updated
+    }
+}
