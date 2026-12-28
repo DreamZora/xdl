@@ -55,6 +55,16 @@ def elaborate(work, plan, netlist):
     return active(modules, top, plan["cells"])
 
 
+def write_snapshot(work, snapshots):
+    (work/"pinned").mkdir()
+    for name, raw in snapshots.items():
+        for line in raw.splitlines():
+            if b"`include" in line:
+                match = re.fullmatch(rb'\s*`include\s+"([A-Za-z0-9_.-]+)"\s*', line)
+                require(match and match[1].decode() in snapshots, "unbound model include")
+        (work/"pinned"/name).write_bytes(raw)
+
+
 def models(plan, root, netlist, execute):
     files = plan["model"]["files"]
     snapshots, hashes, missing = {}, {}, []
@@ -73,13 +83,7 @@ def models(plan, root, netlist, execute):
         return dict(status="files_checked", files=hashes)
     with TemporaryDirectory(prefix="xdl-coverage-") as tmp:
         work = Path(tmp)
-        (work/"pinned").mkdir()
-        for name, raw in snapshots.items():
-            for line in raw.splitlines():
-                if b"`include" in line:
-                    match = re.fullmatch(rb'\s*`include\s+"([A-Za-z0-9_.-]+)"\s*', line)
-                    require(match and match[1].decode() in files, "unbound model include")
-            (work/"pinned"/name).write_bytes(raw)
+        write_snapshot(work, snapshots)
         try:
             boxes = elaborate(work, plan, netlist)
         except subprocess.CalledProcessError as exc:

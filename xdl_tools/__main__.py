@@ -23,6 +23,7 @@ COMMANDS = {
     "assist": "query signals and replay edits against an observed failure",
     "verify": "check assertions or equivalence with Yosys SAT",
     "mapping": "select an explicit synthesis target and check mapped resources",
+    "replay": "run an independent event oracle against a mapped netlist and selected pins",
     "coverage": "verify model and timing coverage against a target contract",
     "clockpaths": "check selected mapped clock crossings with OpenSTA",
     "process": "rerun a trusted local tool record",

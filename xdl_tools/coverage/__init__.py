@@ -38,6 +38,17 @@ def names(items):
             and len(set(items)) == len(items))
 
 
+def validate_model(m):
+    table(m, "sources files defines", "model")
+    require(names(m["sources"]) and m["sources"] and isinstance(m["files"], dict)
+            and set(m["sources"]) <= set(m["files"]), "unbound model sources")
+    for key, value in m["files"].items():
+        require(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", key) and isinstance(value, str)
+                and re.fullmatch(r"[0-9a-f]{64}", value), f"invalid model file or digest {key}")
+    require(names(m["defines"]) and all(re.fullmatch(r"[A-Za-z_]\w*", k) for k in m["defines"]),
+            "invalid preprocessor switch")
+
+
 def contract(raw):
     doc = tomllib.loads(raw.decode())
     table(doc, "format top cells model timing", "contract")
@@ -48,14 +59,7 @@ def contract(raw):
     require(isinstance(counts, dict) and counts and all(k and type(n) is int and n > 0
             for k, n in counts.items()), "expected positive cell counts")
     m, t = doc["model"], doc["timing"]
-    table(m, "sources files defines", "model")
-    require(names(m["sources"]) and m["sources"] and isinstance(m["files"], dict)
-            and set(m["sources"]) <= set(m["files"]), "unbound model sources")
-    for key, value in m["files"].items():
-        require(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", key) and isinstance(value, str)
-                and re.fullmatch(r"[0-9a-f]{64}", value), f"invalid model file or digest {key}")
-    require(names(m["defines"]) and all(re.fullmatch(r"[A-Za-z_]\w*", k) for k in m["defines"]),
-            "invalid preprocessor switch")
+    validate_model(m)
     table(t, "settings clock edge frequency_hz port width through capture", "timing")
     require(t["edge"] in ("posedge", "negedge") and isinstance(t["clock"], str) and t["clock"]
             and isinstance(t["port"], str) and t["port"], "invalid event or output")
