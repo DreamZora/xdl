@@ -1,0 +1,7 @@
+--- a/experiments/stage83perf/__init__.py
++++ b/experiments/stage83perf/__init__.py
+@@ -8,3 +8,3 @@
+ HERE = Path(__file__).resolve().parent
+-BASE = "45262762076ed7edf83254c3781709d6ac3c068b7d2bd9ece5a2adf9944c607c"
++BASE = "5634fb9161176bcf95a9c45fca8aa7fd021a7d867f8fd2afb54bed45ebe3527c"
+ REORDERED = {

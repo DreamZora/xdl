@@ -1,0 +1,54 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -336,7 +336,7 @@
+             ));
+         }
+         if direct {
+-            build.verify_netmap(&saved, comments)
++            build.verify_owned_netmap(saved, comments)
+         } else {
+             build.verify_rtl_map(&saved, comments, simulation)
+         }
+--- a/src/rtl/mapping.rs
++++ b/src/rtl/mapping.rs
+@@ -288,6 +288,18 @@
+     /// Extend the original two-dialect map only when requested. Direct
+     /// netlists have no behavioral dual-edge mode.
+     pub fn netmap(&self, comments: bool) -> Result<Value> {
++        self.netmap_inner(comments, None)
++    }
++
++    // The CLI owns its decoded map. Each completed netlist trace can
++    // be compared and released immediately, without retaining a second
++    // complete set of cells and wires until the last definition.
++    pub fn verify_owned_netmap(&self, mut saved: Value, comments: bool) -> Result<()> {
++        let current = self.netmap_inner(comments, Some(&mut saved))?;
++        self.compare_map(&saved, current)
++    }
++
++    fn netmap_inner(&self, comments: bool, mut saved: Option<&mut Value>) -> Result<Value> {
+         let mut map = self.rtl_map(comments, false)?;
+         map["format"] = json!("xdl-netmap-v1");
+         for target in ["rtlil", "gates"] {
+@@ -307,6 +319,21 @@
+                     e.source = Some(d.source.clone());
+                     e
+                 })?;
++                if let Some(old) = saved
++                    .as_deref_mut()
++                    .and_then(|v| v.get_mut("definitions"))
++                    .and_then(|v| v.get_mut(symbol))
++                    .and_then(|v| v.get_mut("netlists"))
++                    .and_then(|v| v.get_mut(target))
++                {
++                    // Only collapse equal values. Keep every discrepancy
++                    // for compare_map, including missing or malformed data.
++                    let new = &mut map["definitions"][symbol]["netlists"][target];
++                    if old == new {
++                        *old = Value::Null;
++                        *new = Value::Null;
++                    }
++                }
+                 hash.update(text.as_bytes());
+                 lines += text.lines().count();
+             }
