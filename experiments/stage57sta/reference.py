@@ -55,9 +55,10 @@ def reference(name, corner):
         return sorted([[r["launch"], r["capture"], r["check"], int(r["arrival_fs"]),
                         int(r["required_fs"]), int(r["slack_fs"])]
                        for r in rows(P2) if r["mode"] == name and r["corner"] == corner])
+    table = HERE/"divide.tsv" if name == "divide" and corner != TYP else LEVEL
     return [[r[k] for k in ("chain", "stage", "mode", "start", "end", "status", "launch_ns",
                             "capture_ns", "slack_ns")]
-            for r in rows(LEVEL) if r["case"] == name and r["corner"] == corner]
+            for r in rows(table) if r["case"] == name and r["corner"] == corner]
 
 
 def verify(name, report):
@@ -91,13 +92,10 @@ def verify(name, report):
         require(len(points) == view["expected"] == expected and len(times) == view["observed"] == expected-waived
                 and view.get("waived", 0) == waived, (name, corner, "coverage"))
         prior = reference(name, corner)
-        if name == "divide" and corner != TYP:
-            # The old table did not include fast and slow for this waveform.
-            require(not prior and [p[:6] for p in points] == [p[:6] for p in reference(name, TYP)],
-                    (name, corner, "endpoints"))
-        else:
-            require(points == prior, (name, corner, "archived observations differ"))
-        views[corner] = dict(expected=expected, observed=len(times), waived=waived, previous=len(prior),
-                             violations=sum(t < 0 for t in times), worst_ns=str(min(times)),
+        require(points == prior, (name, corner, "archived observations differ"))
+        violations = sum(t < 0 for t in times)
+        require(view.get("violations", violations) == violations, (name, corner, "violations"))
+        views[corner] = dict(expected=expected, observed=len(times), waived=waived,
+                             violations=violations, worst_ns=str(min(times)),
                              points_sha256=fingerprint(points))
     return views

@@ -1,0 +1,9 @@
+case	corner	chain	stage	mode	start	end	status	launch_ns	capture_ns	slack_ns
+divide	fast_1p32V_m40C	LevelBridge.sampled	1	min	dut/g20/Q	dut/g21/D	MET	10.000000	10.000000	0.132729
+divide	fast_1p32V_m40C	LevelBridge.sampled	1	max	dut/g20/Q	dut/g21/D	MET	0.000000	10.000000	9.811892
+divide	fast_1p32V_m40C	LevelBridge.sampled	2	min	dut/g21/Q	dut/g22/D	MET	10.000000	10.000000	0.127425
+divide	fast_1p32V_m40C	LevelBridge.sampled	2	max	dut/g21/Q	dut/g22/D	MET	10.000000	30.000000	19.818140
+divide	slow_1p08V_125C	LevelBridge.sampled	1	min	dut/g20/Q	dut/g21/D	MET	10.000000	10.000000	0.315307
+divide	slow_1p08V_125C	LevelBridge.sampled	1	max	dut/g20/Q	dut/g21/D	MET	0.000000	10.000000	9.536151
+divide	slow_1p08V_125C	LevelBridge.sampled	2	min	dut/g21/Q	dut/g22/D	MET	10.000000	10.000000	0.300115
+divide	slow_1p08V_125C	LevelBridge.sampled	2	max	dut/g21/Q	dut/g22/D	MET	10.000000	30.000000	19.554024

@@ -4,7 +4,7 @@ from hashlib import sha256
 import re
 import sys
 
-from .reference import CORNERS, SLOW, digest, require
+from .reference import CORNERS, SLOW, digest, reference, require
 
 # Use the pinned analyzer without the CLI's automatic removal of work on failure.
 PROBE = """
@@ -39,7 +39,19 @@ def reproduce(old, exe, libs, run, command):
     diff = (Decimal(slack) - (Decimal(required)-Decimal(arrival))) * 10**6
     require(diff == 3, "unexpected discrepancy")
     return dict(code="E_SLACK", corner=SLOW, arrival_ns=arrival, required_ns=required, slack_ns=slack,
-                delta_fs=int(diff), raw={corner: digest(folder/(corner+".log")) for corner in CORNERS})
+                delta_fs=int(diff))
+
+
+def raw_points(raw):
+    """Read the old OpenSTA observations even when the adapter withheld a report."""
+    points = []
+    for i, block in enumerate(raw.split("QUERY ")[1:]):
+        start, end, mode = block.splitlines()[0].split()
+        require(block.splitlines()[1] == f"OBSERVED {start} {end}", "endpoint mismatch")
+        launch, capture = re.findall(r"^\s*[\d.]+\s+([\d.]+)\s+clock clk_", block, re.M)
+        slack, status = re.findall(r"^\s*([-\d.]+)\s+slack \((\w+)\)", block, re.M)[0]
+        points.append(["LevelBridge.sampled", str(1+i//2), mode, start, end, status, launch, capture, slack])
+    return points
 
 
 def old_files(old, report):
@@ -48,8 +60,10 @@ def old_files(old, report):
         if file.endswith((".log", ".tcl")):
             continue
         require(digest(folder/file) == checksum, file)
+    logs = {}
     for corner in CORNERS:
         raw = (folder/(corner+".log")).read_text()
+        require(raw_points(raw) == reference("divide", corner), (corner, "old observations changed"))
         token = raw.splitlines()[0].split()[1]
         require(raw.count("OBSERVED ") == 4 and raw.count("MISSING") == 0 and raw.endswith(f"END {token}\n"),
                 (corner, "invalid old log"))
@@ -57,3 +71,5 @@ def old_files(old, report):
             file = corner+suffix
             content = (folder/file).read_bytes().replace(token.encode(), b"TOKEN")
             require(sha256(content).hexdigest() == report["artifacts"][file], file)
+        logs[corner] = report["artifacts"][corner+".log"]
+    return logs

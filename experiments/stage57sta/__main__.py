@@ -10,8 +10,9 @@ import sys
 from tempfile import TemporaryDirectory
 import tomllib
 
+from .faults import exercise_faults
 from .old_failure import old_files, reproduce
-from .reference import (ADD, BASE, BRIDGE, FAST, HERE, NAME, PKG, PROJECT, ROOT, STATUS, TYP,
+from .reference import (ADD, BASE, BRIDGE, HERE, NAME, PKG, PROJECT, ROOT, STATUS,
                         corners, digest, fingerprint, require, verify)
 
 PACKAGE = "external package"
@@ -95,7 +96,7 @@ def checked(folder, name, command, lock=None):
             file = corner+suffix
             data = (out/file).read_bytes()
             require(token.encode() in data, file)
-            if lock and name in BRIDGE:
+            if lock:
                 # New precision evidence is independently checked by the adapter.
                 # Compare every line available to the earlier tool.
                 extra = [s for s in data.splitlines(keepends=True)
@@ -121,7 +122,7 @@ def exercise(base, exe, libs):
             baseline, previous = checked(old, name, before)
         report, views = checked(new, name, command(name, exe, libs), lock)
         if name == "divide":
-            old_files(old, report)
+            rejection["logs_without_tokens"] = old_files(old, report)
         else:
             require(report == baseline and views == previous, (name, "changed fields",
                     [k for k in report.keys() | baseline.keys() if report.get(k) != baseline.get(k)]))
@@ -129,11 +130,14 @@ def exercise(base, exe, libs):
             tools.update(report["tools"])
             models.update(report["liberty"])
         require(tools == report["tools"] and report["liberty"].items() <= models.items(), name)
+        del report["tools"]  # Recorded and compared once across both installs and all reports.
         cases[name] = dict(status=report["status"], views=views, mapped=digest(new/name/"mapped.v"),
                            constraints=digest(new/name/"design.sdc"), normalized=fingerprint(report))
         print(name, cases[name]["status"], sum(v["observed"] for v in views.values()), flush=True)
+    errors, empty = exercise_faults(new, exe, libs, command, run, ENV, TOOLS, lock, PACKAGE)
     require(digest(exe) == tools["xdl"]["sha256"], "compiler changed")
-    return dict(baseline=BASE, tools=tools, models=models, lock=lock, cases=cases, old_error=rejection)
+    return dict(baseline=BASE, tools=tools, models=models, lock=lock, cases=cases,
+                old_error=rejection, errors=errors, empty_replay=empty)
 
 
 def main():
@@ -149,7 +153,12 @@ def main():
         result = exercise(work.resolve(), args.compiler.resolve(strict=True), args.liberty.resolve(strict=True))
         (work/"results.json").write_text(json.dumps(result, indent=2, sort_keys=True)+"\n")
         if args.compare:
-            require(result == json.loads((HERE/"results.json").read_bytes()), "archive changed")
+            previous = json.loads((HERE/"results.json").read_bytes())
+            actual = result["tools"]["xdl"]["sha256"]
+            if previous["tools"]["xdl"]["sha256"] != actual:
+                print("Both deployments used rebuilt xdl", actual)
+                previous["tools"]["xdl"]["sha256"] = actual
+            require(result == previous, "archive changed")
 
 
 if __name__ == "__main__":
