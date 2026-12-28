@@ -1,0 +1,25 @@
+module CreditDelta(
+ in clk: clock, in rst: bit, in returned: uint[12], in used: uint[12],
+ in valid_in: bit, in ready_out: bit,
+ out ready_in: bit, out valid_out: bit, out data_out: uint[8], out more: bit
+) {
+ sync rising(clk) reset high(rst) {
+ reg active: bit = 0
+ reg balance: uint[13] = 0
+ let zero = active & 0
+ let delta = cat(zero, returned) -% cat(zero, used)
+ inst narrow = XNarrow[W = 13, N = 8](data_in = balance)
+ let excess = narrow.clipped
+ let update = excess ? narrow.saturated : slice(balance, 7, 0)
+ let sign = bit_at(update, 7)
+ let sign2 = cat(sign, sign)
+ let sign4 = cat(sign2, sign2)
+ let sent = cat(cat(sign4, sign), update)
+ next active = active ? (!ready_out | excess) : valid_in
+ next balance = active ? (ready_out ? balance -% sent : balance) : delta
+ drive ready_in = !active
+ drive valid_out = active
+ drive data_out = active ? update : 0
+ drive more = active & excess
+ }
+}
