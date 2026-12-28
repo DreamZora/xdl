@@ -35,8 +35,8 @@ def clone(source, out):
 
 
 def tools(executable):
-    require(not subprocess.run(["readelf", "-l", executable], check=True, capture_output=True).stdout
-            .count(b"INTERP"), "need static xdl")
+    elf = subprocess.check_output(["readelf", "-l", "-d", executable])
+    require(b"INTERP" not in elf and b"NEEDED" not in elf, "need static xdl")
     prefix = ["bwrap", "--die-with-parent", "--unshare-all", "--clearenv",
               "--setenv", "PATH", "/tools:/bin", "--setenv", "LC_ALL", "C",
               "--ro-bind", executable, "/tools/xdl"]

@@ -144,6 +144,7 @@ def main():
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
+    require(not args.out.resolve().is_relative_to(EXAMPLE), "select an output outside the example")
     args.out.mkdir(parents=True)
     exe = args.out.resolve()/"xdl"
     exe.write_bytes(compiler.read_bytes())
