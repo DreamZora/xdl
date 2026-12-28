@@ -19,13 +19,13 @@ fn contextual_words_preserve_old_names() {
     .unwrap();
 }
 
-#[cfg(not(feature = "experimental-interfaces"))]
+#[cfg(not(feature = "interfaces"))]
 #[test]
 fn syntax_is_opt_in() {
     assert!(compile("pipe.xdl", PIPE, &Default::default()).is_err());
 }
 
-#[cfg(feature = "experimental-interfaces")]
+#[cfg(feature = "interfaces")]
 mod enabled {
     use super::*;
     use std::collections::BTreeMap;

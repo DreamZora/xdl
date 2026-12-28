@@ -1,4 +1,4 @@
-#![cfg(feature = "experimental-data")]
+#![cfg(feature = "named-data")]
 use std::collections::BTreeMap;
 use xdl::{
     compile,
@@ -161,7 +161,7 @@ fn specialization_and_cached_binding_check_field_identity() {
         );
     }
 }
-#[cfg(feature = "experimental-functions")]
+#[cfg(feature = "pure-functions")]
 #[test]
 fn named_values_cross_fn_scope_without_picking_up_outer_inputs() {
     let src = "module T(in x:A, in b:bit,out q:A){
@@ -174,7 +174,7 @@ fn named_values_cross_fn_scope_without_picking_up_outer_inputs() {
     reject(&src.replace("A.Busy", "B.Busy"), "E_TYPE");
     reject(&src.replace("-> A", "-> B"), "E_TYPE");
 }
-#[cfg(feature = "experimental-generate")]
+#[cfg(feature = "static-generate")]
 #[test]
 fn generated_values_cannot_lose_their_named_type() {
     let source = "module T[W:pos=4](in a:uint[W],out q:P){

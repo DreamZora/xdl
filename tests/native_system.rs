@@ -1,4 +1,4 @@
-#![cfg(feature = "experimental-native")]
+#![cfg(feature = "native")]
 
 use std::collections::BTreeMap;
 use xdl::{

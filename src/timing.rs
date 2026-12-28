@@ -219,7 +219,7 @@ mod tests {
 
     fn design() -> Design {
         Design {
-            #[cfg(feature = "experimental-interfaces")]
+            #[cfg(feature = "interfaces")]
             interface_pins: Default::default(),
             source: "top.xdl".into(),
             module: "Top".into(),
@@ -236,7 +236,7 @@ mod tests {
             }],
             nodes: vec![],
             instances: vec![],
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             layouts: Default::default(),
             memories: vec![],
         }

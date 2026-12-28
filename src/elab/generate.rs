@@ -140,7 +140,7 @@ impl Builder {
             return Err(Error::new(at, "E_NAME", "invalid indexed reference"));
         };
         let name = self.indexed_name(name, indices)?;
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         if let Some(value) = self.data_reference(&name, at)? {
             return Ok(value);
         }

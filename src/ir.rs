@@ -22,7 +22,7 @@ impl Type {
 }
 
 /// A grouped port is visible in XDL by path and in emitted hardware by pin.
-#[cfg(feature = "experimental-interfaces")]
+#[cfg(feature = "interfaces")]
 #[derive(Debug, Clone)]
 pub struct InterfacePin {
     pub path: String,
@@ -34,9 +34,9 @@ pub struct InterfacePin {
 
 #[derive(Debug, Clone)]
 pub struct Design {
-    #[cfg(feature = "experimental-data")]
+    #[cfg(feature = "named-data")]
     pub layouts: BTreeMap<String, SharedLayout>,
-    #[cfg(feature = "experimental-interfaces")]
+    #[cfg(feature = "interfaces")]
     pub interface_pins: BTreeMap<String, InterfacePin>,
     pub source: String,
     pub module: String,
@@ -54,7 +54,7 @@ impl Design {
     /// Source spelling of an input or output. Internal aliases and output
     /// names are never looked up by guessing where to split an underscore.
     pub(crate) fn port_path<'a>(&'a self, pin: &'a str) -> &'a str {
-        #[cfg(feature = "experimental-interfaces")]
+        #[cfg(feature = "interfaces")]
         if let Some(item) = self.interface_pins.get(pin) {
             return &item.path;
         }
@@ -287,10 +287,10 @@ pub(crate) fn dependency_order(
 }
 /// Logical identity survives specialization. Hardware operations and storage
 /// see only the packed unsigned width after all connections have been checked.
-#[cfg(feature = "experimental-data")]
+#[cfg(feature = "named-data")]
 pub type SharedLayout = std::sync::Arc<Layout>;
 
-#[cfg(feature = "experimental-data")]
+#[cfg(feature = "named-data")]
 #[derive(Debug, PartialEq, Eq)]
 pub struct Layout {
     pub name: String,
@@ -300,14 +300,14 @@ pub struct Layout {
     pub(crate) size: usize,
 }
 
-#[cfg(feature = "experimental-data")]
+#[cfg(feature = "named-data")]
 #[derive(Debug, PartialEq, Eq)]
 pub enum LayoutBody {
     Enum(Vec<String>),
     Struct(Vec<Field>),
 }
 
-#[cfg(feature = "experimental-data")]
+#[cfg(feature = "named-data")]
 #[derive(Debug, PartialEq, Eq)]
 pub struct Field {
     pub name: String,

@@ -1,12 +1,12 @@
 mod channels;
-#[cfg(feature = "experimental-data")]
+#[cfg(feature = "named-data")]
 mod data;
-#[cfg(feature = "experimental-functions")]
+#[cfg(feature = "pure-functions")]
 mod functions;
-#[cfg(feature = "experimental-generate")]
+#[cfg(feature = "static-generate")]
 mod generate;
 mod header;
-#[cfg(feature = "experimental-interfaces")]
+#[cfg(feature = "interfaces")]
 mod interfaces;
 mod memory;
 mod timing;
@@ -46,7 +46,7 @@ struct Parser<'a> {
     all: &'a [Token<'a>],
     // Header ports can refer to types declared later in the module. Only
     // build the lookahead index if a non-builtin type is actually parsed.
-    #[cfg(feature = "experimental-data")]
+    #[cfg(feature = "named-data")]
     type_names: std::cell::OnceCell<std::collections::BTreeSet<&'a str>>,
 }
 
@@ -55,7 +55,7 @@ impl<'a> Parser<'a> {
         Self {
             tokens,
             all: tokens,
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             type_names: Default::default(),
         }
     }
@@ -155,9 +155,9 @@ impl<'a> Parser<'a> {
         }
         self.need("(")?;
         let mut timing = vec![];
-        #[cfg(feature = "experimental-interfaces")]
+        #[cfg(feature = "interfaces")]
         let ports = self.port_list(&mut timing)?;
-        #[cfg(not(feature = "experimental-interfaces"))]
+        #[cfg(not(feature = "interfaces"))]
         let ports = {
             let mut ports = vec![self.port(&mut timing)?];
             while self.eat(",") {
@@ -172,15 +172,15 @@ impl<'a> Parser<'a> {
         }
         self.need("{")?;
         let constants = self.equations("const")?;
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         let data = self.data_types()?;
-        #[cfg(feature = "experimental-interfaces")]
+        #[cfg(feature = "interfaces")]
         let interfaces::Expansion {
             ports,
             pins: interface_pins,
             unused: unused_interface_types,
         } = self.expand_interfaces(ports)?;
-        #[cfg(feature = "experimental-functions")]
+        #[cfg(feature = "pure-functions")]
         let functions = self.functions()?;
         self.timing_declarations(&mut timing)?;
 
@@ -238,18 +238,18 @@ impl<'a> Parser<'a> {
             return Err(self.expected("E_SYNTAX", "end of file"));
         }
         Ok(Module {
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             data,
             name,
             params,
             ports,
-            #[cfg(feature = "experimental-interfaces")]
+            #[cfg(feature = "interfaces")]
             interface_pins,
-            #[cfg(feature = "experimental-interfaces")]
+            #[cfg(feature = "interfaces")]
             unused_interface_types,
             constraints,
             constants,
-            #[cfg(feature = "experimental-functions")]
+            #[cfg(feature = "pure-functions")]
             functions,
             timing,
             named,
@@ -319,7 +319,7 @@ impl<'a> Parser<'a> {
         if self.eat("bit") {
             return Ok(Type::Bit);
         }
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         if self.here().identifier()
             && !self.here().reserved()
             && self
@@ -460,7 +460,7 @@ impl<'a> Parser<'a> {
             "sync_level" if named => Some(first_after_levels),
             "ram" | "rom" => Some(first_binding),
             "let" | "inst" | "port" => Some(first_statement),
-            #[cfg(feature = "experimental-generate")]
+            #[cfg(feature = "static-generate")]
             "if" | "for" => Some(first_statement),
             "write" => Some(first_after_writes),
             "send" | "accept" if named => Some(first_after_endpoints),
@@ -500,7 +500,7 @@ impl<'a> Parser<'a> {
     fn binding_list(&mut self, clocked: bool, _depth: usize) -> Result<Vec<Binding>> {
         let mut bindings = vec![];
         loop {
-            #[cfg(feature = "experimental-generate")]
+            #[cfg(feature = "static-generate")]
             if matches!(self.here().text, "for" | "if") {
                 bindings.push(self.generate(_depth)?);
                 continue;
@@ -510,7 +510,7 @@ impl<'a> Parser<'a> {
             }
             let keyword = self.take();
             let name = self.binding_name(false)?;
-            #[cfg(feature = "experimental-generate")]
+            #[cfg(feature = "static-generate")]
             let indices = if keyword.text == "port" {
                 if _depth != 0 {
                     return Err(Error::new(
@@ -524,7 +524,7 @@ impl<'a> Parser<'a> {
                 self.indices(0)?.0
             };
             let item = self.binding(clocked, keyword, name)?;
-            #[cfg(feature = "experimental-generate")]
+            #[cfg(feature = "static-generate")]
             let item = if indices.is_empty() {
                 item
             } else {
@@ -582,7 +582,7 @@ impl<'a> Parser<'a> {
         // Only port lists may be empty or have a trailing comma.
         while close != ")" || self.here().text != ")" {
             let name = self.name()?;
-            #[cfg(feature = "experimental-interfaces")]
+            #[cfg(feature = "interfaces")]
             let name = self.field_name(name, close == ")")?;
             self.need("=")?;
             args.push((name, self.expr()?));
@@ -598,7 +598,7 @@ impl<'a> Parser<'a> {
         let mut assignments = vec![];
         while self.eat(keyword) {
             let name = self.name()?;
-            #[cfg(feature = "experimental-interfaces")]
+            #[cfg(feature = "interfaces")]
             let name = self.field_name(name, matches!(keyword, "drive" | "follow"))?;
             self.need("=")?;
             assignments.push((name, self.expr()?));
@@ -682,11 +682,11 @@ impl<'a> Parser<'a> {
                 return Err(self.expected("E_SYNTAX", "an expression"));
             }
             self.take();
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             if self.here().text == "(" && self.tokens.get(2).is_some_and(|t| t.text == "=") {
                 return self.constructor(token, depth);
             }
-            #[cfg(feature = "experimental-generate")]
+            #[cfg(feature = "static-generate")]
             if self.here().text == "[" {
                 return self.indexed_ref(token, depth);
             }
@@ -704,12 +704,12 @@ impl<'a> Parser<'a> {
                 ExprKind::Call(token.text.into(), args)
             } else if self.eat(".") {
                 let port = self.name()?;
-                #[cfg(feature = "experimental-interfaces")]
+                #[cfg(feature = "interfaces")]
                 let port = self.field_name(port, true)?;
                 at = port.at;
                 let mut path = format!("{}.{}", token.text, port.text);
                 let mut parts = 2;
-                while cfg!(feature = "experimental-data") && self.eat(".") {
+                while cfg!(feature = "named-data") && self.eat(".") {
                     parts += 1;
                     if parts > 18 {
                         return Err(self.expected("E_LIMIT", "at most 18 path components"));

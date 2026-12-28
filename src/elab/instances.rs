@@ -293,14 +293,14 @@ impl Builder {
                         if let Some(binding) = &multi {
                             self.owner = out.domain.as_ref().map(|k| binding.domains[k].clone());
                         }
-                        #[cfg(feature = "experimental-data")]
+                        #[cfg(feature = "named-data")]
                         if let Some(layout) = child.layouts.get(&out.name) {
                             self.design
                                 .layouts
                                 .insert(name.text.clone(), layout.clone());
                         }
                         self.signal(&name, out.ty, Role::InstanceOutput)?;
-                        #[cfg(feature = "experimental-interfaces")]
+                        #[cfg(feature = "interfaces")]
                         if let Some(pin) = child.interface_pins.get(&out.name) {
                             self.rename_pin(&name.text, format!("{}.{}", call.name.text, pin.path));
                         }
@@ -365,12 +365,12 @@ impl Builder {
                 if let Some(domain) = &port.domain {
                     self.owner = Some(domains[domain].clone());
                 }
-                #[cfg(feature = "experimental-data")]
+                #[cfg(feature = "named-data")]
                 let input = match child.layouts.get(p) {
                     Some(layout) => self.packed_operand(expr, layout),
                     None => self.operand(expr, port.ty),
                 };
-                #[cfg(not(feature = "experimental-data"))]
+                #[cfg(not(feature = "named-data"))]
                 let input = self.operand(expr, port.ty);
                 let input = input.map_err(|mut e| {
                     e.message.push_str(&format!(

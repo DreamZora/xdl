@@ -174,7 +174,7 @@ pub(crate) fn domains(design: &Design) -> Value {
     Value::Object(result)
 }
 
-#[cfg(feature = "experimental-interfaces")]
+#[cfg(feature = "interfaces")]
 pub(crate) fn interface_pins(result: &mut Value, design: &Design) {
     for (pin, info) in &design.interface_pins {
         result["interface_pins"][pin] = json!({
@@ -199,7 +199,7 @@ fn interface(design: &Design) -> Value {
         "source": design.source, "module": design.module,
         "parameters": parameters, "domains": domains(design), "latch": latch
     });
-    #[cfg(feature = "experimental-interfaces")]
+    #[cfg(feature = "interfaces")]
     let result = {
         let mut result = result;
         interface_pins(&mut result, design);
@@ -244,7 +244,7 @@ pub fn dump(design: &Design) -> Value {
             _ => "data",
         });
         let mut record = signal_type(s);
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         if let Some(layout) = design.layouts.get(&s.name) {
             record["layout"] = data_layout(layout);
         }
@@ -324,7 +324,7 @@ pub fn dump(design: &Design) -> Value {
     result["sync_level"] = Value::Object(levels);
     result
 }
-#[cfg(feature = "experimental-data")]
+#[cfg(feature = "named-data")]
 fn data_layout(layout: &crate::ir::Layout) -> Value {
     use crate::ir::LayoutBody;
     let mut value = json!({"name":layout.name,"width":layout.width});

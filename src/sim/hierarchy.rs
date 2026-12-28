@@ -70,7 +70,7 @@ impl Build {
         }
         let (forward, keys) = self.check_expansion(symbol)?;
         let mut model = Design {
-            #[cfg(feature = "experimental-interfaces")]
+            #[cfg(feature = "interfaces")]
             interface_pins: top.interface_pins.clone(),
             source: top.source.clone(),
             module: top.module.clone(),
@@ -81,7 +81,7 @@ impl Build {
             signals: vec![],
             nodes: vec![],
             instances: vec![],
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             layouts: Default::default(),
             memories: vec![],
         };

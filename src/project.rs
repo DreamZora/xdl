@@ -2,7 +2,7 @@
 //! candidate for reuse. A Build can outlive its Project and owns no live state.
 mod connections;
 mod imports;
-#[cfg(feature = "experimental-generate")]
+#[cfg(feature = "static-generate")]
 use crate::elab::generate::{Budget, Expanded};
 use crate::elab::Builder;
 use crate::syntax::{self, Binding, Module, Name};
@@ -55,7 +55,7 @@ pub struct Project {
 /// Checked hardware is shared regardless of board and instance constraints.
 #[derive(Debug)]
 pub struct Definition {
-    #[cfg(feature = "experimental-generate")]
+    #[cfg(feature = "static-generate")]
     expanded: Option<Expanded>,
     pub design: crate::ir::Design,
     pub(crate) constants: Params,
@@ -129,7 +129,7 @@ impl Build {
     }
 
     pub(crate) fn module(&self, symbol: &str) -> &Module {
-        #[cfg(feature = "experimental-generate")]
+        #[cfg(feature = "static-generate")]
         if let Some(expanded) = &self.definitions[symbol].expanded {
             return &expanded.module;
         }
@@ -424,7 +424,7 @@ impl Project {
         next.index(sources.files, top_path, old, sources.libraries)?;
         let clean = old.map(|b| next.unchanged(b)).unwrap_or_default();
         let mut walk = Walk {
-            #[cfg(feature = "experimental-generate")]
+            #[cfg(feature = "static-generate")]
             budget: Budget::default(),
             next,
             old,
@@ -486,7 +486,7 @@ struct Request {
 }
 
 struct Frame {
-    #[cfg(feature = "experimental-generate")]
+    #[cfg(feature = "static-generate")]
     expanded: Option<Expanded>,
     builder: Builder,
     symbol: String,
@@ -498,7 +498,7 @@ struct Frame {
 }
 
 struct Walk<'a> {
-    #[cfg(feature = "experimental-generate")]
+    #[cfg(feature = "static-generate")]
     budget: Budget,
     next: Build,
     old: Option<&'a Build>,
@@ -577,10 +577,10 @@ impl Walk<'_> {
     }
 
     fn try_reuse(&mut self, old: &Build, previous: &str, symbol: &str) -> bool {
-        #[cfg(feature = "experimental-generate")]
+        #[cfg(feature = "static-generate")]
         let start = self.next.order.len();
         self.next.import(old, previous, symbol);
-        #[cfg(feature = "experimental-generate")]
+        #[cfg(feature = "static-generate")]
         {
             // Cached children are imported in postorder, whereas elaboration
             // charges parents first. On overflow, retry only this subtree in
@@ -652,9 +652,9 @@ impl Walk<'_> {
         }
         builder.images = Arc::clone(&self.next.images);
         builder.prepare(m)?;
-        #[cfg(feature = "experimental-generate")]
+        #[cfg(feature = "static-generate")]
         let expanded = builder.expand(m, &path, &mut self.budget)?;
-        #[cfg(feature = "experimental-generate")]
+        #[cfg(feature = "static-generate")]
         let m = expanded.as_ref().map_or(m, |e| &e.module);
         let mut requests = Vec::new();
         let mut names = BTreeMap::new();
@@ -688,7 +688,7 @@ impl Walk<'_> {
         }
         self.active.insert(m.name.text.clone());
         self.stack.push(Frame {
-            #[cfg(feature = "experimental-generate")]
+            #[cfg(feature = "static-generate")]
             expanded,
             builder,
             symbol: symbol.clone(),
@@ -703,7 +703,7 @@ impl Walk<'_> {
 
     fn finish(&mut self, frame: Frame) -> Result<()> {
         let m = frame.source.parse()?;
-        #[cfg(feature = "experimental-generate")]
+        #[cfg(feature = "static-generate")]
         let m = frame.expanded.as_ref().map_or(m, |e| &e.module);
         let children = frame
             .children
@@ -730,7 +730,7 @@ impl Walk<'_> {
         self.next.definitions.insert(
             frame.symbol.clone(),
             Arc::new(Definition {
-                #[cfg(feature = "experimental-generate")]
+                #[cfg(feature = "static-generate")]
                 expanded: frame.expanded,
                 design,
                 constants,

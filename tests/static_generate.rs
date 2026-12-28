@@ -7,7 +7,7 @@ fn for_stays_contextual() {
     compile("P.xdl", src, &Default::default()).unwrap();
 }
 
-#[cfg(not(feature = "experimental-generate"))]
+#[cfg(not(feature = "static-generate"))]
 #[test]
 fn templates_require_an_explicit_feature() {
     for statement in ["for i in 1 {}", "if 0 == 0 {}", "let a[0]=x"] {
@@ -16,7 +16,7 @@ fn templates_require_an_explicit_feature() {
     }
 }
 
-#[cfg(feature = "experimental-generate")]
+#[cfg(feature = "static-generate")]
 mod enabled {
     use super::compile;
     use std::collections::BTreeMap;

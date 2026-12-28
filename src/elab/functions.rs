@@ -12,9 +12,9 @@ pub(super) struct Functions {
 }
 
 struct Template {
-    #[cfg(feature = "experimental-data")]
+    #[cfg(feature = "named-data")]
     layouts: BTreeMap<String, crate::ir::SharedLayout>,
-    #[cfg(feature = "experimental-data")]
+    #[cfg(feature = "named-data")]
     output: Option<crate::ir::SharedLayout>,
     signals: Vec<Signal>,
     nodes: Vec<Node>,
@@ -113,7 +113,7 @@ impl Builder {
 
         // Before any clock-domain bindings or hardware equations, replace
         // the port scope with a closed scope. Module constants stay visible.
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         let layouts = mem::take(&mut self.design.layouts);
         let names = mem::take(&mut self.names);
         let index = mem::take(&mut self.index);
@@ -128,7 +128,7 @@ impl Builder {
             self.names.clear();
             self.index.clear();
         }
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         {
             self.design.layouts = layouts;
         }
@@ -140,7 +140,7 @@ impl Builder {
     }
 
     fn function_local(&mut self, name: &Name, ty: Type, role: Role) -> Result<()> {
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         if self.types.contains_key(&name.text) {
             return Err(Error::new(
                 name.at,
@@ -161,7 +161,7 @@ impl Builder {
     fn function_template(&mut self, f: &Function) -> Result<Template> {
         for (name, annotation) in &f.inputs {
             let ty = self.ty(annotation)?;
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             self.tag(name, annotation)?;
             self.function_local(name, ty, Role::Input)?;
         }
@@ -169,30 +169,30 @@ impl Builder {
         for (name, annotation, expr) in &f.locals {
             let bind = if let Some(annotation) = annotation {
                 let ty = self.ty(annotation)?;
-                #[cfg(feature = "experimental-data")]
+                #[cfg(feature = "named-data")]
                 self.tag(name, annotation)?;
                 self.destination(name, expr, ty)?
             } else {
                 let v = self.expr(expr, None)?;
-                #[cfg(feature = "experimental-data")]
+                #[cfg(feature = "named-data")]
                 let v = self.infer_layout(name, v);
                 v.node(expr.at)?
             };
             self.function_local(name, self.design.nodes[bind].ty, Role::Let { bind })?;
         }
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         let output = if let syntax::Type::Named(name) = &f.output {
             Some(self.layout(name)?)
         } else {
             None
         };
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         let result = if let Some(layout) = &output {
             self.packed_operand(&f.result, layout)?
         } else {
             self.operand(&f.result, ty)?
         };
-        #[cfg(not(feature = "experimental-data"))]
+        #[cfg(not(feature = "named-data"))]
         let result = self.operand(&f.result, ty)?;
         let signals = mem::take(&mut self.design.signals);
         let nodes = mem::take(&mut self.design.nodes);
@@ -209,9 +209,9 @@ impl Builder {
         }
         self.functions.charge(cost, f.name.at)?;
         Ok(Template {
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             layouts: mem::take(&mut self.design.layouts),
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             output,
             signals,
             nodes,
@@ -238,7 +238,7 @@ impl Builder {
         // ignores it. A compound argument drives just one formal wire.
         let mut actuals = Vec::with_capacity(args.len());
         for (expr, formal) in args.iter().zip(&body.signals) {
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             if let Some(layout) = body.layouts.get(&formal.name) {
                 actuals.push(self.packed_operand(expr, layout)?);
                 continue;
@@ -293,7 +293,7 @@ impl Builder {
             },
         )?;
         let id = self.node(at, ty, Op::Ref(result.text));
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         if let Some(layout) = &body.output {
             return Ok(expr::Value::Packed(id, layout.clone()));
         }

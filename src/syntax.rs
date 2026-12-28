@@ -55,7 +55,7 @@ pub enum ExprKind {
 
 #[derive(Debug, Clone)]
 pub enum Type {
-    #[cfg(feature = "experimental-data")]
+    #[cfg(feature = "named-data")]
     Named(Name),
     Bit,
     Uint(Expr),
@@ -144,13 +144,13 @@ pub enum Binding {
     TypedLet(Name, Type, Expr),
     Instance(Instance),
     Read(ReadPort),
-    #[cfg(feature = "experimental-generate")]
+    #[cfg(feature = "static-generate")]
     Generate(Box<Generate>),
 }
 
 /// A static control structure, resolved for each parameter specialization.
 /// Indexed declarations remain distinct from plain source identifiers.
-#[cfg(feature = "experimental-generate")]
+#[cfg(feature = "static-generate")]
 #[derive(Debug, Clone)]
 pub enum Generate {
     For(Name, Expr, Vec<Binding>),
@@ -158,7 +158,7 @@ pub enum Generate {
     Indexed(Vec<Expr>, Binding),
 }
 
-#[cfg(feature = "experimental-generate")]
+#[cfg(feature = "static-generate")]
 pub(crate) const INDEXED: &str = "$indexed";
 
 #[derive(Debug, Clone)]
@@ -260,14 +260,14 @@ pub enum Timing {
     },
 }
 
-#[cfg(feature = "experimental-data")]
+#[cfg(feature = "named-data")]
 #[derive(Debug, Clone)]
 pub struct DataDecl {
     pub name: Name,
     /// Enum labels have no payload. Struct fields have a fixed data type.
     pub fields: Vec<(Name, Option<Type>)>,
 }
-#[cfg(feature = "experimental-functions")]
+#[cfg(feature = "pure-functions")]
 #[derive(Debug, Clone)]
 pub struct Function {
     pub name: Name,
@@ -279,19 +279,19 @@ pub struct Function {
 
 #[derive(Debug, Clone)]
 pub struct Module {
-    #[cfg(feature = "experimental-data")]
+    #[cfg(feature = "named-data")]
     pub data: Vec<DataDecl>,
     pub name: Name,
     pub params: Vec<(Name, Expr)>,
     pub ports: Vec<Port>,
-    #[cfg(feature = "experimental-interfaces")]
+    #[cfg(feature = "interfaces")]
     pub interface_pins: std::collections::BTreeMap<String, crate::ir::InterfacePin>,
-    #[cfg(feature = "experimental-interfaces")]
+    #[cfg(feature = "interfaces")]
     pub unused_interface_types: Vec<Type>,
     /// One comparison per clause. The outer expression points to `where`.
     pub constraints: Vec<Expr>,
     pub constants: Vec<(Name, Expr)>,
-    #[cfg(feature = "experimental-functions")]
+    #[cfg(feature = "pure-functions")]
     pub functions: Vec<Function>,
     pub timing: Vec<Timing>,
     /// In the shorthand form, a single domain named "default" is synthesized.

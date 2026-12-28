@@ -1,12 +1,12 @@
 //! Resolve constants and checked hardware expressions before exporting any RTL.
 mod channels;
 mod clocks;
-#[cfg(feature = "experimental-data")]
+#[cfg(feature = "named-data")]
 mod data;
 mod expr;
-#[cfg(feature = "experimental-functions")]
+#[cfg(feature = "pure-functions")]
 mod functions;
-#[cfg(feature = "experimental-generate")]
+#[cfg(feature = "static-generate")]
 pub(crate) mod generate;
 mod instances;
 mod memory;
@@ -27,15 +27,15 @@ pub fn build(
 ) -> Result<(Design, BTreeMap<String, BigUint>)> {
     let mut b = Builder::start(source, module, overrides)?;
     b.prepare(module)?;
-    #[cfg(feature = "experimental-generate")]
+    #[cfg(feature = "static-generate")]
     let expanded = b.expand(module, &module.name.text, &mut generate::Budget::default())?;
-    #[cfg(feature = "experimental-generate")]
+    #[cfg(feature = "static-generate")]
     let module = expanded.as_ref().map_or(module, |e| &e.module);
     b.finish(module, &module.name.text, &BTreeMap::new())
 }
 
 pub(crate) struct Builder {
-    #[cfg(feature = "experimental-data")]
+    #[cfg(feature = "named-data")]
     types: BTreeMap<String, crate::ir::SharedLayout>,
     pub(crate) design: Design,
     pub(crate) images: std::sync::Arc<BTreeMap<String, String>>,
@@ -44,7 +44,7 @@ pub(crate) struct Builder {
     index: BTreeMap<String, usize>,
     let_domains: BTreeMap<String, String>,
     owner: Option<String>,
-    #[cfg(feature = "experimental-functions")]
+    #[cfg(feature = "pure-functions")]
     functions: functions::Functions,
     // No unassigned output or register may leave elaboration.
     pending: BTreeSet<String>,
@@ -86,7 +86,7 @@ impl Builder {
                 })?;
                 Type::Uint(width)
             }
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             syntax::Type::Named(name) => Type::Uint(self.layout(name)?.width),
             syntax::Type::Bit => Type::Bit,
             syntax::Type::Clock => Type::Clock,
@@ -100,10 +100,10 @@ impl Builder {
         overrides: &BTreeMap<String, BigUint>,
     ) -> Result<Self> {
         let mut b = Self {
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             types: Default::default(),
             design: Design {
-                #[cfg(feature = "experimental-interfaces")]
+                #[cfg(feature = "interfaces")]
                 interface_pins: module.interface_pins.clone(),
                 source: source.to_owned(),
                 module: module.name.text.clone(),
@@ -114,7 +114,7 @@ impl Builder {
                 signals: vec![],
                 nodes: vec![],
                 instances: vec![],
-                #[cfg(feature = "experimental-data")]
+                #[cfg(feature = "named-data")]
                 layouts: Default::default(),
                 memories: vec![],
             },
@@ -125,7 +125,7 @@ impl Builder {
             let_domains: BTreeMap::new(),
             pending: BTreeSet::new(),
             owner: None,
-            #[cfg(feature = "experimental-functions")]
+            #[cfg(feature = "pure-functions")]
             functions: Default::default(),
         };
 
@@ -192,21 +192,21 @@ impl Builder {
         }
         // Header widths see parameters only. Layout and interface fields
         // are declared in the body and can additionally use local constants.
-        #[cfg(feature = "experimental-interfaces")]
+        #[cfg(feature = "interfaces")]
         let groups = !m.interface_pins.is_empty();
-        #[cfg(not(feature = "experimental-interfaces"))]
+        #[cfg(not(feature = "interfaces"))]
         let groups = false;
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         let groups = groups || !m.data.is_empty();
         let grouped = groups && !m.constants.is_empty();
         let mut header_types = BTreeMap::new();
         if grouped {
             for p in &m.ports {
-                #[cfg(feature = "experimental-interfaces")]
+                #[cfg(feature = "interfaces")]
                 if m.interface_pins.contains_key(&p.name.text) {
                     continue;
                 }
-                #[cfg(feature = "experimental-data")]
+                #[cfg(feature = "named-data")]
                 if matches!(p.ty, syntax::Type::Named(_)) {
                     continue;
                 }
@@ -214,12 +214,12 @@ impl Builder {
             }
             self.local_constants(m)?;
         }
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         self.data_types(m)?;
-        #[cfg(feature = "experimental-interfaces")]
+        #[cfg(feature = "interfaces")]
         let mut endpoints = BTreeSet::new();
         for port in &m.ports {
-            #[cfg(feature = "experimental-interfaces")]
+            #[cfg(feature = "interfaces")]
             if let Some(pin) = m.interface_pins.get(&port.name.text) {
                 let (base, _) = pin.path.split_once('.').expect("declared field");
                 if endpoints.insert(base) {
@@ -229,7 +229,7 @@ impl Builder {
                     })?;
                 }
             }
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             self.tag(&port.name, &port.ty)?;
             let ty = match header_types.get(&port.name.text) {
                 Some(&ty) => ty,
@@ -251,7 +251,7 @@ impl Builder {
                 Role::Output { drive: Id::MAX }
             };
             self.signal(&port.name, ty, role)?;
-            #[cfg(feature = "experimental-interfaces")]
+            #[cfg(feature = "interfaces")]
             if let Some(pin) = m.interface_pins.get(&port.name.text) {
                 self.rename_pin(&port.name.text, pin.path.clone());
             }
@@ -259,16 +259,16 @@ impl Builder {
         if !grouped {
             self.local_constants(m)?;
         }
-        #[cfg(feature = "experimental-functions")]
+        #[cfg(feature = "pure-functions")]
         self.check_functions(&m.functions)?;
-        #[cfg(feature = "experimental-interfaces")]
+        #[cfg(feature = "interfaces")]
         for ty in &m.unused_interface_types {
             self.ty(ty)?;
         }
         self.clocks(m)
     }
 
-    #[cfg(feature = "experimental-interfaces")]
+    #[cfg(feature = "interfaces")]
     fn rename_pin(&mut self, flat: &str, path: String) {
         // Keep the flattened name reserved in declarations but only expose
         // its logical path to expression resolution.
@@ -306,13 +306,13 @@ impl Builder {
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
             for reg in &block.regs {
-                #[cfg(feature = "experimental-data")]
+                #[cfg(feature = "named-data")]
                 self.tag(&reg.name, &reg.ty)?;
                 let ty = self.ty(&reg.ty)?;
                 let domain = &self.design.domains[self.owner.as_ref().expect("sync block")];
                 let reset = match (domain.reset.is_some(), &reg.init) {
                     (false, None) => None,
-                    #[cfg(feature = "experimental-data")]
+                    #[cfg(feature = "named-data")]
                     (true, Some(init)) if matches!(&reg.ty, syntax::Type::Named(_)) => {
                         let layout = self.design.layouts[&reg.name.text].clone();
                         let bits = self.packed_init(init, &layout)?;
@@ -363,7 +363,7 @@ impl Builder {
                             Binding::TypedLet(name, ..) => name,
                             Binding::Read(read) => &read.name,
                             Binding::Instance(_) => continue,
-                            #[cfg(feature = "experimental-generate")]
+                            #[cfg(feature = "static-generate")]
                             Binding::Generate(_) => continue,
                         };
                         self.let_domains
@@ -379,7 +379,7 @@ impl Builder {
                 match binding {
                     Binding::Let(name, expr) => {
                         let value = self.expr(expr, None)?;
-                        #[cfg(feature = "experimental-data")]
+                        #[cfg(feature = "named-data")]
                         let value = self.infer_layout(name, value);
                         let bind = value.node(expr.at)?;
                         self.signal(name, self.design.nodes[bind].ty, Role::Let { bind })?;
@@ -387,13 +387,13 @@ impl Builder {
                     #[cfg(feature = "local-types")]
                     Binding::TypedLet(name, annotation, expr) => {
                         let ty = self.ty(annotation)?;
-                        #[cfg(feature = "experimental-data")]
+                        #[cfg(feature = "named-data")]
                         self.tag(name, annotation)?;
                         let bind = self.destination(name, expr, ty)?;
                         self.signal(name, ty, Role::Let { bind })?;
                     }
                     Binding::Read(read) => memories.read(self, read)?,
-                    #[cfg(feature = "experimental-generate")]
+                    #[cfg(feature = "static-generate")]
                     Binding::Generate(_) => {
                         return Err(Error::new(
                             m.name.at,
@@ -467,7 +467,7 @@ impl Builder {
     }
 
     fn destination(&mut self, _name: &Name, expr: &Expr, ty: Type) -> Result<Id> {
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         if let Some(layout) = self.design.layouts.get(&_name.text).cloned() {
             return self.packed_operand(expr, &layout);
         }

@@ -21,13 +21,13 @@ fn fn_and_return_remain_ordinary_identifiers() {
     .unwrap();
 }
 
-#[cfg(not(feature = "experimental-functions"))]
+#[cfg(not(feature = "pure-functions"))]
 #[test]
 fn syntax_is_opt_in() {
     assert_eq!(syntax::parse(GREATER).unwrap_err().code, "E_SYNTAX");
 }
 
-#[cfg(feature = "experimental-functions")]
+#[cfg(feature = "pure-functions")]
 #[test]
 fn declarations_exclude_clocks_storage_instances_and_statements() {
     let f = syntax::parse(GREATER).unwrap().functions.pop().unwrap();
@@ -56,7 +56,7 @@ fn declarations_exclude_clocks_storage_instances_and_statements() {
     }
 }
 
-#[cfg(feature = "experimental-functions")]
+#[cfg(feature = "pure-functions")]
 mod enabled {
     use super::*;
     use std::collections::BTreeMap;

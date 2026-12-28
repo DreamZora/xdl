@@ -4,7 +4,7 @@ use crate::ir::{Bin, Node};
 use crate::syntax::ExprKind;
 
 pub(super) enum Value {
-    #[cfg(feature = "experimental-data")]
+    #[cfg(feature = "named-data")]
     Packed(Id, crate::ir::SharedLayout),
     Natural(BigUint, Span),
     Hardware(Id),
@@ -13,7 +13,7 @@ pub(super) enum Value {
 impl Value {
     pub(super) fn node(self, at: Span) -> Result<Id> {
         match self {
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             Value::Packed(_, layout) => Err(super::data::need_pack(at, &layout)),
             Value::Hardware(id) => Ok(id),
             _ => Err(Error::new(
@@ -43,7 +43,7 @@ impl Builder {
             ExprKind::Number(raw) => raw
                 .parse()
                 .map_err(|_| Error::new(at, "E_CONST", "invalid number")),
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             ExprKind::Ref(name)
                 if name
                     .split_once('.')
@@ -90,12 +90,12 @@ impl Builder {
                 }
                 #[cfg(feature = "full-product")]
                 ("umul" | "smul", [_, _]) => Err(nonconstant()),
-                #[cfg(feature = "experimental-generate")]
+                #[cfg(feature = "static-generate")]
                 (syntax::INDEXED, _) => Err(nonconstant()),
                 ("slice", [_, _, _]) | ("bit_at" | "cat", [_, _]) => Err(nonconstant()),
                 #[cfg(feature = "word-ops")]
                 ("shl" | "shr" | "sar" | "repeat", [_, _]) => Err(nonconstant()),
-                #[cfg(feature = "experimental-functions")]
+                #[cfg(feature = "pure-functions")]
                 _ if self.functions.contains(name) => Err(nonconstant()),
                 _ => Err(invalid_call(at, name, args)),
             },
@@ -105,7 +105,7 @@ impl Builder {
 
     pub(super) fn fit(&mut self, v: Value, ty: Type, at: Span) -> Result<Id> {
         match v {
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             Value::Packed(_, layout) => Err(super::data::need_pack(at, &layout)),
             Value::Natural(n, loc) if n.bits() > ty.width() as u64 => Err(Error::new(
                 loc,
@@ -156,7 +156,7 @@ impl Builder {
                 if let Some(n) = self.constants.get(name) {
                     return Ok(Value::Natural(n.clone(), at));
                 }
-                #[cfg(feature = "experimental-data")]
+                #[cfg(feature = "named-data")]
                 if let Some(value) = self.data_reference(name, at)? {
                     return Ok(value);
                 }
@@ -174,7 +174,7 @@ impl Builder {
                 let cond = self.fit(cond, Type::Bit, at)?;
                 let yes = self.expr(a, hint)?;
                 let no = self.expr(b, hint)?;
-                #[cfg(feature = "experimental-data")]
+                #[cfg(feature = "named-data")]
                 if let Some((y, n, layout)) = super::data::common(&yes, &no, at)? {
                     let id = self.node(at, Type::Uint(layout.width), Op::Mux(cond, y, n));
                     return Ok(Value::Packed(id, layout));
@@ -192,7 +192,7 @@ impl Builder {
             ExprKind::Binary(op, a, b) => {
                 let lhs = self.expr(a, None)?;
                 let rhs = self.expr(b, None)?;
-                #[cfg(feature = "experimental-data")]
+                #[cfg(feature = "named-data")]
                 if let Some((a, b, layout)) = super::data::common(&lhs, &rhs, at)? {
                     let operation = match op.as_str() {
                         "==" => Bin::Eq,
@@ -235,12 +235,12 @@ impl Builder {
     }
 
     fn call(&mut self, name: &str, args: &[Expr], at: Span) -> Result<Value> {
-        #[cfg(feature = "experimental-data")]
+        #[cfg(feature = "named-data")]
         if let Some(layout) = self.types.get(name).cloned() {
             return self.construct(&layout, args, at);
         }
         let id = match (name, args) {
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             ("pack" | "enum_valid", [x]) => self.pack_data(x, at, name == "enum_valid")?,
             #[cfg(feature = "word-ops")]
             ("shl" | "shr" | "sar" | "repeat", [x, k]) => self.word_call(name, x, k, at)?,
@@ -258,7 +258,7 @@ impl Builder {
                 let op = if name == "smul" { Bin::SMul } else { Bin::UMul };
                 self.node(at, widen(aw, bw, at)?, Op::Binary(op, a, b))
             }
-            #[cfg(feature = "experimental-generate")]
+            #[cfg(feature = "static-generate")]
             (syntax::INDEXED, args) => return self.indexed_ref(at, args),
             ("slice", [v, hi, _]) | ("bit_at", [v, hi]) => {
                 let id = self.expr(v, None)?.node(at)?;
@@ -294,7 +294,7 @@ impl Builder {
                 )?;
                 self.node(at, out, Op::Binary(Bin::Cat, a, b))
             }
-            #[cfg(feature = "experimental-functions")]
+            #[cfg(feature = "pure-functions")]
             _ if self.functions.contains(name) => return self.invoke(name, args, at),
             _ => return Err(invalid_call(at, name, args)),
         };

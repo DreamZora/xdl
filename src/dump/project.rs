@@ -39,7 +39,7 @@ impl Build {
                 _ => continue,
             };
             ports.insert(signal.name.clone(), signal_type(signal));
-            #[cfg(feature = "experimental-data")]
+            #[cfg(feature = "named-data")]
             if let Some(layout) = design.layouts.get(&signal.name) {
                 ports.get_mut(&signal.name).unwrap()["layout"] = super::data_layout(layout);
             }
