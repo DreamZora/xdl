@@ -1,0 +1,470 @@
+{
+  "answers": {
+    "a-scenario": {
+      "attempts": {
+        "first": {
+          "edits": {
+            "related.toml": {
+              "added": 4,
+              "deleted": 4
+            },
+            "reviewed.toml": {
+              "added": 4,
+              "deleted": 4
+            }
+          },
+          "elapsed_ns": 8760908739,
+          "extra": [],
+          "packet": "6dc6cb526623eda58cf40c91581d77db8a43b4796af595ddf9e87568c4a2ad11",
+          "public": {
+            "diagnostic": "",
+            "exit": 0
+          },
+          "submitted": "e7897a688eeaa2f558d40197bd8384a046dffe65922681f8ee318bccf6390e1d",
+          "within_budget": true
+        }
+      },
+      "checks": {
+        "related.toml": {
+          "cells": {
+            "sg13g2_a21oi_1": 4,
+            "sg13g2_and3_1": 2,
+            "sg13g2_dfrbpq_1": 12,
+            "sg13g2_inv_1": 2,
+            "sg13g2_nand2_1": 1,
+            "sg13g2_nand2b_1": 1,
+            "sg13g2_nand4_1": 2,
+            "sg13g2_nor2_1": 2,
+            "sg13g2_nor2b_1": 6,
+            "sg13g2_nor3_1": 2,
+            "sg13g2_o21ai_1": 3,
+            "sg13g2_xnor2_1": 1,
+            "sg13g2_xor2_1": 3
+          },
+          "observed": 124,
+          "ports": {
+            "rx_rst": {
+              "clock": "rx_clk",
+              "direction": "input",
+              "max": "0.45",
+              "min": "0.15",
+              "reset": true
+            },
+            "tx_rst": {
+              "clock": "tx_clk",
+              "direction": "input",
+              "max": "0.375",
+              "min": "0.125",
+              "reset": true
+            }
+          },
+          "reset_checks": 24,
+          "views": {
+            "fast_1p32V_m40C": "fc94a892aaadb1449372dc234909bb60de56f49aa7954a6ed1893bfd1ecfb24a",
+            "slow_1p08V_125C": "e64560059b0b6ba6e94a3dd9644ff9f15760776d4788decf9af177648957c045",
+            "typ_1p20V_25C": "689e324f48a3915df4a43aec7af5ef16f6f3dd5f1ca191fb736d21d6805277c0"
+          },
+          "waived": 0
+        },
+        "reviewed.toml": {
+          "cells": {
+            "sg13g2_a21oi_1": 4,
+            "sg13g2_and3_1": 2,
+            "sg13g2_dfrbpq_1": 12,
+            "sg13g2_inv_1": 2,
+            "sg13g2_nand2_1": 1,
+            "sg13g2_nand2b_1": 1,
+            "sg13g2_nand4_1": 2,
+            "sg13g2_nor2_1": 2,
+            "sg13g2_nor2b_1": 6,
+            "sg13g2_nor3_1": 2,
+            "sg13g2_o21ai_1": 3,
+            "sg13g2_xnor2_1": 1,
+            "sg13g2_xor2_1": 3
+          },
+          "observed": 120,
+          "ports": {
+            "rx_rst": {
+              "clock": "rx_clk",
+              "direction": "input",
+              "max": "0.45",
+              "min": "0.15",
+              "reset": true
+            },
+            "tx_rst": {
+              "clock": "tx_clk",
+              "direction": "input",
+              "max": "0.375",
+              "min": "0.125",
+              "reset": true
+            }
+          },
+          "reset_checks": 24,
+          "views": {
+            "fast_1p32V_m40C": "3b6522b775b448586025147ac1741e75c3c24451de98ef537ffbf619d9cb4d72",
+            "slow_1p08V_125C": "db177396c6ef9257883472204c4ad2e8e240a8bbe87f68d958ed1a180d206634",
+            "typ_1p20V_25C": "44e6941c1cece28212a42df646103d7144d3cbbd1e07949e9681c1b17719ed92"
+          },
+          "waived": 4
+        }
+      },
+      "faults": {
+        "clock": "E_RESET",
+        "formal": "EventMeter.xdl:12:14: E_RESET: link.rx_rst requires reset sync high(rx_rst) on its enclosing domain in EventMeter {} (end column 18)",
+        "missing": "E_BUDGET",
+        "stale": "wrong physical delay"
+      },
+      "passed": true
+    },
+    "a-timing": {
+      "attempts": {
+        "first": {
+          "edits": {
+            "budgets.xdlt": {
+              "added": 2,
+              "deleted": 2
+            }
+          },
+          "elapsed_ns": 7025029648,
+          "extra": [],
+          "packet": "8a24a9aeb4ed770f8f5c08106655340c607e3dd5a3981564f322904bac5d8723",
+          "public": {
+            "diagnostic": "",
+            "exit": 0
+          },
+          "submitted": "1c0e3ee7927f15ebd68e41c8f7064a1d70d5f002fbbeba6bf1e4e1e044192fc9",
+          "within_budget": true
+        }
+      },
+      "checks": {
+        "related.toml": {
+          "cells": {
+            "sg13g2_a21oi_1": 4,
+            "sg13g2_and3_1": 2,
+            "sg13g2_dfrbpq_1": 12,
+            "sg13g2_inv_1": 2,
+            "sg13g2_nand2_1": 1,
+            "sg13g2_nand2b_1": 1,
+            "sg13g2_nand4_1": 2,
+            "sg13g2_nor2_1": 2,
+            "sg13g2_nor2b_1": 6,
+            "sg13g2_nor3_1": 2,
+            "sg13g2_o21ai_1": 3,
+            "sg13g2_xnor2_1": 1,
+            "sg13g2_xor2_1": 3
+          },
+          "observed": 124,
+          "ports": {
+            "rx_rst": {
+              "clock": "rx_clk",
+              "direction": "input",
+              "max": "0.45",
+              "min": "0.15",
+              "reset": true
+            },
+            "tx_rst": {
+              "clock": "tx_clk",
+              "direction": "input",
+              "max": "0.375",
+              "min": "0.125",
+              "reset": true
+            }
+          },
+          "reset_checks": 24,
+          "views": {
+            "fast_1p32V_m40C": "fc94a892aaadb1449372dc234909bb60de56f49aa7954a6ed1893bfd1ecfb24a",
+            "slow_1p08V_125C": "e64560059b0b6ba6e94a3dd9644ff9f15760776d4788decf9af177648957c045",
+            "typ_1p20V_25C": "689e324f48a3915df4a43aec7af5ef16f6f3dd5f1ca191fb736d21d6805277c0"
+          },
+          "waived": 0
+        },
+        "reviewed.toml": {
+          "cells": {
+            "sg13g2_a21oi_1": 4,
+            "sg13g2_and3_1": 2,
+            "sg13g2_dfrbpq_1": 12,
+            "sg13g2_inv_1": 2,
+            "sg13g2_nand2_1": 1,
+            "sg13g2_nand2b_1": 1,
+            "sg13g2_nand4_1": 2,
+            "sg13g2_nor2_1": 2,
+            "sg13g2_nor2b_1": 6,
+            "sg13g2_nor3_1": 2,
+            "sg13g2_o21ai_1": 3,
+            "sg13g2_xnor2_1": 1,
+            "sg13g2_xor2_1": 3
+          },
+          "observed": 120,
+          "ports": {
+            "rx_rst": {
+              "clock": "rx_clk",
+              "direction": "input",
+              "max": "0.45",
+              "min": "0.15",
+              "reset": true
+            },
+            "tx_rst": {
+              "clock": "tx_clk",
+              "direction": "input",
+              "max": "0.375",
+              "min": "0.125",
+              "reset": true
+            }
+          },
+          "reset_checks": 24,
+          "views": {
+            "fast_1p32V_m40C": "3b6522b775b448586025147ac1741e75c3c24451de98ef537ffbf619d9cb4d72",
+            "slow_1p08V_125C": "db177396c6ef9257883472204c4ad2e8e240a8bbe87f68d958ed1a180d206634",
+            "typ_1p20V_25C": "44e6941c1cece28212a42df646103d7144d3cbbd1e07949e9681c1b17719ed92"
+          },
+          "waived": 4
+        }
+      },
+      "faults": {
+        "clock": "E_TIMING_TARGET",
+        "duplicate": "E_BUDGET",
+        "formal": "EventMeter.xdl:12:14: E_RESET: link.rx_rst requires reset sync high(rx_rst) on its enclosing domain in EventMeter {} (end column 18)",
+        "stale": "wrong physical delay"
+      },
+      "passed": true
+    },
+    "b-scenario": {
+      "attempts": {
+        "first": {
+          "edits": {
+            "EventMeter.xdl": {
+              "added": 3,
+              "deleted": 3
+            },
+            "related.toml": {
+              "added": 3,
+              "deleted": 3
+            },
+            "reviewed.toml": {
+              "added": 3,
+              "deleted": 3
+            }
+          },
+          "elapsed_ns": 9327655067,
+          "extra": [],
+          "packet": "bcfa55989b342141131d9f083f4760d79084c5a030e02edeeddcb1fff6fe6af2",
+          "public": {
+            "diagnostic": "",
+            "exit": 0
+          },
+          "submitted": "5580648b2be82adc050920e1f0e3eed5903c792dab5952e0b59f3bcd59ac93b5",
+          "within_budget": true
+        }
+      },
+      "checks": {
+        "related.toml": {
+          "cells": {
+            "sg13g2_a21oi_1": 4,
+            "sg13g2_and3_1": 2,
+            "sg13g2_dfrbpq_1": 12,
+            "sg13g2_inv_1": 2,
+            "sg13g2_nand2_1": 1,
+            "sg13g2_nand2b_1": 1,
+            "sg13g2_nand4_1": 2,
+            "sg13g2_nor2_1": 2,
+            "sg13g2_nor2b_1": 6,
+            "sg13g2_nor3_1": 2,
+            "sg13g2_o21ai_1": 3,
+            "sg13g2_xnor2_1": 1,
+            "sg13g2_xor2_1": 3
+          },
+          "observed": 124,
+          "ports": {
+            "sink_clear": {
+              "clock": "rx_clk",
+              "direction": "input",
+              "max": "0.525",
+              "min": "0.175",
+              "reset": true
+            },
+            "tx_rst": {
+              "clock": "tx_clk",
+              "direction": "input",
+              "max": "0.2",
+              "min": "0.1",
+              "reset": true
+            }
+          },
+          "reset_checks": 24,
+          "views": {
+            "fast_1p32V_m40C": "fd8f896193ed83138f48a00be651ed5be28382c709e0c9e99bd5bf436b0f43ff",
+            "slow_1p08V_125C": "de0c601488417e5bc8d8e63ab386b17c85bbd10c93a3a6d4f638e3d9c3424420",
+            "typ_1p20V_25C": "53b6e4bbec1c0a0b140c4d4dce3f6cb70272e9b455851adca5b36d7228a54885"
+          },
+          "waived": 0
+        },
+        "reviewed.toml": {
+          "cells": {
+            "sg13g2_a21oi_1": 4,
+            "sg13g2_and3_1": 2,
+            "sg13g2_dfrbpq_1": 12,
+            "sg13g2_inv_1": 2,
+            "sg13g2_nand2_1": 1,
+            "sg13g2_nand2b_1": 1,
+            "sg13g2_nand4_1": 2,
+            "sg13g2_nor2_1": 2,
+            "sg13g2_nor2b_1": 6,
+            "sg13g2_nor3_1": 2,
+            "sg13g2_o21ai_1": 3,
+            "sg13g2_xnor2_1": 1,
+            "sg13g2_xor2_1": 3
+          },
+          "observed": 120,
+          "ports": {
+            "sink_clear": {
+              "clock": "rx_clk",
+              "direction": "input",
+              "max": "0.525",
+              "min": "0.175",
+              "reset": true
+            },
+            "tx_rst": {
+              "clock": "tx_clk",
+              "direction": "input",
+              "max": "0.2",
+              "min": "0.1",
+              "reset": true
+            }
+          },
+          "reset_checks": 24,
+          "views": {
+            "fast_1p32V_m40C": "ce8ffb2ea6e3864493cc69039f4dc072e0090148f21a220c92730c712df72b5e",
+            "slow_1p08V_125C": "673b0dd20a3e007c934d24468c9ebf847e9d2f984c53cef618a04d439c82b4e5",
+            "typ_1p20V_25C": "70962e6c3520120e687023b78853eea863c702b6cd8576b9c66f4a34efdb936b"
+          },
+          "waived": 4
+        }
+      },
+      "faults": {
+        "clock": "E_RESET",
+        "formal": "EventMeter.xdl:12:14: E_RESET: link.rx_rst requires reset sync high(rx_rst) on its enclosing domain in EventMeter {} (end column 18)",
+        "missing": "E_BUDGET",
+        "stale": "wrong physical delay"
+      },
+      "passed": true
+    },
+    "b-timing": {
+      "attempts": {
+        "first": {
+          "edits": {
+            "EventMeter.xdl": {
+              "added": 3,
+              "deleted": 3
+            },
+            "budgets.xdlt": {
+              "added": 1,
+              "deleted": 1
+            }
+          },
+          "elapsed_ns": 7927239624,
+          "extra": [],
+          "packet": "d1afecde35e43f6d12d9d094be5feef0019181bde5e7aafb76cc43b317a9aa22",
+          "public": {
+            "diagnostic": "",
+            "exit": 0
+          },
+          "submitted": "9aed4bda77b2342b1d1aebd5dfbe1a3b2de96d77e4d6104ffd9db26544c13dbd",
+          "within_budget": true
+        }
+      },
+      "checks": {
+        "related.toml": {
+          "cells": {
+            "sg13g2_a21oi_1": 4,
+            "sg13g2_and3_1": 2,
+            "sg13g2_dfrbpq_1": 12,
+            "sg13g2_inv_1": 2,
+            "sg13g2_nand2_1": 1,
+            "sg13g2_nand2b_1": 1,
+            "sg13g2_nand4_1": 2,
+            "sg13g2_nor2_1": 2,
+            "sg13g2_nor2b_1": 6,
+            "sg13g2_nor3_1": 2,
+            "sg13g2_o21ai_1": 3,
+            "sg13g2_xnor2_1": 1,
+            "sg13g2_xor2_1": 3
+          },
+          "observed": 124,
+          "ports": {
+            "sink_clear": {
+              "clock": "rx_clk",
+              "direction": "input",
+              "max": "0.525",
+              "min": "0.175",
+              "reset": true
+            },
+            "tx_rst": {
+              "clock": "tx_clk",
+              "direction": "input",
+              "max": "0.2",
+              "min": "0.1",
+              "reset": true
+            }
+          },
+          "reset_checks": 24,
+          "views": {
+            "fast_1p32V_m40C": "fd8f896193ed83138f48a00be651ed5be28382c709e0c9e99bd5bf436b0f43ff",
+            "slow_1p08V_125C": "de0c601488417e5bc8d8e63ab386b17c85bbd10c93a3a6d4f638e3d9c3424420",
+            "typ_1p20V_25C": "53b6e4bbec1c0a0b140c4d4dce3f6cb70272e9b455851adca5b36d7228a54885"
+          },
+          "waived": 0
+        },
+        "reviewed.toml": {
+          "cells": {
+            "sg13g2_a21oi_1": 4,
+            "sg13g2_and3_1": 2,
+            "sg13g2_dfrbpq_1": 12,
+            "sg13g2_inv_1": 2,
+            "sg13g2_nand2_1": 1,
+            "sg13g2_nand2b_1": 1,
+            "sg13g2_nand4_1": 2,
+            "sg13g2_nor2_1": 2,
+            "sg13g2_nor2b_1": 6,
+            "sg13g2_nor3_1": 2,
+            "sg13g2_o21ai_1": 3,
+            "sg13g2_xnor2_1": 1,
+            "sg13g2_xor2_1": 3
+          },
+          "observed": 120,
+          "ports": {
+            "sink_clear": {
+              "clock": "rx_clk",
+              "direction": "input",
+              "max": "0.525",
+              "min": "0.175",
+              "reset": true
+            },
+            "tx_rst": {
+              "clock": "tx_clk",
+              "direction": "input",
+              "max": "0.2",
+              "min": "0.1",
+              "reset": true
+            }
+          },
+          "reset_checks": 24,
+          "views": {
+            "fast_1p32V_m40C": "ce8ffb2ea6e3864493cc69039f4dc072e0090148f21a220c92730c712df72b5e",
+            "slow_1p08V_125C": "673b0dd20a3e007c934d24468c9ebf847e9d2f984c53cef618a04d439c82b4e5",
+            "typ_1p20V_25C": "70962e6c3520120e687023b78853eea863c702b6cd8576b9c66f4a34efdb936b"
+          },
+          "waived": 4
+        }
+      },
+      "faults": {
+        "clock": "E_TIMING_TARGET",
+        "duplicate": "E_BUDGET",
+        "formal": "EventMeter.xdl:12:14: E_RESET: link.rx_rst requires reset sync high(rx_rst) on its enclosing domain in EventMeter {} (end column 18)",
+        "stale": "wrong physical delay"
+      },
+      "passed": true
+    }
+  },
+  "compiler": "693db195adb33d38e3fc2f58fc88e28474b2127d6a161a68b6721888ec1be546",
+  "package": "71c355947c832305e1ad0ae449bbd09e9a8e704e45e9dbc09247ca15d8b76f02"
+}
