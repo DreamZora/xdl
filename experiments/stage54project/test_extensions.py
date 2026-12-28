@@ -92,7 +92,7 @@ module Top(in d: bit, out a: bit, out b: bit) {
             self.assertEqual(self.cli("--emit", emit, *args), expected)
 
     def test_aliased_root_and_cli_extra_relocate_together(self):
-        self.manifest.write_text('extensions={mine="../my cells"}\n' + self.common)
+        self.manifest.write_text('extensions={mine="../absent/../my cells"}\n' + self.common)
         self.top.write_text(self.top.read_text().replace("acme.logic", "mine"))
         first = build(self.manifest, EXE, cache=self.cache, extensions=[self.other], write_lock=True)
         self.assertEqual(first.report["extensions"]["roots"], {"mine": "acme.logic", "vendor.logic": "vendor.logic"})

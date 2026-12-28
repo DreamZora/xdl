@@ -82,6 +82,15 @@ class Roots(unittest.TestCase):
         with self.assertRaisesRegex(ProjectError, "conflicting library basic.ops"):
             resolve(self.manifest, compiler=EXE)
 
+    def test_cancelled_directory_is_lexical_even_if_it_is_a_link(self):
+        first = build(self.manifest, EXE, write_lock=True)
+        (self.project / "empty").mkdir()
+        (self.project / "alias").symlink_to(self.low.parent, target_is_directory=True)
+        for unit, name in [(self.low, "empty"), (self.high, "alias")]:
+            unit.write_text(unit.read_text().replace("../source roots", f"../{name}/../source roots"))
+        edited = build(self.manifest, EXE, write_lock=True)
+        self.assertEqual(edited.artifacts, first.artifacts)
+
     def test_malformed_roots(self):
         for raw in ('"foo"', '[false]', '[""]', '["/"]', '["Lower.xdl"]', '["missing"]'):
             with self.subTest(raw=raw), self.assertRaises(ProjectError):

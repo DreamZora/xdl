@@ -272,7 +272,9 @@ def _directory(manifest, raw):
     if (not isinstance(raw, str) or not raw or Path(raw).is_absolute()
             or any(ord(c) < 32 or 127 <= ord(c) < 160 for c in raw)):
         raise ProjectError("E_INPUT", f"{manifest}: expected a relative directory, got {raw!r}")
-    directory = (manifest.parent / raw).resolve(strict=True)
+    # Mirror Rust's lexical source_path before touching the filesystem.
+    # A cancelled component must not redirect ".." or enter the snapshot.
+    directory = (manifest.parent / os.path.normpath(raw)).resolve(strict=True)
     if not directory.is_dir():
         raise ProjectError("E_INPUT", f"{manifest}: not a directory: {raw}")
     return directory
@@ -379,7 +381,7 @@ def resolve(path: str | Path, *, compiler=None, extensions=()) -> Project:
         library_roots = tuple(sorted({_directory(path, item) for item in roots}))
         if chain and "extensions" in data:
             raise ProjectError("E_EXTENSION", f"{path}: only the root selects extensions")
-        args = () if chain else tuple(Path(p).resolve() for p in extensions)
+        args = () if chain else tuple(Path(os.path.normpath(p)).resolve() for p in extensions)
         selected = None
         if args or "extensions" in data:
             selected = _extensions(path, data.get("extensions", []), args)
