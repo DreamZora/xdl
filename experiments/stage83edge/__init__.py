@@ -31,16 +31,38 @@ def syntax_cases():
         yield "early_duplicate_" + name, first + tail, [], error
     for name, text, error in [
         ("offset", ' \r\n{"é":[{"ab":{"a":0,"a":1}}]}', DUP + '"a" at line 1 column 10'),
+        ("duplicate_space", '{"a":1,"a" \r\n  : 1}', DUP + '"a" at line 2 column 2'),
+        ("duplicate_column_zero", '{"a":{"x":1,"x"\n:1}}', DUP + '"x" at line 2 column 0'),
+        ("duplicate_tab", '{"☀":0,"\\u2600"\t:1}', DUP + '"☀" at line 1 column 18'),
+        ("duplicate_nested", '{"a":[1,{"a":0,\n"a"\t:1}]}', DUP + '"a" at line 2 column 4'),
         ("nul", r'{"\u0000":0,"\u0000":1}', DUP + r'"\0"'),
+        ("nul_suffix", '{"a\\u0000":0,"a\\u0000"\n :1}', DUP + r'"a\0" at line 2 column 1'),
+        ("nul_distinct", r'{"a\u0000":1,"a":2}', STALE + "format"),
+        ("nul_raw", '{"a\x00":1}', INVALID + "control character"),
+        ("nul_after_duplicate", '{"a":0,"a":1,"z":"\x00"}', INVALID + "control character"),
+        ("nul_after_document", '{"a":0,"a":1}\x00', INVALID + "trailing characters"),
         ("newline", r'{"\n":[0],"\u000A":[1]}', DUP + r'"\n"'),
         ("slash", r'{"\/":null,"/":false}', DUP + '"/"'),
         ("low_surrogate", r'{"\uDC00":0,"x":1,"x":1}', INVALID + "lone leading surrogate"),
         ("high_surrogate", r'{"x":"\uD800","x":1}', INVALID + "unexpected end of hex escape"),
+        ("low_offset", r'{"😀":0, "\uDC00":1}', INVALID + "lone leading surrogate in hex escape at line 1 column 18"),
+        ("high_offset", '{\n"z":0,\r\n  "\\uD800":1}', INVALID + "unexpected end of hex escape at line 3 column 10"),
         ("raw_late", r'{"x":0,"\u0024serde_json::private::RawValue":"0"}', STALE + "format"),
         ("bom", "\ufeff{}", INVALID + "expected value"),
         ("utf8", b'{"x":0,"x":1}\xff', "E_IO: stream did not contain valid UTF-8"),
     ]:
         yield name, text, [], error
+
+    # The reported position consumes whitespace and a closing brace, not commas.
+    for label, member, line, column in [
+        ("brace", "true}", 1, 10),
+        ("spaces", "true  }", 1, 12),
+        ("newline", "true\n}", 2, 1),
+        ("second", 'true,"z":0}', 1, 9),
+        ("comma", 'true ,"z":0}', 1, 10),
+    ]:
+        text = "[" * 127 + '{"a":' + member + "]" * 127
+        yield "limit_" + label, text, [], f"{LIMIT} at line {line} column {column}"
 
     for layers in (63, 64):
         for label, value, error in [

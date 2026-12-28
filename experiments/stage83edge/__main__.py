@@ -71,7 +71,7 @@ def review(result):
     # against the pre-change self-pair. Only binary identities may differ.
     fixed = {k: v for k, v in result.items() if k != "programs"}
     fingerprint = digest(json.dumps(fixed, sort_keys=True).encode())
-    require(fingerprint == "8ad658f0b91f46f60fd180fdb84c484a086f9041bde809a03ea2329809236fd2",
+    require(fingerprint == "e02175a94192669cdb594e72a583df9b75ebc45d5dec4ab87a07b81904c13512",
             f"changed baseline: {fingerprint}")
 
 
