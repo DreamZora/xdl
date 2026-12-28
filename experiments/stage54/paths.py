@@ -1,4 +1,4 @@
-"""Compare directory conventions using tracked sources and the existing file-based CLI."""
+"""Compare first-hit policies with the actual explicit-root and file-based CLI."""
 import argparse
 from collections import Counter
 import json
@@ -19,11 +19,12 @@ def relative(key):
 
 def inventory():
     names = subprocess.check_output(
-        ["git", "ls-files", "-z", "--", "stdlib", "examples", "experiments"], cwd=ROOT
+        ["git", "ls-files", "-z", "--", "stdlib", "examples", "experiments", "extensions"], cwd=ROOT
     )
     files = {ROOT / name.decode() for name in names.split(b"\0") if name}
     imports, entries, targets, indices = [], [], [], set()
     manifests = 0
+    exports = []
     for path in files:
         if path.suffix == ".xdl":
             body = path.read_text()
@@ -35,6 +36,11 @@ def inventory():
                     imports.append((path, tokens[1]))
         if path.suffix == ".toml":
             data = tomllib.loads(path.read_text())
+            if path.name == "package.toml":
+                # These are local file IDs. Project manifests use paths instead.
+                for file_id in data.get("libraries", {}).values():
+                    exports.append((path.parent / data["files"][file_id]).resolve())
+                continue
             if "libraries" in data:
                 manifests += 1
             for key, entry in data.get("libraries", {}).items():
@@ -44,6 +50,8 @@ def inventory():
 
     if any(path not in indices for _, path in entries):
         raise ValueError("expected every declared library to resolve to an index")
+    if not set(exports) <= indices:
+        raise ValueError("expected each exported library to resolve to an index")
     counts = Counter(path.parent for path in indices)
     return dict(
         logical_imports=len(imports),
@@ -53,6 +61,7 @@ def inventory():
         multi_index_directories=sum(n > 1 for n in counts.values()),
         std_indices=sum(path.parent == ROOT / "stdlib/std" for path in indices),
         manifests=manifests,
+        extension_exports=len(exports),
         mappings=len(entries),
         distinct_mappings=len(set(entries)),
         root_suffix=sum(path.relative_to(ROOT).as_posix().endswith("/" + relative(key).as_posix())
@@ -66,7 +75,7 @@ def inventory():
 
 def replay(exe, work):
     # Put two alternative implementations under the same logical key. The
-    # compiler sees only explicit bindings. Candidate lookup is tested here.
+    # first-hit policy is simulated by passing the selected file explicitly.
     roots = [work / name for name in ("normal", "alternate")]
     for root in roots:
         shutil.copytree(FIXTURE / root.name, root / "basic")
@@ -81,9 +90,10 @@ def replay(exe, work):
     ))
     cmd = [exe, "src/Lower.xdl", "--library", f"common.math={roots[0] / relative('common.math')}"]
 
-    def run(index, delta):
+    def run(index, delta, *extra):
+        binding = ["--library", f"basic.ops={index}"] if index else []
         raw = subprocess.check_output(
-            [*cmd, "--library", f"basic.ops={index}", "--sim", "in.jsonl"], cwd=work
+            [*cmd, *binding, *extra, "--sim", "in.jsonl"], cwd=work
         )
         rows = [json.loads(line) for line in raw.splitlines()]
         summary = rows.pop()
@@ -108,13 +118,25 @@ def replay(exe, work):
     shadow = run(candidates([adjacent.parent, *roots])[0], 1)
     if run(choices[0], 0) != first:
         raise ValueError("an adjacent file changed an explicit binding")
+    if run(None, 0, "--library-root", roots[0]) != first:
+        raise ValueError("implicit shadowing of an explicit root")
+    for a, b in (roots, reversed(roots)):
+        search = ["--library-root", a, "--library-root", b]
+        if run(choices[0], 0, *search) != first:
+            raise ValueError("root lookup overrode explicit binding")
+        for mode in (["--sim", "in.jsonl"], ["--emit", "sv"]):
+            proc = subprocess.run(cmd + search + mode, cwd=work, capture_output=True, text=True)
+            if (proc.returncode == 0 or "E_LIBRARY" not in proc.stderr or
+                    not all(str(p) in proc.stderr for p in choices)):
+                raise ValueError("missing ambiguity diagnostic", proc.stderr)
     for mode in (["--sim", "in.jsonl"], ["--emit", "sv"]):
         proc = subprocess.run(cmd + mode, cwd=work, capture_output=True, text=True)
         if proc.returncode == 0 or "E_IMPORT" not in proc.stderr or "basic.ops" not in proc.stderr:
             raise ValueError("unexpected implicit lookup")
     return dict(samples=len(first), reverse_differences=sum(a != b for a, b in zip(first, reverse)),
                 adjacent_differences=sum(a != b for a, b in zip(first, shadow)),
-                missing_binding="E_IMPORT", explicit_binding_unchanged=True)
+                missing_binding="E_IMPORT", explicit_binding_unchanged=True,
+                both_root_orders="E_LIBRARY", root_ignores_adjacent=True)
 
 
 def main():

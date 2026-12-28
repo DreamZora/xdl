@@ -1,6 +1,6 @@
 # 54a　库目录与相对路径查找评估
 
-**54b 选定目录入口，保留精确文件绑定。** 依据[多语言对照与真实 HDL 重放](studies/library-roots.md)收窄第一轮选项。 对普通逻辑导入，默认只在调用者指定的根下按完整逻辑名定位。显式相对引用仍按声明文件所在目录解析。扩展包按指定包目录读取固定清单，不能因恰好放在源码旁边就参与选择。本页的目录选项尚未实现，当前可运行的命令见[显式文件绑定](logical-libraries.md#外部构建工具直接调用)。
+**54b 选定目录入口，保留精确文件绑定。** 依据[多语言对照与真实 HDL 重放](studies/library-roots.md)收窄第一轮选项。 对普通逻辑导入，默认只在调用者指定的根下按完整逻辑名定位。显式相对引用仍按声明文件所在目录解析。扩展包按指定包目录读取固定清单，不能因恰好放在源码旁边就参与选择。可直接运行[目录与精确文件对照](stage-54roots.md)和[扩展目录与清单对照](stage-54project.md)。
 
 ## 从使用者看
 
@@ -63,11 +63,11 @@
 | 在同一目录干扰下继续用显式绑定 | 256/256 个结果不变 |
 | 同目录有匹配文件却缺少 `basic.ops` 绑定 | 当前编译和解释均报 `E_IMPORT` |
 
-[归档](../experiments/stage54/paths.json)可在仓库根复核，需 Git、Python 3.11+ 和默认 Rust 程序。以后新增库时库存统计会变化。
+以上是[54a 初始归档](../experiments/stage54/paths.json)。[54f 复测](../experiments/stage54/paths-current.json)加入 3 份扩展导出的索引，共 36 份索引、66 条逻辑导入。工程清单存索引路径，包清单存文件 ID，分开盘点。另用实际 `--library-root` 执行同一反例。单根不受相邻实现影响，两个根的两种顺序均在编译与仿真时报告 `E_LIBRARY` 和两份文件，精确绑定仍可明确选择。以下从仓库根复核，需要 Git、Python 3.11+ 和默认 Rust 程序。新增库时库存统计会变化。
 
 ```sh
 cargo build --locked --release --bin xdl
 out=$(mktemp)
 python3 -m experiments.stage54.paths --compiler target/release/xdl > "$out"
-cmp experiments/stage54/paths.json "$out"
+cmp experiments/stage54/paths-current.json "$out"
 ```
