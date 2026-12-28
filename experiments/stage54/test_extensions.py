@@ -93,6 +93,13 @@ class Packages(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "manifest"):
             resolve([self.work], base=self.work)
 
+    def test_same_physical_file_cannot_belong_to_two_packages(self):
+        member = self.parent / "Foo.xdl"
+        member.unlink()
+        member.hardlink_to(self.leaf / "Foo.xdl")
+        with self.assertRaisesRegex(ValueError, "duplicate package input"):
+            resolve([self.parent], base=self.work)
+
     def cli(self, code, *args):
         env = dict(os.environ, PYTHONPATH=str(ROOT))
         proc = subprocess.run([sys.executable, "-m", "xdl_tools", "extensions",

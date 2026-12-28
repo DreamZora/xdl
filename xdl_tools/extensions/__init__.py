@@ -4,6 +4,7 @@ from hashlib import sha256
 import os
 from pathlib import Path
 import re
+import stat
 import tomllib
 
 ID = r"[A-Za-z_][A-Za-z_0-9]*"
@@ -52,9 +53,22 @@ class Package:
     hashes: dict[Path, str]
 
 
-def read_package(directory):
+def read_package(directory, owners):
     path = directory / "package.toml"
-    require(path.is_file() and not path.is_symlink(), f"missing or linked manifest {path}")
+
+    def claim(source, description):
+        try:
+            meta = source.lstat()
+        except OSError as exc:
+            raise ValueError(f"{path}: missing {description}: {exc}") from exc
+        require(stat.S_ISREG(meta.st_mode) and source.resolve() == source,
+                f"{path}: indirect or non-regular {description}")
+        identity = (meta.st_dev, meta.st_ino)
+        if identity in owners:
+            raise ValueError(f"{path}: duplicate package input {source} also used as {owners[identity]}")
+        owners[identity] = source
+
+    claim(path, "manifest")
     raw = path.read_bytes()
     try:
         data = tomllib.loads(raw.decode())
@@ -69,8 +83,7 @@ def read_package(directory):
     for key, value in table(data, "files", path).items():
         require(relative(value), f"{path}: expected relative path for files.{key}")
         source = directory / value
-        require(source.is_file() and source.resolve() == source and source.is_relative_to(directory)
-                and source not in hashes, f"{path}: missing, duplicate or indirect file {key}={value}")
+        claim(source, f"file {key}={value}")
         files[key] = source
         hashes[source] = file_digest(source)
 
@@ -136,7 +149,7 @@ def resolve(paths, *, base, aliases=None):
     require(len(set(directories)) == len(directories), "duplicate extension directory")
     aliases = {absolute(p): key for p, key in (aliases or {}).items()}
     require(aliases.keys() <= set(directories), "alias without matching extension")
-    loaded, closure, visiting = {}, {}, []
+    loaded, closure, visiting, owners = {}, {}, [], {}
 
     def visit(folder):
         if folder in visiting:
@@ -144,7 +157,7 @@ def resolve(paths, *, base, aliases=None):
         if folder in loaded:
             return loaded[folder]
         require(len(visiting) < 128, f"{folder}: extension dependency depth limit")
-        pkg = read_package(folder)
+        pkg = read_package(folder, owners)
         if pkg.name in closure:
             raise ValueError(f"conflicting extension {pkg.name}: {closure[pkg.name].directory}, {folder}")
         closure[pkg.name] = pkg
@@ -166,6 +179,5 @@ def resolve(paths, *, base, aliases=None):
             key = f"{alias}.{short}"
             require(key not in libraries, f"ambiguous exported library {key}")
             libraries[key] = entry
-    inputs = tuple(sorted(p for pkg in closure.values() for p in pkg.hashes))
-    require(len(inputs) == len(set(inputs)), "multiple packages claim the same input")
+    inputs = tuple(sorted(owners.values()))
     return Selection(base, dict(sorted(public.items())), dict(sorted(closure.items())), libraries, inputs)
