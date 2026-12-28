@@ -1,0 +1,29 @@
+// MODE 1 uses unsigned operands, MODE 2 uses two's complement.
+// A synchronous clear at the two ends must not flush in-flight products.
+module Product[MODE: pos = 1, STAGES: pos = 2](
+    in clk: clock @period(20ns), in rst: bit @pipe,
+    in a: uint[8] @pipe, in b: uint[8] @pipe, out result: uint[16] @pipe
+) where MODE <= 2 where STAGES >= 2 where STAGES <= 3 {
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg x: uint[8]
+        reg y: uint[8]
+        reg first: uint[16]
+        reg second: uint[16]
+        reg third: uint[16]
+        reg p: uint[16]
+
+        if MODE == 1 { let product = umul(x, y) }
+        else { let product = smul(x, y) }
+        if STAGES == 2 { let delayed = second }
+        else { let delayed = third }
+
+        next x = rst ? 0 : a
+        next y = rst ? 0 : b
+        next first = product
+        next second = first
+        next third = second
+        next p = rst ? 0 : delayed
+        drive result = p
+    }
+}
