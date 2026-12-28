@@ -1,0 +1,13 @@
+import signal.level as L
+
+module Measure(
+    in clk: clock, in rst: reset, in sample: uint[8], in profile: uint[2],
+    out hit: bit
+) {
+    sync rising(clk) reset high(rst) {
+        rom limits: uint[8] depth 4 init LIMITS
+        port bound = read_now(limits, profile)
+        inst compare = L.Threshold(sample = sample, limit = bound)
+        drive hit = compare.hit
+    }
+}

@@ -1,0 +1,22 @@
+// Only samples at or above the selected limit enter the event stream.
+// The sequence number counts every accepted sample, including filtered ones.
+module Capture(
+    in clk: clock, in rst: reset, in valid_in: bit,
+    in sample: uint[8], in profile: uint[2], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out record_out: uint[18],
+    out position: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg number: uint[8] = 0
+        inst filter = Measure(clk = clk, rst = rst, sample = sample, profile = profile)
+        let word = cat(number, cat(profile, sample))
+        inst pending = Events(clk = clk, rst = rst, valid_in = valid_in & filter.hit,
+            data_in = word, ready_out = ready_out)
+        let can_take = !filter.hit | pending.ready_in
+        next number = (valid_in & can_take) ? number +% 1 : number
+        drive ready_in = can_take
+        drive valid_out = pending.valid_out
+        drive record_out = pending.data_out
+        drive position = number
+    }
+}

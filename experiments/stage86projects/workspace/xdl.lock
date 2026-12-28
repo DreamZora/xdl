@@ -1,0 +1,117 @@
+{
+  "dependencies": [
+    "events",
+    "measure"
+  ],
+  "format": "xdl-lock-v1",
+  "packages": {
+    "events": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "stream.slot",
+          "library": "Slot",
+          "line": 1,
+          "local": "S",
+          "path": "events/lib/stream/slot.xdl",
+          "source": "events/Events.xdl"
+        }
+      ],
+      "dependencies": [],
+      "imports": {
+        "events/lib/stream/Buffer.xdl": {
+          "key": "stream.slot",
+          "kind": "module",
+          "library": "Slot",
+          "name": "Buffer",
+          "public": true
+        },
+        "events/lib/stream/slot.xdl": {
+          "key": "stream.slot",
+          "kind": "library",
+          "library": "Slot",
+          "name": "Slot",
+          "public": true
+        }
+      },
+      "libraries": {
+        "stream.slot": {
+          "path": "events/lib/stream/slot.xdl",
+          "sha256": "3bd673e7356fe298aceab97b9e9c2173d57b660bc6546763989dab6d9d4e6b49",
+          "used": true
+        }
+      },
+      "library_roots": [
+        "events/extra",
+        "events/lib"
+      ],
+      "path": "events/xdl.toml",
+      "sha256": {
+        "events/Events.xdl": "e557a3641e4edc8f2a15518a7282ac84e3c9cdb98b08cdecc6fe532cc3d8bc0c",
+        "events/lib/stream/Buffer.xdl": "3b6c9a063bb7d8967e6fac9fc123cf30b74286a6e3eb353c5be9d4162704240f",
+        "events/lib/stream/slot.xdl": "3bd673e7356fe298aceab97b9e9c2173d57b660bc6546763989dab6d9d4e6b49",
+        "events/xdl.toml": "7617c852bf89973387b2fa86b94717ddd88c757a936f430ababfd57887ede158"
+      },
+      "top": "Events",
+      "version": "1.0.0"
+    },
+    "measure": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "signal.level",
+          "library": "Level",
+          "line": 1,
+          "local": "L",
+          "path": "measure/lib/signal/level.xdl",
+          "source": "measure/Measure.xdl"
+        }
+      ],
+      "dependencies": [],
+      "images": {
+        "LIMITS": {
+          "path": "measure/limits.hex",
+          "sha256": "30e46aecbeeee6c4f9ece8bbcdacfc608599d117fe7238098ef4e2d6d350aa0c"
+        }
+      },
+      "imports": {
+        "measure/lib/signal/Threshold.xdl": {
+          "key": "signal.level",
+          "kind": "module",
+          "library": "Level",
+          "name": "Threshold",
+          "public": true
+        },
+        "measure/lib/signal/level.xdl": {
+          "key": "signal.level",
+          "kind": "library",
+          "library": "Level",
+          "name": "Level",
+          "public": true
+        }
+      },
+      "libraries": {
+        "signal.level": {
+          "path": "measure/lib/signal/level.xdl",
+          "sha256": "a77ab1ffc493ad04469f4bfa8928b6556200f8287b5b5537ae2f5e7057eac3c6",
+          "used": true
+        }
+      },
+      "library_roots": [
+        "measure/extra",
+        "measure/lib"
+      ],
+      "path": "measure/xdl.toml",
+      "sha256": {
+        "measure/Measure.xdl": "6cbec6769592d1717259baa9995081edb1d8ebd7163f3af77b5f88010bcb11bb",
+        "measure/lib/signal/Threshold.xdl": "3e406a0de9222e17488a0daa924359bf5f30f204fa088e545161f7cbcd17f54a",
+        "measure/lib/signal/level.xdl": "a77ab1ffc493ad04469f4bfa8928b6556200f8287b5b5537ae2f5e7057eac3c6",
+        "measure/limits.hex": "30e46aecbeeee6c4f9ece8bbcdacfc608599d117fe7238098ef4e2d6d350aa0c",
+        "measure/xdl.toml": "2f79d4edb2cb2e38d460dcf1fc2d915b6ca33b0a0ff3eb3e71c7c490c7f394bd"
+      },
+      "top": "Measure",
+      "version": "1.0.0"
+    }
+  },
+  "target": null
+}

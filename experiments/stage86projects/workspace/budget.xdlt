@@ -1,0 +1,12 @@
+timing for Capture {
+    clock clk = 10ns
+    reset rst relative rising(clk) min 0.1ns max 0.2ns
+    input valid_in relative rising(clk) min 0.1ns max 0.3ns
+    input sample relative rising(clk) min 0.1ns max 0.3ns
+    input profile relative rising(clk) min 0.1ns max 0.3ns
+    input ready_out relative rising(clk) min 0.1ns max 0.3ns
+    output ready_in relative rising(clk) min 0ns max 1ns
+    output valid_out relative rising(clk) min 0ns max 1ns
+    output record_out relative rising(clk) min 0ns max 2ns
+    output position relative rising(clk) min 0ns max 1ns
+}

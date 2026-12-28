@@ -1,0 +1,8 @@
+version = 1
+top = "Capture"
+source = "Capture.xdl"
+timing = ["budget.xdlt"]
+
+[dependencies]
+measure = { path = "measure/xdl.toml", version = "1.0.0" }
+events = { path = "events/xdl.toml", version = "1.0.0" }

@@ -1,0 +1,16 @@
+module Buffer(
+    in clk: clock, in rst: reset, in valid_in: bit,
+    in data_in: uint[18], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[18]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg saved: uint[18] = 0
+        let writable = !full | ready_out
+        next full = writable ? valid_in : full
+        next saved = (valid_in & writable) ? data_in : saved
+        drive ready_in = writable
+        drive valid_out = full
+        drive data_out = full ? saved : 0
+    }
+}

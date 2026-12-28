@@ -1,0 +1,15 @@
+import stream.slot as S
+
+module Events(
+    in clk: clock, in rst: reset, in valid_in: bit,
+    in data_in: uint[18], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[18]
+) {
+    sync rising(clk) reset high(rst) {
+        inst buf = S.Buffer(clk = clk, rst = rst, valid_in = valid_in,
+            data_in = data_in, ready_out = ready_out)
+        drive ready_in = buf.ready_in
+        drive valid_out = buf.valid_out
+        drive data_out = buf.data_out
+    }
+}

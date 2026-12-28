@@ -1,0 +1,3 @@
+module Threshold(in sample: uint[8], in limit: uint[8], out hit: bit) {
+    drive hit = sample >= limit
+}
