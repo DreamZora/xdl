@@ -39,3 +39,9 @@ python3 -m experiments.stage82events.report | cmp - experiments/stage82events/su
 ```sh
 python3 -m experiments.stage82events.series
 ```
+
+为协调并行任务，第二组起每组另做启动前的空闲检查。三段五秒内一分钟负载始终小于 5.5、没有并行工具且有空闲物理核才启动，记录在 `ready.json`。这是为了找到可能合格的时段，不代替每个正式窗口自己的预检和监测。启动条件连续三分钟没有满足则退出等待协调。复测时先按上面的命令生成首组 `$work/run`，再运行以下命令，在同一目录下保留各整组。重复执行会先检查已有组。
+
+```sh
+python3 -m experiments.stage82events.resume --baseline "$work/a" --candidate "$work/b" --out "$work"
+```

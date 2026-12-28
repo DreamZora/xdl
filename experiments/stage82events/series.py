@@ -2,6 +2,7 @@
 import json
 
 from ..stage74.report import require
+from ..stage78perf import choose
 from ..stage79events import read
 from . import HERE
 from .inputs import LENGTHS
@@ -19,6 +20,10 @@ def series():
     for i, folder in enumerate(folders, 1):
         require(selected is None, "trial after an eligible pair")
         require(i == 1 or folder.name == f"group{i}", "missing group")
+        if i > 1:
+            ready = json.loads((folder/"ready.json").read_bytes())
+            peak = max(s["load1"] for w in ready["windows"] for s in w["samples"])
+            require(not choose(ready)["reasons"] and peak < 5.5, "no quiet launch interval")
         info = inspect(folder)
         require(info == json.loads((folder/"environment.json").read_bytes()), "changed eligibility")
         trial = read(folder/"1.json.gz")
