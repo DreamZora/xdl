@@ -1,0 +1,3 @@
+{"inputs":{"clk":0,"rst":0,"payload":0,"mask":1}}
+{"inputs":{"clk":0,"rst":0,"payload":2,"mask":1}}
+{"inputs":{"clk":0,"rst":0,"payload":3,"mask":0}}
