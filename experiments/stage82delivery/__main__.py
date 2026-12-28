@@ -4,20 +4,27 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from time import sleep
+from time import monotonic, sleep
 
-from ..stage78perf import sample
+from ..stage78perf import choose, preflight, sample
 from . import LIMIT, read, issues, reference, require
 
 
 def quiet():
     ceiling = len(os.sched_getaffinity(0)) / 4
-    while True:
+    start = monotonic()
+    while monotonic()-start < 300:
         row = sample()
         if not row["processes"] and not row["unreadable"] and row["load1"] < .75*ceiling:
-            return
-        print("waiting", row, flush=True)
-        sleep(5)
+            env = preflight()
+            choice = choose(env)
+            print("precheck", choice, flush=True)
+            if not choice["reasons"] and choice["worst_busy"] < .05:
+                return
+        else:
+            print("waiting", row, flush=True)
+            sleep(5)
+    raise SystemExit("No quiet launch interval, resume later")
 
 
 def run(args):
