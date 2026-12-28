@@ -1,0 +1,97 @@
+{
+  "input": {
+    "accepted": {
+      "children_sync.wipe_n rising(sys_clk)": [
+        4,
+        0
+      ],
+      "data.rst falling(clk)": "data",
+      "data.rst rising(clk)": "data",
+      "falling.rst falling(clk)": [
+        1,
+        0
+      ],
+      "meter.rx_rst rising(rx_clk)": [
+        6,
+        0
+      ],
+      "meter.tx_rst rising(tx_clk)": [
+        6,
+        0
+      ],
+      "mixed.rst_src rising(clk_src)": [
+        1,
+        0
+      ],
+      "ram.rst rising(clk)": [
+        0,
+        1
+      ],
+      "rising.rst rising(clk)": [
+        1,
+        0
+      ]
+    },
+    "rejected": {
+      "both": 2,
+      "children_async": 2,
+      "children_async_sync": 2,
+      "children_sync": 1,
+      "falling": 1,
+      "meter": 6,
+      "mixed": 7,
+      "opposite_edges": 2,
+      "ram": 1,
+      "rising": 1,
+      "shared": 4,
+      "unused": 4
+    }
+  },
+  "reset": {
+    "accepted": {
+      "children_sync.wipe_n rising(sys_clk)": [
+        4,
+        0
+      ],
+      "falling.rst falling(clk)": [
+        1,
+        0
+      ],
+      "meter.rx_rst rising(rx_clk)": [
+        6,
+        0
+      ],
+      "meter.tx_rst rising(tx_clk)": [
+        6,
+        0
+      ],
+      "mixed.rst_src rising(clk_src)": [
+        1,
+        0
+      ],
+      "ram.rst rising(clk)": [
+        0,
+        1
+      ],
+      "rising.rst rising(clk)": [
+        1,
+        0
+      ]
+    },
+    "rejected": {
+      "both": 2,
+      "children_async": 2,
+      "children_async_sync": 2,
+      "children_sync": 1,
+      "data": 2,
+      "falling": 1,
+      "meter": 6,
+      "mixed": 7,
+      "opposite_edges": 2,
+      "ram": 1,
+      "rising": 1,
+      "shared": 4,
+      "unused": 4
+    }
+  }
+}

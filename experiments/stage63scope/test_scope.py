@@ -124,3 +124,16 @@ class Scope(unittest.TestCase):
             cmd = Case(sources, {}).command(work)
             for fmt in ("ir", "timing"):
                 self.assertIn(reason, rejected(work, [*cmd, "--emit", fmt], "E_RESET"))
+
+
+class Archive(unittest.TestCase):
+    def test_candidate_roles(self):
+        archive = json.loads(Path(__file__).with_name("results.json").read_bytes())
+        b, c = archive["input"], archive["reset"]
+        self.assertEqual((len(c["accepted"]), sum(c["rejected"].values())), (7, 35))
+        self.assertEqual(b["accepted"], {**c["accepted"], "data.rst rising(clk)": "data",
+                                          "data.rst falling(clk)": "data"})
+        self.assertEqual(c["rejected"], {**b["rejected"], "data": 2})
+        self.assertEqual(c["accepted"]["children_sync.wipe_n rising(sys_clk)"], [4, 0])
+        self.assertEqual(c["accepted"]["ram.rst rising(clk)"], [0, 1])
+        self.assertEqual([sum(parts) for parts in zip(*c["accepted"].values())], [19, 1])

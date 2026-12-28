@@ -27,9 +27,9 @@ class Case:
     domains: dict[str, Reset]
     extra_pins: tuple[str, ...] = ()
 
-    def command(self, work):
+    def command(self, work, compiler=XDL):
         files = iter(self.sources)
-        command = [XDL, next(files)]
+        command = [compiler, next(files)]
         for lib in files:
             command.extend(["--lib", lib])
         for name, source in self.sources.items():
