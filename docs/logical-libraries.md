@@ -52,6 +52,8 @@ target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bit
 
 ## 外部构建工具直接调用
 
+下文使用现有精确文件映射。只传目录的方案见[54a 查找规则评估](stage-54paths.md)，候选选项尚未实现。
+
 构建系统可以直接传参，编译和解释共用同一份绑定。这里从仓库根取得路径，再进入临时目录调用 `xdl`，不依赖当前目录中的工程清单或包管理器。调用者传入 [Lower](../experiments/logical_project/workspace/low/Lower.xdl) 直接导入的 `common.math`，以及 [Leaf](../experiments/logical_project/workspace/lib/Leaf.xdl) 导入的 `basic.ops`。每个参数是一个独立的字符串，路径中可以有空格。
 
 ```sh
