@@ -24,8 +24,15 @@ def profile(raw):
     require(isinstance(caps, dict) and caps.keys() <= modes.keys(), "unknown capability")
     names = set()
     for key, cap in caps.items():
-        require(isinstance(cap, dict) and set(cap) == {"cell", "output", "modes", "options", "shapes"},
-                f"invalid {key} fields")
+        fields = {"cell", "output", "modes", "options", "shapes"}
+        if key == "product":
+            fields.add("sign_parameters")
+        require(isinstance(cap, dict) and set(cap) == fields, f"invalid {key} fields")
+        if key == "product":
+            signs = cap["sign_parameters"]
+            require(isinstance(signs, list) and len(signs) == len(set(signs)) == 2 and
+                    all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", k) for k in signs),
+                    "invalid sign parameters")
         require(all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", cap[k]) for k in ("cell", "output"))
                 and cap["cell"] not in names, f"invalid {key} cell or output")
         names.add(cap["cell"])
@@ -125,6 +132,22 @@ def live_bits(net):
     return live
 
 
+def product_origins(raw, cells, cap):
+    """Do not credit a DSP belonging to another operation."""
+    origins = Counter()
+    for c in raw["cells"].values():
+        if c["type"] == "$mul":
+            pos = c["attributes"]["src"].split("|")[0]
+            origins[pos, int(c["parameters"]["A_SIGNED"], 2)] += 1
+    for name, c in cells.items():
+        sites = set(c["attributes"].get("src", "").split("|"))
+        signs = {int(c["parameters"][k], 2) for k in cap["sign_parameters"]}
+        found = [k for k, n in origins.items() if n and k[0] in sites and signs == {k[1]}]
+        require(len(found) == 1, f"wrong product origin or sign: {name}")
+        origins[found[0]] -= 1
+    require(not any(origins.values()), "missing product origin")
+
+
 def inspect(raw, net, rows, caps):
     def signature(m):
         return {k: (p["direction"], len(p["bits"])) for k, p in m["ports"].items()}
@@ -143,6 +166,8 @@ def inspect(raw, net, rows, caps):
         cells = {name: c for name, c in net["cells"].items() if c["type"] == cap["cell"]}
         require(len(cells) == len(rows[key]),
                 f"{key} expected {len(rows[key])} {cap['cell']}, found {len(cells)}")
+        if key == "product":
+            product_origins(raw, cells, cap)
         output = cap["output"]
         result[key] = {}
         for name, cell in cells.items():
