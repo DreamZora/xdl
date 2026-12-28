@@ -56,7 +56,10 @@ def compose(trial, rev):
     extras = subprocess.check_output(["git", "ls-files", "-z", "--", *EXTRA]).decode().split("\0")
     for path in filter(None, extras):
         files[path] = subprocess.check_output(["git", "show", f"{rev}:{path}"])
-    for name in ("SUPPORT.md", "START.md"):
+    docs = ["SUPPORT.md", "START.md"]
+    if CHANNEL[manifest["version"]] == "release-candidate":
+        docs.extend(("LIBRARIES.md", "CHANGES.md"))
+    for name in docs:
         files[name] = subprocess.check_output(["git", "show", f"{rev}:experiments/stage72/{name}"])
     files["dependencies.json"] = encode(dependencies())
     version = manifest["version"]
@@ -73,6 +76,8 @@ def verify(blob, expected):
                  "SUPPORT.md", "examples/stage54bind/local/package.toml", "examples/stage63/budgets.xdlt"]:
         require(name in files, name)
     release = json.loads(files["release.json"])
+    if release.get("channel") == "release-candidate":
+        require({"LIBRARIES.md", "CHANGES.md"} <= files.keys(), "candidate notes")
     meta = json.loads(files["manifest.json"])
     require(release["schema"] == 1 and release["target"] == meta["target"] == TARGET
             and release["commit"] == meta["commit"] and release["version"] == meta["version"]
