@@ -1,0 +1,1366 @@
+{
+  "candidate": {
+    "checked/XMux.xdl": "0b143726e35baa4d7cd97a9127565b1da1563547fda6431c47395df434e7f026",
+    "checked/XOneHotDecode.xdl": "56816e90805b033d3d5bbaf178140960d9465555222cfce95dcec746e7ac42b6",
+    "checked/select.xdl": "2226cb62391c4f9ae74e2001305128702d0c5eb089c8f42793a0a43d4530290c",
+    "dual/IndexValid.xdl": "c3bc71c4c711bd9ff417976aad5c17e44884aa29f90460dbf7ca3f24b825a823"
+  },
+  "identity": {
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "libraries": "2e1fc3a447c954c6adc2e0a1f7d6294f7c0ba25b6fa9b2ab49600f4cb022254b",
+    "orc": "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b",
+    "revision": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11"
+  },
+  "sealed": {
+    "AlarmBank.xdl": "c5077e82965baed2d6134f678f268af4359111ab657bb5256350a686ee8a32d1",
+    "PadCheck.xdl": "08bb4732a35414afa8e30eb4b1ed3d4e6ac98a4e7b6fa5eb615fb721bf003aaa",
+    "__init__.py": "1a3ccacc56625cd516c517b7f801f2533f318a29aabe57088e93bacdafd6817d"
+  },
+  "tasks": {
+    "AlarmBank": {
+      "dual": {
+        "definitions": [
+          "AlarmBank",
+          "checked$select$$IndexValid$N$11",
+          "checked$select$$XOneHotDecode$N$11",
+          "std$coding$$XOneHotDecode$N$11",
+          "std$coding$$XPad64$W$4"
+        ],
+        "events": {
+          "lost": {},
+          "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+        },
+        "hardware": {
+          "gates": {
+            "cost": {
+              "combinational": 48,
+              "depth": 6,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "structure": {
+              "cells": {
+                "AND": 21,
+                "MUX": 14,
+                "NOT": 1,
+                "OR": 12
+              },
+              "paths": {
+                "illegal": [
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "updated": [
+                  "NOT",
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          },
+          "rtlil": {
+            "cost": {
+              "combinational": 49,
+              "depth": 6,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "structure": {
+              "cells": {
+                "AND": 13,
+                "MUX": 23,
+                "NOT": 1,
+                "OR": 12
+              },
+              "paths": {
+                "illegal": [
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "updated": [
+                  "NOT",
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          },
+          "sv": {
+            "cost": {
+              "combinational": 49,
+              "depth": 6,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "structure": {
+              "cells": {
+                "AND": 13,
+                "MUX": 23,
+                "NOT": 1,
+                "OR": 12
+              },
+              "paths": {
+                "illegal": [
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "updated": [
+                  "NOT",
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          },
+          "v": {
+            "cost": {
+              "combinational": 49,
+              "depth": 6,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "structure": {
+              "cells": {
+                "AND": 13,
+                "MUX": 23,
+                "NOT": 1,
+                "OR": 12
+              },
+              "paths": {
+                "illegal": [
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "updated": [
+                  "NOT",
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          }
+        },
+        "interpreter": {
+          "faults": {
+            "accept": "AlarmBank.xdl:12:31: E_MISMATCH: sample 12 phase=after signal=illegal expected=1 actual=0 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":11} in AlarmBank {} (end column 32)",
+            "masked": "AlarmBank.xdl:12:28: E_MISMATCH: sample 3 phase=after signal=illegal expected=0 actual=1 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":2} in AlarmBank {} (end column 30)",
+            "shift": "AlarmBank.xdl:11:29: E_MISMATCH: sample 1 phase=after signal=updated expected=17 actual=18 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":0} in AlarmBank {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "c9fcc078fbd3ced4e9458daee93fdd35d9fecb058a995f82b85b3a704a2e7549"
+        },
+        "invalid": 20,
+        "known": 64,
+        "lines": 13,
+        "max_width": 68,
+        "nodes": 178,
+        "orc": {
+          "faults": {
+            "accept": "AlarmBank.xdl:12:31: E_MISMATCH: sample 12 phase=after signal=illegal expected=1 actual=0 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":11} in AlarmBank {} (end column 32)",
+            "masked": "AlarmBank.xdl:12:28: E_MISMATCH: sample 3 phase=after signal=illegal expected=0 actual=1 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":2} in AlarmBank {} (end column 30)",
+            "shift": "AlarmBank.xdl:11:29: E_MISMATCH: sample 1 phase=after signal=updated expected=17 actual=18 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":0} in AlarmBank {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "c9fcc078fbd3ced4e9458daee93fdd35d9fecb058a995f82b85b3a704a2e7549"
+        },
+        "rows": 486,
+        "source": "8d62dd62938f94c5a0c5014a9e8ee6afa705873b6625744407aa3e86b35f32cb",
+        "vectors": "57a8f9f841663873cf739040f3a5135d45d9d279611e2f47ec8c8708a3ce7181"
+      },
+      "explicit": {
+        "definitions": [
+          "AlarmBank"
+        ],
+        "events": {
+          "lost": {},
+          "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+        },
+        "hardware": {
+          "gates": {
+            "cost": {
+              "combinational": 48,
+              "depth": 5,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "structure": {
+              "cells": {
+                "AND": 30,
+                "NOT": 5,
+                "OR": 13
+              },
+              "paths": {
+                "illegal": [
+                  "NOT",
+                  "OR",
+                  "AND",
+                  "OR",
+                  "NOT"
+                ],
+                "updated": [
+                  "NOT",
+                  "AND",
+                  "AND",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          },
+          "rtlil": {
+            "cost": {
+              "combinational": 48,
+              "depth": 5,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "structure": {
+              "cells": {
+                "AND": 19,
+                "MUX": 11,
+                "NOT": 5,
+                "OR": 13
+              },
+              "paths": {
+                "illegal": [
+                  "NOT",
+                  "OR",
+                  "AND",
+                  "OR",
+                  "NOT"
+                ],
+                "updated": [
+                  "NOT",
+                  "AND",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          },
+          "sv": {
+            "cost": {
+              "combinational": 48,
+              "depth": 5,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "structure": {
+              "cells": {
+                "AND": 19,
+                "MUX": 11,
+                "NOT": 5,
+                "OR": 13
+              },
+              "paths": {
+                "illegal": [
+                  "NOT",
+                  "OR",
+                  "AND",
+                  "OR",
+                  "NOT"
+                ],
+                "updated": [
+                  "NOT",
+                  "AND",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          },
+          "v": {
+            "cost": {
+              "combinational": 48,
+              "depth": 5,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "7a5c7106a9972d45924d9d1584c2bba21a4408ad963d8c49c077d897074dd848"
+            },
+            "structure": {
+              "cells": {
+                "AND": 19,
+                "MUX": 11,
+                "NOT": 5,
+                "OR": 13
+              },
+              "paths": {
+                "illegal": [
+                  "NOT",
+                  "OR",
+                  "AND",
+                  "OR",
+                  "NOT"
+                ],
+                "updated": [
+                  "NOT",
+                  "AND",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          }
+        },
+        "interpreter": {
+          "faults": {
+            "accept": "AlarmBank.xdl:18:31: E_MISMATCH: sample 12 phase=after signal=illegal expected=1 actual=0 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":11} in AlarmBank {} (end column 32)",
+            "masked": "AlarmBank.xdl:18:28: E_MISMATCH: sample 3 phase=after signal=illegal expected=0 actual=1 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":2} in AlarmBank {} (end column 30)",
+            "shift": "AlarmBank.xdl:17:29: E_MISMATCH: sample 1 phase=after signal=updated expected=17 actual=18 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":0} in AlarmBank {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "c9fcc078fbd3ced4e9458daee93fdd35d9fecb058a995f82b85b3a704a2e7549"
+        },
+        "invalid": 20,
+        "known": 64,
+        "lines": 19,
+        "max_width": 11,
+        "nodes": 82,
+        "orc": {
+          "faults": {
+            "accept": "AlarmBank.xdl:18:31: E_MISMATCH: sample 12 phase=after signal=illegal expected=1 actual=0 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":11} in AlarmBank {} (end column 32)",
+            "masked": "AlarmBank.xdl:18:28: E_MISMATCH: sample 3 phase=after signal=illegal expected=0 actual=1 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":2} in AlarmBank {} (end column 30)",
+            "shift": "AlarmBank.xdl:17:29: E_MISMATCH: sample 1 phase=after signal=updated expected=17 actual=18 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":0} in AlarmBank {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "c9fcc078fbd3ced4e9458daee93fdd35d9fecb058a995f82b85b3a704a2e7549"
+        },
+        "rows": 486,
+        "source": "c5077e82965baed2d6134f678f268af4359111ab657bb5256350a686ee8a32d1",
+        "vectors": "57a8f9f841663873cf739040f3a5135d45d9d279611e2f47ec8c8708a3ce7181"
+      },
+      "original": {
+        "definitions": [
+          "AlarmBank",
+          "std$coding$$XOneHotDecode$N$11",
+          "std$coding$$XPad64$W$4"
+        ],
+        "events": {
+          "lost": {
+            "illegal": {
+              "bits": 192,
+              "first": [
+                "0000001000010000100011000x",
+                "0",
+                "x"
+              ],
+              "rows": 192
+            }
+          },
+          "trace": "dc71fe809f51c0708e3f0beafa82ed2068f8a85c04bf28531f81504e24698d5e"
+        },
+        "hardware": {
+          "gates": {
+            "cost": {
+              "combinational": 54,
+              "depth": 6,
+              "flops": 0
+            },
+            "post": {
+              "lost": {
+                "illegal": {
+                  "bits": 36,
+                  "first": [
+                    "00000010000100001000111x11",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 36
+                }
+              },
+              "trace": "5ec3488d07737e11177b67a02f28fa6634837bdff60306b308aa0abc1566b993"
+            },
+            "pre": {
+              "lost": {
+                "illegal": {
+                  "bits": 36,
+                  "first": [
+                    "00000010000100001000111x11",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 36
+                }
+              },
+              "trace": "5ec3488d07737e11177b67a02f28fa6634837bdff60306b308aa0abc1566b993"
+            },
+            "structure": {
+              "cells": {
+                "AND": 21,
+                "MUX": 15,
+                "NOT": 4,
+                "OR": 14
+              },
+              "paths": {
+                "illegal": [
+                  "NOT",
+                  "OR",
+                  "OR",
+                  "AND",
+                  "NOT"
+                ],
+                "updated": [
+                  "NOT",
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          },
+          "rtlil": {
+            "cost": {
+              "combinational": 52,
+              "depth": 6,
+              "flops": 0
+            },
+            "post": {
+              "lost": {
+                "illegal": {
+                  "bits": 6,
+                  "first": [
+                    "00000010000100001000111x11",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 6
+                }
+              },
+              "trace": "86921dcc19d37b4af92d7e2af3bc1202f3e40174a6587d88a99b4c88399bd83c"
+            },
+            "pre": {
+              "lost": {
+                "illegal": {
+                  "bits": 192,
+                  "first": [
+                    "0000001000010000100011000x",
+                    "0",
+                    "x"
+                  ],
+                  "rows": 192
+                }
+              },
+              "trace": "dc71fe809f51c0708e3f0beafa82ed2068f8a85c04bf28531f81504e24698d5e"
+            },
+            "structure": {
+              "cells": {
+                "AND": 15,
+                "MUX": 23,
+                "NOT": 2,
+                "OR": 12
+              },
+              "paths": {
+                "illegal": [
+                  "NOT",
+                  "AND",
+                  "AND",
+                  "OR"
+                ],
+                "updated": [
+                  "NOT",
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          },
+          "sv": {
+            "cost": {
+              "combinational": 52,
+              "depth": 6,
+              "flops": 0
+            },
+            "post": {
+              "lost": {
+                "illegal": {
+                  "bits": 6,
+                  "first": [
+                    "00000010000100001000111x11",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 6
+                }
+              },
+              "trace": "86921dcc19d37b4af92d7e2af3bc1202f3e40174a6587d88a99b4c88399bd83c"
+            },
+            "pre": {
+              "lost": {
+                "illegal": {
+                  "bits": 192,
+                  "first": [
+                    "0000001000010000100011000x",
+                    "0",
+                    "x"
+                  ],
+                  "rows": 192
+                }
+              },
+              "trace": "dc71fe809f51c0708e3f0beafa82ed2068f8a85c04bf28531f81504e24698d5e"
+            },
+            "structure": {
+              "cells": {
+                "AND": 15,
+                "MUX": 23,
+                "NOT": 2,
+                "OR": 12
+              },
+              "paths": {
+                "illegal": [
+                  "NOT",
+                  "AND",
+                  "AND",
+                  "OR"
+                ],
+                "updated": [
+                  "NOT",
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          },
+          "v": {
+            "cost": {
+              "combinational": 52,
+              "depth": 6,
+              "flops": 0
+            },
+            "post": {
+              "lost": {
+                "illegal": {
+                  "bits": 6,
+                  "first": [
+                    "00000010000100001000111x11",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 6
+                }
+              },
+              "trace": "86921dcc19d37b4af92d7e2af3bc1202f3e40174a6587d88a99b4c88399bd83c"
+            },
+            "pre": {
+              "lost": {
+                "illegal": {
+                  "bits": 192,
+                  "first": [
+                    "0000001000010000100011000x",
+                    "0",
+                    "x"
+                  ],
+                  "rows": 192
+                }
+              },
+              "trace": "dc71fe809f51c0708e3f0beafa82ed2068f8a85c04bf28531f81504e24698d5e"
+            },
+            "structure": {
+              "cells": {
+                "AND": 15,
+                "MUX": 23,
+                "NOT": 2,
+                "OR": 12
+              },
+              "paths": {
+                "illegal": [
+                  "NOT",
+                  "AND",
+                  "AND",
+                  "OR"
+                ],
+                "updated": [
+                  "NOT",
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          }
+        },
+        "interpreter": {
+          "faults": {
+            "accept": "AlarmBank.xdl:12:31: E_MISMATCH: sample 12 phase=after signal=illegal expected=1 actual=0 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":11} in AlarmBank {} (end column 32)",
+            "masked": "AlarmBank.xdl:12:28: E_MISMATCH: sample 3 phase=after signal=illegal expected=0 actual=1 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":2} in AlarmBank {} (end column 30)",
+            "shift": "AlarmBank.xdl:11:29: E_MISMATCH: sample 1 phase=after signal=updated expected=17 actual=18 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":0} in AlarmBank {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "c9fcc078fbd3ced4e9458daee93fdd35d9fecb058a995f82b85b3a704a2e7549"
+        },
+        "invalid": 20,
+        "known": 64,
+        "lines": 13,
+        "max_width": 68,
+        "nodes": 123,
+        "orc": {
+          "faults": {
+            "accept": "AlarmBank.xdl:12:31: E_MISMATCH: sample 12 phase=after signal=illegal expected=1 actual=0 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":11} in AlarmBank {} (end column 32)",
+            "masked": "AlarmBank.xdl:12:28: E_MISMATCH: sample 3 phase=after signal=illegal expected=0 actual=1 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":2} in AlarmBank {} (end column 30)",
+            "shift": "AlarmBank.xdl:11:29: E_MISMATCH: sample 1 phase=after signal=updated expected=17 actual=18 inputs={\"enabled\":1059,\"pending\":16,\"sensor\":0} in AlarmBank {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "c9fcc078fbd3ced4e9458daee93fdd35d9fecb058a995f82b85b3a704a2e7549"
+        },
+        "rows": 486,
+        "source": "d2a2dc3ca62c8e9db266bdafd20f68b90cab8c893db439664506abd59d0cd20e",
+        "vectors": "57a8f9f841663873cf739040f3a5135d45d9d279611e2f47ec8c8708a3ce7181"
+      }
+    },
+    "PadCheck": {
+      "dual": {
+        "definitions": [
+          "PadCheck",
+          "checked$select$$IndexValid$N$5",
+          "checked$select$$XMux$N$5$W$11",
+          "std$coding$$XMux$N$5$W$11"
+        ],
+        "events": {
+          "lost": {},
+          "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+        },
+        "hardware": {
+          "gates": {
+            "cost": {
+              "combinational": 92,
+              "depth": 4,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "structure": {
+              "cells": {
+                "AND": 2,
+                "MUX": 77,
+                "NOT": 1,
+                "OR": 1,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "OR",
+                  "AND",
+                  "NOT",
+                  "AND"
+                ],
+                "delta": [
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          },
+          "rtlil": {
+            "cost": {
+              "combinational": 92,
+              "depth": 4,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "structure": {
+              "cells": {
+                "AND": 2,
+                "MUX": 77,
+                "NOT": 1,
+                "OR": 1,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "OR",
+                  "AND",
+                  "NOT",
+                  "AND"
+                ],
+                "delta": [
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          },
+          "sv": {
+            "cost": {
+              "combinational": 92,
+              "depth": 4,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "structure": {
+              "cells": {
+                "AND": 2,
+                "MUX": 77,
+                "NOT": 1,
+                "OR": 1,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "OR",
+                  "AND",
+                  "NOT",
+                  "AND"
+                ],
+                "delta": [
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          },
+          "v": {
+            "cost": {
+              "combinational": 92,
+              "depth": 4,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "structure": {
+              "cells": {
+                "AND": 2,
+                "MUX": 77,
+                "NOT": 1,
+                "OR": 1,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "OR",
+                  "AND",
+                  "NOT",
+                  "AND"
+                ],
+                "delta": [
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          }
+        },
+        "interpreter": {
+          "faults": {
+            "accept": "PadCheck.xdl:12:29: E_MISMATCH: sample 6 phase=after signal=compared expected=0 actual=1 inputs={\"fixture\":5,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)",
+            "swap": "PadCheck.xdl:11:27: E_MISMATCH: sample 1 phase=after signal=delta expected=75 actual=1972 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 28)",
+            "zero": "PadCheck.xdl:12:29: E_MISMATCH: sample 1 phase=after signal=compared expected=1 actual=0 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "476c1a0ee81c09194c727d3799bd91cdaa88ac2ea0eeeced70eef37723268287"
+        },
+        "invalid": 12,
+        "known": 32,
+        "lines": 13,
+        "max_width": 66,
+        "nodes": 154,
+        "orc": {
+          "faults": {
+            "accept": "PadCheck.xdl:12:29: E_MISMATCH: sample 6 phase=after signal=compared expected=0 actual=1 inputs={\"fixture\":5,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)",
+            "swap": "PadCheck.xdl:11:27: E_MISMATCH: sample 1 phase=after signal=delta expected=75 actual=1972 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 28)",
+            "zero": "PadCheck.xdl:12:29: E_MISMATCH: sample 1 phase=after signal=compared expected=1 actual=0 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "476c1a0ee81c09194c727d3799bd91cdaa88ac2ea0eeeced70eef37723268287"
+        },
+        "rows": 162,
+        "source": "63e15fadd0c8c2821deb1107acaee78d7659ea2f21b6abb847577219e904ebaf",
+        "vectors": "5ae7dd90c427ddbfe95c50bc8ce446de95ba9308eacd92facd0c7a8b7d5a8fc5"
+      },
+      "explicit": {
+        "definitions": [
+          "PadCheck"
+        ],
+        "events": {
+          "lost": {},
+          "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+        },
+        "hardware": {
+          "gates": {
+            "cost": {
+              "combinational": 73,
+              "depth": 4,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "structure": {
+              "cells": {
+                "AND": 2,
+                "MUX": 55,
+                "NOT": 3,
+                "OR": 2,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "NOT",
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "delta": [
+                  "OR",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          },
+          "rtlil": {
+            "cost": {
+              "combinational": 73,
+              "depth": 4,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "structure": {
+              "cells": {
+                "AND": 2,
+                "MUX": 55,
+                "NOT": 3,
+                "OR": 2,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "NOT",
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "delta": [
+                  "OR",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          },
+          "sv": {
+            "cost": {
+              "combinational": 73,
+              "depth": 4,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "structure": {
+              "cells": {
+                "AND": 2,
+                "MUX": 55,
+                "NOT": 3,
+                "OR": 2,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "NOT",
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "delta": [
+                  "OR",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          },
+          "v": {
+            "cost": {
+              "combinational": 73,
+              "depth": 4,
+              "flops": 0
+            },
+            "post": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "pre": {
+              "lost": {},
+              "trace": "3e022dc151d770fd8457641085caafa763a17ac28d252b17708580e73a163f5f"
+            },
+            "structure": {
+              "cells": {
+                "AND": 2,
+                "MUX": 55,
+                "NOT": 3,
+                "OR": 2,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "NOT",
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "delta": [
+                  "OR",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          }
+        },
+        "interpreter": {
+          "faults": {
+            "accept": "PadCheck.xdl:15:29: E_MISMATCH: sample 6 phase=after signal=compared expected=0 actual=1 inputs={\"fixture\":5,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)",
+            "swap": "PadCheck.xdl:14:27: E_MISMATCH: sample 1 phase=after signal=delta expected=75 actual=1972 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 28)",
+            "zero": "PadCheck.xdl:15:29: E_MISMATCH: sample 1 phase=after signal=compared expected=1 actual=0 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "476c1a0ee81c09194c727d3799bd91cdaa88ac2ea0eeeced70eef37723268287"
+        },
+        "invalid": 12,
+        "known": 32,
+        "lines": 16,
+        "max_width": 55,
+        "nodes": 49,
+        "orc": {
+          "faults": {
+            "accept": "PadCheck.xdl:15:29: E_MISMATCH: sample 6 phase=after signal=compared expected=0 actual=1 inputs={\"fixture\":5,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)",
+            "swap": "PadCheck.xdl:14:27: E_MISMATCH: sample 1 phase=after signal=delta expected=75 actual=1972 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 28)",
+            "zero": "PadCheck.xdl:15:29: E_MISMATCH: sample 1 phase=after signal=compared expected=1 actual=0 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "476c1a0ee81c09194c727d3799bd91cdaa88ac2ea0eeeced70eef37723268287"
+        },
+        "rows": 162,
+        "source": "08bb4732a35414afa8e30eb4b1ed3d4e6ac98a4e7b6fa5eb615fb721bf003aaa",
+        "vectors": "5ae7dd90c427ddbfe95c50bc8ce446de95ba9308eacd92facd0c7a8b7d5a8fc5"
+      },
+      "original": {
+        "definitions": [
+          "PadCheck",
+          "std$coding$$XMux$N$5$W$11"
+        ],
+        "events": {
+          "lost": {
+            "compared": {
+              "bits": 34,
+              "first": [
+                "111111111110110011110010000000000000000101010000000000000001001011100x",
+                "1",
+                "x"
+              ],
+              "rows": 34
+            }
+          },
+          "trace": "6024189b64ee46f7eeb0768580934a9550a3cc3379c0fdda004ac69f639ec380"
+        },
+        "hardware": {
+          "gates": {
+            "cost": {
+              "combinational": 96,
+              "depth": 5,
+              "flops": 0
+            },
+            "post": {
+              "lost": {
+                "compared": {
+                  "bits": 9,
+                  "first": [
+                    "11111111111011001111001000000000000000010101000000000000000100101111x1",
+                    "0",
+                    "x"
+                  ],
+                  "rows": 9
+                }
+              },
+              "trace": "d73e9d7c30db7d96d1a6b0c0e9fa062f8a68c1afd50737d52dc4247e632d4bef"
+            },
+            "pre": {
+              "lost": {
+                "compared": {
+                  "bits": 9,
+                  "first": [
+                    "11111111111011001111001000000000000000010101000000000000000100101111x1",
+                    "0",
+                    "x"
+                  ],
+                  "rows": 9
+                }
+              },
+              "trace": "d73e9d7c30db7d96d1a6b0c0e9fa062f8a68c1afd50737d52dc4247e632d4bef"
+            },
+            "structure": {
+              "cells": {
+                "AND": 2,
+                "MUX": 79,
+                "NOT": 2,
+                "OR": 2,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "OR",
+                  "OR",
+                  "AND",
+                  "NOT",
+                  "AND"
+                ],
+                "delta": [
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          },
+          "rtlil": {
+            "cost": {
+              "combinational": 95,
+              "depth": 5,
+              "flops": 0
+            },
+            "post": {
+              "lost": {
+                "compared": {
+                  "bits": 4,
+                  "first": [
+                    "1111111111101100111100100000000000000001010100000000000000010010111x00",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 4
+                }
+              },
+              "trace": "3f7d6be92e8e291ba9b48c9c2d7d7d45c9176568e0b6895edb133f94e4e70f07"
+            },
+            "pre": {
+              "lost": {
+                "compared": {
+                  "bits": 34,
+                  "first": [
+                    "111111111110110011110010000000000000000101010000000000000001001011100x",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 34
+                }
+              },
+              "trace": "6024189b64ee46f7eeb0768580934a9550a3cc3379c0fdda004ac69f639ec380"
+            },
+            "structure": {
+              "cells": {
+                "AND": 3,
+                "MUX": 77,
+                "NOT": 3,
+                "OR": 1,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "NOT",
+                  "AND",
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "delta": [
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          },
+          "sv": {
+            "cost": {
+              "combinational": 95,
+              "depth": 5,
+              "flops": 0
+            },
+            "post": {
+              "lost": {
+                "compared": {
+                  "bits": 4,
+                  "first": [
+                    "1111111111101100111100100000000000000001010100000000000000010010111x00",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 4
+                }
+              },
+              "trace": "3f7d6be92e8e291ba9b48c9c2d7d7d45c9176568e0b6895edb133f94e4e70f07"
+            },
+            "pre": {
+              "lost": {
+                "compared": {
+                  "bits": 34,
+                  "first": [
+                    "111111111110110011110010000000000000000101010000000000000001001011100x",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 34
+                }
+              },
+              "trace": "6024189b64ee46f7eeb0768580934a9550a3cc3379c0fdda004ac69f639ec380"
+            },
+            "structure": {
+              "cells": {
+                "AND": 3,
+                "MUX": 77,
+                "NOT": 3,
+                "OR": 1,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "NOT",
+                  "AND",
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "delta": [
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          },
+          "v": {
+            "cost": {
+              "combinational": 95,
+              "depth": 5,
+              "flops": 0
+            },
+            "post": {
+              "lost": {
+                "compared": {
+                  "bits": 4,
+                  "first": [
+                    "1111111111101100111100100000000000000001010100000000000000010010111x00",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 4
+                }
+              },
+              "trace": "3f7d6be92e8e291ba9b48c9c2d7d7d45c9176568e0b6895edb133f94e4e70f07"
+            },
+            "pre": {
+              "lost": {
+                "compared": {
+                  "bits": 34,
+                  "first": [
+                    "111111111110110011110010000000000000000101010000000000000001001011100x",
+                    "1",
+                    "x"
+                  ],
+                  "rows": 34
+                }
+              },
+              "trace": "6024189b64ee46f7eeb0768580934a9550a3cc3379c0fdda004ac69f639ec380"
+            },
+            "structure": {
+              "cells": {
+                "AND": 3,
+                "MUX": 77,
+                "NOT": 3,
+                "OR": 1,
+                "XOR": 11
+              },
+              "paths": {
+                "compared": [
+                  "NOT",
+                  "AND",
+                  "AND",
+                  "OR",
+                  "AND"
+                ],
+                "delta": [
+                  "MUX",
+                  "MUX",
+                  "MUX",
+                  "XOR"
+                ]
+              }
+            }
+          }
+        },
+        "interpreter": {
+          "faults": {
+            "accept": "PadCheck.xdl:12:29: E_MISMATCH: sample 6 phase=after signal=compared expected=0 actual=1 inputs={\"fixture\":5,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)",
+            "swap": "PadCheck.xdl:11:27: E_MISMATCH: sample 1 phase=after signal=delta expected=75 actual=1972 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 28)",
+            "zero": "PadCheck.xdl:12:29: E_MISMATCH: sample 1 phase=after signal=compared expected=1 actual=0 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "476c1a0ee81c09194c727d3799bd91cdaa88ac2ea0eeeced70eef37723268287"
+        },
+        "invalid": 12,
+        "known": 32,
+        "lines": 13,
+        "max_width": 66,
+        "nodes": 110,
+        "orc": {
+          "faults": {
+            "accept": "PadCheck.xdl:12:29: E_MISMATCH: sample 6 phase=after signal=compared expected=0 actual=1 inputs={\"fixture\":5,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)",
+            "swap": "PadCheck.xdl:11:27: E_MISMATCH: sample 1 phase=after signal=delta expected=75 actual=1972 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 28)",
+            "zero": "PadCheck.xdl:12:29: E_MISMATCH: sample 1 phase=after signal=compared expected=1 actual=0 inputs={\"fixture\":0,\"reference\":36018321593772032,\"sensed\":75,\"strobe\":1} in PadCheck {} (end column 30)"
+          },
+          "restored": 3,
+          "trace": "476c1a0ee81c09194c727d3799bd91cdaa88ac2ea0eeeced70eef37723268287"
+        },
+        "rows": 162,
+        "source": "b8bfa470af0609115a8744ff33f2c63565f07c7f7a7cc1888414e44f3c64158b",
+        "vectors": "5ae7dd90c427ddbfe95c50bc8ce446de95ba9308eacd92facd0c7a8b7d5a8fc5"
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

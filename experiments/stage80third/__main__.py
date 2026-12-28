@@ -1,5 +1,7 @@
 """Replay both sealed consumers against explicit XDL, RC2 and the frozen candidate."""
 import argparse
+from collections import Counter
+from functools import cache
 import json
 from pathlib import Path
 import re
@@ -7,6 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from ..stage78lang.replay import call, digest, fingerprint, interpreter, require
+from ..stage80extend import FORMATS
 from ..stage80select import Case, compare, unpack
 from ..stage80select.__main__ import hardware, identify, tools
 from ..stage80select.checked import LIBRARY, roots, verify_units
@@ -131,6 +134,33 @@ def diagnose(work, cmd, text, fault, known):
     return err
 
 
+def structure(work, task, fmt, cost):
+    """Rebuild the recorded netlist for a cell breakdown and a longest path per output."""
+    call(work, "yosys", "-q", "-p",
+         f"{FORMATS[fmt]} dut.{fmt}; hierarchy -check -top {task.name}; proc; check -assert; "
+         "synth -flatten -noabc; check -assert; scc -expect 0; write_json detail.json")
+    module = json.loads((work/"detail.json").read_bytes())["modules"][task.name]
+    drivers = {cell["connections"]["Y"][0]: cell for cell in module["cells"].values()
+               if cell["type"] != "$scopeinfo"}
+    counts = Counter(cell["type"][2:-1] for cell in drivers.values())
+
+    def longest(paths):
+        return max(paths, key=lambda p: (len(p), p))
+
+    @cache
+    def path(bit):
+        if bit not in drivers:
+            return []
+        cell = drivers[bit]
+        prior = longest(path(bits[0]) for p, bits in cell["connections"].items() if p != "Y")
+        return prior + [cell["type"][2:-1]]
+
+    paths = {pin: longest(path(b) for b in module["ports"][pin]["bits"]) for pin in task.outputs}
+    require(sum(counts.values()) == cost["combinational"]
+            and len(longest(paths.values())) == cost["depth"], (counts, paths, cost))
+    return dict(cells=counts, paths=paths)
+
+
 def verify(work, task, version, compiler, orc, software):
     path = work/(task.name+".xdl")
     text = source(task, version)
@@ -170,6 +200,8 @@ def verify(work, task, version, compiler, orc, software):
     phases = [report["events"]]
     if not software:
         report["hardware"] = hardware(work, cmd, task, rows)
+        for fmt, data in report["hardware"].items():
+            data["structure"] = structure(work, task, fmt, data["cost"])
         phases.extend(data[phase] for data in report["hardware"].values() for phase in ("pre", "post"))
     if version == "dual":
         require(all(not p["lost"] and p["trace"] == phases[0]["trace"] for p in phases), phases)
