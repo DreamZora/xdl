@@ -1,0 +1,42 @@
+{
+  "cases": {
+    "n4b": {
+      "before": 8152,
+      "events": false,
+      "injected": "E_MISMATCH: sample 342 phase=after signal=a_word expected=1611170689 actual=1611170688",
+      "observations": "2e0a0ed50b68d2aaa5aabed63b39a4ebeffe463f076add111213c69963d794af",
+      "rows": 8153,
+      "signals": 174,
+      "vectors": "bf14ab6e3331b75878ec0a5c4a77fb307693529ac2885bb0ceb5292fbdfdebb1"
+    },
+    "r6c": {
+      "before": 3030,
+      "events": false,
+      "injected": "E_MISMATCH: sample 122 phase=after signal=grant_dma expected=1 actual=0",
+      "observations": "fb3d7eb4beb526aa01b64ec509a37165d1b811fb708d49fef48903e4bb5cac15",
+      "rows": 3031,
+      "signals": 147,
+      "vectors": "c95267ddea691981659b49d7fceadd7c2172c062d975c7809c493b0366410850"
+    },
+    "r8": {
+      "before": 0,
+      "events": true,
+      "injected": "E_MISMATCH: event 258 signal=wd_reset expected=0 actual=1",
+      "observations": "9bd18fee5488a55e002c00c05590cab7fe153df784f1567074ae6adcc7bf686f",
+      "rows": 24001,
+      "signals": 6,
+      "vectors": "56547661d027daf2dce9591ec4d580c9604520e357f26a23db9536f270c3f2a9"
+    },
+    "ram": {
+      "before": 9545,
+      "events": false,
+      "injected": "E_MISMATCH: sample 843 phase=after signal=q expected=23185 actual=23184",
+      "observations": "5aebb13faaa3a8f4769a825c03596ece375cb34e33e7e212f016d590746d41cc",
+      "rows": 9546,
+      "signals": 2,
+      "vectors": "e2b3a9ec0267b4613dbd35b492c02bb6373b680a57d80db3f01708b7446729ce"
+    }
+  },
+  "compiler": "cab4da59f52072c733d63b70cc670df08a5e39f9da3b82b55984eb01bd546ac2",
+  "full": true
+}
