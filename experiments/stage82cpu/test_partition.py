@@ -1,4 +1,4 @@
-"""In-memory counterexamples only. Never create a cgroup or archive a synthetic run."""
+"""Verify the archive offline. Counterexamples stay in memory and never create a cgroup."""
 from copy import deepcopy
 from pathlib import Path
 from unittest import TestCase
@@ -33,6 +33,27 @@ def fixture(index):
 
 
 class Partition(TestCase):
+    def test_real_partition_evidence(self):
+        folder = HERE/"partition"
+        data = report.collect(folder)
+        self.assertEqual(data, report.read(folder/"summary.json"))
+        self.assertFalse(data["quiet"])
+        self.assertTrue(data["release"]["removed"])
+        first, second = data["windows"]
+        for row in (first, second):
+            self.assertEqual(row["sibling_busy"], 0)
+            self.assertGreaterEqual(row["peak_load"], 8)
+            self.assertIn("xmake", row["tools"])
+        for case in ("r6c", "n4b"):
+            self.assertFalse(data["memory"][case]["review"])
+            for row in (first, second):
+                self.assertLess(max(row["results"][case]["wait_fraction"].values()), .001)
+            for metric in ("wall", "cpu_ns"):
+                self.assertFalse(first["results"][case][metric]["within"])
+                self.assertTrue(second["results"][case][metric]["within"])
+                self.assertEqual(data["results"][case][metric],
+                                 dict(equivalent=False, direction="uncertain", tail_risk=False))
+
     def test_snapshot_requires_effective_and_exclusive_sets(self):
         files = {
             "/proc/self/cgroup": "0::/test",
@@ -76,13 +97,14 @@ class Partition(TestCase):
     def test_release_required_and_bounded(self):
         records = {"1.json.gz": fixture(0), "2.json.gz": fixture(1),
                    "rss.json": report.read(HERE/"shared/rss.json")}
-        release = dict(removed=True, before="0-31", after="0-31", elapsed=600)
+        release = dict(removed=True, before="0-31", after="0-31", elapsed=600, exit=0, cpus="10,12,26,28")
         folder = Path("partition")
         with patch.object(report, "read", side_effect=lambda path: records[path.name]):
             records["release.json"] = release
             self.assertTrue(report.collect(folder)["quiet"])
             live = sum(records[f"{i}.json.gz"]["samples"][-1]["seconds"] for i in (1, 2))
-            for fault in (dict(removed=False), dict(before="0-30"), dict(after="0-30"),
+            for fault in (dict(exit=1), dict(exit=False), dict(cpus="10,26"),
+                          dict(removed=False), dict(before="0-30"), dict(after="0-30"),
                           dict(before="0-30", after="0-30"), dict(elapsed=0), dict(elapsed=600.01),
                           dict(elapsed=True), dict(elapsed="600"), dict(elapsed=live)):
                 records["release.json"] = {**release, **fault}

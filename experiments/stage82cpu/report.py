@@ -84,17 +84,22 @@ def window(row, index, mode):
     return dict(cpu=cpu, monitor=row["monitor"], peak_load=load, tools=tools, pre_busy=pre_busy,
                 sibling_busy=max(busy), quiet=quiet, results=results)
 
+
 def collect(folder):
     windows = [read(folder/f"{i}.json.gz") for i in (1, 2)]
     require(windows[0]["policy"] == windows[1]["policy"], "policy mismatch")
     mode = folder.name
+    receipt = {}
     if mode == "partition":
         release = read(folder/"release.json")
         minimum = sum(w["samples"][-1]["seconds"] +
                       sum(t["seconds"] for t in w["preflight"]["windows"]) for w in windows)
+        require(release.get("cpus") == ",".join(map(str, CPUS))
+                and type(release.get("exit")) is int and release["exit"] == 0, "wrong partition run")
         require(release["removed"] is True and release["before"] == release["after"] == "0-31"
                 and type(release["elapsed"]) in (int, float)
                 and 0 < minimum <= release["elapsed"] <= 600, "unverified cleanup")
+        receipt["release"] = release
     observations = [window(w, i, mode) for i, w in enumerate(windows)]
     peaks = summary(read(folder/"rss.json"))
     results = {}
@@ -106,7 +111,7 @@ def collect(folder):
                               direction=a["direction"] if a["direction"] == b["direction"] else "uncertain",
                               tail_risk=a["tail"] and b["tail"])
     return dict(mode=mode, quiet=all(w["quiet"] for w in observations),
-                windows=observations, results=results, memory=peaks)
+                windows=observations, results=results, memory=peaks, **receipt)
 
 
 if __name__ == "__main__":
