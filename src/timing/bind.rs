@@ -292,14 +292,16 @@ pub(crate) fn check(
             return Err(unknown_target(design, f));
         }
     }
-    bind_root(
+    let mut ir = bind_root(
         Scope {
             design,
             module,
             constants,
         },
         &files,
-    )
+    )?;
+    super::reset::check_loads(&mut ir, design, None)?;
+    Ok(ir)
 }
 
 pub(super) fn unknown_target(d: &Design, f: &File<'_>) -> Error {

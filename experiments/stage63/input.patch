@@ -1,0 +1,9 @@
+--- a/src/syntax/parser/timing.rs
++++ b/src/syntax/parser/timing.rs
+@@ -151 +150,0 @@
+-            || (cfg!(feature = "experimental-reset-budgets") && self.here().text == "reset")
+--- a/src/timing/io.rs
++++ b/src/timing/io.rs
+@@ -64 +64 @@
+-        let reset = if spec.reset {
++        let reset = if spec.input && control.is_some() {

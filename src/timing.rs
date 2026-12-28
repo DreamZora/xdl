@@ -8,8 +8,10 @@ pub(crate) use hierarchy::check_project;
 pub use hierarchy::{ClockBinding, ClockCheck};
 pub use io::IoBudget;
 mod report;
+mod reset;
 pub(crate) use bind::check;
 pub use bind::{ClockConstraint, Origin, Requirement, TimingIr, Waveform};
+pub use reset::ResetLoad;
 
 use crate::ir::{Design, Role, Type};
 use crate::{Error, Result, Span};

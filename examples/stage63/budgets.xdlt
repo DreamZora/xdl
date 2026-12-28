@@ -1,0 +1,12 @@
+timing for EventMeter {
+    clock tx_clk = 10ns
+    clock rx_clk = 20ns
+    reset tx_rst relative rising(tx_clk) min 100ps max 0.2ns
+    reset rx_rst relative rising(rx_clk) min 0.1ns max 200ps
+    input offer relative rising(tx_clk) min 0.1ns max 0.2ns
+    input take relative rising(rx_clk) min 0.1ns max 0.2ns
+    output ready relative rising(tx_clk) min -0.05ns max 0.15ns
+    output pending relative rising(rx_clk) min -0.05ns max 0.15ns
+    output sent relative rising(tx_clk) min -0.05ns max 0.15ns
+    output received relative rising(rx_clk) min -0.05ns max 0.15ns
+}

@@ -7,7 +7,7 @@ use crate::{Error, Result};
 impl Parser<'_> {
     pub(super) fn io_spec(&mut self) -> Result<Timing> {
         let keyword = self.take();
-        let input = keyword.text == "input";
+        let input = keyword.text != "output";
         let port = self.name()?;
         #[cfg(feature = "interfaces")]
         let port = self.field_name(port, true)?;
@@ -56,6 +56,7 @@ impl Parser<'_> {
         };
         Ok(Timing::Io(Box::new(IoSpec {
             at: keyword.at,
+            reset: keyword.text == "reset",
             input,
             port,
             clock,

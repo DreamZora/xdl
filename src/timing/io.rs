@@ -24,6 +24,7 @@ struct Terms {
 pub struct IoBudget {
     pub port: String,
     pub input: bool,
+    pub reset: Option<super::ResetLoad>,
     pub width: usize,
     pub clock: String,
     pub rising: bool,
@@ -56,15 +57,20 @@ impl IoBudget {
             .signals
             .iter()
             .find(|s| design.port_path(&s.name) == port);
-        let reset = design
+        let control = design
             .domains
             .values()
-            .any(|d| d.reset.as_ref() == Some(port));
+            .find(|d| d.reset.as_ref() == Some(port));
+        let reset = if spec.reset {
+            Some(super::reset::resolve(design, spec, control)?)
+        } else {
+            None
+        };
         let direction = if spec.input { "input" } else { "output" };
         let pin = pin
             .filter(|s| {
-                !reset
-                    && matches!(s.ty, Type::Bit | Type::Uint(_))
+                (reset.is_some()
+                    || (control.is_none() && matches!(s.ty, Type::Bit | Type::Uint(_))))
                     && matches!(
                         (&s.role, spec.input),
                         (Role::Input, true) | (Role::Output { .. }, false)
@@ -132,6 +138,7 @@ impl IoBudget {
         Ok(Self {
             port: pin.name.clone(),
             input: spec.input,
+            reset,
             width: pin.ty.width(),
             clock: clock.clone(),
             rising: spec.rising,
@@ -181,6 +188,12 @@ impl IoBudget {
             "min_ns":ns(&self.min).to_string(), "max_ns":ns(&self.max).to_string(),
             "sources":self.sources.iter().map(source).collect::<Vec<_>>(),
         });
+        if let Some(load) = &self.reset {
+            result["reset"] = json!(true);
+            result["active_high"] = json!(load.active_high);
+            result["register_bits"] = json!(load.register_bits);
+            result["clocked_memories"] = json!(load.clocked_memories);
+        }
         if let Some(t) = &self.terms {
             result["terms"] = json!({
                 "trace_min_ns":ns(&t.trace_min).to_string(), "trace_max_ns":ns(&t.trace_max).to_string(),

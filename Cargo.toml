@@ -25,6 +25,7 @@ experimental-native = ["native"]
 experimental-product = ["full-product"]
 experimental-data = ["named-data"]
 experimental-functions = ["pure-functions"]
+experimental-reset-budgets = []
 experimental-ram-forwarding = []
 experimental-rtlil-forwarding = []
 

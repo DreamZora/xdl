@@ -217,6 +217,7 @@ pub enum ClockSpec {
 
 #[derive(Debug, Clone)]
 pub struct IoSpec {
+    pub reset: bool,
     pub at: Span,
     pub input: bool,
     pub port: Name,

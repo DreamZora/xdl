@@ -477,5 +477,6 @@ pub(crate) fn check_project(build: &Build, files: &[(&str, &str)]) -> Result<Tim
             return Err(bind::unknown_target(d, f));
         }
     }
+    super::reset::check_loads(&mut ir, d, Some(build))?;
     Ok(ir)
 }

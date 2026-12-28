@@ -147,7 +147,9 @@ impl Parser<'_> {
             let port = self.name()?;
             self.timing_need(")")?;
             Ok(Timing::Require { at, hz, port })
-        } else if matches!(self.here().text, "input" | "output") {
+        } else if matches!(self.here().text, "input" | "output")
+            || (cfg!(feature = "experimental-reset-budgets") && self.here().text == "reset")
+        {
             self.io_spec()
         } else {
             Err(self.expected("E_TIMING_UNSUPPORTED", "clock, require, input or output"))
