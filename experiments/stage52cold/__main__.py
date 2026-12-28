@@ -43,6 +43,30 @@ def difference(got, expected):
     return dict(sha256=hash_text(got), changed=changed, first=first, last=last)
 
 
+def initial_window(got, expected):
+    """For each delayed bit, verify exactly the samples before its first 1."""
+    starts = [None]*16
+    for actual, target in zip(got.splitlines(), expected.splitlines(), strict=True):
+        if target.startswith("END "):
+            require(actual == target and all(starts), "missing transitions")
+            return starts
+        a, b = actual.split(), target.split()
+        require(a[:3] == b[:3] and len(a) == len(b) == 4, "wrong q, phase, or step")
+        for bit, (pin, want) in enumerate(zip(a[3][::-1], b[3][::-1], strict=True)):
+            if starts[bit] is None and want == "1":
+                starts[bit] = int(b[0])
+                require(b[1] == "S", "unexpected change before edge")
+            if starts[bit] is None:
+                require(pin == "x" and want == "0", "different initial pin state")
+            else:
+                require(pin == want, "unexpected error after first transition")
+        if all(starts):
+            # The remaining trace was already checked by difference() and
+            # must have the exact byte hash of the archived raw simulation.
+            return starts
+    raise ValueError("unexpected end")
+
+
 def prepare(work, parent, row):
     work.mkdir()
     for f in ("bench.sv", "stimulus.txt"):
@@ -90,6 +114,10 @@ def case(item, build, out, hx, added):
         for kind in ("original", "control"):
             actual = replay(work, name, kind, stimulus, active)
             path[kind] = difference(actual, expected)
+            if kind == "original":
+                starts = initial_window(actual, expected)
+                require(path[kind]["changed"] == sum(2*(step-1) for step in starts),
+                        "unexpected differences after start")
         stock = path["original"]
         require(stock["sha256"] == raw["sha256"] and stock["changed"] == raw["initial_unknown_bits"]
                 and stock["first"]["actual"] == raw["first"], "different original trace")
