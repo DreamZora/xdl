@@ -1,0 +1,1362 @@
+{
+  "compiler": "45262762076ed7edf83254c3781709d6ac3c068b7d2bd9ece5a2adf9944c607c",
+  "layouts": {
+    "initial": {
+      "fast": {
+        "clocks": {
+          "log_clk": {
+            "ff": 31,
+            "mhz": 132.89036560058594,
+            "target": 1000
+          },
+          "sample_clk": {
+            "ff": 72,
+            "mhz": 117.71630859375,
+            "target": 1000
+          }
+        },
+        "files": {
+          "design.asc": "49f357a0a31b4ee9e353c6d9bf998ecc2ef27996cd34af491e16352011d4b6db",
+          "design.pcf": "e28a9f4af906b33d22be5522ffb75af73fac18ccc508b7908cb3b7b410c3a939",
+          "design.sdc": "2f3066c37497444a3f13ba9babaf32f3b31f59b0b1ca2305f3af7e138499cd36",
+          "design.sdf": "53853bff0bf5b69849ae5e2f6be6fe79d6b95d348dd9d8379fbd88c6f855b50b",
+          "mapped.json@YOSYS": "1681e60c97a32c6136a1f7f67ab1441acd0280579824d283a42cf770269586b4",
+          "report.json@YOSYS": "3a33abd304421bf6cfcdceb3fc08d62d5d68e128c5c02ce18eba43cbda3805ab",
+          "routed.json@YOSYS": "32af6888d1bff8cc24d0168fad3ee807739646340be6d866b54641ae648e357c"
+        },
+        "resources": {
+          "ICESTORM_LC": 174,
+          "SB_GB": 5,
+          "SB_IO": 48
+        },
+        "timing": {
+          "async_sr_pins": 51,
+          "by_kind": {
+            "async_sr": 51,
+            "cross": 296,
+            "input": 182,
+            "internal": 1118,
+            "output": 218
+          },
+          "cdc": "unverified",
+          "checks": {
+            "negedge": 212,
+            "posedge": 316
+          },
+          "clock_pins": 103,
+          "components": {
+            "crossings_and_outputs": {
+              "log_clk_control": 4,
+              "payload": 288,
+              "payload_to_pad": 52,
+              "sample_clk_control": 4
+            },
+            "pad_components_max_ps": {
+              "IO_PAD/DIN/PACKAGEPIN": [
+                "2291.5",
+                "2353.2"
+              ],
+              "IO_PAD/PACKAGEPIN/DOUT": [
+                "590",
+                "540"
+              ],
+              "PRE_IO/DOUT0/PADOUT": [
+                "2005.85",
+                "2237.29"
+              ],
+              "PRE_IO/PADIN/DIN0": [
+                "617.184",
+                "462.888"
+              ]
+            },
+            "release_margin_min_ps": "-2187.732",
+            "release_negative": 18,
+            "release_paths": 18
+          },
+          "constants": 7,
+          "database": "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01",
+          "edges": {
+            "log_clk": "negedge",
+            "sample_clk": "posedge"
+          },
+          "ends": 299,
+          "falling_cell_table": "missing",
+          "hold": "unverified",
+          "matched": {
+            "arrivals": 420,
+            "critical": 8,
+            "endpoints": 297
+          },
+          "pad_delay": "unverified",
+          "pairs": 1865,
+          "paths_sha256": "df0ccbbe026dcfcf3dd3f129f27e73e49eb127dae78f0c33ff4a714eca425f6b",
+          "per_clock": {
+            "log_clk": {
+              "control_estimates": 176,
+              "count": 471,
+              "end": "ledger.sum$add_SB_LUT4_O_7_LC/I3",
+              "min_slack_ps": -6525,
+              "negative": 471,
+              "period_ps": 1000,
+              "sdf_max_ps": 7525,
+              "start": "samples$wgray_sync_SB_DFFNR_Q_DFFLC/O",
+              "table_max_ps": null,
+              "table_min_slack_ps": null,
+              "table_negative": null,
+              "table_paths": 0
+            },
+            "sample_clk": {
+              "control_estimates": 600,
+              "count": 647,
+              "end": "samples$slots[2]_SB_DFFE_Q_11_DFFLC/CEN",
+              "min_slack_ps": -7495,
+              "negative": 647,
+              "period_ps": 1000,
+              "sdf_max_ps": 8495,
+              "start": "xdl$samples$rgray_sync$meta_SB_DFFR_D_DFFLC/O",
+              "table_max_ps": "8398.927",
+              "table_min_slack_ps": "-7398.927",
+              "table_negative": 647,
+              "table_paths": 647
+            }
+          },
+          "raw_nextpnr_clocks": {
+            "log_clk": {
+              "sdf_max_ps": 7525
+            },
+            "sample_clk": {
+              "sdf_max_ps": 8495
+            }
+          },
+          "raw_nextpnr_groups": {
+            "cross": 296,
+            "input": 186,
+            "internal": 1165,
+            "output": 218
+          },
+          "recovery_removal": "unverified",
+          "rejected": [
+            "wire",
+            "carry",
+            "clock_to_q",
+            "setup",
+            "edge"
+          ],
+          "skew": "unverified",
+          "starts": 118,
+          "wires": 616
+        }
+      },
+      "seed41": {
+        "clocks": {
+          "log_clk": {
+            "ff": 31,
+            "mhz": 132.89036560058594,
+            "target": 40
+          },
+          "sample_clk": {
+            "ff": 72,
+            "mhz": 117.71630859375,
+            "target": 50
+          }
+        },
+        "files": {
+          "design.asc": "49f357a0a31b4ee9e353c6d9bf998ecc2ef27996cd34af491e16352011d4b6db",
+          "design.pcf": "e28a9f4af906b33d22be5522ffb75af73fac18ccc508b7908cb3b7b410c3a939",
+          "design.sdc": "93946a99cd72651c02ba5ff1cdc29deb9e885b1341afc6f31d193e864693300c",
+          "design.sdf": "53853bff0bf5b69849ae5e2f6be6fe79d6b95d348dd9d8379fbd88c6f855b50b",
+          "mapped.json@YOSYS": "1681e60c97a32c6136a1f7f67ab1441acd0280579824d283a42cf770269586b4",
+          "report.json@YOSYS": "5323d4a168fb95b184a72fa6cacc7fee1e28f36ed60e0a5b03b233f8023d5bbb",
+          "routed.json@YOSYS": "32af6888d1bff8cc24d0168fad3ee807739646340be6d866b54641ae648e357c"
+        },
+        "readback": {
+          "events": 2544,
+          "fault": {
+            "event": 126,
+            "expected": 97,
+            "observed": 98,
+            "port": "level"
+          },
+          "files": {
+            "chip.bin": "80fe42680c58c0ea56101d6755d7e435ef102def9e6a70b375bc254f411e7487",
+            "chip.v": "dd00c1fa80a9936301b128a31b8272bd20be9d3904aae6280fb3aa6a907a42b1",
+            "compiled.v": "dda870084d433a796bf3b3a942689701fcf81e37d6328b0e09fa42439be56f0a",
+            "normal.txt": "63033e9e473278fb2a4dcd9c77122e59b8200876db3e24b7295758788a255cb8",
+            "restored.txt": "63033e9e473278fb2a4dcd9c77122e59b8200876db3e24b7295758788a255cb8",
+            "swapped.txt": "ba2ca4944a655694efaefb36a1aa875b226981549223beeb4d59b18ddd19a99e",
+            "unpacked.asc": "f59e2c0a5fd86678decf376c756349e939ff3bf3c7e0484732ae0358b31fad06"
+          },
+          "sites": {
+            "CARRY": 25,
+            "FF": 103,
+            "LUT": 180,
+            "passthrough": [
+              "X1/Y14/lc3",
+              "X1/Y3/lc5",
+              "X1/Y4/lc3",
+              "X4/Y3/lc2",
+              "X4/Y5/lc2",
+              "X5/Y3/lc3"
+            ]
+          }
+        },
+        "resources": {
+          "ICESTORM_LC": 174,
+          "SB_GB": 5,
+          "SB_IO": 48
+        },
+        "timing": {
+          "async_sr_pins": 51,
+          "by_kind": {
+            "async_sr": 51,
+            "cross": 296,
+            "input": 182,
+            "internal": 1118,
+            "output": 218
+          },
+          "cdc": "unverified",
+          "checks": {
+            "negedge": 212,
+            "posedge": 316
+          },
+          "clock_pins": 103,
+          "components": {
+            "crossings_and_outputs": {
+              "log_clk_control": 4,
+              "payload": 288,
+              "payload_to_pad": 52,
+              "sample_clk_control": 4
+            },
+            "pad_components_max_ps": {
+              "IO_PAD/DIN/PACKAGEPIN": [
+                "2291.5",
+                "2353.2"
+              ],
+              "IO_PAD/PACKAGEPIN/DOUT": [
+                "590",
+                "540"
+              ],
+              "PRE_IO/DOUT0/PADOUT": [
+                "2005.85",
+                "2237.29"
+              ],
+              "PRE_IO/PADIN/DIN0": [
+                "617.184",
+                "462.888"
+              ]
+            },
+            "release_margin_min_ps": "16812.268",
+            "release_negative": 0,
+            "release_paths": 18
+          },
+          "constants": 7,
+          "database": "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01",
+          "edges": {
+            "log_clk": "negedge",
+            "sample_clk": "posedge"
+          },
+          "ends": 299,
+          "falling_cell_table": "missing",
+          "hold": "unverified",
+          "matched": {
+            "arrivals": 420,
+            "critical": 8,
+            "endpoints": 297
+          },
+          "pad_delay": "unverified",
+          "pairs": 1865,
+          "paths_sha256": "9ce6d623d92c90cb09483a2c69760af9d82ca3e0b41d3798aee5cd1fb998e5ab",
+          "per_clock": {
+            "log_clk": {
+              "control_estimates": 176,
+              "count": 471,
+              "end": "ledger.sum$add_SB_LUT4_O_7_LC/I3",
+              "min_slack_ps": 17475,
+              "negative": 0,
+              "period_ps": 25000,
+              "sdf_max_ps": 7525,
+              "start": "samples$wgray_sync_SB_DFFNR_Q_DFFLC/O",
+              "table_max_ps": null,
+              "table_min_slack_ps": null,
+              "table_negative": null,
+              "table_paths": 0
+            },
+            "sample_clk": {
+              "control_estimates": 600,
+              "count": 647,
+              "end": "samples$slots[2]_SB_DFFE_Q_11_DFFLC/CEN",
+              "min_slack_ps": 11505,
+              "negative": 0,
+              "period_ps": 20000,
+              "sdf_max_ps": 8495,
+              "start": "xdl$samples$rgray_sync$meta_SB_DFFR_D_DFFLC/O",
+              "table_max_ps": "8398.927",
+              "table_min_slack_ps": "11601.073",
+              "table_negative": 0,
+              "table_paths": 647
+            }
+          },
+          "raw_nextpnr_clocks": {
+            "log_clk": {
+              "sdf_max_ps": 7525
+            },
+            "sample_clk": {
+              "sdf_max_ps": 8495
+            }
+          },
+          "raw_nextpnr_groups": {
+            "cross": 296,
+            "input": 186,
+            "internal": 1165,
+            "output": 218
+          },
+          "recovery_removal": "unverified",
+          "rejected": [
+            "wire",
+            "carry",
+            "clock_to_q",
+            "setup",
+            "edge"
+          ],
+          "skew": "unverified",
+          "starts": 118,
+          "wires": 616
+        }
+      },
+      "seed42": {
+        "clocks": {
+          "log_clk": {
+            "ff": 31,
+            "mhz": 123.2437744140625,
+            "target": 40
+          },
+          "sample_clk": {
+            "ff": 72,
+            "mhz": 117.71630859375,
+            "target": 50
+          }
+        },
+        "files": {
+          "design.asc": "e4c86b9ed99caf9a365df32476c7b88dc37598ff47de6768bb2377c3f52d975a",
+          "design.pcf": "e28a9f4af906b33d22be5522ffb75af73fac18ccc508b7908cb3b7b410c3a939",
+          "design.sdc": "93946a99cd72651c02ba5ff1cdc29deb9e885b1341afc6f31d193e864693300c",
+          "design.sdf": "bf70d39e80e7384913489d8d78844d5216bd2875a41b4f80a3a0938b96c9a6df",
+          "mapped.json@YOSYS": "1681e60c97a32c6136a1f7f67ab1441acd0280579824d283a42cf770269586b4",
+          "report.json@YOSYS": "e03783e87e5ae9bb31e459a8aef63d05ae91ccd2867e05d9aea945ef11426384",
+          "routed.json@YOSYS": "d56a39070ceb9af6f61573dfd18ff082ff60038c85cef148d2be579550da2ca0"
+        },
+        "readback": {
+          "events": 2544,
+          "fault": {
+            "event": 126,
+            "expected": 97,
+            "observed": 98,
+            "port": "level"
+          },
+          "files": {
+            "chip.bin": "dab2a8a48b147bb2f28d9b43744ac36a9b61d8b95fd9e069aad93fbc807f3299",
+            "chip.v": "73b6aa3353dfa306e181acf1424aa8260dbb3d5bc591b80cb8b6c17effec5afb",
+            "compiled.v": "dc87aa1e7a873b1b9b52d9bd0e9df7f9c34ac52673655d86f424ac0234a13bc0",
+            "normal.txt": "63033e9e473278fb2a4dcd9c77122e59b8200876db3e24b7295758788a255cb8",
+            "restored.txt": "63033e9e473278fb2a4dcd9c77122e59b8200876db3e24b7295758788a255cb8",
+            "swapped.txt": "ba2ca4944a655694efaefb36a1aa875b226981549223beeb4d59b18ddd19a99e",
+            "unpacked.asc": "bfa91d1879cce918a739d887e3f93fb856b2f6dce253b0bc20ee9f0d548ff1c5"
+          },
+          "sites": {
+            "CARRY": 25,
+            "FF": 103,
+            "LUT": 176,
+            "passthrough": [
+              "X1/Y15/lc0",
+              "X6/Y3/lc3"
+            ]
+          }
+        },
+        "resources": {
+          "ICESTORM_LC": 174,
+          "SB_GB": 5,
+          "SB_IO": 48
+        },
+        "timing": {
+          "async_sr_pins": 51,
+          "by_kind": {
+            "async_sr": 51,
+            "cross": 296,
+            "input": 182,
+            "internal": 1118,
+            "output": 218
+          },
+          "cdc": "unverified",
+          "checks": {
+            "negedge": 212,
+            "posedge": 316
+          },
+          "clock_pins": 103,
+          "components": {
+            "crossings_and_outputs": {
+              "log_clk_control": 4,
+              "payload": 288,
+              "payload_to_pad": 52,
+              "sample_clk_control": 4
+            },
+            "pad_components_max_ps": {
+              "IO_PAD/DIN/PACKAGEPIN": [
+                "2291.5",
+                "2353.2"
+              ],
+              "IO_PAD/PACKAGEPIN/DOUT": [
+                "590",
+                "540"
+              ],
+              "PRE_IO/DOUT0/PADOUT": [
+                "2005.85",
+                "2237.29"
+              ],
+              "PRE_IO/PADIN/DIN0": [
+                "617.184",
+                "462.888"
+              ]
+            },
+            "release_margin_min_ps": "16779.268",
+            "release_negative": 0,
+            "release_paths": 18
+          },
+          "constants": 7,
+          "database": "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01",
+          "edges": {
+            "log_clk": "negedge",
+            "sample_clk": "posedge"
+          },
+          "ends": 299,
+          "falling_cell_table": "missing",
+          "hold": "unverified",
+          "matched": {
+            "arrivals": 420,
+            "critical": 8,
+            "endpoints": 297
+          },
+          "pad_delay": "unverified",
+          "pairs": 1865,
+          "paths_sha256": "bc513a5fb209bede6b1e281d28c8af7cad0a60d2b072d7d79830fd7aa8fd827c",
+          "per_clock": {
+            "log_clk": {
+              "control_estimates": 176,
+              "count": 471,
+              "end": "ledger.sum$add_SB_LUT4_O_7_LC/I3",
+              "min_slack_ps": 16886,
+              "negative": 0,
+              "period_ps": 25000,
+              "sdf_max_ps": 8114,
+              "start": "samples$rgray_SB_DFFNER_Q_DFFLC/O",
+              "table_max_ps": null,
+              "table_min_slack_ps": null,
+              "table_negative": null,
+              "table_paths": 0
+            },
+            "sample_clk": {
+              "control_estimates": 600,
+              "count": 647,
+              "end": "samples$slots[3]_SB_DFFE_Q_2_DFFLC/CEN",
+              "min_slack_ps": 11505,
+              "negative": 0,
+              "period_ps": 20000,
+              "sdf_max_ps": 8495,
+              "start": "xdl$samples$rgray_sync$meta_SB_DFFR_D_DFFLC/O",
+              "table_max_ps": "8398.927",
+              "table_min_slack_ps": "11601.073",
+              "table_negative": 0,
+              "table_paths": 647
+            }
+          },
+          "raw_nextpnr_clocks": {
+            "log_clk": {
+              "sdf_max_ps": 8114
+            },
+            "sample_clk": {
+              "sdf_max_ps": 8495
+            }
+          },
+          "raw_nextpnr_groups": {
+            "cross": 296,
+            "input": 186,
+            "internal": 1165,
+            "output": 218
+          },
+          "recovery_removal": "unverified",
+          "rejected": [
+            "wire",
+            "carry",
+            "clock_to_q",
+            "setup",
+            "edge"
+          ],
+          "skew": "unverified",
+          "starts": 118,
+          "wires": 616
+        }
+      },
+      "seed43": {
+        "clocks": {
+          "log_clk": {
+            "ff": 31,
+            "mhz": 132.89036560058594,
+            "target": 40
+          },
+          "sample_clk": {
+            "ff": 72,
+            "mhz": 114.69205474853516,
+            "target": 50
+          }
+        },
+        "files": {
+          "design.asc": "51236de21aa99397b19dc1e7a3fe8fcc9cfcf916a3f8358d0c63b17a0c5a996b",
+          "design.pcf": "e28a9f4af906b33d22be5522ffb75af73fac18ccc508b7908cb3b7b410c3a939",
+          "design.sdc": "93946a99cd72651c02ba5ff1cdc29deb9e885b1341afc6f31d193e864693300c",
+          "design.sdf": "efae71ffd90220ea101a8ef971a128b6d7dc426be3609af10c3b70ea54869c47",
+          "mapped.json@YOSYS": "1681e60c97a32c6136a1f7f67ab1441acd0280579824d283a42cf770269586b4",
+          "report.json@YOSYS": "b457d56bc936a792a1118d39a1c8b22f9a7965d95ea20ba12dc271d40e537410",
+          "routed.json@YOSYS": "7a71db80192340e0b5a5d7a8d0d10d9c5f4aab79b2b8a8366626e068cfecd394"
+        },
+        "readback": {
+          "events": 2544,
+          "fault": {
+            "event": 126,
+            "expected": 97,
+            "observed": 98,
+            "port": "level"
+          },
+          "files": {
+            "chip.bin": "4939f2c1362fc4d18b08a89701d8701664e841efcece7cb5c3c0760c8fdc652d",
+            "chip.v": "ae3743717ddac721df0c9eab98949e825d6226e340cd010124e29107f598e72d",
+            "compiled.v": "560778d67e4cfa13a908cf69b505aa6b06988e9e8e2140f36bcb65f9f5c0ddb5",
+            "normal.txt": "63033e9e473278fb2a4dcd9c77122e59b8200876db3e24b7295758788a255cb8",
+            "restored.txt": "63033e9e473278fb2a4dcd9c77122e59b8200876db3e24b7295758788a255cb8",
+            "swapped.txt": "ba2ca4944a655694efaefb36a1aa875b226981549223beeb4d59b18ddd19a99e",
+            "unpacked.asc": "f3fe3050e46826f45843353176ef41e37a771a4f2419d319bd27a311923e89e3"
+          },
+          "sites": {
+            "CARRY": 25,
+            "FF": 103,
+            "LUT": 180,
+            "passthrough": [
+              "X1/Y4/lc1",
+              "X1/Y5/lc6",
+              "X2/Y6/lc5",
+              "X2/Y7/lc3",
+              "X5/Y2/lc3",
+              "X6/Y5/lc3"
+            ]
+          }
+        },
+        "resources": {
+          "ICESTORM_LC": 174,
+          "SB_GB": 5,
+          "SB_IO": 48
+        },
+        "timing": {
+          "async_sr_pins": 51,
+          "by_kind": {
+            "async_sr": 51,
+            "cross": 296,
+            "input": 182,
+            "internal": 1118,
+            "output": 218
+          },
+          "cdc": "unverified",
+          "checks": {
+            "negedge": 212,
+            "posedge": 316
+          },
+          "clock_pins": 103,
+          "components": {
+            "crossings_and_outputs": {
+              "log_clk_control": 4,
+              "payload": 288,
+              "payload_to_pad": 52,
+              "sample_clk_control": 4
+            },
+            "pad_components_max_ps": {
+              "IO_PAD/DIN/PACKAGEPIN": [
+                "2291.5",
+                "2353.2"
+              ],
+              "IO_PAD/PACKAGEPIN/DOUT": [
+                "590",
+                "540"
+              ],
+              "PRE_IO/DOUT0/PADOUT": [
+                "2005.85",
+                "2237.29"
+              ],
+              "PRE_IO/PADIN/DIN0": [
+                "617.184",
+                "462.888"
+              ]
+            },
+            "release_margin_min_ps": "17892.268",
+            "release_negative": 0,
+            "release_paths": 18
+          },
+          "constants": 7,
+          "database": "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01",
+          "edges": {
+            "log_clk": "negedge",
+            "sample_clk": "posedge"
+          },
+          "ends": 299,
+          "falling_cell_table": "missing",
+          "hold": "unverified",
+          "matched": {
+            "arrivals": 420,
+            "critical": 8,
+            "endpoints": 297
+          },
+          "pad_delay": "unverified",
+          "pairs": 1865,
+          "paths_sha256": "04be971359904cd04eae51f49ad23a78a7c91ba0d064f14b01154d468f199490",
+          "per_clock": {
+            "log_clk": {
+              "control_estimates": 176,
+              "count": 471,
+              "end": "ledger.sum$add_SB_LUT4_O_7_LC/I3",
+              "min_slack_ps": 17475,
+              "negative": 0,
+              "period_ps": 25000,
+              "sdf_max_ps": 7525,
+              "start": "samples$wgray_sync_SB_DFFNR_Q_DFFLC/O",
+              "table_max_ps": null,
+              "table_min_slack_ps": null,
+              "table_negative": null,
+              "table_paths": 0
+            },
+            "sample_clk": {
+              "control_estimates": 600,
+              "count": 647,
+              "end": "samples$slots[0]_SB_DFFE_Q_11_DFFLC/CEN",
+              "min_slack_ps": 11281,
+              "negative": 0,
+              "period_ps": 20000,
+              "sdf_max_ps": 8719,
+              "start": "xdl$samples$rgray_sync$meta_SB_DFFR_D_DFFLC/O",
+              "table_max_ps": "8622.927",
+              "table_min_slack_ps": "11377.073",
+              "table_negative": 0,
+              "table_paths": 647
+            }
+          },
+          "raw_nextpnr_clocks": {
+            "log_clk": {
+              "sdf_max_ps": 7525
+            },
+            "sample_clk": {
+              "sdf_max_ps": 8719
+            }
+          },
+          "raw_nextpnr_groups": {
+            "cross": 296,
+            "input": 186,
+            "internal": 1165,
+            "output": 218
+          },
+          "recovery_removal": "unverified",
+          "rejected": [
+            "wire",
+            "carry",
+            "clock_to_q",
+            "setup",
+            "edge"
+          ],
+          "skew": "unverified",
+          "starts": 118,
+          "wires": 616
+        }
+      }
+    },
+    "modified": {
+      "fast": {
+        "clocks": {
+          "log_clk": {
+            "ff": 31,
+            "mhz": 125.18778228759766,
+            "target": 1000
+          },
+          "sample_clk": {
+            "ff": 72,
+            "mhz": 120.70006561279297,
+            "target": 1000
+          }
+        },
+        "files": {
+          "design.asc": "ff5c0e123022ad55e490bf1027d448f21c71ad7abf5c066a87e2ba832d8dcdc5",
+          "design.pcf": "e28a9f4af906b33d22be5522ffb75af73fac18ccc508b7908cb3b7b410c3a939",
+          "design.sdc": "2f3066c37497444a3f13ba9babaf32f3b31f59b0b1ca2305f3af7e138499cd36",
+          "design.sdf": "fe3a5131d33756edcfa389df8f5038db2e59a439bf4cf2b01f65bd65b3cb8a54",
+          "mapped.json@YOSYS": "3772564ca78b65834e310de67c278dce52ff9681512dfd95af9f4443d18057e2",
+          "report.json@YOSYS": "93fc31f5cf99cfa06c967aec167fc0361e61d86d0d48c3c9f7b7385a4f6e1a38",
+          "routed.json@YOSYS": "cfe9f1ceaaa0facfbd90f6ca1adb5ed62fcb0f081585acbb5f8b93a40666beef"
+        },
+        "resources": {
+          "ICESTORM_LC": 178,
+          "SB_GB": 5,
+          "SB_IO": 48
+        },
+        "timing": {
+          "async_sr_pins": 51,
+          "by_kind": {
+            "async_sr": 51,
+            "cross": 344,
+            "input": 190,
+            "internal": 1143,
+            "output": 218
+          },
+          "cdc": "unverified",
+          "checks": {
+            "negedge": 212,
+            "posedge": 320
+          },
+          "clock_pins": 103,
+          "components": {
+            "crossings_and_outputs": {
+              "log_clk_control": 4,
+              "payload": 336,
+              "payload_to_pad": 52,
+              "sample_clk_control": 4
+            },
+            "pad_components_max_ps": {
+              "IO_PAD/DIN/PACKAGEPIN": [
+                "2291.5",
+                "2353.2"
+              ],
+              "IO_PAD/PACKAGEPIN/DOUT": [
+                "590",
+                "540"
+              ],
+              "PRE_IO/DOUT0/PADOUT": [
+                "2005.85",
+                "2237.29"
+              ],
+              "PRE_IO/PADIN/DIN0": [
+                "617.184",
+                "462.888"
+              ]
+            },
+            "release_margin_min_ps": "-1849.732",
+            "release_negative": 18,
+            "release_paths": 18
+          },
+          "constants": 8,
+          "database": "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01",
+          "edges": {
+            "log_clk": "negedge",
+            "sample_clk": "posedge"
+          },
+          "ends": 301,
+          "falling_cell_table": "missing",
+          "hold": "unverified",
+          "matched": {
+            "arrivals": 434,
+            "critical": 8,
+            "endpoints": 299
+          },
+          "pad_delay": "unverified",
+          "pairs": 1946,
+          "paths_sha256": "b2ce88d40733e8e978283571204720f4a8ac47f4f2d23f426c78adfe1ac8a8ab",
+          "per_clock": {
+            "log_clk": {
+              "control_estimates": 200,
+              "count": 495,
+              "end": "ledger.sum$add_SB_LUT4_O_5_LC/I3",
+              "min_slack_ps": -6988,
+              "negative": 495,
+              "period_ps": 1000,
+              "sdf_max_ps": 7988,
+              "start": "samples$rgray_SB_DFFNER_Q_DFFLC/O",
+              "table_max_ps": null,
+              "table_min_slack_ps": null,
+              "table_negative": null,
+              "table_paths": 0
+            },
+            "sample_clk": {
+              "control_estimates": 600,
+              "count": 648,
+              "end": "samples$slots[1]_SB_DFFE_Q_3_DFFLC/CEN",
+              "min_slack_ps": -7285,
+              "negative": 648,
+              "period_ps": 1000,
+              "sdf_max_ps": 8285,
+              "start": "xdl$samples$rgray_sync$meta_SB_DFFR_D_1_DFFLC/O",
+              "table_max_ps": "8188.321",
+              "table_min_slack_ps": "-7188.321",
+              "table_negative": 648,
+              "table_paths": 648
+            }
+          },
+          "raw_nextpnr_clocks": {
+            "log_clk": {
+              "sdf_max_ps": 7988
+            },
+            "sample_clk": {
+              "sdf_max_ps": 8285
+            }
+          },
+          "raw_nextpnr_groups": {
+            "cross": 344,
+            "input": 194,
+            "internal": 1190,
+            "output": 218
+          },
+          "recovery_removal": "unverified",
+          "rejected": [
+            "wire",
+            "carry",
+            "clock_to_q",
+            "setup",
+            "edge"
+          ],
+          "skew": "unverified",
+          "starts": 118,
+          "wires": 636
+        }
+      },
+      "seed41": {
+        "clocks": {
+          "log_clk": {
+            "ff": 31,
+            "mhz": 125.18778228759766,
+            "target": 40
+          },
+          "sample_clk": {
+            "ff": 72,
+            "mhz": 120.70006561279297,
+            "target": 50
+          }
+        },
+        "files": {
+          "design.asc": "ff5c0e123022ad55e490bf1027d448f21c71ad7abf5c066a87e2ba832d8dcdc5",
+          "design.pcf": "e28a9f4af906b33d22be5522ffb75af73fac18ccc508b7908cb3b7b410c3a939",
+          "design.sdc": "93946a99cd72651c02ba5ff1cdc29deb9e885b1341afc6f31d193e864693300c",
+          "design.sdf": "fe3a5131d33756edcfa389df8f5038db2e59a439bf4cf2b01f65bd65b3cb8a54",
+          "mapped.json@YOSYS": "3772564ca78b65834e310de67c278dce52ff9681512dfd95af9f4443d18057e2",
+          "report.json@YOSYS": "ae6bbd51f458b4dccf701270c1f8022a2c98f31197fb9827508111de67c808b5",
+          "routed.json@YOSYS": "cfe9f1ceaaa0facfbd90f6ca1adb5ed62fcb0f081585acbb5f8b93a40666beef"
+        },
+        "readback": {
+          "events": 2544,
+          "fault": {
+            "event": 126,
+            "expected": 97,
+            "observed": 98,
+            "port": "level"
+          },
+          "files": {
+            "chip.bin": "60e5c98a343b2da4a2797fa9360baa96d76ba3f05e9db0fc27b9180f49d974eb",
+            "chip.v": "6ef7bcbef6f5eb636df2d97f3a2a5e7c8fccba068ddc9804547bcbdcdfc839c7",
+            "compiled.v": "a774e335a5af88e3bd57001e390f1050693f064ee3cff7ee4df678b6ede99fa5",
+            "normal.txt": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d",
+            "restored.txt": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d",
+            "swapped.txt": "fd26621e5535fc7d1937357de90fae8594a9296f7ec40377e3732b929a49178e",
+            "unpacked.asc": "76661cda636d4e8fd95c2d157482cf6b1862a762b97d97cfe45267bd473374ca"
+          },
+          "sites": {
+            "CARRY": 29,
+            "FF": 103,
+            "LUT": 181,
+            "passthrough": [
+              "X4/Y3/lc2",
+              "X4/Y5/lc6",
+              "X6/Y3/lc2"
+            ]
+          }
+        },
+        "resources": {
+          "ICESTORM_LC": 178,
+          "SB_GB": 5,
+          "SB_IO": 48
+        },
+        "timing": {
+          "async_sr_pins": 51,
+          "by_kind": {
+            "async_sr": 51,
+            "cross": 344,
+            "input": 190,
+            "internal": 1143,
+            "output": 218
+          },
+          "cdc": "unverified",
+          "checks": {
+            "negedge": 212,
+            "posedge": 320
+          },
+          "clock_pins": 103,
+          "components": {
+            "crossings_and_outputs": {
+              "log_clk_control": 4,
+              "payload": 336,
+              "payload_to_pad": 52,
+              "sample_clk_control": 4
+            },
+            "pad_components_max_ps": {
+              "IO_PAD/DIN/PACKAGEPIN": [
+                "2291.5",
+                "2353.2"
+              ],
+              "IO_PAD/PACKAGEPIN/DOUT": [
+                "590",
+                "540"
+              ],
+              "PRE_IO/DOUT0/PADOUT": [
+                "2005.85",
+                "2237.29"
+              ],
+              "PRE_IO/PADIN/DIN0": [
+                "617.184",
+                "462.888"
+              ]
+            },
+            "release_margin_min_ps": "17150.268",
+            "release_negative": 0,
+            "release_paths": 18
+          },
+          "constants": 8,
+          "database": "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01",
+          "edges": {
+            "log_clk": "negedge",
+            "sample_clk": "posedge"
+          },
+          "ends": 301,
+          "falling_cell_table": "missing",
+          "hold": "unverified",
+          "matched": {
+            "arrivals": 434,
+            "critical": 8,
+            "endpoints": 299
+          },
+          "pad_delay": "unverified",
+          "pairs": 1946,
+          "paths_sha256": "88048b49a08b1628265e4c738622ed63ccea57bdb7a937a9c5941bbd47a80eb8",
+          "per_clock": {
+            "log_clk": {
+              "control_estimates": 200,
+              "count": 495,
+              "end": "ledger.sum$add_SB_LUT4_O_5_LC/I3",
+              "min_slack_ps": 17012,
+              "negative": 0,
+              "period_ps": 25000,
+              "sdf_max_ps": 7988,
+              "start": "samples$rgray_SB_DFFNER_Q_DFFLC/O",
+              "table_max_ps": null,
+              "table_min_slack_ps": null,
+              "table_negative": null,
+              "table_paths": 0
+            },
+            "sample_clk": {
+              "control_estimates": 600,
+              "count": 648,
+              "end": "samples$slots[1]_SB_DFFE_Q_3_DFFLC/CEN",
+              "min_slack_ps": 11715,
+              "negative": 0,
+              "period_ps": 20000,
+              "sdf_max_ps": 8285,
+              "start": "xdl$samples$rgray_sync$meta_SB_DFFR_D_1_DFFLC/O",
+              "table_max_ps": "8188.321",
+              "table_min_slack_ps": "11811.679",
+              "table_negative": 0,
+              "table_paths": 648
+            }
+          },
+          "raw_nextpnr_clocks": {
+            "log_clk": {
+              "sdf_max_ps": 7988
+            },
+            "sample_clk": {
+              "sdf_max_ps": 8285
+            }
+          },
+          "raw_nextpnr_groups": {
+            "cross": 344,
+            "input": 194,
+            "internal": 1190,
+            "output": 218
+          },
+          "recovery_removal": "unverified",
+          "rejected": [
+            "wire",
+            "carry",
+            "clock_to_q",
+            "setup",
+            "edge"
+          ],
+          "skew": "unverified",
+          "starts": 118,
+          "wires": 636
+        }
+      },
+      "seed42": {
+        "clocks": {
+          "log_clk": {
+            "ff": 31,
+            "mhz": 129.75218200683594,
+            "target": 40
+          },
+          "sample_clk": {
+            "ff": 72,
+            "mhz": 124.70382690429688,
+            "target": 50
+          }
+        },
+        "files": {
+          "design.asc": "12c81b7b1e58716791abb6eb9fc98de5ef1abadad9e7c5b9645a91b0a69d4bcf",
+          "design.pcf": "e28a9f4af906b33d22be5522ffb75af73fac18ccc508b7908cb3b7b410c3a939",
+          "design.sdc": "93946a99cd72651c02ba5ff1cdc29deb9e885b1341afc6f31d193e864693300c",
+          "design.sdf": "e9fba9dcbbf94a4497dc28c5ea11ccc6dd6ba1b249532b924b0a6e42eb15cf5c",
+          "mapped.json@YOSYS": "3772564ca78b65834e310de67c278dce52ff9681512dfd95af9f4443d18057e2",
+          "report.json@YOSYS": "26fc0b8c7659d44b88c007993991f7fa3d22cf68eb525cee5719a240fc8a3af3",
+          "routed.json@YOSYS": "6471fdbc507e0eceb378aab00695fb2a377d24bc9a09a7c55a20c38a15aa8a6c"
+        },
+        "readback": {
+          "events": 2544,
+          "fault": {
+            "event": 126,
+            "expected": 97,
+            "observed": 98,
+            "port": "level"
+          },
+          "files": {
+            "chip.bin": "5bf90c2c5fcb7bdaf4304d41c05f1600046861aafb4d9bd564ce3a1fc9b0c775",
+            "chip.v": "e9540abc455b3ce2c7bb65da9b64920e60eccebbc7ac7d7ec605fe902777ecc9",
+            "compiled.v": "a24856902b18e031ae3b3a9bde8fc04ec61dffe843d11bc22ec50c68e62c6bb2",
+            "normal.txt": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d",
+            "restored.txt": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d",
+            "swapped.txt": "fd26621e5535fc7d1937357de90fae8594a9296f7ec40377e3732b929a49178e",
+            "unpacked.asc": "27347958aaf35237c31145fcbf3fcb4d3ec874d7fdc592c64d5444d5e3ec2bee"
+          },
+          "sites": {
+            "CARRY": 29,
+            "FF": 103,
+            "LUT": 186,
+            "passthrough": [
+              "X1/Y2/lc3",
+              "X2/Y4/lc4",
+              "X4/Y5/lc2",
+              "X5/Y1/lc5",
+              "X5/Y2/lc6",
+              "X5/Y5/lc3",
+              "X6/Y1/lc6",
+              "X7/Y1/lc6"
+            ]
+          }
+        },
+        "resources": {
+          "ICESTORM_LC": 178,
+          "SB_GB": 5,
+          "SB_IO": 48
+        },
+        "timing": {
+          "async_sr_pins": 51,
+          "by_kind": {
+            "async_sr": 51,
+            "cross": 344,
+            "input": 190,
+            "internal": 1143,
+            "output": 218
+          },
+          "cdc": "unverified",
+          "checks": {
+            "negedge": 212,
+            "posedge": 320
+          },
+          "clock_pins": 103,
+          "components": {
+            "crossings_and_outputs": {
+              "log_clk_control": 4,
+              "payload": 336,
+              "payload_to_pad": 52,
+              "sample_clk_control": 4
+            },
+            "pad_components_max_ps": {
+              "IO_PAD/DIN/PACKAGEPIN": [
+                "2291.5",
+                "2353.2"
+              ],
+              "IO_PAD/PACKAGEPIN/DOUT": [
+                "590",
+                "540"
+              ],
+              "PRE_IO/DOUT0/PADOUT": [
+                "2005.85",
+                "2237.29"
+              ],
+              "PRE_IO/PADIN/DIN0": [
+                "617.184",
+                "462.888"
+              ]
+            },
+            "release_margin_min_ps": "16576.268",
+            "release_negative": 0,
+            "release_paths": 18
+          },
+          "constants": 8,
+          "database": "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01",
+          "edges": {
+            "log_clk": "negedge",
+            "sample_clk": "posedge"
+          },
+          "ends": 301,
+          "falling_cell_table": "missing",
+          "hold": "unverified",
+          "matched": {
+            "arrivals": 434,
+            "critical": 8,
+            "endpoints": 299
+          },
+          "pad_delay": "unverified",
+          "pairs": 1946,
+          "paths_sha256": "6fe3b27c4156530019e70ca882f96b6d7e9e6aac10bc1a0ad687a285d8c43da3",
+          "per_clock": {
+            "log_clk": {
+              "control_estimates": 200,
+              "count": 495,
+              "end": "ledger.sum$add_SB_LUT4_O_5_LC/I3",
+              "min_slack_ps": 17293,
+              "negative": 0,
+              "period_ps": 25000,
+              "sdf_max_ps": 7707,
+              "start": "samples$wgray_sync_SB_DFFNR_Q_DFFLC/O",
+              "table_max_ps": null,
+              "table_min_slack_ps": null,
+              "table_negative": null,
+              "table_paths": 0
+            },
+            "sample_clk": {
+              "control_estimates": 600,
+              "count": 648,
+              "end": "samples$slots[1]_SB_DFFE_Q_1_DFFLC/CEN",
+              "min_slack_ps": 11981,
+              "negative": 0,
+              "period_ps": 20000,
+              "sdf_max_ps": 8019,
+              "start": "xdl$samples$rgray_sync$meta_SB_DFFR_D_1_DFFLC/O",
+              "table_max_ps": "7922.321",
+              "table_min_slack_ps": "12077.679",
+              "table_negative": 0,
+              "table_paths": 648
+            }
+          },
+          "raw_nextpnr_clocks": {
+            "log_clk": {
+              "sdf_max_ps": 7707
+            },
+            "sample_clk": {
+              "sdf_max_ps": 8019
+            }
+          },
+          "raw_nextpnr_groups": {
+            "cross": 344,
+            "input": 194,
+            "internal": 1190,
+            "output": 218
+          },
+          "recovery_removal": "unverified",
+          "rejected": [
+            "wire",
+            "carry",
+            "clock_to_q",
+            "setup",
+            "edge"
+          ],
+          "skew": "unverified",
+          "starts": 118,
+          "wires": 636
+        }
+      },
+      "seed43": {
+        "clocks": {
+          "log_clk": {
+            "ff": 31,
+            "mhz": 131.90872192382812,
+            "target": 40
+          },
+          "sample_clk": {
+            "ff": 72,
+            "mhz": 125.580810546875,
+            "target": 50
+          }
+        },
+        "files": {
+          "design.asc": "0633dfbd0116b6e6533caabdbbc5f4801c3c3573961fffbeb3a40369dd2da8b3",
+          "design.pcf": "e28a9f4af906b33d22be5522ffb75af73fac18ccc508b7908cb3b7b410c3a939",
+          "design.sdc": "93946a99cd72651c02ba5ff1cdc29deb9e885b1341afc6f31d193e864693300c",
+          "design.sdf": "f4bf552c45d52aac81bbcc5c48f87431c59e890f2fe0603010aa2db678d2aabc",
+          "mapped.json@YOSYS": "3772564ca78b65834e310de67c278dce52ff9681512dfd95af9f4443d18057e2",
+          "report.json@YOSYS": "ba59e043bb0364e810fc9956761118853775a075b44e684c01c441fff335ed55",
+          "routed.json@YOSYS": "77facea3c6489a5f2f57c272eb1002f2d62b827a75ad5b3640333a7b7fd91e42"
+        },
+        "readback": {
+          "events": 2544,
+          "fault": {
+            "event": 126,
+            "expected": 97,
+            "observed": 98,
+            "port": "level"
+          },
+          "files": {
+            "chip.bin": "a229620d2202885d9ae1a10e1d2fe0016b8840c74991eec1f6ddf2cc7622abb3",
+            "chip.v": "95a9d91d9ae2fdd8621ab8f15ce979cac09c582c381ffe8b0c01bc55b2cdd52d",
+            "compiled.v": "ef1baa85ce9b332db70915c3994f2daf37141fefecf9dbbcbced6ff94f1f5363",
+            "normal.txt": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d",
+            "restored.txt": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d",
+            "swapped.txt": "fd26621e5535fc7d1937357de90fae8594a9296f7ec40377e3732b929a49178e",
+            "unpacked.asc": "ccd52b9c11422b8931cdebbc414af0305b648af8d2184ba31daf696d7b06b4bf"
+          },
+          "sites": {
+            "CARRY": 29,
+            "FF": 103,
+            "LUT": 186,
+            "passthrough": [
+              "X1/Y7/lc5",
+              "X5/Y1/lc3",
+              "X5/Y1/lc4",
+              "X5/Y5/lc2",
+              "X5/Y5/lc4",
+              "X6/Y1/lc1",
+              "X6/Y1/lc3",
+              "X6/Y2/lc2"
+            ]
+          }
+        },
+        "resources": {
+          "ICESTORM_LC": 178,
+          "SB_GB": 5,
+          "SB_IO": 48
+        },
+        "timing": {
+          "async_sr_pins": 51,
+          "by_kind": {
+            "async_sr": 51,
+            "cross": 344,
+            "input": 190,
+            "internal": 1143,
+            "output": 218
+          },
+          "cdc": "unverified",
+          "checks": {
+            "negedge": 212,
+            "posedge": 320
+          },
+          "clock_pins": 103,
+          "components": {
+            "crossings_and_outputs": {
+              "log_clk_control": 4,
+              "payload": 336,
+              "payload_to_pad": 52,
+              "sample_clk_control": 4
+            },
+            "pad_components_max_ps": {
+              "IO_PAD/DIN/PACKAGEPIN": [
+                "2291.5",
+                "2353.2"
+              ],
+              "IO_PAD/PACKAGEPIN/DOUT": [
+                "590",
+                "540"
+              ],
+              "PRE_IO/DOUT0/PADOUT": [
+                "2005.85",
+                "2237.29"
+              ],
+              "PRE_IO/PADIN/DIN0": [
+                "617.184",
+                "462.888"
+              ]
+            },
+            "release_margin_min_ps": "16576.268",
+            "release_negative": 0,
+            "release_paths": 18
+          },
+          "constants": 8,
+          "database": "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01",
+          "edges": {
+            "log_clk": "negedge",
+            "sample_clk": "posedge"
+          },
+          "ends": 301,
+          "falling_cell_table": "missing",
+          "hold": "unverified",
+          "matched": {
+            "arrivals": 434,
+            "critical": 8,
+            "endpoints": 299
+          },
+          "pad_delay": "unverified",
+          "pairs": 1946,
+          "paths_sha256": "df30ee5180133bbb3bb0e132e6236fd6fed5f842071bbeab6a01cc72cd2f7a31",
+          "per_clock": {
+            "log_clk": {
+              "control_estimates": 200,
+              "count": 495,
+              "end": "ledger.sum$add_SB_LUT4_O_5_LC/I3",
+              "min_slack_ps": 17419,
+              "negative": 0,
+              "period_ps": 25000,
+              "sdf_max_ps": 7581,
+              "start": "samples$wgray_sync_SB_DFFNR_Q_DFFLC/O",
+              "table_max_ps": null,
+              "table_min_slack_ps": null,
+              "table_negative": null,
+              "table_paths": 0
+            },
+            "sample_clk": {
+              "control_estimates": 600,
+              "count": 648,
+              "end": "samples$slots[0]_SB_DFFE_Q_1_DFFLC/CEN",
+              "min_slack_ps": 12037,
+              "negative": 0,
+              "period_ps": 20000,
+              "sdf_max_ps": 7963,
+              "start": "xdl$samples$rgray_sync$meta_SB_DFFR_D_1_DFFLC/O",
+              "table_max_ps": "7866.321",
+              "table_min_slack_ps": "12133.679",
+              "table_negative": 0,
+              "table_paths": 648
+            }
+          },
+          "raw_nextpnr_clocks": {
+            "log_clk": {
+              "sdf_max_ps": 7581
+            },
+            "sample_clk": {
+              "sdf_max_ps": 7963
+            }
+          },
+          "raw_nextpnr_groups": {
+            "cross": 344,
+            "input": 194,
+            "internal": 1190,
+            "output": 218
+          },
+          "recovery_removal": "unverified",
+          "rejected": [
+            "wire",
+            "carry",
+            "clock_to_q",
+            "setup",
+            "edge"
+          ],
+          "skew": "unverified",
+          "starts": 118,
+          "wires": 636
+        }
+      }
+    }
+  },
+  "seal": "ed47ba33b9df922d78cbf7b5c803babbe9b8008e8da73fee7e0498a6ad1660c0",
+  "tools": {
+    "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+    "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+    "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
