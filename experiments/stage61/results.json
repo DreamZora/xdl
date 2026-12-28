@@ -1,0 +1,1124 @@
+{
+  "budgets": [
+    {
+      "file": "examples/stage61/budgets.xdlt",
+      "sha256": "61a1085c27e659a84e3e42edb31998bd0c73c2cddeb868096a359a055e4bfbed"
+    }
+  ],
+  "cases": {
+    "hold": {
+      "mapped": "c146f2078b34c9dbc8d0ea1320e9469e45ea54706e41819d6058b1f38369f34b",
+      "sdc": "a01bbf06bcee1d9a0eed46d2656957fcddb6a2c2868d96d530b46b89b1496f32",
+      "status": "violated",
+      "unresolved": [],
+      "views": {
+        "fast_1p32V_m40C": {
+          "observed": 124,
+          "points_sha256": "deb764595187a7521bf3163a1ea53c852c28d9e0427cbe74afe2011a63e973b2",
+          "violations": {
+            "min": 10
+          },
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 779426,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9916676,
+              "slack_ns": "9.137250",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 187666,
+              "capture": "rx_clk",
+              "end": "received[2]",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": 1500000,
+              "slack_ns": "-1.312334",
+              "start": "g56/Q",
+              "status": "VIOLATED"
+            }
+          }
+        },
+        "slow_1p08V_125C": {
+          "observed": 124,
+          "points_sha256": "553ecf338312be5297b4bf9af6861ae7966da65f0dc04d17586a91ba82e2d7f9",
+          "violations": {
+            "min": 10
+          },
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 1967567,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9776082,
+              "slack_ns": "7.808515",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 449460,
+              "capture": "rx_clk",
+              "end": "received[2]",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": 1500000,
+              "slack_ns": "-1.050539",
+              "start": "g56/Q",
+              "status": "VIOLATED"
+            }
+          }
+        },
+        "typ_1p20V_25C": {
+          "observed": 124,
+          "points_sha256": "21b6d405f90cbe1a3325d13c8b061648ac0d23f843f2277ec7b844986350852a",
+          "violations": {
+            "min": 10
+          },
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 1226084,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9871708,
+              "slack_ns": "8.645625",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 277526,
+              "capture": "rx_clk",
+              "end": "received[2]",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": 1500000,
+              "slack_ns": "-1.222474",
+              "start": "g56/Q",
+              "status": "VIOLATED"
+            }
+          }
+        }
+      }
+    },
+    "partial": {
+      "mapped": "c146f2078b34c9dbc8d0ea1320e9469e45ea54706e41819d6058b1f38369f34b",
+      "sdc": "8fe4a069daa97c88d0e8906f15c584c74ac15316228b4bf2e3cd32c7654aa032",
+      "status": "unresolved",
+      "unresolved": [
+        "EventMeter.link.req -> EventMeter.link.xdl$arrived$meta"
+      ],
+      "views": {
+        "fast_1p32V_m40C": {
+          "observed": 122,
+          "points_sha256": "3c09178043bc3886eed17f1d6677b1c1d38ba6eefee464aaa575b5d2eb87b550",
+          "violations": {},
+          "waived": 2,
+          "worst": {
+            "max": {
+              "arrival_fs": 779426,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9916676,
+              "slack_ns": "9.137250",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 187666,
+              "capture": "rx_clk",
+              "end": "received[2]",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": 50000,
+              "slack_ns": "0.137666",
+              "start": "g56/Q",
+              "status": "MET"
+            }
+          }
+        },
+        "slow_1p08V_125C": {
+          "observed": 122,
+          "points_sha256": "fb0734df4f22ec26fd70e2f967167f59373f545090949dee3b998649b278b2b1",
+          "violations": {},
+          "waived": 2,
+          "worst": {
+            "max": {
+              "arrival_fs": 1967567,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9776082,
+              "slack_ns": "7.808515",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 171671,
+              "capture": "rx_clk",
+              "end": "g57/D",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": -62294,
+              "slack_ns": "0.233965",
+              "start": "rx_rst",
+              "status": "MET"
+            }
+          }
+        },
+        "typ_1p20V_25C": {
+          "observed": 122,
+          "points_sha256": "a2ef48ba6c6358479790ecbf2ab8db555bdf31aa246ca576b470488aa37be7e4",
+          "violations": {},
+          "waived": 2,
+          "worst": {
+            "max": {
+              "arrival_fs": 1226084,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9871708,
+              "slack_ns": "8.645625",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 152409,
+              "capture": "rx_clk",
+              "end": "g57/D",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": -39930,
+              "slack_ns": "0.192339",
+              "start": "rx_rst",
+              "status": "MET"
+            }
+          }
+        }
+      }
+    },
+    "related": {
+      "mapped": "c146f2078b34c9dbc8d0ea1320e9469e45ea54706e41819d6058b1f38369f34b",
+      "sdc": "ae2a4dc3c241241ad455f6e6a32f1adc356ce789891bc451edf4829746ca772b",
+      "status": "met",
+      "unresolved": [],
+      "views": {
+        "fast_1p32V_m40C": {
+          "observed": 124,
+          "points_sha256": "b9819fff8a4c9b73fb7978e3278e854dce0b2ebb6da77ce46f2afdc5525a22ec",
+          "violations": {},
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 779426,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9916676,
+              "slack_ns": "9.137250",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 187666,
+              "capture": "rx_clk",
+              "end": "received[2]",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": 50000,
+              "slack_ns": "0.137666",
+              "start": "g56/Q",
+              "status": "MET"
+            }
+          }
+        },
+        "slow_1p08V_125C": {
+          "observed": 124,
+          "points_sha256": "b6db50d01362c27c1dda6d10737562a6a504162d16e90f3512d7c7ad87912200",
+          "violations": {},
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 1967567,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9776082,
+              "slack_ns": "7.808515",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 171671,
+              "capture": "rx_clk",
+              "end": "g57/D",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": -62294,
+              "slack_ns": "0.233965",
+              "start": "rx_rst",
+              "status": "MET"
+            }
+          }
+        },
+        "typ_1p20V_25C": {
+          "observed": 124,
+          "points_sha256": "d6fa63b7c46636b8752d57aff2ecb82bb8c6dbeddff08afe6ae0eb2fb8721f93",
+          "violations": {},
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 1226084,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9871708,
+              "slack_ns": "8.645625",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 152409,
+              "capture": "rx_clk",
+              "end": "g57/D",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": -39930,
+              "slack_ns": "0.192339",
+              "start": "rx_rst",
+              "status": "MET"
+            }
+          }
+        }
+      }
+    },
+    "reviewed": {
+      "mapped": "c146f2078b34c9dbc8d0ea1320e9469e45ea54706e41819d6058b1f38369f34b",
+      "sdc": "1bf39669edee5d9494f6074c73bc54e47bfc2d8cc08ad67abf4377e1d7218140",
+      "status": "met",
+      "unresolved": [],
+      "views": {
+        "fast_1p32V_m40C": {
+          "observed": 120,
+          "points_sha256": "25df6268e588d61be96cb78d4f3636fea0cc539eecfe623d939419760bffce04",
+          "violations": {},
+          "waived": 4,
+          "worst": {
+            "max": {
+              "arrival_fs": 779426,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9916676,
+              "slack_ns": "9.137250",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 187666,
+              "capture": "rx_clk",
+              "end": "received[2]",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": 50000,
+              "slack_ns": "0.137666",
+              "start": "g56/Q",
+              "status": "MET"
+            }
+          }
+        },
+        "slow_1p08V_125C": {
+          "observed": 120,
+          "points_sha256": "be0df7e9cce58dc66ffd7d8d6ccfe8e1c2eb9e45129be8a7946337c07de4706c",
+          "violations": {},
+          "waived": 4,
+          "worst": {
+            "max": {
+              "arrival_fs": 1967567,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9776082,
+              "slack_ns": "7.808515",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 171671,
+              "capture": "rx_clk",
+              "end": "g57/D",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": -62294,
+              "slack_ns": "0.233965",
+              "start": "rx_rst",
+              "status": "MET"
+            }
+          }
+        },
+        "typ_1p20V_25C": {
+          "observed": 120,
+          "points_sha256": "1f51a2a37a07e44251a3c33f822b3b4d2703c64aeb991c10bba28ced95278320",
+          "violations": {},
+          "waived": 4,
+          "worst": {
+            "max": {
+              "arrival_fs": 1226084,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9871708,
+              "slack_ns": "8.645625",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 152409,
+              "capture": "rx_clk",
+              "end": "g57/D",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": -39930,
+              "slack_ns": "0.192339",
+              "start": "rx_rst",
+              "status": "MET"
+            }
+          }
+        }
+      }
+    },
+    "setup": {
+      "mapped": "c146f2078b34c9dbc8d0ea1320e9469e45ea54706e41819d6058b1f38369f34b",
+      "sdc": "0e240d6d375db99bbacb43328bed40a407e8fa05308680b9d3b3317a1fc8f860",
+      "status": "violated",
+      "unresolved": [],
+      "views": {
+        "fast_1p32V_m40C": {
+          "observed": 124,
+          "points_sha256": "4cdd34828553058a93f9d58d40b1c93b07220e572a37abb7e07f610847e48657",
+          "violations": {
+            "max": 14
+          },
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 779426,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 416676,
+              "slack_ns": "-0.362750",
+              "start": "g61/Q",
+              "status": "VIOLATED"
+            },
+            "min": {
+              "arrival_fs": 187666,
+              "capture": "rx_clk",
+              "end": "received[2]",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": 50000,
+              "slack_ns": "0.137666",
+              "start": "g56/Q",
+              "status": "MET"
+            }
+          }
+        },
+        "slow_1p08V_125C": {
+          "observed": 124,
+          "points_sha256": "0813df49477a080fb23f8a8f9e162e6bcdb7ec7bd000d19deba40f008a26be6f",
+          "violations": {
+            "max": 47
+          },
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 1967567,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 276082,
+              "slack_ns": "-1.691485",
+              "start": "g61/Q",
+              "status": "VIOLATED"
+            },
+            "min": {
+              "arrival_fs": 171671,
+              "capture": "rx_clk",
+              "end": "g57/D",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": -62294,
+              "slack_ns": "0.233965",
+              "start": "rx_rst",
+              "status": "MET"
+            }
+          }
+        },
+        "typ_1p20V_25C": {
+          "observed": 124,
+          "points_sha256": "c8d01569b8f4c42d1a1660b728409a7402ec98397cb63f0e390651c67506a3e8",
+          "violations": {
+            "max": 26
+          },
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 1226084,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 371708,
+              "slack_ns": "-0.854376",
+              "start": "g61/Q",
+              "status": "VIOLATED"
+            },
+            "min": {
+              "arrival_fs": 152409,
+              "capture": "rx_clk",
+              "end": "g57/D",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": -39930,
+              "slack_ns": "0.192339",
+              "start": "rx_rst",
+              "status": "MET"
+            }
+          }
+        }
+      }
+    },
+    "unknown": {
+      "mapped": "c146f2078b34c9dbc8d0ea1320e9469e45ea54706e41819d6058b1f38369f34b",
+      "sdc": "ae2a4dc3c241241ad455f6e6a32f1adc356ce789891bc451edf4829746ca772b",
+      "status": "unresolved",
+      "unresolved": [
+        "EventMeter.link.req -> EventMeter.link.xdl$arrived$meta",
+        "EventMeter.link.ack -> EventMeter.link.xdl$confirmed$meta"
+      ],
+      "views": {
+        "fast_1p32V_m40C": {
+          "observed": 124,
+          "points_sha256": "b9819fff8a4c9b73fb7978e3278e854dce0b2ebb6da77ce46f2afdc5525a22ec",
+          "violations": {},
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 779426,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9916676,
+              "slack_ns": "9.137250",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 187666,
+              "capture": "rx_clk",
+              "end": "received[2]",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": 50000,
+              "slack_ns": "0.137666",
+              "start": "g56/Q",
+              "status": "MET"
+            }
+          }
+        },
+        "slow_1p08V_125C": {
+          "observed": 124,
+          "points_sha256": "b6db50d01362c27c1dda6d10737562a6a504162d16e90f3512d7c7ad87912200",
+          "violations": {},
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 1967567,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9776082,
+              "slack_ns": "7.808515",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 171671,
+              "capture": "rx_clk",
+              "end": "g57/D",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": -62294,
+              "slack_ns": "0.233965",
+              "start": "rx_rst",
+              "status": "MET"
+            }
+          }
+        },
+        "typ_1p20V_25C": {
+          "observed": 124,
+          "points_sha256": "d6fa63b7c46636b8752d57aff2ecb82bb8c6dbeddff08afe6ae0eb2fb8721f93",
+          "violations": {},
+          "waived": 0,
+          "worst": {
+            "max": {
+              "arrival_fs": 1226084,
+              "capture": "tx_clk",
+              "end": "g65/D",
+              "launch": "tx_clk",
+              "mode": "max",
+              "required_fs": 9871708,
+              "slack_ns": "8.645625",
+              "start": "g61/Q",
+              "status": "MET"
+            },
+            "min": {
+              "arrival_fs": 152409,
+              "capture": "rx_clk",
+              "end": "g57/D",
+              "launch": "rx_clk",
+              "mode": "min",
+              "required_fs": -39930,
+              "slack_ns": "0.192339",
+              "start": "rx_rst",
+              "status": "MET"
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": {
+    "async_reset": "reset recovery/removal",
+    "bad_cut": "E_WAIVER",
+    "design.sdc": "E_STALE",
+    "fast_1p32V_m40C.log": "E_STALE",
+    "l0_reset": "E_TIMING_TARGET",
+    "missing_io": "E_BUDGET",
+    "missing_reset": "E_BUDGET",
+    "ram": "memory timing arcs",
+    "report.json": "E_STALE",
+    "unreviewed": "E_RELATION",
+    "wrong_reset_clock": "E_RESET"
+  },
+  "models": {
+    "fast_1p32V_m40C": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+    "slow_1p08V_125C": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+    "typ_1p20V_25C": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396"
+  },
+  "package": {
+    "format": "xdl-extensions-v1",
+    "packages": {
+      "ihp.sg13g2": {
+        "dependencies": [],
+        "files": {
+          "device.toml": "f85a5c83a9bd729c4d5b78ec7a5452bfbdaa19afe3463ca4dede64164f6516fb",
+          "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "engine/clockpaths/__init__.py": "2dbdbf79e8632dcca15db40d0addb188cf49f9a61a2c5a644e80adc95e3b488d",
+          "engine/clockpaths/__main__.py": "7907d0ebf9ec5f68b0a1a1412c283d671a2f6c87318f83928636be033c511a36",
+          "engine/clockpaths/check.tcl": "bc6e959a3b796589a4e61f6213f11cde94f78cdb808878efb62768701a9d7cbe",
+          "engine/clockpaths/model.py": "b2891f5ed839403ac8c4c2b97b71f660a5ff2377e9b08ed2060884175c5cfb64",
+          "engine/clockpaths/sta.py": "2f476b2d06c1e15a7006274b06d0f88b044f5c520a99115ceb9a4e1a4ecdfe00",
+          "engine/dual/__init__.py": "48fdb9ac410d10eb1f6178a114653928e7edaca09401398fb4393ee66362e6b6",
+          "engine/dual/check.tcl": "e5f593079b76ad8fb3bcb29d6b97433178eeecc255ff86c0af9a02f4eef04974",
+          "engine/dual/driver.py": "aaa907aa00a596935a170ee8b8f1fa5249f10ed102dfaa9e079bd428cefe7af7",
+          "engine/dual/intent.py": "dbe33626ee2124dc89665afe6bc35318f7e36012fea8c50f019ce05318d379bb",
+          "engine/dual/inventory.py": "f3948d9c0f6e7e2f6041fe74ef89aaeffa407d1fc043ea6a49dbfdd9400afc89",
+          "engine/dual/report.py": "5013099ce89cb0914c6071c17c68ef45a84c1f88f309bee1c1aa05389a2844e1",
+          "engine/timing/__init__.py": "fa81ce05c927742eed0fc00008af7153c6b23bb51373d80a20be7a83bc3e8fb5",
+          "engine/timing/__main__.py": "d65e5ef0b3b97e032f808ba62df5bf008fa363021d2c75ead9ac396e55f43703",
+          "engine/timing/check.tcl": "a2de1a26b061be5d1865dc7af39f60ea4accd939bc8e3be81b1d07e4ed790cad",
+          "engine/timing/common.py": "36fc994d4da62792b7840b79f0dad51e188c75152c14efd18ed1cb6ddb31d501",
+          "engine/timing/constraints.py": "94ce890b33f55cd344746cdcb9d093f32a57ea12b310fbd8a0da0d6be90d4913",
+          "engine/timing/mapping.py": "4e8febeb657735f0b4f0dad962ad4e6ef451e5d89eecaee2a943c7e0b2195527",
+          "engine/timing/opensta.py": "a6cad0dd6a686018fb1aa1776e389fdd6561e964c2fa9b8bdc5f7bdc5696bbff",
+          "engine/timing/sg13g2.py": "6144757aa16a51e37a16f788a27381f4b5979f74ba1f69ceb89cc76ae4c44c3c",
+          "opensta.toml": "dce90fc737a978540959021203c0d52adb31d887c41303636c2af1072a35902c",
+          "package.toml": "837551443eb848b4038ae880ef9b44f2f6dd7a56cd277862345ebe3ff284338a",
+          "register.toml": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
+          "run_clockpaths.py": "ebf19cbf2c4484197d8b102a4a310506293a587d92182946ebbfd693640e36aa",
+          "run_dual.py": "28b0c0033cf6596dceee39f9773e3222029acf36d70c67fb133d1d7b72e29104",
+          "run_timing.py": "a91766fd749baae917e7ecd49d28070485e5908f56e47d0e4ecab5eb0217c445",
+          "target.toml": "119be50cc6af1a49ae0aa4ea7d6886ed6341f3fa74633c03cced3426ccb5a96e"
+        },
+        "path": ".",
+        "version": "1.1.0"
+      }
+    },
+    "roots": {
+      "ihp.sg13g2": "ihp.sg13g2"
+    }
+  },
+  "relations": {
+    "related": "d4b537d9cf9a84d85be97f65275f3e4aedfb16adbc8f1d3bebcb2cb0f2675cd7",
+    "reviewed": "ba39f38dec334366f19f811be31a392dc4976985eecdd652f660fde5746005fd",
+    "unknown": "31fe7d16353574524c9073f458e677fd62741be96b7d8c0bce7ce2555b07cf36"
+  },
+  "resources": {
+    "aliases": {
+      "g56": [
+        {
+          "column": 13,
+          "end_column": 22,
+          "file": "examples/stage61/EventMeter.xdl",
+          "line": 21,
+          "signal": "EventMeter.delivered[2]"
+        }
+      ],
+      "g57": [
+        {
+          "column": 20,
+          "end_column": 27,
+          "file": "examples/stage61/Toggle.xdl",
+          "line": 18,
+          "signal": "EventMeter.link.arrived[0]"
+        }
+      ],
+      "g58": [
+        {
+          "column": 20,
+          "end_column": 27,
+          "file": "examples/stage61/Toggle.xdl",
+          "line": 18,
+          "signal": "EventMeter.link.xdl$arrived$meta[0]"
+        }
+      ],
+      "g59": [
+        {
+          "column": 20,
+          "end_column": 29,
+          "file": "examples/stage61/Toggle.xdl",
+          "line": 11,
+          "signal": "EventMeter.link.confirmed[0]"
+        }
+      ],
+      "g60": [
+        {
+          "column": 20,
+          "end_column": 29,
+          "file": "examples/stage61/Toggle.xdl",
+          "line": 11,
+          "signal": "EventMeter.link.xdl$confirmed$meta[0]"
+        }
+      ],
+      "g61": [
+        {
+          "column": 13,
+          "end_column": 16,
+          "file": "examples/stage61/Toggle.xdl",
+          "line": 10,
+          "signal": "EventMeter.link.req[0]"
+        }
+      ],
+      "g62": [
+        {
+          "column": 13,
+          "end_column": 16,
+          "file": "examples/stage61/Toggle.xdl",
+          "line": 17,
+          "signal": "EventMeter.link.ack[0]"
+        }
+      ],
+      "g63": [
+        {
+          "column": 13,
+          "end_column": 21,
+          "file": "examples/stage61/EventMeter.xdl",
+          "line": 11,
+          "signal": "EventMeter.accepted[0]"
+        }
+      ],
+      "g64": [
+        {
+          "column": 13,
+          "end_column": 21,
+          "file": "examples/stage61/EventMeter.xdl",
+          "line": 11,
+          "signal": "EventMeter.accepted[1]"
+        }
+      ],
+      "g65": [
+        {
+          "column": 13,
+          "end_column": 21,
+          "file": "examples/stage61/EventMeter.xdl",
+          "line": 11,
+          "signal": "EventMeter.accepted[2]"
+        }
+      ],
+      "g66": [
+        {
+          "column": 13,
+          "end_column": 22,
+          "file": "examples/stage61/EventMeter.xdl",
+          "line": 21,
+          "signal": "EventMeter.delivered[0]"
+        }
+      ],
+      "g67": [
+        {
+          "column": 13,
+          "end_column": 22,
+          "file": "examples/stage61/EventMeter.xdl",
+          "line": 21,
+          "signal": "EventMeter.delivered[1]"
+        }
+      ]
+    },
+    "cells": {
+      "sg13g2_a21oi_1": 4,
+      "sg13g2_and3_1": 2,
+      "sg13g2_dfrbpq_1": 12,
+      "sg13g2_inv_1": 2,
+      "sg13g2_nand2_1": 1,
+      "sg13g2_nand2b_1": 1,
+      "sg13g2_nand4_1": 2,
+      "sg13g2_nor2_1": 2,
+      "sg13g2_nor2b_1": 6,
+      "sg13g2_nor3_1": 2,
+      "sg13g2_o21ai_1": 3,
+      "sg13g2_xnor2_1": 1,
+      "sg13g2_xor2_1": 3
+    },
+    "pairs": [
+      [
+        "g56/Q",
+        "g56/D"
+      ],
+      [
+        "g56/Q",
+        "received[2]"
+      ],
+      [
+        "g57/Q",
+        "g56/D"
+      ],
+      [
+        "g57/Q",
+        "g62/D"
+      ],
+      [
+        "g57/Q",
+        "g66/D"
+      ],
+      [
+        "g57/Q",
+        "g67/D"
+      ],
+      [
+        "g57/Q",
+        "pending"
+      ],
+      [
+        "g58/Q",
+        "g57/D"
+      ],
+      [
+        "g59/Q",
+        "g61/D"
+      ],
+      [
+        "g59/Q",
+        "g63/D"
+      ],
+      [
+        "g59/Q",
+        "g64/D"
+      ],
+      [
+        "g59/Q",
+        "g65/D"
+      ],
+      [
+        "g59/Q",
+        "ready"
+      ],
+      [
+        "g60/Q",
+        "g59/D"
+      ],
+      [
+        "g61/Q",
+        "g58/D"
+      ],
+      [
+        "g61/Q",
+        "g61/D"
+      ],
+      [
+        "g61/Q",
+        "g63/D"
+      ],
+      [
+        "g61/Q",
+        "g64/D"
+      ],
+      [
+        "g61/Q",
+        "g65/D"
+      ],
+      [
+        "g61/Q",
+        "ready"
+      ],
+      [
+        "g62/Q",
+        "g56/D"
+      ],
+      [
+        "g62/Q",
+        "g60/D"
+      ],
+      [
+        "g62/Q",
+        "g62/D"
+      ],
+      [
+        "g62/Q",
+        "g66/D"
+      ],
+      [
+        "g62/Q",
+        "g67/D"
+      ],
+      [
+        "g62/Q",
+        "pending"
+      ],
+      [
+        "g63/Q",
+        "g63/D"
+      ],
+      [
+        "g63/Q",
+        "g64/D"
+      ],
+      [
+        "g63/Q",
+        "g65/D"
+      ],
+      [
+        "g63/Q",
+        "sent[0]"
+      ],
+      [
+        "g64/Q",
+        "g64/D"
+      ],
+      [
+        "g64/Q",
+        "g65/D"
+      ],
+      [
+        "g64/Q",
+        "sent[1]"
+      ],
+      [
+        "g65/Q",
+        "g65/D"
+      ],
+      [
+        "g65/Q",
+        "sent[2]"
+      ],
+      [
+        "g66/Q",
+        "g56/D"
+      ],
+      [
+        "g66/Q",
+        "g66/D"
+      ],
+      [
+        "g66/Q",
+        "g67/D"
+      ],
+      [
+        "g66/Q",
+        "received[0]"
+      ],
+      [
+        "g67/Q",
+        "g56/D"
+      ],
+      [
+        "g67/Q",
+        "g67/D"
+      ],
+      [
+        "g67/Q",
+        "received[1]"
+      ],
+      [
+        "offer",
+        "g61/D"
+      ],
+      [
+        "offer",
+        "g63/D"
+      ],
+      [
+        "offer",
+        "g64/D"
+      ],
+      [
+        "offer",
+        "g65/D"
+      ],
+      [
+        "rx_rst",
+        "g56/D"
+      ],
+      [
+        "rx_rst",
+        "g57/D"
+      ],
+      [
+        "rx_rst",
+        "g58/D"
+      ],
+      [
+        "rx_rst",
+        "g62/D"
+      ],
+      [
+        "rx_rst",
+        "g66/D"
+      ],
+      [
+        "rx_rst",
+        "g67/D"
+      ],
+      [
+        "take",
+        "g56/D"
+      ],
+      [
+        "take",
+        "g62/D"
+      ],
+      [
+        "take",
+        "g66/D"
+      ],
+      [
+        "take",
+        "g67/D"
+      ],
+      [
+        "tx_rst",
+        "g59/D"
+      ],
+      [
+        "tx_rst",
+        "g60/D"
+      ],
+      [
+        "tx_rst",
+        "g61/D"
+      ],
+      [
+        "tx_rst",
+        "g63/D"
+      ],
+      [
+        "tx_rst",
+        "g64/D"
+      ],
+      [
+        "tx_rst",
+        "g65/D"
+      ]
+    ],
+    "registers": {
+      "g56": "rx_clk",
+      "g57": "rx_clk",
+      "g58": "rx_clk",
+      "g59": "tx_clk",
+      "g60": "tx_clk",
+      "g61": "tx_clk",
+      "g62": "rx_clk",
+      "g63": "tx_clk",
+      "g64": "tx_clk",
+      "g65": "tx_clk",
+      "g66": "rx_clk",
+      "g67": "rx_clk"
+    },
+    "sync_controls": {
+      "g56": "rx_rst",
+      "g57": "rx_rst",
+      "g58": "rx_rst",
+      "g59": "tx_rst",
+      "g60": "tx_rst",
+      "g61": "tx_rst",
+      "g62": "rx_rst",
+      "g63": "tx_rst",
+      "g64": "tx_rst",
+      "g65": "tx_rst",
+      "g66": "rx_rst",
+      "g67": "rx_rst"
+    }
+  },
+  "sources": {
+    "files": [
+      {
+        "kind": "module",
+        "library": null,
+        "name": "EventMeter",
+        "path": "examples/stage61/EventMeter.xdl",
+        "public": true,
+        "sha256": "a1321a3aa37d3cf30ec659e9b33e68b7cc96dc62647338512b63e9e8c436f695"
+      },
+      {
+        "kind": "module",
+        "library": null,
+        "name": "Toggle",
+        "path": "examples/stage61/Toggle.xdl",
+        "public": true,
+        "sha256": "0807411b34184a4b16f3bd6cc2327205980a408c9bcfedad858ddf9ea8bae803"
+      }
+    ],
+    "format": "xdl-sources-v1"
+  },
+  "tools": {
+    "sta": {
+      "sha256": "7b9994f6e26be12db7285c4fdfb0a8e3dbac0a65de328dd1b448005cc9b0edd8",
+      "version": "2.0.17"
+    },
+    "xdl": {
+      "sha256": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+      "version": "xdl 0.6.0"
+    },
+    "yosys": {
+      "sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    },
+    "yosys-abc": {
+      "sha256": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    }
+  }
+}
