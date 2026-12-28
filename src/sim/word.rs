@@ -153,6 +153,8 @@ pub(super) struct State<T> {
     // Explicit events and implicit programs with uninitialized RAM track uninitialized bits.
     pub unknown: Vec<T>,
     pub(super) memories: Vec<Memory<T>>,
+    // Used only during explicit simultaneous register updates.
+    pub(super) event_writes: Vec<(usize, T, T)>,
 }
 
 impl<T: Word> State<T> {
@@ -161,6 +163,7 @@ impl<T: Word> State<T> {
             values: vec![T::zero(); count],
             unknown: Vec::new(),
             memories: Vec::new(),
+            event_writes: Vec::new(),
         }
     }
 

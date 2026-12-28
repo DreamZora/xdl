@@ -419,6 +419,11 @@ impl<'a> Circuit<'a> {
     // Compare the exact values, including the reset pin, without a second bank.
     fn same_inputs(&self, inputs: &Values) -> bool {
         self.inputs.iter().all(|(signal, id)| {
+            // A clock cannot be a data operand. Its current level is
+            // consumed by Clock::advance even on a combinational cache hit.
+            if signal.ty == Type::Clock {
+                return true;
+            }
             let value = &inputs[&signal.name];
             match &self.bank {
                 Bank::U64(state) => value.to_u64() == Some(state.values[*id]),

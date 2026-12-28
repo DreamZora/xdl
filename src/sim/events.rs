@@ -79,6 +79,10 @@ pub struct EventInterpreter<'a> {
     circuit: Circuit<'a>,
     domains: Vec<&'a Domain>,
     clocks: Vec<Clock>,
+    pending: Vec<Clock>,
+    actions: Vec<Action>,
+    // Is the entire value and unknown-bit graph settled for the stored inputs?
+    settled: bool,
     regs: Vec<Register>,
     releases: Vec<(usize, Id)>,
     memory_domains: Vec<Option<usize>>,
@@ -168,6 +172,9 @@ impl<'a> EventInterpreter<'a> {
             observed: false,
             slots,
             clocks: vec![Clock::default(); domains.len()],
+            pending: vec![Clock::default(); domains.len()],
+            actions: vec![Action::Hold; domains.len()],
+            settled: false,
             domains,
         })
     }
@@ -229,14 +236,20 @@ impl<'a> EventInterpreter<'a> {
             }
         }
 
-        let mut clocks = self.clocks.clone();
-        let actions = clocks
-            .iter_mut()
-            .zip(&self.domains)
-            .map(|(clock, domain)| clock.advance(domain, inputs))
-            .collect::<Result<Vec<_>>>()?;
-        circuit.drive(inputs);
-        circuit.settle_tracked();
+        // Advance a tentative history. A failed release or memory control
+        // check must not consume an edge in this or any other domain.
+        for (i, domain) in self.domains.iter().enumerate() {
+            self.pending[i] = self.clocks[i];
+            self.actions[i] = self.pending[i].advance(domain, inputs)?;
+        }
+        let actions = &self.actions;
+        let clocks = &self.pending;
+        // A successful previous event left all combinational results settled,
+        // including read ports and masks. Always recheck the complete inputs.
+        if !std::mem::take(&mut self.settled) || !circuit.same_inputs(inputs) {
+            circuit.drive(inputs);
+            circuit.settle_tracked();
+        }
         let changed = with_bank!(&mut circuit.bank, state => {
             let memory_changed = state.commit_memories(
                 circuit.design, &circuit.program,
@@ -248,7 +261,7 @@ impl<'a> EventInterpreter<'a> {
             )?;
             // A synchronizer sampling the remote release on this same
             // instant must see the old value, including on release edge #2.
-            let mut changed = state.commit_events(&self.regs, &actions) || memory_changed;
+            let mut changed = state.commit_events(&self.regs, actions) || memory_changed;
             for &(domain, slot) in &self.releases {
                 if let Some(remaining) = clocks[domain].release {
                     if clocks[domain].release != self.clocks[domain].release {
@@ -260,11 +273,12 @@ impl<'a> EventInterpreter<'a> {
             }
             changed
         });
-        self.clocks = clocks;
+        std::mem::swap(&mut self.clocks, &mut self.pending);
         self.observed = true;
         if changed {
             circuit.settle_tracked();
         }
+        self.settled = true;
         with_bank!(&circuit.bank, state => {
             for (slot, &(_, id)) in self.slots.iter_mut().zip(&circuit.outputs) {
                 if state.unknown[id].is_zero() {
@@ -282,20 +296,26 @@ impl<T: Word> State<T> {
     // Synchronizers may read other state slots directly. Snapshot every
     // source before updating the first destination, including its mask.
     fn commit_events(&mut self, registers: &[Register], actions: &[Action]) -> bool {
-        let mut writes = Vec::new();
+        let writes = &mut self.event_writes;
         for reg in registers {
             let source = match actions[reg.domain] {
                 Action::Hold => continue,
                 Action::Reset => reg.reset, // synchronizer stages reset to zero
                 Action::Capture => Some(reg.next),
             };
-            let (value, unknown) = source
-                .map(|id| (self.values[id].clone(), self.unknown[id].clone()))
-                .unwrap_or_else(|| (T::zero(), T::zero()));
-            writes.push((reg.slot, value, unknown));
+            // Do not use value equality alone. For example, a zero
+            // register leaving its initial unknown state changes its mask.
+            let slot = reg.slot;
+            if let Some(id) = source {
+                if self.values[id] != self.values[slot] || self.unknown[id] != self.unknown[slot] {
+                    writes.push((slot, self.values[id].clone(), self.unknown[id].clone()));
+                }
+            } else if !self.values[slot].is_zero() || !self.unknown[slot].is_zero() {
+                writes.push((slot, T::zero(), T::zero()));
+            }
         }
         let changed = !writes.is_empty();
-        for (slot, value, unknown) in writes {
+        for (slot, value, unknown) in writes.drain(..) {
             self.values[slot] = value;
             self.unknown[slot] = unknown;
         }
