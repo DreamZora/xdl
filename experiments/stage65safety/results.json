@@ -1,0 +1,503 @@
+{
+  "compiler": "cab4da59f52072c733d63b70cc670df08a5e39f9da3b82b55984eb01bd546ac2",
+  "deadlock": {
+    "cold_zero_bits": 28,
+    "control_edges": 348928,
+    "failure": {
+      "error": "stuck",
+      "state": 825631,
+      "trace": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "gates": 168,
+    "replay": {
+      "accepted": 4,
+      "delivered": 0,
+      "events": 36,
+      "last": 825631,
+      "outputs": {
+        "pending": 0,
+        "queued": 3,
+        "ready": 0,
+        "received": 0,
+        "rx_busy": 1,
+        "sent": 0,
+        "tx_busy": 1
+      },
+      "vectors": "a959954a56881584184ca591bf3d8c17770047c8f31c8e141dfe6ebfb3ecd125"
+    },
+    "sources": {
+      "stage61/Toggle.xdl": "0807411b34184a4b16f3bd6cc2327205980a408c9bcfedad858ddf9ea8bae803",
+      "stage64/EventQueue.xdl": "f5dc5961da913d7b8c5366b7d30a5487a5baf638594f91d3922d78b8e73b2c31",
+      "stage65/RestartFence.xdl": "49ee4796c9ad518d87cabe3d2644116da5eb0ab805698b414a378f27f281645e",
+      "stage65/RestartMeter.xdl": "ba2b3d62037756884cffaa2b6c5a967e59f8599b1be9f804b24cb4003fb3f7a6"
+    },
+    "states": 5452,
+    "verilog": "7d275863250d5568815d695d7dbbbb1dc59edb296eafdeea744db0b0493e39d5",
+    "visits": {
+      "accepted": 1680,
+      "delivered": 512,
+      "outstanding_0": 682,
+      "outstanding_1": 1364,
+      "outstanding_2": 1364,
+      "outstanding_3": 1364,
+      "outstanding_4": 678,
+      "phase_0": 1176,
+      "phase_1": 74,
+      "phase_15": 76,
+      "phase_3": 112,
+      "phase_31": 112,
+      "phase_32": 112,
+      "phase_48": 76,
+      "phase_56": 1176,
+      "phase_60": 112,
+      "phase_62": 74,
+      "phase_63": 1176,
+      "phase_7": 1176
+    }
+  },
+  "ghost": {
+    "cold_zero_bits": 28,
+    "failure": {
+      "error": "queue",
+      "trace": [
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    "gates": 162,
+    "replay": {
+      "accepted": 0,
+      "delivered": 1,
+      "events": 60,
+      "last": 252,
+      "outputs": {
+        "pending": 0,
+        "queued": 0,
+        "ready": 1,
+        "received": 1,
+        "rx_busy": 0,
+        "sent": 0,
+        "tx_busy": 0
+      },
+      "vectors": "8301ff816d83449175529ffec506f985a65dacad1e05394d50819b4ef9e1d3ac"
+    },
+    "sources": {
+      "stage61/Toggle.xdl": "0807411b34184a4b16f3bd6cc2327205980a408c9bcfedad858ddf9ea8bae803",
+      "stage64/EventQueue.xdl": "f5dc5961da913d7b8c5366b7d30a5487a5baf638594f91d3922d78b8e73b2c31",
+      "stage65/RestartFence.xdl": "2a71bb1fc6ae0eac528c4460ac3cf47a558256e2ef2e24f241a50f059ad5caaf",
+      "stage65/RestartMeter.xdl": "53cade1a97d24119c3ffe0292357de9a85b2b54f022d4a1ac4a85215d97b6b5c"
+    },
+    "verilog": "8102fe71aa9a6e439b15d17b4a85947d4146c2e17000a3d99dfa46c33fb35784"
+  },
+  "original": {
+    "bound": {
+      "histogram": {
+        "0": 2,
+        "1": 10,
+        "10": 132,
+        "11": 180,
+        "12": 180,
+        "13": 196,
+        "14": 224,
+        "15": 248,
+        "16": 268,
+        "17": 284,
+        "18": 234,
+        "19": 236,
+        "2": 16,
+        "20": 256,
+        "21": 234,
+        "22": 236,
+        "23": 256,
+        "24": 228,
+        "25": 222,
+        "26": 236,
+        "27": 210,
+        "28": 200,
+        "29": 210,
+        "3": 20,
+        "30": 180,
+        "31": 160,
+        "32": 152,
+        "33": 114,
+        "34": 104,
+        "35": 94,
+        "36": 48,
+        "37": 34,
+        "38": 28,
+        "4": 32,
+        "5": 42,
+        "6": 50,
+        "7": 68,
+        "8": 84,
+        "9": 96
+      },
+      "prefix": [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          8,
+          2
+        ]
+      ],
+      "rounds": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "start": 3218463,
+      "worst": 38
+    },
+    "cold_zero_bits": 28,
+    "control_edges": 371456,
+    "counter_pairs": 64,
+    "delivery_histogram": {
+      "0": 726,
+      "1": 16,
+      "10": 120,
+      "11": 134,
+      "12": 160,
+      "13": 178,
+      "14": 192,
+      "15": 216,
+      "16": 234,
+      "17": 236,
+      "18": 256,
+      "19": 234,
+      "2": 30,
+      "20": 236,
+      "21": 256,
+      "22": 228,
+      "23": 222,
+      "24": 236,
+      "25": 210,
+      "26": 200,
+      "27": 210,
+      "28": 180,
+      "29": 160,
+      "3": 28,
+      "30": 152,
+      "31": 114,
+      "32": 104,
+      "33": 94,
+      "34": 48,
+      "35": 34,
+      "36": 28,
+      "4": 30,
+      "5": 36,
+      "6": 46,
+      "7": 54,
+      "8": 72,
+      "9": 94
+    },
+    "delivery_rounds": 36,
+    "gates": 164,
+    "no_rx": {
+      "replay": {
+        "accepted": 1,
+        "delivered": 0,
+        "events": 21,
+        "last": 4,
+        "outputs": {
+          "pending": 0,
+          "queued": 0,
+          "ready": 1,
+          "received": 0,
+          "rx_busy": 0,
+          "sent": 1,
+          "tx_busy": 0
+        },
+        "vectors": "fc3cd1daf1f65aece42ecab32f7ed125a43f116cee04b92df18f7de367398446"
+      },
+      "steps": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    "no_take": {
+      "replay": {
+        "accepted": 1,
+        "delivered": 0,
+        "events": 21,
+        "last": 28,
+        "outputs": {
+          "pending": 1,
+          "queued": 0,
+          "ready": 1,
+          "received": 0,
+          "rx_busy": 0,
+          "sent": 1,
+          "tx_busy": 0
+        },
+        "vectors": "a33a0157cd8ad1a54a11244701b37825710d7eb1b3af21eb4fe60b6928dbb0a2"
+      },
+      "steps": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "replay": {
+      "accepted": 4,
+      "delivered": 4,
+      "events": 144,
+      "last": 0,
+      "outputs": {
+        "pending": 0,
+        "queued": 0,
+        "ready": 1,
+        "received": 4,
+        "rx_busy": 0,
+        "sent": 4,
+        "tx_busy": 0
+      },
+      "vectors": "5c0adccf3b13135f66724d4cb576c9c50ead095f2f64fb621748aa7fd3784ed9"
+    },
+    "sources": {
+      "stage61/Toggle.xdl": "0807411b34184a4b16f3bd6cc2327205980a408c9bcfedad858ddf9ea8bae803",
+      "stage64/EventQueue.xdl": "f5dc5961da913d7b8c5366b7d30a5487a5baf638594f91d3922d78b8e73b2c31",
+      "stage65/RestartFence.xdl": "2a71bb1fc6ae0eac528c4460ac3cf47a558256e2ef2e24f241a50f059ad5caaf",
+      "stage65/RestartMeter.xdl": "ba2b3d62037756884cffaa2b6c5a967e59f8599b1be9f804b24cb4003fb3f7a6"
+    },
+    "states": 5804,
+    "verilog": "6032042c9c05a6d51bc972bb77894ef945ff7107423f4002f7837521435815d5",
+    "visits": {
+      "accepted": 1680,
+      "delivered": 512,
+      "outstanding_0": 726,
+      "outstanding_1": 1452,
+      "outstanding_2": 1452,
+      "outstanding_3": 1452,
+      "outstanding_4": 722,
+      "phase_0": 1268,
+      "phase_1": 74,
+      "phase_15": 76,
+      "phase_3": 108,
+      "phase_31": 108,
+      "phase_32": 108,
+      "phase_48": 76,
+      "phase_56": 1268,
+      "phase_60": 108,
+      "phase_62": 74,
+      "phase_63": 1268,
+      "phase_7": 1268
+    }
+  },
+  "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+}

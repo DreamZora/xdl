@@ -13,6 +13,10 @@ def flight(state):
     return ((state >> REQUEST) ^ (state >> ACK)) & 1
 
 
+def delivered_all(state):
+    return not (state & 3 or flight(state))
+
+
 def complete(state):
     return not (state & (FENCE | 3)) and (state & LINK) in (0, LINK)
 
@@ -107,19 +111,19 @@ def rounds(drain, s):
             path.append(first)
 
 
-def progress(graph):
+def progress(graph, target=complete):
     parents, drain = graph["parents"], graph["drain"]
     # A nonempty fixed point under a whole fair round disproves recovery.
     for s in sorted(drain, key=lambda s: (s & 3) + flight(s), reverse=True):
-        if not complete(s) and drain[s][BOTH] == s:
+        if not target(s) and drain[s][BOTH] == s:
             return dict(error="stuck", trace=trace(parents, s), state=s)
 
     active, choices = set(), {}
 
     @cache
     def rank(s):
-        if complete(s):
-            require(set(drain[s]) == {s}, "drain not absorbing")
+        if target(s):
+            require(all(map(target, drain[s])), "drain not absorbing")
             return 0
         require(s not in active, "nonterminal fair cycle")
         active.add(s)
@@ -131,7 +135,7 @@ def progress(graph):
     counts = Counter(rank(s) for s in drain)
     start = max(drain, key=rank)
     state, sequence = start, []
-    while not complete(state):
+    while not target(state):
         state, edges = choices[state]
         sequence.append(edges)
     return dict(start=start, prefix=trace(parents, start), rounds=sequence,
