@@ -1,0 +1,175 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index 03330dec..8397e075 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -93,3 +93,27 @@ pub fn compile_with_timing(
+         .map_err(|error| error.in_instance(&design.module, &design.parameters))?;
+     Ok(Compilation { design, timing })
+ }
++
++// Diagnostic clone only. Consecutive boundaries never overlap.
++thread_local! {
++    static STAMPS: std::cell::RefCell<Vec<(String, std::time::Instant)>> =
++        std::cell::RefCell::new(Vec::with_capacity(48));
++}
++
++pub fn phase79(label: &str) {
++    STAMPS.with(|v| {
++        v.borrow_mut()
++            .push((label.into(), std::time::Instant::now()))
++    });
++}
++
++pub fn report79() {
++    STAMPS.with(|v| {
++        let v = v.borrow();
++        let spans: Vec<_> = v
++            .windows(2)
++            .map(|w| (w[1].0.as_str(), w[1].1.duration_since(w[0].1).as_nanos()))
++            .collect();
++        std::fs::write("phases.json", serde_json::to_vec(&spans).unwrap()).unwrap();
++    });
++}
+diff --git a/src/main.rs b/src/main.rs
+index 6a1d6196..d7bd0cdf 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -324,8 +324,13 @@ impl Files {
+         comments: bool,
+         simulation: bool,
+     ) -> Result<Value, String> {
+-        let saved = verify_map::parse(&read_source(map)?)
++        let bytes = read_source(map)?;
++        xdl::phase79("map_read");
++        let saved = verify_map::parse(&bytes)
+             .map_err(|e| format!("{map}: E_STALE_MAP: invalid JSON: {e}"))?;
++        xdl::phase79("parse");
++        drop(bytes);
++        xdl::phase79("input_drop");
+         let direct = saved["format"] == "xdl-netmap-v1";
+         if direct && simulation {
+             return Err("--sim-rtl does not apply to netmap".into());
+@@ -341,14 +346,20 @@ impl Files {
+             build.verify_rtl_map(&saved, comments, simulation)
+         }
+         .map_err(|e| self.diagnostic(e))?;
++        xdl::phase79("current_drop");
+         let mut verified = vec!["map"];
+         for (target, path) in rtl {
+             let expected = build
+                 .rtl(target, comments, simulation)
+                 .map_err(|e| self.diagnostic(e))?;
++            xdl::phase79(&format!("render_{target}"));
+             verify_rtl(target, path, expected.as_bytes())?;
++            drop(expected);
++            xdl::phase79(&format!("file_drop_{target}"));
+             verified.push(target);
+         }
++        drop(saved);
++        xdl::phase79("saved_drop");
+         Ok(json!({"ok":true, "top":build.top, "verified":verified}))
+     }
+
+@@ -398,7 +409,9 @@ impl Files {
+ // the end of the shorter prefix, including a missing final newline.
+ fn verify_rtl(target: &str, path: &str, expected: &[u8]) -> Result<(), String> {
+     let actual = fs::read(path).map_err(|e| format!("{path}: E_IO: {e}"))?;
++    xdl::phase79(&format!("read_{target}"));
+     if actual == expected {
++        xdl::phase79(&format!("check_{target}"));
+         return Ok(());
+     }
+     let offset = actual
+@@ -728,7 +741,9 @@ fn run() -> Result<ExitCode, String> {
+             .map(|(_, file)| file)
+             .filter(|file| file.as_str() != "-"),
+     );
++    xdl::phase79("cli");
+     let (build, members) = files.build(&mut Project::default(), &params, other_inputs)?;
++    xdl::phase79("build");
+     if let Some(map) = verify.remove("map") {
+         let receipt = files.verify(&build, &map, &verify, comments, sim_rtl)?;
+         writeln!(io::stdout().lock(), "{receipt}").map_err(|e| format!("E_IO: {e}"))?;
+@@ -786,11 +801,16 @@ fn deliver<'a>(
+ ) -> Result<ExitCode, String> {
+     let code = match artifact {
+         Value::String(rtl) => rtl,
+-        json => format!(
+-            "{}\n",
+-            serde_json::to_string_pretty(&json).map_err(|e| e.to_string())?
+-        ),
++        json => {
++            let text = format!(
++                "{}\n",
++                serde_json::to_string_pretty(&json).map_err(|e| e.to_string())?
++            );
++            xdl::phase79("encode");
++            text
++        }
+     };
++    xdl::phase79("emit_drop");
+     if let Some(dest) = out {
+         if fs::exists(&dest).map_err(|e| format!("{dest}: {e}"))? {
+             let output_id = file_id(&dest).map_err(|e| format!("{dest}: {e}"))?;
+@@ -811,11 +831,16 @@ fn deliver<'a>(
+             .write_all(code.as_bytes())
+             .map_err(|e| e.to_string())?;
+     }
++    xdl::phase79("write");
+     Ok(ExitCode::SUCCESS)
+ }
+
+ fn main() -> ExitCode {
+-    match run() {
++    xdl::phase79("start");
++    let status = run();
++    xdl::phase79("finish");
++    xdl::report79();
++    match status {
+         Ok(code) => code,
+         Err(message) => {
+             eprintln!("{message}");
+diff --git a/src/rtl/mapping.rs b/src/rtl/mapping.rs
+index 2914f0a1..b0423bb3 100644
+--- a/src/rtl/mapping.rs
++++ b/src/rtl/mapping.rs
+@@ -224,6 +224,7 @@ impl Build {
+             .iter()
+             .map(|key| (key.clone(), self.origins(key)))
+             .collect();
++        crate::phase79("origins");
+         let mut outputs = Map::new();
+         for target in ["sv", "v"] {
+             let mut hash = Sha256::new();
+@@ -249,6 +250,7 @@ impl Build {
+                 target.into(),
+                 json!({"lines":lines,"sha256":hex(hash.finalize())}),
+             );
++            crate::phase79(&format!("map_{target}"));
+         }
+         let sources: BTreeMap<_, _> = self
+             .source_files()
+@@ -279,6 +281,7 @@ impl Build {
+         if !images.is_empty() {
+             map["images"] = json!(images);
+         }
++        crate::phase79("metadata");
+         Ok(map)
+     }
+
+@@ -308,6 +311,7 @@ impl Build {
+                 lines += text.lines().count();
+             }
+             map["outputs"][target] = json!({"lines":lines, "sha256":hex(hash.finalize())});
++            crate::phase79(&format!("map_{target}"));
+         }
+         Ok(map)
+     }
+@@ -324,6 +328,7 @@ impl Build {
+
+     fn compare_map(&self, saved: &Value, current: Value) -> Result<()> {
+         if current == *saved {
++            crate::phase79("compare");
+             return Ok(());
+         }
+         let d = &self.root().design;
