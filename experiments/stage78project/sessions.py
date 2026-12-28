@@ -64,6 +64,13 @@ def exercise(compiler, work):
             require(actual == expected[target], f"CLI and V1 differ for {target}")
         require(visit("warm") == expected and stats["warm"]["plan_reused"], "no reuse")
         visit("root_b", library_roots=[ALT], root=ALT, y=REVERSED)
+        (work/ALT/MEMBER).write_text(ADAPTER)
+        shifted = visit("same_text", library_roots=[ALT], root=ALT)
+        require(shifted["source-graph"] != expected["source-graph"], "stale origin")
+        (work/ALT/MEMBER).write_text(SWAP)
+        # Plausible adjacent names must not enable implicit imports.
+        (work/"scope").symlink_to(f"{LIB}/scope", target_is_directory=True)
+        (work/"flow").symlink_to(PKG, target_is_directory=True)
         visit("no_root", library_roots=[], error="E_IMPORT")
         visit("default", library_roots=None, error="E_IMPORT")
         for i, order in enumerate(([ALT, LIB], [LIB, ALT])):
@@ -72,6 +79,8 @@ def exercise(compiler, work):
                           libraries={"scope.io": f"{LIB}/{INDEX}"}) == expected, "exact priority")
         require(visit("duplicate", library_roots=[LIB, "./"+LIB, ROOT]) == expected, "duplicate")
         visit("no_package", extensions=None, extension_lock=None, emit=["sv"], error="E_IMPORT")
+        (work/"scope").unlink()
+        (work/"flow").unlink()
         visit("override_export", libraries={"flow.logic": f"{LIB}/{INDEX}"}, error="E_EXTENSION")
         visit("add_capture", capture=True, error="E_REQUEST")
         require(visit("clear") == expected, "request changed subsequent selection")
@@ -79,6 +88,12 @@ def exercise(compiler, work):
         visit("virtual", overlays=scratch, library_roots=[ROOT], root=ROOT, y=REVERSED)
         visit("virtual_collision", overlays=scratch, library_roots=[LIB, ROOT], error="E_LIBRARY")
         visit("virtual_removed", library_roots=[ROOT], error="E_IMPORT")
+        link = work/ROOT/INDEX
+        link.parent.mkdir()
+        link.symlink_to("missing.xdl")
+        visit("dangling", library_roots=[LIB, ROOT], error="E_IO")
+        link.unlink()
+        require(visit("link_removed", library_roots=[LIB, ROOT]) == expected, "stale invalid link")
         visit("overlay", overlays={str(work/LIB/MEMBER): SWAP}, y=REVERSED)
         visit("missing_leaf", overlays={str(work/LIB/INDEX): LIBRARY.replace("Adapter.xdl", "Missing.xdl")},
               error="E_IO")
