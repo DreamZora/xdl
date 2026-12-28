@@ -72,7 +72,7 @@
      trace: Option<&'a mut Value>,
 +    previous: Option<Value>,
  }
- 
+
  impl Writer<'_> {
 @@ -109,7 +110,11 @@
          self.declare_wire(sig, at, "", sync);
@@ -90,7 +90,7 @@
 @@ -120,14 +125,25 @@
          self.line(format_args!("  connect {} {rhs}", lhs.text));
      }
- 
+
 -    fn cell(&mut self, at: Span, kind: &str, params: &[(&str, String)], pins: &[(&str, &str)]) {
 +    fn cell(
 +        &mut self,
@@ -121,12 +121,12 @@
          self.line(format_args!("  end"));
 +        line
      }
- 
+
      fn instances(&mut self, design: &Design, nodes: &[Sig]) {
 @@ -210,18 +227,39 @@
      }
  }
- 
+
 -// module() has already created both tables. Borrow the lookup keys so
 -// recording each cell or wire only allocates its own name.
 -fn trace_table<'a>(
@@ -166,7 +166,7 @@
 +                && checks.values().all(|v| v.as_bool() == Some(true))
 +        })
  }
- 
+
  fn site(name: &str, line: usize) -> Value {
 @@ -320,6 +358,7 @@
      path: Option<&str>,

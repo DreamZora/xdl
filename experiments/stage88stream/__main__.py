@@ -16,7 +16,7 @@ from ..stage79a.__main__ import prepare, watch
 from ..stage83edge.__main__ import collect as difference, review
 from ..stage83perf.__main__ import check, run, setup
 from ..stage88map import edges, limits
-from . import HERE, PROGRAMS, SOURCES
+from . import PROGRAMS, SOURCES, patch_hash
 from .ram import check_ram
 
 
@@ -31,7 +31,7 @@ def identity(programs):
     binaries = {key: digest(path) for key, path in programs.items()}
     sources = {key: source(path.parents[2]) for key, path in programs.items()}
     require(binaries == PROGRAMS and sources == SOURCES, "wrong binaries or source")
-    return dict(programs=binaries, sources=sources, patch=digest(HERE / "stream.patch"),
+    return dict(programs=binaries, sources=sources, patch=patch_hash(),
                 rust=subprocess.check_output(["rustc", "-Vv"], text=True))
 
 

@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 from statistics import median
 
-from ..stage74 import digest
 from ..stage74.report import require
 from ..stage79a import PHASES
 from ..stage82delivery import read
@@ -13,12 +12,12 @@ from ..stage83edge.__main__ import review as check_edges
 from ..stage83perf import EXTRA, reference
 from ..stage88map import HERE as PREVIOUS
 from ..stage88map.limits import MODES, ORDERS, TOPS
-from . import HERE, PROGRAMS, SOURCES
+from . import HERE, PROGRAMS, SOURCES, patch_hash
 
 
 def controls(data):
     require(data["programs"] == PROGRAMS and data["sources"] == SOURCES
-            and data["patch"] == digest(HERE / "stream.patch")
+            and data["patch"] == patch_hash()
             and data["rust"].startswith("rustc 1.99.0 "), "build identity")
     require(data["edges"]["programs"] == list(PROGRAMS.values()), "edge binaries")
     check_edges(data["edges"])

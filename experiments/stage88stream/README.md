@@ -37,6 +37,8 @@ taskset -c 2-5 python3 -m experiments.stage88stream --base "$work/base/target/re
 
 [采集程序](__main__.py)复用 [88a 两组边界的输入、采样与实体故障](../stage88map/limits.py)、[83 的控制和独立峰值](../stage83perf/__main__.py)。[带镜像 RAM 子模块](ram.py)分别开启和关闭注释，用生成的 `$mem_v2` 实体核对追踪坐标。每种模式核对 5 份产物、1 次通过和 34 次拒绝。
 
+归档中的补丁摘要按实测时的统一差异格式计算。仓库中省略了空上下文行的空格，[摘要函数](__init__.py)计算前还原该标记。对干净副本应用现有补丁，已逐文件复核与实测 Rust 源码一致。
+
 ## 离线复核
 
 ```sh
