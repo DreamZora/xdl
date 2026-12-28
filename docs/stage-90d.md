@@ -43,3 +43,5 @@ rc=target/p83build/one/dist/kit/xdl
 python3 -m experiments.stage90debug --compiler "$rc" --check
 python3 -m experiments.stage86accept --compiler "$rc" --check
 ```
+
+[开发版两窗和长时复测](stage-90active.md)已经完成。第 101 到 404 轮，无探针服务的私有页增量由历史 2,228 KiB 降至 20 KiB。另一次对照包含常驻编译器，两窗合计私有页增长分别为 0.13%、0.15%。空闲时额外驻留的成本仍在，默认按请求启动。
