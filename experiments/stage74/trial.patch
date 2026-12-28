@@ -1,0 +1,74 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -295,23 +295,31 @@
+         comments: bool,
+         simulation: bool,
+     ) -> Result<Value, String> {
+-        let saved = verify_map::parse(&read_source(map)?)
+-            .map_err(|e| format!("{map}: E_STALE_MAP: invalid JSON: {e}"))?;
+-        let direct = saved["format"] == "xdl-netmap-v1";
+-        if direct && simulation {
+-            return Err("--sim-rtl does not apply to netmap".into());
+-        }
+-        if !direct && (rtl.contains_key("rtlil") || rtl.contains_key("gates")) {
+-            return Err(format!(
+-                "{map}: E_STALE_MAP: direct netlists require --emit netmap"
+-            ));
+-        }
+-        if direct {
+-            build.verify_netmap(&saved, comments)
+-        } else {
+-            build.verify_rtl_map(&saved, comments, simulation)
+-        }
+-        .map_err(|e| self.diagnostic(e))?;
++        let text = read_source(map)?;
++        let direct_file = rtl.contains_key("rtlil") || rtl.contains_key("gates");
++        // Compare the complete current output first. Noncanonical JSON still
++        // uses the original duplicate-key and stale-location diagnostics.
++        let exact = direct_file && !simulation && text.starts_with("{\n  \"definitions\": {")
++            && build.netmap(comments).is_ok_and(|current| verify_map::exact(&text, &current));
++        if !exact {
++            let saved = verify_map::parse(&text)
++                .map_err(|e| format!("{map}: E_STALE_MAP: invalid JSON: {e}"))?;
++            let direct = saved["format"] == "xdl-netmap-v1";
++            if direct && simulation {
++                return Err("--sim-rtl does not apply to netmap".into());
++            }
++            if !direct && (rtl.contains_key("rtlil") || rtl.contains_key("gates")) {
++                return Err(format!(
++                    "{map}: E_STALE_MAP: direct netlists require --emit netmap"
++                ));
++            }
++            if direct {
++                build.verify_netmap(&saved, comments)
++            } else {
++                build.verify_rtl_map(&saved, comments, simulation)
++            }
++            .map_err(|e| self.diagnostic(e))?;
++        }
+         let mut verified = vec!["map"];
+         for (target, path) in rtl {
+             let expected = build
+--- a/src/verify_map.rs
++++ b/src/verify_map.rs
+@@ -47,3 +47,20 @@
+         Ok(Value::Object(object))
+     }
+ }
++
++// Every key in the regenerated tree is unique. Retain the depth guard even
++// for a byte-for-byte match with the canonical output.
++pub fn exact(text: &str, current: &Value) -> bool {
++    fn bounded(value: &Value, depth: usize) -> bool {
++        if depth >= 128 {
++            return false;
++        }
++        match value {
++            Value::Array(a) => a.iter().all(|v| bounded(v, depth + 1)),
++            Value::Object(o) => o.values().all(|v| bounded(v, depth + 1)),
++            _ => true,
++        }
++    }
++    bounded(current, 0) && text.strip_suffix('\n').is_some_and(|body|
++        serde_json::to_vec_pretty(current).is_ok_and(|bytes| body.as_bytes() == bytes))
++}
