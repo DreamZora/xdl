@@ -200,6 +200,12 @@ def inspect(module, meta, graph, clocks, chains, ports):
     for chain in chains:
         _, first, second = chain["cells"]
         require(ends[first+"/Q"] == {second+"/D"}, "E_CHAIN", f"{first}: first stage has extra fanout")
+    loads = Counter(resets.values())
+    for budget in meta["timing"]["io_budgets"]:
+        if budget.get("reset"):
+            pin = budget["port"]
+            require(loads[pin] == budget["register_bits"], "E_RESET",
+                    f"{pin}: expected {budget['register_bits']} logical loads, found {loads[pin]} mapped bits")
     for cell, control in resets.items():
         require(not control or control in starts[cell+"/D"], "E_RESET", f"{cell}: missing {control}")
     return dict(pairs=expected, registers=registers, aliases=aliases, cells=cells, sync_controls=resets)

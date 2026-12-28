@@ -37,13 +37,36 @@ def resolve(meta, graph, spec):
     signals = meta["definitions"][meta["top"]]["signals"]
     expected = {identifier(k) for k, v in signals.items() if v["role"] in ("input", "output")} - clocks.keys()
     reset_names = {name for name in expected if signals[name]["usage"] == "reset"}
-    require(set(resets) == reset_names == set(timing["unconstrained_io"]),
-            "E_BUDGET", f"expected all data and reset budgets: {sorted(expected)}")
-    budgets = list(timing["io_budgets"])
+    # One owner per reset pin. An uncovered data input can never be supplied
+    # by a reset table, even if its synthesized logic looks like a clear.
+    require(set(resets) <= reset_names and set(resets) == set(timing["unconstrained_io"]),
+            "E_BUDGET", f"expected one budget per port, missing in timing: {timing['unconstrained_io']}, "
+            f"scenario resets: {sorted(resets)}")
+    budgets, controls = [], []
+    for row in timing["io_budgets"]:
+        name = row["port"]
+        require(name in expected and row.get("reset", False) is (name in reset_names),
+                "E_BUDGET", f"{name}: budget role does not match the hardware")
+        if name in reset_names:
+            roots = graph.get("definitions", {meta["top"]: graph})[meta["top"]]["domains"]
+            users = [d for d in roots.values() if d["reset"] and d["reset"]["signal"] == name]
+            require(len(users) == 1 and users[0]["clock"] == row["clock"]
+                    and users[0]["reset"]["active_high"] is row.get("active_high")
+                    and row.get("clocked_memories") == 0 and type(row.get("register_bits")) is int
+                    and row["register_bits"] > 0, "E_RESET", name)
+            controls.append(row)
+        else:
+            budgets.append(row)
     for name, row in resets.items():
         require(isinstance(row, dict) and row.keys() == {"clock", "min_ns", "max_ns"}
                 and all(isinstance(value, str) for value in row.values()), "E_BUDGET", name)
-        budgets.append(dict(port=name, direction="input", edge="rising", width=1, **row))
+        controls.append(dict(port=name, direction="input", edge="rising", width=1, **row))
+
+    def declaration(row):
+        source = signals[row["port"]]["source"]
+        return source["line"], source["column"], row["port"]
+
+    budgets.extend(sorted(controls, key=declaration))
     ports = {}
     for io in budgets:
         name = io["port"]
