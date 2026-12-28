@@ -1,0 +1,47 @@
+{
+  "answers": {
+    "Dispatch.xdl": "023a6a911536f239b326fd18c612796eccfb3bfdaeb0e61387591486e15ea175"
+  },
+  "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+  "first_verified_ns": 78973626644,
+  "grading_finished": 1798452138305930466,
+  "grading_started": 1798452137348202706,
+  "result": {
+    "configurations": {
+      "1": {
+        "cells": 7,
+        "first": null,
+        "mismatches": 0,
+        "registers": 3,
+        "samples": 406,
+        "stimulus": "d9e67d08dcc27c1086729e7025852c4c372131e624c7c12635aabe5fd8a2c84f",
+        "timing": {},
+        "trace": "dd96cbbc9ca4cdbd28a9c6926965baae2e944b48e2ff1c6e6ff36f755929e4f3",
+        "wrong": []
+      },
+      "13": {
+        "cells": 31,
+        "first": null,
+        "mismatches": 0,
+        "registers": 15,
+        "samples": 406,
+        "stimulus": "ed7cab4ffc4258293059b7c751a0cf3c1281b39262ab658b2583e0ee7d6bd591",
+        "timing": {},
+        "trace": "3040f0250c1cc8da853224a62d758760fe400f2311ef149e9c00cefb283974a6",
+        "wrong": []
+      },
+      "6": {
+        "cells": 17,
+        "first": null,
+        "mismatches": 0,
+        "registers": 8,
+        "samples": 406,
+        "stimulus": "9950742ce588ce4f4d41c92424e060175d64004fccaf8fc0e7aab7084cdb5144",
+        "timing": {},
+        "trace": "963848289a6afbe6639c6b145114d4c31e61d949f6c8e0fa4a98d892cc886674",
+        "wrong": []
+      }
+    },
+    "passed": true
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "answers": {
+    "Beacon.xdl": "f3c3adaf8bb0a5943d2ec418c42f8e42d8cd08b4887a939f9a6a70bd1093c25c",
+    "day.xdlt": "54eb38028d311a111a17b1178b77f82e7792986819873dd8e1403d4a81602f12",
+    "night.xdlt": "1715b62cc44faccac738a1e6f4769129256aa02b455bfb51a700093f7ecd1f74"
+  },
+  "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+  "first_verified_ns": 53825678177,
+  "grading_finished": 1798452140334320940,
+  "grading_started": 1798452139842181291,
+  "result": {
+    "configurations": {
+      "day": {
+        "cells": 2,
+        "first": null,
+        "mismatches": 0,
+        "registers": 1,
+        "samples": 160,
+        "stimulus": "0b1570c976ca4aed20d4d5203095c296740d1a231d8f62ecee08d53aea764881",
+        "timing": {
+          "alarm": [
+            "-50",
+            "160"
+          ],
+          "pulse": [
+            "120",
+            "340"
+          ],
+          "trip_clear": [
+            "135",
+            "415"
+          ]
+        },
+        "trace": "cd2750fe291357594ae49a0468284b0518136b1514d52d5d5c69afd65bc056ae",
+        "wrong": []
+      },
+      "night": {
+        "cells": 2,
+        "first": null,
+        "mismatches": 0,
+        "registers": 1,
+        "samples": 160,
+        "stimulus": "0b1570c976ca4aed20d4d5203095c296740d1a231d8f62ecee08d53aea764881",
+        "timing": {
+          "alarm": [
+            "-85",
+            "160"
+          ],
+          "pulse": [
+            "120",
+            "340"
+          ],
+          "trip_clear": [
+            "215",
+            "625"
+          ]
+        },
+        "trace": "cd2750fe291357594ae49a0468284b0518136b1514d52d5d5c69afd65bc056ae",
+        "wrong": []
+      }
+    },
+    "passed": true
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "answers": {
+    "Midpoint.xdl": "df43192225982cd10b98fe9fc2788072845a65377a033449250b72836d5fd064"
+  },
+  "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+  "first_verified_ns": 68834473811,
+  "grading_finished": 1798452139831310934,
+  "grading_started": 1798452138328608903,
+  "result": {
+    "configurations": {
+      "1": {
+        "cells": 1,
+        "first": null,
+        "mismatches": 0,
+        "registers": 0,
+        "samples": 4,
+        "stimulus": "d8a5ac634b70aee60640483fccfdb484fa577089036320406b7f73f42f58c0dd",
+        "timing": {},
+        "trace": "72cb62f1092ef282190851e9014a7d0d534b156ecfc8f456aa15d73fc6a27e12",
+        "wrong": []
+      },
+      "13": {
+        "cells": 143,
+        "first": null,
+        "mismatches": 0,
+        "registers": 0,
+        "samples": 136,
+        "stimulus": "69411dbd6ae0f3fb695146fa81b16394d015619bcad3e9322fd6a3e90e6f5db8",
+        "timing": {},
+        "trace": "e670955d1ccde3876e69a384e500d183f401de76b09015b24a0727946942dd22",
+        "wrong": []
+      },
+      "3": {
+        "cells": 19,
+        "first": null,
+        "mismatches": 0,
+        "registers": 0,
+        "samples": 64,
+        "stimulus": "9ec5eb5567b625183f71c7d3598c129d74fbd390d2a4ffd2d67c1295c596fa84",
+        "timing": {},
+        "trace": "22a7bfe8cbda6e84a88d6b5d2230c88cdd658fe59d184f1499c320c12f6cff5b",
+        "wrong": []
+      },
+      "5": {
+        "cells": 41,
+        "first": null,
+        "mismatches": 0,
+        "registers": 0,
+        "samples": 1024,
+        "stimulus": "baef68af399e73b95cc122e2f9fb3e8dd67c7fdd3f4dda7a48366b40bb24063c",
+        "timing": {},
+        "trace": "fc69197ed73ee4aa2d0e82cd6a4ce9fc5dc73fad2e29d06981f25f6161c8a6f9",
+        "wrong": []
+      }
+    },
+    "passed": true
+  }
+}
