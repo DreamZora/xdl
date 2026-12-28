@@ -1,0 +1,927 @@
+{
+  "bench": "d67c40e5cdfe3def99039c878b273c02d65666c8edc7250baa15104fe3252a39",
+  "cases": [
+    {
+      "events": 1288,
+      "expected": "18366ef4302a4a10af53a74650d322a2faadbdaaa83c4dbfe17b679b442a1b4c",
+      "faults": {},
+      "files": {
+        "Filter.xdl": "ee724a05929129664597573e29d291d6bc1a7f125f435677ccd378c2094509ac"
+      },
+      "form": "explicit",
+      "hardware": {
+        "gates": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "ac951fda4220b14e45836b60c585a09fa9f15f69baeb6e1e73b526280885c455",
+          "flops": 2,
+          "gates": 2
+        },
+        "rtlil": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "3f5a07f1de902942b89a48759586d83493a777682aa11b0a6cf500ccc63b6590",
+          "flops": 2,
+          "gates": 2
+        },
+        "sv": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "6297ec72e85ede0bba7045dc4e2741cac4fea3c9a0c401aff850acf257a774de",
+          "flops": 2,
+          "gates": 2
+        },
+        "v": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "fdf80081ce5f6067aeb83a039cba115ac5aba994c5ccdc892dda7e7d92ea03c0",
+          "flops": 2,
+          "gates": 2
+        }
+      },
+      "ir": {
+        "bits": 5,
+        "declarations": 5,
+        "definitions": 1,
+        "instances": 0
+      },
+      "n": 2,
+      "pins": "01644bcff6a8a8e2c70ab465039d01f2e41d1cee20f2d06767b5f497a40667b6",
+      "unknown": 5
+    },
+    {
+      "events": 1288,
+      "expected": "18366ef4302a4a10af53a74650d322a2faadbdaaa83c4dbfe17b679b442a1b4c",
+      "faults": {},
+      "files": {
+        "Filter.xdl": "6c0ebb0a849284d770d52053d055d23d26e78b4611a26016d5f17667377ac232"
+      },
+      "form": "packed",
+      "hardware": {
+        "gates": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "2085f21640bd87a2ce8d2d8cf7473fcccf7bc4d9e5094c4e139e5e4f90cbf97f",
+          "flops": 2,
+          "gates": 2
+        },
+        "rtlil": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "3dab3523efa30e6b836ef917fef0ba6c5891e16724987e005e1ab9c7e306de62",
+          "flops": 2,
+          "gates": 2
+        },
+        "sv": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "b43bf0f8b128ea7f4bb1e15c500522efd81df856eb0dd217d731f2115a97e71a",
+          "flops": 2,
+          "gates": 2
+        },
+        "v": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "67136c60e4797cf327e89198634bb81042bfc2f9b5557e1020afb1de4bf3c76d",
+          "flops": 2,
+          "gates": 2
+        }
+      },
+      "ir": {
+        "bits": 2,
+        "declarations": 2,
+        "definitions": 1,
+        "instances": 0
+      },
+      "n": 2,
+      "pins": "01644bcff6a8a8e2c70ab465039d01f2e41d1cee20f2d06767b5f497a40667b6",
+      "unknown": 5
+    },
+    {
+      "events": 1288,
+      "expected": "18366ef4302a4a10af53a74650d322a2faadbdaaa83c4dbfe17b679b442a1b4c",
+      "faults": {},
+      "files": {
+        "Filter.xdl": "2cd7c251b1fa81cc68b5e266e2039104c6d299ec80bceef0420444ddf2d39c78",
+        "Tap.xdl": "888e82932326e8766502a79f9ae79a8858697ede4c2944fae5433af6c030965f"
+      },
+      "form": "generated",
+      "hardware": {
+        "gates": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "5097d26715ba93ee0d420aab52c711c9872d6188cb7c9054ff630971c5c270a6",
+          "flops": 2,
+          "gates": 2
+        },
+        "rtlil": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "62c205009d07cbf7da19a604e3ce583bc7479f9c1e6d49adf2acf4bca0013158",
+          "flops": 2,
+          "gates": 2
+        },
+        "sv": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "5b7dbfd1f227dc1a5c02d09471abe487335373023db670cb166441678112d63b",
+          "flops": 2,
+          "gates": 2
+        },
+        "v": {
+          "after": 1288,
+          "before": 1288,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_SDFFE_NN0P_": 2,
+            "$_XOR_": 1
+          },
+          "export": "862699a91c72e5d473b63826b6b54764065571ff7c55dad37d16dda45c9eb396",
+          "flops": 2,
+          "gates": 2
+        }
+      },
+      "ir": {
+        "bits": 2,
+        "declarations": 2,
+        "definitions": 2,
+        "instances": 1
+      },
+      "n": 2,
+      "pins": "01644bcff6a8a8e2c70ab465039d01f2e41d1cee20f2d06767b5f497a40667b6",
+      "unknown": 5
+    },
+    {
+      "events": 4104,
+      "expected": "37cea2814f0303cfdb1f35b85ca5995f8629e88a08e628fdf603612cf569a351",
+      "faults": {},
+      "files": {
+        "Filter.xdl": "ee724a05929129664597573e29d291d6bc1a7f125f435677ccd378c2094509ac"
+      },
+      "form": "explicit",
+      "hardware": {
+        "gates": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "963d9b7cdb5a95f14fcfbd3366fa65db925d9ae48462d5141cb1a2bc9f0f8e54",
+          "flops": 3,
+          "gates": 4
+        },
+        "rtlil": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "4e8645c8ad0954be023ee692b0da070cd2af142939ab3158332d25cf1f7c2808",
+          "flops": 3,
+          "gates": 4
+        },
+        "sv": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "db0e33b88c5a18240592a95563a0d1ddd6bd08e5c136df7a0b9719d555988083",
+          "flops": 3,
+          "gates": 4
+        },
+        "v": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "6db8c107b894ad8f5a0736f92ce8cc25a5ad793fb3af357658b33a6f74de3e97",
+          "flops": 3,
+          "gates": 4
+        }
+      },
+      "ir": {
+        "bits": 5,
+        "declarations": 5,
+        "definitions": 1,
+        "instances": 0
+      },
+      "n": 3,
+      "pins": "4f20f021e46029007e944bc15944176ae45ad9a31f0a68504aba3f23c71026c3",
+      "unknown": 5
+    },
+    {
+      "events": 4104,
+      "expected": "37cea2814f0303cfdb1f35b85ca5995f8629e88a08e628fdf603612cf569a351",
+      "faults": {},
+      "files": {
+        "Filter.xdl": "6c0ebb0a849284d770d52053d055d23d26e78b4611a26016d5f17667377ac232"
+      },
+      "form": "packed",
+      "hardware": {
+        "gates": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "c73d3c41e9e650988aaf056e69b6f32adb5ae44d05867e1966919f8faa5c7fc1",
+          "flops": 3,
+          "gates": 4
+        },
+        "rtlil": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "617d1e7ac1f0624b3be1399bd5f96cf5e72e2860def2154d020146816b5f5b56",
+          "flops": 3,
+          "gates": 4
+        },
+        "sv": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "d4cacdb8ad24f558fe82dac3a79a97dda777139611c0d1086eb0cfbad7e3d616",
+          "flops": 3,
+          "gates": 4
+        },
+        "v": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "9f6f21c51823084b7cfc6973d39136c40809d637f7b669cdc670ac1cb61415d6",
+          "flops": 3,
+          "gates": 4
+        }
+      },
+      "ir": {
+        "bits": 3,
+        "declarations": 2,
+        "definitions": 1,
+        "instances": 0
+      },
+      "n": 3,
+      "pins": "4f20f021e46029007e944bc15944176ae45ad9a31f0a68504aba3f23c71026c3",
+      "unknown": 5
+    },
+    {
+      "events": 4104,
+      "expected": "37cea2814f0303cfdb1f35b85ca5995f8629e88a08e628fdf603612cf569a351",
+      "faults": {},
+      "files": {
+        "Filter.xdl": "2cd7c251b1fa81cc68b5e266e2039104c6d299ec80bceef0420444ddf2d39c78",
+        "Tap.xdl": "888e82932326e8766502a79f9ae79a8858697ede4c2944fae5433af6c030965f"
+      },
+      "form": "generated",
+      "hardware": {
+        "gates": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "1deee8bee9a5475a303081c6cbc2250707dd0720a6478df59b97d98f4bbe7640",
+          "flops": 3,
+          "gates": 4
+        },
+        "rtlil": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "473d7a968c072587f66325c5062c74144d8619a8dca24dff8f0bb900ce1db406",
+          "flops": 3,
+          "gates": 4
+        },
+        "sv": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "57bc803a797e4ecd74ee04bb4982b19edd8184ac4de706e47d18cda7e2b1cf92",
+          "flops": 3,
+          "gates": 4
+        },
+        "v": {
+          "after": 4104,
+          "before": 4104,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 1,
+            "$_SDFFE_NN0P_": 3,
+            "$_XOR_": 2
+          },
+          "export": "962c648c74639f582fbe15e65d17dd873cced8b4535a659428e7cef10a607355",
+          "flops": 3,
+          "gates": 4
+        }
+      },
+      "ir": {
+        "bits": 3,
+        "declarations": 3,
+        "definitions": 2,
+        "instances": 2
+      },
+      "n": 3,
+      "pins": "4f20f021e46029007e944bc15944176ae45ad9a31f0a68504aba3f23c71026c3",
+      "unknown": 5
+    },
+    {
+      "events": 11272,
+      "expected": "64b1b214fc232fd05e895d596a7cd0c56172ba6ff0d7821af3e0e5fe370b6146",
+      "faults": {},
+      "files": {
+        "Filter.xdl": "ee724a05929129664597573e29d291d6bc1a7f125f435677ccd378c2094509ac"
+      },
+      "form": "explicit",
+      "hardware": {
+        "gates": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "3ad8adac5178ce286765b9658eb8a0572461e981050f9d1f7cbabdfcc1f6cdaa",
+          "flops": 4,
+          "gates": 6
+        },
+        "rtlil": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "f164c17b4ab26c9162ab5dffd2e2a36e40ec2d4e683b517b522c08aebce495a9",
+          "flops": 4,
+          "gates": 6
+        },
+        "sv": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "b9ab978bbd61e4e164fa64df5be80496bef51358934fe2d181427012d0df00d4",
+          "flops": 4,
+          "gates": 6
+        },
+        "v": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "6b36dfc57f3d9c54d13b6db2ded142b961f9e2f021616463a5a0d5a9e53eafe3",
+          "flops": 4,
+          "gates": 6
+        }
+      },
+      "ir": {
+        "bits": 5,
+        "declarations": 5,
+        "definitions": 1,
+        "instances": 0
+      },
+      "n": 4,
+      "pins": "114d01f5dbc9bdaec95ceb971b4c121f75c8776cedd4a9fd4263460d35dba7dd",
+      "unknown": 5
+    },
+    {
+      "events": 11272,
+      "expected": "64b1b214fc232fd05e895d596a7cd0c56172ba6ff0d7821af3e0e5fe370b6146",
+      "faults": {},
+      "files": {
+        "Filter.xdl": "6c0ebb0a849284d770d52053d055d23d26e78b4611a26016d5f17667377ac232"
+      },
+      "form": "packed",
+      "hardware": {
+        "gates": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "671e8c8cd2d61e36fb732c2d1203357401097738415871aa5f6487523b64fa45",
+          "flops": 4,
+          "gates": 6
+        },
+        "rtlil": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "1597f6c02665413b6a02951819b7e0527b6c6eda0148a4e705f0d3436a2fee3b",
+          "flops": 4,
+          "gates": 6
+        },
+        "sv": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "ed125fb8b4ed374ff573552ba56596869072cb3a534278752d389b41f8252f78",
+          "flops": 4,
+          "gates": 6
+        },
+        "v": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "7d5676a42a098de95e411304b371b87e0270a6125aac183e28b5b99072c090d7",
+          "flops": 4,
+          "gates": 6
+        }
+      },
+      "ir": {
+        "bits": 4,
+        "declarations": 2,
+        "definitions": 1,
+        "instances": 0
+      },
+      "n": 4,
+      "pins": "114d01f5dbc9bdaec95ceb971b4c121f75c8776cedd4a9fd4263460d35dba7dd",
+      "unknown": 5
+    },
+    {
+      "events": 11272,
+      "expected": "64b1b214fc232fd05e895d596a7cd0c56172ba6ff0d7821af3e0e5fe370b6146",
+      "faults": {},
+      "files": {
+        "Filter.xdl": "2cd7c251b1fa81cc68b5e266e2039104c6d299ec80bceef0420444ddf2d39c78",
+        "Tap.xdl": "888e82932326e8766502a79f9ae79a8858697ede4c2944fae5433af6c030965f"
+      },
+      "form": "generated",
+      "hardware": {
+        "gates": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "e1aa101cd4eb1471df6c52944e892071690d499eba5dc776fece5a625e64a673",
+          "flops": 4,
+          "gates": 6
+        },
+        "rtlil": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "63dd19283c42308b534e1506d9dd36cf1bc609ba607b658827b6d852702eddaf",
+          "flops": 4,
+          "gates": 6
+        },
+        "sv": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "ad7bba52a23aea1b3de688ab8732e5c1c8ef39f70203edec9acc67ec4ca84d07",
+          "flops": 4,
+          "gates": 6
+        },
+        "v": {
+          "after": 11272,
+          "before": 11272,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 2,
+            "$_SDFFE_NN0P_": 4,
+            "$_XOR_": 3
+          },
+          "export": "7d52d304b2e1313aacc4aa06bbe2e2bdd30d5acb31abdf190c6cb2e208dfd788",
+          "flops": 4,
+          "gates": 6
+        }
+      },
+      "ir": {
+        "bits": 4,
+        "declarations": 4,
+        "definitions": 2,
+        "instances": 3
+      },
+      "n": 4,
+      "pins": "114d01f5dbc9bdaec95ceb971b4c121f75c8776cedd4a9fd4263460d35dba7dd",
+      "unknown": 5
+    },
+    {
+      "events": 28680,
+      "expected": "b105f91a84a69579c4f8e9495bc0e0480382361e7c92a07b9827b5f9975c36c3",
+      "faults": {
+        "history": {
+          "first": 118,
+          "mismatches": 3348,
+          "rtl": "f86112b9b6e6eb47f1511cb3e9dad91ee171b44daeb355c65bb9754759b52e8b"
+        },
+        "inverted_reset": {
+          "first": 2,
+          "mismatches": 10739,
+          "rtl": "e086dcffd0e323bdc53ba8068973179a2c855d07f194903877e9916e9b0a03a1"
+        },
+        "rising": {
+          "first": 4,
+          "mismatches": 10737,
+          "rtl": "9cd69caa81c61a7a34be8199ef196565d71feea6380819c4873cba34a9e6290d"
+        },
+        "unstalled_vote": {
+          "first": 14046,
+          "mismatches": 48,
+          "rtl": "0c711a99c7cda51b7880e1a13192ba7b38bce358efa77eafd6d5112fcaf6d5ca"
+        }
+      },
+      "files": {
+        "Filter.xdl": "ee724a05929129664597573e29d291d6bc1a7f125f435677ccd378c2094509ac"
+      },
+      "form": "explicit",
+      "hardware": {
+        "gates": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "ee4f8c451fd06fe6cc5a44e6534b0c156cec0ab44667de7267c9329a051cbc22",
+          "flops": 5,
+          "gates": 8
+        },
+        "rtlil": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "bfe462ac30c1ec1131c5c4f0fffcaccf8ea1dbb6618aaa7316ea8e235806e9ef",
+          "flops": 5,
+          "gates": 8
+        },
+        "sv": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "4741097245fb3367caccd679bc22f61a65da568c97d9db4d3876311fbe98af93",
+          "flops": 5,
+          "gates": 8
+        },
+        "v": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "f9a21e086ae24b3c364deddd744a63cf23b6a3e1d6a23208201a9784edaaa8b8",
+          "flops": 5,
+          "gates": 8
+        }
+      },
+      "ir": {
+        "bits": 5,
+        "declarations": 5,
+        "definitions": 1,
+        "instances": 0
+      },
+      "n": 5,
+      "pins": "60e163c650e0dfb8ae950a3cbdf0c78d16f21f3d54d34c1c9c24190fedb0489e",
+      "unknown": 5
+    },
+    {
+      "events": 28680,
+      "expected": "b105f91a84a69579c4f8e9495bc0e0480382361e7c92a07b9827b5f9975c36c3",
+      "faults": {
+        "history": {
+          "first": 902,
+          "mismatches": 10735,
+          "rtl": "7feb8ae82a3140f898f1520fdd5f489a724a69aba8050582628d31e686000b7b"
+        },
+        "inverted_reset": {
+          "first": 2,
+          "mismatches": 10739,
+          "rtl": "3b22a9f5965af570ba4869783871f11a277ebb95229df3cffae6a9ea25ea9aaf"
+        },
+        "rising": {
+          "first": 4,
+          "mismatches": 10737,
+          "rtl": "4ce7aec0dc121c8cafb45183b8e7dc95fc5902b8617256bd73a80061ef711691"
+        },
+        "unstalled_vote": {
+          "first": 14046,
+          "mismatches": 48,
+          "rtl": "39c62f5ba9a208cda9b195ac1a782c0e7aaf7cba5baa68e35474e9d276f2ceb9"
+        }
+      },
+      "files": {
+        "Filter.xdl": "6c0ebb0a849284d770d52053d055d23d26e78b4611a26016d5f17667377ac232"
+      },
+      "form": "packed",
+      "hardware": {
+        "gates": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "48d3188b577e63a6f93980c4eb2a24b8ba19eaf888caaca6cc2254913913d6af",
+          "flops": 5,
+          "gates": 8
+        },
+        "rtlil": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "edce145ad1abffccb90505f1cb859be39fc63fdd1ba4685426949aea0d07f5ca",
+          "flops": 5,
+          "gates": 8
+        },
+        "sv": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "6925579d8f4d31c7d4f055b5852ffe61f0ee34430f5466c488ce9ea12591b015",
+          "flops": 5,
+          "gates": 8
+        },
+        "v": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "11d3a4190da64f1efcd2d706bec71b350667af0ccfbaae713f860520a7c206c8",
+          "flops": 5,
+          "gates": 8
+        }
+      },
+      "ir": {
+        "bits": 5,
+        "declarations": 2,
+        "definitions": 1,
+        "instances": 0
+      },
+      "n": 5,
+      "pins": "60e163c650e0dfb8ae950a3cbdf0c78d16f21f3d54d34c1c9c24190fedb0489e",
+      "unknown": 5
+    },
+    {
+      "events": 28680,
+      "expected": "b105f91a84a69579c4f8e9495bc0e0480382361e7c92a07b9827b5f9975c36c3",
+      "faults": {
+        "history": {
+          "first": 110,
+          "mismatches": 7756,
+          "rtl": "2bffdc359f27736c54ef9f95049dc283d13b88b062f4b44868de65e5c1b5f68b"
+        },
+        "inverted_reset": {
+          "first": 2,
+          "mismatches": 10739,
+          "rtl": "cc83e4d0e9ef8f6ca5f6c47772dbefee7a419f2711c68b253318ffeec858edd8"
+        },
+        "rising": {
+          "first": 4,
+          "mismatches": 10737,
+          "rtl": "0930f34cb10074dd1e6c6153a88448670ed8795b5371288efcdee04f6271cafc"
+        },
+        "unstalled_vote": {
+          "first": 14046,
+          "mismatches": 48,
+          "rtl": "eccff63eeeb992853e200d57485c80d06b10420d480242594920f9fac2d09ef7"
+        }
+      },
+      "files": {
+        "Filter.xdl": "2cd7c251b1fa81cc68b5e266e2039104c6d299ec80bceef0420444ddf2d39c78",
+        "Tap.xdl": "888e82932326e8766502a79f9ae79a8858697ede4c2944fae5433af6c030965f"
+      },
+      "form": "generated",
+      "hardware": {
+        "gates": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "d8007938ca1b565bb32f09a11009a0f93f6da052b3b31c1b3778be428953834c",
+          "flops": 5,
+          "gates": 8
+        },
+        "rtlil": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "385a538b207e1068415f1a8745e76b86ef9b7d808d3e6be3e72058c6645844f2",
+          "flops": 5,
+          "gates": 8
+        },
+        "sv": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "94fc425f0482e9c54f177602796a223f31af5ddc7bb0d21be366abe23e552f46",
+          "flops": 5,
+          "gates": 8
+        },
+        "v": {
+          "after": 28680,
+          "before": 28680,
+          "cells": {
+            "$_ANDNOT_": 1,
+            "$_OR_": 3,
+            "$_SDFFE_NN0P_": 5,
+            "$_XOR_": 4
+          },
+          "export": "1d303f80e2fd897a624657831e8cd2f24a2e3e95679c470a7d1c45bec62fe476",
+          "flops": 5,
+          "gates": 8
+        }
+      },
+      "ir": {
+        "bits": 5,
+        "declarations": 5,
+        "definitions": 2,
+        "instances": 4
+      },
+      "n": 5,
+      "pins": "60e163c650e0dfb8ae950a3cbdf0c78d16f21f3d54d34c1c9c24190fedb0489e",
+      "unknown": 5
+    }
+  ],
+  "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
