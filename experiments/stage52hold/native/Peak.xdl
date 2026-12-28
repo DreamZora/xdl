@@ -1,0 +1,35 @@
+module Peak[N: pos = 3, W: pos = 5](
+    in clk: clock, in rst: reset, in flush: bit,
+    sink src: Samples, source dst: Response
+) where N <= 7 {
+    struct Reading { alarm: bit, tag: uint[3], value: uint[W] }
+    interface Samples { out valid: bit, out values: uint[N * W], out limit: uint[W], out tag: uint[3], in ready: bit }
+    interface Response { out valid: bit, out report: uint[W + 4], out bypass: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg result: uint[W + 4] = 0
+        reg quiet: bit = 0
+        for i in N {
+            let data[i] = slice(src.values, (i + 1) * W - 1, i * W)
+            if i == 0 {
+                let peak[i] = data[i]
+            } else {
+                inst m[i] = PairMax[W = W](lhs = peak[i - 1], rhs = data[i])
+                let peak[i] = m[i].high_value
+            }
+        }
+        let top = peak[N - 1]
+        let alarm = top > src.limit
+        let sample: Reading = Reading(alarm = alarm, tag = src.tag, value = top)
+        let space = !full | dst.ready
+        let put = src.valid & space & !flush
+
+        next full = flush ? 0 : space ? src.valid : full
+        next result = put ? pack(sample) : result
+        next quiet = put ? !sample.alarm : quiet
+        drive src.ready = space & !flush
+        drive dst.valid = full & !flush
+        drive dst.report = full & !flush ? result : 0
+        drive dst.bypass = full & !flush & quiet
+    }
+}

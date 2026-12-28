@@ -1,0 +1,4 @@
+module PairMax[W: pos = 5](in lhs: uint[W], in rhs: uint[W], out high_value: uint[W]) {
+    fn maximum(x: uint[W], y: uint[W]) -> uint[W] { return y > x ? y : x }
+    drive high_value = maximum(lhs, rhs)
+}

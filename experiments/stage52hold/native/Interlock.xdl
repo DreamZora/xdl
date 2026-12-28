@@ -1,0 +1,30 @@
+module Interlock[W: pos = 5](
+    in clk: clock, in rst: reset, sink cmd: Command,
+    in inhibit: uint[W], in trip: uint[W],
+    out lines: uint[W * 2], out running: bit, out state_code: uint[2]
+) {
+    struct Rails { pos_lines: uint[W], neg_lines: uint[W] }
+    enum Phase { Idle, Positive, Negative }
+    interface Command { out valid: bit, out negative: bit, out mask: uint[W], in ready: bit }
+    fn remove(x: uint[W], banned: uint[W]) -> uint[W] { return x ^ (banned & x) }
+    sync rising(clk) reset high(rst) {
+        reg phase: Phase = Phase.Idle
+        reg active: uint[W] = 0
+        let positive = phase == Phase.Positive
+        let negative = phase == Phase.Negative
+        let oppose = cmd.negative ? positive : negative
+        let blank = cmd.valid & oppose
+        let allow = cmd.valid & !blank
+        let enabled = remove(remove(cmd.mask, inhibit), trip)
+        let p = positive ? active : 0
+        let n = negative ? active : 0
+        let rails: Rails = Rails(pos_lines = p, neg_lines = n)
+
+        next phase = !allow ? Phase.Idle : cmd.negative ? Phase.Negative : Phase.Positive
+        next active = allow ? enabled : 0
+        drive cmd.ready = !blank
+        drive lines = pack(rails)
+        drive running = active != 0
+        drive state_code = pack(phase)
+    }
+}
