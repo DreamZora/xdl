@@ -118,3 +118,11 @@ def reference(rows):
         states.append(state)
         last = pin
     return states, dict(counts)
+
+
+def edge_only():
+    """A single active domain, two held edges, one write, one reset-edge attempt."""
+    base = schedule()[0][1]
+    events = [(1, 0), (1, 1), (0, 1), (1, 1), (0, 1), (1, 1), (0, 1), (1, 1), (0, 0)]
+    return [("reset_edge", base | dict(nclk=clk, rst_n=reset, ndata=0x19e if reset else 0))
+            for clk, reset in events]
