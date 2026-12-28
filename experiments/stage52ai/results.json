@@ -1,0 +1,1995 @@
+{
+  "answers": {
+    "a-native": {
+      "first": {
+        "added": 7,
+        "answer": "1e3057e0cf4bb4373efea56841ed631be04c421f61ca60eb39d52b6356b63dd2",
+        "baseline": {
+          "diagnostic": "Decode.xdl:2:35: E_SYNTAX: expected out, got sink (end column 39)",
+          "exit": 1
+        },
+        "cases": {
+          "1": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 18 phase=after signal=dst_data expected=15 actual=7 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":11,\"src_heads\":2,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 1} (end column 32)",
+                "phase": "after",
+                "sample": 18,
+                "vectors": "ae0d7bee34159dd42dcbae7f603e5dd3230df5a521d25388c6f10b1d542f6e78"
+              },
+              "seed": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=0 actual=15 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 1} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "689a4c192886da85673b186edec18cbe49f81dc33dde9a6dc600fc88e863810e"
+              },
+              "stall": {
+                "error": "Decode.xdl:24:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":7,\"src_heads\":1,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 1} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "6456e12819261e0e92efa97c6cd930a7956ab6912ccb81923cb2221417425811"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 6169,
+                "combinational": 15,
+                "ff": 5,
+                "mapped": "8c6b55c7ff2e4fa7218c3931712cabfc502a1e34e592390d830ac2df51c1abb7",
+                "source": "fe1f266044a71feeb6e2acc1649d6074fdc848e581b4968b06bed2e4e6ff80fd",
+                "trace": "4738446908d954c1a00c46aea787c4372a61f9daffeac27f2cbcb769d2c14668"
+              },
+              "rtlil": {
+                "bytes": 5283,
+                "combinational": 15,
+                "ff": 5,
+                "mapped": "2cdddb3c226a4b74e29d7236fc7ede3943d0a2aaf49b8db341d4b6673ef1c1cf",
+                "source": "a9abe29a39d8ebee952f6c365250bc87b83983bbe231d74f48739642428e148c",
+                "trace": "4738446908d954c1a00c46aea787c4372a61f9daffeac27f2cbcb769d2c14668"
+              },
+              "sv": {
+                "bytes": 1441,
+                "combinational": 15,
+                "ff": 5,
+                "mapped": "aa1f44468da1aa4bdb8a7adad02eae15753657cf7f4ff5922fc6cd5b569ed566",
+                "source": "1019d95f0a7c1c9f60e57adc58ead94877e64b2e9b767e56578750ca50cb51e6",
+                "trace": "4738446908d954c1a00c46aea787c4372a61f9daffeac27f2cbcb769d2c14668"
+              },
+              "v": {
+                "bytes": 2090,
+                "combinational": 15,
+                "ff": 5,
+                "mapped": "dfc2fbcaa0c933bf3222894504ffcf4124d7606d99da37e17a019f1fb0d26556",
+                "source": "fc39e54f716626568f7d1df8578e232b8c0675bbcead3576342a048e25ffb6f6",
+                "trace": "4738446908d954c1a00c46aea787c4372a61f9daffeac27f2cbcb769d2c14668"
+              }
+            },
+            "passed": true,
+            "state": 5,
+            "top_nodes": 69,
+            "trace": "f5f4c47ae29dbf65dab9df6bca4e33f21da32542d98482f9a897c8b945a451aa",
+            "vectors": "a5d52ad597a93848be224acae9231989822992fe93c9d960e3e7716ce48e66dc"
+          },
+          "17": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 14 phase=after signal=dst_data expected=248876728001414904854 actual=202831925411178953750 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":248877309292625341932,\"src_heads\":0,\"src_seed\":4602,\"src_valid\":1} in Decode {\"W\": 17} (end column 32)",
+                "phase": "after",
+                "sample": 14,
+                "vectors": "68e88f492f1aac22bc4bc075a68d9b6750c0bf58bbba377aff1895714fa6fa17"
+              },
+              "seed": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=295145653362359140350 actual=2251816993685505 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 17} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "dccb56d97a67842a68a54e5a70bc062d9f6279cb4ffb1d9e661431c2d2a55cfb"
+              },
+              "stall": {
+                "error": "Decode.xdl:24:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":287317800759478012925,\"src_heads\":1,\"src_seed\":120038,\"src_valid\":1} in Decode {\"W\": 17} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "de7712cf310f89d277edda5558a337292344efe7cf71cf936a637caf2b96c5fa"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 55969,
+                "combinational": 207,
+                "ff": 69,
+                "mapped": "1656e82f6e99bf8f3719a422422508d4684b4a6e8c43076f3c946f524928971c",
+                "source": "f0c6de11f5c1d2fa8d37d13a0beb7746d4be440aa6e26d18ceb593b7d4677900",
+                "trace": "205a51c35fc11fabf116739e5cc8b9a083c7e982e8530c9aca07007b9d7cc280"
+              },
+              "rtlil": {
+                "bytes": 5481,
+                "combinational": 207,
+                "ff": 69,
+                "mapped": "9a7a37c65bea04e1f7310bb07fabf00ad49ceec2a2e50de23f5270e537344a1f",
+                "source": "0de8c938f3b043942badc71ed2601f41aff50e48ad338bdd99ec015fbfc0a6cc",
+                "trace": "205a51c35fc11fabf116739e5cc8b9a083c7e982e8530c9aca07007b9d7cc280"
+              },
+              "sv": {
+                "bytes": 1545,
+                "combinational": 207,
+                "ff": 69,
+                "mapped": "cb2d684e72dcfa08fbcc0799982bdea25ea756fd7acda3720292de3a545ee102",
+                "source": "f97c9de9aee0b812ccdd5b6219e98e15af90e0f31f0fd4457a6ea13a62787728",
+                "trace": "205a51c35fc11fabf116739e5cc8b9a083c7e982e8530c9aca07007b9d7cc280"
+              },
+              "v": {
+                "bytes": 2218,
+                "combinational": 207,
+                "ff": 69,
+                "mapped": "74d2760a242be136976b484a2db015acddd167f146ac1d08d91bbfc831938a5a",
+                "source": "2f79c2185e243242133cc6e21d31ad8bb44b3e47113bb5e100e451154831da1a",
+                "trace": "205a51c35fc11fabf116739e5cc8b9a083c7e982e8530c9aca07007b9d7cc280"
+              }
+            },
+            "passed": true,
+            "state": 69,
+            "top_nodes": 69,
+            "trace": "51b70923fa33b7877600a0b479375ea3ffa5ae0276dd3a3547e740212e42ed63",
+            "vectors": "69c35d6951d7f34744a5d5bac45dc3b6d030160f7a83b94555610333c75fcca7"
+          },
+          "2": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 17 phase=after signal=dst_data expected=23 actual=87 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":11,\"src_heads\":1,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 2} (end column 32)",
+                "phase": "after",
+                "sample": 17,
+                "vectors": "bcda12008047903cc1ad52768ee0483eed2090a53e8bd0b11b92ddc6e192baf5"
+              },
+              "seed": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=170 actual=85 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 2} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "7752b98619c7d17df34b0ae3e2119330ecc733950cf7bb2d3677d6c9129fbb09"
+              },
+              "stall": {
+                "error": "Decode.xdl:24:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":18,\"src_heads\":1,\"src_seed\":1,\"src_valid\":1} in Decode {\"W\": 2} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "361e4a74442a1c8faee1ea64e35790f944702eb8ae169af5ba7010e28f894774"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 9273,
+                "combinational": 27,
+                "ff": 9,
+                "mapped": "45d428db83dfd4e7187fe6afd8f4e5f493822df7c1843bdf544a12f985c7e24f",
+                "source": "99a34c588a29f4d444727a73bebe0f100f8a6bf1e54e6d593e4342c2e9ea62b8",
+                "trace": "a30c654869e020a3aae8ee895cae093905a21d6d34fec1874cdc763fc9ea22c4"
+              },
+              "rtlil": {
+                "bytes": 5299,
+                "combinational": 27,
+                "ff": 9,
+                "mapped": "93e82bbac6c6bed39e2d38b0a2cc704e80623f79f083d7cb719cff58f936f45d",
+                "source": "b69d43d0a4f843b050b581edd210cbafafba684716ad8b1732e9600adabf825a",
+                "trace": "a30c654869e020a3aae8ee895cae093905a21d6d34fec1874cdc763fc9ea22c4"
+              },
+              "sv": {
+                "bytes": 1519,
+                "combinational": 27,
+                "ff": 9,
+                "mapped": "4950b1e16e6775561bbdfdb3776818c310117b91807ef3be7e68aa1c50c7c4b0",
+                "source": "8808447817512ef29b884662bea2d1b5dde9b8fb03a94dc266c84b96277660a6",
+                "trace": "a30c654869e020a3aae8ee895cae093905a21d6d34fec1874cdc763fc9ea22c4"
+              },
+              "v": {
+                "bytes": 2192,
+                "combinational": 27,
+                "ff": 9,
+                "mapped": "15c017558ab2f0ba06f32722ad5b34d2fa541b7fe42c2fb3171bfc72d146aa70",
+                "source": "6b7cbd8ee350e9f2857ff448dd4c0057f9f089fef0f3c7b043af10158f0d25cb",
+                "trace": "a30c654869e020a3aae8ee895cae093905a21d6d34fec1874cdc763fc9ea22c4"
+              }
+            },
+            "passed": true,
+            "state": 9,
+            "top_nodes": 69,
+            "trace": "14bfb654a5fb6a933c57e3d3c4a330d056f4aff6d6aee6ebf24f0dd2866f582e",
+            "vectors": "8c4a9c3b40b54502f7337cc7c211eac0de93827afb060d5d403452923b07ef13"
+          },
+          "31": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 14 phase=after signal=dst_data expected=13706096821071403930448140699153773120 actual=13696209057257940912569086621414896192 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":13706096827094478243965666800462778212,\"src_heads\":0,\"src_seed\":1899527460,\"src_valid\":1} in Decode {\"W\": 31} (end column 32)",
+                "phase": "after",
+                "sample": 14,
+                "vectors": "007516c24e674895790edde430867fa9d0fdc152c59c75ac8432b7408cccb4a9"
+              },
+              "seed": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=21267647922655133647566184744717647870 actual=9903520318894728219767865345 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 31} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "a1143d8664a2887c9350b2c9dc2adcfd4ac04c3f7a57f2f16a9c777db9dfcc1d"
+              },
+              "stall": {
+                "error": "Decode.xdl:24:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":7601235020454992840391359449848708607,\"src_heads\":1,\"src_seed\":1677760194,\"src_valid\":1} in Decode {\"W\": 31} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "3a0a609f6b52ec5648545967f659affae6bf5b4c89ff080dc1a533a91aa6192d"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 100001,
+                "combinational": 375,
+                "ff": 125,
+                "mapped": "80b1d3aab97cd60ccc16bfeceb1b78bee4a8830418d1daa4c0d7e7e94952ed00",
+                "source": "e94b460ff213c1598905a2951bc9eafca447ae8bbbe4a445cf425963440fdf06",
+                "trace": "33e39aec638114e8de74c298adeb63c52c003e8d812e42206ca61afb3d92022c"
+              },
+              "rtlil": {
+                "bytes": 5606,
+                "combinational": 375,
+                "ff": 125,
+                "mapped": "2077153f7861a84e320f34f4f0a0c4ecfb1a2df05efc6a264b01641aec17c9db",
+                "source": "3579761704b15b605f42971af7526f61d2c387300df850cce43fae55f72a8722",
+                "trace": "33e39aec638114e8de74c298adeb63c52c003e8d812e42206ca61afb3d92022c"
+              },
+              "sv": {
+                "bytes": 1551,
+                "combinational": 375,
+                "ff": 125,
+                "mapped": "53870b4aabd8f415f6f1ceb9ac9fc7b1cf0d5fd3c43d95f1fbe3d2a9b82c1877",
+                "source": "268356a3511172be3fb87456cacd17b50eac0327f4ac87a41652e20e8033a8ef",
+                "trace": "33e39aec638114e8de74c298adeb63c52c003e8d812e42206ca61afb3d92022c"
+              },
+              "v": {
+                "bytes": 2224,
+                "combinational": 375,
+                "ff": 125,
+                "mapped": "4cab1b782e1a0cd0d6d3f6e973cc2729ec92089076c3db476aa8c865646206de",
+                "source": "f6d5af90a66523f429d298a47303c241fa1fd6e4b0caba6a5a358ebbb5ea6c6b",
+                "trace": "33e39aec638114e8de74c298adeb63c52c003e8d812e42206ca61afb3d92022c"
+              }
+            },
+            "passed": true,
+            "state": 125,
+            "top_nodes": 69,
+            "trace": "78ce313014b523d40b702c9157db9675f0eba9abaf0d7b082a507df0baef7800",
+            "vectors": "98e9b895190903fffcda43ed99d8fd91e84c16deb6b93c4b6fbe45afd0fcd995"
+          },
+          "5": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 14 phase=after signal=dst_data expected=1025295 actual=730383 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1017081,\"src_heads\":0,\"src_seed\":22,\"src_valid\":1} in Decode {\"W\": 5} (end column 32)",
+                "phase": "after",
+                "sample": 14,
+                "vectors": "3e94038e8bb03e01ac4403b6c1264662c241f96df026489e76c92fe18bc36b9c"
+              },
+              "seed": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=1014750 actual=33825 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 5} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "30283551b412aa63bf130ec7daf9022f89a7eedba40951f4e700a2409ff426d8"
+              },
+              "stall": {
+                "error": "Decode.xdl:24:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":550519,\"src_heads\":1,\"src_seed\":15,\"src_valid\":1} in Decode {\"W\": 5} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "cdf4ceaaa290ba365a8c30bc93e869bced90e3c618e26ff78785081688b8bee1"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 18437,
+                "combinational": 63,
+                "ff": 21,
+                "mapped": "1adca2ebed713ad633bcf0d6ae6cb365f47766a7a2cde74898726aa5969e48bc",
+                "source": "e8e3e1cc8bb67281ae5475a927420914f90ab2d889290fce4f37612fd95a7bb8",
+                "trace": "a6fce80238f9047c6dbdb2bc98ed9f525c864026df88f81ccd56e85a93be21b2"
+              },
+              "rtlil": {
+                "bytes": 5341,
+                "combinational": 63,
+                "ff": 21,
+                "mapped": "deb734e902b8537409111a6ce75984cc196653c75ceb0f7e77a1cea318a571cb",
+                "source": "5a87fd77a15120a08dc99604340c97c3bca73d695793e25df8aa9a8b78f269c8",
+                "trace": "a6fce80238f9047c6dbdb2bc98ed9f525c864026df88f81ccd56e85a93be21b2"
+              },
+              "sv": {
+                "bytes": 1527,
+                "combinational": 63,
+                "ff": 21,
+                "mapped": "0097a816a1e3aef8f5499d98d2f853a83bc961d38c25b2b9a929383bacafed4d",
+                "source": "aad903b6ae29228b0fe17954ead1041a5a4209ee163db298f3e492ef77b182bb",
+                "trace": "a6fce80238f9047c6dbdb2bc98ed9f525c864026df88f81ccd56e85a93be21b2"
+              },
+              "v": {
+                "bytes": 2200,
+                "combinational": 63,
+                "ff": 21,
+                "mapped": "ffe7e5714cb80259f73186a4eeb7a9a1764c5e9555545a8b88d276a79feb2d03",
+                "source": "4c080dc857757f058ae2078e79542791836b41a31627804ca52749173946a6eb",
+                "trace": "a6fce80238f9047c6dbdb2bc98ed9f525c864026df88f81ccd56e85a93be21b2"
+              }
+            },
+            "passed": true,
+            "state": 21,
+            "top_nodes": 69,
+            "trace": "7a78fa352977895ea7b5b496bf0aab16bd1f026c99715aee59e5df664a202b8a",
+            "vectors": "755f4491a6e22311d76ae9d27e8e4f91b5db5633cfbf0acb34d0d166c45ceff0"
+          },
+          "8": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 14 phase=after signal=dst_data expected=2211416410 actual=1288669530 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":2202457082,\"src_heads\":0,\"src_seed\":160,\"src_valid\":1} in Decode {\"W\": 8} (end column 32)",
+                "phase": "after",
+                "sample": 14,
+                "vectors": "ae22e71c08d6e3f7640f14c6575ec7a1516b7fc3f51514bc3e51c55f35be1e7f"
+              },
+              "seed": {
+                "error": "Decode.xdl:26:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=4278124286 actual=16843009 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 8} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "f7f67e2552ade3d19d7cbdcd551a647f0c185b48d40c39686b218dc6f8278a43"
+              },
+              "stall": {
+                "error": "Decode.xdl:24:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":4154631574,\"src_heads\":1,\"src_seed\":193,\"src_valid\":1} in Decode {\"W\": 8} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "2dc9db44a9c5f831abae3fc132d91e8061cc6cc041f0ecd7c65c5b030d766085"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 27750,
+                "combinational": 99,
+                "ff": 33,
+                "mapped": "11d59777a047bc95bc660241da0e7101b84744b7289b4c3b9b4fe841a99ee227",
+                "source": "906e984cb06235878f1a791d3f43e31047efd8b26741c2904508f59823739d62",
+                "trace": "a3aee91b9b75cdc9c84eb8a60afb780e497602446e426047cbc840cd1ac38a4b"
+              },
+              "rtlil": {
+                "bytes": 5366,
+                "combinational": 99,
+                "ff": 33,
+                "mapped": "8ab580251d8dbe9ccbf6180417b16cec8d9c165eb67c5b1abb769e0976dfb43f",
+                "source": "299a5950338ff7bc077ea2d00511280bcff8294c407fcba568d294075bbdafc4",
+                "trace": "a3aee91b9b75cdc9c84eb8a60afb780e497602446e426047cbc840cd1ac38a4b"
+              },
+              "sv": {
+                "bytes": 1527,
+                "combinational": 99,
+                "ff": 33,
+                "mapped": "9fa0755519b008758c53009ff499b0f5c7f5f88504bef6034e87d896d45b3ee9",
+                "source": "92318054073f9327e398e9e4153df39854cd8c5f9847edf878465ef5b3083898",
+                "trace": "a3aee91b9b75cdc9c84eb8a60afb780e497602446e426047cbc840cd1ac38a4b"
+              },
+              "v": {
+                "bytes": 2200,
+                "combinational": 99,
+                "ff": 33,
+                "mapped": "8b4022ca9710c951960a24f861080ba809e9a41dc5a193e9e54308f3909f8d4a",
+                "source": "7464d49b13182ef5ee2107b41c5cad8d6390ff349ca004058176cec33edaa828",
+                "trace": "a3aee91b9b75cdc9c84eb8a60afb780e497602446e426047cbc840cd1ac38a4b"
+              }
+            },
+            "passed": true,
+            "state": 33,
+            "top_nodes": 69,
+            "trace": "951f95576bb053d86834c4b23b2d4950688759eb27bd242ce36ca22e12e97956",
+            "vectors": "6ad7706c754a2155028ea09853eea75ff216f30b4eab5556bb5f3c6fcfdfd6a9"
+          }
+        },
+        "elapsed_ns": 6816719478,
+        "extra": [],
+        "method": true,
+        "packet": {
+          "Decode.xdl": "c4c300374f017adaf0d9a7209cc62a8156e45a95e539f1c59bb476759ff57157",
+          "TASK.txt": "bbe69d87a87a14d5a51ed547dd08225b430b44d14372b272e47b312ba4568e42"
+        },
+        "passed": true,
+        "public": {
+          "diagnostic": "",
+          "exit": 0
+        },
+        "removed": 1,
+        "size": 1030,
+        "unchanged": false,
+        "within_budget": true
+      }
+    },
+    "a-plain": {
+      "first": {
+        "added": 5,
+        "answer": "396c3b1ad0dee3dec9e39c998a15043e9ac03ae6b5769b8c076970df55c83630",
+        "baseline": {
+          "diagnostic": "",
+          "exit": 0
+        },
+        "cases": {
+          "1": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 18 phase=after signal=dst_data expected=15 actual=7 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":11,\"src_heads\":2,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 1} (end column 32)",
+                "phase": "after",
+                "sample": 18,
+                "vectors": "ae0d7bee34159dd42dcbae7f603e5dd3230df5a521d25388c6f10b1d542f6e78"
+              },
+              "seed": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=0 actual=15 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 1} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "689a4c192886da85673b186edec18cbe49f81dc33dde9a6dc600fc88e863810e"
+              },
+              "stall": {
+                "error": "Decode.xdl:23:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":7,\"src_heads\":1,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 1} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "6456e12819261e0e92efa97c6cd930a7956ab6912ccb81923cb2221417425811"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 5658,
+                "combinational": 15,
+                "ff": 5,
+                "mapped": "7cef8667346e63095323a0a1842edd5ac905321fba6f23ef5a5b795665cd5d65",
+                "source": "031870a8f422d5cdfa54573322f4a1f9241a3b45ab2bf83a99fffb17ba216762",
+                "trace": "4738446908d954c1a00c46aea787c4372a61f9daffeac27f2cbcb769d2c14668"
+              },
+              "rtlil": {
+                "bytes": 4772,
+                "combinational": 15,
+                "ff": 5,
+                "mapped": "7bae48bc31ad356cf5d146ac71ccf6a9b291ef7fc411c2f84039f3f067bf1136",
+                "source": "4efee15225927f3de732355ab97faabf355a7187ff74ac989d6cfe823bfd8201",
+                "trace": "4738446908d954c1a00c46aea787c4372a61f9daffeac27f2cbcb769d2c14668"
+              },
+              "sv": {
+                "bytes": 1109,
+                "combinational": 15,
+                "ff": 5,
+                "mapped": "e48838362c1d69ed68168980ae549c83d257277fbd8b608ba63f438a873fe657",
+                "source": "275eab89a9c42b1ce2c94ac9721eed06e8d016b030c9efc1161610c4ff9ee29b",
+                "trace": "4738446908d954c1a00c46aea787c4372a61f9daffeac27f2cbcb769d2c14668"
+              },
+              "v": {
+                "bytes": 1462,
+                "combinational": 15,
+                "ff": 5,
+                "mapped": "fe9edc7ecffefbf189b2a40576e086fad56509715feb0d539a8b131587e4f5c4",
+                "source": "65f28d011c402204a2dc70ea104aa286e20782cad4abe139d7beccb53b99dc3a",
+                "trace": "4738446908d954c1a00c46aea787c4372a61f9daffeac27f2cbcb769d2c14668"
+              }
+            },
+            "passed": true,
+            "state": 5,
+            "top_nodes": 65,
+            "trace": "f5f4c47ae29dbf65dab9df6bca4e33f21da32542d98482f9a897c8b945a451aa",
+            "vectors": "a5d52ad597a93848be224acae9231989822992fe93c9d960e3e7716ce48e66dc"
+          },
+          "17": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 14 phase=after signal=dst_data expected=248876728001414904854 actual=202831925411178953750 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":248877309292625341932,\"src_heads\":0,\"src_seed\":4602,\"src_valid\":1} in Decode {\"W\": 17} (end column 32)",
+                "phase": "after",
+                "sample": 14,
+                "vectors": "68e88f492f1aac22bc4bc075a68d9b6750c0bf58bbba377aff1895714fa6fa17"
+              },
+              "seed": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=295145653362359140350 actual=2251816993685505 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 17} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "dccb56d97a67842a68a54e5a70bc062d9f6279cb4ffb1d9e661431c2d2a55cfb"
+              },
+              "stall": {
+                "error": "Decode.xdl:23:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":287317800759478012925,\"src_heads\":1,\"src_seed\":120038,\"src_valid\":1} in Decode {\"W\": 17} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "de7712cf310f89d277edda5558a337292344efe7cf71cf936a637caf2b96c5fa"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 53886,
+                "combinational": 207,
+                "ff": 69,
+                "mapped": "8ab78be34f1cfe6541b3bc9608a1f672a3bba0292ea68354e0c2541de2bc9637",
+                "source": "83a78432dffd7ddfcb7d34a924678fa0072e4b019014514d832834f4e63fe3f6",
+                "trace": "205a51c35fc11fabf116739e5cc8b9a083c7e982e8530c9aca07007b9d7cc280"
+              },
+              "rtlil": {
+                "bytes": 4966,
+                "combinational": 207,
+                "ff": 69,
+                "mapped": "bf7b02cbe1a2655792fef5bcea45e8a96f242f2d44303902056a4cf3fdc4bf82",
+                "source": "bee6e56feae0afcc5bafd11165de99ae6fd23e304a45e57284246836f3c6b48e",
+                "trace": "205a51c35fc11fabf116739e5cc8b9a083c7e982e8530c9aca07007b9d7cc280"
+              },
+              "sv": {
+                "bytes": 1185,
+                "combinational": 207,
+                "ff": 69,
+                "mapped": "f8e569fd14f6c6d5f22e9c8ecb240af1caccb7a84d30b157e2908a8da526935c",
+                "source": "358ef00819f0bad1619b1b62a68b0524ff284228dbf0c54cb853b28dd64e54fa",
+                "trace": "205a51c35fc11fabf116739e5cc8b9a083c7e982e8530c9aca07007b9d7cc280"
+              },
+              "v": {
+                "bytes": 1562,
+                "combinational": 207,
+                "ff": 69,
+                "mapped": "344ed042896bea50d90db022a34ef67fc95e4e21b6cfc23e2ca60daf3a9d25db",
+                "source": "9527ca0198db7934f8206811ca50875b1193f1d7781eeb900285aa678c71edc2",
+                "trace": "205a51c35fc11fabf116739e5cc8b9a083c7e982e8530c9aca07007b9d7cc280"
+              }
+            },
+            "passed": true,
+            "state": 69,
+            "top_nodes": 65,
+            "trace": "51b70923fa33b7877600a0b479375ea3ffa5ae0276dd3a3547e740212e42ed63",
+            "vectors": "69c35d6951d7f34744a5d5bac45dc3b6d030160f7a83b94555610333c75fcca7"
+          },
+          "2": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 17 phase=after signal=dst_data expected=23 actual=87 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":11,\"src_heads\":1,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 2} (end column 32)",
+                "phase": "after",
+                "sample": 17,
+                "vectors": "bcda12008047903cc1ad52768ee0483eed2090a53e8bd0b11b92ddc6e192baf5"
+              },
+              "seed": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=170 actual=85 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 2} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "7752b98619c7d17df34b0ae3e2119330ecc733950cf7bb2d3677d6c9129fbb09"
+              },
+              "stall": {
+                "error": "Decode.xdl:23:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":18,\"src_heads\":1,\"src_seed\":1,\"src_valid\":1} in Decode {\"W\": 2} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "361e4a74442a1c8faee1ea64e35790f944702eb8ae169af5ba7010e28f894774"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 8664,
+                "combinational": 27,
+                "ff": 9,
+                "mapped": "3ca82eb52add896623c013c45e5c46937f9cb16791240d00018f9b64ce561177",
+                "source": "241ba075ba64ed70c57a26f49c6e08dcc110a45e88a9faf8a4bf8d1787b16b0d",
+                "trace": "a30c654869e020a3aae8ee895cae093905a21d6d34fec1874cdc763fc9ea22c4"
+              },
+              "rtlil": {
+                "bytes": 4788,
+                "combinational": 27,
+                "ff": 9,
+                "mapped": "13b5fb80aefae500bc859561d1fe7e85a39fcf7b8d33579dd648b07999ac1321",
+                "source": "995437cf6622c55d88fbd83eaa65ebaee32e1f343fbd3b197962a81ac203c1c9",
+                "trace": "a30c654869e020a3aae8ee895cae093905a21d6d34fec1874cdc763fc9ea22c4"
+              },
+              "sv": {
+                "bytes": 1163,
+                "combinational": 27,
+                "ff": 9,
+                "mapped": "6ffa76ba8b74f4508085de6c103558108d65d28228558e013a9f035cc15297f1",
+                "source": "d837afb80e619ec1bf908af24edf878571cd739770ff6f2b85e03e0a36b60423",
+                "trace": "a30c654869e020a3aae8ee895cae093905a21d6d34fec1874cdc763fc9ea22c4"
+              },
+              "v": {
+                "bytes": 1540,
+                "combinational": 27,
+                "ff": 9,
+                "mapped": "ac4658553053e9174f05c40e268c5a6f972d72a19d366239cc3e5706eee812b8",
+                "source": "53cc284c1e91bc54dbbd004001b3a5150c95df5d4dd01a69d54ae04f4175ab2e",
+                "trace": "a30c654869e020a3aae8ee895cae093905a21d6d34fec1874cdc763fc9ea22c4"
+              }
+            },
+            "passed": true,
+            "state": 9,
+            "top_nodes": 65,
+            "trace": "14bfb654a5fb6a933c57e3d3c4a330d056f4aff6d6aee6ebf24f0dd2866f582e",
+            "vectors": "8c4a9c3b40b54502f7337cc7c211eac0de93827afb060d5d403452923b07ef13"
+          },
+          "31": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 14 phase=after signal=dst_data expected=13706096821071403930448140699153773120 actual=13696209057257940912569086621414896192 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":13706096827094478243965666800462778212,\"src_heads\":0,\"src_seed\":1899527460,\"src_valid\":1} in Decode {\"W\": 31} (end column 32)",
+                "phase": "after",
+                "sample": 14,
+                "vectors": "007516c24e674895790edde430867fa9d0fdc152c59c75ac8432b7408cccb4a9"
+              },
+              "seed": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=21267647922655133647566184744717647870 actual=9903520318894728219767865345 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 31} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "a1143d8664a2887c9350b2c9dc2adcfd4ac04c3f7a57f2f16a9c777db9dfcc1d"
+              },
+              "stall": {
+                "error": "Decode.xdl:23:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":7601235020454992840391359449848708607,\"src_heads\":1,\"src_seed\":1677760194,\"src_valid\":1} in Decode {\"W\": 31} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "3a0a609f6b52ec5648545967f659affae6bf5b4c89ff080dc1a533a91aa6192d"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 96546,
+                "combinational": 375,
+                "ff": 125,
+                "mapped": "5e70dec9a9aeb6fb05384c4b76d587e60edb01eda02e71be04c60bfd5d65af21",
+                "source": "b331607120df5d73c02dc6c274178edb70d532ae7841b955069de84f8129d78a",
+                "trace": "33e39aec638114e8de74c298adeb63c52c003e8d812e42206ca61afb3d92022c"
+              },
+              "rtlil": {
+                "bytes": 5091,
+                "combinational": 375,
+                "ff": 125,
+                "mapped": "f2b4c785cbeb4b69290c0acfda3d4b5321826a4db5f8835c021c4a26e9e5109f",
+                "source": "9951f83b87fe7cf43cc4bb8a7050460346c096a207b2d5b250ef4a3c09f6a861",
+                "trace": "33e39aec638114e8de74c298adeb63c52c003e8d812e42206ca61afb3d92022c"
+              },
+              "sv": {
+                "bytes": 1191,
+                "combinational": 375,
+                "ff": 125,
+                "mapped": "47d3bd688bda05199cae1ca6a4740a829aa5455effd7fac68aed9e593c716b87",
+                "source": "621518cb2431813da1e23614280d4c07b6af18d83d88cac094d195bd6211a52f",
+                "trace": "33e39aec638114e8de74c298adeb63c52c003e8d812e42206ca61afb3d92022c"
+              },
+              "v": {
+                "bytes": 1568,
+                "combinational": 375,
+                "ff": 125,
+                "mapped": "b0ce6ad2e6c5d6a57fa2c8bfbc225420f133eb62fcaf66852ecbe75d85e3c01f",
+                "source": "7e3dcc38d1e4d997bbe158eeacf8c6cad52e00f0ba84daaa36fc8762ada26b8a",
+                "trace": "33e39aec638114e8de74c298adeb63c52c003e8d812e42206ca61afb3d92022c"
+              }
+            },
+            "passed": true,
+            "state": 125,
+            "top_nodes": 65,
+            "trace": "78ce313014b523d40b702c9157db9675f0eba9abaf0d7b082a507df0baef7800",
+            "vectors": "98e9b895190903fffcda43ed99d8fd91e84c16deb6b93c4b6fbe45afd0fcd995"
+          },
+          "5": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 14 phase=after signal=dst_data expected=1025295 actual=730383 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1017081,\"src_heads\":0,\"src_seed\":22,\"src_valid\":1} in Decode {\"W\": 5} (end column 32)",
+                "phase": "after",
+                "sample": 14,
+                "vectors": "3e94038e8bb03e01ac4403b6c1264662c241f96df026489e76c92fe18bc36b9c"
+              },
+              "seed": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=1014750 actual=33825 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 5} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "30283551b412aa63bf130ec7daf9022f89a7eedba40951f4e700a2409ff426d8"
+              },
+              "stall": {
+                "error": "Decode.xdl:23:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":550519,\"src_heads\":1,\"src_seed\":15,\"src_valid\":1} in Decode {\"W\": 5} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "cdf4ceaaa290ba365a8c30bc93e869bced90e3c618e26ff78785081688b8bee1"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 17534,
+                "combinational": 63,
+                "ff": 21,
+                "mapped": "2825248b1763e0bca0d270ba4b20a926ae3330f2c1ccbd46b5b7488172479085",
+                "source": "aeb61f7df3bceb8483015ddd15ceecd7dd13c913fc28924a5337b2f0011290f7",
+                "trace": "a6fce80238f9047c6dbdb2bc98ed9f525c864026df88f81ccd56e85a93be21b2"
+              },
+              "rtlil": {
+                "bytes": 4830,
+                "combinational": 63,
+                "ff": 21,
+                "mapped": "2dc6e3bf79256962e4f4e2637a97aaee0d95461abd4eb56853c76d81e899a3ba",
+                "source": "a8f3e5c635eb6b23ff7e1a0e38865f87c7c277a5f5f9c3bb2eb4244da489f1ec",
+                "trace": "a6fce80238f9047c6dbdb2bc98ed9f525c864026df88f81ccd56e85a93be21b2"
+              },
+              "sv": {
+                "bytes": 1171,
+                "combinational": 63,
+                "ff": 21,
+                "mapped": "5941e456797e698f6d5a0717b104134f3abef7bb8c629544d3c7423c417382d7",
+                "source": "3daa7ba61e0b8ee54a1fd36857cc6bda11193bb0f06475fe386766adeb97857a",
+                "trace": "a6fce80238f9047c6dbdb2bc98ed9f525c864026df88f81ccd56e85a93be21b2"
+              },
+              "v": {
+                "bytes": 1548,
+                "combinational": 63,
+                "ff": 21,
+                "mapped": "335ccd125d87ea21fdd36df134bb7def2cb22b072f525c2de44b4f0682e6deba",
+                "source": "d71b6f1addbeeb92f7da746743331e1770097ba775fe58f46bfa77b6203b4cac",
+                "trace": "a6fce80238f9047c6dbdb2bc98ed9f525c864026df88f81ccd56e85a93be21b2"
+              }
+            },
+            "passed": true,
+            "state": 21,
+            "top_nodes": 65,
+            "trace": "7a78fa352977895ea7b5b496bf0aab16bd1f026c99715aee59e5df664a202b8a",
+            "vectors": "755f4491a6e22311d76ae9d27e8e4f91b5db5633cfbf0acb34d0d166c45ceff0"
+          },
+          "8": {
+            "coverage": {
+              "accepted": 256,
+              "cancelled": 1,
+              "masks": 16,
+              "stalls": 129
+            },
+            "cycles": 388,
+            "faults": {
+              "head": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 14 phase=after signal=dst_data expected=2211416410 actual=1288669530 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":2202457082,\"src_heads\":0,\"src_seed\":160,\"src_valid\":1} in Decode {\"W\": 8} (end column 32)",
+                "phase": "after",
+                "sample": 14,
+                "vectors": "ae22e71c08d6e3f7640f14c6575ec7a1516b7fc3f51514bc3e51c55f35be1e7f"
+              },
+              "seed": {
+                "error": "Decode.xdl:25:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=4278124286 actual=16843009 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":0,\"src_valid\":1} in Decode {\"W\": 8} (end column 32)",
+                "phase": "after",
+                "sample": 2,
+                "vectors": "f7f67e2552ade3d19d7cbdcd551a647f0c185b48d40c39686b218dc6f8278a43"
+              },
+              "stall": {
+                "error": "Decode.xdl:23:27: E_MISMATCH: sample 3 phase=before signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":4154631574,\"src_heads\":1,\"src_seed\":193,\"src_valid\":1} in Decode {\"W\": 8} (end column 31)",
+                "phase": "before",
+                "sample": 3,
+                "vectors": "2dc9db44a9c5f831abae3fc132d91e8061cc6cc041f0ecd7c65c5b030d766085"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 26553,
+                "combinational": 99,
+                "ff": 33,
+                "mapped": "5564ec38a69ab491d3b1fade8b88cf412893d8f090240cc866db9b7c865f8eb7",
+                "source": "5e271f04b31aac5ecbf8a2427ce13be26d930d5a51b39dd64523d771dcc38bf4",
+                "trace": "a3aee91b9b75cdc9c84eb8a60afb780e497602446e426047cbc840cd1ac38a4b"
+              },
+              "rtlil": {
+                "bytes": 4855,
+                "combinational": 99,
+                "ff": 33,
+                "mapped": "32e1a20aa970daa81805a06918479d37802634113aaa5d0650326f1205e77b52",
+                "source": "0b42ec366f906a31f2c81ba012bb8e7b731d2c822adf707bbcf175e878363e4c",
+                "trace": "a3aee91b9b75cdc9c84eb8a60afb780e497602446e426047cbc840cd1ac38a4b"
+              },
+              "sv": {
+                "bytes": 1171,
+                "combinational": 99,
+                "ff": 33,
+                "mapped": "0dc590b44280a52b27d8e0bd4c15ce19cef6d010bb983fa4577a136bf8638f80",
+                "source": "3648633fdc0ef043808aad3391e36bddc2d141daa4f8a41fd2eed8c04f4d0060",
+                "trace": "a3aee91b9b75cdc9c84eb8a60afb780e497602446e426047cbc840cd1ac38a4b"
+              },
+              "v": {
+                "bytes": 1548,
+                "combinational": 99,
+                "ff": 33,
+                "mapped": "c58e0e51b3f8b8898f7b4368a633aa1637d2e7503c67f1f0fd3993d0f1c4f744",
+                "source": "30715c08ec3c7b747ea1f878e4060e13aae2f27883ab924b47ffcb11688f3a3a",
+                "trace": "a3aee91b9b75cdc9c84eb8a60afb780e497602446e426047cbc840cd1ac38a4b"
+              }
+            },
+            "passed": true,
+            "state": 33,
+            "top_nodes": 65,
+            "trace": "951f95576bb053d86834c4b23b2d4950688759eb27bd242ce36ca22e12e97956",
+            "vectors": "6ad7706c754a2155028ea09853eea75ff216f30b4eab5556bb5f3c6fcfdfd6a9"
+          }
+        },
+        "elapsed_ns": 4722915685,
+        "extra": [],
+        "method": true,
+        "packet": {
+          "Decode.xdl": "5f0e76f106cec9c5d91e2f09ffbbefd852a0c0372eda356ce5b3f368ea0832fa",
+          "TASK.txt": "472e85b7aae722dbdecae1f8c186720335cbbcdedc4e9475a69107e9791397c0"
+        },
+        "passed": true,
+        "public": {
+          "diagnostic": "",
+          "exit": 0
+        },
+        "removed": 1,
+        "size": 1053,
+        "unchanged": true,
+        "within_budget": true
+      }
+    },
+    "b-native": {
+      "first": {
+        "added": 4,
+        "answer": "5735776c2e7922a1060841fbd13a4c88c7c4d401a25e166e4e2406b4eff704fe",
+        "baseline": {
+          "diagnostic": "Detect.xdl:5:5: E_SYNTAX: expected }, got struct (end column 11)",
+          "exit": 1
+        },
+        "cases": {
+          "1": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 24
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 51 phase=after signal=report expected=2 actual=1 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":1} in Detect {\"W\": 1} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "ca33ea830ac18d9d427e56b1a94d2b383114a4f37d55d847a29e085ef820bea6"
+              },
+              "gap": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 8 phase=after signal=report expected=0 actual=1 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":1} in Detect {\"W\": 1} (end column 29)",
+                "phase": "after",
+                "sample": 8,
+                "vectors": "b37647a12631e2a88370ac1bc72ad3d8a34298050b43c01a6ca2cb96e7455f7c"
+              },
+              "high": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 6 phase=after signal=report expected=1 actual=0 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":0} in Detect {\"W\": 1} (end column 29)",
+                "phase": "after",
+                "sample": 6,
+                "vectors": "c3c743b300aa918e746a3c526392032e4e7eda38d8fede44cd85b66f36a8489c"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 4487,
+                "combinational": 12,
+                "ff": 4,
+                "mapped": "6a3726906736af1e4bf000663eea2de42f639550838ac93e13a1d17ef8421d94",
+                "source": "7a6a9c07b2a098db8effa9a29e5f364938c66fca2fa3e5bc4d625ff052406121",
+                "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+              },
+              "rtlil": {
+                "bytes": 3025,
+                "combinational": 12,
+                "ff": 4,
+                "mapped": "37eaf88291e40888ad103b0fe01b4a9abdb3306a473b9f2697230824b3577f12",
+                "source": "1a97be04a619ef0f4273ed3989a80897b346cf74b02bd6c24898bda4f60c9eb8",
+                "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+              },
+              "sv": {
+                "bytes": 904,
+                "combinational": 17,
+                "ff": 4,
+                "mapped": "b7838459e3cca38f33d846ced52e85cee529475c6acdad557cfeb94364b6242c",
+                "source": "040be848e396d23d61470966dfcd50ca2b4611530de3f6a16a73c4c698c1be43",
+                "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+              },
+              "v": {
+                "bytes": 1159,
+                "combinational": 17,
+                "ff": 4,
+                "mapped": "7a5089badc8da5f9fb067816ecd4a41858a3fb0dcd649c371a16c6af55dcc843",
+                "source": "2b427d8a545f2b579ddfb4948222bc9f9841e30c1d8226ddc4f5f5af3108fe44",
+                "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+              }
+            },
+            "passed": true,
+            "state": 4,
+            "top_nodes": 39,
+            "trace": "5dd0968815fda25e238157215738279708b8b51cd6dc439ac2f621c12e68d956",
+            "vectors": "fce38dc57a43b502072871dda03fecd75079f015655826eb49a75eda8259a774"
+          },
+          "17": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 16
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 51 phase=after signal=report expected=131072 actual=131071 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":131071} in Detect {\"W\": 17} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "1aef828a9fb53017ba9fbc6a4630e8121f900d27b1a82f3c9e1d6445b5e6ab4e"
+              },
+              "gap": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 5 phase=after signal=report expected=0 actual=30593 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":30593} in Detect {\"W\": 17} (end column 29)",
+                "phase": "after",
+                "sample": 5,
+                "vectors": "8d56ead0f1dfc9be8f239b723244465e97b6a183e2f3fb741af60b1630f40fa4"
+              },
+              "high": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 4 phase=after signal=report expected=75435 actual=9899 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":9899} in Detect {\"W\": 17} (end column 29)",
+                "phase": "after",
+                "sample": 4,
+                "vectors": "74f19bf377e82019387456dd94c8f7136a7782ad27eec340c3ce4e49972e209d"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 18976,
+                "combinational": 59,
+                "ff": 20,
+                "mapped": "a89350c6f9d75f3212d22818a155e6f7b98798a485b02653460ade22c3c8a31c",
+                "source": "99ff5274583ce653d483e5be3d194b6df01f8637bc1e30bd325639bc77dbbb8c",
+                "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+              },
+              "rtlil": {
+                "bytes": 3093,
+                "combinational": 70,
+                "ff": 20,
+                "mapped": "762f854ebd95c057c8953b6a79b3e573131fdc5ad658e3bfa54e87baa55874a4",
+                "source": "c3246562eb0db495957c312fa827403e984b7e239a9b95a22121b02ffb5a1eff",
+                "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+              },
+              "sv": {
+                "bytes": 933,
+                "combinational": 75,
+                "ff": 20,
+                "mapped": "7d934acef02a3d04cfb319d76562c8839c3fd6f25e41ffa6bf2f4c3ccab23363",
+                "source": "453c8130c08451bd48309f6a873a60ffc0c28cd7ab50a20847faf61ad74aa7c6",
+                "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+              },
+              "v": {
+                "bytes": 1194,
+                "combinational": 75,
+                "ff": 20,
+                "mapped": "0b3a58cb6710964576591d87a700a6e6c2a8c546653fad75c9ab6744641a3059",
+                "source": "11d6e3bae759ed649173f9866af49e211cdcbaa42cf641028821126e6f08f897",
+                "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+              }
+            },
+            "passed": true,
+            "state": 20,
+            "top_nodes": 39,
+            "trace": "3aef236d6582a4501f8d120b61137e89b1614a27bb0d3c7b010ac051c3de5d2a",
+            "vectors": "cb619fe6d889b75ac9d17859b70407da1079b66e8db7e42e7859384cce1af847"
+          },
+          "2": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 20
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 51 phase=after signal=report expected=4 actual=3 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":3} in Detect {\"W\": 2} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "9caa0dbb57f40211d6b2a59a356f8a13a642db0e4cea0182dd57155d132ef6bc"
+              },
+              "gap": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 5 phase=after signal=report expected=0 actual=1 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":1} in Detect {\"W\": 2} (end column 29)",
+                "phase": "after",
+                "sample": 5,
+                "vectors": "8064ad94c05471a3f7a7fa2068823733b11c7a47f1a12954b803ec2c1f94e6a8"
+              },
+              "high": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 6 phase=after signal=report expected=3 actual=1 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":1} in Detect {\"W\": 2} (end column 29)",
+                "phase": "after",
+                "sample": 6,
+                "vectors": "3163eff1f9aeb9275583ef70742d4a719b354d7fc15022b257ae6cad7a1d8576"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 5394,
+                "combinational": 14,
+                "ff": 5,
+                "mapped": "0403370c317d2e194acc1645c2366648f61060ccf4e45f5e4e560bd8de57c5ac",
+                "source": "df4997cfe48a6606567f52763f15da346de8c9261983b2cfce26f07420c73a0a",
+                "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+              },
+              "rtlil": {
+                "bytes": 3028,
+                "combinational": 14,
+                "ff": 5,
+                "mapped": "fef5f670417a94d547c5606573e3fb18627c10d297a8d2425b19a7c98bc7f48f",
+                "source": "01095146e006618bdf0dc3c434ebefa326dc3c529ea62f7a52910c374c0e8d62",
+                "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+              },
+              "sv": {
+                "bytes": 922,
+                "combinational": 19,
+                "ff": 5,
+                "mapped": "4466fa64bc21bdcaa5ef00f5b28cf84bfc252d81b9d6f3c4e35ad2865d9ca5cb",
+                "source": "a8d128602193f55d3a7abd0d6943542ad445a81cb2e8c73d315350bc29711008",
+                "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+              },
+              "v": {
+                "bytes": 1183,
+                "combinational": 19,
+                "ff": 5,
+                "mapped": "522d69015670e08eae65e40c3429f49634e345a1fb5fd6f6e758f06f0cec60bf",
+                "source": "c7eacd552e9fa7067cc061b3a0501994e7607d1078f0b3294d8e8b014e256684",
+                "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+              }
+            },
+            "passed": true,
+            "state": 5,
+            "top_nodes": 39,
+            "trace": "071157e2a0a5ba55fc31443652eccbc01f1f912d18c37ea29cad7123a0b93ec2",
+            "vectors": "81f9026146f1907ca4a1a420bccc81ba2d128aeac902adc3ad10fc666f06b856"
+          },
+          "31": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 16
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 51 phase=after signal=report expected=2147483648 actual=2147483647 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":2147483647} in Detect {\"W\": 31} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "fc4cb27d7d3890018d22015e2714b254dd9c87b2b15390670fc4395a1c1ab77f"
+              },
+              "gap": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 5 phase=after signal=report expected=0 actual=767528596 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":767528596} in Detect {\"W\": 31} (end column 29)",
+                "phase": "after",
+                "sample": 5,
+                "vectors": "7fca9b776761f89651cb45217e4743509d77511b72a6ddf94981e87eedf4ee29"
+              },
+              "high": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 3 phase=after signal=report expected=1995226879 actual=921485055 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":921485055} in Detect {\"W\": 31} (end column 29)",
+                "phase": "after",
+                "sample": 3,
+                "vectors": "d362c24b20a5efe4e17063a93cc9b9e832b6967ee4e3eda069b97b6dde96402d"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 31969,
+                "combinational": 101,
+                "ff": 34,
+                "mapped": "4f57ad86bda942757d926c4dbecbb6383870d282d5f6ac3393fd666cb953403a",
+                "source": "562158e08068787e03db41a6ad0447f9b7fe68950a3597653c6f14f6166a57c3",
+                "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+              },
+              "rtlil": {
+                "bytes": 3135,
+                "combinational": 123,
+                "ff": 34,
+                "mapped": "f00a1d31569f5d68062a156742f7cd0c15e71953f5a2f8cce4e416741298e4b6",
+                "source": "87199e94f82353d1ac20cccb5abc3b527b23684afefc6b9a07cca3e4662aebaf",
+                "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+              },
+              "sv": {
+                "bytes": 933,
+                "combinational": 128,
+                "ff": 34,
+                "mapped": "0d6f793939e0cf130caef3b00c07f709e04d8fa1c15d0d3ca6053404e3532b75",
+                "source": "d358375c8aa169570e2305c57b6ed14f4cfe0cd47d9eee9097fbb37aedb2ece6",
+                "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+              },
+              "v": {
+                "bytes": 1194,
+                "combinational": 128,
+                "ff": 34,
+                "mapped": "eecf6a7d1f21685313b8cca426865690dd84d9b85b914217b01b001bd6cddcb9",
+                "source": "076334b21faf937c3f61e91ec525293849922e15301baf146440492124f38ff8",
+                "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+              }
+            },
+            "passed": true,
+            "state": 34,
+            "top_nodes": 39,
+            "trace": "bc4cabf8962aad67ce81c766d58551064ce005e21983c55ed15f55576628b254",
+            "vectors": "293b985bda3f966c542d8d1b3862ffd64049b26ecd7963ed90661f85d1ed41ef"
+          },
+          "5": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 16
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 51 phase=after signal=report expected=32 actual=31 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":31} in Detect {\"W\": 5} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "1411ccbe2c9ab39167aea2cd348b166f0f54663adeb72995b582620ac6c973a4"
+              },
+              "gap": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 5 phase=after signal=report expected=0 actual=1 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":1} in Detect {\"W\": 5} (end column 29)",
+                "phase": "after",
+                "sample": 5,
+                "vectors": "257b291afddbf6edc54d61bbd370be2efc003ce83fb4a169193f5a851c3a681f"
+              },
+              "high": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 3 phase=after signal=report expected=16 actual=0 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":0} in Detect {\"W\": 5} (end column 29)",
+                "phase": "after",
+                "sample": 3,
+                "vectors": "9bcc5bf27dfd6ee5e6863e5051cc55d384ac0c25fa7b35109063876716d52bdd"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 8094,
+                "combinational": 23,
+                "ff": 8,
+                "mapped": "2bca720a552f79adfc92c6d3b9934f9a9fe5d684c6cc93bd7265c72f66714fab",
+                "source": "7ac8bb5539ea4e26378cd62be159d7647e3991ac06dfbf11561e577938f143e9",
+                "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+              },
+              "rtlil": {
+                "bytes": 3037,
+                "combinational": 24,
+                "ff": 8,
+                "mapped": "2f21a57e9a74b4f97f6bbc7fb9f7c21f31dfa8701e7860cc5a95992858c7b325",
+                "source": "f8d15aca44b3a0b92721eb23a0dc3133fcfdf8d9d7b21a2aed6578a6631cbdff",
+                "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+              },
+              "sv": {
+                "bytes": 922,
+                "combinational": 29,
+                "ff": 8,
+                "mapped": "bff1db46f35ca467f545754fdc3d0463f3989f26e05563bee3bceed6d5d615e1",
+                "source": "1afa3029d2e5e375b4f45cf7fd485036f292372f2c8470469236d03de1197828",
+                "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+              },
+              "v": {
+                "bytes": 1183,
+                "combinational": 29,
+                "ff": 8,
+                "mapped": "634b74cd52690664538a7c6a3eb0f4a447ef2346e978e406fb800a198d01db01",
+                "source": "4e13e51ae305a3ffb0af49e90f1a98290730635a1a670c1f53c70f57de635cd3",
+                "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+              }
+            },
+            "passed": true,
+            "state": 8,
+            "top_nodes": 39,
+            "trace": "88046d8cd3e6e1fc88e83711cf1c2ad284e9bb8fb232103e75eee38408286743",
+            "vectors": "f653601f644183e9bc1673ccbe78ac67678978c770a3aaa9ec73ba58cb66b078"
+          },
+          "8": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 16
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 51 phase=after signal=report expected=256 actual=255 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":255} in Detect {\"W\": 8} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "be379c435acf3172ab06f924863e6a13cf72bf6a3c026b8eafd823968e56b565"
+              },
+              "gap": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 5 phase=after signal=report expected=0 actual=251 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":251} in Detect {\"W\": 8} (end column 29)",
+                "phase": "after",
+                "sample": 5,
+                "vectors": "a8e903b933b1d899af5593629f36e684fe035d693379cb4fbd4b18fd832b9450"
+              },
+              "high": {
+                "error": "Detect.xdl:20:24: E_MISMATCH: sample 3 phase=after signal=report expected=247 actual=119 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":119} in Detect {\"W\": 8} (end column 29)",
+                "phase": "after",
+                "sample": 3,
+                "vectors": "86f9031a5d22c44e3c50569b93f77e0aa4930852f830a65f65e61c0950191631"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 10794,
+                "combinational": 32,
+                "ff": 11,
+                "mapped": "8495e3211a5da10d5dabe46971e24c95fd1c5bbe3f51854ade8806e4de6d3991",
+                "source": "107752765803b86e4a1861b8430370bff32b798d2e015f47806700d04d0bd1f1",
+                "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+              },
+              "rtlil": {
+                "bytes": 3046,
+                "combinational": 34,
+                "ff": 11,
+                "mapped": "eb16e55689507d6f3ba62afb9c6d2930cf395280e145bb8802366eda51168d09",
+                "source": "862ff31f648d8efa8b68d36990d5e440e3eccc33ec6c09507657fdef52f37d1e",
+                "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+              },
+              "sv": {
+                "bytes": 922,
+                "combinational": 39,
+                "ff": 11,
+                "mapped": "9ff2b1ad7646ff9fadf35d80f9a6239ccead9b034cf1722927a77dabc9fe9dd5",
+                "source": "9227f17888ac51f27fec0812475f58941ccbc2e0259000db4094b22a2a45a36f",
+                "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+              },
+              "v": {
+                "bytes": 1183,
+                "combinational": 39,
+                "ff": 11,
+                "mapped": "cfb268e7108d0fb71f23c3dae662f236a23d0ff7e4be5b9bef404b7cd182dd49",
+                "source": "d1300aec23cf03bf90a40122b9f13efac7c21a58127dab18689b5742588edd3a",
+                "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+              }
+            },
+            "passed": true,
+            "state": 11,
+            "top_nodes": 39,
+            "trace": "88fe4166a69d919f65d39aeb309260960e386b5a5f0ecf272d8c5f61555c04c8",
+            "vectors": "ff4c898976a31337096e200d108cd70a38c4059fb1961336d2812cdf74f3b10c"
+          }
+        },
+        "elapsed_ns": 7094326240,
+        "extra": [],
+        "method": true,
+        "packet": {
+          "Detect.xdl": "a0df76c7c5e1fddc246231e2dea736d2ef80a243b0d0ab1bcc0edd3785f526be",
+          "TASK.txt": "ae7253c132f6dcf5ac66987593b3d0359c607dd82e21e165ac8c78b440a6497d"
+        },
+        "passed": true,
+        "public": {
+          "diagnostic": "",
+          "exit": 0
+        },
+        "removed": 3,
+        "size": 833,
+        "unchanged": false,
+        "within_budget": true
+      }
+    },
+    "b-plain": {
+      "first": {
+        "added": 5,
+        "answer": "8a18628b307cf112029a693e4632a084c0882adb91b6d3af120710e2f488defe",
+        "baseline": {
+          "diagnostic": "",
+          "exit": 0
+        },
+        "cases": {
+          "1": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 24
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 51 phase=after signal=report expected=2 actual=1 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":1} in Detect {\"W\": 1} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "ca33ea830ac18d9d427e56b1a94d2b383114a4f37d55d847a29e085ef820bea6"
+              },
+              "gap": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 8 phase=after signal=report expected=0 actual=1 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":1} in Detect {\"W\": 1} (end column 29)",
+                "phase": "after",
+                "sample": 8,
+                "vectors": "b37647a12631e2a88370ac1bc72ad3d8a34298050b43c01a6ca2cb96e7455f7c"
+              },
+              "high": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 6 phase=after signal=report expected=1 actual=0 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":0} in Detect {\"W\": 1} (end column 29)",
+                "phase": "after",
+                "sample": 6,
+                "vectors": "c3c743b300aa918e746a3c526392032e4e7eda38d8fede44cd85b66f36a8489c"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 4343,
+                "combinational": 12,
+                "ff": 4,
+                "mapped": "8fa878ca1c964e16fb42de97be07760baecebaed51c37122fb088394167cd653",
+                "source": "7219bbe4b777b269662e609d2d793a02bd4556a0f8694e44f14d34210c65021d",
+                "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+              },
+              "rtlil": {
+                "bytes": 2664,
+                "combinational": 12,
+                "ff": 4,
+                "mapped": "5596d530919d4dd40fd58f39ebebefd9de03033cac6a8903d9816d35bd0885e5",
+                "source": "5c2df051dea54f55c542b5f0c29acfc549c84e1caf0aea768ec20132e0d8d596",
+                "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+              },
+              "sv": {
+                "bytes": 733,
+                "combinational": 12,
+                "ff": 4,
+                "mapped": "57635ce911661225fcb6768e47c64498b6079ab8d68db60c886f0a9e3828230c",
+                "source": "5966bb3863faf7dd251b3615c70d5944a1cf2b32689ca0db5b0c0a5a98e17d13",
+                "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+              },
+              "v": {
+                "bytes": 865,
+                "combinational": 12,
+                "ff": 4,
+                "mapped": "428b925e0cdb2d45db52b411669ba9a7d1ba663bf1fd45fb8506aedb4fbf58b8",
+                "source": "7741f34a5722646069cea01695f767efa18a260e00272877e0061115cbce05ad",
+                "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+              }
+            },
+            "passed": true,
+            "state": 4,
+            "top_nodes": 35,
+            "trace": "5dd0968815fda25e238157215738279708b8b51cd6dc439ac2f621c12e68d956",
+            "vectors": "fce38dc57a43b502072871dda03fecd75079f015655826eb49a75eda8259a774"
+          },
+          "17": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 16
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 51 phase=after signal=report expected=131072 actual=131071 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":131071} in Detect {\"W\": 17} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "1aef828a9fb53017ba9fbc6a4630e8121f900d27b1a82f3c9e1d6445b5e6ab4e"
+              },
+              "gap": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 5 phase=after signal=report expected=0 actual=30593 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":30593} in Detect {\"W\": 17} (end column 29)",
+                "phase": "after",
+                "sample": 5,
+                "vectors": "8d56ead0f1dfc9be8f239b723244465e97b6a183e2f3fb741af60b1630f40fa4"
+              },
+              "high": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 4 phase=after signal=report expected=75435 actual=9899 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":9899} in Detect {\"W\": 17} (end column 29)",
+                "phase": "after",
+                "sample": 4,
+                "vectors": "74f19bf377e82019387456dd94c8f7136a7782ad27eec340c3ce4e49972e209d"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 17927,
+                "combinational": 44,
+                "ff": 20,
+                "mapped": "57e00aabcca998f5e552f7da817ec201bebfcd6ad0909383330401f064a64858",
+                "source": "5465b5d64b193285dc26777cecd3bffd6b2288a38fdeeb6f7c7379e573bad685",
+                "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+              },
+              "rtlil": {
+                "bytes": 2747,
+                "combinational": 55,
+                "ff": 20,
+                "mapped": "58ef74388419cb043c74b09593b4fbba802b4b93d4e0bfee8d97ab4c52a115f0",
+                "source": "c754ae4b550d14d74cda31430c82b0500a5a5f22507d7831c12e81f475ab4297",
+                "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+              },
+              "sv": {
+                "bytes": 755,
+                "combinational": 55,
+                "ff": 20,
+                "mapped": "f897103bec109cec249e63f7d245cba1daebd7cb615fcd7ce5065fc02000bb3d",
+                "source": "632b70e612b1a5ff86504a04eab27f6ebba993e37c68eb21d79af9545853139c",
+                "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+              },
+              "v": {
+                "bytes": 893,
+                "combinational": 55,
+                "ff": 20,
+                "mapped": "f8265ec779ea48d8f26cf202b7754eb51e0fae27edc58c7db51913cb1bea16e5",
+                "source": "c81b02dce1190170e4a55e8f85c5a200c0efc39d98ddd9f4a6cf583c5d72efdb",
+                "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+              }
+            },
+            "passed": true,
+            "state": 20,
+            "top_nodes": 35,
+            "trace": "3aef236d6582a4501f8d120b61137e89b1614a27bb0d3c7b010ac051c3de5d2a",
+            "vectors": "cb619fe6d889b75ac9d17859b70407da1079b66e8db7e42e7859384cce1af847"
+          },
+          "2": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 20
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 51 phase=after signal=report expected=4 actual=3 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":3} in Detect {\"W\": 2} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "9caa0dbb57f40211d6b2a59a356f8a13a642db0e4cea0182dd57155d132ef6bc"
+              },
+              "gap": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 5 phase=after signal=report expected=0 actual=1 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":1} in Detect {\"W\": 2} (end column 29)",
+                "phase": "after",
+                "sample": 5,
+                "vectors": "8064ad94c05471a3f7a7fa2068823733b11c7a47f1a12954b803ec2c1f94e6a8"
+              },
+              "high": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 6 phase=after signal=report expected=3 actual=1 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":1} in Detect {\"W\": 2} (end column 29)",
+                "phase": "after",
+                "sample": 6,
+                "vectors": "3163eff1f9aeb9275583ef70742d4a719b354d7fc15022b257ae6cad7a1d8576"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 5190,
+                "combinational": 14,
+                "ff": 5,
+                "mapped": "5b94b2af3d511568ecfb68eebc5daa9d6b980734b2c8c5698e58b001f15e2e75",
+                "source": "08309932b66bf4ec8dd791b17ed202c00a56b6c97e1b33622d33ad64cd601fb2",
+                "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+              },
+              "rtlil": {
+                "bytes": 2668,
+                "combinational": 14,
+                "ff": 5,
+                "mapped": "c14ed05e3029dc0d39983e0329df921101bf34f950dc950d0845ac8bd3dd62db",
+                "source": "083ebd434a2c77b57c1cd4513396659f57dc2905886b85cb4bc433714ceccc7b",
+                "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+              },
+              "sv": {
+                "bytes": 745,
+                "combinational": 14,
+                "ff": 5,
+                "mapped": "33192eafdcc8ea8a3b01f281a3be41178841b8d35b0c9be2f16b7ffe6c5dc500",
+                "source": "0f064e3f59f2ea5dc35205e95c2f5604fced9c0d6da49063cecca78070b55b8c",
+                "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+              },
+              "v": {
+                "bytes": 883,
+                "combinational": 14,
+                "ff": 5,
+                "mapped": "1efca4136107e5198c0beee2b95b4fe8e61ac1e64b31001632cbec19fd1dcf75",
+                "source": "10b76492ce43a31761622acb81a573224b21c39fbef5725074441d3db5773be0",
+                "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+              }
+            },
+            "passed": true,
+            "state": 5,
+            "top_nodes": 35,
+            "trace": "071157e2a0a5ba55fc31443652eccbc01f1f912d18c37ea29cad7123a0b93ec2",
+            "vectors": "81f9026146f1907ca4a1a420bccc81ba2d128aeac902adc3ad10fc666f06b856"
+          },
+          "31": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 16
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 51 phase=after signal=report expected=2147483648 actual=2147483647 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":2147483647} in Detect {\"W\": 31} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "fc4cb27d7d3890018d22015e2714b254dd9c87b2b15390670fc4395a1c1ab77f"
+              },
+              "gap": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 5 phase=after signal=report expected=0 actual=767528596 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":767528596} in Detect {\"W\": 31} (end column 29)",
+                "phase": "after",
+                "sample": 5,
+                "vectors": "7fca9b776761f89651cb45217e4743509d77511b72a6ddf94981e87eedf4ee29"
+              },
+              "high": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 3 phase=after signal=report expected=1995226879 actual=921485055 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":921485055} in Detect {\"W\": 31} (end column 29)",
+                "phase": "after",
+                "sample": 3,
+                "vectors": "d362c24b20a5efe4e17063a93cc9b9e832b6967ee4e3eda069b97b6dde96402d"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 30143,
+                "combinational": 72,
+                "ff": 34,
+                "mapped": "3f30acdfba3d9380dcf64eaf8e42cf66da7f4141276964a4bdace143decafc77",
+                "source": "b9236c2caddf22fa88842cf0456b6470e7702eceb07302682f38720134970c9e",
+                "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+              },
+              "rtlil": {
+                "bytes": 2803,
+                "combinational": 94,
+                "ff": 34,
+                "mapped": "ea4ecd1775b5156b5de26fd81895b9e979e2ce1bbda50dfa90f5840cfb3305db",
+                "source": "49307755855d691c5ed58c943b0760410b8339527939d2b0a743e3fb876bf300",
+                "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+              },
+              "sv": {
+                "bytes": 755,
+                "combinational": 94,
+                "ff": 34,
+                "mapped": "bb5ea6c1689df3d9d575967576aa9a825a4959c164f7785a64f87cc253d42caf",
+                "source": "341a094ad41503e7aff824d654da871c66e73698e9220363499169faab344569",
+                "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+              },
+              "v": {
+                "bytes": 893,
+                "combinational": 94,
+                "ff": 34,
+                "mapped": "215de18ec6d6948532f5326e64940b98706c31c7390756f197388b42fe0220e0",
+                "source": "30d2f510b2d6cf4b8284b5410292d792fb9958bb604e18ccc9f1529b2023ea98",
+                "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+              }
+            },
+            "passed": true,
+            "state": 34,
+            "top_nodes": 35,
+            "trace": "bc4cabf8962aad67ce81c766d58551064ce005e21983c55ed15f55576628b254",
+            "vectors": "293b985bda3f966c542d8d1b3862ffd64049b26ecd7963ed90661f85d1ed41ef"
+          },
+          "5": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 16
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 51 phase=after signal=report expected=32 actual=31 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":31} in Detect {\"W\": 5} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "1411ccbe2c9ab39167aea2cd348b166f0f54663adeb72995b582620ac6c973a4"
+              },
+              "gap": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 5 phase=after signal=report expected=0 actual=1 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":1} in Detect {\"W\": 5} (end column 29)",
+                "phase": "after",
+                "sample": 5,
+                "vectors": "257b291afddbf6edc54d61bbd370be2efc003ce83fb4a169193f5a851c3a681f"
+              },
+              "high": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 3 phase=after signal=report expected=16 actual=0 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":0} in Detect {\"W\": 5} (end column 29)",
+                "phase": "after",
+                "sample": 3,
+                "vectors": "9bcc5bf27dfd6ee5e6863e5051cc55d384ac0c25fa7b35109063876716d52bdd"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 7722,
+                "combinational": 20,
+                "ff": 8,
+                "mapped": "b5dac4b49e33ec837108b82b803b90608fb8f3c4681cf53460d6f61ccea8bdc2",
+                "source": "5f0ac0fed5ee42928e4cf36e2a0253cca81d8c083ac7ec7adc55e163920825e3",
+                "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+              },
+              "rtlil": {
+                "bytes": 2680,
+                "combinational": 21,
+                "ff": 8,
+                "mapped": "215e2ed5883f57c7c4dd6e036b001d8bd30daeefd2533e70dd8e1245dcd9c71b",
+                "source": "c276e1d74e6401d60a8315cf0f4fca3553383757ceada3188154b55ca92fc8b0",
+                "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+              },
+              "sv": {
+                "bytes": 745,
+                "combinational": 21,
+                "ff": 8,
+                "mapped": "6f6df7e9a4a2df83696163393c0e575f6ddff89e717475cac0efd3b7f147b6a2",
+                "source": "13f3374e16eb45c6a418f1783c9be70c51f8d519d1ca3d1741e450631c3dc489",
+                "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+              },
+              "v": {
+                "bytes": 883,
+                "combinational": 21,
+                "ff": 8,
+                "mapped": "e18c791837a6aca86732d71550b9edfa563f6936622f3c47b6bad0aae90f9f23",
+                "source": "6d4dfe2de647ccbdc2ac124f632741c32325dad76838af1d76385a25cc0801aa",
+                "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+              }
+            },
+            "passed": true,
+            "state": 8,
+            "top_nodes": 35,
+            "trace": "88046d8cd3e6e1fc88e83711cf1c2ad284e9bb8fb232103e75eee38408286743",
+            "vectors": "f653601f644183e9bc1673ccbe78ac67678978c770a3aaa9ec73ba58cb66b078"
+          },
+          "8": {
+            "coverage": {
+              "doubles": 5,
+              "hits": 32,
+              "wrapped": 16
+            },
+            "cycles": 578,
+            "faults": {
+              "bit": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 51 phase=after signal=report expected=256 actual=255 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":255} in Detect {\"W\": 8} (end column 29)",
+                "phase": "after",
+                "sample": 51,
+                "vectors": "be379c435acf3172ab06f924863e6a13cf72bf6a3c026b8eafd823968e56b565"
+              },
+              "gap": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 5 phase=after signal=report expected=0 actual=251 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":251} in Detect {\"W\": 8} (end column 29)",
+                "phase": "after",
+                "sample": 5,
+                "vectors": "a8e903b933b1d899af5593629f36e684fe035d693379cb4fbd4b18fd832b9450"
+              },
+              "high": {
+                "error": "Detect.xdl:17:24: E_MISMATCH: sample 3 phase=after signal=report expected=247 actual=119 inputs={\"rst\":0,\"symbol\":0,\"valid\":1,\"value\":119} in Detect {\"W\": 8} (end column 29)",
+                "phase": "after",
+                "sample": 3,
+                "vectors": "86f9031a5d22c44e3c50569b93f77e0aa4930852f830a65f65e61c0950191631"
+              }
+            },
+            "hardware": {
+              "gates": {
+                "bytes": 10254,
+                "combinational": 26,
+                "ff": 11,
+                "mapped": "3fec17002e6551d43ac88879708e58505764f015284161f02c3bc57000bce643",
+                "source": "14864798907ccf4f0864dfe3decaee310ebd9bc6d39b518894231e3add62b4df",
+                "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+              },
+              "rtlil": {
+                "bytes": 2692,
+                "combinational": 28,
+                "ff": 11,
+                "mapped": "4854af4b7eb1cdae6916654dc952001acb71f56e42365ac75deed1f76c04eb0d",
+                "source": "e78bcdd88bcf2d2774afe07c2470d91892db873f27c24e1f3e35c9d9a7f2a833",
+                "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+              },
+              "sv": {
+                "bytes": 745,
+                "combinational": 28,
+                "ff": 11,
+                "mapped": "9453063c442f151d19fb8f695e50b0e6b43af99e0ef99cc10e1e8855a029d304",
+                "source": "19dd9f9e63a0e89f8b3c18e34932cd432ae580b0764b6bb829bb28f811094abf",
+                "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+              },
+              "v": {
+                "bytes": 883,
+                "combinational": 28,
+                "ff": 11,
+                "mapped": "7f6225d749d256184714ddd17b1f186b69879f8de1230d8fe64b23ab51f40cbc",
+                "source": "09927b70bfa9975fd9160e547780d042586ad0f30222110893cb561552dfdc76",
+                "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+              }
+            },
+            "passed": true,
+            "state": 11,
+            "top_nodes": 35,
+            "trace": "88fe4166a69d919f65d39aeb309260960e386b5a5f0ecf272d8c5f61555c04c8",
+            "vectors": "ff4c898976a31337096e200d108cd70a38c4059fb1961336d2812cdf74f3b10c"
+          }
+        },
+        "elapsed_ns": 10472647661,
+        "extra": [],
+        "method": true,
+        "packet": {
+          "Detect.xdl": "1c92700a411f5e373c3d5bf8da4aea8d12d59d3214cbfd7d53b096e40abb7bdf",
+          "TASK.txt": "72af9032ee3fd13ba38a99bca5db0ba26290e095602b6065895a8bb479ba2b76"
+        },
+        "passed": true,
+        "public": {
+          "diagnostic": "",
+          "exit": 0
+        },
+        "removed": 3,
+        "size": 617,
+        "unchanged": true,
+        "within_budget": true
+      }
+    }
+  },
+  "compilers": {
+    "baseline": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+    "candidate": "59d1a94ab596e454ec3a5c8ac0a5f599a286e247a41b47f7fa0a2a46e91b1bb8"
+  },
+  "templates": {
+    "a-native": {
+      "1": {
+        "original": {
+          "trace": "1601b33e15fd261b9419d9902bfa3b814c9a40c40ab2d541b0d1b582d4985ff0",
+          "vectors": "9d9748c14c73c500517af951a7c9b580279ebc39080792bec9595a53761748ed"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:20:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":1,\"src_valid\":1} in Decode {\"W\": 1} (end column 32)",
+          "vectors": "a5d52ad597a93848be224acae9231989822992fe93c9d960e3e7716ce48e66dc"
+        }
+      },
+      "17": {
+        "original": {
+          "trace": "7d1bb5e061c1a1418505563c692d9f960e585b510eda38833d803e11a6788a7e",
+          "vectors": "23f8818042b3291fb23094b767a72d3018f5fb0fa800e7190836491ea04e9edd"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:20:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=295145653362359140350 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":131071,\"src_valid\":1} in Decode {\"W\": 17} (end column 32)",
+          "vectors": "69c35d6951d7f34744a5d5bac45dc3b6d030160f7a83b94555610333c75fcca7"
+        }
+      },
+      "2": {
+        "original": {
+          "trace": "baeeecc442d3c2d2eb724e94c805bee824682637284996fa0fdf7401da2bd9fe",
+          "vectors": "56fb77debe3d31033ebb5ec3145c96db33871d280c0e6575290a8ef7ea0598f8"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:20:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=170 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":3,\"src_valid\":1} in Decode {\"W\": 2} (end column 32)",
+          "vectors": "8c4a9c3b40b54502f7337cc7c211eac0de93827afb060d5d403452923b07ef13"
+        }
+      },
+      "31": {
+        "original": {
+          "trace": "45e806444c966888e516f0d92228cda6c919187c1890e5c0642c5b07f79397a6",
+          "vectors": "a9f851610e168560f1f1965ccf7cc161bdf3e069e56b3d5a241e7d23931acafb"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:20:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=21267647922655133647566184744717647870 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":2147483647,\"src_valid\":1} in Decode {\"W\": 31} (end column 32)",
+          "vectors": "98e9b895190903fffcda43ed99d8fd91e84c16deb6b93c4b6fbe45afd0fcd995"
+        }
+      },
+      "5": {
+        "original": {
+          "trace": "5e153af44e5ea86b7be7bb137ebf9744fe37f0ca9dd0b3e862b98fecd4da77ed",
+          "vectors": "7103df054172d3e8e29062fc9b8bc29f274fe7871b89d84a84893db4f7ae88ae"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:20:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=1014750 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":31,\"src_valid\":1} in Decode {\"W\": 5} (end column 32)",
+          "vectors": "755f4491a6e22311d76ae9d27e8e4f91b5db5633cfbf0acb34d0d166c45ceff0"
+        }
+      },
+      "8": {
+        "original": {
+          "trace": "5bf1397da8c7018e362f81b91889baf3cef70a0f9664f18456741b1c2b4e4590",
+          "vectors": "795174efcd0e8d56b67a8fbb5bdd566f9f5cc3418e2052370d9435b1370712e0"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:20:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=4278124286 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":255,\"src_valid\":1} in Decode {\"W\": 8} (end column 32)",
+          "vectors": "6ad7706c754a2155028ea09853eea75ff216f30b4eab5556bb5f3c6fcfdfd6a9"
+        }
+      }
+    },
+    "a-plain": {
+      "1": {
+        "original": {
+          "trace": "1601b33e15fd261b9419d9902bfa3b814c9a40c40ab2d541b0d1b582d4985ff0",
+          "vectors": "9d9748c14c73c500517af951a7c9b580279ebc39080792bec9595a53761748ed"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:21:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":1,\"src_valid\":1} in Decode {\"W\": 1} (end column 32)",
+          "vectors": "a5d52ad597a93848be224acae9231989822992fe93c9d960e3e7716ce48e66dc"
+        }
+      },
+      "17": {
+        "original": {
+          "trace": "7d1bb5e061c1a1418505563c692d9f960e585b510eda38833d803e11a6788a7e",
+          "vectors": "23f8818042b3291fb23094b767a72d3018f5fb0fa800e7190836491ea04e9edd"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:21:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=295145653362359140350 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":131071,\"src_valid\":1} in Decode {\"W\": 17} (end column 32)",
+          "vectors": "69c35d6951d7f34744a5d5bac45dc3b6d030160f7a83b94555610333c75fcca7"
+        }
+      },
+      "2": {
+        "original": {
+          "trace": "baeeecc442d3c2d2eb724e94c805bee824682637284996fa0fdf7401da2bd9fe",
+          "vectors": "56fb77debe3d31033ebb5ec3145c96db33871d280c0e6575290a8ef7ea0598f8"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:21:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=170 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":3,\"src_valid\":1} in Decode {\"W\": 2} (end column 32)",
+          "vectors": "8c4a9c3b40b54502f7337cc7c211eac0de93827afb060d5d403452923b07ef13"
+        }
+      },
+      "31": {
+        "original": {
+          "trace": "45e806444c966888e516f0d92228cda6c919187c1890e5c0642c5b07f79397a6",
+          "vectors": "a9f851610e168560f1f1965ccf7cc161bdf3e069e56b3d5a241e7d23931acafb"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:21:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=21267647922655133647566184744717647870 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":2147483647,\"src_valid\":1} in Decode {\"W\": 31} (end column 32)",
+          "vectors": "98e9b895190903fffcda43ed99d8fd91e84c16deb6b93c4b6fbe45afd0fcd995"
+        }
+      },
+      "5": {
+        "original": {
+          "trace": "5e153af44e5ea86b7be7bb137ebf9744fe37f0ca9dd0b3e862b98fecd4da77ed",
+          "vectors": "7103df054172d3e8e29062fc9b8bc29f274fe7871b89d84a84893db4f7ae88ae"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:21:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=1014750 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":31,\"src_valid\":1} in Decode {\"W\": 5} (end column 32)",
+          "vectors": "755f4491a6e22311d76ae9d27e8e4f91b5db5633cfbf0acb34d0d166c45ceff0"
+        }
+      },
+      "8": {
+        "original": {
+          "trace": "5bf1397da8c7018e362f81b91889baf3cef70a0f9664f18456741b1c2b4e4590",
+          "vectors": "795174efcd0e8d56b67a8fbb5bdd566f9f5cc3418e2052370d9435b1370712e0"
+        },
+        "unmodified": {
+          "error": "Decode.xdl:21:31: E_MISMATCH: sample 2 phase=after signal=dst_data expected=4278124286 actual=1 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":1,\"src_heads\":0,\"src_seed\":255,\"src_valid\":1} in Decode {\"W\": 8} (end column 32)",
+          "vectors": "6ad7706c754a2155028ea09853eea75ff216f30b4eab5556bb5f3c6fcfdfd6a9"
+        }
+      }
+    },
+    "b-native": {
+      "1": {
+        "original": {
+          "trace": "d45f87546c5463728cd1821fad929d103abc727d88f8576c099f45deba4160d7",
+          "vectors": "f49f60f08a5cb6197ff967e67036a3e596831067be1c712ff2cd4364d64588d7"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:19:24: E_MISMATCH: sample 12 phase=after signal=report expected=1 actual=3 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":1} in Detect {\"W\": 1} (end column 29)",
+          "vectors": "fce38dc57a43b502072871dda03fecd75079f015655826eb49a75eda8259a774"
+        }
+      },
+      "17": {
+        "original": {
+          "trace": "c554332ac44d2e8cd685fdde39fc6a8ab269ddcdeaa8d6f25e03d29449c38735",
+          "vectors": "717e823974bf44788e4591f51636ca15a728a14e8d7940d5994eb941fba0304d"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:19:24: E_MISMATCH: sample 12 phase=after signal=report expected=130481 actual=261553 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":130481} in Detect {\"W\": 17} (end column 29)",
+          "vectors": "cb619fe6d889b75ac9d17859b70407da1079b66e8db7e42e7859384cce1af847"
+        }
+      },
+      "2": {
+        "original": {
+          "trace": "4d33001e16b4e2db0343def3aa5da4e35e2926cc66be1d51e10f9e0f90b3b1eb",
+          "vectors": "c9c2c1193500dfe4929422540109409e2c3d99b6916421b45e97a6d4e52b7b0e"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:19:24: E_MISMATCH: sample 12 phase=after signal=report expected=3 actual=7 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":3} in Detect {\"W\": 2} (end column 29)",
+          "vectors": "81f9026146f1907ca4a1a420bccc81ba2d128aeac902adc3ad10fc666f06b856"
+        }
+      },
+      "31": {
+        "original": {
+          "trace": "121c67df514e94b3da18fe631a2a69faabd7117669d458842066447d511a785a",
+          "vectors": "a5614da0f79d75d68d37918bc4579a79874eb5f837300a8199b538178ba38a84"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:19:24: E_MISMATCH: sample 12 phase=after signal=report expected=2063281313 actual=4210764961 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":2063281313} in Detect {\"W\": 31} (end column 29)",
+          "vectors": "293b985bda3f966c542d8d1b3862ffd64049b26ecd7963ed90661f85d1ed41ef"
+        }
+      },
+      "5": {
+        "original": {
+          "trace": "062d359c1ce2a821fb311cb7f74460d921643c9c4608afd181d89ef8afa6d329",
+          "vectors": "b557e6d3dfa45af667f1d6e64533a468bf8b67f636691579fd2404c999ba11f4"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:19:24: E_MISMATCH: sample 12 phase=after signal=report expected=14 actual=46 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":14} in Detect {\"W\": 5} (end column 29)",
+          "vectors": "f653601f644183e9bc1673ccbe78ac67678978c770a3aaa9ec73ba58cb66b078"
+        }
+      },
+      "8": {
+        "original": {
+          "trace": "e2874b7327efc865ea259a6544de232e3bc8be6ef55cce475084d63895e97675",
+          "vectors": "3662b14cf622c8130841a3475e358219eee0ce337157093ab5869caf31beffc2"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:19:24: E_MISMATCH: sample 12 phase=after signal=report expected=172 actual=428 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":172} in Detect {\"W\": 8} (end column 29)",
+          "vectors": "ff4c898976a31337096e200d108cd70a38c4059fb1961336d2812cdf74f3b10c"
+        }
+      }
+    },
+    "b-plain": {
+      "1": {
+        "original": {
+          "trace": "d45f87546c5463728cd1821fad929d103abc727d88f8576c099f45deba4160d7",
+          "vectors": "f49f60f08a5cb6197ff967e67036a3e596831067be1c712ff2cd4364d64588d7"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:15:24: E_MISMATCH: sample 12 phase=after signal=report expected=1 actual=3 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":1} in Detect {\"W\": 1} (end column 29)",
+          "vectors": "fce38dc57a43b502072871dda03fecd75079f015655826eb49a75eda8259a774"
+        }
+      },
+      "17": {
+        "original": {
+          "trace": "c554332ac44d2e8cd685fdde39fc6a8ab269ddcdeaa8d6f25e03d29449c38735",
+          "vectors": "717e823974bf44788e4591f51636ca15a728a14e8d7940d5994eb941fba0304d"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:15:24: E_MISMATCH: sample 12 phase=after signal=report expected=130481 actual=261553 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":130481} in Detect {\"W\": 17} (end column 29)",
+          "vectors": "cb619fe6d889b75ac9d17859b70407da1079b66e8db7e42e7859384cce1af847"
+        }
+      },
+      "2": {
+        "original": {
+          "trace": "4d33001e16b4e2db0343def3aa5da4e35e2926cc66be1d51e10f9e0f90b3b1eb",
+          "vectors": "c9c2c1193500dfe4929422540109409e2c3d99b6916421b45e97a6d4e52b7b0e"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:15:24: E_MISMATCH: sample 12 phase=after signal=report expected=3 actual=7 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":3} in Detect {\"W\": 2} (end column 29)",
+          "vectors": "81f9026146f1907ca4a1a420bccc81ba2d128aeac902adc3ad10fc666f06b856"
+        }
+      },
+      "31": {
+        "original": {
+          "trace": "121c67df514e94b3da18fe631a2a69faabd7117669d458842066447d511a785a",
+          "vectors": "a5614da0f79d75d68d37918bc4579a79874eb5f837300a8199b538178ba38a84"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:15:24: E_MISMATCH: sample 12 phase=after signal=report expected=2063281313 actual=4210764961 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":2063281313} in Detect {\"W\": 31} (end column 29)",
+          "vectors": "293b985bda3f966c542d8d1b3862ffd64049b26ecd7963ed90661f85d1ed41ef"
+        }
+      },
+      "5": {
+        "original": {
+          "trace": "062d359c1ce2a821fb311cb7f74460d921643c9c4608afd181d89ef8afa6d329",
+          "vectors": "b557e6d3dfa45af667f1d6e64533a468bf8b67f636691579fd2404c999ba11f4"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:15:24: E_MISMATCH: sample 12 phase=after signal=report expected=14 actual=46 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":14} in Detect {\"W\": 5} (end column 29)",
+          "vectors": "f653601f644183e9bc1673ccbe78ac67678978c770a3aaa9ec73ba58cb66b078"
+        }
+      },
+      "8": {
+        "original": {
+          "trace": "e2874b7327efc865ea259a6544de232e3bc8be6ef55cce475084d63895e97675",
+          "vectors": "3662b14cf622c8130841a3475e358219eee0ce337157093ab5869caf31beffc2"
+        },
+        "unmodified": {
+          "error": "Detect.xdl:15:24: E_MISMATCH: sample 12 phase=after signal=report expected=172 actual=428 inputs={\"rst\":0,\"symbol\":1,\"valid\":1,\"value\":172} in Detect {\"W\": 8} (end column 29)",
+          "vectors": "ff4c898976a31337096e200d108cd70a38c4059fb1961336d2812cdf74f3b10c"
+        }
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
