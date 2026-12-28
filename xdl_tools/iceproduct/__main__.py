@@ -28,9 +28,17 @@ def load(target):
     return cfg
 
 
+def check_period(period_ps, signed):
+    # UltraPlus DS-02008-2.4, Table 4.17. A short modeled path does not
+    # qualify signed bypass operation above the specified 50 MHz ceiling.
+    if signed:
+        require(period_ps >= 20_000, "signed UP5K bypass is limited to 50 MHz (DS-02008 Table 4.17)")
+
+
 def run(work, netlist, target, layout, seed):
     cfg = load(target)
     net, expected = prepare(json.loads(netlist, object_pairs_hook=unique), cfg, layout)
+    check_period(cfg["period_ps"], signed=expected[0])
     share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve()/"share"
     library = (share/"fpga-icestorm/chipdb/timings_up5k.txt").read_bytes()
     require(sha256(library).hexdigest() == DATABASE, "unexpected timing database")

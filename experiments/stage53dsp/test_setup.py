@@ -6,7 +6,7 @@ from math import ceil
 from pathlib import Path
 from unittest import TestCase
 
-from xdl_tools.iceproduct.__main__ import load
+from xdl_tools.iceproduct.__main__ import check_period, load
 from xdl_tools.iceproduct.timing import DATABASE, Sdf
 
 HERE = Path(__file__).resolve().parent
@@ -72,6 +72,12 @@ class Setup(TestCase):
                 Sdf(change)
         with self.assertRaisesRegex(ValueError,"missing"):
             Sdf(sample).wire("a/O","b/I1")
+
+    def test_signed_bypass_data_sheet_limit(self):
+        check_period(20_000, signed=True)
+        check_period(25_000, signed=True)
+        with self.assertRaisesRegex(ValueError, "50 MHz"):
+            check_period(19_999, signed=True)
 
     def test_reject_other_target_and_invalid_period(self):
         target = (HERE/"product.toml").read_bytes()
