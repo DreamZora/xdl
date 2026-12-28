@@ -28,3 +28,13 @@ python3 -m experiments.stage87decode target/stage87b \
   --out target/stage87b-replay.json.gz
 python3 -m experiments.stage87decode.report target/stage87b-replay.json.gz
 ```
+
+## 追加短请求
+
+首轮四组长输入均提速，但隐式流水、组合运算及每八行换数据的事件共四项冷建、错误、修复 P95 超过风险线。保留原始两窗，不用新数据覆盖。每窗每组另跑 102 轮、六种无插桩三方顺序各 17 次。同一程序和输入，删去 256 行起的三次成功重放。四次依次为首次建计划、两行重用、第 1,025 行首差及两行修复。按 nearest rank 取第 97 个顺序统计量为 P95。四次分别与 A、R 中较大的 P95 比，超 5% 继续保留风险。此项只检验短会话，无法排除长重放后的差异。
+
+```sh
+python3 -m experiments.stage87decode.short target/stage87b \
+  target/p83build/one/dist/kit/xdl target/p83build/one/jit/release/xdl \
+  --out target/stage87b-short.json.gz
+```

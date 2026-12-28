@@ -52,7 +52,7 @@ def prepare(root, case, tools):
     return checked
 
 
-def sample(root, case, exe, label):
+def sample(root, case, exe, label, lengths=LENGTHS):
     probe = label in ("probe", "fast_probe")
     engine = "orc" if label in ("orc", "jit_probe") else "interpreter"
     metrics = {}
@@ -61,7 +61,7 @@ def sample(root, case, exe, label):
         require(warm == encoded(dict(version=1, artifacts={}, ok=True, top=case.top,
                                      plan_reused=False, rebuilt=[case.top], reused=[],
                                      timing_rebound=True)), "initial build")
-        for key, n in (("cold", 2), *((str(k), k) for k in LENGTHS), ("error", 0), ("repair", 2)):
+        for key, n in (("cold", 2), *((str(k), k) for k in lengths), ("error", 0), ("repair", 2)):
             path = case.file(n) if n else "bad"
             raw, record = exchange(proc, case.request(path, engine), probe)
             expected = case.gold[n, engine, key != "cold"] if n else case.bad
