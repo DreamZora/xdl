@@ -39,6 +39,10 @@ def edits(module, reviewed):
     yield "fall", "-waveform {0 10}", "-waveform {0 9}", "E_CLOCK"
     yield "load", "", "set_load 0.10 [get_ports ready]", "E_SDC"
     yield "slew", "", "set_input_transition 0.15 [get_ports take]", "E_SDC"
+    yield "fine_load", "", "set_load 0.05001 [get_ports ready]", "E_SDC"
+    yield "fine_slew", "", "set_input_transition 0.10001 [get_ports take]", "E_SDC"
+    yield "unit_load", "", "set_load 0.050001 [get_ports ready]", "E_SDC"
+    yield "unit_slew", "", "set_input_transition 0.100001 [get_ports take]", "E_SDC"
 
 
 def constraints(sdc):
@@ -47,11 +51,12 @@ def constraints(sdc):
                    if line and not line.startswith("#"))
 
 
-def run_view(work, corner, report, sdc, code):
+def run_view(work, corner, report, sdc, code, *, control=False):
     from extensions.ihp.sg13g2.engine.dual.report import parse
     (work/"design.sdc").write_text(sdc)
     out = work/"effective.sdc"
     out.unlink(missing_ok=True)
+    (work/"rounded.sdc").unlink(missing_ok=True)
     proc = subprocess.run(["sta", "-no_init", "-no_splash", "-exit", corner+".tcl"],
                           cwd=work, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
     log = proc.stdout
@@ -64,7 +69,8 @@ def run_view(work, corner, report, sdc, code):
         require(code and str(error).startswith(code + ":"), (corner, code, str(error)))
     else:
         require(not code, f"accepted {code} fault")
-        require(view == report["views"][corner], "changed baseline")
+        if control:
+            require(view == report["views"][corner], "changed baseline")
     return log, effective
 
 
@@ -92,11 +98,16 @@ def scenario(folder, libs, reviewed):
         for corner in CORNERS:
             shutil.copyfile(libs/(LIBRARY_PREFIX+corner+".lib"), work/"view.lib")
             require(digest(work/"view.lib") == LIBRARIES[corner], "different Liberty file")
-            shutil.copyfile(folder/(corner+".tcl"), work/(corner+".tcl"))
-            orig, effective = run_view(work, corner, report, sdc, None)
+            # A second output exhibits loss from OpenSTA's ordinary four-place writeback.
+            # It must not alter the baseline transcript or the six-place effective SDC.
+            program = (folder/(corner+".tcl")).read_text()
+            (work/(corner+".tcl")).write_text(program + "\nwrite_sdc -digits 4 -no_timestamp rounded.sdc\n")
+            orig, effective = run_view(work, corner, report, sdc, None, control=True)
             require(orig == (folder/(corner+".log")).read_text() and
                     effective == (folder/(corner+".sdc")).read_text(), "control differs from delivery")
             before = constraints(effective)
+            rounded = (work/"rounded.sdc").read_bytes()
+            baseline = re.findall(r"^PATH_SECONDS (.*)$", orig, re.M)
             control = observed(orig)
             require(control["measured"] == (120 if reviewed else 124) and not control["violations"], control)
             cases = {}
@@ -109,6 +120,11 @@ def scenario(folder, libs, reviewed):
                 log, output = run_view(work, corner, report, changed, code)
                 result = observed(log)
                 require(not result["violations"], f"unexpected real violation: {name}")
+                if name.startswith(("fine_", "unit_")):
+                    require((work/"rounded.sdc").read_bytes() == rounded, "four-digit control differs")
+                    times = re.findall(r"^PATH_SECONDS (.*)$", log, re.M)
+                    result["changed_paths"] = sum(a != b for a, b in zip(baseline, times, strict=True))
+                    require(result["changed_paths"], "precision fault did not affect any timing path")
                 if name == "no_connection":
                     require(log == orig, "dead exception must not change any measured data")
                 if code == "E_COVERAGE":
@@ -124,8 +140,17 @@ def scenario(folder, libs, reviewed):
                 change = dict(added=added, removed=removed, diagnostic=code)
                 require(changes.setdefault(name, change) == change, "corner-dependent SDC")
                 cases[name] = result
-            require((orig, effective) == run_view(work, corner, report, sdc, None), "failed restoration")
             views[corner] = dict(control=control, faults=cases)
+            if not reviewed:
+                below = {}
+                for field, line in [("load", "set_load 0.0500001 [get_ports ready]"),
+                                    ("slew", "set_input_transition 0.1000001 [get_ports take]")]:
+                    log, output = run_view(work, corner, report, sdc+"\n"+line+"\n", None)
+                    require(effective == output, "six-digit resolution changed")
+                    times = re.findall(r"^PATH_SECONDS (.*)$", log, re.M)
+                    below[field] = sum(a != b for a, b in zip(baseline, times, strict=True))
+                views[corner]["below_resolution"] = below
+            require((orig, effective) == run_view(work, corner, report, sdc, None, control=True), "failed restoration")
     return dict(changes=changes, views=views, sdc=digest(folder/"design.sdc"), mapped=digest(folder/"mapped.v"))
 
 
