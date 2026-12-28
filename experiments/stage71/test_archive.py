@@ -1,11 +1,12 @@
 """Challenge release coverage, position, engine and observation checks."""
 from copy import deepcopy
+from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from . import FEEDBACK, HERE, edits, fingerprint
+from . import FEEDBACK, HERE, edits, fingerprint, save
 from .__main__ import validate
 from .arithmetic import vectors
 
@@ -66,3 +67,24 @@ class Candidate(unittest.TestCase):
                 mutation(data[key])
                 with self.assertRaises(ValueError):
                     validate(data)
+
+    def test_rc_identity_only(self):
+        # The candidate archive stores exact hashes of the independently
+        # generated file and every suite, reusing only proven identical data.
+        rc = json.loads((HERE/"rc.json").read_bytes())
+        self.assertEqual(sha256((HERE/"results.json").read_bytes()).hexdigest(), rc["preview"])
+        self.assertEqual(rc["suites"], {k: fingerprint(v) for k, v in self.data.items()})
+        self.assertEqual(rc["identity"]["version"], "xdl 1.0.0-rc.1")
+        self.assertTrue(rc["identity"]["commit"].startswith("ef9672ee"))
+        self.assertEqual(rc["identity"]["tools"], self.record["identity"]["tools"])
+        self.assertEqual(rc["changed"], ["/identity/commit", "/identity/programs/orc",
+                                         "/identity/programs/static", "/identity/receipt", "/identity/version"])
+        for change in rc["changed"]:
+            before, after = self.record, rc
+            for component in change.strip("/").split("/"):
+                before, after = before[component], after[component]
+            self.assertNotEqual(before, after)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"results.json"
+            save(path, dict(self.record, identity=rc["identity"]))
+            self.assertEqual(sha256(path.read_bytes()).hexdigest(), rc["results"])
