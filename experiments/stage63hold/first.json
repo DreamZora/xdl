@@ -1,0 +1,241 @@
+{
+  "args": [
+    "experiments/stage63hold/FaultLog.xdl",
+    "--lib",
+    "experiments/stage63hold/Indicator.xdl",
+    "--timing",
+    "experiments/stage63hold/board.xdlt",
+    "--timing",
+    "experiments/stage63hold/resets.xdlt",
+    "--emit",
+    "timing"
+  ],
+  "compiler": "693db195adb33d38e3fc2f58fc88e28474b2127d6a161a68b6721888ec1be546",
+  "output": {
+    "clock_bindings": [
+      {
+        "call": {
+          "column": 14,
+          "end_column": 20,
+          "file": "experiments/stage63hold/FaultLog.xdl",
+          "kind": "instance",
+          "line": 9
+        },
+        "declared_at": {
+          "column": 8,
+          "end_column": 9,
+          "line": 2
+        },
+        "definition": "Indicator",
+        "file": "experiments/stage63hold/Indicator.xdl",
+        "instance": "FaultLog.status",
+        "port": "a",
+        "root_port": "sense",
+        "sources": []
+      },
+      {
+        "call": {
+          "column": 14,
+          "end_column": 20,
+          "file": "experiments/stage63hold/FaultLog.xdl",
+          "kind": "instance",
+          "line": 9
+        },
+        "declared_at": {
+          "column": 21,
+          "end_column": 22,
+          "line": 2
+        },
+        "definition": "Indicator",
+        "file": "experiments/stage63hold/Indicator.xdl",
+        "instance": "FaultLog.status",
+        "port": "b",
+        "root_port": "display",
+        "sources": []
+      }
+    ],
+    "clock_relations": "unverified",
+    "clocks": [
+      {
+        "bit": 0,
+        "declared_at": {
+          "column": 25,
+          "end_column": 32,
+          "line": 2
+        },
+        "default_waveform": true,
+        "direction": "input",
+        "fall_ns": "25/4",
+        "frequency_hz": "80000000",
+        "period_ns": "25/2",
+        "port": "display",
+        "rise_ns": "0",
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 10,
+            "file": "experiments/stage63hold/board.xdlt",
+            "kind": "file",
+            "line": 3
+          }
+        ]
+      },
+      {
+        "bit": 0,
+        "declared_at": {
+          "column": 8,
+          "end_column": 13,
+          "line": 2
+        },
+        "default_waveform": true,
+        "direction": "input",
+        "fall_ns": "25/4",
+        "frequency_hz": "80000000",
+        "period_ns": "25/2",
+        "port": "sense",
+        "rise_ns": "0",
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 10,
+            "file": "experiments/stage63hold/board.xdlt",
+            "kind": "file",
+            "line": 2
+          }
+        ]
+      }
+    ],
+    "exceptions": [],
+    "format": "xdl-timing-v1",
+    "instance": "FaultLog",
+    "io_budgets": [
+      {
+        "clock": "display",
+        "direction": "output",
+        "edge": "rising",
+        "max_ns": "3/20",
+        "min_ns": "-1/20",
+        "port": "alarm",
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 11,
+            "file": "experiments/stage63hold/board.xdlt",
+            "kind": "file",
+            "line": 7
+          }
+        ],
+        "width": 1
+      },
+      {
+        "active_high": true,
+        "clock": "display",
+        "clocked_memories": 0,
+        "direction": "input",
+        "edge": "rising",
+        "max_ns": "1/4",
+        "min_ns": "1/8",
+        "port": "blank",
+        "register_bits": 2,
+        "reset": true,
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 10,
+            "file": "experiments/stage63hold/resets.xdlt",
+            "kind": "file",
+            "line": 3
+          }
+        ],
+        "width": 1
+      },
+      {
+        "active_high": false,
+        "clock": "sense",
+        "clocked_memories": 0,
+        "direction": "input",
+        "edge": "rising",
+        "max_ns": "3/8",
+        "min_ns": "-1/40",
+        "port": "clear_n",
+        "register_bits": 1,
+        "reset": true,
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 10,
+            "file": "experiments/stage63hold/resets.xdlt",
+            "kind": "file",
+            "line": 2
+          }
+        ],
+        "width": 1
+      },
+      {
+        "clock": "sense",
+        "direction": "input",
+        "edge": "rising",
+        "max_ns": "1/5",
+        "min_ns": "1/10",
+        "port": "erase",
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 10,
+            "file": "experiments/stage63hold/board.xdlt",
+            "kind": "file",
+            "line": 5
+          }
+        ],
+        "width": 1
+      },
+      {
+        "clock": "sense",
+        "direction": "input",
+        "edge": "rising",
+        "max_ns": "1/5",
+        "min_ns": "1/10",
+        "port": "fault",
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 10,
+            "file": "experiments/stage63hold/board.xdlt",
+            "kind": "file",
+            "line": 4
+          }
+        ],
+        "width": 1
+      },
+      {
+        "clock": "sense",
+        "direction": "output",
+        "edge": "rising",
+        "max_ns": "3/20",
+        "min_ns": "-1/20",
+        "port": "latched",
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 11,
+            "file": "experiments/stage63hold/board.xdlt",
+            "kind": "file",
+            "line": 6
+          }
+        ],
+        "width": 1
+      }
+    ],
+    "level": "L0",
+    "module": "FaultLog",
+    "parameters": {},
+    "requirements": [],
+    "scenario": "default",
+    "source": "experiments/stage63hold/FaultLog.xdl",
+    "sta": "not_run",
+    "unconstrained_clocks": [],
+    "unconstrained_io": []
+  },
+  "status": 0,
+  "stderr": ""
+}
