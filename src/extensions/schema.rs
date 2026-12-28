@@ -79,7 +79,32 @@ fn literal(value: &Value) -> bool {
         && BigUint::parse_bytes(digits, radix).is_some_and(|n| n.bits() <= width)
 }
 
-fn behavior(b: &Value, inputs: &Table, outputs: &Table) -> Result<(), String> {
+fn lane_width<'a>(
+    lane: &'a Value,
+    output: &str,
+    inputs: &Table,
+    outputs: &Table,
+    assigned: &mut BTreeSet<&'a str>,
+) -> Result<u64, String> {
+    let data = lane["data"]
+        .as_str()
+        .filter(|p| inputs.contains_key(*p) && assigned.insert(*p))
+        .ok_or_else(|| format!("E_BIND: {output}: missing or reused data input"))?;
+    if outputs.get(output) != Some(&inputs[data]) {
+        return Err(format!("E_BIND: {output}: wrong output or data width"));
+    }
+    let width = inputs[data].as_u64().ok_or("E_BIND: missing data width")?;
+    if !lane["reset_value"]
+        .as_u64()
+        .is_some_and(|v| u64::from(u64::BITS - v.leading_zeros()) <= width)
+    {
+        return Err(format!("E_BIND: {output}: invalid reset value"));
+    }
+    Ok(width)
+}
+
+fn behavior(spec: &Value, inputs: &Table, outputs: &Table) -> Result<(), String> {
+    let b = &spec["behavior"];
     if b["kind"] == "combinational" {
         fields(b, "kind dependencies", "")?;
         let deps = named(b, "dependencies")?;
@@ -99,32 +124,23 @@ fn behavior(b: &Value, inputs: &Table, outputs: &Table) -> Result<(), String> {
         }
         return Ok(());
     }
-    if b["kind"] != "register" {
-        return Err("E_BIND: unsupported behavior kind".into());
-    }
-    fields(
-        b,
-        "kind clock data output edge reset polarity reset_value priority",
-        "enable",
-    )?;
+    let required = match b["kind"].as_str() {
+        Some("register") => "kind clock data output edge reset polarity reset_value priority",
+        Some("pipeline") => "kind clock edge reset polarity priority lanes",
+        _ => return Err("E_BIND: unsupported behavior kind".into()),
+    };
+    fields(b, required, "enable")?;
     let mut assigned = BTreeSet::new();
-    for role in ["clock", "reset", "data", "enable"] {
+    for role in ["clock", "reset", "enable"] {
         if let Some(name) = b.get(role) {
             let port = name
                 .as_str()
                 .filter(|p| inputs.contains_key(*p) && assigned.insert(*p))
                 .ok_or_else(|| format!("E_BIND: invalid register {role} input"))?;
-            if role != "data" && inputs[port] != 1 {
+            if inputs[port] != 1 {
                 return Err(format!("E_BIND: {role} must be one bit"));
             }
         }
-    }
-    let data = b["data"].as_str().ok_or("E_BIND: missing data input")?;
-    if assigned.len() != inputs.len()
-        || outputs.len() != 1
-        || b["output"].as_str().and_then(|k| outputs.get(k)) != Some(&inputs[data])
-    {
-        return Err("E_BIND: invalid register roles or data width".into());
     }
     if !matches!(b["edge"].as_str(), Some("rising" | "falling"))
         || !matches!(b["polarity"].as_str(), Some("high" | "low"))
@@ -132,12 +148,38 @@ fn behavior(b: &Value, inputs: &Table, outputs: &Table) -> Result<(), String> {
     {
         return Err("E_BIND: invalid edge, reset polarity or priority".into());
     }
-    let width = inputs[data].as_u64().ok_or("E_BIND: missing data width")?;
-    if !b["reset_value"]
-        .as_u64()
-        .is_some_and(|v| u64::from(u64::BITS - v.leading_zeros()) <= width)
-    {
-        return Err("E_BIND: invalid reset value".into());
+    if b["kind"] == "pipeline" {
+        let lanes = named(b, "lanes")?;
+        if lanes.len() != outputs.len() {
+            return Err("E_BIND: expected one lane per output".into());
+        }
+        let latency = spec["latency"]
+            .as_u64()
+            .filter(|n| (1..=MAX_WIDTH).contains(n))
+            .ok_or("E_BIND: invalid pipeline latency")?;
+        let mut bits = 0;
+        for (output, lane) in lanes {
+            fields(lane, "data reset_value", "")?;
+            // Each factor and the previous running total are bounded by MAX_WIDTH.
+            bits += latency * lane_width(lane, output, inputs, outputs, &mut assigned)?;
+            if bits > MAX_WIDTH {
+                return Err("E_BIND: pipeline state exceeds 65536 bits".into());
+            }
+        }
+        if spec["state_bits"] != bits {
+            return Err(format!("E_BIND: expected {bits} pipeline state bits"));
+        }
+    } else {
+        let output = b["output"]
+            .as_str()
+            .ok_or("E_BIND: missing register output")?;
+        if outputs.len() != 1 {
+            return Err("E_BIND: expected one register output".into());
+        }
+        lane_width(b, output, inputs, outputs, &mut assigned)?;
+    }
+    if assigned.len() != inputs.len() {
+        return Err("E_BIND: unassigned input".into());
     }
     Ok(())
 }
@@ -202,7 +244,7 @@ pub(super) fn validate(spec: &Value, files: &BTreeMap<String, PathBuf>) -> Resul
     {
         return Err("E_BIND: invalid port width".into());
     }
-    behavior(&spec["behavior"], inputs, outputs)?;
+    behavior(spec, inputs, outputs)?;
     connections(spec, None).map(|_| ())
 }
 
@@ -499,6 +541,55 @@ mod tests {
         assert!(validate(&spec, &files)
             .unwrap_err()
             .contains("unexpected field extra"));
+    }
+
+    #[test]
+    fn pipeline_requires_distinct_roles_reset_values_and_bounded_state() {
+        let mut spec = json!({
+            "logical":"lab.bits.Delay", "device":"lab", "cell":"Bundle",
+            "model_sha256":"0123abcd".repeat(8), "parameters":{},
+            "inputs":{"clk":1,"rst":1,"ce":1,"d":3,"tag":1}, "outputs":{"q":3,"flag":1},
+            "state_bits":12, "latency":3,
+            "behavior":{"kind":"pipeline","clock":"clk","reset":"rst","edge":"rising",
+                "enable":"ce","polarity":"high","priority":"reset",
+                "lanes":{"q":{"data":"d","reset_value":7},"flag":{"data":"tag","reset_value":1}}},
+            "input_pins":{"CK":"clk","R":"rst","E":"ce","D":"d","A":"tag"},
+            "output_pins":{"Q":"q","B":"flag"}
+        });
+        validate(&spec, &BTreeMap::new()).unwrap();
+        for (path, value) in [
+            ("/behavior/priority", json!("enable")),
+            ("/behavior/enable", json!("tag")),
+            ("/behavior/enable", json!("rst")),
+            ("/behavior/lanes", json!({})),
+            ("/behavior/lanes/q", json!({"data":"d"})),
+            (
+                "/behavior/lanes/q",
+                json!({"data":"d","reset_value":0,"extra":1}),
+            ),
+            ("/behavior/lanes/q/reset_value", json!(8)),
+            ("/behavior/lanes/q/reset_value", json!(true)),
+            ("/behavior/lanes/flag/data", json!("d")),
+            ("/behavior/lanes/flag/data", json!("rst")),
+            ("/inputs/ce", json!(2)),
+            ("/inputs/tag", json!(2)),
+            ("/state_bits", json!(11)),
+            ("/latency", json!(0)),
+            ("/latency", json!(65537)),
+        ] {
+            rejects(spec.clone(), path, value, "E_BIND");
+        }
+        spec["behavior"].as_object_mut().unwrap().remove("enable");
+        assert!(validate(&spec, &BTreeMap::new())
+            .unwrap_err()
+            .contains("unassigned"));
+        spec["inputs"].as_object_mut().unwrap().remove("ce");
+        spec["input_pins"].as_object_mut().unwrap().remove("E");
+        spec["latency"] = json!(16384);
+        spec["state_bits"] = json!(65536);
+        validate(&spec, &BTreeMap::new()).unwrap();
+        spec["latency"] = json!(16385);
+        rejects(spec, "/state_bits", json!(65540), "E_BIND");
     }
 
     #[test]

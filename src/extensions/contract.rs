@@ -51,22 +51,50 @@ fn dependencies<'a>(block: &'a Value, drive: &'a Value) -> Result<BTreeSet<&'a s
     Ok(inputs)
 }
 
-fn register(block: &Value, binding: &Value, states: &[&str]) -> Result<(), String> {
-    let b = &binding["behavior"];
-    let data = text(b, "data")?;
-    let width = &binding["inputs"][data];
-    let [name] = states else {
-        return Err("E_CONTRACT: expected one register".into());
+fn reference<'a>(block: &'a Value, id: &Value) -> Result<&'a str, String> {
+    let term = node(block, id)?;
+    if term["op"] != "ref" {
+        return Err("E_CONTRACT: expected a direct signal reference".into());
+    }
+    text(term, "signal")
+}
+
+fn predecessor<'a>(
+    block: &'a Value,
+    name: &str,
+    next: &Value,
+    enable: Option<&Value>,
+) -> Result<&'a str, String> {
+    let Some(enable) = enable else {
+        return reference(block, next);
     };
-    let stored = &block["signals"][name];
-    if binding["state_bits"] != *width || binding["latency"] != 1 || stored["width"] != *width {
+    let update = node(block, next)?;
+    let args = &update["args"];
+    if update["op"] != "mux"
+        || !args.as_array().is_some_and(|a| a.len() == 3)
+        || enable != reference(block, &args[0])?
+        || reference(block, &args[2])? != name
+    {
         return Err(format!(
-            "E_CONTRACT: expected {width} state bits and latency 1"
+            "E_CONTRACT: {name}: expected active-high enable, new data and old-state hold"
         ));
     }
+    reference(block, &args[1])
+}
+
+fn sequential(block: &Value, binding: &Value, mut unused: BTreeSet<&str>) -> Result<(), String> {
+    let b = &binding["behavior"];
+    let latency = binding["latency"]
+        .as_u64()
+        .filter(|&n| n > 0)
+        .ok_or("E_CONTRACT: invalid latency")?;
+    if b["kind"] == "register" && latency != 1 {
+        return Err("E_CONTRACT: expected register latency 1".into());
+    }
     let domains = table(block, "domains")?;
-    let domain = domains
-        .get(text(stored, "domain")?)
+    let (key, domain) = domains
+        .iter()
+        .next()
         .filter(|_| domains.len() == 1)
         .ok_or("E_CONTRACT: expected a single register domain")?;
     if domain["clock"] != b["clock"] || domain["edge"] != b["edge"] {
@@ -83,40 +111,54 @@ fn register(block: &Value, binding: &Value, states: &[&str]) -> Result<(), Strin
                 .into(),
         );
     }
-    // A zero here is a valid node index, not an absent reset.
-    let init = node(
-        block,
-        stored
-            .get("reset_value")
-            .ok_or("E_CONTRACT: missing reset value")?,
-    )?;
-    if init["op"] != "const" || init["value"] != b["reset_value"] {
-        return Err("E_CONTRACT: wrong reset value".into());
-    }
 
-    let matches_ref = |id: &Value, expected: &str| -> Result<bool, String> {
-        let term = node(block, id)?;
-        Ok(term["op"] == "ref" && term["signal"] == expected)
-    };
-    let output = &block["signals"][text(b, "output")?];
-    if !matches_ref(&output["drive"], name)? {
-        return Err("E_CONTRACT: output must be the register value".into());
-    }
-    if b.get("enable").is_some() {
-        let update = node(block, &stored["next"])?;
-        let args = &update["args"];
-        if update["op"] != "mux"
-            || !args.as_array().is_some_and(|a| a.len() == 3)
-            || !matches_ref(&args[0], text(b, "enable")?)?
-            || !matches_ref(&args[1], data)?
-            || !matches_ref(&args[2], name)?
-        {
-            return Err(
-                "E_CONTRACT: expected active-high enable, new data and old-state hold".into(),
-            );
+    // Work backwards from each output. Consuming each register exactly once
+    // rejects cycles, shared or bypassed stages and otherwise invisible state.
+    let signals = &block["signals"];
+    let mut bits = 0;
+    for (output, width) in table(binding, "outputs")? {
+        let lane = if b["kind"] == "register" {
+            if b["output"] != output.as_str() {
+                return Err("E_CONTRACT: expected the declared register output".into());
+            }
+            b
+        } else {
+            &b["lanes"][output]
+        };
+        let data = text(lane, "data")?;
+        if binding["inputs"][data] != *width {
+            return Err(format!("E_CONTRACT: {output}: wrong input width"));
         }
-    } else if !matches_ref(&stored["next"], data)? {
-        return Err("E_CONTRACT: expected unconditional data update".into());
+        let mut name = reference(block, &signals[output]["drive"])?;
+        for stage in (1..=latency).rev() {
+            if !unused.remove(name) {
+                return Err(format!(
+                    "E_CONTRACT: {output} stage {stage}: expected a distinct register, got {name}"
+                ));
+            }
+            let stored = &signals[name];
+            if stored["domain"] != key.as_str() || stored["width"] != *width {
+                return Err(format!("E_CONTRACT: {name}: wrong domain or width"));
+            }
+            // Node index zero is a valid initializer.
+            let init = node(block, &stored["reset_value"])?;
+            if init["op"] != "const" || init["value"] != lane["reset_value"] {
+                return Err(format!("E_CONTRACT: {name}: wrong reset value"));
+            }
+            bits += width.as_u64().ok_or("E_CONTRACT: invalid lane width")?;
+            name = predecessor(block, name, &stored["next"], b.get("enable"))?;
+        }
+        if name != data {
+            return Err(format!(
+                "E_CONTRACT: {output}: expected {data} after tracing {latency} stages, got {name}"
+            ));
+        }
+    }
+    if let Some(name) = unused.first() {
+        return Err(format!("E_CONTRACT: extra register {name}"));
+    }
+    if binding["state_bits"] != bits {
+        return Err(format!("E_CONTRACT: expected {bits} state bits"));
     }
     Ok(())
 }
@@ -144,7 +186,7 @@ pub(super) fn contract(
 
     let behavior = &binding["behavior"];
     let mut ports = Map::new();
-    let mut states = Vec::new();
+    let mut states = BTreeSet::new();
     let inputs = table(binding, "inputs")?;
     let outputs = table(binding, "outputs")?;
     for (name, signal) in table(block, "signals")? {
@@ -153,7 +195,7 @@ pub(super) fn contract(
             "input" => inputs,
             "output" => outputs,
             "register" => {
-                states.push(name.as_str());
+                states.insert(name.as_str());
                 continue;
             }
             "wire" => continue,
@@ -199,7 +241,7 @@ pub(super) fn contract(
         return Err("E_CONTRACT: binding declares ports missing from IR".into());
     }
     match text(behavior, "kind")? {
-        "register" => register(block, binding, &states)?,
+        "register" | "pipeline" => sequential(block, binding, states)?,
         "combinational" => {
             if !table(block, "domains")?.is_empty()
                 || !states.is_empty()
@@ -442,6 +484,90 @@ mod tests {
             "state_bits":2,"behavior":{"kind":"register","data":"d","clock":"ck","edge":"falling",
              "reset":"clear","polarity":"low","reset_value":3,"output":"q"}});
         contract(&block, &map["definitions"]["D"], &spec, "sv").unwrap();
+    }
+
+    #[test]
+    fn trace_enabled_lanes_backwards_without_sharing_or_skipping_state() {
+        let code = "module Pair(in clk: clock, in rst: bit, in en: bit,
+            in a: uint[2], in b: uint[2], out x: uint[2], out y: uint[2]) {
+            sync rising(clk) reset high(rst) {
+                reg first: uint[2] = 0
+                reg last: uint[2] = 0
+                reg tag: uint[2] = 3
+                reg delayed: uint[2] = 3
+                next first = en ? a : first
+                next last = en ? first : last
+                next tag = en ? b : tag
+                next delayed = en ? tag : delayed
+                drive x = last
+                drive y = delayed
+            }
+        }";
+        let spec = json!({"inputs":{"clk":1,"rst":1,"en":1,"a":2,"b":2},
+            "outputs":{"x":2,"y":2},"latency":2,"state_bits":8,
+            "behavior":{"kind":"pipeline","clock":"clk","edge":"rising","reset":"rst",
+            "polarity":"high","priority":"reset","enable":"en",
+            "lanes":{"x":{"data":"a","reset_value":0},"y":{"data":"b","reset_value":3}}}});
+        let check = |source: &str, declaration: &Value| {
+            let build = design(&[("pair.xdl", source)]);
+            let block = xdl::dump(&build.root().design);
+            let map = build.rtl_map(true, false).unwrap();
+            for lang in ["v", "sv"] {
+                contract(&block, &map["definitions"]["Pair"], declaration, lang)?;
+            }
+            Ok::<_, String>(())
+        };
+        check(code, &spec).unwrap();
+        for (from, to) in [
+            ("rising", "falling"),
+            ("high(rst)", "low(rst)"),
+            ("reg tag: uint[2] = 3", "reg tag: uint[2] = 2"),
+            ("en ? b : tag", "en ? a : tag"),
+            ("en ? first : last", "en ? first : tag"),
+            ("en ? first : last", "!en ? first : last"),
+            ("en ? first : last", "first"),
+            ("en ? first : last", "en ? a : last"),
+            ("en ? tag : delayed", "en ? first : delayed"),
+            ("en ? tag : delayed", "en ? delayed : delayed"),
+            ("drive y = delayed", "drive y = tag"),
+            ("drive y = delayed", "drive y = last"),
+            ("next first = en ? a : first", "let tap: uint[2] = a\n                next first = en ? tap : first"),
+            ("next first =", "reg extra: uint[2] = 0\n                next extra = a\n                next first ="),
+        ] {
+            let err = check(&code.replace(from, to), &spec).unwrap_err();
+            assert!(err.starts_with("E_CONTRACT"), "{to}: {err}");
+        }
+        for latency in [1, 3] {
+            let mut other = spec.clone();
+            other["latency"] = json!(latency);
+            other["state_bits"] = json!(4 * latency);
+            assert!(check(code, &other).unwrap_err().starts_with("E_CONTRACT"));
+        }
+    }
+
+    #[test]
+    fn falling_pipeline_with_no_enable_uses_direct_updates() {
+        let build = design(&[(
+            "delay.xdl",
+            "module Delay(in ck: clock, in clear: bit, in d: bit, out q: bit) {
+            sync falling(ck) reset low(clear) {
+                reg first: bit = 1
+                reg middle: bit = 1
+                reg last: bit = 1
+                next first = d
+                next middle = first
+                next last = middle
+                drive q = last
+            }
+        }",
+        )]);
+        let block = xdl::dump(&build.root().design);
+        let map = build.rtl_map(false, false).unwrap();
+        let spec = json!({"inputs":{"ck":1,"clear":1,"d":1},"outputs":{"q":1},"latency":3,
+            "state_bits":3,"behavior":{"kind":"pipeline","clock":"ck","edge":"falling",
+            "reset":"clear","priority":"reset","polarity":"low",
+            "lanes":{"q":{"data":"d","reset_value":1}}}});
+        contract(&block, &map["definitions"]["Delay"], &spec, "sv").unwrap();
     }
 
     #[test]
