@@ -1,0 +1,16 @@
+{
+  "programs": {
+    "compiler": "59d1a94ab596e454ec3a5c8ac0a5f599a286e247a41b47f7fa0a2a46e91b1bb8",
+    "orc": "8f49cc1e54938e539d3b1f4977f040f2705514eb148401d33547a14e2dc92405"
+  },
+  "rejected": {
+    "index": {
+      "diagnostic": "ClaimSet.xdl:25:22: E_NAME: unknown or unreadable value first$gen$8 (source first[8]) in ClaimSet {\"N\": 8} (end column 27)",
+      "edited_line": 25
+    },
+    "same-width": {
+      "diagnostic": "PatchRange.xdl:14:42: E_TYPE: Contrast.Flat is a named variant, use the enum type for this destination in PatchRange {\"N\": 9} (end column 46)",
+      "edited_line": 14
+    }
+  }
+}

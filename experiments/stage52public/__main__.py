@@ -16,11 +16,21 @@ def compare(result, prior):
     require({**result, "programs": prior["programs"]} == prior, "changed replay")
 
 
+def recorded(legacy=False, first=False):
+    prior = json.loads((HERE/("legacy.json" if legacy else "results.json")).read_bytes())
+    if not legacy and not first:
+        delta = json.loads((HERE/"frozen.json").read_bytes())
+        prior["programs"] = delta["programs"]
+        prior["rejected"].update(delta["rejected"])
+    return prior
+
+
 def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("--compiler", type=Path, required=True)
     p.add_argument("--orc", type=Path, required=True)
     p.add_argument("--legacy", action="store_true", help="only ordinary XDL")
+    p.add_argument("--first", action="store_true", help="compare diagnostics with the original trial")
     p.add_argument("--quick", action="store_true", help="omit hardware checks")
     p.add_argument("--jobs", type=int, default=2)
     p.add_argument("--compare", action="store_true")
@@ -47,7 +57,7 @@ def main():
     if args.json:
         args.json.write_text(json.dumps(result, sort_keys=True, indent=2)+"\n")
     if args.compare:
-        prior = json.loads((HERE/("legacy.json" if args.legacy else "results.json")).read_bytes())
+        prior = recorded(args.legacy, args.first)
         if args.quick:
             prior["tools"] = {}
             for row in prior["rows"].values():
