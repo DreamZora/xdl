@@ -1,19 +1,20 @@
 module PatchFlow(
-    in clk: clock, in rst: bit,
-    in rd_valid: bit, in rd_tag: uint[3], in rd_error: bit, in rsp_ready: bit,
-    out rd_ready: bit, out rd_fire: bit,
-    out rsp_valid: bit, out rsp_error: bit, out rsp_tag: uint[3]
+    in clk: clock, in rst: bit @main,
+    in rd_valid: bit @main, in rd_tag: uint[3] @main, in rd_error: bit @main, in rsp_ready: bit @main,
+    out rd_ready: bit @main, out rd_fire: bit @main,
+    out rsp_valid: bit @main, out rsp_error: bit @main, out rsp_tag: uint[3] @main
 ) {
-    sync rising(clk) reset high(rst) {
-        reg full: bit = 0
-        reg tag: uint[3] = 0
-        reg error: bit = 0
+    domain main = rising(clk) reset none
+    sync main {
+        reg full: bit
+        reg tag: uint[3]
+        reg error: bit
 
         let ready = !rst & (!full | rsp_ready)
         let take = ready & rd_valid
         let valid = !rst & full
 
-        next full = ready ? rd_valid : full
+        next full = rst ? 0 : ready ? rd_valid : full
         next tag = take ? rd_tag : tag
         next error = take ? rd_error : error
 
