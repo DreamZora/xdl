@@ -38,3 +38,12 @@ python3 -m unittest discover -s experiments/stage72fpga -t .
 ```
 
 [核对说明](../../docs/stage-72fpga.md)列出各条路径的支持边界。`raw.json.gz` 保留原始子报告、普通硬件和 ECP5 各一份完整相同的引脚观测、三份 HX1K 位流及解码轨迹、两份原始模型差异波形。归档前核对相同的视图。离线重新解析波形，不执行综合、布线或仿真。
+
+## 预览与候选的对照
+
+```sh
+python3 -m experiments.stage72fpga.archive --archive experiments/stage72fpga/candidate \
+    --against experiments/stage72fpga/preview
+```
+
+两份归档各自重新核验，再比较实际导出、工程与激励、固件、引脚轨迹、器件配置、原语与时序、故障首差。网表映射是否变动单列为 `netmap_changed`。时间和峰值保留在各自测量中。
