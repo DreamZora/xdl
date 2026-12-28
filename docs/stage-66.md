@@ -63,3 +63,10 @@ done
 ```sh
 sh experiments/stage65/recheck.sh target/release/xdl
 ```
+## 第 65 至 66 阶段联合回归
+
+修订 `9f0916ff` 的[干净 Git 副本](../experiments/stage66/python.json)运行 `python3 -m experiments.stage34 --jobs 6`，610 个模块共 2,489 项测试通过，无跳过。另在 Linux x86-64 复核以下路径。
+
+- 默认与 LLVM 21 ORC 构建分别通过 480、499 项常规 Rust 测试。两版各另跑 10 项长测，合计 490、509 项。Clippy、格式以及关闭默认特性后的核心构建检查通过。两份 release 的 SHA-256 前缀分别为 `cab4da59` 和 `92439d7d`。
+- [65～66 联合脚本](../experiments/stage65/recheck.sh)通过 8 组 45 项单测并复现全部工程、映射、模型和故障归档。[63～64 联合脚本](../experiments/stage63/recheck.sh)通过 11 组 52 项单测和完整复测。单测已包含在全量 Python 计数中。另复测[工具链隔离](stage-55.md#55d-验收与复测)。
+- 将扩展复制到独立的中文路径，从另一工作目录用绝对路径重新制锁和运行本页命令。种子 41 的 ASC、SDC、SDF 与原布局逐字节一致，重建检查仍给出 `incomplete`。在副本的 `arcs.py` 末尾追加换行后，原锁返回 `E_EXTENSION` 并拒绝启动任务。
