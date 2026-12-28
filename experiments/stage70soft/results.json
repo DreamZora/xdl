@@ -1,0 +1,1273 @@
+{
+  "cases": {
+    "LineTap": {
+      "ledger": "47b7ff8ae04de32ed5b6876d45a7411dc4624c9309917ef4c2fc4194f85b72c7",
+      "package": {
+        "adapter.py": "8048d2a1e80490151b2c185b5cdb36c8001596262758c46f9e275edb01398f6d",
+        "arcs.py": "e0dfcfd84dc1386b9fab26bdabc7c630b0c75190732c7c6da6cb1c59a687621e",
+        "audit.py": "e48133d4902796bcd01e4b016699c7989d9f618579bb4a7cac52faab1acc68ad",
+        "hx1k.toml": "994aeb6a80409a394468a6bdffee48975a22089cdcf4e4eb7630198a1778e792",
+        "package.toml": "6bdd1a66ed7e24dfdb9262be18568b7e96259a61712e9b7347e0321330d45401",
+        "paths.py": "7eb6b65e592f2cb3cd889696acc622416d34112037ad628523deb45544017d3f",
+        "timing.py": "59092e63b548d03efdae9c9eed9577f40f93e1299f89ae49c0ad4325d625bbea"
+      },
+      "runs": {
+        "drop": {
+          "changed_outputs": 2,
+          "changed_states": 10,
+          "check": {
+            "accepted": 744,
+            "differences": 1,
+            "edges": 1594,
+            "enabled_bits": 2964,
+            "first": {
+              "accepted_at": 6,
+              "duplicate": 0,
+              "event": 6,
+              "expected": [
+                5,
+                255,
+                255
+              ],
+              "extra": 0,
+              "kind": "missing",
+              "missing": 255,
+              "observed": [],
+              "sequence": 2,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 740,
+            "latency": 0,
+            "observed": 740,
+            "observed_bits": 2956,
+            "status": "failed",
+            "zero_masks": 3
+          },
+          "first_error": {
+            "actual": 0,
+            "event": 9,
+            "expected": {
+              "known": 255,
+              "value": 255
+            },
+            "wrong_bits": 255
+          },
+          "first_state": 6,
+          "held": 523,
+          "known_sha256": "e14eb03c773e81e44069f9fc0cc1f64b99db695888e01c033fd8c23c1721ce6f",
+          "resets": 9,
+          "same_value_writes": 84,
+          "sweep": [
+            249,
+            87,
+            94,
+            56,
+            94,
+            37,
+            23
+          ],
+          "trace": "32cfdbfec18c589074bdc587616eff45acfed570e4c332ccc415fd5f42e26c1b",
+          "truncation": null,
+          "unknown_bits": 92
+        },
+        "extra_lane": {
+          "changed_outputs": 0,
+          "changed_states": 0,
+          "check": {
+            "accepted": 744,
+            "differences": 1,
+            "edges": 1594,
+            "enabled_bits": 2964,
+            "first": {
+              "accepted_at": 3,
+              "duplicate": 0,
+              "event": 3,
+              "expected": [
+                0,
+                5,
+                85
+              ],
+              "extra": 2,
+              "kind": "mask",
+              "missing": 0,
+              "observed": [
+                [
+                  0,
+                  5,
+                  87
+                ]
+              ],
+              "sequence": 1,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 741,
+            "latency": 0,
+            "observed": 741,
+            "observed_bits": 2965,
+            "status": "failed",
+            "zero_masks": 3
+          },
+          "first_error": null,
+          "first_state": null,
+          "held": 523,
+          "known_sha256": "e14eb03c773e81e44069f9fc0cc1f64b99db695888e01c033fd8c23c1721ce6f",
+          "resets": 9,
+          "same_value_writes": 84,
+          "sweep": [
+            249,
+            87,
+            94,
+            56,
+            94,
+            37,
+            23
+          ],
+          "trace": "0d60e7477964f3d299c12345f57b5cd0f5f5e05a0448d6774c2c124e46a1a13d",
+          "truncation": null,
+          "unknown_bits": 92
+        },
+        "late": {
+          "changed_outputs": 1,
+          "changed_states": 1,
+          "check": {
+            "accepted": 744,
+            "differences": 2,
+            "edges": 1594,
+            "enabled_bits": 2964,
+            "first": {
+              "accepted_at": 3,
+              "duplicate": 0,
+              "event": 3,
+              "expected": [
+                0,
+                5,
+                85
+              ],
+              "extra": 0,
+              "kind": "missing",
+              "missing": 85,
+              "observed": [],
+              "sequence": 1,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 741,
+            "latency": 0,
+            "observed": 741,
+            "observed_bits": 2964,
+            "status": "failed",
+            "zero_masks": 3
+          },
+          "first_error": {
+            "actual": 0,
+            "event": 4,
+            "expected": {
+              "known": 85,
+              "value": 5
+            },
+            "wrong_bits": 5
+          },
+          "first_state": 3,
+          "held": 523,
+          "known_sha256": "e14eb03c773e81e44069f9fc0cc1f64b99db695888e01c033fd8c23c1721ce6f",
+          "resets": 9,
+          "same_value_writes": 84,
+          "sweep": [
+            249,
+            87,
+            94,
+            56,
+            94,
+            37,
+            23
+          ],
+          "trace": "a4b37be83f6eaf5d647a06cb689dba5afea4f336e278d4aac614b5cc18d05b6b",
+          "truncation": null,
+          "unknown_bits": 92
+        },
+        "normal": {
+          "changed_outputs": 0,
+          "changed_states": 0,
+          "check": {
+            "accepted": 744,
+            "differences": 0,
+            "edges": 1594,
+            "enabled_bits": 2964,
+            "first": null,
+            "fragments": 741,
+            "latency": 0,
+            "observed": 741,
+            "observed_bits": 2964,
+            "status": "matched",
+            "zero_masks": 3
+          },
+          "first_error": null,
+          "first_state": null,
+          "held": 523,
+          "known_sha256": "e14eb03c773e81e44069f9fc0cc1f64b99db695888e01c033fd8c23c1721ce6f",
+          "resets": 9,
+          "same_value_writes": 84,
+          "sweep": [
+            249,
+            87,
+            94,
+            56,
+            94,
+            37,
+            23
+          ],
+          "trace": "303b9ac6332d18f6b1c17495a66f13903654aa1f66c307933ac1ded4575792fd",
+          "truncation": "observation calendar at sample 1594: expected 1594, got None",
+          "unknown_bits": 92
+        },
+        "policy": {
+          "changed_outputs": 860,
+          "changed_states": 0,
+          "check": {
+            "accepted": 744,
+            "differences": 0,
+            "edges": 1594,
+            "enabled_bits": 2964,
+            "first": null,
+            "fragments": 741,
+            "latency": 0,
+            "observed": 741,
+            "observed_bits": 2964,
+            "status": "matched",
+            "zero_masks": 3
+          },
+          "first_error": {
+            "actual": 1,
+            "event": 11,
+            "expected": {
+              "known": 85,
+              "value": 5
+            },
+            "wrong_bits": 4
+          },
+          "first_state": null,
+          "held": 523,
+          "known_sha256": "e14eb03c773e81e44069f9fc0cc1f64b99db695888e01c033fd8c23c1721ce6f",
+          "resets": 9,
+          "same_value_writes": 84,
+          "sweep": [
+            249,
+            87,
+            94,
+            56,
+            94,
+            37,
+            23
+          ],
+          "trace": "ed5918e657730f66c819824bdae8b2377be944fec7c7d0cd29a0d253a7c64c87",
+          "truncation": null,
+          "unknown_bits": 92
+        },
+        "repeat": {
+          "changed_outputs": 0,
+          "changed_states": 0,
+          "check": {
+            "accepted": 744,
+            "differences": 1,
+            "edges": 1594,
+            "enabled_bits": 2964,
+            "first": {
+              "accepted_at": null,
+              "duplicate": 0,
+              "event": 9,
+              "expected": null,
+              "extra": 255,
+              "kind": "unexpected",
+              "missing": 0,
+              "observed": [
+                [
+                  5,
+                  255,
+                  255
+                ]
+              ],
+              "sequence": null,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 742,
+            "latency": 0,
+            "observed": 742,
+            "observed_bits": 2972,
+            "status": "failed",
+            "zero_masks": 3
+          },
+          "first_error": null,
+          "first_state": null,
+          "held": 523,
+          "known_sha256": "e14eb03c773e81e44069f9fc0cc1f64b99db695888e01c033fd8c23c1721ce6f",
+          "resets": 9,
+          "same_value_writes": 85,
+          "sweep": [
+            249,
+            87,
+            94,
+            56,
+            94,
+            37,
+            23
+          ],
+          "trace": "69e679f8dd1635098f0316763b20eea0440ff24f1cd484340751ec47be322b46",
+          "truncation": null,
+          "unknown_bits": 92
+        },
+        "reset_write": {
+          "changed_outputs": 2,
+          "changed_states": 8,
+          "check": {
+            "accepted": 744,
+            "differences": 1,
+            "edges": 1594,
+            "enabled_bits": 2964,
+            "first": {
+              "accepted_at": null,
+              "duplicate": 0,
+              "event": 8,
+              "expected": null,
+              "extra": 255,
+              "kind": "unexpected",
+              "missing": 0,
+              "observed": [
+                [
+                  5,
+                  0,
+                  255
+                ]
+              ],
+              "sequence": null,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 742,
+            "latency": 0,
+            "observed": 742,
+            "observed_bits": 2972,
+            "status": "failed",
+            "zero_masks": 3
+          },
+          "first_error": {
+            "actual": 0,
+            "event": 9,
+            "expected": {
+              "known": 255,
+              "value": 255
+            },
+            "wrong_bits": 255
+          },
+          "first_state": 8,
+          "held": 523,
+          "known_sha256": "e14eb03c773e81e44069f9fc0cc1f64b99db695888e01c033fd8c23c1721ce6f",
+          "resets": 9,
+          "same_value_writes": 84,
+          "sweep": [
+            249,
+            87,
+            94,
+            56,
+            94,
+            37,
+            23
+          ],
+          "trace": "f39f211788b6100dcf3f64050bc2566e8c13f1edd5e2f6b256b96ed738c00389",
+          "truncation": null,
+          "unknown_bits": 92
+        },
+        "swap_data": {
+          "changed_outputs": 3,
+          "changed_states": 8,
+          "check": {
+            "accepted": 744,
+            "differences": 1,
+            "edges": 1594,
+            "enabled_bits": 2964,
+            "first": {
+              "accepted_at": 3,
+              "duplicate": 0,
+              "event": 3,
+              "expected": [
+                0,
+                5,
+                85
+              ],
+              "extra": 0,
+              "kind": "data",
+              "missing": 0,
+              "observed": [
+                [
+                  0,
+                  20,
+                  85
+                ]
+              ],
+              "sequence": 1,
+              "wrong_address": 0,
+              "wrong_data": 17
+            },
+            "fragments": 741,
+            "latency": 0,
+            "observed": 741,
+            "observed_bits": 2964,
+            "status": "failed",
+            "zero_masks": 3
+          },
+          "first_error": {
+            "actual": 20,
+            "event": 4,
+            "expected": {
+              "known": 85,
+              "value": 5
+            },
+            "wrong_bits": 17
+          },
+          "first_state": 3,
+          "held": 523,
+          "known_sha256": "e14eb03c773e81e44069f9fc0cc1f64b99db695888e01c033fd8c23c1721ce6f",
+          "resets": 9,
+          "same_value_writes": 84,
+          "sweep": [
+            249,
+            87,
+            94,
+            56,
+            94,
+            37,
+            23
+          ],
+          "trace": "db9c0cc6952c502908770ddf641eacf027a7663e260b1fe2a8a3a4b717ea2cdf",
+          "truncation": null,
+          "unknown_bits": 92
+        },
+        "swap_mask": {
+          "changed_outputs": 3,
+          "changed_states": 8,
+          "check": {
+            "accepted": 744,
+            "differences": 1,
+            "edges": 1594,
+            "enabled_bits": 2964,
+            "first": {
+              "accepted_at": 3,
+              "duplicate": 0,
+              "event": 3,
+              "expected": [
+                0,
+                5,
+                85
+              ],
+              "extra": 2,
+              "kind": "mask",
+              "missing": 1,
+              "observed": [
+                [
+                  0,
+                  4,
+                  86
+                ]
+              ],
+              "sequence": 1,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 741,
+            "latency": 0,
+            "observed": 741,
+            "observed_bits": 2964,
+            "status": "failed",
+            "zero_masks": 3
+          },
+          "first_error": {
+            "actual": 4,
+            "event": 4,
+            "expected": {
+              "known": 85,
+              "value": 5
+            },
+            "wrong_bits": 1
+          },
+          "first_state": 3,
+          "held": 523,
+          "known_sha256": "e14eb03c773e81e44069f9fc0cc1f64b99db695888e01c033fd8c23c1721ce6f",
+          "resets": 9,
+          "same_value_writes": 84,
+          "sweep": [
+            249,
+            87,
+            94,
+            56,
+            94,
+            37,
+            23
+          ],
+          "trace": "c6421db08a678db2db4fc611e21735b07f8a43963ed6776d1a9546f1d573c34a",
+          "truncation": null,
+          "unknown_bits": 92
+        },
+        "zero_mask": {
+          "changed_outputs": 1,
+          "changed_states": 2,
+          "check": {
+            "accepted": 744,
+            "differences": 1,
+            "edges": 1594,
+            "enabled_bits": 2964,
+            "first": {
+              "accepted_at": 51,
+              "duplicate": 0,
+              "event": 51,
+              "expected": [
+                4,
+                0,
+                0
+              ],
+              "extra": 1,
+              "kind": "unexpected",
+              "missing": 0,
+              "observed": [
+                [
+                  4,
+                  0,
+                  1
+                ]
+              ],
+              "sequence": 17,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 742,
+            "latency": 0,
+            "observed": 742,
+            "observed_bits": 2965,
+            "status": "failed",
+            "zero_masks": 3
+          },
+          "first_error": {
+            "actual": 108,
+            "event": 53,
+            "expected": {
+              "known": 255,
+              "value": 109
+            },
+            "wrong_bits": 1
+          },
+          "first_state": 51,
+          "held": 523,
+          "known_sha256": "e14eb03c773e81e44069f9fc0cc1f64b99db695888e01c033fd8c23c1721ce6f",
+          "resets": 9,
+          "same_value_writes": 83,
+          "sweep": [
+            249,
+            87,
+            94,
+            56,
+            94,
+            37,
+            23
+          ],
+          "trace": "cce67a914e2eb409fa7be00cd1865e37c75850e4efd41c3d6336d196f78ec4e2",
+          "truncation": null,
+          "unknown_bits": 92
+        }
+      },
+      "source": {
+        "collisions": 744,
+        "held": 523,
+        "invalid_read": 72,
+        "invalid_write": 35,
+        "partial": 3,
+        "partial_collisions": 731,
+        "reset": 9,
+        "samples": 1594,
+        "sha256": "e3c025c54e416e78dfced37a32a5a0465b1aa98def0054201cc123c74025c31c",
+        "unknown": 10,
+        "updates": 744,
+        "write_while_held": 0
+      },
+      "stimulus": "8af26f5781c8eabfd118b614179ef34d96e77672bf7a630d6cfe28a7af695c6d",
+      "variants": {
+        "normal": {
+          "bench": "efb69d9964fe436772df6ffc74207367fd5bbc7710b0c0f964b6da51aa620876",
+          "cells": {
+            "$scopeinfo": 3,
+            "SB_DFFE": 56,
+            "SB_DFFESR": 18,
+            "SB_LUT4": 125
+          },
+          "circuits": {
+            "inject": "894c1c0203144a8acf65b11d39cb41b787c12e97dc5f58c863b0b4f52e52967b",
+            "normal": "4a29993af1e7d87633ffe117b9492d8f01df5e6a3117978d573d299b47f4b218"
+          },
+          "first": null,
+          "interpreter": "d093e24f12c3eb0162fe5da145fee736563aebc944d5071897ad80da184ba186",
+          "map": {
+            "design.il": "c4cba76b2fed98651ed5d566d020d7c0e572aabf6d27e10058500588c756ea45",
+            "ir.json": "f83ebb0dcf05dec52b71d8c51a44607c3ae589e2cac3290680a193577310855f",
+            "mapped.json@YOSYS": "56dc99873352c9f3b146536834aa68c0d1d7304f7e13773dd68b3fce9f86be62",
+            "mapped.v": "4a29993af1e7d87633ffe117b9492d8f01df5e6a3117978d573d299b47f4b218",
+            "raw.json": "d89515cac89b0463f3585b3a73d73ef6cec01f207f0f7287e1a5025377f1dff4",
+            "sources.json": "6c2d3c3831da76d1e85d4d3934a16f7d8a2c5e61500807c5bd04fc65d9e5b1e3"
+          }
+        },
+        "policy": {
+          "bench": "efb69d9964fe436772df6ffc74207367fd5bbc7710b0c0f964b6da51aa620876",
+          "cells": {
+            "$scopeinfo": 3,
+            "SB_DFFE": 56,
+            "SB_DFFESR": 18,
+            "SB_LUT4": 141
+          },
+          "circuits": {
+            "policy": "86a3734001a53ab999400b4843022e7a0935ec22c300c76a45f09593bd3a8227"
+          },
+          "first": [
+            3,
+            "after",
+            "previous",
+            "xxxxxxxx",
+            "x0x0x1x1"
+          ],
+          "interpreter": "c5762645acf22db712cfd1148b06803e27577c5c4b592557e8eb3b628c97a41b",
+          "map": {
+            "design.il": "a7a6fe1c063b7b092348c5abf0a65ed9def96da148f3783468779968a35fcc48",
+            "ir.json": "f2f10b7e7ef53ab73d40b67ba6e3c930c5ea45dc5f56eefea94d226c00540131",
+            "mapped.json@YOSYS": "c114c77ec016a8b72b0805e6e6758043e3d900ab22ff48f5263a512d5c0bad57",
+            "mapped.v": "86a3734001a53ab999400b4843022e7a0935ec22c300c76a45f09593bd3a8227",
+            "raw.json": "084a031832dff10da5e7d0c59880aaf7b0045093f267ea3b25ad2182acf586a2",
+            "sources.json": "dbf0941fb662f1e33a03da5d067a31be01e934eaca9b0e1e61b504e69877c246"
+          }
+        }
+      }
+    },
+    "RouteLookup": {
+      "ledger": "e8168da1168fc6e144f41b6e88c50a244d7bb6d26831424b947224a0ee2a1f4b",
+      "package": {
+        "adapter.py": "8048d2a1e80490151b2c185b5cdb36c8001596262758c46f9e275edb01398f6d",
+        "arcs.py": "e0dfcfd84dc1386b9fab26bdabc7c630b0c75190732c7c6da6cb1c59a687621e",
+        "audit.py": "e48133d4902796bcd01e4b016699c7989d9f618579bb4a7cac52faab1acc68ad",
+        "hx1k.toml": "994aeb6a80409a394468a6bdffee48975a22089cdcf4e4eb7630198a1778e792",
+        "package.toml": "6bdd1a66ed7e24dfdb9262be18568b7e96259a61712e9b7347e0321330d45401",
+        "paths.py": "7eb6b65e592f2cb3cd889696acc622416d34112037ad628523deb45544017d3f",
+        "timing.py": "59092e63b548d03efdae9c9eed9577f40f93e1299f89ae49c0ad4325d625bbea"
+      },
+      "runs": {
+        "drop": {
+          "changed_outputs": 1,
+          "changed_states": 6,
+          "check": {
+            "accepted": 8596,
+            "differences": 1,
+            "edges": 9498,
+            "enabled_bits": 51561,
+            "first": {
+              "accepted_at": 6,
+              "duplicate": 0,
+              "event": 6,
+              "expected": [
+                1,
+                4095,
+                4095
+              ],
+              "extra": 0,
+              "kind": "missing",
+              "missing": 4095,
+              "observed": [],
+              "sequence": 2,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 8593,
+            "latency": 0,
+            "observed": 8593,
+            "observed_bits": 51549,
+            "status": "failed",
+            "zero_masks": 2
+          },
+          "first_error": {
+            "actual": 0,
+            "event": 9,
+            "expected": {
+              "known": 4095,
+              "value": 4095
+            },
+            "wrong_bits": 4095
+          },
+          "first_state": 6,
+          "held": 659,
+          "known_sha256": "c19923a8bfc979e1a9b109290cd58efca00118dc3faca0be246dcba9f7124f7e",
+          "resets": 9,
+          "same_value_writes": 992,
+          "sweep": [
+            3009,
+            3964,
+            3163,
+            2827,
+            1402
+          ],
+          "trace": "f2b88f19157e836b765b324958d5b0e0c2e2e955260b2703c6d8c630524ccf58",
+          "truncation": null,
+          "unknown_bits": 36
+        },
+        "extra_lane": {
+          "changed_outputs": 0,
+          "changed_states": 0,
+          "check": {
+            "accepted": 8596,
+            "differences": 1,
+            "edges": 9498,
+            "enabled_bits": 51561,
+            "first": {
+              "accepted_at": 3,
+              "duplicate": 0,
+              "event": 3,
+              "expected": [
+                0,
+                261,
+                1365
+              ],
+              "extra": 2,
+              "kind": "mask",
+              "missing": 0,
+              "observed": [
+                [
+                  0,
+                  261,
+                  1367
+                ]
+              ],
+              "sequence": 1,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 8594,
+            "latency": 0,
+            "observed": 8594,
+            "observed_bits": 51562,
+            "status": "failed",
+            "zero_masks": 2
+          },
+          "first_error": null,
+          "first_state": null,
+          "held": 659,
+          "known_sha256": "c19923a8bfc979e1a9b109290cd58efca00118dc3faca0be246dcba9f7124f7e",
+          "resets": 9,
+          "same_value_writes": 992,
+          "sweep": [
+            3009,
+            3964,
+            3163,
+            2827,
+            1402
+          ],
+          "trace": "96629c8de699c9e285914d55210378df738ef2e42d19b45b42b07dd62dd04ad7",
+          "truncation": null,
+          "unknown_bits": 36
+        },
+        "late": {
+          "changed_outputs": 1,
+          "changed_states": 1,
+          "check": {
+            "accepted": 8596,
+            "differences": 2,
+            "edges": 9498,
+            "enabled_bits": 51561,
+            "first": {
+              "accepted_at": 3,
+              "duplicate": 0,
+              "event": 3,
+              "expected": [
+                0,
+                261,
+                1365
+              ],
+              "extra": 0,
+              "kind": "missing",
+              "missing": 1365,
+              "observed": [],
+              "sequence": 1,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 8594,
+            "latency": 0,
+            "observed": 8594,
+            "observed_bits": 51561,
+            "status": "failed",
+            "zero_masks": 2
+          },
+          "first_error": {
+            "actual": 0,
+            "event": 4,
+            "expected": {
+              "known": 1365,
+              "value": 261
+            },
+            "wrong_bits": 261
+          },
+          "first_state": 3,
+          "held": 659,
+          "known_sha256": "c19923a8bfc979e1a9b109290cd58efca00118dc3faca0be246dcba9f7124f7e",
+          "resets": 9,
+          "same_value_writes": 992,
+          "sweep": [
+            3009,
+            3964,
+            3163,
+            2827,
+            1402
+          ],
+          "trace": "7e9443da1d934c246d4a7bc1e34f92874fd29a8386c5eb147a4c5c044718a1e6",
+          "truncation": null,
+          "unknown_bits": 36
+        },
+        "normal": {
+          "changed_outputs": 0,
+          "changed_states": 0,
+          "check": {
+            "accepted": 8596,
+            "differences": 0,
+            "edges": 9498,
+            "enabled_bits": 51561,
+            "first": null,
+            "fragments": 8594,
+            "latency": 0,
+            "observed": 8594,
+            "observed_bits": 51561,
+            "status": "matched",
+            "zero_masks": 2
+          },
+          "first_error": null,
+          "first_state": null,
+          "held": 659,
+          "known_sha256": "c19923a8bfc979e1a9b109290cd58efca00118dc3faca0be246dcba9f7124f7e",
+          "resets": 9,
+          "same_value_writes": 992,
+          "sweep": [
+            3009,
+            3964,
+            3163,
+            2827,
+            1402
+          ],
+          "trace": "735666ae6c4a4d0ebfe3621b793ba0586f3cb57bf1b3d8de3efde6da277d20dd",
+          "truncation": "observation calendar at sample 9498: expected 9498, got None",
+          "unknown_bits": 36
+        },
+        "policy": {
+          "changed_outputs": 7295,
+          "changed_states": 0,
+          "check": {
+            "accepted": 8596,
+            "differences": 0,
+            "edges": 9498,
+            "enabled_bits": 51561,
+            "first": null,
+            "fragments": 8594,
+            "latency": 0,
+            "observed": 8594,
+            "observed_bits": 51561,
+            "status": "matched",
+            "zero_masks": 2
+          },
+          "first_error": {
+            "actual": 0,
+            "event": 3,
+            "expected": {
+              "known": 1365,
+              "value": 261
+            },
+            "wrong_bits": 261
+          },
+          "first_state": null,
+          "held": 659,
+          "known_sha256": "c19923a8bfc979e1a9b109290cd58efca00118dc3faca0be246dcba9f7124f7e",
+          "resets": 9,
+          "same_value_writes": 992,
+          "sweep": [
+            3009,
+            3964,
+            3163,
+            2827,
+            1402
+          ],
+          "trace": "92f36b640e248f3a58b54f021319107891d3c9a11ab90ea057f16a807644d598",
+          "truncation": null,
+          "unknown_bits": 36
+        },
+        "repeat": {
+          "changed_outputs": 0,
+          "changed_states": 0,
+          "check": {
+            "accepted": 8596,
+            "differences": 1,
+            "edges": 9498,
+            "enabled_bits": 51561,
+            "first": {
+              "accepted_at": null,
+              "duplicate": 0,
+              "event": 9,
+              "expected": null,
+              "extra": 4095,
+              "kind": "unexpected",
+              "missing": 0,
+              "observed": [
+                [
+                  1,
+                  4095,
+                  4095
+                ]
+              ],
+              "sequence": null,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 8595,
+            "latency": 0,
+            "observed": 8595,
+            "observed_bits": 51573,
+            "status": "failed",
+            "zero_masks": 2
+          },
+          "first_error": null,
+          "first_state": null,
+          "held": 659,
+          "known_sha256": "c19923a8bfc979e1a9b109290cd58efca00118dc3faca0be246dcba9f7124f7e",
+          "resets": 9,
+          "same_value_writes": 993,
+          "sweep": [
+            3009,
+            3964,
+            3163,
+            2827,
+            1402
+          ],
+          "trace": "de96867009fb32b21d09974ebf5f2a5f5a12b895f59f98b6874858d3dede9094",
+          "truncation": null,
+          "unknown_bits": 36
+        },
+        "reset_write": {
+          "changed_outputs": 1,
+          "changed_states": 4,
+          "check": {
+            "accepted": 8596,
+            "differences": 1,
+            "edges": 9498,
+            "enabled_bits": 51561,
+            "first": {
+              "accepted_at": null,
+              "duplicate": 0,
+              "event": 8,
+              "expected": null,
+              "extra": 4095,
+              "kind": "unexpected",
+              "missing": 0,
+              "observed": [
+                [
+                  1,
+                  0,
+                  4095
+                ]
+              ],
+              "sequence": null,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 8595,
+            "latency": 0,
+            "observed": 8595,
+            "observed_bits": 51573,
+            "status": "failed",
+            "zero_masks": 2
+          },
+          "first_error": {
+            "actual": 0,
+            "event": 9,
+            "expected": {
+              "known": 4095,
+              "value": 4095
+            },
+            "wrong_bits": 4095
+          },
+          "first_state": 8,
+          "held": 659,
+          "known_sha256": "c19923a8bfc979e1a9b109290cd58efca00118dc3faca0be246dcba9f7124f7e",
+          "resets": 9,
+          "same_value_writes": 992,
+          "sweep": [
+            3009,
+            3964,
+            3163,
+            2827,
+            1402
+          ],
+          "trace": "da8fe4939580513e6cc6e28e2b87bb3ab2228878ccf3f603df8963e3312f496b",
+          "truncation": null,
+          "unknown_bits": 36
+        },
+        "swap_data": {
+          "changed_outputs": 1,
+          "changed_states": 4,
+          "check": {
+            "accepted": 8596,
+            "differences": 1,
+            "edges": 9498,
+            "enabled_bits": 51561,
+            "first": {
+              "accepted_at": 3,
+              "duplicate": 0,
+              "event": 3,
+              "expected": [
+                0,
+                261,
+                1365
+              ],
+              "extra": 0,
+              "kind": "data",
+              "missing": 0,
+              "observed": [
+                [
+                  0,
+                  276,
+                  1365
+                ]
+              ],
+              "sequence": 1,
+              "wrong_address": 0,
+              "wrong_data": 17
+            },
+            "fragments": 8594,
+            "latency": 0,
+            "observed": 8594,
+            "observed_bits": 51561,
+            "status": "failed",
+            "zero_masks": 2
+          },
+          "first_error": {
+            "actual": 276,
+            "event": 4,
+            "expected": {
+              "known": 1365,
+              "value": 261
+            },
+            "wrong_bits": 17
+          },
+          "first_state": 3,
+          "held": 659,
+          "known_sha256": "c19923a8bfc979e1a9b109290cd58efca00118dc3faca0be246dcba9f7124f7e",
+          "resets": 9,
+          "same_value_writes": 992,
+          "sweep": [
+            3009,
+            3964,
+            3163,
+            2827,
+            1402
+          ],
+          "trace": "7e3b7b2a15386e56e128a7037115ff7bfe269cf5d55c64dbab64b47b71867782",
+          "truncation": null,
+          "unknown_bits": 36
+        },
+        "swap_mask": {
+          "changed_outputs": 1,
+          "changed_states": 4,
+          "check": {
+            "accepted": 8596,
+            "differences": 1,
+            "edges": 9498,
+            "enabled_bits": 51561,
+            "first": {
+              "accepted_at": 3,
+              "duplicate": 0,
+              "event": 3,
+              "expected": [
+                0,
+                261,
+                1365
+              ],
+              "extra": 2,
+              "kind": "mask",
+              "missing": 1,
+              "observed": [
+                [
+                  0,
+                  260,
+                  1366
+                ]
+              ],
+              "sequence": 1,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 8594,
+            "latency": 0,
+            "observed": 8594,
+            "observed_bits": 51561,
+            "status": "failed",
+            "zero_masks": 2
+          },
+          "first_error": {
+            "actual": 260,
+            "event": 4,
+            "expected": {
+              "known": 1365,
+              "value": 261
+            },
+            "wrong_bits": 1
+          },
+          "first_state": 3,
+          "held": 659,
+          "known_sha256": "c19923a8bfc979e1a9b109290cd58efca00118dc3faca0be246dcba9f7124f7e",
+          "resets": 9,
+          "same_value_writes": 992,
+          "sweep": [
+            3009,
+            3964,
+            3163,
+            2827,
+            1402
+          ],
+          "trace": "bd6505f7879641dfb6dc8dacba271ed1c22cf9c6b8c1579bbf1a869582e24851",
+          "truncation": null,
+          "unknown_bits": 36
+        },
+        "zero_mask": {
+          "changed_outputs": 0,
+          "changed_states": 2,
+          "check": {
+            "accepted": 8596,
+            "differences": 1,
+            "edges": 9498,
+            "enabled_bits": 51561,
+            "first": {
+              "accepted_at": 275,
+              "duplicate": 0,
+              "event": 275,
+              "expected": [
+                0,
+                0,
+                0
+              ],
+              "extra": 1,
+              "kind": "unexpected",
+              "missing": 0,
+              "observed": [
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "sequence": 89,
+              "wrong_address": 0,
+              "wrong_data": 0
+            },
+            "fragments": 8595,
+            "latency": 0,
+            "observed": 8595,
+            "observed_bits": 51562,
+            "status": "failed",
+            "zero_masks": 2
+          },
+          "first_error": null,
+          "first_state": 275,
+          "held": 659,
+          "known_sha256": "c19923a8bfc979e1a9b109290cd58efca00118dc3faca0be246dcba9f7124f7e",
+          "resets": 9,
+          "same_value_writes": 991,
+          "sweep": [
+            3009,
+            3964,
+            3163,
+            2827,
+            1402
+          ],
+          "trace": "3bf16850873473dd55a2cb523a28d1b53b7a2c48b454bd12536e1a752650e4a0",
+          "truncation": null,
+          "unknown_bits": 36
+        }
+      },
+      "source": {
+        "collisions": 8220,
+        "different_banks": 39,
+        "different_rows": 106,
+        "held": 659,
+        "invalid_read": 227,
+        "invalid_write": 246,
+        "partial": 2,
+        "partial_collisions": 8210,
+        "reset": 9,
+        "samples": 9498,
+        "sha256": "dfc8734211a13088056782b7c79b466028ddb2fb9524ff7c136a22629925a9e3",
+        "unknown": 2,
+        "updates": 8596,
+        "write_while_held": 194
+      },
+      "stimulus": "a60504b8b3c18deecc6a0cf41c5a3545a0c3d27f71c6384c61a2357170115e69",
+      "variants": {
+        "normal": {
+          "bench": "e9694e8cf26ace1f7e8592fe60efb048d7c1bf08d8b010278553ada2333a31ac",
+          "cells": {
+            "$scopeinfo": 4,
+            "SB_DFFE": 60,
+            "SB_DFFESR": 26,
+            "SB_LUT4": 144
+          },
+          "circuits": {
+            "inject": "01bbb1509a883a0360cffa4ac0c8cc0076ead0710871c8d4e13b6001bae389fe",
+            "normal": "7dcd7d33dc72801a327e421134fe21b65d60cd0f4ad54aebe175ec8a78c2f8a7"
+          },
+          "first": null,
+          "interpreter": "3e8af1628bc915117b56f8895aa47a12445e3395ed170c8891ddc4f3141b0902",
+          "map": {
+            "design.il": "2541986219754d425da1f8f0b85b4e17082dd68599e544465d9b2de17ccb7a13",
+            "ir.json": "da9d9fa6c33c870ee4c9ea1ae1774ca762b799c7193aa478950822b8644958b0",
+            "mapped.json@YOSYS": "cf093d69095ad66c1372a2385d896e82f0aa902e8d94b429fd5f12f83277eed4",
+            "mapped.v": "7dcd7d33dc72801a327e421134fe21b65d60cd0f4ad54aebe175ec8a78c2f8a7",
+            "raw.json": "356b533d96cb268852cdab8235ac52619fbef85b33e1eee1eaf7229d202a870d",
+            "sources.json": "789fc76c9af80ce8652238ca912cd777519d47d98644706c4d119e0f8eabcecc"
+          }
+        },
+        "policy": {
+          "bench": "e9694e8cf26ace1f7e8592fe60efb048d7c1bf08d8b010278553ada2333a31ac",
+          "cells": {
+            "$scopeinfo": 4,
+            "SB_DFFE": 60,
+            "SB_DFFESR": 26,
+            "SB_LUT4": 122
+          },
+          "circuits": {
+            "policy": "5dee57ad3035c508143dbf1b0b5a16137ff9f6c6acb237740cbe431dae7a8a22"
+          },
+          "first": [
+            3,
+            "after",
+            "route",
+            "x0x1x0x0x1x1",
+            "xxxxxxxxxxxx"
+          ],
+          "interpreter": "325fb5d659226ee79ed08015dacad5d4fabb018816cb380220381018f424731a",
+          "map": {
+            "design.il": "80d626d8a6c13145c816ee8fe827511130091dbdb7c01f0af3a9c0e2dc3a1231",
+            "ir.json": "c99a9b5d2a1e66ef70d9342ffc0c6aa769abe0e938a8ba53d2d0155e9ddad7b8",
+            "mapped.json@YOSYS": "a8b2e283bcf5f67e199dfc33b62c6c7ec97523c4999e89a5354d902d814cb368",
+            "mapped.v": "5dee57ad3035c508143dbf1b0b5a16137ff9f6c6acb237740cbe431dae7a8a22",
+            "raw.json": "038bc4a346c2c070149d2ab3c856ab5927f0bfc5c4a59e9403dd825c8f6992fe",
+            "sources.json": "e55738a981135d4350c36ac8b7422dcb6ad7cc6a3d8c0526016384076f3134a9"
+          }
+        }
+      }
+    }
+  },
+  "compiler": "cab4da59f52072c733d63b70cc670df08a5e39f9da3b82b55984eb01bd546ac2",
+  "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
