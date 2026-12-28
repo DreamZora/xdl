@@ -1,0 +1,374 @@
+{
+  "compiler_sha256": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+  "cost": {
+    "buffers_cold": {
+      "bytes": 127556,
+      "ns": 18276753,
+      "peak_kib": 6692,
+      "sha256": "a829535c816c591cabbe61240e6e64601916bed8c3936234b36a2709ca8c4211"
+    },
+    "cold": {
+      "ir": {
+        "bytes": 2060145,
+        "ns": 43590667,
+        "peak_kib": 23844,
+        "sha256": "a74941df687cf3b62e2dfc82bb08b3113af43ff7ecd58528bd4719d3075de2c6"
+      },
+      "map": {
+        "bytes": 1601028,
+        "ns": 52644795,
+        "peak_kib": 20004,
+        "sha256": "000702308bf1910b5725eaa5fb3657ad68a7439a4a4c2ca8ee5ee65b4e6ed2f3"
+      },
+      "sv": {
+        "bytes": 127556,
+        "ns": 8629421,
+        "peak_kib": 6692,
+        "sha256": "61d5133752a5965473dcbcd91298f78195a75636a66832d7a5431daa98e874f0"
+      },
+      "timing": {
+        "bytes": 9124,
+        "ns": 8013053,
+        "peak_kib": 6436,
+        "sha256": "a5399ac84710dc8836ef11783d7a609c2d1729d941a1ccaf6a9ec05ebe1e3168"
+      }
+    },
+    "counts": {
+      "children": 18,
+      "clock_bindings": 13,
+      "clock_domains": 1,
+      "copies": {
+        "Alu32": 1,
+        "AxiBridge$CLEAR_WORD$1025": 1,
+        "BootRom": 1,
+        "CacheLine": 4,
+        "Decode32": 1,
+        "DmaControl": 1,
+        "DmaCopy": 1,
+        "DmaPlan": 1,
+        "DmaSoc": 1,
+        "Imm32": 1,
+        "IrqCsr": 1,
+        "Lane32": 1,
+        "PipeCore32": 1,
+        "RegFile": 1,
+        "SharedRam": 1,
+        "WordCache": 1
+      },
+      "definitions": 16,
+      "depth": 2,
+      "files": 16,
+      "max_ref_fanout": 35,
+      "memory_bits": 16384,
+      "nodes": 5124,
+      "path_bytes": 244,
+      "register_bits": 3105,
+      "registers": 173,
+      "signals": 1272,
+      "simulation_signals": 1065,
+      "source": "DmaSoc.cpu.dec.f3",
+      "specializations": 16,
+      "sta": "not_run",
+      "timing_constraints": 1,
+      "unconstrained_io": 163
+    },
+    "edits": [
+      {
+        "mode": "handoff",
+        "ns": 17204069,
+        "peak": 7048,
+        "rebuilt": [
+          "Alu32",
+          "AxiBridge$CLEAR_WORD$1025",
+          "BootRom",
+          "CacheLine",
+          "Decode32",
+          "DmaControl",
+          "DmaCopy",
+          "DmaPlan",
+          "DmaSoc",
+          "Imm32",
+          "IrqCsr",
+          "Lane32",
+          "PipeCore32",
+          "RegFile",
+          "SharedRam",
+          "WordCache"
+        ],
+        "reused": 0,
+        "rss": 7048,
+        "sv": "61d5133752a5965473dcbcd91298f78195a75636a66832d7a5431daa98e874f0"
+      },
+      {
+        "mode": "buffers",
+        "ns": 7554052,
+        "peak": 7484,
+        "rebuilt": [
+          "DmaSoc"
+        ],
+        "reused": 15,
+        "rss": 7484,
+        "sv": "a829535c816c591cabbe61240e6e64601916bed8c3936234b36a2709ca8c4211"
+      },
+      {
+        "mode": "handoff",
+        "ns": 9275083,
+        "peak": 7504,
+        "rebuilt": [
+          "DmaSoc"
+        ],
+        "reused": 15,
+        "rss": 7504,
+        "sv": "61d5133752a5965473dcbcd91298f78195a75636a66832d7a5431daa98e874f0"
+      }
+    ],
+    "simulation": {
+      "bytes": 21768888,
+      "ns": 1106438890,
+      "peak_kib": 7204,
+      "samples": 4870,
+      "samples_per_second": 4401.508,
+      "sha256": "32e7b2dea0d5a752619b8822b82458375a1f83fa56da5f3577ee96f9a2d911be"
+    }
+  },
+  "jobs": 4,
+  "quick": false,
+  "reference_sha256": {
+    "cache": "6b5989247b7401af59bf2555dfdf1508d84fb412529b39da60e248f35711d096",
+    "dma": "e1a7200f4ca2fdf90a595ea61001c1fd2aaf7956aa794453360801389bc36dc2",
+    "irq": "89853ddffb1d3c9aa9033c3f363b02556129a589e064bf7ff89d97b1ef09a8eb",
+    "priority": "1dcaeb80601bbf9c3fb32b43116e586b488264405705b868df54c48e144f0948",
+    "r5": "1ac3e0452633d77bf4add81e89554ece380d27544326d6a982a651073a4a2ed9",
+    "r7hw": "9e58aa2050d56b614c55ff9458eff5088b20c8f7bf9b9b83bc39956b779593c3",
+    "shared": "1ec3455963ed224df46860bac22bc4529a687611f79427ed2bb485e0391b50ce",
+    "traps": "2c5e4a29c7eb4357cbbd45ad74010942a9dc1a2ddcbbe1cd883c95b65bf89e21"
+  },
+  "runner": {
+    "__init__.py": "f14ccb5463bbb842dd0489eb962d50ce4ec9f45a65699738e744c3b91f3d1d28",
+    "__main__.py": "164e6019b49302ad5e03a09322c88ff2c0cb3c29e24fae33d16d577f6db2a3ce",
+    "archive.py": "537f1db6307530ac796fd7285ccaa7a827950620248747e0ac970d29cc254bbb",
+    "cost.py": "00f0ae0b1a953cf967e3085f7bd0e76bd8e5c00e5f8805ad2a62543da276b439",
+    "test_contract.py": "4d6e14edcd3d32e5f38204245c1edb8df1d2ff37f1c29bb703f2562260b73047"
+  },
+  "runner_revision": "dbce7b545e8e41d85d07b8753d6366869e22c075f53d1f3e3ac9dbacf306ee07",
+  "runs": {
+    "cache": {
+      "args": [
+        "-m",
+        "experiments.r7.run",
+        "--compiler",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/dist/kit/xdl",
+        "--json",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/mcu/cache.json"
+      ],
+      "checked_sha256": "870c4927aaf983be641bf9fb948ecf6c5353551d35d639672c7d997dc5e5c410",
+      "log_sha256": "a599cc4d407727d75cd4fcf5e662054d73ee431f2167a53e9d8efc124808e5ad",
+      "ns": 54515734874,
+      "peak_kib": 236812,
+      "reference": "experiments/r7/results.json",
+      "report_sha256": "b019c8687f02854a777fef66bc64be751d3a68298115d3ca74f1e4cfc9c5a922",
+      "status": "passed"
+    },
+    "dma": {
+      "args": [
+        "-m",
+        "experiments.r6c",
+        "--compiler",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/dist/kit/xdl",
+        "--json",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/mcu/dma.json"
+      ],
+      "checked_sha256": "389e6868a1d29fb6fe1b5fa74a5f7ff3c8e211888fb4281c5653a0223021aa9a",
+      "log_sha256": "0695ef08acb613dd59d69842b4faf61f51b6353c7c81083040f5bf07e6c9b8ee",
+      "ns": 17650879009,
+      "peak_kib": 172844,
+      "reference": "experiments/r6c/results.json",
+      "report_sha256": "1bf7b99a4b3e9b9d7a4aa590cb7cd1089228a623e10dcdcc8cb3740e892f4807",
+      "status": "passed"
+    },
+    "irq": {
+      "args": [
+        "-m",
+        "experiments.interrupts",
+        "--compiler",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/dist/kit/xdl",
+        "--json",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/mcu/irq.json"
+      ],
+      "checked_sha256": "548aa9a9b1c5c1b3d3943521508c0a0cf3d4dbc5f083572005ddb18babb32931",
+      "log_sha256": "0b8aeb1ff2fc56679635289f34368829c178935f3a648519748e220f62e05e4f",
+      "ns": 174613379071,
+      "peak_kib": 139412,
+      "reference": "docs/measurements/rv32-r6a2.json",
+      "report_sha256": "da75be1683817743a590ef6cb8394488b9ff1485d13a7a783416c02d5d7c948f",
+      "status": "passed"
+    },
+    "priority": {
+      "args": [
+        "-m",
+        "experiments.r6c.arbiter.probe",
+        "--compiler",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/dist/kit/xdl",
+        "--json",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/mcu/priority.json"
+      ],
+      "checked_sha256": "e977a09434d9da7dfcf854d8988a7e4d1a6bbc27e67fb89d520694f1ee6eb4c1",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ns": 27162013958,
+      "peak_kib": 257064,
+      "reference": "experiments/r6c/arbiter/priority.json",
+      "report_sha256": "68fa9bee737f885c8fc883b73cbb338adeba48d221e0300f346c252f26a99277",
+      "status": "passed"
+    },
+    "r5": {
+      "args": [
+        "-m",
+        "experiments.r5.paired",
+        "--compiler",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/dist/kit/xdl",
+        "--json",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/mcu/r5.json"
+      ],
+      "checked_sha256": "417596f89082eb0081fea96638a19ec35833e94e973f24edaea8b9fc4ade8ccd",
+      "log_sha256": "9332ce1990f87f9fa4dccd078566cbe514a1deb3c9b07fe7f4310fe7fa24edf1",
+      "ns": 21916619185,
+      "peak_kib": 132156,
+      "reference": "experiments/r5/paired.json",
+      "report_sha256": "032e7f2a958762c1b4949f3236d6e0afb0a8a709c98808f3b2f7c98696ab23c2",
+      "status": "passed"
+    },
+    "r7hw": {
+      "args": [
+        "-m",
+        "experiments.r7.hardware.system",
+        "--compiler",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/dist/kit/xdl",
+        "--json",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/mcu/r7hw.json",
+        "--jobs",
+        "4"
+      ],
+      "checked_sha256": "1a63d9797f8884929e95ee7359356649394ba3e3a47b2c7d43c4732cb07b9ad6",
+      "log_sha256": "213206ed721d01d92802fbf4a4241db1eb26da1ae9e903aebbef7d20eb439b22",
+      "ns": 175142977554,
+      "peak_kib": 35656,
+      "reference": "experiments/r7/hardware/soc.json",
+      "report_sha256": "b668aa8bb3a96788bf836bb08fda22a4f6e79201552c5a7faba51583f430aa38",
+      "status": "passed"
+    },
+    "shared": {
+      "args": [
+        "-m",
+        "experiments.r6c.shared",
+        "--compiler",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/dist/kit/xdl",
+        "--json",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/mcu/shared.json"
+      ],
+      "checked_sha256": "7b147de6a32d1212cf6e9dc58dcfd3cba2f34f3349e14c5b391f61fd50291967",
+      "log_sha256": "96a59d0da6e849fbe4368b563dddda00efb7479e64f64555b5d2f7ab6ea6a9bc",
+      "ns": 120991517717,
+      "peak_kib": 210572,
+      "reference": "experiments/r6c/shared/results.json",
+      "report_sha256": "e8d93b5aa41d00040ff84acdc698446a63e8b71a0b1de944b2a559af3fd70258",
+      "status": "passed"
+    },
+    "short": {
+      "args": [
+        "-m",
+        "experiments.r7.run",
+        "--compiler",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/dist/kit/xdl",
+        "--json",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/mcu/short.json",
+        "--quick"
+      ],
+      "checked_sha256": "5cf4cba54b68c8fbe170028d318faab22c9f7d9cc6b2dde0730916cec4b607bb",
+      "log_sha256": "a7ec6473a5614e9132f9b28e67f69109177f7de49063d76782ece6b711257f58",
+      "ns": 7465078428,
+      "peak_kib": 236276,
+      "reference": "experiments/r7/results.json",
+      "report_sha256": "5b94ae397ba9257d0a6f2bcbf639bb06cf82dbf0d65fe6fb8d084d7857d24c21",
+      "status": "passed"
+    },
+    "traps": {
+      "args": [
+        "-m",
+        "experiments.r6b.traps",
+        "--compiler",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/dist/kit/xdl",
+        "--json",
+        "/home/zmmfly/prjs/xdl/target/deliver/preview/mcu/traps.json"
+      ],
+      "checked_sha256": "83685fc76466742f810a251a078b838965f07f8162ce4387a0c03020adff8f76",
+      "log_sha256": "3c93989a46164067afd2419469396dff15dc6dcc0fd16269e112b7ac5ecb2525",
+      "ns": 46221736629,
+      "peak_kib": 113420,
+      "reference": "experiments/r6b/traps/results.json",
+      "report_sha256": "86754e1a77df9d825007c9cc08586059c9a34730e12db393cae6395b11ac846b",
+      "status": "passed"
+    }
+  },
+  "static_verified": true,
+  "sv": {
+    "irq": {
+      "rtl_bytes": 146444,
+      "sha256": "8124695b7138e55d44e8d15e72a89d3d7437122d9899dc6a62048e0384637006"
+    },
+    "moved": {
+      "rtl_bytes": 146445,
+      "sha256": "642033072a71fb0c676ffb41e6582d838325c2546fd21fcbebb6027d0c64cdf3"
+    },
+    "poll": {
+      "rtl_bytes": 146444,
+      "sha256": "8124695b7138e55d44e8d15e72a89d3d7437122d9899dc6a62048e0384637006"
+    },
+    "poll_moved": {
+      "rtl_bytes": 146445,
+      "sha256": "642033072a71fb0c676ffb41e6582d838325c2546fd21fcbebb6027d0c64cdf3"
+    }
+  },
+  "tools": {
+    "/usr/bin/time": {
+      "sha256": "34ba90f8199989d88f2f02d40ddcee60be27a7f361db9fb7c100578cc8d7bf1e",
+      "version": "time (GNU Time) UNKNOWN"
+    },
+    "clang": {
+      "sha256": "412bbe8c60571a1eb06f48fde89635033621caeb01a9b4ee76d46711bae8e932",
+      "version": "Ubuntu clang version 21.1.8 (6ubuntu1)"
+    },
+    "iverilog": {
+      "sha256": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "version": "Icarus Verilog version 12.0 (stable) ()"
+    },
+    "ld.lld-21": {
+      "sha256": "6a65863a9eba1af6b6e8969f8e96a5ad4df0e8b705f98491a28b1790ce35718c",
+      "version": "Ubuntu LLD 21.1.8 (compatible with GNU linkers)"
+    },
+    "llvm-nm": {
+      "sha256": "b7b34e58c3c5c37bd9abe58d8bb9269f6bbe0a2ec6a16f8827315e90b9229ebd",
+      "version": "llvm-nm, compatible with GNU nm"
+    },
+    "llvm-objcopy": {
+      "sha256": "0de5f7adbb648ed88aa04f2d91bd05c08306b99a27741540cc0473cbac0a0b40",
+      "version": "llvm-objcopy, compatible with GNU objcopy"
+    },
+    "llvm-readelf": {
+      "sha256": "35716d1eaa870ee4a723aa89c843df941d00645e734da803d797f230c31de50b",
+      "version": "Ubuntu LLVM version 21.1.8"
+    },
+    "python": {
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "version": "3.14.4"
+    },
+    "vvp": {
+      "sha256": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()"
+    },
+    "yosys": {
+      "sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  },
+  "version": "xdl 0.6.0"
+}
