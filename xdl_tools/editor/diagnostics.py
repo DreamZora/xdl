@@ -243,7 +243,11 @@ class Workspace:
                     caller = Path(row["source"])
                     line, start = row["line"] - 1, row["column"] - 1
                     text = self.text(caller).split("\n")[line]
-                    span = line_range(line, text, start, start + len(key))
+                    # The compiler returns a canonical key. Use the original
+                    # spelling for ranges such as "import basic . ops".
+                    hint = self.references.get((caller, path))
+                    end = hint[2] if hint and hint[:2] == (line, start) else start + len(key)
+                    span = line_range(line, text, start, end)
                     return caller, {"source": "xdl-editor", "severity": 1, "code": "E_LIBRARY",
                                     "message": f"{unit.manifest}: conflicting library {key}: "
                                                f"{other} and {path}", "range": span}, None
