@@ -1,0 +1,472 @@
+{
+  "cases": {
+    "explicit-1-2": {
+      "replay": {
+        "binding": "unchecked",
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "checked": 196702,
+        "clocks": {
+          "clk": {
+            "checked": 65567,
+            "edge": "rising"
+          }
+        },
+        "events": 196703,
+        "first": null,
+        "format": "xdl-replay-v1",
+        "functional_replay": "passed",
+        "inputs": {
+          "contract": "c7399340c7c219c41b8ef424d10e22327a828eb9c179bb4c031864bbf1a7dd61",
+          "netlist": "acaece1369a146a9ad4c1c53931400f8eefaa81117662e5a115b7b07d18b9973",
+          "vectors": "9b8f2cc72f75c267c809b963972271c42756180b4c151995b04d9870eb00653a"
+        },
+        "mismatches": 0,
+        "model": {
+          "defines": [
+            "NO_ICE40_DEFAULT_ASSIGNMENTS"
+          ],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "sources": [
+            "cells_sim.v"
+          ]
+        },
+        "outputs": {
+          "result": 16
+        },
+        "pins": {
+          "checked": 0,
+          "mismatches": [],
+          "status": "not_run"
+        },
+        "status": "passed",
+        "timing": "not_run",
+        "tools": {
+          "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+          "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+          "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+        },
+        "top": "Product",
+        "warmup": 1
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d"
+    },
+    "explicit-1-3": {
+      "replay": {
+        "binding": "unchecked",
+        "cells": {
+          "SB_DFF": 48,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "checked": 196702,
+        "clocks": {
+          "clk": {
+            "checked": 65567,
+            "edge": "rising"
+          }
+        },
+        "events": 196703,
+        "first": null,
+        "format": "xdl-replay-v1",
+        "functional_replay": "passed",
+        "inputs": {
+          "contract": "4e023b785d83455b0c91a07ad15053695e3804b3d0087c6cdc93da557b877e6e",
+          "netlist": "35c17ce2d6a332731876a33371a8f1c49ec254a30b049e6b3315f98b00d7f98a",
+          "vectors": "24a3d8baa954197b5a39afc10b3c30c43cf444802461a14cde36ac6c212ded8d"
+        },
+        "mismatches": 0,
+        "model": {
+          "defines": [
+            "NO_ICE40_DEFAULT_ASSIGNMENTS"
+          ],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "sources": [
+            "cells_sim.v"
+          ]
+        },
+        "outputs": {
+          "result": 16
+        },
+        "pins": {
+          "checked": 0,
+          "mismatches": [],
+          "status": "not_run"
+        },
+        "status": "passed",
+        "timing": "not_run",
+        "tools": {
+          "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+          "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+          "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+        },
+        "top": "Product",
+        "warmup": 1
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d"
+    },
+    "explicit-2-2": {
+      "replay": {
+        "binding": "unchecked",
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "checked": 196702,
+        "clocks": {
+          "clk": {
+            "checked": 65567,
+            "edge": "rising"
+          }
+        },
+        "events": 196703,
+        "first": null,
+        "format": "xdl-replay-v1",
+        "functional_replay": "passed",
+        "inputs": {
+          "contract": "c7399340c7c219c41b8ef424d10e22327a828eb9c179bb4c031864bbf1a7dd61",
+          "netlist": "6989ed2d3efc8f5e0bc06476f1a3bd82bda25cd776f52ca008fa7ddaa06ba867",
+          "vectors": "204e8c768872b0fa2121919e4c8b02013025871f3922489c6b82b76d263e42c6"
+        },
+        "mismatches": 0,
+        "model": {
+          "defines": [
+            "NO_ICE40_DEFAULT_ASSIGNMENTS"
+          ],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "sources": [
+            "cells_sim.v"
+          ]
+        },
+        "outputs": {
+          "result": 16
+        },
+        "pins": {
+          "checked": 0,
+          "mismatches": [],
+          "status": "not_run"
+        },
+        "status": "passed",
+        "timing": "not_run",
+        "tools": {
+          "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+          "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+          "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+        },
+        "top": "Product",
+        "warmup": 1
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d"
+    },
+    "explicit-2-3": {
+      "replay": {
+        "binding": "unchecked",
+        "cells": {
+          "SB_DFF": 48,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "checked": 196702,
+        "clocks": {
+          "clk": {
+            "checked": 65567,
+            "edge": "rising"
+          }
+        },
+        "events": 196703,
+        "first": null,
+        "format": "xdl-replay-v1",
+        "functional_replay": "passed",
+        "inputs": {
+          "contract": "4e023b785d83455b0c91a07ad15053695e3804b3d0087c6cdc93da557b877e6e",
+          "netlist": "0be92710f7069047451a46d6f2bfa4538a9cd33c690710b464295d04d5989b4e",
+          "vectors": "70aa58e35f2ae1a236c8d77457447d4377d0b072e221505db0372bca8c17360b"
+        },
+        "mismatches": 0,
+        "model": {
+          "defines": [
+            "NO_ICE40_DEFAULT_ASSIGNMENTS"
+          ],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "sources": [
+            "cells_sim.v"
+          ]
+        },
+        "outputs": {
+          "result": 16
+        },
+        "pins": {
+          "checked": 0,
+          "mismatches": [],
+          "status": "not_run"
+        },
+        "status": "passed",
+        "timing": "not_run",
+        "tools": {
+          "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+          "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+          "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+        },
+        "top": "Product",
+        "warmup": 1
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d"
+    },
+    "packed-1-2": {
+      "replay": {
+        "binding": "unchecked",
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "checked": 196702,
+        "clocks": {
+          "clk": {
+            "checked": 65567,
+            "edge": "rising"
+          }
+        },
+        "events": 196703,
+        "first": null,
+        "format": "xdl-replay-v1",
+        "functional_replay": "passed",
+        "inputs": {
+          "contract": "c7399340c7c219c41b8ef424d10e22327a828eb9c179bb4c031864bbf1a7dd61",
+          "netlist": "429d6f311014b187edd78ff222b99efcfd7480909582f34913ae395de11ea369",
+          "vectors": "9b8f2cc72f75c267c809b963972271c42756180b4c151995b04d9870eb00653a"
+        },
+        "mismatches": 0,
+        "model": {
+          "defines": [
+            "NO_ICE40_DEFAULT_ASSIGNMENTS"
+          ],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "sources": [
+            "cells_sim.v"
+          ]
+        },
+        "outputs": {
+          "result": 16
+        },
+        "pins": {
+          "checked": 0,
+          "mismatches": [],
+          "status": "not_run"
+        },
+        "status": "passed",
+        "timing": "not_run",
+        "tools": {
+          "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+          "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+          "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+        },
+        "top": "Product",
+        "warmup": 1
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e5e246e85f831cca0eee6230a6c52bb76f335baab8916ff20219a0bdc5eaf25f"
+    },
+    "packed-1-3": {
+      "replay": {
+        "binding": "unchecked",
+        "cells": {
+          "SB_DFF": 48,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "checked": 196702,
+        "clocks": {
+          "clk": {
+            "checked": 65567,
+            "edge": "rising"
+          }
+        },
+        "events": 196703,
+        "first": null,
+        "format": "xdl-replay-v1",
+        "functional_replay": "passed",
+        "inputs": {
+          "contract": "4e023b785d83455b0c91a07ad15053695e3804b3d0087c6cdc93da557b877e6e",
+          "netlist": "6c262e6348ae1dbfa97b3c8322857707707fb72c328a07330ad9f23b7876f128",
+          "vectors": "24a3d8baa954197b5a39afc10b3c30c43cf444802461a14cde36ac6c212ded8d"
+        },
+        "mismatches": 0,
+        "model": {
+          "defines": [
+            "NO_ICE40_DEFAULT_ASSIGNMENTS"
+          ],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "sources": [
+            "cells_sim.v"
+          ]
+        },
+        "outputs": {
+          "result": 16
+        },
+        "pins": {
+          "checked": 0,
+          "mismatches": [],
+          "status": "not_run"
+        },
+        "status": "passed",
+        "timing": "not_run",
+        "tools": {
+          "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+          "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+          "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+        },
+        "top": "Product",
+        "warmup": 1
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e5e246e85f831cca0eee6230a6c52bb76f335baab8916ff20219a0bdc5eaf25f"
+    },
+    "packed-2-2": {
+      "replay": {
+        "binding": "unchecked",
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "checked": 196702,
+        "clocks": {
+          "clk": {
+            "checked": 65567,
+            "edge": "rising"
+          }
+        },
+        "events": 196703,
+        "first": null,
+        "format": "xdl-replay-v1",
+        "functional_replay": "passed",
+        "inputs": {
+          "contract": "c7399340c7c219c41b8ef424d10e22327a828eb9c179bb4c031864bbf1a7dd61",
+          "netlist": "4be5083789853470d0e4ddadc1f2f0fc66642ec9e20a5c625320f2f13da25247",
+          "vectors": "204e8c768872b0fa2121919e4c8b02013025871f3922489c6b82b76d263e42c6"
+        },
+        "mismatches": 0,
+        "model": {
+          "defines": [
+            "NO_ICE40_DEFAULT_ASSIGNMENTS"
+          ],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "sources": [
+            "cells_sim.v"
+          ]
+        },
+        "outputs": {
+          "result": 16
+        },
+        "pins": {
+          "checked": 0,
+          "mismatches": [],
+          "status": "not_run"
+        },
+        "status": "passed",
+        "timing": "not_run",
+        "tools": {
+          "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+          "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+          "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+        },
+        "top": "Product",
+        "warmup": 1
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e5e246e85f831cca0eee6230a6c52bb76f335baab8916ff20219a0bdc5eaf25f"
+    },
+    "packed-2-3": {
+      "replay": {
+        "binding": "unchecked",
+        "cells": {
+          "SB_DFF": 48,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "checked": 196702,
+        "clocks": {
+          "clk": {
+            "checked": 65567,
+            "edge": "rising"
+          }
+        },
+        "events": 196703,
+        "first": null,
+        "format": "xdl-replay-v1",
+        "functional_replay": "passed",
+        "inputs": {
+          "contract": "4e023b785d83455b0c91a07ad15053695e3804b3d0087c6cdc93da557b877e6e",
+          "netlist": "3f5c9f99551099991f44042006b8493e5b3c8b39cf080bd8ef65cff9a0a72a8f",
+          "vectors": "70aa58e35f2ae1a236c8d77457447d4377d0b072e221505db0372bca8c17360b"
+        },
+        "mismatches": 0,
+        "model": {
+          "defines": [
+            "NO_ICE40_DEFAULT_ASSIGNMENTS"
+          ],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "sources": [
+            "cells_sim.v"
+          ]
+        },
+        "outputs": {
+          "result": 16
+        },
+        "pins": {
+          "checked": 0,
+          "mismatches": [],
+          "status": "not_run"
+        },
+        "status": "passed",
+        "timing": "not_run",
+        "tools": {
+          "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+          "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+          "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+        },
+        "top": "Product",
+        "warmup": 1
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e5e246e85f831cca0eee6230a6c52bb76f335baab8916ff20219a0bdc5eaf25f"
+    }
+  },
+  "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+  "faults": {
+    "signed_first": {
+      "actual": "1111111111100001",
+      "event": 26,
+      "expected": "0001111011100001",
+      "port": "result"
+    },
+    "signed_mismatches": 146732,
+    "zero": "rejected_before_simulation"
+  },
+  "package": "830157f29491f26b9c4add0d39bc07115657c013cc6b511795c858dde8a2a3b5"
+}
