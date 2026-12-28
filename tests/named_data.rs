@@ -161,3 +161,16 @@ fn specialization_and_cached_binding_check_field_identity() {
         );
     }
 }
+#[cfg(feature = "experimental-functions")]
+#[test]
+fn named_values_cross_fn_scope_without_picking_up_outer_inputs() {
+    let src = "module T(in x:A, in b:bit,out q:A){
+        enum A{Idle,Busy} enum B{Idle,Busy}
+        fn f(x:bit, y:A) -> A { let z:A=x ? A.Busy : y return z }
+        drive q=f(b,x)
+    }";
+    compile("t", src, &Default::default()).unwrap();
+    reject(&src.replace("f(b,x)", "f(b,B.Idle)"), "E_TYPE");
+    reject(&src.replace("A.Busy", "B.Busy"), "E_TYPE");
+    reject(&src.replace("-> A", "-> B"), "E_TYPE");
+}

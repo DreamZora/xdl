@@ -1,6 +1,8 @@
 mod channels;
 #[cfg(feature = "experimental-data")]
 mod data;
+#[cfg(feature = "experimental-functions")]
+mod functions;
 mod header;
 mod memory;
 mod timing;
@@ -156,6 +158,8 @@ impl<'a> Parser<'a> {
         let constants = self.equations("const")?;
         #[cfg(feature = "experimental-data")]
         let data = self.data_types()?;
+        #[cfg(feature = "experimental-functions")]
+        let functions = self.functions()?;
         self.timing_declarations(&mut timing)?;
 
         let named = self.here().text == "domain";
@@ -219,6 +223,8 @@ impl<'a> Parser<'a> {
             ports,
             constraints,
             constants,
+            #[cfg(feature = "experimental-functions")]
+            functions,
             timing,
             named,
             domains,

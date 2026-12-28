@@ -252,6 +252,15 @@ pub struct DataDecl {
     /// Enum labels have no payload. Struct fields have a fixed data type.
     pub fields: Vec<(Name, Option<Type>)>,
 }
+#[cfg(feature = "experimental-functions")]
+#[derive(Debug)]
+pub struct Function {
+    pub name: Name,
+    pub inputs: Vec<(Name, Type)>,
+    pub output: Type,
+    pub locals: Vec<(Name, Option<Type>, Expr)>,
+    pub result: Expr,
+}
 
 #[derive(Debug)]
 pub struct Module {
@@ -263,6 +272,8 @@ pub struct Module {
     /// One comparison per clause. The outer expression points to `where`.
     pub constraints: Vec<Expr>,
     pub constants: Vec<(Name, Expr)>,
+    #[cfg(feature = "experimental-functions")]
+    pub functions: Vec<Function>,
     pub timing: Vec<Timing>,
     /// In the shorthand form, a single domain named "default" is synthesized.
     pub named: bool,

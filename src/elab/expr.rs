@@ -81,6 +81,8 @@ impl Builder {
                 ("slice", [_, _, _]) | ("bit_at" | "cat", [_, _]) => Err(nonconstant()),
                 #[cfg(feature = "word-ops")]
                 ("shl" | "shr" | "sar" | "repeat", [_, _]) => Err(nonconstant()),
+                #[cfg(feature = "experimental-functions")]
+                _ if self.functions.contains(name) => Err(nonconstant()),
                 _ => Err(invalid_call(at, name, args)),
             },
             _ => Err(nonconstant()),
@@ -276,6 +278,8 @@ impl Builder {
                 )?;
                 self.node(at, out, Op::Binary(Bin::Cat, a, b))
             }
+            #[cfg(feature = "experimental-functions")]
+            _ if self.functions.contains(name) => return self.invoke(name, args, at),
             _ => return Err(invalid_call(at, name, args)),
         };
         Ok(Value::Hardware(id))

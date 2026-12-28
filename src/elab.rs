@@ -4,6 +4,8 @@ mod clocks;
 #[cfg(feature = "experimental-data")]
 mod data;
 mod expr;
+#[cfg(feature = "experimental-functions")]
+mod functions;
 mod instances;
 mod memory;
 #[cfg(feature = "word-ops")]
@@ -36,6 +38,8 @@ pub(crate) struct Builder {
     index: BTreeMap<String, usize>,
     let_domains: BTreeMap<String, String>,
     owner: Option<String>,
+    #[cfg(feature = "experimental-functions")]
+    functions: functions::Functions,
     // No unassigned output or register may leave elaboration.
     pending: BTreeSet<String>,
 }
@@ -113,6 +117,8 @@ impl Builder {
             let_domains: BTreeMap::new(),
             pending: BTreeSet::new(),
             owner: None,
+            #[cfg(feature = "experimental-functions")]
+            functions: Default::default(),
         };
 
         b.parameters(module, overrides).map_err(|e| {
@@ -202,6 +208,8 @@ impl Builder {
             let value = self.natural(expr)?;
             self.constants.insert(name.text.clone(), value);
         }
+        #[cfg(feature = "experimental-functions")]
+        self.check_functions(&m.functions)?;
         self.clocks(m)
     }
 
