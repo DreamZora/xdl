@@ -1,0 +1,544 @@
+{
+  "broken": {
+    "diagnostic": {
+      "code": "E_NAME",
+      "event": null,
+      "instance": "Capture.filter.compare",
+      "message": "unknown or unreadable value missing in signal$level$$Threshold {} in instance Capture.filter.compare called from measure/Measure.xdl:10:14",
+      "params": {},
+      "primary": {
+        "column": 27,
+        "end_column": 34,
+        "file": "measure/lib/signal/Threshold.xdl",
+        "line": 2
+      },
+      "secondary": {
+        "column": 14,
+        "end_column": 21,
+        "file": "measure/Measure.xdl",
+        "line": 10
+      }
+    },
+    "inputs": "b4cdcfdac4b81565cd4be1f9b7f9ca582f4f3fc5be2ad91cca22bd2c52b71d8a",
+    "lsp": {
+      "code": "E_NAME",
+      "data": {
+        "instance": "Capture.filter.compare",
+        "params": {}
+      },
+      "range": {
+        "end": {
+          "character": 33,
+          "line": 1
+        },
+        "start": {
+          "character": 26,
+          "line": 1
+        }
+      },
+      "related": {
+        "end": {
+          "character": 20,
+          "line": 9
+        },
+        "start": {
+          "character": 13,
+          "line": 9
+        }
+      }
+    },
+    "sources": {
+      "Capture.xdl": "d08af472db77d0709c9956c23d3eda0237c41bd9f53cb62211b57db5739829ae",
+      "Pack.xdl": "2e81054cc760c0a6ec4e38205862dde7d6a93677f2191f0c2f361164bce0baa9",
+      "events/Events.xdl": "e557a3641e4edc8f2a15518a7282ac84e3c9cdb98b08cdecc6fe532cc3d8bc0c",
+      "events/lib/stream/Buffer.xdl": "3b6c9a063bb7d8967e6fac9fc123cf30b74286a6e3eb353c5be9d4162704240f",
+      "events/lib/stream/slot.xdl": "3bd673e7356fe298aceab97b9e9c2173d57b660bc6546763989dab6d9d4e6b49",
+      "measure/Measure.xdl": "6cbec6769592d1717259baa9995081edb1d8ebd7163f3af77b5f88010bcb11bb",
+      "measure/lib/signal/Threshold.xdl": "1f44ef558faec4734332b76b885ef302856af4b932bec3cc87ae4237f3d8e7de",
+      "measure/lib/signal/level.xdl": "a77ab1ffc493ad04469f4bfa8928b6556200f8287b5b5537ae2f5e7057eac3c6"
+    },
+    "stimulus": "1d3e91e30b10b4ccb9200407d3f860f52ae3308ccc3d2fa009bb1ad9f8c4e1e4",
+    "versions": {
+      "Capture.xdl": 5,
+      "Pack.xdl": 4,
+      "measure/Measure.xdl": 1,
+      "measure/lib/signal/Threshold.xdl": 2
+    }
+  },
+  "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "editor": [
+    {
+      "code": "E_EDITOR_CHECK",
+      "file": "Capture.xdl",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "version": 1
+    },
+    {
+      "code": "E_IO",
+      "file": "measure/lib/signal/level.xdl",
+      "range": {
+        "end": {
+          "character": 41,
+          "line": 1
+        },
+        "start": {
+          "character": 26,
+          "line": 1
+        }
+      },
+      "version": null
+    },
+    {
+      "code": -32602,
+      "method": "definition",
+      "reason": "E_IO"
+    },
+    {
+      "code": -32602,
+      "method": "prepareRename",
+      "reason": "E_LOCK"
+    },
+    {
+      "code": -32801,
+      "method": "rename",
+      "reason": "prepareRename"
+    },
+    {
+      "code": "E_MODULE",
+      "file": "Capture.xdl",
+      "range": {
+        "end": {
+          "character": 28,
+          "line": 11
+        },
+        "start": {
+          "character": 22,
+          "line": 11
+        }
+      },
+      "version": 5
+    },
+    {
+      "code": "E_NAME",
+      "file": "measure/lib/signal/Threshold.xdl",
+      "range": {
+        "end": {
+          "character": 33,
+          "line": 1
+        },
+        "start": {
+          "character": 26,
+          "line": 1
+        }
+      },
+      "version": 2
+    },
+    {
+      "code": -32602,
+      "method": "definition",
+      "reason": "E_NAME"
+    },
+    {
+      "code": "E_MODULE",
+      "file": "Capture.xdl",
+      "range": {
+        "end": {
+          "character": 26,
+          "line": 11
+        },
+        "start": {
+          "character": 22,
+          "line": 11
+        }
+      },
+      "version": 6
+    }
+  ],
+  "initial": {
+    "guards": {
+      "comment": "Capture.xdl:3:8: E_STALE_MAP: RTL map mismatch in sources for Capture (changed input \"measure/lib/signal/Threshold.xdl\") (end column 15)",
+      "missing": "measure/lib/signal/level.xdl:2:27: measure/lib/signal/Threshold.xdl: E_IO: No such file or directory (os error 2)",
+      "rtl": "dbg.v:6:27: E_STALE_RTL: v expected 0x3d, found 0x20"
+    },
+    "inputs": "b4cdcfdac4b81565cd4be1f9b7f9ca582f4f3fc5be2ad91cca22bd2c52b71d8a",
+    "lock": "a20d6428e3c8e6c4cac8789aa44ac30887acbaa68a5fd2e23f4a658ac670a71a",
+    "netmap": "60ace91301f4116ae9243b8bf7ff70745eeb5e11d858c412bc5b7da3bd50afdf",
+    "sources": {
+      "Capture.xdl": "f7050618163299fbe476178a76be842a3d7d67599c88cd350135dfa4a21416fb",
+      "Pack.xdl": "4f23954dc6ce334d16717fc87ca2f2a03c2aa9fdf8a6d57ad8b955edd0da0997",
+      "events/Events.xdl": "e557a3641e4edc8f2a15518a7282ac84e3c9cdb98b08cdecc6fe532cc3d8bc0c",
+      "events/lib/stream/Buffer.xdl": "3b6c9a063bb7d8967e6fac9fc123cf30b74286a6e3eb353c5be9d4162704240f",
+      "events/lib/stream/slot.xdl": "3bd673e7356fe298aceab97b9e9c2173d57b660bc6546763989dab6d9d4e6b49",
+      "measure/Measure.xdl": "6cbec6769592d1717259baa9995081edb1d8ebd7163f3af77b5f88010bcb11bb",
+      "measure/lib/signal/Threshold.xdl": "3e406a0de9222e17488a0daa924359bf5f30f204fa088e545161f7cbcd17f54a",
+      "measure/lib/signal/level.xdl": "a77ab1ffc493ad04469f4bfa8928b6556200f8287b5b5537ae2f5e7057eac3c6"
+    },
+    "stimulus": "0683e8d06a8324c2ca6109521c68c5e9de33cf6fdf12a80d7a31eb371f9164c0",
+    "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf",
+    "verilog": "88309ae3cb40cfb4f97f3c885e9b1edb5731e4d8ee84f22fd5b4132f55cf6d06",
+    "versions": {
+      "Capture.xdl": 4,
+      "measure/Measure.xdl": 1,
+      "measure/lib/signal/Threshold.xdl": 1
+    },
+    "wave": {
+      "phases": 2067,
+      "reset_hit": 1,
+      "sample2": {
+        "after": {
+          "Capture.filter.compare.hit": 1,
+          "Capture.filter.compare.limit": 32,
+          "Capture.filter.compare.sample": 32,
+          "Capture.pending.buf.full": 1,
+          "Capture.position": 1,
+          "Capture.ready_in": 0,
+          "Capture.record_out": 288,
+          "Capture.valid_out": 1
+        },
+        "before": {
+          "Capture.filter.compare.hit": 1,
+          "Capture.filter.compare.limit": 32,
+          "Capture.filter.compare.sample": 32,
+          "Capture.pending.buf.full": 0,
+          "Capture.position": 0,
+          "Capture.ready_in": 1,
+          "Capture.record_out": 0,
+          "Capture.valid_out": 0
+        }
+      },
+      "samples": 1034,
+      "sha256": "4a8abffbb92146094a5980ca4baeff806e833bce5134109268a34c426aa9e659"
+    }
+  },
+  "mismatch": {
+    "diagnostic": {
+      "code": "E_MISMATCH",
+      "event": {
+        "actual": 0,
+        "expected": 1,
+        "index": 2,
+        "inputs": {
+          "profile": 1,
+          "ready_out": 0,
+          "rst": 0,
+          "sample": 32,
+          "valid_in": 1
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "ready_in"
+      },
+      "instance": "Capture",
+      "message": "sample 2 phase=after signal=ready_in expected=1 actual=0 inputs={\"profile\":1,\"ready_out\":0,\"rst\":0,\"sample\":32,\"valid_in\":1} in Capture {}",
+      "params": {},
+      "primary": {
+        "column": 26,
+        "end_column": 34,
+        "file": "Capture.xdl",
+        "line": 17
+      },
+      "secondary": {
+        "column": 1,
+        "end_column": 232,
+        "file": "trace.jsonl",
+        "line": 2
+      }
+    },
+    "inputs": "b4cdcfdac4b81565cd4be1f9b7f9ca582f4f3fc5be2ad91cca22bd2c52b71d8a",
+    "location": {
+      "operator": ">=",
+      "paths": {
+        "after": [
+          "Capture.ready_in",
+          "Capture.can_take",
+          "Capture.filter.hit",
+          "Capture.filter.compare.hit"
+        ],
+        "before": [
+          "Capture.ready_in",
+          "Capture.can_take",
+          "Capture.pending.ready_in",
+          "Capture.pending.buf.ready_in",
+          "Capture.pending.buf.writable",
+          "Capture.pending.buf.full",
+          "Capture.pending.buf.valid_in",
+          "Capture.pending.valid_in",
+          "Capture.filter.hit",
+          "Capture.filter.compare.hit"
+        ]
+      },
+      "scope": "static_candidates",
+      "source": {
+        "column": 24,
+        "end_column": 26,
+        "file": "measure/lib/signal/Threshold.xdl",
+        "line": 2
+      },
+      "stopped": [
+        "history",
+        "memory"
+      ],
+      "verilog": {
+        "column": 18,
+        "end_column": 35,
+        "line": 6
+      }
+    },
+    "sources": {
+      "Capture.xdl": "d08af472db77d0709c9956c23d3eda0237c41bd9f53cb62211b57db5739829ae",
+      "Pack.xdl": "2e81054cc760c0a6ec4e38205862dde7d6a93677f2191f0c2f361164bce0baa9",
+      "events/Events.xdl": "e557a3641e4edc8f2a15518a7282ac84e3c9cdb98b08cdecc6fe532cc3d8bc0c",
+      "events/lib/stream/Buffer.xdl": "3b6c9a063bb7d8967e6fac9fc123cf30b74286a6e3eb353c5be9d4162704240f",
+      "events/lib/stream/slot.xdl": "3bd673e7356fe298aceab97b9e9c2173d57b660bc6546763989dab6d9d4e6b49",
+      "measure/Measure.xdl": "6cbec6769592d1717259baa9995081edb1d8ebd7163f3af77b5f88010bcb11bb",
+      "measure/lib/signal/Threshold.xdl": "3e406a0de9222e17488a0daa924359bf5f30f204fa088e545161f7cbcd17f54a",
+      "measure/lib/signal/level.xdl": "a77ab1ffc493ad04469f4bfa8928b6556200f8287b5b5537ae2f5e7057eac3c6"
+    },
+    "stimulus": "1d3e91e30b10b4ccb9200407d3f860f52ae3308ccc3d2fa009bb1ad9f8c4e1e4",
+    "versions": {
+      "Capture.xdl": 5,
+      "Pack.xdl": 4,
+      "measure/Measure.xdl": 1,
+      "measure/lib/signal/Threshold.xdl": 1
+    }
+  },
+  "rename": {
+    "definition": {
+      "end": {
+        "character": 13,
+        "line": 1
+      },
+      "start": {
+        "character": 7,
+        "line": 1
+      }
+    },
+    "formatted": {
+      "end": {
+        "character": 47,
+        "line": 2
+      },
+      "start": {
+        "character": 0,
+        "line": 2
+      }
+    },
+    "versions": {
+      "Capture.xdl": 4,
+      "Pack.xdl": 3
+    }
+  },
+  "renamed": {
+    "guards": {
+      "previous": "Capture.xdl:3:8: E_STALE_MAP: RTL map mismatch in sources for Capture (changed input \"Capture.xdl\") (end column 15)"
+    },
+    "inputs": "b4cdcfdac4b81565cd4be1f9b7f9ca582f4f3fc5be2ad91cca22bd2c52b71d8a",
+    "lock": "a20d6428e3c8e6c4cac8789aa44ac30887acbaa68a5fd2e23f4a658ac670a71a",
+    "netmap": "9f3d4106d160cac76be5e2b15094facc034ef28813b22529b39f01d60178712a",
+    "sources": {
+      "Capture.xdl": "d08af472db77d0709c9956c23d3eda0237c41bd9f53cb62211b57db5739829ae",
+      "Pack.xdl": "2e81054cc760c0a6ec4e38205862dde7d6a93677f2191f0c2f361164bce0baa9",
+      "events/Events.xdl": "e557a3641e4edc8f2a15518a7282ac84e3c9cdb98b08cdecc6fe532cc3d8bc0c",
+      "events/lib/stream/Buffer.xdl": "3b6c9a063bb7d8967e6fac9fc123cf30b74286a6e3eb353c5be9d4162704240f",
+      "events/lib/stream/slot.xdl": "3bd673e7356fe298aceab97b9e9c2173d57b660bc6546763989dab6d9d4e6b49",
+      "measure/Measure.xdl": "6cbec6769592d1717259baa9995081edb1d8ebd7163f3af77b5f88010bcb11bb",
+      "measure/lib/signal/Threshold.xdl": "3e406a0de9222e17488a0daa924359bf5f30f204fa088e545161f7cbcd17f54a",
+      "measure/lib/signal/level.xdl": "a77ab1ffc493ad04469f4bfa8928b6556200f8287b5b5537ae2f5e7057eac3c6"
+    },
+    "stimulus": "0683e8d06a8324c2ca6109521c68c5e9de33cf6fdf12a80d7a31eb371f9164c0",
+    "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf",
+    "verilog": "52b883afebdd07139027aeb4844349556a6759a174cab7990f19d6e2fc8e1ef1",
+    "versions": {
+      "Capture.xdl": 5,
+      "Pack.xdl": 4,
+      "measure/Measure.xdl": 1,
+      "measure/lib/signal/Threshold.xdl": 1
+    },
+    "wave": {
+      "phases": 2067,
+      "reset_hit": 1,
+      "sample2": {
+        "after": {
+          "Capture.filter.compare.hit": 1,
+          "Capture.filter.compare.limit": 32,
+          "Capture.filter.compare.sample": 32,
+          "Capture.pending.buf.full": 1,
+          "Capture.position": 1,
+          "Capture.ready_in": 0,
+          "Capture.record_out": 288,
+          "Capture.valid_out": 1
+        },
+        "before": {
+          "Capture.filter.compare.hit": 1,
+          "Capture.filter.compare.limit": 32,
+          "Capture.filter.compare.sample": 32,
+          "Capture.pending.buf.full": 0,
+          "Capture.position": 0,
+          "Capture.ready_in": 1,
+          "Capture.record_out": 0,
+          "Capture.valid_out": 0
+        }
+      },
+      "samples": 1034,
+      "sha256": "4a8abffbb92146094a5980ca4baeff806e833bce5134109268a34c426aa9e659"
+    }
+  },
+  "repaired": {
+    "guards": {
+      "previous": "Capture.xdl:3:8: E_STALE_MAP: RTL map mismatch in sources for Capture (changed input \"measure/lib/signal/Threshold.xdl\") (end column 15)"
+    },
+    "inputs": "b4cdcfdac4b81565cd4be1f9b7f9ca582f4f3fc5be2ad91cca22bd2c52b71d8a",
+    "location": {
+      "operator": ">",
+      "paths": {
+        "after": [
+          "Capture.ready_in",
+          "Capture.can_take",
+          "Capture.filter.hit",
+          "Capture.filter.compare.hit"
+        ],
+        "before": [
+          "Capture.ready_in",
+          "Capture.can_take",
+          "Capture.pending.ready_in",
+          "Capture.pending.buf.ready_in",
+          "Capture.pending.buf.writable",
+          "Capture.pending.buf.full",
+          "Capture.pending.buf.valid_in",
+          "Capture.pending.valid_in",
+          "Capture.filter.hit",
+          "Capture.filter.compare.hit"
+        ]
+      },
+      "scope": "static_candidates",
+      "source": {
+        "column": 24,
+        "end_column": 25,
+        "file": "measure/lib/signal/Threshold.xdl",
+        "line": 2
+      },
+      "stopped": [
+        "history",
+        "memory"
+      ],
+      "verilog": {
+        "column": 18,
+        "end_column": 34,
+        "line": 6
+      }
+    },
+    "lock": "7be4be636172ee7a814908d4e283358789b41ab4b5ec1671e50e46ff28de0749",
+    "netmap": "7c7a983e82071f2c7d94de1b9b4bbc90fe3ac841a64058d75d0468ff9473edb3",
+    "sources": {
+      "Capture.xdl": "d08af472db77d0709c9956c23d3eda0237c41bd9f53cb62211b57db5739829ae",
+      "Pack.xdl": "2e81054cc760c0a6ec4e38205862dde7d6a93677f2191f0c2f361164bce0baa9",
+      "events/Events.xdl": "e557a3641e4edc8f2a15518a7282ac84e3c9cdb98b08cdecc6fe532cc3d8bc0c",
+      "events/lib/stream/Buffer.xdl": "3b6c9a063bb7d8967e6fac9fc123cf30b74286a6e3eb353c5be9d4162704240f",
+      "events/lib/stream/slot.xdl": "3bd673e7356fe298aceab97b9e9c2173d57b660bc6546763989dab6d9d4e6b49",
+      "measure/Measure.xdl": "6cbec6769592d1717259baa9995081edb1d8ebd7163f3af77b5f88010bcb11bb",
+      "measure/lib/signal/Threshold.xdl": "0727a5dcddd5f167af5ec91ebe57776d76fe56726456dde0056d84e8e646c938",
+      "measure/lib/signal/level.xdl": "a77ab1ffc493ad04469f4bfa8928b6556200f8287b5b5537ae2f5e7057eac3c6"
+    },
+    "stimulus": "1d3e91e30b10b4ccb9200407d3f860f52ae3308ccc3d2fa009bb1ad9f8c4e1e4",
+    "trace": "9e0cc533f9a76e9e96c300056d826f630a764d3bb5e8ba72b7a37a140ba26303",
+    "verilog": "fc90bfc60e12e488cbec72630b6b2e443e2f6f5113c70a57d928d64905aae075",
+    "versions": {
+      "Capture.xdl": 5,
+      "Pack.xdl": 4,
+      "measure/Measure.xdl": 1,
+      "measure/lib/signal/Threshold.xdl": 3
+    },
+    "wave": {
+      "phases": 2067,
+      "reset_hit": 0,
+      "sample2": {
+        "after": {
+          "Capture.filter.compare.hit": 0,
+          "Capture.filter.compare.limit": 32,
+          "Capture.filter.compare.sample": 32,
+          "Capture.pending.buf.full": 0,
+          "Capture.position": 1,
+          "Capture.ready_in": 1,
+          "Capture.record_out": 0,
+          "Capture.valid_out": 0
+        },
+        "before": {
+          "Capture.filter.compare.hit": 0,
+          "Capture.filter.compare.limit": 32,
+          "Capture.filter.compare.sample": 32,
+          "Capture.pending.buf.full": 0,
+          "Capture.position": 0,
+          "Capture.ready_in": 1,
+          "Capture.record_out": 0,
+          "Capture.valid_out": 0
+        }
+      },
+      "samples": 1034,
+      "sha256": "376994d5401ae30639274d83a26c795df10a256f131935a2602d5e5b964e7819"
+    }
+  },
+  "restored": {
+    "guards": {
+      "previous": "Capture.xdl:3:8: E_STALE_MAP: RTL map mismatch in sources for Capture (changed input \"Capture.xdl\") (end column 15)"
+    },
+    "inputs": "b4cdcfdac4b81565cd4be1f9b7f9ca582f4f3fc5be2ad91cca22bd2c52b71d8a",
+    "lock": "a20d6428e3c8e6c4cac8789aa44ac30887acbaa68a5fd2e23f4a658ac670a71a",
+    "netmap": "60ace91301f4116ae9243b8bf7ff70745eeb5e11d858c412bc5b7da3bd50afdf",
+    "sources": {
+      "Capture.xdl": "f7050618163299fbe476178a76be842a3d7d67599c88cd350135dfa4a21416fb",
+      "Pack.xdl": "4f23954dc6ce334d16717fc87ca2f2a03c2aa9fdf8a6d57ad8b955edd0da0997",
+      "events/Events.xdl": "e557a3641e4edc8f2a15518a7282ac84e3c9cdb98b08cdecc6fe532cc3d8bc0c",
+      "events/lib/stream/Buffer.xdl": "3b6c9a063bb7d8967e6fac9fc123cf30b74286a6e3eb353c5be9d4162704240f",
+      "events/lib/stream/slot.xdl": "3bd673e7356fe298aceab97b9e9c2173d57b660bc6546763989dab6d9d4e6b49",
+      "measure/Measure.xdl": "6cbec6769592d1717259baa9995081edb1d8ebd7163f3af77b5f88010bcb11bb",
+      "measure/lib/signal/Threshold.xdl": "3e406a0de9222e17488a0daa924359bf5f30f204fa088e545161f7cbcd17f54a",
+      "measure/lib/signal/level.xdl": "a77ab1ffc493ad04469f4bfa8928b6556200f8287b5b5537ae2f5e7057eac3c6"
+    },
+    "stimulus": "0683e8d06a8324c2ca6109521c68c5e9de33cf6fdf12a80d7a31eb371f9164c0",
+    "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf",
+    "verilog": "88309ae3cb40cfb4f97f3c885e9b1edb5731e4d8ee84f22fd5b4132f55cf6d06",
+    "versions": {
+      "Capture.xdl": 6,
+      "Pack.xdl": 5,
+      "measure/Measure.xdl": 1,
+      "measure/lib/signal/Threshold.xdl": 4
+    },
+    "wave": {
+      "phases": 2067,
+      "reset_hit": 1,
+      "sample2": {
+        "after": {
+          "Capture.filter.compare.hit": 1,
+          "Capture.filter.compare.limit": 32,
+          "Capture.filter.compare.sample": 32,
+          "Capture.pending.buf.full": 1,
+          "Capture.position": 1,
+          "Capture.ready_in": 0,
+          "Capture.record_out": 288,
+          "Capture.valid_out": 1
+        },
+        "before": {
+          "Capture.filter.compare.hit": 1,
+          "Capture.filter.compare.limit": 32,
+          "Capture.filter.compare.sample": 32,
+          "Capture.pending.buf.full": 0,
+          "Capture.position": 0,
+          "Capture.ready_in": 1,
+          "Capture.record_out": 0,
+          "Capture.valid_out": 0
+        }
+      },
+      "samples": 1034,
+      "sha256": "4a8abffbb92146094a5980ca4baeff806e833bce5134109268a34c426aa9e659"
+    }
+  }
+}
