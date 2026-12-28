@@ -1,0 +1,339 @@
+{
+  "fault": {
+    "changed_events": 17791,
+    "changed_sweep_words": 256,
+    "checked_pin_bits": 722286,
+    "cold": [
+      {
+        "event": 1,
+        "logical": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "pins": "1000000000000000000000000000000000"
+      },
+      {
+        "event": 2,
+        "logical": "1x000xxx00xxxxxxxxxxxxxxxxxxxxxxxx",
+        "pins": "1000000000000000000000000000000000"
+      },
+      {
+        "event": 3,
+        "logical": "1x000xxx00xxxxxxxxxxxxxxxxxxxxxxxx",
+        "pins": "1000000000000000000000000000000000"
+      },
+      {
+        "event": 4,
+        "logical": "1x000xxx00xxxxxxxxxxxxxxxxxxxxxxxx",
+        "pins": "1000000000000000000000000000000000"
+      },
+      {
+        "event": 5,
+        "logical": "1x000xxx00xxxxxxxxxxxxxxxxxxxxxxxx",
+        "pins": "1000000000000000000000000000000000"
+      }
+    ],
+    "events": 21248,
+    "first": {
+      "actual": 167,
+      "event": 86,
+      "expected": 33959
+    },
+    "physical": {
+      "collisions": 322,
+      "forwarded": 321,
+      "prior_write_at_reset": 1,
+      "reads": 2586,
+      "rx_edges": 3088,
+      "writes": 405
+    },
+    "trace_sha256": "76b3a67c6568a931eb78f7efcc58e5dbe2ff733f8e459a1f5256701676f7e8f5"
+  },
+  "images": {
+    "seed41": {
+      "fault": {
+        "drivers": {
+          "carry_assignments": [
+            "n99",
+            "n122",
+            "n123",
+            "n124",
+            "n125",
+            "n126",
+            "n127",
+            "n128"
+          ],
+          "removed_and_detected": "n99",
+          "strict_exit": 1
+        },
+        "files": {
+          "chip.bin": "0b596ef83f11ea3a35dfe29ff30a8c83bcd4527e495f483a42fab785f7fd9c56",
+          "chip.v": "e0b011f7f9d6e8d4bbb7033c16d6d2b23854814372525cdb92d1bd702669e999",
+          "compiled.v": "064c8d8ddb56352f0a22598dbb7577400eabce0d42449160b5c0ffb6f396d343",
+          "unpacked.asc": "f459e2de35c953048a9983fe2875f7709069002740175704f5e238663f559b89"
+        },
+        "read_mode": 1,
+        "site": "X3/Y5/ram",
+        "write_mode": 0
+      },
+      "nominal": {
+        "drivers": {
+          "carry_assignments": [
+            "n99",
+            "n122",
+            "n123",
+            "n124",
+            "n125",
+            "n126",
+            "n127",
+            "n128"
+          ],
+          "removed_and_detected": "n99",
+          "strict_exit": 1
+        },
+        "files": {
+          "chip.bin": "ec61ef296ca7804badf3094398397e6881573d7dd76a720af022441753b9f11c",
+          "chip.v": "fa186933ada5c28d850fd0d60bb98f2dee8938767fea6b4a6b7644a72ad5135a",
+          "compiled.v": "04d0b27802a8138f4f804c13dca15ea3fa34a9c40d697a55e24191c6ab716402",
+          "unpacked.asc": "2ea00b6bc09038e22375de144e45d53e07117919a645612199be9c491d946c8e"
+        },
+        "read_mode": 0,
+        "route": {
+          "files": {
+            "design.asc": "087c3d326e6ddd1b6f8ba770c4302d25275024e25d9039190612bd9170c76eb6",
+            "routed.json@YOSYS": "73b17d34cf27fa4c5fedd85199134d0321115967178cb99985244f55087ecb5a"
+          },
+          "sites": {
+            "CARRY": 11,
+            "FF": 65,
+            "LUT": 106,
+            "passthrough": [
+              "X1/Y11/lc3",
+              "X1/Y4/lc0",
+              "X1/Y9/lc5",
+              "X12/Y5/lc4"
+            ]
+          }
+        },
+        "site": "X3/Y5/ram",
+        "write_mode": 0
+      }
+    },
+    "seed42": {
+      "fault": {
+        "drivers": {
+          "carry_assignments": [
+            "n91",
+            "n92",
+            "n93",
+            "n94",
+            "n95",
+            "n96",
+            "n97",
+            "n163"
+          ],
+          "removed_and_detected": "n91",
+          "strict_exit": 1
+        },
+        "files": {
+          "chip.bin": "dc2a1e52b275763136ca6a1e6d2f3dfbd4606802ab44f90ee7d9c6efbec2460e",
+          "chip.v": "aede7126b496b6eceaf6cf19d56b0aac5c06bd7e825fb8e5c129e5e2bf876f11",
+          "compiled.v": "e23d59512bc3fafcf54529d5bf6e21ec1e4edf2dee591d709c7c3d2dee7d38b2",
+          "unpacked.asc": "6b75c4df2cf7beb5fc33d13e50faf4d39035aeb8a688a99361145df89b4fe83b"
+        },
+        "read_mode": 1,
+        "site": "X3/Y5/ram",
+        "write_mode": 0
+      },
+      "nominal": {
+        "drivers": {
+          "carry_assignments": [
+            "n91",
+            "n92",
+            "n93",
+            "n94",
+            "n95",
+            "n96",
+            "n97",
+            "n163"
+          ],
+          "removed_and_detected": "n91",
+          "strict_exit": 1
+        },
+        "files": {
+          "chip.bin": "c5f538bc1f56e345f62ec95851e1b86d69182b35e9045e27042a0561afca5b72",
+          "chip.v": "5a0eb9b30b44c136b127e7c37ffbe87c4475d00c238901c1abf25fb875dd8b5c",
+          "compiled.v": "dee728fd90b6d8b7788a78a7cb7ae639adf6b456e5af542b6aeb7938eae4e865",
+          "unpacked.asc": "1672f13efdac91306af8736d8561d5fe94ac4120e2bded2b539d1f48f52b26c0"
+        },
+        "read_mode": 0,
+        "route": {
+          "files": {
+            "design.asc": "e9021260f5765995d94e97dd3f0a11838a307f5b4c84822b72d80b63d5474562",
+            "routed.json@YOSYS": "0aa1f50dddbad2eb1296d4752d0280b61b4d07ea4283f5033ec9fefa8edb75a4"
+          },
+          "sites": {
+            "CARRY": 11,
+            "FF": 65,
+            "LUT": 114,
+            "passthrough": [
+              "X1/Y10/lc3",
+              "X1/Y11/lc4",
+              "X1/Y12/lc2",
+              "X1/Y6/lc0",
+              "X1/Y9/lc4",
+              "X12/Y5/lc5",
+              "X2/Y11/lc5",
+              "X2/Y4/lc3",
+              "X2/Y6/lc5",
+              "X4/Y4/lc1",
+              "X4/Y4/lc3",
+              "X4/Y6/lc0"
+            ]
+          }
+        },
+        "site": "X3/Y5/ram",
+        "write_mode": 0
+      }
+    },
+    "seed43": {
+      "fault": {
+        "drivers": {
+          "carry_assignments": [
+            "n75",
+            "n76",
+            "n77",
+            "n78",
+            "n79",
+            "n80",
+            "n81",
+            "n155"
+          ],
+          "removed_and_detected": "n75",
+          "strict_exit": 1
+        },
+        "files": {
+          "chip.bin": "9fdea135037463ae1a4a62e4a796d3ca467c2dbd98c2f3882a9926af6fe6d5e3",
+          "chip.v": "0c4b5547c5af1773de743816de15bdce6ad5b456c5edeb7491f9d54fcf8a9a01",
+          "compiled.v": "6e0beefc69da11a07d687ba93e649ae671b4961a7a189b1bc104c0d9a0d55e82",
+          "unpacked.asc": "e52092a5cb7a2299cecd01c35f703b64befe904d35de39abd47893ee8afdb11c"
+        },
+        "read_mode": 1,
+        "site": "X3/Y5/ram",
+        "write_mode": 0
+      },
+      "nominal": {
+        "drivers": {
+          "carry_assignments": [
+            "n75",
+            "n76",
+            "n77",
+            "n78",
+            "n79",
+            "n80",
+            "n81",
+            "n155"
+          ],
+          "removed_and_detected": "n75",
+          "strict_exit": 1
+        },
+        "files": {
+          "chip.bin": "a613fe80104fd5c1babc3c2677bc70d9e72839989dfc8feb67ef0e18e4404305",
+          "chip.v": "2d7f4e6131da00d664c188d73e7d2a08d57ec69ef414bbc0801236541d5e1212",
+          "compiled.v": "0078cf993dc2d8a4068e29e45469ff081f655cd2cc3ad8f0344435e1167221e9",
+          "unpacked.asc": "228b26e89546346be170020bd77da4bcd8b89c378ff46fde720745de046eac25"
+        },
+        "read_mode": 0,
+        "route": {
+          "files": {
+            "design.asc": "6b121213ad66c0c1d05335106972691443909e7b15e93f2337e9f62a918a6839",
+            "routed.json@YOSYS": "e21cfd29a9419b25b291007b0f99bfb6a09880cfb2890176d1bcc680f8bbe478"
+          },
+          "sites": {
+            "CARRY": 11,
+            "FF": 65,
+            "LUT": 105,
+            "passthrough": [
+              "X1/Y9/lc4",
+              "X12/Y11/lc1",
+              "X12/Y5/lc2"
+            ]
+          }
+        },
+        "site": "X3/Y5/ram",
+        "write_mode": 0
+      }
+    }
+  },
+  "nominal": {
+    "changed_events": 0,
+    "changed_sweep_words": 0,
+    "checked_pin_bits": 722286,
+    "cold": [
+      {
+        "event": 1,
+        "logical": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "pins": "1000000000000000000000000000000000"
+      },
+      {
+        "event": 2,
+        "logical": "1x000xxx00xxxxxxxxxxxxxxxxxxxxxxxx",
+        "pins": "1000000000000000000000000000000000"
+      },
+      {
+        "event": 3,
+        "logical": "1x000xxx00xxxxxxxxxxxxxxxxxxxxxxxx",
+        "pins": "1000000000000000000000000000000000"
+      },
+      {
+        "event": 4,
+        "logical": "1x000xxx00xxxxxxxxxxxxxxxxxxxxxxxx",
+        "pins": "1000000000000000000000000000000000"
+      },
+      {
+        "event": 5,
+        "logical": "1x000xxx00xxxxxxxxxxxxxxxxxxxxxxxx",
+        "pins": "1000000000000000000000000000000000"
+      }
+    ],
+    "events": 21248,
+    "first": null,
+    "physical": {
+      "collisions": 322,
+      "forwarded": 321,
+      "prior_write_at_reset": 1,
+      "reads": 2586,
+      "rx_edges": 3088,
+      "writes": 405
+    },
+    "trace_sha256": "8a7a0ae280583af42cfb4917fbd215409e937925a8eb1f4429d867fdec59b53f"
+  },
+  "reference": {
+    "counts": {
+      "collisions": 149,
+      "events": 21248,
+      "fill_writes": 256,
+      "holds": 498,
+      "normal_events": 13052,
+      "normal_writes": 149,
+      "reads": 2577,
+      "reset_edges": 13,
+      "reset_write_requests": 1,
+      "retained_reads": 8,
+      "stopped_slots": 2224,
+      "stopped_write_requests": 398,
+      "sweep": 256,
+      "wraps": 6
+    },
+    "logical": "73edb9efb3d8156623a3c7bb89e9e190adbce02b294b6f939ec6dcbbf5416f58"
+  },
+  "tools": {
+    "icebox.py": "1416fc76457faa7b72d5971af47a7b424f23efa66c21227342afd226f13dbd5c",
+    "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+    "iceboxdb.py": "dbe312fb18051c1fa88165720bbc7b9f817f4d5d37ef0c13cbb1155db204c9da",
+    "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+    "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "pcf": "d6ca86ca870e60b1b870550b6c38f2732a44313b471b4a6051303dcef90e0299",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
