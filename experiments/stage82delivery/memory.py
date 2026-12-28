@@ -10,8 +10,8 @@ from ..stage79c.memory import inspect
 from . import PHASES, reference, require
 
 
-def measure(work, a, b):
-    ref = reference()
+def measure(work, a, b, *, expected=None):
+    ref = reference() if expected is None else expected
     require([digest(a), digest(b)] == ref["binaries"], "wrong release")
     binaries = dict(A=a, B=b, R=a)
     data = prepare(work, a)
@@ -41,8 +41,9 @@ def measure(work, a, b):
     return dict(binaries=ref["binaries"], cases={k: v[2] for k, v in data.items()}, rss_kib=values)
 
 
-def summary(data):
-    require(all(data[k] == v for k, v in reference().items()), "wrong workload")
+def summary(data, *, expected=None):
+    ref = reference() if expected is None else expected
+    require(data["cases"] == ref["cases"] and data["binaries"] == ref["binaries"], "wrong workload")
     require(data["rss_kib"].keys() == PHASES.keys(), "missing memory case")
     results = {}
     for name, rows in data["rss_kib"].items():

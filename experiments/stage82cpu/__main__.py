@@ -16,7 +16,7 @@ from ..stage82delivery import reference
 from . import CORES, CPUS, partition_snapshot, require
 
 
-def record(data, binaries, audit, mode, index):
+def record(data, binaries, audit, mode, index, *, extra=None):
     core = CORES[index]
     cpu = core[0]
     original = os.sched_getaffinity(0)
@@ -41,6 +41,8 @@ def record(data, binaries, audit, mode, index):
                 for order in ORDERS:
                     values = {k: deliver(data[name], name, binaries[k], audit=check) for k in order}
                     trials.append(dict(order=order, values=values))
+            if extra is not None:
+                row["extra"] = extra(cpu, check)
         finally:
             os.sched_setaffinity(0, original)
             stop.set()

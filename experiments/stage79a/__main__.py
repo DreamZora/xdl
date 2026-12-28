@@ -18,7 +18,7 @@ from ..stage78perf import preflight, choose, sample, ticks, load
 from . import issues, summarize, PHASES, ORDERS
 
 
-def measured(work, args, *, audit=None):
+def measured(work, args, *, audit=None, error_sha256=None):
     # Use wait4 for this child only. Read schedstat before reaping the zombie.
     with TemporaryFile() as buf, TemporaryFile() as err:
         start = monotonic_ns()
@@ -41,9 +41,14 @@ def measured(work, args, *, audit=None):
                 child.returncode = os.waitstatus_to_exitcode(status)
                 err.seek(0)
                 buf.seek(0)
-                require(child.returncode == 0 and not err.read(), args[-2:])
+                raw = buf.read()
+                if error_sha256 is None:
+                    require(child.returncode == 0 and not err.read(), args[-2:])
+                else:
+                    require(child.returncode == 1 and not raw and sha256(err.read()).hexdigest() == error_sha256,
+                            "wrong first error")
                 return dict(**extra, wall=wall, cpu=cpu, wait=wait, rss=usage.ru_maxrss,
-                            cpu_ns=round(1e9*(usage.ru_utime+usage.ru_stime))), buf.read()
+                            cpu_ns=round(1e9*(usage.ru_utime+usage.ru_stime))), raw
             finally:
                 os.close(fd)
 

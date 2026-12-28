@@ -11,8 +11,9 @@ from ..stage82delivery.memory import summary
 from . import CORES, CPUS, HERE, require
 
 
-def window(row, index, mode):
-    require(all(row[k] == v for k, v in reference().items()), "wrong reference")
+def window(row, index, mode, *, expected=None):
+    ref = reference() if expected is None else expected
+    require(row["cases"] == ref["cases"] and row["binaries"] == ref["binaries"], "wrong reference")
     cpu, sibling = CORES[index]
     env = row["preflight"]
     choose(env)  # Check consistency of every CPU sample and topology.
@@ -85,7 +86,7 @@ def window(row, index, mode):
                 sibling_busy=max(busy), quiet=quiet, results=results)
 
 
-def collect(folder):
+def collect(folder, *, expected=None):
     windows = [read(folder/f"{i}.json.gz") for i in (1, 2)]
     require(windows[0]["policy"] == windows[1]["policy"], "policy mismatch")
     mode = folder.name
@@ -100,8 +101,8 @@ def collect(folder):
                 and type(release["elapsed"]) in (int, float)
                 and 0 < minimum <= release["elapsed"] <= 600, "unverified cleanup")
         receipt["release"] = release
-    observations = [window(w, i, mode) for i, w in enumerate(windows)]
-    peaks = summary(read(folder/"rss.json"))
+    observations = [window(w, i, mode, expected=expected) for i, w in enumerate(windows)]
+    peaks = summary(read(folder/"rss.json"), expected=expected)
     results = {}
     for name in PHASES:
         items = results[name] = {}
