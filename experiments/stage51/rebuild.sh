@@ -19,7 +19,11 @@ export XDL_STORAGE_MCU="$d/mcu.json" XDL_STORAGE_DIR="$d/inputs"
 python3 -m experiments.stage8b.mcu --export "$XDL_STORAGE_MCU"
 python3 -m experiments.stage8b.storage --export "$XDL_STORAGE_DIR"
 cargo fmt --all -- --check
-for n in default legacy forward word combined jit;do
+profiles="default legacy forward word combined jit"
+parallel=${XDL_MATRIX_JOBS:-1}
+case "$parallel" in 1|2|3|6) ;; *) echo "XDL_MATRIX_JOBS must be 1, 2, 3 or 6" >&2; exit 2 ;; esac
+run_profile() (
+  n=$1
   export CARGO_TARGET_DIR="$cache/$n"
   case "$n" in
     default) set -- ;;
@@ -30,23 +34,51 @@ for n in default legacy forward word combined jit;do
     combined) set -- --features llvm-orc,experimental-ram-forwarding,experimental-rtlil-forwarding ;;
   esac
   cargo build --release --locked -j 6 --bin xdl "$@"
-  cargo test -j 6 --locked $profile --all-targets "$@" > "$d/$n-tests.log" 2>&1
+  cargo test -j 6 --locked $profile --all-targets --no-fail-fast "$@" > "$d/$n-tests.log" 2>&1
   cargo clippy -j 6 --locked --all-targets "$@" -- -D warnings > "$d/$n-clippy.log" 2>&1
   cargo test --locked --release "$@" --test hierarchy_perf --test expansion_limits --test sim_expansion --test timing_preflight --test timing_scale --test storage_mcu --test storage_vectors -- --ignored --test-threads=1 > "$d/$n-more.log" 2>&1
-  (cd "$cache" && sha256sum "$n/release/xdl") >> "$d/SHA256SUMS"
+  (cd "$cache" && sha256sum "$n/release/xdl") > "$d/$n.sha256"
+)
+# Each profile writes only to its own target and log paths. Always join every
+# launched process before reporting an error, including on serial runs.
+pids=""
+count=0
+failed=0
+for n in $profiles; do
+  run_profile "$n" > "$d/$n-build.log" 2>&1 &
+  pids="$pids $!"
+  count=$((count+1))
+  if [ "$count" = "$parallel" ]; then
+    for pid in $pids; do wait "$pid" || failed=1; done
+    pids=""
+    count=0
+  fi
 done
+if [ "$failed" = 1 ]; then
+  echo "Failed build, test or Clippy. See per-profile logs under $d" >&2
+  exit 1
+fi
+for n in $profiles; do cat "$d/$n.sha256"; done > "$d/SHA256SUMS"
+
 export CARGO_TARGET_DIR="$cache/aliases"
-cargo test --locked --test local_types --no-default-features --features experimental-local-types
-cargo test --locked --test word_ops --no-default-features --features experimental-word-ops
+run_alias() {
+  cargo test --locked --test "$1" --no-default-features --features "experimental-$2" > "$d/alias-$2.log" 2>&1
+  grep -Eq '^test result: ok\. [1-9][0-9]* passed; 0 failed; 0 ignored;' "$d/alias-$2.log"
+}
+run_alias local_types local-types
+run_alias word_ops word-ops
 if [ -f tests/full_product.rs ]; then
-  cargo test --locked --test full_product --no-default-features --features experimental-product
+  run_alias full_product product
 fi
 if [ -f tests/native_system.rs ]; then
-  cargo test --locked --test named_data --no-default-features --features experimental-data
-  cargo test --locked --test static_generate --no-default-features --features experimental-generate
-  cargo test --locked --test pure_functions --no-default-features --features experimental-functions
-  cargo test --locked --test native_interfaces --no-default-features --features experimental-interfaces
-  cargo test --locked --test native_system --no-default-features --features experimental-native
+  run_alias named_data data
+  run_alias static_generate generate
+  run_alias pure_functions functions
+  run_alias native_interfaces interfaces
+  run_alias native_system native
+fi
+if [ -f tests/reset_budget.rs ]; then
+  run_alias reset_budget reset-budgets
 fi
 unset CARGO_TARGET_DIR
 mkdir -p target/release
@@ -54,7 +86,7 @@ cp "$exe" target/release/xdl
 export XDL_COMPILER="$exe" XDL="$exe" XDL_EDITOR_COMPILER="$exe"
 python3 -m experiments.stage5 --compiler "$exe" --json "$d/5.json"
 python3 -m experiments.stage5.check_extra --compiler "$exe"
-python3 -m experiments.stage34 --jobs 6 > "$d/tests.log"
+python3 -m experiments.stage34 --compiler "$exe" --jobs 6 > "$d/tests.log"
 cp "$(head -1 "$d/tests.log")/results.json" "$d/results.json"
 if [ -f tests/full_product.rs ]; then
   python3 -m xdl_tools catalog check --std
@@ -64,7 +96,7 @@ if [ -f tests/full_product.rs ]; then
       --revision "$revision" --receipt "$d/receipt.json" --json "$d/view.json" \
       --kit "$d/xdl-linux-x86_64.tar.gz" --compare
 fi
-for n in default legacy forward word combined jit; do
+for n in $profiles; do
   awk -v n="$n" '/^test result: ok/ {s+=$4; i+=$8}
     END {printf "%-10s %d passed, %d ignored\n",n,s,i; if (!s || i!=10) exit 1}' "$d/$n-tests.log"
   awk '/^test result: ok/ {s+=$4; i+=$8}
