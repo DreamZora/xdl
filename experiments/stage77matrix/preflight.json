@@ -1,0 +1,101 @@
+{
+  "acceptance": 52,
+  "aliases": {
+    "data": 5,
+    "functions": 8,
+    "generate": 10,
+    "interfaces": 7,
+    "local-types": 8,
+    "native": 1,
+    "product": 3,
+    "reset-budgets": 7,
+    "word-ops": 4
+  },
+  "cross": "bb4441d3336a2ce1923c987843c6b2332e9714f4a5b258d96e53f3fcab7b91da",
+  "hashes": {
+    "combined": "acd7b09217c634c6d75e916071370c81f2cb97ee0b9e31fd0da4abdeded3212e",
+    "default": "0ef78c15297273288cfab07a0794688328713a2ff1acb1b8e62b4d198926b4ce",
+    "forward": "ca543d63213c486a7e2963dcffae0543cfb011574e271c6e84dd6e7d57e108d5",
+    "jit": "69772a4f59fb969ef83d7192aa1a4f48d78fa7a2aae8312552dd00785e881fa7",
+    "legacy": "24d285bd12991a2bbc714e15af9c6ffc333350905ebfd53548566d83807e8749",
+    "word": "dbbf69957aa3eb8adc036528b3bba48a522bd6eb8cc1f40d4c65a6cb19a77dc6"
+  },
+  "lock": "56d47b755249f96ca1c72ffc84151251828182a97267df7de39f846c728cc0cd",
+  "product": {
+    "inputs": "6684b51797e58d1aaa969a8e53a93f42e558d154aef7c25b3da9681165591b74",
+    "samples": 65536,
+    "sources": {
+      "examples/stage54bind/local/Multiply.xdl": "c1374870655718f4988791d059a70569b48acdfc11a9166819f7ec1184617597",
+      "tests/fixtures/Multiply.xdl": "c4a9b2c01cd1787589f05e2921af3de7081860f2a0d9c0d78d676db6a9611345"
+    },
+    "trace": "676c40e64deb79840ea420b3b1dc22b0783164a8c40cbd6989b5fef33dcccfb4"
+  },
+  "profiles": {
+    "combined": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 500,
+      "rerun": 10
+    },
+    "default": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 481,
+      "rerun": 10
+    },
+    "forward": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 481,
+      "rerun": 10
+    },
+    "jit": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 500,
+      "rerun": 10
+    },
+    "legacy": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 441,
+      "rerun": 10
+    },
+    "word": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 481,
+      "rerun": 10
+    }
+  },
+  "python": {
+    "compiler": "0ef78c15297273288cfab07a0794688328713a2ff1acb1b8e62b4d198926b4ce",
+    "groups": [
+      437,
+      436,
+      448,
+      447,
+      415,
+      452
+    ],
+    "module_list_sha256": "8c83601a5bdb2f8d45944ead638ff5faf9b5c8bd05332859e173ad308f13c66f",
+    "modules": 643,
+    "passed": 2635
+  },
+  "rerun": [
+    "a_pin_limit_can_precede_both_path_limits",
+    "archived_mcu_ports",
+    "exported_storage_vectors",
+    "pin_limit_is_independent_of_the_site_count_and_reports_the_actual_caller",
+    "preflight_agrees_with_full_walk_at_both_limits",
+    "probe",
+    "rtl_path_index_is_complete_or_omitted_without_losing_edges",
+    "shared_literal_is_charged_once_even_in_a_diamond",
+    "simulation_records_and_names",
+    "timing_sites_names_and_constraints"
+  ],
+  "revision": "eed0794ff7182184ec40ca4a38d4853b6ba0eb23b54e886dab6379294d2037d0",
+  "static": "e22d6a4474dd1f35f5bbfc67e34da5aa7c33acb656369c1ff5ee2c7280f5b7f9",
+  "trial": "a7f379b17ed5a058c33d25696f4a2f040337019aa24444639a94d6cd813370ad",
+  "version": "0.6.0"
+}
