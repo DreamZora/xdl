@@ -1,0 +1,36 @@
+{
+  "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+  "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+  "command": "python3 -m experiments.stage72scale --compiler \"$PWD/target/deliver/rc/dist/kit/xdl\" --json target/deliver/rc/scale.json",
+  "exit": 1,
+  "completed": [
+    "r6c",
+    "r8",
+    "n4b",
+    "r6c_matrix",
+    "tree"
+  ],
+  "interrupted": {
+    "workload": "n4b_poll",
+    "slots": 99,
+    "stage": "full",
+    "expected_samples": 8059,
+    "command_tail": [
+      "--sim",
+      "vectors.jsonl"
+    ],
+    "exception": "subprocess.TimeoutExpired",
+    "timeout_seconds": 180,
+    "stderr_sha256": "888a84d154210cc15cb4cdbc15c2ca08cab66328ad58fb108cce94896e417ee3",
+    "process_observation": {
+      "elapsed_seconds": 129,
+      "cpu_seconds": 73,
+      "rss_kib": 144840,
+      "load_1min": 68.04,
+      "logical_cpus": 32
+    }
+  },
+  "not_run": [
+    "r8_handoff"
+  ]
+}
