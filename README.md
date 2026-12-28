@@ -6,7 +6,7 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保留源码位置和重复键检测。另修复[掩码替换与输出占用库目录](docs/stage-78.md)，支持[单工程编辑器](docs/stage-81editor.md)读取显式库根。导入旧版库总索引的工程也须复查依赖锁。
 
-开发版[外置编辑器](docs/stage-90a.md)可按每个依赖包声明的目录解析普通源码库。多包工程示例见[带私有 ROM 的采样工程](docs/stage-86projects.md)。[后续顺序与实测](docs/roadmap.md#rc2-后的执行顺序)单列编辑、仿真和网表验证，RC2 安装包保持原样。
+开发版[外置编辑器](docs/stage-90a.md)可按每个依赖包声明的目录解析普通源码库。连续编辑可[显式复用检查进程](docs/stage-90b.md)，依赖遍历已[减少临时对象滞留](docs/stage-90d.md)。多包工程示例见[带私有 ROM 的采样工程](docs/stage-86projects.md)和[从错误回到波形与源码](docs/stage-90c.md)。[后续顺序与实测](docs/roadmap.md#rc2-后的执行顺序)单列编辑、仿真和网表验证，RC2 安装包保持原样。
 
 可直接复制[独立帧校验工程](examples/stage81/README.md)体验离线构建、普通用户库换根和自定义器件包。位宽转换的[兼容范围](docs/stage-80.md)仅限四个参数点。另有[双时钟采集和带停顿的配置表](docs/stage-82.md)可对照首次实现、修改和硬件成本。
 
