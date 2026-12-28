@@ -288,3 +288,86 @@ fn a_dangling_candidate_cannot_become_an_output_alias() {
     p.fails(&[ROOTS, &["-o", "out.sv"]].concat(), &["E_IO", MISSING]);
     assert!(!out.exists());
 }
+
+// An absent candidate is part of the selected source graph too. Creating a file
+// where its directory would go changes a second identical build into E_IO.
+impl Fixture {
+    fn blocked(&self, roots: &[&str], dest: &str, candidate: &str) {
+        for kind in ["v", "source-graph"] {
+            let args = [roots, &["--emit", kind, "-o", dest]].concat();
+            let clean = self.emit(roots, kind);
+            for _ in 0..2 {
+                self.fails(&args, &[dest, "candidate", candidate]);
+                assert!(!self.0.join(dest).try_exists().unwrap());
+            }
+            assert_eq!(self.emit(roots, kind), clean);
+        }
+    }
+
+    fn repeatable(&self, roots: &[&str], dest: &str) {
+        let expected = self.emit(roots, "v");
+        for _ in 0..2 {
+            let output = self
+                .cmd(roots)
+                .args(["--emit", "v", "-o", dest])
+                .output()
+                .unwrap();
+            assert!(output.status.success(), "{dest}: {output:?}");
+            assert_eq!(fs::read(self.0.join(dest)).unwrap(), expected);
+        }
+    }
+}
+
+#[test]
+fn protect_missing_root_and_every_probed_library_directory() {
+    let p = Fixture::new("missing-directory");
+    let roots = [ROOTS, &["--library-root", "obj"]].concat();
+    p.blocked(&roots, "obj", "obj/common/logic.xdl");
+    fs::create_dir(p.0.join("obj")).unwrap();
+    p.blocked(&roots, "obj/common", "obj/common/logic.xdl");
+    p.blocked(&roots, "obj/provider", "obj/provider/cells/basic.xdl");
+    fs::create_dir(p.0.join("obj/provider")).unwrap();
+    p.blocked(&roots, "obj/provider/cells", "obj/provider/cells/basic.xdl");
+
+    p.repeatable(&roots, "obj/common.out");
+    p.repeatable(&roots, "obj/provider/cells2");
+    // An exact binding bypasses this key's probes without disabling transitive ones.
+    let exact = [&roots[..], &PINNED[..2]].concat();
+    p.repeatable(&exact, "obj/common");
+    p.blocked(&exact, "obj/provider/cells", "obj/provider/cells/basic.xdl");
+}
+
+#[cfg(unix)]
+#[test]
+fn protect_physical_directory_aliases_without_lexical_false_positives() {
+    use std::os::unix::fs::symlink;
+    let p = Fixture::new("missing-directory-alias");
+    let roots = [ROOTS, &["--library-root", "obj"]].concat();
+    fs::create_dir(p.0.join("obj")).unwrap();
+    symlink("obj", p.0.join("alias")).unwrap();
+    p.blocked(&roots, "alias/common", "obj/common/logic.xdl");
+
+    fs::create_dir_all(p.0.join("obj/sub")).unwrap();
+    symlink("obj/sub", p.0.join("via")).unwrap();
+    p.blocked(&roots, "via/../common", "obj/common/logic.xdl");
+    fs::create_dir_all(p.0.join("safe/sub")).unwrap();
+    symlink("../safe/sub", p.0.join("obj/via")).unwrap();
+    p.repeatable(&roots, "obj/via/../common");
+    assert!(p.0.join("safe/common").is_file());
+    assert!(!p.0.join("obj/common").exists());
+}
+
+#[cfg(unix)]
+#[test]
+fn protect_missing_targets_of_intermediate_directory_symlinks() {
+    use std::os::unix::fs::symlink;
+    let p = Fixture::new("missing-directory-target");
+    let roots = [ROOTS, &["--library-root", "obj"]].concat();
+    fs::create_dir(p.0.join("obj")).unwrap();
+    symlink("../redirect/path", p.0.join("obj/common")).unwrap();
+    symlink(p.0.join("absent/parent"), p.0.join("redirect")).unwrap();
+    p.blocked(&roots, "absent", "obj/common/logic.xdl");
+    fs::create_dir(p.0.join("absent")).unwrap();
+    p.blocked(&roots, "absent/parent", "obj/common/logic.xdl");
+    p.repeatable(&roots, "absent/parent.out");
+}
