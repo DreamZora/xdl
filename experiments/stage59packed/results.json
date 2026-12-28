@@ -1,0 +1,231 @@
+{
+  "bench": "6993d0c303021fae8e637d0d3447d81b002dc3e25b982bbf54d6951b11abcf70",
+  "cases": [
+    {
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "keep": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "zero": false
+      },
+      "mode": 1,
+      "plain": {
+        "cells": {
+          "$dff": 4,
+          "$mul": 1,
+          "$mux": 3
+        },
+        "observations": 196702,
+        "zero": false
+      },
+      "rtlil": "a20cb7d459da9133f2d69b43876d413c457b59d420b2fae0c510aac487d5e006",
+      "stages": 2,
+      "stock": {
+        "before_checks": 196702,
+        "cells": {},
+        "first": "DIFF 9 after 1ee1 0000",
+        "mismatches": 195122,
+        "observations": 196702,
+        "undriven_history": [
+          16,
+          31
+        ],
+        "zero": true
+      },
+      "updated": {
+        "before_checks": 196702,
+        "cells": {},
+        "first": "DIFF 9 after 1ee1 0000",
+        "mismatches": 195122,
+        "observations": 196702,
+        "undriven_history": [
+          16,
+          31
+        ],
+        "zero": true
+      },
+      "vectors": "3ef4c7de505462b7af1dfa79838f0c0de1e8a2d42723438e82b16864d1b88856"
+    },
+    {
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "keep": {
+        "cells": {
+          "SB_DFF": 48,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "zero": false
+      },
+      "mode": 1,
+      "plain": {
+        "cells": {
+          "$dff": 4,
+          "$mul": 1,
+          "$mux": 3
+        },
+        "observations": 196702,
+        "zero": false
+      },
+      "rtlil": "90e93193bf8de55c57f55f82cc2d96908298b705477c848f05e0f84365e13e46",
+      "stages": 3,
+      "stock": {
+        "before_checks": 196702,
+        "cells": {},
+        "first": "DIFF 10 after 1ee1 0000",
+        "mismatches": 195122,
+        "observations": 196702,
+        "undriven_history": [
+          32,
+          47
+        ],
+        "zero": true
+      },
+      "updated": {
+        "before_checks": 196702,
+        "cells": {},
+        "first": "DIFF 10 after 1ee1 0000",
+        "mismatches": 195122,
+        "observations": 196702,
+        "undriven_history": [
+          32,
+          47
+        ],
+        "zero": true
+      },
+      "vectors": "e9c622ef135f8b58f84b7639f9efe4803bba4126741bcbc61ebfb125c28389b2"
+    },
+    {
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "keep": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "zero": false
+      },
+      "mode": 2,
+      "plain": {
+        "cells": {
+          "$dff": 4,
+          "$mul": 1,
+          "$mux": 3
+        },
+        "observations": 196702,
+        "zero": false
+      },
+      "rtlil": "45bbeba75af90b5779aecc17f251e4186f76e0775eede1242029c3846ff0cf02",
+      "stages": 2,
+      "stock": {
+        "before_checks": 196702,
+        "cells": {},
+        "first": "DIFF 9 after ffe1 0000",
+        "mismatches": 195122,
+        "observations": 196702,
+        "undriven_history": [
+          16,
+          31
+        ],
+        "zero": true
+      },
+      "updated": {
+        "before_checks": 196702,
+        "cells": {},
+        "first": "DIFF 9 after ffe1 0000",
+        "mismatches": 195122,
+        "observations": 196702,
+        "undriven_history": [
+          16,
+          31
+        ],
+        "zero": true
+      },
+      "vectors": "7bf2b983f9fa8af9858262713558578675b898f7f582a0308f23946d5e7e81a3"
+    },
+    {
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "keep": {
+        "cells": {
+          "SB_DFF": 48,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "zero": false
+      },
+      "mode": 2,
+      "plain": {
+        "cells": {
+          "$dff": 4,
+          "$mul": 1,
+          "$mux": 3
+        },
+        "observations": 196702,
+        "zero": false
+      },
+      "rtlil": "6b7cec4cdba7c740705989383acc1e269c23c87b701f41fe62fd303538dd8965",
+      "stages": 3,
+      "stock": {
+        "before_checks": 196702,
+        "cells": {},
+        "first": "DIFF 10 after ffe1 0000",
+        "mismatches": 195122,
+        "observations": 196702,
+        "undriven_history": [
+          32,
+          47
+        ],
+        "zero": true
+      },
+      "updated": {
+        "before_checks": 196702,
+        "cells": {},
+        "first": "DIFF 10 after ffe1 0000",
+        "mismatches": 195122,
+        "observations": 196702,
+        "undriven_history": [
+          32,
+          47
+        ],
+        "zero": true
+      },
+      "vectors": "6dd2f66b8fb468a500875b5d156d73b16d5db063f76c6e70117937a5f016ffb9"
+    }
+  ],
+  "source": "e5e246e85f831cca0eee6230a6c52bb76f335baab8916ff20219a0bdc5eaf25f",
+  "tools": {
+    "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "stock": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "updated": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
