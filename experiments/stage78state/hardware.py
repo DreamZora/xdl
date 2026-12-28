@@ -1,6 +1,8 @@
 """Icarus drives both clocks in one vector after data and enables have settled."""
 from hashlib import sha256
+from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 
 from .oracle import OUTPUTS, WIDTHS
 
@@ -44,6 +46,12 @@ def bench(rows, mode):
 
 
 def run(work, fmt, design, rows, mode="delta"):
+    # Keep each altered netlist and test executable out of the clean delivery.
+    with TemporaryDirectory(dir=work) as tmp:
+        return _simulate(Path(tmp), fmt, design, rows, mode)
+
+
+def _simulate(work, fmt, design, rows, mode):
     source = "design." + ("il" if fmt in ("rtlil", "gates") else fmt)
     (work/source).write_text(design)
     if source.endswith(".il"):

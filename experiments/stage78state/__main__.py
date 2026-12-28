@@ -120,6 +120,8 @@ def case(work, binary, rows, event):
                   data={f: digest(work/f) for f in ("inputs.jsonl", "expected.jsonl", "oracle.json", "actual.jsonl")})
     if event == 24:
         report.update(faults(work, binary, rows, states, clean))
+    for mode in ("atomic", "delta", "early"):
+        (work/f"tb_{mode}.v").write_text(hardware.bench(rows, mode))
     report["hardware"] = {}
     for fmt in hardware.FORMATS:
         design = invoke(work, binary, "--emit", fmt)
