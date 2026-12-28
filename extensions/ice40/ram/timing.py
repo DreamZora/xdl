@@ -144,6 +144,23 @@ def route(work, seed, share, periods, tool):
             and all(any(f"'{clock}'" in s for s in bad) for clock in failed),
             "inconsistent timing failure")
     return report, failed
+def check_io(rows, budgets):
+    # A correct domain on the external port alone cannot rule out a path
+    # to a different clock inside the placed design.
+    seen = set()
+    for row in rows:
+        for direction, clock in (("input", "capture"), ("output", "launch")):
+            port = row[direction+"_port"]
+            if port is None:
+                continue
+            require(port in budgets and budgets[port]["direction"] == direction,
+                    f"unexpected I/O path {port}")
+            require(budgets[port]["clock"] == row[clock],
+                    f"unmodeled I/O clock path {port}: {row['start']} -> {row['end']}")
+            seen.add(port)
+    require(seen == budgets.keys(), "budget without physical path")
+
+
 def analyze(args, work, mapping_dir):
     share = args.share.resolve(strict=True)
     tool = executable("nextpnr-ice40")
@@ -183,14 +200,7 @@ def analyze(args, work, mapping_dir):
                 f"routed RAM clock mismatch at {pin}")
     # I/O constraints are retained for traceability. The pad and clock models
     # are insufficient for asserting a board-level arrival time or slack.
-    seen = set()
-    for row in result["paths"]:
-        for direction in ("input", "output"):
-            port = row[direction+"_port"]
-            if port is not None:
-                require(spec["budgets"][port]["direction"] == direction, f"unexpected I/O path {port}")
-                seen.add(port)
-    require(seen == spec["budgets"].keys(), "budget without physical path")
+    check_io(result["paths"], spec["budgets"])
     summary = result["summary"]
     negative = sum(c["negative"] for c in summary["per_clock"].values())
     for name, data in (("mapping", mapped), ("timing", art["timing"]), ("arcs", model), ("paths", result)):
