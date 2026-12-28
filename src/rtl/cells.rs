@@ -38,6 +38,19 @@ impl Build {
         comments: bool,
         cells: &BTreeMap<String, CellInstance>,
     ) -> Result<CellRtl> {
+        self.rtl_with_cell_locations(target, comments, cells, |_, _| {})
+    }
+
+    /// Report the one-based module start of each unchanged caller in the
+    /// emitted text. Its logical pin coordinates remain valid within the
+    /// module, even when preceding physical leaves change the line count.
+    pub fn rtl_with_cell_locations(
+        &self,
+        target: &str,
+        comments: bool,
+        cells: &BTreeMap<String, CellInstance>,
+        mut caller: impl FnMut(&str, usize),
+    ) -> Result<CellRtl> {
         let error = |msg| Error::new(self.root().design.at, "E_BIND", msg);
         if !matches!(target, "v" | "sv") {
             return Err(error("physical cells require v or sv"));
@@ -52,6 +65,9 @@ impl Build {
             let path = self.comment_path(d, comments);
             let Some(binding) = cells.get(symbol) else {
                 let chunk = emit_definition(d, symbol, target, path, false)?;
+                if !d.instances.is_empty() {
+                    caller(symbol, offset + 1);
+                }
                 offset += chunk.lines().count();
                 result.text.push_str(&chunk);
                 continue;

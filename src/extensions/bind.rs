@@ -32,6 +32,37 @@ fn expressions(map: &Value) -> BTreeMap<String, String> {
         .collect()
 }
 
+// Keep connections.*.{v,sv} relative to the ordinary logical RTL (v1).
+// The caller is never a replaced leaf, so only its starting row moves.
+fn bound_connections(
+    site: &mut Value,
+    path: &str,
+    mapping: &Value,
+    starts: &BTreeMap<String, usize>,
+    lang: &str,
+) -> Result<(), String> {
+    let invalid = || format!("E_BIND: invalid caller location for {path} in {lang}");
+    let (caller, _) = path.rsplit_once('.').ok_or_else(invalid)?;
+    let symbol = mapping["paths"][caller].as_str().ok_or_else(invalid)?;
+    let original = mapping["definitions"][symbol][lang]["line"]
+        .as_u64()
+        .ok_or_else(invalid)?;
+    let bound = *starts.get(symbol).ok_or_else(invalid)? as u64;
+    let mut pins = site["bound_connections"].take();
+    for (name, pin) in site["connections"].as_object().ok_or_else(invalid)? {
+        let mut location = pin[lang].clone();
+        let line = location["line"]
+            .as_u64()
+            .and_then(|n| n.checked_sub(original))
+            .and_then(|offset| offset.checked_add(bound))
+            .ok_or_else(invalid)?;
+        location["line"] = json!(line);
+        pins[name][lang] = location;
+    }
+    site["bound_connections"] = pins;
+    Ok(())
+}
+
 impl Registry {
     fn candidates(&self) -> BTreeMap<&str, Vec<Candidate<'_>>> {
         let mut by_member = BTreeMap::<_, Vec<_>>::new();
@@ -167,28 +198,32 @@ impl Registry {
         if target == "simulate" {
             return Ok(Value::Null);
         }
-        let render = |lang| {
-            build
-                .rtl_with_cells(lang, comments, &plan.cells)
-                .map_err(|e| format!("{}: {}", e.code, e.message))
-        };
         if target != "binding" {
-            return Ok(Value::String(render(target)?.text));
+            return build
+                .rtl_with_cells(target, comments, &plan.cells)
+                .map(|rtl| Value::String(rtl.text))
+                .map_err(|e| format!("{}: {}", e.code, e.message));
         }
         let mut checksums = BTreeMap::new();
         for (lang, field) in [("v", "rtl_line"), ("sv", "sv_line")] {
-            let rtl = render(lang)?;
+            let mut starts = BTreeMap::new();
+            let rtl = build
+                .rtl_with_cell_locations(lang, comments, &plan.cells, |symbol, row| {
+                    starts.insert(symbol.to_owned(), row);
+                })
+                .map_err(|e| format!("{}: {}", e.code, e.message))?;
             checksums.insert(format!("bound.{lang}"), hash(&rtl.text));
             for (symbol, line) in &rtl.lines {
                 plan.definitions
                     .get_mut(symbol)
                     .ok_or("E_BIND: unknown definition")?[field] = json!(line);
             }
-            for site in plan.instances.values_mut() {
+            for (path, site) in &mut plan.instances {
                 let id = site["definition"]
                     .as_str()
                     .ok_or("E_BIND: missing definition")?;
                 site[field] = json!(rtl.lines[id]);
+                bound_connections(site, path, &mapping, &starts, lang)?;
             }
         }
         Ok(
