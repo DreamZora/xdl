@@ -8,6 +8,76 @@
 
 Rust 版已用[时钟属性、`timing` 声明和独立 `.xdlt` 约束](timing.md#三种入口怎样选择)实现[单模块主钟检查](stage-6c.md)。`in clk: clock @period(20ns)` 约束周期，数据端口的 `@src` 仍指时钟域。`//` 始终是注释，`where` 只检查展开参数。下文的现有原型示例不依赖新增语法。
 
+## Rust 具名数据与参数化结构
+
+[第 52 阶段](stage-52.md)起默认提供下列写法。可运行的[归约器](../examples/native/BlockFold.xdl)把一个输入字分成 N 个 W 位数，按枚举选择最小值、最大值或逐位异或。没有寄存器，反压直接传给上游。命令行用展开后的引脚名。输入 `0xc72` 在默认参数下对应三个数 2、7、12，三种结果依次为 2、12、9。第四个编码未分配，由工程输出故障位和零载荷，即十进制 16。
+
+```sh
+cargo build --locked --release
+target/release/xdl examples/native/BlockFold.xdl --sim examples/native/short.jsonl
+target/release/xdl examples/native/BlockFold.xdl -P N=1 -P W=8 --emit signature
+target/release/xdl examples/native/BlockFold.xdl --emit sv
+```
+
+模块头可以引用本模块的类型和接口。正文依次写常量、数据声明、接口和组合函数，再写硬件。类型和函数不隐式导入其他模块。以下片段取自同一用法。
+
+### 记录和枚举
+
+```xdl
+module Report(in op: Mode, in sample: uint[4], out code: uint[5]) {
+    enum Mode { Minimum, Maximum, Xor }
+    struct Result { fault: bit, value: uint[4] }
+    let ok = enum_valid(op)
+    let r: Result = Result(value = ok ? sample : 0, fault = !ok)
+    drive code = pack(r)
+}
+```
+
+- 记录可包含 bit、uint 和先前声明的类型。构造时各字段必须具名且恰好一次。声明顺序从高位到低位，实参顺序不影响布局。用 `r.value` 读取原类型。首版限制嵌套 16 层、展开字段 65,536 个、总宽 1,048,576 位。
+- 枚举按声明顺序从 0 编码，取可容纳全部值的最少位数，至少 1 位。用 `Mode.Minimum` 访问。顶层输入或外部逻辑可能给出剩余编码，原位型保留。用 `enum_valid(op)` 显式处理。该谓词不代替复位，也不赋予未知位安全值。
+- 赋值、条件两支、相等比较和跨实例传递要求同名、同布局，包含字段名、顺序、嵌套类型与枚举成员。不同类型同宽仍拒绝。`pack` 显式得到 uint，单比特记录也得到 uint[1]。打包后不能再检查原来的身份。具名寄存器用枚举成员或常量字段构造复位值，例如 `reg phase: Mode = Mode.Minimum`。没有隐式整数转枚举。
+
+### 组合纯函数
+
+```xdl
+fn checked(v: uint[W], op: Mode) -> Result {
+    let ok = enum_valid(op)
+    return Result(fault = !ok, value = ok ? v : 0)
+}
+```
+
+至少一个具名且有类型的形参。按位置传实参。函数体可以用参数、常量、局部类型、局部 `let` 和其他无递归调用，最后返回一个值。禁止捕获模块端口、寄存器或实例，不能改变状态。定义即检查，调用在当前时钟域展开。函数复用源码，多处调用可能复制组合逻辑。输出类型不会反向消除所有位宽歧义。给条件增量先写 `let delta: uint[W] = ok ? 1 : 0`，再写 `return v +% delta`。避免把加法和选择器的先后关系留给综合器猜测。
+
+### 静态生成和索引
+
+```xdl
+for i in N {
+    let lane[i] = slice(src.data, W * (i + 1) - 1, W * i)
+    if i == 0 {
+        let acc[i] = lane[i]
+    } else {
+        let acc[i] = combine(acc[i - 1], lane[i], mode)
+    }
+}
+```
+
+`for i in N` 依次取 0 到 N−1。零次不展开。静态 `if` 用两个编译期自然数作比较，只展开所选分支，未选段仍须通过语法检查。上例首项不会求值 `i - 1`。运行期选择用 `?`。块中生成的是 `let`、`inst` 和嵌套静态块。每个坐标按定义顺序解析，索引可多维。见[相邻实例](../experiments/stage52hold/native/Peak.xdl)与[静态计数树](../stdlib/native/README.md)。
+
+索引为编译期自然数。集合不提供运行期寻址，动态选位用 `bit_at`，有状态存储见[RAM 和 FIFO](storage.md)。生成保留源模板行和各维坐标，IR 中的 `lane$gen$2` 对应 `lane[2]`。生成嵌套与索引维度各至多 16，展开预算还检查 65,536 次迭代、65,536 个绑定、表达式节点和文本总量。循环不增加时钟周期，串行依赖可能产生[过长的组合链](stage-52public.md)。
+
+### 方向接口
+
+```xdl
+module LinkPass[W: pos = 8](sink src: Link, source dst: Link) {
+    interface Link { out valid: bit, out data: uint[W], in ready: bit }
+    drive dst.valid = src.valid
+    drive dst.data = src.data
+    drive src.ready = dst.ready
+}
+```
+
+接口从 `source` 角度声明方向，`sink` 逐字段反转。字段限 bit 或 uint。时钟和复位单列，域名可标在整个端点上。内部使用 `src.data`，实例接线也按字段显式绑定。实际输入引脚为 `src_data`，签名和网表映射的 `interface_pins` 保留声明与方向。扁平名冲突会报错。接口本身不提供缓存、握手、跨域同步或同向同宽字段错接保护。等待期间的稳定性仍由协议和验证负责。
+
 ## Rust 定宽位操作
 
 `shl(x,k)` 左移，`shr(x,k)` 逻辑右移，`sar(x,k)` 按原符号位填充右移。x 为定宽 uint，结果同宽。k 是硬件 uint 或编译期自然数。完整距离达到字宽后全部填充。需要截取低位时调用方显式切片。`repeat(x,N)` 将硬件 bit 或 uint 拼接 N 份，N 必须是编译期正整数，结果为 uint。四个名字仍可作普通标识符。见[四轮验证及硬件取舍](stage-48.md)。
