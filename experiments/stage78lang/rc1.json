@@ -1,0 +1,676 @@
+{
+  "cases": {
+    "Compose-1": {
+      "coverage": {
+        "approved_0": 9,
+        "approved_1": 131,
+        "approved_x": 1,
+        "mode_00": 28,
+        "mode_01": 15,
+        "mode_10": 88,
+        "mode_11": 9,
+        "mode_1x": 1,
+        "reset_edges": 1,
+        "unknown": 1
+      },
+      "differences": {},
+      "events": 141,
+      "independent": "52d2fa464b91ce6f25b3fac6da53eaab9e8dbab21a499f43427b2e50764ace95",
+      "outputs": {
+        "interpreter": "3aaaf4debca2a5fa21642c7d131171cf7dd4e4177a1b4b8f8b6dcc561f6465f1",
+        "sv": "3aaaf4debca2a5fa21642c7d131171cf7dd4e4177a1b4b8f8b6dcc561f6465f1",
+        "v": "3aaaf4debca2a5fa21642c7d131171cf7dd4e4177a1b4b8f8b6dcc561f6465f1"
+      },
+      "rtl": {
+        "sv": "96da74a7b50efb3dfd1194bbe325f5a9dba4b4e7d99bf0ef89b723cfc0f435fa",
+        "v": "e5aa4057049f4e3d489ab76934f3d40970fb7c07a7b18deb39eb0bd46560479b"
+      },
+      "source": "0d1403d94d217a5be2619cfe933d2c1402d9c92c03e8fa0b845428bbed0d7875",
+      "status": "passed"
+    },
+    "Compose-127": {
+      "coverage": {
+        "approved_0": 15,
+        "approved_1": 71,
+        "approved_x": 7,
+        "mode_00": 17,
+        "mode_01": 8,
+        "mode_10": 46,
+        "mode_11": 15,
+        "mode_1x": 4,
+        "mode_xx": 3,
+        "partial": 9,
+        "recovered_by_shift": 7,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {},
+      "events": 93,
+      "independent": "f29846cef9a8841f56375ff7976e8b8399b1840c714881d188e326e8d38963c1",
+      "outputs": {
+        "interpreter": "784fb56a5c0fe8213f01778c041d792fd3d6c8d2697bba55451b3d8a42f8e71b",
+        "sv": "784fb56a5c0fe8213f01778c041d792fd3d6c8d2697bba55451b3d8a42f8e71b",
+        "v": "784fb56a5c0fe8213f01778c041d792fd3d6c8d2697bba55451b3d8a42f8e71b"
+      },
+      "rtl": {
+        "sv": "bd600a50001e13767a97cf57dd3b82a5296c2f4843de03752b4b1d3a4cd9f9ac",
+        "v": "c3227c08766a03e9f6afd4a147f45c43f919659dedde248ac452f69ff4717e3c"
+      },
+      "source": "0d1403d94d217a5be2619cfe933d2c1402d9c92c03e8fa0b845428bbed0d7875",
+      "status": "passed"
+    },
+    "Compose-128": {
+      "coverage": {
+        "approved_0": 19,
+        "approved_1": 67,
+        "approved_x": 7,
+        "mode_00": 17,
+        "mode_01": 11,
+        "mode_10": 39,
+        "mode_11": 19,
+        "mode_1x": 4,
+        "mode_xx": 3,
+        "partial": 9,
+        "recovered_by_shift": 7,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {},
+      "events": 93,
+      "independent": "0fcdb6b44e9dcfe36c328744c66c3073c5424a979014acbe155d4818e7f32794",
+      "outputs": {
+        "interpreter": "a91d7c2247d8ebe8b8334b827ad9e68b80c287674913f626b8429081dfd4a3ff",
+        "sv": "a91d7c2247d8ebe8b8334b827ad9e68b80c287674913f626b8429081dfd4a3ff",
+        "v": "a91d7c2247d8ebe8b8334b827ad9e68b80c287674913f626b8429081dfd4a3ff"
+      },
+      "rtl": {
+        "sv": "a6a40c42407c54f2c77077ce7fb3bb6a148f34046e18081eb73db62b934b8080",
+        "v": "4ab479cefdec7211d5e36c727a6bf1648b2470b26c1252575a8abf6151528561"
+      },
+      "source": "0d1403d94d217a5be2619cfe933d2c1402d9c92c03e8fa0b845428bbed0d7875",
+      "status": "passed"
+    },
+    "Compose-129": {
+      "coverage": {
+        "approved_0": 7,
+        "approved_1": 79,
+        "approved_x": 7,
+        "mode_00": 12,
+        "mode_01": 6,
+        "mode_10": 61,
+        "mode_11": 7,
+        "mode_1x": 4,
+        "mode_xx": 3,
+        "partial": 9,
+        "recovered_by_shift": 7,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {},
+      "events": 93,
+      "independent": "34778111868abc740ba58f03a49e5175013cf37accaf2d0bc9428614b94ec914",
+      "outputs": {
+        "interpreter": "68658d8a802f390f53336592a48052571489de1013056828aceeb4fcd819096a",
+        "sv": "68658d8a802f390f53336592a48052571489de1013056828aceeb4fcd819096a",
+        "v": "68658d8a802f390f53336592a48052571489de1013056828aceeb4fcd819096a"
+      },
+      "rtl": {
+        "sv": "baf2a1900526d028cbb8d02792a952dae6be1e1945cb8f5faf798ce77ce626d5",
+        "v": "3ef5e5384a8cb025970310ecc23b7728b261ffbfbc929609bb31e3fc5f8fe53a"
+      },
+      "source": "0d1403d94d217a5be2619cfe933d2c1402d9c92c03e8fa0b845428bbed0d7875",
+      "status": "passed"
+    },
+    "Compose-3": {
+      "coverage": {
+        "approved_0": 197,
+        "approved_1": 2961,
+        "approved_x": 7,
+        "mode_00": 968,
+        "mode_01": 193,
+        "mode_10": 1800,
+        "mode_11": 197,
+        "mode_1x": 4,
+        "mode_xx": 3,
+        "partial": 9,
+        "recovered_by_shift": 7,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {},
+      "events": 3165,
+      "independent": "affce48837daeb23d76061c3012a7decdb2d6093e970a8432ee43560cbdad270",
+      "outputs": {
+        "interpreter": "73f9874fcc6fb6f3d2b5f1f26bb02847564fb3b375240a7fffc49f699794e6b6",
+        "sv": "73f9874fcc6fb6f3d2b5f1f26bb02847564fb3b375240a7fffc49f699794e6b6",
+        "v": "73f9874fcc6fb6f3d2b5f1f26bb02847564fb3b375240a7fffc49f699794e6b6"
+      },
+      "rtl": {
+        "sv": "c178d7283cca131d32754116c811b455b9b87df0bd229fecfee71bccc0ed86f7",
+        "v": "e686b5ba97a7d54b3b44a2551537b2f0796ebfa9324885e099aff8cba34ea3ba"
+      },
+      "source": "0d1403d94d217a5be2619cfe933d2c1402d9c92c03e8fa0b845428bbed0d7875",
+      "status": "passed"
+    },
+    "Compose-63": {
+      "coverage": {
+        "approved_0": 10,
+        "approved_1": 76,
+        "approved_x": 7,
+        "mode_00": 13,
+        "mode_01": 13,
+        "mode_10": 50,
+        "mode_11": 10,
+        "mode_1x": 4,
+        "mode_xx": 3,
+        "partial": 9,
+        "recovered_by_shift": 7,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {},
+      "events": 93,
+      "independent": "6e5817f780c2c6c6770fe2a37575735aa0da23d9786e8040249cc93f3379e726",
+      "outputs": {
+        "interpreter": "e00c1443209bce305cca753fd1898b9c2a538129c6c200f6add7a90fc619115a",
+        "sv": "e00c1443209bce305cca753fd1898b9c2a538129c6c200f6add7a90fc619115a",
+        "v": "e00c1443209bce305cca753fd1898b9c2a538129c6c200f6add7a90fc619115a"
+      },
+      "rtl": {
+        "sv": "e18930e511a546d190ab92554fa8870191a1da62a3beb63278acf4cdccc390a1",
+        "v": "f36129110fd20b91b28069de8efc8728d402dc04835ee0af20175442eef3a11a"
+      },
+      "source": "0d1403d94d217a5be2619cfe933d2c1402d9c92c03e8fa0b845428bbed0d7875",
+      "status": "passed"
+    },
+    "Compose-64": {
+      "coverage": {
+        "approved_0": 13,
+        "approved_1": 73,
+        "approved_x": 7,
+        "mode_00": 18,
+        "mode_01": 12,
+        "mode_10": 43,
+        "mode_11": 13,
+        "mode_1x": 4,
+        "mode_xx": 3,
+        "partial": 9,
+        "recovered_by_shift": 7,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {},
+      "events": 93,
+      "independent": "fcc0ea2b5e4856b5a1b01bd27711a51cfaeed74ce47418556cc7a7a9591bd96d",
+      "outputs": {
+        "interpreter": "98fd88e53b7b9fc45d9e25cf75070f19df3f9b51c28130249976336c33cfa77d",
+        "sv": "98fd88e53b7b9fc45d9e25cf75070f19df3f9b51c28130249976336c33cfa77d",
+        "v": "98fd88e53b7b9fc45d9e25cf75070f19df3f9b51c28130249976336c33cfa77d"
+      },
+      "rtl": {
+        "sv": "5ea3a7868cc36e4e8fa3b6ca01710a97f3ee4182a3b91e01025da1ce0d1946ca",
+        "v": "1ab181f1f0c6ee8911cde2a3653f9b7d2b8c28f6cec0d37a66bc02f0cb384d28"
+      },
+      "source": "0d1403d94d217a5be2619cfe933d2c1402d9c92c03e8fa0b845428bbed0d7875",
+      "status": "passed"
+    },
+    "Compose-65": {
+      "coverage": {
+        "approved_0": 17,
+        "approved_1": 69,
+        "approved_x": 7,
+        "mode_00": 18,
+        "mode_01": 16,
+        "mode_10": 35,
+        "mode_11": 17,
+        "mode_1x": 4,
+        "mode_xx": 3,
+        "partial": 9,
+        "recovered_by_shift": 7,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {},
+      "events": 93,
+      "independent": "83ce43a488f0e21ba812c2a20e6231f2df11986c456f78091d3241e8033294ce",
+      "outputs": {
+        "interpreter": "6d37fef435e1f691c622a199e65ef87dd34a92dfaca2c0bececc084931e4e295",
+        "sv": "6d37fef435e1f691c622a199e65ef87dd34a92dfaca2c0bececc084931e4e295",
+        "v": "6d37fef435e1f691c622a199e65ef87dd34a92dfaca2c0bececc084931e4e295"
+      },
+      "rtl": {
+        "sv": "7879c1fc16f6674698aecd1551c88a1b1b1c7fe027eb80a904442bef8a93fe23",
+        "v": "5d699801e3ad6b5e203aa13c5cda00c530cca6ccc46f66726ed2109bec7f2215"
+      },
+      "source": "0d1403d94d217a5be2619cfe933d2c1402d9c92c03e8fa0b845428bbed0d7875",
+      "status": "passed"
+    },
+    "Masked-1": {
+      "coverage": {
+        "changed_0": 129,
+        "changed_1": 11,
+        "changed_x": 1,
+        "reset_edges": 1,
+        "unknown": 1
+      },
+      "differences": {
+        "library_value": {
+          "bits": 1,
+          "events": 1,
+          "expected": "1",
+          "first": 1,
+          "observed": "x"
+        }
+      },
+      "events": 141,
+      "independent": "4dd47e8fa01cdf8b43d1e470e32b31a8cb9a29a9a5630194b34901a2559b6a1f",
+      "outputs": {
+        "interpreter": "03c35f355854a913d10a17a21f87a2a2f5953b01ffd32a21f91868b6a2973840",
+        "sv": "03c35f355854a913d10a17a21f87a2a2f5953b01ffd32a21f91868b6a2973840",
+        "v": "03c35f355854a913d10a17a21f87a2a2f5953b01ffd32a21f91868b6a2973840"
+      },
+      "rtl": {
+        "sv": "fb966ef993590e74cc4102ace653b890d36042dd8e77cb47a661bbdf7fdda6b0",
+        "v": "e6405b8e6dd40a17d5ce136a464778a8ccb508ad15661fd58a5da200a1824339"
+      },
+      "source": "3743a1df11be94aee53476ca32d3104abb9510fe63f6dcba155eb6ae5db4701d",
+      "status": "contract_failed"
+    },
+    "Masked-127": {
+      "coverage": {
+        "changed_0": 64,
+        "changed_1": 28,
+        "changed_x": 1,
+        "partial": 9,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {
+        "library_value": {
+          "bits": 127,
+          "events": 3,
+          "expected": "1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "first": 1,
+          "observed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      },
+      "events": 93,
+      "independent": "f1b2f29a24cddb4aa30679a0465ad5f340e073b95bc3ea3e6105eb3e9c6c5139",
+      "outputs": {
+        "interpreter": "781b754cf08f3f79b5ce0bc421ac31a5040a64b335920051b1dbdc5b5b7ca1fa",
+        "sv": "781b754cf08f3f79b5ce0bc421ac31a5040a64b335920051b1dbdc5b5b7ca1fa",
+        "v": "781b754cf08f3f79b5ce0bc421ac31a5040a64b335920051b1dbdc5b5b7ca1fa"
+      },
+      "rtl": {
+        "sv": "1e84c12e572af5c0c22ae94de682d9bbb80927f2b44ebf0bce17bbe292e7109d",
+        "v": "07a4bdccaedf545f5001be1b9a6447e2e74604a5529df19c75cf4f8f7d5ede64"
+      },
+      "source": "3743a1df11be94aee53476ca32d3104abb9510fe63f6dcba155eb6ae5db4701d",
+      "status": "contract_failed"
+    },
+    "Masked-128": {
+      "coverage": {
+        "changed_0": 64,
+        "changed_1": 28,
+        "changed_x": 1,
+        "partial": 9,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {
+        "library_value": {
+          "bits": 128,
+          "events": 3,
+          "expected": "1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "first": 1,
+          "observed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      },
+      "events": 93,
+      "independent": "2fef0d6da0cf3c910d3fffa70b208272fd355216e36b6885178df295e4b4db0f",
+      "outputs": {
+        "interpreter": "8c85a7deb3c52dc19d4da9207286e1b479c8e07c5a8790b61132bf81a849388e",
+        "sv": "8c85a7deb3c52dc19d4da9207286e1b479c8e07c5a8790b61132bf81a849388e",
+        "v": "8c85a7deb3c52dc19d4da9207286e1b479c8e07c5a8790b61132bf81a849388e"
+      },
+      "rtl": {
+        "sv": "dcaa756c9daa03091890fc3a273c6f5200454696c7e9a60c290a4b099bafecf9",
+        "v": "a3f0e19843ac5ee79378f567fd8556758ac72d1c3ee275ba32155fc6da7cb271"
+      },
+      "source": "3743a1df11be94aee53476ca32d3104abb9510fe63f6dcba155eb6ae5db4701d",
+      "status": "contract_failed"
+    },
+    "Masked-129": {
+      "coverage": {
+        "changed_0": 64,
+        "changed_1": 28,
+        "changed_x": 1,
+        "partial": 9,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {
+        "library_value": {
+          "bits": 129,
+          "events": 3,
+          "expected": "1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "first": 1,
+          "observed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      },
+      "events": 93,
+      "independent": "2aa07a0f0dfd5e5218314ef94a81c844a56ab3d769f72340be4d03ada2daced4",
+      "outputs": {
+        "interpreter": "e2e25d3388c0142a27fb33667614662aa3e32fac5462535877580e8118cdb6d8",
+        "sv": "e2e25d3388c0142a27fb33667614662aa3e32fac5462535877580e8118cdb6d8",
+        "v": "e2e25d3388c0142a27fb33667614662aa3e32fac5462535877580e8118cdb6d8"
+      },
+      "rtl": {
+        "sv": "ff8bcf5dfaf31ae3d60a360277ba340b913596969187db761be1dab4e84d5437",
+        "v": "2c2dae03c956a16b5836663d54c2b61193e79753e76317ad92c3f5b03ffa00b9"
+      },
+      "source": "3743a1df11be94aee53476ca32d3104abb9510fe63f6dcba155eb6ae5db4701d",
+      "status": "contract_failed"
+    },
+    "Masked-3": {
+      "coverage": {
+        "changed_0": 2559,
+        "changed_1": 605,
+        "changed_x": 1,
+        "partial": 9,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {
+        "library_value": {
+          "bits": 3,
+          "events": 3,
+          "expected": "1xx",
+          "first": 1,
+          "observed": "xxx"
+        }
+      },
+      "events": 3165,
+      "independent": "f12a0129db9e564d69fddd6273b52efdbf95c3a054d40294cd698aa7ca6abfa5",
+      "outputs": {
+        "interpreter": "4fb998a6a5456392b07003f5e8cbdb3114163f06f1cbefc4af7cb29a7d823b51",
+        "sv": "4fb998a6a5456392b07003f5e8cbdb3114163f06f1cbefc4af7cb29a7d823b51",
+        "v": "4fb998a6a5456392b07003f5e8cbdb3114163f06f1cbefc4af7cb29a7d823b51"
+      },
+      "rtl": {
+        "sv": "e120e968e5b8372521d3bd56966a0ee1beb086ab5b3b2f77d14cc8adb3e07f66",
+        "v": "63f4ef2419c150bcdc54b4b4b6fe074924192fc8a88116f0ee02fac62c644942"
+      },
+      "source": "3743a1df11be94aee53476ca32d3104abb9510fe63f6dcba155eb6ae5db4701d",
+      "status": "contract_failed"
+    },
+    "Masked-63": {
+      "coverage": {
+        "changed_0": 64,
+        "changed_1": 28,
+        "changed_x": 1,
+        "partial": 9,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {
+        "library_value": {
+          "bits": 63,
+          "events": 3,
+          "expected": "1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "first": 1,
+          "observed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      },
+      "events": 93,
+      "independent": "3a175d21e14232e123ed86d07c01e947e7e8d54e0e09895984543355fd9629b1",
+      "outputs": {
+        "interpreter": "2c3b08ac352e7d9ef1a60390a9265410b26621e1a7657603bec9d5496ce4fad8",
+        "sv": "2c3b08ac352e7d9ef1a60390a9265410b26621e1a7657603bec9d5496ce4fad8",
+        "v": "2c3b08ac352e7d9ef1a60390a9265410b26621e1a7657603bec9d5496ce4fad8"
+      },
+      "rtl": {
+        "sv": "e1f86972d7526eb9fdf99ca698e85ab9a2eda9a3cc218d785e9c486a197f601a",
+        "v": "589b99634a42d673aa9d0d8d8c214a50a3ca796bdd5383b1b0bdc4532e500ae5"
+      },
+      "source": "3743a1df11be94aee53476ca32d3104abb9510fe63f6dcba155eb6ae5db4701d",
+      "status": "contract_failed"
+    },
+    "Masked-64": {
+      "coverage": {
+        "changed_0": 64,
+        "changed_1": 28,
+        "changed_x": 1,
+        "partial": 9,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {
+        "library_value": {
+          "bits": 64,
+          "events": 3,
+          "expected": "1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "first": 1,
+          "observed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      },
+      "events": 93,
+      "independent": "86d814752a3b6c412ff68a78e518d2cb9b8b35827e520126775ae4933d3cc611",
+      "outputs": {
+        "interpreter": "c7b1ec143c2eed1c5570edee3874e711d931414aa130a93cbc29513b91d4405d",
+        "sv": "c7b1ec143c2eed1c5570edee3874e711d931414aa130a93cbc29513b91d4405d",
+        "v": "c7b1ec143c2eed1c5570edee3874e711d931414aa130a93cbc29513b91d4405d"
+      },
+      "rtl": {
+        "sv": "0a60033f7209c44f59a8f82f8689e752ce2c15d0cc2884abb705e8ee9e6234ac",
+        "v": "5e6f18a897ccb0a9f8503d80f1af0401ffedcd02c41a56000339bd242764c426"
+      },
+      "source": "3743a1df11be94aee53476ca32d3104abb9510fe63f6dcba155eb6ae5db4701d",
+      "status": "contract_failed"
+    },
+    "Masked-65": {
+      "coverage": {
+        "changed_0": 64,
+        "changed_1": 28,
+        "changed_x": 1,
+        "partial": 9,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {
+        "library_value": {
+          "bits": 65,
+          "events": 3,
+          "expected": "1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "first": 1,
+          "observed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      },
+      "events": 93,
+      "independent": "3d8aa8c34f8407f4323e156f83db3291bfeb75b2d82ed2dd8a8ab84856ecbae9",
+      "outputs": {
+        "interpreter": "015294cdce983464b48fe1cd9680242e4a4e3948919b25c39b0a2bc74483a3d6",
+        "sv": "015294cdce983464b48fe1cd9680242e4a4e3948919b25c39b0a2bc74483a3d6",
+        "v": "015294cdce983464b48fe1cd9680242e4a4e3948919b25c39b0a2bc74483a3d6"
+      },
+      "rtl": {
+        "sv": "212d6680387397b155e00ed03f7ef0464ea0e160b2f30c942f5d76d1af66bce4",
+        "v": "e795ed74fa2de97e28a348228c761a36c54386c8d37b07863f0d51f8350ffb50"
+      },
+      "source": "3743a1df11be94aee53476ca32d3104abb9510fe63f6dcba155eb6ae5db4701d",
+      "status": "contract_failed"
+    }
+  },
+  "identity": {
+    "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+    "library": {
+      "std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+      "std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+      "trial/XMaskMerge.xdl": "e24ffbb671babaa8d94526d44e5a7aa085a803fbae7a3c16625a9920b899016b"
+    },
+    "tools": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d"
+    }
+  },
+  "mutants": {
+    "shift": {
+      "coverage": {
+        "approved_0": 197,
+        "approved_1": 2961,
+        "approved_x": 7,
+        "mode_00": 968,
+        "mode_01": 193,
+        "mode_10": 1800,
+        "mode_11": 197,
+        "mode_1x": 4,
+        "mode_xx": 3,
+        "partial": 9,
+        "recovered_by_shift": 7,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {
+        "packed_word": {
+          "bits": 2222,
+          "events": 775,
+          "expected": "xxx111",
+          "first": 4,
+          "observed": "xxx000"
+        },
+        "product": {
+          "bits": 1882,
+          "events": 708,
+          "expected": "000001",
+          "first": 4,
+          "observed": "000000"
+        },
+        "shifted": {
+          "bits": 2222,
+          "events": 775,
+          "expected": "111",
+          "first": 4,
+          "observed": "000"
+        },
+        "wrapped": {
+          "bits": 775,
+          "events": 775,
+          "expected": "000",
+          "first": 4,
+          "observed": "001"
+        }
+      },
+      "events": 3165,
+      "independent": "affce48837daeb23d76061c3012a7decdb2d6093e970a8432ee43560cbdad270",
+      "outputs": {
+        "interpreter": "16f62c25e918520e3222ead2924ac5aca07b10b56b82a4763634aa3f7351e711",
+        "sv": "16f62c25e918520e3222ead2924ac5aca07b10b56b82a4763634aa3f7351e711",
+        "v": "16f62c25e918520e3222ead2924ac5aca07b10b56b82a4763634aa3f7351e711"
+      },
+      "rtl": {
+        "sv": "4072a3a8043b2ab92a48e9a17dec85de8b396a3934f8542d2d1892fda4a6564f",
+        "v": "edde590bc3d0820c43aab9fe3fc3a35052282f764524a0550acc6f8cdf18c5a8"
+      },
+      "source": "e7c369228c09d36ca51da9ec0d9e22afca226e63f9699e73c29a716113d7227a",
+      "status": "mutant"
+    },
+    "sign": {
+      "coverage": {
+        "approved_0": 197,
+        "approved_1": 2961,
+        "approved_x": 7,
+        "mode_00": 968,
+        "mode_01": 193,
+        "mode_10": 1800,
+        "mode_11": 197,
+        "mode_1x": 4,
+        "mode_xx": 3,
+        "partial": 9,
+        "recovered_by_shift": 7,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {
+        "product": {
+          "bits": 3769,
+          "events": 1528,
+          "expected": "000001",
+          "first": 4,
+          "observed": "110001"
+        }
+      },
+      "events": 3165,
+      "independent": "affce48837daeb23d76061c3012a7decdb2d6093e970a8432ee43560cbdad270",
+      "outputs": {
+        "interpreter": "5de44fb515f66c038ec30666c75206b6ef4ea1fcffa8fa1a7723aa74963f61cd",
+        "sv": "5de44fb515f66c038ec30666c75206b6ef4ea1fcffa8fa1a7723aa74963f61cd",
+        "v": "5de44fb515f66c038ec30666c75206b6ef4ea1fcffa8fa1a7723aa74963f61cd"
+      },
+      "rtl": {
+        "sv": "2ddb945ccd95feb72f42d796c19609815c48c02cbc532a7f4947cedc5c3f31ba",
+        "v": "28afa7b6c1d7574e417bd26a3a9f8fd00c655a4f7874b623ca82b30e99fdb3ac"
+      },
+      "source": "d1dbe8cd5f5c3bc00f6722b86736abc07b30fa0084a44689ff90aff6fd9e26ce",
+      "status": "mutant"
+    },
+    "swap": {
+      "coverage": {
+        "approved_0": 197,
+        "approved_1": 2961,
+        "approved_x": 7,
+        "mode_00": 968,
+        "mode_01": 193,
+        "mode_10": 1800,
+        "mode_11": 197,
+        "mode_1x": 4,
+        "mode_xx": 3,
+        "partial": 9,
+        "recovered_by_shift": 7,
+        "reset_edges": 1,
+        "unknown": 10
+      },
+      "differences": {
+        "approved": {
+          "bits": 404,
+          "events": 404,
+          "expected": "0",
+          "first": 8,
+          "observed": "1"
+        },
+        "first_mode": {
+          "bits": 1944,
+          "events": 1944,
+          "expected": "1",
+          "first": 10,
+          "observed": "0"
+        },
+        "packed_word": {
+          "bits": 5102,
+          "events": 2753,
+          "expected": "110000",
+          "first": 8,
+          "observed": "100000"
+        }
+      },
+      "events": 3165,
+      "independent": "affce48837daeb23d76061c3012a7decdb2d6093e970a8432ee43560cbdad270",
+      "outputs": {
+        "interpreter": "1edc042d65468c31f3890c7c2690d9aeb1d9e28f8d4e58cc5ecb8173fa99b938",
+        "sv": "1edc042d65468c31f3890c7c2690d9aeb1d9e28f8d4e58cc5ecb8173fa99b938",
+        "v": "1edc042d65468c31f3890c7c2690d9aeb1d9e28f8d4e58cc5ecb8173fa99b938"
+      },
+      "rtl": {
+        "sv": "50f2c99f607e3147a91ef57259b5cbd4f97e1c958fc64a12a365013d44c2a743",
+        "v": "2703044722d9e0a9b819d83d5e45cd92265c616129920d8c0de746cc28c8e9b9"
+      },
+      "source": "9c01c0e554f17e71fb0972cf99126fbd1c0cd34ad2b55871d8046a150f13ca57",
+      "status": "mutant"
+    }
+  },
+  "rejected": {
+    "capture": "Compose.xdl:17:34: E_NAME: unknown or unreadable value data in Compose {\"W\": 3} (end column 38)",
+    "identity": "Compose.xdl:13:24: E_TYPE: expected two values with the same named layout in Compose {\"W\": 3} (end column 25)",
+    "narrow": "Compose.xdl:17:34: E_TYPE: expected Uint(2), got Uint(3) in Compose {\"W\": 3} (end column 37)",
+    "return": "Compose.xdl:18:16: E_TYPE: expected Mode with matching layout, got Record in Compose {\"W\": 3} (end column 22)"
+  }
+}
