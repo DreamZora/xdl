@@ -18,10 +18,6 @@ class Workspace:
         self.project = project
         self.docs = docs
         self.libraries = libraries or {}
-        self.project_libraries = project.libraries | self.libraries if project else {}
-        # Each package has its own visibility. Never give a dependency access
-        # to its parent's search roots by forwarding a flattened union.
-        self.project_roots = project.library_roots if project and not project.dependencies else ()
         self.images = set(project.images.values()) if project else set()
         self.texts = {path: doc.text for path, doc in docs.items()}
         self.headers = {}
@@ -67,13 +63,21 @@ class Workspace:
                 continue
         return seen
 
+    def _local(self, unit):
+        if unit is self.project:
+            return unit.local_libraries | self.libraries
+        return unit.local_libraries
+
     def groups(self):
         """Check children in their importing scope, including private members."""
         project = self.project
         members = set()
         if project:
-            members = self._closure((project.source, *project.libs, *project.timing),
-                                    self.project_libraries, self.project_roots)
+            # A shared leaf can have different candidates in each package.
+            for unit in project.units().values():
+                members.update(self._closure((unit.source, *unit.local_libs),
+                                             self._local(unit), unit.library_roots))
+            members.update(project.timing)
             members.update(self.images)
         groups = {p: self._closure([p], self.libraries) for p in sorted(self.docs.keys() - members)}
         # Closures already include indirect dependencies. A cycle still gets
@@ -140,28 +144,21 @@ class Workspace:
                         names[path] = name
                 request["top"] = names[root]
                 if project:
-                    if self.project_roots:
-                        request["library_roots"] = [str(p) for p in self.project_roots]
+                    if not project.dependencies and project.library_roots:
+                        request["library_roots"] = [str(p) for p in project.library_roots]
                     if self.images:
                         request["images"] = {key: names[p] for key, p in project.images.items()}
                     request.update(libs=[names[p] for p in project.libs],
                                    timing=[names[p] for p in project.timing], params=project.params)
                 elif self.headers[root].kind == "library":
                     _probe_library(request, root, self.headers[root].name)
-                bindings = self.project_libraries if project else self.libraries
+                bindings = project.libraries | self.libraries if project else self.libraries
+                selected = {}
+                if imports and project and project.dependencies:
+                    error = self._check_scopes(compiler, scratch, names, request, bindings, selected)
+                    if error:
+                        return error
                 if imports and bindings:
-                    if project:
-                        for unit, probe in self._package_headers(scratch, names, request):
-                            result = _run(compiler, scratch, probe)
-                            error = self._diagnostic(result, None, root, names, probe["top"])
-                            if error:
-                                # A global --library would conflict with an
-                                # existing key instead of fixing this scope.
-                                item = error[1]
-                                if item["code"] == "E_IMPORT":
-                                    reason = item["message"].partition(". Supply --library")[0]
-                                    item["message"] = f"{unit.manifest} [libraries] — {reason}"
-                                return error
                     request["libraries"] = {key: str(path) for key, path in bindings.items()}
                 # A successful root check may have read only the header of an
                 # unused module. File replacement requires an elaborated body.
@@ -179,9 +176,12 @@ class Workspace:
                 for unit in project.units().values():
                     if unit.images == project.images:
                         continue
+                    linked = unit.libraries
+                    for name in unit.units():
+                        linked.update(selected.get(name, {}))
                     probe = dict(version=1, top=names[unit.source], params=unit.params,
                                  libs=[names[p] for p in unit.libs],
-                                 libraries={k: str(v) for k, v in unit.libraries.items()},
+                                 libraries={k: str(v) for k, v in linked.items()},
                                  images={k: names[p] for k, p in unit.images.items()},
                                  overlays=request.get("overlays", {}))
                     proc = _run(compiler, scratch, probe)
@@ -195,29 +195,62 @@ class Workspace:
             return root, {"source": "xdl-editor", "severity": 1, "code": "E_EDITOR_CHECK",
                           "message": str(exc), "range": line_range(0, "", 0, 0)}, None
 
-    def _package_headers(self, scratch, names, request):
-        """Check each narrower package scope before passing the union to V1.
+    def _check_scopes(self, compiler, scratch, names, request, bindings, selected):
+        """Have Rust resolve each local import graph before linking exact identities.
 
-        A synthetic top has no instances. Rust indexes the unit and follows
-        imports without elaborating a body that needs another package.
+        A synthetic top indexes the package without elaborating any instances
+        that would need a sibling package. A scope with no roots must also be
+        checked if another scope might accidentally supply a missing key.
         """
-        for unit in self.project.units().values():
-            local = unit.local_libraries
-            if unit is self.project:
-                local = local | self.libraries
-            if local == self.project_libraries:
+        units = self.project.units()
+        rooted = any(u.library_roots for u in units.values())
+        for unit in units.values():
+            local = self._local(unit)
+            if not rooted and local == bindings:
                 continue
             module = f"EditorScope{uuid4().hex}"
             top = str(Path(scratch) / f"{module}.xdl")
             source = f"module {module}(in d: bit, out q: bit) {{ drive q = d }}"
-            yield unit, {
+            probe = {
                 "version": 1, "top": top,
                 "libs": [names[p] for p in (unit.source, *unit.local_libs)],
                 "overlays": {**request.get("overlays", {}), top: source},
                 "libraries": {k: str(v) for k, v in local.items()},
             }
+            inventory = None
+            if unit.library_roots:
+                probe["library_roots"] = [str(p) for p in unit.library_roots]
+                probe["emit"] = ["sources"]
+                inventory = {}
+            result = _run(compiler, scratch, probe)
+            error = self._diagnostic(result, None, self.project.source, names, top,
+                                     inventory=inventory)
+            if error:
+                item = error[1]
+                if item["code"] in ("E_IMPORT", "E_LIBRARY"):
+                    reason = item["message"].partition(". Supply --library")[0]
+                    item["message"] = f"{unit.manifest} [libraries] — {reason}"
+                return error
+            if inventory is None:
+                continue
+            if inventory["format"] != "xdl-sources-v1":
+                raise ValueError("expected XDL source inventory v1")
+            selected[unit.name] = {}
+            for row in inventory.get("bindings", ()):
+                key, path = row["key"], Path(row["path"])
+                other = bindings.setdefault(key, path)
+                if other != path:
+                    caller = Path(row["source"])
+                    line, start = row["line"] - 1, row["column"] - 1
+                    text = self.text(caller).split("\n")[line]
+                    span = line_range(line, text, start, start + len(key))
+                    return caller, {"source": "xdl-editor", "severity": 1, "code": "E_LIBRARY",
+                                    "message": f"{unit.manifest}: conflicting library {key}: "
+                                               f"{other} and {path}", "range": span}, None
+                selected[unit.name][key] = path
 
-    def _diagnostic(self, proc, project, root, names, top, *, require_module=None, navigation=None):
+    def _diagnostic(self, proc, project, root, names, top, *, require_module=None, navigation=None,
+                    inventory=None):
         if proc.returncode not in (0, 1):
             raise ValueError(f"unexpected compiler exit {proc.returncode}")
         reply = json.loads(proc.stdout)
@@ -225,11 +258,17 @@ class Workspace:
             raise ValueError("invalid compiler reply")
         if reply["ok"]:
             outputs = reply["artifacts"]
-            expected = {"ir", "sources"} if navigation is not None else {"ir"} if require_module else set()
+            expected = set()
+            if require_module or navigation is not None:
+                expected.add("ir")
+            if inventory is not None or navigation is not None:
+                expected.add("sources")
             if not isinstance(reply["top"], str) or not isinstance(outputs, dict) or set(outputs) != expected:
                 raise ValueError("invalid check result")
             if navigation is not None:
                 navigation.update(outputs)
+            if inventory is not None:
+                inventory.update(outputs["sources"])
             if require_module:
                 ir = outputs["ir"]
                 units = ir["definitions"].values() if ir["format"] == "xdl-project-v1" else (ir,)
