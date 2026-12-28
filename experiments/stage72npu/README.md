@@ -12,9 +12,9 @@
 | 成本 | 从实际 IR 统计展开实例、定义及状态。记录冷构建、常驻编辑和恢复时首个经核对的输出、同程序批量重放吞吐和峰值内存。只测单系统，重复系统展开与限额另测。单次测量只作运行记录 |
 | N5 | 上游替换不在本次候选支持范围。保留[历史上游接口及数值对照](../n5/README.md)，运行离线核验，单列为归档检查。未重建上游，不计入 N4b 执行 |
 
-使用 Python 3.11+、Linux x86-64、GNU time、LLVM 21 工具与 Icarus。候选路径必须显式指定。以下两个目录都应为新路径。全量包括短测。
+使用 Python 3.11+、Linux x86-64、GNU time、LLVM 21 工具、readelf 与 Icarus。候选路径必须显式指定。以下两个目录都应为新路径。全量包括短测。正式验收必须从交付验收记录取得受信的 `sha`，由静态检查拒绝有程序解释器或共享库依赖的 ELF。日常重建可省略 `--static --sha256 "$sha"`。
 
 ```sh
-python3 -m experiments.stage72npu --compiler "$exe" --out "$work/npu-short" --quick
-python3 -m experiments.stage72npu --compiler "$exe" --out "$work/npu"
+python3 -m experiments.stage72npu --compiler "$exe" --static --sha256 "$sha" --out "$work/npu-short" --quick
+python3 -m experiments.stage72npu --compiler "$exe" --static --sha256 "$sha" --out "$work/npu"
 ```
