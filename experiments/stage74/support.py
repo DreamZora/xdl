@@ -21,6 +21,7 @@ def match(tools, reports, edge):
             expected = json.loads((ROOT / reference).read_bytes())
             if kind == "area":
                 expected["tools"]["xdl"]["sha256"] = info["compiler"]
+                expected["tools"]["xdl"]["version"] = info["version"]
             else:
                 expected["compiler"] = info["compiler"]
                 if kind == "probe":

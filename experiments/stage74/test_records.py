@@ -42,6 +42,12 @@ class Archive(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(dict(self.data, cases=cases))
 
+    def test_wrong_program_version(self):
+        reports = deepcopy(self.evidence["reports"])
+        reports["test"]["area"]["tools"]["xdl"]["version"] = "xdl different"
+        with self.assertRaises(ValueError):
+            match(self.data["tools"], reports, self.evidence["maps"])
+
     def test_mismatched_corner_or_map(self):
         reports, maps = self.evidence["reports"], self.evidence["maps"]
         partial = deepcopy(reports)

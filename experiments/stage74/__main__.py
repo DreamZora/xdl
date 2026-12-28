@@ -58,7 +58,7 @@ def main():
     args = parser.parse_args()
     if args.check:
         from .report import check
-        check(args.check)
+        check(args.check, args.compiler, args.candidate)
     elif not (args.compiler and args.probe and args.out and args.rounds > 0
               and bool(args.candidate) == bool(args.candidate_probe)):
         parser.error("supply --out --compiler --probe and optionally --candidate --candidate-probe")

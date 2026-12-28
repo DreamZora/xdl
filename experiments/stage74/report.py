@@ -94,7 +94,8 @@ def validate(raw, strict=True):
     return report
 
 
-def check(out):
+def check(out, compiler=None, candidate=None):
+    """A published comparison must include the independent supporting evidence."""
     raw = out / "runs.json.gz"
     data = json.loads(gzip.decompress(raw.read_bytes()))
     report = validate(data)
@@ -103,7 +104,9 @@ def check(out):
     with TemporaryDirectory() as tmp:
         for name, _, _, meta, _, _ in fixtures(Path(tmp), Path(__file__)):
             require(meta == data["cases"][name]["input"], f"{name} inputs changed")
-    if (out / "support.json.gz").is_file():
-        from .support import check as check_support
-        check_support(out)
+    from .support import check as check_support
+    check_support(out)
+    for label, path in (("base", compiler), ("test", candidate)):
+        if path is not None:
+            require(digest(path) == data["tools"][label]["compiler"], f"wrong {label} binary")
     print(len(report), "workloads,", data["rounds"], "paired rounds checked")

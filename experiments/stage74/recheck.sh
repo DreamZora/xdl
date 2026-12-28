@@ -16,7 +16,7 @@ run_support() {
     python3 -m experiments.stage74systems --compiler "$2" --full >"$work/$1-full.json"
     python3 -m experiments.stage74probe.verify --compiler "$2" --probe "$3" >"$work/$1-probe.json"
     python3 -m experiments.stage67area --compiler "$2" --liberty "$XDL_LIBERTY" \
-        --out "$work/area-$1" --compare
+        --out "$work/area-$1"
 }
 run_support base "$base" "$probe"
 run_support test "$candidate" "$other"
@@ -26,7 +26,7 @@ python3 -m experiments.stage74 --compiler "$base" --probe "$probe" \
     --candidate "$candidate" --candidate-probe "$other" \
     --cpu "${REPLAY_CPUS:-11,12,13,14}" --out "$work/runs"
 python3 -m experiments.stage74.support --work "$work" --out "$work/runs"
-python3 -m experiments.stage74 --check "$work/runs"
+python3 -m experiments.stage74 --check "$work/runs" --compiler "$base" --candidate "$candidate"
 for label in paired repeat; do
     second=$candidate
     if [ "$label" = repeat ]; then second=$base; fi
