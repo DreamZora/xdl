@@ -1,0 +1,424 @@
+{
+  "cases": {
+    "smul/auto-41": {
+      "active": {
+        "ICESTORM_LC": 33,
+        "SB_GB": 2,
+        "SB_IO": 34,
+        "SB_MAC16": 1
+      },
+      "edges": 65543,
+      "extension": "SIGN_EXT",
+      "observations": 196630,
+      "pairs": 65536,
+      "runs": {
+        "systemverilog-2012": {
+          "differences": 1172,
+          "first": "DIFF 1 after 0000000000000000 xxxxxxxxxxxxxxxx",
+          "init_threads": 34,
+          "last": "DIFF 391 before 0000000001111111 00xxxxxx01111111",
+          "probe": [
+            "1 0 x 0 x",
+            "11 0 x 0 x",
+            "21 1 1 0 x",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "mismatch",
+          "trace": "43efebacbaf74470149112b0fbf2fb9272659a7c99549a9f1c4f69367e8df2df",
+          "unknown_bits": 9492
+        },
+        "verilog-2005": {
+          "differences": 0,
+          "first": null,
+          "init_threads": 0,
+          "last": null,
+          "probe": [
+            "1 0 0 0 0",
+            "11 0 0 0 0",
+            "21 1 1 0 0",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "match",
+          "trace": "7fdae473c10aa095926f47d47e60f81201732a07f98c6dc12a99e300f8923c29",
+          "unknown_bits": 0
+        }
+      },
+      "sha256": {
+        "bench.v": "5ea9c2a7f8eb01038eb68623889f07004b5838e296590a7e4109050e3428c5de",
+        "net.json": "72aa06dba72630752b14a32f9c3accee01e57022baf8f7a9d61d9f995c28c06e",
+        "packed.json": "82f6e3f7821d5e99e3e245ea60c7c268576c076445e8011d3dbc9ee5a36e7851",
+        "routed.json": "d8bbf9df1056e3128f742efadd7ad2c194a4a693b66aed61da8d46c0d406cb41",
+        "routed.v": "260eb6716ac80fdbe101292e8567742ddf157af322498ca4d3305c75dd771327",
+        "vectors.hex": "381e820617679b3e5120f81884958099b164dac130931b3668d7b457b1cd93d6"
+      },
+      "swap_a": false
+    },
+    "smul/cluster-41": {
+      "active": {
+        "ICESTORM_LC": 33,
+        "SB_GB": 2,
+        "SB_IO": 34,
+        "SB_MAC16": 1
+      },
+      "edges": 65543,
+      "extension": "SIGN_EXT",
+      "observations": 196630,
+      "pairs": 65536,
+      "runs": {
+        "systemverilog-2012": {
+          "differences": 1172,
+          "first": "DIFF 1 after 0000000000000000 xxxxxxxxxxxxxxxx",
+          "init_threads": 34,
+          "last": "DIFF 391 before 0000000001111111 00xxxxxx01111111",
+          "probe": [
+            "1 0 x 0 x",
+            "11 0 x 0 x",
+            "21 1 1 0 x",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "mismatch",
+          "trace": "43efebacbaf74470149112b0fbf2fb9272659a7c99549a9f1c4f69367e8df2df",
+          "unknown_bits": 9492
+        },
+        "verilog-2005": {
+          "differences": 0,
+          "first": null,
+          "init_threads": 0,
+          "last": null,
+          "probe": [
+            "1 0 0 0 0",
+            "11 0 0 0 0",
+            "21 1 1 0 0",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "match",
+          "trace": "7fdae473c10aa095926f47d47e60f81201732a07f98c6dc12a99e300f8923c29",
+          "unknown_bits": 0
+        }
+      },
+      "sha256": {
+        "bench.v": "5ea9c2a7f8eb01038eb68623889f07004b5838e296590a7e4109050e3428c5de",
+        "net.json": "446b0e41482a83553e57044e32bfcd00fb4b153e4ce6eaae532d49729ebf15f9",
+        "packed.json": "0893176f2ce677b7140e2ca7dffbb8e7e0c4b4da77541c1d138b4db7dbda03e1",
+        "routed.json": "77822e9a6ca1d16b2160480a3ec7563d79602bc50ba27d074a9436387a79643b",
+        "routed.v": "260eb6716ac80fdbe101292e8567742ddf157af322498ca4d3305c75dd771327",
+        "vectors.hex": "381e820617679b3e5120f81884958099b164dac130931b3668d7b457b1cd93d6"
+      },
+      "swap_a": false
+    },
+    "smul/dual-41": {
+      "active": {
+        "ICESTORM_LC": 34,
+        "SB_GB": 2,
+        "SB_IO": 34,
+        "SB_MAC16": 1
+      },
+      "edges": 65543,
+      "extension": "ZERO",
+      "observations": 196630,
+      "pairs": 65536,
+      "runs": {
+        "systemverilog-2012": {
+          "differences": 1172,
+          "first": "DIFF 1 after 0000000000000000 xxxxxxxxxxxxxxxx",
+          "init_threads": 35,
+          "last": "DIFF 391 before 0000000001111111 00xxxxxx01111111",
+          "probe": [
+            "1 0 x 0 x",
+            "11 0 x 0 x",
+            "21 1 1 0 x",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "mismatch",
+          "trace": "43efebacbaf74470149112b0fbf2fb9272659a7c99549a9f1c4f69367e8df2df",
+          "unknown_bits": 9492
+        },
+        "verilog-2005": {
+          "differences": 0,
+          "first": null,
+          "init_threads": 0,
+          "last": null,
+          "probe": [
+            "1 0 0 0 0",
+            "11 0 0 0 0",
+            "21 1 1 0 0",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "match",
+          "trace": "7fdae473c10aa095926f47d47e60f81201732a07f98c6dc12a99e300f8923c29",
+          "unknown_bits": 0
+        }
+      },
+      "sha256": {
+        "bench.v": "5ea9c2a7f8eb01038eb68623889f07004b5838e296590a7e4109050e3428c5de",
+        "net.json": "0087b4e1cdc01e7195ca63a1576dbfb7c0f13f87c6c3fd526166bd2e9bd3a3ef",
+        "packed.json": "58622f5c07375146840caa855e51544fdb8d601cebfb8a6f50a4cdba9ef6e1b7",
+        "routed.json": "1b2eac7a77f754e1a43f3c58fd67c2d87403bb9a4a69493e69768b3b856c20a0",
+        "routed.v": "fc02a1ef3937e7d6ca54dd93c3a177dde1c2efd593201fc42d1bfdec08395b39",
+        "vectors.hex": "381e820617679b3e5120f81884958099b164dac130931b3668d7b457b1cd93d6"
+      },
+      "swap_a": false
+    },
+    "smul/dual-41/swap": {
+      "active": {
+        "ICESTORM_LC": 34,
+        "SB_GB": 2,
+        "SB_IO": 34,
+        "SB_MAC16": 1
+      },
+      "edges": 65543,
+      "extension": "ZERO",
+      "observations": 196630,
+      "pairs": 65536,
+      "runs": {
+        "verilog-2005": {
+          "differences": 97925,
+          "first": "DIFF 3 after 0000000001110010 0000000001001100",
+          "init_threads": 0,
+          "last": "DIFF 65287 before 0000000000000010 0000000000000011",
+          "probe": [
+            "1 0 0 0 0",
+            "11 0 0 0 0",
+            "21 1 1 0 0",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "mismatch",
+          "trace": "080e5520cfbb881f93ebb764fd221ea744f759a00d4ede6309b85f59fe91c172",
+          "unknown_bits": 0
+        }
+      },
+      "sha256": {
+        "bench.v": "5ea9c2a7f8eb01038eb68623889f07004b5838e296590a7e4109050e3428c5de",
+        "net.json": "0087b4e1cdc01e7195ca63a1576dbfb7c0f13f87c6c3fd526166bd2e9bd3a3ef",
+        "packed.json": "9db80fe2a56627dd05e83abcdaca81d8bcb0d56a1e46110b8d01f63721145af3",
+        "routed.json": "1b2eac7a77f754e1a43f3c58fd67c2d87403bb9a4a69493e69768b3b856c20a0",
+        "routed.v": "2ec73d8be1e7405fb40d0d82b2e10604cf03e1540246a10bf28d11cdbd53992b",
+        "vectors.hex": "381e820617679b3e5120f81884958099b164dac130931b3668d7b457b1cd93d6"
+      },
+      "swap_a": true
+    },
+    "umul/auto-41": {
+      "active": {
+        "ICESTORM_LC": 34,
+        "SB_GB": 2,
+        "SB_IO": 34,
+        "SB_MAC16": 1
+      },
+      "edges": 65543,
+      "extension": "ZERO",
+      "observations": 196630,
+      "pairs": 65536,
+      "runs": {
+        "systemverilog-2012": {
+          "differences": 812,
+          "first": "DIFF 1 after 0000000000000000 xxxxxxxxxxxxxxxx",
+          "init_threads": 35,
+          "last": "DIFF 271 before 0000000000000111 000000000000x111",
+          "probe": [
+            "1 0 x 0 x",
+            "11 0 x 0 x",
+            "21 1 1 0 x",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "mismatch",
+          "trace": "be8317727d4dc5e7d0b4c018909d8ab505f030627968943cd7417ecda49c6a51",
+          "unknown_bits": 2496
+        },
+        "verilog-2005": {
+          "differences": 0,
+          "first": null,
+          "init_threads": 0,
+          "last": null,
+          "probe": [
+            "1 0 0 0 0",
+            "11 0 0 0 0",
+            "21 1 1 0 0",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "match",
+          "trace": "7fdae473c10aa095926f47d47e60f81201732a07f98c6dc12a99e300f8923c29",
+          "unknown_bits": 0
+        }
+      },
+      "sha256": {
+        "bench.v": "5ea9c2a7f8eb01038eb68623889f07004b5838e296590a7e4109050e3428c5de",
+        "net.json": "6c31b31bc7fba6147aec1c6f72b4725ac20414cc45398d49dcabe144dd603300",
+        "packed.json": "74df9059cbc868584bddb3668b4990aac8f20d5c9188f10c99b31399a720b9fe",
+        "routed.json": "1f88a3a84069824f5eb99d4e4d4e6490e8c2ac79501df9c9926bfa63c09d55d3",
+        "routed.v": "75948fe88e3f6bc39a172fc272964cca47a843e4f07d86a00873ccc2c58baca2",
+        "vectors.hex": "af84f7644640eedce7447bb3b89aaf15da6f9f6f5dfd6055bbaa09f1e02457ba"
+      },
+      "swap_a": false
+    },
+    "umul/cluster-41": {
+      "active": {
+        "ICESTORM_LC": 34,
+        "SB_GB": 2,
+        "SB_IO": 34,
+        "SB_MAC16": 1
+      },
+      "edges": 65543,
+      "extension": "ZERO",
+      "observations": 196630,
+      "pairs": 65536,
+      "runs": {
+        "systemverilog-2012": {
+          "differences": 812,
+          "first": "DIFF 1 after 0000000000000000 xxxxxxxxxxxxxxxx",
+          "init_threads": 35,
+          "last": "DIFF 271 before 0000000000000111 000000000000x111",
+          "probe": [
+            "1 0 x 0 x",
+            "11 0 x 0 x",
+            "21 1 1 0 x",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "mismatch",
+          "trace": "be8317727d4dc5e7d0b4c018909d8ab505f030627968943cd7417ecda49c6a51",
+          "unknown_bits": 2496
+        },
+        "verilog-2005": {
+          "differences": 0,
+          "first": null,
+          "init_threads": 0,
+          "last": null,
+          "probe": [
+            "1 0 0 0 0",
+            "11 0 0 0 0",
+            "21 1 1 0 0",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "match",
+          "trace": "7fdae473c10aa095926f47d47e60f81201732a07f98c6dc12a99e300f8923c29",
+          "unknown_bits": 0
+        }
+      },
+      "sha256": {
+        "bench.v": "5ea9c2a7f8eb01038eb68623889f07004b5838e296590a7e4109050e3428c5de",
+        "net.json": "55d0cc480fd6d57d5eec8719580c9636cfb67ba65805a22ee094719c1f1c4405",
+        "packed.json": "ffce3e3437b1dd9d2ee8222bbfa3ef65b945ca4afec98fb6413dab02288e7caf",
+        "routed.json": "c6566752f2943a0769c9f5d05d1a20af38a3f2f20f7844f8ede71bb789366854",
+        "routed.v": "75948fe88e3f6bc39a172fc272964cca47a843e4f07d86a00873ccc2c58baca2",
+        "vectors.hex": "af84f7644640eedce7447bb3b89aaf15da6f9f6f5dfd6055bbaa09f1e02457ba"
+      },
+      "swap_a": false
+    },
+    "umul/dual-41": {
+      "active": {
+        "ICESTORM_LC": 34,
+        "SB_GB": 2,
+        "SB_IO": 34,
+        "SB_MAC16": 1
+      },
+      "edges": 65543,
+      "extension": "ZERO",
+      "observations": 196630,
+      "pairs": 65536,
+      "runs": {
+        "systemverilog-2012": {
+          "differences": 812,
+          "first": "DIFF 1 after 0000000000000000 xxxxxxxxxxxxxxxx",
+          "init_threads": 35,
+          "last": "DIFF 271 before 0000000000000111 000000000000x111",
+          "probe": [
+            "1 0 x 0 x",
+            "11 0 x 0 x",
+            "21 1 1 0 x",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "mismatch",
+          "trace": "be8317727d4dc5e7d0b4c018909d8ab505f030627968943cd7417ecda49c6a51",
+          "unknown_bits": 2496
+        },
+        "verilog-2005": {
+          "differences": 0,
+          "first": null,
+          "init_threads": 0,
+          "last": null,
+          "probe": [
+            "1 0 0 0 0",
+            "11 0 0 0 0",
+            "21 1 1 0 0",
+            "31 1 1 1 1",
+            "41 0 0 1 1",
+            "51 0 0 0 0",
+            "61 x x 0 0",
+            "71 z z 0 0"
+          ],
+          "status": "match",
+          "trace": "7fdae473c10aa095926f47d47e60f81201732a07f98c6dc12a99e300f8923c29",
+          "unknown_bits": 0
+        }
+      },
+      "sha256": {
+        "bench.v": "5ea9c2a7f8eb01038eb68623889f07004b5838e296590a7e4109050e3428c5de",
+        "net.json": "558c1fd28312134ec2f81c83b4463ed1f1bc8661c64b7aacd6235fc0eb3a282b",
+        "packed.json": "8df6c834757d6b79aa196a67fd3c93a6272f8e14181574763cca07c4eb167ea0",
+        "routed.json": "43e016dae3687df4fd071b2550983732bb1c361799b32e901723ff4a735bffa0",
+        "routed.v": "2890e4eb677e7d1a65d31625ab728d73b59c47a94a233391355046ab64e4c96b",
+        "vectors.hex": "af84f7644640eedce7447bb3b89aaf15da6f9f6f5dfd6055bbaa09f1e02457ba"
+      },
+      "swap_a": false
+    }
+  },
+  "tools": {
+    "iverilog": {
+      "sha256": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "version": "Icarus Verilog version 12.0 (stable) ()"
+    },
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "vvp": {
+      "sha256": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()"
+    },
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
