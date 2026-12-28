@@ -40,8 +40,10 @@ def launch(compiler, cwd, args):
                 raw += process.stdout.readline() + process.stdout.readline()
                 cost["nonzero"] = perf_counter_ns() - start
             raw += process.stdout.read()
-            status = process.wait(timeout=10)
+            # Measure through stdout EOF. Polling in wait(timeout=...) may add
+            # a scheduler sleep after the last result has already arrived.
             cost[key] = perf_counter_ns() - start
+            status = process.wait(timeout=10)
             err = process.stderr.read()
         require(status == 0 and raw and not err, (mode, raw[:120], err[:300]))
         if key == "sv":
