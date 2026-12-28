@@ -7,6 +7,8 @@ import re
 import subprocess
 import sys
 
+from xdl_tools.catalog import STANDARD, bindings, select
+
 from ..rtl_map.audit import require
 
 HERE = Path(__file__).resolve().parent
@@ -56,9 +58,25 @@ def contracts(source=None):
     return rows
 
 
-def check_catalog(compiler):
+def check_catalog(compiler, kit_root=None):
     cmd = [sys.executable, "-m", "xdl_tools", "catalog", "check", "--std",
            "--compiler", compiler, "--json"]
-    signatures = json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=60))["checked"]
-    require(set(signatures) == set(contracts()), "catalog disagrees with contracts")
-    return signatures
+    result = json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=60))
+    checked = {name: stamp for name, (_, stamp) in contracts().items()}
+    require(result["checked"] == checked, "catalog disagrees with source digests")
+    # The CLI returns source digests. Compare actual compiled signatures separately.
+    mapping = bindings([STANDARD], [])
+    if kit_root is not None:
+        mapping = {k: kit_root / path.resolve().relative_to(ROOT) for k, path in mapping.items()}
+    with select(compiler, mapping, []) as chosen:
+        require(set(chosen.public) == set(checked), "different exports")
+        result = {}
+        files = sources()
+        for name in sorted(checked):
+            signature = chosen.signature(name)["signature"]
+            relative = files[name][0].relative_to(ROOT)
+            require(Path(signature["source"]).resolve() == (kit_root or ROOT) / relative,
+                    f"wrong implementation path for {name}")
+            signature["source"] = str(relative)
+            result[name] = fingerprint(signature)
+        return result
