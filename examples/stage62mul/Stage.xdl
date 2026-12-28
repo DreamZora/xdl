@@ -1,0 +1,9 @@
+// Free-running, uninitialized storage. No valid bit or reset.
+module Stage[W: pos = 16](in clk: clock, in d: uint[W] @pipe, out q: uint[W] @pipe) {
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg word: uint[W]
+        next word = d
+        drive q = word
+    }
+}
