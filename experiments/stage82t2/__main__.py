@@ -100,9 +100,9 @@ def main():
     exe = args.compiler.resolve()
     tools = identity(exe)
     libs = {}
-    for key, identity, *_ in CASES:
+    for key, sha, *_ in CASES:
         lib = args.libs/f"sg13g2_stdcell_{key}.lib"
-        require(digest(lib) == identity, key)
+        require(digest(lib) == sha, key)
         libs[key] = lib
     for phase in ("initial", "modified"):
         work = args.out.resolve()/phase
