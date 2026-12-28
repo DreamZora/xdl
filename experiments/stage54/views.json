@@ -1,0 +1,29 @@
+{
+  "cases": {
+    "design stale": {
+      "netlist_mismatches": [],
+      "rtl_mismatches": [],
+      "selected": "design/SampleReg.v"
+    },
+    "explicit": {
+      "netlist_mismatches": [],
+      "rtl_mismatches": [],
+      "selected": "design/SampleReg.v"
+    },
+    "stale design": {
+      "netlist_mismatches": [
+        12,
+        13
+      ],
+      "rtl_mismatches": [
+        12,
+        13
+      ],
+      "selected": "stale/SampleReg.v"
+    }
+  },
+  "sources": {
+    "design": "3430c9c9f8becb6101e950e9bd05d14240141b79eaca4aadf978a6b2db1ab123",
+    "stale": "26842b694431102bfa2c1e8a1bc94fe0fd73453086fefbd41574508750fb93ec"
+  }
+}
