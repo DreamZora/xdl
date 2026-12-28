@@ -22,6 +22,8 @@ COMMANDS = {
     "verify": "check assertions or equivalence with Yosys SAT",
     "mapping": "select an explicit synthesis target and check mapped resources",
     "coverage": "verify model and timing coverage against a target contract",
+    "iceio": "replay a trusted iCE40 netlist with an explicit Icarus dialect",
+    "iceproduct": "place and check a registered UP5K multiplier against the selected timing table",
     "clockpaths": "check selected mapped clock crossings with OpenSTA",
     "process": "rerun a trusted local tool record",
 }
