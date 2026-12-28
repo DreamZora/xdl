@@ -24,7 +24,7 @@ def tools(model):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
-    inputs.add_argument("--route", type=Path, help="66a directory containing seed41 through seed43")
+    inputs.add_argument("--routes", type=Path, help="66a directory containing seed41 through seed43")
     inputs.add_argument("--archive", action="store_true", help="replay archived bits without routing")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--compare", action="store_true")
@@ -46,7 +46,7 @@ def main():
                     f"different archived bitstream for {name}")
             (work / "chip.bin").write_bytes(raw)
         else:
-            route = args.route / name
+            route = args.routes / name
             run(work, "icepack", (route / "design.asc").resolve(), "chip.bin")
             raw = (work / "chip.bin").read_bytes()
             (args.out / (name + ".bin.gz")).write_bytes(gzip.compress(raw, mtime=0))
