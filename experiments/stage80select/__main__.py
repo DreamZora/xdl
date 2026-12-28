@@ -49,7 +49,7 @@ def hardware(work, cmd, case, rows):
     return result
 
 
-def component(work, compiler, orc, case, guard=False, *, checked=False):
+def component(work, compiler, orc, case, guard=False, *, checked=None):
     require(not (guard and checked), "incompatible wrapper variants")
     source = SOURCES[case.name]
     (work/source.name).write_text(replace_valid(source, case) if guard else read_source(source, checked))
@@ -105,7 +105,7 @@ def component(work, compiler, orc, case, guard=False, *, checked=False):
     return result
 
 
-def faults(report, compiler, orc, checked=False):
+def faults(report, compiler, orc, checked=None):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         report["errors"] = negatives(work, compiler, checked)

@@ -5,12 +5,12 @@ from pathlib import Path
 
 from ..stage78lang.replay import call, require
 from . import HERE, unpack
-from .checked import LIBRARY, roots, source
+from .checked import roots, source
 
 SOURCES = {"Select": HERE.parent/"stage46b/Select.xdl", "Decode": HERE/"Decode.xdl"}
 
 
-def negatives(work: Path, compiler, checked=False):
+def negatives(work: Path, compiler, checked=None):
     for src in SOURCES.values():
         (work/src.name).write_text(source(src, checked))
     cases = (("Select", "N=0"), ("Select", "W=0"), ("Select", "N=17"),
@@ -24,11 +24,13 @@ def negatives(work: Path, compiler, checked=False):
         require(code in err and name+".xdl:" in err and "(end column" in err, err)
         if code == "E_CONSTRAINT":
             require(name+".pick" in err, err)
-        errors[name+"/"+param] = err.replace(str(root), "stdlib").replace(str(LIBRARY), "library")
+        errors[name+"/"+param] = err.replace(str(root), "stdlib")
+        if checked:
+            errors[name+"/"+param] = errors[name+"/"+param].replace(str(checked), "library")
     return errors
 
 
-def mutate(work, compiler, orc, case, reverse, checked=False):
+def mutate(work, compiler, orc, case, reverse, checked=None):
     path = work/SOURCES[case.name].name
     canonical = source(SOURCES[case.name], checked)
     args = [path.name, *roots(compiler, checked)]

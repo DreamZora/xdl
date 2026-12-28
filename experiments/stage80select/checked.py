@@ -16,7 +16,7 @@ def source(path, checked):
 
 
 def roots(compiler, checked):
-    return ["--library-root", compiler.parent/"stdlib"] + (["--library-root", LIBRARY] if checked else [])
+    return ["--library-root", compiler.parent/"stdlib"] + (["--library-root", checked] if checked else [])
 
 
 def verify_units(units, child, case, compiler, checked):
@@ -27,7 +27,7 @@ def verify_units(units, child, case, compiler, checked):
                 Path(unit["source"]).resolve() == path, (unit["module"], path, params))
 
     if checked:
-        folder = LIBRARY/"checked"
+        folder = checked/"checked"
         verify(child, "checked$select$$", folder/(name+".xdl"), case.params)
         subs = child["instances"]
         verify(units[subs["check"]["definition"]], "checked$select$$", folder/"IndexValid.xdl",

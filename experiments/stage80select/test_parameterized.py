@@ -65,3 +65,28 @@ class Parameterized(unittest.TestCase):
                     self.assertTrue(key.startswith("Decode-"))
                     added.append(difference)
             self.assertEqual((len(added), max(added, default=0)), (0, 0) if fmt == "gates" else (25, 4))
+
+    def test_dual(self):
+        from ..stage78lang.replay import digest
+        dual = json.loads(gzip.decompress((LIBRARY/"dual/results.json.gz").read_bytes()))
+        self.assertEqual(dual["reference"], fingerprint(self.pair))
+        for key in ("imports", "identity", "tools", "errors", "faults"):
+            self.assertEqual(dual[key], self.pair[key])
+        hashes = files()
+        hashes["IndexValid.xdl"] = digest(LIBRARY/"dual/IndexValid.xdl")
+        self.assertEqual(dual["library"], hashes)
+        self.assertEqual(dual["cases"].keys(), self.cases.keys())
+        cheaper = dict(sv=0, v=0, rtlil=0, gates=0)
+        for case in ALL:
+            row = dual["cases"][case.key]
+            verify(case, row, self.original[case.key], self.cases[case.key])
+            if case.w == 65:
+                continue
+            self.assertEqual(row["events"], self.cases[case.key]["events"])
+            for fmt, data in row["hardware"].items():
+                old = self.original[case.key]["hardware"][fmt]["cost"]
+                candidate = data["cost"]
+                for key in ("depth", "combinational", "flops"):
+                    self.assertLessEqual(candidate[key], old[key], (case.key, fmt, key))
+                cheaper[fmt] += candidate["combinational"] < old["combinational"]
+        self.assertEqual(cheaper, dict(sv=60, v=60, rtlil=60, gates=74))
