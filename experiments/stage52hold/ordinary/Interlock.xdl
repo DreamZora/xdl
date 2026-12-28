@@ -1,0 +1,27 @@
+module Interlock[W: pos = 5](
+    in clk: clock, in rst: reset,
+    in cmd_valid: bit, in cmd_negative: bit, in cmd_mask: uint[W],
+    out cmd_ready: bit, in inhibit: uint[W], in trip: uint[W],
+    out lines: uint[W * 2], out running: bit, out state_code: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[2] = 0
+        reg active: uint[W] = 0
+        let positive = phase == 1
+        let negative = phase == 2
+        let oppose = cmd_negative ? positive : negative
+        let blank = cmd_valid & oppose
+        let allow = cmd_valid & !blank
+        let cleaned = cmd_mask ^ (inhibit & cmd_mask)
+        let enabled = cleaned ^ (trip & cleaned)
+        let p = positive ? active : 0
+        let n = negative ? active : 0
+
+        next phase = !allow ? 0 : cmd_negative ? 2 : 1
+        next active = allow ? enabled : 0
+        drive cmd_ready = !blank
+        drive lines = cat(p, n)
+        drive running = active != 0
+        drive state_code = phase
+    }
+}

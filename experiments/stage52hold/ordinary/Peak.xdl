@@ -1,0 +1,41 @@
+module Peak[N: pos = 3, W: pos = 5](
+    in clk: clock, in rst: reset, in flush: bit,
+    in src_valid: bit, in src_values: uint[N * W], in src_limit: uint[W], in src_tag: uint[3],
+    out src_ready: bit,
+    out dst_valid: bit, out dst_report: uint[W + 4], out dst_bypass: bit,
+    in dst_ready: bit
+) where N <= 7 {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg result: uint[W + 4] = 0
+        reg quiet: bit = 0
+        let pad = repeat(slice(src_values, W - 1, 0) & 0, 6)
+        let bus = cat(pad, src_values)
+        let a = slice(bus, W - 1, 0)
+        let b = slice(bus, 2 * W - 1, W)
+        let c = slice(bus, 3 * W - 1, 2 * W)
+        let d = slice(bus, 4 * W - 1, 3 * W)
+        let e = slice(bus, 5 * W - 1, 4 * W)
+        let f = slice(bus, 6 * W - 1, 5 * W)
+        let g = slice(bus, 7 * W - 1, 6 * W)
+        inst m1 = PairMax[W = W](lhs = a, rhs = b)
+        inst m2 = PairMax[W = W](lhs = m1.high_value, rhs = c)
+        inst m3 = PairMax[W = W](lhs = m2.high_value, rhs = d)
+        inst m4 = PairMax[W = W](lhs = m3.high_value, rhs = e)
+        inst m5 = PairMax[W = W](lhs = m4.high_value, rhs = f)
+        inst m6 = PairMax[W = W](lhs = m5.high_value, rhs = g)
+        let top = m6.high_value
+        let alarm = top > src_limit
+        let report = cat(alarm, cat(src_tag, top))
+        let space = !full | dst_ready
+        let put = src_valid & space & !flush
+
+        next full = flush ? 0 : space ? src_valid : full
+        next result = put ? report : result
+        next quiet = put ? !alarm : quiet
+        drive src_ready = space & !flush
+        drive dst_valid = full & !flush
+        drive dst_report = full & !flush ? result : 0
+        drive dst_bypass = full & !flush & quiet
+    }
+}
