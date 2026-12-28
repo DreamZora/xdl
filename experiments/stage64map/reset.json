@@ -1,0 +1,54 @@
+{
+  "both-1.jsonl": {
+    "events": 66,
+    "first": null,
+    "mismatches": 0,
+    "sha256": "ebc454b717824340956960e0605b280de0293fabe699f0fd36fea50d94170155",
+    "phantom_delivery": null
+  },
+  "tx-1.jsonl": {
+    "events": 66,
+    "first": {
+      "event": 41,
+      "port": "pending",
+      "expected": "0",
+      "actual": "1"
+    },
+    "mismatches": 26,
+    "sha256": "d271b27678cd19a161d938fca8cc5a032b9125d75e71bd947d927d250a40dcf4",
+    "phantom_delivery": 44
+  },
+  "rx-1.jsonl": {
+    "events": 66,
+    "first": {
+      "event": 41,
+      "port": "pending",
+      "expected": "0",
+      "actual": "1"
+    },
+    "mismatches": 26,
+    "sha256": "5a55bf3256d828070a13201112fd77692be0164307ce2b857b8d451350df06d1",
+    "phantom_delivery": 44
+  },
+  "both-2.jsonl": {
+    "events": 96,
+    "first": null,
+    "mismatches": 0,
+    "sha256": "9a4d2eca395d614967ce93d8ab45168cc919cb44d33ec6d0c626358e6a52c196",
+    "phantom_delivery": null
+  },
+  "tx-2.jsonl": {
+    "events": 96,
+    "first": null,
+    "mismatches": 0,
+    "sha256": "7925bafb2f818f5eb7aa624de49d0f51e211503a467d2ef6f7ee5e487768c4ae",
+    "phantom_delivery": null
+  },
+  "rx-2.jsonl": {
+    "events": 96,
+    "first": null,
+    "mismatches": 0,
+    "sha256": "4d68d08f5ddacd756b8336ffbf54b759779d9b28613b5e26b4f60708a2cecc85",
+    "phantom_delivery": null
+  }
+}

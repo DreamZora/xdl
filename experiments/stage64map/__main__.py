@@ -10,6 +10,7 @@ from xdl_tools.coverage import decode, require
 from xdl_tools.replay.runner import replay, run
 from ..stage7d.measure import digest
 from . import DFF, HERE, TOP, delivery
+from .reset import probes
 
 
 def save(path, data):
@@ -104,20 +105,25 @@ def main():
     require(template["top"] == TOP and template["warmup"] == 0 and template["links"] == []
             and template["clocks"] == {"tx_clk": "rising", "rx_clk": "rising"}, "unexpected flow contract")
     args.out.mkdir(parents=True)
-    views = {}
+    views, resets = {}, {}
     for corner in LIBRARIES:
         inputs, report = view(args.out/corner, corner, args.liberty, template, mapping,
                               args.design/"cells.json", args.flow/"vectors.jsonl",
                               previous["views"][corner] if previous else None)
         views[corner] = {k: report[k] for k in
                          ("inputs", "model", "checked", "clocks", "pins", "status", "binding", "timing")}
+        observed = probes(args.out/corner/"resets", inputs)
+        require(not resets or observed == resets, "different reset results across digital views")
+        resets = observed
         if corner == TYPICAL:
             failures, rejected = faults(args.out, design, mapping, inputs)
     results = dict(mapping=mapping, template=digest(args.flow/"contract.json"), libraries=LIBRARIES,
                    views=views, faults=failures, rejected=rejected, tools=report["tools"])
     save(args.out/"results.json", results)
+    save(args.out/"reset.json", resets)
     if args.compare:
         require(results == previous, "changed mapped replay")
+        require(resets == decode((HERE/"reset.json").read_bytes()), "changed reset results")
 
 
 if __name__ == "__main__":
