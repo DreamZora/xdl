@@ -1,0 +1,993 @@
+{
+  "feedback": {
+    "arithmetic": [
+      "F15",
+      "F33",
+      "F34"
+    ],
+    "compat": [
+      "F21"
+    ],
+    "edits": [
+      "F01",
+      "F03",
+      "F08",
+      "F09",
+      "F12",
+      "F15",
+      "F35",
+      "F36"
+    ],
+    "errors": [
+      "F31",
+      "F39"
+    ],
+    "memory": [
+      "F03",
+      "F12"
+    ],
+    "multiclock": [
+      "F01"
+    ],
+    "names": [
+      "F21"
+    ],
+    "public": [
+      "F01",
+      "F03",
+      "F08",
+      "F09",
+      "F12",
+      "F35",
+      "F36"
+    ],
+    "ranges": [
+      "F16"
+    ],
+    "source_map": [
+      "F21"
+    ],
+    "widths": [
+      "F15"
+    ]
+  },
+  "identity": {
+    "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+    "programs": {
+      "orc": "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b",
+      "static": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
+    },
+    "receipt": "9c4455f07c3391a3f1533c7e78ed55a01adc904e9e2b0fcc9353ee51f229e8da",
+    "tools": {
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+    },
+    "version": "xdl 1.0.0-rc.2"
+  },
+  "suites": {
+    "arithmetic": {
+      "engines": {
+        "interpreter": {
+          "samples": "019d68448e875ec1dec2050aede7d692e65e9254d6c39314618f10f17371d1f0",
+          "status": "passed"
+        },
+        "orc": {
+          "samples": "019d68448e875ec1dec2050aede7d692e65e9254d6c39314618f10f17371d1f0",
+          "status": "passed"
+        }
+      },
+      "hardware": {
+        "gates": {
+          "bytes": 34692,
+          "cells": 103,
+          "flops": 0,
+          "sha256": "77960246e7712fee45ea26ccc92f440103300bb42311d19e7810effc65227445"
+        },
+        "rtlil": {
+          "combinational": 152,
+          "depth": 16,
+          "flops": 0
+        },
+        "sv": {
+          "bytes": 1480,
+          "cells": 152,
+          "flops": 0,
+          "sha256": "ae5ad60061689a6037baa9dd98de3960e0076074a32f596710898a42cd40c745"
+        },
+        "v": {
+          "bytes": 2650,
+          "cells": 152,
+          "flops": 0,
+          "sha256": "753f3174acd8665dd0735e41b8022dc493b26f062b8217aaaf1547aca3af5519"
+        }
+      },
+      "samples": 4096,
+      "vectors": "82c0777c6c1f5a47d715a80c82769dc17174c33731c21528ac7ef7ddb63e367c"
+    },
+    "compat": {
+      "counts": {
+        "both": 1,
+        "clocked": 6,
+        "events": 4,
+        "names": 320,
+        "output": 403,
+        "project": 31,
+        "reserved": 40,
+        "sim": 9,
+        "source": 404
+      },
+      "hashes": {
+        "both": "7a58af392867c6a7fb7f81d97f4a1052bd9e7087b277daa25438994d0d050eb6",
+        "clocked": "064d133d000300a2ad44be5ba369a78f3cd765975e323b5741e087960ef538a2",
+        "events": "a0eb91a579bf3885661afa74185cc84e7ef4b13aedd8c657d32237186bf9350f",
+        "names": "0f51fe7aaee301578dc7c5b83182524ce012a159b67a168b207e081acb8a8ed5",
+        "output": "609ad8914008e6f410eaa012fa939275353a1fa8b8dd007a0301d0f3ffbcbf81",
+        "project": "f163798e3790bb3967dac93619a758fb9b5b992025aafa563a227bcecf61585f",
+        "reserved": "c4bc48ffab021c8930ef35ae52b8316b29dd313bcac57f380b527f90d0f15301",
+        "sim": "492d6ae10a76b31b1b8d453188b41e8986db36c922dae01a43cb62de0c471ee3",
+        "source": "dbc87852f93305d055cac72b242ce2f86845fcd3e5a233aa76166a2d3f407663"
+      },
+      "inputs": "d8ae7045d768ad0b6485ef073c945547f6f5ac6e45f371589eb2c423ad5d9f52"
+    },
+    "edits": {
+      "arithmetic": {
+        "artifacts": "b67abcbd21721765d64cb231f4051535263ca75dff03f48925a10b89aa89e19d",
+        "observations": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "top": "Arithmetic"
+      },
+      "arithmetic-restore": {
+        "artifacts": "b67abcbd21721765d64cb231f4051535263ca75dff03f48925a10b89aa89e19d",
+        "observations": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "top": "Arithmetic"
+      },
+      "cross": {
+        "code": "E_CDC",
+        "diagnostic": "da8157c66e5c62f4294e375965b29f9e72c26c761b31afe1ab4ede41ab0207dc",
+        "primary": {
+          "column": 21,
+          "end_column": 29,
+          "file": "Design.xdl",
+          "line": 15
+        }
+      },
+      "direction": {
+        "code": "E_NAME",
+        "diagnostic": "2f93e81827d3c37424e493317d8ae9031d1044a4134ea90b3aa472150040b092",
+        "primary": {
+          "column": 33,
+          "end_column": 37,
+          "file": "Design.xdl",
+          "line": 22
+        }
+      },
+      "domains": {
+        "artifacts": "85ded35d0026abc12d3bb0bb7cc6f145beb3e1daedb4429999134fa48449b830",
+        "observations": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "top": "EventBridge"
+      },
+      "domains-restore": {
+        "artifacts": "85ded35d0026abc12d3bb0bb7cc6f145beb3e1daedb4429999134fa48449b830",
+        "observations": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "top": "EventBridge"
+      },
+      "duplicate": {
+        "code": "E_LIBRARY",
+        "diagnostic": "ee2edf957e43a46dfb231569c94c36a49465e1b3f84c26f15a551c2fe98d234a",
+        "primary": {
+          "column": 8,
+          "end_column": 19,
+          "file": "Design.xdl",
+          "line": 1
+        }
+      },
+      "edge": {
+        "code": "E_TIMING_TARGET",
+        "diagnostic": "8f94ac52666a1d43b65986e9a788f589adb640914f5d1e502ab99830165eaf71",
+        "primary": {
+          "column": 32,
+          "end_column": 35,
+          "file": "board.xdlt",
+          "line": 3
+        }
+      },
+      "empty": {
+        "artifacts": "b61451bd253f96fd1b4785b6e39823d9aa7dfe4273223adc0549f337becfa55d",
+        "observations": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "top": "Pick"
+      },
+      "empty-restore": {
+        "artifacts": "b61451bd253f96fd1b4785b6e39823d9aa7dfe4273223adc0549f337becfa55d",
+        "observations": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "top": "Pick"
+      },
+      "extension": {
+        "artifacts": "75f8d6890b3e9b5e38c420a9120ba3cf07fe00f940cf9f846b4e75f70bb36b1f",
+        "observations": "1ed5c0e33f5ec8bd30885023071089312dfcf866cd5bb61848015b3ca1d51201",
+        "top": "Top"
+      },
+      "implicit": {
+        "code": "E_IMPORT",
+        "diagnostic": "e600b8a5d5e65807fce49dc7ce518795442bc1a865260c4b7460eb28f03ad8d0",
+        "primary": {
+          "column": 8,
+          "end_column": 19,
+          "file": "Design.xdl",
+          "line": 1
+        }
+      },
+      "index": {
+        "code": "E_NAME",
+        "diagnostic": "7848791ab86032f681f64231427caeec319cb71c71789e6e92b3bc3e5a27b12c",
+        "primary": {
+          "column": 34,
+          "end_column": 37,
+          "file": "Design.xdl",
+          "line": 29
+        }
+      },
+      "locked": {
+        "artifacts": "75f8d6890b3e9b5e38c420a9120ba3cf07fe00f940cf9f846b4e75f70bb36b1f",
+        "observations": "1ed5c0e33f5ec8bd30885023071089312dfcf866cd5bb61848015b3ca1d51201",
+        "top": "Top"
+      },
+      "locked-restore": {
+        "artifacts": "75f8d6890b3e9b5e38c420a9120ba3cf07fe00f940cf9f846b4e75f70bb36b1f",
+        "observations": "1ed5c0e33f5ec8bd30885023071089312dfcf866cd5bb61848015b3ca1d51201",
+        "top": "Top"
+      },
+      "loop": {
+        "code": "E_COMB_LOOP",
+        "diagnostic": "57939d4b38b6a90b1fd2fbb12bf0cca828e50c7ff8efd972d985a92e7caf8bb6",
+        "primary": {
+          "column": 10,
+          "end_column": 14,
+          "file": "Design.xdl",
+          "line": 3
+        }
+      },
+      "narrow": {
+        "artifacts": "95bdabe8c8af184f3e7608ac9fac83281dfc9d6a27acef824f1d9fac6c144739",
+        "observations": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "top": "BlockFold"
+      },
+      "native": {
+        "artifacts": "81bd89419d1e9f1aaa4589ea19cc216ea892beb3204b2431038c031d95b0970d",
+        "observations": "2f8f95b07b48a9c673ca6716669c9b5a4be79101f39ca05b76a33f13d7526bdf",
+        "top": "BlockFold"
+      },
+      "native-repeat": {
+        "artifacts": "81bd89419d1e9f1aaa4589ea19cc216ea892beb3204b2431038c031d95b0970d",
+        "observations": "2f8f95b07b48a9c673ca6716669c9b5a4be79101f39ca05b76a33f13d7526bdf",
+        "top": "BlockFold"
+      },
+      "native-restore": {
+        "artifacts": "81bd89419d1e9f1aaa4589ea19cc216ea892beb3204b2431038c031d95b0970d",
+        "observations": "2f8f95b07b48a9c673ca6716669c9b5a4be79101f39ca05b76a33f13d7526bdf",
+        "top": "BlockFold"
+      },
+      "pair": {
+        "artifacts": "1485e8e2035e4fd2ef43e98b0ac654d1f583e1964d982c02b9fbca56ce270e1b",
+        "observations": "83a717e090384aa0afc7752c016268168068935001d5301b59a2be86b0aa67d0",
+        "top": "Pair"
+      },
+      "pair-restore": {
+        "artifacts": "1485e8e2035e4fd2ef43e98b0ac654d1f583e1964d982c02b9fbca56ce270e1b",
+        "observations": "83a717e090384aa0afc7752c016268168068935001d5301b59a2be86b0aa67d0",
+        "top": "Pair"
+      },
+      "reversed": {
+        "code": "E_LIBRARY",
+        "diagnostic": "ee2edf957e43a46dfb231569c94c36a49465e1b3f84c26f15a551c2fe98d234a",
+        "primary": {
+          "column": 8,
+          "end_column": 19,
+          "file": "Design.xdl",
+          "line": 1
+        }
+      },
+      "root": {
+        "artifacts": "4060744998ec0efe50fa73d345a1935c1b89250f2f4b6402f6bba157b00b0836",
+        "observations": "1ed5c0e33f5ec8bd30885023071089312dfcf866cd5bb61848015b3ca1d51201",
+        "top": "Top"
+      },
+      "root-restore": {
+        "artifacts": "4060744998ec0efe50fa73d345a1935c1b89250f2f4b6402f6bba157b00b0836",
+        "observations": "1ed5c0e33f5ec8bd30885023071089312dfcf866cd5bb61848015b3ca1d51201",
+        "top": "Top"
+      },
+      "selected": {
+        "code": "E_NAME",
+        "diagnostic": "a373551990c5b75ba7cb4a6e84de5dc7808723a6ab597cd9919e824e7a6dbe07",
+        "primary": {
+          "column": 56,
+          "end_column": 63,
+          "file": "Design.xdl",
+          "line": 3
+        }
+      },
+      "shape": {
+        "code": "E_CONSTRAINT",
+        "diagnostic": "bd6d143ba4cf6a29bad0021eee89649ebffb50ae1f724cba3428df90e0db74fd",
+        "primary": {
+          "column": 3,
+          "end_column": 8,
+          "file": "Design.xdl",
+          "line": 5
+        }
+      },
+      "slice": {
+        "code": "E_RANGE",
+        "diagnostic": "a77418d215ca566384c2223100d453b60f33fdab3e2f26dbea7fd4ed1c12e8c6",
+        "primary": {
+          "column": 25,
+          "end_column": 31,
+          "file": "Design.xdl",
+          "line": 10
+        }
+      },
+      "stale": {
+        "code": "E_LOCK",
+        "diagnostic": "fb0fd4337bc1cde373e755279294f84f9abc1b43e4f19bd3313aec5600980ec9",
+        "primary": {
+          "column": 1,
+          "end_column": 1,
+          "file": "pinned.json",
+          "line": 1
+        }
+      },
+      "swapped": {
+        "artifacts": "4a7aef348b401887b3f04adb2429a431e1a990252f2e3c031dac101eb1bde495",
+        "observations": "56bfb06b1e28942f99a66b89c5f9923a4ff9b42d23f57242b659b2a6c268f6f3",
+        "top": "Pair"
+      },
+      "syntax": {
+        "code": "E_SYNTAX",
+        "diagnostic": "9674233286ab63ade9a536a3d933358dbff1b4f886e8e79c68a0fcaa963710af",
+        "primary": {
+          "column": 56,
+          "end_column": 57,
+          "file": "Design.xdl",
+          "line": 3
+        }
+      },
+      "timing": {
+        "artifacts": "9340a1e0f7d121449061817029a177be9d3c5266d71151292655ca25026fc7f1",
+        "observations": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "top": "Counter"
+      },
+      "timing-restore": {
+        "artifacts": "9340a1e0f7d121449061817029a177be9d3c5266d71151292655ca25026fc7f1",
+        "observations": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "top": "Counter"
+      },
+      "width": {
+        "code": "E_TYPE",
+        "diagnostic": "3453f75bd240df0b9e38c144870ef39243ffe6f6e81b5567c9e1d361434ed7cb",
+        "primary": {
+          "column": 28,
+          "end_column": 32,
+          "file": "Design.xdl",
+          "line": 6
+        }
+      }
+    },
+    "errors": {
+      "F31": {
+        "default": {
+          "falling-mask-4x3": {
+            "cycles": 207,
+            "entry": "2.8.6",
+            "first": {
+              "re-x": [
+                6,
+                "after",
+                "xxxx",
+                "1111"
+              ],
+              "re-z": [
+                6,
+                "after",
+                "xxxx",
+                "1111"
+              ]
+            },
+            "snapshots": 23,
+            "step": "OPT_DFF"
+          },
+          "falling-mask-4x4": {
+            "cycles": 243,
+            "entry": "2.8.6",
+            "first": {
+              "re-x": [
+                7,
+                "after",
+                "xxxx",
+                "1111"
+              ],
+              "re-z": [
+                7,
+                "after",
+                "xxxx",
+                "1111"
+              ]
+            },
+            "snapshots": 19,
+            "step": "OPT_DFF"
+          },
+          "falling-whole-4x3": {
+            "cycles": 185,
+            "entry": "2.8.6",
+            "first": {
+              "re-x": [
+                6,
+                "after",
+                "xxxx",
+                "1111"
+              ],
+              "re-z": [
+                6,
+                "after",
+                "xxxx",
+                "1111"
+              ]
+            },
+            "snapshots": 27,
+            "step": "OPT_DFF"
+          },
+          "falling-whole-4x4": {
+            "cycles": 217,
+            "entry": "2.8.6",
+            "first": {
+              "re-x": [
+                7,
+                "after",
+                "xxxx",
+                "1111"
+              ],
+              "re-z": [
+                7,
+                "after",
+                "xxxx",
+                "1111"
+              ]
+            },
+            "snapshots": 23,
+            "step": "OPT_DFF"
+          },
+          "rising-mask-4x3": {
+            "cycles": 207,
+            "entry": "2.8.6",
+            "first": {
+              "re-x": [
+                6,
+                "after",
+                "xxxx",
+                "1111"
+              ],
+              "re-z": [
+                6,
+                "after",
+                "xxxx",
+                "1111"
+              ]
+            },
+            "snapshots": 23,
+            "step": "OPT_DFF"
+          },
+          "rising-mask-4x4": {
+            "cycles": 243,
+            "entry": "2.8.6",
+            "first": {
+              "re-x": [
+                7,
+                "after",
+                "xxxx",
+                "1111"
+              ],
+              "re-z": [
+                7,
+                "after",
+                "xxxx",
+                "1111"
+              ]
+            },
+            "snapshots": 19,
+            "step": "OPT_DFF"
+          },
+          "rising-whole-4x3": {
+            "cycles": 185,
+            "entry": "2.8.6",
+            "first": {
+              "re-x": [
+                6,
+                "after",
+                "xxxx",
+                "1111"
+              ],
+              "re-z": [
+                6,
+                "after",
+                "xxxx",
+                "1111"
+              ]
+            },
+            "snapshots": 27,
+            "step": "OPT_DFF"
+          },
+          "rising-whole-4x4": {
+            "cycles": 217,
+            "entry": "2.8.6",
+            "first": {
+              "re-x": [
+                7,
+                "after",
+                "xxxx",
+                "1111"
+              ],
+              "re-z": [
+                7,
+                "after",
+                "xxxx",
+                "1111"
+              ]
+            },
+            "snapshots": 23,
+            "step": "OPT_DFF"
+          }
+        },
+        "status": "four_state_divergence"
+      },
+      "F39": {
+        "protected": {
+          "signed_first": {
+            "actual": "1111111111100001",
+            "event": 26,
+            "expected": "0001111011100001",
+            "port": "result"
+          },
+          "signed_mismatches": 146732,
+          "zero": "rejected_before_simulation"
+        },
+        "replayed": {
+          "explicit-1-2": 196702,
+          "explicit-1-3": 196702,
+          "explicit-2-2": 196702,
+          "explicit-2-3": 196702,
+          "packed-1-2": 196702,
+          "packed-1-3": 196702,
+          "packed-2-2": 196702,
+          "packed-2-3": 196702
+        },
+        "status": "constant_zero",
+        "unsafe": {
+          "m1d2": {
+            "stock": {
+              "before_checks": 196702,
+              "cells": {},
+              "first": "DIFF 9 after 1ee1 0000",
+              "mismatches": 195122,
+              "observations": 196702,
+              "undriven_history": [
+                16,
+                31
+              ],
+              "zero": true
+            },
+            "updated": {
+              "before_checks": 196702,
+              "cells": {},
+              "first": "DIFF 9 after 1ee1 0000",
+              "mismatches": 195122,
+              "observations": 196702,
+              "undriven_history": [
+                16,
+                31
+              ],
+              "zero": true
+            }
+          },
+          "m1d3": {
+            "stock": {
+              "before_checks": 196702,
+              "cells": {},
+              "first": "DIFF 10 after 1ee1 0000",
+              "mismatches": 195122,
+              "observations": 196702,
+              "undriven_history": [
+                32,
+                47
+              ],
+              "zero": true
+            },
+            "updated": {
+              "before_checks": 196702,
+              "cells": {},
+              "first": "DIFF 10 after 1ee1 0000",
+              "mismatches": 195122,
+              "observations": 196702,
+              "undriven_history": [
+                32,
+                47
+              ],
+              "zero": true
+            }
+          },
+          "m2d2": {
+            "stock": {
+              "before_checks": 196702,
+              "cells": {},
+              "first": "DIFF 9 after ffe1 0000",
+              "mismatches": 195122,
+              "observations": 196702,
+              "undriven_history": [
+                16,
+                31
+              ],
+              "zero": true
+            },
+            "updated": {
+              "before_checks": 196702,
+              "cells": {},
+              "first": "DIFF 9 after ffe1 0000",
+              "mismatches": 195122,
+              "observations": 196702,
+              "undriven_history": [
+                16,
+                31
+              ],
+              "zero": true
+            }
+          },
+          "m2d3": {
+            "stock": {
+              "before_checks": 196702,
+              "cells": {},
+              "first": "DIFF 10 after ffe1 0000",
+              "mismatches": 195122,
+              "observations": 196702,
+              "undriven_history": [
+                32,
+                47
+              ],
+              "zero": true
+            },
+            "updated": {
+              "before_checks": 196702,
+              "cells": {},
+              "first": "DIFF 10 after ffe1 0000",
+              "mismatches": 195122,
+              "observations": 196702,
+              "undriven_history": [
+                32,
+                47
+              ],
+              "zero": true
+            }
+          }
+        }
+      },
+      "pipe": {
+        "blocked_reset": {
+          "first": {
+            "actual": "0",
+            "event": 142,
+            "expected": "1",
+            "port": "tag_q"
+          },
+          "mismatches": 384,
+          "pins": {
+            "checked": 7,
+            "mismatches": [],
+            "status": "passed"
+          },
+          "status": "failed"
+        },
+        "early": {
+          "first": {
+            "actual": "0",
+            "event": 6,
+            "expected": "1",
+            "port": "tag_q"
+          },
+          "mismatches": 2819,
+          "pins": {
+            "checked": 7,
+            "mismatches": [],
+            "status": "passed"
+          },
+          "status": "failed"
+        },
+        "free_run": {
+          "first": {
+            "actual": "1",
+            "event": 34,
+            "expected": "0",
+            "port": "q"
+          },
+          "mismatches": 384,
+          "pins": {
+            "checked": 7,
+            "mismatches": [],
+            "status": "passed"
+          },
+          "status": "failed"
+        },
+        "original": {
+          "first": null,
+          "mismatches": 0,
+          "pins": {
+            "checked": 7,
+            "mismatches": [],
+            "status": "passed"
+          },
+          "status": "passed"
+        },
+        "rerouted": {
+          "first": null,
+          "mismatches": 0,
+          "pins": {
+            "checked": 7,
+            "mismatches": [
+              [
+                "d",
+                "pipe.physical.D"
+              ],
+              [
+                "tag",
+                "pipe.physical.TAG"
+              ],
+              [
+                "pipe.physical.Q",
+                "q"
+              ],
+              [
+                "pipe.physical.TAG_Q",
+                "tag_q"
+              ]
+            ],
+            "status": "failed"
+          },
+          "status": "failed"
+        },
+        "swap": {
+          "first": {
+            "actual": "0",
+            "event": 98,
+            "expected": "1",
+            "port": "q"
+          },
+          "mismatches": 1024,
+          "pins": {
+            "checked": 7,
+            "mismatches": [
+              [
+                "d",
+                "pipe.physical.D"
+              ],
+              [
+                "tag",
+                "pipe.physical.TAG"
+              ]
+            ],
+            "status": "failed"
+          },
+          "status": "failed"
+        }
+      },
+      "ram": {
+        "MASK": {
+          "first": {
+            "actual": "1100101101101000",
+            "event": 785,
+            "expected": "1100101001101000",
+            "port": "q"
+          },
+          "mismatches": 13068,
+          "pins": {
+            "checked": 11,
+            "mismatches": [],
+            "status": "passed"
+          },
+          "status": "failed"
+        },
+        "RADDR": {
+          "first": {
+            "actual": "1001011011111111",
+            "event": 8,
+            "expected": "1111100011001000",
+            "port": "q"
+          },
+          "mismatches": 14744,
+          "pins": {
+            "checked": 11,
+            "mismatches": [
+              [
+                "raddr[0]",
+                "cells.0.0.RADDR[0]"
+              ],
+              [
+                "raddr[1]",
+                "cells.0.0.RADDR[1]"
+              ]
+            ],
+            "status": "failed"
+          },
+          "status": "failed"
+        },
+        "WADDR": {
+          "first": {
+            "actual": "0100110101101000",
+            "event": 785,
+            "expected": "1100101001101000",
+            "port": "q"
+          },
+          "mismatches": 13598,
+          "pins": {
+            "checked": 11,
+            "mismatches": [],
+            "status": "passed"
+          },
+          "status": "failed"
+        },
+        "normal": {
+          "first": null,
+          "mismatches": 0,
+          "pins": {
+            "checked": 11,
+            "mismatches": [],
+            "status": "passed"
+          },
+          "status": "passed"
+        }
+      },
+      "reports": {
+        "42four": "da159caec1c8e207aac1e8caca6647680db0c5cf8c5057fb08c83f5d04bc80a9",
+        "59packed": "3aa7e0f4ca1352fb3a47d1d3b74decb7c183754b824bfd0b84b876d5bb0b8150",
+        "60": "eeabb8b47f04f228190ba32d9bd29838311b4e3fb605774c7df70e30bc76189c",
+        "60pipe": "32764cb0db5a15a0e2b6ad1226a902ac818a525eda9bc025bfe578f4b2c7d35b",
+        "60ram": "58cf89b18e4e492d6dc52404b988e42b12386d3d8e7d4673ef2e4e0b80f37129"
+      },
+      "tools": {
+        "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+        "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+        "simlib.v": "10a598f1562ae48a429834d0022e13b449a7ffaa14da8af1dfe8e7e5607cd794",
+        "stock": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+        "techmap.v": "602bccdd02ece81b94a3c7ce750cc7c88e0e526f7fb5e4196ef9a40e9defac54",
+        "updated": "Yosys 0.72 (git sha1 fef57373c)",
+        "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+        "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+        "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+      }
+    },
+    "memory": {
+      "configurations": 66,
+      "digest": "93eef477c266c37abba0c54342fed2441367f922a15b5bd20cd9684ece05d7d1",
+      "falling": 4,
+      "faults": 8,
+      "samples": 12621
+    },
+    "multiclock": {
+      "cases": 12,
+      "digest": "2f93e86d5578a4a4c5dfb985f84becbbd7cac91889e640c7d1cb0f6debe3cbdf",
+      "first": {
+        "bad_bit": [
+          62,
+          "data_out",
+          186,
+          187
+        ],
+        "delayed_sum": [
+          65,
+          "total",
+          1,
+          0
+        ],
+        "frozen_parent": [
+          15,
+          "prior",
+          1,
+          0
+        ],
+        "skip_hold": [
+          88,
+          "valid_out",
+          1,
+          0
+        ]
+      },
+      "netmap": {
+        "Relay": "c640c7b370ef88dfb9ff448737900e869b4244f9877e1eae7409f675f6be5aa8",
+        "Twins": "7e79bf913b1ed3b8d98e42498cafccae6a6850c2bff9734d086ea213f43bfe87",
+        "delayed_sum": "1b2e9608d25259d7044e24c9dad5f00286aba0ad2f5d82e37e0e514ace8c31e6",
+        "frozen_parent": "f8dd553561a70c99aaffa159ce5086c479990364ce1eff112039aafc3c74e6ee"
+      },
+      "rejected": 17,
+      "totals": {
+        "accepted": 12184,
+        "blocked_input": 28666,
+        "blocked_output": 14429,
+        "both_transfers": 1682,
+        "cancelled": 94,
+        "delivered": 12090,
+        "events": 279883,
+        "reset_with_edges": 12,
+        "simultaneous": 8780
+      }
+    },
+    "names": {
+      "fft_faults": 5,
+      "fft_samples": 1610,
+      "tests": 5
+    },
+    "public": {
+      "cases": 56,
+      "digest": "e2f0e05c3bf32d104f1af883ee0dd8a76dc5a89cc1402b57037060edda6d1275",
+      "faults": 24,
+      "rejected": {
+        "argument": {
+          "diagnostic": "PatchRange.xdl:23:47: E_TYPE: expected Uint(8), got Bit in PatchRange {\"N\": 9} (end column 55)",
+          "edited_line": 23
+        },
+        "direction": {
+          "diagnostic": "ClaimSet.xdl:15:34: E_NAME: unknown or unreadable value src.data in ClaimSet {\"N\": 8} (end column 38)",
+          "edited_line": 2
+        },
+        "duplicate": {
+          "diagnostic": "ClaimSet.xdl:26:51: E_DUP: duplicate field winner in ClaimSet {\"N\": 8} (end column 57)",
+          "edited_line": 26
+        },
+        "index": {
+          "diagnostic": "ClaimSet.xdl:25:22: E_NAME: unknown or unreadable value first$gen$8 (source first[8]) in ClaimSet {\"N\": 8} (end column 27)",
+          "edited_line": 25
+        },
+        "missing": {
+          "diagnostic": "PatchRange.xdl:26:26: E_FIELD: missing field Span.bright in PatchRange {\"N\": 9} (end column 30)",
+          "edited_line": 26
+        },
+        "same-width": {
+          "diagnostic": "PatchRange.xdl:14:42: E_TYPE: Contrast.Flat is a named variant, use the enum type for this destination in PatchRange {\"N\": 9} (end column 46)",
+          "edited_line": 14
+        },
+        "unpacked": {
+          "diagnostic": "PatchRange.xdl:30:42: E_TYPE: expected two values with the same named layout in PatchRange {\"N\": 9} (end column 43)",
+          "edited_line": 30
+        },
+        "variant": {
+          "diagnostic": "PatchRange.xdl:28:83: E_FIELD: unknown variant Contrast.Gradual in PatchRange {\"N\": 9} (end column 90)",
+          "edited_line": 28
+        }
+      },
+      "samples": 9674
+    },
+    "ranges": {
+      "counts": {
+        "counterexample": 13,
+        "intentional_wrap": 2,
+        "safe": 13,
+        "unknown": 2
+      },
+      "designs": 9,
+      "digest": "bef0a8dbc4e031c575bc0872217f8675d8ac76f8f3d89886857d53a81c87d9b2"
+    },
+    "source_map": {
+      "core": [
+        {
+          "sv": 567,
+          "v": 713
+        },
+        {
+          "sv": 567,
+          "v": 713
+        }
+      ],
+      "digest": "c23d2f6291aeda80662ee8e1ff6e08b3191e378540355ecd256976e0cd6257ef",
+      "edits": 10
+    },
+    "widths": {
+      "configurations": 22,
+      "first": 14,
+      "samples": 1002
+    }
+  }
+}

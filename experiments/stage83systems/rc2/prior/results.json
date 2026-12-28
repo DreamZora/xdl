@@ -1,0 +1,818 @@
+{
+  "cases": {
+    "A": {
+      "fault": {
+        "1": {
+          "cells": 1,
+          "failure": "Thermal.xdl:7:29: E_MISMATCH: sample 6 phase=after signal=sense expected=1 actual=0 inputs={\"live\":0,\"mirror\":1,\"spare\":0,\"swap\":1} in Thermal {\"W\": 1} (end column 35)",
+          "first": 6,
+          "mismatches": 4,
+          "registers": 0,
+          "samples": 16,
+          "stimulus": "e150796ca27c9c82a49ab04cb1b7df22a170325d79b7790f54a6bb2a8dde68be",
+          "timing": {},
+          "trace": "6c5487675716f145cab9710789bb1b6e0f8dd0337b1db63a1cc31f98a5256461",
+          "wrong": []
+        },
+        "11": {
+          "cells": 11,
+          "failure": "Thermal.xdl:7:29: E_MISMATCH: sample 14 phase=after signal=sense expected=1 actual=0 inputs={\"live\":0,\"mirror\":1,\"spare\":0,\"swap\":1} in Thermal {\"W\": 11} (end column 35)",
+          "first": 14,
+          "mismatches": 280,
+          "registers": 0,
+          "samples": 632,
+          "stimulus": "96d30ed2f3b6bcdad7bf2046a6186d331e5ee80e572ed730814944b30a4b0ebd",
+          "timing": {},
+          "trace": "4f9a29e4fe577e41d8ec6eaa68074681b20a0de3f38171129e7ac64d44c2e44e",
+          "wrong": []
+        },
+        "3": {
+          "cells": 3,
+          "failure": "Thermal.xdl:7:29: E_MISMATCH: sample 18 phase=after signal=sense expected=1 actual=0 inputs={\"live\":0,\"mirror\":1,\"spare\":0,\"swap\":1} in Thermal {\"W\": 3} (end column 35)",
+          "first": 18,
+          "mismatches": 448,
+          "registers": 0,
+          "samples": 1024,
+          "stimulus": "46bfa61341c7225766cae306f5f89d10e0fb64ab9597541d22618b2fb2e9715d",
+          "timing": {},
+          "trace": "7cc3ced910db1a0ea6134e0f2522f7f7bdc2885f59d206f20ff5da94a24c41bc",
+          "wrong": []
+        },
+        "4": {
+          "cells": 4,
+          "failure": "Thermal.xdl:7:29: E_MISMATCH: sample 34 phase=after signal=sense expected=1 actual=0 inputs={\"live\":0,\"mirror\":1,\"spare\":0,\"swap\":1} in Thermal {\"W\": 4} (end column 35)",
+          "first": 34,
+          "mismatches": 3840,
+          "registers": 0,
+          "samples": 8192,
+          "stimulus": "df077f95ff6e73e367fdaa34ee80d8d0c8ce09dd6b1bbfa5cfdaf31a30bbc478",
+          "timing": {},
+          "trace": "6119dc7665a5faf63d54e8ac2b403ff73258437a01fb6eab02348ed22bf8f2f1",
+          "wrong": []
+        }
+      },
+      "first": {
+        "1": {
+          "cells": 2,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 0,
+          "samples": 16,
+          "stimulus": "e150796ca27c9c82a49ab04cb1b7df22a170325d79b7790f54a6bb2a8dde68be",
+          "timing": {},
+          "trace": "35562dfd07922abc1f627e3fec49d6b534b617232ee70e74c673a110aad37588",
+          "wrong": []
+        },
+        "11": {
+          "cells": 22,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 0,
+          "samples": 632,
+          "stimulus": "96d30ed2f3b6bcdad7bf2046a6186d331e5ee80e572ed730814944b30a4b0ebd",
+          "timing": {},
+          "trace": "7ea072ede516fc5e02e07e3288e0b7c53b43d048f68fc497f929cf7ff346a880",
+          "wrong": []
+        },
+        "3": {
+          "cells": 6,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 0,
+          "samples": 1024,
+          "stimulus": "46bfa61341c7225766cae306f5f89d10e0fb64ab9597541d22618b2fb2e9715d",
+          "timing": {},
+          "trace": "0de8575fb009cde51a4a32caf42681f80f5c1ded2c4643f1a212da06b3ac323d",
+          "wrong": []
+        },
+        "4": {
+          "cells": 8,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 0,
+          "samples": 8192,
+          "stimulus": "df077f95ff6e73e367fdaa34ee80d8d0c8ce09dd6b1bbfa5cfdaf31a30bbc478",
+          "timing": {},
+          "trace": "be817805d5999ab1fd021030dc89bf1f7c2f40b48aff6e9c50dc4044cbb1b4f0",
+          "wrong": []
+        }
+      },
+      "original": {
+        "1": {
+          "cells": 2,
+          "failure": "Thermal.xdl:7:29: E_MISMATCH: sample 4 phase=after signal=sense expected=0 actual=1 inputs={\"live\":0,\"mirror\":0,\"spare\":1,\"swap\":1} in Thermal {\"W\": 1} (end column 35)",
+          "first": 4,
+          "mismatches": 6,
+          "registers": 0,
+          "samples": 16,
+          "stimulus": "e150796ca27c9c82a49ab04cb1b7df22a170325d79b7790f54a6bb2a8dde68be",
+          "timing": {},
+          "trace": "b4e137a3227c3ae1c4ab3fe420d3544fc086a0e8175cf30799d1b9293ff6261a",
+          "wrong": []
+        },
+        "11": {
+          "cells": 22,
+          "failure": "Thermal.xdl:7:29: E_MISMATCH: sample 4 phase=after signal=sense expected=0 actual=1 inputs={\"live\":0,\"mirror\":0,\"spare\":1,\"swap\":1} in Thermal {\"W\": 11} (end column 35)",
+          "first": 4,
+          "mismatches": 310,
+          "registers": 0,
+          "samples": 632,
+          "stimulus": "96d30ed2f3b6bcdad7bf2046a6186d331e5ee80e572ed730814944b30a4b0ebd",
+          "timing": {},
+          "trace": "24e1951d3073d4617ac4f4aec5732ab4fb617d3aa620256c6de0de2b04c54237",
+          "wrong": []
+        },
+        "3": {
+          "cells": 6,
+          "failure": "Thermal.xdl:7:29: E_MISMATCH: sample 4 phase=after signal=sense expected=0 actual=1 inputs={\"live\":0,\"mirror\":0,\"spare\":1,\"swap\":1} in Thermal {\"W\": 3} (end column 35)",
+          "first": 4,
+          "mismatches": 504,
+          "registers": 0,
+          "samples": 1024,
+          "stimulus": "46bfa61341c7225766cae306f5f89d10e0fb64ab9597541d22618b2fb2e9715d",
+          "timing": {},
+          "trace": "dae399b74f90cc1618776f466272fe5802ac6e9299a4e0bca2623b5c5447a29f",
+          "wrong": []
+        },
+        "4": {
+          "cells": 8,
+          "failure": "Thermal.xdl:7:29: E_MISMATCH: sample 4 phase=after signal=sense expected=0 actual=1 inputs={\"live\":0,\"mirror\":0,\"spare\":1,\"swap\":1} in Thermal {\"W\": 4} (end column 35)",
+          "first": 4,
+          "mismatches": 4080,
+          "registers": 0,
+          "samples": 8192,
+          "stimulus": "df077f95ff6e73e367fdaa34ee80d8d0c8ce09dd6b1bbfa5cfdaf31a30bbc478",
+          "timing": {},
+          "trace": "35a22f92f7e882c1a24a2e5851b59bd50a74d9395a850885ad86dd5f2b5304bb",
+          "wrong": []
+        }
+      }
+    },
+    "B": {
+      "fault": {
+        "1": {
+          "cells": 7,
+          "failure": "Dispatch.xdl:19:29: E_MISMATCH: sample 4 phase=after signal=tagged expected=1 actual=0 inputs={\"consume\":0,\"data_in\":1,\"mark\":0,\"present\":1,\"rst\":0} in Dispatch {\"W\": 1} (end column 30)",
+          "first": 4,
+          "mismatches": 37,
+          "registers": 3,
+          "samples": 406,
+          "stimulus": "d9e67d08dcc27c1086729e7025852c4c372131e624c7c12635aabe5fd8a2c84f",
+          "timing": {},
+          "trace": "382afbe3a3e77a62e31424a7a07155b13505347314ae15f6c3615c4bc7f76d97",
+          "wrong": []
+        },
+        "13": {
+          "cells": 31,
+          "failure": "Dispatch.xdl:19:29: E_MISMATCH: sample 4 phase=after signal=tagged expected=1 actual=0 inputs={\"consume\":0,\"data_in\":21,\"mark\":0,\"present\":1,\"rst\":0} in Dispatch {\"W\": 13} (end column 30)",
+          "first": 4,
+          "mismatches": 37,
+          "registers": 15,
+          "samples": 406,
+          "stimulus": "ed7cab4ffc4258293059b7c751a0cf3c1281b39262ab658b2583e0ee7d6bd591",
+          "timing": {},
+          "trace": "a8e7bfade754cd43dbb037601e6b3b06688b1d80bf4da08363603c71e90eb6e0",
+          "wrong": []
+        },
+        "6": {
+          "cells": 17,
+          "failure": "Dispatch.xdl:19:29: E_MISMATCH: sample 4 phase=after signal=tagged expected=1 actual=0 inputs={\"consume\":0,\"data_in\":21,\"mark\":0,\"present\":1,\"rst\":0} in Dispatch {\"W\": 6} (end column 30)",
+          "first": 4,
+          "mismatches": 37,
+          "registers": 8,
+          "samples": 406,
+          "stimulus": "9950742ce588ce4f4d41c92424e060175d64004fccaf8fc0e7aab7084cdb5144",
+          "timing": {},
+          "trace": "fea6faec6741d14a3b4ff16334627c4b124502f8311b4be3d7ade5cf91d21e0a",
+          "wrong": []
+        }
+      },
+      "first": {
+        "1": {
+          "cells": 7,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 3,
+          "samples": 406,
+          "stimulus": "d9e67d08dcc27c1086729e7025852c4c372131e624c7c12635aabe5fd8a2c84f",
+          "timing": {},
+          "trace": "dd96cbbc9ca4cdbd28a9c6926965baae2e944b48e2ff1c6e6ff36f755929e4f3",
+          "wrong": []
+        },
+        "13": {
+          "cells": 31,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 15,
+          "samples": 406,
+          "stimulus": "ed7cab4ffc4258293059b7c751a0cf3c1281b39262ab658b2583e0ee7d6bd591",
+          "timing": {},
+          "trace": "3040f0250c1cc8da853224a62d758760fe400f2311ef149e9c00cefb283974a6",
+          "wrong": []
+        },
+        "6": {
+          "cells": 17,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 8,
+          "samples": 406,
+          "stimulus": "9950742ce588ce4f4d41c92424e060175d64004fccaf8fc0e7aab7084cdb5144",
+          "timing": {},
+          "trace": "963848289a6afbe6639c6b145114d4c31e61d949f6c8e0fa4a98d892cc886674",
+          "wrong": []
+        }
+      },
+      "original": {
+        "1": {
+          "cells": 7,
+          "failure": "Dispatch.xdl:19:24: E_MISMATCH: sample 3 phase=after signal=tagged expected=1 actual=0 inputs={\"consume\":0,\"data_in\":0,\"mark\":0,\"present\":0,\"rst\":0} in Dispatch {\"W\": 1} (end column 29)",
+          "first": 3,
+          "mismatches": 57,
+          "registers": 3,
+          "samples": 406,
+          "stimulus": "d9e67d08dcc27c1086729e7025852c4c372131e624c7c12635aabe5fd8a2c84f",
+          "timing": {},
+          "trace": "77a6a0084c35e1a1b0276f9ba67f76635330feb3e2b85bdef631892f6d3a7220",
+          "wrong": []
+        },
+        "13": {
+          "cells": 31,
+          "failure": "Dispatch.xdl:19:24: E_MISMATCH: sample 3 phase=after signal=tagged expected=1 actual=0 inputs={\"consume\":0,\"data_in\":14,\"mark\":0,\"present\":0,\"rst\":0} in Dispatch {\"W\": 13} (end column 29)",
+          "first": 3,
+          "mismatches": 57,
+          "registers": 15,
+          "samples": 406,
+          "stimulus": "ed7cab4ffc4258293059b7c751a0cf3c1281b39262ab658b2583e0ee7d6bd591",
+          "timing": {},
+          "trace": "7099436b3112b0ea7d667df182a86b74f0d1558816f358b5dc2d2df35588178d",
+          "wrong": []
+        },
+        "6": {
+          "cells": 17,
+          "failure": "Dispatch.xdl:19:24: E_MISMATCH: sample 3 phase=after signal=tagged expected=1 actual=0 inputs={\"consume\":0,\"data_in\":14,\"mark\":0,\"present\":0,\"rst\":0} in Dispatch {\"W\": 6} (end column 29)",
+          "first": 3,
+          "mismatches": 57,
+          "registers": 8,
+          "samples": 406,
+          "stimulus": "9950742ce588ce4f4d41c92424e060175d64004fccaf8fc0e7aab7084cdb5144",
+          "timing": {},
+          "trace": "0fbd310d6865982111095cbd78cc176606ef16a64d29b444b38c1fb066d32a65",
+          "wrong": []
+        }
+      }
+    },
+    "C": {
+      "fault": {
+        "1": {
+          "cells": 1,
+          "failure": "Midpoint.xdl:7:29: E_MISMATCH: sample 2 phase=after signal=center expected=0 actual=1 inputs={\"left\":0,\"right\":1} in Midpoint {\"W\": 1} (end column 30)",
+          "first": 2,
+          "mismatches": 2,
+          "registers": 0,
+          "samples": 4,
+          "stimulus": "d8a5ac634b70aee60640483fccfdb484fa577089036320406b7f73f42f58c0dd",
+          "timing": {},
+          "trace": "2111b363df6e7d685ebff39522baa2de8d832aa6073c208d59a721e88c1c1d34",
+          "wrong": []
+        },
+        "13": {
+          "cells": 142,
+          "failure": "Midpoint.xdl:7:29: E_MISMATCH: sample 2 phase=after signal=center expected=0 actual=1 inputs={\"left\":0,\"right\":1} in Midpoint {\"W\": 13} (end column 30)",
+          "first": 2,
+          "mismatches": 34,
+          "registers": 0,
+          "samples": 136,
+          "stimulus": "69411dbd6ae0f3fb695146fa81b16394d015619bcad3e9322fd6a3e90e6f5db8",
+          "timing": {},
+          "trace": "1928ab850ea46faea1602f631e4212db2d1cd65cb5b8a5448a32e332d26a5aa1",
+          "wrong": []
+        },
+        "3": {
+          "cells": 18,
+          "failure": "Midpoint.xdl:7:29: E_MISMATCH: sample 2 phase=after signal=center expected=0 actual=1 inputs={\"left\":0,\"right\":1} in Midpoint {\"W\": 3} (end column 30)",
+          "first": 2,
+          "mismatches": 16,
+          "registers": 0,
+          "samples": 64,
+          "stimulus": "9ec5eb5567b625183f71c7d3598c129d74fbd390d2a4ffd2d67c1295c596fa84",
+          "timing": {},
+          "trace": "a1c196552bc14a246b72d1365535f8ce348c88e865a9d5cb6ab523b41fb6aafd",
+          "wrong": []
+        },
+        "5": {
+          "cells": 40,
+          "failure": "Midpoint.xdl:7:29: E_MISMATCH: sample 2 phase=after signal=center expected=0 actual=1 inputs={\"left\":0,\"right\":1} in Midpoint {\"W\": 5} (end column 30)",
+          "first": 2,
+          "mismatches": 256,
+          "registers": 0,
+          "samples": 1024,
+          "stimulus": "baef68af399e73b95cc122e2f9fb3e8dd67c7fdd3f4dda7a48366b40bb24063c",
+          "timing": {},
+          "trace": "3cdada7a66e1e5e97f08cdb0cff9d8325a6e15a9f24465ea7455c5ac47a74b62",
+          "wrong": []
+        }
+      },
+      "first": {
+        "1": {
+          "cells": 1,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 0,
+          "samples": 4,
+          "stimulus": "d8a5ac634b70aee60640483fccfdb484fa577089036320406b7f73f42f58c0dd",
+          "timing": {},
+          "trace": "72cb62f1092ef282190851e9014a7d0d534b156ecfc8f456aa15d73fc6a27e12",
+          "wrong": []
+        },
+        "13": {
+          "cells": 143,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 0,
+          "samples": 136,
+          "stimulus": "69411dbd6ae0f3fb695146fa81b16394d015619bcad3e9322fd6a3e90e6f5db8",
+          "timing": {},
+          "trace": "e670955d1ccde3876e69a384e500d183f401de76b09015b24a0727946942dd22",
+          "wrong": []
+        },
+        "3": {
+          "cells": 19,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 0,
+          "samples": 64,
+          "stimulus": "9ec5eb5567b625183f71c7d3598c129d74fbd390d2a4ffd2d67c1295c596fa84",
+          "timing": {},
+          "trace": "22a7bfe8cbda6e84a88d6b5d2230c88cdd658fe59d184f1499c320c12f6cff5b",
+          "wrong": []
+        },
+        "5": {
+          "cells": 41,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 0,
+          "samples": 1024,
+          "stimulus": "baef68af399e73b95cc122e2f9fb3e8dd67c7fdd3f4dda7a48366b40bb24063c",
+          "timing": {},
+          "trace": "fc69197ed73ee4aa2d0e82cd6a4ce9fc5dc73fad2e29d06981f25f6161c8a6f9",
+          "wrong": []
+        }
+      },
+      "original": {
+        "1": {
+          "cells": 1,
+          "failure": "Midpoint.xdl:5:20: E_MISMATCH: sample 2 phase=after signal=center expected=0 actual=1 inputs={\"left\":0,\"right\":1} in Midpoint {\"W\": 1} (end column 25)",
+          "first": 2,
+          "mismatches": 3,
+          "registers": 0,
+          "samples": 4,
+          "stimulus": "d8a5ac634b70aee60640483fccfdb484fa577089036320406b7f73f42f58c0dd",
+          "timing": {},
+          "trace": "fbf78997944974bc36b44f6f1ab86ad2f559ec465443dedd0ae6335d4b2ea59a",
+          "wrong": []
+        },
+        "13": {
+          "cells": 80,
+          "failure": "Midpoint.xdl:5:20: E_MISMATCH: sample 2 phase=after signal=center expected=0 actual=1 inputs={\"left\":0,\"right\":1} in Midpoint {\"W\": 13} (end column 25)",
+          "first": 2,
+          "mismatches": 135,
+          "registers": 0,
+          "samples": 136,
+          "stimulus": "69411dbd6ae0f3fb695146fa81b16394d015619bcad3e9322fd6a3e90e6f5db8",
+          "timing": {},
+          "trace": "e2d876f77042646e0ca357b76a4e66bd4bbc63e56e2a4f0e1147fa3fda82560a",
+          "wrong": []
+        },
+        "3": {
+          "cells": 9,
+          "failure": "Midpoint.xdl:5:20: E_MISMATCH: sample 2 phase=after signal=center expected=0 actual=1 inputs={\"left\":0,\"right\":1} in Midpoint {\"W\": 3} (end column 25)",
+          "first": 2,
+          "mismatches": 63,
+          "registers": 0,
+          "samples": 64,
+          "stimulus": "9ec5eb5567b625183f71c7d3598c129d74fbd390d2a4ffd2d67c1295c596fa84",
+          "timing": {},
+          "trace": "24c795490608dc4ea5d5c8e5dea770a17ad3064c17bba2b57c59240674be73bd",
+          "wrong": []
+        },
+        "5": {
+          "cells": 22,
+          "failure": "Midpoint.xdl:5:20: E_MISMATCH: sample 2 phase=after signal=center expected=0 actual=1 inputs={\"left\":0,\"right\":1} in Midpoint {\"W\": 5} (end column 25)",
+          "first": 2,
+          "mismatches": 1023,
+          "registers": 0,
+          "samples": 1024,
+          "stimulus": "baef68af399e73b95cc122e2f9fb3e8dd67c7fdd3f4dda7a48366b40bb24063c",
+          "timing": {},
+          "trace": "c4df5aa9c776c5c9c1dc14d697fa50b2e2c09258e633c9cc1b537c2d05c8e5f1",
+          "wrong": []
+        }
+      }
+    },
+    "D": {
+      "fault": {
+        "day": {
+          "cells": 2,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 1,
+          "samples": 160,
+          "stimulus": "0b1570c976ca4aed20d4d5203095c296740d1a231d8f62ecee08d53aea764881",
+          "timing": {
+            "alarm": [
+              "-50",
+              "160"
+            ],
+            "pulse": [
+              "120",
+              "340"
+            ],
+            "trip_clear": [
+              "135",
+              "415"
+            ]
+          },
+          "trace": "cd2750fe291357594ae49a0468284b0518136b1514d52d5d5c69afd65bc056ae",
+          "wrong": []
+        },
+        "night": {
+          "cells": 2,
+          "failure": {
+            "source": {
+              "column": 5,
+              "end_column": 10,
+              "file": "night.xdlt",
+              "kind": "file",
+              "line": 3
+            },
+            "wrong": [
+              "trip_clear"
+            ]
+          },
+          "first": null,
+          "mismatches": 0,
+          "registers": 1,
+          "samples": 160,
+          "stimulus": "0b1570c976ca4aed20d4d5203095c296740d1a231d8f62ecee08d53aea764881",
+          "timing": {
+            "alarm": [
+              "-85",
+              "160"
+            ],
+            "pulse": [
+              "120",
+              "340"
+            ],
+            "trip_clear": [
+              "215",
+              "620"
+            ]
+          },
+          "trace": "cd2750fe291357594ae49a0468284b0518136b1514d52d5d5c69afd65bc056ae",
+          "wrong": [
+            "trip_clear"
+          ]
+        }
+      },
+      "first": {
+        "day": {
+          "cells": 2,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 1,
+          "samples": 160,
+          "stimulus": "0b1570c976ca4aed20d4d5203095c296740d1a231d8f62ecee08d53aea764881",
+          "timing": {
+            "alarm": [
+              "-50",
+              "160"
+            ],
+            "pulse": [
+              "120",
+              "340"
+            ],
+            "trip_clear": [
+              "135",
+              "415"
+            ]
+          },
+          "trace": "cd2750fe291357594ae49a0468284b0518136b1514d52d5d5c69afd65bc056ae",
+          "wrong": []
+        },
+        "night": {
+          "cells": 2,
+          "failure": null,
+          "first": null,
+          "mismatches": 0,
+          "registers": 1,
+          "samples": 160,
+          "stimulus": "0b1570c976ca4aed20d4d5203095c296740d1a231d8f62ecee08d53aea764881",
+          "timing": {
+            "alarm": [
+              "-85",
+              "160"
+            ],
+            "pulse": [
+              "120",
+              "340"
+            ],
+            "trip_clear": [
+              "215",
+              "625"
+            ]
+          },
+          "trace": "cd2750fe291357594ae49a0468284b0518136b1514d52d5d5c69afd65bc056ae",
+          "wrong": []
+        }
+      },
+      "original": {
+        "day": {
+          "cells": 2,
+          "failure": {
+            "source": {
+              "column": 5,
+              "end_column": 10,
+              "file": "day.xdlt",
+              "kind": "file",
+              "line": 3
+            },
+            "wrong": [
+              "clear_line",
+              "trip_clear"
+            ]
+          },
+          "first": null,
+          "mismatches": 0,
+          "registers": 1,
+          "samples": 160,
+          "stimulus": "380eaba9b2d0564f2cf08062647800a50e35a85c351ad6ee9dbb55fbf9e25443",
+          "timing": {
+            "alarm": [
+              "-50",
+              "160"
+            ],
+            "clear_line": [
+              "100",
+              "200"
+            ],
+            "pulse": [
+              "120",
+              "340"
+            ]
+          },
+          "trace": "cd2750fe291357594ae49a0468284b0518136b1514d52d5d5c69afd65bc056ae",
+          "wrong": [
+            "clear_line",
+            "trip_clear"
+          ]
+        },
+        "night": {
+          "cells": 2,
+          "failure": {
+            "source": {
+              "column": 5,
+              "end_column": 10,
+              "file": "night.xdlt",
+              "kind": "file",
+              "line": 3
+            },
+            "wrong": [
+              "alarm",
+              "clear_line",
+              "trip_clear"
+            ]
+          },
+          "first": null,
+          "mismatches": 0,
+          "registers": 1,
+          "samples": 160,
+          "stimulus": "380eaba9b2d0564f2cf08062647800a50e35a85c351ad6ee9dbb55fbf9e25443",
+          "timing": {
+            "alarm": [
+              "-50",
+              "160"
+            ],
+            "clear_line": [
+              "100",
+              "200"
+            ],
+            "pulse": [
+              "120",
+              "340"
+            ]
+          },
+          "trace": "cd2750fe291357594ae49a0468284b0518136b1514d52d5d5c69afd65bc056ae",
+          "wrong": [
+            "alarm",
+            "clear_line",
+            "trip_clear"
+          ]
+        }
+      }
+    }
+  },
+  "editor": {
+    "baseline": {
+      "overlay": {
+        "caller": {
+          "end": {
+            "character": 14,
+            "line": 3
+          },
+          "start": {
+            "character": 13,
+            "line": 3
+          }
+        },
+        "definition": {
+          "end": {
+            "character": 11,
+            "line": 0
+          },
+          "start": {
+            "character": 7,
+            "line": 0
+          }
+        },
+        "issue": {
+          "instance": "Top.u$gen$1",
+          "params": {
+            "W": 2
+          }
+        },
+        "specialization": {
+          "end": {
+            "character": 17,
+            "line": 1
+          },
+          "start": {
+            "character": 12,
+            "line": 1
+          }
+        },
+        "utf16": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 12,
+            "line": 1
+          }
+        }
+      },
+      "trace": {
+        "bound_rtl": {
+          "bound.sv": "0f493a31c75e1ced2dbd911eaa968e9fcedd4aa8c82f82243901e6a3a5cae088",
+          "bound.v": "d2cab31abe2f37f32ea0629628f214ddef7e1c055511d34289f40e4ce50cdb14"
+        },
+        "coordinates": {
+          "sv": {
+            "bound": null,
+            "logical": 26,
+            "physical": 8
+          },
+          "v": {
+            "bound": null,
+            "logical": 26,
+            "physical": 8
+          }
+        },
+        "mismatch": "Bank.xdl:15:27: E_MISMATCH: sample 3 phase=after signal=q_r expected=0 actual=1",
+        "paths": [
+          "Bank.q_r",
+          "Bank.right.q",
+          "Bank.right.stage.q",
+          "Bank.right.stage.stored"
+        ],
+        "source": {
+          "column": 27,
+          "end_column": 28,
+          "file": "Bank.xdl",
+          "kind": "drive",
+          "line": 15,
+          "op": "ref"
+        }
+      }
+    },
+    "candidate": {
+      "overlay": {
+        "caller": {
+          "end": {
+            "character": 14,
+            "line": 3
+          },
+          "start": {
+            "character": 13,
+            "line": 3
+          }
+        },
+        "definition": {
+          "end": {
+            "character": 11,
+            "line": 0
+          },
+          "start": {
+            "character": 7,
+            "line": 0
+          }
+        },
+        "issue": {
+          "instance": "Top.u$gen$1",
+          "params": {
+            "W": 2
+          }
+        },
+        "specialization": {
+          "end": {
+            "character": 17,
+            "line": 1
+          },
+          "start": {
+            "character": 12,
+            "line": 1
+          }
+        },
+        "utf16": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 12,
+            "line": 1
+          }
+        }
+      },
+      "trace": {
+        "bound_rtl": {
+          "bound.sv": "0f493a31c75e1ced2dbd911eaa968e9fcedd4aa8c82f82243901e6a3a5cae088",
+          "bound.v": "d2cab31abe2f37f32ea0629628f214ddef7e1c055511d34289f40e4ce50cdb14"
+        },
+        "coordinates": {
+          "sv": {
+            "bound": 18,
+            "logical": 26,
+            "physical": 8
+          },
+          "v": {
+            "bound": 18,
+            "logical": 26,
+            "physical": 8
+          }
+        },
+        "mismatch": "Bank.xdl:15:27: E_MISMATCH: sample 3 phase=after signal=q_r expected=0 actual=1",
+        "paths": [
+          "Bank.q_r",
+          "Bank.right.q",
+          "Bank.right.stage.q",
+          "Bank.right.stage.stored"
+        ],
+        "source": {
+          "column": 27,
+          "end_column": 28,
+          "file": "Bank.xdl",
+          "kind": "drive",
+          "line": 15,
+          "op": "ref"
+        }
+      }
+    }
+  },
+  "programs": {
+    "baseline": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+    "candidate": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a"
+  },
+  "replay_ns": {
+    "A": {
+      "baseline": 5686249768,
+      "candidate": 6117482933
+    },
+    "B": {
+      "baseline": 4157858025,
+      "candidate": 3757044827
+    },
+    "C": {
+      "baseline": 4922790118,
+      "candidate": 4896430691
+    },
+    "D": {
+      "baseline": 1604496374,
+      "candidate": 1696411844
+    }
+  },
+  "synthesis": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}

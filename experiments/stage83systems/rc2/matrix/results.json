@@ -1,0 +1,116 @@
+{
+  "acceptance": 52,
+  "aliases": {
+    "data": 5,
+    "functions": 8,
+    "generate": 10,
+    "interfaces": 7,
+    "local-types": 8,
+    "native": 1,
+    "product": 3,
+    "reset-budgets": 7,
+    "word-ops": 4
+  },
+  "cross": "9c4455f07c3391a3f1533c7e78ed55a01adc904e9e2b0fcc9353ee51f229e8da",
+  "delivery": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+  "hashes": {
+    "combined": "a96561cb20c3d80d9c519e91cfa9040905910d4c42f6395000a9d1c7c4b1f6c4",
+    "default": "5634fb9161176bcf95a9c45fca8aa7fd021a7d867f8fd2afb54bed45ebe3527c",
+    "forward": "69c778816957c5969e2eac9f8f30e3dfe6ab3a019181d42d04045ec20da0d93e",
+    "jit": "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b",
+    "legacy": "cca97a337b208a97f42a1e954e4e3a823e74a1f06d72a5e262d982c5d644ab2b",
+    "word": "cb7414dffc3a44529e4dcb5cbb9e5ead3b40611ec26bd1a02250cbb8f0b75c0e"
+  },
+  "installed_python": {
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "groups": [
+      487,
+      472,
+      476,
+      481,
+      439,
+      489
+    ],
+    "module_list_sha256": "05040be4200daf7aba3c958737937f79e3aacab3417fea3bdb07813ad357b396",
+    "modules": 697,
+    "passed": 2844
+  },
+  "lock": "11e056f4008abd44beb0229f258978aadd18ecebe72d800d251bb649c61955db",
+  "product": {
+    "inputs": "6684b51797e58d1aaa969a8e53a93f42e558d154aef7c25b3da9681165591b74",
+    "samples": 65536,
+    "sources": {
+      "examples/stage54bind/local/Multiply.xdl": "c1374870655718f4988791d059a70569b48acdfc11a9166819f7ec1184617597",
+      "tests/fixtures/Multiply.xdl": "c4a9b2c01cd1787589f05e2921af3de7081860f2a0d9c0d78d676db6a9611345"
+    },
+    "trace": "676c40e64deb79840ea420b3b1dc22b0783164a8c40cbd6989b5fef33dcccfb4"
+  },
+  "profiles": {
+    "combined": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 507,
+      "rerun": 10
+    },
+    "default": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 488,
+      "rerun": 10
+    },
+    "forward": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 488,
+      "rerun": 10
+    },
+    "jit": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 507,
+      "rerun": 10
+    },
+    "legacy": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 448,
+      "rerun": 10
+    },
+    "word": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 488,
+      "rerun": 10
+    }
+  },
+  "python": {
+    "compiler": "5634fb9161176bcf95a9c45fca8aa7fd021a7d867f8fd2afb54bed45ebe3527c",
+    "groups": [
+      487,
+      472,
+      476,
+      481,
+      439,
+      489
+    ],
+    "module_list_sha256": "05040be4200daf7aba3c958737937f79e3aacab3417fea3bdb07813ad357b396",
+    "modules": 697,
+    "passed": 2844
+  },
+  "rerun": [
+    "a_pin_limit_can_precede_both_path_limits",
+    "archived_mcu_ports",
+    "exported_storage_vectors",
+    "pin_limit_is_independent_of_the_site_count_and_reports_the_actual_caller",
+    "preflight_agrees_with_full_walk_at_both_limits",
+    "probe",
+    "rtl_path_index_is_complete_or_omitted_without_losing_edges",
+    "shared_literal_is_charged_once_even_in_a_diamond",
+    "simulation_records_and_names",
+    "timing_sites_names_and_constraints"
+  ],
+  "revision": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+  "static": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+  "version": "1.0.0-rc.2"
+}

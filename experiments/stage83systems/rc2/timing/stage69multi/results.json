@@ -1,0 +1,2253 @@
+{
+  "budget": "e8d00a2ede0012a9006745d090022fa0531cf7fca9b41c1cf4e841ac8f5275fd",
+  "extension": "f77937cfe52cfd2dead36e34c6b9f4ecc70aec7e88eab4308b725740de9cdaf1",
+  "layouts": {
+    "1": {
+      "artifacts": {
+        "cells.json": "1149d3e62af8863709cac737c1a871f7a3a2a11eb3deec9f248d245f9670b859",
+        "design.rtlil": "4b863c09c01aed214f071730a5684b3b737533680460699e349fe8c6e1675432",
+        "mapped.v": "9eae2b03f5d6da792ab6ec96bb0224a579a7dd5112a577ffe33a1fd42c0d5350"
+      },
+      "cases": {
+        "related": {
+          "cuts": {
+            "added": "set_false_path -from [get_pins g80/CLK] -to [get_pins g81/D]",
+            "found": [],
+            "lost": [
+              "g80/Q g81/D max",
+              "g80/Q g81/D min"
+            ],
+            "removed": "",
+            "views": {
+              "fast_1p32V_m40C": {
+                "observed": 152,
+                "rejected": "E_COVERAGE: fast_1p32V_m40C: g80/Q -> g81/D min waived=False"
+              },
+              "slow_1p08V_125C": {
+                "observed": 152,
+                "rejected": "E_COVERAGE: slow_1p08V_125C: g80/Q -> g81/D min waived=False"
+              },
+              "typ_1p20V_25C": {
+                "observed": 152,
+                "rejected": "E_COVERAGE: typ_1p20V_25C: g80/Q -> g81/D min waived=False"
+              }
+            }
+          },
+          "relation": "d4b537d9cf9a84d85be97f65275f3e4aedfb16adbc8f1d3bebcb2cb0f2675cd7",
+          "sdc": "5796a05d57329bf2e194d21c7912ed56a8e83cfc8d776885a0f6af6b5c586740",
+          "stale": "E_STALE",
+          "views": {
+            "fast_1p32V_m40C": {
+              "normalized": "7c0fc2b40d26e0ac92073792adc60e59b7a11ed96b58cd64fbdcc1b23176c592",
+              "observed": 154,
+              "points_sha256": "17491e8e97341eca840e5727055e618a161ce01fa9249e9929068415c9ea71de",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 809175,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9927562,
+                  "slack_ns": "9.118387",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 187666,
+                  "capture": "tx_clk",
+                  "end": "sent[2]",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": 50000,
+                  "slack_ns": "0.137666",
+                  "start": "g84/Q",
+                  "status": "MET"
+                }
+              }
+            },
+            "slow_1p08V_125C": {
+              "normalized": "de31da66503f4e8ad3f13ae32db988fa801290ce699aa60abd95a734f131bbaf",
+              "observed": 154,
+              "points_sha256": "c001bc8ef46bf33474afc7711a865b3447286239a36875acd35d72582b8fa674",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 2004078,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9802468,
+                  "slack_ns": "7.798390",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 171664,
+                  "capture": "tx_clk",
+                  "end": "g91/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -62294,
+                  "slack_ns": "0.233958",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            },
+            "typ_1p20V_25C": {
+              "normalized": "714ac21106e11c82383dc5eb55ecc4b768e985905bc174ba52f9e7381ee76440",
+              "observed": 154,
+              "points_sha256": "46dac7ca24e09029edebb64786f2cba4bbbec7ba440782d9e40c3382ea630777",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1244354,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9878891,
+                  "slack_ns": "8.634536",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 152403,
+                  "capture": "tx_clk",
+                  "end": "g91/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -39930,
+                  "slack_ns": "0.192332",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            }
+          }
+        },
+        "reviewed": {
+          "cuts": {
+            "added": "set_false_path -from [get_pins g80/CLK] -to [get_pins g81/D]",
+            "found": [
+              "g93/Q g90/D max",
+              "g93/Q g90/D min"
+            ],
+            "lost": [
+              "g80/Q g81/D max",
+              "g80/Q g81/D min"
+            ],
+            "removed": "set_false_path -from [get_pins g93/CLK] -to [get_pins g90/D]",
+            "views": {
+              "fast_1p32V_m40C": {
+                "observed": 150,
+                "rejected": "E_COVERAGE: fast_1p32V_m40C: g80/Q -> g81/D min waived=False"
+              },
+              "slow_1p08V_125C": {
+                "observed": 150,
+                "rejected": "E_COVERAGE: slow_1p08V_125C: g80/Q -> g81/D min waived=False"
+              },
+              "typ_1p20V_25C": {
+                "observed": 150,
+                "rejected": "E_COVERAGE: typ_1p20V_25C: g80/Q -> g81/D min waived=False"
+              }
+            }
+          },
+          "relation": "4ea040c80179e7107045a1ac86e87604d5fa69595f233fbca8e020f91de8b39d",
+          "sdc": "19ddb4690da9ff3cdf52c43305171e5647a81a1a56dd5c629f1b2e038c8466bd",
+          "stale": "E_STALE",
+          "views": {
+            "fast_1p32V_m40C": {
+              "normalized": "c896a9eb2398b813af01a0a511c0fe76aed8774c45a5a2def4986c213d79e059",
+              "observed": 150,
+              "points_sha256": "b04e0f9ff527392121245aed940cafc17e88c72e4fb79d413c4203fc88a17a12",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 809175,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9927562,
+                  "slack_ns": "9.118387",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 187666,
+                  "capture": "tx_clk",
+                  "end": "sent[2]",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": 50000,
+                  "slack_ns": "0.137666",
+                  "start": "g84/Q",
+                  "status": "MET"
+                }
+              }
+            },
+            "slow_1p08V_125C": {
+              "normalized": "330626270561f2b304345c29a1004ca6e91f89e4c0db73d2f203f9e5a1f5a752",
+              "observed": 150,
+              "points_sha256": "e39c57d310a0085e20efb1481bc5e9027935a6dc7be617c09a395a896458256c",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 2004078,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9802468,
+                  "slack_ns": "7.798390",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 171664,
+                  "capture": "tx_clk",
+                  "end": "g91/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -62294,
+                  "slack_ns": "0.233958",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            },
+            "typ_1p20V_25C": {
+              "normalized": "a10cd00fbe1710647bf02dade842ecae76608fca9efb62f0a7118a9f43bde4cd",
+              "observed": 150,
+              "points_sha256": "cb12ad59b4ac30b268f2eb6e34e25043d77132dee4c69631f66d10d0c468b1ea",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1244354,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9878891,
+                  "slack_ns": "8.634536",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 152403,
+                  "capture": "tx_clk",
+                  "end": "g91/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -39930,
+                  "slack_ns": "0.192332",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            }
+          }
+        }
+      },
+      "faults": {
+        "grounded_data": "E_PORT: queued[1]: missing dynamic driver",
+        "missing_bit": "E_PORT: queued",
+        "next": "E_STATE: BufferedMeter.marker[0]: reset or next does not match physical constant",
+        "reset_value": "E_STATE: BufferedMeter.marker[0]: reset or next does not match physical constant",
+        "swapped_data": "unexpected, repeated or missing pairs",
+        "undriven": "E_PATH: queued[2]: undriven or unmodelled net 999999",
+        "unknown": "E_PORT: queued[0]: wrong constant",
+        "wrong_tie": "E_PORT: queued[3]: wrong constant"
+      },
+      "inventory": {
+        "counts": {
+          "constant": 2,
+          "missing": 0,
+          "timed": 14,
+          "unused": 2
+        },
+        "ports": {
+          "offer": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 8
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "pending": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 11
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "queued[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "0",
+              "nodes": [
+                [
+                  23,
+                  0
+                ],
+                [
+                  12,
+                  0
+                ],
+                [
+                  11,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ]
+              ],
+              "register": "BufferedMeter.marker[0]",
+              "valid_from": "after_reset",
+              "value": 0
+            },
+            "status": "constant",
+            "valid_from": "after_reset",
+            "value": 0
+          },
+          "queued[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 18
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "queued[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 19
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "queued[3]": {
+            "bit": 3,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "1",
+              "nodes": [
+                [
+                  23,
+                  3
+                ],
+                [
+                  12,
+                  3
+                ],
+                [
+                  8,
+                  0
+                ],
+                [
+                  7,
+                  0
+                ]
+              ],
+              "valid_from": "always",
+              "value": 1
+            },
+            "status": "constant",
+            "valid_from": "always",
+            "value": 1
+          },
+          "ready": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 10
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "received[0]": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 15
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "received[1]": {
+            "bit": 1,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 16
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "received[2]": {
+            "bit": 2,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 17
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "rx_rst": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 5
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "sent[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 12
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "sent[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 13
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "sent[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 14
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "spare[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "ir_live_uses": 0,
+              "net": 6,
+              "physical_connections": 0
+            },
+            "status": "unused",
+            "valid_from": "not_connected",
+            "value": null
+          },
+          "spare[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "ir_live_uses": 0,
+              "net": 7,
+              "physical_connections": 0
+            },
+            "status": "unused",
+            "valid_from": "not_connected",
+            "value": null
+          },
+          "take": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 9
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "tx_rst": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 4
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          }
+        },
+        "removed_registers": {
+          "BufferedMeter.marker[0]": {
+            "active_high": true,
+            "bit": 0,
+            "clock": "tx_clk",
+            "initial": "unknown",
+            "proof": {
+              "next": {
+                "nodes": [
+                  [
+                    13,
+                    0
+                  ]
+                ],
+                "valid_from": "always",
+                "value": 0
+              },
+              "reset_value": {
+                "nodes": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "valid_from": "always",
+                "value": 0
+              }
+            },
+            "reset": "tx_rst",
+            "valid_from": "after_reset",
+            "value": 0
+          }
+        }
+      },
+      "previous": "E_PORT: queued",
+      "resources": {
+        "aliases": {
+          "g80": [
+            {
+              "column": 13,
+              "end_column": 18,
+              "file": "examples/stage64/EventQueue.xdl",
+              "line": 8,
+              "signal": "BufferedMeter.queue.count[0]"
+            }
+          ],
+          "g81": [
+            {
+              "column": 13,
+              "end_column": 18,
+              "file": "examples/stage64/EventQueue.xdl",
+              "line": 8,
+              "signal": "BufferedMeter.queue.count[1]"
+            }
+          ],
+          "g82": [
+            {
+              "column": 13,
+              "end_column": 21,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 11,
+              "signal": "BufferedMeter.accepted[0]"
+            }
+          ],
+          "g83": [
+            {
+              "column": 13,
+              "end_column": 21,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 11,
+              "signal": "BufferedMeter.accepted[1]"
+            }
+          ],
+          "g84": [
+            {
+              "column": 13,
+              "end_column": 21,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 11,
+              "signal": "BufferedMeter.accepted[2]"
+            }
+          ],
+          "g85": [
+            {
+              "column": 13,
+              "end_column": 16,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 17,
+              "signal": "BufferedMeter.link.ack[0]"
+            }
+          ],
+          "g86": [
+            {
+              "column": 13,
+              "end_column": 22,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 36,
+              "signal": "BufferedMeter.delivered[0]"
+            }
+          ],
+          "g87": [
+            {
+              "column": 13,
+              "end_column": 22,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 36,
+              "signal": "BufferedMeter.delivered[1]"
+            }
+          ],
+          "g88": [
+            {
+              "column": 13,
+              "end_column": 22,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 36,
+              "signal": "BufferedMeter.delivered[2]"
+            }
+          ],
+          "g89": [
+            {
+              "column": 20,
+              "end_column": 27,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 18,
+              "signal": "BufferedMeter.link.arrived[0]"
+            }
+          ],
+          "g90": [
+            {
+              "column": 20,
+              "end_column": 27,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 18,
+              "signal": "BufferedMeter.link.xdl$arrived$meta[0]"
+            }
+          ],
+          "g91": [
+            {
+              "column": 20,
+              "end_column": 29,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 11,
+              "signal": "BufferedMeter.link.confirmed[0]"
+            }
+          ],
+          "g92": [
+            {
+              "column": 20,
+              "end_column": 29,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 11,
+              "signal": "BufferedMeter.link.xdl$confirmed$meta[0]"
+            }
+          ],
+          "g93": [
+            {
+              "column": 13,
+              "end_column": 16,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 10,
+              "signal": "BufferedMeter.link.req[0]"
+            }
+          ]
+        },
+        "cells": {
+          "sg13g2_a21o_1": 1,
+          "sg13g2_a21oi_1": 5,
+          "sg13g2_and2_1": 1,
+          "sg13g2_and3_1": 2,
+          "sg13g2_dfrbpq_1": 14,
+          "sg13g2_inv_1": 2,
+          "sg13g2_nand2_1": 3,
+          "sg13g2_nand2b_1": 3,
+          "sg13g2_nand3b_1": 1,
+          "sg13g2_nand4_1": 2,
+          "sg13g2_nor2_1": 6,
+          "sg13g2_nor2b_1": 5,
+          "sg13g2_nor3_1": 1,
+          "sg13g2_o21ai_1": 3,
+          "sg13g2_or2_1": 1,
+          "sg13g2_xnor2_1": 2,
+          "sg13g2_xor2_1": 3
+        },
+        "pairs": [
+          [
+            "g80/Q",
+            "g80/D"
+          ],
+          [
+            "g80/Q",
+            "g81/D"
+          ],
+          [
+            "g80/Q",
+            "g82/D"
+          ],
+          [
+            "g80/Q",
+            "g83/D"
+          ],
+          [
+            "g80/Q",
+            "g84/D"
+          ],
+          [
+            "g80/Q",
+            "g93/D"
+          ],
+          [
+            "g80/Q",
+            "queued[1]"
+          ],
+          [
+            "g80/Q",
+            "ready"
+          ],
+          [
+            "g81/Q",
+            "g80/D"
+          ],
+          [
+            "g81/Q",
+            "g81/D"
+          ],
+          [
+            "g81/Q",
+            "g82/D"
+          ],
+          [
+            "g81/Q",
+            "g83/D"
+          ],
+          [
+            "g81/Q",
+            "g84/D"
+          ],
+          [
+            "g81/Q",
+            "g93/D"
+          ],
+          [
+            "g81/Q",
+            "queued[2]"
+          ],
+          [
+            "g81/Q",
+            "ready"
+          ],
+          [
+            "g82/Q",
+            "g82/D"
+          ],
+          [
+            "g82/Q",
+            "g83/D"
+          ],
+          [
+            "g82/Q",
+            "g84/D"
+          ],
+          [
+            "g82/Q",
+            "sent[0]"
+          ],
+          [
+            "g83/Q",
+            "g83/D"
+          ],
+          [
+            "g83/Q",
+            "g84/D"
+          ],
+          [
+            "g83/Q",
+            "sent[1]"
+          ],
+          [
+            "g84/Q",
+            "g84/D"
+          ],
+          [
+            "g84/Q",
+            "sent[2]"
+          ],
+          [
+            "g85/Q",
+            "g85/D"
+          ],
+          [
+            "g85/Q",
+            "g86/D"
+          ],
+          [
+            "g85/Q",
+            "g87/D"
+          ],
+          [
+            "g85/Q",
+            "g88/D"
+          ],
+          [
+            "g85/Q",
+            "g92/D"
+          ],
+          [
+            "g85/Q",
+            "pending"
+          ],
+          [
+            "g86/Q",
+            "g86/D"
+          ],
+          [
+            "g86/Q",
+            "g87/D"
+          ],
+          [
+            "g86/Q",
+            "g88/D"
+          ],
+          [
+            "g86/Q",
+            "received[0]"
+          ],
+          [
+            "g87/Q",
+            "g87/D"
+          ],
+          [
+            "g87/Q",
+            "g88/D"
+          ],
+          [
+            "g87/Q",
+            "received[1]"
+          ],
+          [
+            "g88/Q",
+            "g88/D"
+          ],
+          [
+            "g88/Q",
+            "received[2]"
+          ],
+          [
+            "g89/Q",
+            "g85/D"
+          ],
+          [
+            "g89/Q",
+            "g86/D"
+          ],
+          [
+            "g89/Q",
+            "g87/D"
+          ],
+          [
+            "g89/Q",
+            "g88/D"
+          ],
+          [
+            "g89/Q",
+            "pending"
+          ],
+          [
+            "g90/Q",
+            "g89/D"
+          ],
+          [
+            "g91/Q",
+            "g80/D"
+          ],
+          [
+            "g91/Q",
+            "g81/D"
+          ],
+          [
+            "g91/Q",
+            "g93/D"
+          ],
+          [
+            "g92/Q",
+            "g91/D"
+          ],
+          [
+            "g93/Q",
+            "g80/D"
+          ],
+          [
+            "g93/Q",
+            "g81/D"
+          ],
+          [
+            "g93/Q",
+            "g90/D"
+          ],
+          [
+            "g93/Q",
+            "g93/D"
+          ],
+          [
+            "offer",
+            "g80/D"
+          ],
+          [
+            "offer",
+            "g81/D"
+          ],
+          [
+            "offer",
+            "g82/D"
+          ],
+          [
+            "offer",
+            "g83/D"
+          ],
+          [
+            "offer",
+            "g84/D"
+          ],
+          [
+            "rx_rst",
+            "g85/D"
+          ],
+          [
+            "rx_rst",
+            "g86/D"
+          ],
+          [
+            "rx_rst",
+            "g87/D"
+          ],
+          [
+            "rx_rst",
+            "g88/D"
+          ],
+          [
+            "rx_rst",
+            "g89/D"
+          ],
+          [
+            "rx_rst",
+            "g90/D"
+          ],
+          [
+            "take",
+            "g85/D"
+          ],
+          [
+            "take",
+            "g86/D"
+          ],
+          [
+            "take",
+            "g87/D"
+          ],
+          [
+            "take",
+            "g88/D"
+          ],
+          [
+            "tx_rst",
+            "g80/D"
+          ],
+          [
+            "tx_rst",
+            "g81/D"
+          ],
+          [
+            "tx_rst",
+            "g82/D"
+          ],
+          [
+            "tx_rst",
+            "g83/D"
+          ],
+          [
+            "tx_rst",
+            "g84/D"
+          ],
+          [
+            "tx_rst",
+            "g91/D"
+          ],
+          [
+            "tx_rst",
+            "g92/D"
+          ],
+          [
+            "tx_rst",
+            "g93/D"
+          ]
+        ],
+        "registers": {
+          "g80": "tx_clk",
+          "g81": "tx_clk",
+          "g82": "tx_clk",
+          "g83": "tx_clk",
+          "g84": "tx_clk",
+          "g85": "rx_clk",
+          "g86": "rx_clk",
+          "g87": "rx_clk",
+          "g88": "rx_clk",
+          "g89": "rx_clk",
+          "g90": "rx_clk",
+          "g91": "tx_clk",
+          "g92": "tx_clk",
+          "g93": "tx_clk"
+        },
+        "sync_controls": {
+          "g80": "tx_rst",
+          "g81": "tx_rst",
+          "g82": "tx_rst",
+          "g83": "tx_rst",
+          "g84": "tx_rst",
+          "g85": "rx_rst",
+          "g86": "rx_rst",
+          "g87": "rx_rst",
+          "g88": "rx_rst",
+          "g89": "rx_rst",
+          "g90": "rx_rst",
+          "g91": "tx_rst",
+          "g92": "tx_rst",
+          "g93": "tx_rst"
+        }
+      },
+      "simulation": {
+        "cold": {
+          "known": 8,
+          "value": 8
+        },
+        "events": 13052,
+        "first_reset": {
+          "known": 15,
+          "value": 8
+        },
+        "outputs": "229cb035003ddc22a198d9fc842bf559dc820956c5e76c1fab82fd7df05db869",
+        "vectors": "ae097938e113f9cb567a29c588fdf2d42017bee6ecacf989e841294364751c91"
+      },
+      "warning": "Warning: There are 2 unconstrained endpoints.\n  queued[0]\n  queued[3]\n"
+    },
+    "2": {
+      "artifacts": {
+        "cells.json": "5908d42dbd651af498195f9b3d95aed04b8dba6a7cc756debdba195a1f7f007b",
+        "design.rtlil": "26cdc1fa3dec1d04fa2868c82a83a826cc1122f5c058f7793213993ee7456eb7",
+        "mapped.v": "75e1da453cae55c4e62551237b016e364fcce019dba62c628dee4e6691edf658"
+      },
+      "cases": {
+        "related": {
+          "cuts": {
+            "added": "set_false_path -from [get_pins g80/CLK] -to [get_pins g81/D]",
+            "found": [],
+            "lost": [
+              "g80/Q g81/D max",
+              "g80/Q g81/D min"
+            ],
+            "removed": "",
+            "views": {
+              "fast_1p32V_m40C": {
+                "observed": 152,
+                "rejected": "E_COVERAGE: fast_1p32V_m40C: g80/Q -> g81/D min waived=False"
+              },
+              "slow_1p08V_125C": {
+                "observed": 152,
+                "rejected": "E_COVERAGE: slow_1p08V_125C: g80/Q -> g81/D min waived=False"
+              },
+              "typ_1p20V_25C": {
+                "observed": 152,
+                "rejected": "E_COVERAGE: typ_1p20V_25C: g80/Q -> g81/D min waived=False"
+              }
+            }
+          },
+          "relation": "d4b537d9cf9a84d85be97f65275f3e4aedfb16adbc8f1d3bebcb2cb0f2675cd7",
+          "sdc": "1a5aac33f23e73cd7bbc4ab3d25e245c84db2fa9046aef05ccdd2feb00595969",
+          "stale": "E_STALE",
+          "views": {
+            "fast_1p32V_m40C": {
+              "normalized": "7c0fc2b40d26e0ac92073792adc60e59b7a11ed96b58cd64fbdcc1b23176c592",
+              "observed": 154,
+              "points_sha256": "9a692854189908abd1e137344cb3c14dd3e8b03890dd9633bec56cb4ffe8739a",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 809175,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9927562,
+                  "slack_ns": "9.118387",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 187666,
+                  "capture": "tx_clk",
+                  "end": "sent[2]",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": 50000,
+                  "slack_ns": "0.137666",
+                  "start": "g84/Q",
+                  "status": "MET"
+                }
+              }
+            },
+            "slow_1p08V_125C": {
+              "normalized": "de31da66503f4e8ad3f13ae32db988fa801290ce699aa60abd95a734f131bbaf",
+              "observed": 154,
+              "points_sha256": "05aba82006a239e0854d43d54ccaf4537619ad2c1087c21a6dde60327293f54e",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 2004078,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9802468,
+                  "slack_ns": "7.798390",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 171664,
+                  "capture": "tx_clk",
+                  "end": "g91/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -62294,
+                  "slack_ns": "0.233958",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            },
+            "typ_1p20V_25C": {
+              "normalized": "714ac21106e11c82383dc5eb55ecc4b768e985905bc174ba52f9e7381ee76440",
+              "observed": 154,
+              "points_sha256": "2e6be748a89f16879e1e2057adc5389b19fd53f257a21a29ef145f3242096d86",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 0,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1244354,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9878891,
+                  "slack_ns": "8.634536",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 152403,
+                  "capture": "tx_clk",
+                  "end": "g91/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -39930,
+                  "slack_ns": "0.192332",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            }
+          }
+        },
+        "reviewed": {
+          "cuts": {
+            "added": "set_false_path -from [get_pins g80/CLK] -to [get_pins g81/D]",
+            "found": [
+              "g93/Q g90/D max",
+              "g93/Q g90/D min"
+            ],
+            "lost": [
+              "g80/Q g81/D max",
+              "g80/Q g81/D min"
+            ],
+            "removed": "set_false_path -from [get_pins g93/CLK] -to [get_pins g90/D]",
+            "views": {
+              "fast_1p32V_m40C": {
+                "observed": 150,
+                "rejected": "E_COVERAGE: fast_1p32V_m40C: g80/Q -> g81/D min waived=False"
+              },
+              "slow_1p08V_125C": {
+                "observed": 150,
+                "rejected": "E_COVERAGE: slow_1p08V_125C: g80/Q -> g81/D min waived=False"
+              },
+              "typ_1p20V_25C": {
+                "observed": 150,
+                "rejected": "E_COVERAGE: typ_1p20V_25C: g80/Q -> g81/D min waived=False"
+              }
+            }
+          },
+          "relation": "4ea040c80179e7107045a1ac86e87604d5fa69595f233fbca8e020f91de8b39d",
+          "sdc": "c341ac1fa2a95b91ad81114bebd889bb5cdc4644ece8fe10d93e22205528ee96",
+          "stale": "E_STALE",
+          "views": {
+            "fast_1p32V_m40C": {
+              "normalized": "c896a9eb2398b813af01a0a511c0fe76aed8774c45a5a2def4986c213d79e059",
+              "observed": 150,
+              "points_sha256": "ece0b17fe16db4b33c15fcf36bbc2a277b030e43d31a2bc540ec00bfdb73d56e",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 809175,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9927562,
+                  "slack_ns": "9.118387",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 187666,
+                  "capture": "tx_clk",
+                  "end": "sent[2]",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": 50000,
+                  "slack_ns": "0.137666",
+                  "start": "g84/Q",
+                  "status": "MET"
+                }
+              }
+            },
+            "slow_1p08V_125C": {
+              "normalized": "330626270561f2b304345c29a1004ca6e91f89e4c0db73d2f203f9e5a1f5a752",
+              "observed": 150,
+              "points_sha256": "39265fffca1c1f4d54926b879915386c850e76d68edb7a9b60de3f566e377f19",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 2004078,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9802468,
+                  "slack_ns": "7.798390",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 171664,
+                  "capture": "tx_clk",
+                  "end": "g91/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -62294,
+                  "slack_ns": "0.233958",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            },
+            "typ_1p20V_25C": {
+              "normalized": "a10cd00fbe1710647bf02dade842ecae76608fca9efb62f0a7118a9f43bde4cd",
+              "observed": 150,
+              "points_sha256": "4231534db2bbacfeef0d35ebce23e44dae88c92f972141bf63d5231dcb8f89c0",
+              "substituted_warning": "E_COVERAGE: unexpected unconstrained endpoints",
+              "violations": {},
+              "waived": 4,
+              "worst": {
+                "max": {
+                  "arrival_fs": 1244354,
+                  "capture": "tx_clk",
+                  "end": "g83/D",
+                  "launch": "tx_clk",
+                  "mode": "max",
+                  "required_fs": 9878891,
+                  "slack_ns": "8.634536",
+                  "start": "g81/Q",
+                  "status": "MET"
+                },
+                "min": {
+                  "arrival_fs": 152403,
+                  "capture": "tx_clk",
+                  "end": "g91/D",
+                  "launch": "tx_clk",
+                  "mode": "min",
+                  "required_fs": -39930,
+                  "slack_ns": "0.192332",
+                  "start": "tx_rst",
+                  "status": "MET"
+                }
+              }
+            }
+          }
+        }
+      },
+      "faults": {
+        "grounded_data": "E_PORT: queued[3]: missing dynamic driver",
+        "missing_bit": "E_PORT: queued",
+        "next": "E_STATE: BufferedMeter.marker[0]: reset or next does not match physical constant",
+        "reset_value": "E_STATE: BufferedMeter.marker[0]: reset or next does not match physical constant",
+        "swapped_data": "unexpected, repeated or missing pairs",
+        "undriven": "E_PATH: queued[4]: undriven or unmodelled net 999999",
+        "unknown": "E_PORT: queued[1]: wrong constant",
+        "wrong_tie": "E_PORT: queued[2]: wrong constant"
+      },
+      "inventory": {
+        "counts": {
+          "constant": 3,
+          "missing": 0,
+          "timed": 14,
+          "unused": 3
+        },
+        "ports": {
+          "offer": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 9
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "pending": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 12
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "queued[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "0",
+              "nodes": [
+                [
+                  26,
+                  0
+                ],
+                [
+                  15,
+                  0
+                ],
+                [
+                  14,
+                  0
+                ],
+                [
+                  13,
+                  0
+                ],
+                [
+                  12,
+                  0
+                ],
+                [
+                  8,
+                  0
+                ]
+              ],
+              "valid_from": "always",
+              "value": 0
+            },
+            "status": "constant",
+            "valid_from": "always",
+            "value": 0
+          },
+          "queued[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "0",
+              "nodes": [
+                [
+                  26,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  14,
+                  1
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  11,
+                  0
+                ]
+              ],
+              "register": "BufferedMeter.marker[0]",
+              "valid_from": "after_reset",
+              "value": 0
+            },
+            "status": "constant",
+            "valid_from": "after_reset",
+            "value": 0
+          },
+          "queued[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "1",
+              "nodes": [
+                [
+                  26,
+                  2
+                ],
+                [
+                  15,
+                  2
+                ],
+                [
+                  14,
+                  2
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  7,
+                  0
+                ]
+              ],
+              "valid_from": "always",
+              "value": 1
+            },
+            "status": "constant",
+            "valid_from": "always",
+            "value": 1
+          },
+          "queued[3]": {
+            "bit": 3,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 19
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "queued[4]": {
+            "bit": 4,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 20
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "ready": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 11
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "received[0]": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 16
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "received[1]": {
+            "bit": 1,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 17
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "received[2]": {
+            "bit": 2,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 18
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "rx_rst": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 5
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "sent[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 13
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "sent[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 14
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "sent[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 15
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "spare[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "ir_live_uses": 0,
+              "net": 6,
+              "physical_connections": 0
+            },
+            "status": "unused",
+            "valid_from": "not_connected",
+            "value": null
+          },
+          "spare[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "ir_live_uses": 0,
+              "net": 7,
+              "physical_connections": 0
+            },
+            "status": "unused",
+            "valid_from": "not_connected",
+            "value": null
+          },
+          "spare[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "ir_live_uses": 0,
+              "net": 8,
+              "physical_connections": 0
+            },
+            "status": "unused",
+            "valid_from": "not_connected",
+            "value": null
+          },
+          "take": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 10
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "tx_rst": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 4
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          }
+        },
+        "removed_registers": {
+          "BufferedMeter.marker[0]": {
+            "active_high": true,
+            "bit": 0,
+            "clock": "tx_clk",
+            "initial": "unknown",
+            "proof": {
+              "next": {
+                "nodes": [
+                  [
+                    16,
+                    0
+                  ]
+                ],
+                "valid_from": "always",
+                "value": 0
+              },
+              "reset_value": {
+                "nodes": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "valid_from": "always",
+                "value": 0
+              }
+            },
+            "reset": "tx_rst",
+            "valid_from": "after_reset",
+            "value": 0
+          }
+        }
+      },
+      "previous": "E_PORT: queued",
+      "resources": {
+        "aliases": {
+          "g80": [
+            {
+              "column": 13,
+              "end_column": 18,
+              "file": "examples/stage64/EventQueue.xdl",
+              "line": 8,
+              "signal": "BufferedMeter.queue.count[0]"
+            }
+          ],
+          "g81": [
+            {
+              "column": 13,
+              "end_column": 18,
+              "file": "examples/stage64/EventQueue.xdl",
+              "line": 8,
+              "signal": "BufferedMeter.queue.count[1]"
+            }
+          ],
+          "g82": [
+            {
+              "column": 13,
+              "end_column": 21,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 11,
+              "signal": "BufferedMeter.accepted[0]"
+            }
+          ],
+          "g83": [
+            {
+              "column": 13,
+              "end_column": 21,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 11,
+              "signal": "BufferedMeter.accepted[1]"
+            }
+          ],
+          "g84": [
+            {
+              "column": 13,
+              "end_column": 21,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 11,
+              "signal": "BufferedMeter.accepted[2]"
+            }
+          ],
+          "g85": [
+            {
+              "column": 13,
+              "end_column": 16,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 17,
+              "signal": "BufferedMeter.link.ack[0]"
+            }
+          ],
+          "g86": [
+            {
+              "column": 13,
+              "end_column": 22,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 36,
+              "signal": "BufferedMeter.delivered[0]"
+            }
+          ],
+          "g87": [
+            {
+              "column": 13,
+              "end_column": 22,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 36,
+              "signal": "BufferedMeter.delivered[1]"
+            }
+          ],
+          "g88": [
+            {
+              "column": 13,
+              "end_column": 22,
+              "file": "experiments/stage69multi/BufferedMeter.xdl",
+              "line": 36,
+              "signal": "BufferedMeter.delivered[2]"
+            }
+          ],
+          "g89": [
+            {
+              "column": 20,
+              "end_column": 27,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 18,
+              "signal": "BufferedMeter.link.arrived[0]"
+            }
+          ],
+          "g90": [
+            {
+              "column": 20,
+              "end_column": 27,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 18,
+              "signal": "BufferedMeter.link.xdl$arrived$meta[0]"
+            }
+          ],
+          "g91": [
+            {
+              "column": 20,
+              "end_column": 29,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 11,
+              "signal": "BufferedMeter.link.confirmed[0]"
+            }
+          ],
+          "g92": [
+            {
+              "column": 20,
+              "end_column": 29,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 11,
+              "signal": "BufferedMeter.link.xdl$confirmed$meta[0]"
+            }
+          ],
+          "g93": [
+            {
+              "column": 13,
+              "end_column": 16,
+              "file": "examples/stage61/Toggle.xdl",
+              "line": 10,
+              "signal": "BufferedMeter.link.req[0]"
+            }
+          ]
+        },
+        "cells": {
+          "sg13g2_a21o_1": 1,
+          "sg13g2_a21oi_1": 5,
+          "sg13g2_and2_1": 1,
+          "sg13g2_and3_1": 2,
+          "sg13g2_dfrbpq_1": 14,
+          "sg13g2_inv_1": 2,
+          "sg13g2_nand2_1": 3,
+          "sg13g2_nand2b_1": 3,
+          "sg13g2_nand3b_1": 1,
+          "sg13g2_nand4_1": 2,
+          "sg13g2_nor2_1": 6,
+          "sg13g2_nor2b_1": 5,
+          "sg13g2_nor3_1": 1,
+          "sg13g2_o21ai_1": 3,
+          "sg13g2_or2_1": 1,
+          "sg13g2_xnor2_1": 2,
+          "sg13g2_xor2_1": 3
+        },
+        "pairs": [
+          [
+            "g80/Q",
+            "g80/D"
+          ],
+          [
+            "g80/Q",
+            "g81/D"
+          ],
+          [
+            "g80/Q",
+            "g82/D"
+          ],
+          [
+            "g80/Q",
+            "g83/D"
+          ],
+          [
+            "g80/Q",
+            "g84/D"
+          ],
+          [
+            "g80/Q",
+            "g93/D"
+          ],
+          [
+            "g80/Q",
+            "queued[3]"
+          ],
+          [
+            "g80/Q",
+            "ready"
+          ],
+          [
+            "g81/Q",
+            "g80/D"
+          ],
+          [
+            "g81/Q",
+            "g81/D"
+          ],
+          [
+            "g81/Q",
+            "g82/D"
+          ],
+          [
+            "g81/Q",
+            "g83/D"
+          ],
+          [
+            "g81/Q",
+            "g84/D"
+          ],
+          [
+            "g81/Q",
+            "g93/D"
+          ],
+          [
+            "g81/Q",
+            "queued[4]"
+          ],
+          [
+            "g81/Q",
+            "ready"
+          ],
+          [
+            "g82/Q",
+            "g82/D"
+          ],
+          [
+            "g82/Q",
+            "g83/D"
+          ],
+          [
+            "g82/Q",
+            "g84/D"
+          ],
+          [
+            "g82/Q",
+            "sent[0]"
+          ],
+          [
+            "g83/Q",
+            "g83/D"
+          ],
+          [
+            "g83/Q",
+            "g84/D"
+          ],
+          [
+            "g83/Q",
+            "sent[1]"
+          ],
+          [
+            "g84/Q",
+            "g84/D"
+          ],
+          [
+            "g84/Q",
+            "sent[2]"
+          ],
+          [
+            "g85/Q",
+            "g85/D"
+          ],
+          [
+            "g85/Q",
+            "g86/D"
+          ],
+          [
+            "g85/Q",
+            "g87/D"
+          ],
+          [
+            "g85/Q",
+            "g88/D"
+          ],
+          [
+            "g85/Q",
+            "g92/D"
+          ],
+          [
+            "g85/Q",
+            "pending"
+          ],
+          [
+            "g86/Q",
+            "g86/D"
+          ],
+          [
+            "g86/Q",
+            "g87/D"
+          ],
+          [
+            "g86/Q",
+            "g88/D"
+          ],
+          [
+            "g86/Q",
+            "received[0]"
+          ],
+          [
+            "g87/Q",
+            "g87/D"
+          ],
+          [
+            "g87/Q",
+            "g88/D"
+          ],
+          [
+            "g87/Q",
+            "received[1]"
+          ],
+          [
+            "g88/Q",
+            "g88/D"
+          ],
+          [
+            "g88/Q",
+            "received[2]"
+          ],
+          [
+            "g89/Q",
+            "g85/D"
+          ],
+          [
+            "g89/Q",
+            "g86/D"
+          ],
+          [
+            "g89/Q",
+            "g87/D"
+          ],
+          [
+            "g89/Q",
+            "g88/D"
+          ],
+          [
+            "g89/Q",
+            "pending"
+          ],
+          [
+            "g90/Q",
+            "g89/D"
+          ],
+          [
+            "g91/Q",
+            "g80/D"
+          ],
+          [
+            "g91/Q",
+            "g81/D"
+          ],
+          [
+            "g91/Q",
+            "g93/D"
+          ],
+          [
+            "g92/Q",
+            "g91/D"
+          ],
+          [
+            "g93/Q",
+            "g80/D"
+          ],
+          [
+            "g93/Q",
+            "g81/D"
+          ],
+          [
+            "g93/Q",
+            "g90/D"
+          ],
+          [
+            "g93/Q",
+            "g93/D"
+          ],
+          [
+            "offer",
+            "g80/D"
+          ],
+          [
+            "offer",
+            "g81/D"
+          ],
+          [
+            "offer",
+            "g82/D"
+          ],
+          [
+            "offer",
+            "g83/D"
+          ],
+          [
+            "offer",
+            "g84/D"
+          ],
+          [
+            "rx_rst",
+            "g85/D"
+          ],
+          [
+            "rx_rst",
+            "g86/D"
+          ],
+          [
+            "rx_rst",
+            "g87/D"
+          ],
+          [
+            "rx_rst",
+            "g88/D"
+          ],
+          [
+            "rx_rst",
+            "g89/D"
+          ],
+          [
+            "rx_rst",
+            "g90/D"
+          ],
+          [
+            "take",
+            "g85/D"
+          ],
+          [
+            "take",
+            "g86/D"
+          ],
+          [
+            "take",
+            "g87/D"
+          ],
+          [
+            "take",
+            "g88/D"
+          ],
+          [
+            "tx_rst",
+            "g80/D"
+          ],
+          [
+            "tx_rst",
+            "g81/D"
+          ],
+          [
+            "tx_rst",
+            "g82/D"
+          ],
+          [
+            "tx_rst",
+            "g83/D"
+          ],
+          [
+            "tx_rst",
+            "g84/D"
+          ],
+          [
+            "tx_rst",
+            "g91/D"
+          ],
+          [
+            "tx_rst",
+            "g92/D"
+          ],
+          [
+            "tx_rst",
+            "g93/D"
+          ]
+        ],
+        "registers": {
+          "g80": "tx_clk",
+          "g81": "tx_clk",
+          "g82": "tx_clk",
+          "g83": "tx_clk",
+          "g84": "tx_clk",
+          "g85": "rx_clk",
+          "g86": "rx_clk",
+          "g87": "rx_clk",
+          "g88": "rx_clk",
+          "g89": "rx_clk",
+          "g90": "rx_clk",
+          "g91": "tx_clk",
+          "g92": "tx_clk",
+          "g93": "tx_clk"
+        },
+        "sync_controls": {
+          "g80": "tx_rst",
+          "g81": "tx_rst",
+          "g82": "tx_rst",
+          "g83": "tx_rst",
+          "g84": "tx_rst",
+          "g85": "rx_rst",
+          "g86": "rx_rst",
+          "g87": "rx_rst",
+          "g88": "rx_rst",
+          "g89": "rx_rst",
+          "g90": "rx_rst",
+          "g91": "tx_rst",
+          "g92": "tx_rst",
+          "g93": "tx_rst"
+        }
+      },
+      "simulation": {
+        "cold": {
+          "known": 5,
+          "value": 4
+        },
+        "events": 13052,
+        "first_reset": {
+          "known": 31,
+          "value": 4
+        },
+        "outputs": "de87d2c4b43a0c6c5aa66f3d916440b820efcde26f45a7c3eedab7690ca71531",
+        "vectors": "98cdd01a2804aa9c33c1693ea0bf09c74819d2bb286e0a7c38ed0e7f536b8f6a"
+      },
+      "warning": "Warning: There are 3 unconstrained endpoints.\n  queued[0]\n  queued[1]\n  queued[2]\n"
+    }
+  },
+  "locks": {
+    "sg13g2.lock": "71c355947c832305e1ad0ae449bbd09e9a8e704e45e9dbc09247ca15d8b76f02",
+    "sg13g2_v13.lock": "ad6b32368376249f68d669ad67b3d9e60a619620c375a181bbfb2e21cb4cdc15"
+  },
+  "models": {
+    "fast_1p32V_m40C": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+    "slow_1p08V_125C": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+    "typ_1p20V_25C": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396"
+  },
+  "sources": {
+    "files": [
+      {
+        "kind": "module",
+        "library": null,
+        "name": "Toggle",
+        "path": "examples/stage61/Toggle.xdl",
+        "public": true,
+        "sha256": "0807411b34184a4b16f3bd6cc2327205980a408c9bcfedad858ddf9ea8bae803"
+      },
+      {
+        "kind": "module",
+        "library": null,
+        "name": "EventQueue",
+        "path": "examples/stage64/EventQueue.xdl",
+        "public": true,
+        "sha256": "f5dc5961da913d7b8c5366b7d30a5487a5baf638594f91d3922d78b8e73b2c31"
+      },
+      {
+        "kind": "module",
+        "library": null,
+        "name": "BufferedMeter",
+        "path": "experiments/stage69multi/BufferedMeter.xdl",
+        "public": true,
+        "sha256": "5cd4b686638d0f181b0254e3352cf5280ad1244dc11a4cfef1ad416e14a0bcde"
+      }
+    ],
+    "format": "xdl-sources-v1"
+  },
+  "tools": {
+    "sta": {
+      "sha256": "7b9994f6e26be12db7285c4fdfb0a8e3dbac0a65de328dd1b448005cc9b0edd8",
+      "version": "2.0.17"
+    },
+    "xdl": {
+      "sha256": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+      "version": "xdl 1.0.0-rc.2"
+    },
+    "yosys": {
+      "sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    },
+    "yosys-abc": {
+      "sha256": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "one": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "files": 124,
+    "isolation": "238bc1e4b83d1fd9a0e1593b47e591accfd988450ee99eafba486b37ce83c440",
+    "rejected": 8,
+    "sha256": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+    "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+    "version": "1.0.0-rc.2"
+  },
+  "preview": {
+    "channel": "engineering-preview",
+    "commands": 35,
+    "commit": "508d14f1f0411e7ba4eda838d2d4b9884f62a10586a9c2a0792fd8484342d937",
+    "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+    "files": 122,
+    "isolation": "1f0284f20e82cbc568b7dba6e0457a4546ef3869cb49c0c2602f539c9c7f3be9",
+    "rejected": 8,
+    "sha256": "9ac621d53679a5b001895cfde014990b5823346fcbf04bfcc8071e16a6d562f1",
+    "trial": "8d016dbab93230a6c9dd7434d501f01558ef6a69ca78277eb34adb2f24fe165a",
+    "version": "0.6.0"
+  },
+  "rc1": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+    "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+    "files": 124,
+    "isolation": "9f8f2608cad60cb8490d70bfdcba61aca68308c91e656c9d4bb851a209a406f5",
+    "rejected": 8,
+    "sha256": "f6b23ced0a4b92ebcce795ae4a98530486a2e3d0b1d59f021c083339f1322b42",
+    "trial": "0e6a3e3d8674688f0f04910546d758dc0a33621fde74abac48c5dc5400aa73f0",
+    "version": "1.0.0-rc.1"
+  },
+  "two": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "files": 124,
+    "isolation": "238bc1e4b83d1fd9a0e1593b47e591accfd988450ee99eafba486b37ce83c440",
+    "rejected": 8,
+    "sha256": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+    "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+    "version": "1.0.0-rc.2"
+  }
+}

@@ -1,0 +1,863 @@
+{
+  "cache": {
+    "buffers/irq": {
+      "contested": 18,
+      "exit": 1,
+      "first_stale": null,
+      "project_sha256": "910f97643157a0bbd429112a471aec7629826f945e33c66c70cc1bac72e2bab2",
+      "rom_sha256": "2f212f82b0132f78fdd390c71187d28b84518bd353ff75085d0023842c9d29de",
+      "samples": 7769,
+      "scan": 1024
+    },
+    "buffers/irq_retry": {
+      "contested": 21,
+      "exit": 1,
+      "first_stale": null,
+      "project_sha256": "6f9a7d12e8626fa6a6e2b3af5ddc09090f31357a8c81d5881fd5f97aa004b7d3",
+      "rom_sha256": "f6d828b80729270f7f2241d016283b24c70a8f3eba9ac9343a28be8da22b2857",
+      "samples": 10442,
+      "scan": 1024
+    },
+    "buffers/poll": {
+      "contested": 10,
+      "exit": 1,
+      "first_stale": null,
+      "project_sha256": "8347d31faded654b34905a7bf5fe7dff838d462757dd1e35d66438801d9af215",
+      "rom_sha256": "13d0406d377fe5f980f617b91635ac5d29b1c8b2609429b12592612b2486e468",
+      "samples": 7459,
+      "scan": 1024
+    },
+    "buffers/poll_retry": {
+      "contested": 11,
+      "exit": 1,
+      "first_stale": null,
+      "project_sha256": "7389bda86b911a15378affce08a4d213e3df066817e21987ae88def0596f54e2",
+      "rom_sha256": "d7dbdccd239ef890c2b56889dc50a735db78d54ca2502c9366f7a303d3cfe40d",
+      "samples": 10011,
+      "scan": 1024
+    },
+    "handoff/irq": {
+      "contested": 18,
+      "exit": 1,
+      "first_stale": null,
+      "project_sha256": "ee0653f72e4522e1a2b0b9dd05f9ed5882b15bc394e11e6004567262b1a1ca88",
+      "rom_sha256": "2f212f82b0132f78fdd390c71187d28b84518bd353ff75085d0023842c9d29de",
+      "samples": 7937,
+      "scan": 1024
+    },
+    "handoff/irq_retry": {
+      "contested": 21,
+      "exit": 1,
+      "first_stale": null,
+      "project_sha256": "4fb575d3803cdf9009d1f3ac577c998d7a1bdaa468bb905baca12a58a24aca96",
+      "rom_sha256": "f6d828b80729270f7f2241d016283b24c70a8f3eba9ac9343a28be8da22b2857",
+      "samples": 10610,
+      "scan": 1024
+    },
+    "handoff/poll": {
+      "contested": 10,
+      "exit": 1,
+      "first_stale": null,
+      "project_sha256": "037c12f5542ce46c77796a2f1c3837e2431bbe994514732202f7ad0e70ab40f6",
+      "rom_sha256": "13d0406d377fe5f980f617b91635ac5d29b1c8b2609429b12592612b2486e468",
+      "samples": 7627,
+      "scan": 1024
+    },
+    "handoff/poll_retry": {
+      "contested": 11,
+      "exit": 1,
+      "first_stale": null,
+      "project_sha256": "9f3477406515c2e1d89a01ddadb2d1c6f706dbc04043daa5315d1b2e8b00e5fc",
+      "rom_sha256": "d7dbdccd239ef890c2b56889dc50a735db78d54ca2502c9366f7a303d3cfe40d",
+      "samples": 10179,
+      "scan": 1024
+    },
+    "stale-cpu/poll": {
+      "contested": 5,
+      "exit": 5,
+      "first_stale": {
+        "actual": 232235629,
+        "address": 2147500544,
+        "expected": 4294932415,
+        "owner": "cpu",
+        "sample": 3348
+      },
+      "project_sha256": "60c6c3db7ac8d9b61a57e1a4e41bf55216a1049c82f0714154522d0cd90410bd",
+      "rom_sha256": "13d0406d377fe5f980f617b91635ac5d29b1c8b2609429b12592612b2486e468",
+      "samples": 3387,
+      "scan": 1024
+    },
+    "stale-dma/poll": {
+      "contested": 5,
+      "exit": 5,
+      "first_stale": {
+        "actual": 2090631295,
+        "address": 2147500096,
+        "expected": 2204336000,
+        "owner": "dma",
+        "sample": 236
+      },
+      "project_sha256": "50bec361f63a96ab62c3de3bb51f2ba7f1e57b6ceeebee3bb6b380cba7d37af9",
+      "rom_sha256": "13d0406d377fe5f980f617b91635ac5d29b1c8b2609429b12592612b2486e468",
+      "samples": 3387,
+      "scan": 1024
+    }
+  },
+  "compiler_sha256": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "cost": {
+    "batch": {
+      "bytes": 50119963,
+      "ns": 3210519662,
+      "peak_kib": 9020,
+      "samples": 10469,
+      "samples_per_s": 3260.84,
+      "sha256": "38f1fcf385c7c124cdd3922dc4ea1cc1d4fe97c332b2eae8dfa8ddf355054bb4"
+    },
+    "board": {
+      "ns": 63041682805,
+      "peak_kib": 386712
+    },
+    "cache": {
+      "ns": 44420706061,
+      "peak_kib": 309828
+    },
+    "poll": {
+      "ns": 8762426048,
+      "peak_kib": 291060
+    },
+    "recovery": {
+      "ns": 28995727447,
+      "peak_kib": 672696
+    },
+    "session": {
+      "back": {
+        "ns": 46917327,
+        "rebuilt": [
+          "ConvDmaSoc"
+        ],
+        "source": "902fb4a00f7f48426870723e0bf6cd0128038509dd085f2d3549e5e86f91beff",
+        "sv": "ba1fae46bbb0e531b523612d01391ef8edde7192ab40fdbd87411b412ada61d3"
+      },
+      "broken": {
+        "diagnostic": {
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 0,
+            "expected": 1,
+            "index": 64,
+            "inputs": {
+              "inject": 1,
+              "rst": 0,
+              "scan": 0,
+              "scan_addr": 0
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "cfg_arvalid"
+          },
+          "instance": "ConvDmaSoc",
+          "message": "sample 64 phase=after signal=cfg_arvalid expected=1 actual=0 inputs={\"inject\":1,\"rst\":0,\"scan\":0,\"scan_addr\":0} in ConvDmaSoc {}",
+          "params": {},
+          "primary": {
+            "column": 44,
+            "end_column": 45,
+            "file": "ConvDmaSoc.xdl",
+            "line": 439
+          },
+          "secondary": {
+            "column": 1,
+            "end_column": 4805,
+            "file": "short.jsonl",
+            "line": 64
+          }
+        },
+        "ns": 30947578,
+        "source": "965b9ad3c9a873cbf557ed4f4c4e033e260bd1134c40edf1e381b99f17f64c88"
+      },
+      "edited": {
+        "ns": 38526259,
+        "rebuilt": [
+          "ConvDmaSoc"
+        ],
+        "source": "3c8effb19c044f898832f2ff8e1a56256868df7b18931f586f3f2ac177c36663",
+        "sv": "175ca9e80549299897f83aa9205a1277b92787ca74a5a632fae60cd8e21cb080"
+      },
+      "original": {
+        "ns": 43046672,
+        "rebuilt": [
+          "IrqCsr",
+          "Decode32",
+          "Imm32",
+          "Alu32",
+          "Lane32",
+          "RegFile",
+          "IrqCore32",
+          "AxiBridge$CLEAR_WORD$1025",
+          "BootRom",
+          "AxiInbox",
+          "AxiApb",
+          "Fifo2$W$8",
+          "UartTx$DIV$4",
+          "ApbUart",
+          "ConvControl",
+          "DmaPlan",
+          "TileQueue",
+          "Input4",
+          "Controller4",
+          "Mul8",
+          "Pe",
+          "Array4",
+          "Result4",
+          "TinyTpu",
+          "Accumulate",
+          "Quant",
+          "Writeback",
+          "ReConv",
+          "ConvEngine",
+          "ConvDma",
+          "SharedRam",
+          "ConvDmaSoc"
+        ],
+        "source": "902fb4a00f7f48426870723e0bf6cd0128038509dd085f2d3549e5e86f91beff",
+        "sv": "ba1fae46bbb0e531b523612d01391ef8edde7192ab40fdbd87411b412ada61d3"
+      },
+      "repaired": {
+        "ns": 45566852,
+        "rebuilt": [
+          "ConvDmaSoc"
+        ],
+        "source": "3c8effb19c044f898832f2ff8e1a56256868df7b18931f586f3f2ac177c36663",
+        "sv": "175ca9e80549299897f83aa9205a1277b92787ca74a5a632fae60cd8e21cb080"
+      }
+    }
+  },
+  "engine": "interpreter",
+  "evidence": {
+    "board.command.json": "746278dfab4a7eb0f1b8abf9bb70587950c7241425fe1cbef5801b3bdfeda47e",
+    "board.json": "af21b0558ebe4c8dbe2dc522711a8fffc9955c32ea9a7cc3652e8457a884be64",
+    "board.log": "454762dcbd3006d485e82e70400330d654836d952829c7193cc08740cb3e5cf9",
+    "board.rss": "84074580daa2b8b5d44f3c108d50af6c4bf5426ab20d19f2994e4ffd2ce5b40d",
+    "cache.command.json": "32657c0898dc4bdad01657cac74475ead53947bebaddaba5f7eeddcc4787e25a",
+    "cache.json": "03adb0703f5aff813d0a66952772bf1823089062a183f0c34e9629fff6f244d8",
+    "cache.log": "b3a0098bdcb0c90f49094cb7bfed43954896640e611a4a15a9831ebd06bdb709",
+    "cache.rss": "6896f325c5d8233b05d7b3bf00f4ec1c9baf47932ee5312d75f955aa46418fdb",
+    "n5.command.json": "464802483a8614f1193e33920c4ee464cf721d23edddc3ab1c7ae5ac2fe41f9b",
+    "n5.log": "4473bcc336904901e3cbed19c83c56b97f33703c592ac7bbf51acf3f285e6769",
+    "n5.rss": "fc6ad286d632dc17e45511548a8a9ecdf30fb83077b6c1fb15523ad497e25546",
+    "poll.command.json": "c5af6c1907b8bde4847eeced5b3aaec4d3e8312349c1268704f45d935e4f212c",
+    "poll.json": "11da8bcacd043668e36620937a52fb29339d10969273c9f6f15c54e8f2b0e8d6",
+    "poll.log": "637d3d5e07d44fd6c61b6cd6e950e924dea9868cbb7dfc17e783cdc247c5b08f",
+    "poll.rss": "12e1188f342a7757bca7be44b9e0662ea68a0d43be6eaa8f2bdc9d0ebf98924a",
+    "recovery.command.json": "31ad33f35aee4973ea6738e4e395219dabc3d9d31cc1efd84a39669b348852f1",
+    "recovery.json": "91055c972be40e2fbbfd596cee3bcced3d9a2f7c4706e07147df2b5bf92751fc",
+    "recovery.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recovery.rss": "c4477aeb59744d6f5db26bf4416706ae3225f5e5a9f7de380f9d29e9fb1e30e9",
+    "start.json": "cc5c8a67e7fb031549904cfa428da2e81c45610145740e9cde86d60d9df1141f"
+  },
+  "inputs": {
+    "conv/reference/__init__.py": "c30676b503f790739e6cb119b53027edc03ed4d71b2b391ae5d4b4167e1de2e9",
+    "n4a/layout.py": "c4d26ca806547633af433058a68be83176a49626fbf8ef8fbb4048dc61c04715",
+    "n4b/arbiter/__init__.py": "2a1d0ee51b2a54cc75a3aefd5178a4b681f5d3b69989182e2f8d4a1b722c3411",
+    "n4b/arbiter/plan.py": "e3101afb85aabe58a1024554828b5c0a463770de5ac2c38c19fd36ccdb4105cc",
+    "n4b/audit.py": "d5afe92ae097278987c22aaa18a1e60d5992e4320be5edda4a102a8f9ce15479",
+    "n4b/board.py": "3edeae29a3c66611ca4b2d6e1cc101af530acfcc4de76fb27547a0479b22d108",
+    "n4b/cache/audit.py": "cea2a67288786a24626030cc4b9c1ae552157bbef0e4275a37c74ebc5045d5ca",
+    "n4b/cache/results.json": "696a17d56b5963aefa9c0810068cc26d6024bbc248f5030900ca51a94eb65b7f",
+    "n4b/faults.py": "134cf38254633c222aedd799889d18c36a5410b6970f7f433f4dba0c6e558688",
+    "n4b/firmware/control.S": "d463e58fabb2e4b64e4e3a429a1da5a7c48659b14d93c8ea99738a4cb1c33173",
+    "n4b/hardware/results.json": "64eead0837e0d0e5fd2477edc56406f55fccaf9a8d07e732b0e784b109c910d3",
+    "n4b/recovery.json": "bf9bdcf836691b9662b3cff8c5c2446bdca81b25c61a4f1899bf29b248cb1d9b",
+    "n4b/recovery.py": "ce046710590c03731eda49165cad7a44c4f1d41a0123f4c833adba4adf9019f7",
+    "n4b/results.json": "65b7006aa5c31069703c4c66680b90e723f3c2c73bfcf92d0d05769db3b94102",
+    "n5/inputs.json": "4d78d3b7d449f8bef87996d170e56b63c464de0b0922d200e287d8574578c748",
+    "n5/reference/results.json": "8f0066ec7fe237aaf469aa4265f71c2093e4d0be3b9dd0da1fd4221e882b7c90",
+    "n5/results.json": "70f4d6a4cd8c3df8b904d2dafad9fd37c34ff2185352b1d3056b5dd7cc61dd9f",
+    "r6c/firmware/link.ld": "1851552c633f14b846e275cb0168e391e96ce1f03e7caccba9b79383c4aa8caf"
+  },
+  "n5": {
+    "compiler": "c79b03065c593853f352741345f404aa3cae0094110fcb7900f39105b11ff3fe",
+    "crc": {
+      "fpga": "3d870ff3",
+      "obs": "532dc722"
+    },
+    "rebuilt": false,
+    "replacements": [
+      "N5Select",
+      "N5Mask",
+      "N5Dot",
+      "N5Sum",
+      "N5Bank",
+      "N5Partial",
+      "N5Cursor",
+      "N5ReadData",
+      "N5ReadWeight",
+      "N5Feature"
+    ],
+    "status": "archive_only",
+    "tests": 14
+  },
+  "projects": {
+    "irq": {
+      "attempts": [
+        {
+          "ack": 3182,
+          "base": 2147500032,
+          "clear": 339,
+          "error": 0,
+          "first_read": 153,
+          "first_write": 2503,
+          "job": 0,
+          "last_mask": 7,
+          "last_read_reply": 338,
+          "last_store": 2500,
+          "last_word": 14416142,
+          "last_write": 3100,
+          "reads": 82,
+          "response": 3101,
+          "start": 151,
+          "writes": 219
+        },
+        {
+          "ack": 6555,
+          "base": 2147502080,
+          "clear": 3712,
+          "error": 0,
+          "first_read": 3526,
+          "first_write": 5876,
+          "job": 1,
+          "last_mask": 7,
+          "last_read_reply": 3711,
+          "last_store": 5873,
+          "last_word": 10550786,
+          "last_write": 6473,
+          "reads": 82,
+          "response": 6474,
+          "start": 3524,
+          "writes": 219
+        }
+      ],
+      "cpu_wins": 24,
+      "dma_wins": 0,
+      "firmware": "d45fafa8530c8e45771f2b9b44e565f91171b5549037f60e57d3242a368244e9",
+      "guards": 2334,
+      "irq": [
+        3105,
+        6478
+      ],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "mret": [
+        3216,
+        6589
+      ],
+      "observation_faults": 8,
+      "phases": 16305,
+      "project": "0aefd5ffe3b51ace7c30ebf684604aae710e61aed1946ea6bbe5ef7c433ff2bc",
+      "retired": 944,
+      "samples": 7129,
+      "scan": 1024,
+      "source_faults": 0,
+      "vector_sha256": "bf14ab6e3331b75878ec0a5c4a77fb307693529ac2885bb0ceb5292fbdfdebb1"
+    },
+    "irq_retry": {
+      "attempts": [
+        {
+          "ack": 2596,
+          "base": 2147500032,
+          "clear": 339,
+          "error": 1,
+          "first_read": 153,
+          "first_write": 2503,
+          "job": 0,
+          "last_mask": 15,
+          "last_read_reply": 338,
+          "last_store": 2500,
+          "last_word": 4294964905,
+          "last_write": 2509,
+          "reads": 82,
+          "response": 2510,
+          "start": 151,
+          "writes": 4
+        },
+        {
+          "ack": 5763,
+          "base": 2147500032,
+          "clear": 2920,
+          "error": 0,
+          "first_read": 2734,
+          "first_write": 5084,
+          "job": 0,
+          "last_mask": 7,
+          "last_read_reply": 2919,
+          "last_store": 5081,
+          "last_word": 14416142,
+          "last_write": 5681,
+          "reads": 82,
+          "response": 5682,
+          "start": 2732,
+          "writes": 219
+        },
+        {
+          "ack": 9142,
+          "base": 2147502080,
+          "clear": 6299,
+          "error": 0,
+          "first_read": 6113,
+          "first_write": 8463,
+          "job": 1,
+          "last_mask": 7,
+          "last_read_reply": 6298,
+          "last_store": 8460,
+          "last_word": 10550786,
+          "last_write": 9060,
+          "reads": 82,
+          "response": 9061,
+          "start": 6111,
+          "writes": 219
+        }
+      ],
+      "cpu_wins": 26,
+      "dma_wins": 0,
+      "firmware": "b0e055c8fe5a20210c1f3c253e7a6606da4db9961a3902e525fcee047ba63260",
+      "guards": 2334,
+      "irq": [
+        2519,
+        5686,
+        9065
+      ],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "mret": [
+        2630,
+        5797,
+        9176
+      ],
+      "observation_faults": 8,
+      "phases": 21491,
+      "project": "da1fd79c1cf8abe123029fd999de106df33817a944e5cec3e41da6d0012d15ab",
+      "retired": 1283,
+      "samples": 9722,
+      "scan": 1024,
+      "source_faults": 0,
+      "vector_sha256": "ffc4b9cb31c5fea798fd3ebf590eec08ac9b40037bd4e7f1350aac7c7f8ccbbd"
+    },
+    "poll": {
+      "attempts": [
+        {
+          "ack": 3095,
+          "base": 2147500032,
+          "clear": 297,
+          "error": 0,
+          "first_read": 111,
+          "first_write": 2461,
+          "job": 0,
+          "last_mask": 7,
+          "last_read_reply": 296,
+          "last_store": 2458,
+          "last_word": 14416142,
+          "last_write": 3056,
+          "reads": 82,
+          "response": 3057,
+          "start": 109,
+          "writes": 219
+        },
+        {
+          "ack": 6393,
+          "base": 2147502080,
+          "clear": 3595,
+          "error": 0,
+          "first_read": 3409,
+          "first_write": 5759,
+          "job": 1,
+          "last_mask": 7,
+          "last_read_reply": 3594,
+          "last_store": 5756,
+          "last_word": 10550786,
+          "last_write": 6354,
+          "reads": 82,
+          "response": 6355,
+          "start": 3407,
+          "writes": 219
+        }
+      ],
+      "cpu_wins": 20,
+      "dma_wins": 2,
+      "firmware": "aed53c563f46f9ee58a44e319feb0fe7a29f6b7afbf6865908877552a25f7774",
+      "guards": 2334,
+      "irq": [],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "mret": [],
+      "observation_faults": 8,
+      "phases": 15921,
+      "project": "40b694c983c35500df2ec42032780dfa136f7c13dc641d35a71ec38bab30609c",
+      "retired": 899,
+      "samples": 6937,
+      "scan": 1024,
+      "source_faults": 0,
+      "vector_sha256": "ec675d1bbcf2cd405c5a5fd545612a40e5c1e5715e03cbdb89c674cc0418791b"
+    },
+    "poll_retry": {
+      "attempts": [
+        {
+          "ack": 2527,
+          "base": 2147500032,
+          "clear": 297,
+          "error": 1,
+          "first_read": 111,
+          "first_write": 2461,
+          "job": 0,
+          "last_mask": 15,
+          "last_read_reply": 296,
+          "last_store": 2458,
+          "last_word": 4294964905,
+          "last_write": 2467,
+          "reads": 82,
+          "response": 2468,
+          "start": 109,
+          "writes": 4
+        },
+        {
+          "ack": 5591,
+          "base": 2147500032,
+          "clear": 2793,
+          "error": 0,
+          "first_read": 2607,
+          "first_write": 4957,
+          "job": 0,
+          "last_mask": 7,
+          "last_read_reply": 2792,
+          "last_store": 4954,
+          "last_word": 14416142,
+          "last_write": 5552,
+          "reads": 82,
+          "response": 5553,
+          "start": 2605,
+          "writes": 219
+        },
+        {
+          "ack": 8895,
+          "base": 2147502080,
+          "clear": 6097,
+          "error": 0,
+          "first_read": 5911,
+          "first_write": 8261,
+          "job": 1,
+          "last_mask": 7,
+          "last_read_reply": 6096,
+          "last_store": 8258,
+          "last_word": 10550786,
+          "last_write": 8856,
+          "reads": 82,
+          "response": 8857,
+          "start": 5909,
+          "writes": 219
+        }
+      ],
+      "cpu_wins": 22,
+      "dma_wins": 3,
+      "firmware": "4e47b932e75f366d9be50c4f965de30e2c8795595e7eee06430a93b82da96280",
+      "guards": 2334,
+      "irq": [],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "mret": [],
+      "observation_faults": 8,
+      "phases": 20937,
+      "project": "8fcf3c19fab9d15271d7a97763ad822198336636bb6b3c3c235866392b0808a9",
+      "retired": 1219,
+      "samples": 9445,
+      "scan": 1024,
+      "source_faults": 7,
+      "vector_sha256": "b85a6b54fe1678ce5f154f4749c95ed1c765e3d5b74599622a0297f77c1d47ab"
+    }
+  },
+  "quick": false,
+  "recovery": {
+    "compiler_sha256": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "manifest_sha256": "da1fd79c1cf8abe123029fd999de106df33817a944e5cec3e41da6d0012d15ab",
+    "phases": 41469,
+    "profile": "irq_retry",
+    "samples": 20735,
+    "scans": 5120,
+    "stages": {
+      "compute": {
+        "begin": 1181,
+        "completed": 0,
+        "edge": 1903,
+        "errors": 0,
+        "interrupts": 0,
+        "memory_sha256": "f210b97421a705a7ca1d534a27d5a1d2b0ae14dd4e9f1b2e0b315f0c013a92ae",
+        "physical_dma_writes": 0,
+        "read_responses": 82,
+        "stored": 31,
+        "work": 484880773
+      },
+      "finish": {
+        "begin": 9991,
+        "completed": 2,
+        "edge": 19711,
+        "errors": 1,
+        "interrupts": 3,
+        "memory_sha256": "71e337273bb462f2647f20e1e41cb9e20176332729e989c851b2b296b94a9ae3",
+        "physical_dma_writes": 442,
+        "read_responses": 246,
+        "stored": 525,
+        "work": 484880849
+      },
+      "read": {
+        "begin": 2,
+        "completed": 0,
+        "edge": 156,
+        "errors": 0,
+        "interrupts": 0,
+        "memory_sha256": "bacafbb65de7e5f25e45180a101114f3fb9a4f4e9157c47542a2f7427745b235",
+        "physical_dma_writes": 0,
+        "read_responses": 1,
+        "stored": 0,
+        "work": 484880764
+      },
+      "response": {
+        "begin": 6458,
+        "completed": 0,
+        "edge": 8966,
+        "errors": 0,
+        "interrupts": 0,
+        "memory_sha256": "d11436d2bd3834459dd26efb65f05cc581b91750a87d09d320cd1fb1b014616f",
+        "physical_dma_writes": 4,
+        "read_responses": 82,
+        "stored": 175,
+        "work": 484880849
+      },
+      "write": {
+        "begin": 2928,
+        "completed": 0,
+        "edge": 5433,
+        "errors": 0,
+        "interrupts": 0,
+        "memory_sha256": "4978cd578955629a6f116e2649a05b46b295ed22e43875c1409333f5691ae835",
+        "physical_dma_writes": 2,
+        "read_responses": 82,
+        "stored": 175,
+        "work": 484880811
+      }
+    },
+    "vectors_sha256": "ccee8c0a06a17be23ae0a9176534278adb3d2e122f9f5f0e94900afa1ae1378d"
+  },
+  "runner": {
+    "__init__.py": "b76f0798321d20a4cab103d38bb67683bd1e5f51c3807f273e94a0bd855b93aa",
+    "__main__.py": "e8cf0118b63621827b763d0ac0544e0f11fff935b06ec9f98fbc96c43dec6be1",
+    "native.py": "a77106aa98120b492857c0689035eda5db0f3913c2ce1c792e97728cdc2a52e0",
+    "test_archive.py": "c987f8f5de606bdfc01af05581375297a48f9d0bbf27e7ccb8cea0246261e462",
+    "test_release.py": "f43757ca5c43682ca7535af741f3088ce01aa428ca58d6592722743cadf13f20"
+  },
+  "runner_revision": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+  "short": {
+    "poll": {
+      "attempts": [
+        {
+          "ack": 3095,
+          "base": 2147500032,
+          "clear": 297,
+          "error": 0,
+          "first_read": 111,
+          "first_write": 2461,
+          "job": 0,
+          "last_mask": 7,
+          "last_read_reply": 296,
+          "last_store": 2458,
+          "last_word": 14416142,
+          "last_write": 3056,
+          "reads": 82,
+          "response": 3057,
+          "start": 109,
+          "writes": 219
+        },
+        {
+          "ack": 6393,
+          "base": 2147502080,
+          "clear": 3595,
+          "error": 0,
+          "first_read": 3409,
+          "first_write": 5759,
+          "job": 1,
+          "last_mask": 7,
+          "last_read_reply": 3594,
+          "last_store": 5756,
+          "last_word": 10550786,
+          "last_write": 6354,
+          "reads": 82,
+          "response": 6355,
+          "start": 3407,
+          "writes": 219
+        }
+      ],
+      "cpu_wins": 20,
+      "dma_wins": 2,
+      "firmware": "aed53c563f46f9ee58a44e319feb0fe7a29f6b7afbf6865908877552a25f7774",
+      "guards": 2334,
+      "irq": [],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "mret": [],
+      "observation_faults": 0,
+      "phases": 15921,
+      "project": "40b694c983c35500df2ec42032780dfa136f7c13dc641d35a71ec38bab30609c",
+      "retired": 899,
+      "samples": 6937,
+      "scan": 1024,
+      "source_faults": 0,
+      "vector_sha256": "ec675d1bbcf2cd405c5a5fd545612a40e5c1e5715e03cbdb89c674cc0418791b"
+    }
+  },
+  "static_verified": true,
+  "status": "passed",
+  "sv": {
+    "irq": {
+      "bench_sha256": "a8244b4a729eff3499f0e0318aa8cb54e5746e54e5ecf95ea79ce16a2170de77",
+      "compile_ns": 258172513,
+      "inventory": {
+        "definitions": 32,
+        "instances": 65,
+        "memories": 13,
+        "ram_bits": 42904,
+        "register_bits": 5079,
+        "rom_bits": 8192
+      },
+      "ir": {
+        "bytes": 3059490,
+        "ns": 109616870,
+        "peak_kib": 30780,
+        "sha256": "7b1636d634f1d1408bba3e7c3fe1db5b511304c6641af2f1eb9b274885c8c760"
+      },
+      "run_ns": 4686572686,
+      "samples": 8153,
+      "sv": {
+        "bytes": 216240,
+        "ns": 28726208,
+        "peak_kib": 8252,
+        "sha256": "153f7982b13eed8680abbe37e411e400f7b0bb14407a0fb33c2b5baa51766cfa"
+      },
+      "trace_sha256": "22efb4dc287d757087fdc816f5a5ef757322302d201ffe361ded11f86933bb66"
+    },
+    "irq_retry": {
+      "bench_sha256": "49eba60c5319d3c271fa950ecb98caa017dbe674dade46aa619ba17a0afcb92e",
+      "compile_ns": 175864272,
+      "inventory": {
+        "definitions": 32,
+        "instances": 65,
+        "memories": 13,
+        "ram_bits": 42904,
+        "register_bits": 5079,
+        "rom_bits": 8192
+      },
+      "ir": {
+        "bytes": 3059490,
+        "ns": 108560939,
+        "peak_kib": 30780,
+        "sha256": "1250345aee77776064d689e60b2643a621bb108846810ca88bdb7c8eb56c8e27"
+      },
+      "run_ns": 5244090981,
+      "samples": 10746,
+      "sv": {
+        "bytes": 216267,
+        "ns": 54024524,
+        "peak_kib": 7996,
+        "sha256": "a5bce442378d5b838e54bcc36c17a71baecf43aa8cf9c3758f0d96f25e8afe87"
+      },
+      "trace_sha256": "59ea125674c9ed7f01eb6a46d4a4da198e2e5ca0ba0d5a5d2ef1019bec212413"
+    },
+    "poll": {
+      "bench_sha256": "f9cb43802875e17ffc9bf86c77439fc4eb9c6653148cf25abdbaebf5e6a0d87c",
+      "compile_ns": 300713247,
+      "inventory": {
+        "definitions": 32,
+        "instances": 65,
+        "memories": 13,
+        "ram_bits": 42904,
+        "register_bits": 5079,
+        "rom_bits": 8192
+      },
+      "ir": {
+        "bytes": 3059490,
+        "ns": 95620364,
+        "peak_kib": 30780,
+        "sha256": "9583cc545e52d54242a798dba6b15018e5ac0051a326894d3261f24baef5dc81"
+      },
+      "run_ns": 3877986309,
+      "samples": 7961,
+      "sv": {
+        "bytes": 216223,
+        "ns": 48029403,
+        "peak_kib": 8252,
+        "sha256": "3806d3dd102c947bf1b25026cf26bed28d82b3cc79c889de7872340ecfe53354"
+      },
+      "trace_sha256": "0eadfd0691901c9ea371a5c12b858cdec2330384636a25dd63cdc59fd18ae072"
+    },
+    "poll_retry": {
+      "bench_sha256": "a97f43b8358ef6b8bf08a3ada5f189689aed7d45e1d42525d253dcad1cdc1786",
+      "compile_ns": 185993681,
+      "inventory": {
+        "definitions": 32,
+        "instances": 65,
+        "memories": 13,
+        "ram_bits": 42904,
+        "register_bits": 5079,
+        "rom_bits": 8192
+      },
+      "ir": {
+        "bytes": 3059490,
+        "ns": 123091557,
+        "peak_kib": 30780,
+        "sha256": "14ad3f635497cc08899ada1b567f20de0ca67937b1f4030b37310e4b214fb102"
+      },
+      "run_ns": 5543521871,
+      "samples": 10469,
+      "sv": {
+        "bytes": 216249,
+        "ns": 23724603,
+        "peak_kib": 8252,
+        "sha256": "ba1fae46bbb0e531b523612d01391ef8edde7192ab40fdbd87411b412ada61d3"
+      },
+      "trace_sha256": "a0f3310d2ce444dbfc574f6aaccdf15abbdf14ddb662fb7a01a89b7ecf13c3dc"
+    }
+  },
+  "tools": {
+    "clang": {
+      "sha256": "412bbe8c60571a1eb06f48fde89635033621caeb01a9b4ee76d46711bae8e932",
+      "version": "Ubuntu clang version 21.1.8 (6ubuntu1)"
+    },
+    "iverilog": {
+      "sha256": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "version": "Icarus Verilog version 12.0 (stable) ()"
+    },
+    "ld.lld-21": {
+      "sha256": "6a65863a9eba1af6b6e8969f8e96a5ad4df0e8b705f98491a28b1790ce35718c",
+      "version": "Ubuntu LLD 21.1.8 (compatible with GNU linkers)"
+    },
+    "llvm-nm": {
+      "sha256": "b7b34e58c3c5c37bd9abe58d8bb9269f6bbe0a2ec6a16f8827315e90b9229ebd",
+      "version": "llvm-nm, compatible with GNU nm"
+    },
+    "llvm-objcopy": {
+      "sha256": "0de5f7adbb648ed88aa04f2d91bd05c08306b99a27741540cc0473cbac0a0b40",
+      "version": "llvm-objcopy, compatible with GNU objcopy"
+    },
+    "llvm-readelf": {
+      "sha256": "35716d1eaa870ee4a723aa89c843df941d00645e734da803d797f230c31de50b",
+      "version": "Ubuntu LLVM version 21.1.8"
+    },
+    "python": {
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "version": "Python 3.14.4"
+    },
+    "time": {
+      "sha256": "34ba90f8199989d88f2f02d40ddcee60be27a7f361db9fb7c100578cc8d7bf1e",
+      "version": "time (GNU Time) UNKNOWN"
+    },
+    "vvp": {
+      "sha256": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()"
+    },
+    "xdl": {
+      "sha256": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+      "version": "xdl 1.0.0-rc.2"
+    }
+  },
+  "version": "xdl 1.0.0-rc.2"
+}

@@ -1,0 +1,663 @@
+{
+  "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "forward": {
+    "events": "22da04254b61255e3c4d64d4248c7d67133a738e48faa87c79c4795e72dc7b77",
+    "mapped": "785c112c79d619789bfc79562386ccc7f8590b737e91c82715eddbebb5aa7d73",
+    "masks": {
+      "accepted": 4420,
+      "accepted_sha256": "e2a536c8d95ad984e12f302376497c9b64dc9203ed149beb5f29927d2fe4c0a6",
+      "active_bits": {
+        "0": 1,
+        "1": 4096,
+        "16": 258,
+        "8": 65
+      },
+      "canceled": [
+        [
+          2,
+          173,
+          0,
+          65535
+        ],
+        [
+          983,
+          255,
+          37166,
+          65535
+        ],
+        [
+          986,
+          97,
+          37166,
+          65535
+        ],
+        [
+          27869,
+          0,
+          0,
+          65535
+        ]
+      ],
+      "edges": 9546,
+      "events": 28638
+    },
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "monitor": "f5c24c01c6445aed7e2ef6afda30843e4528785055a0136eba2cccdf3d265e57",
+    "runs": {
+      "drop": {
+        "check": {
+          "accepted": 4420,
+          "differences": 1,
+          "edges": 9546,
+          "enabled_bits": 8744,
+          "first": {
+            "accepted_at": 980,
+            "duplicate": 0,
+            "event": 983,
+            "expected": [
+              255,
+              6475,
+              65535
+            ],
+            "extra": 0,
+            "kind": "missing",
+            "missing": 65535,
+            "observed": [],
+            "sequence": 68,
+            "wrong_address": 0,
+            "wrong_data": 0
+          },
+          "fragments": 4418,
+          "latency": 1,
+          "observed": 4418,
+          "observed_bits": 8728,
+          "status": "failed",
+          "zero_masks": 1
+        },
+        "counts": {
+          "at_reset": 0,
+          "block_collisions": 4098,
+          "block_reads": 9288,
+          "current_forward": 4098,
+          "output_errors": 6,
+          "preserved_bits": 144008,
+          "prior_forward": 4098,
+          "same_value": 195
+        },
+        "files": {
+          "drive.txt": "016f36337a6ad871d3b25e757f327a6a971bd9f874ce523af8f235846d8a8a92",
+          "ram.v": "bf52e2c1cbeb9b6c381abe43ef4558e573bba92d8ff3f046e177cb72e7843e18",
+          "trace.txt": "3fbd87a813318a664adb9946da04b0b55aac7176279e0d6fcc722258b8a0aec4",
+          "writes.json": "c4a382ea619d580db48e45338e27728e27196f6cc9e1cb600ef7da06598332d1"
+        },
+        "first_output": {
+          "event": 989,
+          "expected": {
+            "delayed": 0,
+            "q": 6475
+          },
+          "observed": {
+            "delayed": 0,
+            "q": 62298
+          }
+        },
+        "outputs_sha256": "08bcbdb88647090b119c8a6c8f5837393e3029ce2a73d2f88c13b344ecb5c96d",
+        "scan_sha256": "6bb2e6a89876625e3599b87376ff20a3b7b33303dad400c64464d49f3b90b24a",
+        "writes_sha256": "a8301da921544f8417c87aa725049db500b37ce2a22db2d456c054eb4486a57c"
+      },
+      "late": {
+        "check": {
+          "accepted": 4420,
+          "differences": 2,
+          "edges": 9546,
+          "enabled_bits": 8744,
+          "first": {
+            "accepted_at": 2525,
+            "duplicate": 0,
+            "event": 2528,
+            "expected": [
+              0,
+              0,
+              1
+            ],
+            "extra": 0,
+            "kind": "missing",
+            "missing": 1,
+            "observed": [],
+            "sequence": 325,
+            "wrong_address": 0,
+            "wrong_data": 0
+          },
+          "fragments": 4419,
+          "latency": 1,
+          "observed": 4419,
+          "observed_bits": 8744,
+          "status": "failed",
+          "zero_masks": 1
+        },
+        "counts": {
+          "at_reset": 1,
+          "block_collisions": 4099,
+          "block_reads": 9288,
+          "current_forward": 4098,
+          "output_errors": 6,
+          "preserved_bits": 143992,
+          "prior_forward": 4098,
+          "same_value": 194
+        },
+        "files": {
+          "drive.txt": "9034cbcef0377b0b023dd8de200c3fc0e5dafe31788bc1412e8cfc018071321f",
+          "ram.v": "bf52e2c1cbeb9b6c381abe43ef4558e573bba92d8ff3f046e177cb72e7843e18",
+          "trace.txt": "49f1d2957bf717ab0b1b1aaba2f2ef85598eb0656788b427890b34dc9001f52f",
+          "writes.json": "6705d2cf4df83005ef949126a8ad0802e49585f4ecaf4fad9258c629c623b5f6"
+        },
+        "first_output": {
+          "event": 2531,
+          "expected": {
+            "delayed": 23184,
+            "q": 23186
+          },
+          "observed": {
+            "delayed": 23184,
+            "q": 23187
+          }
+        },
+        "outputs_sha256": "6b9fdcf534908d92e6035b393626a9d37dfd1b97731c5bfc3dcb27772e14a8f7",
+        "scan_sha256": "6bb2e6a89876625e3599b87376ff20a3b7b33303dad400c64464d49f3b90b24a",
+        "writes_sha256": "229a9aa73a1af08e0c1d5ba86a0f2fd4360b3ffefdd5737b769f8a56efc06b70"
+      },
+      "normal": {
+        "check": {
+          "accepted": 4420,
+          "differences": 0,
+          "edges": 9546,
+          "enabled_bits": 8744,
+          "first": null,
+          "fragments": 4419,
+          "latency": 1,
+          "observed": 4419,
+          "observed_bits": 8744,
+          "status": "matched",
+          "zero_masks": 1
+        },
+        "counts": {
+          "at_reset": 1,
+          "block_collisions": 4099,
+          "block_reads": 9288,
+          "current_forward": 4098,
+          "preserved_bits": 143992,
+          "prior_forward": 4098,
+          "same_value": 194
+        },
+        "files": {
+          "drive.txt": "bf1ed54858158b5469e0e1dcec7fc3548c37f081bac54b1fd5560128fbf751f8",
+          "ram.v": "785c112c79d619789bfc79562386ccc7f8590b737e91c82715eddbebb5aa7d73",
+          "trace.txt": "a836b881001c9bc117ee50587fa324af5de28c3ae5315dae9bdea62a94a2b7a1",
+          "writes.json": "133a07f36c16e0e75029b91df5b3547fb36da3116ad24e9d30ef16bd4c4647e8"
+        },
+        "first_output": null,
+        "outputs_sha256": "c48f445c66b6031f16c080882d101618015d9edf0d45825588c2698c9a802c1b",
+        "scan_sha256": "6bb2e6a89876625e3599b87376ff20a3b7b33303dad400c64464d49f3b90b24a",
+        "writes_sha256": "570d1e7115c2d4b2a405158abcb4d58557642762f1499fbf220513892e4bfc4a"
+      },
+      "repeat": {
+        "check": {
+          "accepted": 4420,
+          "differences": 1,
+          "edges": 9546,
+          "enabled_bits": 8744,
+          "first": {
+            "accepted_at": null,
+            "duplicate": 0,
+            "event": 2531,
+            "expected": null,
+            "extra": 1,
+            "kind": "unexpected",
+            "missing": 0,
+            "observed": [
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "sequence": null,
+            "wrong_address": 0,
+            "wrong_data": 0
+          },
+          "fragments": 4420,
+          "latency": 1,
+          "observed": 4420,
+          "observed_bits": 8745,
+          "status": "failed",
+          "zero_masks": 1
+        },
+        "counts": {
+          "at_reset": 1,
+          "block_collisions": 4100,
+          "block_reads": 9288,
+          "current_forward": 4098,
+          "preserved_bits": 143991,
+          "prior_forward": 4098,
+          "same_value": 195
+        },
+        "files": {
+          "drive.txt": "3646b2ae65a36f70c125a5bcef82a8ef67bfc080875a22523c6d0d55ca24ff63",
+          "ram.v": "bf52e2c1cbeb9b6c381abe43ef4558e573bba92d8ff3f046e177cb72e7843e18",
+          "trace.txt": "b58729153e4a159f0f1e638889b0bc1ab39cfd07914a36f9f8fabd7a9877a175",
+          "writes.json": "73f44dd901698cf33dc2b08eb16c640ec6d25f431948fb4075ba161a1c203629"
+        },
+        "first_output": null,
+        "outputs_sha256": "c48f445c66b6031f16c080882d101618015d9edf0d45825588c2698c9a802c1b",
+        "scan_sha256": "6bb2e6a89876625e3599b87376ff20a3b7b33303dad400c64464d49f3b90b24a",
+        "writes_sha256": "c5600a26c30c646c6c7d2e86788c0539d6d03ac5b8071f768f3d2899448bb7d4"
+      },
+      "same_value": {
+        "check": {
+          "accepted": 4420,
+          "differences": 1,
+          "edges": 9546,
+          "enabled_bits": 8744,
+          "first": {
+            "accepted_at": null,
+            "duplicate": 0,
+            "event": 5,
+            "expected": null,
+            "extra": 2,
+            "kind": "unexpected",
+            "missing": 0,
+            "observed": [
+              [
+                0,
+                0,
+                2
+              ]
+            ],
+            "sequence": null,
+            "wrong_address": 0,
+            "wrong_data": 0
+          },
+          "fragments": 4420,
+          "latency": 1,
+          "observed": 4420,
+          "observed_bits": 8745,
+          "status": "failed",
+          "zero_masks": 1
+        },
+        "counts": {
+          "at_reset": 1,
+          "block_collisions": 4100,
+          "block_reads": 9288,
+          "current_forward": 4098,
+          "preserved_bits": 143991,
+          "prior_forward": 4098,
+          "same_value": 195
+        },
+        "files": {
+          "drive.txt": "4f02cdf7f9d98c99677b72f0b7753f84369541ee4aa40a4d1064257d655bb2b0",
+          "ram.v": "bf52e2c1cbeb9b6c381abe43ef4558e573bba92d8ff3f046e177cb72e7843e18",
+          "trace.txt": "13d960a6fea61cf43a8fef82f96cc02e83cb3eab42683572cae4fd449c5e186c",
+          "writes.json": "01d60d796b1962e60d0274d3379984d571499e5e6785572c048da746a168a71b"
+        },
+        "first_output": null,
+        "outputs_sha256": "c48f445c66b6031f16c080882d101618015d9edf0d45825588c2698c9a802c1b",
+        "scan_sha256": "6bb2e6a89876625e3599b87376ff20a3b7b33303dad400c64464d49f3b90b24a",
+        "writes_sha256": "1a4c4518e423dcdbfde369d3cdaa84508f4426fbd8e4ef636a4fe10565733a19"
+      },
+      "swap": {
+        "check": {
+          "accepted": 4420,
+          "differences": 513,
+          "edges": 9546,
+          "enabled_bits": 8744,
+          "first": {
+            "accepted_at": 779,
+            "duplicate": 0,
+            "event": 782,
+            "expected": [
+              97,
+              51712,
+              65280
+            ],
+            "extra": 1,
+            "kind": "mask",
+            "missing": 256,
+            "observed": [
+              [
+                97,
+                51712,
+                65025
+              ]
+            ],
+            "sequence": 2,
+            "wrong_address": 0,
+            "wrong_data": 0
+          },
+          "fragments": 4419,
+          "latency": 1,
+          "observed": 4419,
+          "observed_bits": 8744,
+          "status": "failed",
+          "zero_masks": 1
+        },
+        "counts": {
+          "at_reset": 1,
+          "block_collisions": 4099,
+          "block_reads": 9288,
+          "current_forward": 4098,
+          "output_errors": 13068,
+          "preserved_bits": 143992,
+          "prior_forward": 4098,
+          "same_value": 194
+        },
+        "files": {
+          "drive.txt": "bf1ed54858158b5469e0e1dcec7fc3548c37f081bac54b1fd5560128fbf751f8",
+          "ram.v": "80d216478189127aff9ec1b463cb137e2d4f493fb7538ef37597569ce3bf4725",
+          "trace.txt": "0aff374a7a4ce2729cc480feecfd254cf5086de163475a7ed386d5dc1c4bc2e5",
+          "writes.json": "e87cf3062631d380a47b80180acddd451c253623224a9dbe732c4194b037377b"
+        },
+        "first_output": {
+          "event": 785,
+          "expected": {
+            "delayed": 51816,
+            "q": 51816
+          },
+          "observed": {
+            "delayed": 51816,
+            "q": 52072
+          }
+        },
+        "outputs_sha256": "cc8f9c5d51777d6850f91ef1b85576bfe8554e06192d635f9df2b270f990cfea",
+        "scan_sha256": "6bb2e6a89876625e3599b87376ff20a3b7b33303dad400c64464d49f3b90b24a",
+        "writes_sha256": "27052fe4e641d0c8f39f97fccde54e9e3fe94ec4678e25e1103f020070662594"
+      },
+      "zero": {
+        "check": {
+          "accepted": 4420,
+          "differences": 1,
+          "edges": 9546,
+          "enabled_bits": 8744,
+          "first": {
+            "accepted_at": 785,
+            "duplicate": 0,
+            "event": 788,
+            "expected": [
+              97,
+              0,
+              0
+            ],
+            "extra": 8,
+            "kind": "unexpected",
+            "missing": 0,
+            "observed": [
+              [
+                97,
+                0,
+                8
+              ]
+            ],
+            "sequence": 3,
+            "wrong_address": 0,
+            "wrong_data": 0
+          },
+          "fragments": 4420,
+          "latency": 1,
+          "observed": 4420,
+          "observed_bits": 8745,
+          "status": "failed",
+          "zero_masks": 1
+        },
+        "counts": {
+          "at_reset": 1,
+          "block_collisions": 4099,
+          "block_reads": 9288,
+          "current_forward": 4098,
+          "output_errors": 6,
+          "preserved_bits": 143991,
+          "prior_forward": 4098,
+          "same_value": 194
+        },
+        "files": {
+          "drive.txt": "e93b5edce6f7ac8f51121d2d831d4ce5eca22af07e55711b243dbfdbecd1eefb",
+          "ram.v": "bf52e2c1cbeb9b6c381abe43ef4558e573bba92d8ff3f046e177cb72e7843e18",
+          "trace.txt": "4661021068dbf8f1706c54ef41dcd6a8cb7e9c2ceae2280abfa0a354e95e8081",
+          "writes.json": "a71bec0da7d8366f7864793f7d2481a90f92df67356d6c39a7788d60b1a385f5"
+        },
+        "first_output": {
+          "event": 1463,
+          "expected": {
+            "delayed": 60319,
+            "q": 51816
+          },
+          "observed": {
+            "delayed": 60319,
+            "q": 51808
+          }
+        },
+        "outputs_sha256": "6f34a45cd6219ebb1016472263abc73204480c95782537d43922e1f9bddc0814",
+        "scan_sha256": "6bb2e6a89876625e3599b87376ff20a3b7b33303dad400c64464d49f3b90b24a",
+        "writes_sha256": "ef5911740fa35d366edcf9219156fb04c2441be572d9578a1c3c439e1662ba29"
+      }
+    },
+    "truncated": "observation calendar at sample 9546: expected 28637, got None"
+  },
+  "paired": {
+    "hard": {
+      "drop": {
+        "accepted": 405,
+        "differences": 1,
+        "edges": 3088,
+        "enabled_bits": 6480,
+        "first": {
+          "accepted_at": 390,
+          "duplicate": 0,
+          "event": 398,
+          "expected": [
+            255,
+            23163,
+            65535
+          ],
+          "extra": 0,
+          "kind": "missing",
+          "missing": 65535,
+          "observed": [],
+          "sequence": 5,
+          "wrong_address": 0,
+          "wrong_data": 0
+        },
+        "fragments": 404,
+        "latency": 1,
+        "observed": 404,
+        "observed_bits": 6464,
+        "status": "failed",
+        "zero_masks": 0
+      },
+      "normal": {
+        "accepted": 405,
+        "differences": 0,
+        "edges": 3088,
+        "enabled_bits": 6480,
+        "first": null,
+        "fragments": 405,
+        "latency": 1,
+        "observed": 405,
+        "observed_bits": 6480,
+        "status": "matched",
+        "zero_masks": 0
+      },
+      "repeat": {
+        "accepted": 405,
+        "differences": 405,
+        "edges": 3088,
+        "enabled_bits": 6480,
+        "first": {
+          "accepted_at": null,
+          "duplicate": 0,
+          "event": 86,
+          "expected": null,
+          "extra": 65535,
+          "kind": "unexpected",
+          "missing": 0,
+          "observed": [
+            [
+              255,
+              33959,
+              65535
+            ]
+          ],
+          "sequence": null,
+          "wrong_address": 0,
+          "wrong_data": 0
+        },
+        "fragments": 810,
+        "latency": 1,
+        "observed": 810,
+        "observed_bits": 12960,
+        "status": "failed",
+        "zero_masks": 0
+      },
+      "reset": {
+        "accepted": 405,
+        "differences": 1,
+        "edges": 3088,
+        "enabled_bits": 6480,
+        "first": {
+          "accepted_at": null,
+          "duplicate": 0,
+          "event": 346,
+          "expected": null,
+          "extra": 65535,
+          "kind": "unexpected",
+          "missing": 0,
+          "observed": [
+            [
+              255,
+              3117,
+              65535
+            ]
+          ],
+          "sequence": null,
+          "wrong_address": 0,
+          "wrong_data": 0
+        },
+        "fragments": 406,
+        "latency": 1,
+        "observed": 406,
+        "observed_bits": 6496,
+        "status": "failed",
+        "zero_masks": 0
+      }
+    },
+    "soft": {
+      "drop": {
+        "accepted": 405,
+        "differences": 1,
+        "edges": 3088,
+        "enabled_bits": 6480,
+        "first": {
+          "accepted_at": 390,
+          "duplicate": 0,
+          "event": 390,
+          "expected": [
+            255,
+            23163,
+            65535
+          ],
+          "extra": 0,
+          "kind": "missing",
+          "missing": 65535,
+          "observed": [],
+          "sequence": 5,
+          "wrong_address": 0,
+          "wrong_data": 0
+        },
+        "fragments": 404,
+        "latency": 0,
+        "observed": 404,
+        "observed_bits": 6464,
+        "status": "failed",
+        "zero_masks": 0
+      },
+      "normal": {
+        "accepted": 405,
+        "differences": 0,
+        "edges": 3088,
+        "enabled_bits": 6480,
+        "first": null,
+        "fragments": 405,
+        "latency": 0,
+        "observed": 405,
+        "observed_bits": 6480,
+        "status": "matched",
+        "zero_masks": 0
+      },
+      "repeat": {
+        "accepted": 405,
+        "differences": 1,
+        "edges": 3088,
+        "enabled_bits": 6480,
+        "first": {
+          "accepted_at": null,
+          "duplicate": 0,
+          "event": 398,
+          "expected": null,
+          "extra": 65535,
+          "kind": "unexpected",
+          "missing": 0,
+          "observed": [
+            [
+              255,
+              23163,
+              65535
+            ]
+          ],
+          "sequence": null,
+          "wrong_address": 0,
+          "wrong_data": 0
+        },
+        "fragments": 406,
+        "latency": 0,
+        "observed": 406,
+        "observed_bits": 6496,
+        "status": "failed",
+        "zero_masks": 0
+      },
+      "reset": {
+        "accepted": 405,
+        "differences": 1,
+        "edges": 3088,
+        "enabled_bits": 6480,
+        "first": {
+          "accepted_at": null,
+          "duplicate": 0,
+          "event": 338,
+          "expected": null,
+          "extra": 65535,
+          "kind": "unexpected",
+          "missing": 0,
+          "observed": [
+            [
+              255,
+              3117,
+              65535
+            ]
+          ],
+          "sequence": null,
+          "wrong_address": 0,
+          "wrong_data": 0
+        },
+        "fragments": 406,
+        "latency": 0,
+        "observed": 406,
+        "observed_bits": 6496,
+        "status": "failed",
+        "zero_masks": 0
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
