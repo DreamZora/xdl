@@ -39,3 +39,14 @@ class Import(unittest.TestCase):
                     verify(self.data)
                 runs[0]["label"] = "R"
                 runs.insert(0, a)
+
+    def test_measurements_still_expose_early_sibling_eviction(self):
+        from ..stage86reuse.__main__ import verify as windows
+        from . import PATCH
+
+        report = windows(HERE/"results", patch=PATCH)
+        self.assertFalse(report["passed"])
+        for window in report["windows"]:
+            r6c = window["systems"]["r6c"]
+            self.assertEqual(set(r6c["gains"]), {"port", "port_back", "image", "image_back"})
+            self.assertTrue(window["systems"]["n4b"]["passed"])

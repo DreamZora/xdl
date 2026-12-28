@@ -68,3 +68,32 @@
 | n4b 12 | 0.848～0.996 | 0 / 6 | 0.839～1.004 | 5 | 41.9% | check、leaf、error | 10872 / 10872 / 11032 |
 
 前两版分别在 `0a6ac526`、`cdc96f93` 固定结果。第一版六类修改的进程 CPU 比在 24 个判定中全部通过，墙钟的 24 个判定均超过同版噪声线。第二版 CPU 过线 20 项，没有过线的四项都是前一轮失败后第一次改叶。只有一项墙钟收益过线，另 23 项不确定。保留短请求的尾部信号，不得用进程 CPU 推算用户节省的等待。
+
+### [方案三](../experiments/stage86import/results/summary.json)
+
+| 工程和核 | 墙钟比 | 墙钟过线 / 不确定 | CPU 比 | CPU 过线 | 等待占比 | P95 超线 | 峰值 A / R / B |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| r6c 10 | 0.886～0.973 | 4 / 0 | 0.864～0.969 | 4 | 4.4% | 无 | 8176 / 8176 / 8240 |
+| n4b 10 | 0.872～0.896 | 6 / 0 | 0.856～0.884 | 6 | 10.8% | 无 | 10872 / 10872 / 10884 |
+| r6c 12 | 0.884～0.975 | 4 / 0 | 0.862～0.970 | 4 | 4.4% | 无 | 8176 / 8176 / 8240 |
+| n4b 12 | 0.865～0.895 | 6 / 0 | 0.850～0.884 | 6 | 8.3% | 无 | 10868 / 10868 / 10884 |
+
+第三版两窗启动时的一分钟负载为 8.03、7.07，已低于前两组，但仍有调度等待。各版只与同窗原版比较，不能用三组墙钟差推断补丁之间的收益。24 项有效修改中，墙钟和 CPU 各通过 20 项。N4b 的 12 项均通过。R6c 两次改叶和两次撤销的墙钟只减少约 2.5%～2.7%，同向但未越过预先要求的门槛。两窗均未见 P95 或峰值超线。
+
+**决定。** 保留第三版供后续试验。优先验证如何在不滞留旧特化的前提下保留尚未访问的兄弟定义，且在查环或时序失败后不丢弃可复用的部分。要同时重测实际构造、只改参数的宽图、错误后下一次编辑和全部短反馈。不先扩大到磁盘缓存或并行调度。后续的另一项独立机会是减少逐实例建模时的接线开销。
+
+## 从仓库根复核
+
+```sh
+for name in stage86reuse stage86scoped stage86import
+do
+  python3 -m "experiments.$name" --check || exit 1
+  python3 -m unittest discover -s "experiments/$name" -t . || exit 1
+done
+python3 -m experiments.stage86reuse.fanout
+python3 -m experiments.stage86scoped.check
+python3 -m experiments.stage86scoped.continuous
+python3 -m experiments.stage86import.check
+```
+
+新建三份临时源码的步骤分别见[首版](../experiments/stage86reuse/README.md)、[第二版](../experiments/stage86scoped/README.md)、[第三版](../experiments/stage86import/README.md)。调试程序只做工作量验证。计时程序绑定各自静态 SHA-256。完整原始记录可复算，任何单项停止都保留。
