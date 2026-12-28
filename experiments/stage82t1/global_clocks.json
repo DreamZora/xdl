@@ -1,0 +1,498 @@
+{
+  "excluded": [
+    "async_sr",
+    "cross",
+    "input",
+    "output",
+    "hold",
+    "recovery_removal"
+  ],
+  "layouts": {
+    "initial": {
+      "fast": {
+        "clocks": {
+          "log_clk": {
+            "edge": "negedge",
+            "frequency_in_range": false,
+            "high_ps": 500,
+            "low_ps": 500,
+            "mhz": 1000,
+            "nominal_pulse_in_range": false,
+            "period_ps": 1000,
+            "sdf": {
+              "feedback": 22,
+              "negative": 471,
+              "nominal_ps": "-6525",
+              "pairs": 471,
+              "with_skew_ps": "-7252"
+            },
+            "sinks": 31,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": null
+          },
+          "sample_clk": {
+            "edge": "posedge",
+            "frequency_in_range": false,
+            "high_ps": 500,
+            "low_ps": 500,
+            "mhz": 1000,
+            "nominal_pulse_in_range": false,
+            "period_ps": 1000,
+            "sdf": {
+              "feedback": 10,
+              "negative": 647,
+              "nominal_ps": "-7495",
+              "pairs": 647,
+              "with_skew_ps": "-8222"
+            },
+            "sinks": 72,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": {
+              "feedback": 10,
+              "negative": 647,
+              "nominal_ps": "-7398.927",
+              "pairs": 647,
+              "with_skew_ps": "-8125.927"
+            }
+          }
+        },
+        "status": "violated"
+      },
+      "seed41": {
+        "clocks": {
+          "log_clk": {
+            "edge": "negedge",
+            "frequency_in_range": true,
+            "high_ps": 12500,
+            "low_ps": 12500,
+            "mhz": 40,
+            "nominal_pulse_in_range": true,
+            "period_ps": 25000,
+            "sdf": {
+              "feedback": 22,
+              "negative": 0,
+              "nominal_ps": "17475",
+              "pairs": 471,
+              "with_skew_ps": "16748"
+            },
+            "sinks": 31,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": null
+          },
+          "sample_clk": {
+            "edge": "posedge",
+            "frequency_in_range": true,
+            "high_ps": 10000,
+            "low_ps": 10000,
+            "mhz": 50,
+            "nominal_pulse_in_range": true,
+            "period_ps": 20000,
+            "sdf": {
+              "feedback": 10,
+              "negative": 0,
+              "nominal_ps": "11505",
+              "pairs": 647,
+              "with_skew_ps": "10778"
+            },
+            "sinks": 72,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": {
+              "feedback": 10,
+              "negative": 0,
+              "nominal_ps": "11601.073",
+              "pairs": 647,
+              "with_skew_ps": "10874.073"
+            }
+          }
+        },
+        "status": "incomplete"
+      },
+      "seed42": {
+        "clocks": {
+          "log_clk": {
+            "edge": "negedge",
+            "frequency_in_range": true,
+            "high_ps": 12500,
+            "low_ps": 12500,
+            "mhz": 40,
+            "nominal_pulse_in_range": true,
+            "period_ps": 25000,
+            "sdf": {
+              "feedback": 22,
+              "negative": 0,
+              "nominal_ps": "16886",
+              "pairs": 471,
+              "with_skew_ps": "16159"
+            },
+            "sinks": 31,
+            "steps_ps": [
+              1022,
+              617,
+              308
+            ],
+            "table": null
+          },
+          "sample_clk": {
+            "edge": "posedge",
+            "frequency_in_range": true,
+            "high_ps": 10000,
+            "low_ps": 10000,
+            "mhz": 50,
+            "nominal_pulse_in_range": true,
+            "period_ps": 20000,
+            "sdf": {
+              "feedback": 10,
+              "negative": 0,
+              "nominal_ps": "11505",
+              "pairs": 647,
+              "with_skew_ps": "10778"
+            },
+            "sinks": 72,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": {
+              "feedback": 10,
+              "negative": 0,
+              "nominal_ps": "11601.073",
+              "pairs": 647,
+              "with_skew_ps": "10874.073"
+            }
+          }
+        },
+        "status": "incomplete"
+      },
+      "seed43": {
+        "clocks": {
+          "log_clk": {
+            "edge": "negedge",
+            "frequency_in_range": true,
+            "high_ps": 12500,
+            "low_ps": 12500,
+            "mhz": 40,
+            "nominal_pulse_in_range": true,
+            "period_ps": 25000,
+            "sdf": {
+              "feedback": 22,
+              "negative": 0,
+              "nominal_ps": "17475",
+              "pairs": 471,
+              "with_skew_ps": "16748"
+            },
+            "sinks": 31,
+            "steps_ps": [
+              1022,
+              617,
+              308
+            ],
+            "table": null
+          },
+          "sample_clk": {
+            "edge": "posedge",
+            "frequency_in_range": true,
+            "high_ps": 10000,
+            "low_ps": 10000,
+            "mhz": 50,
+            "nominal_pulse_in_range": true,
+            "period_ps": 20000,
+            "sdf": {
+              "feedback": 10,
+              "negative": 0,
+              "nominal_ps": "11281",
+              "pairs": 647,
+              "with_skew_ps": "10554"
+            },
+            "sinks": 72,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": {
+              "feedback": 10,
+              "negative": 0,
+              "nominal_ps": "11377.073",
+              "pairs": 647,
+              "with_skew_ps": "10650.073"
+            }
+          }
+        },
+        "status": "incomplete"
+      }
+    },
+    "modified": {
+      "fast": {
+        "clocks": {
+          "log_clk": {
+            "edge": "negedge",
+            "frequency_in_range": false,
+            "high_ps": 500,
+            "low_ps": 500,
+            "mhz": 1000,
+            "nominal_pulse_in_range": false,
+            "period_ps": 1000,
+            "sdf": {
+              "feedback": 22,
+              "negative": 495,
+              "nominal_ps": "-6988",
+              "pairs": 495,
+              "with_skew_ps": "-7715"
+            },
+            "sinks": 31,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": null
+          },
+          "sample_clk": {
+            "edge": "posedge",
+            "frequency_in_range": false,
+            "high_ps": 500,
+            "low_ps": 500,
+            "mhz": 1000,
+            "nominal_pulse_in_range": false,
+            "period_ps": 1000,
+            "sdf": {
+              "feedback": 11,
+              "negative": 648,
+              "nominal_ps": "-7285",
+              "pairs": 648,
+              "with_skew_ps": "-8012"
+            },
+            "sinks": 72,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": {
+              "feedback": 11,
+              "negative": 648,
+              "nominal_ps": "-7188.321",
+              "pairs": 648,
+              "with_skew_ps": "-7915.321"
+            }
+          }
+        },
+        "status": "violated"
+      },
+      "seed41": {
+        "clocks": {
+          "log_clk": {
+            "edge": "negedge",
+            "frequency_in_range": true,
+            "high_ps": 12500,
+            "low_ps": 12500,
+            "mhz": 40,
+            "nominal_pulse_in_range": true,
+            "period_ps": 25000,
+            "sdf": {
+              "feedback": 22,
+              "negative": 0,
+              "nominal_ps": "17012",
+              "pairs": 495,
+              "with_skew_ps": "16285"
+            },
+            "sinks": 31,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": null
+          },
+          "sample_clk": {
+            "edge": "posedge",
+            "frequency_in_range": true,
+            "high_ps": 10000,
+            "low_ps": 10000,
+            "mhz": 50,
+            "nominal_pulse_in_range": true,
+            "period_ps": 20000,
+            "sdf": {
+              "feedback": 11,
+              "negative": 0,
+              "nominal_ps": "11715",
+              "pairs": 648,
+              "with_skew_ps": "10988"
+            },
+            "sinks": 72,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": {
+              "feedback": 11,
+              "negative": 0,
+              "nominal_ps": "11811.679",
+              "pairs": 648,
+              "with_skew_ps": "11084.679"
+            }
+          }
+        },
+        "status": "incomplete"
+      },
+      "seed42": {
+        "clocks": {
+          "log_clk": {
+            "edge": "negedge",
+            "frequency_in_range": true,
+            "high_ps": 12500,
+            "low_ps": 12500,
+            "mhz": 40,
+            "nominal_pulse_in_range": true,
+            "period_ps": 25000,
+            "sdf": {
+              "feedback": 22,
+              "negative": 0,
+              "nominal_ps": "17293",
+              "pairs": 495,
+              "with_skew_ps": "16566"
+            },
+            "sinks": 31,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": null
+          },
+          "sample_clk": {
+            "edge": "posedge",
+            "frequency_in_range": true,
+            "high_ps": 10000,
+            "low_ps": 10000,
+            "mhz": 50,
+            "nominal_pulse_in_range": true,
+            "period_ps": 20000,
+            "sdf": {
+              "feedback": 11,
+              "negative": 0,
+              "nominal_ps": "11981",
+              "pairs": 648,
+              "with_skew_ps": "11254"
+            },
+            "sinks": 72,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": {
+              "feedback": 11,
+              "negative": 0,
+              "nominal_ps": "12077.679",
+              "pairs": 648,
+              "with_skew_ps": "11350.679"
+            }
+          }
+        },
+        "status": "incomplete"
+      },
+      "seed43": {
+        "clocks": {
+          "log_clk": {
+            "edge": "negedge",
+            "frequency_in_range": true,
+            "high_ps": 12500,
+            "low_ps": 12500,
+            "mhz": 40,
+            "nominal_pulse_in_range": true,
+            "period_ps": 25000,
+            "sdf": {
+              "feedback": 22,
+              "negative": 0,
+              "nominal_ps": "17419",
+              "pairs": 495,
+              "with_skew_ps": "16692"
+            },
+            "sinks": 31,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": null
+          },
+          "sample_clk": {
+            "edge": "posedge",
+            "frequency_in_range": true,
+            "high_ps": 10000,
+            "low_ps": 10000,
+            "mhz": 50,
+            "nominal_pulse_in_range": true,
+            "period_ps": 20000,
+            "sdf": {
+              "feedback": 11,
+              "negative": 0,
+              "nominal_ps": "12037",
+              "pairs": 648,
+              "with_skew_ps": "11310"
+            },
+            "sinks": 72,
+            "steps_ps": [
+              700,
+              617,
+              308
+            ],
+            "table": {
+              "feedback": 11,
+              "negative": 0,
+              "nominal_ps": "12133.679",
+              "pairs": 648,
+              "with_skew_ps": "11406.679"
+            }
+          }
+        },
+        "status": "incomplete"
+      }
+    }
+  },
+  "reference": {
+    "sha256": "4f79ef6843e84939a632790807752c64b3121b3942d1bfc6cc8ba2735462ed14",
+    "url": "https://www.latticesemi.com/api/document/download?id=49312"
+  },
+  "spec": {
+    "commercial_c": 85,
+    "document": "FPGA-DS-02029-4.3",
+    "io": {
+      "bank_skew_ps": 696,
+      "load_pf": 0,
+      "pio_register": {
+        "co_ps": 5000,
+        "hold_ps": 1920,
+        "setup_ps": -230
+      },
+      "pll": false,
+      "vccio_mv": 2500
+    },
+    "max_mhz": 275,
+    "max_skew_ps": 727,
+    "min_pulse_ps": 880,
+    "page": 34,
+    "part": "iCE40HX1K",
+    "table": "4.26",
+    "vcc_mv": 1140
+  }
+}
