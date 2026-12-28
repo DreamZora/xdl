@@ -1,0 +1,19 @@
+{
+  "format": "xdl-extensions-v1",
+  "packages": {
+    "lab.status": {
+      "dependencies": [],
+      "files": {
+        "HeldBit.xdl": "6a7d97c51d56a2710c21a032cee9591da60b05bc12bad8b075a37337337d3a8a",
+        "StatusCell.v": "276c0c04eab850d89b6107a8a4856cad1d3312a36dcb3e7f1dbc29068b1f81e5",
+        "package.toml": "a491699d086c7c37b31bf679cf8a531047b98ab839a171ea09da72678c1fbc22",
+        "storage.xdl": "61c7332aba1f4dc368f35c255172ecb2d851b133abab66d5b2c50afca5d8d093"
+      },
+      "path": "status",
+      "version": "1.0.0"
+    }
+  },
+  "roots": {
+    "lab.status": "lab.status"
+  }
+}

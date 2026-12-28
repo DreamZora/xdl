@@ -1,0 +1,5 @@
+module Fold(in data: uint[4], out parity: bit) {
+    let lo = bit_at(data, 0) ^ bit_at(data, 1)
+    let hi = bit_at(data, 2) ^ bit_at(data, 3)
+    drive parity = lo ^ hi
+}

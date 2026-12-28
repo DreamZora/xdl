@@ -1,0 +1,29 @@
+import demo.parity as Rules
+import lab.status.storage as Flags
+
+module FrameCheck(
+    in clk: clock, in rst: bit,
+    in valid: bit, in ready: bit, in last: bit,
+    in data: uint[4], in parity: bit,
+    out done: bit, out bad: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg rolling: bit = 0
+        reg completed: bit = 0
+
+        let transfer = valid & ready
+        let final_word = transfer & last
+        inst nibble = Fold(data = data)
+        let total = rolling ^ nibble.parity
+        inst check = Rules.Rule(total = total, sent = parity)
+        inst verdict = Flags.HeldBit(
+            clk = clk, rst = rst, update = final_word, value = check.mismatch
+        )
+
+        next rolling = transfer ? (last ? 0 : total) : rolling
+        next completed = final_word
+
+        drive done = completed
+        drive bad = verdict.q
+    }
+}

@@ -1,0 +1,9 @@
+module HeldBit(
+    in clk: clock, in rst: bit, in update: bit, in value: bit, out q: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg result: bit = 0
+        next result = update ? value : result
+        drive q = result
+    }
+}

@@ -1,0 +1,25 @@
+schema = 1
+name = "lab.status"
+version = "1.0.0"
+
+[files]
+index = "storage.xdl"
+behavior = "HeldBit.xdl"
+model = "StatusCell.v"
+
+[libraries]
+storage = "index"
+
+[bindings.flag]
+logical = "lab.status.storage.HeldBit"
+device = "bench"
+cell = "StatusCell"
+model = "model"
+parameters = {}
+inputs = { clk = 1, rst = 1, update = 1, value = 1 }
+outputs = { q = 1 }
+latency = 1
+state_bits = 1
+behavior = { kind = "register", clock = "clk", data = "value", enable = "update", output = "q", edge = "rising", reset = "rst", polarity = "high", reset_value = 0, priority = "reset" }
+input_pins = { CK = "clk", CLR = "rst", SAVE = "update", D = "value" }
+output_pins = { Q = "q" }
