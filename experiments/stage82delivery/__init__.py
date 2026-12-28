@@ -46,8 +46,13 @@ def table(row):
 def decide(groups):
     require(0 < len(groups) <= LIMIT, "missing or extra group")
     history = []
+    seen = set()
     for pair in groups:
         require(len(pair) == 2, "incomplete pair")
+        for w in pair:
+            stamp = json.dumps(w["preflight"], sort_keys=True)
+            require(stamp not in seen, "duplicate preflight")
+            seen.add(stamp)
         windows = [table(w) for w in pair]
         history.append(windows)
         if any(w["excluded"] for w in windows):

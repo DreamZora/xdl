@@ -1,0 +1,438 @@
+{
+  "binaries": [
+    "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+    "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a"
+  ],
+  "cases": {
+    "n4b": {
+      "artifacts": {
+        "map": {
+          "bytes": 2572398,
+          "sha256": "2d60e0a875a39617728d7ae3cb59bd6d824366ffac97218eb5cf4983f0fb4fae"
+        },
+        "sv": {
+          "bytes": 216240,
+          "sha256": "153f7982b13eed8680abbe37e411e400f7b0bb14407a0fb33c2b5baa51766cfa"
+        },
+        "v": {
+          "bytes": 256387,
+          "sha256": "330ad781cb3616669a1d8d06768ccb3dee92708e9dc44afaeeaa5454398e97c6"
+        }
+      },
+      "controls": {
+        "file": "2cc8c88d5db4fa2753e9bf40319879c3f85ecd0453c0defdfd34dcbc605b7021",
+        "space": "46497653d967714064040a7edfbfb430d8fc46c53e515bb46b0e0bd2e5be3c69",
+        "stale": "4f383274cbb43de4a772a14f223e6898ee80963652348792fb177cd97ddf2a42"
+      },
+      "inputs": {
+        "events": false,
+        "images": {
+          "CODE": [
+            "code.hex",
+            "8cdd3d545a09828026cc748d3fa1b4b8466e4a7dbdd18381564556602f5638db"
+          ],
+          "DATA": [
+            "data.hex",
+            "87f0e296d2f103990edd5d86719e542b1f9897c37746b16ce525e4b787fded79"
+          ]
+        },
+        "params": {},
+        "sources": [
+          [
+            "ConvDmaSoc.xdl",
+            "902fb4a00f7f48426870723e0bf6cd0128038509dd085f2d3549e5e86f91beff"
+          ],
+          [
+            "Accumulate.xdl",
+            "a37daef732958b2b438dca28215bab39ec839bff56c359ca150c888e51e50a6b"
+          ],
+          [
+            "Alu32.xdl",
+            "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d"
+          ],
+          [
+            "ApbUart.xdl",
+            "0300d767239f33a49d504c607cf97acc5683efcb5fab9aa21a91c42027984b54"
+          ],
+          [
+            "Array4.xdl",
+            "b90282fbb56a0ec33c2250ed5216a2fe361ac2c86426d27620f68dd7cf4d0706"
+          ],
+          [
+            "AxiApb.xdl",
+            "205178205a0a2febda272231f46414ddba9b94ee846093e825f82b70af71eede"
+          ],
+          [
+            "AxiBridge.xdl",
+            "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3"
+          ],
+          [
+            "AxiInbox.xdl",
+            "38ca6f7f82cfd342956b28de6c149b0cfeffd761521e2241b2ac52de9102edd8"
+          ],
+          [
+            "BootRom.xdl",
+            "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55"
+          ],
+          [
+            "Controller4.xdl",
+            "7fa3c590e27ce7fd4210508cdc9dc5079ca3b5ae47988e1141aa5bb39a91584d"
+          ],
+          [
+            "ConvControl.xdl",
+            "ba3f9898100389186b7b196d7bd2c51b2efa1ec4361da844092d1356f08b4a47"
+          ],
+          [
+            "ConvDma.xdl",
+            "86078b81f5df7c4874d4dbd3f9f59ee20aa1deb9ede5fe4ebce4a962360ceaf4"
+          ],
+          [
+            "ConvEngine.xdl",
+            "98cb91394f72b76434732ad951ec6c08eb2b4073649a343b82b274b1fbf877e7"
+          ],
+          [
+            "Decode32.xdl",
+            "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28"
+          ],
+          [
+            "DmaPlan.xdl",
+            "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa"
+          ],
+          [
+            "Fifo2.xdl",
+            "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c"
+          ],
+          [
+            "Imm32.xdl",
+            "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796"
+          ],
+          [
+            "Input4.xdl",
+            "cf3ea256667be2de7759109f00f11ebeed2548d97f1a6811e661ce5be9cc86d4"
+          ],
+          [
+            "IrqCore32.xdl",
+            "12a53d9cb2bf73c0c98439f800ef38010c261a18e3677bfba191267a23445f06"
+          ],
+          [
+            "IrqCsr.xdl",
+            "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4"
+          ],
+          [
+            "Lane32.xdl",
+            "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9"
+          ],
+          [
+            "Mul8.xdl",
+            "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091"
+          ],
+          [
+            "Pe.xdl",
+            "91cbd2ddbf028394098883cfc79f2a4d49ff34a89749fc6a2379f3f7185ffb5d"
+          ],
+          [
+            "Quant.xdl",
+            "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf"
+          ],
+          [
+            "ReConv.xdl",
+            "f12a419e8b3e255a8ac19bb77271b7a5fb75152b8aa4d140faf03e1b239116ca"
+          ],
+          [
+            "RegFile.xdl",
+            "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+          ],
+          [
+            "Result4.xdl",
+            "42ee9f1c49f63796f1a370091074fe3ae609493d5b693e06b4683f994e1e330a"
+          ],
+          [
+            "SharedRam.xdl",
+            "01a50a1297a167f580deea94eb3827f818bc1795900af5b5ec1e1ff8d28ec8dd"
+          ],
+          [
+            "TileQueue.xdl",
+            "bb4061becf5e3cd2b47f6583994ee943a0f27c88da825c5048679847088f2bca"
+          ],
+          [
+            "TinyTpu.xdl",
+            "bb7ccbd0213d0b40c83f275da4df9b4c56f513ac124dfcc7a1d6114e1d8ad782"
+          ],
+          [
+            "UartTx.xdl",
+            "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d"
+          ],
+          [
+            "Writeback.xdl",
+            "ab1a91dd47b3262ddd5aaff68a0e4376643d32a403332176fe4dfb60ad150124"
+          ]
+        ]
+      },
+      "reply": "c1a99cbf4625c48e33b1c917b84f64236d51eabad6663e668233d84085ab93a9"
+    },
+    "r6c": {
+      "artifacts": {
+        "gates": {
+          "bytes": 14354216,
+          "sha256": "1ea4bce3250d949a1a8289b6c6d0a730cf2f4076b90f8ad1d83e8519f85c6297"
+        },
+        "netmap": {
+          "bytes": 31121781,
+          "sha256": "f2779f5f48c84b8f3685b3bf57ae33929c88aae4b380310a00d413a6d7bec925"
+        },
+        "rtlil": {
+          "bytes": 589048,
+          "sha256": "d09cc973819e19312d42c43cadec6710f57105e6c3470dd994dd29301723f4dd"
+        },
+        "sv": {
+          "bytes": 113939,
+          "sha256": "c1d4211f6940c4be94411aafcf8f7a6b0c243c77523ee2bb43e2bf1c8cfe395e"
+        },
+        "v": {
+          "bytes": 135193,
+          "sha256": "c4675dbe4267d5b4fac4fa4a8a2f9f497e59a705513d55d04f3ac2056136c9c9"
+        }
+      },
+      "controls": {
+        "file": "1c07630fa5d46a3fe1b04fff79ea13cd1ec7f19d49fcad32f1bbe3daafa7f5c9",
+        "space": "a01462839dac0bb5b4ddb890d8aa35239a3e6a7e5a0d9acca2978f02cd8b7efa",
+        "stale": "cc52d21f1c0f64292035ba75330e78b5ea16411ce316978c9acbbc8c5b93b505"
+      },
+      "inputs": {
+        "events": false,
+        "images": {
+          "CODE": [
+            "code.hex",
+            "9d3deb66979e8f9ad15b67404606a96721cd8f5dfdcad088faa7121e6edd31ef"
+          ],
+          "DATA": [
+            "data.hex",
+            "83b3b0dcaa7ffa94da8d4cc1707427cc017d9919da2efbee4717d4a0ee26ac46"
+          ]
+        },
+        "params": {},
+        "sources": [
+          [
+            "DmaSoc.xdl",
+            "5b93a8c3451ae4aafca76b471ec0b569f00702a5654da02ae2c454daee1ae89a"
+          ],
+          [
+            "Alu32.xdl",
+            "b8de98f9c24c54fce6edb4afaf4efe389e2a195c889b0898b7d4b17e70ae279d"
+          ],
+          [
+            "AxiBridge.xdl",
+            "00179bafbe50a3e8b4cf840beb11c926d410a0514d3686d394e7429c689e12e3"
+          ],
+          [
+            "BootRom.xdl",
+            "855774e74e864fe0d8cef253cc031d7f7b8df697e9828d5022d89326c76f1b55"
+          ],
+          [
+            "Decode32.xdl",
+            "8c4fb9309a55d7f8c97aae2f9cbd547060a7fa64d06314e909cbc226830aec28"
+          ],
+          [
+            "DmaControl.xdl",
+            "9da24cde9e8b460954264f638080efdc035f6b752185a5c5256b31c0589c1d4d"
+          ],
+          [
+            "DmaCopy.xdl",
+            "230c8b8e5eaa8ebcd478b6fc6cdb37c6bccc09f1b165182e02837843d38382d2"
+          ],
+          [
+            "DmaPlan.xdl",
+            "d4003650b9e223887fe863daace59497ad829ca89c0a07202e5a47651e621eaa"
+          ],
+          [
+            "Imm32.xdl",
+            "2364b744454c416ea1eb4a8be7988cc7a2d6a777d9e632dc264c4b7e9fcea796"
+          ],
+          [
+            "IrqCsr.xdl",
+            "2ab4c1491bdc982eb975ebdc4973f643a4ec59df70d006271abd1d4db62825c4"
+          ],
+          [
+            "Lane32.xdl",
+            "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9"
+          ],
+          [
+            "PipeCore32.xdl",
+            "88b3b89db32fa789cd65341a262a6131bd07287f8abab8b6884b243519ac3240"
+          ],
+          [
+            "RegFile.xdl",
+            "8b2abf2ea42c9acb22c29336b662f6771b1ae4166909ddebf1165c8250101919"
+          ],
+          [
+            "SharedRam.xdl",
+            "68d4b901abda0398bcb6fa7627971b1ead5a9782801800e2e07483fcf96aec8d"
+          ]
+        ]
+      },
+      "reply": "a2bcd1f20c435ab02e580412b1b2424463f7a6e5981002cc95e13049aae21e0f"
+    }
+  },
+  "rss_kib": {
+    "n4b": [
+      {
+        "order": "ABR",
+        "values": {
+          "A": {
+            "map": 29732,
+            "sv": 7972,
+            "v": 8228,
+            "verify": 41652
+          },
+          "B": {
+            "map": 29748,
+            "sv": 7988,
+            "v": 8244,
+            "verify": 41688
+          },
+          "R": {
+            "map": 29732,
+            "sv": 7972,
+            "v": 8228,
+            "verify": 41496
+          }
+        }
+      },
+      {
+        "order": "BRA",
+        "values": {
+          "A": {
+            "map": 28964,
+            "sv": 8228,
+            "v": 7972,
+            "verify": 41772
+          },
+          "B": {
+            "map": 30004,
+            "sv": 8244,
+            "v": 7988,
+            "verify": 41128
+          },
+          "R": {
+            "map": 29732,
+            "sv": 8228,
+            "v": 8228,
+            "verify": 41516
+          }
+        }
+      },
+      {
+        "order": "RAB",
+        "values": {
+          "A": {
+            "map": 29476,
+            "sv": 8228,
+            "v": 7716,
+            "verify": 41580
+          },
+          "B": {
+            "map": 29492,
+            "sv": 7792,
+            "v": 8244,
+            "verify": 41392
+          },
+          "R": {
+            "map": 29732,
+            "sv": 7972,
+            "v": 7972,
+            "verify": 41324
+          }
+        }
+      }
+    ],
+    "r6c": [
+      {
+        "order": "ABR",
+        "values": {
+          "A": {
+            "gates": 33828,
+            "netmap": 282668,
+            "rtlil": 7204,
+            "sv": 6436,
+            "v": 6180,
+            "verify": 428852
+          },
+          "B": {
+            "gates": 34164,
+            "netmap": 282768,
+            "rtlil": 7476,
+            "sv": 5940,
+            "v": 5940,
+            "verify": 428172
+          },
+          "R": {
+            "gates": 33864,
+            "netmap": 282844,
+            "rtlil": 7460,
+            "sv": 5924,
+            "v": 6180,
+            "verify": 428360
+          }
+        }
+      },
+      {
+        "order": "BRA",
+        "values": {
+          "A": {
+            "gates": 34340,
+            "netmap": 282500,
+            "rtlil": 7460,
+            "sv": 5924,
+            "v": 6436,
+            "verify": 428940
+          },
+          "B": {
+            "gates": 34100,
+            "netmap": 282148,
+            "rtlil": 7476,
+            "sv": 6452,
+            "v": 6452,
+            "verify": 429864
+          },
+          "R": {
+            "gates": 33828,
+            "netmap": 282880,
+            "rtlil": 6948,
+            "sv": 6436,
+            "v": 6436,
+            "verify": 430092
+          }
+        }
+      },
+      {
+        "order": "RAB",
+        "values": {
+          "A": {
+            "gates": 34340,
+            "netmap": 283148,
+            "rtlil": 7236,
+            "sv": 6436,
+            "v": 6180,
+            "verify": 429552
+          },
+          "B": {
+            "gates": 33588,
+            "netmap": 282896,
+            "rtlil": 7476,
+            "sv": 6452,
+            "v": 6452,
+            "verify": 429252
+          },
+          "R": {
+            "gates": 34084,
+            "netmap": 282452,
+            "rtlil": 7460,
+            "sv": 5924,
+            "v": 6436,
+            "verify": 429972
+          }
+        }
+      }
+    ]
+  }
+}
