@@ -2,7 +2,11 @@
 
 ## 第 52 阶段的优先级和验收
 
-从 `11fcf93` 开始。按[原生抽象提案](language-feedback.md#f35-原生数据身份与组合复用)推进，独立器件工作可并行。先记录显式基线，冻结候选后才打开保留任务，分别核对最小输入、两个不同用途、保留工程和独立 AI 修改。未达要求时保持实验开关。
+**[52 已完成](stage-52.md)。** [原生抽象](syntax.md#rust-具名数据与参数化结构)自 `fe62677` 默认启用。已完成[逐项工程对照](stage-52public.md)、[独立保留工程](stage-52hold.md)、[独立 AI 修改](stage-52ai.md)与[旧源码复核](stage-52compat.md)。旧标准库保持可重放，新增[静态计数树绑定](../stdlib/native/README.md)。
+
+器件验证将[块 RAM](stage-52ram.md)和[引脚冷启动](stage-52cold.md)放在 HX1K 上，既有 ECP5 整机继续验证实际可执行的子集。按[目标映射](stage-52mapping.md)和[覆盖检查](stage-52coverage.md)分别判断模型、行为及端点。UP5K 允许增加两拍时可用[三拍逻辑全积](stage-52pipe.md)。要求一拍且达到 50 MHz 的场合仍需另外选结构和目标。更换 DSP 时序模型后再验原先漏掉的 16 个端点。
+
+以下保留原始顺序。从 `11fcf93` 开始。按[原生抽象提案](language-feedback.md#f35-原生数据身份与组合复用)推进，独立器件工作可并行。先记录显式基线，冻结候选后才打开保留任务，分别核对最小输入、两个不同用途、保留工程和独立 AI 修改。未达要求时保持实验开关。
 
 | 优先级 | 交付 | 可验证的边界 |
 | --- | --- | --- |
@@ -32,7 +36,7 @@
 
 **[独立真人评审](stage-round4.md)暂不考虑。** 暂无独立参与者，不排期、不作为阶段或发布的阻塞项。原记录保留为未测，继续核验可读性和独立 AI 修改，不据此推断真人效率。
 
-[九类电路](circuit-validation.md)与[反馈清单](language-feedback.md)跟踪 F01～F34。经过[第一轮](stage-round1.md)、[第二轮](stage-round2.md)、[未见任务迁移](stage-round3.md)及[独立 AI 修改](stage-round4.md)，保留默认语法和试用库状态。领域策略放在工程，跨领域组件按[标准库计划](stdlib-plan.md)验证。[局部类型](stage-43.md)经追加验证后采纳，弹性级仍按库合同评估。新增的[五组公开工程](circuit-validation.md#五组补充工程)补充定位和复用反例。
+[九类电路](circuit-validation.md)与[反馈清单](language-feedback.md)跟踪 F01～F36。经过[第一轮](stage-round1.md)、[第二轮](stage-round2.md)、[未见任务迁移](stage-round3.md)及[独立 AI 修改](stage-round4.md)，保留默认语法和试用库状态。领域策略放在工程，跨领域组件按[标准库计划](stdlib-plan.md)验证。[局部类型](stage-43.md)经追加验证后采纳，弹性级仍按库合同评估。新增的[五组公开工程](circuit-validation.md#五组补充工程)补充定位和复用反例。
 
 [第五阶段](stage-5.md#第五阶段结果)、[6a 单模块短测](stage-6a.md#实测结果)、[6b 事件和复位](stage-6b.md#实测结果)与 [6c 主钟声明](stage-6c.md#实测结果)已验收。[7a 层次与增量编译](stage-7a.md#验收结果)、[7b 约束随实例绑定](stage-7b.md#验收结果)和 [7c 带队列的 UART TX](stage-7c.md#验收结果)已完成。[7d.1 性能剖析](stage-7d1.md)和 R0、N0 参考环境已完成。[7d.2 前置验收](pre-7d2.md)已通过双向接线、组合环、仲裁、R1 和 N1a。[7d.2a 交互与传输](stage-7d2a.md)、[7d.2b 采样与分配](stage-7d2b.md)、[7d.2c 定宽运算](stage-7d2c.md)、[7d.2d 执行计划](stage-7d2d.md)、[7d.2e 常驻编辑与重放](stage-7d2e.md)、[7d.2f 综合取舍](stage-7d2f.md)、[7d.3 Rust 进程内 LLVM ORC](stage-7d3.md)和 [7d.4 引擎选择与回归](stage-7d4.md)已验收。[R2 多周期核](stage-r2.md)已完成六种指令与双程序核对。
 
