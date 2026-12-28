@@ -24,8 +24,6 @@ COMMANDS = {
     "verify": "check assertions or equivalence with Yosys SAT",
     "mapping": "select an explicit synthesis target and check mapped resources",
     "coverage": "verify model and timing coverage against a target contract",
-    "iceio": "replay a trusted iCE40 netlist with an explicit Icarus dialect",
-    "iceproduct": "place and check a registered UP5K multiplier against the selected timing table",
     "clockpaths": "check selected mapped clock crossings with OpenSTA",
     "process": "rerun a trusted local tool record",
 }
@@ -36,9 +34,12 @@ def main():
         prog="python3 -m xdl_tools", description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="\n".join(f"  {k:12}{v}" for k, v in COMMANDS.items()))
-    parser.add_argument("tool", metavar="TOOL", choices=COMMANDS)
+    parser.add_argument("tool", metavar="TOOL")
     tool = parser.parse_args(sys.argv[1:2]).tool
     del sys.argv[1]
+    if tool not in COMMANDS:
+        from .legacy import invoke
+        return invoke(tool, parser)
     runpy.run_module(f"xdl_tools.{tool}", run_name="__main__", alter_sys=True)
 
 
