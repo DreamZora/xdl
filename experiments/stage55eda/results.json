@@ -1,0 +1,520 @@
+{
+  "cases": {
+    "crossed": {
+      "bindings": {
+        "Braid.weave": "loom.local.weave"
+      },
+      "compared": [
+        "python-v",
+        "native-v",
+        "native-sv"
+      ],
+      "device": "loom4",
+      "logical": {
+        "first": [],
+        "mismatches": 0,
+        "samples": 512
+      },
+      "models": {
+        "LaneSwitch.v": "db20d38f03319f2095d56b2a7e65cfd6f4fd5f8e99e9ccb200df2b549011c715"
+      },
+      "packages": {
+        "loom.local": {
+          "Interleave.xdl": "92e432041c27ea93de72e0a3cc9d43c6fd58c22dbe7fbe2eff1ec629ecbe183f",
+          "LaneSwitch.v": "db20d38f03319f2095d56b2a7e65cfd6f4fd5f8e99e9ccb200df2b549011c715",
+          "Wires.xdl": "c33482ab778b5689d078c67eed8e0232d289f2ceeb0d690276cd44c3fe198035",
+          "package.toml": "88800f272d529d92328a463576ccc6eca33623f57280a4d5f6017949e1bf305b"
+        }
+      },
+      "physical": {
+        "netlist": {
+          "first": [
+            {
+              "a": 1,
+              "actual": 2,
+              "b": 0,
+              "expected": 1,
+              "swap": 0
+            }
+          ],
+          "mismatches": 480,
+          "samples": 512
+        },
+        "pins": {
+          "cell": "LaneSwitch",
+          "gates": {
+            "$_MUX_": 8
+          },
+          "pin_bits": 17
+        },
+        "rtl": {
+          "first": [
+            {
+              "a": 1,
+              "actual": 2,
+              "b": 0,
+              "expected": 1,
+              "swap": 0
+            }
+          ],
+          "mismatches": 480,
+          "samples": 512
+        }
+      },
+      "simulation": {
+        "checked": 512,
+        "engine": "interpreter",
+        "samples": 512,
+        "status": "ok"
+      },
+      "top": "Braid",
+      "top_sha256": "3e9d8e4c1cbd442125ef07e063067010a7b2f9125a3f9bdbb38c478334178e2b"
+    },
+    "direct": {
+      "bindings": {
+        "Bank.choose": "ice40.register.gate",
+        "Bank.left.stage": "ice40.register.reg",
+        "Bank.right.stage": "ice40.register.reg"
+      },
+      "compared": [
+        "python-v",
+        "native-v",
+        "native-sv"
+      ],
+      "device": "ice40",
+      "logical": {
+        "l": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "r": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "models": {
+        "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+      },
+      "packages": {
+        "ice40.register": {
+          "package.toml": "8ac49a22b8ff17252481a3ea95a2cff048eb309fb83e6b8455254fef003cfb18"
+        },
+        "local.cells": {
+          "Gate.xdl": "85842128453284c0ba25a73eea7ca08df941ca47966c0f1e7845bfc4ed969650",
+          "LabGate.v": "ee94b1614a46916e0ff92db7333cb7384a6c7fa83bf55c49f2ad516fdaca821e",
+          "LabReg.v": "1c6af5cfd602168191258784e2e4262e638f83c0cbfa59254e8806f3d5f31ca8",
+          "Lane.xdl": "80abd4f1bf7eb56ad2f346734a67f0d525a51706bbe8f8e9cdc99f6f6a578f7b",
+          "Logic.xdl": "f381eadb102cce5170f1e0ecf9275d936f39b4c307bf02c3dbb9598851cccc7a",
+          "Multiply.xdl": "c1374870655718f4988791d059a70569b48acdfc11a9166819f7ec1184617597",
+          "SampleReg.xdl": "b44605f806283731c90648faa52f87a4b9f12b3fcfeb0c3f368b52a6bb088259",
+          "package.toml": "c2a8d3589307a69719195ae077f025138a0107448ea9a0bf1b2a7cb1a54a89b0"
+        }
+      },
+      "physical": {
+        "netlist": {
+          "l": {
+            "matched": 14,
+            "mismatches": [
+              12,
+              13
+            ]
+          },
+          "r": {
+            "matched": 14,
+            "mismatches": [
+              12,
+              13
+            ]
+          }
+        },
+        "pins": {
+          "SB_CARRY": 10,
+          "SB_DFFESR": 2,
+          "SB_LUT4": 219
+        },
+        "rtl": {
+          "l": {
+            "matched": 14,
+            "mismatches": [
+              12,
+              13
+            ]
+          },
+          "r": {
+            "matched": 14,
+            "mismatches": [
+              12,
+              13
+            ]
+          }
+        }
+      },
+      "simulation": {
+        "checked": 48,
+        "engine": "interpreter",
+        "samples": 48,
+        "status": "ok"
+      },
+      "top": "Bank",
+      "top_sha256": "00e7366e71db8db8d85db44c180b7d534a5328511e73aa6a788aeab05a7c4bcb"
+    },
+    "double": {
+      "bindings": {
+        "StatusMux.pick": "xilinx.xc7.mux"
+      },
+      "compared": [
+        "python-v",
+        "native-v",
+        "native-sv"
+      ],
+      "device": "xc7",
+      "logical": {
+        "mismatches": 0,
+        "samples": 64
+      },
+      "models": {
+        "cells_sim.v": "10f8afc61bf708949ebf238294327dce95eaa68919bb0ab5938d40f24e39d15e"
+      },
+      "packages": {
+        "xilinx.xc7": {
+          "Logic.xdl": "000e84094a627aa625f8a79257c2a48c669919436032e9344ed053f560f3d68c",
+          "Mux4.xdl": "5699e37656ea725b1d5a54bb0506242328f900ee6907a2442739b9efcebb719a",
+          "package.toml": "0b95f9067b0a90f4bb94b7c6abf21607371247102dad7180419579b179e90544"
+        }
+      },
+      "physical": {
+        "netlist": {
+          "mismatches": 0,
+          "samples": 64
+        },
+        "pins": {
+          "cell": "LUT6",
+          "init": "1111111100000000111100001111000011001100110011001010101010101010",
+          "misplaced": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "pins": [
+            "flags[0]",
+            "flags[2]",
+            "flags[1]",
+            "flags[3]",
+            "index[1]",
+            "index[0]"
+          ]
+        },
+        "rtl": {
+          "mismatches": 0,
+          "samples": 64
+        }
+      },
+      "simulation": {
+        "checked": 64,
+        "engine": "interpreter",
+        "samples": 64,
+        "status": "ok"
+      },
+      "top": "StatusMux",
+      "top_sha256": "820f917afb772034d1b8d694997cbbd7bafffb3fb1edcfd523cff4cce03aa2fd"
+    },
+    "ice": {
+      "bindings": {
+        "Bank.choose": "ice40.register.gate",
+        "Bank.left.stage": "ice40.register.reg",
+        "Bank.right.stage": "ice40.register.reg"
+      },
+      "compared": [
+        "python-v",
+        "native-v",
+        "native-sv"
+      ],
+      "device": "ice40",
+      "logical": {
+        "l": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "r": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "models": {
+        "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+      },
+      "packages": {
+        "ice40.register": {
+          "package.toml": "72153d03c812f98872de98e7b321f82aa8cbbeb4f59a9d59044f5483af89b8ac"
+        },
+        "local.cells": {
+          "Gate.xdl": "85842128453284c0ba25a73eea7ca08df941ca47966c0f1e7845bfc4ed969650",
+          "LabGate.v": "ee94b1614a46916e0ff92db7333cb7384a6c7fa83bf55c49f2ad516fdaca821e",
+          "LabReg.v": "1c6af5cfd602168191258784e2e4262e638f83c0cbfa59254e8806f3d5f31ca8",
+          "Lane.xdl": "80abd4f1bf7eb56ad2f346734a67f0d525a51706bbe8f8e9cdc99f6f6a578f7b",
+          "Logic.xdl": "f381eadb102cce5170f1e0ecf9275d936f39b4c307bf02c3dbb9598851cccc7a",
+          "Multiply.xdl": "c1374870655718f4988791d059a70569b48acdfc11a9166819f7ec1184617597",
+          "SampleReg.xdl": "b44605f806283731c90648faa52f87a4b9f12b3fcfeb0c3f368b52a6bb088259",
+          "package.toml": "c2a8d3589307a69719195ae077f025138a0107448ea9a0bf1b2a7cb1a54a89b0"
+        }
+      },
+      "physical": {
+        "netlist": {
+          "l": {
+            "matched": 16,
+            "mismatches": []
+          },
+          "r": {
+            "matched": 16,
+            "mismatches": []
+          }
+        },
+        "pins": {
+          "SB_CARRY": 10,
+          "SB_DFFESR": 2,
+          "SB_LUT4": 221
+        },
+        "rtl": {
+          "l": {
+            "matched": 16,
+            "mismatches": []
+          },
+          "r": {
+            "matched": 16,
+            "mismatches": []
+          }
+        }
+      },
+      "simulation": {
+        "checked": 48,
+        "engine": "interpreter",
+        "samples": 48,
+        "status": "ok"
+      },
+      "top": "Bank",
+      "top_sha256": "00e7366e71db8db8d85db44c180b7d534a5328511e73aa6a788aeab05a7c4bcb"
+    },
+    "local": {
+      "bindings": {
+        "Bank.choose": "local.cells.gate",
+        "Bank.left.stage": "local.cells.reg",
+        "Bank.right.stage": "local.cells.reg"
+      },
+      "compared": [
+        "python-v",
+        "native-v",
+        "native-sv"
+      ],
+      "device": "lab",
+      "logical": {
+        "l": {
+          "matched": 16,
+          "mismatches": []
+        },
+        "r": {
+          "matched": 16,
+          "mismatches": []
+        }
+      },
+      "models": {
+        "LabGate.v": "ee94b1614a46916e0ff92db7333cb7384a6c7fa83bf55c49f2ad516fdaca821e",
+        "LabReg.v": "1c6af5cfd602168191258784e2e4262e638f83c0cbfa59254e8806f3d5f31ca8"
+      },
+      "packages": {
+        "ice40.register": {
+          "package.toml": "72153d03c812f98872de98e7b321f82aa8cbbeb4f59a9d59044f5483af89b8ac"
+        },
+        "local.cells": {
+          "Gate.xdl": "85842128453284c0ba25a73eea7ca08df941ca47966c0f1e7845bfc4ed969650",
+          "LabGate.v": "ee94b1614a46916e0ff92db7333cb7384a6c7fa83bf55c49f2ad516fdaca821e",
+          "LabReg.v": "1c6af5cfd602168191258784e2e4262e638f83c0cbfa59254e8806f3d5f31ca8",
+          "Lane.xdl": "80abd4f1bf7eb56ad2f346734a67f0d525a51706bbe8f8e9cdc99f6f6a578f7b",
+          "Logic.xdl": "f381eadb102cce5170f1e0ecf9275d936f39b4c307bf02c3dbb9598851cccc7a",
+          "Multiply.xdl": "c1374870655718f4988791d059a70569b48acdfc11a9166819f7ec1184617597",
+          "SampleReg.xdl": "b44605f806283731c90648faa52f87a4b9f12b3fcfeb0c3f368b52a6bb088259",
+          "package.toml": "c2a8d3589307a69719195ae077f025138a0107448ea9a0bf1b2a7cb1a54a89b0"
+        }
+      },
+      "physical": {
+        "netlist": {
+          "l": {
+            "matched": 16,
+            "mismatches": []
+          },
+          "r": {
+            "matched": 16,
+            "mismatches": []
+          }
+        },
+        "pins": {
+          "LabGate": {
+            "$_ANDNOT_": 1
+          },
+          "LabReg": {
+            "$_SDFFE_PP0P_": 1
+          }
+        },
+        "rtl": {
+          "l": {
+            "matched": 16,
+            "mismatches": []
+          },
+          "r": {
+            "matched": 16,
+            "mismatches": []
+          }
+        }
+      },
+      "simulation": {
+        "checked": 48,
+        "engine": "interpreter",
+        "samples": 48,
+        "status": "ok"
+      },
+      "top": "Bank",
+      "top_sha256": "00e7366e71db8db8d85db44c180b7d534a5328511e73aa6a788aeab05a7c4bcb"
+    },
+    "loom": {
+      "bindings": {
+        "Braid.weave": "loom.local.weave"
+      },
+      "compared": [
+        "python-v",
+        "native-v",
+        "native-sv"
+      ],
+      "device": "loom4",
+      "logical": {
+        "first": [],
+        "mismatches": 0,
+        "samples": 512
+      },
+      "models": {
+        "LaneSwitch.v": "db20d38f03319f2095d56b2a7e65cfd6f4fd5f8e99e9ccb200df2b549011c715"
+      },
+      "packages": {
+        "loom.local": {
+          "Interleave.xdl": "92e432041c27ea93de72e0a3cc9d43c6fd58c22dbe7fbe2eff1ec629ecbe183f",
+          "LaneSwitch.v": "db20d38f03319f2095d56b2a7e65cfd6f4fd5f8e99e9ccb200df2b549011c715",
+          "Wires.xdl": "c33482ab778b5689d078c67eed8e0232d289f2ceeb0d690276cd44c3fe198035",
+          "package.toml": "453b3cfc6674a1d9130c34ec12b479af511285aa11c874d463bbc6ea33d679a7"
+        }
+      },
+      "physical": {
+        "netlist": {
+          "first": [],
+          "mismatches": 0,
+          "samples": 512
+        },
+        "pins": {
+          "cell": "LaneSwitch",
+          "gates": {
+            "$_MUX_": 8
+          },
+          "pin_bits": 17
+        },
+        "rtl": {
+          "first": [],
+          "mismatches": 0,
+          "samples": 512
+        }
+      },
+      "simulation": {
+        "checked": 512,
+        "engine": "interpreter",
+        "samples": 512,
+        "status": "ok"
+      },
+      "top": "Braid",
+      "top_sha256": "3e9d8e4c1cbd442125ef07e063067010a7b2f9125a3f9bdbb38c478334178e2b"
+    },
+    "xc7": {
+      "bindings": {
+        "StatusMux.pick": "xilinx.xc7.mux"
+      },
+      "compared": [
+        "python-v",
+        "native-v",
+        "native-sv"
+      ],
+      "device": "xc7",
+      "logical": {
+        "mismatches": 0,
+        "samples": 64
+      },
+      "models": {
+        "cells_sim.v": "10f8afc61bf708949ebf238294327dce95eaa68919bb0ab5938d40f24e39d15e"
+      },
+      "packages": {
+        "xilinx.xc7": {
+          "Logic.xdl": "000e84094a627aa625f8a79257c2a48c669919436032e9344ed053f560f3d68c",
+          "Mux4.xdl": "5699e37656ea725b1d5a54bb0506242328f900ee6907a2442739b9efcebb719a",
+          "package.toml": "2eda7200e44cf6da21e9d075f5b0379877145eeccbfa0aa783744a9bf75904c8"
+        }
+      },
+      "physical": {
+        "netlist": {
+          "mismatches": 0,
+          "samples": 64
+        },
+        "pins": {
+          "cell": "LUT6",
+          "init": "1111111100000000111100001111000011001100110011001010101010101010",
+          "misplaced": [],
+          "pins": [
+            "flags[0]",
+            "flags[1]",
+            "flags[2]",
+            "flags[3]",
+            "index[0]",
+            "index[1]"
+          ]
+        },
+        "rtl": {
+          "mismatches": 0,
+          "samples": 64
+        }
+      },
+      "simulation": {
+        "checked": 64,
+        "engine": "interpreter",
+        "samples": 64,
+        "status": "ok"
+      },
+      "top": "StatusMux",
+      "top_sha256": "820f917afb772034d1b8d694997cbbd7bafffb3fb1edcfd523cff4cce03aa2fd"
+    }
+  },
+  "clocks": {
+    "falling": {
+      "first": [],
+      "logical": {
+        "checked": 192,
+        "engine": "interpreter",
+        "events": 192,
+        "status": "ok"
+      },
+      "mismatches": 0,
+      "model": "14e2c2279dd867048e960bae5a38ca68dfdff9df0c4cda1971c4c4fc4275df31"
+    },
+    "wrong_edge": {
+      "first": [
+        2
+      ],
+      "logical": {
+        "checked": 192,
+        "engine": "interpreter",
+        "events": 192,
+        "status": "ok"
+      },
+      "mismatches": 48,
+      "model": "0a5f2cdb875e6461f5114f38a7bd7c5a59b51768696db789f729b739ca8714f9"
+    }
+  },
+  "tools": {
+    "compiler": "4c4ff0abd8fbbbb2522213ac1b72ce26a8a3567b6b801e3538db9fcfd6835de3",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
