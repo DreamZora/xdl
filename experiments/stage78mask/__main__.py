@@ -51,11 +51,14 @@ def verify(result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", required=True, type=Path)
-    exe = parser.parse_args().compiler.resolve(strict=True)
+    parser.add_argument("--library-root", type=Path, default=CURRENT.parents[1])
+    args = parser.parse_args()
+    exe = args.compiler.resolve(strict=True)
+    implementation = (args.library_root/"trial/XMaskMerge.xdl").resolve(strict=True)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         result = dict(cases=list(CASES), compiler=digest(exe), probe=digest(HERE/"Unknown.xdl"),
-                      before=run(work, exe, BEFORE), after=run(work, exe, CURRENT))
+                      before=run(work, exe, BEFORE), after=run(work, exe, implementation))
     verify(result)
     print(json.dumps(result, indent=2, sort_keys=True))
 

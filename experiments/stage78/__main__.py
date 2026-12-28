@@ -34,7 +34,7 @@ def run(compiler, baseline, lib, out):
     for name in SUITES:
         folder = out / name
         args = [sys.executable, "-m", "experiments.stage78" + name, "--compiler", compiler]
-        if name == "lang":
+        if name in ("lang", "mask"):
             args.extend(["--library-root", lib])
         if name == "project":
             args.extend(["--baseline", baseline])
