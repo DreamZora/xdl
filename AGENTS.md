@@ -32,6 +32,8 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
+后续按[第 69 至 77 阶段](docs/roadmap.md#第-69-至-77-阶段)和[反馈分工](docs/feedback-results.md#第-69-至-77-阶段的复核分工)安排。做[工程预览与候选验收](docs/release-checklist.md)时核对解包后实际执行的程序摘要。跨构建对照、历史归档和可选环境的结果分别报告。
+
 改[接收侧恢复策略](docs/stage-67.md)要按外部实际副作用判断，保留结果未决的操作。改[单端口写入对照](docs/stage-68.md)要同时核对接受、实际有效沿与落地，不凭最终读回认定无重复。运行 `sh experiments/stage67/recheck.sh target/release/xdl`，见[依赖](docs/stage-68.md#从仓库根复测)。核对[常量输出](docs/stage-67area.md)时单列首次复位前的未知值、未用输入及动态缺失。
 
 改[单侧热重启](docs/stage-65.md)时分清本地业务、队列与在途确认的保留范围，分别核对交付和恢复。改[物理 RAM 时序或回放](docs/stage-66.md)时逐脚区分原始工具值、器件表与估计，分开检查写入接受和物理落地。从根运行 `sh experiments/stage65/recheck.sh target/release/xdl`，依赖和返回码见[联合复测](docs/stage-66.md#从仓库根复测)。
@@ -214,7 +216,7 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 - 先用 `cargo build --release --locked --bin xdl`。改[前端](docs/stage-44a.md)、[展开](docs/stage-44b.md)或[库身份](docs/stage-44c.md)跑 `cargo test --locked --test syntax_regressions --test elab_regressions --test library_regressions`。改表达式跑 `cargo test --locked --test local_types --test word_ops --test full_product`，另加 `--no-default-features` 核对旧入口。按[位操作](docs/stage-48.md)和[全积](docs/stage-50.md)复核双引擎与四种输出，单列超宽拒绝、未知位和门级预算。
 - 改[标准库](docs/stdlib-plan.md)用 `python3 -m xdl_tools catalog check --std` 核对全部公开签名。用 `target/release/xdl examples/word_view/ProductView.xdl --library std.words=stdlib/std/words.xdl --sim examples/word_view/short.jsonl` 检查组合调用。工具用 Python 3.11+，按[八项入口](docs/stage-51.md#按工程问题查能力)选择相应模块。例 `python3 -m unittest discover -s experiments/stage47e -t .` 核对跨文件编辑。
 - 变更调用时序先核对[完整路径](docs/stage-41.md)和[交付时刻](docs/stage-41bind.md)。换目标、镜像或输出后重查[锁与实际交付物](docs/stage-42b.md)。[UP5K](docs/stage-51timing.md)用 `python3 -m experiments.stage51timing --compiler target/release/xdl --compare`，需对应模型、Icarus、Yosys 和 nextpnr-ice40。复现时序违例或缺失端点不能计作约束通过。
-- 完整合并复测在干净 Git 副本运行 `sh experiments/stage51/rebuild.sh`，需 Linux x86-64、Python 3.12+、LLVM 21、Rust、Icarus、Yosys 等，按[重建与试用](docs/stage-51.md#重建与试用)准备环境。试用包从提交取源码，验证未提交的候选时不要把历史程序的结果算进来。
+- 完整合并复测在干净 Git 副本运行 `sh experiments/stage51/rebuild.sh`，需 Linux x86-64、Python 3.12+、LLVM 21、Rust、Icarus、Yosys 等，按[重建与试用](docs/stage-51.md#重建与试用)准备环境。试用包从提交取源码，验证未提交的候选时不要把历史程序的结果算进来。旧验收器在五项默认特性下有 [F45](docs/language-feedback.md#f45-试用包验收器误拒当前默认特性) 误拒，修复前以该项的独立命令复现，包内自检不能替代跨构建验证。
 
 ## 如何推进一次修改
 

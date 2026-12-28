@@ -103,7 +103,7 @@ module Gain(in sample: uint[12], out product: uint[20]) {
 
 此例系数为 −101。裸常量没有操作数宽度，`smul(sample,155)` 会报错。`*` 仍用于静态求值。两个内置名仍可用作普通标识符。见[四轮证据和目标选择](stage-50.md)以及[结合移位与标准库的完整示例](../examples/word_view/ProductView.xdl)。
 
-Rust 默认特性为 `local-types`、`word-ops` 和 `full-product`。用 `--no-default-features` 对照旧入口，分别加 `--features` 启用子集。旧开关 `experimental-local-types`、`experimental-word-ops` 和 `experimental-product` 仍可用。
+[Rust 默认特性](../Cargo.toml)为 `local-types`、`word-ops`、`full-product`、`native` 和 `reset-budgets`。`native` 同时启用 `named-data`、`pure-functions`、`static-generate` 和 `interfaces`。`reset-budgets` 启用[同步复位预算](stage-63.md#试用)。用 `--no-default-features` 对照旧入口，分别加 `--features` 启用子集。旧开关 `experimental-local-types`、`experimental-word-ops` 和 `experimental-product` 仍可用。
 
 ## 从分频 Blink 看差别
 
