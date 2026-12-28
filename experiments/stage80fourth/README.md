@@ -18,3 +18,18 @@
 2. 对每个下标位穷举 0、1、X。选择器额外交叉全零、全一、非对称字、逐位单一和逐位替换 X。旁路保留已知值和 X。沿用[首轮](../stage80select/__init__.py)按下标补全求逐位共识。静态解释器和指定 ORC 检查全已知输入，解释器用未复位停钟寄存器和 known 掩码重放全部行。核对首个差异的输入、位置和实际输出。
 3. 双 RTL 先各自单独解析。双 RTL、字级和门级 RTLIL 均回放通用综合前后，分别对独立预期核对，额外 X 也失败。按格式报告组合单元、最长门级、触发器与展开规模。记录代价增加，不从通用结果推断器件时序。
 4. 对每份修改后的答卷，在临时副本将 valid 固定为真，检查两引擎在第一个非法地址处的错误值、定位及撤回恢复。另验第一份额外 X 或错值不会被回放判为通过。注错不是独立修改。
+
+## 从仓库根复测
+
+离线校验使用 `python3 -m unittest discover -s experiments/stage80fourth -t .`。按[第一轮环境](../stage80select/README.md#从仓库根复核)准备同修订 RC2 静态解包目录与 ORC、Python 3.14、LLVM 21、Icarus 12.0 和 Yosys 0.52。程序核对实包、库根和[对偶试验归档](../stage80select/library/dual/results.json.gz)中的摘要。生成的停钟测试模块、注错副本和各格式硬件文件均在临时目录中。
+
+```sh
+set -eu
+build=target/p83build/one
+set -- --compiler "$build/dist/kit/xdl" --orc "$build/jit/release/xdl"
+python3 -m experiments.stage80fourth "$@" --quick > target/fourth-software.json
+python3 -m experiments.stage80fourth "$@" > target/fourth.json
+cmp experiments/stage80fourth/results.json target/fourth.json
+```
+
+`--quick` 只验签名、IR、两引擎、软件注错与复原。全量还验各格式综合前后、无触发器、无组合环、单元数和组合逻辑深度。`first` 是四份原始答卷，`start` 是起点。`changes` 统计起点到对应文件的增加和删除行数。`events` 是完整含 X 输出序列的摘要。`injected` 仅记录有意注错时的首个诊断。无错首稿不另造诊断或修复文件。[报告](../../docs/stage-80fourth.md)区分独立修改和自动重放。
