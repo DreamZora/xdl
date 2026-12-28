@@ -30,6 +30,7 @@ foreach {start finish} $pairs {
             if {[llength $paths] != 1} {error "ambiguous $start $finish $kind"}
             set p [lindex $paths 0]
             puts "OBSERVED [get_full_name [get_property $p startpoint]] [get_full_name [get_property $p endpoint]]"
+            puts "PATH_SECONDS [$p data_arrival_time] [$p data_required_time] [$p slack]"
             report_checks {*}$args -digits 6 -no_line_splits
         }
     }

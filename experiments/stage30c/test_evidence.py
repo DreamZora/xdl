@@ -104,7 +104,7 @@ class Evidence(unittest.TestCase):
                 header, _, path = block.partition("\n")
                 start, end, mode = header.split()
                 path = path[:path.index("\n", path.index("   slack ("))+1]
-                point = opensta.observation(path, start, end, mode, clock)
+                point = opensta.observation(path, start, end, mode, clock, archived=True)
                 self.assertEqual(mode, "max")
                 for key in ("arrival_fs", "required_fs", "slack_ns"):
                     self.assertEqual(point[key], row["views"][TYPICAL][mode][key])

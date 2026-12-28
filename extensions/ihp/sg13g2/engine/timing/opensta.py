@@ -4,7 +4,7 @@ from decimal import Decimal
 from pathlib import Path
 import re
 
-from .common import fs, identity, require
+from .common import check_times, fs, identity, require
 from .sg13g2 import LIBRARY_PREFIX
 
 
@@ -16,7 +16,7 @@ def program(top, constraints, pairs, inputs):
     return token, f'set identity {token}\nputs "BEGIN $identity"\n'+body
 
 
-def observation(text, start, end, mode, constraints):
+def observation(text, start, end, mode, constraints, *, archived=False):
     """Cross-check per-path polarity, effective I/O delays and signed slack."""
     where = f"{start} -> {end} {mode}"
     require(text.startswith(f"OBSERVED {start} {end}\n"), "E_COVERAGE", where)
@@ -34,19 +34,24 @@ def observation(text, start, end, mode, constraints):
         actual = list(map(fs, re.findall(pattern, text, re.M)))
         expected = [sign*fs(constraints.delays[pin][1][mode])] if "/" not in pin else []
         require(actual == expected, "E_DELAY", f"{where}: expected {expected} fs {direction}, got {actual}")
-    times = []
+    rendered = []
     for label in ("arrival", "required"):
-        values = list(map(fs, re.findall(rf"^\s*(-?[\d.]+)\s+data {label} time$", text, re.M)))
+        fields = re.findall(rf"^\s*(-?[\d.]+)\s+data {label} time$", text, re.M)
+        values = list(map(fs, fields))
         require(len(values) == 2 and values[1] == (-values[0] if label == "arrival" else values[0]),
                 "E_REPORT", f"{where}: inconsistent {label}")
-        times.append(values[0])
-    arrival, required = times
+        rendered.append(fields[0])
+    arrival, required = map(fs, rendered)
     slacks = re.findall(r"^\s*(-?[\d.]+)\s+slack \((\w+)\)$", text, re.M)
     require(len(slacks) == 1, "E_REPORT", f"{where}: missing or duplicate slack")
     value, flag = slacks[0]
-    computed = required-arrival if mode == "max" else arrival-required
-    require(abs(fs(value)-computed) <= 2 and flag == ("VIOLATED" if fs(value) < 0 else "MET"),
-            "E_REPORT", f"{where}: inconsistent slack {value} {flag}")
+    if archived and "PATH_SECONDS" not in text:
+        # Frozen stage 30c logs only contain rounded nanoseconds.
+        computed = required-arrival if mode == "max" else arrival-required
+        require(abs(fs(value)-computed) <= 2 and flag == ("VIOLATED" if fs(value) < 0 else "MET"),
+                "E_REPORT", f"{where}: inconsistent slack {value} {flag}")
+    else:
+        check_times(text, (*rendered, value), mode, flag, where, code="E_REPORT")
     return dict(start=start, end=end, mode=mode, arrival_fs=arrival, required_fs=required, slack_ns=value)
 
 
