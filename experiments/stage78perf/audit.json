@@ -1,0 +1,157 @@
+{
+  "edits": {
+    "aux": {
+      "beyond_repeat": [],
+      "cases": 21,
+      "tail_review": []
+    },
+    "main": {
+      "beyond_repeat": [],
+      "cases": 21,
+      "tail_review": [
+        "width.hot"
+      ]
+    },
+    "recheck": {
+      "beyond_repeat": [],
+      "cases": 21,
+      "tail_review": [
+        "error.fresh"
+      ]
+    }
+  },
+  "timings": {
+    "n4b/dual_checked": {
+      "follow": {
+        "after": 10.985,
+        "base": 10.985,
+        "before": 5.646,
+        "before_count": 4,
+        "centered": 13.47,
+        "faster_than_both": 2,
+        "leave_one_out": [
+          4.223,
+          14.038
+        ],
+        "repeat": 9.023,
+        "slower_than_both": 4
+      },
+      "main": {
+        "after": 56.427,
+        "base": 55.886,
+        "before": 26.477,
+        "before_count": 4,
+        "centered": 46.653,
+        "faster_than_both": 1,
+        "leave_one_out": [
+          35.742,
+          56.045
+        ],
+        "repeat": 47.432,
+        "slower_than_both": 5
+      }
+    },
+    "r6c/four_checked": {
+      "follow": {
+        "after": 13.029,
+        "base": 13.68,
+        "before": 13.981,
+        "before_count": 3,
+        "centered": 13.71,
+        "faster_than_both": 1,
+        "leave_one_out": [
+          13.029,
+          13.831
+        ],
+        "repeat": 14.913,
+        "slower_than_both": 6
+      },
+      "main": {
+        "after": 23.334,
+        "base": 19.699,
+        "before": 19.699,
+        "before_count": 3,
+        "centered": 24.885,
+        "faster_than_both": 0,
+        "leave_one_out": [
+          18.014,
+          25.529
+        ],
+        "repeat": 12.42,
+        "slower_than_both": 5
+      }
+    },
+    "r8/kernel": {
+      "follow": {
+        "after": 37.921,
+        "base": 42.178,
+        "before": 42.178,
+        "before_count": 3,
+        "centered": 30.425,
+        "faster_than_both": 2,
+        "leave_one_out": [
+          26.856,
+          46.566
+        ],
+        "repeat": 18.191,
+        "slower_than_both": 5
+      },
+      "main": {
+        "after": 55.448,
+        "base": 42.937,
+        "before": 42.937,
+        "before_count": 3,
+        "centered": 32.949,
+        "faster_than_both": 2,
+        "leave_one_out": [
+          24.342,
+          74.044
+        ],
+        "repeat": 14.967,
+        "slower_than_both": 4
+      }
+    },
+    "r8/session": {
+      "follow": {
+        "after": 3.087,
+        "base": 9.519,
+        "before": 18.128,
+        "before_count": 3,
+        "centered": 3.158,
+        "faster_than_both": 2,
+        "leave_one_out": [
+          3.087,
+          13.823
+        ],
+        "repeat": -9.915,
+        "slower_than_both": 2
+      },
+      "main": {
+        "after": 45.677,
+        "base": 59.353,
+        "before": 59.353,
+        "before_count": 3,
+        "centered": 42.769,
+        "faster_than_both": 1,
+        "leave_one_out": [
+          51.116,
+          65.597
+        ],
+        "repeat": 27.906,
+        "slower_than_both": 5
+      }
+    }
+  },
+  "tools": {
+    "base": {
+      "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+      "probe": "76112a77ea1e8ccadac0915cd58b9de3bfd6700749d9ead4953aa5b80c0d287c",
+      "version": "xdl 0.6.0"
+    },
+    "test": {
+      "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+      "probe": "faefe5994d84ac7005385b58bcd690e2706ffa8b5eb4058ca4f9012fe57185b4",
+      "version": "xdl 1.0.0-rc.1"
+    }
+  }
+}
