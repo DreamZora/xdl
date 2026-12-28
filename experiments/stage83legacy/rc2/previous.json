@@ -1,0 +1,26 @@
+{
+  "preview": {
+    "channel": "engineering-preview",
+    "commands": 35,
+    "commit": "508d14f1f0411e7ba4eda838d2d4b9884f62a10586a9c2a0792fd8484342d937",
+    "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+    "files": 122,
+    "isolation": "1f0284f20e82cbc568b7dba6e0457a4546ef3869cb49c0c2602f539c9c7f3be9",
+    "rejected": 8,
+    "sha256": "9ac621d53679a5b001895cfde014990b5823346fcbf04bfcc8071e16a6d562f1",
+    "trial": "8d016dbab93230a6c9dd7434d501f01558ef6a69ca78277eb34adb2f24fe165a",
+    "version": "0.6.0"
+  },
+  "rc1": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+    "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+    "files": 124,
+    "isolation": "9f8f2608cad60cb8490d70bfdcba61aca68308c91e656c9d4bb851a209a406f5",
+    "rejected": 8,
+    "sha256": "f6b23ced0a4b92ebcce795ae4a98530486a2e3d0b1d59f021c083339f1322b42",
+    "trial": "0e6a3e3d8674688f0f04910546d758dc0a33621fde74abac48c5dc5400aa73f0",
+    "version": "1.0.0-rc.1"
+  }
+}

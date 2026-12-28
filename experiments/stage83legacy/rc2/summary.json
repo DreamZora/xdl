@@ -1,0 +1,54 @@
+{
+  "package": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "files": 124,
+    "isolation": "238bc1e4b83d1fd9a0e1593b47e591accfd988450ee99eafba486b37ce83c440",
+    "rejected": 8,
+    "sha256": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+    "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+    "version": "1.0.0-rc.2"
+  },
+  "repeated": [
+    "counter.session"
+  ],
+  "reports": {
+    "identity.json": "7360c9a1bdf5663cb38aa26b85cbc4ce2ef3f45640268a3f518adfdf755e16c7",
+    "library.json": "396bcf3ecf484b27b51f2503e8f34594a9ffc4330e6ca693cd74e8fc61f6ba11",
+    "paired/samples.json.gz": "6a01d3d541508887e881c80c05c90e4cc0e1aef3880ffb1c5e7375f43d760fd2",
+    "previous.json": "50bace8c5f43d78c5b059905a0a6a9745abbc4cd3ac764712427da2df8034291",
+    "repeat/samples.json.gz": "e1ff7a69b19e2e66c2cf711df1cf7c95c7ff1db95be942b642534c4cbb5403df",
+    "runs/focus.json.gz": "322b6ea95bc0a3bb7ba3d3bf6d5e03c761f8c36b88f9a8d6318c77d822068f30",
+    "runs/runs.json.gz": "584c3396c0bb2f1a8b3805f5a5c0a845c2c75b3afd798ece684102e02f558023",
+    "runs/support.json.gz": "79097fea5c5e0edf7c0d597193d376d44edc96a8f2e8867ec58edc91579e2149"
+  },
+  "retry": "ac9cfebeea63337a12ff34de3223e15992cc630236dca06dd7f135bb352c92c4",
+  "selected": {
+    "adder65": [
+      "dual_checked"
+    ],
+    "alu32": [
+      "dual_checked"
+    ],
+    "counter": [
+      "session"
+    ],
+    "pair": [
+      "cli"
+    ],
+    "rig": [
+      "cli"
+    ],
+    "uart": [
+      "session"
+    ]
+  },
+  "tails": {
+    "paired": [
+      "first.fresh"
+    ],
+    "repeat": []
+  }
+}

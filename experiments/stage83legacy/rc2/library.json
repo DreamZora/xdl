@@ -1,0 +1,19 @@
+{
+  "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+  "example": {
+    "checked": 10,
+    "engine": "interpreter",
+    "samples": 10,
+    "status": "ok"
+  },
+  "libraries": "d678b25047437760561d8c5874a092aec9363e716515579c013217bfe503a223",
+  "package": "f6b23ced0a4b92ebcce795ae4a98530486a2e3d0b1d59f021c083339f1322b42",
+  "preview": "fb9a484de7d43399bfa154e7c62d1e912efc922d4a1ccf72b4541a2715a89088",
+  "programs": {
+    "baseline": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+    "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+    "orc": "a9244e8b0b4c1a43a30b35a80f3a1d1e5ddd0bb5eeca3d612388ee8cd645c50b"
+  },
+  "report": "41e9b5b59cb0b554eb8039ec7e2c9de14da2b484c83aea29d2010aa11dd285e7",
+  "version": "1.0.0-rc.1"
+}
