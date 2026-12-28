@@ -1,0 +1,147 @@
+{
+  "events": 2544,
+  "files": {
+    "initial.jsonl": "d38c40f9152203d1994e92662971f92256bf3ece0aa69bdefc58ff7ff62c3f45",
+    "initial.txt": "63033e9e473278fb2a4dcd9c77122e59b8200876db3e24b7295758788a255cb8",
+    "modified.jsonl": "7a96a1be95ddea3f6e28b3b97045b3ffcc96d70d8836a04a86c767a5305f795b",
+    "modified.txt": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d",
+    "pins.txt": "af9b16c59c2a4ef9dc1666e84dc9aa4a56a40c101f749b4a07935144647f7f59",
+    "tb.v": "0c27d9d6d7fd78d4b630447a571168fef121bbd7b52450573a62d550bb56a196"
+  },
+  "initial": {
+    "accepted": 196,
+    "canceled": 4,
+    "cover": {
+      "blocked_sink": 116,
+      "blocked_source": 152,
+      "hits_wrap": 4,
+      "max_fill": 4,
+      "next_id_wrap": 12,
+      "reset_full": 1,
+      "reset_visible": 1,
+      "simultaneous": 693,
+      "simultaneous_transfer": 65,
+      "total_wrap": 7
+    },
+    "delivered": 192,
+    "delivered_sha256": "59c104a4fde9d28ecc23c5c1f605dd46a798bfe5412616bb67721710b1a7fecf",
+    "faults": {
+      "id_bit": {
+        "event": 46,
+        "expected": 0,
+        "observed": 1,
+        "port": "head_id"
+      },
+      "repeat": {
+        "event": 48,
+        "expected": 0,
+        "observed": 159,
+        "port": "total"
+      },
+      "sample_bit": {
+        "event": 46,
+        "expected": 159,
+        "observed": 158,
+        "port": "level"
+      },
+      "stale": {
+        "event": 57,
+        "expected": 0,
+        "observed": 1,
+        "port": "pending"
+      },
+      "threshold": {
+        "event": 100,
+        "expected": 1,
+        "observed": 0,
+        "port": "crossed"
+      }
+    },
+    "final": {
+      "crossed": 0,
+      "head_id": 0,
+      "hits": 9,
+      "level": 0,
+      "next_id": 0,
+      "pending": 0,
+      "space": 1,
+      "total": 476
+    }
+  },
+  "modified": {
+    "accepted": 196,
+    "canceled": 4,
+    "cover": {
+      "blocked_sink": 116,
+      "blocked_source": 152,
+      "hits_wrap": 3,
+      "max_fill": 4,
+      "next_id_wrap": 12,
+      "reset_full": 1,
+      "reset_visible": 1,
+      "simultaneous": 693,
+      "simultaneous_transfer": 65,
+      "total_wrap": 2
+    },
+    "delivered": 192,
+    "delivered_sha256": "3312793e31314c34d81e393e729770f1248082df3983da1d6f5569c284e9b032",
+    "faults": {
+      "all": {
+        "event": 124,
+        "expected": 160,
+        "observed": 319,
+        "port": "total"
+      },
+      "id_bit": {
+        "event": 46,
+        "expected": 0,
+        "observed": 1,
+        "port": "head_id"
+      },
+      "rearm": {
+        "event": 164,
+        "expected": 1,
+        "observed": 0,
+        "port": "crossed"
+      },
+      "repeat": {
+        "event": 102,
+        "expected": 0,
+        "observed": 1,
+        "port": "hits"
+      },
+      "sample_bit": {
+        "event": 46,
+        "expected": 159,
+        "observed": 158,
+        "port": "level"
+      },
+      "stale": {
+        "event": 57,
+        "expected": 0,
+        "observed": 1,
+        "port": "pending"
+      },
+      "threshold": {
+        "event": 100,
+        "expected": 1,
+        "observed": 0,
+        "port": "crossed"
+      }
+    },
+    "final": {
+      "crossed": 0,
+      "head_id": 0,
+      "hits": 1,
+      "level": 0,
+      "next_id": 0,
+      "pending": 0,
+      "space": 1,
+      "total": 3068
+    }
+  },
+  "questions": {
+    "MODIFY.md": "8338699e03735d8579ac3a9448c089acd8f83f67c9dc3ebcf6427c76e93ec9af",
+    "TASK.md": "688477e481702dda40b7be100dddc4ce1b3d8f8506ec763e66cc2c9ee6c259a3"
+  }
+}
