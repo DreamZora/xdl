@@ -6,6 +6,8 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保留源码位置和重复键检测。另修复[掩码替换与输出占用库目录](docs/stage-78.md)，支持[单工程编辑器](docs/stage-81editor.md)读取显式库根。导入旧版库总索引的工程也须复查依赖锁。
 
+开发版[外置编辑器](docs/stage-90a.md)可按每个依赖包声明的目录解析普通源码库。多包工程示例见[带私有 ROM 的采样工程](docs/stage-86projects.md)。[后续顺序与实测](docs/roadmap.md#rc2-后的执行顺序)单列编辑、仿真和网表验证，RC2 安装包保持原样。
+
 可直接复制[独立帧校验工程](examples/stage81/README.md)体验离线构建、普通用户库换根和自定义器件包。位宽转换的[兼容范围](docs/stage-80.md)仅限四个参数点。另有[双时钟采集和带停顿的配置表](docs/stage-82.md)可对照首次实现、修改和硬件成本。
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
