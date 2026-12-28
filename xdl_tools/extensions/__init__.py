@@ -25,6 +25,11 @@ def relative(value):
     return isinstance(value, str) and bool(value) and "\x00" not in value and not Path(value).is_absolute()
 
 
+def package_path(base, path):
+    # Like XDL source roots, cancel ".." before following directory symlinks.
+    return (base / os.path.normpath(path)).resolve()
+
+
 def table(data, section, path, pattern=ID):
     items = data.get(section, {})
     require(isinstance(items, dict) and all(valid(k, pattern) for k in items),
@@ -107,7 +112,7 @@ def read_package(directory, owners):
     dependencies = {}
     for dep, entry in table(data, "dependencies", path, KEY).items():
         require(relative(entry), f"{path}: expected a package directory for {dep}")
-        dependencies[dep] = (directory / entry).resolve()
+        dependencies[dep] = package_path(directory, entry)
     require(files or dependencies or bindings, f"{path}: empty extension")
     return Package(directory, name, version, files, libraries, tools, bindings, dependencies, hashes)
 
@@ -142,12 +147,9 @@ def resolve(paths, *, base, aliases=None):
     """Resolve a closed set of directory arguments, relative to base if needed."""
     base = Path(base).resolve()
 
-    def absolute(path):
-        return (base / path).resolve()
-
-    directories = [absolute(p) for p in paths]
+    directories = [package_path(base, p) for p in paths]
     require(len(set(directories)) == len(directories), "duplicate extension directory")
-    aliases = {absolute(p): key for p, key in (aliases or {}).items()}
+    aliases = {package_path(base, p): key for p, key in (aliases or {}).items()}
     require(aliases.keys() <= set(directories), "alias without matching extension")
     loaded, closure, visiting, owners = {}, {}, [], {}
 

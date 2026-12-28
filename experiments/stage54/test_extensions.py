@@ -52,6 +52,17 @@ class Packages(unittest.TestCase):
         self.assertNotEqual(selection.lock(), resolve(new, base=moved).lock())
         self.assertNotIn(str(self.work), json.dumps(selection.lock()))
 
+    def test_directory_arguments_and_dependency_paths_follow_source_root_rules(self):
+        decoy = self.root / "other"
+        decoy.mkdir()
+        (self.work / "link").symlink_to(decoy, target_is_directory=True)
+        (self.parent / "link").symlink_to(decoy, target_is_directory=True)
+        path = self.parent / "package.toml"
+        path.write_text(path.read_text().replace("../private.ops", "link/../../private.ops"))
+        expected = resolve([self.parent], base=self.work)
+        self.assertEqual(expected.closure["private.ops"].directory, self.leaf)
+        self.assertEqual(expected.lock(), resolve(["link/../local.logic"], base=self.work).lock())
+
     def test_alias_and_repeated_identifiers(self):
         aliased = resolve([self.parent], base=self.work, aliases={self.parent: "acme"})
         self.assertEqual(aliased.libraries, {"acme.logic": self.parent / "src.xdl"})
