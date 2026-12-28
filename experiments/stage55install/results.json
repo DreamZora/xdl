@@ -1,0 +1,132 @@
+{
+  "default": {
+    "bank": {
+      "checked_models": [
+        [
+          "lab",
+          "sim"
+        ],
+        [
+          "ice40",
+          "sim"
+        ],
+        [
+          "lab",
+          "events"
+        ],
+        [
+          "ice40",
+          "events"
+        ]
+      ],
+      "lock": "cf1cfebe7f765cbb3869dbaf41b9a16c225cba16f893191cb639d060dc237de3",
+      "outputs": {
+        "events": "5a246898179725c1c177bc11153d9cb107e5b49a2737dfdbb75df00faa1900bf",
+        "gates": "7a24a629949cf3d3141401791b2671721d85edbd83d88f50829558adb0bb6804",
+        "rtlil": "b32e7af8cebf422aa80d77ccab7b2337352a9017babf7e7910911377c01971b5",
+        "sim": "a420af8518cbf89e2aa1181566b6de35bf1a0e6021a2c5c0b1b7e8128a50cac1",
+        "sv": "591af288be02a02e27b1030499e41d83d1aa4d93b5b1defb704951d35a1a71d4",
+        "v": "e36debc57a8c3ac7e176895b82c4076d3c48eb6b408ab9781a43706ec8e3b185"
+      },
+      "physical": {
+        "sv": "555db2d4d8b4812dba83619c233800d15d953738fcd22b827798abff05e06d00",
+        "v": "ffb14de64a05518447b55810da1dfc8b7e972cf90ddec4d3ee7d3e9dee8e2d31"
+      }
+    },
+    "product": {
+      "checked_models": [],
+      "lock": "1216c9e666f15b1f35dc5d7499088b6dc1a706eb7e41789f37e5139e3f9c2bc0",
+      "outputs": {
+        "gates": "551dcf6a610aad1d742fb9410dec3c7dc9b2cc137cb9ce8a743254897424abe8",
+        "rtlil": "d08c5be6793694909421df46163626535423e3ca17e1066f81677fbf1cd1044b",
+        "sim": "448c923799ba0ecd678495c560f4df5e2872935388fe1d182d0f6ff1ff904947",
+        "sv": "a11c621bcd1f9df60ea6954beca4b80670354eb9cb474fe4d853b3beb079d19e",
+        "v": "71d0b28c05c270e8938864b00e998c424c32e457abc4bae859ba15a1037cc2f8"
+      },
+      "physical": {}
+    },
+    "runtime": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6"
+    ],
+    "sha256": "4c4ff0abd8fbbbb2522213ac1b72ce26a8a3567b6b801e3538db9fcfd6835de3",
+    "size": 5122944
+  },
+  "orc": {
+    "bank": {
+      "checked_models": [
+        [
+          "lab",
+          "sim"
+        ],
+        [
+          "ice40",
+          "sim"
+        ],
+        [
+          "lab",
+          "events"
+        ],
+        [
+          "ice40",
+          "events"
+        ],
+        [
+          "lab",
+          "orc"
+        ],
+        [
+          "ice40",
+          "orc"
+        ]
+      ],
+      "lock": "cf1cfebe7f765cbb3869dbaf41b9a16c225cba16f893191cb639d060dc237de3",
+      "outputs": {
+        "events": "5a246898179725c1c177bc11153d9cb107e5b49a2737dfdbb75df00faa1900bf",
+        "gates": "7a24a629949cf3d3141401791b2671721d85edbd83d88f50829558adb0bb6804",
+        "orc": "a7213fc03bd9fd8c0c1be8719b5cab2c0e4ef92a855702179d6a2182b820678d",
+        "rtlil": "b32e7af8cebf422aa80d77ccab7b2337352a9017babf7e7910911377c01971b5",
+        "sim": "a420af8518cbf89e2aa1181566b6de35bf1a0e6021a2c5c0b1b7e8128a50cac1",
+        "sv": "591af288be02a02e27b1030499e41d83d1aa4d93b5b1defb704951d35a1a71d4",
+        "v": "e36debc57a8c3ac7e176895b82c4076d3c48eb6b408ab9781a43706ec8e3b185"
+      },
+      "physical": {
+        "sv": "555db2d4d8b4812dba83619c233800d15d953738fcd22b827798abff05e06d00",
+        "v": "ffb14de64a05518447b55810da1dfc8b7e972cf90ddec4d3ee7d3e9dee8e2d31"
+      }
+    },
+    "product": {
+      "checked_models": [],
+      "lock": "1216c9e666f15b1f35dc5d7499088b6dc1a706eb7e41789f37e5139e3f9c2bc0",
+      "outputs": {
+        "gates": "551dcf6a610aad1d742fb9410dec3c7dc9b2cc137cb9ce8a743254897424abe8",
+        "orc": "1ef2574c70fddb466a4bd431480e559e414c66deb51717911ca1f69cc38a229d",
+        "rtlil": "d08c5be6793694909421df46163626535423e3ca17e1066f81677fbf1cd1044b",
+        "sim": "448c923799ba0ecd678495c560f4df5e2872935388fe1d182d0f6ff1ff904947",
+        "sv": "a11c621bcd1f9df60ea6954beca4b80670354eb9cb474fe4d853b3beb079d19e",
+        "v": "71d0b28c05c270e8938864b00e998c424c32e457abc4bae859ba15a1037cc2f8"
+      },
+      "physical": {}
+    },
+    "runtime": [
+      "ld-linux-x86-64.so.2",
+      "libLLVM.so.21.1",
+      "libbsd.so.0",
+      "libc.so.6",
+      "libedit.so.2",
+      "libffi.so.8",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libmd.so.0",
+      "libstdc++.so.6",
+      "libtinfo.so.6",
+      "libxml2.so.16",
+      "libz.so.1",
+      "libzstd.so.1"
+    ],
+    "sha256": "d5804449b6b3d4fea01443beefe1feeb3399adaeb61f353f977777552ab82a72",
+    "size": 5210504
+  }
+}

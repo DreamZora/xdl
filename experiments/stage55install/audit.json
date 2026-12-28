@@ -1,0 +1,30 @@
+{
+  "compiler": "4c4ff0abd8fbbbb2522213ac1b72ce26a8a3567b6b801e3538db9fcfd6835de3",
+  "counts": {
+    "deep": {
+      "exact": {
+        "source_opens": 5,
+        "statx": 10
+      },
+      "native": {
+        "manifest_opens": 2,
+        "readlink": 179,
+        "source_opens": 9,
+        "statx": 34
+      }
+    },
+    "short": {
+      "exact": {
+        "source_opens": 5,
+        "statx": 10
+      },
+      "native": {
+        "manifest_opens": 2,
+        "readlink": 83,
+        "source_opens": 9,
+        "statx": 34
+      }
+    }
+  },
+  "sv": "a11c621bcd1f9df60ea6954beca4b80670354eb9cb474fe4d853b3beb079d19e"
+}
