@@ -59,3 +59,17 @@ class Inventory(unittest.TestCase):
             copy[key][field].popitem()
             with self.subTest(suite=key), self.assertRaises(ValueError):
                 validate(copy, meta)
+
+class FeedbackReview(unittest.TestCase):
+    def test_release_assignments(self):
+        from pathlib import Path
+        import re
+
+        docs = Path(__file__).resolve().parents[2] / "docs"
+        report = (docs / "feedback-rc1.md").read_text()
+        plan = (docs / "feedback-results.md").read_text()
+        for k, text in re.findall(r"(?ms)^## (\d+) (.*?)(?=^## |\Z)", report):
+            row = re.search(r"^\| " + k + r" [^|]+\| ([^|]+) \|", plan, re.M)[1]
+            self.assertEqual(set(re.findall(r"F\d+", row)), set(re.findall(r"^\| (F\d+) ", text, re.M)))
+        self.assertEqual(sorted(re.findall(r"^\| (F\d+) ", report, re.M)),
+                         [f"F{i:02d}" for i in range(1, 47)])
