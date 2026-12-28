@@ -15,6 +15,8 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--inputs", action="store_true", help="inspect inputs, add --compiler to discover imports")
     parser.add_argument("--compiler", type=Path, help="trusted Rust XDL executable")
+    parser.add_argument("--extension", type=Path, action="append", default=[], metavar="DIR",
+                        help="add an extension package directory relative to the caller (repeatable)")
     lock = parser.add_mutually_exclusive_group()
     lock.add_argument("--locked", action="store_true", help="require a matching lock even for a flat project")
     lock.add_argument("--write-lock", action="store_true", help="replace the lock after a successful build")
@@ -26,16 +28,17 @@ def main():
     if not args.inputs and not args.compiler:
         parser.error("expected --compiler or --inputs")
     if args.inputs and any((args.emit, args.write_lock, args.cache, args.unit, args.events)):
-        parser.error("--inputs only accepts --locked and --compiler")
+        parser.error("--inputs only accepts --locked, --compiler and --extension")
     try:
         if args.inputs:
-            project = resolve(args.manifest, compiler=args.compiler)
+            project = resolve(args.manifest, compiler=args.compiler, extensions=args.extension)
             if args.locked:
                 project.verify_lock()
             output = dict(status="not_run", inputs=project.records(), lock=project.lock())
         else:
             result = build(args.manifest, args.compiler, cache=args.cache, locked=args.locked,
-                           write_lock=args.write_lock, events=args.events, unit=args.unit)
+                           write_lock=args.write_lock, events=args.events, unit=args.unit,
+                           extensions=args.extension)
             output = result.artifacts[args.emit] if args.emit else result.report
         if isinstance(output, str):
             sys.stdout.write(output)

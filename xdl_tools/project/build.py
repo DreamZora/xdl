@@ -49,7 +49,8 @@ def _snapshot(project, directory, compiler):
     for path in files:
         dest(path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, dest(path))
-    copied = resolve(dest(project.manifest), compiler=compiler)
+    copied = resolve(dest(project.manifest), compiler=compiler,
+                     extensions=[dest(p) for p in project.extension_args])
     if copied.records() != project.records() or copied.target != project.target:
         raise ProjectError("E_CHANGED", "inputs changed while copying or are not relocatable")
     return copied
@@ -214,7 +215,7 @@ def _build(project, compiler, cache, events, reuse_unused):
         def cache_key(inputs):
             return _hash(["xdl-unit-v1", identity, events, name, inputs, unit.target])
 
-        records = unit.records()
+        records = unit.records(compiler_only=True)
         key = cache_key(records)
         entry = cache / (key + ".json") if cache else None
         value = hints = None
@@ -258,6 +259,8 @@ def _build(project, compiler, cache, events, reuse_unused):
         _publish(path, contents)
     report = dict(format="xdl-build-v1", status="passed", unit=project.name,
                   compiler_sha256=identity, units=results)
+    if project.extensions:
+        report["extensions"] = project.extensions.lock()
     if project.libraries:
         # Shared importers appear in multiple package closures. Their paths
         # in records() have already been rebased to the selected project.
@@ -269,7 +272,7 @@ def _build(project, compiler, cache, events, reuse_unused):
 
 
 def build(manifest, compiler, *, cache=None, locked=False, write_lock=False, events=False, unit=None,
-          reuse_unused=False):
+          reuse_unused=False, extensions=()):
     """Build a project or unit, publishing locks only on success.
 
     reuse_unused is an opt-in experiment, with the same full cache keys and lock.
@@ -277,7 +280,7 @@ def build(manifest, compiler, *, cache=None, locked=False, write_lock=False, eve
     if write_lock and (locked or unit):
         raise ProjectError("E_LOCK", "write_lock needs a complete unlocked build")
     compiler = Path(compiler).resolve(strict=True)
-    project = resolve(manifest, compiler=compiler)
+    project = resolve(manifest, compiler=compiler, extensions=extensions)
     check = not write_lock and (locked or project.dependencies or project.lockfile.exists())
     if check:
         project.verify_lock()

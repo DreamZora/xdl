@@ -149,6 +149,18 @@ def discover(project, compiler):
         graph = source_graph(compiler, unit.manifest.parent, unit.relative(unit.source),
                              [unit.relative(p) for p in unit.local_libs], unit.library_paths(local=True),
                              roots=[unit.relative(p) for p in unit.library_roots])
+        if unit.extensions:
+            # The extension lock must cover each selected index and all its
+            # members, including private or uninstantiated modules.
+            declared_files = {}
+            for prefix, package in unit.extensions.packages.items():
+                files = set(package.files.values())
+                for short in package.libraries:
+                    declared_files[f"{prefix}.{short}"] = files
+            for src in graph.values():
+                if src.key in declared_files and src.path not in declared_files[src.key]:
+                    raise ProjectError("E_EXTENSION",
+                                       f"{src.key}: missing [files] entry for {src.path}")
         # The package-specific discovery phase produces exact identities for
         # linking, including transitive imports. Never merge search roots.
         libraries = dict(unit.local_libraries)

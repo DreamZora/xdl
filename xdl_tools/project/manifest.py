@@ -9,6 +9,7 @@ import re
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ..extensions import Selection
     from .sources import Source
 
 
@@ -84,6 +85,8 @@ class Project:
     bindings: tuple[dict, ...] = ()
     local_images: dict[str, Path] = field(default_factory=dict)
     library_roots: tuple[Path, ...] = ()
+    extensions: "Selection | None" = None
+    extension_args: tuple[Path, ...] = ()
 
     @property
     def images(self):
@@ -131,22 +134,33 @@ class Project:
                              for path in (unit.source, *unit.local_libs)
                              if path != self.source), key=self.relative))
 
-    def non_images(self):
+    def non_images(self, *, compiler_only=False):
+        # A plain XDL build consumes exported indices and imported members.
+        # Other extension inputs still belong in the full snapshot and lock.
+        extra = self.extensions.files if self.extensions and not compiler_only else ()
         return (self.manifest, self.source, *self.local_libs, *self.timing, *self.tests.values(),
-                *self.target_files, *self.local_libraries.values(), *(s.path for s in self.local_imports))
+                *self.target_files, *self.local_libraries.values(), *(s.path for s in self.local_imports),
+                *extra)
 
-    def files(self):
-        return tuple(dict.fromkeys((*self.non_images(), *self.local_images.values())))
+    def files(self, *, compiler_only=False):
+        return tuple(dict.fromkeys((*self.non_images(compiler_only=compiler_only), *self.local_images.values())))
 
-    def records(self):
+    def records(self, *, compiler_only=False):
         """All declared inputs, relative to this root, including private files."""
         from .sources import has_import
 
         records = {}
         for name, unit in self.units().items():
+            inputs = unit.files(compiler_only=compiler_only)
             record = dict(version=unit.version, top=unit.top, path=self.relative(unit.manifest),
                           dependencies=sorted(unit.dependencies),
-                          sha256={self.relative(p): digest(p) for p in unit.files()})
+                          sha256={self.relative(p): digest(p) for p in inputs})
+            if unit.extensions and not compiler_only:
+                for package in unit.extensions.closure.values():
+                    for path, expected in package.hashes.items():
+                        if record["sha256"][self.relative(path)] != expected:
+                            raise ProjectError("E_CHANGED", f"{path}: extension changed during resolution")
+                record["extensions"] = unit.extensions.lock()
             if unit.library_roots:
                 record["library_roots"] = sorted(self.relative(p) for p in unit.library_roots)
             if unit.local_images:
@@ -186,6 +200,8 @@ class Project:
             result["libraries"] = root["libraries"]
         if "library_roots" in root:
             result["library_roots"] = root["library_roots"]
+        if "extensions" in root:
+            result["extensions"] = root["extensions"]
         if "imports" in root:
             result["imports"] = {p: dict(meta, sha256=root["sha256"][p])
                                  for p, meta in root["imports"].items()}
@@ -262,7 +278,24 @@ def _directory(manifest, raw):
     return directory
 
 
-def resolve(path: str | Path, *, compiler=None) -> Project:
+def _extensions(manifest, entries, command_line):
+    from ..extensions import resolve as select
+
+    aliases = {}
+    if isinstance(entries, dict):
+        paths = [_directory(manifest, path) for path in entries.values()]
+        aliases = dict(zip(paths, entries))
+    elif isinstance(entries, list):
+        paths = [_directory(manifest, path) for path in entries]
+    else:
+        raise ProjectError("E_EXTENSION", f"{manifest}: expected extension directories or aliases")
+    try:
+        return select([*paths, *command_line], base=manifest.parent, aliases=aliases)
+    except (OSError, ValueError) as error:
+        raise ProjectError("E_EXTENSION", f"{manifest}: {error}") from error
+
+
+def resolve(path: str | Path, *, compiler=None, extensions=()) -> Project:
     """Read a project without building it or enforcing its lock (suitable for editors)."""
     import tomllib
 
@@ -280,7 +313,7 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
         except ValueError as error:
             raise ProjectError("E_MANIFEST", f"{path}: {error}") from error
         fields = {"version", "top", "source", "libs", "params", "tests", "timing",
-                  "dependencies", "package", "target", "libraries", "images", "library_roots"}
+                  "dependencies", "package", "target", "libraries", "images", "library_roots", "extensions"}
         extra = data.keys() - fields
         if extra:
             raise ProjectError("E_MANIFEST", f"{path}: unknown fields {sorted(extra)}")
@@ -344,18 +377,27 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
         if not isinstance(roots, list):
             raise ProjectError("E_MANIFEST", f"{path}: expected an array of library_roots")
         library_roots = tuple(sorted({_directory(path, item) for item in roots}))
-        libraries = {}
+        if chain and "extensions" in data:
+            raise ProjectError("E_EXTENSION", f"{path}: only the root selects extensions")
+        args = () if chain else tuple(Path(p).resolve() for p in extensions)
+        selected = None
+        if args or "extensions" in data:
+            selected = _extensions(path, data.get("extensions", []), args)
+        libraries = dict(selected.libraries) if selected else {}
         for key, value in sorted(_table(data, "libraries", path).items()):
             validate_library_key(key)
             if not isinstance(value, str):
                 raise ProjectError("E_LIBRARY", f'{path}: expected "group.name" = "relative.xdl" '
                                    f'in [libraries], got {key} = {value!r}')
             index = select(value, ".xdl", shared=True)
+            if key in libraries:
+                raise ProjectError("E_LIBRARY", f"{path}: duplicate extension library {key}")
+            libraries[key] = index
+        for key, index in libraries.items():
             original, declared = indices.setdefault(key, (index, path))
             if original != index:
                 raise ProjectError("E_LIBRARY", f"conflicting library {key}: {declared} selects "
                                    f"{original}, {path} selects {index}", key=key)
-            libraries[key] = index
 
         images = {}
         for key, raw in sorted(_table(data, "images", path).items()):
@@ -387,7 +429,8 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
             deps[dep] = unit
         loaded[path] = Project(path, name, version, top, source, libs, timing, params,
                                tests, deps, target, target_files, local_libraries=libraries,
-                               local_images=images, library_roots=library_roots)
+                               local_images=images, library_roots=library_roots,
+                               extensions=selected, extension_args=args)
         return loaded[path]
 
     try:
