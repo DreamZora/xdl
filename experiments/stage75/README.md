@@ -25,3 +25,16 @@ python3 -m experiments.stage75 --baseline "$kit72/xdl" \
 新目录保留完整的旧套件复测和 FFT 直方图。每套报告的程序摘要需与本次实际输入匹配，除替换这两项或其中一项外，全部字段均须与原归档一致。13 的当前对照在 [narrow_fix](../narrow_fix/current13.json)。`--compare` 再比对本阶段的汇总记录，允许三份程序的摘要变化，仍记录此次实际值。`--stored-only` 只跑三个程序的目录、实际签名和单槽迁移，不能用于全项验收。`--jobs 1` 串行运行各组任务，旧套件内部仍可能并行。
 
 `catalog check` 的 `checked` 是源码摘要。另经同一目录接口逐个取默认签名，先检查真实来源，再将源码绝对路径转为相对路径。按逻辑键、参数默认值及约束、端口、位宽、时钟和源位置检查差异。72 对比使用交付包的实际导出文件。层次与行为试验从仓库取源，开头及结束均确认所用标准库与 72 包清单相符。
+
+## 77 的独立核对
+
+`$dist` 指向候选交付目录。复测工具的版本核对来自 `0636a2bd`。先运行完整复测，保留预览归档。随后检查实际候选包的源文件、公开签名、示例与各套件的原始 JSON。交付包的摘要取自 `report.json`，不能用内层试用包的 `receipt.json` 代替。
+
+```sh
+python3 -m experiments.stage75 --baseline "$kit72/xdl" --compiler "$dist/kit/xdl" \
+  --orc "$jit" --candidate-version 1.0.0-rc.1 --out "$work/stdlib" --compare
+python3 -m experiments.stage75.receipt --compiler "$dist/kit/xdl" --orc "$jit" \
+  --package "$dist/xdl-linux-x86_64.tar.gz" --run "$work/stdlib"
+```
+
+候选与预览须分别归档。只有两份候选程序的版本、摘要可以改变。复测结果的其他字段必须与预览一致。离线检查把这四个字段代入预览记录，重新计算完整报告的摘要。该检查验证记录的一致性，不代替实际回放。
