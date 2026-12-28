@@ -1,0 +1,101 @@
+{
+  "bound": {
+    "bound.v": "b19fe6953af4c030c407207f7bb6ed3ffd1ae19bb6039f9a156a9b0d59dd72a1",
+    "model.v": "b5fa5d34ebc98ae85399c881587dd9c64e9669bbf05304ae6851e1a231fe4c1e"
+  },
+  "dsp": {
+    "cells": {
+      "SB_DFFESR": 2,
+      "SB_LUT4": 3,
+      "SB_MAC16": 1
+    },
+    "controls": {
+      "l": {
+        "matched": 16,
+        "mismatches": []
+      },
+      "r": {
+        "matched": 16,
+        "mismatches": []
+      }
+    },
+    "mapped": "e8de0a5cdfa60ec5bcf507f441fe513297abd23db8b23806f97ef9148c31abfe",
+    "products": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0"
+  },
+  "edges_per_run": 48,
+  "lock": {
+    "format": "xdl-extensions-v1",
+    "packages": {
+      "ice40.product": {
+        "dependencies": [],
+        "files": {
+          "adapter.py": "9ad98bba1624d10b80c20d7e0a745ebedc49351829bec96da63901c382a25fb0",
+          "build.py": "a0a85e243d2c62c137825aabd4d7ef81ed98382575bdbef2851a818705879227",
+          "engine/__init__.py": "f057ec32edac43b513ad114322b513ff4c54f88383639a27b9b88895cff08478",
+          "engine/driver.py": "6c32ac3d4ab4b558a6d8abbd86fa77e2d8955322d1514a9a3d6767b3d7b65517",
+          "engine/timing.py": "8992a72c89dcba1854086214b85d7e2619d67c73e14ed728663bacacce9fbc23",
+          "map_product.py": "b6454a18e6984b2d46c1ab8b7365305089d6f92a37a97b130d8ec89c9ed35ae0",
+          "nextpnr/__init__.py": "cb9fff5acb23156f83e70d1fd780805f2c393cc1f63b6ac3b443e618a7bf9a6d",
+          "nextpnr/build.py": "7587110f2ab04a86063a439a673fc39153a8065f408563b0f89ea7181b003184",
+          "nextpnr/library.py": "6da283e12996bf5343bdda0d4186555a1d7e86950d46bd0bfedccab146628eaf",
+          "nextpnr/up5k.patch": "19a2b0f012707d6e168cbd605b7200d155a51f422c84089ab1d0d04bded3e26d",
+          "package.toml": "a749ce34186bd116b9892d8c763bd3cc0b0091513b57794b5363dc66eb173dec",
+          "policy.toml": "15fa82f6eb0a085fc55fe7eba1df1f244b232cb93e308fa3ec70c3b4cbd84f59",
+          "up5k.toml": "7da688ddd9634c892b3d044a07b1ad216f3e45a9b19a854fd64bf32ef3ca9cf4"
+        },
+        "path": "extensions/ice40/product",
+        "version": "1.0.0"
+      },
+      "ice40.register": {
+        "dependencies": [],
+        "files": {
+          "package.toml": "72153d03c812f98872de98e7b321f82aa8cbbeb4f59a9d59044f5483af89b8ac"
+        },
+        "path": "extensions/ice40/register",
+        "version": "1.0.0"
+      },
+      "local.cells": {
+        "dependencies": [],
+        "files": {
+          "Gate.xdl": "85842128453284c0ba25a73eea7ca08df941ca47966c0f1e7845bfc4ed969650",
+          "LabGate.v": "ee94b1614a46916e0ff92db7333cb7384a6c7fa83bf55c49f2ad516fdaca821e",
+          "LabReg.v": "1c6af5cfd602168191258784e2e4262e638f83c0cbfa59254e8806f3d5f31ca8",
+          "Lane.xdl": "80abd4f1bf7eb56ad2f346734a67f0d525a51706bbe8f8e9cdc99f6f6a578f7b",
+          "Logic.xdl": "f381eadb102cce5170f1e0ecf9275d936f39b4c307bf02c3dbb9598851cccc7a",
+          "Multiply.xdl": "c1374870655718f4988791d059a70569b48acdfc11a9166819f7ec1184617597",
+          "SampleReg.xdl": "b44605f806283731c90648faa52f87a4b9f12b3fcfeb0c3f368b52a6bb088259",
+          "package.toml": "c2a8d3589307a69719195ae077f025138a0107448ea9a0bf1b2a7cb1a54a89b0"
+        },
+        "path": "examples/stage54bind/local",
+        "version": "1.0.0"
+      }
+    },
+    "roots": {
+      "ice40.product": "ice40.product",
+      "ice40.register": "ice40.register",
+      "local.cells": "local.cells"
+    }
+  },
+  "logic": {
+    "cells": {
+      "SB_CARRY": 10,
+      "SB_DFFESR": 2,
+      "SB_LUT4": 221
+    },
+    "controls": {
+      "l": {
+        "matched": 16,
+        "mismatches": []
+      },
+      "r": {
+        "matched": 16,
+        "mismatches": []
+      }
+    },
+    "mapped": "faa6be233749c9ea510185a95e986f99705e92bd5007921d8c33b8c4f2415e35",
+    "products": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0"
+  },
+  "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+  "products_per_run": 65536,
+  "timing": "not_run"
+}
