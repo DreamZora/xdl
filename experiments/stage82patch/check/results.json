@@ -1,0 +1,803 @@
+{
+  "identity": {
+    "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "orc": "a9244e8b0b4c1a43a30b35a80f3a1d1e5ddd0bb5eeca3d612388ee8cd645c50b",
+    "reference": "9488370021bc3ffa06958f5c248d715eceb306b8ce49ef2224e8231babc9cb3b",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  },
+  "phases": {
+    "initial": {
+      "faults": {
+        "baseline": "cbd4f4a72db375b663b431152730efe53b5bd039414c4e1925e478415e0b8342",
+        "detected": {
+          "alias": {
+            "edits": {
+              "PatchTop.xdl": "2d9ddd42ac47967cdac35d625dccb25184fa560768bd5c318ef11323e104f12f"
+            },
+            "first": [
+              31,
+              "after",
+              "rsp_data",
+              0,
+              2643
+            ],
+            "restored": "cbd4f4a72db375b663b431152730efe53b5bd039414c4e1925e478415e0b8342",
+            "trace": "748964bb8dc44eb0d5e092bf48a121503f184704874f019b75b1c373d88f7adc",
+            "warm": "5425583e6a717c5334d6614571fa7d2df85af5f821de7ed6d584fdaf12e73ea3"
+          },
+          "ignore_mask": {
+            "edits": {
+              "PatchTop.xdl": "bb59958fa964b6987373478464d72cf5c962a00a48f8657c192ab46bea80834d"
+            },
+            "first": [
+              9,
+              "after",
+              "rsp_data",
+              2265,
+              1488
+            ],
+            "restored": "cbd4f4a72db375b663b431152730efe53b5bd039414c4e1925e478415e0b8342",
+            "trace": "5eb267d1fe8649cd0019b4e675a05e2d65cf2931191c83e42a79e995e9ab85f2",
+            "warm": "de9281f573ad31538e1831375753b90054170a9490dab12058ef97493546b019"
+          },
+          "lose_refill": {
+            "edits": {
+              "PatchFlow.xdl": "9113c18bce40c48bfea3393648f78831fcf05e4b8c3810a7f5ef6e4e362a953d"
+            },
+            "first": [
+              9,
+              "after",
+              "rsp_valid",
+              1,
+              0
+            ],
+            "restored": "cbd4f4a72db375b663b431152730efe53b5bd039414c4e1925e478415e0b8342",
+            "trace": "0fb71548f3d09dabdc60f916c2c2421eb4a5f8c15568dba2e8209c3aa5a093eb",
+            "warm": "cd26a026057a7eb9fcdd556863d0a0ac833498f74b4f7e0d5d1b0bf9a72ea3d0"
+          },
+          "read_new": {
+            "edits": {
+              "PatchBank.xdl": "223100b1396705df9f87ea8e5c0f6d8e290ff68e89024ce903e798c5d9c3c68a"
+            },
+            "first": [
+              8,
+              "after",
+              "rsp_data",
+              2105,
+              2265
+            ],
+            "restored": "cbd4f4a72db375b663b431152730efe53b5bd039414c4e1925e478415e0b8342",
+            "trace": "ca7375c707132ff445c42db17a6a8c6bf9f784e18ee55e51e1dc22fa7792f441",
+            "warm": "6aca93162864d0540897b5d70cfd46ce943462f0f74d52d1377fb968596d6c3c"
+          },
+          "reset_write": {
+            "edits": {
+              "PatchTop.xdl": "6bb06c4cde39175974384f29bb0b71b17a24729ca2b2844db0aabc6d21f4b3fc"
+            },
+            "first": [
+              37,
+              "after",
+              "rsp_data",
+              2643,
+              4095
+            ],
+            "restored": "cbd4f4a72db375b663b431152730efe53b5bd039414c4e1925e478415e0b8342",
+            "trace": "13ec488415b21820a893f5e151828b40064b6226f158e6b9e479096cb9a46b29",
+            "warm": "f111f51111e4cfad1049af99f827d24f096e06c2d67a602e21be701bfe75ec99"
+          },
+          "stall_writes": {
+            "edits": {
+              "PatchTop.xdl": "7987ec0b986bb6a469c6e04ac00dc5e25210a10bf9a75c58a3a807bf254f09a2"
+            },
+            "first": [
+              10,
+              "before",
+              "wr_ready",
+              1,
+              0
+            ],
+            "restored": "cbd4f4a72db375b663b431152730efe53b5bd039414c4e1925e478415e0b8342",
+            "trace": "fa2fb12790b163ac00a4b69ada2931db88016ab4a90e1493f39ed68bd4ced190",
+            "warm": "678843405874efc1f195a4db928eeb97136ac4e2785bc844a29ef47c5b10a04d"
+          }
+        },
+        "model_only": [
+          "erase",
+          "resample"
+        ],
+        "rejected": {
+          "restored": "cbd4f4a72db375b663b431152730efe53b5bd039414c4e1925e478415e0b8342",
+          "width": {
+            "code": "E_TYPE",
+            "event": null,
+            "instance": "PatchTop",
+            "message": "expected Uint(11), got Uint(12) in PatchTop {}",
+            "params": {},
+            "primary": {
+              "column": 41,
+              "end_column": 42,
+              "file": "PatchTop.xdl",
+              "line": 26
+            },
+            "secondary": null
+          }
+        }
+      },
+      "modes": {
+        "normal": {
+          "counts": {
+            "accepted": 324,
+            "blocked_cancelled": 3,
+            "bypass": 0,
+            "cancelled": 4,
+            "delivered": 320,
+            "error_held": 79,
+            "invalid": 84,
+            "max_stall": 19,
+            "refill": 287,
+            "same": 81,
+            "same_value": 0,
+            "write_held_addr": 43,
+            "writes": 515
+          },
+          "cycles": 701,
+          "events": 2103,
+          "events_sha256": "ec0640368c1379ae1ec406e6e811c3c65910655a97edaa1f76913e9053d6b8a9",
+          "hardware": {
+            "bank": {
+              "clock": "clk",
+              "latency": 1,
+              "mode": "read_old",
+              "module": "PatchBank",
+              "name": "cells"
+            },
+            "hashes": {
+              "gates": "ae1f514f5fc659a6b662918b2846f03f213e13e59fd98539edda0f8083ec131f",
+              "ir": "1e529555ffa48c53367fef361fcbb47c635c7a617408f02c4c2c42578590e2ca",
+              "map": "403f7dc3927a6a5de65638c0a4d273a5a12e8c1e8fcd04fb27fc262f66814efc",
+              "netmap": "297fc05394dfeed848f791dc0921e63e99c958e1f1d07d43890997eca1663c69",
+              "rtlil": "772ac8661dd8e5c30620f8f098ef24a31d7398aa797fafac53f61e664cea18d5",
+              "signature": "4472d9b16a5eb66226e4fef83a5b83606044c071415e9613e0b452fc9e717ea3",
+              "sv": "1920331f06b7cebdcf200a19f5fb366d229b404bca62f0eadd4d6314c4669120",
+              "timing": "b2b31344effcbde1c70b117e21bf725812203923eff94accf7477b731e77c3cb",
+              "v": "2fc1ea83b4d9c065346c727b4253f57bc28ff58b3be571746f82183fc99d05e6"
+            },
+            "hierarchy": {
+              "PatchBank": {},
+              "PatchFlow": {},
+              "PatchTop": {
+                "bank": "PatchBank",
+                "flow": "PatchFlow"
+              }
+            },
+            "locations": {
+              "gates": 733,
+              "rtlil": 144,
+              "sv": 90,
+              "v": 98
+            },
+            "registers": {
+              "PatchBank": 0,
+              "PatchFlow": 5,
+              "PatchTop": 0
+            },
+            "results": {
+              "gates": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 35,
+                    "$_DFFE_PP_": 88,
+                    "$_MUX_": 144,
+                    "$_NOT_": 8,
+                    "$_OR_": 14,
+                    "$_SDFFE_PP0P_": 1,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 201,
+                  "flops": 89,
+                  "mapped": "430188991fa349781a9560c32027f64480363ebba079f86842b61386565da603"
+                },
+                "first": null,
+                "trace": "9b3ad9b92b860a5feafa82f1014228e8b74a177eeb4e5d3aa1edc23ed7b93c39"
+              },
+              "rtlil": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 91,
+                    "$_DFFE_PP_": 76,
+                    "$_MUX_": 87,
+                    "$_NOT_": 9,
+                    "$_OR_": 3,
+                    "$_SDFFCE_PP0P_": 12,
+                    "$_SDFFE_PP0P_": 1,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 190,
+                  "flops": 89,
+                  "mapped": "6c15f6fe333cdd7e27a71bee2cce2b2755357eb01c919ed92396be560abd5d09"
+                },
+                "first": null,
+                "trace": "9b3ad9b92b860a5feafa82f1014228e8b74a177eeb4e5d3aa1edc23ed7b93c39"
+              },
+              "sv": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 103,
+                    "$_DFFE_PP_": 76,
+                    "$_MUX_": 75,
+                    "$_NOT_": 9,
+                    "$_OR_": 3,
+                    "$_SDFFCE_PP0P_": 12,
+                    "$_SDFFE_PP0P_": 1,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 190,
+                  "flops": 89,
+                  "mapped": "9af154856c45eaa960149b246aa2c27725c11ee94d901a022de96318f7cd3276"
+                },
+                "first": null,
+                "trace": "9b3ad9b92b860a5feafa82f1014228e8b74a177eeb4e5d3aa1edc23ed7b93c39"
+              },
+              "v": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 103,
+                    "$_DFFE_PP_": 76,
+                    "$_MUX_": 75,
+                    "$_NOT_": 9,
+                    "$_OR_": 3,
+                    "$_SDFFCE_PP0P_": 12,
+                    "$_SDFFE_PP0P_": 1,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 190,
+                  "flops": 89,
+                  "mapped": "9af154856c45eaa960149b246aa2c27725c11ee94d901a022de96318f7cd3276"
+                },
+                "first": null,
+                "trace": "9b3ad9b92b860a5feafa82f1014228e8b74a177eeb4e5d3aa1edc23ed7b93c39"
+              }
+            }
+          },
+          "implicit": {
+            "diagnostic": "PatchTop.xdl:9:19: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 25)",
+            "status": "rejected"
+          },
+          "observations": {
+            "emit-gates": {
+              "ns": 2717300,
+              "peak_kib": 6404
+            },
+            "emit-rtlil": {
+              "ns": 2498930,
+              "peak_kib": 6060
+            },
+            "emit-sv": {
+              "ns": 2561387,
+              "peak_kib": 6068
+            },
+            "emit-v": {
+              "ns": 2826946,
+              "peak_kib": 6068
+            },
+            "events": {
+              "ns": 25375245,
+              "peak_kib": 5800
+            }
+          },
+          "orc": "PatchBank.xdl:9:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+          "trace": "aacf7587db6f0971c4a6d7a44311b63dba05538c2a84a426c0d90bf72e5d05b3"
+        }
+      },
+      "sources": {
+        "PatchBank.xdl": "893aada9be8b06752a8c394f1aff55ae75b48bc126c49a333c047a419c008952",
+        "PatchFlow.xdl": "cdf6d430cf82e12404fb13d82af48e60050adee5d8d82bc3754013614c461d36",
+        "PatchTop.xdl": "95373246fd0761da5a13f5a80636b3460bbfc4b3845b637ee444bbdf12d6c5d9"
+      }
+    },
+    "modified": {
+      "faults": {
+        "baseline": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+        "detected": {
+          "alias": {
+            "edits": {
+              "PatchTop.xdl": "52fa098d466d4d81920afde100467bde39837f4570916291bd93b2d8ff97cee2"
+            },
+            "first": [
+              31,
+              "after",
+              "rsp_data",
+              0,
+              2643
+            ],
+            "restored": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+            "trace": "0da59b519b2f6027ca15ddc93e86fecb3305c95637ffb2b584673fa6d9cc451b",
+            "warm": "820c9bbe7eb7f1b11c65fbf5ec62bed95a71d1edab23b09583d0ae76c09103e1"
+          },
+          "ignore_mask": {
+            "edits": {
+              "PatchTop.xdl": "6d2154de45fd6ce95b5070a5ccfaf12084173c4e44c5682cc2277cf26cd65946"
+            },
+            "first": [
+              9,
+              "after",
+              "rsp_data",
+              2520,
+              2344
+            ],
+            "restored": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+            "trace": "e6ca6d55d7b5c485d84b6175f1b8490d8deb824a1d6516ac8e1ec202b7a5bfc3",
+            "warm": "09845468377028036662579eca5b5fe481ab63188c8e4fac089a77edb275713f"
+          },
+          "ignore_post": {
+            "edits": {
+              "PatchTop.xdl": "09f3b53f2146b91ccff72e43d3355b41de6bf4286dd84b2d636dbb13296b374d"
+            },
+            "first": [
+              9,
+              "after",
+              "rsp_data",
+              2520,
+              2265
+            ],
+            "restored": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+            "trace": "b87d8d4feabd19dc9a149a0480139ac3bf77ec9883022cc353f6efd4f8b9779b",
+            "warm": "3b3225310da79925a1e6a0c7cf9f64b9a91fb4851d42d7ff0d4d17ff11e59e5e"
+          },
+          "lose_refill": {
+            "edits": {
+              "PatchFlow.xdl": "2a97ada163e621e526208d34f9332a2ba75afbca5b70ffd567e92a072bbcf9db"
+            },
+            "first": [
+              9,
+              "after",
+              "rsp_valid",
+              1,
+              0
+            ],
+            "restored": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+            "trace": "2ed1814fadcd70982da2bc4ee398d40fb6a72b9006110a2f9bc406a63e06589f",
+            "warm": "7c39502a0d79a5d2f3454109c3e71b33a115a5d89e0e0cbd2d1a43e21fea2637"
+          },
+          "read_new": {
+            "edits": {
+              "PatchBank.xdl": "00b4552c929f96df6572b43e6b6692eded11a2d490544c0b7961d8fac9c369f6"
+            },
+            "first": [
+              8,
+              "after",
+              "rsp_data",
+              2105,
+              2265
+            ],
+            "restored": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+            "trace": "a5506431b4e9e8d1ae8f00900b72504c00a12ddbc1ed6169c20c011d8014e999",
+            "warm": "1f0930c378aae9bf71c9c380c415ab77592a03816a445f0c7a1e725de7a5ff89"
+          },
+          "reset_write": {
+            "edits": {
+              "PatchTop.xdl": "e07c15ad832acb09e53a315351db7d995b7c91968a711aa4b8e251970e811ba7"
+            },
+            "first": [
+              37,
+              "after",
+              "rsp_data",
+              2643,
+              4095
+            ],
+            "restored": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+            "trace": "14e8d99031709e6f8a91d938e62f2068aca6a0798585845e198132bbb3606a26",
+            "warm": "5d1fcea827b62ba8b5f59aa5b72c7b6bffa30b029fc1f683126374050c8b25b8"
+          },
+          "stall_writes": {
+            "edits": {
+              "PatchTop.xdl": "80b21077a3f09fbab3f7fc30d3212301d441ba176d7228164a66174a01d350fb"
+            },
+            "first": [
+              10,
+              "before",
+              "wr_ready",
+              1,
+              0
+            ],
+            "restored": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+            "trace": "cc44cfed108546f36561fbd57301f745bc4c189bea20691e7fd3ecd8664db22a",
+            "warm": "5f48244780d4ec7b60e722d31e7e70f336ffc04205afd900c395abb98a268d79"
+          },
+          "whole_word": {
+            "edits": {
+              "PatchBank.xdl": "f6f629d2b89ec5f70bda4c9f6b668c3d586b0adc43ad3799d1d9d0c3fe93f8c4"
+            },
+            "first": [
+              9,
+              "after",
+              "rsp_data",
+              2520,
+              2344
+            ],
+            "restored": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+            "trace": "14d916adf8ee694b15e2251f29f8247baa01d8ccff59dcd22829713c50aa8120",
+            "warm": "0f5e582795a56c03c55cb83984c8d299d3a0a08e4b25189f713f717e4c2e9fc0"
+          },
+          "zero_mask": {
+            "edits": {
+              "PatchTop.xdl": "44b25bb8acb35e6a3be22bd61d1f6da2c06dc43619627d9acaa299915b3ebcb9"
+            },
+            "first": [
+              30,
+              "after",
+              "rsp_bypass",
+              0,
+              1
+            ],
+            "restored": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+            "trace": "f43ff9feabb3aee2da4fda0c09171684b49073720729c8de486b46dac2e564c2",
+            "warm": "12a89f468ded700ef5d7da5dd0d16311641c710095040f8c1c8be452431f4a8c"
+          }
+        },
+        "model_only": [
+          "erase",
+          "resample",
+          "same_value"
+        ],
+        "rejected": {
+          "restored": "655ab27d756aaa3af6ce07e1b1c5d65630acf4a01a8844785f18c7358a8846c3",
+          "width": {
+            "code": "E_TYPE",
+            "event": null,
+            "instance": "PatchTop",
+            "message": "expected Uint(11), got Uint(12) in PatchTop {}",
+            "params": {},
+            "primary": {
+              "column": 41,
+              "end_column": 42,
+              "file": "PatchTop.xdl",
+              "line": 33
+            },
+            "secondary": null
+          }
+        }
+      },
+      "modes": {
+        "normal": {
+          "counts": {
+            "accepted": 324,
+            "blocked_cancelled": 3,
+            "bypass": 30,
+            "cancelled": 4,
+            "delivered": 320,
+            "error_held": 79,
+            "invalid": 84,
+            "max_stall": 19,
+            "refill": 287,
+            "same": 81,
+            "same_value": 8,
+            "write_held_addr": 43,
+            "writes": 515
+          },
+          "cycles": 701,
+          "events": 2103,
+          "events_sha256": "f974c3837be04121a2f0ace547a527d98bfd9def4bcc5ee2d14f00a41d5e4474",
+          "hardware": {
+            "bank": {
+              "clock": "clk",
+              "latency": 0,
+              "mode": "read_now",
+              "module": "PatchBank",
+              "name": "cells"
+            },
+            "hashes": {
+              "gates": "24eb3b44976dd276b44df32b32304b202d959365cba18718d7a294d93397ef58",
+              "ir": "79d931494572dfb5722a38afb7cba20fa45b29916fe7f33970671cc15194931b",
+              "map": "1cb8def73f8a3fde5a0b9f8d7daecc2a1556071660f795a3dcc25a63e0d7f32f",
+              "netmap": "ff7a4e81e3e09eedb1b316c89f0e8ba8bcae9e2e1b32a295e1f4e01514209972",
+              "rtlil": "f69b61ab287c3ee7fde2662d773b94a47b5e5b8f7922f35a080cea18df1c784c",
+              "signature": "e0798e5450a322fb6390664fb24ec91172799b4d35e0d7cdb14cba784a3229a4",
+              "sv": "45039beb5987d25bcf515346712996038a1ba43910df591cc6e8c030d15e73c6",
+              "timing": "650d7f2a327ed934868dc20993f921b538aace68cdc76b2be1835a65ffdc9edb",
+              "v": "5a6b22d0ca8120b39e3da0f3ccc74d37d03d40ef3ff9d50aea16cf50b31329b2"
+            },
+            "hierarchy": {
+              "PatchBank": {},
+              "PatchFlow": {},
+              "PatchTop": {
+                "bank": "PatchBank",
+                "flow": "PatchFlow"
+              }
+            },
+            "locations": {
+              "gates": 965,
+              "rtlil": 198,
+              "sv": 115,
+              "v": 122
+            },
+            "registers": {
+              "PatchBank": 12,
+              "PatchFlow": 6,
+              "PatchTop": 0
+            },
+            "results": {
+              "gates": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 64,
+                    "$_DFFE_PP_": 89,
+                    "$_MUX_": 156,
+                    "$_NOT_": 21,
+                    "$_OR_": 39,
+                    "$_SDFFE_PP0P_": 1,
+                    "$_XOR_": 3,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 283,
+                  "flops": 90,
+                  "mapped": "95f35925349db4c1070136c1597d1d79b96161827275cf687efd0f67ffe3d331"
+                },
+                "first": null,
+                "trace": "d88ba515eac9c9e536d69cfde2af400cb71e549a33d6e341d3a83f6d0e0fc40e"
+              },
+              "rtlil": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 120,
+                    "$_DFFE_PP_": 89,
+                    "$_MUX_": 111,
+                    "$_NOT_": 23,
+                    "$_OR_": 28,
+                    "$_SDFFE_PP0P_": 1,
+                    "$_XOR_": 3,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 285,
+                  "flops": 90,
+                  "mapped": "e548ea4ff19df0aa00033bb5525bf1dee9bbd8981a2489269fbecffe1ad5257d"
+                },
+                "first": null,
+                "trace": "d88ba515eac9c9e536d69cfde2af400cb71e549a33d6e341d3a83f6d0e0fc40e"
+              },
+              "sv": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 132,
+                    "$_DFFE_PP_": 89,
+                    "$_MUX_": 99,
+                    "$_NOT_": 23,
+                    "$_OR_": 28,
+                    "$_SDFFE_PP0P_": 1,
+                    "$_XOR_": 3,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 285,
+                  "flops": 90,
+                  "mapped": "8793aca91cd6f4ccf10e4276b5b2e1d83d42d9a22bb592492bce48390f7e7f46"
+                },
+                "first": null,
+                "trace": "d88ba515eac9c9e536d69cfde2af400cb71e549a33d6e341d3a83f6d0e0fc40e"
+              },
+              "v": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 132,
+                    "$_DFFE_PP_": 89,
+                    "$_MUX_": 99,
+                    "$_NOT_": 23,
+                    "$_OR_": 28,
+                    "$_SDFFE_PP0P_": 1,
+                    "$_XOR_": 3,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 285,
+                  "flops": 90,
+                  "mapped": "8793aca91cd6f4ccf10e4276b5b2e1d83d42d9a22bb592492bce48390f7e7f46"
+                },
+                "first": null,
+                "trace": "d88ba515eac9c9e536d69cfde2af400cb71e549a33d6e341d3a83f6d0e0fc40e"
+              }
+            }
+          },
+          "implicit": {
+            "diagnostic": "PatchTop.xdl:11:19: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 25)",
+            "status": "rejected"
+          },
+          "observations": {
+            "emit-gates": {
+              "ns": 2351614,
+              "peak_kib": 6400
+            },
+            "emit-rtlil": {
+              "ns": 1829073,
+              "peak_kib": 5920
+            },
+            "emit-sv": {
+              "ns": 1964147,
+              "peak_kib": 5864
+            },
+            "emit-v": {
+              "ns": 1842027,
+              "peak_kib": 6100
+            },
+            "events": {
+              "ns": 20964968,
+              "peak_kib": 6116
+            }
+          },
+          "orc": "PatchBank.xdl:10:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+          "trace": "0cdc43cbfeeafe1f025fc0651acdc84eff23c3aaa5dfd5241b608fa95d486155"
+        },
+        "post-off": {
+          "counts": {
+            "accepted": 324,
+            "blocked_cancelled": 3,
+            "bypass": 0,
+            "cancelled": 4,
+            "delivered": 320,
+            "error_held": 79,
+            "invalid": 84,
+            "max_stall": 19,
+            "refill": 287,
+            "same": 81,
+            "same_value": 0,
+            "write_held_addr": 43,
+            "writes": 515
+          },
+          "cycles": 701,
+          "events": 2103,
+          "events_sha256": "1ebbf0e1003c220db50fe8af98f19e8d1ccc37398fd6dd25067505332d12b916",
+          "hardware": {
+            "bank": {
+              "clock": "clk",
+              "latency": 0,
+              "mode": "read_now",
+              "module": "PatchBank",
+              "name": "cells"
+            },
+            "hashes": {
+              "gates": "24eb3b44976dd276b44df32b32304b202d959365cba18718d7a294d93397ef58",
+              "ir": "79d931494572dfb5722a38afb7cba20fa45b29916fe7f33970671cc15194931b",
+              "map": "1cb8def73f8a3fde5a0b9f8d7daecc2a1556071660f795a3dcc25a63e0d7f32f",
+              "netmap": "ff7a4e81e3e09eedb1b316c89f0e8ba8bcae9e2e1b32a295e1f4e01514209972",
+              "rtlil": "f69b61ab287c3ee7fde2662d773b94a47b5e5b8f7922f35a080cea18df1c784c",
+              "signature": "e0798e5450a322fb6390664fb24ec91172799b4d35e0d7cdb14cba784a3229a4",
+              "sv": "45039beb5987d25bcf515346712996038a1ba43910df591cc6e8c030d15e73c6",
+              "timing": "650d7f2a327ed934868dc20993f921b538aace68cdc76b2be1835a65ffdc9edb",
+              "v": "5a6b22d0ca8120b39e3da0f3ccc74d37d03d40ef3ff9d50aea16cf50b31329b2"
+            },
+            "hierarchy": {
+              "PatchBank": {},
+              "PatchFlow": {},
+              "PatchTop": {
+                "bank": "PatchBank",
+                "flow": "PatchFlow"
+              }
+            },
+            "locations": {
+              "gates": 965,
+              "rtlil": 198,
+              "sv": 115,
+              "v": 122
+            },
+            "registers": {
+              "PatchBank": 12,
+              "PatchFlow": 6,
+              "PatchTop": 0
+            },
+            "results": {
+              "gates": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 64,
+                    "$_DFFE_PP_": 89,
+                    "$_MUX_": 156,
+                    "$_NOT_": 21,
+                    "$_OR_": 39,
+                    "$_SDFFE_PP0P_": 1,
+                    "$_XOR_": 3,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 283,
+                  "flops": 90,
+                  "mapped": "95f35925349db4c1070136c1597d1d79b96161827275cf687efd0f67ffe3d331"
+                },
+                "first": null,
+                "trace": "b87d8d4feabd19dc9a149a0480139ac3bf77ec9883022cc353f6efd4f8b9779b"
+              },
+              "rtlil": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 120,
+                    "$_DFFE_PP_": 89,
+                    "$_MUX_": 111,
+                    "$_NOT_": 23,
+                    "$_OR_": 28,
+                    "$_SDFFE_PP0P_": 1,
+                    "$_XOR_": 3,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 285,
+                  "flops": 90,
+                  "mapped": "e548ea4ff19df0aa00033bb5525bf1dee9bbd8981a2489269fbecffe1ad5257d"
+                },
+                "first": null,
+                "trace": "b87d8d4feabd19dc9a149a0480139ac3bf77ec9883022cc353f6efd4f8b9779b"
+              },
+              "sv": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 132,
+                    "$_DFFE_PP_": 89,
+                    "$_MUX_": 99,
+                    "$_NOT_": 23,
+                    "$_OR_": 28,
+                    "$_SDFFE_PP0P_": 1,
+                    "$_XOR_": 3,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 285,
+                  "flops": 90,
+                  "mapped": "8793aca91cd6f4ccf10e4276b5b2e1d83d42d9a22bb592492bce48390f7e7f46"
+                },
+                "first": null,
+                "trace": "b87d8d4feabd19dc9a149a0480139ac3bf77ec9883022cc353f6efd4f8b9779b"
+              },
+              "v": {
+                "cost": {
+                  "cells": {
+                    "$_AND_": 132,
+                    "$_DFFE_PP_": 89,
+                    "$_MUX_": 99,
+                    "$_NOT_": 23,
+                    "$_OR_": 28,
+                    "$_SDFFE_PP0P_": 1,
+                    "$_XOR_": 3,
+                    "$scopeinfo": 2
+                  },
+                  "combinational": 285,
+                  "flops": 90,
+                  "mapped": "8793aca91cd6f4ccf10e4276b5b2e1d83d42d9a22bb592492bce48390f7e7f46"
+                },
+                "first": null,
+                "trace": "b87d8d4feabd19dc9a149a0480139ac3bf77ec9883022cc353f6efd4f8b9779b"
+              }
+            }
+          },
+          "implicit": {
+            "diagnostic": "PatchTop.xdl:11:19: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 25)",
+            "status": "rejected"
+          },
+          "observations": {
+            "emit-gates": {
+              "ns": 2526332,
+              "peak_kib": 6364
+            },
+            "emit-rtlil": {
+              "ns": 2104410,
+              "peak_kib": 5772
+            },
+            "emit-sv": {
+              "ns": 2036712,
+              "peak_kib": 5612
+            },
+            "emit-v": {
+              "ns": 1889176,
+              "peak_kib": 6324
+            },
+            "events": {
+              "ns": 21335945,
+              "peak_kib": 6028
+            }
+          },
+          "orc": "PatchBank.xdl:10:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+          "trace": "ba48eba38a8472023980817939c12d52092c2dd5d58216f4788724ffc9a95c7f"
+        }
+      },
+      "sources": {
+        "PatchBank.xdl": "720ea272744849a46fe043b38641b27fe0085bed272cb06bc98b8dae6964e3af",
+        "PatchFlow.xdl": "ee3224c6d391ab4976c4acf7f3fc24602a3b98d76c0d87f92c61897e2eb27eb3",
+        "PatchTop.xdl": "36356ad18404b8c48923bd7632dc573e63f007e21944c5280c8397591556ae0b"
+      }
+    }
+  },
+  "short": false
+}
