@@ -122,3 +122,24 @@ def compare(left, right, sampled):
     return dict(recovery_event=event+1, state=[state, state2], effects=[effects, effects2],
                 first_ready=[int(tail[1][0][0]), int(tail2[1][0][0])],
                 final_effects=[tail[-1][3], tail2[-1][3]])
+
+
+def check_prefix(trial, left, right, recovery):
+    """No local TX record of inputs, ready, or sampled state can recover this bit."""
+    blocked = Trial(trial.number, 0, trial.sampled, trial.probe)
+    start = 4*(1+(trial.number-1)*6+3)
+    for index, (a, b) in enumerate(zip(blocked.events(), trial.events(), strict=True)):
+        if start <= index < start+4:
+            require(dict(a, take=1) == b and not a["take"], "not a single take decision")
+        else:
+            require(a == b, "unintended input difference")
+    # Independent trials share a simulation, so compare only from the first
+    # joint reset edge. The low setup event before it may still reflect a prior trial.
+    for i in range(1, recovery+1):
+        pins, state, accepted, _ = left[i]
+        pins2, state2, accepted2, _ = right[i]
+        require(accepted == accepted2 and pins[0] == pins2[0], "sender saw a different port")
+        if not trial.sampled:
+            require(state[0]+state[4:] == state2[0]+state2[4:], "sender retained evidence")
+        if i < start or i >= recovery-2:
+            require(pins == pins2, "port mismatch outside loss window")

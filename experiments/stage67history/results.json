@@ -1,0 +1,193 @@
+{
+  "events": 12576,
+  "events_sha256": "26c8f06da471980264bf75051363e6ee0538b4acffb4ad7b0f7cd8b101f7216d",
+  "files": {
+    "gates": {
+      "source": "b394ae9d57a35dc56e766d5137df7c9ab4eefec60cf49c19bbae8809eb976c24",
+      "synth": "72f733cd23899bfd97a37c6157fd4e634bf24684c4cf78562817946524c87eb6"
+    },
+    "rtlil": {
+      "source": "884169473349b58cdbf9769c113a767aa701f8f0f627f85edda077bef4fcd5ee",
+      "synth": "92b188282c60a1874403be6e5b3418ef90db216c9e636b8d381a685fd391c6eb"
+    },
+    "sv": {
+      "source": "ab5a56d080ace3db9204b4f4d8f2ee44679cd6eea5ce3898765b935db2b1668e",
+      "synth": "327997b6d4d106d013e0397e9b8813af19592d87eb23ae0aab8de6936b3c3363"
+    },
+    "v": {
+      "source": "cf4d34ab65bb25f7650d9fddf21eaa34784d592988d8bb16d46aa819b3e89efd",
+      "synth": "327997b6d4d106d013e0397e9b8813af19592d87eb23ae0aab8de6936b3c3363"
+    }
+  },
+  "next_states": {
+    "1": 4,
+    "2": 3
+  },
+  "pairs": {
+    "sampled1": {
+      "effects": [
+        0,
+        1
+      ],
+      "final_effects": [
+        1,
+        2
+      ],
+      "first_ready": [
+        0,
+        1
+      ],
+      "recovery_event": 28,
+      "state": [
+        "100000",
+        "100010"
+      ]
+    },
+    "sampled2": {
+      "effects": [
+        1,
+        2
+      ],
+      "final_effects": [
+        1,
+        2
+      ],
+      "first_ready": [
+        0,
+        1
+      ],
+      "recovery_event": 52,
+      "state": [
+        "000011",
+        "000001"
+      ]
+    },
+    "sampled8": {
+      "effects": [
+        7,
+        8
+      ],
+      "final_effects": [
+        7,
+        8
+      ],
+      "first_ready": [
+        0,
+        1
+      ],
+      "recovery_event": 196,
+      "state": [
+        "000011",
+        "000001"
+      ]
+    },
+    "sampled9": {
+      "effects": [
+        8,
+        9
+      ],
+      "final_effects": [
+        9,
+        10
+      ],
+      "first_ready": [
+        0,
+        1
+      ],
+      "recovery_event": 220,
+      "state": [
+        "100000",
+        "100010"
+      ]
+    },
+    "stopped1": {
+      "effects": [
+        0,
+        1
+      ],
+      "final_effects": [
+        1,
+        2
+      ],
+      "first_ready": [
+        0,
+        0
+      ],
+      "recovery_event": 24,
+      "state": [
+        "100000",
+        "100000"
+      ]
+    },
+    "stopped2": {
+      "effects": [
+        1,
+        2
+      ],
+      "final_effects": [
+        1,
+        2
+      ],
+      "first_ready": [
+        0,
+        0
+      ],
+      "recovery_event": 48,
+      "state": [
+        "000011",
+        "000011"
+      ]
+    },
+    "stopped8": {
+      "effects": [
+        7,
+        8
+      ],
+      "final_effects": [
+        7,
+        8
+      ],
+      "first_ready": [
+        0,
+        0
+      ],
+      "recovery_event": 192,
+      "state": [
+        "000011",
+        "000011"
+      ]
+    },
+    "stopped9": {
+      "effects": [
+        8,
+        9
+      ],
+      "final_effects": [
+        9,
+        10
+      ],
+      "first_ready": [
+        0,
+        0
+      ],
+      "recovery_event": 216,
+      "state": [
+        "100000",
+        "100000"
+      ]
+    }
+  },
+  "probes_per_state": 64,
+  "probes_sha256": "534cc70a9e9ab0037aa0bf821b6ba080dd7d34a4aff4838dbf21bfed994691b5",
+  "source": "0807411b34184a4b16f3bd6cc2327205980a408c9bcfedad858ddf9ea8bae803",
+  "state_order": [
+    "req",
+    "xdl$arrived$meta",
+    "arrived",
+    "ack",
+    "xdl$confirmed$meta",
+    "confirmed"
+  ],
+  "trace_sha256": "e970da89d7fbfda656be603b6d37af37fbc916c36baaef39aad7506000859fb3",
+  "trials": 272
+}

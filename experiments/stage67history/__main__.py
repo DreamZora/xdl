@@ -8,7 +8,8 @@ import shutil
 from xdl_tools.coverage import require
 from xdl_tools.project.manifest import digest
 from ..syntax.verify_rtl import run
-from . import CLOCKS, HERE, INPUTS, NUMBERS, OUTPUTS, SOURCE, STATE, account, compare, trials, witness
+from . import (CLOCKS, HERE, INPUTS, NUMBERS, OUTPUTS, SOURCE, STATE,
+               account, check_prefix, compare, trials, witness)
 
 
 def bench(work, inputs):
@@ -127,8 +128,9 @@ def check(work, compiler):
         offset += len(rows)
         side = witness(trial, segment)
         if not trial.delivered:
-            first = side
+            first, prior = side, segment
             continue
+        check_prefix(trial, prior, segment, side[0])
         pair = compare(first, side, trial.sampled)
         if trial.probe is not None:
             key = str(trial.number)
