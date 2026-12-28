@@ -1,0 +1,26 @@
+// Reset both domains together at startup. Count actual handshakes modulo eight.
+module EventMeter(
+    in tx_clk: clock, in rx_clk: clock, in tx_rst: reset, in rx_rst: reset,
+    in offer: bit @tx, in take: bit @rx,
+    out ready: bit @tx, out pending: bit @rx,
+    out sent: uint[3] @tx, out received: uint[3] @rx
+) {
+    domain tx = rising(tx_clk) reset sync high(tx_rst)
+    domain rx = rising(rx_clk) reset sync high(rx_rst)
+    sync tx {
+        reg accepted: uint[3] = 0
+        inst link = Toggle(
+            tx_clk = tx_clk, rx_clk = rx_clk, tx_rst = tx_rst, rx_rst = rx_rst,
+            offer = offer, take = take
+        )
+        next accepted = (offer & link.ready) ? accepted +% 1 : accepted
+        drive ready = link.ready
+        drive sent = accepted
+    }
+    sync rx {
+        reg delivered: uint[3] = 0
+        next delivered = (take & link.pending) ? delivered +% 1 : delivered
+        drive pending = link.pending
+        drive received = delivered
+    }
+}

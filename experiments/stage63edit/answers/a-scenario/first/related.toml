@@ -1,0 +1,14 @@
+kind = "related"
+source = "tx_clk"
+target = "rx_clk"
+reason = "Both ideal primary clocks share the time origin of the project test fixture."
+
+[resets.tx_rst]
+clock = "tx_clk"
+min_ns = "0.125"
+max_ns = "0.375"
+
+[resets.rx_rst]
+clock = "rx_clk"
+min_ns = "0.15"
+max_ns = "0.45"

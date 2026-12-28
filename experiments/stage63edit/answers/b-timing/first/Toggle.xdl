@@ -1,0 +1,23 @@
+// One outstanding event. Acknowledgement changes only on a destination transfer.
+module Toggle(
+    in tx_clk: clock, in rx_clk: clock, in tx_rst: reset, in rx_rst: reset,
+    in offer: bit @tx, in take: bit @rx,
+    out ready: bit @tx, out pending: bit @rx
+) {
+    domain tx = rising(tx_clk) reset sync high(tx_rst)
+    domain rx = rising(rx_clk) reset sync high(rx_rst)
+    sync tx {
+        reg req: bit = 0
+        sync_level confirmed = ack
+        let space = req == confirmed
+        next req = (offer & space) ? !req : req
+        drive ready = space
+    }
+    sync rx {
+        reg ack: bit = 0
+        sync_level arrived = req
+        let waiting = arrived != ack
+        next ack = (waiting & take) ? arrived : ack
+        drive pending = waiting
+    }
+}
