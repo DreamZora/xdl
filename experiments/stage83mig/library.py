@@ -25,6 +25,12 @@ def replay(suite, out, programs, stamps, jobs):
             "--orc", programs["orc"], "--json", path]
     with (out / (suite + ".log")).open("x") as stream:
         subprocess.run(args, cwd=ROOT, check=True, timeout=2400, stdout=stream, stderr=subprocess.STDOUT)
+    return verify(suite, path, stamps)
+
+
+def verify(suite, path, stamps):
+    if suite not in UPDATED:
+        return recheck.verify(suite, read(path), stamps, RC2)
     reference = HERE.parent / "stage78mask" / UPDATED[suite]
     expected = read(reference)
     expected["tools"].update(version=f"xdl {RC2}", compiler=stamps["compiler"], orc=stamps["orc"])
@@ -52,7 +58,7 @@ def stored_reference(prior):
     return result
 
 
-def full(programs, out, jobs):
+def full(programs, out, jobs, *, retained=None):
     out.mkdir()
     stamps = tools(programs)
     prior = read(HERE.parent / "stage75/results.json")
@@ -69,10 +75,12 @@ def full(programs, out, jobs):
     rows = output.splitlines()
     require(len(rows) == 11 and json.loads(rows[-1]) == read(HERE.parent / "stage75/rc.json")["example"],
             "changed example")
-    cases = {}
+    cases = {} if retained is None else {
+        name: verify(name, retained[name], stamps) for name in recheck.ALL
+    }
     with ThreadPoolExecutor(jobs) as pool:
         calls = {suite: pool.submit(replay, suite, out, programs, stamps, jobs)
-                 for suite in sorted(recheck.ALL, key=lambda name: name != "stage46h")}
+                 for suite in sorted(recheck.ALL, key=lambda name: name != "stage46h") if suite not in cases}
         calls.update({task.__name__: pool.submit(stored.check, task, programs) for task in TASKS})
         for name, call in calls.items():
             cases[name] = call.result()

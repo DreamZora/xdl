@@ -9,6 +9,7 @@ from . import HERE, MASK, ROOT, library_delta, old_and_new, read
 from .audit import cross
 from .library import rows, stored_reference
 from .migration import stale
+from .recover import FAILURE, retain
 
 
 class Migration(unittest.TestCase):
@@ -24,6 +25,18 @@ class Migration(unittest.TestCase):
     def test_original_cross_checks(self):
         report = read(HERE.parent / "stage78/summary.json")
         self.assertEqual(cross(report), report)
+
+    def test_recovery_refuses_other_failures_and_competing_success(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = root / "stage46h.log"
+            log.write_text("RuntimeError: unexpected result\n")
+            with self.assertRaisesRegex(ValueError, "timeout"):
+                retain(root, root / "serial.json", {})
+            log.write_text(FAILURE + "\n")
+            (root / "stage46h.json").write_text("{}\n")
+            with self.assertRaisesRegex(ValueError, "timeout"):
+                retain(root, root / "serial.json", {})
 
     def test_only_masked_merge(self):
         key = MASK.removeprefix("stdlib/")

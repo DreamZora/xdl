@@ -15,3 +15,24 @@ python3 -m unittest discover -s experiments/stage83mig -t .
 - 重跑 [75](../stage75/) 的 XStored 五组对照和十四个套件。替换 13、22 的参照为 [F47 修正后的实测](../stage78mask/)，其余保留原判据。重跑 [78](../stage78/) 的四组交叉反例及 [扩位](../stage80extend/) 和 [窄化](../stage80narrow/) 的各项对照。允许程序身份及实际版本号变化，不允许输入、故障首差、硬件开销或 FFT 结果意外变化。
 - 分别用 RC1、RC2 静态程序直接读取各自包内 XExtend、XNarrow，另用 RC2 的 ORC 读取 RC2 库。对 8→11、16→19、9→8 和 13→8 共 74,496 个已知输入逐个检查所有端口和实际执行引擎。未知位与四种输出另按 80 的向量复验，不把这次穷举外推到其他参数或任意未知位。
 - 运行输出写入新目录，涉及个人路径和临时目录的明细仅本地保留。离线检查验证已提交记录与各项判据的一致性，不能代替实际执行。
+
+## 65×65 VVP 超时的专项复测
+
+首轮 `stage46h.log` 末行必须是 `Products_A65_B65/group` 的 vvp 150 秒超时，且第一轮没有本套的成功报告。保留首轮目录。避开高负载，仍用原来的程序、激励、判定和超时，只将 46h 套件改为单任务运行。其他失败不能用此入口代替分析。下面的路径变量都取绝对路径，`$first` 是前述命令的 `--out`，`$build` 是[独立构建归档](../stage83build/README.md)，`$retry` 是新目录。
+
+```sh
+set -eu
+mkdir "$retry"
+(
+  cd "$one/tree"
+  python3 -m experiments.stage46h --compiler "$one/dist/kit/xdl" \
+    --orc "$one/jit/release/xdl" --jobs 1 --json "$retry/stage46h.json" \
+    > "$retry/stage46h.log" 2>&1
+)
+python3 -m experiments.stage83mig.recover --preview "$preview/dist/kit/xdl" \
+  --rc1 "$rc1/dist/kit/xdl" --candidate "$one" --revision "$rev" \
+  --first "$first" --serial "$retry/stage46h.json" --build "$build" --out "$retry/complete"
+python3 -m experiments.stage83mig.audit "$retry/complete/results.json" "$build"
+```
+
+合并前按同版身份逐份核对其他十三个套件的完整 JSON、串行复测与各专项记录。首轮因异常未形成独立回执的 XStored 及 FFT 成本重新运行。最终输出分别记录初次错误与各套件摘要、合同和升级结果。
