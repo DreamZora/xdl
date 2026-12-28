@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -53,7 +54,22 @@ def dependencies(path):
     return files
 
 
-def build(args, work):
+def check_synthesis(proc):
+    if not proc.returncode:
+        return
+    detail = proc.stderr.decode(errors="replace").strip()
+    if proc.returncode < 0:
+        number = -proc.returncode
+        try:
+            reason = signal.Signals(number).name
+        except ValueError:
+            reason = f"signal {number}"
+    else:
+        reason = f"exit {proc.returncode}"
+    raise ValueError(f"yosys failed ({reason})" + (f": {detail}" if detail else ""))
+
+
+def build(args, work, *, adapter=None):
     config = args.target.read_bytes()
     doc = profile(config)
     kinds = sorted(args.require or [])
@@ -72,17 +88,22 @@ def build(args, work):
     (work/"ir.json").write_bytes(encoded(art["ir"]))
     (work/"sources.json").write_bytes(encoded(art["sources"]))
     flags = doc["options"] + [f for cap in caps.values() for f in cap["options"]]
-    synth = " ".join([doc["synth"], "-top", top, *flags])
+    # Only explicitly executed package code can supply an alternative flow.
+    # The user's profile and CLI still accept no script fragments.
+    synth = (" ".join([doc["synth"], "-top", top, *flags]) if adapter is None
+             else adapter.synthesis(top, doc, kinds))
     script = (f"read_rtlil design.il; hierarchy -check -top {top}; flatten; "
               f"check -assert; write_json raw.json; {synth}; check -assert; scc -expect 0; "
               "write_json mapped.json; write_verilog -noattr mapped.v")
     proc = subprocess.run([yosys, "-E", "deps", "-qp", script], cwd=work,
                           capture_output=True, timeout=180)
-    require(proc.returncode == 0, proc.stderr.decode(errors="replace"))
+    check_synthesis(proc)
     tech = dependencies(work/"deps")
     raw, mapped = (json.loads((work/p).read_bytes())["modules"][top]
                    for p in ("raw.json", "mapped.json"))
     matches = inspect(raw, mapped, rows, caps)
+    if adapter is not None:
+        adapter.verify(mapped, matches)
     for row in art["sources"]["files"]:
         require(row["sha256"] == digest(row["path"]), f"source changed: {row['path']}")
     require(config == args.target.read_bytes()
@@ -109,10 +130,10 @@ def compare(actual, expected):
                 f"different file: {p.name}")
 
 
-def main(*, target: Path | None = None, required: str | None = None):
+def main(*, target: Path | None = None, required: str | None = None, adapter=None):
     """An explicit adapter can pin a profile and its default hard operation."""
     cli = argparse.ArgumentParser(description=__doc__)
-    if (target is None) != (required is None):
+    if (target is None) != (required is None) or (adapter is not None and target is None):
         cli.error("E_PROFILE: an adapter must specify both target and operation")
     cli.add_argument("source", help="top .xdl source")
     cli.add_argument("--target", type=Path, required=target is None,
@@ -144,7 +165,7 @@ def main(*, target: Path | None = None, required: str | None = None):
         with TemporaryDirectory(dir=None if args.check else args.out.parent) as tmp:
             work = Path(tmp)/"stage"
             work.mkdir()
-            report = build(args, work)
+            report = build(args, work, adapter=adapter)
             if args.check:
                 compare(args.out, work)
             else:

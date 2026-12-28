@@ -1,10 +1,11 @@
 schema = 1
 name = "ice40.product"
-version = "1.0.0"
+version = "1.1.0"
 
 [files]
 profile = "up5k.toml"
 mapper = "map_product.py"
+external = "map_external.py"
 policy = "policy.toml"
 adapter = "adapter.py"
 graph = "engine/__init__.py"
@@ -18,5 +19,6 @@ patch = "nextpnr/up5k.patch"
 
 [tools]
 map = "mapper"
+external = "external"
 place = "adapter"
 build = "builder"

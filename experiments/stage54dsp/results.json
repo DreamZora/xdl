@@ -1,5 +1,5 @@
 {
-  "compiler": "9078f48ce924d5e114022fc49b3306da47f8672c94588b3d9a9b95bd9ecd2d92",
+  "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
   "contract": "32ef8b46eb7eebd842352b615ba430f9dfb65a6aeeae5a7a543427a121734141",
   "files": {
     "adapter.py": "9ad98bba1624d10b80c20d7e0a745ebedc49351829bec96da63901c382a25fb0",
@@ -7,12 +7,13 @@
     "engine/__init__.py": "f057ec32edac43b513ad114322b513ff4c54f88383639a27b9b88895cff08478",
     "engine/driver.py": "6c32ac3d4ab4b558a6d8abbd86fa77e2d8955322d1514a9a3d6767b3d7b65517",
     "engine/timing.py": "8992a72c89dcba1854086214b85d7e2619d67c73e14ed728663bacacce9fbc23",
+    "map_external.py": "cde9de07a3d11ee2e0055c1ca5a3a1408ae03776ab2320fd0243ed6ede43cc29",
     "map_product.py": "b6454a18e6984b2d46c1ab8b7365305089d6f92a37a97b130d8ec89c9ed35ae0",
     "nextpnr/__init__.py": "cb9fff5acb23156f83e70d1fd780805f2c393cc1f63b6ac3b443e618a7bf9a6d",
     "nextpnr/build.py": "7587110f2ab04a86063a439a673fc39153a8065f408563b0f89ea7181b003184",
     "nextpnr/library.py": "6da283e12996bf5343bdda0d4186555a1d7e86950d46bd0bfedccab146628eaf",
     "nextpnr/up5k.patch": "19a2b0f012707d6e168cbd605b7200d155a51f422c84089ab1d0d04bded3e26d",
-    "package.toml": "a749ce34186bd116b9892d8c763bd3cc0b0091513b57794b5363dc66eb173dec",
+    "package.toml": "830157f29491f26b9c4add0d39bc07115657c013cc6b511795c858dde8a2a3b5",
     "policy.toml": "15fa82f6eb0a085fc55fe7eba1df1f244b232cb93e308fa3ec70c3b4cbd84f59",
     "up5k.toml": "7da688ddd9634c892b3d044a07b1ad216f3e45a9b19a854fd64bf32ef3ca9cf4"
   },
