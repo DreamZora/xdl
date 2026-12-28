@@ -1,0 +1,8 @@
+module Lane(in c: clock, in clear_n: reset, in d: uint[2] @unit, out q: uint[2] @unit) {
+    domain unit = rising(c) reset sync low(clear_n)
+    sync unit {
+        reg held: uint[2] = 0
+        next held = d
+        drive q = held
+    }
+}

@@ -1,0 +1,11 @@
+module Pair(
+    in sys_clk: clock, in wipe_n: reset,
+    in word: uint[2] @bank, out sample: uint[2] @bank
+) {
+    domain bank = rising(sys_clk) reset sync low(wipe_n)
+    sync bank {
+        inst a = Lane(c = sys_clk, clear_n = wipe_n, d = word)
+        inst b = Lane(c = sys_clk, clear_n = wipe_n, d = a.q)
+        drive sample = b.q
+    }
+}

@@ -1,0 +1,17 @@
+module Shared(
+    in ca: clock, in cb: clock, in rst: reset,
+    in da: bit @a, in db: bit @b, out qa: bit @a, out qb: bit @b
+) {
+    domain a = rising(ca) reset async_sync high(rst)
+    domain b = rising(cb) reset async_sync high(rst)
+    sync a {
+        reg x: bit = 0
+        next x = da
+        drive qa = x
+    }
+    sync b {
+        reg y: bit = 0
+        next y = db
+        drive qb = y
+    }
+}

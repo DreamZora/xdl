@@ -1,0 +1,7 @@
+module Short(in clk: clock, in rst: bit, in d: bit, out q: bit) {
+    sync rising(clk) reset high(rst) {
+        reg held: bit = 0
+        next held = d
+        drive q = held
+    }
+}

@@ -1,0 +1,9 @@
+module Unused(
+    in clk: clock, in wipe: reset, in spare: reset,
+    in d: bit @pass, out q: bit @pass
+) {
+    domain pass = rising(clk) reset sync high(wipe)
+    sync pass {
+        drive q = d
+    }
+}

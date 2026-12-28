@@ -1,0 +1,8 @@
+module Data(in clk: clock, in rst: bit @io, in d: bit @io, out q: bit @io) {
+    domain io = rising(clk) reset none
+    sync io {
+        reg held: bit
+        next held = rst ? 0 : d
+        drive q = held
+    }
+}
