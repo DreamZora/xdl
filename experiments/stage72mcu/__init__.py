@@ -19,6 +19,8 @@ INPUTS = {
     "irq": ("interrupts", "docs/measurements/rv32-r6a2.json"),
     "traps": ("r6b.traps", "experiments/r6b/traps/results.json"),
     "dma": ("r6c", "experiments/r6c/results.json"),
+    "priority": ("r6c.arbiter.probe", "experiments/r6c/arbiter/priority.json"),
+    "shared": ("r6c.shared", "experiments/r6c/shared/results.json"),
     "cache": ("r7.run", "experiments/r7/results.json"),
     "r7hw": ("r7.hardware.system", "experiments/r7/hardware/soc.json"),
 }
@@ -29,6 +31,8 @@ PINS = {
     "irq": "89853ddffb1d3c9aa9033c3f363b02556129a589e064bf7ff89d97b1ef09a8eb",
     "traps": "2c5e4a29c7eb4357cbbd45ad74010942a9dc1a2ddcbbe1cd883c95b65bf89e21",
     "dma": "e1a7200f4ca2fdf90a595ea61001c1fd2aaf7956aa794453360801389bc36dc2",
+    "priority": "1dcaeb80601bbf9c3fb32b43116e586b488264405705b868df54c48e144f0948",
+    "shared": "1ec3455963ed224df46860bac22bc4529a687611f79427ed2bb485e0391b50ce",
     "cache": "6b5989247b7401af59bf2555dfdf1508d84fb412529b39da60e248f35711d096",
     "r7hw": "9e58aa2050d56b614c55ff9458eff5088b20c8f7bf9b9b83bc39956b779593c3",
 }
@@ -87,6 +91,11 @@ def expected(key, compiler, version, fixed):
             data[name]["interpreter"] = value
     elif key == "r7hw":
         data["tools"].update(version=version, compiler=compiler)
+    elif key == "priority":
+        data.update(xdl=version, compiler=compiler)
+    elif key == "shared":
+        data["tools"]["xdl"] = version
+        data["orc"] = "unchecked"
     else:
         data["tools"].pop("orc_sha256")
         data["tools"]["xdl_sha256"] = compiler

@@ -1,4 +1,4 @@
-"""Retain the actual seven reports and check the archived observations offline."""
+"""Retain the actual reports and check the archived observations offline."""
 import argparse
 import gzip
 from hashlib import sha256

@@ -47,6 +47,14 @@ class Contract(unittest.TestCase):
         other["tools"]["xdl_sha256"] = "9"*64
         self.reject("short", other, "xdl_sha256")
 
+    def test_priority(self):
+        blind = self.oracle("priority")
+        blind["indistinguishable"]["old/race"]["dma_wins"] = 1
+        self.reject("priority", blind, "dma_wins")
+        ram = self.oracle("shared")
+        ram["faults"]["cpu_priority"]["first_difference"][0] = 4
+        self.reject("shared", ram, "first_difference")
+
     def test_hardware(self):
         hw = self.oracle("r7hw")
         hw["targets"]["gates"]["cost"]["mapped_ns"] += 1

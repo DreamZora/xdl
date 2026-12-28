@@ -15,7 +15,7 @@ from ..stage7d.measure import digest, version
 from . import INPUTS, PINS, ROOT, check, irq_sv, read
 from .cost import measure
 
-ORDER = ("r7hw", "irq", "cache", "traps", "r5", "dma", "short")
+ORDER = ("r7hw", "irq", "cache", "traps", "shared", "priority", "r5", "dma", "short")
 
 
 def tools(quick):
@@ -86,8 +86,8 @@ def execute(args, out, binary):
     require(digest(compiler) == binary[1] and tools(args.quick) == env, "changed input tools")
     if not args.quick:
         full = read(out/"cache.json")["records"]
-        for name, record in read(out/"short.json")["records"].items():
-            require(full[name] == record, f"short case changed: {name}")
+        for name, short in read(out/"short.json")["records"].items():
+            require(full[name] == short, f"short case changed: {name}")
         for name, row in read(out/"r7hw.json")["targets"].items():
             require(row["raw"]["children"] == cost["counts"]["children"]
                     and row["raw"]["definitions"] == cost["counts"]["definitions"], f"{name}: wrong hierarchy")
