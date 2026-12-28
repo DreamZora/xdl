@@ -1,0 +1,169 @@
+{
+  "compiler": "4c4ff0abd8fbbbb2522213ac1b72ce26a8a3567b6b801e3538db9fcfd6835de3",
+  "counts": {
+    "deep": {
+      "exact": {
+        "source_opens": 5,
+        "statx": 10
+      },
+      "native": {
+        "manifest_opens": 2,
+        "readlink": 167,
+        "source_opens": 9,
+        "statx": 34
+      }
+    },
+    "short": {
+      "exact": {
+        "source_opens": 5,
+        "statx": 10
+      },
+      "native": {
+        "manifest_opens": 2,
+        "readlink": 83,
+        "source_opens": 9,
+        "statx": 34
+      }
+    },
+    "wide": {
+      "exact": {
+        "source_opens": 5,
+        "statx": 10
+      },
+      "native": {
+        "manifest_opens": 2,
+        "readlink": 83,
+        "source_opens": 9,
+        "statx": 34
+      }
+    }
+  },
+  "host": {
+    "cpu": 8,
+    "kernel": "7.0.0-48-generic",
+    "load_end": [
+      1.6435546875,
+      12.09130859375,
+      16.9287109375
+    ],
+    "load_start": [
+      1.6435546875,
+      12.09130859375,
+      16.9287109375
+    ],
+    "model": "AMD Ryzen 9 7945HX with Radeon Graphics",
+    "python": "3.14.4",
+    "rust": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "start": "2026-12-28T07:07:20.415473+00:00"
+  },
+  "inputs": {
+    "Product.xdl": "966a9d69c1a2844306b21bc8b3f7d8d13a4aa9f18b3588556faaac062e0d3683",
+    "base.jsonl": "ebb5ff9aedd771b8ef8d6c95d5a647afa3f149da2499efd1153cc88312ebcef3",
+    "changed.jsonl": "d2fd450fdc15c7c82faeade274a05c0a654651bcc71faa2491eb744ff61e3664",
+    "first root/bench/exec/Calculate.xdl": "060566f7930d9d2f29f4c2038214c1b27035ceaecf9721228c55b0d96fc42867",
+    "first root/bench/exec/ops.xdl": "e14bc2b96cd525453c0c1242ce93697178b5612d933f9f54fde032414844b7f1",
+    "first root/bench/exec/package.toml": "11f6142737684eca331b8f1c7321db3f22684afb5d3b2d344425b7ac2ba4e562",
+    "long.jsonl": "0878c75c01625bf3c28222c6432b437ea3f9c0a7fa68565871483ecd405b298f",
+    "second root/bench/base/Multiply.xdl": "d10e2dc8308e2d6fae909600a02ff34d9fa15f67e49a1b8439fbb0956431ed39",
+    "second root/bench/base/ops.xdl": "13499aa9471d21231b2c3907311ab3be879841373828de1da63d3604fdc41870",
+    "second root/bench/base/package.toml": "5942f99efb4fe3ab2906274e94c445d74c534d1a4cd8733344d2e1066ff4b9c2"
+  },
+  "layout": {
+    "deep": "subdir/subdir/subdir/subdir/subdir/subdir/subdir/subdir",
+    "short": "subdir",
+    "wide": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "summary": {
+    "exact_depth": {
+      "warm_sv": {
+        "a": 62.06,
+        "b": 64.55,
+        "inspect": false,
+        "mad": 0.0106,
+        "ratio": 1.0353,
+        "slower": 11
+      }
+    },
+    "exact_length": {
+      "warm_sv": {
+        "a": 61.94,
+        "b": 61.87,
+        "inspect": false,
+        "mad": 0.0154,
+        "ratio": 0.9997,
+        "slower": 6
+      }
+    },
+    "native_depth": {
+      "warm_sv": {
+        "a": 251.27,
+        "b": 344.02,
+        "inspect": true,
+        "mad": 0.0104,
+        "ratio": 1.3728,
+        "slower": 12
+      }
+    },
+    "native_length": {
+      "warm_sv": {
+        "a": 246.59,
+        "b": 250.97,
+        "inspect": false,
+        "mad": 0.01,
+        "ratio": 1.019,
+        "slower": 11
+      }
+    }
+  },
+  "sv": "a11c621bcd1f9df60ea6954beca4b80670354eb9cb474fe4d853b3beb079d19e",
+  "rows": [
+    {"a":{"warm_sv":61671},"b":{"warm_sv":61881},"group":"exact_length","order":"ab","round":0},
+    {"a":{"warm_sv":61962},"b":{"warm_sv":64269},"group":"exact_depth","order":"ab","round":0},
+    {"a":{"warm_sv":246785},"b":{"warm_sv":248998},"group":"native_length","order":"ab","round":0},
+    {"a":{"warm_sv":253206},"b":{"warm_sv":346763},"group":"native_depth","order":"ab","round":0},
+    {"a":{"warm_sv":66385},"b":{"warm_sv":62284},"group":"exact_length","order":"ba","round":1},
+    {"a":{"warm_sv":62455},"b":{"warm_sv":64562},"group":"exact_depth","order":"ba","round":1},
+    {"a":{"warm_sv":247357},"b":{"warm_sv":250213},"group":"native_length","order":"ba","round":1},
+    {"a":{"warm_sv":251193},"b":{"warm_sv":343537},"group":"native_depth","order":"ba","round":1},
+    {"a":{"warm_sv":61291},"b":{"warm_sv":64844},"group":"exact_depth","order":"ab","round":2},
+    {"a":{"warm_sv":245484},"b":{"warm_sv":252864},"group":"native_length","order":"ab","round":2},
+    {"a":{"warm_sv":249106},"b":{"warm_sv":342790},"group":"native_depth","order":"ab","round":2},
+    {"a":{"warm_sv":62187},"b":{"warm_sv":61218},"group":"exact_length","order":"ab","round":2},
+    {"a":{"warm_sv":62294},"b":{"warm_sv":64542},"group":"exact_depth","order":"ba","round":3},
+    {"a":{"warm_sv":244391},"b":{"warm_sv":248892},"group":"native_length","order":"ba","round":3},
+    {"a":{"warm_sv":253401},"b":{"warm_sv":340132},"group":"native_depth","order":"ba","round":3},
+    {"a":{"warm_sv":60577},"b":{"warm_sv":62368},"group":"exact_length","order":"ba","round":3},
+    {"a":{"warm_sv":250383},"b":{"warm_sv":249421},"group":"native_length","order":"ab","round":4},
+    {"a":{"warm_sv":250190},"b":{"warm_sv":339502},"group":"native_depth","order":"ab","round":4},
+    {"a":{"warm_sv":61104},"b":{"warm_sv":63143},"group":"exact_length","order":"ab","round":4},
+    {"a":{"warm_sv":62152},"b":{"warm_sv":64298},"group":"exact_depth","order":"ab","round":4},
+    {"a":{"warm_sv":244437},"b":{"warm_sv":250709},"group":"native_length","order":"ba","round":5},
+    {"a":{"warm_sv":249132},"b":{"warm_sv":343702},"group":"native_depth","order":"ba","round":5},
+    {"a":{"warm_sv":62360},"b":{"warm_sv":61482},"group":"exact_length","order":"ba","round":5},
+    {"a":{"warm_sv":61874},"b":{"warm_sv":63862},"group":"exact_depth","order":"ba","round":5},
+    {"a":{"warm_sv":248838},"b":{"warm_sv":344748},"group":"native_depth","order":"ab","round":6},
+    {"a":{"warm_sv":60186},"b":{"warm_sv":61520},"group":"exact_length","order":"ab","round":6},
+    {"a":{"warm_sv":61117},"b":{"warm_sv":67340},"group":"exact_depth","order":"ab","round":6},
+    {"a":{"warm_sv":246388},"b":{"warm_sv":251236},"group":"native_length","order":"ab","round":6},
+    {"a":{"warm_sv":252314},"b":{"warm_sv":343212},"group":"native_depth","order":"ba","round":7},
+    {"a":{"warm_sv":61828},"b":{"warm_sv":61881},"group":"exact_length","order":"ba","round":7},
+    {"a":{"warm_sv":62387},"b":{"warm_sv":63863},"group":"exact_depth","order":"ba","round":7},
+    {"a":{"warm_sv":247067},"b":{"warm_sv":247912},"group":"native_length","order":"ba","round":7},
+    {"a":{"warm_sv":61943},"b":{"warm_sv":61851},"group":"exact_length","order":"ab","round":8},
+    {"a":{"warm_sv":61167},"b":{"warm_sv":65667},"group":"exact_depth","order":"ab","round":8},
+    {"a":{"warm_sv":243724},"b":{"warm_sv":253272},"group":"native_length","order":"ab","round":8},
+    {"a":{"warm_sv":251468},"b":{"warm_sv":348437},"group":"native_depth","order":"ab","round":8},
+    {"a":{"warm_sv":65426},"b":{"warm_sv":61536},"group":"exact_length","order":"ba","round":9},
+    {"a":{"warm_sv":69202},"b":{"warm_sv":70979},"group":"exact_depth","order":"ba","round":9},
+    {"a":{"warm_sv":251924},"b":{"warm_sv":259277},"group":"native_length","order":"ba","round":9},
+    {"a":{"warm_sv":251319},"b":{"warm_sv":346499},"group":"native_depth","order":"ba","round":9},
+    {"a":{"warm_sv":63961},"b":{"warm_sv":63719},"group":"exact_depth","order":"ab","round":10},
+    {"a":{"warm_sv":244498},"b":{"warm_sv":251587},"group":"native_length","order":"ab","round":10},
+    {"a":{"warm_sv":251216},"b":{"warm_sv":346953},"group":"native_depth","order":"ab","round":10},
+    {"a":{"warm_sv":61943},"b":{"warm_sv":62444},"group":"exact_length","order":"ab","round":10},
+    {"a":{"warm_sv":61157},"b":{"warm_sv":67325},"group":"exact_depth","order":"ba","round":11},
+    {"a":{"warm_sv":250040},"b":{"warm_sv":252810},"group":"native_length","order":"ba","round":11},
+    {"a":{"warm_sv":255037},"b":{"warm_sv":344347},"group":"native_depth","order":"ba","round":11},
+    {"a":{"warm_sv":62533},"b":{"warm_sv":61536},"group":"exact_length","order":"ba","round":11}
+  ]
+}
