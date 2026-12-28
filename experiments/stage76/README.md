@@ -6,3 +6,17 @@
 - 按 [75 的范围](../stage75/README.md)核对标准库全部公开默认签名与实现身份，逐宽复核预选单槽的 1 至 16 位已知输入。对照独立预期、CLI、V1、错误首差和离线错误包，比较参数、逐沿状态、源码和生成名称、双 RTL、两级网表及映射。测用户逻辑键、镜像和显式本地扩展，检查旧锁失效、同名冲突、非法参数、故障改回及回退后一致性。
 - 对可信外部任务主动注入权限拒绝、工具缺失、超时、信号、普通失败、空输出等。按真实状态和输入摘要核对失败与重放，再换回可用工具重跑同一输入。故障注入仅证明防护机制，无法追溯历史 vvp 崩溃原因。
 - 除受检程序和安装目录标识外，任何未解释差异、首错漏报、静默重写、缺测试或不可恢复都中止验收。显式试验不因通过本次比较获得兼容承诺。
+
+## 复测接口
+
+```sh
+python3 -m unittest discover -s experiments/stage76 -t .
+python3 -m experiments.stage76 --old "$preview/kit/xdl" --compiler "$candidate/kit/xdl" --out "$record"
+python3 -m experiments.stage76.audit "$record"
+```
+
+从仓库根调用。要求 Python 3.11+、Linux x86-64、procfs、readelf 和非特权用户。第一次运行使用新目录或空目录。普通验收要求已由交付流程验明的两个完整外包。开发阶段可显式加 `--preflight` 取试用内包与同层库，缺本地扩展示例时注入仓库夹具。预跑不计入正式结果。离线核对不执行先前记录的命令。
+
+- `installations.json` 记实际程序路径。`saved-xdl` 为旧静态程序副本，各组的 `工程 A` 保留工程、库和锁。重放 `bundle.json` 必须使用同版本程序。旧程序副本在 `restore-check` 另验一次。
+- `baseline`、`upgrade`、`fresh`、`rollback` 分别保留 `calls` 中的命令、输入、原始输出、诊断及退出状态。`process` 记录外部任务的首次失败、同输入重放和修复后重跑。每组 `catalog.json`、`project.json`、`refusals.json` 与 `report.json` 用于复查单项证据。
+- `results.json` 仅合并四组相同部分。版本、程序摘要、缓存状态、新版物理端口坐标和旧错误包兼容性逐项保留。`sha256.json` 覆盖本次运行除其自身之外的文件，核对搬迁或归档时的内容变化，不能鉴别一份来路不明的安装包。
