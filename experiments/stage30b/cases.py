@@ -35,8 +35,8 @@ def samples(w):
     return case
 
 
-def load(work, binary, case, variant, bad):
-    cmd, sources, _ = prepare(work, binary, case, "group")
+def load(work, binary, case, variant, bad, *, rc1=False):
+    cmd, sources, _ = prepare(work, binary, case, "group", rc1=rc1)
     path = work / ORIGINAL
     if variant == "prefix":
         path.write_bytes(PREFIX.read_bytes())

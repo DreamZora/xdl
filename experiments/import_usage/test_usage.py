@@ -8,6 +8,7 @@ import unittest
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
+from ..stage13 import MASK_BEFORE
 from ..syntax.verify_rtl import ROOT
 from .cases import EXAMPLES, FAULTS, TRIAL, meter, panel, plans, widen
 from .replay import FORMATS, install, paths
@@ -60,6 +61,7 @@ class Archive(unittest.TestCase):
             with self.subTest(case=key), TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 install(work)
+                (work / "stdlib/trial/XMaskMerge.xdl").write_bytes(MASK_BEFORE.read_bytes())
                 result = self.data["cases"][key]
                 if mutated:
                     file, old, new, fault = FAULTS[case.name]

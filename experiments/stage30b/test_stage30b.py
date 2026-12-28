@@ -67,7 +67,7 @@ class Report(unittest.TestCase):
             key = label(w, variant, bad)
             with self.subTest(case=key), TemporaryDirectory() as tmp:
                 case = samples(w)
-                _, sources, fault = load(Path(tmp), None, case, variant, bad)
+                _, sources, fault = load(Path(tmp), None, case, variant, bad, rc1=True)
                 row = self.rows[key]
                 self.assertEqual(row["samples"], len(case.vectors))
                 self.assertEqual(row["vectors"], sha256(vectors_text(case).encode()).hexdigest())
